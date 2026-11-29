@@ -3146,10 +3146,11 @@ in `ℚ(√5)`) is the list of 18 labels written out, and its edges are the 19 w
 weight-zero label `n` to `n + eⱼ`; every label lies inside the window, so each point's record
 holds. The list is closed: every label of it has weight `0` or `1`, and each of its candidates
 `n + eⱼ` (weight `0`) or `n - eⱼ` (weight `1`) that lies in the window is in the list, so no label
-outside the list is joined to one in it and the 18 labels are the whole component. Every coordinate of every label is `-1`, `0` or `1`, and in each coordinate `j` the good
-levels nearest the gap `|m| ≤ 2` are those the caption states (`wallText`), with every label
-strictly inside the slab `lo < nⱼ ≤ hi` they bound. Not stated: how the builders and modifiers
-draw, the layout, the lettering, the style's colour values and the pixels. -/
+outside the list is joined to one in it and the 18 labels are the whole component. Every
+coordinate of every label is `-1`, `0` or `1`, and in each coordinate `j` the good levels nearest
+the gap `|m| ≤ 2` are those the caption states (`wallText`), with every label strictly inside the
+slab `lo < nⱼ ≤ hi` they bound. Not stated: how the builders and modifiers draw, the layout, the
+lettering, the style's colour values and the pixels. -/
 theorem componentOfZero_spec :
     (∀ n m, edgeItem n m = (Plane.Exact.segment (proj n) (proj m) |>.width 1.5
       |>.named s!"the edge from {labelText n} to {labelText m}"
@@ -3241,16 +3242,16 @@ consecutive layers, and every label of a layer after the first is joined to one 
 (`layersAreDistances`, decided exactly). The edges of `compEdges` are all the edges of the center
 graph among the labels of `compLabels` (`edgesAmong`), and `compLabels` is the whole component: it
 is closed, every candidate in the window of each of its labels being in it, as
-`componentOfZero_spec` decides on the drawn list; so the layer of a label is its distance from `0`, by induction on the
-distance, and no label lies at distance 6. Key `d ≤ 5` is `compItems d true`: the window, the edges
-with both ends at distance at most `d` (`edgeLayer`), for `d ≥ 1` a tint about each label at
-distance `d` (`compTint`, the part of a small disk about it within `tintClip` of the window
-centre), drawn under the labels, the labels at distance at most `d`, the window centre (on the
-edge from `0` to `e₀` from `d = 1`), the name `0`, the name `e₀` from `d = 2`, and the legend. The
-moves of each step are the actors of one key absent from the next, which vanish, and those of the
-next absent from the one, which appear (`compMoves`); each actor that comes and goes is listed with
-the exact points that fix it (`compActors`: the projections of the ends of an edge, of a label, of
-a tinted label), and every declared move carries the actors of one key onto those of the next
+`componentOfZero_spec` decides on the drawn list; so the layer of a label is its distance from `0`,
+by induction on the distance, and no label lies at distance 6. Key `d ≤ 5` is `compItems d true`:
+the window, the edges with both ends at distance at most `d` (`edgeLayer`), for `d ≥ 1` a tint about
+each label at distance `d` (`compTint`, the part of a small disk about it within `tintClip` of the
+window centre), drawn under the labels, the labels at distance at most `d`, the window centre (on
+the edge from `0` to `e₀` from `d = 1`), the name `0`, the name `e₀` from `d = 2`, and the legend.
+The moves of each step are the actors of one key absent from the next, which vanish, and those of
+the next absent from the one, which appear (`compMoves`); each actor that comes and goes is listed
+with the exact points that fix it (`compActors`: the projections of the ends of an edge, of a label,
+of a tinted label), and every declared move carries the actors of one key onto those of the next
 (`compArrives`). The captions are stated as a function of the layers; their words are pinned by
 evaluation in `TDCSGTests.Motions`. Not stated: how the builders draw, the layout, the timing and
 the frames the browser draws between the key frames. -/
