@@ -25,9 +25,9 @@ Its own checks, of this site: the positions again in the dark theme, each figure
 text column, every page at 1440, 1024, 768, 560, 390 and 320 px without sideways scrolling and
 with every formula inside the block that holds it (`formula_checks`, a width per worker, which
 `scripts/check-engines.py` also runs in Firefox), no script of the site's own for a figure (the
-site's scripts are Verso's, Verso Blueprint's and PILean's explorer script, which PILean's adapter
-adds to every page with a figure), and no explorer on any page, so that the explorer script has
-nothing to run on.
+site's scripts are Verso's and Verso Blueprint's), no explorer on any page, and no page that
+refers to PILean's explorer script or stylesheet and no such file in the site (PILean's adapter
+adds them only to a site with an explorer).
 """
 import json
 import os
@@ -62,8 +62,7 @@ def no_site_scripts(c, site):
         files.update(re.findall(r'<script[^>]*\bsrc="([^"]+)"', text))
         inline.update(re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", text, re.S))
     names = sorted({f.rsplit("/", 1)[-1] for f in files})
-    figure_files = [n for n in names if re.search(r"word|pilean|figure|motion", n, re.I)
-                    and n != "pilean-explorer.js"]
+    figure_files = [n for n in names if re.search(r"word|pilean|figure|motion", n, re.I)]
     c.check("no script file of the site handles a figure", not figure_files, str(figure_files))
     figure_inline = [b[:80] for b in inline
                      if re.search(r"pilean|word-?motion|playWords|wordTrace", b, re.I)
@@ -73,6 +72,12 @@ def no_site_scripts(c, site):
                        if re.search(r'class="[^"]*\bpilean-explorer\b',
                                     page.read_text(encoding="utf-8")))
     c.check("no page shows an explorer", not explorers, str(explorers[:3]))
+    referring = sorted(str(page.relative_to(site)) for page in site.rglob("*.html")
+                       if "pilean-explorer" in page.read_text(encoding="utf-8"))
+    c.check("no page refers to the explorer's script or stylesheet", not referring,
+            str(referring[:3]))
+    shipped = sorted(str(f.relative_to(site)) for f in site.rglob("*pilean-explorer*"))
+    c.check("the site ships no file of the explorer", not shipped, str(shipped[:3]))
 
 
 def page_checks(c, browser, base, url, expect, helpers):
