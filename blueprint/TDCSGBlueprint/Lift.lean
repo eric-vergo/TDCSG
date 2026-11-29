@@ -115,7 +115,7 @@ So the updated motion sends the turned picture to the same three points of the m
 with the turned center in place of the old one.
 :::
 
-:::figure TDCSGFigures.Lift.framePair (label := "change-of-frame") (alt := "Two panels on one clock. Left: two disks about 0 and 1, fixed, and a point that turns by fifths about the center of one of them. Right: a fixed window about x = 1/2 with a point at x, and a pair of centers with disks riding on them that turns by fifths about one of the centers. Before and during each turn a curved arrow about the turning center shows its direction in each panel; the turns alternate between the two centers. Two letters do not act; then a dashed ring marks a center and nothing moves.")
+:::figure TDCSGFigures.Lift.framePair (label := "change-of-frame") (alt := "Two panels on one clock. Left: two disks about 0 and 1, fixed, and a point that turns by fifths about the center of one of them. Right: a fixed window about x = 1/2 with a point at x, and a pair of centers with disks riding on them that turns by fifths about one of the centers. Before and during each turn a curved arrow about the turning center shows its direction in each panel, and between two turns the picture rests on the result of one letter with the arrows of the next; the turns alternate between the two centers. Two letters do not act; then a dashed ring marks a center and nothing moves.")
 The word $`ab^{-1}aba^{-1}b^{-1}aba^{-1}b` applied to $`z=0` at $`r=2.12`, in both frames on one
 clock. Left, the traditional view, halved by $`w\mapsto(w+1)/2`: the disks about $`0` and $`1`
 stay, and the point $`(y+1)/2` turns a fifth of a turn about the center of the disk of each letter
@@ -124,7 +124,8 @@ moving frame of the proof: the window about $`x=1/2` and the point at $`x` stay,
 centers $`P(n)` and $`P(n+e_j)`, with the halved disks riding on them, turns a fifth of a turn the
 other way about the active center, so the other center takes a unit step. An arrow about the
 active center in each panel shows each turn, its direction in that panel, before and while it
-turns. The letters 3 and 8 do not act: a dashed ring marks the center of their disk while nothing
+turns: between two turns the picture rests on the result of one letter with the arrows of the
+next. The letters 3 and 8 do not act: a dashed ring marks the center of their disk while nothing
 moves. In the moving frame that center lies outside the window, exactly when the point lies
 outside the disk, as the framing equation requires.
 :::

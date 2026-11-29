@@ -2023,21 +2023,23 @@ of at least `0.08`: the centre of its disk lies at least that far inside or outs
 (`marginsVisible`); every state satisfies the framing equation `2 (x - P(n)) = ζʲ (y + 1)` of
 `TDCSG.Five.Framed` exactly. The turns alternate between the two centres except across a letter
 that does not act, where the same centre turns twice (`pivotsAlternate`; the letters that act,
-with the side of their disk, are written out). The thirty-one keys, written out, are for each
-letter that acts the state before it with its arrows, the state after it with its arrows and the
-state after it without them, and for each letter that does not act its ring, the ring held, and
-the state without it. Every declared move, a fifth of a turn of the point about the centre of the
-letter's halved disk on the left, of the body of centres and riding disks about the active centre
-on the right, an arrow or a ring appearing or vanishing, or a pause, carries the items of one key
-onto those of the next exactly in `ℚ(ζ₅)`; each ring lies about the centre of its letter's disk in
-both panels, a centre outside the window (`ringsPlaced`); and each arrow is shown exactly in the
-two keys of its turn, about that turn's declared centre and in its sense, in both panels
-(`arrowsPlaced`), and the declared fractions, written out for both panels, are the letters' own
-fifths, `turnFactor l.turns = some l.turn` with `|l.turns| = 1/5` (`turnsAreFifths`) (all in
-`FramePairConfig.allArrive`; the general statements are
+with the side of their disk, are written out). The eleven keys, written out, are one per state,
+each with the mark of the letter after it: its arrows when it acts, its ring when it does not,
+none after the last letter; every key is a still. Every declared move, a fifth of a turn of the
+point about the centre of the letter's halved disk on the left, of the body of centres and riding
+disks about the active centre on the right, or an arrow or a ring appearing or vanishing,
+carries the items of one key onto those of the next exactly in `ℚ(ζ₅)`; each ring lies about the
+centre of its letter's disk in both panels, a centre outside the window (`ringsPlaced`); and each
+arrow is shown exactly in the key before its turn, about that turn's declared centre and in its
+sense, in both panels (`arrowsPlaced`), and the declared fractions, written out for both panels,
+are the letters' own fifths, `turnFactor l.turns = some l.turn` with `|l.turns| = 1/5`
+(`turnsAreFifths`) (all in `FramePairConfig.allArrive`; the general statements are
 `TDCSG.Five.halved_genA`, `TDCSG.Five.halved_genB`, `TDCSG.Five.framePicture_genA_genB` and, for
 the inverse letters, `TDCSG.Five.halved_permA_symm`, `TDCSG.Five.halved_permB_symm` and
-`TDCSG.Five.framePicture_symm`). Not stated: how the builders draw, the layout, the timing and the
+`TDCSG.Five.framePicture_symm`). The rest of each key is written out, in seconds, and so are the
+marks that fade during it in each panel: after a turn its arrows fade out first, then the mark of
+the next letter fades in; the ring of a letter that does not act vanishes in the step after its
+key, while nothing turns. Not stated: how the builders draw, the layout, the easing and the
 frames the browser draws between the key frames. -/
 theorem framePair_keys :
     framePair = ({} : FramePairConfig).motion ∧
@@ -2048,16 +2050,48 @@ theorem framePair_keys :
     ({} : FramePairConfig).motion.panels =
       #[{ title := "Traditional view",
           motion := { keys := ({} : FramePairConfig).leftKeys,
-                      steps := ({} : FramePairConfig).leftSteps } },
+                      steps := ({} : FramePairConfig).leftSteps,
+                      keyOptions := ({} : FramePairConfig).panelKeyOptions .left } },
         { title := "Moving frame",
           motion := { keys := ({} : FramePairConfig).rightKeys,
-                      steps := ({} : FramePairConfig).rightSteps } }] ∧
+                      steps := ({} : FramePairConfig).rightSteps,
+                      keyOptions := ({} : FramePairConfig).panelKeyOptions .right } }] ∧
+    ({} : FramePairConfig).motion.keyOptions = ({} : FramePairConfig).keyOptions ∧
+    ({} : FramePairConfig).motion.poster = 0 ∧
+    (∀ cfg : FramePairConfig, cfg.keyOptions = if cfg.arrowMark then
+      ((List.range cfg.keyCount).map fun k => ({ rest := some (cfg.restOf k) } : MotionKey)).toArray
+      else #[]) ∧
+    (∀ cfg : FramePairConfig, ∀ p, cfg.panelKeyOptions p = if cfg.arrowMark then
+      ((List.range cfg.keyCount).map fun k => ({ fades := cfg.restFades p k } : MotionKey)).toArray
+      else #[]) ∧
+    (∀ cfg : FramePairConfig, ∀ p k, cfg.restFades p k =
+      ((cfg.restChanges p k).1.map fun id =>
+        (id, Fade.vanish, Window.first FramePairConfig.markFade)).toArray ++
+      ((cfg.restChanges p k).2.map fun id => (id, Fade.appear, cfg.appearWindow k)).toArray) ∧
+    ((List.range 11).map ({} : FramePairConfig).restOf) =
+      [2, 3 / 2, 21 / 10, 6 / 5, 3 / 2, 3 / 2, 3 / 2, 21 / 10, 6 / 5, 3 / 2, 5 / 2] ∧
+    ((List.range 11).map ({} : FramePairConfig).appearWindow) =
+      [.seconds (4 / 5) (11 / 10), .seconds (3 / 10) (3 / 5), .seconds (3 / 10) (3 / 5),
+        .seconds 0 (3 / 10), .seconds (3 / 10) (3 / 5), .seconds (3 / 10) (3 / 5),
+        .seconds (3 / 10) (3 / 5), .seconds (3 / 10) (3 / 5), .seconds 0 (3 / 10),
+        .seconds (3 / 10) (3 / 5), .seconds (3 / 10) (3 / 5)] ∧
+    FramePairConfig.markFade = 3 / 10 ∧ FramePairConfig.turnTime = 6 / 5 ∧
+    ([Panel.left, .right].all fun p => (List.range 11).map (({} : FramePairConfig).restChanges p) ==
+      [([], ["arrow-0"]), (["arrow-0"], ["arrow-1"]), (["arrow-1"], ["idle-3"]), ([], ["arrow-3"]),
+        (["arrow-3"], ["arrow-4"]), (["arrow-4"], ["arrow-5"]), (["arrow-5"], ["arrow-6"]),
+        (["arrow-6"], ["idle-8"]), ([], ["arrow-8"]), (["arrow-8"], ["arrow-9"]),
+        (["arrow-9"], [])]) = true ∧
+    (({} : FramePairConfig).frameSteps.map fun s => (s.phase,
+      s.inStep (s.appearLeft ++ s.vanishLeft), s.inStep (s.appearRight ++ s.vanishRight))) =
+      [(.turn, [], []), (.turn, [], []), (.markVanishes, ["idle-3"], ["idle-3"]),
+        (.turn, [], []), (.turn, [], []), (.turn, [], []), (.turn, [], []),
+        (.markVanishes, ["idle-8"], ["idle-8"]), (.turn, [], []), (.turn, [], [])] ∧
     (∀ cfg : FramePairConfig, cfg.leftKeys = cfg.keys.map fun p => { p.1 with view := none }) ∧
     (∀ cfg : FramePairConfig, cfg.rightKeys = cfg.keys.map fun p => { p.2 with view := none }) ∧
     (∀ cfg : FramePairConfig, cfg.leftSteps = cfg.frameSteps.toArray.map fun s =>
-      panelStep s.leftTurn s.leftTurning s.appearLeft s.vanishLeft) ∧
+      panelStep s.leftTurn s.leftTurning (s.inStep s.appearLeft) (s.inStep s.vanishLeft)) ∧
     (∀ cfg : FramePairConfig, cfg.rightSteps = cfg.frameSteps.toArray.map fun s =>
-      panelStep s.rightTurn s.rightTurning s.appearRight s.vanishRight) ∧
+      panelStep s.rightTurn s.rightTurning (s.inStep s.appearRight) (s.inStep s.vanishRight)) ∧
     (∀ t turning appear vanish, panelStep t turning appear vanish =
       let turns : Array (String × Move) := match t with
         | some t => turning.toArray.map fun id => (id, Plane.Exact.turnAbout t.centre t.turns)
@@ -2079,119 +2113,80 @@ theorem framePair_keys :
       [(0, 0), (1, 1), (3, 1), (4, 0), (5, 1), (6, 0), (8, 0), (9, 1)] ∧
     ({} : FramePairConfig).pivotsAlternate = true ∧
     ({} : FramePairConfig).marginsVisible (2 / 25) = true ∧
-    (({} : FramePairConfig).keyRefs.map fun r => (r.state, r.mark, r.pivot, r.held)) = [
-      (0, false, none, false), (0, false, some 0, false), (1, false, some 0, false),
-      (1, false, none, false), (1, false, some 1, false), (2, false, some 1, false),
-      (2, false, none, false), (3, true, none, false), (3, true, none, true),
-      (3, false, none, false), (3, false, some 3, false), (4, false, some 3, false),
-      (4, false, none, false), (4, false, some 4, false), (5, false, some 4, false),
-      (5, false, none, false), (5, false, some 5, false), (6, false, some 5, false),
-      (6, false, none, false), (6, false, some 6, false), (7, false, some 6, false),
-      (7, false, none, false), (8, true, none, false), (8, true, none, true),
-      (8, false, none, false), (8, false, some 8, false), (9, false, some 8, false),
-      (9, false, none, false), (9, false, some 9, false), (10, false, some 9, false),
-      (10, false, none, false)] ∧
-    ((List.range 31).map ({} : FramePairConfig).keyCaption) = [
+    (({} : FramePairConfig).keyRefs.map fun r => (r.state, r.mark, r.pivot)) = [
+      (0, false, some 0), (1, false, some 1), (2, true, none), (3, false, some 3),
+      (4, false, some 4), (5, false, some 5), (6, false, some 6), (7, true, none),
+      (8, false, some 8), (9, false, some 9), (10, false, none)] ∧
+    ((List.range 11).map ({} : FramePairConfig).keyCaption) = [
       "Start: z = 0, so x = 1/2. Left: the disks halved, with centers 0 and 1, and the point " ++
         "(y + 1)/2. Right: the window about x, the point fixed at x, and the left and right " ++
         "centers P(n) and P(n + eⱼ) with the halved disks riding on them; n is the integer " ++
         "label of the left center, j the index of the direction from the left to the right " ++
-        "center (n = (0, 0, 0, 0, 0), j = 0).",
-      "Letter 1, a, is next: the point lies in the left disk, so it acts. Arrows show the " ++
-        "turn: clockwise about the left center 0 on the left, counterclockwise about the left " ++
-        "center in the moving frame. (n = (0, 0, 0, 0, 0), j = 0)",
-      "Letter 1, a, acts: the point turns a fifth of a turn clockwise about the left center 0; " ++
-        "in the moving frame the right center turns a fifth of a turn counterclockwise about " ++
-        "the left center. (n = (0, 0, 0, 0, 0), j = 1)",
+        "center. Letter 1, a, is next: the point lies in the left disk, so it acts. Arrows " ++
+        "show the turn: clockwise about the left center 0 on the left, counterclockwise about " ++
+        "the left center in the moving frame. (n = (0, 0, 0, 0, 0), j = 0)",
       "After letter 1, a: the point has turned a fifth of a turn clockwise about the left " ++
         "center 0, and in the moving frame the right center a fifth of a turn counterclockwise " ++
-        "about the left center. (n = (0, 0, 0, 0, 0), j = 1)",
-      "Letter 2, b⁻¹, is next: the point lies in the right disk, so it acts. Arrows show the " ++
-        "turn: counterclockwise about the right center 1 on the left, clockwise about the " ++
-        "right center in the moving frame. (n = (0, 0, 0, 0, 0), j = 1)",
-      "Letter 2, b⁻¹, acts: the point turns a fifth of a turn counterclockwise about the right " ++
-        "center 1; in the moving frame the left center turns a fifth of a turn clockwise about " ++
-        "the right center. (n = (−1, 1, 0, 0, 0), j = 0)",
+        "about the left center. Letter 2, b⁻¹, is next: the point lies in the right disk, so " ++
+        "it acts. Arrows show the turn: counterclockwise about the right center 1 on the left, " ++
+        "clockwise about the right center in the moving frame. (n = (0, 0, 0, 0, 0), j = 1)",
       "After letter 2, b⁻¹: the point has turned a fifth of a turn counterclockwise about the " ++
         "right center 1, and in the moving frame the left center a fifth of a turn clockwise " ++
-        "about the right center. (n = (−1, 1, 0, 0, 0), j = 0)",
-      "Letter 3, a, does not act: the point lies outside the left disk, and in the moving " ++
-        "frame the left center lies outside the window; a ring marks that center in both " ++
-        "panels, and nothing moves. (n = (−1, 1, 0, 0, 0), j = 0)",
-      "Letter 3, a, does not act (held): a ring marks the left center in both panels, and " ++
-        "nothing moves. (n = (−1, 1, 0, 0, 0), j = 0)",
-      "Letter 3, a, did not act: the state is unchanged. (n = (−1, 1, 0, 0, 0), j = 0)",
-      "Letter 4, b, is next: the point lies in the right disk, so it acts. Arrows show the " ++
-        "turn: clockwise about the right center 1 on the left, counterclockwise about the " ++
-        "right center in the moving frame. (n = (−1, 1, 0, 0, 0), j = 0)",
-      "Letter 4, b, acts: the point turns a fifth of a turn clockwise about the right center " ++
-        "1; in the moving frame the left center turns a fifth of a turn counterclockwise about " ++
-        "the right center. (n = (0, 0, 0, 0, 0), j = 1)",
+        "about the right center. Letter 3, a, is next and does not act: the point lies outside " ++
+        "the left disk, and in the moving frame the left center lies outside the window; a " ++
+        "ring marks that center in both panels, and nothing moves. " ++
+        "(n = (−1, 1, 0, 0, 0), j = 0)",
+      "Letter 3, a, did not act: the state is unchanged. Letter 4, b, is next: the point lies " ++
+        "in the right disk, so it acts. Arrows show the turn: clockwise about the right center " ++
+        "1 on the left, counterclockwise about the right center in the moving frame. " ++
+        "(n = (−1, 1, 0, 0, 0), j = 0)",
       "After letter 4, b: the point has turned a fifth of a turn clockwise about the right " ++
         "center 1, and in the moving frame the left center a fifth of a turn counterclockwise " ++
-        "about the right center. (n = (0, 0, 0, 0, 0), j = 1)",
-      "Letter 5, a⁻¹, is next: the point lies in the left disk, so it acts. Arrows show the " ++
-        "turn: counterclockwise about the left center 0 on the left, clockwise about the left " ++
-        "center in the moving frame. (n = (0, 0, 0, 0, 0), j = 1)",
-      "Letter 5, a⁻¹, acts: the point turns a fifth of a turn counterclockwise about the left " ++
-        "center 0; in the moving frame the right center turns a fifth of a turn clockwise " ++
-        "about the left center. (n = (0, 0, 0, 0, 0), j = 0)",
+        "about the right center. Letter 5, a⁻¹, is next: the point lies in the left disk, so " ++
+        "it acts. Arrows show the turn: counterclockwise about the left center 0 on the left, " ++
+        "clockwise about the left center in the moving frame. (n = (0, 0, 0, 0, 0), j = 1)",
       "After letter 5, a⁻¹: the point has turned a fifth of a turn counterclockwise about the " ++
         "left center 0, and in the moving frame the right center a fifth of a turn clockwise " ++
-        "about the left center. (n = (0, 0, 0, 0, 0), j = 0)",
-      "Letter 6, b⁻¹, is next: the point lies in the right disk, so it acts. Arrows show the " ++
-        "turn: counterclockwise about the right center 1 on the left, clockwise about the " ++
-        "right center in the moving frame. (n = (0, 0, 0, 0, 0), j = 0)",
-      "Letter 6, b⁻¹, acts: the point turns a fifth of a turn counterclockwise about the right " ++
-        "center 1; in the moving frame the left center turns a fifth of a turn clockwise about " ++
-        "the right center. (n = (1, 0, 0, 0, −1), j = 4)",
+        "about the left center. Letter 6, b⁻¹, is next: the point lies in the right disk, so " ++
+        "it acts. Arrows show the turn: counterclockwise about the right center 1 on the left, " ++
+        "clockwise about the right center in the moving frame. (n = (0, 0, 0, 0, 0), j = 0)",
       "After letter 6, b⁻¹: the point has turned a fifth of a turn counterclockwise about the " ++
         "right center 1, and in the moving frame the left center a fifth of a turn clockwise " ++
-        "about the right center. (n = (1, 0, 0, 0, −1), j = 4)",
-      "Letter 7, a, is next: the point lies in the left disk, so it acts. Arrows show the " ++
-        "turn: clockwise about the left center 0 on the left, counterclockwise about the left " ++
-        "center in the moving frame. (n = (1, 0, 0, 0, −1), j = 4)",
-      "Letter 7, a, acts: the point turns a fifth of a turn clockwise about the left center 0; " ++
-        "in the moving frame the right center turns a fifth of a turn counterclockwise about " ++
-        "the left center. (n = (1, 0, 0, 0, −1), j = 0)",
+        "about the right center. Letter 7, a, is next: the point lies in the left disk, so it " ++
+        "acts. Arrows show the turn: clockwise about the left center 0 on the left, " ++
+        "counterclockwise about the left center in the moving frame. " ++
+        "(n = (1, 0, 0, 0, −1), j = 4)",
       "After letter 7, a: the point has turned a fifth of a turn clockwise about the left " ++
         "center 0, and in the moving frame the right center a fifth of a turn counterclockwise " ++
-        "about the left center. (n = (1, 0, 0, 0, −1), j = 0)",
-      "Letter 8, b, does not act: the point lies outside the right disk, and in the moving " ++
-        "frame the right center lies outside the window; a ring marks that center in both " ++
-        "panels, and nothing moves. (n = (1, 0, 0, 0, −1), j = 0)",
-      "Letter 8, b, does not act (held): a ring marks the right center in both panels, and " ++
-        "nothing moves. (n = (1, 0, 0, 0, −1), j = 0)",
-      "Letter 8, b, did not act: the state is unchanged. (n = (1, 0, 0, 0, −1), j = 0)",
-      "Letter 9, a⁻¹, is next: the point lies in the left disk, so it acts. Arrows show the " ++
-        "turn: counterclockwise about the left center 0 on the left, clockwise about the left " ++
-        "center in the moving frame. (n = (1, 0, 0, 0, −1), j = 0)",
-      "Letter 9, a⁻¹, acts: the point turns a fifth of a turn counterclockwise about the left " ++
-        "center 0; in the moving frame the right center turns a fifth of a turn clockwise " ++
-        "about the left center. (n = (1, 0, 0, 0, −1), j = 4)",
+        "about the left center. Letter 8, b, is next and does not act: the point lies outside " ++
+        "the right disk, and in the moving frame the right center lies outside the window; a " ++
+        "ring marks that center in both panels, and nothing moves. " ++
+        "(n = (1, 0, 0, 0, −1), j = 0)",
+      "Letter 8, b, did not act: the state is unchanged. Letter 9, a⁻¹, is next: the point " ++
+        "lies in the left disk, so it acts. Arrows show the turn: counterclockwise about the " ++
+        "left center 0 on the left, clockwise about the left center in the moving frame. " ++
+        "(n = (1, 0, 0, 0, −1), j = 0)",
       "After letter 9, a⁻¹: the point has turned a fifth of a turn counterclockwise about the " ++
         "left center 0, and in the moving frame the right center a fifth of a turn clockwise " ++
-        "about the left center. (n = (1, 0, 0, 0, −1), j = 4)",
-      "Letter 10, b, is next: the point lies in the right disk, so it acts. Arrows show the " ++
-        "turn: clockwise about the right center 1 on the left, counterclockwise about the " ++
-        "right center in the moving frame. (n = (1, 0, 0, 0, −1), j = 4)",
-      "Letter 10, b, acts: the point turns a fifth of a turn clockwise about the right center " ++
-        "1; in the moving frame the left center turns a fifth of a turn counterclockwise about " ++
-        "the right center. (n = (0, 0, 0, 0, 0), j = 0)",
+        "about the left center. Letter 10, b, is next: the point lies in the right disk, so it " ++
+        "acts. Arrows show the turn: clockwise about the right center 1 on the left, " ++
+        "counterclockwise about the right center in the moving frame. " ++
+        "(n = (1, 0, 0, 0, −1), j = 4)",
       "After letter 10, b: the point has turned a fifth of a turn clockwise about the right " ++
         "center 1, and in the moving frame the left center a fifth of a turn counterclockwise " ++
-        "about the right center. (n = (0, 0, 0, 0, 0), j = 0)"] ∧
-    ({} : FramePairConfig).keyCount = 31 ∧ ({} : FramePairConfig).allArrive = true ∧
+        "about the right center. The word is done: n and j are those of the start. " ++
+        "(n = (0, 0, 0, 0, 0), j = 0)"] ∧
+    ({} : FramePairConfig).keyCount = 11 ∧ ({} : FramePairConfig).allArrive = true ∧
     ({} : FramePairConfig).ringsPlaced = true ∧ ({} : FramePairConfig).arrowsPlaced = true ∧
     turnsAreFifths = true ∧
     (({} : FramePairConfig).frameSteps.filterMap (·.leftTurn.map (·.turns))) =
       [-1 / 5, 1 / 5, -1 / 5, 1 / 5, 1 / 5, -1 / 5, 1 / 5, -1 / 5] ∧
     (({} : FramePairConfig).frameSteps.filterMap (·.rightTurn.map (·.turns))) =
       [1 / 5, -1 / 5, 1 / 5, -1 / 5, -1 / 5, 1 / 5, -1 / 5, 1 / 5] := by
-  refine ⟨by unfold framePair; with_reducible rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
-    fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ _ _ => rfl, rfl, ?_⟩
+  refine ⟨by unfold framePair; with_reducible rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl, ?_⟩
   repeat' apply And.intro
-  all_goals decide +kernel
+  all_goals first | decide +kernel | (intros; rfl)
 
 end TDCSGFigures.Lift
 ```
