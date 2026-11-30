@@ -416,6 +416,44 @@ out = run("the fresh render (--check-figures)",
 assert re.search(r"^ok: \d+ figure files match$", out, re.MULTILINE), out
 
 assert not (site / "plates").exists(), "the site has a plates folder; every figure is PILean's"
+
+def visible_text(html):
+    """The text of a page as read: scripts and styles removed, each picture, piece of code and
+    formula as one word (`X`), tags removed and white space collapsed."""
+    html = re.sub(r"(?is)<(script|style|title)\b.*?</\1>", " ", html)
+    html = re.sub(r"(?is)<(svg|pre|code|math)\b.*?</\1>", " X ", html)
+    html = re.sub(r"(?s)<[^>]+>", " ", html)
+    html = html.replace("&nbsp;", " ").replace("\u00a0", " ")
+    return " ".join(html.split())
+
+
+# A reference that rendered as nothing leaves a word before a mark ("…, in . The…") or a bare
+# "Figure"; an unexpanded role leaves its source. Checked on every page, the figures' own pages
+# and the list of figures included, where a figure's caption is shown without its chapter.
+EMPTY_REFERENCE = re.compile(
+    r"\b(?:in|of|see|from|by|and|with|to)\s+[.,;:)]|(?<![.\w])Figures?\s*[.,;:)]|"
+    r"\{(?:figref|bpref|ref)\b|\]\[\]")
+empty_references = []
+for page in pages:
+    for m in EMPTY_REFERENCE.finditer(visible_text(page.read_text(encoding="utf-8"))):
+        context = m.string[max(0, m.start() - 50):m.end() + 20]
+        empty_references.append(f"{page.relative_to(site)}: …{context}…")
+assert not empty_references, "text with an empty or unresolved reference:\n" + \
+    "\n".join(empty_references[:20])
+
+# The figures' pages and the list of figures show a figure's caption as text, in which a reference
+# with empty brackets (`{figref "…"}[]`, whose words are its number in the chapter) is nothing: the
+# caption of a figure gives every reference its words.
+bare_references = []
+for source in sorted((repo_root / "blueprint").rglob("*.lean")):
+    text = source.read_text(encoding="utf-8")
+    for block in re.finditer(r"(?ms)^:::figure\b.*?^:::[ \t]*$", text):
+        for ref in re.finditer(r"\{(?:figref|bpref)\s[^}]*\}\[\]", block.group(0)):
+            line = text.count("\n", 0, block.start() + ref.start()) + 1
+            bare_references.append(f"{source.relative_to(repo_root)}:{line}: {ref.group(0)}")
+assert not bare_references, "a figure's caption refers without words:\n" + \
+    "\n".join(bare_references)
+
 for name in ("blueprint-manifest.json", "blueprint-html-cache.json"):
     assert (site / "-verso-data" / name).is_file(), name
 if "--release" in sys.argv[2:]:
