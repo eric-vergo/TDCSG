@@ -28,26 +28,27 @@ coordinate, to confine the walks.
 :::figure TDCSGFigures.Levels.terminalCrossing (label := "terminal-crossing") (links := TDCSGFigures.Levels.terminalCrossing_spec) (alt := "Two panels. Above, a label n inside a circular window with four neighbors inside it and a thick edge to n plus e zero on the window's right edge, in a shaded half-plane; a circle walks from n along the thick edge to n plus e zero, four open rings appear outside the window joined to n plus e zero by dashed lines, and the circle walks back to n. Below, the end of the edge enlarged: the circle crosses the edge of the shaded half-plane and stops at n plus e zero, just inside the window's edge.")
 A crossing at a good level, at $`r=2.12`, $`x=0.472` and coordinate $`j=0`. The label
 $`n=(4,-3,1,1,-3)` (a dot) has weight zero, projects to $`P(n)=7-4\varphi`, and its coordinate
-$`n_0=4` is a good level; the thick edge from $`n` to $`n+e_0` raises $`n_0` from $`4` to $`5`.
-A circle follows the thick edge from level $`4` to level $`5`; the lower panel shows the end of
-the edge enlarged, where the step crosses the cut. The leaf $`n+e_0` (a square: weight one) sits
-at the window's edge, in the shaded half-plane
-$`\operatorname{Re}w\ge\operatorname{Re}x+\kappa-\eta`, so by the lens estimate its four other
-candidates $`n+e_0-e_k` (open rings at the ends of dashed spokes) lie outside the window, while
-$`n` keeps its neighbors $`n+e_k` (squares inside the window). The only way to take another step is
-back along the same edge to level $`4`. The centre of the small square around the leaf is enlarged, with a scale
-bar, in {figref "terminal-zoom"}[the figure after this one]. The key frames are exact and the last one is the figure its
-theorem states (`TDCSGFigures.Levels.terminalCrossing_spec`, the other frames in
+$`n_0=4` is a good level; the thick edge from $`n` to $`n+e_0` raises $`n_0` from $`4` to $`5`. A
+circle follows the thick edge from level $`4` to level $`5`; the lower panel shows the end of the
+edge enlarged, where the step crosses the cut. The leaf $`n+e_0` (a square: weight one) sits at the
+window's edge, in the shaded half-plane $`\operatorname{Re}w\ge\operatorname{Re}x+\kappa-\eta`, so
+by the lens estimate its four other candidates $`n+e_0-e_k` (open rings at the ends of dashed
+spokes) lie outside the window, while $`n` keeps its neighbors $`n+e_k` (squares inside the window).
+The only way to take another step is back along the same edge to level $`4`. The centre of the small
+square around the leaf is enlarged, with a scale bar, in
+{figref "terminal-zoom"}[the figure after this one]. The key frames are exact and the last one is
+the figure its theorem states (`TDCSGFigures.Levels.terminalCrossing_spec`, the other frames in
 `TDCSGFigures.Levels.terminalCrossing_keys`); between them the browser slides the circle along the
 edge.
 :::
 
 :::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_spec) (alt := "An enlargement near the leaf: the edge from n ends at the leaf, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
-The neighborhood of the leaf $`n+e_0` of {figref "terminal-crossing"}[the crossing at a good level], enlarged, with a scale bar
-of length $`0.005`. The leaf $`P(n+e_0)=8-4\varphi` lies between $`0.0045` and $`0.0046` beyond the
-cut $`\operatorname{Re}w=\operatorname{Re}x+\kappa-\eta` (the left edge of the shaded half-plane)
-and between $`0.0041` and $`0.0042` inside the window's edge $`x+r/2=1.532`. In
-{figref "terminal-crossing"}[the figure of the crossing] both gaps are smaller than a pixel.
+The neighborhood of the leaf $`n+e_0` of {figref "terminal-crossing"}[the crossing at a good level],
+enlarged, with a scale bar of length $`0.005`. The leaf $`P(n+e_0)=8-4\varphi` lies between
+$`0.0045` and $`0.0046` beyond the cut $`\operatorname{Re}w=\operatorname{Re}x+\kappa-\eta` (the
+left edge of the shaded half-plane) and between $`0.0041` and $`0.0042` inside the window's edge
+$`x+r/2=1.532`. In {figref "terminal-crossing"}[the figure of the crossing] both gaps are smaller
+than a pixel.
 :::
 
 A good level acts as a wall in the integer coordinates, not as a line in the projected disk.
@@ -93,16 +94,16 @@ takes one good level at most $`-3` and one at least $`3`, here $`-10` and $`3`, 
 starting labels and their neighbors lie strictly between them. The theorem at the end of this
 chapter finds such levels within a bounded distance, uniformly in the window.
 :::figure TDCSGFigures.Levels.levelWinding (label := "level-winding") (alt := "Two panels. Above, a circle with a shaded arc at the top; a hand at its center turns counterclockwise by a little more than half a turn from each level to the next, and a point lands on the circle for each level from minus 13 to 9; the levels minus 10, minus 2 and 3 land in the shaded arc and are named. Below, the plot of the phases of the same levels filling in level by level, a ring sliding from each point to the next.")
-The levels of {figref "level-phases"}[the plot of the phases] arriving one at a time, $`m=-13,\dots,9`. Above, the
-phase, reduced modulo $`L`, is a point of a circle of circumference $`L`, with phase $`0` at the
-bottom and $`\pm L/2` at the top, in the shaded arc of the good phases. From one level to the next
-the phase grows by $`1+\varphi/2=\varphi L`, that is by $`\varphi` periods, so the reduced phase
-winds round by $`\varphi-1` of a turn; the hand turns by that much. Below, the same levels fill in
-the plot. Which levels are good is decided exactly, and the points below are at their exact
-phases; above, each point is placed, in floating point, from a rational within $`2^{-62}` of its
-exact phase, and each turn of the hand is the difference of two such rationals, within
-$`2^{-62}` of $`\varphi-1`. Between the key frames the browser turns the hand and slides the
-ring.
+The levels of {figref "level-phases"}[the plot of the phases] arriving one at a time,
+$`m=-13,\dots,9`. Above, the phase, reduced modulo $`L`, is a point of a circle of circumference
+$`L`, with phase $`0` at the bottom and $`\pm L/2` at the top, in the shaded arc of the good phases.
+From one level to the next the phase grows by $`1+\varphi/2=\varphi L`, that is by $`\varphi`
+periods, so the reduced phase winds round by $`\varphi-1` of a turn; the hand turns by that much.
+Below, the same levels fill in the plot. Which levels are good is decided exactly, and the points
+below are at their exact phases; above, each point is placed, in floating point, from a rational
+within $`2^{-62}` of its exact phase, and each turn of the hand is the difference of two such
+rationals, within $`2^{-62}` of $`\varphi-1`. Between the key frames the browser turns the hand and
+slides the ring.
 :::
 
 Because $`\varphi` is irrational, the reduced phases of the levels never repeat and come back

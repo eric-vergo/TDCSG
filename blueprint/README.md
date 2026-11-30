@@ -77,9 +77,9 @@ fingerprints and the source record of each file, and fails the build when a figu
 
 A chapter shows a figure with `:::figure` (inline, so that the picture follows the page's theme and
 its elements link to Lean), with a label, a text alternative, the theorem it proves and the caption
-as the body; the site shows no slider or stepper (`:::figure_explorer`), so PILean's adapter
-adds neither the explorer's script nor its stylesheet, and `scripts/check-motion.py` checks that
-no page has an explorer or refers to either file and that the site ships neither. An animation (a PILean
+as the body; the site shows no slider or stepper (`:::figure_explorer`), so PILean's adapter adds
+neither the explorer's script nor its stylesheet, and `scripts/check-motion.py` checks that no page
+has an explorer or refers to either file and that the site ships neither. An animation (a PILean
 `MotionPanels` marked `@[figure illustration]`) is shown with `:::figure` too, always inline: it
 loops on its own clock with no controls and no script, and shows its key frames as stills, each with
 its caption, while it is hovered or focused, when the reader turns animations off with the switch
