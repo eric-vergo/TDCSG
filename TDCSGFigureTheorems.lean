@@ -2039,8 +2039,10 @@ the inverse letters, `TDCSG.Five.halved_permA_symm`, `TDCSG.Five.halved_permB_sy
 `TDCSG.Five.framePicture_symm`). The rest of each key is written out, in seconds, and so are the
 marks that fade during it in each panel: after a turn its arrows fade out first, then the mark of
 the next letter fades in; the ring of a letter that does not act vanishes in the step after its
-key, while nothing turns. Not stated: how the builders draw, the layout, the easing and the
-frames the browser draws between the key frames. -/
+key, while nothing turns. The pacing is `motionPacing`, written out, and the timing of every step
+is stated: its definition, and its durations written out, `6/5` s for a turn and `2/5` s for a
+ring that vanishes, a turn eased as `motionPacing` says and a ring not eased. Not stated: how the
+builders draw, the layout and the frames the browser draws between the key frames. -/
 theorem framePair_keys :
     framePair = ({} : FramePairConfig).motion ∧
     ({} : FramePairConfig).word = word ∧ ({} : FramePairConfig).radius = pairRadius ∧
@@ -2076,6 +2078,19 @@ theorem framePair_keys :
         .seconds (3 / 10) (3 / 5), .seconds (3 / 10) (3 / 5), .seconds 0 (3 / 10),
         .seconds (3 / 10) (3 / 5), .seconds (3 / 10) (3 / 5)] ∧
     FramePairConfig.markFade = 3 / 10 ∧ FramePairConfig.turnTime = 6 / 5 ∧
+    ({} : FramePairConfig).motion.pacing = motionPacing ∧
+    motionPacing =
+      { turn := 1.6, fade := 0.4, hold := 0.9, firstHold := 2, lastHold := 2.5,
+        easing := .spline 0.45 0 0.55 1, seam := .crossfade 0.4 } ∧
+    ({} : FramePairConfig).motion.timing = ({} : FramePairConfig).stepTimings ∧
+    (∀ cfg : FramePairConfig, cfg.stepTimings = cfg.frameSteps.toArray.map fun s =>
+      if s.acts then
+        { duration := some (if cfg.arrowMark then FramePairConfig.turnTime else motionPacing.turn),
+          easing := some motionPacing.easing }
+      else { duration := some motionPacing.fade, easing := some .linear }) ∧
+    (({} : FramePairConfig).motion.timing.toList.map (·.duration)) =
+      [some (6 / 5), some (6 / 5), some (2 / 5), some (6 / 5), some (6 / 5), some (6 / 5),
+        some (6 / 5), some (2 / 5), some (6 / 5), some (6 / 5)] ∧
     ([Panel.left, .right].all fun p => (List.range 11).map (({} : FramePairConfig).restChanges p) ==
       [([], ["arrow-0"]), (["arrow-0"], ["arrow-1"]), (["arrow-1"], ["idle-3"]), ([], ["arrow-3"]),
         (["arrow-3"], ["arrow-4"]), (["arrow-4"], ["arrow-5"]), (["arrow-5"], ["arrow-6"]),
