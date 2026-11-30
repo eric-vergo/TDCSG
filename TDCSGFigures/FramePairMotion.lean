@@ -9,11 +9,11 @@ import TDCSGFigures.FramePair
 
 The key figures of the frame pair (`FramePairConfig.keys`) as a `PILean.Plane.MotionPanels`: the
 traditional view (left) and the moving frame (right) side by side in one picture, both panels
-moving at once (`FramePairConfig.motion`): with the arrows of `arrowMark`, three steps per letter
-that acts (its arrows fade in, the turn, the arrows fade out) and three per letter that does not
-(its ring appears, is held, vanishes); without them, one step per letter that acts and two per
-letter that does not. `framePair`, the word `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b` at `r = 2.12` with the
-arrows, is Figure 4.2 of the site, an illustration (`@[figure illustration]`): its key figures
+moving at once (`FramePairConfig.motion`): with the arrows of `arrowMark`, one step per letter
+(the turn of a letter that acts, the ring of a letter that does not vanishing) and one key per
+state, each key a still; without them, one step per letter that acts and two per letter that does
+not. `framePair`, the word `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b` at `r = 2.12` with the arrows, is
+Figure 4.2 of the site, an illustration (`@[figure illustration]`): its key figures
 are stated in `TDCSGFigures.Lift.framePair_keys` on the page of the figures' theorems, and the
 browser turns the drawn items between them.
 
@@ -24,12 +24,16 @@ browser turns the drawn items between them.
   about the active centre by `rightTurn`; the ring of an idle letter appears or vanishes. A panel
   whose step has no move idles while the other moves.
 * **Timing.** Every step gets its duration explicitly (`MotionPanels.timing`, `stepTimings`): a
-  letter that acts takes `Pacing.turn` with `Pacing.easing`. With the arrows, the rest of every key
-  is `1/10` s (`pacing`), an arrow fades in and out in `arrowFade` each, so that the pause between
-  two turns, `0.9` s as in `motionPacing`, holds the arrows' fades and no two arrows are shown at
-  once; the ring of a letter that does not act fades in and out in `Pacing.fade` and is held for
-  `ringPause` by a step in which nothing moves. Without the arrows, the ring fades in and out in
-  `Pacing.fade` and every key rests for `Pacing.hold`.
+  letter that acts turns in `turnTime` (with the arrows) or `Pacing.turn` (without), eased with
+  `Pacing.easing`; a ring appears or vanishes in `Pacing.fade`, not eased. With the arrows, every
+  key rests as long as it says (`keyOptions`, `restOf`) and the marks fade during the rests
+  (`restFades`), each in `markFade`: in the rest after a turn its arrows fade out first, then the
+  mark of the next letter fades in, and the key is shown still for `Pacing.hold` (`0.9` s), or
+  for `ringHold` when that mark is a ring, so that the reader sees the result of each letter
+  together with the arrows of the next turn, and no two arrows are shown at once. The first key
+  shows the start for `startShown` before its arrows fade in; the last rests for
+  `Pacing.lastHold`, its arrows fading out first. Without the arrows, every key rests for
+  `Pacing.hold`.
 * **Views.** No key sets a view of its own: the engine lays each panel out in one view for all its
   keys and for what its turns sweep (`Motion.sweptItems`), at one unit length in both panels
   (`PanelScale.common`). The panels' shares of the width are the page widths of the keys. The
@@ -66,28 +70,91 @@ variable (cfg : FramePairConfig)
 /-- The word in letters `a`, `b`, `a⁻¹`, `b⁻¹`, separated by spaces. -/
 def wordText : String := " ".intercalate (cfg.word.map Early.Letter.text)
 
-/-- The pacing: `motionPacing`, with rests of `1/10` s when the turns have arrows (`arrowMark`),
-whose fades and pauses are steps of their own (`stepTimings`). -/
-def pacing : Anim.Pacing :=
-  if cfg.arrowMark then { motionPacing with hold := 1 / 10 } else motionPacing
+/-- The time a letter that acts takes to turn, with `arrowMark`, in seconds: shorter than
+`Pacing.turn`, so that the rest after each turn holds the marks' fades and a still part without
+lengthening the loop. -/
+def turnTime : Rat := 6 / 5
 
-/-- The time an arrow takes to fade in or out, in seconds. -/
-def arrowFade : Rat := 3 / 10
+/-- The time a mark takes to fade in or out during a rest, with `arrowMark`, in seconds. -/
+def markFade : Rat := 3 / 10
 
-/-- The time a ring of a letter that does not act is held, with `arrowMark`, in seconds. -/
-def ringPause : Rat := 3 / 2
+/-- How long a key whose mark is a ring is shown still, with `arrowMark`, in seconds. -/
+def ringHold : Rat := 3 / 2
 
-/-- The timing of each step under `motionPacing`: `turn` with the pacing's easing for a letter
-that acts; with `arrowMark`, `arrowFade` for an arrow fading in or out and `ringPause` for a held
-ring; otherwise `fade`, not eased, for a mark appearing or vanishing. -/
+/-- How long the first key shows the start before its marks fade in, with `arrowMark`, in
+seconds. -/
+def startShown : Rat := 4 / 5
+
+/-- The timing of each step under `motionPacing`: a turn of `turnTime` (with `arrowMark`) or
+`turn`, with the pacing's easing, for a letter that acts; otherwise `fade`, not eased, for a ring
+appearing or vanishing. -/
 def stepTimings : Array PanelTiming :=
-  (cfg.frameSteps.toArray.zipIdx).map fun (s, j) =>
-    if s.acts then { duration := some motionPacing.turn, easing := some motionPacing.easing }
-    else if s.phase == .pause then { duration := some ringPause, easing := some .linear }
-    else if cfg.arrowMark &&
-        (s.phase == .pivotShown || (cfg.keyRef j).pivot.isSome) then
-      { duration := some arrowFade, easing := some .linear }
+  cfg.frameSteps.toArray.map fun s =>
+    if s.acts then
+      { duration := some (if cfg.arrowMark then turnTime else motionPacing.turn),
+        easing := some motionPacing.easing }
     else { duration := some motionPacing.fade, easing := some .linear }
+
+/-- Whether an actor is a mark: an arrow, a ring of a letter that does not act, or a ring about a
+turn centre. -/
+def isMark (id : String) : Bool :=
+  id.startsWith "arrow-" || id.startsWith "idle-" || id.startsWith "pivot-"
+
+/-- The marks of panel `p` that vanish and those that appear during the rest on key `k`, with
+`arrowMark`: on key `0` the marks it shows appear; on a later key those of the step before it
+whose fades run in the rest (`FrameStep.inRest`). -/
+def restChanges (p : Panel) (k : Nat) : List String × List String :=
+  if !cfg.arrowMark then ([], []) else
+  if k == 0 then ([], ((cfg.actorsAt p 0).map (·.id)).filter isMark) else
+  let s := cfg.frameStep (k - 1)
+  let (appear, vanish) := match p with
+    | .left => (s.appearLeft, s.vanishLeft)
+    | .right => (s.appearRight, s.vanishRight)
+  (vanish.filter s.inRest.contains, appear.filter s.inRest.contains)
+
+/-- Whether something vanishes during the rest on key `k`, in either panel. -/
+def restVanishes (k : Nat) : Bool :=
+  !(cfg.restChanges .left k).1.isEmpty || !(cfg.restChanges .right k).1.isEmpty
+
+/-- Whether something appears during the rest on key `k`, in either panel. -/
+def restAppears (k : Nat) : Bool :=
+  !(cfg.restChanges .left k).2.isEmpty || !(cfg.restChanges .right k).2.isEmpty
+
+/-- The window of the appearances during the rest on key `k`: after `startShown` on key `0`,
+after the disappearances when there are any, otherwise at once; `markFade` long. -/
+def appearWindow (k : Nat) : Window :=
+  let a := if k == 0 then startShown else if cfg.restVanishes k then markFade else 0
+  .seconds a (a + markFade)
+
+/-- The fades of panel `p` during the rest on key `k` (`restChanges`): the marks that vanish in
+its first `markFade`, then those that appear (`appearWindow`). -/
+def restFades (p : Panel) (k : Nat) : Array (String × Fade × Window) :=
+  let (vanish, appear) := cfg.restChanges p k
+  (vanish.map fun id => (id, Fade.vanish, Window.first markFade)).toArray ++
+    (appear.map fun id => (id, Fade.appear, cfg.appearWindow k)).toArray
+
+/-- The rest on key `k`, with `arrowMark`, in seconds: `firstHold` on the first key and `lastHold`
+on the last; on any other, its fades (`markFade` each for the disappearances and for the
+appearances) and then `ringHold` when it shows a ring, `hold` otherwise. -/
+def restOf (k : Nat) : Rat :=
+  if k == 0 then motionPacing.firstHold
+  else if k + 1 == cfg.keyCount then motionPacing.lastHold
+  else
+    (if cfg.restVanishes k then markFade else 0) + (if cfg.restAppears k then markFade else 0) +
+      (if (cfg.keyRef k).mark then ringHold else motionPacing.hold)
+
+/-- What each key of the picture says of itself, with `arrowMark`: its rest (`restOf`), every key
+a still. Without it, nothing: every key rests as `motionPacing` says. -/
+def keyOptions : Array MotionKey :=
+  if cfg.arrowMark then
+    ((List.range cfg.keyCount).map fun k => ({ rest := some (cfg.restOf k) } : MotionKey)).toArray
+  else #[]
+
+/-- What each key of panel `p` says of itself: its fades (`restFades`), with `arrowMark`. -/
+def panelKeyOptions (p : Panel) : Array MotionKey :=
+  if cfg.arrowMark then
+    ((List.range cfg.keyCount).map fun k => ({ fades := cfg.restFades p k } : MotionKey)).toArray
+  else #[]
 
 /-- The keys of the left panel: the left key figures (`keys`), each without a view of its own. -/
 def leftKeys : Array Figure := cfg.keys.map fun p => { p.1 with view := none }
@@ -95,15 +162,17 @@ def leftKeys : Array Figure := cfg.keys.map fun p => { p.1 with view := none }
 /-- The keys of the right panel: the right key figures (`keys`), each without a view of its own. -/
 def rightKeys : Array Figure := cfg.keys.map fun p => { p.2 with view := none }
 
-/-- The steps of the left panel: the declared moves of `frameSteps`. -/
+/-- The steps of the left panel: the declared moves of `frameSteps`, without the fades that run in
+a rest (`FrameStep.inStep`). -/
 def leftSteps : Array MotionStep :=
   cfg.frameSteps.toArray.map fun s =>
-    panelStep s.leftTurn s.leftTurning s.appearLeft s.vanishLeft
+    panelStep s.leftTurn s.leftTurning (s.inStep s.appearLeft) (s.inStep s.vanishLeft)
 
-/-- The steps of the right panel: the declared moves of `frameSteps`. -/
+/-- The steps of the right panel: the declared moves of `frameSteps`, without the fades that run in
+a rest (`FrameStep.inStep`). -/
 def rightSteps : Array MotionStep :=
   cfg.frameSteps.toArray.map fun s =>
-    panelStep s.rightTurn s.rightTurning s.appearRight s.vanishRight
+    panelStep s.rightTurn s.rightTurning (s.inStep s.appearRight) (s.inStep s.vanishRight)
 
 /-- The frame pair as two panels on one clock (see the module docstring). -/
 def motion : MotionPanels :=
@@ -113,11 +182,16 @@ def motion : MotionPanels :=
     | none => (cfg.width, cfg.width)
   let gap : Float := 24
   { panels := #[
-      { title := "Traditional view", motion := { keys := cfg.leftKeys, steps := cfg.leftSteps } },
-      { title := "Moving frame", motion := { keys := cfg.rightKeys, steps := cfg.rightSteps } }]
+      { title := "Traditional view"
+        motion := { keys := cfg.leftKeys, steps := cfg.leftSteps,
+                    keyOptions := cfg.panelKeyOptions .left } },
+      { title := "Moving frame"
+        motion := { keys := cfg.rightKeys, steps := cfg.rightSteps,
+                    keyOptions := cfg.panelKeyOptions .right } }]
     captions := ((List.range cfg.keyCount).map cfg.keyCaption).toArray
-    pacing := cfg.pacing
+    pacing := motionPacing
     timing := cfg.stepTimings
+    keyOptions := cfg.keyOptions
     info := { title := s!"The frame pair for the word {cfg.wordText}"
               description := s!"The word {cfg.wordText} applied to z = 0, letter by letter, " ++
                 "in two frames on one clock. Left: the disks halved, about 0 and 1, stay, and " ++
@@ -127,7 +201,8 @@ def motion : MotionPanels :=
                 "pair of centers with the halved disks riding on them turns a fifth of a turn " ++
                 "the other way about the active center." ++
                 (if cfg.arrowMark then " An arrow about the active center in each panel shows " ++
-                  "the sense of each turn before and while it turns." else "") ++
+                  "the sense of each turn while the picture rests before it and while it " ++
+                  "turns." else "") ++
                 " A letter that does not act is marked by a ring about its center while " ++
                 "nothing moves." }
     checks := .fail

@@ -77,8 +77,9 @@ fingerprints and the source record of each file, and fails the build when a figu
 
 A chapter shows a figure with `:::figure` (inline, so that the picture follows the page's theme and
 its elements link to Lean), with a label, a text alternative, the theorem it proves and the caption
-as the body; the site shows no slider or stepper (`:::figure_explorer`), and
-`scripts/check-motion.py` checks that no page has one. An animation (a PILean
+as the body; the site shows no slider or stepper (`:::figure_explorer`), so PILean's adapter adds
+neither the explorer's script nor its stylesheet, and `scripts/check-motion.py` checks that no page
+has an explorer or refers to either file and that the site ships neither. An animation (a PILean
 `MotionPanels` marked `@[figure illustration]`) is shown with `:::figure` too, always inline: it
 loops on its own clock with no controls and no script, and shows its key frames as stills, each with
 its caption, while it is hovered or focused, when the reader turns animations off with the switch
@@ -165,8 +166,10 @@ declared move carries one key onto the next on the page, that every rest shows i
 that the written SVG draws what its plan says; the site build refuses an animation not checked
 strictly. The animations share one timing, `TDCSGFigures.motionPacing` in
 `TDCSGFigures/Style.lean` (the pieces of the interval exchange slide as long as a turn takes); the
-frame pair shows each turn with an arrow about its centre, whose fades are steps of their own
-between short rests, so that the pause between two turns keeps the shared length.
+frame pair shows each turn with an arrow about its centre, which fades in during the rest before
+the turn and out during the rest after it, so that each key, one per state, shows the result of
+a letter with the arrows of the next turn, and its turns are shorter so that the loop keeps
+about the same length.
 
 Where an animation stands in place of a figure with a linked theorem (`generatorStep`,
 `extensionJump`, `disjointDisks`, `exchangedIntervals`, `chordOrbit`, `terminalCrossing`,

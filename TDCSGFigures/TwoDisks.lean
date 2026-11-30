@@ -266,8 +266,8 @@ def stepBase : Array Item := #[
     (Plane.Exact.point rightCentre |>.role rightRole |>.named "the center 1"),
   Plane.Exact.label "−1" leftCentre .left (some 24) |>.role leftRole,
   Plane.Exact.label "+1" rightCentre .right (some 24) |>.role rightRole,
-  Plane.Exact.label "left disk, radius 2.1" ((-1 : Rat), (-5 / 2 : Rat)) |>.role leftRole,
-  Plane.Exact.label "right disk, radius 2.1" ((1 : Rat), (5 / 2 : Rat)) |>.role rightRole]
+  Plane.Exact.label "left disk, radius 2.1" ((-1 : Rat), (-13 / 5 : Rat)) |>.role leftRole,
+  Plane.Exact.label "right disk, radius 2.1" ((1 : Rat), (13 / 5 : Rat)) |>.role rightRole]
 
 /-- The point `z_k` of `0` under `a b b a` (`stepPoints`). -/
 def stepPoint (k : Nat) : Zeta5 := stepPoints.getD k origin

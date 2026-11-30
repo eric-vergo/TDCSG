@@ -36,10 +36,13 @@ key to key; `baseTitle` recovers the base title from a drawn item by removing th
 `Item.incident` appends as `, <relation> <title>` once per record, in the order of the look's
 records. What depends on the step is said in the caption (`keyCaption`) and the legends.
 
-**Keys.** The states after `0, 1, …, |w|` letters (`stateAt`) give the keys, one per state,
-except that a letter that does not act gets two: a key with its mark shown, then the state's key
-without it (`keyRefs`). So the step of an idle letter is self-contained: its mark appears, is held,
-and vanishes before the next letter moves.
+**Keys.** The states after `0, 1, …, |w|` letters (`stateAt`) give the keys (`keyRefs`). With
+the arrows (`arrowMark`, the site's figure) there is one key per state, and each key also shows the
+mark of the letter after it: the arrow of its turn when it acts, its ring when it does not. The
+marks change during the rests (`FrameStep.inRest`), so a key's picture is the state the reader
+studies with the next letter already announced. Without the arrows, a letter that does not act
+gets two keys: a key with its mark shown, then the state's key without it. Either way nothing
+turns while a ring is shown.
 
 **Idle letters.** The mark of a letter that does not act is a dashed ring about the centre of its
 disk (left panel) and of its riding disk (right panel). It is an actor of its own, shown only in
@@ -90,25 +93,25 @@ structure FramePairConfig where
   that the pair of centres and its edge stand out. -/
   faintDisks : Bool := false
   /-- Whether each turn is shown by an arrow about its centre in both panels (on for the site): an
-  arc of three quarters of a turn with an arrowhead, in the sense of that panel's turn. It fades
-  in during the rest before the turn, stays through the turn and fades out after it, in steps of
-  its own between keys whose rests are short (`pacing`), so that one arrow at most is shown. -/
+  arc of three quarters of a turn with an arrowhead, in the sense of that panel's turn. It is
+  drawn in the key before the turn only: it fades in during that key's rest, stays through the
+  turn and fades out during the rest after it, before the next mark fades in, so that one arrow
+  at most is shown. With it, each key announces the letter after it (`keyRefs`). -/
   arrowMark : Bool := true
 
-/-- A key of the animation: the state after `state` letters, with the mark of the idle letter
-before it shown (`mark`) or not, and with the centre of the turn of letter `i` marked
-(`pivot = some i`, with `FramePairConfig.pivotMark`). -/
+/-- A key of the animation: the state after `state` letters, with the ring of an idle letter
+shown (`mark`) or not, and with the turn of letter `i` marked (`pivot = some i`, by its arrow with
+`FramePairConfig.arrowMark` and by a ring about its centre with `FramePairConfig.pivotMark`). The
+ring is that of the letter after the key with `arrowMark`, of the letter before it otherwise
+(`FramePairConfig.markLetter`). -/
 structure KeyRef where
   /-- The number of letters applied. -/
   state : Nat
-  /-- Whether the mark of the letter before it, which does not act, is shown. -/
+  /-- Whether the ring of an idle letter (`FramePairConfig.markLetter`) is shown. -/
   mark : Bool := false
-  /-- The letter (from `0`) whose turn centre is marked: before its turn (`state = i`) and after
-  it (`state = i + 1`). -/
+  /-- The letter (from `0`) whose turn is marked: before its turn (`state = i`), and with
+  `FramePairConfig.pivotMark` alone also after it (`state = i + 1`). -/
   pivot : Option Nat := none
-  /-- Whether this key repeats the one before it, so that the picture rests longer (with
-  `FramePairConfig.arrowMark`, the ring of a letter that does not act is held this way). -/
-  held : Bool := false
   deriving BEq, Inhabited, Repr
 
 /-- The two panels. -/
@@ -141,23 +144,23 @@ def letterOf (k : Nat) : Letter := cfg.word.getD k .a
 /-- Whether the letter before state `k` did not act (`k ≥ 1`). -/
 def idleAt (k : Nat) : Bool := k ≥ 1 && !(cfg.stateAt k).acted
 
-/-- The keys (see the module docstring): state `0`, then for each letter the state it reaches,
-preceded by the same state with the letter's mark shown when the letter does not act.
+/-- The keys (see the module docstring).
 
-With `arrowMark`, a letter that acts gets three keys: the state before it with its turn marked,
-the state it reaches with the mark still shown, and that state without the mark; a letter that
-does not act gets its ring, the ring held, and the state without it. Otherwise, with
-`pivotMark`, a letter that acts gets two keys: the state before it with its turn marked, then the
-state it reaches with the mark still shown. -/
+With `arrowMark`, one key per state `s = 0, 1, …, |w|`, showing the mark of letter `s` (from `0`)
+when there is one: its turn (`pivot = some s`) when it acts, its ring (`mark`) when it does not.
+Otherwise state `0`, then for each letter the state it reaches, preceded by the same state with
+the letter's ring shown when the letter does not act; with `pivotMark`, a letter that acts gets
+two keys: the state before it with its turn marked, then the state it reaches with the mark still
+shown. -/
 def keyRefs : List KeyRef :=
+  if cfg.arrowMark then
+    (List.range (cfg.word.length + 1)).map fun s =>
+      if s < cfg.word.length then
+        if cfg.idleAt (s + 1) then { state := s, mark := true } else { state := s, pivot := some s }
+      else { state := s }
+  else
   { state := 0 } :: (List.range cfg.word.length).flatMap fun i =>
-    if cfg.idleAt (i + 1) then
-      if cfg.arrowMark then
-        [{ state := i + 1, mark := true }, { state := i + 1, mark := true, held := true },
-          { state := i + 1 }]
-      else [{ state := i + 1, mark := true }, { state := i + 1 }]
-    else if cfg.arrowMark then
-      [{ state := i, pivot := some i }, { state := i + 1, pivot := some i }, { state := i + 1 }]
+    if cfg.idleAt (i + 1) then [{ state := i + 1, mark := true }, { state := i + 1 }]
     else if cfg.pivotMark then
       [{ state := i, pivot := some i }, { state := i + 1, pivot := some i }]
     else [{ state := i + 1 }]
@@ -190,6 +193,10 @@ def keyCount : Nat := cfg.keyRefs.length
 
 /-- Key `j`. -/
 def keyRef (j : Nat) : KeyRef := cfg.keyRefs.getD j { state := 0 }
+
+/-- The letter (from `0`) whose ring key `r` shows when `r.mark`: the letter after the key's state
+with `arrowMark` (each key announces the next letter), the letter before it otherwise. -/
+def markLetter (r : KeyRef) : Nat := if cfg.arrowMark then r.state else r.state - 1
 
 /-- The fixed disks of the left panel, `(title, centre, radius)`, left then right: the disks of
 radius `r/2` about `0` and `1`. -/
@@ -336,7 +343,7 @@ end FramePairConfig
 /-- The radius of the ring that marks an idle letter, at the unit length of both panels. -/
 def ringRadius : Rat := 1 / 4
 
-/-- The ring of the idle letter before state `k`, about the centre `c` of its disk titled
+/-- The ring of the idle letter `k - 1` (from `0`), about the centre `c` of its disk titled
 `name`. -/
 def idleActor (k : Nat) (c : ZetaFrac) (role : String) (name : String) : Actor :=
   { id := s!"idle-{k}", kind := .outline ringRadius (some role) 2 true,
@@ -436,9 +443,9 @@ def rightArrow (r : KeyRef) : List Actor :=
 /-- The circle of the idle mark of key `r` in the left panel, for the records of the points. -/
 def leftIdleCircle (r : KeyRef) : List (String × ZetaFrac × Rat) :=
   if r.mark then
-    let (name, c, _) := cfg.leftDisks.getD (sideIndex (cfg.letterOf (r.state - 1)))
+    let (name, c, _) := cfg.leftDisks.getD (sideIndex (cfg.letterOf (cfg.markLetter r)))
       ("", ZetaFrac.ofZeta origin, 0)
-    [((idleActor r.state c "" name).base, c, ringRadius)]
+    [((idleActor (cfg.markLetter r + 1) c "" name).base, c, ringRadius)]
   else []
 
 /-- The actors of the left panel at key `r`, in drawing order: the fixed centres, the idle mark,
@@ -456,9 +463,9 @@ def leftActors (r : KeyRef) : List Actor :=
        anchors := [c], records := recordsOf c circles [] } : Actor))
   let idleA : List Actor :=
     if r.mark then
-      let i := sideIndex (cfg.letterOf (k - 1))
+      let i := sideIndex (cfg.letterOf (cfg.markLetter r))
       let (name, c, _) := disks.getD i ("", ZetaFrac.ofZeta origin, 0)
-      [idleActor k c (if i == 0 then leftRole else rightRole) name]
+      [idleActor (cfg.markLetter r + 1) c (if i == 0 then leftRole else rightRole) name]
     else []
   let p := cfg.pointAt k
   centres ++ idleA ++ pivot ++ cfg.leftArrow r ++
@@ -480,10 +487,10 @@ def rightActors (r : KeyRef) : List Actor :=
     [("the left disk, riding", pl, ρ), ("the right disk, riding", pr, ρ)]
   let idle : List Actor :=
     if r.mark then
-      let i := sideIndex (cfg.letterOf (k - 1))
+      let i := sideIndex (cfg.letterOf (cfg.markLetter r))
       let (c, role, name) := if i == 0 then (pl, leftRole, "the left disk, riding")
         else (pr, rightRole, "the right disk, riding")
-      [idleActor k c role name]
+      [idleActor (cfg.markLetter r + 1) c role name]
     else []
   let idleCircles : List (String × ZetaFrac × Rat) :=
     idle.map fun a => (a.base, a.anchors.getD 0 x, ringRadius)
@@ -530,11 +537,9 @@ inductive StepPhase where
   | markAppears
   /-- The mark of a letter that does not act vanishes. -/
   | markVanishes
-  /-- The centre of the next turn is marked (with `FramePairConfig.pivotMark` or `arrowMark`); a
-  mark of the turn before vanishes. -/
+  /-- The centre of the next turn is marked (with `FramePairConfig.pivotMark`); a mark of the turn
+  before vanishes. -/
   | pivotShown
-  /-- Nothing changes: the picture rests longer (`KeyRef.held`). -/
-  | pause
   deriving DecidableEq, Inhabited, Repr
 
 /-- What happens between key `j` and key `j + 1`, in each panel's own coordinates: the letter, what
@@ -566,6 +571,15 @@ structure FrameStep where
   appearRight : List String
   /-- The actors of the right panel that vanish in this step. -/
   vanishRight : List String
+  /-- The actors among those that appear or vanish whose fade runs in the rest on the next key
+  rather than in the step (with `FramePairConfig.arrowMark`: every mark after a turn, and the mark
+  of the next letter after the ring of a letter that does not act). -/
+  inRest : List String := []
+
+/-- The actors of `ids` whose fade runs in the step itself, not in the rest after it
+(`FrameStep.inRest`). -/
+def FrameStep.inStep (s : FrameStep) (ids : List String) : List String :=
+  ids.filter fun id => !s.inRest.contains id
 
 namespace FramePairConfig
 
@@ -573,9 +587,11 @@ variable (cfg : FramePairConfig)
 
 /-- The moves of step `j`, from key `j` to key `j + 1`, with the actors given by `actors` (the
 appearances and disappearances are read from it): the letter `i` that leads to the state of key
-`j + 1`; a turn when the two keys show different states (the letter acts), the mark appearing when
-key `j + 1` shows it, the mark vanishing when both keys show one state. The right panel turns the
-edge and the other centre with its riding disk. -/
+`j + 1`; a turn when the two keys show different states and the letter acts; otherwise the ring
+of a letter that does not act appearing (key `j + 1` shows it, without `arrowMark`) or vanishing
+(key `j` shows it, with `arrowMark`; or both keys show one state). The right panel turns the edge
+and the other centre with its riding disk. With `arrowMark` the marks that change around a turn,
+and the mark that follows a ring, fade in the rest on key `j + 1` (`FrameStep.inRest`). -/
 def frameStepWith (actors : Panel → Nat → List Actor) (j : Nat) : FrameStep :=
   let r := cfg.keyRef j
   let r' := cfg.keyRef (j + 1)
@@ -583,14 +599,16 @@ def frameStepWith (actors : Panel → Nat → List Actor) (j : Nat) : FrameStep 
   let s := cfg.stateAt i
   let l := cfg.letterOf i
   let phase : StepPhase :=
-    if r.state == r'.state then
-      (if r'.held then .pause else if r'.pivot.isSome then .pivotShown else .markVanishes)
+    if r.state == r'.state then (if r'.pivot.isSome then .pivotShown else .markVanishes)
+    else if cfg.arrowMark then (if r.mark then .markVanishes else .turn)
     else if r'.mark then .markAppears else .turn
   let acts := phase == .turn && l.covers cfg.r2 s.y
   let ids := fun (p : Panel) (j : Nat) => (actors p j).map (·.id)
   let diff := fun (xs ys : List String) => ys.filter fun id => !xs.contains id
   let side := sideIndex l
   let other := if side == 0 then ["right", "right-disk"] else ["left", "left-disk"]
+  let appears := diff (ids .left j) (ids .left (j + 1)) ++ diff (ids .right j) (ids .right (j + 1))
+  let vanishes := diff (ids .left (j + 1)) (ids .left j) ++ diff (ids .right (j + 1)) (ids .right j)
   { letter := l, phase, acts
     leftTurn := if acts then
       some ⟨(cfg.leftDisks.getD side ("", ZetaFrac.ofZeta origin, 0)).2.1, l.turns⟩ else none
@@ -603,7 +621,9 @@ def frameStepWith (actors : Panel → Nat → List Actor) (j : Nat) : FrameStep 
     appearLeft := diff (ids .left j) (ids .left (j + 1))
     vanishLeft := diff (ids .left (j + 1)) (ids .left j)
     appearRight := diff (ids .right j) (ids .right (j + 1))
-    vanishRight := diff (ids .right (j + 1)) (ids .right j) }
+    vanishRight := diff (ids .right (j + 1)) (ids .right j)
+    inRest := if !cfg.arrowMark then []
+      else (if phase == .turn then appears ++ vanishes else appears).eraseDups }
 
 /-- The moves of step `j` (`frameStepWith actorsAt`). -/
 def frameStep (j : Nat) : FrameStep := cfg.frameStepWith cfg.actorsAt j
@@ -658,10 +678,11 @@ def ringsPlacedWith (actors : Panel → Nat → List Actor) : Bool :=
     let r := cfg.keyRef j
     if !r.mark then true
     else
-      let s := cfg.stateAt (r.state - 1)
-      let l := cfg.letterOf (r.state - 1)
+      let i := cfg.markLetter r
+      let s := cfg.stateAt i
+      let l := cfg.letterOf i
       let ringAt := fun (p : Panel) (c : ZetaFrac) =>
-        (actors p j).any fun a => a.id == s!"idle-{r.state}" &&
+        (actors p j).any fun a => a.id == s!"idle-{i + 1}" &&
           a.anchors.length == 1 && a.anchors.all (ZetaFrac.same · c)
       ringAt .left (halved l.centre) && ringAt .right (ZetaFrac.ofZeta (proj (s.labelOf l))) &&
         !inWindowFrom cfg.r2 origin (s.labelOf l)
@@ -671,8 +692,9 @@ def ringsPlaced : Bool := cfg.ringsPlacedWith cfg.actorsAt
 
 /-- Whether the turn centres are marked where the turns turn, decided exactly, with the actors
 given by `actors`: no key shows more than one pivot ring in a panel; with `pivotMark`, every turn
-step `j` shows the ring of its letter in both keys `j` and `j + 1` and in both panels, about the
-declared centre of that panel's turn (`leftTurn`, `rightTurn`); without it, no key shows one. -/
+step `j` shows the ring of its letter in key `j` and, without `arrowMark`, also in key `j + 1`, in
+both panels, about the declared centre of that panel's turn (`leftTurn`, `rightTurn`); without
+it, no key shows one. -/
 def pivotsPlacedWith (actors : Panel → Nat → List Actor) : Bool :=
   let rings := fun (p : Panel) (k : Nat) => (actors p k).filter (·.id.startsWith "pivot-")
   (List.range cfg.keyCount).all (fun k =>
@@ -689,7 +711,8 @@ def pivotsPlacedWith (actors : Panel → Nat → List Actor) : Bool :=
             a.anchors.all (ZetaFrac.same · c)
         match st.leftTurn, st.rightTurn with
         | some lt, some rt =>
-          [j, j + 1].all fun k => ringAt .left k lt.centre && ringAt .right k rt.centre
+          (if cfg.arrowMark then [j] else [j, j + 1]).all fun k =>
+            ringAt .left k lt.centre && ringAt .right k rt.centre
         | _, _ => false)
 
 /-- `pivotsPlacedWith` for the actors the key figures draw (`actorsAt`). -/
@@ -703,19 +726,17 @@ def turnLetterWith (actors : Panel → Nat → List Actor) (j : Nat) : Option Na
 
 /-- Whether the arrows show the turns, decided exactly, with the actors given by `actors`: no key
 shows more than one arrow in a panel, and an arrow shown in key `k` is the arrow of the turn of
-step `k` or of step `k - 1`; with `arrowMark`, every turn step `j` shows the arrow of its letter
-in both keys `j` and `j + 1` and in both panels, about the declared centre of that panel's turn
-(`leftTurn`, `rightTurn`) and in its sense (the sweep has the sign of the declared fraction);
-without it, no key shows one. -/
+step `k`, the turn that follows the key; with `arrowMark`, every turn step `j` shows the arrow of
+its letter in key `j` in both panels, about the declared centre of that panel's turn (`leftTurn`,
+`rightTurn`) and in its sense (the sweep has the sign of the declared fraction); without it, no
+key shows one. -/
 def arrowsPlacedWith (actors : Panel → Nat → List Actor) : Bool :=
   let arrows := fun (p : Panel) (k : Nat) => (actors p k).filter (·.id.startsWith "arrow-")
   let idOf := fun (i : Nat) => s!"arrow-{i}"
   (List.range cfg.keyCount).all (fun k =>
     [Panel.left, .right].all fun p =>
       (arrows p k).length ≤ (if cfg.arrowMark then 1 else 0) &&
-      (arrows p k).all fun a =>
-        (cfg.turnLetterWith actors k).map idOf == some a.id ||
-          (k ≥ 1 && (cfg.turnLetterWith actors (k - 1)).map idOf == some a.id)) &&
+      (arrows p k).all fun a => (cfg.turnLetterWith actors k).map idOf == some a.id) &&
   (!cfg.arrowMark ||
     (List.range (cfg.keyCount - 1)).all fun j =>
       match cfg.turnLetterWith actors j with
@@ -730,7 +751,7 @@ def arrowsPlacedWith (actors : Panel → Nat → List Actor) : Bool :=
             | _ => false
         match st.leftTurn, st.rightTurn with
         | some lt, some rt =>
-          [j, j + 1].all fun k => arrowAt .left k lt && arrowAt .right k rt
+          arrowAt .left j lt && arrowAt .right j rt
         | _, _ => false)
 
 /-- `arrowsPlacedWith` for the actors the key figures draw (`actorsAt`). -/
@@ -767,63 +788,89 @@ def whereText (s : State) : String :=
     if k < 0 then s!"−{-k}" else toString k)
   s!"(n{nbsp}={nbsp}({n}), j{nbsp}={nbsp}{s.j})"
 
+/-- The start of the captions: what the panels show and what `n` and `j` are. -/
+def startText : String :=
+  "Start: z = 0, so x = 1/2. Left: the disks halved, with centers 0 and 1, and the point " ++
+    "(y + 1)/2. Right: the window about x, the point fixed at x, and the left and right " ++
+    "centers P(n) and P(n + eⱼ) with the halved disks riding on them; n is the integer label " ++
+    "of the left center, j the index of the direction from the left to the right center"
+
+/-- The sides of the disk of a letter: its own (`left` or `right`), the other one, and the name
+of its centre in the left panel. -/
+def sidesOf (l : Letter) : String × String × String :=
+  match l with
+  | .a | .aInv => ("left", "right", "0")
+  | .b | .bInv => ("right", "left", "1")
+
+/-- The senses of the turns of a letter: of the point in the left panel, and of the other centre
+in the moving frame. -/
+def sensesOf (l : Letter) : String × String :=
+  match l with
+  | .a | .b => ("clockwise", "counterclockwise")
+  | .aInv | .bInv => ("counterclockwise", "clockwise")
+
+/-- What key `r` announces, with `arrowMark` (one sentence or two, or nothing at the end of the
+word): the next letter, that it acts and the senses its arrows show, or that it does not act and
+its ring. -/
+def nextText (r : KeyRef) : String :=
+  let i := r.state
+  let l := cfg.letterOf i
+  let (own, _, ownName) := sidesOf l
+  let (pointWay, centreWay) := sensesOf l
+  if (cfg.pivotOf r).isSome then
+    s!"Letter {i + 1}, {l.text}, is next: the point lies in the {own} disk, so it acts. " ++
+      s!"Arrows show the turn: {pointWay} about the {own} center {ownName} on the left, " ++
+      s!"{centreWay} about the {own} center in the moving frame." ++
+      (if cfg.pivotMark then s!" A solid ring marks the {own} center {ownName} and, in the " ++
+        s!"moving frame, the {own} center, about which both panels turn." else "")
+  else if r.mark then
+    s!"Letter {i + 1}, {l.text}, is next and does not act: the point lies outside the {own} " ++
+      s!"disk, and in the moving frame the {own} center lies outside the window; a ring marks " ++
+      "that center in both panels, and nothing moves."
+  else if i == cfg.word.length then
+    "The word is done: n and j are those of the start."
+  else ""
+
 /-- The caption of key `j`, in plain words from the states, without a counter (a page numbers the
-keys itself): at the start, what the panels show and what `n` and `j` are; after a letter that
-acts, which way the point and the other centre turn, a fifth of a turn each, about which centre;
-for a letter that does not act, its mark and why nothing moves, then, on the key after it, that
-the state is unchanged; `n` and `j` in a trailing parenthesis. -/
+keys itself), `n` and `j` in a trailing parenthesis. With `arrowMark`: what the last letter did
+(at the start, what the panels show and what `n` and `j` are), then what the key announces
+(`nextText`). Otherwise: at the start, what the panels show; after a letter that acts, which way
+the point and the other centre turn, a fifth of a turn each, about which centre; for a letter
+that does not act, its mark and why nothing moves, then, on the key after it, that the state is
+unchanged; with `pivotMark`, on the key before a turn, the letter that comes next. -/
 def keyCaption (j : Nat) : String :=
   let r := cfg.keyRef j
   let k := r.state
   let s := cfg.stateAt k
-  if let some (i, l) := (cfg.pivotOf r).filter (·.1 == k) then
-    let (own, ownName) := match l with
-      | .a | .aInv => ("left", "0")
-      | .b | .bInv => ("right", "1")
-    let (pointWay, centreWay) := match l with
-      | .a | .b => ("clockwise", "counterclockwise")
-      | .aInv | .bInv => ("counterclockwise", "clockwise")
-    let arrows := if cfg.arrowMark then
-        s!" Arrows show the turn: {pointWay} about the {own} center {ownName} on the left, " ++
-          s!"{centreWay} about the {own} center in the moving frame."
-      else ""
-    let ring := if cfg.pivotMark then
-        s!" A solid ring marks the {own} center {ownName} and, in the moving frame, the {own} " ++
-          "center, about which both panels turn."
-      else ""
-    s!"Letter {i + 1}, {l.text}, is next: the point lies in the {own} disk, so it acts." ++
-      arrows ++ ring ++ s!" {whereText s}"
-  else if k == 0 then
-    "Start: z = 0, so x = 1/2. Left: the disks halved, with centers 0 and 1, and the point " ++
-      "(y + 1)/2. Right: the window about x, the point fixed at x, and the left and right " ++
-      "centers P(n) and P(n + eⱼ) with the halved disks riding on them; n is the integer label " ++
-      "of the left center, j the index of the direction from the left to the right center " ++
-      s!"{whereText s}."
-  else
-    let l := cfg.letterOf (k - 1)
-    let (own, other, ownName) := match l with
-      | .a | .aInv => ("left", "right", "0")
-      | .b | .bInv => ("right", "left", "1")
-    let (pointWay, centreWay) := match l with
-      | .a | .b => ("clockwise", "counterclockwise")
-      | .aInv | .bInv => ("counterclockwise", "clockwise")
-    let letter := s!"Letter {k}, {l.text},"
-    if s.acted && cfg.arrowMark && r.pivot.isNone then
-      s!"After letter {k}, {l.text}: the point has turned a fifth of a turn {pointWay} about " ++
-        s!"the {own} center {ownName}, and in the moving frame the {other} center a fifth of a turn " ++
-        s!"{centreWay} about the {own} center. {whereText s}"
-    else if s.acted then
-      s!"{letter} acts: the point turns a fifth of a turn {pointWay} about the {own} center " ++
-        s!"{ownName}; in the moving frame the {other} center turns a fifth of a turn " ++
-        s!"{centreWay} about the {own} center. {whereText s}"
-    else if r.held then
-      s!"{letter} does not act (held): a ring marks the {own} center in both panels, and " ++
-        s!"nothing moves. {whereText s}"
-    else if r.mark then
-      s!"{letter} does not act: the point lies outside the {own} disk, and in the moving frame " ++
-        s!"the {own} center lies outside the window; a ring marks that center in both panels, " ++
-        s!"and nothing moves. {whereText s}"
-    else s!"{letter} did not act: the state is unchanged. {whereText s}"
+  let l := cfg.letterOf (k - 1)
+  let (own, other, ownName) := sidesOf l
+  let (pointWay, centreWay) := sensesOf l
+  let letter := s!"Letter {k}, {l.text},"
+  if cfg.arrowMark then
+    let past :=
+      if k == 0 then startText ++ "."
+      else if s.acted then
+        s!"After letter {k}, {l.text}: the point has turned a fifth of a turn {pointWay} " ++
+          s!"about the {own} center {ownName}, and in the moving frame the {other} center a " ++
+          s!"fifth of a turn {centreWay} about the {own} center."
+      else s!"{letter} did not act: the state is unchanged."
+    let next := cfg.nextText r
+    s!"{past} " ++ (if next.isEmpty then "" else next ++ " ") ++ whereText s
+  else if let some (i, l) := (cfg.pivotOf r).filter (·.1 == k) then
+    let (own, _, ownName) := sidesOf l
+    s!"Letter {i + 1}, {l.text}, is next: the point lies in the {own} disk, so it acts. " ++
+      s!"A solid ring marks the {own} center {ownName} and, in the moving frame, the {own} " ++
+      s!"center, about which both panels turn. {whereText s}"
+  else if k == 0 then s!"{startText} {whereText s}."
+  else if s.acted then
+    s!"{letter} acts: the point turns a fifth of a turn {pointWay} about the {own} center " ++
+      s!"{ownName}; in the moving frame the {other} center turns a fifth of a turn " ++
+      s!"{centreWay} about the {own} center. {whereText s}"
+  else if r.mark then
+    s!"{letter} does not act: the point lies outside the {own} disk, and in the moving frame " ++
+      s!"the {own} center lies outside the window; a ring marks that center in both panels, " ++
+      s!"and nothing moves. {whereText s}"
+  else s!"{letter} did not act: the state is unchanged. {whereText s}"
 
 end FramePairConfig
 

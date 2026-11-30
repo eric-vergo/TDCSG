@@ -369,7 +369,7 @@ def chordOrbitFrame : Array Item :=
       |>.role (pieceRole 2),
     Plane.Exact.label "3" (tPoint ((p 2 + p 3) * rat (1 / 2)) chordRowY) .above
       |>.role (pieceRole 3),
-    Plane.Exact.label "word" (tPoint (p 0) chordRowY) .left,
+    Plane.Exact.label "word" (tPoint (p 0) chordRowY) .aboveLeft,
     Plane.Exact.point (tPoint (p 0) chordRowY) |>.named "t = −1, the point −E, in the range",
     Plane.Exact.point (tPoint (p 3) chordRowY) |>.marker .ring
       |>.named "t = 1, the point E, not in the range [−1, 1)",
@@ -383,7 +383,7 @@ def chordOrbitFrame : Array Item :=
     Plane.Exact.label "1 − φ" (tPoint (p 1) axisY) .belowLeft |>.size 13,
     Plane.Exact.label "3 − 2φ" (tPoint (p 2) axisY) .belowRight |>.size 13,
     Plane.Exact.label "1" (tPoint (p 3) axisY) .below |>.size 13,
-    Plane.Exact.label "t, the point tE of the chord" (tPoint (rat 0) (axisY - rat (3 / 20)))
+    Plane.Exact.label "t, the point tE of the chord" (tPoint (rat 0) (axisY - rat (1 / 5)))
       .below]
 
 /-- The abscissa of the axis of steps, left of the bands. -/
