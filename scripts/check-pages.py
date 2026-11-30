@@ -429,7 +429,9 @@ def visible_text(html):
 
 # A reference that rendered as nothing leaves a word before a mark ("…, in . The…") or a bare
 # "Figure"; an unexpanded role leaves its source. Checked on every page, the figures' own pages
-# and the list of figures included, where a figure's caption is shown without its chapter.
+# and the list of figures included, where a figure's caption is shown without its chapter. This
+# is a heuristic: an empty reference followed by a word ("The levels of arriving…") reads as
+# ordinary text once white space is collapsed, and only the check of the sources below finds it.
 EMPTY_REFERENCE = re.compile(
     r"\b(?:in|of|see|from|by|and|with|to)\s+[.,;:)]|(?<![.\w])Figures?\s*[.,;:)]|"
     r"\{(?:figref|bpref|ref)\b|\]\[\]")
@@ -442,8 +444,8 @@ assert not empty_references, "text with an empty or unresolved reference:\n" + \
     "\n".join(empty_references[:20])
 
 # The figures' pages and the list of figures show a figure's caption as text, in which a reference
-# with empty brackets (`{figref "…"}[]`, whose words are its number in the chapter) is nothing: the
-# caption of a figure gives every reference its words.
+# with empty brackets (`{figref "…"}[]`, whose words are its number in the chapter) is nothing:
+# the caption of a figure gives every reference its words.
 bare_references = []
 for source in sorted((repo_root / "blueprint").rglob("*.lean")):
     text = source.read_text(encoding="utf-8")
@@ -457,14 +459,24 @@ assert not bare_references, "a figure's caption refers without words:\n" + \
 # The code of a figure's own page is Lean, not the source of the document around it: no block of
 # code starts or ends with a fence. PILean's page writer at the revision below shows, for a theorem
 # declared in a code block of a document (the page of the figures' theorems), the whole block with
-# its fences; with any other revision pinned the check holds every page to it.
+# its fences, on exactly the pages of `FENCED_PAGES`, the figures linked to such a theorem; with
+# any other revision pinned the check holds every page to it.
 FENCES_SHOWN_BY = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+FENCED_PAGES = {f"Figures/TDCSGFigures.{name}/index.html" for name in [
+    "Confinement.componentOfZero", "Lens.lensEstimate", "Lens.lensRadius", "Levels.levelPhases",
+    "Levels.terminalCrossing", "Levels.terminalZoom", "Lift.unitSteps", "chordOrbit", "chordPieces",
+    "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
+    "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
+    "radiusLineInfinite", "radiusThreshold"]}
 pinned_pilean = next(p["rev"] for p in json.loads((repo_root / "lake-manifest.json").read_text())
                      ["packages"] if p["name"] == "pilean")
 fenced = sorted(str(page.relative_to(site)) for page in pages
                 if re.search(r'class="pilean-page-code".*?```',
                              page.read_text(encoding="utf-8"), re.S))
 if pinned_pilean == FENCES_SHOWN_BY:
+    assert set(fenced) == FENCED_PAGES, \
+        f"figure pages with a code fence other than the known ones: new " \
+        f"{sorted(set(fenced) - FENCED_PAGES)}, gone {sorted(FENCED_PAGES - set(fenced))}"
     print(f"known, from the pinned PILean: {len(fenced)} figure pages show a code fence")
 else:
     assert not fenced, f"figure pages whose code shows a fence: {fenced[:5]}"
