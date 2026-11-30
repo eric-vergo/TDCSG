@@ -454,6 +454,21 @@ for source in sorted((repo_root / "blueprint").rglob("*.lean")):
 assert not bare_references, "a figure's caption refers without words:\n" + \
     "\n".join(bare_references)
 
+# The code of a figure's own page is Lean, not the source of the document around it: no block of
+# code starts or ends with a fence. PILean's page writer at the revision below shows, for a theorem
+# declared in a code block of a document (the page of the figures' theorems), the whole block with
+# its fences; with any other revision pinned the check holds every page to it.
+FENCES_SHOWN_BY = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+pinned_pilean = next(p["rev"] for p in json.loads((repo_root / "lake-manifest.json").read_text())
+                     ["packages"] if p["name"] == "pilean")
+fenced = sorted(str(page.relative_to(site)) for page in pages
+                if re.search(r'class="pilean-page-code".*?```',
+                             page.read_text(encoding="utf-8"), re.S))
+if pinned_pilean == FENCES_SHOWN_BY:
+    print(f"known, from the pinned PILean: {len(fenced)} figure pages show a code fence")
+else:
+    assert not fenced, f"figure pages whose code shows a fence: {fenced[:5]}"
+
 for name in ("blueprint-manifest.json", "blueprint-html-cache.json"):
     assert (site / "-verso-data" / name).is_file(), name
 if "--release" in sys.argv[2:]:
