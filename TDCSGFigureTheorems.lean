@@ -1076,8 +1076,8 @@ rat (441 / 100)
     (Plane.Exact.point rightCentre |>.role rightRole |>.named "the center 1"),
   Plane.Exact.label "−1" leftCentre .left (some 24) |>.role leftRole,
   Plane.Exact.label "+1" rightCentre .right (some 24) |>.role rightRole,
-  Plane.Exact.label "left disk, radius 2.1" ((-1 : Rat), (-5 / 2 : Rat)) |>.role leftRole,
-  Plane.Exact.label "right disk, radius 2.1" ((1 : Rat), (5 / 2 : Rat)) |>.role rightRole]
+  Plane.Exact.label "left disk, radius 2.1" ((-1 : Rat), (-13 / 5 : Rat)) |>.role leftRole,
+  Plane.Exact.label "right disk, radius 2.1" ((1 : Rat), (13 / 5 : Rat)) |>.role rightRole]
     : Array Item)) ∧
     (∀ (k : Nat), stepKey k = (
   { width := figureWidth
@@ -1708,7 +1708,7 @@ theorem chordOrbit_spec :
       Plane.Exact.label "3" (tPoint ((pieceEnds[2]! + pieceEnds[3]!) * rat (1 / 2)) chordRowY)
         .above
         |>.role (pieceRole 3),
-      Plane.Exact.label "word" (tPoint pieceEnds[0]! chordRowY) .left,
+      Plane.Exact.label "word" (tPoint pieceEnds[0]! chordRowY) .aboveLeft,
       Plane.Exact.point (tPoint pieceEnds[0]! chordRowY)
         |>.named "t = −1, the point −E, in the range",
       Plane.Exact.point (tPoint pieceEnds[3]! chordRowY) |>.marker .ring
@@ -1727,7 +1727,7 @@ theorem chordOrbit_spec :
       Plane.Exact.label "1 − φ" (tPoint pieceEnds[1]! axisY) .belowLeft |>.size 13,
       Plane.Exact.label "3 − 2φ" (tPoint pieceEnds[2]! axisY) .belowRight |>.size 13,
         Plane.Exact.label "1" (tPoint pieceEnds[3]! axisY) .below |>.size 13,
-      Plane.Exact.label "t, the point tE of the chord" (tPoint (rat 0) (axisY - rat (3 / 20)))
+      Plane.Exact.label "t, the point tE of the chord" (tPoint (rat 0) (axisY - rat (1 / 5)))
         .below] ∧
     stepAxisX = rat (-11 / 10) ∧ stepTicks = [0, 6, 12, 18, 24] ∧
     stepAxis = #[
