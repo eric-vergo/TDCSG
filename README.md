@@ -72,7 +72,7 @@ With [elan](https://github.com/leanprover/elan) installed:
 ```sh
 bash scripts/get-mathlib-cache.sh   # fetch the imported Mathlib modules and their dependencies
 lake build
-lake test            # self-test of the orbit engine, pins of the figures' words
+lake test            # orbit engine self-test, figure pins, animation checks
 .lake/build/bin/tdcsg-orbit orbit -n 5 --r2 closed-1/100   # an exact orbit computation
 ```
 
