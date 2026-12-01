@@ -11,7 +11,7 @@ theorem TDCSG.CriticalRadius.criticalRadius_five : criticalRadius 5 = √(3 + φ
 
 Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. The formal proof establishes this qualitative classification. The written proof also bounds the growth of the conjugate translations as the threshold approaches. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
 
-R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. The latter three equalities remain open. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper](2302.12950v1.pdf) · [Research results](#results)
+R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. The latter three equalities remain open. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
 
 ## Reproduce the independent check
 
@@ -49,29 +49,45 @@ The final command makes two changes to the challenge, each in its own disposable
 | `TDCSGFigures/` | The site's figures, drawn by [PILean](https://github.com/eric-vergo/PILean) from exact data (no Mathlib, no Verso); `figures/` is a small workspace that builds and previews them alone |
 | `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, the theorem that writes out what it draws |
 | `TDCSGCompute/` | The exact orbit engine and the `tdcsg-orbit` executable (core Lean, no Mathlib), including certificate generators and checkers; see [`notes/engine.md`](notes/engine.md) |
+| `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and kernel-checked pins of the figures' words and motions |
+| `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site and its animations (`check-pages.py`, `check-motion.py`, `check-engines.py`) |
 | `certificates/` | Small finiteness certificates and relative certificates, with their SHA-256 sums; formats in [`notes/certificates.md`](notes/certificates.md) and [`notes/relative-certificates.md`](notes/relative-certificates.md) |
 | `notes/` | Research notes; start with [`overview.md`](notes/overview.md) and [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md) |
 | `notes/proofs/` | Written proofs, each with an independent referee report (`referee-report-*.md`) |
-| `2302.12950v1.pdf` | The paper |
 
 ## Building
 
-The project uses Lean `v4.36.0` (see `lean-toolchain`) and Mathlib `v4.36.0` (see `lakefile.toml`). With
-[elan](https://github.com/leanprover/elan) installed:
+The project uses Lean `v4.36.0` (see `lean-toolchain`) and Mathlib `v4.36.0`. The proof library
+needs only Mathlib, and the orbit engine uses core Lean alone. The blueprint site and its
+figures also use these dependencies, each pinned to a commit in `lakefile.toml`:
+
+- [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint), a fork of Verso
+  Blueprint, with the matching forks of [Verso](https://github.com/eric-vergo/verso) and
+  [SubVerso](https://github.com/eric-vergo/subverso);
+- [PILean](https://github.com/eric-vergo/PILean), which draws the figures, with its Verso and
+  LeAnTeX adapters (`pilean-verso`, `pilean-leantex`).
+
+With [elan](https://github.com/leanprover/elan) installed:
 
 ```sh
 bash scripts/get-mathlib-cache.sh   # fetch the imported Mathlib modules and their dependencies
 lake build
-lake test            # self-test of the orbit engine, pins of the figures' words
+lake test            # orbit engine self-test, figure pins, animation checks
 .lake/build/bin/tdcsg-orbit orbit -n 5 --r2 closed-1/100   # an exact orbit computation
 ```
 
 `lake build` builds the proof library and the engine; `lake test` runs the engine's self-test (known
-finite cases, rows of the certificate tables, tangency and cap cases, tampered certificates) and
-kernel-checks the pins of `TDCSGTests` (words for the figures of chapter 4). The commands that
+finite cases, rows of the certificate tables, tangency and cap cases, tampered certificates),
+kernel-checks the pins of `TDCSGTests` (the words, frame pairs and motions that the figures draw),
+and runs PILean's engine on every animation of the site. The commands that
 generate and check certificates, and the caps the large runs need, are in
 [`notes/certificates.md`](notes/certificates.md) and
 [`notes/relative-certificates.md`](notes/relative-certificates.md).
+
+The blueprint site is published at <https://eric-vergo.github.io/TDCSG/>. To build it locally, run
+`lake build TDCSGBlueprint` and then `lake exe vbp build`; the site is written to
+`_out/site/html-multi/`. [`blueprint/README.md`](blueprint/README.md) gives the details, including
+the kernel replay that decides which nodes the site marks as proved.
 
 ## Results
 
