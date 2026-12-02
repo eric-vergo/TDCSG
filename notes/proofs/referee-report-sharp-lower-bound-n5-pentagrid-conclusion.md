@@ -127,6 +127,5 @@ The deduction is not circular, because the pentagrid proof uses no certificate. 
 ## What I did not verify
 
 - No Lean code was built or run; the Lean comparison is by reading the source in this worktree. The `rework` branch files (`TDCSG/CriticalRadius/Five/*.lean`) were skimmed only, to confirm that issue 5 does not apply there.
-- The archived notes cited from the companion repository TDCSG-archive (for example `sharp-bound-n5-conjugate.md`, Theorem 6, cited in `ideas.md`) are not in this worktree and were not checked.
 - Theorem 3.1 and Lemma 3.0 of `sharp-lower-bound-n5.md` were taken as refereed (`referee-report-sharp-lower-bounds.md`). I re-read their statements and the (C4) argument, and re-checked only Lemma 2.2(3).
 - Lemmas 2 and 3 of the pentagrid proof were not re-derived beyond what the new text uses. For Lemma 4 I re-checked only the inequality $q\le2L/\eta$.

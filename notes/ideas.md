@@ -76,10 +76,8 @@ open cases are $n = 8, 10, 12$.
 5. **Period two for $n = 8$ and $n = 10$.** The total-positivity rule predicts period two for
    both (units of norm $-1$). For $n = 5$ exact period two of first-return sets is refuted
    (`sharp-lower-bound-limit-system.md` §5), and period two survives only as monotone coarsening of
-   orbit classes (the archived note `sharp-bound-n5-period-two.md` in the companion repository
-   TDCSG-archive). $n = 8$ has only floating-point germ samples, $n = 10$ nothing; repeat the exact
-   tight-point tests of `sharp-lower-bound-limit-system.md` §5 and the orbit-partition test of that
-   archived note (§6.6) for both.
+   orbit classes. $n = 8$ has only floating-point germ samples, $n = 10$ nothing; repeat the exact
+   tight-point tests of `sharp-lower-bound-limit-system.md` §5 and the orbit-partition test for both.
 6. **The limit of the first-return maps.** The fixed-word straight-cut limit is trivial
    (`sharp-lower-bound-limit-system.md` §3); the object to construct is the limit of the first-return
    maps to the tight cores, whose words have unbounded length, with a proof that the level-$k$
@@ -99,16 +97,15 @@ open cases are $n = 8, 10, 12$.
    (generated, check stopped unfinished) and the window shapes for $n = 8$, $10$ that did not close
    need this.
 9. **The conjugate cut-off for $n = 8, 10, 12$.** For $n = 5$ the chord part of the orbit of $0$
-   reaches conjugate modulus of order $1/\delta$ (Theorem 6 of the archived note
-   `sharp-bound-n5-conjugate.md` in the companion repository TDCSG-archive), and the pentagrid note
+   reaches conjugate modulus of order $1/\delta$, and the pentagrid note
    bounds every conjugate translation by $O(1/\delta)$. The analogues for the chord of $n = 10$ and
    the self-similar chord families at $p^\ast$ for $n = 8, 12$: a lower bound of order $1/\delta$ on
    the conjugate reach, the exit index, and whether an upper bound of the same order holds.
 
 ## Fine structure of the fivefold system
 
-Depends on: [`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
-and the archived fivefold notes in the companion repository TDCSG-archive. These questions are not
+Depends on: [`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md).
+These questions are not
 needed for any threshold; they ask how the finite groups below $\sqrt{3+\varphi}$ and the infinite
 group at it are organized.
 
