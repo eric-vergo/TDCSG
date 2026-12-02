@@ -198,8 +198,7 @@ undetermined.
   spectra, and every length or scaling lies in a finitely generated group.
 
 A comparison of the two-disk systems with an announced proof of the generalized Riemann hypothesis
-and with the Hilbert–Pólya programme is kept outside this repository, in the owner's
-riemann-hypothesis repository (`analysis/TWO_DISK_HILBERT_POLYA.md`). Its conclusion is that the
+and with the Hilbert–Pólya programme concludes that the
 connection is thin, so this repository concentrates on the two-disk mathematics.
 
 ## 7. Research program
