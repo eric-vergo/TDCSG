@@ -122,9 +122,6 @@ the conclusion of §4 and §5 (what Lean proves) are refereed, correct after min
 Only the written proof gives the explicit bound N ≤ 16√5/δ, δ = R² − r², and the growth
 O(1/(3+φ−r²)) of the Galois conjugates of the translations as r approaches the threshold.
 
-The private companion repository TDCSG-archive holds notes on other approaches to the fivefold
-bound, which the proof above does not use.
-
 ### Other results proved in Lean
 
 Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.lean`) and
@@ -331,12 +328,6 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   ([`critical-radius-n8.md`](notes/proofs/critical-radius-n8.md) §2.6).
 - **n = 10.** The paper's estimate 1.543357 lies just below the closed form √(4−φ) ≈ 1.543362,
   inside the open window, consistent with the stated accuracy of the table.
-
-## Related material outside this repository
-
-A comparison of the two-disk systems with an announced proof of the generalized Riemann hypothesis
-and with the Hilbert–Pólya programme is kept outside this repository, in the owner's
-riemann-hypothesis repository; see [`notes/overview.md`](notes/overview.md) §6.
 
 ## Licence and authors
 
