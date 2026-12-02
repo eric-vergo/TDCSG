@@ -41,7 +41,7 @@ I found no fatal problem and no real gap. The issues below are minor or cosmetic
 
 4. **`boundary-contact.md`, §7.** Minor. The three bullet points are sketches. For example, the analogue of Theorem 5.1 along a family needs the hypothesis "finite for all $t<t_0$". Part 1 then needs a choice of $t$ such that $r_k(t)>r_k(t_0)-\Delta$ for $k\in J$ and $r_k(t)=r_k(t_0)$ for $k\notin J$. I checked that this works. The status table does not claim §7, which is appropriate. *Repair:* label §7 "sketch" or write out the two modified proofs.
 
-5. **`boundary-contact.md`, §8.** Minor. It cites a working note `twodisk_continuation.md` ("§2.3", "Cauchy–Hadamard analogue"). No such file exists anywhere under `/Users/eric/Github/TDCSG`. A reader cannot check these comparisons. *Repair:* add the note, point to where it lives, or recast §8 without the reference.
+5. **`boundary-contact.md`, §8.** Minor. It cites a working note `twodisk_continuation.md` ("§2.3", "Cauchy–Hadamard analogue"). No such file exists anywhere in the repository. A reader cannot check these comparisons. *Repair:* add the note, point to where it lives, or recast §8 without the reference.
 
 6. **`theorem1-converse.md`, status paragraph: "two independent proofs".** Cosmetic. The §6 proof avoids Proposition 4.2. It still reuses Lemmas 2.1, 2.2 and 3.1 and the bound on $(u,t)$ from Theorem 5.1 step 2. "Two proofs of the finiteness step" would be more accurate.
 

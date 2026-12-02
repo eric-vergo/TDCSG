@@ -209,7 +209,7 @@ All of this is general: it holds for any symmetric finite set of piecewise maps 
 
 ## What I recomputed (exact record)
 
-All runs used the repository engine `/Users/eric/Github/TDCSG/.lake/build/bin/tdcsg-orbit`, read only and not rebuilt, plus my own Python (`python3 -I`) in `refsharp/code/`.
+All runs used the repository engine `.lake/build/bin/tdcsg-orbit`, read only and not rebuilt, plus my own Python (`python3 -I`) in `refsharp/code/`.
 
 1. **n = 8 lemmas** (`n8lemmas.py`, exact arithmetic in ℤ[ζ₈]):
    - exactly 32 lattice points on ∂D₁(r_c) ∪ ∂D₂(r_c), none on both circles, equal to the set {∓1 + u(2 ± i)(1 − ζ)};
