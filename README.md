@@ -11,7 +11,7 @@ theorem TDCSG.CriticalRadius.criticalRadius_five : criticalRadius 5 = √(3 + φ
 
 Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. The formal proof establishes this qualitative classification. The written proof also bounds the growth of the conjugate translations as the threshold approaches. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
 
-R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. The latter three equalities remain open. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
+R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. Lean proves all four equalities. The critical radii for orders 8, 10 and 12 are √(10−5√2), √(4−φ) and √(40−22√3), respectively. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
 
 ## Reproduce the independent check
 
@@ -43,7 +43,7 @@ The final command makes two changes to the challenge, each in its own disposable
 | `TDCSG/CriticalRadius/Five.lean` | The fivefold theorem and its corollaries |
 | `TDCSG/CriticalRadius/Five/` | Its proof: `Cyclotomic` (an exact model of ℤ[ζ₅]), `Chord` (the infinite orbit at the threshold), `Labels`, `Lens`, `Levels`, `Confinement` (finiteness below it) |
 | `TDCSG/ForMathlib/` | General lemmas the proof uses: bounded return times of dense cyclic subgroups, walks crossing a cut through leaves |
-| `TDCSG/CriticalRadius/` | Also the critical radius `TDCSG.criticalRadius n` and the infinite orbits for n = 8, 10, 12, stated in `Statements.lean` |
+| `TDCSG/CriticalRadius/` | Also the critical radius `TDCSG.criticalRadius n` and the exact critical radii for n = 8, 10, 12, stated in `Statements.lean` |
 | `Comparator/FiveDisk/` | The challenge statement, its solution and the Comparator configuration |
 | `blueprint/` | The blueprint site: one chapter module per chapter in `blueprint/TDCSGBlueprint/`, build instructions in [`blueprint/README.md`](blueprint/README.md) |
 | `TDCSGFigures/` | The site's figures, drawn by [PILean](https://github.com/eric-vergo/PILean) from exact data (no Mathlib, no Verso); `figures/` is a small workspace that builds and previews them alone |
@@ -170,20 +170,22 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **Algebraic frame thresholds.** The smallest radius admitting more than a given finite
   number of reachable affine frames is attained and is algebraic when the order admits an
   infinite group. The frame thresholds increase to the critical radius. Algebraicity of the
-  critical radius for all orders reduces to orders at least 7.
+  critical radius for all orders reduces to orders at least 7 other than 8, 10 and 12
+  (`algebraicity_iff_remaining_orders`).
   [Threshold proof](TDCSG/CriticalRadius/FrameThreshold.lean) · [Order reduction](TDCSG/CriticalRadius/Nonempty.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
 - **Disjoint disks.** For r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order
   n₁n₂ (`nonempty_mulEquiv_of_add_lt_two`, `card_GG_of_add_lt_two`).
-- **Infinitude at the closed forms for n = 8, 10, 12.** GG_n(r) is infinite for every r at or
-  above √(10−5√2) (n = 8, `infinite_GG_eight`), √(4−φ) (n = 10, `infinite_GG_ten`) and
-  √(40−22√3) (n = 12, `infinite_GG_twelve`), through explicit infinite orbits: of 0 for n = 10
-  (`infinite_orbit_zero_ten`), and of the lattice point p* for n = 8, 12
-  (`mem_orbit_pStar_eight_pow`, `mem_orbit_pStar_twelve_pow`, whose closure data are checked by
-  kernel reduction, `decide +kernel`). Hence 1 ≤ r_crit(n) ≤ the closed form
-  (`criticalRadius_eight_le`, `criticalRadius_ten_le`, `criticalRadius_twelve_le`,
-  `one_le_criticalRadius_eight`, `one_le_criticalRadius_ten`, `one_le_criticalRadius_twelve`).
+- **Exact critical radii at orders 8, 10 and 12.** The group is finite for every radius
+  strictly below √(10−5√2), √(4−φ) or √(40−22√3), respectively, by the projected barriers
+  argument. At and above the cutoff, the orbit of 0 is infinite for order 10, and the orbit
+  of the lattice point p* is infinite for orders 8 and 12. The exact equalities are
+  `criticalRadius_eight`, `criticalRadius_ten` and `criticalRadius_twelve`. Their algebraicity
+  follows from the quartics X⁴−20X²+50, X⁴−7X²+11 and X⁴−80X²+148, respectively, in
+  `isAlgebraic_criticalRadius_eight`, `isAlgebraic_criticalRadius_ten` and
+  `isAlgebraic_criticalRadius_twelve`.
+  [Barrier proof](notes/coordinate-barriers.md) · [Lean equalities](TDCSG/CriticalRadius/Statements.lean) · [Lean algebraicity proofs](TDCSG/CriticalRadius/Algebraicity.lean)
 
 ### Refereed written proofs, not in Lean
 
@@ -215,9 +217,8 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **The cut-set certificate theorem.** A finite union of arcs satisfying (C1)–(C4) forces GG_n(r)
   to be finite (Theorem 4.2 of `critical-radius-n5.md`, Theorem 3.1 of `critical-radius-n8.md`).
   It has no Lean counterpart.
-- **Reductions for n = 8, 10, 12.** A self-contained statement of the open problem for
-  specialists, with the status of every ingredient, is
-  [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md).
+- **Renormalization at orders 8, 10 and 12.** The nested-window and relative-certificate
+  approaches address finer orbit structure near the critical radii.
   - **n = 8, nested windows** ([`sharp-lower-bound-n8.md`](notes/proofs/sharp-lower-bound-n8.md);
     report [`referee-report-sharp-lower-bounds.md`](notes/proofs/referee-report-sharp-lower-bounds.md)).
     Proved: orbit sizes are bounded by a product of restricted-orbit factors over nested
@@ -307,13 +308,8 @@ chains for all r < r_c, not finiteness of any GG_n(r).
 
 ### Open problems and conjectures
 
-- **Prove r_crit(n) equals the closed form for n = 8, 10, 12.** For n = 8 equality follows from
-  Conjecture S. For n = 12 it follows from statements about the eight tight points; exact period
-  one from levels m₀ ≤ 3 is refuted, and eventual period one through monotone growth is a
-  conjecture. n = 10 has no note of its own; its relative certificates at r_c give the window
-  reduction through the general-n form of Theorem 4.2.
-  [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md) states the problem
-  for specialists, with questions.
+- **Algebraicity of the remaining critical radii.** The cases are the orders at least 7
+  other than 8, 10 and 12. [Lean reduction](TDCSG/CriticalRadius/Nonempty.lean)
 - **Unequal rotation orders.** For a common radius on both disks with different rotation orders,
   attainment of the group-level critical radius is outside the scope of the matching-order
   theorem. [Lean proof for matching orders](TDCSG/CriticalRadius/Attainment.lean)

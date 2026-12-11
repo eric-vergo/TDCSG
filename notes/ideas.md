@@ -1,6 +1,6 @@
 # Ideas for later rounds
 
-Authors: Eric Vergo, Claude and OpenAI GPT-6.2 Astra
+Authors: Eric Vergo, Claude, OpenAI GPT-6.2 Astra, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 Open directions that are not part of the current work. Each entry says what the question is and what it
 depends on.
@@ -33,7 +33,7 @@ not imposed. The interval $(r_A, r_c)$ measures that freedom.
    and a referee's check of the parts written after its report (Lemma 1.3, Proposition 8.2 part 2 for
    all $r > r_A$).
 
-## Finiteness below the closed forms for n = 8, 10, 12
+## Renormalization at orders 8, 10, and 12
 
 Depends on: [`certificates.md`](certificates.md), [`relative-certificates.md`](relative-certificates.md),
 the sharp-lower-bound notes ([`proofs/sharp-lower-bound-n8.md`](proofs/sharp-lower-bound-n8.md),
@@ -42,22 +42,16 @@ the sharp-lower-bound notes ([`proofs/sharp-lower-bound-n8.md`](proofs/sharp-low
 [`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md) and
 [`open-problem-critical-radius.md`](open-problem-critical-radius.md).
 
-Finiteness of $GG_5(r)$ for every $r < \sqrt{3+\varphi}$ is a theorem (the pentagrid note); the
-open cases are $n = 8, 10, 12$.
+The critical radii at orders 8, 10, and 12 follow from projected barriers. The nested-window
+problems below concern how the orbit structure changes near those radii.
+[Barrier proof](coordinate-barriers.md)
 
-1. **Integer-coordinate walls for $n = 8, 10, 12$.** The fivefold proof labels the active disk
-   centres by integer vectors and finds, in each coordinate, cuts at which every crossing edge of the
-   centre graph has an endpoint of degree one; uniformly spaced cuts confine all labels to a box and
-   bound every orbit. Test whether the same argument works for the other closed forms. Two
-   ingredients must be redone for each $n$. (a) The geometric step (Lemma 2 of the pentagrid note):
-   below $r_c(n)$, a vertex whose supporting abscissa exceeds a threshold $a(n)$ has no second
-   active neighbour. (b) The arithmetic step: the midpoint abscissae of the edges in one coordinate
-   form an irrational rotation with a target interval of positive length. For $n = 5$ the cosines of
-   the other directions take only two values, so the abscissa depends on one integer combination
-   and the rotation number is $\varphi$. For $n = 8, 10, 12$ more cosine values occur, the abscissa
-   depends on several integer combinations, and a good cut must keep all of them away from a bad
-   set. First compute, for each $n$, whether good cuts exist at $r$ close to $r_c(n)$; where they
-   do not, find the configuration of active centres that blocks them.
+1. **Coordinate barriers for other orders.** The fivefold proof confines integer coordinates by
+   recurring levels where crossing edges have an endpoint of degree one. The proofs for orders 8,
+   10, and 12 correct a projected coordinate counter with a mark on certain cap vertices. For
+   larger orders, additional step sizes may require more than one integer to track the other
+   projected components. Determine which orders admit a projection with only two
+   incommensurable lengths, or a geometric restriction giving an effective two-length walk.
 2. **Monotone growth across levels for $n = 12$.** First-return sets and core orbit classes are
    observed only to grow with the level (`sharp-lower-bound-n12.md` §8). Prove it. The natural
    argument, that the rescaled disks contain the previous ones so orbit monotonicity in $r$ applies,
@@ -211,7 +205,16 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    coefficients). Algebraic degree bounds alone allow sequences with transcendental limits,
    as rational approximations already show.
 
-5. **Coordinate barriers for orders 8, 10, and 12.** A proposed proof confines normalized
-   disk walks by recurrent barriers in two coordinate projections. The three orders share
-   the barrier argument and have different local step inequalities.
-   [Proof outline pending Lean verification](coordinate-barriers.md)
+5. **A lower bound from consecutive turns inside the lens.** Let
+   $\zeta = \exp(-2\pi i/n)$ and $g(n) = |2-\zeta|$. Join consecutive points of a generator
+   cycle when both are in the intersection of the disks. Along each rotation the points in the
+   intersection form a connected arc of a regular polygon, so these edges suffice for lens moves.
+   If $A$ and $B$ are the left and right turns, then
+   $|Az-1|^2+|Bz+1|^2=2(|z|^2+g(n)^2)$. The inverse turns give the same identity. For
+   $r<g(n)$ the two forward moves have disjoint compact domains, and so do the inverse moves.
+   Two sufficiently close points on an infinite path then have the same future turn labels
+   because each turn preserves their distance. This makes the label sequence periodic.
+   One period acts as a finite-order rotation or a translation, and a bounded periodic
+   itinerary would have only finitely many points. At $r=g(n)$ both forward or both inverse
+   moves are possible only at the origin. Check whether the closedness of the infinite-orbit seed
+   set then gives infinitude exactly when the origin has an infinite orbit.

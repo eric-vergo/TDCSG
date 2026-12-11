@@ -1,10 +1,20 @@
 # Coordinate barriers for orders 8, 10, and 12
 
-**Status.** Proposed lower-bound proof, pending Lean verification. The goal is to prove that
-every orbit is finite strictly below the candidate critical radius. For matching rotation
-orders, this suffices for group finiteness by
-[`infinite_GG_iff_exists_infinite_orbit`](../TDCSG/CriticalRadius/Attainment.lean).
-The existing [upper bounds](../TDCSG/CriticalRadius/Statements.lean) would then give equality.
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
+
+The cap barriers prove that every orbit is finite below the critical radius for orders 8,
+10, and 12. The proof passes from normalized walks to finite orbits and uses
+`infinite_GG_iff_exists_infinite_orbit` to deduce group finiteness. At and above the
+cutoffs there are explicit infinite orbits. [Orbit criterion](../TDCSG/CriticalRadius/Attainment.lean) · [Exact critical radii](../TDCSG/CriticalRadius/Statements.lean)
+
+| Order | Critical radius | Equality | Algebraicity |
+| --- | --- | --- | --- |
+| 8 | √(10 − 5√2) | `criticalRadius_eight` | `isAlgebraic_criticalRadius_eight` |
+| 10 | √(4 − φ) | `criticalRadius_ten` | `isAlgebraic_criticalRadius_ten` |
+| 12 | √(40 − 22√3) | `criticalRadius_twelve` | `isAlgebraic_criticalRadius_twelve` |
+
+Here φ = (1 + √5)/2. The algebraicity statements use rational polynomials of degree four.
+[Lean algebraicity proofs](../TDCSG/CriticalRadius/Algebraicity.lean)
 
 ## Normalized walk
 
@@ -19,8 +29,7 @@ finiteness of the physical orbit. A point outside both disks is fixed.
 
 Take `x = Im v` and `y = Re v`. The possible step sizes below list absolute coordinate changes,
 with signs given by the roots of unity. Put `X = (A+B)/2` and
-`Y = √(Rcrit² − X²)`, where `Rcrit` is half the candidate critical radius in the existing
-upper bound. Let `φ` be the golden ratio.
+`Y = √(Rcrit² − X²)`, where `Rcrit` is half the critical radius. Let `φ` be the golden ratio.
 
 | Order | Step sizes | Parameters | Y |
 | --- | --- | --- | --- |
@@ -30,27 +39,30 @@ upper bound. Let `φ` be the golden ratio.
 
 ## Marked vertices and good levels
 
-Fix `R < Rcrit` and choose `ε > 0` sufficiently small. Mark vertices with `x ≥ X−ε`
-by `+1`. For orders 8 and 12 also mark their translates by `−1` in the x-coordinate when
-both the vertex and its cap partner belong to the disk. Mark the central inversions of these
-vertices by `−1` and all other vertices by `0`. The translated regions account for
-horizontal unit steps. The regions of opposite sign are disjoint for small `ε`.
+Fix `R < Rcrit` and choose a threshold `T = X − ε` with `ε > 0` sufficiently small.
+The positive marks are the points with `|y| ≤ Y` in the cap `x ≥ T`. At orders 8 and
+12, also mark the points with `|y| ≤ Y` and `T − 1 ≤ x ≤ R − 1`. A unit step in the
+x-direction inside the disk moves between the cap and this translated interval. The negative
+marks are the central inversions of the positive ones. The two sets are disjoint because
+`T > 1/2` and `R < 1`. Every point in the disk with `x ≥ T` has `|y| ≤ Y` by the
+bound `R² < T² + Y²`.
 
-The marked vertices have `|y| < 0.1`. The local inequalities to prove are that every step
-from a positive marked vertex either decreases `x` by `A` or swaps a cap vertex with its
-translate, and that no `A`-step joins two marked vertices. The latter follows from
-`U > 0.2`. Negative marks follow by central inversion. Vertical steps are excluded by the
-bound on `|y|`. The tight exclusions are
+An edge from a positive mark either swaps a cap vertex with its translate or decreases
+`x` by `A` and lands at an unmarked point. The y-displacement of an `A`-step is
+`U > 2Y`, which prevents its endpoints from both lying in the marked strip. A step of
+size 1 in the y-direction leaves the disk. For an outward `A`-step from the cap,
+`T + A > R`. For the other exclusions the tight estimates at the limiting threshold
+`T = X` are
 
-- Order 10, the inward `B`-step from the positive cap:
+- At order 10, the inward `B`-step from the positive cap is excluded by
   `(X−B)² + (V−Y)² = Rcrit²`.
-- Orders 8 and 12, the outward `A`-step from a positive translated cap vertex:
+- At orders 8 and 12, the outward `A`-step from a translated cap is excluded by
   `(X−1+A)² + (U−Y)² = Rcrit²`.
 
-At the limiting cap `x ≥ X`, these equalities bound the destination norm from below by
-`Rcrit`. Use the strict margin `R < Rcrit` and continuity or compactness to retain the
-exclusions after reducing the cap threshold by `ε`. Check the remaining step types
-separately against the same cap and translated-cap inequalities.
+The margin `R < Rcrit` lets these estimates survive the small decrease from `X` to
+`T` by continuity. At order 12 the y-displacement of a `B`-step is sufficient on
+its own because `V − Y > R`. Central inversion gives the corresponding restrictions at
+negative marks. [Shared geometry](../TDCSG/CriticalRadius/CapBarriers.lean) · [Three sets of constants](../TDCSG/CriticalRadius/EvenOrderBarriers.lean)
 
 Along a walk, write `x = x₀ + hA + kB`, with integer counters `h,k`. A signed `A`-step
 changes `h` by `±1`. The other nonzero x-steps are integer multiples of `B`, including
@@ -70,5 +82,5 @@ Good levels bound the corrected counter and hence `h`. The bound on `|x|` then b
 
 Apply the same projection argument after multiplying the walk by a nonreal nth root of
 unity. This preserves the disk and the step set, and the two projections determine the
-complex point. The reachable set is therefore finite once the local exclusions and
-good-level steps are formalized.
+complex point. Hence the normalized walk and the physical orbit are finite.
+[Projected counter proof](../TDCSG/CriticalRadius/ProjectedBarriers.lean)
