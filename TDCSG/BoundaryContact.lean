@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude
+Authors: Eric Vergo, Claude, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
@@ -126,22 +126,31 @@ private theorem exists_pos_forall_le {α : Type*} {T : Set α} (hT : T.Finite) {
 
 /-! ### Right stability of finite orbits -/
 
+/-- Every orbit point outside a disk has distance to its boundary at least a common positive
+amount when the orbit is finite. -/
+theorem exists_radius_add_le_dist_of_finite_orbit {n₁ n₂ : ℕ} {r : ℝ} {p : ℂ}
+    (h : (orbit n₁ n₂ r r p).Finite) :
+    ∃ δ > 0, ∀ y ∈ orbit n₁ n₂ r r p, ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ),
+      r < dist y c → r + δ ≤ dist y c := by
+  set T := (orbit n₁ n₂ r r p ×ˢ ({leftCenter, rightCenter} : Set ℂ)) ∩
+    {x | r < dist x.1 x.2}
+  have hT : T.Finite := (h.prod (toFinite _)).subset inter_subset_left
+  obtain ⟨δ, hδ, hle⟩ := exists_pos_forall_le hT (f := fun x ↦ dist x.1 x.2 - r)
+    fun x hx ↦ sub_pos.2 hx.2
+  exact ⟨δ, hδ, fun y hy c hc hlt ↦ by
+    have := hle (y, c) ⟨⟨hy, hc⟩, hlt⟩
+    linarith⟩
+
 /-- Right stability of finite orbits: a finite orbit for the common radius `r₀` is unchanged for
 all radii in some interval `[r₀, r₀ + δ)`. -/
 theorem exists_orbit_eq_of_finite (n₁ n₂ : ℕ) {r₀ : ℝ} {p : ℂ}
     (h : (orbit n₁ n₂ r₀ r₀ p).Finite) :
     ∃ δ > 0, ∀ r, r₀ ≤ r → r < r₀ + δ → orbit n₁ n₂ r r p = orbit n₁ n₂ r₀ r₀ p := by
-  set T := (orbit n₁ n₂ r₀ r₀ p ×ˢ ({leftCenter, rightCenter} : Set ℂ)) ∩
-    {x | r₀ < dist x.1 x.2}
-  have hT : T.Finite := (h.prod (toFinite _)).subset inter_subset_left
-  obtain ⟨δ, hδ, hle⟩ := exists_pos_forall_le hT (f := fun x ↦ dist x.1 x.2 - r₀)
-    fun x hx ↦ sub_pos.2 hx.2
+  obtain ⟨δ, hδ, hle⟩ := exists_radius_add_le_dist_of_finite_orbit h
   refine ⟨δ, hδ, fun r hr₁ hr₂ ↦ orbit_eq_of_agree_of_eq_radii fun y hy c hc ↦ ⟨fun hyc ↦ ?_,
     fun hyc ↦ hyc.trans hr₁⟩⟩
   by_contra hlt
-  have := hle (y, c) ⟨⟨hy, hc⟩, not_le.1 hlt⟩
-  simp only at this
-  linarith
+  exact (hle y hy c hc (not_le.1 hlt)).not_gt (hyc.trans_lt hr₂)
 
 /-- The radii at which the orbit of `p` is infinite form the empty set or a closed half-line
 `[r₀, ∞)` with `r₀ > 1`. -/
