@@ -126,13 +126,11 @@ private theorem exists_pos_forall_le {α : Type*} {T : Set α} (hT : T.Finite) {
 
 /-! ### Right stability of finite orbits -/
 
-/-- Every orbit point outside a disk has distance to its boundary at least a common positive
-amount when the orbit is finite. -/
-theorem exists_radius_add_le_dist_of_finite_orbit {n₁ n₂ : ℕ} {r : ℝ} {p : ℂ}
-    (h : (orbit n₁ n₂ r r p).Finite) :
-    ∃ δ > 0, ∀ y ∈ orbit n₁ n₂ r r p, ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ),
+/-- Points of a finite set outside a disk are uniformly separated from its boundary. -/
+theorem exists_radius_add_le_dist_of_finite {r : ℝ} {S : Set ℂ} (h : S.Finite) :
+    ∃ δ > 0, ∀ y ∈ S, ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ),
       r < dist y c → r + δ ≤ dist y c := by
-  set T := (orbit n₁ n₂ r r p ×ˢ ({leftCenter, rightCenter} : Set ℂ)) ∩
+  set T := (S ×ˢ ({leftCenter, rightCenter} : Set ℂ)) ∩
     {x | r < dist x.1 x.2}
   have hT : T.Finite := (h.prod (toFinite _)).subset inter_subset_left
   obtain ⟨δ, hδ, hle⟩ := exists_pos_forall_le hT (f := fun x ↦ dist x.1 x.2 - r)
@@ -146,7 +144,7 @@ all radii in some interval `[r₀, r₀ + δ)`. -/
 theorem exists_orbit_eq_of_finite (n₁ n₂ : ℕ) {r₀ : ℝ} {p : ℂ}
     (h : (orbit n₁ n₂ r₀ r₀ p).Finite) :
     ∃ δ > 0, ∀ r, r₀ ≤ r → r < r₀ + δ → orbit n₁ n₂ r r p = orbit n₁ n₂ r₀ r₀ p := by
-  obtain ⟨δ, hδ, hle⟩ := exists_radius_add_le_dist_of_finite_orbit h
+  obtain ⟨δ, hδ, hle⟩ := exists_radius_add_le_dist_of_finite (r := r₀) h
   refine ⟨δ, hδ, fun r hr₁ hr₂ ↦ orbit_eq_of_agree_of_eq_radii fun y hy c hc ↦ ⟨fun hyc ↦ ?_,
     fun hyc ↦ hyc.trans hr₁⟩⟩
   by_contra hlt

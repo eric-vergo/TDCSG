@@ -210,3 +210,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    witnesses have uniformly bounded arithmetic height (a bound on their algebraic
    coefficients). Algebraic degree bounds alone allow sequences with transcendental limits,
    as rational approximations already show.
+
+5. **Coordinate barriers for orders 8, 10, and 12.** A proposed proof confines normalized
+   disk walks by recurrent barriers in two coordinate projections. The three orders share
+   the barrier argument and have different local step inequalities.
+   [Proof outline pending Lean verification](coordinate-barriers.md)

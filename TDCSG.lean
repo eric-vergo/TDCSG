@@ -19,6 +19,7 @@ public import TDCSG.CriticalRadius.Five.Labels
 public import TDCSG.CriticalRadius.Five.Lens
 public import TDCSG.CriticalRadius.Five.LensTip
 public import TDCSG.CriticalRadius.Five.Levels
+public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.Renormalization

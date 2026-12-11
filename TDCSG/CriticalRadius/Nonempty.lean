@@ -210,6 +210,15 @@ theorem infiniteRadii_nonempty_iff {n : ℕ} : (infiniteRadii n).Nonempty ↔ n 
     · exact ⟨√(3 + φ), infinite_GG_five le_rfl⟩
     · exact ⟨29, twentyNine_mem_infiniteRadii_of_seven_le hn⟩
 
+/-- Universal algebraicity reduces to the rotation orders at least seven. -/
+theorem algebraicity_iff_of_seven_le :
+    Algebraicity ↔ ∀ n : ℕ, 7 ≤ n → IsAlgebraic ℚ (criticalRadius n) := by
+  rw [algebraicity_iff_of_nonempty]
+  refine ⟨fun h n hn ↦ h n (infiniteRadii_nonempty_iff.2 (.inr hn)), fun h n hn ↦ ?_⟩
+  rcases infiniteRadii_nonempty_iff.1 hn with rfl | hn
+  · exact isAlgebraic_criticalRadius_five
+  · exact h n hn
+
 end TDCSG.CriticalRadius
 
 end

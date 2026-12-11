@@ -28,17 +28,20 @@ def activeCenters (n : ℕ) (r : ℝ) (p : ℂ) : Set ℂ :=
   {a | ∃ u b c : ℂ, u ^ n = 1 ∧ IsAlgebraic ℚ b ∧ c ∈ ({leftCenter, rightCenter} : Set ℂ) ∧
     u * p + b ∈ orbit n n r r p ∧ u * p + b ∈ closedBall c r ∧ a = (c - b) / u}
 
-private theorem isAlgebraic_of_pow_eq_one {n : ℕ} {u : ℂ} (hn : n ≠ 0)
+/-- A root of unity of positive order is algebraic over the rationals. -/
+theorem isAlgebraic_of_pow_eq_one {n : ℕ} {u : ℂ} (hn : n ≠ 0)
     (hu : u ^ n = 1) : IsAlgebraic ℚ u :=
   IsAlgebraic.of_pow (Nat.pos_of_ne_zero hn) (hu ▸ isAlgebraic_one)
 
-private theorem isAlgebraic_of_mem_centers {c : ℂ} (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) :
+/-- Both disk centers are algebraic over the rationals. -/
+theorem isAlgebraic_of_mem_centers {c : ℂ} (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) :
     IsAlgebraic ℚ c := by
   rcases hc with rfl | rfl
   · exact (isAlgebraic_one (R := ℚ) (A := ℂ)).neg
   · exact isAlgebraic_one
 
-private theorem dist_affine_eq_dist_pullback {u b p c : ℂ} (hu : ‖u‖ = 1) :
+/-- An affine isometry preserves distance to a center after pulling that center back. -/
+theorem dist_affine_eq_dist_pullback {u b p c : ℂ} (hu : ‖u‖ = 1) :
     dist (u * p + b) c = dist p ((c - b) / u) := by
   have hne : u ≠ 0 := by
     intro h

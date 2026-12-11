@@ -159,35 +159,26 @@ private theorem left_mem_ball_midpoint_of_not_antipodal {a b p : ℂ} {r : ℝ}
       module]
   exact norm_combo_lt_of_ne hap hpb hne (by norm_num) (by norm_num) (by norm_num)
 
-/-- If the radius of an infinite orbit at the critical radius is transcendental, the closure
-of its pulled-back centers contains a transcendental point on the enclosing circle. -/
-theorem exists_not_isAlgebraic_mem_closure_activeCenters_sphere {n : ℕ} {p : ℂ} (hn : n ≠ 0)
-    (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
-    (hr : ¬ IsAlgebraic ℚ (criticalRadius n)) :
-    ∃ a ∈ closure (activeCenters n (criticalRadius n) p) ∩ sphere p (criticalRadius n),
-      ¬ IsAlgebraic ℚ a := by
+/-- If all contacts of a minimum enclosing circle of a compact set are algebraic, its radius
+is algebraic. -/
+theorem isAlgebraic_of_isLeast_enclosing_radius {K : Set ℂ} {p : ℂ} {r : ℝ}
+    (hK : IsCompact K) (hsub : K ⊆ closedBall p r)
+    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, K ⊆ closedBall q s} r)
+    (halg : ∀ a ∈ K ∩ sphere p r, IsAlgebraic ℚ a) : IsAlgebraic ℚ r := by
   classical
-  let r := criticalRadius n
-  let K := closure (activeCenters n r p)
-  have hleast := isLeast_enclosing_radius_activeCenters hp
-  have hsub : K ⊆ closedBall p r :=
-    closure_minimal (activeCenters_subset_closedBall hn) isClosed_closedBall
-  have hK : IsCompact K := (isCompact_closedBall p r).of_isClosed_subset isClosed_closure hsub
+  by_contra hr
   have hnK : K.Nonempty := by
     by_contra h
     have he : K = ∅ := not_nonempty_iff_eq_empty.mp h
     have hsub' : K ⊆ closedBall p (r - 1) := by rw [he]; exact empty_subset _
-    have hle : r ≤ r - 1 := hleast.2 ⟨p, subset_closure.trans hsub'⟩
+    have hle : r ≤ r - 1 := hleast.2 ⟨p, hsub'⟩
     linarith
   have hshrink {q : ℂ} (hq : K ∩ sphere p r ⊆ ball q r) : False := by
     obtain ⟨s, hs, m, hsm⟩ := exists_lt_radius_of_contacts_subset_ball hK hnK hsub hq
-    exact hs.not_ge (hleast.2 ⟨m, subset_closure.trans hsm⟩)
+    exact hs.not_ge (hleast.2 ⟨m, hsm⟩)
   have hC : (K ∩ sphere p r).Nonempty := by
     by_contra h
     exact hshrink (q := p) (by rw [not_nonempty_iff_eq_empty.mp h]; exact empty_subset _)
-  by_contra h
-  have halg : ∀ a ∈ K ∩ sphere p r, IsAlgebraic ℚ a := fun a ha ↦
-    not_not.mp fun ha' ↦ h ⟨a, ha, ha'⟩
   obtain ⟨a, ha⟩ := hC
   by_cases hsecond : ∃ b ∈ K ∩ sphere p r, b ≠ a
   · obtain ⟨b, hb, hab⟩ := hsecond
@@ -209,8 +200,28 @@ theorem exists_not_isAlgebraic_mem_closure_activeCenters_sphere {n : ℕ} {p : �
     intro b hb
     have hba : b = a := not_not.mp (fun hba ↦ hsecond ⟨b, hb, hba⟩)
     rw [hba]
-    have hrpos : 0 < r := one_lt_of_infinite hp |>.trans' zero_lt_one
+    have hrne : r ≠ 0 := fun h ↦ hr (h.symm ▸ isAlgebraic_zero)
+    have hrpos : 0 < r := (nonneg_of_mem_sphere ha.2).lt_of_ne hrne.symm
     exact mem_ball_self hrpos
+
+/-- If the radius of an infinite orbit at the critical radius is transcendental, the closure
+of its pulled-back centers contains a transcendental point on the enclosing circle. -/
+theorem exists_not_isAlgebraic_mem_closure_activeCenters_sphere {n : ℕ} {p : ℂ} (hn : n ≠ 0)
+    (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
+    (hr : ¬ IsAlgebraic ℚ (criticalRadius n)) :
+    ∃ a ∈ closure (activeCenters n (criticalRadius n) p) ∩ sphere p (criticalRadius n),
+      ¬ IsAlgebraic ℚ a := by
+  classical
+  let r := criticalRadius n
+  let K := closure (activeCenters n r p)
+  have hsub : K ⊆ closedBall p r :=
+    closure_minimal (activeCenters_subset_closedBall hn) isClosed_closedBall
+  have hK : IsCompact K := (isCompact_closedBall p r).of_isClosed_subset isClosed_closure hsub
+  have hleast : IsLeast {s : ℝ | ∃ q : ℂ, K ⊆ closedBall q s} r := ⟨⟨p, hsub⟩,
+    fun _ ⟨q, hq⟩ ↦ (isLeast_enclosing_radius_activeCenters hp).2 ⟨q, subset_closure.trans hq⟩⟩
+  by_contra h
+  exact hr (isAlgebraic_of_isLeast_enclosing_radius hK hsub hleast fun a ha ↦
+    not_not.mp fun ha' ↦ h ⟨a, ha, ha'⟩)
 
 end TDCSG.CriticalRadius
 

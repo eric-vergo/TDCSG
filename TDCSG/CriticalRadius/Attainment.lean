@@ -41,7 +41,7 @@ theorem exists_pos_encard_orbit_le_of_finite {n : ℕ} {r : ℝ} {p : ℂ}
       · rw [permB, diskPerm_zero]
         exact Subgroup.one_mem _
     simpa using encard_le_encard h
-  obtain ⟨δ, hδ, hgap⟩ := exists_radius_add_le_dist_of_finite_orbit hp
+  obtain ⟨δ, hδ, hgap⟩ := exists_radius_add_le_dist_of_finite (r := r) hp
   let u : ℂ := exp (-(2 * π * I / n))
   let T : Set (ℂ × ℂ) := orbit n n r r p ×ˢ (nthRootsFinset n (1 : ℂ) : Set ℂ)
   have hT : T.Finite := hp.prod (Finset.finite_toSet _)
