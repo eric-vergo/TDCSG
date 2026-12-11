@@ -159,6 +159,10 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   closed half-line [r₀, ∞) with r₀ > 1 (`infinite_orbit_radii`); at r₀ the orbit touches a boundary
   circle or accumulates on one from inside (`boundary_depth`,
   `touchesBoundary_or_accumulatesInside`, `of_not_touchesBoundary`).
+- **Attainment of the critical radius.** For matching rotation orders and equal radii, an infinite
+  group has an infinite orbit. If the set of radii with infinite group is nonempty, it is a closed
+  half-line with endpoint `TDCSG.criticalRadius n > 1`. At that endpoint, some point on a disk
+  boundary has an infinite orbit. [Lean proof](TDCSG/CriticalRadius/Attainment.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
 - **Disjoint disks.** For r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order
@@ -301,8 +305,9 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   reduction through the general-n form of Theorem 4.2.
   [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md) states the problem
   for specialists, with questions.
-- **The paper's footnote 4**: whether the group is infinite at the group-level critical radius. The
-  per-point version is proved (above). The group version holds for n = 5 and is open in general.
+- **Unequal rotation orders.** For a common radius on both disks with different rotation orders,
+  attainment of the group-level critical radius is outside the scope of the matching-order
+  theorem. [Lean proof for matching orders](TDCSG/CriticalRadius/Attainment.lean)
 - **The rank conjecture**: the self-similarity is governed by the unit group of ℤ[ζ_n]⁺.
 - **The large-n entries** of the paper's critical-radius table: true critical radii, or the onset
   of very large finite orbits.

@@ -4,11 +4,13 @@ public import TDCSG.Basic
 public import TDCSG.BoundaryContact
 public import TDCSG.BoundedOrbits
 public import TDCSG.Compound.Basic
+public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.Basic
 public import TDCSG.CriticalRadius.CyclotomicModel
 public import TDCSG.CriticalRadius.Eight
+public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.Five
 public import TDCSG.CriticalRadius.Five.Chord
 public import TDCSG.CriticalRadius.Five.Confinement
