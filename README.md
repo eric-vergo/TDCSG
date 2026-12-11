@@ -163,6 +163,10 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   group has an infinite orbit. If the set of radii with infinite group is nonempty, it is a closed
   half-line with endpoint `TDCSG.criticalRadius n > 1`. At that endpoint, some point on a disk
   boundary has an infinite orbit. [Lean proof](TDCSG/CriticalRadius/Attainment.lean)
+- **Orders admitting an infinite group.** For matching orders and equal radii, the set of
+  infinite-group radii is nonempty exactly at order 5 and at all orders at least 7.
+  At each order at least 7 the origin has an infinite orbit at radius 29.
+  [Lean proof](TDCSG/CriticalRadius/Nonempty.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
 - **Disjoint disks.** For r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order

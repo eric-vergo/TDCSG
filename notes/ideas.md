@@ -204,3 +204,9 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    contain transcendental points. Three distinct algebraic points on the boundary, or an
    antipodal algebraic pair, suffice to show that the radius is algebraic.
    [Lean reduction to an enclosing disk](../TDCSG/CriticalRadius/EnclosingDisk.lean)
+
+   Finite sets of reachable affine maps supply finite sets of algebraic constraints. To draw
+   an algebraicity conclusion from their enclosing radii, investigate whether minimizing
+   witnesses have uniformly bounded arithmetic height (a bound on their algebraic
+   coefficients). Algebraic degree bounds alone allow sequences with transcendental limits,
+   as rational approximations already show.
