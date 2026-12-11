@@ -219,6 +219,20 @@ theorem algebraicity_iff_of_seven_le :
   · exact isAlgebraic_criticalRadius_five
   · exact h n hn
 
+/-- Universal algebraicity reduces to orders at least seven other than eight, ten, and twelve. -/
+theorem algebraicity_iff_remaining_orders :
+    Algebraicity ↔ ∀ n : ℕ, 7 ≤ n → n ∉ ({8, 10, 12} : Finset ℕ) →
+      IsAlgebraic ℚ (criticalRadius n) := by
+  rw [algebraicity_iff_of_seven_le]
+  refine ⟨fun h n hn _ ↦ h n hn, fun h n hn ↦ ?_⟩
+  by_cases hm : n ∈ ({8, 10, 12} : Finset ℕ)
+  · simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+    rcases hm with rfl | rfl | rfl
+    · exact isAlgebraic_criticalRadius_eight
+    · exact isAlgebraic_criticalRadius_ten
+    · exact isAlgebraic_criticalRadius_twelve
+  · exact h n hn hm
+
 end TDCSG.CriticalRadius
 
 end

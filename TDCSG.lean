@@ -8,9 +8,11 @@ public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.Basic
+public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CyclotomicModel
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
+public import TDCSG.CriticalRadius.EvenOrderBarriers
 public import TDCSG.CriticalRadius.Five
 public import TDCSG.CriticalRadius.Five.Chord
 public import TDCSG.CriticalRadius.Five.Confinement
@@ -21,6 +23,7 @@ public import TDCSG.CriticalRadius.Five.LensTip
 public import TDCSG.CriticalRadius.Five.Levels
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.Nonempty
+public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.Statements

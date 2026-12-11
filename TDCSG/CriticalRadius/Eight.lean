@@ -24,7 +24,7 @@ chord is the vertical line `t ↦ p* + i t`.
 ## Main statements
 
 * `TDCSG.Eight.dist_pStar_leftCenter_sq`: `|p* + 1|² = 10 - 5√2`, so `p*` lies on the boundary
-  circle of the left disk exactly at the conjectured critical radius `√(10 - 5√2)`.
+  circle of the left disk exactly at the critical radius `√(10 - 5√2)`.
 * `TDCSG.Eight.dist_pStar_rightCenter_sq`: `|p* - 1|² = 6 - 3√2`, so `p*` lies inside the right
   disk at that radius.
 * `TDCSG.Eight.applyWord_seed`: the seed word `b b a b` maps `p*` to `p* + (4√2 - 4) i`, for every

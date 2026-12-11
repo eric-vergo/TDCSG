@@ -7,19 +7,20 @@ module
 public import Mathlib.RingTheory.Algebraic.Basic
 public import TDCSG.CriticalRadius.AlgebraicityStatement
 public import TDCSG.CriticalRadius.Five
+public import TDCSG.CriticalRadius.Statements
 public import TDCSG.Finiteness
 
 /-!
 # Algebraicity of the critical radius in known cases
 
-An order with no radius giving an infinite group has critical radius zero. The fivefold critical
-radius is a root of the rational polynomial `X ^ 4 - 7 * X ^ 2 + 11`.
+An order with no radius giving an infinite group has critical radius zero. The critical radii
+for orders 5, 8, 10, and 12 satisfy monic quartic polynomials over the rationals.
 -/
 
 @[expose] public section
 
 open Polynomial
-open scoped goldenRatio
+open scoped goldenRatio Real
 
 namespace TDCSG.CriticalRadius
 
@@ -68,6 +69,42 @@ theorem isAlgebraic_criticalRadius_five : IsAlgebraic ℚ (criticalRadius 5) := 
     rw [criticalRadius_five, show (4 : ℕ) = 2 * 2 by decide, pow_mul,
       Real.sq_sqrt (by linarith [Real.goldenRatio_pos])]
     linear_combination Real.goldenRatio_sq
+
+
+private theorem isAlgebraic_of_quartic {x : ℝ} (a b : ℚ)
+    (hx : x ^ 4 - (a : ℝ) * x ^ 2 + b = 0) : IsAlgebraic ℚ x := by
+  refine ⟨X ^ 4 - C a * X ^ 2 + C b, ?_, ?_⟩
+  · intro h
+    have := congrArg (fun p : ℚ[X] ↦ p.coeff 4) h
+    norm_num [coeff_X_pow, coeff_C_mul] at this
+  · simp only [map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C]
+    exact hx
+
+/-- The critical radius at matching order eight is algebraic over the rationals. -/
+theorem isAlgebraic_criticalRadius_eight : IsAlgebraic ℚ (criticalRadius 8) := by
+  refine isAlgebraic_of_quartic 20 50 ?_
+  have hrad : 0 ≤ 10 - 5 * √(2 : ℝ) := by linarith [Eight.sqrt_two_bounds.2]
+  push_cast
+  rw [show (criticalRadius 8) ^ 4 = ((criticalRadius 8) ^ 2) ^ 2 by ring,
+    criticalRadius_eight, Real.sq_sqrt hrad]
+  nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+
+/-- The critical radius at matching order ten is algebraic over the rationals. -/
+theorem isAlgebraic_criticalRadius_ten : IsAlgebraic ℚ (criticalRadius 10) := by
+  refine isAlgebraic_of_quartic 7 11 ?_
+  push_cast
+  rw [show (criticalRadius 10) ^ 4 = ((criticalRadius 10) ^ 2) ^ 2 by ring,
+    criticalRadius_ten, Real.sq_sqrt (by linarith [Real.goldenRatio_lt_two])]
+  nlinarith only [Real.goldenRatio_sq]
+
+/-- The critical radius at matching order twelve is algebraic over the rationals. -/
+theorem isAlgebraic_criticalRadius_twelve : IsAlgebraic ℚ (criticalRadius 12) := by
+  refine isAlgebraic_of_quartic 80 148 ?_
+  have hrad : 0 ≤ 40 - 22 * √(3 : ℝ) := by linarith [Twelve.sqrt_three_bounds.2]
+  push_cast
+  rw [show (criticalRadius 12) ^ 4 = ((criticalRadius 12) ^ 2) ^ 2 by ring,
+    criticalRadius_twelve, Real.sq_sqrt hrad]
+  nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
 
 end TDCSG.CriticalRadius
 

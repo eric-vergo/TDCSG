@@ -1,12 +1,10 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude, OpenAI GPT-6.2 Astra
+Authors: Eric Vergo, Claude, OpenAI GPT-6.2 Astra, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
-public import TDCSG.CriticalRadius.Eight
-public import TDCSG.CriticalRadius.Ten
-public import TDCSG.CriticalRadius.Twelve
+public import TDCSG.CriticalRadius.EvenOrderBarriers
 
 /-!
 # Critical radii: statements
@@ -33,9 +31,10 @@ written sources are `notes/proofs/critical-radius-n8.md`, `critical-radius-n10.m
   `1 ≤ criticalRadius 12 ≤ √(40 - 22√3)`.
 * `pStar_eight_mem_sphere`, `mem_orbit_pStar_eight`; `pStar_twelve_mem_sphere`,
   `mem_orbit_pStar_twelve`: the critical points for `n = 8, 12` lie on the boundary circle at
-  the conjectured critical radius, and the seed words reach the first point of their orbits.
+  the critical radius, and the seed words reach the first point of their orbits.
 
-Whether the critical radii for `n = 8, 10, 12` equal these upper bounds is open.
+* `criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve` give the exact values.
+  The cap barrier proof of finiteness below each threshold is in `EvenOrderBarriers`.
 -/
 
 @[expose] public section
@@ -164,6 +163,26 @@ theorem criticalRadius_twelve_le : criticalRadius 12 ≤ √(40 - 22 * √3) :=
 /-- The critical radius for `n = 12` is at least `1`. -/
 theorem one_le_criticalRadius_twelve : 1 ≤ criticalRadius 12 :=
   TDCSG.one_le_criticalRadius ⟨_, infinite_GG_twelve le_rfl⟩
+
+/-! ### Exact critical radii -/
+
+/-- The critical radius at matching order eight is √(10 - 5√2). -/
+theorem criticalRadius_eight : criticalRadius 8 = √(10 - 5 * √2) :=
+  criticalRadius_eq_of_forall_finite_iff fun _ ↦
+    ⟨fun h ↦ lt_of_not_ge fun hr ↦ not_finite_iff_infinite.2 (infinite_GG_eight hr) h,
+      finite_GG_eight_of_lt⟩
+
+/-- The critical radius at matching order ten is √(4 - φ). -/
+theorem criticalRadius_ten : criticalRadius 10 = √(4 - φ) :=
+  criticalRadius_eq_of_forall_finite_iff fun _ ↦
+    ⟨fun h ↦ lt_of_not_ge fun hr ↦ not_finite_iff_infinite.2 (infinite_GG_ten hr) h,
+      finite_GG_ten_of_lt⟩
+
+/-- The critical radius at matching order twelve is √(40 - 22√3). -/
+theorem criticalRadius_twelve : criticalRadius 12 = √(40 - 22 * √3) :=
+  criticalRadius_eq_of_forall_finite_iff fun _ ↦
+    ⟨fun h ↦ lt_of_not_ge fun hr ↦ not_finite_iff_infinite.2 (infinite_GG_twelve hr) h,
+      finite_GG_twelve_of_lt⟩
 
 end TDCSG.CriticalRadius
 

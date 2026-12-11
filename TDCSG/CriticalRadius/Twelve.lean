@@ -24,7 +24,7 @@ is the line `u ↦ p* + u V` in the direction `V = ζ⁵ + ζ⁶ = -(1 + √3/2)
 ## Main statements
 
 * `TDCSG.Twelve.dist_pStar_leftCenter_sq`: `|p* + 1|² = 40 - 22√3`, so `p*` lies on the boundary
-  circle of the left disk exactly at the conjectured critical radius `√(40 - 22√3)`.
+  circle of the left disk exactly at the critical radius `√(40 - 22√3)`.
 * `TDCSG.Twelve.dist_pStar_rightCenter_sq`: `|p* - 1|² = 32 - 18√3`.
 * `TDCSG.Twelve.applyWord_seed`: the seed word `b a b b a a` maps `p*` to `p* + (14 - 8√3) V`,
   for every `r ≥ √(40 - 22√3)`; so this point lies in the orbit of `p*`.
