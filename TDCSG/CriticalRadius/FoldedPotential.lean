@@ -40,15 +40,13 @@ private theorem switch_eq_zeta_mul {n k : ℕ} {d e : ℂ}
   rw [← h, ← mul_assoc, mul_comm (FoldedWalk.zeta n ^ k),
     FoldedWalk.factor_pow_mul_zeta_pow, one_mul]
 
-private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ → ℝ}
-    (hpotential : ∀ ε > 0, HasFoldedPotential n r ε weight) {p : ℂ} {a c : ℕ → ℂ}
+private theorem exists_abs_sum_le_of_hasFoldedPotential {n : ℕ} {r ε : ℝ}
+    {weight : ℂ → ℝ} (hpotential : HasFoldedPotential n r ε weight) {p : ℂ} {a c : ℕ → ℂ}
     {k : ℕ → ℕ} (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r) (hswitch : ∀ i, c (i + 1) ≠ c i)
     (hstep : ∀ i, a (i + 1) - a i = FoldedWalk.zeta n ^ k i * (c (i + 1) - c i)) :
-    Tendsto (fun m : ℕ ↦
-      (∑ i ∈ Finset.range m, (c (i + 1) - c i).re * weight (FoldedWalk.zeta n ^ k i)) /
-        (m : ℝ))
-      atTop (𝓝 0) := by
+    ∃ B : ℝ, ∀ m : ℕ, |∑ i ∈ Finset.range m,
+      (c (i + 1) - c i).re * weight (FoldedWalk.zeta n ^ k i)| ≤ B + (m : ℝ) * (2 * ε) := by
   let w (i : ℕ) := FoldedWalk.zeta n ^ k i
   let z (i : ℕ) := -c i * (p - a i) / 2
   have hc (i : ℕ) : c i = -1 ∨ c i = 1 := by
@@ -73,9 +71,7 @@ private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ 
     dsimp only [z]
     rw [halt i]
     linear_combination (-1 / 2 : ℂ) * hmul
-  rw [Metric.tendsto_atTop]
-  intro δ hδ
-  obtain ⟨F, B, hB, happrox⟩ := hpotential (δ / 4) (by positivity)
+  obtain ⟨F, B, hB, happrox⟩ := hpotential
   -- The sign of the centre turns the sum of endpoint potentials into a difference.
   let U (i : ℕ) := 2 * (c i).re * F (z i)
   let E (i : ℕ) := (c (i + 1) - c i).re * weight (w i) - (U (i + 1) - U i)
@@ -83,9 +79,9 @@ private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ 
   have hU (i : ℕ) : |U i| ≤ 2 * B := by
     simpa only [U, abs_mul, habs_two, habs, mul_one] using
       mul_le_mul_of_nonneg_left (hB _ (hz i)) (by norm_num : (0 : ℝ) ≤ 2)
-  have hE (i : ℕ) : |E i| ≤ 2 * (δ / 4) := by
+  have hE (i : ℕ) : |E i| ≤ 2 * ε := by
     have he := happrox (k i) (z i) (hz i) (by rw [← hfold i]; exact hz _)
-    change |F (z i) + F (w i - z i) - weight (w i)| ≤ δ / 4 at he
+    change |F (z i) + F (w i - z i) - weight (w i)| ≤ ε at he
     rw [← hfold i] at he
     have hre : (c i).re = -(c (i + 1)).re := by rw [halt i, neg_re, neg_neg]
     have herror : E i = (-2 * (c (i + 1)).re) *
@@ -96,7 +92,7 @@ private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ 
     rw [herror, abs_mul, abs_mul, abs_neg, habs_two, habs, mul_one]
     exact mul_le_mul_of_nonneg_left he (by norm_num)
   have hsum (m : ℕ) : |∑ i ∈ Finset.range m, (c (i + 1) - c i).re * weight (w i)| ≤
-      4 * B + (m : ℝ) * (2 * (δ / 4)) := by
+      4 * B + (m : ℝ) * (2 * ε) := by
     have htel : (∑ i ∈ Finset.range m, (c (i + 1) - c i).re * weight (w i)) =
         (U m - U 0) + ∑ i ∈ Finset.range m, E i := by
       rw [← Finset.sum_range_sub U, ← Finset.sum_add_distrib]
@@ -107,19 +103,129 @@ private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ 
       _ ≤ |U m - U 0| + |∑ i ∈ Finset.range m, E i| := abs_add_le _ _
       _ ≤ (|U m| + |U 0|) + ∑ i ∈ Finset.range m, |E i| :=
         add_le_add (abs_sub _ _) (Finset.abs_sum_le_sum_abs _ _)
-      _ ≤ (2 * B + 2 * B) + ∑ _i ∈ Finset.range m, 2 * (δ / 4) :=
+      _ ≤ (2 * B + 2 * B) + ∑ _i ∈ Finset.range m, 2 * ε :=
         add_le_add (add_le_add (hU _) (hU _)) (Finset.sum_le_sum fun i _ ↦ hE i)
       _ = _ := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; ring
-  obtain ⟨M, hM⟩ := exists_nat_gt (4 * B / (δ / 2))
+  exact ⟨4 * B, hsum⟩
+
+private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ → ℝ}
+    (hpotential : ∀ ε > 0, HasFoldedPotential n r ε weight) {p : ℂ} {a c : ℕ → ℂ}
+    {k : ℕ → ℕ} (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r) (hswitch : ∀ i, c (i + 1) ≠ c i)
+    (hstep : ∀ i, a (i + 1) - a i = FoldedWalk.zeta n ^ k i * (c (i + 1) - c i)) :
+    Tendsto (fun m : ℕ ↦
+      (∑ i ∈ Finset.range m, (c (i + 1) - c i).re * weight (FoldedWalk.zeta n ^ k i)) /
+        (m : ℝ))
+      atTop (𝓝 0) := by
+  rw [Metric.tendsto_atTop]
+  intro δ hδ
+  obtain ⟨B, hsum⟩ := exists_abs_sum_le_of_hasFoldedPotential (hpotential (δ / 4) (by positivity))
+    hcenter hactive hswitch hstep
+  obtain ⟨M, hM⟩ := exists_nat_gt (B / (δ / 2))
   refine ⟨max 1 M, fun m hm ↦ ?_⟩
   have hm₀ : 0 < (m : ℝ) := by
     exact_mod_cast Nat.zero_lt_one.trans_le ((le_max_left 1 M).trans hm)
   have hmM : (M : ℝ) ≤ m := by exact_mod_cast (le_max_right 1 M).trans hm
-  have hBsmall : 4 * B < (δ / 2) * (m : ℝ) := by
+  have hBsmall : B < (δ / 2) * (m : ℝ) := by
     rw [mul_comm (δ / 2), ← div_lt_iff₀ (by positivity : 0 < δ / 2)]
     exact hM.trans_le hmM
   rw [Real.dist_eq, sub_zero, abs_div, abs_of_pos hm₀, div_lt_iff₀ hm₀]
   exact (hsum m).trans_lt (by linarith only [hBsmall])
+
+open scoped Classical in
+private theorem hasFoldedPotential_eqWeight {n j : ℕ} {r : ℝ} (hn : n ≠ 0) (hj : j ≤ n)
+    (hpotential : HasFoldedPotential n r 0 unitWeight) :
+    HasFoldedPotential n r 0 (fun w ↦ if w = FoldedWalk.zeta n ^ j then 1 else 0) := by
+  obtain ⟨F, B, hB, happrox⟩ := hpotential
+  let v := FoldedWalk.zeta n ^ (n - j)
+  have hvnorm : ‖v‖ = 1 := by
+    simp [v, FoldedWalk.zeta, norm_pow, Letter.norm_factor]
+  have hvunit : v * FoldedWalk.zeta n ^ j = 1 := by
+    dsimp only [v]
+    rw [← pow_add, Nat.sub_add_cancel hj, FoldedWalk.zeta_pow_order hn]
+  have hvne : v ≠ 0 := left_ne_zero_of_mul (hvunit.trans_ne one_ne_zero)
+  refine ⟨fun z ↦ F (v * z), B, fun z hz ↦ hB _ ?_, ?_⟩
+  · simpa only [norm_mul, hvnorm, one_mul] using hz
+  · intro k z hz hstep
+    have he : FoldedWalk.zeta n ^ (n - j + k) = v * FoldedWalk.zeta n ^ k := pow_add ..
+    have htarget : unitWeight (FoldedWalk.zeta n ^ (n - j + k)) =
+        if FoldedWalk.zeta n ^ k = FoldedWalk.zeta n ^ j then 1 else 0 := by
+      have h : v * FoldedWalk.zeta n ^ k = 1 ↔ FoldedWalk.zeta n ^ k = FoldedWalk.zeta n ^ j :=
+        ⟨fun h ↦ mul_left_cancel₀ hvne (h.trans hvunit.symm), fun h ↦ h ▸ hvunit⟩
+      simp only [he, unitWeight, h]
+    have hrotate : FoldedWalk.zeta n ^ (n - j + k) - v * z =
+        v * (FoldedWalk.zeta n ^ k - z) := by rw [he, mul_sub]
+    have hp := happrox (n - j + k) (v * z)
+      (by simpa only [norm_mul, hvnorm, one_mul] using hz)
+      (by simpa only [hrotate, norm_mul, hvnorm, one_mul] using hstep)
+    simpa only [hrotate, htarget] using hp
+
+/-- An exact bounded potential counting the rotation factor `1` forces the matching
+two-disk group to be finite. -/
+theorem finite_GG_of_hasFoldedPotential_unitWeight {n : ℕ} {r : ℝ} (hn : n ≠ 0)
+    (hpotential : HasFoldedPotential n r 0 unitWeight) : Finite (GG n n r r) := by
+  classical
+  refine not_infinite_iff_finite.1 fun hinf ↦ ?_
+  obtain ⟨p, a, c, ha, hcenter, hactive, hstep, hswitch⟩ :=
+    exists_infinite_switch_walk_of_infinite_GG hn hinf
+  choose k hk using hstep
+  have hstep' (i : ℕ) : a (i + 1) - a i = FoldedWalk.zeta n ^ k i * (c (i + 1) - c i) :=
+    switch_eq_zeta_mul (hk i)
+  let w (i : ℕ) : ℂ := FoldedWalk.zeta n ^ k i
+  let W : Finset ℂ := (Finset.range n).image (fun j ↦ FoldedWalk.zeta n ^ j)
+  have hw (i : ℕ) : w i ∈ W := by
+    dsimp only [w]
+    rw [pow_eq_pow_mod (k i) (FoldedWalk.zeta_pow_order hn)]
+    exact Finset.mem_image_of_mem _ (Finset.mem_range.2 (Nat.mod_lt _ (Nat.pos_of_ne_zero hn)))
+  let s (i : ℕ) : ℤ := if c i = leftCenter then -1 else 1
+  have hs (i : ℕ) : (s i : ℂ) = c i := by
+    rcases hcenter i with hc | hc
+    · simp [s, hc, leftCenter]
+    · norm_num [s, mem_singleton_iff.1 hc, leftCenter, rightCenter]
+  have hsre (i : ℕ) : (s i : ℝ) = (c i).re := by
+    simpa only [intCast_re] using congrArg Complex.re (hs i)
+  let D (u : ℂ) (m : ℕ) : ℤ :=
+    ∑ i ∈ Finset.range m, if w i = u then s (i + 1) - s i else 0
+  -- The exact telescoping bound confines each signed count to a finite integer interval.
+  have hD (u : ℂ) (hu : u ∈ W) : (range (D u)).Finite := by
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hu
+    obtain ⟨B, hB⟩ := exists_abs_sum_le_of_hasFoldedPotential
+      (hasFoldedPotential_eqWeight hn (Finset.mem_range.1 hj).le hpotential)
+      hcenter hactive hswitch hstep'
+    refine (finite_Icc (-⌈B⌉) ⌈B⌉).subset ?_
+    rintro _ ⟨m, rfl⟩
+    have hcast : (D (FoldedWalk.zeta n ^ j) m : ℝ) =
+        ∑ i ∈ Finset.range m, (c (i + 1) - c i).re *
+          (if w i = FoldedWalk.zeta n ^ j then 1 else 0) := by
+      dsimp only [D]
+      rw [Int.cast_sum]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      by_cases h : w i = FoldedWalk.zeta n ^ j <;> simp [h, hsre, sub_re]
+    have h := hB m
+    rw [mul_zero, mul_zero, add_zero] at h
+    apply abs_le.mp
+    refine (Int.cast_le (R := ℝ)).mp ?_
+    rw [Int.cast_abs, hcast]
+    exact h.trans (Int.le_ceil B)
+  have hsum (m : ℕ) : a m - a 0 = ∑ u ∈ W, u * (D u m : ℂ) := by
+    simp only [D, Int.cast_sum, Finset.mul_sum]
+    rw [Finset.sum_comm, ← Finset.sum_range_sub a m]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [hstep' i, Finset.sum_eq_single (w i)]
+    · simp [w, hs]
+    · intro u _ hu
+      simp [Ne.symm hu]
+    · exact fun hn ↦ (hn (hw i)).elim
+  -- The finitely many signed counts determine the pulled-back centre.
+  let T : Set (W → ℤ) := Set.pi univ fun u ↦ range (D u)
+  have hT : T.Finite := Set.Finite.pi fun u ↦ hD u u.2
+  let f (d : W → ℤ) : ℂ := a 0 + ∑ u ∈ W.attach, (u : ℂ) * (d u : ℂ)
+  refine ha ((hT.image f).subset ?_)
+  rintro _ ⟨m, rfl⟩
+  refine ⟨fun u ↦ D u m, fun _ _ ↦ mem_range_self m, ?_⟩
+  dsimp only [f]
+  rw [Finset.sum_attach W (f := fun u ↦ u * (D u m : ℂ)), ← hsum]
+  abel
 
 /-- Arbitrarily accurate potentials for the unit weight imply signed switch balance. -/
 theorem signedSwitchBalance_of_hasFoldedPotential {n : ℕ} {r : ℝ}
