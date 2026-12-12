@@ -11,6 +11,13 @@ contacts on a critical circle. For a nondense covering subgroup, small shifts al
 an obstruction to moving the phase line. If the squared critical radius lies in the rotation
 field, either case gives two contacts with a center in that field.
 
+Bounded auxiliary coordinates give another criterion. If a critical walk has a finite coset
+cover with jointly dense offsets and a jointly proper integer height, it gives three
+physical contacts and forces the radius to be algebraic. With at least one auxiliary
+coordinate, every translate of a subgroup with a proper integer height in the plane meets
+the walk's range in finitely many distinct points.
+[Transverse criterion](#bounded-transverse-offsets)
+
 ## The coset walk
 
 For $n>0$, write $q=\exp(-2\pi i/n)$ and $r=r_c(n)$. A phase $p$, pulled-back centers
@@ -129,6 +136,119 @@ algebraic. The representatives and subgroup elements in the coset cover may be a
 complex numbers.
 [Lean coset-walk and algebraicity theorems](../TDCSG/CriticalRadius/CosetWalk.lean) ·
 [Algebraic circumcenters](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+
+## Bounded transverse offsets
+
+Let $n>0$ and let $a_i$ be the pulled-back centers of an infinite-range normalized switch
+walk at $r=r_c(n)$. Suppose $H\le\mathbb C$ is an additive subgroup, $h:H\to\mathbb Z$
+and $w:H\to\mathbb R^k$ are additive, and a finite set $A\subset\mathbb C$ and a bound $B$
+give a representation $a_i=b_i+z_i$ with $b_i\in A$, $z_i\in H$ and $\|w(z_i)\|_\infty\le B$
+at every step. The two hypotheses on the subgroup concern the joint map
+$F(z)=(z,w(z))$.
+
+- **Joint density.** The range of $F$ is dense in $\mathbb C\times\mathbb R^k$.
+- **Joint properness of the height.** For all bounds $L,R$, only finitely many $z\in H$ satisfy
+  $|h(z)|\le L$, $|z|\le R$ and $\|w(z)\|_\infty\le R$.
+
+Under these hypotheses there is a circle of radius $r$ through three distinct points
+$0,2u,2v$ with $u,v\in\mathbb Z[q]$. In particular $r$ is algebraic. Taking $k=0$
+recovers the criterion for a dense subgroup with a proper integer height in the plane.
+[Lean criterion and three contacts](../TDCSG/CriticalRadius/TransverseWalk.lean)
+
+The phase distance is the largest of the physical distance and the absolute differences
+in the auxiliary coordinates. Joint properness makes $H$ countable by covering it
+with countably many finite sets with bounded height and coordinates. Choose a positive
+rescaling factor $t$ with $tB<r$ such that no difference $t(w(z)_j-w(z')_j)$ equals
+$2r$ for any $z,z'\in H$ and coordinate $j$. Each ordered pair and coordinate
+excludes at most one factor, so only countably many factors are forbidden. The
+inequality $tB<r$ allows an open interval of positive factors, since an infinite-range
+walk requires $r>0$. The rescaling preserves joint density and properness.
+
+The strip graph has the same edges and heights as the plane graph. Give $(b,z,c)$ center
+$(b+z,t w(z))$ and start at phase $(p,0)$, where $p$ is the original phase. The auxiliary
+bound makes the entire lifted walk active there. Joint properness gives finiteness for
+active vertices in bounded height intervals and hence unbounded height along the walk,
+after negating $h$ if necessary. Adding a fixed offset to the vertices gives a translation.
+The density and properness argument in the plane works in the joint space and gives
+translations approximating every joint shift at arbitrarily large positive heights. The
+strip persistence proof applies because closed balls in this finite-dimensional phase
+space are compact. A smaller product radius gives a smaller physical radius, and evaluation
+at the physical phase gives an infinite orbit by the same finite-fiber and edge arguments.
+[Lean strip graph and translations](../TDCSG/CriticalRadius/CosetWalk.lean) ·
+[Lean persistence in proper phase spaces](../TDCSG/CriticalRadius/Strip.lean)
+
+A product contact has distance $r$ in the physical factor or in an auxiliary
+coordinate. In each auxiliary coordinate at most one of the two opposing faces has
+contacts at a given phase, since their coordinate values would differ by $2r$. Move
+that coordinate slightly away from any contacts on that side. The independent physical
+perturbation removes all reachable physical contacts whenever there are at most two
+distinct physical centers at distance $r$. If this were possible for every phase and
+source, the combined perturbation would remove all reachable product contacts and
+persistence would contradict criticality. Thus there are three distinct physical contact centers reachable from a
+common source in the underlying graph. Their pairwise differences lie in $2\mathbb Z[q]$
+by the switch equations. Translation and the circumcenter formula give the claimed
+circle and algebraicity.
+[Lean rescaling and contact perturbations](../TDCSG/CriticalRadius/TransverseContacts.lean)
+
+If the candidate radius equals $r_c(7)$, the order-seven contact obstruction excludes this
+cover for every $k$. A circle of the candidate radius can contain at most two distinct
+points of a translate of $2\mathbb Z[q]$.
+[Lean obstruction for transverse covers](../TDCSG/CriticalRadius/SevenContacts.lean) ·
+[Candidate-radius contacts](seven-candidate.md#boundary-contacts-at-the-candidate-radius)
+
+## Finite intersections with proper-height cosets
+
+For $k>0$, the joint hypotheses also constrain any bounded sequence $a_i$ with the same
+coset cover and auxiliary bound. Let $D\le\mathbb C$ be any additive subgroup with an
+additive height $g:D\to\mathbb Z$ proper in the plane, meaning each set with bounded
+$|g|$ and bounded physical norm is finite. For every $x\in\mathbb C$ the range of $a_i$
+meets $x+D$ in finitely many distinct points. In particular, an infinite-range sequence
+of this kind visits infinitely many distinct cosets of every such $D$. The covering
+subgroup is $H$ and the separation statement applies to all such $D$, whether dense or
+nondense.
+[Lean finite intersections and infinite coset range](../TDCSG/CriticalRadius/TransverseCosets.lean)
+
+The proof uses uniformly bounded lifts of integer multiples. For an additive map $f$
+into a finite-dimensional real normed space and an integer height $g$, suppose elements
+with bounded $f$-image have arbitrarily large absolute height. Then some nonzero integer
+$m$ has the property that every multiple $\ell m$ is the height of an element whose
+$f$-image lies in one fixed ball. To see this, take the linear subspace of directions whose
+entire real lines stay within bounded distance of $f(\ker g)$. The subspace contains
+$f(\ker g)$ by rounding scalar multiples to integers, and it is closed by finite
+dimensionality. For any element $b$ with nonzero height, choose elements $a$ with bounded
+$f(a)$ and arbitrarily large $|g(a)|$. The height-zero elements $g(a)b-g(b)a$ show after
+division by $g(a)$ that $f(b)$ belongs to the subspace. Approximate $\ell f(b)$ by a
+height-zero image with uniform error and subtract the corresponding kernel element from
+$\ell b$. This gives the lifts with $m=g(b)$.
+[Lean bounded lifts](../TDCSG/ForMathlib/BoundedLifts.lean)
+
+Suppose $J=H\cap D$ contains infinitely many points in a fixed joint ball. Joint
+properness makes their $|h|$ unbounded. Apply the bounded-lift result to $F$ and $h$
+restricted to $J$. For any $z\in H$ with $\|F(z)\|<1$, use a bounded lift $u\in J$ of
+$m h(z)$. Then $m z-u$ has height zero and uniformly bounded joint norm, so it ranges
+over a finite set. Thus $mF(z)$ belongs to one of finitely many translates of $F(J)$.
+By joint density of $F(H)$, the closure of $F(J)$ has finitely many translates covering
+a neighborhood of zero. One translate has interior, since a finite union of closed sets
+with empty interior has empty interior. The closure of $F(J)$ is therefore an open
+subgroup of the connected joint space and equals the entire space.
+
+Now use properness of $g$ in the plane. The same infinite jointly bounded set in $J$
+has unbounded $|g|$. Apply bounded lifts to $F$ and $g$ on $J$, with resulting nonzero
+integer $m'$. For every $z\in J$ with $|z|<1$, subtract the bounded lift of $m'g(z)$
+from $m'z$. This leaves an element of the $g$-kernel in a fixed physical ball, a finite
+set by properness in the plane. Its auxiliary coordinates and those of the lifts are
+bounded, so $w(z)$ is uniformly bounded for all $z\in J$ with $|z|<1$. For $k>0$ this
+contradicts joint density of $F(J)$, which requires points in the physical unit ball
+with arbitrarily large auxiliary norm. Thus $H\cap D$ has finite intersection with
+each jointly bounded window.
+
+To pass to translates, fix one representative $b\in A$. If $b+H$ and $x+D$ have a
+common range point with offset satisfying the auxiliary bound, subtract that point
+from every other range point in $x+D$ represented by $b$. These differences lie in
+$H\cap D$ and are bounded in both physical and auxiliary coordinates. They form a finite
+set, and taking the union over the finitely many representatives proves the result.
+[Lean density of a subgroup with an infinite bounded window](../TDCSG/ForMathlib/BoundedLifts.lean) ·
+[Lean separation argument](../TDCSG/CriticalRadius/TransverseCosets.lean)
 
 ## Shifts along a line for a nondense subgroup
 

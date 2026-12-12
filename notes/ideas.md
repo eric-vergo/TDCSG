@@ -179,22 +179,6 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
 ## Other open questions
 
-**Strip persistence in higher rank.** For a lifted lattice walk confined to a bounded tube
-around an irrational line, first restrict to the rational envelope, the smallest subspace
-spanned by rational vectors that contains the line. Its image in the physical plane is
-either the plane or a line in an algebraic direction. Include the centers of bounded
-transverse windows in the phase and use a weighted product sup metric, with one physical
-factor and one real interval factor for each transverse coordinate.
-
-Extend the persistence argument if bounded height and bounded coordinates give finitely many
-states and translations approximate joint phase shifts at arbitrarily large positive heights.
-In each auxiliary coordinate, choose an interval half-width that avoids half the distance
-between any two distinct projected centers. Then the opposing sides in that coordinate cannot
-both be contacts at one phase. A small shift away from the contacting side in each auxiliary
-coordinate leaves the perturbation in the physical factor free. Test persistence with smaller
-physical radii and fixed auxiliary widths, or with slack in the auxiliary widths where needed.
-[Strip persistence](strip-persistence.md)
-
 1. **The rank conjecture for $n = 7$.** The exact threshold data stop just short of a second period
    of the origin's pattern; testing rank 2 needs deeper orbits (some $2 \cdot 10^9$ points) or a seed
    whose orbit grows through many thresholds ([`rank-conjecture.md`](rank-conjecture.md)).
@@ -349,11 +333,33 @@ physical radii and fixed auxiliary widths, or with slack in the auxiliary widths
 
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
    switch walk at the critical radius implies algebraicity if the covering subgroup has a
-   proper integer height. Every larger radius has such a cover. At the order-seven
-   candidate, the contact obstruction would exclude both dense and nondense covers if the
-   candidate were critical. Can other orders be handled by constructing a switch walk with
-   a finite coset cover and a proper integer height at the critical radius?
-   [Threshold and order-seven equivalence](coset-threshold.md)
+   proper integer height in the plane. Every larger radius has such a cover. An additional
+   criterion allows bounded auxiliary coordinates with joint density and joint properness.
+   In positive auxiliary dimension each proper-height coset in the plane meets such a walk
+   in only finitely many distinct centers. At order seven, equality with the candidate
+   would exclude both types of cover. Can other orders be handled by constructing a critical
+   walk with either cover? For a lifted lattice walk confined to a bounded tube around
+   an irrational line, seek the coordinate maps in the smallest subspace spanned by
+   rational vectors that contains the line.
+   [Threshold and order-seven equivalence](coset-threshold.md) ·
+   [Bounded transverse offsets](strip-persistence.md#bounded-transverse-offsets)
+
+   **Removing joint density from the transverse criterion.** For the image of
+   $z\mapsto(z,w(z))$, take the real span $W$ of the sufficiently small joint shifts.
+   The span stabilizes as the cutoff decreases, by finite dimensionality. Test a reduction
+   using bases of arbitrarily small joint shifts in $W$. Rounding the coefficients of an
+   expansion in such a basis should approximate any vector in $W$ by joint shifts in $W$.
+   A finite cover of the bounded lifted offsets by small balls should then place them in
+   finitely many cosets of $W$, since differences in a small enough ball belong to $W$.
+
+   If the physical projection of $W$ is the plane, try choosing coordinates on $W$
+   with the physical projection as the first factor and adapting the product argument.
+   If the projection is a line, align that line horizontally and try extending the
+   `Movable` condition for horizontal phase lines to include auxiliary-coordinate
+   perturbations. The reduction and the product persistence argument for this line
+   case remain open.
+   [Product strip persistence](strip-persistence.md#bounded-transverse-offsets) ·
+   [Horizontal phase movement](../TDCSG/CriticalRadius/LineStrip.lean)
 
    **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
    parallel line slices, the switches act as partial translations on intervals. Integrate
