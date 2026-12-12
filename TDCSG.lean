@@ -48,6 +48,7 @@ public import TDCSG.CriticalRadius.IntervalExamples
 public import TDCSG.CriticalRadius.IntervalForest
 public import TDCSG.CriticalRadius.IntervalLimit
 public import TDCSG.CriticalRadius.IntervalOrbit
+public import TDCSG.CriticalRadius.IntervalPersistence
 public import TDCSG.CriticalRadius.IntervalShape
 public import TDCSG.CriticalRadius.IntervalSystem
 public import TDCSG.CriticalRadius.IntervalTransport

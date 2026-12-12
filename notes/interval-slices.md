@@ -2,8 +2,9 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-Lean verifies the [fixed-window bound](../TDCSG/CriticalRadius/IntervalAnchors.lean).
-The persistence argument and its application below are written proofs outside Lean.
+Lean verifies the [fixed-window bound](../TDCSG/CriticalRadius/IntervalAnchors.lean) and
+[persistence of infinite components](../TDCSG/CriticalRadius/IntervalPersistence.lean).
+The application to normalized two-disk switches below is a written proof outside Lean.
 The [covered interval-walk theorem](interval-walks.md) is a separate Lean result.
 
 ## The interval graph
