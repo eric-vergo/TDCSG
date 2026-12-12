@@ -29,6 +29,11 @@ def linePoint (x y : ℝ) : ℂ := (x : ℂ) + (y : ℂ) * I
 
 @[simp] theorem linePoint_im (x y : ℝ) : (linePoint x y).im = y := by simp [linePoint]
 
+/-- Subtracting a real shift from a line phase changes its horizontal coordinate. -/
+theorem linePoint_sub_of_im_eq_zero (x y : ℝ) {z : ℂ} (hz : z.im = 0) :
+    linePoint x y - z = linePoint (x - z.re) y := by
+  apply Complex.ext <;> simp [Complex.sub_re, Complex.sub_im, hz]
+
 /-- On the horizontal line at height `y`, each phase has at most two distinct contacts. If
 two contacts lie on opposite sides, then `d` points toward their average height. -/
 structure Movable (S : Set ℂ) (y r d : ℝ) : Prop where
@@ -52,6 +57,12 @@ theorem dist_linePoint_sq (x y : ℝ) (a : ℂ) :
     dist (linePoint x y) a ^ 2 = (x - a.re) ^ 2 + (y - a.im) ^ 2 := by
   rw [dist_eq_norm, Complex.sq_norm]
   simp only [normSq_apply, sub_re, sub_im, linePoint_re, linePoint_im, pow_two]
+
+/-- The horizontal coordinate parametrizes the line of phases isometrically. -/
+theorem isometry_linePoint (y : ℝ) : Isometry (fun x : ℝ ↦ linePoint x y) := by
+  refine isometry_iff_dist_eq.2 fun x z ↦ ?_
+  rw [Real.dist_eq, ← sq_eq_sq₀ dist_nonneg (abs_nonneg _), dist_linePoint_sq]
+  simp
 
 /-- The horizontal coordinate of the perpendicular bisector at height `y`. -/
 noncomputable def bisectorRe (a b : ℂ) (y : ℝ) : ℝ :=

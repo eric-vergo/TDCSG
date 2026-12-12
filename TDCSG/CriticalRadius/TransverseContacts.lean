@@ -47,7 +47,9 @@ theorem exists_pos_smul_lt_avoiding_coordinate_contacts {X : Type*} [Countable X
       linarith only [hr, h]
     exact ⟨(u, v, j), ((eq_div_iff hn).2 h).symm⟩
 
-private theorem exists_nearby_avoiding_coordinate_contacts {V : Type*} {k : ℕ}
+/-- With no opposing coordinate contacts, an arbitrarily small perturbation deactivates
+all auxiliary contacts at the original phase. -/
+theorem exists_nearby_avoiding_coordinate_contacts {V : Type*} {k : ℕ}
     (w : V → Fin k → ℝ) {r : ℝ} (hr : 0 < r)
     (hsep : ∀ u v : V, ∀ j, w u j - w v j ≠ 2 * r)
     (x : Fin k → ℝ) {ε : ℝ} (hε : 0 < ε) :
