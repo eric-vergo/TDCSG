@@ -331,22 +331,23 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    applied in two rotated coordinates.
    [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
-8. **Three critical contacts from a coset walk.** A normalized walk at the critical radius
-   that visits infinitely many pulled-back centers forces three points of twice the integral
-   rotation ring onto a circle of that radius if its centers lie in finitely many translates
-   of a dense additive subgroup with a proper integer height. This gives algebraicity and
-   conditionally rules out such a coset cover at the order-seven candidate.
+8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
+   switch walk at the critical radius implies algebraicity if the covering subgroup has a
+   proper integer height. For a dense subgroup the proof gives three contacts in twice
+   the integral rotation ring on a critical circle. This conditionally rules out the dense
+   case at the order-seven candidate. For a nondense subgroup a refinement gives shifts
+   along an algebraic line, and a phase perturbation preserves unbounded paths below a
+   transcendental radius. Can every remaining order be handled by constructing a switch
+   walk with a finite coset cover and a proper integer height?
    [Proof and Lean references](strip-persistence.md)
 
-   One proposed extension uses subgroup shifts dense along an algebraic line. Rotate it to
-   the horizontal axis and consider disk slices at fixed transverse coordinate $y$. If two
-   contacts at one horizontal coordinate have opposite horizontal slopes, equality of squared
-   distances makes that horizontal coordinate an affine function of $y$. The squared contact
-   radius is then $Q(y)$ for a quadratic $Q$ with algebraic coefficients and positive leading
-   coefficient, for algebraic disk centers. A transcendental radius forces $y$ to be
-   transcendental, so every such quadratic at that $y$ is the same. Moving $y$ toward the
-   vertex of $Q$ opens an overlap for each formerly touching pair of intervals. Seek left and
-   right witnesses giving uniform bridges at a smaller radius by compactness.
+   **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
+   parallel line slices, the switches act as partial translations on intervals. Integrate
+   the reciprocal of component size over the intervals, using zero for infinite
+   components. When all components are finite, compare the integral with the number of
+   previously disconnected intervals that a newly activated endpoint joins. Does shrinking
+   every interval by the same margin stabilize those counts near a critical slice and
+   force an algebraic relation among its interval widths?
 
    Another proposed extension uses walks confined to bounded transverse windows in higher rank.
    Include the window centers among the phase coordinates and look for a persistence argument

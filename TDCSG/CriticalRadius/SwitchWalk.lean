@@ -8,6 +8,7 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TDCSG.CriticalRadius.CosetWalk
 import TDCSG.CriticalRadius.Algebraicity
 import TDCSG.CriticalRadius.FrameThreshold
+import TDCSG.CriticalRadius.LineWalk
 import TDCSG.CriticalRadius.StrictOrbit
 
 /-!
@@ -291,6 +292,42 @@ theorem exists_infinite_switch_walk_of_not_isAlgebraic_criticalRadius {n : ℕ}
   refine ⟨p, a, c, hinf, hcenter, hactive, hstep, fun H h hdense hproper ↦ ?_⟩
   exact infinite_coset_range_of_not_isAlgebraic_criticalRadius hr H h hdense hproper
     hinf hcenter hactive hstep
+
+/-- At a nonalgebraic critical radius, every infinite-range switch walk visits infinitely
+many cosets of every subgroup with a proper integer height. -/
+theorem infinite_coset_range_of_not_isAlgebraic_criticalRadius_of_proper_height {n : ℕ}
+    (hr : ¬ IsAlgebraic ℚ (criticalRadius n))
+    (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (range fun i ↦ (a i : ℂ ⧸ H)).Infinite := by
+  have hn : n ≠ 0 := by
+    intro hzero
+    exact hr (isAlgebraic_criticalRadius_of_mem_small_orders (by simp [hzero]))
+  apply (infinite_coset_range_iff_not_finite_cover H a).2
+  rintro ⟨A, hA⟩
+  exact hr (isAlgebraic_criticalRadius_of_finite_coset_cover hn A H h hproper
+    hinf hA hcenter hactive hstep)
+
+/-- A nonalgebraic critical radius admits one switch walk that visits infinitely many
+cosets of every subgroup with a proper integer height. -/
+theorem exists_infinite_switch_walk_of_not_isAlgebraic_criticalRadius_with_proper_height {n : ℕ}
+    (hr : ¬ IsAlgebraic ℚ (criticalRadius n)) :
+    ∃ (p : ℂ) (a c : ℕ → ℂ), (range a).Infinite ∧
+      (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
+      (∀ i, dist p (a i) ≤ criticalRadius n) ∧
+      (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+      ∀ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+        (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) →
+        (range fun i ↦ (a i : ℂ ⧸ H)).Infinite := by
+  obtain ⟨p, a, c, hinf, hcenter, hactive, hstep, _⟩ :=
+    exists_infinite_switch_walk_of_not_isAlgebraic_criticalRadius hr
+  exact ⟨p, a, c, hinf, hcenter, hactive, hstep, fun H h hproper ↦
+    infinite_coset_range_of_not_isAlgebraic_criticalRadius_of_proper_height hr H h hproper
+      hinf hcenter hactive hstep⟩
 
 end TDCSG.CriticalRadius
 

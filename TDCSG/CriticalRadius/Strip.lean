@@ -166,6 +166,20 @@ theorem exists_last_entrance (h : G.Path P u v) {k : ℤ}
 
 end Path
 
+/-- A walk in active vertices with heights unbounded above gives unbounded active reach
+from its first vertex. -/
+theorem reachesUnbounded_of_walk {p : ℂ} {r : ℝ} (v : ℕ → V)
+    (hv : ∀ i, G.Active p r (v i)) (hstep : ∀ i, G.Adj (v i) (v (i + 1)))
+    (hunbounded : ¬ BddAbove (range fun i ↦ G.height (v i))) :
+    G.ReachesUnbounded p r (v 0) := by
+  have hpath (i : ℕ) : G.Path (G.Active p r) (v 0) (v i) := by
+    induction i with
+    | zero => exact .nil (hv 0)
+    | succ i ih => exact ih.trans (.cons (hv i) (hstep i) (.nil (hv (i + 1))))
+  intro L
+  obtain ⟨_, ⟨i, rfl⟩, hi⟩ := not_bddAbove_iff.1 hunbounded L
+  exact ⟨v i, hi.le, hpath i⟩
+
 namespace Translation
 
 variable {G} (T : G.Translation)

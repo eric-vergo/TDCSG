@@ -41,6 +41,12 @@ structure Movable (S : Set ℂ) (y r d : ℝ) : Prop where
   opposing : ∀ (x : ℝ) ⦃a b : ℂ⦄, a ∈ S → b ∈ S → a.re < x → x < b.re →
     dist (linePoint x y) a = r → dist (linePoint x y) b = r → d * (a.im + b.im - 2 * y) > 0
 
+/-- A direction of movement for a set of centres works for every subset. -/
+theorem Movable.mono {S T : Set ℂ} {y r d : ℝ} (h : Movable T y r d) (hST : S ⊆ T) :
+    Movable S y r d := by
+  exact ⟨fun x _ _ _ ha hb hc ↦ h.eq_or_eq_of_contacts x (hST ha) (hST hb) (hST hc),
+    fun x _ _ ha hb ↦ h.opposing x (hST ha) (hST hb)⟩
+
 /-- The squared distance from a line phase in Cartesian coordinates. -/
 theorem dist_linePoint_sq (x y : ℝ) (a : ℂ) :
     dist (linePoint x y) a ^ 2 = (x - a.re) ^ 2 + (y - a.im) ^ 2 := by

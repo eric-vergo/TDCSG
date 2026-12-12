@@ -4,8 +4,8 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.Strip
-import TDCSG.CriticalRadius.OrbitSphere
 import TDCSG.CriticalRadius.StrictOrbit
 
 /-!
@@ -23,6 +23,33 @@ open Complex Metric Polynomial Set
 open scoped Real
 
 namespace TDCSG.CriticalRadius
+
+local notation "O[" n "]" => Algebra.adjoin ℤ ({Letter.factor n Letter.a} : Set ℂ)
+
+/-- The additive subgroup obtained by multiplying every element of the integral rotation
+ring by two. -/
+def twiceRotationRing (n : ℕ) : AddSubgroup ℂ where
+  carrier := {z | ∃ a ∈ O[n], z = 2 * a}
+  zero_mem' := ⟨0, zero_mem _, by simp⟩
+  add_mem' := by
+    rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+    exact ⟨a + b, add_mem ha hb, (mul_add 2 a b).symm⟩
+  neg_mem' := by
+    rintro _ ⟨a, ha, rfl⟩
+    exact ⟨-a, neg_mem ha, (mul_neg 2 a).symm⟩
+
+/-- Membership in the doubled integral rotation ring. -/
+theorem mem_twiceRotationRing_iff {n : ℕ} {z : ℂ} :
+    z ∈ twiceRotationRing n ↔ ∃ a ∈ O[n], z = 2 * a := Iff.rfl
+
+/-- The doubled integral rotation ring lies in the rotation field. -/
+theorem mem_cyclotomicField_of_mem_twiceRotationRing {n : ℕ} {z : ℂ}
+    (hz : z ∈ twiceRotationRing n) : z ∈ cyclotomicField n := by
+  obtain ⟨a, ha, rfl⟩ := mem_twiceRotationRing_iff.1 hz
+  have hring : O[n] ≤ (cyclotomicField n).toSubalgebra.restrictScalars ℤ := by
+    apply Algebra.adjoin_le
+    exact singleton_subset_iff.mpr (IntermediateField.subset_adjoin _ _ (mem_singleton _))
+  exact mul_mem (by exact natCast_mem _ 2) (hring ha)
 
 namespace CosetWalk
 
@@ -44,29 +71,27 @@ def Adj (n : ℕ) {A : Finset ℂ} {H : AddSubgroup ℂ}
   ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (center v - center u) =
     (v.2.2 : ℂ) - (u.2.2 : ℂ)
 
-local notation "O[" n "]" => Algebra.adjoin ℤ ({Letter.factor n Letter.a} : Set ℂ)
-
-private theorem exists_center_sub_eq_two_mul_of_adj {n : ℕ} (hn : n ≠ 0)
-    {A : Finset ℂ} {H : AddSubgroup ℂ} {u v : Vertex A H} (huv : Adj n u v) :
-    ∃ a ∈ O[n], center v - center u = 2 * a := by
-  obtain ⟨k, hk⟩ := huv
+/-- A switch changes the pulled-back centre by an element of the doubled rotation ring. -/
+theorem sub_mem_twiceRotationRing_of_switch {n : ℕ} (hn : n ≠ 0) {a b c d : ℂ}
+    (hc : c ∈ DiskCenter) (hd : d ∈ DiskCenter)
+    {k : ℕ} (hk : exp (-(2 * π * I / n)) ^ k * (b - a) = d - c) :
+    b - a ∈ twiceRotationRing n := by
   let q := Letter.factor n .a
   have hq : q ^ (n - 1) * q = 1 := by
     rw [← pow_succ, Nat.sub_add_cancel (Nat.pos_of_ne_zero hn)]
     exact exp_rotationAngle_pow_self hn
-  have hinv : (q ^ (n - 1)) ^ k * (q ^ k * (center v - center u)) = center v - center u := by
+  have hinv : (q ^ (n - 1)) ^ k * (q ^ k * (b - a)) = b - a := by
     rw [← mul_assoc, ← mul_pow, hq, one_pow, one_mul]
-  have hcent (w : Vertex A H) : (w.2.2 : ℂ) = leftCenter ∨ (w.2.2 : ℂ) = rightCenter := by
-    simpa only [mem_insert_iff, mem_singleton_iff] using w.2.2.2
-  obtain ⟨d, hd, heq⟩ : ∃ d ∈ O[n], (v.2.2 : ℂ) - (u.2.2 : ℂ) = 2 * d := by
-    rcases hcent u with hu | hu <;> rcases hcent v with hv | hv
-    · exact ⟨0, zero_mem _, by rw [hu, hv, sub_self, mul_zero]⟩
-    · exact ⟨1, one_mem _, by rw [hu, hv]; norm_num [leftCenter, rightCenter]⟩
-    · exact ⟨-1, neg_mem (one_mem _), by rw [hu, hv]; norm_num [leftCenter, rightCenter]⟩
-    · exact ⟨0, zero_mem _, by rw [hu, hv, sub_self, mul_zero]⟩
+  obtain ⟨e, he, heq⟩ : ∃ e ∈ O[n], d - c = 2 * e := by
+    rcases mem_insert_iff.1 hc with hc | hc <;> rcases mem_insert_iff.1 hd with hd | hd
+    · exact ⟨0, zero_mem _, by simp [hc, hd]⟩
+    · exact ⟨1, one_mem _, by norm_num [hc, mem_singleton_iff.1 hd, leftCenter, rightCenter]⟩
+    · exact ⟨-1, neg_mem (one_mem _),
+        by norm_num [mem_singleton_iff.1 hc, hd, leftCenter, rightCenter]⟩
+    · exact ⟨0, zero_mem _, by simp [mem_singleton_iff.1 hc, mem_singleton_iff.1 hd]⟩
   have hqmem : q ∈ O[n] := Algebra.self_mem_adjoin_singleton ℤ q
-  refine ⟨(q ^ (n - 1)) ^ k * d, mul_mem (pow_mem (pow_mem hqmem _) _) hd, ?_⟩
-  change q ^ k * (center v - center u) = _ at hk
+  refine ⟨(q ^ (n - 1)) ^ k * e, mul_mem (pow_mem (pow_mem hqmem _) _) he, ?_⟩
+  change q ^ k * (b - a) = _ at hk
   rw [← hinv, hk, heq]
   ring
 
@@ -120,6 +145,22 @@ theorem finite_vertices (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
       rw [sub_add_cancel, center, add_sub_cancel_left]
     _ ≤ ‖(center v - x) + x‖ + ‖(v.1 : ℂ)‖ := norm_sub_le _ _
     _ ≤ (r + ‖x‖) + M := add_le_add ((norm_add_le _ _).trans (add_le_add_left hdist _)) hrb
+
+/-- If an active walk with infinitely many centres is bounded above in height, its
+negated heights are unbounded above. -/
+theorem not_bddAbove_neg_height_of_walk {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {r : ℝ} (v : ℕ → Vertex A H) (hinf : (range fun i ↦ center (v i)).Infinite)
+    (hactive : ∀ i, dist p (center (v i)) ≤ r)
+    (hhigh : BddAbove (range fun i ↦ h (v i).2.1)) :
+    ¬ BddAbove (range fun i ↦ (-h) (v i).2.1) := by
+  rintro ⟨L, hL⟩
+  obtain ⟨M, hM⟩ := hhigh
+  have hfin := finite_vertices A h hproper (-L) M p r
+  refine hinf ((hfin.image center).subset ?_)
+  rintro _ ⟨i, rfl⟩
+  have hlo : -L ≤ h (v i).2.1 := by simpa [neg_le] using hL (mem_range_self i)
+  exact ⟨v i, ⟨hlo, hM (mem_range_self i), hactive i⟩, rfl⟩
 
 private theorem exists_large_height_near {H : AddSubgroup ℂ} (h : H →+ ℤ)
     (hdense : Dense (H : Set ℂ))
@@ -179,8 +220,10 @@ private theorem exists_center_sub_eq_two_mul_of_path {n : ℕ} (hn : n ≠ 0)
     ∃ a ∈ O[n], center v - center u = 2 * a := by
   induction hp with
   | nil => exact ⟨0, zero_mem _, by rw [sub_self, mul_zero]⟩
-  | cons _ huv _ ih =>
-    obtain ⟨a, ha, heq₁⟩ := exists_center_sub_eq_two_mul_of_adj hn huv
+  | @cons u v _ _ huv _ ih =>
+    obtain ⟨k, hk⟩ := huv
+    obtain ⟨a, ha, heq₁⟩ := mem_twiceRotationRing_iff.1
+      (sub_mem_twiceRotationRing_of_switch hn u.2.2.2 v.2.2.2 hk)
     obtain ⟨b, hb, heq₂⟩ := ih
     exact ⟨a + b, add_mem ha hb, by linear_combination heq₁ + heq₂⟩
 
@@ -270,15 +313,8 @@ theorem reachesUnbounded_of_walk {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
     {p : ℂ} {r : ℝ} (v : ℕ → Vertex A H) (hv : ∀ i, dist p (center (v i)) ≤ r)
     (hstep : ∀ i, Adj n (v i) (v (i + 1)))
     (hunbounded : ¬ BddAbove (range fun i ↦ h (v i).2.1)) :
-    (stripGraph hn A h hproper).ReachesUnbounded p r (v 0) := by
-  let G := stripGraph hn A h hproper
-  have hpath (i : ℕ) : G.Path (G.Active p r) (v 0) (v i) := by
-    induction i with
-    | zero => exact .nil (hv 0)
-    | succ i ih => exact ih.trans (.cons (hv i) (hstep i) (.nil (hv (i + 1))))
-  intro L
-  obtain ⟨_, ⟨i, rfl⟩, hi⟩ := not_bddAbove_iff.1 hunbounded L
-  exact ⟨v i, hi.le, hpath i⟩
+    (stripGraph hn A h hproper).ReachesUnbounded p r (v 0) :=
+  (stripGraph hn A h hproper).reachesUnbounded_of_walk v hv hstep hunbounded
 
 private theorem exists_three_contacts_of_unbounded {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
     {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
@@ -343,15 +379,9 @@ theorem exists_three_contacts_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠
     simpa only [Adj, hv] using hstep i
   by_cases hhigh : BddAbove (range fun i ↦ h (z i))
   · refine exists_three_contacts_of_unbounded hn A (-h) hdense
-      (fun B R ↦ by simpa using hproper B R) v hactive' hstep' ?_
-    rintro ⟨L, hL⟩
-    obtain ⟨M, hM⟩ := hhigh
-    have hfin := finite_vertices A h hproper (-L) M p (criticalRadius n)
-    refine hinf ((hfin.image center).subset ?_)
-    rintro _ ⟨i, rfl⟩
-    have hlo : -L ≤ h (z i) := by
-      simpa [v, neg_le] using hL (mem_range_self i)
-    exact ⟨v i, ⟨hlo, hM (mem_range_self i), hactive' i⟩, hv i⟩
+      (fun B R ↦ by simpa using hproper B R) v hactive' hstep'
+      (not_bddAbove_neg_height_of_walk h hproper v ?_ hactive' hhigh)
+    simpa only [hv] using hinf
   · exact exists_three_contacts_of_unbounded hn A h hdense hproper v hactive' hstep' hhigh
 
 open CosetWalk in
@@ -371,14 +401,10 @@ theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
   obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
     exists_three_contacts_criticalRadius_of_coset_walk hn A H h hdense hproper hinf hcoset
       hcenter hactive hstep
-  have hring : Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ) ≤
-      (cyclotomicField n).toSubalgebra.restrictScalars ℤ := by
-    apply Algebra.adjoin_le
-    exact singleton_subset_iff.mpr (IntermediateField.subset_adjoin _ _ (mem_singleton _))
-  have htwo : IsAlgebraic ℚ (2 : ℂ) := isAlgebraic_natCast (R := ℚ) (A := ℂ) 2
+  have hdouble {z : ℂ} (hz : z ∈ O[n]) : IsAlgebraic ℚ (2 * z) :=
+    isAlgebraic_of_mem_cyclotomicField (mem_cyclotomicField_of_mem_twiceRotationRing ⟨z, hz, rfl⟩)
   exact isAlgebraic_radius_of_three_points isAlgebraic_zero
-    (htwo.mul (isAlgebraic_of_mem_cyclotomicField (hring hb)))
-    (htwo.mul (isAlgebraic_of_mem_cyclotomicField (hring hd)))
+    (hdouble hb) (hdouble hd)
     (by simpa [mul_eq_zero] using hb₀) (by simpa [mul_eq_zero] using hd₀)
     (fun he ↦ hbd (mul_left_cancel₀ (by norm_num) he))
     (by simpa [mem_sphere, dist_comm (0 : ℂ)] using hq)
