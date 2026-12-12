@@ -162,11 +162,13 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    instance and make `embed` a ring homomorphism to $\mathbb C$, so that the `embed_*` lemmas become
    instances of `map_add`, `map_mul` and their companions. The same applies to the model
    `TDCSG.CycQ` used for $n = 8, 12$.
-6. **Irrational rotations by piecewise translations.** A general lemma: if finitely many words act
-   on closed sub-intervals of a segment as translations that together realize an irrational circle
-   rotation, then the orbit of a point of the segment is infinite. The three-translation arguments
-   for $n = 5$ (`TDCSG.Five.infinite_orbit_zero`) and $n = 10$ (`TDCSG.Ten.infinite_orbit_zero`)
-   would then share one proof.
+6. **Irrational rotations by piecewise translations.** Lean lifts an infinite
+   interval walk to a disk orbit when finite chains cover the starting phases
+   for each length shorter than the width. Words valid at two distinct endpoints
+   can supply individual steps of the chain. The two-length irrational rotation
+   and the three-word covers at orders $5$ and $10$ are verified. The remaining
+   question is where restricted first returns give these chains at other orders.
+   [Covered interval walks](interval-walks.md#when-a-disk-orbit-realizes-the-walk)
 7. **A scoped notation for $\zeta$.** `Five/Cyclotomic.lean`, `Five/Labels.lean`,
    `Five/Chord.lean` and `Ten.lean` each declare a local notation for $\zeta = \exp(2\pi i/5)$;
    one scoped notation in `TDCSG.Five` would replace them.
@@ -366,45 +368,35 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Quartic cover construction](coset-threshold.md#attainment-at-quartic-orders) ·
    [Lean endpoint theorems](../TDCSG/CriticalRadius/QuarticReturns.lean)
 
-   **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
-   parallel line slices, the switches act as partial translations on intervals. Integrate
-   the reciprocal of component size over the intervals, using zero for infinite
-   components. When all components are finite, compare the integral with the number of
-   previously disconnected intervals that a newly activated endpoint joins. Does shrinking
-   every interval by the same margin stabilize those counts near a critical slice and
-   force an algebraic relation among its interval widths?
+   **Finite translation graphs on parallel lines.** A written proof proposal
+   uses a spanning forest ordered by upper endpoint clearance to express the
+   integral of reciprocal component size near a uniformly shrunken slice.
+   Truncating by component size relates that formula to the finite components
+   at the critical slice. The proposed consequence is algebraicity when a
+   critical normalized switch walk is covered by finitely many lines of
+   algebraic direction and algebraic transverse offsets. The argument is
+   outside Lean and awaits independent review.
+   [Interval-slice proof proposal](interval-slices.md)
 
-   Each maximal open interval of seeds with the same finite orbit shape ends when a
-   vertex or excluded neighbor meets an interval endpoint. With finitely many
-   endpoints, test whether each one-sided germ at an endpoint determines only
-   finitely many adjacent finite shapes up to translation. This could express the
-   integral of reciprocal orbit size at criticality as a finite sum of lengths.
-   Check how those lengths and shapes depend on the chosen parallel lines.
+   A question about cycles in these graphs is whether a cycle with zero signed
+   traversal count for each edge type decomposes into cycles already present
+   on the two sides of an endpoint event. The cumulative sum of the signed
+   cycle along each edge is supported in that edge's interval. Translations
+   commute with taking these sums, so the resulting flow still has zero
+   divergence.
 
-   To study when new cycles appear, record the signed number of traversals of each edge
-   type in a cycle. When all counts vanish, the cumulative sum of the signed cycle
-   along each edge is supported in that edge’s interval. Translations commute with
-   taking these cumulative sums, so the resulting flow still has zero divergence.
-   Test whether restricting it to the finite components on each side of a singular
-   phase decomposes a new cycle into cycles already present.
-
-   **A shortest-length subtraction rule.** For finitely many positive step
-   lengths in $[0,w]$, subtract a shortest length $m$ from every other length
-   and from $w$, keeping the selected length. In an unending run let $I$ be
-   the labels selected infinitely often as minima. After a finite stage only
-   $I$ is selected. Since the remaining width is nonnegative, the sum of the
-   subtracted minima is bounded and the minima tend to zero. Each length in
-   $I$ is nonincreasing and is selected infinitely often, so their sum tends
-   to zero. It drops by $(|I|-1)m$ at each step once only $I$ is selected.
-   The tail sum of the minima is therefore the sum of the lengths in $I$ at
-   that stage divided by $|I|-1$. The unending case requires $|I|>1$, since a
-   single repeatedly selected length would stay positive and fixed.
-
-   Try proving that the interval threshold is the total subtracted length by
-   using two arbitrarily small incommensurate steps that still act on compatible
-   domains. For algebraic input lengths, the finite initial sum and the tail
-   formula would give algebraicity without a periodic subtraction pattern.
-   The connection to the restricted first-return domains remains open.
+   **Critical widths by shortest-length subtraction.** For a finite set of
+   positive lengths, subtraction of a shortest length preserves the existence
+   of an infinite interval component under the corresponding reduction of
+   the width. Lean proves that the critical width is in the rational span of
+   the lengths and that the component of zero is infinite at that width. The
+   proof minimizes the length count and then the size of a finite component
+   at a comparison width. An invariant offset relates the comparison widths
+   across subtraction. The disk-orbit criterion also needs finite chains
+   covering the entire starting range for each length shorter than the width.
+   Whether restricted first-return domains supply those chains at unresolved
+   orders remains open.
+   [Critical widths and covered interval walks](interval-walks.md)
 
 9. **Renormalization by the axes of two reflections.** Let $n\ge5$, $t=\tan(\pi/n)$
    and $\zeta=\exp(2\pi i/n)$. In the physical coordinate $p=2z-1$ the axes of
