@@ -171,6 +171,17 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   The bound is algebraic over ℚ. Finite origin orbits at g(n) make the bound strict for order 7
   and for n = 4m with m odd and at least 3.
   [Branching bound](TDCSG/CriticalRadius/LensBranch.lean) · [Finite lens cycles](TDCSG/CriticalRadius/LensCycles.lean)
+- **An explicit asymptotic upper bound.** For n ≥ 25, the critical radius is at most
+  g(n) + 272|1 − exp(−2πi/n)|⁴. This upper bound is algebraic.
+  [Lean proof](TDCSG/CriticalRadius/UniformUpperBound.lean)
+- **Infinite strict orbits.** An infinite group with matching orders and equal radii has
+  uncountably many seeds whose infinite orbits avoid both boundary circles. In particular,
+  an infinite orbit using only turns strictly inside their disks always exists.
+  [Lean proof](TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+- **A strict-orbit criterion for algebraicity.** If the critical radius is transcendental,
+  some full orbit at that radius contains two disjoint infinite strict orbits rooted on the
+  boundary circles. A strict orbit uses only turns strictly inside their disks.
+  [Lean proof](TDCSG/CriticalRadius/StrictSplit.lean)
 - **Orders admitting an infinite group.** For matching orders and equal radii, the set of
   infinite-group radii is nonempty exactly at order 5 and at all orders at least 7.
   At each order at least 7 the origin has an infinite orbit at radius 29.
@@ -258,6 +269,13 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
     [`referee-report-sharp-lower-bounds.md`](notes/proofs/referee-report-sharp-lower-bounds.md))
     and [`sharp-lower-bound-limit-system.md`](notes/proofs/sharp-lower-bound-limit-system.md)
     (report [`referee-report-sharp-lower-bound-limit-system.md`](notes/proofs/referee-report-sharp-lower-bound-limit-system.md)).
+
+### Written proof outside Lean
+
+- **A sixth-order bound for large orders.** Long returns in the intersection of the disks
+  give $0\le r_c(n)-g(n)=O(n^{-6})$. For $\theta=2\pi/n$, this yields
+  $r_c(n)=1+\theta^2-7\theta^4/12+O(\theta^6)$.
+  [Written proof](notes/long-lens-returns.md)
 
 ### Proved modulo a certified computation
 

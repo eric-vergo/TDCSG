@@ -258,7 +258,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    turns. The origin orbit is therefore finite and $g(n)<r_c(n)$ at those orders.
    [Finite lens cycles](../TDCSG/CriticalRadius/LensCycles.lean)
 
-6. **An asymptotic upper bound from short words.** For every order $n\ge25$, Lean proves
+6. **Asymptotic upper bounds.** For every order $n\ge25$, Lean proves
    $r_c(n)\le g(n)+272t^4$ and the algebraicity of the upper bound, where
    $q=\exp(-2\pi i/n)$ and $t=|1-q|$.
 
@@ -275,20 +275,29 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    frame tile with a zero second side. The tile adds at most $64t^4$ to the radius.
    [Uniform upper bound](../TDCSG/CriticalRadius/UniformUpperBound.lean)
 
-7. **Infinite walks with strictly interior steps.** Can every infinite equal-order,
-   equal-radius group realize an infinite orbit using only rotations at points strictly
-   inside the corresponding disks? One exploratory approach is to use the compact space of
-   bi-infinite simple [normalized walks](coordinate-barriers.md#normalized-walk) with alternating
-   switches. In a coding by a starting point and a word of signed roots of unity, a repeat
-   between any two fixed times is decided by the intervening finite word and the two layers.
-   This gives a closed simplicity condition. Investigate constructing such walks from an infinite
-   component, then taking a shift-invariant probability measure on the walk space.
+   A written proof uses three long returns joined by two-step connections to obtain
+   $0\le r_c(n)-g(n)=O(n^{-6})$. The returns give two irrationally related translations
+   on a bounded segment, with a sixth-order margin in every disk test. Thus for
+   $\theta=2\pi/n$, $r_c(n)=1+\theta^2-7\theta^4/12+O(\theta^6)$. Formalize the long
+   return construction in Lean.
+   [Written proof](long-lens-returns.md)
 
-   Simplicity bounds the number of visits to any particular position, so invariance would
-   give an atomless distribution for the starting position. Two hits at distinct normalized
-   boundary positions constrain the start to an intersection of two different translates of the
-   boundary circle. The translates come from a countable set of word displacements, so their
-   pairwise intersections form a countable set. This would leave almost every walk with only
-   finitely many boundary hits. Recurrence for the event of a boundary hit would then force
-   that event to have measure zero. The walk space and its conversion to an infinite physical
-   orbit using strict steps remain to be checked.
+7. **Strict orbits and splitting at the critical radius.** A strict orbit uses only
+   turns at points strictly inside their disks. Lean proves that an infinite equal-order,
+   equal-radius group has uncountably many seeds whose infinite orbits avoid both boundary
+   circles. In particular it has infinite strict orbits, including at the critical radius
+   when the group there is infinite. The proof uses an inclusion-minimal compact set with
+   infinite restricted orbits and a Baire category argument on that set.
+   [Restricted orbits](../TDCSG/CriticalRadius/RestrictedOrbit.lean) ·
+   [Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+
+   A full orbit meeting the boundary is a union of strict orbits rooted at its boundary
+   points. At a transcendental radius, there are finitely many such points in each orbit.
+   A transcendental seed also gives unique affine representatives of its orbit points,
+   which transport its strict moves to nearby seeds and radii. These facts give a further
+   algebraicity criterion. If $r_c(n)$ is transcendental, a full orbit at $r_c(n)$ contains
+   two disjoint infinite strict orbits rooted on the boundary. Can such a split be ruled
+   out at the critical radius?
+   [Strict orbit decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean) ·
+   [Orbit transport](../TDCSG/CriticalRadius/OrbitTransport.lean) ·
+   [Algebraicity criterion](../TDCSG/CriticalRadius/StrictSplit.lean)
