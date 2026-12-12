@@ -15,6 +15,7 @@ public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.BoundedTransverseWalk
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
+public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
@@ -87,6 +88,7 @@ public import TDCSG.CriticalRadius.SevenContacts
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch
+public import TDCSG.CriticalRadius.SliceOrders
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk

@@ -6,6 +6,7 @@ module
 
 public import Mathlib.NumberTheory.Niven
 public import TDCSG.CriticalRadius.Algebraicity
+public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.LensBranch
 
 /-!
@@ -19,7 +20,7 @@ this identifies exactly the orders whose critical radius is the infimum of a non
 
 @[expose] public section
 
-open Complex Metric Set
+open Complex Metric Relation Set
 open scoped Real goldenRatio
 
 namespace TDCSG.CriticalRadius
@@ -75,10 +76,11 @@ private theorem applyWord_eq_globalWord_of_norm_le {n : ℕ} {r : ℝ} (w : List
     rw [applyWord, globalWord, Letter.perm_apply_of_mem hz]
     exact ih _ (by linarith [norm_glob_le n l z])
 
-/-- For every matching rotation order at least seven, the orbit of zero is infinite at radius
-`29`. -/
-theorem infinite_orbit_zero_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
-    (orbit n n 29 29 0).Infinite := by
+/-- At radius `29`, orders at least seven have infinitely many reachable parameters on
+the chord through zero directed by the forward translation. -/
+theorem exists_infinite_chordReach_twentyNine_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
+    ∃ W : List (List Letter), 2 * (1 - Letter.factor n .a) ≠ 0 ∧
+      {s | ChordReach n 29 0 (2 * (1 - Letter.factor n .a)) W 0 s}.Infinite := by
   let θ : ℝ := 2 * π / n
   let τ : ℝ := 2 * Real.cos θ
   let u : ℂ := Letter.factor n .a
@@ -158,40 +160,33 @@ theorem infinite_orbit_zero_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
       rw [hlen]
       norm_num only [Nat.cast_ofNat]
       linarith only [hnorm x hx]
-  have hex (k : ℕ) : ∃ x : ℝ, ∃ m : ℤ, x ∈ Ico (0 : ℝ) (τ + 1) ∧
-      x = k - m * (τ + 1) ∧ (x : ℂ) * v ∈ orbit n n 29 29 0 := by
-    induction k with
-    | zero =>
-      exact ⟨0, 0, ⟨le_rfl, by linarith⟩, by simp, by simpa using mem_orbit_self n n 29 29 0⟩
-    | succ k ih =>
-      obtain ⟨x, m, hx, heq, hmem⟩ := ih
-      by_cases h : x < τ
-      · refine ⟨x + 1, m, ⟨by linarith [hx.1], by linarith⟩, ?_, ?_⟩
-        · rw [heq, Nat.cast_succ]
-          ring
-        · rw [← hfwd x hx]
-          exact applyWord_mem_orbit _ hmem
-      · refine ⟨x - τ, m + 1, ⟨sub_nonneg.2 (le_of_not_gt h), by linarith [hx.2]⟩, ?_, ?_⟩
-        · rw [heq, Nat.cast_succ, Int.cast_add, Int.cast_one]
-          ring
-        · rw [← hbwd x hx]
-          exact applyWord_mem_orbit _ hmem
-  choose x m _ hxm hxmem using hex
-  refine infinite_of_injective_forall_mem (f := fun k ↦ (x k : ℂ) * v) (fun i j hij ↦ ?_) hxmem
-  have hxy : x i = x j := by
-    exact_mod_cast mul_right_cancel₀ hv hij
-  have hrel : (i : ℝ) - j = ((m i : ℝ) - m j) * (τ + 1) := by
-    linarith only [hxm i, hxm j, hxy]
-  by_cases hm : m i = m j
-  · have he : (i : ℝ) = j := by simpa only [hm, sub_self, zero_mul, sub_eq_zero] using hrel
-    exact_mod_cast he
-  · exfalso
+  refine ⟨[forwardWord, backwardWord], hv, ?_⟩
+  refine infinite_chordReach_of_wrapped_translation (a := 0) (b := τ + 1) (δ := 1)
+    ⟨le_rfl, by linarith⟩ zero_lt_one (by linarith) ?_ ?_ ?_
+  · intro x hx _
+    exact ReflTransGen.single ⟨forwardWord, by simp, by
+      simpa only [zero_add] using hfwd x hx⟩
+  · intro x hx _
+    exact ReflTransGen.single ⟨backwardWord, by simp, by
+      simpa only [zero_add, show x + 1 - (τ + 1 - 0) = x - τ by ring] using hbwd x hx⟩
+  · intro k m hmixed
+    simp only [mul_one, sub_zero] at hmixed
+    by_contra hk
+    have hm : m ≠ 0 := by
+      rintro rfl
+      exact hk (by exact_mod_cast (show (k : ℝ) = 0 by simpa using hmixed))
     have hτ' : Irrational (τ + 1) := by simpa using hτirr.add_intCast 1
-    have hd : (((m i - m j : ℤ) : ℝ)) ≠ 0 := by exact_mod_cast sub_ne_zero.2 hm
-    apply hτ'.ne_rational ((i : ℤ) - j) (m i - m j)
-    push_cast at hd ⊢
-    rw [eq_div_iff hd]
-    linear_combination -hrel
+    apply hτ'.ne_rational (-k) m
+    push_cast
+    rw [eq_div_iff (by exact_mod_cast hm : (m : ℝ) ≠ 0)]
+    linear_combination hmixed
+
+/-- For every matching rotation order at least seven, the orbit of zero is infinite at radius
+`29`. -/
+theorem infinite_orbit_zero_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
+    (orbit n n 29 29 0).Infinite := by
+  obtain ⟨_, hv, hreach⟩ := exists_infinite_chordReach_twentyNine_of_seven_le hn
+  exact infinite_orbit_of_infinite_chordReach hv hreach
 
 /-- Orders at least seven have an infinite group at radius `29`. -/
 theorem twentyNine_mem_infiniteRadii_of_seven_le {n : ℕ} (hn : 7 ≤ n) :

@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.SwitchWalk
 
@@ -25,10 +26,6 @@ namespace TDCSG.CriticalRadius
 /-- Every point of `S` lies on one of finitely many real affine lines in `ℂ`. -/
 def CoveredByLines (S : Set ℂ) : Prop :=
   ∃ T : Finset (ℂ × ℂ), ∀ x ∈ S, ∃ l ∈ T, ∃ t : ℝ, x = l.1 + (t : ℂ) * l.2
-
-/-- Reachability on the chord `t ↦ p + t * V` by a finite list of return words. -/
-def ChordReach (n : ℕ) (r : ℝ) (p V : ℂ) (W : List (List Letter)) : ℝ → ℝ → Prop :=
-  ReflTransGen fun t s ↦ ∃ w ∈ W, applyWord n r w (p + (t : ℂ) * V) = p + (s : ℂ) * V
 
 /-- An infinite restricted orbit on finitely many lines gives an infinite-range normalized
 switch walk whose pulled-back centres are also covered by finitely many lines. -/
