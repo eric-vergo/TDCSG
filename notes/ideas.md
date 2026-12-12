@@ -330,3 +330,11 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    the transverse coordinate or additional state would prove a sharp lower bound when
    applied in two rotated coordinates.
    [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
+
+8. **Algebraicity from a coset walk.** A normalized walk at the critical radius that visits
+   infinitely many pulled-back centers suffices when its centers lie in finitely many
+   algebraic translates of a dense additive subgroup of algebraic numbers with a proper
+   integer height. The proof uses strip persistence to turn unbounded active paths at a
+   transcendental radius into unbounded active paths at a smaller radius. Finding such
+   a walk and subgroup at the remaining orders is open.
+   [Proof and Lean references](strip-persistence.md)
