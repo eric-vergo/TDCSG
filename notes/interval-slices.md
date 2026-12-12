@@ -32,7 +32,7 @@ exact value and its algebraicity remain open.
 
 ## How to construct a witness
 
-One sufficient criterion is a chord $P+tU$ in the physical plane, with
+An equivalent criterion is a chord $P+tU$ in the physical plane, with
 algebraic seed $P$ and nonzero algebraic direction $U$, and a finite list
 of rotation words. Starting at $t=0$, the words must give successive
 returns that reach infinitely many parameters on the chord. A wrapped
@@ -47,6 +47,18 @@ an algebraic slice walk.
 [Chord reachability](../TDCSG/CriticalRadius/ChordReach.lean) ·
 [Restricted orbits](../TDCSG/CriticalRadius/RestrictedLines.lean) ·
 [Algebraic slice witness](../TDCSG/CriticalRadius/AlgebraicLines.lean)
+
+An infinite algebraic slice walk gives an open interval of starting
+coordinates on one label from which an injective walk returns to that
+label with uniformly bounded gaps. Each active edge is implemented by
+turning about one centre and undoing the same turn about the other centre.
+Concatenations up to the gap bound give a single finite list of return
+words for every seed in the interval. A rational coordinate inside the
+interval gives an algebraic seed and places the zero parameter in the
+interval. Every seed on the resulting segment has an infinite orbit at
+the given radius.
+[Bounded returns](../TDCSG/CriticalRadius/IntervalReturns.lean) ·
+[Chord equivalence and segment theorem](../TDCSG/CriticalRadius/SliceChord.lean)
 
 At orders $5$ and $10$ the critical-radius chord passes through the origin.
 At orders $8$ and $12$ the chord uses the algebraic seed from the respective

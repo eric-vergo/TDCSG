@@ -49,53 +49,6 @@ theorem exists_neg_conjugate_mem_GG {n : ℕ} {r : ℝ} {g : Perm ℂ} (hg : g �
     rw [Perm.inv_eq_iff_eq, hfg]
     exact congrArg Neg.neg (g.apply_symm_apply z).symm
 
-private theorem applyWord_append (n : ℕ) (r : ℝ) (w v : List Letter) (z : ℂ) :
-    applyWord n r (w ++ v) z = applyWord n r v (applyWord n r w z) := by
-  induction w generalizing z with
-  | nil => rfl
-  | cons l w ih => exact ih (l.perm n r z)
-
-private def inverseLetter : Letter → Letter
-  | .a => .aInv
-  | .aInv => .a
-  | .b => .bInv
-  | .bInv => .b
-
-private theorem perm_inverseLetter (n : ℕ) (r : ℝ) (l : Letter) :
-    (inverseLetter l).perm n r = (l.perm n r)⁻¹ := by
-  cases l <;> simp [inverseLetter, Letter.perm]
-
-private theorem applyWord_reverse_inverse (n : ℕ) (r : ℝ) (w : List Letter) (z : ℂ) :
-    applyWord n r (w.reverse.map inverseLetter) (applyWord n r w z) = z := by
-  induction w generalizing z with
-  | nil => rfl
-  | cons l w ih =>
-    rw [List.reverse_cons, List.map_append, applyWord_append]
-    change (inverseLetter l).perm n r
-      (applyWord n r (w.reverse.map inverseLetter) (applyWord n r w (l.perm n r z))) = z
-    rw [ih, perm_inverseLetter]
-    exact (l.perm n r).symm_apply_apply z
-
-private theorem exists_applyWord_eq {n : ℕ} {r : ℝ} {g : Perm ℂ} (hg : g ∈ GG n n r r) :
-    ∃ w, ∀ z, applyWord n r w z = g z := by
-  rw [GG_eq_closure] at hg
-  induction hg using Subgroup.closure_induction with
-  | mem g hg =>
-    rcases hg with rfl | rfl
-    · exact ⟨[.a], fun _ ↦ rfl⟩
-    · exact ⟨[.b], fun _ ↦ rfl⟩
-  | one => exact ⟨[], fun _ ↦ rfl⟩
-  | mul g h _ _ ihg ihh =>
-    obtain ⟨w, hw⟩ := ihg
-    obtain ⟨v, hv⟩ := ihh
-    exact ⟨v ++ w, fun z ↦ by rw [applyWord_append, hv, hw, Perm.mul_apply]⟩
-  | inv g _ ih =>
-    obtain ⟨w, hw⟩ := ih
-    refine ⟨w.reverse.map inverseLetter, fun z ↦ ?_⟩
-    have h := applyWord_reverse_inverse n r w (g⁻¹ z)
-    rw [hw, show g (g⁻¹ z) = z from g.apply_symm_apply z] at h
-    exact h
-
 private theorem exists_perm_eq_applyWord (n : ℕ) (r : ℝ) (w : List Letter) :
     ∃ g ∈ GG n n r r, ∀ z, g z = applyWord n r w z := by
   induction w with

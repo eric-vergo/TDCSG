@@ -92,6 +92,7 @@ public import TDCSG.CriticalRadius.SevenContacts
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch
+public import TDCSG.CriticalRadius.SliceChord
 public import TDCSG.CriticalRadius.SliceOrders
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold

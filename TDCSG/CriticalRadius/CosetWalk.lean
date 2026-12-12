@@ -363,24 +363,31 @@ theorem finite_eval_fiber (A : Finset ℂ) (H : AddSubgroup ℂ) (x y : ℂ) :
     linear_combination hv - hu
   rw [Subtype.ext hz]
 
-/-- Two active switch states give points in the same physical orbit. -/
-theorem switch_eval_mem_orbit {n : ℕ} {r : ℝ} {p a b c d : ℂ}
-    (hc : c ∈ DiskCenter) (hd : d ∈ DiskCenter) (ha : dist p a ≤ r) (hb : dist p b ≤ r)
+/-- Rotating the physical points of two active switch states by their common switch turn
+about their respective centres gives the same point. -/
+theorem diskPerm_pow_switch_eq {n : ℕ} {r : ℝ} {p a b c d : ℂ}
+    (ha : dist p a ≤ r) (hb : dist p b ≤ r)
     {k : ℕ} (hstep : exp (-(2 * π * I / n)) ^ k * (b - a) = d - c) :
-    d + (p - b) ∈ orbit n n r r (c + (p - a)) := by
+    (diskPerm n c r ^ k) (c + (p - a)) = (diskPerm n d r ^ k) (d + (p - b)) := by
   have hturn {a c : ℂ} (ha : dist p a ≤ r) :
       (diskPerm n c r ^ k) (c + (p - a)) = c + exp (-(2 * π * I / n)) ^ k * (p - a) := by
     have ha' : c + (p - a) ∈ closedBall c r := by
       simpa only [mem_closedBall, dist_eq_norm, add_sub_cancel_left] using ha
     rw [Equiv.Perm.coe_pow, show (diskPerm n c r : ℂ → ℂ) = diskRotation n c r from rfl,
       iterate_diskRotation_of_mem ha', iterate_rotation, add_sub_cancel_left]
+  rw [hturn ha, hturn hb]
+  linear_combination hstep
+
+/-- Two active switch states give points in the same physical orbit. -/
+theorem switch_eval_mem_orbit {n : ℕ} {r : ℝ} {p a b c d : ℂ}
+    (hc : c ∈ DiskCenter) (hd : d ∈ DiskCenter) (ha : dist p a ≤ r) (hb : dist p b ≤ r)
+    {k : ℕ} (hstep : exp (-(2 * π * I / n)) ^ k * (b - a) = d - c) :
+    d + (p - b) ∈ orbit n n r r (c + (p - a)) := by
   have hmem {c : ℂ} (hc : c ∈ DiskCenter) (a : ℂ) :
       (diskPerm n c r ^ k) (c + (p - a)) ∈ orbit n n r r (c + (p - a)) :=
     ⟨_, pow_mem (diskPerm_mem_GG_of_mem_centers hc) _, rfl⟩
-  have heq : (diskPerm n c r ^ k) (c + (p - a)) = (diskPerm n d r ^ k) (d + (p - b)) := by
-    rw [hturn ha, hturn hb]
-    linear_combination hstep
-  rw [← orbit_eq_of_mem (hmem hc a), heq, orbit_eq_of_mem (hmem hd b)]
+  rw [← orbit_eq_of_mem (hmem hc a), diskPerm_pow_switch_eq ha hb hstep,
+    orbit_eq_of_mem (hmem hd b)]
   exact mem_orbit_self _ _ _ _ _
 
 /-- An edge between active vertices preserves the physical orbit at the same phase and radius. -/

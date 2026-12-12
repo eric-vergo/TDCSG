@@ -39,7 +39,7 @@ theorem HasAlgebraicSliceWalk.mono {n : ℕ} {r s : ℝ} (h : HasAlgebraicSliceW
   exact ⟨p, V, a, c, hV, hVa, ha, hc, fun i ↦ (hactive i).trans hrs, hstep, hf, halg⟩
 
 /-- At order zero the switch steps allow only finitely many walk positions. -/
-private theorem HasAlgebraicSliceWalk.ne_zero {n : ℕ} {r : ℝ} (h : HasAlgebraicSliceWalk n r) :
+theorem HasAlgebraicSliceWalk.ne_zero {n : ℕ} {r : ℝ} (h : HasAlgebraicSliceWalk n r) :
     n ≠ 0 := by
   rintro rfl
   obtain ⟨p, V, a, c, _, _, ha, hc, _, hstep, _, _⟩ := h
