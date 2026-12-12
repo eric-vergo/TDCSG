@@ -5,13 +5,16 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 Let $\zeta=e^{2\pi i/7}$ and $\theta_j=\zeta^j+\zeta^{-j}$. The three large jumps
 of the origin's orbit at steps 6, 24 and 102 in the
 [threshold sweep](rank-conjecture.md#n--7-the-origins-orbit) fit an exact affine
-scaling of the displacements at the first two jumps. The limit of the squared
-displacements is
+scaling of the displacements at the first two jumps. Extrapolating the fitted
+scaling gives the limiting squared displacement
 $$
 A=\frac{115-57\theta_1+75\theta_2}{4},\qquad \sqrt A=1.62357803128285\ldots.
 $$
 This gives a candidate for the critical radius. Proving equality requires
 finiteness at every smaller radius and an infinite orbit at $\sqrt A$.
+Lean defines this candidate, proves it algebraic, and shows that equality
+would give two disjoint infinite strict orbits in one full orbit at the critical radius.
+[Lean candidate and split condition](../TDCSG/CriticalRadius/SplitExamples.lean)
 
 ## The three thresholds
 

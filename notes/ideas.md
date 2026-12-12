@@ -291,8 +291,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Restricted orbits](../TDCSG/CriticalRadius/RestrictedOrbit.lean) ·
    [Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
 
-   A full orbit meeting the boundary is a union of strict orbits rooted at its boundary
-   points. At a transcendental radius, there are finitely many such points in each orbit.
+   A full orbit meeting the boundary is a union of strict orbits rooted at its finitely
+   many boundary points.
    A transcendental seed also gives unique affine representatives of its orbit points,
    which transport its strict moves to nearby seeds and radii. If $r_c(n)$ is
    transcendental, every displacement of an infinite strict-orbit seed has a limiting
@@ -302,6 +302,15 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Strict orbit decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean) ·
    [Orbit transport](../TDCSG/CriticalRadius/OrbitTransport.lean) ·
    [Directional split contacts](../TDCSG/CriticalRadius/StrictSplit.lean)
+
+   At every critical radius with an infinite strict orbit, the directional contact has an
+   infinite full orbit and either a strict split or a frame collision, where two distinct
+   reachable affine maps agree at the contact. A boundary frame collision forces
+   $n r_c(n)/2$ to be an algebraic integer and $r_c(n)^2$ to lie in the cyclotomic field.
+   The fivefold critical radius is algebraic and has a strict split, so ruling out strict
+   splits as a general route to algebraicity fails already at order five.
+   [Frame collision arithmetic](../TDCSG/CriticalRadius/FrameCollision.lean) ·
+   [Fivefold split](../TDCSG/CriticalRadius/SplitExamples.lean)
 
    Pulling the disk centers back through the limiting frames gives offsets on the circle of
    radius $r_c(n)$ about zero. If the radius is transcendental, the directional result says

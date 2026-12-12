@@ -9,11 +9,12 @@ public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.OrbitTransport
 
 /-!
-# Split contacts at a transcendental critical radius
+# Split and collision contacts at the critical radius
 
 For every direction in which the seed of an infinite strict orbit can move, some limiting
-boundary contact blocks that motion. The full orbit of the contact contains two disjoint
-infinite strict orbits rooted on the boundary circles.
+boundary contact blocks that motion. The contact has an infinite full orbit, and either
+that orbit contains two disjoint infinite strict orbits rooted on the boundary circles or
+two distinct reachable frames agree at the contact.
 -/
 
 @[expose] public section
@@ -337,9 +338,10 @@ private theorem near_add_smul_and_radius (p w : ℂ) {ε : ℝ} (hε : 0 < ε) :
     nlinarith [mul_nonneg ht.le (sub_nonneg.2 ht₁)]
 
 private theorem exists_local_jointTrapped {n : ℕ} {r : ℝ} {p w : ℂ}
-    (hn : n ≠ 0) (hr : ¬ IsAlgebraic ℚ r)
+    (hn : n ≠ 0)
     (h : ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ), dist p c = r →
-      HasStrictSplit n r p → dist (p + w) c < r) :
+      HasStrictSplit n r p ∨ HasFrameCollision n r p →
+      (orbit n n r r p).Infinite → dist (p + w) c < r) :
     ∃ δ > 0, ∃ N : ℕ, ∀ x ∈ ball p δ, ∀ t, 0 < t → t < δ →
       (N : ℕ∞) < (orbit n n (r - t ^ 2) (r - t ^ 2) (x + t • w)).encard →
       JointTrapped n r (r - t ^ 2) x (x + t • w) := by
@@ -350,15 +352,18 @@ private theorem exists_local_jointTrapped {n : ℕ} {r : ℝ} {p w : ℂ}
   have hp : p ∈ diskBoundary r := by
     by_contra hp
     exact hinward fun c hc heq ↦ (hp (mem_diskBoundary_iff.2 ⟨c, hc, mem_sphere.2 heq⟩)).elim
-  have hnosplit : ¬ HasStrictSplit n r p := fun hs ↦ hinward fun c hc hpc ↦ h c hc hpc hs
   by_cases hfin : (orbit n n r r p).Finite
   · obtain ⟨ε, hε, N, hN⟩ := exists_pos_encard_orbit_le_of_finite hfin
     obtain ⟨δ, hδ, hδmem⟩ := near_add_smul_and_radius p w hε
     refine ⟨δ, hδ, N, fun x hx t ht htδ hlarge ↦ (hlarge.not_ge (hN _ ?_ _ ?_)).elim⟩
     · exact (hδmem x hx t ht htδ).2.1
     · linarith [sq_nonneg t, hε.le]
-  · obtain ⟨y, hy, _, hT⟩ := exists_finite_sdiff_strictOrbit hn hr hp hfin hnosplit
-    obtain ⟨F⟩ := nonempty_orbitTransport hn (not_isAlgebraic_of_mem_diskBoundary hr hp)
+  · have hnone : ¬ (HasStrictSplit n r p ∨ HasFrameCollision n r p) :=
+      fun hs ↦ hinward fun c hc hpc ↦ h c hc hpc hs hfin
+    obtain ⟨y, hy, _, hT⟩ :=
+      exists_finite_sdiff_strictOrbit_of_no_disjoint hn hp hfin (fun hs ↦ hnone (.inl hs))
+    obtain ⟨F⟩ :=
+      nonempty_orbitTransport_of_not_hasFrameCollision hn (fun hc ↦ hnone (.inr hc))
     obtain ⟨ε, hε, N, htrap⟩ := exists_jointTrapped_of_finite_sdiff_strictOrbit hn F hy.1 hT
     obtain ⟨δ, hδ, hδmem⟩ := near_add_smul_and_radius p w hε
     refine ⟨δ, hδ, N, fun x hx t ht htδ hlarge ↦ ?_⟩
@@ -366,15 +371,16 @@ private theorem exists_local_jointTrapped {n : ℕ} {r : ℝ} {p w : ℂ}
     exact htrap x hx' _ hq _ (sub_le_sub_left hsq r) (sub_le_self _ (sq_nonneg t)) hlarge
 
 private theorem exists_uniform_jointTrapped_on_compact {n : ℕ} {r : ℝ} {w : ℂ} {A : Set ℂ}
-    (hn : n ≠ 0) (hr : ¬ IsAlgebraic ℚ r) (hA : IsCompact A)
+    (hn : n ≠ 0) (hA : IsCompact A)
     (h : ∀ p ∈ A, ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ), dist p c = r →
-      HasStrictSplit n r p → dist (p + w) c < r) :
+      HasStrictSplit n r p ∨ HasFrameCollision n r p →
+      (orbit n n r r p).Infinite → dist (p + w) c < r) :
     ∃ δ > 0, ∃ N : ℕ, ∀ x ∈ A, ∀ t, 0 < t → t < δ →
       (N : ℕ∞) < (orbit n n (r - t ^ 2) (r - t ^ 2) (x + t • w)).encard →
       JointTrapped n r (r - t ^ 2) x (x + t • w) := by
   classical
   by_cases hne : A.Nonempty
-  · choose ε hε N hN using fun p : A ↦ exists_local_jointTrapped hn hr (h p p.2)
+  · choose ε hε N hN using fun p : A ↦ exists_local_jointTrapped hn (h p p.2)
     obtain ⟨B, hB⟩ := hA.elim_finite_subcover (fun p : A ↦ ball (p : ℂ) (ε p))
       (fun _ ↦ isOpen_ball) (fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx⟩, mem_ball_self (hε ⟨x, hx⟩)⟩)
     have hBne : B.Nonempty := by
@@ -388,23 +394,24 @@ private theorem exists_uniform_jointTrapped_on_compact {n : ℕ} {r : ℝ} {w : 
       ((ENat.natCast_le_natCast.2 (Finset.le_sup hp)).trans_lt hlarge)
   · exact ⟨1, one_pos, 0, fun x hx ↦ (hne ⟨x, hx⟩).elim⟩
 
-/-- For every displacement of a seed with an infinite strict orbit at a transcendental
-critical radius, some limit of reachable points with the same rotation factor lies at a
-boundary contact that the displacement moves to or beyond that boundary. The contact's full
-orbit contains two disjoint infinite strict orbits rooted on the boundary circles. -/
-theorem exists_split_contact_of_not_isAlgebraic_criticalRadius {n : ℕ} {p : ℂ}
-    (hr : ¬ IsAlgebraic ℚ (criticalRadius n))
+/-- Every displacement of a seed with an infinite strict orbit at the critical radius
+moves some limiting contact to or beyond its boundary, after applying the common rotation
+factor of the reachable points approaching the contact. The contact has an infinite full
+orbit and either a strict split or a frame collision. -/
+theorem exists_split_or_collision_contact {n : ℕ} {p : ℂ}
     (hp : (strictOrbit n (criticalRadius n) p).Infinite) (v : ℂ) :
     let r := criticalRadius n
     ∃ u : ℂ, u ^ n = 1 ∧
       ∃ x ∈ closure {x | ∃ b : ℂ, ReachableFrame n r p (u, b) ∧ u * p + b = x},
       ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ),
-        dist x c = r ∧ r ≤ dist (x + u * v) c ∧ HasStrictSplit n r x := by
+        dist x c = r ∧ r ≤ dist (x + u * v) c ∧
+          (HasStrictSplit n r x ∨ HasFrameCollision n r x) ∧ (orbit n n r r x).Infinite := by
   classical
   let r := criticalRadius n
   let A (u : ℂ) := closure {x | ∃ b : ℂ, ReachableFrame n r p (u, b) ∧ u * p + b = x}
   change ∃ u : ℂ, u ^ n = 1 ∧ ∃ x ∈ A u, ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ),
-    dist x c = r ∧ r ≤ dist (x + u * v) c ∧ HasStrictSplit n r x
+    dist x c = r ∧ r ≤ dist (x + u * v) c ∧
+      (HasStrictSplit n r x ∨ HasFrameCollision n r x) ∧ (orbit n n r r x).Infinite
   by_contra h
   have hpinf := hp.mono (strictOrbit_subset_orbit n r p)
   have hn := order_ne_zero_of_nonempty ⟨r, infinite_GG_of_infinite_orbit hpinf⟩
@@ -424,8 +431,8 @@ theorem exists_split_contact_of_not_isAlgebraic_criticalRadius {n : ℕ} {p : �
   have hU (u : U) : (u : ℂ) ^ n = 1 :=
     (mem_nthRootsFinset (Nat.pos_of_ne_zero hn) _).1 u.2
   have hlocal (u : U) := exists_uniform_jointTrapped_on_compact (w := (u : ℂ) * v)
-    hn hr (hA u) (fun x hx c hc hxc hs ↦ lt_of_not_ge fun hout ↦
-      h ⟨u, hU u, x, hx, c, hc, hxc, hout, hs⟩)
+    hn (hA u) (fun x hx c hc hxc hs hinf ↦ lt_of_not_ge fun hout ↦
+      h ⟨u, hU u, x, hx, c, hc, hxc, hout, hs, hinf⟩)
   let : Fintype U := (Finset.finite_toSet _ : U.Finite).fintype
   have : Nonempty U := ⟨⟨1, (mem_nthRootsFinset (Nat.pos_of_ne_zero hn) _).2 (one_pow _)⟩⟩
   choose ε hε N hN using hlocal
@@ -456,6 +463,61 @@ theorem exists_split_contact_of_not_isAlgebraic_criticalRadius {n : ℕ} {p : �
   exact (ENat.natCast_le_natCast.2 (Finset.le_sup (Finset.mem_univ u))).trans_lt
     (hlarge t (by simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos ht] using htη))
 
+private theorem exists_split_contact_of_no_boundary_collision {n : ℕ} {p : ℂ}
+    (h : ∀ x ∈ diskBoundary (criticalRadius n), n ≠ 0 →
+      ¬ HasFrameCollision n (criticalRadius n) x)
+    (hp : (strictOrbit n (criticalRadius n) p).Infinite) (v : ℂ) :
+    let r := criticalRadius n
+    ∃ u : ℂ, u ^ n = 1 ∧
+      ∃ x ∈ closure {x | ∃ b : ℂ, ReachableFrame n r p (u, b) ∧ u * p + b = x},
+      ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ),
+        dist x c = r ∧ r ≤ dist (x + u * v) c ∧ HasStrictSplit n r x := by
+  obtain ⟨u, hu, x, hx, c, hc, hxc, hout, hs, hinf⟩ := exists_split_or_collision_contact hp v
+  have hn := order_ne_zero_of_nonempty ⟨criticalRadius n, infinite_GG_of_infinite_orbit hinf⟩
+  have hxB := mem_diskBoundary_iff.2 ⟨c, hc, mem_sphere.2 hxc⟩
+  exact ⟨u, hu, x, hx, c, hc, hxc, hout, hs.resolve_right (h x hxB hn)⟩
+
+/-- At a transcendental critical radius, the limiting contact furnished in every direction
+around a seed with an infinite strict orbit has a strict split. -/
+theorem exists_split_contact_of_not_isAlgebraic_criticalRadius {n : ℕ} {p : ℂ}
+    (hr : ¬ IsAlgebraic ℚ (criticalRadius n))
+    (hp : (strictOrbit n (criticalRadius n) p).Infinite) (v : ℂ) :
+    let r := criticalRadius n
+    ∃ u : ℂ, u ^ n = 1 ∧
+      ∃ x ∈ closure {x | ∃ b : ℂ, ReachableFrame n r p (u, b) ∧ u * p + b = x},
+      ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ),
+        dist x c = r ∧ r ≤ dist (x + u * v) c ∧ HasStrictSplit n r x :=
+  exists_split_contact_of_no_boundary_collision
+    (fun _ hx _ hcollision ↦ hr (hcollision.isAlgebraic_radius hx)) hp v
+
+/-- If the critical radius scaled by half the order is nonintegral, the limiting contact
+furnished in every direction around a seed with an infinite strict orbit has a strict split. -/
+theorem exists_split_contact_of_not_isIntegral {n : ℕ} {p : ℂ}
+    (hr : ¬ IsIntegral ℤ ((n : ℝ) * criticalRadius n / 2))
+    (hp : (strictOrbit n (criticalRadius n) p).Infinite) (v : ℂ) :
+    let r := criticalRadius n
+    ∃ u : ℂ, u ^ n = 1 ∧
+      ∃ x ∈ closure {x | ∃ b : ℂ, ReachableFrame n r p (u, b) ∧ u * p + b = x},
+      ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ),
+        dist x c = r ∧ r ≤ dist (x + u * v) c ∧ HasStrictSplit n r x :=
+  exists_split_contact_of_no_boundary_collision
+    (fun _ hx hn hcollision ↦ hr (hcollision.isIntegral_radius hn hx)) hp v
+
+private theorem exists_disjoint_infinite_strictOrbits_of_no_boundary_collision {n : ℕ}
+    (hn : (infiniteRadii n).Nonempty)
+    (h : ∀ x ∈ diskBoundary (criticalRadius n), n ≠ 0 →
+      ¬ HasFrameCollision n (criticalRadius n) x) :
+    let r := criticalRadius n
+    ∃ x ∈ diskBoundary r, ∃ y ∈ orbit n n r r x ∩ diskBoundary r,
+      (strictOrbit n r x).Infinite ∧ (strictOrbit n r y).Infinite ∧
+        Disjoint (strictOrbit n r x) (strictOrbit n r y) := by
+  obtain ⟨p, hp⟩ := infinite_GG_iff_exists_infinite_strictOrbit.1
+    (criticalRadius_mem_infiniteRadii hn)
+  obtain ⟨_, _, _, _, _, _, _, _, hsplit⟩ :=
+    exists_split_contact_of_no_boundary_collision h hp 0
+  obtain ⟨x, hx, y, hy, hxy⟩ := hsplit
+  exact ⟨x, hx.2, y, ⟨(orbit_eq_of_mem hx.1).symm.subset hy.1, hy.2⟩, hxy⟩
+
 /-- If the critical radius is transcendental, some full orbit at that radius contains two
 disjoint infinite strict orbits rooted on the boundary circles. -/
 theorem exists_disjoint_infinite_strictOrbits_of_not_isAlgebraic_criticalRadius {n : ℕ}
@@ -467,12 +529,38 @@ theorem exists_disjoint_infinite_strictOrbits_of_not_isAlgebraic_criticalRadius 
   have hn : (infiniteRadii n).Nonempty := by
     by_contra h
     exact hr (isAlgebraic_criticalRadius_of_not_nonempty h)
+  exact exists_disjoint_infinite_strictOrbits_of_no_boundary_collision hn
+    (fun _ hx _ hcollision ↦ hr (hcollision.isAlgebraic_radius hx))
+
+/-- If the critical radius scaled by half the order is nonintegral, some full orbit at the
+critical radius contains two disjoint infinite strict orbits rooted on the boundary circles. -/
+theorem exists_disjoint_infinite_strictOrbits_of_not_isIntegral {n : ℕ}
+    (hr : ¬ IsIntegral ℤ ((n : ℝ) * criticalRadius n / 2)) :
+    let r := criticalRadius n
+    ∃ x ∈ diskBoundary r, ∃ y ∈ orbit n n r r x ∩ diskBoundary r,
+      (strictOrbit n r x).Infinite ∧ (strictOrbit n r y).Infinite ∧
+        Disjoint (strictOrbit n r x) (strictOrbit n r y) := by
+  have hn : (infiniteRadii n).Nonempty := by
+    by_contra h
+    exact hr (by simpa [criticalRadius_eq_zero_of_not_nonempty h] using
+      (isIntegral_zero : IsIntegral ℤ (0 : ℝ)))
+  exact exists_disjoint_infinite_strictOrbits_of_no_boundary_collision hn
+    (fun _ hx hn hcollision ↦ hr (hcollision.isIntegral_radius hn hx))
+
+/-- In the absence of strict splits, an attained critical radius has a boundary frame
+collision. Consequently, the scaled radius is integral and the square of the radius is in
+the rotation field. -/
+theorem integral_and_sq_mem_cyclotomicField_of_no_strictSplit {n : ℕ}
+    (hn : (infiniteRadii n).Nonempty) (h : ∀ x, ¬ HasStrictSplit n (criticalRadius n) x) :
+    IsIntegral ℤ ((n : ℝ) * criticalRadius n / 2) ∧
+      (criticalRadius n : ℂ) ^ 2 ∈ cyclotomicField n := by
   obtain ⟨p, hp⟩ := infinite_GG_iff_exists_infinite_strictOrbit.1
     (criticalRadius_mem_infiniteRadii hn)
-  obtain ⟨_, _, _, _, _, _, _, _, hsplit⟩ := exists_split_contact_of_not_isAlgebraic_criticalRadius
-    hr hp 0
-  obtain ⟨x, hx, y, hy, hxy⟩ := hsplit
-  exact ⟨x, hx.2, y, ⟨(orbit_eq_of_mem hx.1).symm.subset hy.1, hy.2⟩, hxy⟩
+  obtain ⟨_, _, x, _, c, hc, hxc, _, hs, _⟩ := exists_split_or_collision_contact hp 0
+  have hx := mem_diskBoundary_iff.2 ⟨c, hc, mem_sphere.2 hxc⟩
+  have hcollision := hs.resolve_left (h x)
+  exact ⟨hcollision.isIntegral_radius (order_ne_zero_of_nonempty hn) hx,
+    hcollision.sq_radius_mem_cyclotomicField hx⟩
 
 /-- The critical radius is algebraic if no full orbit at that radius contains two disjoint
 infinite strict orbits rooted on the boundary circles. -/

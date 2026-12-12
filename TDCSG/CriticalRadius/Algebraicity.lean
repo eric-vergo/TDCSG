@@ -59,16 +59,21 @@ theorem isAlgebraic_criticalRadius_of_mem_small_orders {n : ℕ}
   isAlgebraic_criticalRadius_of_not_nonempty
     (Set.not_nonempty_iff_eq_empty.mpr (infiniteRadii_eq_empty_of_mem_small_orders hn))
 
+/-- The fivefold critical radius satisfies a monic quartic with integer coefficients. -/
+theorem criticalRadius_five_polynomial :
+    criticalRadius 5 ^ 4 - 7 * criticalRadius 5 ^ 2 + 11 = 0 := by
+  rw [criticalRadius_five, show (4 : ℕ) = 2 * 2 by decide, pow_mul,
+    Real.sq_sqrt (by linarith [Real.goldenRatio_pos])]
+  linear_combination Real.goldenRatio_sq
+
 /-- The fivefold critical radius `√(3 + φ)` is algebraic over the rationals. -/
 theorem isAlgebraic_criticalRadius_five : IsAlgebraic ℚ (criticalRadius 5) := by
   refine ⟨X ^ 4 - C 7 * X ^ 2 + C 11, ?_, ?_⟩
   · intro h
     have := congrArg (fun p : ℚ[X] ↦ p.coeff 4) h
     norm_num [coeff_X_pow, coeff_C_mul] at this
-  · simp only [map_add, map_sub, map_mul, map_pow, aeval_X, map_ofNat]
-    rw [criticalRadius_five, show (4 : ℕ) = 2 * 2 by decide, pow_mul,
-      Real.sq_sqrt (by linarith [Real.goldenRatio_pos])]
-    linear_combination Real.goldenRatio_sq
+  · simpa only [map_add, map_sub, map_mul, map_pow, aeval_X, map_ofNat] using
+      criticalRadius_five_polynomial
 
 
 private theorem isAlgebraic_of_quartic {x : ℝ} (a b : ℚ)
