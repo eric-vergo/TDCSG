@@ -28,7 +28,7 @@ namespace TDCSG.CriticalRadius
 
 private theorem exists_injective_walk {α : Type*} {R : α → α → Prop} {x : α}
     (hfinite : ∀ x, {y | R x y}.Finite) (hinfinite : {y | ReflTransGen R x y}.Infinite) :
-    ∃ f : ℕ → α, Function.Injective f ∧ ∀ i, R (f i) (f (i + 1)) := by
+    ∃ f : ℕ → α, f 0 = x ∧ Function.Injective f ∧ ∀ i, R (f i) (f (i + 1)) := by
   classical
   let reach (S : Set α) (x : α) : Set α := {y | ReflTransGen (fun v w ↦ R v w ∧ w ∈ S) x y}
   have hnext (S : Set α) (x : α) (hx : (reach S x).Infinite) :
@@ -71,7 +71,7 @@ private theorem exists_injective_walk {α : Type*} {R : α → α → Prop} {x :
     have hm := hmono hij (v j).2.1
     rw [hS, ← he] at hm
     exact hm.2 rfl
-  refine ⟨fun i ↦ (v i).1.1, ?_, fun i ↦ hR (v i)⟩
+  refine ⟨fun i ↦ (v i).1.1, rfl, ?_, fun i ↦ hR (v i)⟩
   intro i j he
   exact le_antisymm (le_of_not_gt fun h ↦ hne h he.symm) (le_of_not_gt fun h ↦ hne h he)
 
@@ -146,7 +146,7 @@ theorem exists_injective_switch_walk_in_range {n : ℕ} {p : ℂ} {r : ℝ} {a c
     apply hinf ((hfin.image (fun w ↦ (w.1 : ℂ))).subset ?_)
     rintro _ ⟨i, rfl⟩
     exact ⟨v i, hreach i, rfl⟩
-  obtain ⟨w, hwinj, hw⟩ := exists_injective_walk
+  obtain ⟨w, _, hwinj, hw⟩ := exists_injective_walk
     (fun x ↦ (finite_switchAdj hn x).subset fun y hy ↦ hy.1) hR
   let a' (i : ℕ) : ℂ := (w i).1
   let c' (i : ℕ) : ℂ := (w i).2
@@ -158,10 +158,10 @@ theorem exists_injective_switch_walk_in_range {n : ℕ} {p : ℂ} {r : ℝ} {a c
     obtain ⟨j, hj⟩ := (hw i).2.1
     exact ⟨j, congrArg (fun t : SwitchVertex p r ↦ ((t.1 : ℂ), (t.2 : ℂ))) hj⟩
 
-private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} (hn : n ≠ 0)
-    (hinf : Infinite (GG n n r r)) :
-    ∃ (p : ℂ) (u : SwitchVertex p r), {v | ReflTransGen (switchAdj n) u v}.Infinite := by
-  obtain ⟨p, hp⟩ := infinite_GG_iff_exists_infinite_orbit.1 hinf
+private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (hp : (orbit n n r r p).Infinite) :
+    ∃ u : SwitchVertex p r, (u.1 : ℂ) = (u.2 : ℂ) ∧
+      {v | ReflTransGen (switchAdj n) u v}.Infinite := by
   have hpD : p ∈ diskUnion r r := by
     by_contra h
     refine hp ((finite_singleton p).subset ?_)
@@ -172,7 +172,7 @@ private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} (hn : n ≠ 0)
     · exact ⟨⟨leftCenter, by simp⟩, mem_closedBall.1 h⟩
     · exact ⟨⟨rightCenter, by simp⟩, mem_closedBall.1 h⟩
   let u : SwitchVertex p r := (⟨c, hc⟩, c)
-  refine ⟨p, u, fun hfin ↦ hp ?_⟩
+  refine ⟨u, rfl, fun hfin ↦ hp ?_⟩
   let W : Set (SwitchVertex p r) := {v | ReflTransGen (switchAdj n) u v}
   let q := Letter.factor n .a
   let f (t : SwitchVertex p r × ℂ) : ℂ := (t.1.2 : ℂ) + t.2 * (p - (t.1.1 : ℂ))
@@ -208,20 +208,22 @@ private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} (hn : n ≠ 0)
     (mem_preserving_of_mapsTo hn (iterate_genA_self hn r) (hmaps ⟨leftCenter, by simp⟩))
     (mem_preserving_of_mapsTo hn (iterate_genB_self hn r) (hmaps ⟨rightCenter, by simp⟩)))
 
-/-- An infinite matching two-disk group admits a normalized walk with infinitely many
-pulled-back centres and a change of physical disk centre at every step. -/
-theorem exists_infinite_switch_walk_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠ 0)
-    (hinf : Infinite (GG n n r r)) :
-    ∃ (p : ℂ) (a c : ℕ → ℂ), (range a).Infinite ∧
+/-- A seed with an infinite orbit admits a normalized switch walk starting at an active
+physical centre, with infinitely many pulled-back centres and a switch at every step. -/
+theorem exists_infinite_switch_walk_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (hp : (orbit n n r r p).Infinite) :
+    ∃ a c : ℕ → ℂ, a 0 = c 0 ∧ (range a).Infinite ∧
       (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
       (∀ i, dist p (a i) ≤ r) ∧
       (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
       ∀ i, c (i + 1) ≠ c i := by
-  obtain ⟨p, u, hu⟩ := exists_infinite_switch_reach hn hinf
-  obtain ⟨v, hvinj, hv⟩ := exists_injective_walk (finite_switchAdj hn) hu
+  obtain ⟨u, hu₀, hu⟩ := exists_infinite_switch_reach hn hp
+  obtain ⟨v, hv₀, hvinj, hv⟩ := exists_injective_walk (finite_switchAdj hn) hu
   let a (i : ℕ) : ℂ := (v i).1
   let c (i : ℕ) : ℂ := (v i).2
-  refine ⟨p, a, c, ?_, fun i ↦ (v i).2.2, fun i ↦ (v i).1.2, hv, ?_⟩
+  refine ⟨a, c, ?_, ?_, fun i ↦ (v i).2.2, fun i ↦ (v i).1.2, hv, ?_⟩
+  · change ((v 0).1 : ℂ) = ((v 0).2 : ℂ)
+    rwa [hv₀]
   · intro ha
     let f (u : SwitchVertex p r) : ℂ × DiskCenter := (u.1, u.2)
     have hf : (f '' range v).Finite := (ha.prod (Set.toFinite (univ : Set DiskCenter))).subset
@@ -240,6 +242,20 @@ theorem exists_infinite_switch_walk_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n �
     have hq : exp (-(2 * π * I / n)) ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
     have ha : a (i + 1) = a i := sub_eq_zero.1 ((mul_eq_zero.1 hk).resolve_left hq)
     exact Nat.succ_ne_self i (hvinj (Prod.ext (Subtype.ext ha) (Subtype.ext hc)))
+
+/-- An infinite matching two-disk group admits a normalized walk with infinitely many
+pulled-back centres and a change of physical disk centre at every step. -/
+theorem exists_infinite_switch_walk_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠ 0)
+    (hinf : Infinite (GG n n r r)) :
+    ∃ (p : ℂ) (a c : ℕ → ℂ), (range a).Infinite ∧
+      (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
+      (∀ i, dist p (a i) ≤ r) ∧
+      (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+      ∀ i, c (i + 1) ≠ c i := by
+  obtain ⟨p, hp⟩ := infinite_GG_iff_exists_infinite_orbit.1 hinf
+  obtain ⟨a, c, _, ha, hc, hactive, hstep, hswitch⟩ :=
+    exists_infinite_switch_walk_of_infinite_orbit hn hp
+  exact ⟨p, a, c, ha, hc, hactive, hstep, hswitch⟩
 
 /-- The matching two-disk group is infinite exactly when a normalized switch walk visits
 infinitely many pulled-back disk centres. -/
