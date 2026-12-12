@@ -294,10 +294,29 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    A full orbit meeting the boundary is a union of strict orbits rooted at its boundary
    points. At a transcendental radius, there are finitely many such points in each orbit.
    A transcendental seed also gives unique affine representatives of its orbit points,
-   which transport its strict moves to nearby seeds and radii. These facts give a further
-   algebraicity criterion. If $r_c(n)$ is transcendental, a full orbit at $r_c(n)$ contains
-   two disjoint infinite strict orbits rooted on the boundary. Can such a split be ruled
-   out at the critical radius?
+   which transport its strict moves to nearby seeds and radii. If $r_c(n)$ is
+   transcendental, every displacement of an infinite strict-orbit seed has a limiting
+   contact that the displacement moves to or beyond its disk boundary. The contact's
+   full orbit contains two disjoint infinite strict orbits rooted on the boundary.
+   Ruling out such a split at the critical radius would imply algebraicity.
    [Strict orbit decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean) ·
    [Orbit transport](../TDCSG/CriticalRadius/OrbitTransport.lean) ·
-   [Algebraicity criterion](../TDCSG/CriticalRadius/StrictSplit.lean)
+   [Directional split contacts](../TDCSG/CriticalRadius/StrictSplit.lean)
+
+   Pulling the disk centers back through the limiting frames gives offsets on the circle of
+   radius $r_c(n)$ about zero. If the radius is transcendental, the directional result says
+   that every open disk of that radius misses at least one offset. Consequently two of the
+   offsets have a transcendental chord length. To prove the radius algebraic, it suffices
+   to show that all such chord lengths for one infinite strict-orbit seed are algebraic.
+   Establishing this for the remaining orders would prove universal algebraicity.
+   [Chord criterion](../TDCSG/CriticalRadius/SplitContacts.lean) ·
+   [Algebraicity statement](../TDCSG/CriticalRadius/AlgebraicityStatement.lean)
+
+   For $n=7$, test whether the projected heights along physical critical paths stay in one
+   component of either three-length interval walk after uniformly bounded corrections in the
+   sine coefficient lattice. Start by recursively reducing the interval moves for the scaled
+   returns through $j=3$. A compatible bounded correction throughout the strictly smaller
+   disks, with interval widths below the critical width, would give a lower bound when applied
+   also in a second rotated coordinate.
+   [Sevenfold candidate](seven-candidate.md#four-scaled-returns-of-the-boundary-seed) ·
+   [Interval walks](seven-candidate.md#a-self-similar-interval-walk)

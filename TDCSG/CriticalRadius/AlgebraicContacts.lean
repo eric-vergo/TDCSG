@@ -101,6 +101,91 @@ theorem isAlgebraic_radius_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlg
   rw [← mem_sphere.1 hap]
   exact isAlgebraic_dist ha (isAlgebraic_center_of_three_points ha hb hc hab hac hbc hap hbp hcp)
 
+private theorem isAlgebraic_of_norm_of_norm_sub_one {z : ℂ}
+    (h₀ : IsAlgebraic ℚ ‖z‖) (h₁ : IsAlgebraic ℚ ‖z - 1‖) : IsAlgebraic ℚ z := by
+  have hre : z.re = (1 + ‖z‖ ^ 2 - ‖z - 1‖ ^ 2) / 2 := by
+    simp only [Complex.sq_norm, normSq_apply, sub_re, sub_im, one_re, one_im, sub_zero]
+    ring
+  have hreal : IsAlgebraic ℚ z.re := by
+    rw [hre, div_eq_mul_inv]
+    exact ((isAlgebraic_one.add (h₀.pow 2)).sub (h₁.pow 2)).mul
+      (isAlgebraic_natCast (R := ℚ) (A := ℝ) 2).inv
+  have himag : IsAlgebraic ℚ z.im := by
+    apply IsAlgebraic.of_pow (n := 2) (by decide)
+    rw [← sq_norm_sub_sq_re]
+    exact (h₀.pow 2).sub (hreal.pow 2)
+  have hcast {x : ℝ} (hx : IsAlgebraic ℚ x) : IsAlgebraic ℚ (x : ℂ) :=
+    (isAlgebraic_algebraMap_iff (R := ℚ) ofReal_injective).2 hx
+  have hI : IsAlgebraic ℚ I :=
+    IsAlgebraic.of_pow (n := 2) (by decide) (I_sq ▸ isAlgebraic_one.neg)
+  rw [← re_add_im z]
+  exact (hcast hreal).add ((hcast himag).mul hI)
+
+private theorem isAlgebraic_radius_of_three_dists {a b c p : ℂ} {r : ℝ}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (ha : a ∈ sphere p r) (hb : b ∈ sphere p r) (hc : c ∈ sphere p r)
+    (hab' : IsAlgebraic ℚ (dist a b)) (hac' : IsAlgebraic ℚ (dist a c))
+    (hbc' : IsAlgebraic ℚ (dist b c)) : IsAlgebraic ℚ r := by
+  let d := b - a
+  have hd : d ≠ 0 := sub_ne_zero.2 hab.symm
+  let f (z : ℂ) := (z - a) / d
+  have hdist (x y : ℂ) : dist (f x) (f y) = dist x y / ‖d‖ := by
+    rw [dist_eq_norm, dist_eq_norm, ← norm_div]
+    congr 1
+    simp only [f, div_sub_div_same]
+    ring
+  have hf : Function.Injective f := fun x y h ↦ by
+    simpa only [hdist, div_eq_zero_iff, norm_eq_zero, hd, or_false, dist_eq_zero] using
+      (dist_eq_zero.2 h : dist (f x) (f y) = 0)
+  have hfa : f a = 0 := by simp [f]
+  have hfb : f b = 1 := div_self hd
+  have hnorm : IsAlgebraic ℚ ‖d‖ := by
+    rwa [← dist_eq_norm b a, dist_comm]
+  have hnorm₀ : IsAlgebraic ℚ ‖f c‖ := by
+    rw [← dist_zero_right, ← hfa, hdist, dist_comm c a, div_eq_mul_inv]
+    exact hac'.mul hnorm.inv
+  have hnorm₁ : IsAlgebraic ℚ ‖f c - 1‖ := by
+    rw [← hfb, ← dist_eq_norm, hdist, dist_comm c b, div_eq_mul_inv]
+    exact hbc'.mul hnorm.inv
+  have hmem {z : ℂ} (hz : z ∈ sphere p r) : f z ∈ sphere (f p) (r / ‖d‖) := by
+    rw [mem_sphere, hdist, mem_sphere.1 hz]
+  have hr := isAlgebraic_radius_of_three_points
+    (hfa.symm ▸ isAlgebraic_zero) (hfb.symm ▸ isAlgebraic_one)
+    (isAlgebraic_of_norm_of_norm_sub_one hnorm₀ hnorm₁)
+    (hf.ne hab) (hf.ne hac) (hf.ne hbc) (hmem ha) (hmem hb) (hmem hc)
+  simpa only [div_mul_cancel₀ _ (norm_ne_zero_iff.2 hd)] using hr.mul hnorm
+
+/-- Suppose every open disk of radius `r` misses a point of a set on the circle of radius `r`.
+If all pairwise distances in the set are algebraic, then `r` is algebraic. -/
+theorem isAlgebraic_radius_of_pairwise_dist {S : Set ℂ} {r : ℝ} (hS : S ⊆ sphere 0 r)
+    (hcover : ∀ v : ℂ, ∃ d ∈ S, r ≤ dist v d)
+    (h : ∀ a ∈ S, ∀ b ∈ S, IsAlgebraic ℚ (dist a b)) : IsAlgebraic ℚ r := by
+  by_contra hr
+  obtain ⟨a, ha, _⟩ := hcover 0
+  have hrpos : 0 < r := (nonneg_of_mem_sphere (hS ha)).lt_of_ne
+    fun e ↦ hr (e ▸ isAlgebraic_zero)
+  obtain ⟨b, hb, hab⟩ := hcover a
+  have habne : a ≠ b := fun e ↦ hrpos.not_ge (by simpa [e] using hab)
+  have hablt : dist a b < 2 * r := by
+    have hle : dist a b ≤ 2 * r := by
+      simpa only [dist_comm (0 : ℂ) b, mem_sphere.1 (hS ha), mem_sphere.1 (hS hb),
+        two_mul] using dist_triangle a (0 : ℂ) b
+    refine hle.lt_of_ne fun e ↦ hr ?_
+    have heq : r = dist a b * (2 : ℝ)⁻¹ := by rw [e]; ring
+    rw [heq]
+    exact (h a ha b hb).mul (isAlgebraic_natCast (R := ℚ) (A := ℝ) 2).inv
+  obtain ⟨c, hc, hmc⟩ := hcover (midpoint ℝ a b)
+  have ham : dist (midpoint ℝ a b) a < r := by
+    rw [dist_midpoint_left, Real.norm_of_nonneg (by positivity : 0 ≤ (2 : ℝ))]
+    linarith
+  have hbm : dist (midpoint ℝ a b) b < r := by
+    rw [dist_comm, ← dist_left_midpoint_eq_dist_right_midpoint, dist_comm]
+    exact ham
+  have hac : a ≠ c := fun e ↦ hmc.not_gt (by simpa only [← e] using ham)
+  have hbc : b ≠ c := fun e ↦ hmc.not_gt (by simpa only [← e] using hbm)
+  exact hr (isAlgebraic_radius_of_three_dists habne hac hbc
+    (hS ha) (hS hb) (hS hc) (h a ha b hb) (h a ha c hc) (h b hb c hc))
+
 private theorem exists_lt_radius_of_subset_ball {K : Set ℂ} {p : ℂ} {r : ℝ}
     (hK : IsCompact K) (hne : K.Nonempty) (hsub : K ⊆ ball p r) :
     ∃ s < r, K ⊆ closedBall p s := by
