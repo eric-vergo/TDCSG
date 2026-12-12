@@ -84,6 +84,40 @@ theorem ofReal_dist_sq_mem {K : IntermediateField ℚ ℂ}
   rw [dist_eq_norm]
   exact ofReal_norm_sq_mem hconj (K.sub_mem ha hb)
 
+/-- A conjugation-closed field contains the midpoint height times `I` of two of its
+elements. -/
+theorem ofReal_midpoint_im_mul_I_mem {K : IntermediateField ℚ ℂ}
+    (hconj : ∀ ⦃z⦄, z ∈ K → conj z ∈ K) {a b : ℂ} (ha : a ∈ K) (hb : b ∈ K) :
+    (((a.im + b.im) / 2 : ℝ) : ℂ) * I ∈ K := by
+  convert K.div_mem (K.add_mem (ofReal_im_mul_I_mem hconj ha) (ofReal_im_mul_I_mem hconj hb))
+    (natCast_mem _ 2) using 1
+  push_cast
+  ring
+
+/-- The squared displacement from the imaginary midpoint of two contacts is a nonzero
+multiple of the difference between the squared radius and a constant. The multiplier
+and the constant belong to any conjugation-closed field containing the contacts. -/
+theorem exists_sq_sub_midpoint_im_mul_I_eq {K : IntermediateField ℚ ℂ}
+    (hconj : ∀ ⦃z⦄, z ∈ K → conj z ∈ K) {a b : ℂ} (ha : a ∈ K) (hb : b ∈ K)
+    {x y r : ℝ} (hab : a.re ≠ b.re)
+    (hda : dist (linePoint x y) a = r) (hdb : dist (linePoint x y) b = r) :
+    ∃ A ∈ K, A ≠ 0 ∧ ∃ B ∈ K,
+      ((y : ℂ) * I - (((a.im + b.im) / 2 : ℝ) : ℂ) * I) ^ 2 = -A * ((r : ℂ) ^ 2 - B) := by
+  let d : ℂ := (dist a b : ℂ) ^ 2
+  let e : ℂ := (a.re : ℂ) - (b.re : ℂ)
+  have hd := ofReal_dist_sq_mem hconj ha hb
+  have he := K.sub_mem (ofReal_re_mem hconj ha) (ofReal_re_mem hconj hb)
+  have hne : a ≠ b := fun h ↦ hab (congrArg Complex.re h)
+  refine ⟨e ^ 2 / d, K.div_mem (K.pow_mem he 2) hd, ?_, d / 4,
+    K.div_mem hd (natCast_mem _ 4), ?_⟩
+  · exact div_ne_zero (pow_ne_zero _ (sub_ne_zero.2 (fun h ↦ hab (ofReal_injective h))))
+      (pow_ne_zero _ (ofReal_ne_zero.2 (dist_ne_zero.2 hne)))
+  have heq : ((y - (a.im + b.im) / 2 : ℝ) : ℂ) ^ 2 = ((r : ℂ) ^ 2 - d / 4) * e ^ 2 / d := by
+    dsimp only [d, e]
+    exact_mod_cast sq_sub_midpoint_im_of_contacts hab hda hdb
+  rw [← sub_mul, ← ofReal_sub, mul_pow, I_sq, mul_neg_one, heq, mul_div_assoc, neg_mul]
+  exact congrArg Neg.neg (mul_comm _ _)
+
 /-- If the centers and the squared radius lie in a field closed under complex conjugation,
 failure of transverse movement forces a circle with center in the field and two distinct
 contact points. -/
@@ -101,31 +135,19 @@ theorem exists_two_contacts_mem_of_not_movable {K : IntermediateField ℚ ℂ}
   obtain ⟨x, a, b, ha, hb, hax, hxb, hda, hdb, hy₁⟩ := h₁
   obtain ⟨v, c, d, hc, hd, hcv, hvd, hdc, hdd, hy₂⟩ := h₂
   have htwo : (2 : ℂ) ∈ K := natCast_mem _ 2
-  have hfour : (4 : ℂ) ∈ K := natCast_mem _ 4
   let M (a b : ℂ) : ℝ := (a.im + b.im) / 2
   let m (a b : ℂ) : ℂ := (M a b : ℂ) * I
   let u : ℂ := (y : ℂ) * I
-  have hm {a b : ℂ} (ha : a ∈ S) (hb : b ∈ S) : m a b ∈ K := by
-    convert K.div_mem
-      (K.add_mem (ofReal_im_mul_I_mem hconj (hS ha)) (ofReal_im_mul_I_mem hconj (hS hb)))
-      htwo using 1
-    dsimp [m, M]
-    push_cast
-    ring
+  have hm {a b : ℂ} (ha : a ∈ S) (hb : b ∈ S) : m a b ∈ K :=
+    ofReal_midpoint_im_mul_I_mem hconj (hS ha) (hS hb)
   have hsq {a b : ℂ} {x : ℝ} (ha : a ∈ S) (hb : b ∈ S) (hab : a.re ≠ b.re)
       (hda : dist (linePoint x y) a = r) (hdb : dist (linePoint x y) b = r) :
       (u - m a b) ^ 2 ∈ K := by
-    have hdist := ofReal_dist_sq_mem hconj (hS ha) (hS hb)
-    have heq := sq_sub_midpoint_im_of_contacts hab hda hdb
-    have heq' : ((y - M a b : ℝ) : ℂ) ^ 2 =
-        ((r : ℂ) ^ 2 - (dist a b : ℂ) ^ 2 / 4) *
-          ((a.re : ℂ) - (b.re : ℂ)) ^ 2 / (dist a b : ℂ) ^ 2 := by exact_mod_cast heq
-    rw [show u - m a b = ((y - M a b : ℝ) : ℂ) * I by
-          dsimp only [u, m]
-          rw [ofReal_sub, sub_mul], mul_pow, I_sq, mul_neg_one, heq']
-    have hre := K.sub_mem (ofReal_re_mem hconj (hS ha)) (ofReal_re_mem hconj (hS hb))
-    exact K.neg_mem (K.div_mem
-      (K.mul_mem (K.sub_mem hr (K.div_mem hdist hfour)) (K.pow_mem hre 2)) hdist)
+    obtain ⟨A, hA, _, B, hB, heq⟩ := exists_sq_sub_midpoint_im_mul_I_eq hconj (hS ha) (hS hb)
+      hab hda hdb
+    change (u - m a b) ^ 2 = -A * ((r : ℂ) ^ 2 - B) at heq
+    rw [heq]
+    exact K.mul_mem (K.neg_mem hA) (K.sub_mem hr hB)
   have hab := (hax.trans hxb).ne
   have hu : u ∈ K := by
     by_cases hM : M a b = M c d

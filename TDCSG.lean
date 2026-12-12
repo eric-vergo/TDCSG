@@ -31,6 +31,7 @@ public import TDCSG.CriticalRadius.LensBranch
 public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
 public import TDCSG.CriticalRadius.LineContacts
+public import TDCSG.CriticalRadius.LineDegree
 public import TDCSG.CriticalRadius.LineField
 public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk

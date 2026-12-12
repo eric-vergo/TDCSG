@@ -3,11 +3,11 @@
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 For matching rotation orders, a finite coset cover of the pulled-back centers of an
-infinite normalized switch walk at the critical radius forces that radius to be algebraic
-when the covering subgroup has a proper integer height. A dense subgroup gives three
-contacts on a critical circle. For a nondense subgroup, small shifts along a line give
-an obstruction to moving the phase line. If the squared critical radius lies in the rotation
-field, either case gives two contacts with a center in that field.
+infinite normalized switch walk at the critical radius bounds the degree of the squared
+radius over the rotation field by two when the covering subgroup has a proper integer height.
+A dense subgroup gives three contacts on a critical circle. For a nondense subgroup, small
+shifts along a line give an obstruction to moving the phase line. If the squared critical
+radius lies in the rotation field, either case gives two contacts with a center in that field.
 
 ## The coset walk
 
@@ -174,27 +174,47 @@ Every such walk visits infinitely many distinct cosets of every subgroup with a
 proper integer height.
 [Lean nonalgebraicity consequence](../TDCSG/CriticalRadius/SwitchWalk.lean)
 
+## Degree over the rotation field
+
+Write $K=\mathbb Q(q)$. In the dense case, the three translated contacts are in $K$.
+Conjugation preserves $K$, so their circumcenter is in $K$ and its squared distance
+to any contact belongs to $K$. For a nondense subgroup, the same argument applies
+if a phase on the rescaled line has three distinct contacts.
+
+Without a triple contact, the obstruction to transverse motion gives an opposing
+pair that prevents movement upward and another that prevents movement downward.
+The real coordinates of each pair straddle its phase. Their midpoint
+heights $M,N$ bracket the height $y$ of the rescaled line, with $M\le y\le N$.
+Set $t=(r_c(n)/|w|)^2$, $u=iy$, $m=iM$ and $m'=iN$. For the first pair $a,b$,
+equidistance and the squared contact radius give
+$$
+(u-m)^2=-A(t-B),\qquad
+A=\frac{(\operatorname{Re}a-\operatorname{Re}b)^2}{|a-b|^2},\qquad B=\frac{|a-b|^2}{4}.
+$$
+The coefficients $A,B$ lie in $K$ and $A\ne 0$. The second pair similarly gives
+$(u-m')^2=-C(t-D)$ with $C,D\in K$. Conjugation gives $m,m'\in K$.
+
+If $M=N$, the bracket forces $y=M$ and the first equation gives $t=B\in K$.
+If $M\ne N$, subtract the equations to solve for $u=\alpha t+\beta$ with
+$\alpha,\beta\in K$. Substituting into the first gives
+$$
+(\alpha t+\beta-m)^2+A(t-B)=0.
+$$
+When $\alpha=0$, this is linear with nonzero coefficient $A$, so $t\in K$.
+When $\alpha\ne0$, the leading coefficient is $\alpha^2$ and division gives a
+monic quadratic. Rescaling by $|w|^2=w\bar w\in K$ gives a monic quadratic for
+$r_c(n)^2$ over $K$. Its minimal polynomial has degree at most two.
+Substituting $X^2$ for $X$ in the minimal polynomial and applying the field
+degree formula gives $[\mathbb Q(r_c(n)):\mathbb Q]\le 4[K:\mathbb Q]$.
+[Lean degree bounds for finite coset covers](../TDCSG/CriticalRadius/LineDegree.lean)
+
 ## Two critical contacts with a center in the rotation field
 
-Write $K=\mathbb Q(q)$ and suppose $r_c(n)^2\in K$. For a dense subgroup, the
-same three contacts translated into $2\mathbb Z[q]$ have their circumcenter in $K$,
-since $K$ is closed under complex conjugation.
-
-For a nondense subgroup, let $R=r_c(n)/|w|$ be the rescaled radius. Then
-$R^2\in K$ since $|w|^2=w\bar w$ belongs to $K$. By horizontal persistence, there is no
-common transverse direction on the rescaled phase line. A phase with three distinct contacts
-already gives a circumcenter in $K$. Otherwise, an opposing pair, whose real coordinates
-straddle its phase, prevents movement upward, and an opposing pair prevents movement downward.
-Their midpoint heights $M,N$ satisfy $M\le y\le N$ at the height $y$ of the phase line.
-
-For a pair of rescaled centers $a,b$, equidistance and the squared contact radius give
-$$
-(y-M)^2=\frac{(R^2-|a-b|^2/4)(\operatorname{Re}a-\operatorname{Re}b)^2}{|a-b|^2}.
-$$
-Each term on the right lies in $K$. Conjugation also gives $iM,iN\in K$.
-If $M=N$, then $y=M$. If $M\ne N$, subtract the corresponding identities for
-$(iy-iM)^2$ and $(iy-iN)^2$ to solve for $iy$ in $K$. Equidistance to either
-opposing pair then gives the real coordinate in $K$ as well.
+Suppose also that $r_c(n)^2\in K$. The three-contact case yields a circumcenter
+in $K$. In the opposing-pair case, the rescaled square $t$ lies in $K$ because
+$|w|^2=w\bar w$ belongs to $K$. The same midpoint equations give $iy\in K$ in
+either case for the midpoint heights. Equidistance to either opposing pair then
+gives the real coordinate in $K$ as well.
 
 Multiply the center and its contacts by $w$, then translate one contact to zero.
 In either subgroup case we obtain $p\in K$ and nonzero $a\in\mathbb Z[q]$
