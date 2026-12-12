@@ -76,6 +76,7 @@ public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LocalCopy
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OrbitCrossings
+public import TDCSG.CriticalRadius.OrbitOperator
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTransport
 public import TDCSG.CriticalRadius.ParallelSlices
