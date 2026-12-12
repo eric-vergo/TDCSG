@@ -49,6 +49,7 @@ public import TDCSG.CriticalRadius.IntervalForest
 public import TDCSG.CriticalRadius.IntervalOrbit
 public import TDCSG.CriticalRadius.IntervalShape
 public import TDCSG.CriticalRadius.IntervalSystem
+public import TDCSG.CriticalRadius.IntervalTransport
 public import TDCSG.CriticalRadius.IntervalWalk
 public import TDCSG.CriticalRadius.IntervalWeights
 public import TDCSG.CriticalRadius.IntervalWidth
