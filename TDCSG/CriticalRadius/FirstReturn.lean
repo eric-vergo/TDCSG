@@ -32,6 +32,49 @@ theorem ReachOn.mono {α : Type*} {S T : Set α} {E : α → α → Prop} {x y :
     (h : ReachOn S E x y) (hST : S ⊆ T) : ReachOn T E x y := by
   exact ReflTransGen.mono (fun _ _ hstep ↦ ⟨hST hstep.1, hST hstep.2.1, hstep.2.2⟩) _ _ h
 
+/-- For a symmetric edge relation, vertices joined by a path have infinite reachable sets
+simultaneously. -/
+theorem ReachOn.infinite_iff {α : Type*} {P : Set α} {E : α → α → Prop} {x y : α}
+    (h : ReachOn P E x y) (hE : Std.Symm E) :
+    {z | ReachOn P E x z}.Infinite ↔ {z | ReachOn P E y z}.Infinite := by
+  have : Std.Symm (fun x y ↦ x ∈ P ∧ y ∈ P ∧ E x y) :=
+    ⟨fun _ _ hxy ↦ ⟨hxy.2.1, hxy.1, hE.symm _ _ hxy.2.2⟩⟩
+  have hyx : ReachOn P E y x := ReflTransGen.stdSymm.symm _ _ h
+  exact ⟨fun hx ↦ hx.mono fun _ hxz ↦ hyx.trans hxz, fun hy ↦ hy.mono fun _ hyz ↦ h.trans hyz⟩
+
+/-- Lifting all first returns in infinite components of `P` lifts the endpoints of every
+path in such a component that starts and ends at the gate. -/
+theorem ReachOn.map_of_firstReturn {α β : Type*} {E : α → α → Prop} {F : β → β → Prop}
+    {P W : Set α} {T : Set β} {f : α → β} {x y : α}
+    (hxy : ReachOn P E x y) (hE : Std.Symm E) (hx : x ∈ P ∩ W) (hy : y ∈ W)
+    (hinf : {z | ReachOn P E x z}.Infinite)
+    (hreturn : ∀ ⦃u v⦄, FirstReturnOn P W E u v →
+      {z | ReachOn P E u z}.Infinite → ReachOn T F (f u) (f v)) : ReachOn T F (f x) (f y) := by
+  classical
+  have hlift {v : α} (hxv : ReachOn P E x v) :
+      (v ∈ W ∧ ReachOn T F (f x) (f v)) ∨
+        ∃ g ∈ P ∩ W, {z | ReachOn P E g z}.Infinite ∧ ReachOn T F (f x) (f g) ∧
+          ∃ u ∈ P \ W, E g u ∧ ReachOn (P \ W) E u v := by
+    induction hxv with
+    | refl => exact .inl ⟨hx.2, .refl⟩
+    | @tail v w hxv hstep ih =>
+      obtain ⟨hv, hw, hvw⟩ := hstep
+      by_cases hwW : w ∈ W
+      · refine .inl ⟨hwW, ?_⟩
+        rcases ih with ⟨hvW, hmap⟩ | ⟨g, hg, hgi, hmap, u, hu, hgu, huv⟩
+        · exact hmap.trans (hreturn ⟨⟨hv, hvW⟩, ⟨hw, hwW⟩, .inl hvw⟩
+            ((ReachOn.infinite_iff hxv hE).mp hinf))
+        · exact hmap.trans
+            (hreturn ⟨hg, ⟨hw, hwW⟩, .inr ⟨u, hu, v, huv.mem hu, hgu, huv, hvw⟩⟩ hgi)
+      · have hw' : w ∈ P \ W := ⟨hw, hwW⟩
+        rcases ih with ⟨hvW, hmap⟩ | ⟨g, hg, hgi, hmap, u, hu, hgu, huv⟩
+        · exact .inr ⟨v, ⟨hv, hvW⟩, (ReachOn.infinite_iff hxv hE).mp hinf, hmap,
+            w, hw', hvw, .refl⟩
+        · exact .inr ⟨g, hg, hgi, hmap, u, hu, hgu, huv.tail ⟨huv.mem hu, hw', hvw⟩⟩
+  rcases hlift hxy with ⟨_, hmap⟩ | ⟨_, _, _, _, u, hu, _, huy⟩
+  · exact hmap
+  · exact ((huy.mem hu).2 hy).elim
+
 /-- If gate hits map to finite reachable sets and every path outside the gate has finite
 reachable set, paths in the restricted set have finite reachable sets. -/
 theorem ReachOn.finite_of_firstReturn {α : Type*} {E : α → α → Prop} {P W S T : Set α}
@@ -120,6 +163,51 @@ structure FirstReturnDescent {α : Type*} (E : α → α → Prop) (P : Set α) 
   rescale_mem : ∀ x ∈ P ∩ gate, rescale x ∈ heightAbove P d (min cutoff (expansion * d x))
   reachOn_rescale : ∀ ⦃x y⦄, FirstReturnOn P gate E x y →
     ReachOn (heightAbove P d (min cutoff (expansion * min (d x) (d y)))) E (rescale x) (rescale y)
+
+/-- For symmetric edges, pruning gate points in finite components of `P` preserves the
+first-return descent criterion. Only first returns in infinite components need to lift. -/
+def FirstReturnDescent.of_pruned {α : Type*} {E : α → α → Prop} {P W : Set α} {d : α → ℝ}
+    {f : α → α} {μ κ : ℝ} (hE : Std.Symm E) (hμ : 0 < μ) (hκ : 1 < κ)
+    (hfibers : ∀ y, (W ∩ f ⁻¹' {y}).Finite)
+    (houtside : ∀ x ∈ P \ W, {y | ReachOn (P \ W) E x y}.Finite)
+    (hcutoff : ∀ x ∈ heightAbove P d μ, {y | ReachOn (heightAbove P d μ) E x y}.Finite)
+    (hgate : ∀ x ∈ P ∩ W, f x ∈ heightAbove P d (min μ (κ * d x)))
+    (hreturn : ∀ ⦃x y⦄, FirstReturnOn P W E x y → {z | ReachOn P E x z}.Infinite →
+      ReachOn (heightAbove P d (min μ (κ * min (d x) (d y)))) E (f x) (f y)) :
+    FirstReturnDescent E P d := by
+  classical
+  let G := W ∩ {x | {z | ReachOn P E x z}.Infinite}
+  have houtsideW {x : α} (hx : x ∈ P \ G) (hxi : {z | ReachOn P E x z}.Infinite) :
+      x ∈ P \ W :=
+    ⟨hx.1, fun hxW ↦ hx.2 ⟨hxW, hxi⟩⟩
+  have hrestrict {x y : α} (hxi : {z | ReachOn P E x z}.Infinite)
+      (hxy : ReachOn (P \ G) E x y) : ReachOn (P \ W) E x y := by
+    induction hxy with
+    | refl => exact .refl
+    | @tail v y hxv hstep ih =>
+      obtain ⟨hv, hy, hvy⟩ := hstep
+      have hxv' : ReachOn P E x v := ReachOn.mono hxv sdiff_subset
+      have hvi := (hxv'.infinite_iff hE).mp hxi
+      have hyi := (ReachOn.infinite_iff (hxv'.tail ⟨hv.1, hy.1, hvy⟩) hE).mp hxi
+      exact ih.tail ⟨houtsideW hv hvi, houtsideW hy hyi, hvy⟩
+  refine ⟨G, f, μ, κ, hμ, hκ, ?_, ?_, hcutoff, ?_, ?_⟩
+  · exact fun y ↦ (hfibers y).subset fun _ hx ↦ ⟨hx.1.1, hx.2⟩
+  · intro x hx
+    by_cases hxi : {z | ReachOn P E x z}.Infinite
+    · exact (houtside x (houtsideW hx hxi)).subset fun _ hxy ↦ hrestrict hxi hxy
+    · exact (not_not.mp hxi).subset fun _ hxy ↦ ReachOn.mono hxy sdiff_subset
+  · exact fun x hx ↦ hgate x ⟨hx.1, hx.2.1⟩
+  · intro x y hxy
+    obtain ⟨hx, hy, hxy⟩ := hxy
+    apply hreturn _ hx.2.2
+    refine ⟨⟨hx.1, hx.2.1⟩, ⟨hy.1, hy.2.1⟩, ?_⟩
+    rcases hxy with hxy | ⟨u, hu, v, _, hxu, huv, hvy⟩
+    · exact .inl hxy
+    · have hxu' : ReachOn P E x u := .single ⟨hx.1, hu.1, hxu⟩
+      have hui := (hxu'.infinite_iff hE).mp hx.2.2
+      have hu' := houtsideW hu hui
+      have huv' := hrestrict hui huv
+      exact .inr ⟨u, hu', v, huv'.mem hu', hxu, huv', hvy⟩
 
 /-- First-return descent gives finite reachable sets at every positive height. -/
 theorem FirstReturnDescent.finite_reachOn {α : Type*} {E : α → α → Prop} {P : Set α} {d : α → ℝ}
