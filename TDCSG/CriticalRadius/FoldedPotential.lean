@@ -35,12 +35,16 @@ noncomputable def unitWeight (w : ℂ) : ℝ := by
   classical
   exact if w = 1 then 1 else 0
 
-private theorem switch_eq_zeta_mul {n k : ℕ} {d e : ℂ}
+/-- A pulled-back switch displacement is the physical displacement multiplied by the inverse
+rotation factor. -/
+theorem switch_eq_zeta_mul {n k : ℕ} {d e : ℂ}
     (h : Letter.factor n .a ^ k * d = e) : d = FoldedWalk.zeta n ^ k * e := by
   rw [← h, ← mul_assoc, mul_comm (FoldedWalk.zeta n ^ k),
     FoldedWalk.factor_pow_mul_zeta_pow, one_mul]
 
-private theorem exists_abs_sum_le_of_hasFoldedPotential {n : ℕ} {r ε : ℝ}
+/-- A bounded folded potential bounds the signed sum of weights along a switch walk up to
+an error of `2 * ε` per step. -/
+theorem exists_abs_sum_le_of_hasFoldedPotential {n : ℕ} {r ε : ℝ}
     {weight : ℂ → ℝ} (hpotential : HasFoldedPotential n r ε weight) {p : ℂ} {a c : ℕ → ℂ}
     {k : ℕ → ℕ} (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r) (hswitch : ∀ i, c (i + 1) ≠ c i)
@@ -132,33 +136,40 @@ private theorem tendsto_average_folded_weight {n : ℕ} {r : ℝ} {weight : ℂ 
   rw [Real.dist_eq, sub_zero, abs_div, abs_of_pos hm₀, div_lt_iff₀ hm₀]
   exact (hsum m).trans_lt (by linarith only [hBsmall])
 
+/-- Rotating by a switch factor preserves the folded-potential equation. -/
+theorem HasFoldedPotential.rotate_pow {n : ℕ} {r ε : ℝ} {weight : ℂ → ℝ}
+    (hpotential : HasFoldedPotential n r ε weight) (j : ℕ) :
+    HasFoldedPotential n r ε (fun w ↦ weight (FoldedWalk.zeta n ^ j * w)) := by
+  obtain ⟨F, B, hB, happrox⟩ := hpotential
+  let v := FoldedWalk.zeta n ^ j
+  have hvnorm : ‖v‖ = 1 := by
+    simp [v, FoldedWalk.zeta, norm_pow, Letter.norm_factor]
+  refine ⟨fun z ↦ F (v * z), B, fun z hz ↦ hB _ ?_, ?_⟩
+  · simpa only [norm_mul, hvnorm, one_mul] using hz
+  · intro k z hz hstep
+    have he : FoldedWalk.zeta n ^ (j + k) = v * FoldedWalk.zeta n ^ k := pow_add ..
+    have hrotate : FoldedWalk.zeta n ^ (j + k) - v * z =
+        v * (FoldedWalk.zeta n ^ k - z) := by rw [he, mul_sub]
+    have hp := happrox (j + k) (v * z)
+      (by simpa only [norm_mul, hvnorm, one_mul] using hz)
+      (by simpa only [hrotate, norm_mul, hvnorm, one_mul] using hstep)
+    rw [hrotate, he] at hp
+    exact hp
+
 open scoped Classical in
 private theorem hasFoldedPotential_eqWeight {n j : ℕ} {r : ℝ} (hn : n ≠ 0) (hj : j ≤ n)
     (hpotential : HasFoldedPotential n r 0 unitWeight) :
     HasFoldedPotential n r 0 (fun w ↦ if w = FoldedWalk.zeta n ^ j then 1 else 0) := by
-  obtain ⟨F, B, hB, happrox⟩ := hpotential
   let v := FoldedWalk.zeta n ^ (n - j)
-  have hvnorm : ‖v‖ = 1 := by
-    simp [v, FoldedWalk.zeta, norm_pow, Letter.norm_factor]
   have hvunit : v * FoldedWalk.zeta n ^ j = 1 := by
     dsimp only [v]
     rw [← pow_add, Nat.sub_add_cancel hj, FoldedWalk.zeta_pow_order hn]
   have hvne : v ≠ 0 := left_ne_zero_of_mul (hvunit.trans_ne one_ne_zero)
-  refine ⟨fun z ↦ F (v * z), B, fun z hz ↦ hB _ ?_, ?_⟩
-  · simpa only [norm_mul, hvnorm, one_mul] using hz
-  · intro k z hz hstep
-    have he : FoldedWalk.zeta n ^ (n - j + k) = v * FoldedWalk.zeta n ^ k := pow_add ..
-    have htarget : unitWeight (FoldedWalk.zeta n ^ (n - j + k)) =
-        if FoldedWalk.zeta n ^ k = FoldedWalk.zeta n ^ j then 1 else 0 := by
-      have h : v * FoldedWalk.zeta n ^ k = 1 ↔ FoldedWalk.zeta n ^ k = FoldedWalk.zeta n ^ j :=
-        ⟨fun h ↦ mul_left_cancel₀ hvne (h.trans hvunit.symm), fun h ↦ h ▸ hvunit⟩
-      simp only [he, unitWeight, h]
-    have hrotate : FoldedWalk.zeta n ^ (n - j + k) - v * z =
-        v * (FoldedWalk.zeta n ^ k - z) := by rw [he, mul_sub]
-    have hp := happrox (n - j + k) (v * z)
-      (by simpa only [norm_mul, hvnorm, one_mul] using hz)
-      (by simpa only [hrotate, norm_mul, hvnorm, one_mul] using hstep)
-    simpa only [hrotate, htarget] using hp
+  have hweight (w : ℂ) : v * w = 1 ↔ w = FoldedWalk.zeta n ^ j :=
+    ⟨fun h ↦ mul_left_cancel₀ hvne (h.trans hvunit.symm), fun h ↦ h ▸ hvunit⟩
+  have hp : HasFoldedPotential n r 0 (fun w ↦ unitWeight (v * w)) :=
+    hpotential.rotate_pow (n - j)
+  simpa only [unitWeight, hweight] using hp
 
 /-- An exact bounded potential counting the rotation factor `1` forces the matching
 two-disk group to be finite. -/
