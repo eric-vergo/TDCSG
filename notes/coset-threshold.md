@@ -107,7 +107,7 @@ a chord at $r_c(n)$. For $5$ and $10$, three words act on consecutive
 intervals as a translation modulo the chord's parameter length. Their
 orbits are infinite because the translation and length are incommensurate.
 For $8$ and $12$, the checked word families realize returns with parameters
-$arepsilon^k c/2$ for a nonzero doubled shift $c$ and $0<arepsilon<1$.
+$\varepsilon^k c/2$ for a nonzero doubled shift $c$ and $0<\varepsilon<1$.
 
 The word prefixes put all intermediate points in finitely many affine
 lines. Pulling back the disk centres also preserves a finite family of lines,
