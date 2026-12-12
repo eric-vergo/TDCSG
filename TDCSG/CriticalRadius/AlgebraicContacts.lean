@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.FieldTheory.IntermediateField.Basic
 public import TDCSG.CriticalRadius.EnclosingDisk
 
 /-!
@@ -47,10 +48,10 @@ theorem isAlgebraic_radius_of_antipodal {a b p : ℂ} {r : ℝ} (ha : IsAlgebrai
   rw [← mem_sphere.1 hap]
   exact isAlgebraic_dist ha hpalg
 
-/-- The center of a circle through three distinct algebraic points is algebraic. -/
-theorem isAlgebraic_center_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlgebraic ℚ a)
-    (hb : IsAlgebraic ℚ b) (hc : IsAlgebraic ℚ c) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
-    (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) : IsAlgebraic ℚ p := by
+private theorem center_eq_of_three_points {a b c p : ℂ} {r : ℝ} (hab : a ≠ b) (hac : a ≠ c)
+    (hbc : b ≠ c) (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) :
+    let z := (c - a) / (b - a)
+    p = (z * conj z - z) / (conj z - z) * (b - a) + a := by
   let d := b - a
   let x := (p - a) / d
   let z := (c - a) / d
@@ -85,14 +86,34 @@ theorem isAlgebraic_center_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlg
   have hx : x = (z * conj z - z) / (conj z - z) := by
     apply (eq_div_iff (sub_ne_zero.2 hzc)).2
     linear_combination hz - z * h1
+  change p = _ * d + a
+  rw [← hx]
+  simp [x, div_mul_cancel₀ _ hd]
+
+/-- The center of a circle through three distinct algebraic points is algebraic. -/
+theorem isAlgebraic_center_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlgebraic ℚ a)
+    (hb : IsAlgebraic ℚ b) (hc : IsAlgebraic ℚ c) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) : IsAlgebraic ℚ p := by
+  let z := (c - a) / (b - a)
+  rw [center_eq_of_three_points hab hac hbc hap hbp hcp]
   have hdalg := hb.sub ha
   have hzalg : IsAlgebraic ℚ z := (hc.sub ha).mul hdalg.inv
   have hcalg := isAlgebraic_conj hzalg
-  have hxalg : IsAlgebraic ℚ x := by
-    rw [hx, div_eq_mul_inv]
-    exact ((hzalg.mul hcalg).sub hzalg).mul (hcalg.sub hzalg).inv
-  have hp : p = x * d + a := by simp [x, div_mul_cancel₀ _ hd]
-  exact hp ▸ (hxalg.mul hdalg).add ha
+  exact ((((hzalg.mul hcalg).sub hzalg).mul (hcalg.sub hzalg).inv).mul hdalg).add ha
+
+/-- A field closed under complex conjugation contains the center of any circle through three
+distinct points of the field. -/
+theorem center_mem_of_three_points {K : IntermediateField ℚ ℂ}
+    (hconj : ∀ ⦃x⦄, x ∈ K → conj x ∈ K) {a b c p : ℂ} {r : ℝ} (ha : a ∈ K)
+    (hb : b ∈ K) (hc : c ∈ K) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) : p ∈ K := by
+  let z := (c - a) / (b - a)
+  have hd := K.sub_mem hb ha
+  have hz : z ∈ K := K.div_mem (K.sub_mem hc ha) hd
+  have hz' := hconj hz
+  rw [center_eq_of_three_points hab hac hbc hap hbp hcp]
+  exact K.add_mem (K.mul_mem (K.div_mem (K.sub_mem (K.mul_mem hz hz') hz)
+    (K.sub_mem hz' hz)) hd) ha
 
 /-- The radius of a circle through three distinct algebraic points is algebraic. -/
 theorem isAlgebraic_radius_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlgebraic ℚ a)

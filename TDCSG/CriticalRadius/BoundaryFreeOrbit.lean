@@ -19,59 +19,31 @@ hit pulls back to such a circle through the seed.
 
 @[expose] public section
 
-open Complex Metric Polynomial Set
+open Complex Metric Set
 
 namespace TDCSG.CriticalRadius
 
-private theorem finite_algebraic_inter_sphere {p : ℂ} {r : ℝ} (hp : ¬ IsAlgebraic ℚ p) :
-    ({a : ℂ | IsAlgebraic ℚ a} ∩ sphere p r).Finite := by
-  classical
-  let S := {a : ℂ | IsAlgebraic ℚ a} ∩ sphere p r
-  change S.Finite
-  by_cases hne : S.Nonempty
-  · obtain ⟨a, ha⟩ := hne
-    by_cases hsecond : ∃ b ∈ S, b ≠ a
-    · obtain ⟨b, hb, hba⟩ := hsecond
-      refine ((finite_singleton b).insert a).subset fun c hc ↦ ?_
-      by_contra h
-      simp only [mem_insert_iff, mem_singleton_iff, not_or] at h
-      exact hp (isAlgebraic_center_of_three_points ha.1 hb.1 hc.1 hba.symm
-        (Ne.symm h.1) (Ne.symm h.2) ha.2 hb.2 hc.2)
-    · refine (finite_singleton a).subset fun b hb ↦ ?_
-      exact mem_singleton_iff.2 (not_ne_iff.1 fun h ↦ hsecond ⟨b, hb, h⟩)
-  · rw [not_nonempty_iff_eq_empty.1 hne]
-    exact finite_empty
-
+/-- Each boundary hit pulls back to a point on a circle with an algebraic center. -/
 private theorem exists_pullback_of_mem_orbit_sphere {n : ℕ} {r : ℝ} {p a y : ℂ}
     (hn : n ≠ 0) (ha : IsAlgebraic ℚ a) (hy : y ∈ orbit n n r r p) (hya : y ∈ sphere a r) :
-    ∃ u d : ℂ, u ^ n = 1 ∧ IsAlgebraic ℚ d ∧ d ∈ sphere p r ∧ y = a + u * (p - d) := by
+    ∃ d : ℂ, IsAlgebraic ℚ d ∧ p ∈ sphere d r := by
   rw [← image_reachableFrames_eq_orbit hn] at hy
   obtain ⟨⟨u, b⟩, hf, rfl⟩ := hy
   have hu := ReachableFrame.pow_fst_eq_one hf hn
-  have hunorm := norm_eq_one_of_pow_eq_one hu hn
-  have hune : u ≠ 0 := by
-    intro h
-    simp [h] at hunorm
-  refine ⟨u, (a - b) / u, hu, ?_, ?_, ?_⟩
+  refine ⟨(a - b) / u, ?_, ?_⟩
   · rw [div_eq_mul_inv]
     exact (ha.sub (ReachableFrame.isAlgebraic_snd hf hn)).mul (isAlgebraic_of_pow_eq_one hn hu).inv
-  · rw [mem_sphere, dist_comm, ← dist_affine_eq_dist_pullback hunorm]
+  · rw [mem_sphere, ← dist_affine_eq_dist_pullback (norm_eq_one_of_pow_eq_one hu hn)]
     exact mem_sphere.1 hya
-  · dsimp
-    rw [mul_sub, mul_div_cancel₀ _ hune]
-    ring
 
+-- Preserve the public hypothesis names for callers using named arguments.
+set_option linter.unusedVariables false in
 /-- The orbit of a transcendental seed meets a circle with algebraic center in finitely many
 points. -/
 theorem finite_orbit_inter_sphere_of_not_isAlgebraic {n : ℕ} {r : ℝ} {p a : ℂ}
     (hn : n ≠ 0) (hp : ¬ IsAlgebraic ℚ p) (ha : IsAlgebraic ℚ a) :
-    (orbit n n r r p ∩ sphere a r).Finite := by
-  let S := {d : ℂ | IsAlgebraic ℚ d} ∩ sphere p r
-  let U : Set ℂ := ↑(nthRootsFinset n (1 : ℂ))
-  have hfin : (U ×ˢ S).Finite := (Finset.finite_toSet _).prod (finite_algebraic_inter_sphere hp)
-  refine (hfin.image fun z ↦ a + z.1 * (p - z.2)).subset fun y ⟨hy, hya⟩ ↦ ?_
-  obtain ⟨u, d, hu, hd, hdp, rfl⟩ := exists_pullback_of_mem_orbit_sphere hn ha hy hya
-  exact ⟨(u, d), ⟨(mem_nthRootsFinset (Nat.pos_of_ne_zero hn) _).2 hu, hd, hdp⟩, rfl⟩
+    (orbit n n r r p ∩ sphere a r).Finite :=
+  finite_orbit_inter_sphere n r p a r
 
 private theorem dense_preimage_compl_of_finite_restrictedOrbit_inter {n : ℕ} {r : ℝ}
     {K T : Set ℂ} {p : ℂ} (hK : IsCompact K)
@@ -86,7 +58,7 @@ private theorem dense_preimage_compl_of_finite_restrictedOrbit_inter {n : ℕ} {
   exact ⟨⟨y, RestrictedReach.mem hy.1⟩, hy.2, fun h ↦ hyT ⟨hy.1, h⟩⟩
 
 private theorem exists_mem_avoiding_circles {n : ℕ} {r : ℝ} {K S : Set ℂ}
-    (hn : n ≠ 0) (hK : IsCompact K) (hKne : K.Nonempty)
+    (hK : IsCompact K) (hKne : K.Nonempty)
     (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
     (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ q : ℂ, (restrictedOrbit n r L q).Finite)
     (hS : S.Countable) :
@@ -101,9 +73,6 @@ private theorem exists_mem_avoiding_circles {n : ℕ} {r : ℝ} {K S : Set ℂ}
       ((finite_singleton a).subset inter_subset_right)
   have hsingleOpen (a : ℂ) : IsOpen ((Subtype.val : K → ℂ) ⁻¹' ({a} : Set ℂ)ᶜ) :=
     isClosed_singleton.isOpen_compl.preimage continuous_subtype_val
-  obtain ⟨q, hq⟩ := (dense_iInter_of_isOpen (fun a : A ↦ hsingleOpen a)
-    (fun a : A ↦ hsingle a)).nonempty
-  have hqalg : ¬ IsAlgebraic ℚ (q : ℂ) := fun h ↦ (mem_iInter.1 hq ⟨q, h⟩) rfl
   let T (i : A ⊕ S) : Set ℂ :=
     match i with
     | .inl a => sphere a r
@@ -115,9 +84,10 @@ private theorem exists_mem_avoiding_circles {n : ℕ} {r : ℝ} {K S : Set ℂ}
   have hDense (i : A ⊕ S) : Dense ((Subtype.val : K → ℂ) ⁻¹' (T i)ᶜ) := by
     cases i with
     | inl a =>
-      refine dense_preimage_compl_of_finite_restrictedOrbit_inter hK hmin (hinf q q.2) ?_
-      exact (finite_orbit_inter_sphere_of_not_isAlgebraic hn hqalg a.2).subset
-        (inter_subset_inter_left _ (restrictedOrbit_subset_orbit n r K q))
+      refine dense_preimage_compl_of_finite_restrictedOrbit_inter hK hmin
+        (hinf _ hKne.choose_spec) ?_
+      exact (finite_orbit_inter_sphere n r hKne.choose a r).subset
+        (inter_subset_inter_left _ (restrictedOrbit_subset_orbit n r K hKne.choose))
     | inr s => exact hsingle s
   obtain ⟨p, hp⟩ := (dense_iInter_of_isOpen hOpen hDense).nonempty
   exact ⟨p, p.2, fun h ↦ (mem_iInter.1 hp (.inr ⟨p, h⟩)) rfl,
@@ -132,15 +102,13 @@ theorem uncountable_infinite_orbit_disjoint_diskBoundary {n : ℕ} {r : ℝ}
   intro hS
   have hn : n ≠ 0 := order_ne_zero_of_nonempty ⟨r, h⟩
   obtain ⟨K, hK, hKne, _, hinf, hmin⟩ := exists_minimal_compact_restrictedOrbit h
-  obtain ⟨p, hp, hpS, hpA⟩ := exists_mem_avoiding_circles hn hK hKne hinf hmin hS
+  obtain ⟨p, hp, hpS, hpA⟩ := exists_mem_avoiding_circles hK hKne hinf hmin hS
   refine hpS ⟨(hinf p hp).mono (restrictedOrbit_subset_orbit n r K p), ?_⟩
   refine disjoint_left.2 fun y hy hyB ↦ ?_
   obtain ⟨a, ha, hya⟩ := mem_diskBoundary_iff.1 hyB
-  obtain ⟨_, d, _, hd, hdp, _⟩ :=
+  obtain ⟨d, hd, hdp⟩ :=
     exists_pullback_of_mem_orbit_sphere hn (isAlgebraic_of_mem_centers ha) hy hya
-  apply hpA d hd
-  rw [mem_sphere, dist_comm]
-  exact mem_sphere.1 hdp
+  exact hpA d hd hdp
 
 /-- When an orbit avoids the two boundary circles, all its moves are strict. -/
 theorem strictOrbit_eq_orbit_of_disjoint_diskBoundary {n : ℕ} {r : ℝ} {p : ℂ}
