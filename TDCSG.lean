@@ -20,6 +20,7 @@ public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
+public import TDCSG.CriticalRadius.DenseCosetCopy
 public import TDCSG.CriticalRadius.DenseCosetOrders
 public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
@@ -84,6 +85,7 @@ public import TDCSG.CriticalRadius.QuarticLines
 public import TDCSG.CriticalRadius.QuarticReturns
 public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.Renormalization
+public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.SevenBox

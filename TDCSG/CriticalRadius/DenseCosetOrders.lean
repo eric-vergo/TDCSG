@@ -238,7 +238,8 @@ private theorem exists_eq_add_of_coset_cover {A : Finset ℂ} {H : AddSubgroup �
   obtain ⟨b, hb, hz⟩ := hcoset i
   exact ⟨b, hb, ⟨a i - b, hz⟩, (add_sub_cancel _ _).symm⟩
 
-private theorem HasDenseCosetWalk.order_ne_zero {n : ℕ} {r : ℝ} (h : HasDenseCosetWalk n r) :
+/-- The rotation order of an infinite dense coset walk is nonzero. -/
+theorem HasDenseCosetWalk.order_ne_zero {n : ℕ} {r : ℝ} (h : HasDenseCosetWalk n r) :
     n ≠ 0 := by
   rintro rfl
   obtain ⟨p, a, c, A, H, f, hdense, hproper, hinf, hcoset, hc, hactive, hstep⟩ := h

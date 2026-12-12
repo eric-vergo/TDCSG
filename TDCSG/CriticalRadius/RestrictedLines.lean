@@ -90,7 +90,8 @@ noncomputable def rotationImages (n : ℕ) (S : Set ℂ) : ℕ → Set ℂ
     let T := rotationImages n S k
     T ∪ (rotation n leftCenter '' T ∪ rotation n rightCenter '' T)
 
-private theorem rotationImages_mono (n : ℕ) (S : Set ℂ) :
+/-- Allowing more global rotations enlarges the union of the resulting images. -/
+theorem rotationImages_mono (n : ℕ) (S : Set ℂ) :
     Monotone (rotationImages n S) :=
   monotone_nat_of_le_succ fun _ _ hx ↦ Or.inl hx
 
@@ -101,7 +102,9 @@ private theorem coveredByLines_rotationImages {S : Set ℂ} (hS : CoveredByLines
   | succ _ ih => exact ih.union ((ih.rotation_image n leftCenter).union
       (ih.rotation_image n rightCenter))
 
-private theorem restrictedReach_iterate_diskRotation {n : ℕ} {r : ℝ} {S : Set ℂ}
+/-- Starting at depth `m`, `k` disk rotations stay inside the restriction whenever
+it contains the global rotation images to depth `m + k`. -/
+theorem restrictedReach_iterate_diskRotation {n : ℕ} {r : ℝ} {S : Set ℂ}
     {p x c : ℂ} {m k d : ℕ} (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hbound : m + k ≤ d) (hx : RestrictedReach n r (rotationImages n S d) p x)
     (hxS : x ∈ rotationImages n S m) :
@@ -141,7 +144,9 @@ private theorem letter_apply_eq_iterate {n : ℕ} (hn : n ≠ 0) (r : ℝ) (l : 
   · exact ⟨1, Nat.one_le_iff_ne_zero.2 hn, rfl⟩
   · exact ⟨n - 1, Nat.sub_le .., inv_diskPerm_apply_eq_iterate hn r _ x⟩
 
-private theorem restrictedReach_applyWord {n : ℕ} {r : ℝ} {S : Set ℂ} {p x : ℂ} {m d : ℕ}
+/-- A word of length `w.length` needs at most `n * w.length` global rotations beyond
+the depth of its starting point, since inverse turns can be taken forward. -/
+theorem restrictedReach_applyWord {n : ℕ} {r : ℝ} {S : Set ℂ} {p x : ℂ} {m d : ℕ}
     {w : List Letter} (hn : n ≠ 0) (hbound : m + n * w.length ≤ d)
     (hx : RestrictedReach n r (rotationImages n S d) p x) (hxS : x ∈ rotationImages n S m) :
     RestrictedReach n r (rotationImages n S d) p (applyWord n r w x) := by

@@ -114,18 +114,24 @@ private theorem exists_list_simulators {n : ℕ} {r R : ℝ} {C : ℂ} {fA fB : 
   exact ⟨v ⟨f, hf⟩, List.mem_map.2 ⟨⟨f, hf⟩, by simp, rfl⟩,
     (hv ⟨f, hf⟩ _).trans (hfz.trans (congrArg (C * ·) (hw z)))⟩
 
+/-- Negation transports a scaled copy of the right generator to a scaled copy of the left. -/
+theorem exists_scaled_left_of_scaled_right {n : ℕ} {r R : ℝ} {C : ℂ} {g : Perm ℂ}
+    (hg : g ∈ GG n n r r) (himpl : ∀ z ∈ rightDisk R, g (C * z) = C * permB n R z) :
+    ∃ f ∈ GG n n r r, ∀ z ∈ leftDisk R, f (C * z) = C * permA n R z := by
+  obtain ⟨f, hf, hfg⟩ := exists_neg_conjugate_mem_GG hg
+  refine ⟨f, hf, fun z hz ↦ ?_⟩
+  have hneg : -z ∈ rightDisk R := by
+    simpa only [leftDisk, rightDisk, ← neg_leftCenter, mem_closedBall, dist_neg_neg] using hz
+  calc
+    _ = -g (C * -z) := by simpa only [mul_neg, neg_neg] using hfg (C * -z)
+    _ = -(C * permB n R (-z)) := congrArg Neg.neg (himpl (-z) hneg)
+    _ = _ := by rw [permB_neg, mul_neg, neg_neg]
+
 /-- A scaled copy of the right disk generator transfers an algebraic chord to the target radius. -/
 theorem HasAlgebraicChord.of_scaled_right {n : ℕ} {r R : ℝ} {C : ℂ} {g : Perm ℂ}
     (h : HasAlgebraicChord n R) (hC : C ≠ 0) (hCa : IsAlgebraic ℚ C) (hg : g ∈ GG n n r r)
     (himpl : ∀ z ∈ rightDisk R, g (C * z) = C * permB n R z) : HasAlgebraicChord n r := by
-  obtain ⟨f, hf, hfg⟩ := exists_neg_conjugate_mem_GG hg
-  have hleft (z : ℂ) (hz : z ∈ leftDisk R) : f (C * z) = C * permA n R z := by
-    have hneg : -z ∈ rightDisk R := by
-      simpa only [leftDisk, rightDisk, ← neg_leftCenter, mem_closedBall, dist_neg_neg] using hz
-    calc
-      _ = -g (C * -z) := by simpa only [mul_neg, neg_neg] using hfg (C * -z)
-      _ = -(C * permB n R (-z)) := congrArg Neg.neg (himpl (-z) hneg)
-      _ = _ := by rw [permB_neg, mul_neg, neg_neg]
+  obtain ⟨f, hf, hleft⟩ := exists_scaled_left_of_scaled_right hg himpl
   obtain ⟨p, V, W, hV, hp, hVa, hreach⟩ := h
   choose U hU using exists_list_simulators hf hg hleft himpl
   refine ⟨C * p, C * V, W.flatMap U, mul_ne_zero hC hV, hCa.mul hp, hCa.mul hVa, hreach.mono ?_⟩
