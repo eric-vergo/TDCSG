@@ -168,7 +168,9 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   turns or both inverse turns remain in that intersection. Writing g(n) = |2 − exp(−2πi/n)|,
   the point has squared norm at most r² − g(n)². Hence any attained critical radius is at
   least g(n), with equality exactly when the origin has an infinite orbit at g(n).
-  The bound is algebraic over ℚ. [Lean proof](TDCSG/CriticalRadius/LensBranch.lean)
+  The bound is algebraic over ℚ. Finite origin orbits at g(n) make the bound strict for order 7
+  and for n = 4m with m odd and at least 3.
+  [Branching bound](TDCSG/CriticalRadius/LensBranch.lean) · [Finite lens cycles](TDCSG/CriticalRadius/LensCycles.lean)
 - **Orders admitting an infinite group.** For matching orders and equal radii, the set of
   infinite-group radii is nonempty exactly at order 5 and at all orders at least 7.
   At each order at least 7 the origin has an infinite orbit at radius 29.
@@ -179,6 +181,11 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   critical radius for all orders reduces to orders at least 7 other than 8, 10 and 12 for
   which the origin has a finite orbit at g(n) (`algebraicity_iff_remaining_orders_of_finite_origin_orbit`).
   [Threshold proof](TDCSG/CriticalRadius/FrameThreshold.lean) · [Order reduction](TDCSG/CriticalRadius/Nonempty.lean)
+- **Algebraic upper bounds from frame shifts.** Three translations witnessed by reachable frames
+  certify an infinite orbit after a controlled radius increase. Every infinite orbit admits such
+  a certificate with arbitrarily short sides. For orders admitting an infinite group, the
+  critical radius is the infimum of the algebraic radii certified this way.
+  [Certificate](TDCSG/CriticalRadius/FrameTile.lean) · [Converse and infimum](TDCSG/CriticalRadius/FrameTileConverse.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
 - **Disjoint disks.** For r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order

@@ -199,11 +199,36 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    antipodal algebraic pair, suffice to show that the radius is algebraic.
    [Lean reduction to an enclosing disk](../TDCSG/CriticalRadius/EnclosingDisk.lean)
 
-   Finite sets of reachable affine maps supply finite sets of algebraic constraints. To draw
-   an algebraicity conclusion from their enclosing radii, investigate whether minimizing
-   witnesses have uniformly bounded arithmetic height (a bound on their algebraic
-   coefficients). Algebraic degree bounds alone allow sequences with transcendental limits,
-   as rational approximations already show.
+   For orders admitting an infinite group, Lean proves algebraic bounds on both sides of the
+   critical radius. The threshold for reaching more than $k+1$ affine frames is the least
+   radius enclosing a finite set of algebraic points for a suitable choice of frames. These
+   thresholds are algebraic and increase to $r_c(n)$.
+   [Frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
+
+   Two reachable frames with the same rotation factor witness a translation. If side shifts
+   $v,w$ span a parallelogram containing a shift $d$ of infinite order modulo
+   $\mathbb Z v + \mathbb Z w$, then repeated addition of $d$, reducing by $v$ and $w$ after
+   each step, gives infinitely many orbit points. For frame radius $s$, the added margin
+   $2(|v|+|w|)$ keeps those steps active. The resulting radius is algebraic when $s$ is algebraic.
+   [Three-shift certificate](../TDCSG/CriticalRadius/FrameTile.lean)
+
+   Conversely, compactness and the finite set of rotation factors give arbitrarily small
+   nonzero shifts in any infinite orbit. The shifts are algebraic integers. Twice the real
+   determinant of two integral vectors is integral, so a fixed integer multiplier clears the
+   denominator in the two coordinates relative to any fixed pair of nonparallel integral
+   directions. A sufficiently small nonzero shift cannot have two rational coordinates, since
+   both scaled coordinates would be integers of absolute value below one. When all small
+   shifts are collinear, the displacement has zero coordinate in an auxiliary transverse
+   direction, and the certificate uses a zero second side. At $r_c(n)$ these certificates have
+   arbitrarily short sides. Increasing the frame radius slightly to a rational number gives
+   algebraic upper bounds arbitrarily close to $r_c(n)$.
+   [Converse and infimum](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+
+   The common limit still needs an algebraicity argument. One route is to seek an attained
+   finite witness for the enclosing radius. Another is to bound the arithmetic height of
+   approximating witnesses, which controls the size of their algebraic coefficients as well
+   as their degree. A degree bound by itself permits limits such as those of rational
+   approximations to transcendental numbers.
 
 5. **A lower bound from consecutive turns inside the lens.** Let
    $\zeta = \exp(-2\pi i/n)$ and $g(n) = |2-\zeta|$. The points of any one generator cycle in the
@@ -215,9 +240,23 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    infinite-group radii is nonempty. Equality holds exactly when the origin has an infinite
    orbit at $g(n)$. Since $g(n)$ is algebraic, only the remaining orders where this orbit is
    finite require an algebraicity proof.
-   [Lens cycles](../TDCSG/CriticalRadius/LensTurns.lean) ·
+   [Lens turns](../TDCSG/CriticalRadius/LensTurns.lean) ·
    [Lower bound and equality criterion](../TDCSG/CriticalRadius/LensBranch.lean) ·
    [Remaining orders](../TDCSG/CriticalRadius/Nonempty.lean)
+
+   At $g(n)$ only the origin can have both forward turns stay in the lens, and the same holds
+   for inverse turns. A finite symmetric lens set with a forward and a backward neighbor at
+   every point therefore contains all lens transitions from its points. The finitely many
+   full rotation cycles through that set contain each of its orbits.
+
+   For $n=7$, the polygon $H(1-u)$ with $H=(1-\zeta)/(1+\zeta)$ and $u^{14}=1$
+   lies in the lens. The map $z\mapsto -Az$ acts on its parameter by $u\mapsto -\zeta u$.
+   For $n=4m$ with odd $m\ge3$, use the polygon $h(1-u)$ with
+   $h=1/\cos(2\pi/n)-1$ and $u^m=1$. The map $z\mapsto -B(Az)$ acts by
+   $u\mapsto -\zeta^2u$, and the polygon and its image under $A$ lie in the lens.
+   In each case adding the negatives yields the symmetric set and its forward and backward
+   turns. The origin orbit is therefore finite and $g(n)<r_c(n)$ at those orders.
+   [Finite lens cycles](../TDCSG/CriticalRadius/LensCycles.lean)
 
 6. **An asymptotic upper bound from short words.** Try using $ABBA$ and $BAAB$ as the two
    generators in the bounded-segment argument. Set $q=\exp(-2\pi i/n)$, $t=|1-q|$, and
@@ -236,3 +275,35 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    their inverses. This would give $r_c(n)\le g(n)+28t^3$. Together with the lower bound and
    $g(n)^2=1+2t^2$, it gives the candidate leading limit
    $n^2(r_c(n)-1)\to 4\pi^2$.
+
+   To investigate the smaller upper gap $r_c(n)-g(n)=O(t^4)$, set $Z=q^4$ and use words of six
+   $Q_\pm$ blocks from zero. Once the word tests are active, the difference of two endpoint
+   translations divided by their common orientation $Z^6$ realizes a shift $2dP(Z)/Z^6$ for any
+   polynomial $P$ of degree at most five with coefficients in $\{-1,0,1\}$. Take
+   $P(Z)=(Z-1)(Z^4-1)$ and $Q(Z)=Z(Z-1)(Z^2-1)$. Both have such coefficients and
+   $P(Z)=(Z+Z^{-1})Q(Z)$. The two shifts have size $O(t^5)$ and their ratio is irrational
+   for $n\ge25$, giving a candidate frame tile with a zero second side.
+
+   At each block start, $|z|=O(t^3)$ and $|\operatorname{Re}z|=O(t^4)$ by
+   $\overline d=-q^{-4}d$. The middle tests have the form $|qz\pm(2-q)|^2=g(n)^2+O(t^4)$.
+   The first and last tests have distance $1+O(t^3)$, while $g(n)-1$ has order $t^2$.
+   Uniform estimates for these finite word tests would give an algebraic frame radius
+   $g(n)+O(t^4)$, to which the tile adds only $O(t^5)$.
+
+7. **Infinite walks with strictly interior steps.** Can every infinite equal-order,
+   equal-radius group realize an infinite orbit using only rotations at points strictly
+   inside the corresponding disks? One exploratory approach is to use the compact space of
+   bi-infinite simple [normalized walks](coordinate-barriers.md#normalized-walk) with alternating
+   switches. In a coding by a starting point and a word of signed roots of unity, a repeat
+   between any two fixed times is decided by the intervening finite word and the two layers.
+   This gives a closed simplicity condition. Investigate constructing such walks from an infinite
+   component, then taking a shift-invariant probability measure on the walk space.
+
+   Simplicity bounds the number of visits to any particular position, so invariance would
+   give an atomless distribution for the starting position. Two hits at distinct normalized
+   boundary positions constrain the start to an intersection of two different translates of the
+   boundary circle. The translates come from a countable set of word displacements, so their
+   pairwise intersections form a countable set. This would leave almost every walk with only
+   finitely many boundary hits. Recurrence for the event of a boundary hit would then force
+   that event to have measure zero. The walk space and its conversion to an infinite physical
+   orbit using strict steps remain to be checked.

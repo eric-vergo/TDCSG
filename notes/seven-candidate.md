@@ -134,12 +134,14 @@ certificate.
 
 ## Bounds and a test of the boundary seed
 
-The existing theorem
-[`criticalRadius_eq_norm_two_sub_exp_iff`](../TDCSG/CriticalRadius/LensBranch.lean)
-reduces equality at $g(7)=|2-\zeta|$ to an infinite orbit of the origin there.
-The exact search exhausts that orbit after 155 points, with 28 disk tests on
-the boundary. The next origin threshold is $27-16\theta_1+10\theta_2$ in
-squared radius. This is an orbit computation outside the Lean kernel.
+Lean proves that the origin orbit at $g(7)=|2-\zeta|$ is finite by enclosing it in
+rotation cycles from a regular polygon and its central reflection in the intersection
+of the disks. The branching-bound equality criterion then gives $g(7)<\mathrm{criticalRadius}(7)$.
+[Finite orbit and strict bound](../TDCSG/CriticalRadius/LensCycles.lean) · [Equality criterion](../TDCSG/CriticalRadius/LensBranch.lean)
+
+The exact orbit engine counts 155 points and 28 disk tests on the boundary.
+It gives $27-16\theta_1+10\theta_2$ as the next squared radius where the origin
+orbit grows.
 
 A stronger all-seed lower bound comes from a cut-set certificate at
 $r=1.615$. The generator found 79,876 circles and 113,412 maximal arcs and
