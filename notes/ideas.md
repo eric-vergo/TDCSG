@@ -435,23 +435,24 @@ line contact arguments still give persistence with the extra phase coordinates?
     norm at most $2r$. Properness bounds the number of distinct centres with that
     label and height, and each centre has at most two states.
 
-    Extend the subgroup height to an additive map on $\mathbb C$ with values in
-    $\mathbb Q$, first by division on the rational span and then by a basis
-    extension. The walk's height changes are then linear combinations of the
-    signed switch counts along the seven root directions, up to a bounded correction
-    from the finitely many representatives. If all seven signed counts have zero
-    limiting average, the assigned heights grow sublinearly. The number of states
-    visited through vertex $m$ would then be sublinear in $m$, since the entire
-    range of heights through $m$ has sublinear width. Thus one signed count has
-    positive limsup of its absolute average.
+    Extend the subgroup height to a real-valued additive map on $\mathbb C$.
+    The walk's height changes are then linear combinations of the signed switch
+    counts along the seven root directions, up to a bounded correction from the
+    finitely many representatives. If all seven signed counts have zero limiting
+    average, the assigned heights grow sublinearly. The number of states visited
+    through vertex $m$ would then be sublinear in $m$, since the entire range of
+    heights through $m$ has sublinear width. Thus one signed count fails to have
+    vanishing average. [Height drift](../TDCSG/CriticalRadius/HeightDrift.lean)
 
-    Rotate the pulled-back centres and phase by powers of $q$ to reduce to one
-    observable. It counts $+2$ on a rightward switch and $-2$ on a leftward switch
-    when $a_{i+1}-a_i=c_{i+1}-c_i$, and gives zero on every other switch. Proving
-    zero average for every candidate walk would rule out the injective cover
-    furnished at the candidate by a strictly smaller critical radius. One possible
-    test is to approximate the observable uniformly by differences
-    $f(w)-f(v)$ of bounded functions on the normalized disk graph, since such
-    differences telescope along a walk. This is a prospective direction outside
-    Lean.
-    [Supercritical cover and order-seven equivalence](coset-threshold.md)
+    Rotating the pulled-back centres and phase by powers of $q$ reduces the
+    criterion to one observable. It counts $+2$ on a rightward switch and $-2$
+    on a leftward switch when $a_{i+1}-a_i=c_{i+1}-c_i$, and gives zero on every
+    other switch. For any order with an infinite group at some radius, the
+    critical radius is the supremum of radii at which every injective switch
+    walk has vanishing average for this observable. At order seven, proving
+    balance for every injective walk at the candidate would establish equality
+    with the critical radius. One possible test is to approximate the observable
+    uniformly by differences $f(w)-f(v)$ of bounded functions on the normalized
+    disk graph, since such differences telescope along a walk.
+    [Signed switch balance](../TDCSG/CriticalRadius/SignedSwitch.lean) ·
+    [Supercritical coset cover](coset-threshold.md)

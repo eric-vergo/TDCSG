@@ -57,6 +57,7 @@ public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenContacts
 public import TDCSG.CriticalRadius.SevenUpper
+public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitExamples
