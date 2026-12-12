@@ -116,6 +116,7 @@ public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.HeightProjection
 public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
+public import TDCSG.ForMathlib.RadicalVelocity
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.ForMathlib.SmallSubgroup
