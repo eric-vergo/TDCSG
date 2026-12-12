@@ -2,8 +2,7 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-This is a written proof proposal pending independent review. The graph
-argument and its application below are outside Lean. The
+The graph argument and its application below are written proofs outside Lean. The
 [covered interval-walk theorem](interval-walks.md) is a separate Lean result.
 
 ## The interval graph
@@ -11,7 +10,8 @@ argument and its application below are outside Lean. The
 Let $I$ be a finite set of labels, with bounded windows $[a_i,b_i]$.
 For each of finitely many edge types $e:u\to v$, choose a real algebraic
 shift $d_e$. At parameter $t\ge0$, the vertices of $G_t$ are $(i,x)$
-with $x\in[a_i+t,b_i-t]$. An occurrence of $e$ at $x$ joins $(u,x)$
+with $x\in[a_i+t,b_i-t]$. Discard any initially empty window and the
+edge types incident to its label. An occurrence of $e$ at $x$ joins $(u,x)$
 to $(v,x+d_e)$ whenever both vertices are present. Traversal is allowed
 in either direction. Each type is listed with one fixed orientation, and
 parallel edges and loops are allowed. We use Lebesgue measure in the
@@ -238,13 +238,14 @@ $\sqrt{s-\eta}$ to $-1$ and to vanish on $K$. This gives the required
 images of both endpoints. The claim would then contradict criticality,
 giving algebraicity under the stated finite-line hypothesis.
 
-The same proposed application works with finitely many nonparallel lines
+The same application works with finitely many nonparallel lines
 having algebraic directions and offsets. For a fixed pair of nonparallel
 lines and a fixed switch increment, translating the first line by the
 increment meets the second at at most one point. There are only finitely
 many such crossing steps, with finitely many physical signs. An
 infinite-range walk gives an injective walk in the graph of covered
-switch states by finite branching. On this injective walk only finitely
-many steps can change direction class, so a tail uses a single parallel
-family. Algebraicity for general critical walks would still require a
+switch states by finite branching. For each vertex of this injective
+walk, choose any containing line, including at an intersection. Only
+finitely many steps can change the direction class of the chosen line,
+so a tail uses a single parallel family. Algebraicity for general critical walks would still require a
 way to produce a covered walk of this kind or a different argument.
