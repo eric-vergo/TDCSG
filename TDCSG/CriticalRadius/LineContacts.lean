@@ -201,14 +201,31 @@ theorem exists_movable_of_not_isAlgebraic {S : Set ℂ} {r : ℝ}
     intro x a b ha hb hax hxb hda hdb
     exact (h ⟨x, a, b, ha, hb, hax, hxb, hda, hdb⟩).elim
 
+/-- Along the bisector of two contacts, a sufficiently small step toward their midpoint
+strictly decreases the distance to either centre. -/
+theorem dist_linePoint_bisectorRe_lt_of_contacts {x y r d t : ℝ} {a b : ℂ}
+    (hab : a.re ≠ b.re) (ha : dist (linePoint x y) a = r) (hb : dist (linePoint x y) b = r)
+    (ht : 0 < t) (htd : t * d ^ 2 < d * (a.im + b.im - 2 * y)) :
+    dist (linePoint (bisectorRe a b (y + t * d)) (y + t * d)) a < r := by
+  have hdist : 0 < dist a b := dist_pos.2 fun e ↦ hab (congrArg Complex.re e)
+  have hr : 0 ≤ r := ha ▸ dist_nonneg
+  let M := (a.im + b.im) / 2
+  have hcloser : (y + t * d - M) ^ 2 < (y - M) ^ 2 := by
+    rw [← sub_neg, show (y + t * d - M) ^ 2 - (y - M) ^ 2 =
+      t * (t * d ^ 2 - d * (a.im + b.im - 2 * y)) by dsimp [M]; ring]
+    exact mul_neg_of_pos_of_neg ht (sub_neg.2 htd)
+  rw [← sq_lt_sq₀ dist_nonneg hr, dist_linePoint_sq_of_eq_dist hab
+    ((dist_eq_iff_eq_bisectorRe hab).2 rfl), ← ha,
+    dist_linePoint_sq_of_eq_dist hab (ha.trans hb.symm)]
+  have hpos := div_pos (pow_pos hdist (2 : ℕ)) (sq_pos_of_ne_zero (sub_ne_zero.2 hab))
+  exact add_lt_add_right (mul_lt_mul_of_pos_left hcloser hpos) _
+
 private theorem exists_lt_dist_of_opposing {x y r d : ℝ} {a b : ℂ}
     (hax : a.re < x) (hxb : x < b.re) (ha : dist (linePoint x y) a = r)
     (hb : dist (linePoint x y) b = r) (hd : 0 < d * (a.im + b.im - 2 * y)) :
     ∃ δ > 0, ∀ u : ℝ, |u - x| < δ → ∀ t : ℝ, 0 < t → t < δ →
       dist (linePoint u (y + t * d)) a < r ∨ dist (linePoint u (y + t * d)) b < r := by
   have hab := (hax.trans hxb).ne
-  have hdist : 0 < dist a b := dist_pos.2 fun e ↦ hab (congrArg Complex.re e)
-  have hr : 0 ≤ r := ha ▸ dist_nonneg
   have hd₂ : 0 < d ^ 2 := sq_pos_of_ne_zero (left_ne_zero_of_mul hd.ne')
   let T := d * (a.im + b.im - 2 * y) / d ^ 2
   have hT : 0 < T := div_pos hd hd₂
@@ -222,19 +239,10 @@ private theorem exists_lt_dist_of_opposing {x y r d : ℝ} {a b : ℂ}
     have h := (abs_lt.1 (hu.trans_le ((min_le_left _ _).trans (min_le_right _ _)))).2
     linarith only [h]
   let v := bisectorRe a b (y + t * d)
-  let M := (a.im + b.im) / 2
   have hv : dist (linePoint v (y + t * d)) a = dist (linePoint v (y + t * d)) b :=
     (dist_eq_iff_eq_bisectorRe hab).2 rfl
-  have hcloser : (y + t * d - M) ^ 2 < (y - M) ^ 2 := by
-    have htT := (lt_div_iff₀ hd₂).1 (htδ.trans_le (min_le_right _ _) : t < T)
-    rw [← sub_neg, show (y + t * d - M) ^ 2 - (y - M) ^ 2 =
-      t * (t * d ^ 2 - d * (a.im + b.im - 2 * y)) by dsimp [M]; ring]
-    exact mul_neg_of_pos_of_neg ht (sub_neg.2 htT)
-  have hva : dist (linePoint v (y + t * d)) a < r := by
-    rw [← sq_lt_sq₀ dist_nonneg hr, dist_linePoint_sq_of_eq_dist hab hv, ← ha,
-      dist_linePoint_sq_of_eq_dist hab (ha.trans hb.symm)]
-    have hpos := div_pos (pow_pos hdist (2 : ℕ)) (sq_pos_of_ne_zero (sub_ne_zero.2 hab))
-    exact add_lt_add_right (mul_lt_mul_of_pos_left hcloser hpos) _
+  have hva := dist_linePoint_bisectorRe_lt_of_contacts hab ha hb ht
+    ((lt_div_iff₀ hd₂).1 (htδ.trans_le (min_le_right _ _) : t < T))
   rcases le_total u v with huv | hvu
   · refine Or.inl (LE.le.trans_lt ?_ hva)
     rw [← sq_le_sq₀ dist_nonneg dist_nonneg, dist_linePoint_sq, dist_linePoint_sq]
@@ -245,7 +253,8 @@ private theorem exists_lt_dist_of_opposing {x y r d : ℝ} {a b : ℂ}
       sub_sq_comm u b.re, sub_sq_comm v b.re]
     exact add_le_add_left (pow_le_pow_left₀ (sub_nonneg.2 hub.le) (sub_le_sub_left hvu _) 2) _
 
-private theorem continuous_linePoint : Continuous (fun p : ℝ × ℝ ↦ linePoint p.1 p.2) :=
+/-- The phase depends continuously on its horizontal coordinate and height. -/
+theorem continuous_linePoint : Continuous (fun p : ℝ × ℝ ↦ linePoint p.1 p.2) :=
   (continuous_ofReal.comp continuous_fst).add
     ((continuous_ofReal.comp continuous_snd).mul continuous_const)
 
