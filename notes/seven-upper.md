@@ -10,8 +10,9 @@ $$
 This is the candidate from the [threshold sweep](seven-candidate.md). The
 proof constructs infinitely many points in one normalized walk component
 at radius $R$. It uses four words, a substitution on those words, and
-four polygons specifying where the words can be used. The finite
-certificate is checked in exact arithmetic outside Lean.
+four polygons specifying where the words can be used. Lean checks the
+finite certificate in the kernel and proves that the explicit physical
+seed is algebraic. [Lean proof](../TDCSG/CriticalRadius/SevenUpper.lean)
 
 ## Normalized walk and chart symmetries
 
@@ -202,3 +203,26 @@ bound uses maxima. All signs needed below are resolved by these bounds.
    them in the displayed order gives a containing triangle for all
    260 images. By affineness each image of an entire
    polygon lies in the target polygon.
+
+## Lean certificate
+
+The Lean certificate stores each offset $x$ as the integer coefficients
+of $16x$ in the powers of $\zeta$. It checks the words and substitutions
+in the folded coordinates. Each word checks the disk inequality at its
+start, at every switch, and at its endpoint. Each substitution starts at
+$eMx$ for a source vertex $x$ and checks polygon membership before every
+letter using the given fan triangle. Its final offset is compared with
+$eM F_T(x)$, where $F_T$ is the base word followed by the folded change
+of coordinates and subtraction of $u$.
+
+Multiplication of the coefficient vectors uses cyclic convolution.
+To compare two offsets, subtract the last coefficient from each entry
+of each vector, using $1+\zeta+\cdots+\zeta^6=0$. The disk and
+triangle checks reduce to integer quadratics in $\theta$ and use
+$1.246979603717467<\theta<1.246979603717468$. Disk tests accept zero
+gaps, including the boundary seed. Side tests accept points on an edge,
+and each tested triangle must have strictly positive orientation.
+
+The checked certificate gives `TDCSG.Seven.infinite_orbit_candidate`,
+`TDCSG.Seven.infinite_GG_candidate`, and
+`TDCSG.Seven.criticalRadius_le_candidate`.

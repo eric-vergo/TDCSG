@@ -11,10 +11,11 @@ $$
 A=\frac{115-57\theta_1+75\theta_2}{4},\qquad \sqrt A=1.62357803128285\ldots.
 $$
 The [four-word construction](seven-upper.md) gives an infinite orbit at
-$\sqrt A$, so $\mathrm{criticalRadius}(7)\le\sqrt A$. Proving equality
-requires finiteness at every smaller radius. Lean defines this candidate,
-proves it algebraic, and shows that equality would give two disjoint infinite
-strict orbits in one full orbit at the critical radius.
+$\sqrt A$, so $\mathrm{criticalRadius}(7)\le\sqrt A$.
+[Lean verifies the infinite orbit and upper bound](../TDCSG/CriticalRadius/SevenUpper.lean).
+Proving equality requires finiteness at every smaller radius. The candidate
+is algebraic, and equality would give two disjoint infinite strict orbits
+in one full orbit at the critical radius.
 [Lean candidate and split condition](../TDCSG/CriticalRadius/SplitExamples.lean)
 
 ## The three thresholds
@@ -73,7 +74,8 @@ $$
 \operatorname{Re}(\zeta^{-1}d)=0,\qquad
 \operatorname{Re}(\zeta^{-1}p)=\frac{-5+3\theta_1-3\theta_2}{2}.
 $$
-A construction that generates further jumps at all scales remains open.
+A construction that generates further jumps of the origin’s orbit at all
+scales remains open.
 
 ## Four scaled returns of the boundary seed
 
