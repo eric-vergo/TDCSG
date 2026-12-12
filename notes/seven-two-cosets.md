@@ -1,0 +1,171 @@
+# The order-seven two-coset threshold
+
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
+
+The proposed threshold is `2√2`. More precisely, an order-seven switch walk of
+infinite spatial range in a closed disk of radius `r`, covered by at most two
+translates of a dense additive subgroup of `ℂ` with a proper integer height,
+should exist if and only if `2√2 ≤ r`. Properness means that simultaneous
+bounds on the norm and the absolute value of the height leave only finitely many
+subgroup elements. This threshold is strictly above the unrestricted critical
+radius, for which Lean verifies
+[`criticalRadius_le_chordCopy`](../TDCSG/CriticalRadius/SevenChordCopy.lean).
+
+Lean verifies the two lattice geometry statements in Section 3. Here
+`q = Letter.factor 7 .a`, `A = q`, `B = q⁻¹`, `C = q³`,
+`λ = B − A`, `μ = A − C`, and `Λ = ℤλ + ℤμ`.
+
+1. `∀ z : ℂ, ∃ y : ℂ, y − z ∈ Λ ∧ ‖y‖ ≤ Real.sqrt 2 ∧ ‖y + 1‖ ≤ Real.sqrt 2`.
+2. `∃ z : ℂ, ∀ y : ℂ, y − z ∈ Λ → Real.sqrt 2 ≤ ‖y‖ ∨ Real.sqrt 2 ≤ ‖y + 1‖`.
+
+The statements are `TDCSG.Seven.LatticeWalk.exists_lens_translate` and
+`TDCSG.Seven.LatticeWalk.exists_lens_obstruction` in
+[SevenLatticeLens.lean](../TDCSG/CriticalRadius/SevenLatticeLens.lean). Sections 1,
+2, 4, and 5 describe the arguments still to be formalized.
+
+## 1. Reduce to four directions
+
+Apply
+[`Seven.exists_nonprojecting_switch_ray`](../TDCSG/CriticalRadius/SevenTwoCosets.lean)
+to extract an injective sequence of position and side pairs. The sides
+alternate, the displacement from the left side is twice a seventh
+root, and the reverse displacement from the right side is minus twice a seventh
+root. The direction labels take at most four values. A two-valued real
+projection on the root directions is impossible even after discarding the
+first step.
+
+Check all subsets of `Fin 7` with at most four elements. Each admits a
+reflection about some index `m` with at most two equivalence classes, or is a
+rotation or reflection of `{−1, 0, 1, 3}`. For a label `j`, its reflection
+class has representative `min (j − m) (m − j)` with differences in `Fin 7`.
+Multiplication by the root of index `−m` makes the real projection constant
+on such a class. The finite classification is slated for a kernel-checked Lean
+proof.
+
+Discard an initial vertex if needed to start on the left. Subtract the disk
+center and divide positions by two. Apply a rotation, and if necessary
+conjugation, to normalize the directions to `{A, B, C, 1}` with clockwise
+`q = exp(−2πi/7)`. In this chart a left-to-right edge is `x ↦ x + V`,
+the reverse edge is `x ↦ x − V`, and every allowed position has norm at most
+`R = r/2`.
+
+## 2. Separate the integer levels
+
+Write `A = c − is`, `B = c + is`, and `C = −d − it` with positive
+`c, s, d, t`. Put `w = c + d`, `h = s − t`, and `D = 1 − A`.
+Then `λ = (0, 2s)` and `μ = (w, −h)` form a real basis.
+Let `H₀ = Λ + ℤD`. The displacement `D` has infinite order modulo `Λ`
+because `1, q, q⁻¹, q³` are linearly independent over `ℚ`. Multiply a
+putative relation by `q` to obtain a relation among powers of degree at most
+four and use the degree-six minimal polynomial of `q`.
+Expose the coefficient height `k : H₀ →+ ℤ` with kernel `Λ` and
+`k(D) = 1`. The construction in
+[`FrameTileConverse`](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+provides the properness argument. Bounded norm and bounded height bound both
+integer coordinates in the real basis. The subgroup is dense by
+[`dense_of_mem_rotation_differences`](../TDCSG/CriticalRadius/DenseGenerators.lean),
+since it contains twice each of `D`, `D − λ`, and `D + μ`.
+
+Starting at a left position `x₀`, the level `k` has left positions in
+`x₀ + kD + Λ` and right positions in `x₀ + kD + A + Λ`. Edges labeled
+`A, B, C` preserve the level and a left-to-right edge labeled `1`
+increases it by one. The reverse edge decreases it by one. By properness the
+walk must have unbounded level in at least one sign. To cross between levels
+`k` and `k+1` it must have a left endpoint in `x₀ + kD + Λ` with
+`‖y‖, ‖y + 1‖ ≤ R`. Consequently the lens
+`K_R = {y : ‖y‖ ≤ R and ‖y + 1‖ ≤ R}` meets every coset in an integer tail.
+
+For `R < √2`, use the point `z` from Section 3 whose entire lattice coset
+misses the strict lens. By
+[`CosetWalk.exists_large_height_near`](../TDCSG/CriticalRadius/CosetWalk.lean),
+applied to the height or its negative, there is a subgroup element `g`
+arbitrarily far in the appropriate tail with
+`‖x₀ + g − z‖ < √2 − R`. A crossing at its level has left endpoint
+`y ∈ x₀ + g + Λ` in `K_R`. The point `y − (x₀ + g − z)` belongs to
+`z + Λ` and lies strictly within each radius-`√2` disk by the triangle
+inequality. This contradicts the obstruction.
+
+## 3. Prove the exact lens covering radius
+
+After translating the lens by `1/2`, its equation at radius `√2` becomes
+`(|x| + 1/2)² + y² ≤ 2`. Let
+`L = (1 + 2d)/(2(1 + w))` and `u = c + L − 1/2`.
+With `θ = 2c` we have `θ³ + θ² − 2θ − 1 = 0`,
+`d = (θ² + θ − 1)/2`, and `L = θ² − 1`.
+In particular `L(2c + L) = 1`, and the definition of `L` gives
+`(1 − L)(2d + 1 − L) = 1`. The unit norms then give the two contacts
+`(u + 1/2)² + s² = 2` and `(w − u + 1/2)² + t² = 2`.
+Rational bounds imply `0 < u < w/2`, `w > 1`, and `0 < h < t < s`.
+
+For the obstruction use `z = u − 1/2 + is`. In column zero the minimum
+absolute vertical coordinate is `s`. In column `−1` the ordinate is
+`s + h` modulo `2s`, whose nearest representative to zero is `−t`.
+Any other column has absolute shifted horizontal coordinate at least `w`.
+Thus every translate has at least one endpoint at distance `√2` or more.
+
+For covering, reduce the shifted horizontal coordinate to `[0,w]` by
+`μ`-translations. If `x ≤ u`, use the current column and reduce the
+ordinate to `[−s,s]` with a `λ`-translation. If `w − u ≤ x`, use
+column `−1`, again reducing to `[−s,s]`. Both cases fit by the first
+contact and horizontal monotonicity. For the middle interval write
+`x = (1 − a)u + a(w − u)` with `a ∈ [0,1]`. The height allowances in
+the two columns are at least `b = (1 − a)s + at` and
+`b' = as + (1 − a)t` by convexity of the squared Euclidean norm and
+the two contacts. They satisfy `b + b' = 2s − h` and `b,b' ≥ t > h`.
+Take the ordinate `y ∈ [−s,s]` in the current column. If `|y| ≤ b`
+it fits there. If `y < −b`, then `y + h ∈ [−b',b']`.
+If `y > b`, then `y + h − 2s ∈ [−b',b']`. These last two
+representatives lie in column `−1` and fit by the second allowance.
+
+## 4. Connect the two crossings within each level
+
+At radius `√2`, an incoming right endpoint `y` has
+`‖y‖, ‖y − 1‖ ≤ √2`. An outgoing left endpoint `x` has
+`‖x‖, ‖x + 1‖ ≤ √2`. When they are at the same level,
+`y − x − A ∈ Λ`. A column consists of right positions of real part
+`X` and left positions of real part `X − c`. In a common column opposite
+sides differ vertically by odd multiples of `s`. For allowed endpoints the
+difference is at most `2√2 < 5s`. A difference of `s` gives a direct
+`A` or `B` edge. A difference of `3s` gives a path of three
+`A,B` edges, with vertical increments all of size `s` towards the other
+endpoint. Indeed the lower endpoint is at most `√2 − 3s < −s` and the
+upper endpoint at least `3s − √2 > s`. Each intermediate ordinate is at
+most as large in absolute value as the endpoint on the same side, so both
+intermediate positions are in the disk.
+
+The incoming column `X` belongs to `[1 − √2, √2]`, and the outgoing
+column `X'` belongs to `[c − √2, c − 1 + √2]`. Their difference is
+a multiple of `w`. The rational bounds on the coordinates give
+`X' − X ≤ c − 2 + 2√2 < w` and
+`X − X' ≤ 2√2 − c < 2w`. Thus either the columns coincide or the
+incoming column is immediately to the right of the outgoing column.
+
+In the adjacent case write `Z = X'` for the lower column coordinate.
+Then `c − √2 ≤ Z ≤ √2 − w`. The lower column's right side at real part
+`Z` connects via the reverse `C` edge to the higher column's left side
+at real part `Z + d`. Both real parts have absolute value less than
+`0.8`. Choose a right ordinate `Y ∈ [−t/2 − s, −t/2 + s]`
+in the correct class modulo `2s`. The left ordinate is `Y + t`, so
+both absolute ordinates are at most `s + t/2 < 1`. Both bridge endpoints
+lie inside the disk. Connect the incoming right endpoint to the bridge's left
+endpoint in the higher column, and its right endpoint to the outgoing left
+endpoint in the lower column, using the same-column argument.
+
+## 5. Build an infinite walk at the threshold
+
+Choose `y_k ∈ (kD + Λ) ∩ K_{√2}` for each natural `k` by Section 3.
+From the left position `y_k` take the edge labeled `1` to the right
+position `y_k + 1` in level `k+1`. Section 4 connects it in that
+level to `y_{k+1}` on the left. Arbitrarily high levels are reachable
+from `y_0`, so the finite-degree switch graph has an infinite reachable set.
+Apply [`SwitchWalk.exists_injective_walk`](../TDCSG/CriticalRadius/SwitchWalk.lean)
+and double the positions to recover a walk of radius `2√2` with centers
+`−1,1`. An injective sequence of pairs has infinite spatial range because
+there are only two sides.
+
+The left positions after doubling are in `2H₀` and the right positions
+are in `2A + 2H₀ = 2 + 2H₀`. Scaling preserves density and properness
+of the transported height. Alternatively one can use the subgroup supplied
+by [`DenseGenerators`](../TDCSG/CriticalRadius/DenseGenerators.lean),
+which contains the three doubled differences and hence `2H₀`.
+The same walk satisfies every larger radius bound.
