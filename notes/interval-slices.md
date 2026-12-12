@@ -2,10 +2,60 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-Lean verifies the [fixed-window bound](../TDCSG/CriticalRadius/IntervalAnchors.lean) and
-[persistence of infinite components](../TDCSG/CriticalRadius/IntervalPersistence.lean).
-The application to normalized two-disk switches below is a written proof outside Lean.
-The [covered interval-walk theorem](interval-walks.md) is a separate Lean result.
+An algebraic slice walk is a switch walk with infinite range on finitely many
+parallel lines, with an algebraic direction and algebraic signed offsets
+relative to its phase. For matching rotation orders, Lean proves that such a
+walk exists at some radius exactly when $n=5$ or $n\ge7$. If one exists at
+$r_c(n)$, then $r_c(n)$ is algebraic.
+[Order classification](../TDCSG/CriticalRadius/SliceOrders.lean) ·
+[Critical-radius implication](../TDCSG/CriticalRadius/AlgebraicLines.lean)
+
+## Which orders have a walk?
+
+| Matching order $n$ | Lean result for algebraic slice walks |
+| --- | --- |
+| $0,1,2,3,4,6$ | No radius admits one. |
+| $5,8,10,12$ | A walk exists exactly at the radii $r\ge r_c(n)$. |
+| $7$ | A walk exists at radius $1.623576492$ and every larger radius. Existence at $r_c(7)$ is open. |
+| $9,11$ and $n\ge13$ | Radius $29$ works, as does every larger radius. Existence at $r_c(n)$ is open. |
+
+Every such witness gives an infinite group and hence an upper bound for
+$r_c(n)$. An algebraic slice walk stays
+valid when the radius increases because each switch has the same displacement
+and its activity condition is a closed disk test. The uniform radius $29$
+witness works for every $n\ge7$, including orders with better bounds in
+the table. The order-seven witness gives $r_c(7)\le 1.623576492$. Both the
+exact value and its algebraicity remain open.
+[Witness monotonicity and implication for the group](../TDCSG/CriticalRadius/AlgebraicLines.lean) ·
+[Order theorems](../TDCSG/CriticalRadius/SliceOrders.lean) ·
+[Order-seven close pair](seven-close-pair.md)
+
+## How to construct a witness
+
+One sufficient criterion is a chord $P+tU$ in the physical plane, with
+algebraic seed $P$ and nonzero algebraic direction $U$, and a finite list
+of rotation words. Starting at $t=0$, the words must give successive
+returns that reach infinitely many parameters on the chord. A wrapped
+translation by $0<\delta<L$ on a half-open interval of length $L$ containing
+$0$ suffices when $\delta/L$ is irrational and both branches can be
+performed by the return words.
+Because the words have bounded length, their intermediate points lie on
+finitely many rotated or translated copies of the original line, all
+with algebraic anchors and directions. That line cover gives an
+infinite restricted orbit, and the parallel-tail argument below produces
+an algebraic slice walk.
+[Chord reachability](../TDCSG/CriticalRadius/ChordReach.lean) ·
+[Restricted orbits](../TDCSG/CriticalRadius/RestrictedLines.lean) ·
+[Algebraic slice witness](../TDCSG/CriticalRadius/AlgebraicLines.lean)
+
+At orders $5$ and $10$ the critical-radius chord passes through the origin.
+At orders $8$ and $12$ the chord uses the algebraic seed from the respective
+upper-bound certificate. The order-eight direction can be taken to be $i$.
+The uniform radius $29$ construction uses the origin and direction
+$2(1-q)$, where $q=\exp(-2\pi i/n)$ is the clockwise turn.
+[Critical-radius chord examples](../TDCSG/CriticalRadius/QuarticReturns.lean) ·
+[Uniform chord construction](../TDCSG/CriticalRadius/Nonempty.lean) ·
+[Algebraic chord parameters](../TDCSG/CriticalRadius/SliceOrders.lean)
 
 ## The interval graph
 
@@ -16,13 +66,19 @@ with $x\in[a_i+t,b_i-t]$. Discard any initially empty window and the
 edge types incident to its label. An occurrence of $e$ at $x$ joins $(u,x)$
 to $(v,x+d_e)$ whenever both vertices are present. Traversal is allowed
 in either direction. Each type is listed with one fixed orientation, and
-parallel edges and loops are allowed. We use Lebesgue measure in the
-coordinate $x$ and sum over the labels.
+parallel edges and loops are allowed. Integrals use Lebesgue measure in
+the coordinate $x$, summed over the labels.
+[Interval system definitions](../TDCSG/CriticalRadius/IntervalSystem.lean)
 
 **Claim.** Suppose there is a $\mathbb Q$-linear map $D:\mathbb R\to\mathbb R$
 that vanishes on the real algebraic numbers and satisfies
 $D(a_i)=1$ and $D(b_i)=-1$ for every label. If $G_0$ has an infinite
 component, some $G_t$ with $t>0$ has an infinite component.
+Lean proves this as `IntervalSystem.exists_pos_infinite_component`.
+[Persistence theorem](../TDCSG/CriticalRadius/IntervalPersistence.lean)
+
+The [covered interval-walk theorem](interval-walks.md) gives a separate
+criterion using chains along an interval.
 
 ## Finite components at fixed windows
 
@@ -53,6 +109,7 @@ shift from the finite edge list. There are only finitely many candidate
 anchor vertices of either kind. The sizes of their finite components in
 the half-open graph bound the sizes of the remaining finite components in
 the closed graph.
+[Uniform bound `exists_uniform_bound_finite_components`](../TDCSG/CriticalRadius/IntervalAnchors.lean)
 
 ## A spanning forest and its integral
 
@@ -98,6 +155,8 @@ witness, shorten that witness to a simple path. It would transport back to
 $(x_0,t_0)$ since $c_e\le x_0-t_0$. Its smaller maximum contradicts the
 choice of $c_e$. This proves the criterion even if the sizes of finite
 components grow without bound as $t$ decreases to zero.
+[Spanning forest count](../TDCSG/CriticalRadius/IntervalForest.lean) ·
+[Kept-edge cutoff](../TDCSG/CriticalRadius/IntervalCutoff.lean)
 
 Let $\chi(t)$ for $t>0$ be the sum of vertex-window lengths minus the sum
 of the measures of the kept occurrences over all edge types. This equals
@@ -118,6 +177,7 @@ and received. The membership and size tests are finite combinations of
 interval tests. The kept-occurrence tests are intervals by the exclusion
 criterion. Thus these bounded functions are measurable and the sum of
 the changes of variables is finite.
+[Mass transport identity](../TDCSG/CriticalRadius/IntervalTransport.lean)
 
 For small $t>0$, $\chi(t)$ is affine of the form $A+tD(A)$. Indeed,
 vertex-window lengths and kept-edge lengths are lengths of intervals
@@ -129,6 +189,8 @@ so its slope is $D(c_e)=1$. All these intercepts have slopes given by
 $D$. Equal intercepts have equal slopes, so their order stabilizes near
 zero. Each length there is zero or a difference of two affine bounds,
 and taking the finite signed sum gives the stated form.
+[Moving integral rule](../TDCSG/ForMathlib/MovingIntervals.lean) ·
+[Forest tally](../TDCSG/CriticalRadius/IntervalWeights.lean)
 
 ## The limit at zero
 
@@ -150,6 +212,8 @@ $$
 \chi_M(t)=A_M+tD(A_M),\qquad A_M=\chi_M(0)
 $$
 there, by $\mathbb Q$-linearity of $D$ and the rational weights.
+[Finite activity tests](../TDCSG/CriticalRadius/IntervalShape.lean) ·
+[Truncated reciprocal weight](../TDCSG/CriticalRadius/IntervalWeights.lean)
 
 For $t>0$, the discarded integral satisfies
 $$
@@ -164,6 +228,7 @@ large $M$. For any one such $M$, the two affine functions have the same
 intercept and slope. Thus for small $t>0$ the vertices in components of
 size greater than $M$ have measure zero, since their reciprocal sizes
 are positive and measurable.
+[Stabilization of the integral](../TDCSG/CriticalRadius/IntervalLimit.lean)
 
 An infinite component of $G_0$ contains finite simple paths with more
 than $M$ vertices, since the degree is bounded and hence every ball of
@@ -177,77 +242,98 @@ Finiteness gives a shift making all tests strict simultaneously. The
 resulting path persists for an open interval of starting coordinates
 and all sufficiently small $t>0$. This gives a set of positive measure
 in components of size greater than $M$, proving the claim by contradiction.
+Lean preserves the activity pattern of the whole finite test at the chosen
+root on an open interval after shrinking, which guarantees the same
+lower bound on component size.
+[Persistence from finite activity tests](../TDCSG/CriticalRadius/IntervalPersistence.lean)
 
 ## Application to normalized two-disk switches
 
-Use normalized switch positions $z=(p-a)/2$ with pulled-back centre
-$a$, phase $p$, and physical disk centre $c\in\{-1,1\}$. For matching
-orders $n>0$, each switch has one of finitely many algebraic increments
-$q^{-k}(c-c')/2$, where $q=\exp(-2\pi i/n)$ and $c'$ is the next physical
-centre. The active positions satisfy $|z|\le R$ with $R=r_c(n)/2$.
-An infinite-range switch walk is equivalent to an infinite group at
-the corresponding physical radius.
-[Normalized switch coordinates](strip-persistence.md#the-coset-walk) ·
-[Lean switch-walk equivalence](../TDCSG/CriticalRadius/SwitchWalk.lean)
+At matching order $n>0$, let $a_i$ be the pulled-back centre at step $i$,
+$p$ be the phase, and $c_i\in\{-1,1\}$ be the physical disk centre. In the
+coordinates used by Lean, a unit direction $V$ gives
+$$
+x_i+i h_i=\frac{a_i-p}{V},\qquad x_i^2+h_i^2\le r^2 .
+$$
+Here $r$ is the physical radius. The alternative convention $z=(p-a_i)/2$
+used in the coset-walk notes changes the sign and halves all distances,
+including the radius. The switch relation with $q=\exp(-2\pi i/n)$ gives
+$$
+a_{i+1}-a_i=q^{-k_i}(c_{i+1}-c_i).
+$$
+The set of possible displacements is finite and algebraic. An infinite-range
+switch walk is equivalent to an infinite group at the same physical radius.
+[Coset-walk coordinates](strip-persistence.md#the-coset-walk) ·
+[Switch-walk equivalence](../TDCSG/CriticalRadius/SwitchWalk.lean)
 
-Suppose an infinite-range walk at the critical radius lies on finitely
-many parallel lines of algebraic direction, with algebraic signed
-perpendicular offsets $h_i$ from the origin in the normalized coordinates.
-A label records the line and the physical disk sign. Choose an algebraic
-unit direction $\lambda$ so a vertex on the line has
-$z=\lambda(x+ih_i)$. Keep the transitions between labels for which the
-transverse component of the switch increment matches the line offsets.
-The longitudinal component is algebraic and gives $d_e$. The activity
-windows have endpoints
+Let $r=r_c(n)$ and suppose the walk has an algebraic $V$ and finitely many
+heights $h_i$. A label records a height and a physical centre. Each edge
+type records two labels and a displacement observed along the walk. The
+recorded displacement divided by $V$ has the required transverse component
+and an algebraic longitudinal component, which is the interval shift.
+The windows for height $h$ have bounds $\pm b_h$, where
 $$
-a_i=-\sqrt{R^2-h_i^2},\qquad b_i=\sqrt{R^2-h_i^2}.
+b_h=\sqrt{r^2-h^2}.
 $$
-Discard lines disjoint from the closed disk. At a transcendental $R$
-the remaining lines satisfy $|h_i|<R$. The initial walk lies in $G_0$.
-For $0<t<\min_i b_i$, the shrunken windows all lie in the disk of
-radius
-$$
-R_t=\max_i\sqrt{h_i^2+(b_i-t)^2}<R.
-$$
-An infinite component in such a shrunken graph gives an infinite-range
-switch walk since the graph has finite degree and only finitely many
-labels over each normalized position. By monotonicity in $t$, any
-infinite component at positive $t$ also gives one at a small positive $t$.
-This would give an infinite group at physical radius $2R_t<r_c(n)$.
+If $r$ is transcendental over a real subfield $K$ containing the real
+algebraic numbers and all the $h^2$, every used height has $h^2<r^2$.
+The radical construction below supplies a rational-linear map that
+vanishes on $K$ and sends each $b_h$ to $-1$. It sends the opposite bounds
+to $1$, so the infinite component at $t=0$ persists for some $t>0$.
 
-To construct $D$ when $R$ is transcendental, write $s=R^2$, let $K$ be
-the field of real algebraic numbers, and take the distinct $\eta=h_i^2$.
-The numbers $\sqrt{s-\eta}$ are linearly independent over $\mathbb Q$
-modulo $K$. In fact, extend $s$ to a transcendence basis of $\mathbb R$
-over $K$. Taking the derivative in $s$ on the field of rational functions
-of the basis extends to a derivation on $\mathbb R$. The extension uses
-separability in characteristic zero. Differentiating a minimal
-polynomial determines the derivative of an algebraic element by division
-by the nonzero derivative of the polynomial at that element.
-
-If $\sum_\eta q_\eta\sqrt{s-\eta}\in K$ with rational $q_\eta$, differentiate
-$j$ times for $j=1,\ldots,m$, where $m$ counts the distinct $\eta$.
-After dividing each row by the common nonzero differentiation coefficient,
-the resulting equations are
+At positive $t$, all the active windows fit in the disk of physical radius
 $$
-\sum_\eta q_\eta\sqrt{s-\eta}\left(\frac1{s-\eta}\right)^j=0.
+r_t=\max_h\sqrt{h^2+\bigl(\max(0,b_h-t)\bigr)^2}<r.
 $$
-The coefficient matrix for $q_\eta\sqrt{s-\eta}$ is a Vandermonde matrix
-with each column multiplied by its distinct nonzero value $1/(s-\eta)$.
-It is invertible, so each $q_\eta$ is zero. By extending a rational
-basis in $\mathbb R/K$, choose $D$ to send each distinct
-$\sqrt{s-\eta}$ to $-1$ and to vanish on $K$. This gives the required
-images of both endpoints. The claim would then contradict criticality,
-giving algebraicity under the stated finite-line hypothesis.
+Evaluate a vertex with coordinate $x$ and label $(h,c)$ at the physical
+point $c-V(x+ih)$. Every edge is realized by a legal disk rotation at $r_t$,
+and the evaluation is injective on each label. The infinite component
+therefore gives an infinite orbit at $r_t$, contradicting criticality.
+The conclusion is `isAlgebraic_criticalRadius_over_of_parallel_slices`.
+Taking $K$ to be the real algebraic numbers gives
+`isAlgebraic_criticalRadius_of_parallel_slices` when the heights are
+algebraic.
+[Parallel-slice theorem and field version](../TDCSG/CriticalRadius/ParallelSlices.lean)
 
-The same application works with finitely many nonparallel lines
-having algebraic directions and offsets. For a fixed pair of nonparallel
-lines and a fixed switch increment, translating the first line by the
-increment meets the second at at most one point. There are only finitely
-many such crossing steps, with finitely many physical signs. An
-infinite-range walk gives an injective walk in the graph of covered
-switch states by finite branching. For each vertex of this injective
-walk, choose any containing line, including at an intersection. Only
-finitely many steps can change the direction class of the chosen line,
-so a tail uses a single parallel family. Algebraicity for general critical walks would still require a
-way to produce a covered walk of this kind or a different argument.
+### A rational-linear map for the radical endpoints
+
+Write $s=r^2$ and list the distinct squared heights as
+$\eta_1<\cdots<\eta_m<s$. For any real subfield $K$ and $s$ transcendental
+over $K$, Lean constructs a $\mathbb Q$-linear map $D$ vanishing on $K$
+and sending every $\sqrt{s-\eta_j}$ to $-1$ when $\eta_j\in K$.
+
+Choose a real $u$ transcendental over $K$ between two successive squared
+heights, or below $\eta_1$ for the first height. A rational translate of
+$s$ in the desired interval suffices. Substitution $s\mapsto u$ embeds
+$K(s)$ in $\mathbb C$ over $K$. Extend the embedding to the elements
+of $\mathbb R$ algebraic over $K(s)$. The image of $\sqrt{s-\eta}$ squares
+to $u-\eta$. Its imaginary part vanishes for $\eta<u$ and is nonzero for
+$\eta>u$. Taking the imaginary part and extending by a rational vector
+space basis gives a $\mathbb Q$-linear map on all of $\mathbb R$ that
+vanishes on $K$.
+
+Successively choose $u$ just below the next $\eta_j$ and above all
+earlier ones. A real multiple of the corresponding linear map corrects
+the value at $\sqrt{s-\eta_j}$ to $-1$ while keeping the values at the
+earlier roots. This constructs the required $D$ for the finite list.
+[Radical velocity theorem `exists_radical_velocity_over`](../TDCSG/ForMathlib/RadicalVelocity.lean)
+
+### Finitely many lines in several directions
+
+The same algebraicity implication applies if the positions $a_i-p$ lie
+on finitely many lines with algebraic anchors and directions. First
+extract an injective walk in the graph of covered switch states $(a,c)$,
+which has finite degree. Assign a containing line to each visited point,
+with any choice at intersections. For any fixed displacement and pair
+of nonparallel lines, the first line translated by that displacement
+meets the second in at most one point. Thus there are only finitely
+many possible steps between direction classes. An injective walk uses
+only finitely many such steps, leaving a tail on one parallel family.
+Normalizing its algebraic direction gives algebraic heights. An infinite
+restricted physical orbit on finitely many algebraic lines also gives a
+covered switch walk. Pulling the lines back through the finitely many
+rotations and disk centres gives a finite algebraic line cover relative
+to the phase. These constructions give an algebraicity criterion at
+the critical radius and can produce a slice witness at any radius from
+a suitable restricted orbit.
+[Parallel-tail and restricted-orbit theorems](../TDCSG/CriticalRadius/AlgebraicLines.lean)

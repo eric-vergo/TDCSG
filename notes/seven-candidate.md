@@ -10,9 +10,10 @@ scaling gives the limiting squared displacement
 $$
 A=\frac{115-57\theta_1+75\theta_2}{4},\qquad \sqrt A=1.62357803128285\ldots.
 $$
-Lean proves $r_c(7)\le 1.6235766<\sqrt A$ by using two close folded endpoints
-to embed a scaled copy of an infinite orbit. The four-word construction
-supplies that infinite orbit at $\sqrt A$. The candidate itself is algebraic.
+Lean proves $r_c(7)\le 1.623576492<\sqrt A$ by transferring an algebraic
+chord through two close folded walks. The four-word construction at
+$\sqrt A$ supplies the infinite model orbit for the separately checked
+bound $r_c(7)\le 1.6235766$. The candidate itself is algebraic.
 The conditional split theorem with premise $r_c(7)=\sqrt A$ is vacuous.
 [Close-pair proof](seven-close-pair.md) · [Four-word certificate](seven-upper.md) ·
 [Lean candidate and split condition](../TDCSG/CriticalRadius/SplitExamples.lean)
@@ -437,7 +438,7 @@ For the boundary seed $x$ above, the exact search exhausts the orbit at
 $r=1.623$ after 97,982 points. The same seed reaches the cap of 600,000 at
 $r=1.623574$ (the published estimate), $r=1.623577$, and $r=\sqrt A$. These caps
 give lower bounds on orbit size. The close-pair proof gives the group-wide
-upper bound $1.6235766$. The sharp all-seed lower bound remains open.
+upper bound $1.623576492$. The sharp all-seed lower bound remains open.
 [Close-pair proof](seven-close-pair.md)
 
 ## Reproduction

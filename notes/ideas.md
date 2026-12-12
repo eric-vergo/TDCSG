@@ -368,15 +368,32 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Quartic cover construction](coset-threshold.md#attainment-at-quartic-orders) ·
    [Lean endpoint theorems](../TDCSG/CriticalRadius/QuarticReturns.lean)
 
-   **Finite translation graphs on parallel lines.** A written proof proposal
-   uses a spanning forest ordered by upper endpoint clearance to express the
-   integral of reciprocal component size near a uniformly shrunken slice.
-   Truncating by component size relates that formula to the finite components
-   at the critical slice. The proposed consequence is algebraicity when a
-   critical normalized switch walk is covered by finitely many lines of
-   algebraic direction and algebraic transverse offsets. The argument is
-   outside Lean and awaits independent review.
-   [Interval-slice proof proposal](interval-slices.md)
+   **Intervals of infinite-orbit seeds at a fixed radius.** Lean proves that
+   a critical switch walk covered by finitely many algebraic lines relative
+   to its phase forces algebraicity if its range is infinite. Among orders
+   with an infinite group, only the four quartic orders have a known
+   slice walk at the exact critical radius.
+   [Interval-slice proof and order classification](interval-slices.md)
+
+   A fixed-window consequence to formalize uses the uniform bound $M$ on
+   finite component sizes. Take a connected set of more than $M$ vertices
+   which a common translation places strictly inside their windows. The
+   translated set stays connected for an open interval of further
+   translations, so every seed obtained by translating one chosen vertex
+   lies in an infinite component. Even when endpoints coincide, an infinite
+   component in this finite-degree graph has an injective ray. The graph has
+   only finitely many endpoint vertices, so a tail of the ray avoids them
+   all. Take more than $M$ vertices along that tail to get a finite path
+   strictly inside the windows. This argument uses the bound at the fixed
+   windows, with arbitrary real shifts.
+   [Uniform bound on finite components](../TDCSG/CriticalRadius/IntervalAnchors.lean)
+
+   In a switch graph, evaluating the seed on its fixed label sends that open
+   interval to an open segment of physical seeds with infinite orbits.
+   For order seven, try to exclude such segments at $r_c(7)$ as an
+   obstruction to a critical walk on finitely many parallel lines. The
+   interval-of-seeds argument and the proposed obstruction are outside Lean.
+   [Switch graph and physical evaluation](interval-slices.md#application-to-normalized-two-disk-switches)
 
    A question about cycles in these graphs is whether a cycle with zero signed
    traversal count for each edge type decomposes into cycles already present

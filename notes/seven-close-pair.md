@@ -2,19 +2,20 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-Lean proves
+Lean constructs an infinite algebraic slice walk at physical radius
+$1.623576492$, giving
 $$
-r_c(7)\le 1.6235766 < \texttt{Seven.candidate}
+r_c(7)\le 1.623576492 < 1.6235766 < \texttt{Seven.candidate}
 = 1.62357803128285\ldots.
 $$
-The candidate comes from thresholds of the origin's orbit. The proof uses an
-infinite orbit of another seed at the candidate as a model. Two folded walks
-with close endpoints realize both generators of a scaled copy of that orbit
-at the smaller radius. The exact critical radius and its algebraicity remain
-open.
-[Lean upper bound](../TDCSG/CriticalRadius/SevenClosePair.lean) ·
-[Origin thresholds](seven-candidate.md) ·
-[Model infinite orbit](seven-upper.md)
+The same pair of folded words transfers a chord from radius $29$ to
+$1.62361$, then from $1.62361$ to $1.623576492$. The exact critical
+radius, its algebraicity, and the existence of a slice walk at that
+radius remain open. The published numerical estimate $1.623574$ is
+approximate.
+[Lean chord and upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Algebraic slice walks](interval-slices.md) ·
+[Origin thresholds and search estimates](seven-candidate.md)
 
 ## From two endpoints to a scaled orbit
 
@@ -39,28 +40,89 @@ offset $y$ for which these endpoints agree. Solving the equality gives
 $$
 y=c+\zeta^5(x-c),\qquad c=\frac{P-Q}{\zeta-\zeta^6}.
 $$
-Four repetitions give the clockwise turn by $\zeta^{-1}$. Negation
-gives the same turn about $-c$.
+Four repetitions give the clockwise turn by $\zeta^{-1}$ about $c$.
+The positive endpoint gap makes $c\ne0$. Both endpoints are obtained
+from algebraic starts by switches with algebraic coefficients, so $c$
+is algebraic as well.
 
-The two fixed words are valid at folded radius $s=0.81178713$. A perturbation
-of magnitude at most $r/2-s$ preserves their validity at physical radius $r$
-because each switch is an isometry. For a model radius $R=\texttt{Seven.candidate}$,
-points in either disk of radius $R|c|$ about $\pm c$ have norm at most
-$(1+R)|c|$. This bound fits in the available margin at $r=1.6235766$:
+Each folded step can be realized on its whole valid domain by a fixed
+physical group permutation followed by negation. Conjugating by
+negation interchanges the two disk generators and preserves group
+membership. Composing the step realizations through a fixed even word
+cancels the negation factors, giving one permutation for all starts
+where the word is valid. Including the initial rotation gives fixed
+permutations $g_W$ and $g_V$ for the two words. In the physical
+coordinate $2x$, the permutation $g_V^{-1}g_W$ implements the displayed
+map on the scaled model's right disk. Its fourth power implements the
+right generator there, and conjugating by negation implements the left
+generator on the scaled left disk.
+[Fixed permutations for folded words](../TDCSG/CriticalRadius/FoldedChordCopy.lean)
+
+The two words are valid at folded radius $s=0.81178713$. A change
+of magnitude at most $r/2-s$ in the start preserves their validity at
+physical radius $r$ because each switch is an isometry. For model radius
+$R$, the disk centred at $c$ of radius $R|c|$ lies inside the allowed
+perturbation region if
 $$
-(1+R)|c|
-\le (1+1.63)\frac{0.000000665}{1.55}
-< r/2-s = 0.00000117.
+(1+R)|c|\le r/2-s.
 $$
-Here Lean bounds $|\zeta-\zeta^6|$ below by $1.55$ and proves
-$0<|P-Q|\le 0.000000665$. The positive gap makes $c\ne0$, so the physical
-embedding $z\mapsto 2cz$ is injective. The proof checks membership in
-the union of the physical orbits of the scaled seed and its negation,
-conjugate and negated conjugate. Both generators of the scaled model
-preserve this union along the embedded orbit. Its infinitude gives an
-infinite physical group at radius $r$.
-[General close-pair criterion](../TDCSG/CriticalRadius/LocalCopy.lean) ·
-[Order-seven margin](../TDCSG/CriticalRadius/SevenLocalCopy.lean)
+The same norm bound holds on the disk about $-c$. Lean proves
+$0<|P-Q|\le 0.000000665$ and $|\zeta-\zeta^6|\ge 1.5636$.
+The two applications use the rational inequalities
+$$
+\begin{aligned}
+(1+29)\frac{0.000000665}{1.5636}
+&\le \frac{1.62361}{2}-0.81178713
+=0.00001787,\\
+(1+1.62361)\frac{0.000000665}{1.5636}
+&\le \frac{1.623576492}{2}-0.81178713
+=0.000001116 .
+\end{aligned}
+$$
+[Endpoint gap](../TDCSG/CriticalRadius/SevenClosePair.lean) ·
+[Rotation separation](../TDCSG/CriticalRadius/SevenLocalCopy.lean) ·
+[Two radius inequalities](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+
+## Transferring a chord with finitely many return words
+
+The scaling in physical coordinates is $z\mapsto 2cz$. For each model
+generator, the proof uses its implementing permutation on the
+corresponding model disk and the identity when the model generator
+fixes points outside that disk. These two choices give a finite set of
+target permutations whose values cover the model generator at every
+point. Finite sets of choices can be composed or inverted to simulate
+any fixed model word. Each resulting permutation has a representative
+rotation word at the target radius. Thus the finite model list of
+return words becomes a finite target list, allowing the choice of word
+to vary with the chord point.
+
+Under the scaling, a chord with seed $P_0$ and direction $U$ has seed
+$2cP_0$ and direction $2cU$. These are algebraic and the direction is
+nonzero. All parameters reachable using the model's return words are
+reachable on the scaled chord using the target list. Starting with the
+order-seven chord at radius $29$, the two applications preserve
+infinitely many reachable parameters. The resulting chord gives a
+parallel slice walk at $1.623576492$ and at every larger radius.
+[Finite word simulation](../TDCSG/CriticalRadius/ChordCopy.lean) ·
+[Model chord and slice criterion](../TDCSG/CriticalRadius/SliceOrders.lean) ·
+[Order-seven chord construction](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+
+The same close pair also gives the separately checked bound
+$r_c(7)\le 1.6235766$. That argument uses the infinite orbit supplied
+by the four-word construction at `Seven.candidate` as its model. With
+$R=\texttt{Seven.candidate}<1.63$ and the weaker separation bound
+$|\zeta-\zeta^6|\ge1.55$, the margin follows from
+$$
+(1+1.63)\frac{0.000000665}{1.55}
+< \frac{1.6235766}{2}-0.81178713=0.00000117.
+$$
+The two implemented turns preserve a union of orbits of the scaled
+seed and its negation, conjugate and negated conjugate along the
+embedded model orbit. This union is infinite, which forces an infinite
+physical group.
+[Model infinite orbit](seven-upper.md) ·
+[General orbit copy](../TDCSG/CriticalRadius/LocalCopy.lean) ·
+[Lean bound at $1.6235766$](../TDCSG/CriticalRadius/SevenClosePair.lean)
 
 ## How the kernel checks the words
 
