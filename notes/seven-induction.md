@@ -150,14 +150,13 @@ copies overlap. For any chosen map the gate fibers have at most two points,
 and a hit $p$ descales to height at least $\min(\mu,d(p)/e)$.
 [Two-window criterion](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
-The full shape $V=M$ fails the return inclusion. On a $12\times12$
-grid the two-window test found five missing coarse endpoints among
-118 nontrivial returned pairs. The coarse searches exhausted their
-components. Four misses originate near $0.2385+0.08517i$, with a
-coarse component of 70 states. The other originates near
-$0.2385+0.24767i$, with 184 coarse states. There are also misses for
-the similarity $T(x)=\alpha+e^2(x-\alpha)$, with or without the
-second window.
+On a $12\times12$ grid the full shape $V=M$ gave five missed coarse
+endpoints among 118 nontrivial returned pairs. Four misses originate near
+$0.2385+0.08517i$, with a coarse component of 70 states. The other
+originates near $0.2385+0.24767i$, with 184 coarse states. An exact
+replay below confirms one of the misses. The similarity
+$T(x)=\alpha+e^2(x-\alpha)$ also gave numerical misses, with and
+without the second window.
 
 Trimming $V$ by requiring
 $\operatorname{Re}x,\operatorname{Re}B_1x\ge0.4$
@@ -209,9 +208,128 @@ pairwise endpoint distance by $0.999$ to allow numerical tolerance.
 Counts use affine transformations as states, which can duplicate
 a geometric vertex at a symmetric root. Membership and endpoint
 comparisons use floating-point arithmetic. No adaptive search
-in the table reached the 60,000-state cap. Finiteness outside the
-gate, finiteness at the cutoff, and the all-seed lift bound remain
-unproved for these windows.
+in the table reached the 60,000-state cap. These grid searches
+started in $T(V)$, so the table omits first returns that start in
+$B_1T(V)$ and reach a gate before visiting $T(V)$.
+
+## Exact first-return obstructions
+
+An integer-interval replay gives the following examples. Words are read
+from left to right, using $B$ for $B_1$. Each row has a unique preimage
+at both gate hits. The entire coarse component of the descaled start
+was enumerated, and its points differ from both the descaled target and
+its $B_1$ image.
+
+| Window $V$ | Descaled start $x$ | Start and end copies | Fine word | Coarse component size |
+| --- | --- | --- | --- | ---: |
+| $M$ | $0.2385+(511/6000)i$ | $T(V)$ to $B_1T(V)$ | $(AB)^9C(BA)^4$ | 70 |
+| $M\cap\{x:\zeta^{-2}(T(x)-\alpha)\in P_B\}$ | $0.6745029296875+0.127154296875i$ | $B_1T(V)$ to $B_1T(V)$ | `ABDBABABCBABABDBA` | 28 |
+| Component exceeds 28 states | $0.42551171875+0.57308984375i$ | $T(V)$ to $T(V)$ | $UW$ | 3,584 |
+| Component exceeds 200 or 500 states, or near-contact search | $0.42551171875+0.57308984375i$ | $T(V)$ to $T(V)$ | $UL^4W$ | 3,584 |
+
+Here $P_B$ is the [certificate polygon](seven-upper.md#finite-certificate).
+The last two rows use the real-part and $\beta$-ball trims above. Put $J_j=B(AB)^j$, $X=J_2CJ_2$, $Y=J_7CJ_7$,
+and $Z=J_5$. The factors are
+$$
+U=(AB)^6DXDYDZDYDX,\qquad
+L=DYDXDYDZDYDX,\qquad
+W=D(BA)^6.
+$$
+The two expanded lengths are 125 and 653. For the 653-move walk
+the descaled target is approximately
+$0.425343356577144+0.573089843750000i$. Both its descaled endpoints are
+in all four adaptive windows. Any rule lifting every first return
+would lift the entire walk by splitting it at the intermediate gate
+hits. The unrestricted coarse disconnection therefore also rules out
+any window containing these two descaled endpoints in unique charts.
+
+To reproduce the replay, bisect the root of
+$\theta^3+\theta^2-2\theta-1=0$ in $[1,2]$ and use
+$\zeta=\theta/2+i\sqrt{1-\theta^2/4}$. Use outward integer
+intervals of unit $10^{-42}$ for both coordinates, with integer square
+roots for radical bounds. Represent a word by
+$(f,k,s,c)$ acting as $(-1)^s\zeta^k C^f(z)+\sum_j c_j\zeta^j$.
+Subtract $c_6$ from each coefficient to normalize the translation.
+Replay every prefix against the three squared disk bounds and check
+both inverse charts at each intermediate point. For an adaptive
+predicate, search the coarse component until it exhausts or meets
+the predicate. Disjoint coordinate boxes verify distinct points when
+a state-count threshold is exceeded. For $P_B$, check the signed
+areas at its listed sides. All replayed guard comparisons resolve
+strictly. Exhaustion for the last two rows checks 6,868 candidate
+matrices, including the 3,584 admissible states. In the height
+subset $d\ge0.01$ the same starts reach 414 admissible states.
+
+## Finite covers for the cutoff
+
+An exact integer-interval search covers the entire cutoff at
+$\mu=0.01$ and at $\mu=0.004$. A separate run covers $M_{0.81}$
+without contact exclusions. These computations run outside Lean.
+The three-reflection reduction and attainment imply the strict lower
+bounds $2(R-0.004)$ and $1.62$, respectively, from the last two covers.
+For the cutoff implication, $M_{R-\mu}$ is contained in
+$M\cap\{d\ge\mu\}$.
+
+The cover uses the following isometry argument. Let $Q$ be the region
+to be covered. For $\delta>0$, define $Q_\delta$ by increasing the
+three disk radii by $\delta$ and, for a cutoff region, decreasing the
+two excluded-ball radii by $\delta$. Start an affine-state search
+at a mesh center $a$ using $Q_\delta$. Accept a state whenever
+interval comparisons leave membership possible. If this search
+exhausts, every point of $Q$ at distance at most $\delta$ from an
+accepted image $g(a)$ has a finite component in $Q$. Indeed, each
+prefix $h$ of a path from such a point $z$ satisfies
+$|h(z)-h(g(a))|\le\delta$, so the affine state $hg$ is included
+in the completed search. The possible interval states therefore
+bound all such paths.
+
+Use closed square tiles of side $1/m$ in
+$[0,1]\times[-1/8,7/8]$, which contains the three-disk region.
+In increasing real and then imaginary order, skip covered tiles
+and test each remaining tile at its center. Exclude the tile if
+the center fails $Q_\delta$ for $\delta$ equal to an outward bound
+on the tile circumradius. Else try $\delta=2^{-j}$ in order of
+increasing $j$, using at least the circumradius. After an exhausted
+search, mark the starting tile and every other tile entirely within
+a square of half-width $\delta/\sqrt 2$ centered at any accepted
+image. To place this square with interval coordinates, use the lower
+coordinate bound on its upper side and the upper coordinate bound
+on its lower side. A search that reaches its cap contributes no
+tiles. Retry that center at the next smaller $\delta$.
+
+The interval computations use unit $2^{-40}$, the cubic root isolation
+above, and outward rounding at every multiplication, division, and
+square root. Rejection needs a lower squared-distance bound above the
+upper enlarged disk bound, or an upper squared-distance bound below
+the lower excluded-ball bound. Normalize the affine states as in
+the replay. The table counts accepted states with multiplicity
+across completed searches. For $\mu=0.01$ use caps of 1,500 at
+$j=7$ and 10,000 thereafter. The other two runs use caps of 30,000
+and 35,000, respectively. All tiles are classified in each run.
+
+| Region $Q$ | Mesh $m$ | Successful searches by $j$ | Covered tiles | Excluded tiles | Accepted states | Largest completed search |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| $M\cap\{d\ge0.01\}$ | 1,024 | $7\colon216$, $8\colon39$, $9\colon77$ | 305,957 | 742,619 | 72,872 | 9,730 |
+| $M\cap\{d\ge0.004\}$ | 4,096 | $9\colon3499$, $10\colon81$, $11\colon3$ | 4,735,107 | 12,042,109 | 353,536 | 29,910 |
+| $M_{0.81}$ | 4,096 | $10\colon15304$ | 4,642,011 | 12,135,205 | 584,452 | 18,730 |
+
+For a smaller certificate it suffices to cover the boundary of $Q$
+when $Q$ is compact. Fix the reachable affine states $G$ at a point
+of an infinite component. The compact set
+$K=\bigcap_{g\in G}g^{-1}(Q)$ is nonempty. At any $a\in K$ the
+states in $G$ still give infinitely many points, since the linear
+parts form a finite group and each state has a distinct translation
+within a fixed linear part. Take $a$ on the boundary of $K$ and
+approach it by $a_j\notin K$. For each $a_j$ some $g_j(a_j)$ is
+outside $Q$. The corresponding $g_j(a)$ lie in an infinite
+component and have distances to the complement of $Q$ tending to
+zero. A subsequential limit lies on the boundary of $Q$. At a point
+with a finite component there are finitely many reachable affine
+states and finitely many rejected neighbors, each at positive
+distance from $Q$. That component stays finite for sufficiently
+small perturbations of its start within $Q$. Thus points in infinite
+components form a closed subset of $Q$, and the boundary limit has
+an infinite component.
 
 ## Smaller exact domain for further tests
 
