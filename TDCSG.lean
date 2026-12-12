@@ -5,6 +5,7 @@ public import TDCSG.BoundaryContact
 public import TDCSG.BoundedOrbits
 public import TDCSG.Compound.Basic
 public import TDCSG.CriticalRadius.AlgebraicContacts
+public import TDCSG.CriticalRadius.AlgebraicLines
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
