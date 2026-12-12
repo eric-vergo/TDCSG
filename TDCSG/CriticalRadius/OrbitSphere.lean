@@ -42,6 +42,11 @@ private instance (n : ℕ) : NumberField (cyclotomicField n) := by
       (factor_pow_eq_one n ▸ isIntegral_one)
   exact { to_finiteDimensional := IntermediateField.adjoin.finiteDimensional hu }
 
+/-- Every element of the rotation field is algebraic over the rationals. -/
+theorem isAlgebraic_of_mem_cyclotomicField {n : ℕ} {x : ℂ} (hx : x ∈ cyclotomicField n) :
+    IsAlgebraic ℚ x :=
+  (Algebra.IsAlgebraic.isAlgebraic (⟨x, hx⟩ : cyclotomicField n)).algHom (cyclotomicField n).val
+
 private theorem conj_eq_inv_of_norm_eq_one {z : ℂ} (hz : ‖z‖ = 1) : conj z = z⁻¹ := by
   have h : z ≠ 0 := by
     intro h

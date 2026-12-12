@@ -4,13 +4,13 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
-public import TDCSG.CriticalRadius.StrictOrbit
+public import TDCSG.CriticalRadius.FrameCollision
 
 /-!
-# Transport of an orbit based at a transcendental point
+# Transport of an orbit with injective frame evaluation
 
-Each orbit point is the image of the seed under a unique affine map with algebraic coefficients.
-Evaluating these maps at a nearby seed transports strict moves to nearby radii.
+When reachable frames evaluate injectively, each orbit point is represented by a unique frame.
+Evaluating these frames at a nearby seed transports strict moves to nearby radii.
 -/
 
 @[expose] public section
@@ -36,21 +36,11 @@ structure OrbitTransport (n : ℕ) (r : ℝ) (p : ℂ) where
   eventually_mem_orbit {x y : ℂ} (hx : x ∈ orbit n n r r p) (hy : y ∈ strictOrbit n r x) :
     ∃ δ > 0, ∀ q ∈ ball p δ, ∀ s, r - δ ≤ s → toFun q y ∈ orbit n n s s (toFun q x)
 
-private theorem affine_coefficients_eq_of_apply_eq {p u v b d : ℂ} (hp : ¬ IsAlgebraic ℚ p)
-    (hu : IsAlgebraic ℚ u) (hv : IsAlgebraic ℚ v) (hb : IsAlgebraic ℚ b) (hd : IsAlgebraic ℚ d)
-    (h : u * p + b = v * p + d) : u = v ∧ b = d := by
-  have huv : u = v := by
-    by_contra huv
-    have heq : (u - v) * p = d - b := by linear_combination h
-    have hsolve : p = (d - b) * (u - v)⁻¹ := by
-      rw [← div_eq_mul_inv, eq_div_iff (sub_ne_zero.2 huv), mul_comm, heq]
-    exact hp (hsolve ▸ (hd.sub hb).mul (hu.sub hv).inv)
-  exact ⟨huv, add_left_cancel (by rwa [huv] at h)⟩
-
-/-- Any orbit based at a transcendental point admits a transport to nearby seeds and radii. -/
-theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
-    (hp : ¬ IsAlgebraic ℚ p) : Nonempty (OrbitTransport n r p) := by
+/-- An orbit with injective frame evaluation admits a transport to nearby seeds and radii. -/
+theorem nonempty_orbitTransport_of_not_hasFrameCollision {n : ℕ} {r : ℝ} {p : ℂ}
+    (hn : n ≠ 0) (hp : ¬ HasFrameCollision n r p) : Nonempty (OrbitTransport n r p) := by
   classical
+  have hinj : (reachableFrames n r p).InjOn (fun f : ℂ × ℂ ↦ f.1 * p + f.2) := not_not.1 hp
   have hexists (x : ℂ) : ∃ f : ℂ × ℂ, x ∈ orbit n n r r p →
       ReachableFrame n r p f ∧ f.1 * p + f.2 = x := by
     by_cases hx : x ∈ orbit n n r r p
@@ -61,14 +51,11 @@ theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
   choose f hf using hexists
   let F : ℂ → ℂ → ℂ := fun q x ↦ (f x).1 * q + (f x).2
   have happly {x u b : ℂ} (hx : x ∈ orbit n n r r p)
-      (hu : IsAlgebraic ℚ u) (hb : IsAlgebraic ℚ b) (heq : u * p + b = x) (q : ℂ) :
+      (hg : ReachableFrame n r p (u, b)) (heq : u * p + b = x) (q : ℂ) :
       F q x = u * q + b := by
     obtain ⟨hframe, heval⟩ := hf x hx
-    have hu' := isAlgebraic_of_pow_eq_one hn (hframe.pow_fst_eq_one hn)
-    obtain ⟨h₁, h₂⟩ := affine_coefficients_eq_of_apply_eq hp hu' hu
-      (hframe.isAlgebraic_snd hn) hb (heval.trans heq.symm)
-    dsimp [F]
-    rw [h₁, h₂]
+    have he : f x = (u, b) := hinj hframe hg (heval.trans heq.symm)
+    simp only [F, he]
   have hdist {x : ℂ} (hx : x ∈ orbit n n r r p) (q : ℂ) : dist (F q x) x = dist q p := by
     obtain ⟨hframe, heval⟩ := hf x hx
     calc
@@ -81,7 +68,7 @@ theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
           ← dist_eq_norm]
   refine ⟨⟨F, fun q ↦ ?_, @hdist, ?_, ?_⟩⟩
   · simpa only [one_mul, add_zero] using
-      happly (mem_orbit_self n n r r p) isAlgebraic_one isAlgebraic_zero (by simp) q
+      happly (mem_orbit_self n n r r p) ReachableFrame.one (by simp) q
   · intro x c hx hc hxc q
     obtain ⟨hframe, heval⟩ := hf x hx
     have hstep := hframe.step hc (heval.symm ▸ hxc)
@@ -92,8 +79,7 @@ theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
       ring
     have heq := (hrotation p).trans (congrArg (rotation n c) heval)
     have hmem := heq ▸ hstep.eval_mem_orbit
-    rw [happly hmem (isAlgebraic_of_pow_eq_one hn (hstep.pow_fst_eq_one hn))
-      (hstep.isAlgebraic_snd hn) heq, hrotation]
+    rw [happly hmem hstep heq, hrotation]
   · intro x y hx hy
     obtain ⟨t, ht, hyt⟩ := hy
     have hyr := (orbit_eq_of_mem hx).subset (orbit_mono n n ht.le ht.le x hyt)
@@ -108,18 +94,22 @@ theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
       have htri := dist_triangle a x (F q x)
       rw [dist_comm x (F q x), hdist hx q] at htri
       exact mem_closedBall.2 (by linarith [mem_ball.1 hq])
-    have hu := isAlgebraic_of_pow_eq_one hn (ReachableFrame.pow_fst_eq_one hg hn)
-    have hb := ReachableFrame.isAlgebraic_snd hg hn
+    have hg' : ReachableFrame n r ((f x).1 * p + (f x).2) (u, b) := hevalx.symm ▸ hg.mono ht.le
     have heq : (u * (f x).1) * p + (u * (f x).2 + b) = y := calc
       _ = u * ((f x).1 * p + (f x).2) + b := by ring
       _ = y := (congrArg (fun z ↦ u * z + b) hevalx).trans heval
     have hFy : F q y = u * F q x + b := by
-      rw [happly hyr (hu.mul (isAlgebraic_of_pow_eq_one hn (hframe.pow_fst_eq_one hn)))
-        ((hu.mul (hframe.isAlgebraic_snd hn)).add hb) heq]
+      rw [happly hyr (hframe.comp hg') heq]
       dsimp [F]
       ring
     rw [hFy]
     exact (hreach (F q x) s hA).eval_mem_orbit
+
+/-- Any orbit based at a transcendental point admits a transport to nearby seeds and radii. -/
+theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (hp : ¬ IsAlgebraic ℚ p) : Nonempty (OrbitTransport n r p) :=
+  nonempty_orbitTransport_of_not_hasFrameCollision hn
+    (fun h ↦ hp (isAlgebraic_of_mem_cyclotomicField h.mem_cyclotomicField))
 
 end TDCSG.CriticalRadius
 

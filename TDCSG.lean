@@ -22,6 +22,7 @@ public import TDCSG.CriticalRadius.Five.Labels
 public import TDCSG.CriticalRadius.Five.Lens
 public import TDCSG.CriticalRadius.Five.LensTip
 public import TDCSG.CriticalRadius.Five.Levels
+public import TDCSG.CriticalRadius.FrameCollision
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
 public import TDCSG.CriticalRadius.FrameTileConverse

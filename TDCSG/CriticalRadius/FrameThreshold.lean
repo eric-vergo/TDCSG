@@ -46,6 +46,21 @@ theorem ReachableFrame.mono {n : ℕ} {r s : ℝ} {p : ℂ} {f : ℂ × ℂ}
   | one => exact .one
   | step _ hc hmem ih => exact .step ih hc (closedBall_subset_closedBall hrs hmem)
 
+/-- Following one reachable frame by another gives a reachable frame from the original seed. -/
+theorem ReachableFrame.comp {n : ℕ} {r : ℝ} {p : ℂ} {f g : ℂ × ℂ}
+    (hf : ReachableFrame n r p f) (hg : ReachableFrame n r (f.1 * p + f.2) g) :
+    ReachableFrame n r p (g.1 * f.1, g.1 * f.2 + g.2) := by
+  induction hg with
+  | one => simpa only [one_mul, add_zero] using hf
+  | @step u b c _ hc hmem ih =>
+    have he : (u * f.1) * p + (u * f.2 + b) = u * (f.1 * p + f.2) + b := by ring
+    have hstep := ReachableFrame.step ih hc (he.symm ▸ hmem)
+    convert hstep using 1
+    apply Prod.ext
+    · exact mul_assoc _ _ _
+    · dsimp only
+      ring
+
 /-- The linear coefficient of each reachable frame is a root of unity. -/
 theorem ReachableFrame.pow_fst_eq_one {n : ℕ} {r : ℝ} {p : ℂ} {f : ℂ × ℂ}
     (hf : ReachableFrame n r p f) (hn : n ≠ 0) : f.1 ^ n = 1 := by
