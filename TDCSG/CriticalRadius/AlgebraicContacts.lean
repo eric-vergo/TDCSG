@@ -26,6 +26,23 @@ namespace TDCSG.CriticalRadius
 private theorem isAlgebraic_conj {z : ℂ} (hz : IsAlgebraic ℚ z) : IsAlgebraic ℚ (conj z) :=
   hz.algHom (conjAe.restrictScalars ℚ).toAlgHom
 
+/-- The real part of an algebraic complex number is algebraic. -/
+theorem isAlgebraic_re {z : ℂ} (hz : IsAlgebraic ℚ z) : IsAlgebraic ℚ z.re := by
+  apply (isAlgebraic_algebraMap_iff (R := ℚ) ofReal_injective).1
+  change IsAlgebraic ℚ (z.re : ℂ)
+  have hre : (z.re : ℂ) = (z + conj z) * (2 : ℂ)⁻¹ := by
+    rw [add_conj, ofReal_mul]
+    push_cast
+    ring
+  rw [hre]
+  exact (hz.add (isAlgebraic_conj hz)).mul (isAlgebraic_natCast (R := ℚ) (A := ℂ) 2).inv
+
+/-- The imaginary part of an algebraic complex number is algebraic. -/
+theorem isAlgebraic_im {z : ℂ} (hz : IsAlgebraic ℚ z) : IsAlgebraic ℚ z.im := by
+  have hI : IsAlgebraic ℚ I :=
+    IsAlgebraic.of_pow (n := 2) (by decide) (I_sq ▸ isAlgebraic_one.neg)
+  simpa only [neg_re, mul_I_re, neg_neg] using isAlgebraic_re (hz.mul hI).neg
+
 /-- The distance between two algebraic points in the complex plane is algebraic. -/
 theorem isAlgebraic_dist {a b : ℂ} (ha : IsAlgebraic ℚ a) (hb : IsAlgebraic ℚ b) :
     IsAlgebraic ℚ (dist a b) := by

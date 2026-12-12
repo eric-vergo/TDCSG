@@ -30,6 +30,7 @@ public import TDCSG.CriticalRadius.FrameTileConverse
 public import TDCSG.CriticalRadius.LensBranch
 public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
+public import TDCSG.CriticalRadius.LineContacts
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTransport
