@@ -14,7 +14,8 @@ An infinite orbit has arbitrarily small nonzero frame shifts. The shifts are alg
 For two fixed nonparallel shifts, a common denominator makes the coordinates of every integral
 shift integral over `ℤ`. A sufficiently small nonzero shift therefore cannot have two rational
 coordinates. This gives arbitrarily small tiles and identifies the critical radius with the
-infimum of their certified radii.
+infimum of their certified radii. The coefficient of the small shift gives an integer height
+on a subgroup containing the tile shifts.
 -/
 
 @[expose] public section
@@ -145,6 +146,85 @@ private theorem eq_smul_add_smul_of_determinant_ne_zero {v w z : ℂ}
   apply Complex.ext <;> simp only [add_re, add_im, smul_re, smul_im, smul_eq_mul] <;>
     field_simp <;> unfold determinant <;> ring
 
+private theorem determinant_zsmul_add_zsmul (v w : ℂ) (i j : ℤ) :
+    determinant (i • v + j • w) w = (i : ℝ) * determinant v w ∧
+      determinant v (i • v + j • w) = (j : ℝ) * determinant v w := by
+  constructor <;>
+    simp only [determinant, zsmul_eq_mul, mul_re, mul_im, add_re, add_im, intCast_re,
+      intCast_im, zero_mul, sub_zero] <;> ring
+
+private theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
+    (hdet : determinant v w ≠ 0)
+    (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w) :
+    ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+      (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
+      v ∈ H ∧ w ∈ H ∧ d ∈ H := by
+  let f : (ℤ × ℤ) × ℤ →+ ℂ :=
+    { toFun := fun x ↦ x.1.1 • v + x.1.2 • w + x.2 • d
+      map_zero' := by simp
+      map_add' := by
+        intro x y
+        simp only [Prod.fst_add, Prod.snd_add, add_zsmul]
+        abel }
+  have hf : Function.Injective f := by
+    rw [injective_iff_map_eq_zero]
+    rintro ⟨⟨i, j⟩, k⟩ hzero
+    change i • v + j • w + k • d = 0 at hzero
+    have hk : k = 0 := by
+      obtain ⟨m, rfl | rfl⟩ := k.eq_nat_or_neg
+      · by_contra hm
+        refine hne m (Nat.pos_of_ne_zero (by rintro rfl; exact hm rfl)) (-i) (-j) ?_
+        rw [neg_zsmul, neg_zsmul, ← neg_add]
+        exact eq_neg_of_add_eq_zero_right (by simpa only [natCast_zsmul] using hzero)
+      · by_contra hm
+        refine hne m (Nat.pos_of_ne_zero (by rintro rfl; exact hm rfl)) i j ?_
+        have he : i • v + j • w - m • d = 0 := by
+          simpa only [neg_zsmul, natCast_zsmul, sub_eq_add_neg] using hzero
+        exact (sub_eq_zero.mp he).symm
+    subst k
+    simp only [zero_zsmul, add_zero] at hzero
+    obtain ⟨hi, hj⟩ := determinant_zsmul_add_zsmul v w i j
+    rw [hzero] at hi hj
+    have hi' : (i : ℝ) = 0 :=
+      (mul_eq_zero.mp (by simpa [determinant] using hi.symm)).resolve_right hdet
+    have hj' : (j : ℝ) = 0 :=
+      (mul_eq_zero.mp (by simpa [determinant] using hj.symm)).resolve_right hdet
+    have hi0 : i = 0 := by exact_mod_cast hi'
+    have hj0 : j = 0 := by exact_mod_cast hj'
+    subst i j
+    rfl
+  let e := AddMonoidHom.ofInjective hf
+  let h : f.range →+ ℤ := (AddMonoidHom.snd (ℤ × ℤ) ℤ).comp e.symm.toAddMonoidHom
+  refine ⟨f.range, h, ?_, ⟨((1, 0), 0), by simp [f]⟩,
+    ⟨((0, 1), 0), by simp [f]⟩, ⟨((0, 0), 1), by simp [f]⟩⟩
+  intro B R
+  let coordinateBound (z : ℂ) :=
+    max |determinant z w / determinant v w| |determinant v z / determinant v w|
+  have hc : Continuous coordinateBound := by unfold coordinateBound determinant; fun_prop
+  obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : ℂ) (R + (B : ℝ) * ‖d‖)).bddAbove_image
+    hc.continuousOn
+  have hIcc {i : ℤ} (hi : |(i : ℝ)| ≤ C) : i ∈ Icc (-⌈C⌉) ⌈C⌉ := by
+    apply abs_le.mp
+    exact (Int.cast_le (R := ℝ)).mp (by rw [Int.cast_abs]; exact hi.trans (Int.le_ceil C))
+  apply Set.Finite.of_preimage (f := e) _ e.surjective
+  refine (((finite_Icc (-⌈C⌉) ⌈C⌉).prod (finite_Icc (-⌈C⌉) ⌈C⌉)).prod
+    (finite_Icc (-B) B)).subset ?_
+  rintro ⟨⟨i, j⟩, k⟩ ⟨hk, hnorm⟩
+  change ‖i • v + j • w + k • d‖ ≤ R at hnorm
+  have hk' : |k| ≤ B := by simpa [h] using hk
+  have hball : i • v + j • w ∈ closedBall (0 : ℂ) (R + (B : ℝ) * ‖d‖) := by
+    apply mem_closedBall_zero_iff.mpr
+    calc
+      ‖i • v + j • w‖ = ‖i • v + j • w + k • d - k • d‖ := by rw [add_sub_cancel_right]
+      _ ≤ ‖i • v + j • w + k • d‖ + ‖k • d‖ := norm_sub_le _ _
+      _ ≤ R + (B : ℝ) * ‖d‖ := by
+        rw [norm_zsmul ℝ, Real.norm_eq_abs, ← Int.cast_abs]
+        exact add_le_add hnorm (mul_le_mul_of_nonneg_right (by exact_mod_cast hk') (norm_nonneg _))
+  have hcoord : coordinateBound (i • v + j • w) ≤ C := hC ⟨_, hball, rfl⟩
+  obtain ⟨hi, hj⟩ := determinant_zsmul_add_zsmul v w i j
+  simp only [coordinateBound, hi, hj, mul_div_cancel_right₀ _ hdet, max_le_iff] at hcoord
+  exact ⟨⟨hIcc hcoord.1, hIcc hcoord.2⟩, abs_le.mp hk'⟩
+
 private theorem eq_zero_of_integral_of_small_of_nat_mul_eq_int {x : ℝ} (hx : IsIntegral ℤ x)
     (hsmall : |x| < 1) {k : ℕ} (hk : 0 < k) {i : ℤ} (he : (k : ℝ) * x = i) : x = 0 := by
   have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk.ne'
@@ -225,29 +305,44 @@ private theorem FrameShift.exists_abs_smul {n : ℕ} {r : ℝ} {p v : ℂ}
 private theorem exists_frameTile_of_abs_coords {n : ℕ} {r : ℝ} {p v w d : ℂ} {a b ε : ℝ}
     (hv : FrameShift n r p v) (hw : FrameShift n r p w) (hd : FrameShift n r p d)
     (hvlt : ‖v‖ < ε) (hwlt : ‖w‖ < ε) (ha : |a| < 1) (hb : |b| < 1)
-    (he : d = a • v + b • w) (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w) :
-    ∃ u v' : ℂ, FrameTile n r p u v' d ∧ ‖u‖ < ε ∧ ‖v'‖ < ε := by
+    (he : d = a • v + b • w) (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w)
+    {H : AddSubgroup ℂ} (hvH : v ∈ H) (hwH : w ∈ H) :
+    ∃ u v' : ℂ, FrameTile n r p u v' d ∧ ‖u‖ < ε ∧ ‖v'‖ < ε ∧ u ∈ H ∧ v' ∈ H := by
   obtain ⟨u, hu, hunorm, heu, hui⟩ := hv.exists_abs_smul a
   obtain ⟨v', hv', hv'norm, hev, hv'i⟩ := hw.exists_abs_smul b
-  refine ⟨u, v', ⟨hu, hv', hd, ?_, ?_⟩, hunorm ▸ hvlt, hv'norm ▸ hwlt⟩
+  refine ⟨u, v', ⟨hu, hv', hd, ?_, ?_⟩, hunorm ▸ hvlt, hv'norm ▸ hwlt, ?_, ?_⟩
   · exact ⟨|a|, |b|, ⟨abs_nonneg _, ha.le⟩, ⟨abs_nonneg _, hb.le⟩, by rwa [← heu, ← hev]⟩
   · intro k hk i j h
     obtain ⟨i', hi'⟩ := hui i
     obtain ⟨j', hj'⟩ := hv'i j
     rw [hi', hj'] at h
     exact hne k hk i' j' h
+  · obtain ⟨i, hi⟩ := hui 1
+    rw [one_zsmul] at hi
+    rw [hi]
+    exact H.zsmul_mem hvH i
+  · obtain ⟨j, hj⟩ := hv'i 1
+    rw [one_zsmul] at hj
+    rw [hj]
+    exact H.zsmul_mem hwH j
 
-/-- An infinite orbit admits a frame tile with arbitrarily short sides. -/
-theorem exists_frameTile_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
-    (hp : (orbit n n r r p).Infinite) {ε : ℝ} (hε : 0 < ε) :
-    ∃ v w d : ℂ, FrameTile n r p v w d ∧ ‖v‖ < ε ∧ ‖w‖ < ε := by
+/-- An infinite orbit admits arbitrarily short frame tiles whose shifts belong to a subgroup
+with finitely many elements of bounded norm and bounded integer height. -/
+theorem exists_frameTile_with_proper_height_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
+    (hn : n ≠ 0) (hp : (orbit n n r r p).Infinite) {ε : ℝ} (hε : 0 < ε) :
+    ∃ v w d : ℂ, FrameTile n r p v w d ∧ ‖v‖ < ε ∧ ‖w‖ < ε ∧
+      ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+        (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
+        v ∈ H ∧ w ∈ H ∧ d ∈ H := by
   obtain ⟨v, hv, hvne, hvlt⟩ := exists_nonzero_frameShift_norm_lt hn hp hε
   by_cases h : ∃ w : ℂ, FrameShift n r p w ∧ ‖w‖ < ε ∧ determinant v w ≠ 0
   · obtain ⟨w, hw, hwlt, hdet⟩ := h
     obtain ⟨d, a, b, hd, _, ha, hb, he, _, hne⟩ :=
       exists_small_displacement hn hp (hv.isIntegral hn) (hw.isIntegral hn) hdet hε
-    obtain ⟨v', w', ht, hv', hw'⟩ := exists_frameTile_of_abs_coords hv hw hd hvlt hwlt ha hb he hne
-    exact ⟨v', w', d, ht, hv', hw'⟩
+    obtain ⟨H, height, hproper, hvH, hwH, hdH⟩ := exists_addSubgroup_with_proper_height hdet hne
+    obtain ⟨v', w', ht, hv', hw', hv'H, hw'H⟩ :=
+      exists_frameTile_of_abs_coords hv hw hd hvlt hwlt ha hb he hne hvH hwH
+    exact ⟨v', w', d, ht, hv', hw', H, height, hproper, hv'H, hw'H, hdH⟩
   · -- Every sufficiently small shift is collinear with `v`. Use `I * v` to compute
     -- coordinates, then replace this auxiliary side by zero.
     have hw : IsIntegral ℤ (I * v) := isIntegral_I.mul (hv.isIntegral hn)
@@ -259,11 +354,21 @@ theorem exists_frameTile_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n
     obtain ⟨d, a, b, hd, hdlt, ha, _, he, hb, hne⟩ :=
       exists_small_displacement hn hp (hv.isIntegral hn) hw hdet hε
     have hb' : b = 0 := hb (not_ne_iff.1 (fun hdet' ↦ h ⟨d, hd, hdlt, hdet'⟩))
-    obtain ⟨v', w', ht, hv', hw'⟩ := exists_frameTile_of_abs_coords hv (FrameShift.zero n r p) hd
-      hvlt (by simpa using hε) ha (by norm_num : |(0 : ℝ)| < 1)
-      (by simpa only [hb', zero_smul, add_zero] using he)
-      (fun k hk i j ↦ by simpa only [zsmul_zero, zero_zsmul, add_zero] using hne k hk i 0)
-    exact ⟨v', w', d, ht, hv', hw'⟩
+    obtain ⟨H, height, hproper, hvH, _, hdH⟩ := exists_addSubgroup_with_proper_height hdet hne
+    obtain ⟨v', w', ht, hv', hw', hv'H, hw'H⟩ :=
+      exists_frameTile_of_abs_coords hv (FrameShift.zero n r p) hd
+        hvlt (by simpa using hε) ha (by norm_num : |(0 : ℝ)| < 1)
+        (by simpa only [hb', zero_smul, add_zero] using he)
+        (fun k hk i j ↦ by simpa only [zsmul_zero, zero_zsmul, add_zero] using hne k hk i 0)
+        hvH H.zero_mem
+    exact ⟨v', w', d, ht, hv', hw', H, height, hproper, hv'H, hw'H, hdH⟩
+
+/-- An infinite orbit admits a frame tile with arbitrarily short sides. -/
+theorem exists_frameTile_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (hp : (orbit n n r r p).Infinite) {ε : ℝ} (hε : 0 < ε) :
+    ∃ v w d : ℂ, FrameTile n r p v w d ∧ ‖v‖ < ε ∧ ‖w‖ < ε := by
+  obtain ⟨v, w, d, ht, hv, hw, _⟩ := exists_frameTile_with_proper_height_of_infinite_orbit hn hp hε
+  exact ⟨v, w, d, ht, hv, hw⟩
 
 /-- A seed has an infinite orbit exactly when it admits arbitrarily small frame tiles. -/
 theorem infinite_orbit_iff_exists_small_frameTile {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0) :
