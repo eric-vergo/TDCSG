@@ -154,13 +154,15 @@ private theorem determinant_zsmul_add_zsmul (v w : ℂ) (i j : ℤ) :
       intCast_im, zero_mul, sub_zero] <;> ring
 
 /-- Two nonparallel vectors and a displacement of infinite order modulo their integer span
-generate a subgroup whose bounded subsets of bounded displacement coefficient are finite. -/
-theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
+generate a subgroup with a proper displacement coefficient. The kernel is the integer span
+of the two vectors, and the displacement has coefficient one. -/
+theorem exists_addSubgroup_with_proper_height_and_kernel {v w d : ℂ}
     (hdet : determinant v w ≠ 0)
     (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w) :
-    ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+    ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ) (hd : d ∈ H),
       (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
-      v ∈ H ∧ w ∈ H ∧ d ∈ H := by
+      v ∈ H ∧ w ∈ H ∧ h ⟨d, hd⟩ = 1 ∧
+      ∀ z : H, h z = 0 ↔ ∃ i j : ℤ, (z : ℂ) = i • v + j • w := by
   let f : (ℤ × ℤ) × ℤ →+ ℂ :=
     { toFun := fun x ↦ x.1.1 • v + x.1.2 • w + x.2 • d
       map_zero' := by simp
@@ -197,8 +199,23 @@ theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
     rfl
   let e := AddMonoidHom.ofInjective hf
   let h : f.range →+ ℤ := (AddMonoidHom.snd (ℤ × ℤ) ℤ).comp e.symm.toAddMonoidHom
-  refine ⟨f.range, h, ?_, ⟨((1, 0), 0), by simp [f]⟩,
-    ⟨((0, 1), 0), by simp [f]⟩, ⟨((0, 0), 1), by simp [f]⟩⟩
+  let hd : d ∈ f.range := ⟨((0, 0), 1), by simp [f]⟩
+  have he_coe (x : (ℤ × ℤ) × ℤ) : (e x : ℂ) = f x := rfl
+  have he_height (x : (ℤ × ℤ) × ℤ) : h (e x) = x.2 := by simp [h]
+  have hd_height : h ⟨d, hd⟩ = 1 := by
+    have heq : (⟨d, hd⟩ : f.range) = e ((0, 0), 1) := Subtype.ext (by simp [he_coe, f])
+    rw [heq, he_height]
+  have hker (z : f.range) : h z = 0 ↔ ∃ i j : ℤ, (z : ℂ) = i • v + j • w := by
+    obtain ⟨⟨⟨i, j⟩, k⟩, rfl⟩ := e.surjective z
+    rw [he_height, he_coe]
+    constructor
+    · rintro rfl
+      exact ⟨i, j, by simp [f]⟩
+    · rintro ⟨a, b, hab⟩
+      have heq : f ((i, j), k) = f ((a, b), 0) := by simpa [f] using hab
+      exact congrArg Prod.snd (hf heq)
+  refine ⟨f.range, h, hd, ?_, ⟨((1, 0), 0), by simp [f]⟩,
+    ⟨((0, 1), 0), by simp [f]⟩, hd_height, hker⟩
   intro B R
   let coordinateBound (z : ℂ) :=
     max |determinant z w / determinant v w| |determinant v z / determinant v w|
@@ -221,11 +238,24 @@ theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
       _ ≤ ‖i • v + j • w + k • d‖ + ‖k • d‖ := norm_sub_le _ _
       _ ≤ R + (B : ℝ) * ‖d‖ := by
         rw [norm_zsmul ℝ, Real.norm_eq_abs, ← Int.cast_abs]
-        exact add_le_add hnorm (mul_le_mul_of_nonneg_right (by exact_mod_cast hk') (norm_nonneg _))
+        exact add_le_add hnorm
+          (mul_le_mul_of_nonneg_right (by exact_mod_cast hk') (norm_nonneg _))
   have hcoord : coordinateBound (i • v + j • w) ≤ C := hC ⟨_, hball, rfl⟩
   obtain ⟨hi, hj⟩ := determinant_zsmul_add_zsmul v w i j
   simp only [coordinateBound, hi, hj, mul_div_cancel_right₀ _ hdet, max_le_iff] at hcoord
   exact ⟨⟨hIcc hcoord.1, hIcc hcoord.2⟩, abs_le.mp hk'⟩
+
+/-- Two nonparallel vectors and a displacement of infinite order modulo their integer span
+generate a subgroup whose bounded subsets of bounded displacement coefficient are finite. -/
+theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
+    (hdet : determinant v w ≠ 0)
+    (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w) :
+    ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+      (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
+      v ∈ H ∧ w ∈ H ∧ d ∈ H := by
+  obtain ⟨H, h, hd, hproper, hv, hw, -, -⟩ :=
+    exists_addSubgroup_with_proper_height_and_kernel hdet hne
+  exact ⟨H, h, hproper, hv, hw, hd⟩
 
 private theorem eq_zero_of_integral_of_small_of_nat_mul_eq_int {x : ℝ} (hx : IsIntegral ℤ x)
     (hsmall : |x| < 1) {k : ℕ} (hk : 0 < k) {i : ℤ} (he : (k : ℝ) * x = i) : x = 0 := by
