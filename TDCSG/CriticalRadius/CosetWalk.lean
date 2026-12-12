@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.Strip
+public import Mathlib.Topology.Perfect
 import TDCSG.CriticalRadius.StrictOrbit
 
 /-!
@@ -128,23 +129,111 @@ theorem exists_step {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddSubgroup �
   rw [map_sub] at hb
   linarith
 
-/-- Properness of the subgroup height gives finiteness in any bounded height and phase window. -/
-theorem finite_vertices (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    (l L : ℤ) (x : ℂ) (r : ℝ) :
-    {v : Vertex A H | l ≤ h v.2.1 ∧ h v.2.1 ≤ L ∧ dist x (center v) ≤ r}.Finite := by
-  obtain ⟨M, hM⟩ := ((A.finite_toSet).image fun b ↦ ‖b‖).bddAbove
+/-- Proper offsets give finitely many vertices in a bounded height and phase window. -/
+theorem finite_vertices_of_bounded_offset {E : Type} [NormedAddCommGroup E]
+    (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ) (e : ℂ → E) (g : H → E)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite)
+    (l L : ℤ) (x : E) (r : ℝ) :
+    {v : Vertex A H | l ≤ h v.2.1 ∧ h v.2.1 ≤ L ∧ dist x (e v.1 + g v.2.1) ≤ r}.Finite := by
+  obtain ⟨M, hM⟩ := ((A.finite_toSet).image fun b ↦ ‖e b‖).bddAbove
   refine (finite_univ.prod ((hproper (max (-l) L) (r + ‖x‖ + M)).prod finite_univ)).subset ?_
   rintro v ⟨hl, hL, hv⟩
   refine ⟨mem_univ _, ⟨abs_le.2 ⟨?_, hL.trans (le_max_right ..)⟩, ?_⟩, mem_univ _⟩
   · exact (neg_le_neg (le_max_left (-l) L)).trans (by simpa using hl)
-  have hrb : ‖(v.1 : ℂ)‖ ≤ M := hM ⟨_, v.1.2, rfl⟩
-  have hdist : ‖center v - x‖ ≤ r := by simpa [dist_comm x, dist_eq_norm] using hv
+  have hrb : ‖e v.1‖ ≤ M := hM ⟨_, v.1.2, rfl⟩
+  have hdist : ‖e v.1 + g v.2.1 - x‖ ≤ r := by
+    simpa only [dist_comm x, dist_eq_norm] using hv
   calc
-    ‖(v.2.1 : ℂ)‖ = ‖(center v - x) + x - (v.1 : ℂ)‖ := by
-      rw [sub_add_cancel, center, add_sub_cancel_left]
-    _ ≤ ‖(center v - x) + x‖ + ‖(v.1 : ℂ)‖ := norm_sub_le _ _
+    ‖g v.2.1‖ = ‖(e v.1 + g v.2.1 - x) + x - e v.1‖ := by
+      rw [sub_add_cancel, add_sub_cancel_left]
+    _ ≤ ‖(e v.1 + g v.2.1 - x) + x‖ + ‖e v.1‖ := norm_sub_le _ _
     _ ≤ (r + ‖x‖) + M := add_le_add ((norm_add_le _ _).trans (add_le_add_left hdist _)) hrb
+
+/-- Properness of the subgroup height gives finiteness in any bounded height and phase window. -/
+theorem finite_vertices (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (l L : ℤ) (x : ℂ) (r : ℝ) :
+    {v : Vertex A H | l ≤ h v.2.1 ∧ h v.2.1 ≤ L ∧ dist x (center v) ≤ r}.Finite :=
+  finite_vertices_of_bounded_offset A h id Subtype.val hproper l L x r
+
+private theorem exists_large_height_near {E : Type} [NormedAddCommGroup E] [PerfectSpace E]
+    {H : AddSubgroup ℂ} (h : H →+ ℤ) (g : H →+ E) (hdense : DenseRange g)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite)
+    (x : E) {ε : ℝ} (hε : 0 < ε) (m : ℤ) :
+    ∃ w : H, dist (g w) x < ε ∧ m ≤ h w := by
+  have hε₂ : 0 < ε / 2 := half_pos hε
+  obtain ⟨v, hvx⟩ := hdense.exists_dist_lt x hε₂
+  let S : Set H := {w | |h w| ≤ m - h v ∧ ‖g w‖ ≤ ε / 2}
+  let T : Set E := g '' S
+  have hT : T.Finite := (hproper _ _).image _
+  have hb : (ball (0 : E) (ε / 2)).Infinite :=
+    infinite_of_mem_nhds _ (ball_mem_nhds _ hε₂)
+  have hNT : (ball (0 : E) (ε / 2) \ T).Nonempty := by
+    refine Set.nonempty_iff_ne_empty.2 fun he ↦ hb (hT.subset ?_)
+    exact sdiff_eq_empty.1 he
+  obtain ⟨w, hw, hwT⟩ := hdense.exists_mem_open (isOpen_ball.sdiff hT.isClosed) hNT
+  have hwn : ‖g w‖ < ε / 2 := by simpa only [mem_ball, dist_zero_right] using hw
+  have hh : m - h v < |h w| :=
+    lt_of_not_ge fun hh ↦ hwT ⟨w, ⟨hh, hwn.le⟩, rfl⟩
+  let u : H := if 0 ≤ h w then w else -w
+  have hu : h u = |h w| := by
+    by_cases hh' : 0 ≤ h w
+    · simp [u, hh', abs_of_nonneg hh']
+    · simp [u, hh', abs_of_neg (lt_of_not_ge hh')]
+  have hun : ‖g u‖ = ‖g w‖ := by
+    by_cases hh' : 0 ≤ h w <;> simp [u, hh']
+  refine ⟨v + u, ?_, ?_⟩
+  · rw [map_add]
+    calc
+      dist (g v + g u) x ≤ dist (g v + g u) (g v) + dist (g v) x := dist_triangle _ _ _
+      _ = ‖g w‖ + dist (g v) x := by rw [dist_eq_norm, add_sub_cancel_left, hun]
+      _ < ε := by linarith [dist_comm (g v) x ▸ hvx]
+  · rw [map_add, hu]
+    linarith
+
+/-- The strip graph whose centres are the sum of the representative and offset images
+in a phase space. Its edges retain the complex switch equation. -/
+noncomputable def stripGraphOf {n : ℕ} (hn : n ≠ 0) {E : Type} [NormedAddCommGroup E]
+    (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ) (e : ℂ → E) (g : H →+ E)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite) :
+    StripGraph (Vertex A H) E where
+  center v := e v.1 + g v.2.1
+  height v := h v.2.1
+  Adj := Adj n
+  step := (exists_step hn A h).choose
+  step_pos := (exists_step hn A h).choose_spec.1
+  height_le := (exists_step hn A h).choose_spec.2
+  finite_vertices := finite_vertices_of_bounded_offset A h e g hproper
+
+/-- The strip graph of pulled-back centres in the given cosets, measured by `h`. -/
+noncomputable def stripGraph {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddSubgroup ℂ}
+    (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
+    StripGraph (Vertex A H) :=
+  stripGraphOf hn A h id H.subtype hproper
+
+private theorem not_bddAbove_neg_of_infinite_walk {V : Type*}
+    (height : V → ℤ) (P : V → Prop)
+    (hfinite : ∀ l L, {u | l ≤ height u ∧ height u ≤ L ∧ P u}.Finite)
+    (v : ℕ → V) (hinf : (range v).Infinite) (hv : ∀ i, P (v i))
+    (hhigh : BddAbove (range fun i ↦ height (v i))) :
+    ¬ BddAbove (range fun i ↦ -height (v i)) := by
+  rintro ⟨L, hL⟩
+  obtain ⟨M, hM⟩ := hhigh
+  refine hinf ((hfinite (-L) M).subset ?_)
+  rintro _ ⟨i, rfl⟩
+  have hlo : -L ≤ height (v i) := by simpa only [neg_le] using hL (mem_range_self i)
+  exact ⟨hlo, hM (mem_range_self i), hv i⟩
+
+/-- An active walk visiting infinitely many vertices has heights unbounded in at least one
+direction. -/
+theorem not_bddAbove_neg_height_of_active_walk {V : Type*} {E : Type} [NormedAddCommGroup E]
+    (G : StripGraph V E) {p : E} {r : ℝ} (v : ℕ → V) (hinf : (range v).Infinite)
+    (hactive : ∀ i, G.Active p r (v i))
+    (hhigh : BddAbove (range fun i ↦ G.height (v i))) :
+    ¬ BddAbove (range fun i ↦ -G.height (v i)) :=
+  not_bddAbove_neg_of_infinite_walk G.height (G.Active p r)
+    (fun l L ↦ G.finite_vertices l L p r) v hinf hactive hhigh
 
 /-- If an active walk with infinitely many centres is bounded above in height, its
 negated heights are unbounded above. -/
@@ -154,92 +243,40 @@ theorem not_bddAbove_neg_height_of_walk {A : Finset ℂ} {H : AddSubgroup ℂ} (
     (hactive : ∀ i, dist p (center (v i)) ≤ r)
     (hhigh : BddAbove (range fun i ↦ h (v i).2.1)) :
     ¬ BddAbove (range fun i ↦ (-h) (v i).2.1) := by
-  rintro ⟨L, hL⟩
-  obtain ⟨M, hM⟩ := hhigh
-  have hfin := finite_vertices A h hproper (-L) M p r
-  refine hinf ((hfin.image center).subset ?_)
-  rintro _ ⟨i, rfl⟩
-  have hlo : -L ≤ h (v i).2.1 := by simpa [neg_le] using hL (mem_range_self i)
-  exact ⟨v i, ⟨hlo, hM (mem_range_self i), hactive i⟩, rfl⟩
-
-private theorem exists_large_height_near {H : AddSubgroup ℂ} (h : H →+ ℤ)
-    (hdense : Dense (H : Set ℂ))
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    (x : ℂ) {ε : ℝ} (hε : 0 < ε) (m : ℤ) :
-    ∃ w : H, dist (w : ℂ) x < ε ∧ m ≤ h w := by
-  have hε₂ : 0 < ε / 2 := half_pos hε
-  obtain ⟨z, hz, hzx⟩ := hdense.exists_dist_lt x hε₂
-  let v : H := ⟨z, hz⟩
-  let S : Set H := {w | |h w| ≤ m - h v ∧ ‖(w : ℂ)‖ ≤ ε / 2}
-  let T : Set ℂ := (fun w : H ↦ (w : ℂ)) '' S
-  have hT : T.Finite := (hproper _ _).image _
-  have hb : (ball (0 : ℂ) (ε / 2)).Infinite :=
-    infinite_of_mem_nhds _ (ball_mem_nhds _ hε₂)
-  have hNT : (ball (0 : ℂ) (ε / 2) \ T).Nonempty := by
-    refine Set.nonempty_iff_ne_empty.2 fun h ↦ hb (hT.subset ?_)
-    exact sdiff_eq_empty.1 h
-  obtain ⟨w, hwH, hw, hwT⟩ := hdense.exists_mem_open (isOpen_ball.sdiff hT.isClosed) hNT
-  let w' : H := ⟨w, hwH⟩
-  have hwn : ‖w‖ < ε / 2 := by simpa [mem_ball, dist_zero_right] using hw
-  have hh : m - h v < |h w'| :=
-    lt_of_not_ge fun hh ↦ hwT ⟨w', ⟨hh, hwn.le⟩, rfl⟩
-  let u : H := if 0 ≤ h w' then w' else -w'
-  have hu : h u = |h w'| := by
-    by_cases hh' : 0 ≤ h w'
-    · simp [u, hh', abs_of_nonneg hh']
-    · simp [u, hh', abs_of_neg (lt_of_not_ge hh')]
-  have hun : ‖(u : ℂ)‖ = ‖w‖ := by
-    by_cases hh' : 0 ≤ h w' <;> simp [u, hh', w']
-  refine ⟨v + u, ?_, ?_⟩
-  · rw [AddSubgroup.coe_add]
-    calc
-      dist ((v : ℂ) + (u : ℂ)) x ≤ dist ((v : ℂ) + (u : ℂ)) v + dist (v : ℂ) x :=
-        dist_triangle _ _ _
-      _ = ‖w‖ + dist z x := by rw [dist_eq_norm, add_sub_cancel_left, hun]
-      _ < ε := by linarith [dist_comm z x ▸ hzx]
-  · rw [map_add, hu]
-    linarith
-
-/-- The strip graph of pulled-back centres in the given cosets, measured by `h`. -/
-noncomputable def stripGraph {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddSubgroup ℂ}
-    (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
-    StripGraph (Vertex A H) where
-  center := center
-  height v := h v.2.1
-  Adj := Adj n
-  step := (exists_step hn A h).choose
-  step_pos := (exists_step hn A h).choose_spec.1
-  height_le := (exists_step hn A h).choose_spec.2
-  finite_vertices := finite_vertices A h hproper
+  change ¬ BddAbove (range fun i ↦ -h (v i).2.1)
+  have hv : (range v).Infinite := fun hfin ↦
+    hinf (by simpa only [range_comp'] using hfin.image center)
+  exact not_bddAbove_neg_of_infinite_walk (fun u ↦ h u.2.1) (fun u ↦ dist p (center u) ≤ r)
+    (fun l L ↦ finite_vertices A h hproper l L p r) v hv hactive hhigh
 
 private theorem exists_center_sub_eq_two_mul_of_path {n : ℕ} (hn : n ≠ 0)
-    {A : Finset ℂ} {H : AddSubgroup ℂ} {h : H →+ ℤ}
-    {hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite}
-    {P : Vertex A H → Prop} {u v : Vertex A H} (hp : (stripGraph hn A h hproper).Path P u v) :
+    {A : Finset ℂ} {H : AddSubgroup ℂ} {E : Type} [NormedAddCommGroup E]
+    {G : StripGraph (Vertex A H) E} (hAdj : G.Adj = Adj n)
+    {P : Vertex A H → Prop} {u v : Vertex A H} (hp : G.Path P u v) :
     ∃ a ∈ O[n], center v - center u = 2 * a := by
   induction hp with
   | nil => exact ⟨0, zero_mem _, by rw [sub_self, mul_zero]⟩
   | @cons u v _ _ huv _ ih =>
-    obtain ⟨k, hk⟩ := huv
+    obtain ⟨k, hk⟩ := hAdj ▸ huv
     obtain ⟨a, ha, heq₁⟩ := mem_twiceRotationRing_iff.1
       (sub_mem_twiceRotationRing_of_switch hn u.2.2.2 v.2.2.2 hk)
     obtain ⟨b, hb, heq₂⟩ := ih
     exact ⟨a + b, add_mem ha hb, by linear_combination heq₁ + heq₂⟩
 
-/-- Adding a subgroup element translates the pulled-back centres and their heights. -/
-noncomputable def translation {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
-    {H : AddSubgroup ℂ} (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    (w : H) : (stripGraph hn A h hproper).Translation where
+/-- Adding an offset translates the phase centres and heights of the strip graph. -/
+noncomputable def translationOf {n : ℕ} (hn : n ≠ 0) {E : Type}
+    [NormedAddCommGroup E] (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (e : ℂ → E) (g : H →+ E)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite)
+    (w : H) : (stripGraphOf hn A h e g hproper).Translation where
   equiv := {
     toFun := fun v ↦ (v.1, v.2.1 + w, v.2.2)
     invFun := fun v ↦ (v.1, v.2.1 - w, v.2.2)
     left_inv := fun v ↦ by simp
     right_inv := fun v ↦ by simp }
-  shift := w
+  shift := g w
   rise := h w
-  center_apply := fun v ↦ by simp [stripGraph, center, add_assoc]
+  center_apply := fun v ↦ by simp [stripGraphOf, map_add, add_assoc]
   height_apply := fun v ↦ map_add h v.2.1 w
   adj_iff := by
     intro u v
@@ -248,15 +285,33 @@ noncomputable def translation {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
       simp [center, add_assoc]
     simp only [hadd, add_sub_add_right_eq_sub, Adj]
 
+/-- Adding a subgroup element translates the pulled-back centres and their heights. -/
+noncomputable def translation {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (w : H) : (stripGraph hn A h hproper).Translation :=
+  translationOf hn A h id H.subtype hproper w
+
+/-- A dense offset image with proper height gives translations of arbitrarily large
+positive height near every displacement. -/
+theorem hasTranslationsOf {n : ℕ} (hn : n ≠ 0) {E : Type}
+    [NormedAddCommGroup E] [PerfectSpace E] (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (e : ℂ → E) (g : H →+ E) (hdense : DenseRange g)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite) :
+    (stripGraphOf hn A h e g hproper).HasTranslations := by
+  intro x ε hε m
+  obtain ⟨w, hw, hm⟩ := exists_large_height_near h g hdense hproper x hε m
+  exact ⟨translationOf hn A h e g hproper w, hw, hm⟩
+
 /-- For a dense subgroup with proper integer height, shifts of arbitrarily large height
 approximate every complex displacement. -/
 theorem hasTranslations {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
     {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
     (stripGraph hn A h hproper).HasTranslations := by
-  intro x ε hε m
-  obtain ⟨w, hw, hm⟩ := exists_large_height_near h hdense hproper x hε m
-  exact ⟨translation hn A h hproper w, hw, hm⟩
+  apply hasTranslationsOf hn A h id H.subtype _ hproper
+  change Dense (range ((↑) : H → ℂ))
+  rwa [Subtype.range_coe]
 
 /-- Evaluate a normalized vertex at a phase, before choosing a cumulative rotation. -/
 def eval {A : Finset ℂ} {H : AddSubgroup ℂ}
@@ -316,6 +371,34 @@ theorem reachesUnbounded_of_walk {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
     (stripGraph hn A h hproper).ReachesUnbounded p r (v 0) :=
   (stripGraph hn A h hproper).reachesUnbounded_of_walk v hv hstep hunbounded
 
+/-- Three distinct complex centres at equal distance from a phase, reached by switches
+from a common source, give three points of the doubled rotation ring on a translated circle. -/
+theorem exists_three_contacts_of_paths {n : ℕ} (hn : n ≠ 0)
+    {A : Finset ℂ} {H : AddSubgroup ℂ} {E : Type} [NormedAddCommGroup E]
+    {G : StripGraph (Vertex A H) E} (hAdj : G.Adj = Adj n)
+    {u a b c : Vertex A H} (hua : G.Path (fun _ ↦ True) u a)
+    (hub : G.Path (fun _ ↦ True) u b) (huc : G.Path (fun _ ↦ True) u c)
+    (hab : center a ≠ center b) (hac : center a ≠ center c) (hbc : center b ≠ center c)
+    {p : ℂ} {r : ℝ} (ha : dist p (center a) = r) (hb : dist p (center b) = r)
+    (hc : dist p (center c) = r) :
+    ∃ p a b : ℂ, a ∈ O[n] ∧ b ∈ O[n] ∧ a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧
+      ‖p‖ = r ∧ ‖p - 2 * a‖ = r ∧ ‖p - 2 * b‖ = r := by
+  obtain ⟨a', ha', hea⟩ := exists_center_sub_eq_two_mul_of_path hn hAdj hua
+  obtain ⟨b', hb', heb⟩ := exists_center_sub_eq_two_mul_of_path hn hAdj hub
+  obtain ⟨c', hc', hec⟩ := exists_center_sub_eq_two_mul_of_path hn hAdj huc
+  have he₁ : 2 * (b' - a') = center b - center a := by linear_combination hea - heb
+  have he₂ : 2 * (c' - a') = center c - center a := by linear_combination hea - hec
+  refine ⟨p - center a, b' - a', c' - a', sub_mem hb' ha', sub_mem hc' ha', ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact hab (by linear_combination he₁ - 2 * h)
+  · intro h
+    exact hac (by linear_combination he₂ - 2 * h)
+  · intro h
+    exact hbc (by linear_combination 2 * h - he₁ + he₂)
+  · rwa [← dist_eq_norm]
+  · rwa [he₁, sub_sub_sub_cancel_right, ← dist_eq_norm]
+  · rwa [he₂, sub_sub_sub_cancel_right, ← dist_eq_norm]
+
 private theorem exists_three_contacts_of_unbounded {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
     {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
@@ -330,26 +413,25 @@ private theorem exists_three_contacts_of_unbounded {n : ℕ} (hn : n ≠ 0) (A :
     G.not_canAvoidContacts_criticalRadius (hasTranslations hn A h hdense hproper) n eval
       (finite_eval_fiber A H) eval_mem_orbit
       ⟨p, v 0, reachesUnbounded_of_walk hn A h hproper v hv hstep hunbounded⟩
-  obtain ⟨u, p', a, b, c, hua, hub, huc, hab, hac, hbc, ha, hb, hc⟩ :=
+  obtain ⟨_, _, _, _, _, hua, hub, huc, hab, hac, hbc, ha, hb, hc⟩ :=
     G.exists_three_reachable_contacts havoid
-  change center a ≠ center b at hab
-  change center a ≠ center c at hac
-  change center b ≠ center c at hbc
-  obtain ⟨a', ha', hea⟩ := exists_center_sub_eq_two_mul_of_path hn hua
-  obtain ⟨b', hb', heb⟩ := exists_center_sub_eq_two_mul_of_path hn hub
-  obtain ⟨c', hc', hec⟩ := exists_center_sub_eq_two_mul_of_path hn huc
-  have he₁ : 2 * (b' - a') = center b - center a := by linear_combination hea - heb
-  have he₂ : 2 * (c' - a') = center c - center a := by linear_combination hea - hec
-  refine ⟨p' - center a, b' - a', c' - a', sub_mem hb' ha', sub_mem hc' ha', ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro h
-    exact hab (by linear_combination he₁ - 2 * h)
-  · intro h
-    exact hac (by linear_combination he₂ - 2 * h)
-  · intro h
-    exact hbc (by linear_combination 2 * h - he₁ + he₂)
-  · rwa [← dist_eq_norm]
-  · rwa [he₁, sub_sub_sub_cancel_right, ← dist_eq_norm]
-  · rwa [he₂, sub_sub_sub_cancel_right, ← dist_eq_norm]
+  exact exists_three_contacts_of_paths hn rfl hua hub huc hab hac hbc ha hb hc
+
+/-- A circle through zero and two distinct nonzero doubled rotation ring elements has
+algebraic radius. -/
+theorem isAlgebraic_radius_of_rotation_contacts {n : ℕ} {r : ℝ} {q b d : ℂ}
+    (hb : b ∈ O[n]) (hd : d ∈ O[n]) (hb₀ : b ≠ 0) (hd₀ : d ≠ 0) (hbd : b ≠ d)
+    (hq : ‖q‖ = r) (hqb : ‖q - 2 * b‖ = r) (hqd : ‖q - 2 * d‖ = r) :
+    IsAlgebraic ℚ r := by
+  have hdouble {z : ℂ} (hz : z ∈ O[n]) : IsAlgebraic ℚ (2 * z) :=
+    isAlgebraic_of_mem_cyclotomicField (mem_cyclotomicField_of_mem_twiceRotationRing ⟨z, hz, rfl⟩)
+  exact isAlgebraic_radius_of_three_points isAlgebraic_zero
+    (hdouble hb) (hdouble hd)
+    (by simpa [mul_eq_zero] using hb₀) (by simpa [mul_eq_zero] using hd₀)
+    (fun he ↦ hbd (mul_left_cancel₀ (by norm_num) he))
+    (by simpa [mem_sphere, dist_comm (0 : ℂ)] using hq)
+    (by simpa only [mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb)
+    (by simpa only [mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd)
 
 end CosetWalk
 
@@ -401,14 +483,6 @@ theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
   obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
     exists_three_contacts_criticalRadius_of_coset_walk hn A H h hdense hproper hinf hcoset
       hcenter hactive hstep
-  have hdouble {z : ℂ} (hz : z ∈ O[n]) : IsAlgebraic ℚ (2 * z) :=
-    isAlgebraic_of_mem_cyclotomicField (mem_cyclotomicField_of_mem_twiceRotationRing ⟨z, hz, rfl⟩)
-  exact isAlgebraic_radius_of_three_points isAlgebraic_zero
-    (hdouble hb) (hdouble hd)
-    (by simpa [mul_eq_zero] using hb₀) (by simpa [mul_eq_zero] using hd₀)
-    (fun he ↦ hbd (mul_left_cancel₀ (by norm_num) he))
-    (by simpa [mem_sphere, dist_comm (0 : ℂ)] using hq)
-    (by simpa only [mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb)
-    (by simpa only [mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd)
+  exact isAlgebraic_radius_of_rotation_contacts hb hd hb₀ hd₀ hbd hq hqb hqd
 
 end TDCSG.CriticalRadius

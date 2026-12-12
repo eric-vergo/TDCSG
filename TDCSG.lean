@@ -74,6 +74,7 @@ public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.ThreeReflections
 public import TDCSG.CriticalRadius.TransverseContacts
+public import TDCSG.CriticalRadius.TransverseWalk
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.Disjoint
