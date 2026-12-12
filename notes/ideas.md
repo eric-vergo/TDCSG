@@ -338,6 +338,12 @@ line contact arguments still give persistence with the extra phase coordinates?
    applied in two rotated coordinates.
    [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
+   To seek a converse to the four-word substitution at order seven, study first returns
+   to a small neighborhood of the boundary seed. Test whether the graph outside this
+   neighborhood has uniformly bounded components and whether the four return maps on
+   enlarged domains generate all induced moves. A sharp lower bound requires control
+   of walks from arbitrary seeds. [Four-word substitution](seven-upper.md)
+
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
    switch walk at the critical radius implies algebraicity if the covering subgroup has a
    proper integer height. For a dense subgroup the proof gives three contacts in twice
@@ -355,6 +361,13 @@ line contact arguments still give persistence with the extra phase coordinates?
    previously disconnected intervals that a newly activated endpoint joins. Does shrinking
    every interval by the same margin stabilize those counts near a critical slice and
    force an algebraic relation among its interval widths?
+
+   To study when new cycles appear, record the signed number of traversals of each edge
+   type in a cycle. When all counts vanish, the cumulative sum of the signed cycle
+   along each edge is supported in that edge’s interval. Translations commute with
+   taking these cumulative sums, so the resulting flow still has zero divergence.
+   Test whether restricting it to the finite components on each side of a singular
+   phase decomposes a new cycle into cycles already present.
 
    Another proposed extension uses walks confined to bounded transverse windows in higher rank.
    Include the window centers among the phase coordinates and look for a persistence argument
