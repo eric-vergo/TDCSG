@@ -67,6 +67,8 @@ public import TDCSG.CriticalRadius.SevenContacts
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch
+public import TDCSG.CriticalRadius.SmallDifferencePrefix
+public import TDCSG.CriticalRadius.SmallDifferenceWalk
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitExamples
@@ -75,6 +77,7 @@ public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.CriticalRadius.StrictSplit
 public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
+public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.ThreeReflections
