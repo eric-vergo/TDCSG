@@ -68,6 +68,7 @@ public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
+public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SplitContacts
