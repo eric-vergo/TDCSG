@@ -127,8 +127,8 @@ private theorem exists_nonzero_frameShift_norm_lt {n : ℕ} {r : ℝ} {p : ℂ}
     rw [← huf, ← hcf] at hdg
     linarith only [htri, mem_ball.1 (hdist f), hdg]
 
-/-- Twice the real determinant of two complex vectors is integral for integral vectors. -/
-private noncomputable def determinant (v w : ℂ) : ℝ := 2 * (v.re * w.im - v.im * w.re)
+/-- Twice the determinant of two complex vectors in the standard real coordinates. -/
+noncomputable def determinant (v w : ℂ) : ℝ := 2 * (v.re * w.im - v.im * w.re)
 
 private theorem isIntegral_determinant {v w : ℂ} (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) :
     IsIntegral ℤ (determinant v w) := by
@@ -153,7 +153,9 @@ private theorem determinant_zsmul_add_zsmul (v w : ℂ) (i j : ℤ) :
     simp only [determinant, zsmul_eq_mul, mul_re, mul_im, add_re, add_im, intCast_re,
       intCast_im, zero_mul, sub_zero] <;> ring
 
-private theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
+/-- Two nonparallel vectors and a displacement of infinite order modulo their integer span
+generate a subgroup whose bounded subsets of bounded displacement coefficient are finite. -/
+theorem exists_addSubgroup_with_proper_height {v w d : ℂ}
     (hdet : determinant v w ≠ 0)
     (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w) :
     ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),

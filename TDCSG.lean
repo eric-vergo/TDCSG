@@ -20,6 +20,7 @@ public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
+public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk

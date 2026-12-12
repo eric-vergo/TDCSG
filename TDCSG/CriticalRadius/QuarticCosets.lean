@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.SwitchWalk
 
@@ -114,7 +115,8 @@ theorem six_le_finrank_of_infinite_bounded_intersection {K : IntermediateField �
     simp only [L, Module.finrank_prod, Module.finrank_self, Nat.reduceAdd]
   simpa only [← Module.finrank_eq_card_chooseBasisIndex, hdim] using hb.fintype_card_le_finrank
 
-private theorem isPrimitiveRoot_factor {n : ℕ} (hn : n ≠ 0) :
+/-- At positive order the rotation factor is a primitive root of that order. -/
+theorem isPrimitiveRoot_factor {n : ℕ} (hn : n ≠ 0) :
     IsPrimitiveRoot (Letter.factor n .a) n := by
   change IsPrimitiveRoot (exp (-(2 * π * I / n))) n
   rw [Complex.exp_neg]
