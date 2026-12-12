@@ -15,6 +15,8 @@ at zero. Descaling a gate hit increases its distance from the first contact. The
 window supplies a lower bound for its distance from the second contact. The remaining
 hypotheses are finiteness outside the gate, finiteness at the cutoff, and lifts of the
 first returns in infinite components of the full region with the required height bound.
+At the order-seven candidate, the hypotheses cannot hold jointly by the strict upper
+bound in `SevenClosePair`.
 -/
 
 @[expose] public section

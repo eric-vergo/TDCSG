@@ -12,8 +12,9 @@ import Mathlib.Tactic.NormNum.GCD
 # Strict splits at order five and the candidate for order seven
 
 Some full orbit at the fivefold critical radius contains two disjoint infinite strict
-orbits. The proposed sevenfold critical radius is algebraic and would also give such
-a split if it equals the critical radius.
+orbits. The order-seven candidate from the origin sweep is algebraic. The split
+theorem for order seven assumes equality with the candidate, which the strict upper
+bound in `SevenClosePair` rules out.
 -/
 
 @[expose] public section
@@ -66,8 +67,7 @@ open CriticalRadius
 
 local notation "θ" => (2 * Real.cos (2 * π / 7))
 
-/-- The proposed order-seven critical radius obtained by extrapolating three origin-orbit
-thresholds. -/
+/-- The order-seven radius obtained by extrapolating three origin-orbit thresholds. -/
 noncomputable def candidate : ℝ :=
   √((115 - 57 * θ + 75 * (θ ^ 2 - 2)) / 4)
 

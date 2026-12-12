@@ -61,6 +61,7 @@ public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenClosePair
+public import TDCSG.CriticalRadius.SevenConsequences
 public import TDCSG.CriticalRadius.SevenContacts
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper

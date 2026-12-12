@@ -9,9 +9,11 @@ public import TDCSG.CriticalRadius.SevenLocalCopy
 /-!
 # A strict upper bound for the order-seven critical radius
 
-Two valid folded walks with different rotational parts have sufficiently close endpoints
-to apply the close-pair criterion. The kernel checks each block on a dyadic grid. The
-rounding error grows by at most the error in one root of unity per switch.
+Two valid even folded walks start at differently rotated copies of `1 / 2`. With
+these initial rotations, their endpoint maps have distinct rotational parts and
+sufficiently close values to apply the close-pair criterion. The kernel checks each
+block on a dyadic grid. The rounding error grows by at most the error in one root
+of unity per switch.
 -/
 
 open Complex

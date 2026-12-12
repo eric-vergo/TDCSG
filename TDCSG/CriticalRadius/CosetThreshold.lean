@@ -14,8 +14,9 @@ import TDCSG.CriticalRadius.SupercriticalCosets
 # The threshold for bounded coset prefixes
 
 A fixed coset bound suffices for prefixes of every length above the critical radius.
-At the critical radius such a bound implies algebraicity. For order seven, the candidate
-is the critical radius exactly when every coset bound fails at some finite length.
+At the critical radius such a bound implies algebraicity. At the order-seven candidate,
+a fixed coset bound works by the strict upper bound in `SevenClosePair`. The
+specialization appears in `SevenConsequences`.
 -/
 
 @[expose] public section
