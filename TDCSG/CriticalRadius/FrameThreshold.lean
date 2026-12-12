@@ -224,7 +224,8 @@ private theorem mem_frameThresholdRadii_of_le {n k : ℕ} {r s : ℝ}
   obtain ⟨p, hp⟩ := hr
   exact ⟨p, hp.trans_le (encard_le_encard fun _ h ↦ ReachableFrame.mono h hrs)⟩
 
-private theorem order_ne_zero_of_nonempty {n : ℕ} (hn : (infiniteRadii n).Nonempty) : n ≠ 0 := by
+/-- An order admitting an infinite group is nonzero. -/
+theorem order_ne_zero_of_nonempty {n : ℕ} (hn : (infiniteRadii n).Nonempty) : n ≠ 0 := by
   rintro rfl
   obtain ⟨r, hr⟩ := hn
   have h := mem_infiniteRadii.1 hr
