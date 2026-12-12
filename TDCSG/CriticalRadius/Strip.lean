@@ -24,10 +24,11 @@ open scoped InnerProductSpace Topology
 
 namespace TDCSG.CriticalRadius
 
-/-- A directed graph with complex centres and a proper integer height coordinate. -/
-structure StripGraph (V : Type*) where
+/-- A directed graph with centres in a normed additive group and finite sets of vertices
+when both height and centre are bounded. -/
+structure StripGraph (V : Type*) (E : Type := ℂ) [NormedAddCommGroup E] where
   /-- The centre determining whether a vertex is active. -/
-  center : V → ℂ
+  center : V → E
   /-- The integer height of a vertex. -/
   height : V → ℤ
   /-- The directed edge relation. -/
@@ -39,19 +40,23 @@ structure StripGraph (V : Type*) where
   /-- An edge can increase height by at most `step`. -/
   height_le : ∀ ⦃u v⦄, Adj u v → height v ≤ height u + step
   /-- Vertices with bounded height and bounded centres form a finite set. -/
-  finite_vertices : ∀ (l L : ℤ) (x : ℂ) (r : ℝ),
+  finite_vertices : ∀ (l L : ℤ) (x : E) (r : ℝ),
     {v | l ≤ height v ∧ height v ≤ L ∧ dist x (center v) ≤ r}.Finite
 
 namespace StripGraph
 
-variable {V : Type*} (G : StripGraph V)
+variable {V : Type*}
+
+section
+
+variable {E : Type} [NormedAddCommGroup E] (G : StripGraph V E)
 
 /-- A graph automorphism translating all centres and all heights. -/
 structure Translation where
   /-- The underlying permutation of vertices. -/
   equiv : V ≃ V
   /-- The shift of the centres. -/
-  shift : ℂ
+  shift : E
   /-- The shift of the heights. -/
   rise : ℤ
   /-- The same shift applies to all centres. -/
@@ -61,9 +66,9 @@ structure Translation where
   /-- The vertex permutation preserves edges in both directions. -/
   adj_iff : ∀ u v, G.Adj (equiv u) (equiv v) ↔ G.Adj u v
 
-/-- Translations approximate any complex shift at arbitrarily large positive heights. -/
+/-- Translations approximate any phase shift at arbitrarily large positive heights. -/
 def HasTranslations : Prop :=
-  ∀ (z : ℂ) (ε : ℝ), 0 < ε → ∀ m : ℤ, ∃ T : G.Translation,
+  ∀ (z : E) (ε : ℝ), 0 < ε → ∀ m : ℤ, ∃ T : G.Translation,
     dist T.shift z < ε ∧ m ≤ T.rise
 
 /-- A finite directed path all of whose vertices satisfy `P`. -/
@@ -74,16 +79,16 @@ inductive Path (P : V → Prop) : V → V → Prop
   | cons {u v w : V} : P u → G.Adj u v → Path P v w → Path P u w
 
 /-- A vertex is active when its centre is at distance at most `r` from the phase. -/
-def Active (x : ℂ) (r : ℝ) (v : V) : Prop := dist x (G.center v) ≤ r
+def Active (x : E) (r : ℝ) (v : V) : Prop := dist x (G.center v) ≤ r
 
 /-- A vertex connects by active paths to arbitrarily high vertices. -/
-def ReachesUnbounded (x : ℂ) (r : ℝ) (u : V) : Prop :=
+def ReachesUnbounded (x : E) (r : ℝ) (u : V) : Prop :=
   ∀ L : ℤ, ∃ v, L ≤ G.height v ∧ G.Path (G.Active x r) u v
 
 /-- The phase can be perturbed by an arbitrarily small amount to deactivate every
 contact reachable from a fixed source in the underlying graph. -/
 def CanAvoidContacts (r : ℝ) : Prop :=
-  ∀ (u : V) (x : ℂ) ⦃ε : ℝ⦄, 0 < ε →
+  ∀ (u : V) (x : E) ⦃ε : ℝ⦄, 0 < ε →
     ∃ y ∈ ball x ε, ∀ v, G.Path (fun _ ↦ True) u v →
       dist x (G.center v) = r → r < dist y (G.center v)
 
@@ -168,7 +173,7 @@ end Path
 
 /-- A walk in active vertices with heights unbounded above gives unbounded active reach
 from its first vertex. -/
-theorem reachesUnbounded_of_walk {p : ℂ} {r : ℝ} (v : ℕ → V)
+theorem reachesUnbounded_of_walk {p : E} {r : ℝ} (v : ℕ → V)
     (hv : ∀ i, G.Active p r (v i)) (hstep : ∀ i, G.Adj (v i) (v (i + 1)))
     (hunbounded : ¬ BddAbove (range fun i ↦ G.height (v i))) :
     G.ReachesUnbounded p r (v 0) := by
@@ -185,7 +190,7 @@ namespace Translation
 variable {G} (T : G.Translation)
 
 /-- The activity condition is invariant under simultaneous translation of phase and vertex. -/
-theorem active_iff {x : ℂ} {r : ℝ} {v : V} :
+theorem active_iff {x : E} {r : ℝ} {v : V} :
     G.Active x r (T.equiv v) ↔ G.Active (x - T.shift) r v := by
   simp only [Active, T.center_apply, dist_eq_norm]
   abel_nf
@@ -200,7 +205,7 @@ theorem path_iff {P Q : V → Prop} {u v : V} (hP : ∀ a, Q (T.equiv a) ↔ P a
   simpa using h'
 
 /-- Shifting a last-entrance path down by a translation's rise. -/
-theorem untranslate_tail {x : ℂ} {r : ℝ} {u v : V}
+theorem untranslate_tail {x : E} {r : ℝ} {u v : V}
     (h : G.Path (fun a ↦ G.Active x r a ∧ T.rise ≤ G.height a) u v) :
     G.Path (fun a ↦ G.Active (x - T.shift) r a ∧ 0 ≤ G.height a) (T.equiv.symm u)
       (T.equiv.symm v) := by
@@ -214,22 +219,22 @@ end Translation
 
 /-- A source starts at height in `[0, G.step)` and reaches height at least `L` by an active
 path that stays at nonnegative heights. -/
-def sources (x : ℂ) (r : ℝ) (L : ℤ) : Set V :=
+def sources (x : E) (r : ℝ) (L : ℤ) : Set V :=
   {u | 0 ≤ G.height u ∧ G.height u < G.step ∧
     ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ G.Active x r a ∧ 0 ≤ G.height a) u v}
 
 /-- Sources lie in a bounded strip and are finite. -/
-theorem finite_sources (x : ℂ) (r : ℝ) (L : ℤ) : (G.sources x r L).Finite :=
+theorem finite_sources (x : E) (r : ℝ) (L : ℤ) : (G.sources x r L).Finite :=
   (G.finite_vertices 0 G.step x r).subset fun _ ⟨hu, hu', _, _, hp⟩ ↦
     ⟨hu, hu'.le, hp.source.1⟩
 
 /-- Increasing the target height can only remove sources. -/
-theorem sources_anti {x : ℂ} {r : ℝ} {L M : ℤ} (h : L ≤ M) :
+theorem sources_anti {x : E} {r : ℝ} {L M : ℤ} (h : L ≤ M) :
     G.sources x r M ⊆ G.sources x r L :=
   fun _ ⟨hu, hu', v, hv, hp⟩ ↦ ⟨hu, hu', v, h.trans hv, hp⟩
 
 /-- At a fixed target height a source can be witnessed using a bounded strip. -/
-theorem mem_sources_iff_exists_bounded_path {x : ℂ} {r : ℝ} {L : ℤ} {u : V}
+theorem mem_sources_iff_exists_bounded_path {x : E} {r : ℝ} {L : ℤ} {u : V}
     (hL : G.step ≤ L) :
     u ∈ G.sources x r L ↔ 0 ≤ G.height u ∧ G.height u < G.step ∧
       ∃ v, L ≤ G.height v ∧
@@ -243,7 +248,7 @@ theorem mem_sources_iff_exists_bounded_path {x : ℂ} {r : ℝ} {L : ℤ} {u : V
 
 /-- Within a bounded height interval, perturbing the phase slightly does not activate
 any previously inactive vertex. -/
-theorem eventually_active_subset (x : ℂ) (r : ℝ) (l L : ℤ) :
+theorem eventually_active_subset (x : E) (r : ℝ) (l L : ℤ) :
     ∀ᶠ y in 𝓝 x, ∀ v, l ≤ G.height v → G.height v ≤ L →
       G.Active y r v → G.Active x r v := by
   let S := {v | l ≤ G.height v ∧ G.height v ≤ L ∧ dist x (G.center v) ≤ r + 1}
@@ -253,9 +258,9 @@ theorem eventually_active_subset (x : ℂ) (r : ℝ) (l L : ℤ) :
     intro v _
     by_cases h : G.Active x r v
     · exact Eventually.of_forall fun _ _ ↦ h
-    · have hopen : IsOpen {y : ℂ | r < dist y (G.center v)} :=
+    · have hopen : IsOpen {y : E | r < dist y (G.center v)} :=
         isOpen_lt continuous_const (continuous_id.dist continuous_const)
-      have hx : x ∈ {y : ℂ | r < dist y (G.center v)} := lt_of_not_ge h
+      have hx : x ∈ {y : E | r < dist y (G.center v)} := lt_of_not_ge h
       filter_upwards [hopen.mem_nhds hx] with y hy hactive
       exact ((show r < dist y (G.center v) from hy).not_ge hactive).elim
   filter_upwards [hlocal, ball_mem_nhds x zero_lt_one] with y hy hy' v hv₁ hv₂ hv
@@ -265,21 +270,21 @@ theorem eventually_active_subset (x : ℂ) (r : ℝ) (l L : ℤ) :
   exact hy v ⟨hv₁, hv₂, by linarith only [hdist, hxy, hav]⟩ hv
 
 /-- The source set can only lose vertices under sufficiently small phase perturbations. -/
-theorem eventually_sources_subset (x : ℂ) (r : ℝ) {L : ℤ} (hL : G.step ≤ L) :
+theorem eventually_sources_subset (x : E) (r : ℝ) {L : ℤ} (hL : G.step ≤ L) :
     ∀ᶠ y in 𝓝 x, G.sources y r L ⊆ G.sources x r L := by
   filter_upwards [G.eventually_active_subset x r 0 (L + G.step)] with y hy u hu
   obtain ⟨hu₁, hu₂, v, hv, hp⟩ := (G.mem_sources_iff_exists_bounded_path hL).1 hu
   exact ⟨hu₁, hu₂, v, hv, hp.mono fun a ha ↦ ⟨hy a ha.1.2 ha.2 ha.1.1, ha.1.2⟩⟩
 
-private theorem dist_sub_shift (x d y : ℂ) : dist (x - d) y = dist d (x - y) := by
+private theorem dist_sub_shift (x d y : E) : dist (x - d) y = dist d (x - y) := by
   rw [dist_comm d, dist_eq_norm, dist_eq_norm]
   congr 1
   abel
 
 /-- The terminal part of a path crossing a translation's rise gives a source at the
 corresponding translated phase. -/
-theorem Translation.exists_prefix_to_source {G : StripGraph V} (T : G.Translation)
-    {x : ℂ} {r : ℝ} {u v : V} {P : V → Prop} {L : ℤ} (hL : 0 ≤ L) (hu : G.height u < T.rise)
+theorem Translation.exists_prefix_to_source {G : StripGraph V E} (T : G.Translation)
+    {x : E} {r : ℝ} {u v : V} {P : V → Prop} {L : ℤ} (hL : 0 ≤ L) (hu : G.height u < T.rise)
     (hv : T.rise + L ≤ G.height v) (hp : G.Path P u v) (hP : ∀ a, P a → G.Active x r a) :
     ∃ w ∈ G.sources (x - T.shift) r L, G.Path P u (T.equiv w) := by
   obtain ⟨w, hw, hw', hpre, htail⟩ := hp.exists_last_entrance hu (by omega)
@@ -292,7 +297,7 @@ theorem Translation.exists_prefix_to_source {G : StripGraph V} (T : G.Translatio
 
 /-- One phase with an unbounded active path supplies sources at every phase and target height. -/
 theorem sources_nonempty (hT : G.HasTranslations) {r : ℝ}
-    (hr : ∃ x u, G.ReachesUnbounded x r u) (x : ℂ) {L : ℤ} (hL : G.step ≤ L) :
+    (hr : ∃ x u, G.ReachesUnbounded x r u) (x : E) {L : ℤ} (hL : G.step ≤ L) :
     (G.sources x r L).Nonempty := by
   obtain ⟨y, u, hu⟩ := hr
   obtain ⟨ε, hε, hsub⟩ := Metric.eventually_nhds_iff.1 (G.eventually_sources_subset x r hL)
@@ -306,7 +311,7 @@ theorem sources_nonempty (hT : G.HasTranslations) {r : ℝ}
 /-- Along a continuous family of phases, some neighbourhood has a common source set for
 all sufficiently high targets. -/
 theorem exists_eventually_sources_eq_of_continuous {X : Type*} [TopologicalSpace X]
-    [Nonempty X] (f : X → ℂ) (hf : Continuous f) (r : ℝ) :
+    [Nonempty X] (f : X → E) (hf : Continuous f) (r : ℝ) :
     ∃ x : X, ∃ L : ℤ, G.step ≤ L ∧
       ∀ᶠ y in 𝓝 x, ∀ M ≥ L, G.sources (f y) r M = G.sources (f x) r L := by
   classical
@@ -323,63 +328,13 @@ theorem exists_eventually_sources_eq_of_continuous {X : Type*} [TopologicalSpace
 
 /-- Some neighbourhood has a common source set for all sufficiently high targets. -/
 theorem exists_eventually_sources_eq (r : ℝ) :
-    ∃ x : ℂ, ∃ L : ℤ, G.step ≤ L ∧
+    ∃ x : E, ∃ L : ℤ, G.step ≤ L ∧
       ∀ᶠ y in 𝓝 x, ∀ M ≥ L, G.sources y r M = G.sources x r L :=
   G.exists_eventually_sources_eq_of_continuous id continuous_id r
 
-/-- With algebraic centres and a transcendental radius, the phase can be perturbed to
-deactivate all vertices exactly at the radius. -/
-theorem exists_nearby_avoiding_contacts (halg : ∀ v, IsAlgebraic ℚ (G.center v))
-    {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
-    (x : ℂ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ y ∈ ball x ε, ∀ v, dist x (G.center v) = r → r < dist y (G.center v) := by
-  let S := (fun v ↦ G.center v - x) '' {v | dist x (G.center v) = r}
-  have hS : S ⊆ sphere 0 r := by
-    rintro _ ⟨v, hv, rfl⟩
-    rw [mem_sphere, dist_zero_right, ← dist_eq_norm, dist_comm]
-    exact hv
-  have hdist : ∀ a ∈ S, ∀ b ∈ S, IsAlgebraic ℚ (dist a b) := by
-    rintro _ ⟨a, _, rfl⟩ _ ⟨b, _, rfl⟩
-    rw [dist_eq_norm, sub_sub_sub_cancel_right, ← dist_eq_norm]
-    exact isAlgebraic_dist (halg a) (halg b)
-  have hex : ∃ q, ∀ a ∈ S, dist q a < r := by
-    by_contra! h
-    exact hr (isAlgebraic_radius_of_pairwise_dist hS h hdist)
-  obtain ⟨q₀, hq₀⟩ := hex
-  let q := q₀ + x
-  have hq (v : V) (hv : dist x (G.center v) = r) : dist q (G.center v) < r := by
-    have h := hq₀ (G.center v - x) ⟨v, hv, rfl⟩
-    convert h using 1
-    rw [dist_eq_norm, dist_eq_norm]
-    congr 1
-    dsimp [q]
-    abel
-  let t := ε / (‖x - q‖ + 1)
-  have hden : 0 < ‖x - q‖ + 1 := by positivity
-  have ht : 0 < t := div_pos hε hden
-  have htt : t * (‖x - q‖ + 1) = ε := div_mul_cancel₀ _ hden.ne'
-  let y := x + t • (x - q)
-  refine ⟨y, mem_ball.2 ?_, ?_⟩
-  · rw [dist_eq_norm, show y - x = t • (x - q) by dsimp [y]; abel, norm_smul,
-      Real.norm_of_nonneg ht.le]
-    linarith only [show t * ‖x - q‖ + t = ε by simpa only [mul_add, mul_one] using htt, ht]
-  · intro v hv
-    have h := hq v hv
-    rw [dist_eq_norm] at hv h ⊢
-    have heq : (1 + t) • (x - G.center v) =
-        (y - G.center v) + t • (q - G.center v) := by
-      change (1 + t) • (x - G.center v) =
-        (x + t • (x - q) - G.center v) + t • (q - G.center v)
-      simp only [add_smul, one_smul, smul_sub]
-      abel
-    have hn := norm_add_le (y - G.center v) (t • (q - G.center v))
-    rw [← heq, norm_smul, norm_smul, Real.norm_of_nonneg (by positivity : 0 ≤ 1 + t),
-      Real.norm_of_nonneg ht.le, hv] at hn
-    nlinarith only [hn, mul_lt_mul_of_pos_left h ht]
-
 /-- Sources persisting at nearby phases have paths through strictly active vertices at the
 original phase. -/
-theorem exists_strict_path_of_eventually_mem_sources {x : ℂ} {r : ℝ} {L : ℤ} {u : V}
+theorem exists_strict_path_of_eventually_mem_sources {x : E} {r : ℝ} {L : ℤ} {u : V}
     (havoid : G.CanAvoidContacts r) (hL : G.step ≤ L)
     (hu : ∀ᶠ y in 𝓝 x, u ∈ G.sources y r L) :
     ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ dist x (G.center a) < r) u v := by
@@ -394,13 +349,13 @@ theorem exists_strict_path_of_eventually_mem_sources {x : ℂ} {r : ℝ} {L : �
 
 /-- A strictly active path remains active at a smaller radius for all phases near the original
 phase. -/
-theorem Path.exists_lt_eventually_active {G : StripGraph V} {x : ℂ} {r : ℝ} {u v : V}
+theorem Path.exists_lt_eventually_active {G : StripGraph V E} {x : E} {r : ℝ} {u v : V}
     (h : G.Path (fun a ↦ dist x (G.center a) < r) u v) :
     ∃ s < r, ∀ᶠ y in 𝓝 x, G.Path (G.Active y s) u v := by
   have hvertex (a : V) (ha : dist x (G.center a) < r) :
       ∃ s < r, ∀ᶠ y in 𝓝 x, G.Active y s a := by
     obtain ⟨s, hs₁, hs₂⟩ := exists_between ha
-    have hopen : IsOpen {y : ℂ | dist y (G.center a) < s} :=
+    have hopen : IsOpen {y : E | dist y (G.center a) < s} :=
       isOpen_lt (continuous_id.dist continuous_const) continuous_const
     have he : ∀ᶠ y in 𝓝 x, dist y (G.center a) < s := hopen.mem_nhds hs₁
     exact ⟨s, hs₂, he.mono fun _ hy ↦ hy.le⟩
@@ -417,22 +372,22 @@ theorem Path.exists_lt_eventually_active {G : StripGraph V} {x : ℂ} {r : ℝ} 
 
 /-- A bridge is an active path to a translated source, whose untranslated phase belongs to
 the prescribed set of phases. -/
-def HasBridge (B : Set ℂ) (S : Set V) (x : ℂ) (r : ℝ) (u : V) : Prop :=
+def HasBridge (B : Set E) (S : Set V) (x : E) (r : ℝ) (u : V) : Prop :=
   ∃ T : G.Translation, 1 ≤ T.rise ∧ x - T.shift ∈ B ∧
     ∃ v ∈ S, G.Path (G.Active x r) u (T.equiv v)
 
 /-- Bridges persist when the radius increases. -/
-theorem HasBridge.mono {G : StripGraph V} {B : Set ℂ} {S : Set V}
-    {x : ℂ} {s t : ℝ} {u : V} (h : G.HasBridge B S x s u) (hst : s ≤ t) :
+theorem HasBridge.mono {G : StripGraph V E} {B : Set E} {S : Set V}
+    {x : E} {s t : ℝ} {u : V} (h : G.HasBridge B S x s u) (hst : s ≤ t) :
     G.HasBridge B S x t u := by
   obtain ⟨T, hT, hx, v, hv, hp⟩ := h
   exact ⟨T, hT, hx, v, hv, hp.mono fun _ ha ↦ ha.trans hst⟩
 
 /-- If every source has an active bridge at every phase in a set, then each source reaches
 arbitrarily high vertices. -/
-theorem reachesUnbounded_of_forall_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
+theorem reachesUnbounded_of_forall_hasBridge {B : Set E} {S : Set V} {r : ℝ}
     (hS : ∀ u ∈ S, 0 ≤ G.height u)
-    (h : ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x r u) {x : ℂ} (hx : x ∈ B)
+    (h : ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x r u) {x : E} (hx : x ∈ B)
     {u : V} (hu : u ∈ S) : G.ReachesUnbounded x r u := by
   have height_reachable (N : ℕ) : ∀ x ∈ B, ∀ u ∈ S,
       ∃ v, (N : ℤ) ≤ G.height v ∧ G.Path (G.Active x r) u v := by
@@ -490,7 +445,7 @@ theorem exists_lt_eventually_forall_mem {X I : Type*} [TopologicalSpace X]
 
 /-- Local bridges at radii below `r` give a common smaller radius on a compact set of
 phases and a finite set of sources. -/
-theorem exists_uniform_lt_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
+theorem exists_uniform_lt_hasBridge {B : Set E} {S : Set V} {r : ℝ}
     (hB : IsCompact B) (hS : S.Finite) (hS' : S.Nonempty)
     (h : ∀ x ∈ B, ∀ u ∈ S, ∃ s < r, ∀ᶠ y in 𝓝 x, G.HasBridge B S y s u) :
     ∃ s < r, ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x s u :=
@@ -500,8 +455,9 @@ theorem exists_uniform_lt_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
 
 /-- A common source set on an open ball can be continued at a smaller radius uniformly
 on the closed ball of half the radius. -/
-theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
-    (havoid : G.CanAvoidContacts r) {a : ℂ} {ε : ℝ} (hε : 0 < ε) {L : ℤ} (hL : G.step ≤ L)
+theorem exists_uniform_bridge_on_closedBall [ProperSpace E] (hT : G.HasTranslations)
+    {r : ℝ} (havoid : G.CanAvoidContacts r) {a : E} {ε : ℝ} (hε : 0 < ε)
+    {L : ℤ} (hL : G.step ≤ L)
     (hstable : ∀ x ∈ ball a ε, ∀ M ≥ L, G.sources x r M = G.sources a r L)
     (hS : (G.sources a r L).Nonempty) :
     ∃ s < r, ∀ x ∈ closedBall a (ε / 2), ∀ u ∈ G.sources a r L,
@@ -528,7 +484,7 @@ theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
     rw [hstable _ (ball_subset_ball hρε.le hphase) _ le_rfl] at hw
     exact hw
   obtain ⟨s, hs, hnear⟩ := hpref.exists_lt_eventually_active
-  have hopen : IsOpen {y : ℂ | y - T.shift ∈ ball a (ε / 2)} :=
+  have hopen : IsOpen {y : E | y - T.shift ∈ ball a (ε / 2)} :=
     isOpen_ball.preimage (continuous_id.sub continuous_const)
   have hnear' : ∀ᶠ y in 𝓝 x, y - T.shift ∈ ball a (ε / 2) := hopen.mem_nhds hphase
   refine ⟨s, hs, ?_⟩
@@ -537,7 +493,7 @@ theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
 
 /-- If active paths reach arbitrarily large heights at a radius where contacts can be
 avoided, they do so at some smaller radius. -/
-theorem exists_lt_reachesUnbounded (hT : G.HasTranslations) {r : ℝ}
+theorem exists_lt_reachesUnbounded [ProperSpace E] (hT : G.HasTranslations) {r : ℝ}
     (havoid : G.CanAvoidContacts r) (hr : ∃ x u, G.ReachesUnbounded x r u) :
     ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
   obtain ⟨a, L, hL, hstable⟩ := G.exists_eventually_sources_eq r
@@ -549,25 +505,9 @@ theorem exists_lt_reachesUnbounded (hT : G.HasTranslations) {r : ℝ}
   exact ⟨s, hs, a, u, G.reachesUnbounded_of_forall_hasBridge
     (S := G.sources a r L) (fun _ hv ↦ hv.1) hbridge (mem_closedBall_self (by positivity)) hu⟩
 
-private theorem canAvoidContacts_of_not_isAlgebraic (halg : ∀ v, IsAlgebraic ℚ (G.center v))
-    {r : ℝ} (hr : ¬ IsAlgebraic ℚ r) : G.CanAvoidContacts r := by
-  intro u x ε hε
-  obtain ⟨y, hy, h⟩ := G.exists_nearby_avoiding_contacts halg hr x hε
-  exact ⟨y, hy, fun v _ ↦ h v⟩
-
-/-- With algebraic centres, active paths to arbitrarily large heights persist below
-a transcendental radius. -/
-theorem isAlgebraic_or_exists_lt_reachesUnbounded (hT : G.HasTranslations)
-    (halg : ∀ v, IsAlgebraic ℚ (G.center v)) {r : ℝ}
-    (hr : ∃ x u, G.ReachesUnbounded x r u) :
-    IsAlgebraic ℚ r ∨ ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
-  by_cases hr' : IsAlgebraic ℚ r
-  · exact Or.inl hr'
-  exact Or.inr (G.exists_lt_reachesUnbounded hT (G.canAvoidContacts_of_not_isAlgebraic halg hr') hr)
-
 /-- An unbounded active path gives an infinite orbit group under a finite-fibre evaluation
 that sends active edges into orbits. The graph and the orbit model may use different radii. -/
-theorem ReachesUnbounded.infinite_GG {G : StripGraph V} {x : ℂ} {s r : ℝ} {u : V}
+theorem ReachesUnbounded.infinite_GG {G : StripGraph V E} {x : E} {s r : ℝ} {u : V}
     (h : G.ReachesUnbounded x s u) (n : ℕ) (eval : V → ℂ)
     (hfinite : ∀ y : ℂ, {v | eval v = y}.Finite)
     (hedge : ∀ ⦃v w : V⦄, G.Active x s v → G.Active x s w →
@@ -594,9 +534,9 @@ theorem ReachesUnbounded.infinite_GG {G : StripGraph V} {x : ℂ} {s r : ℝ} {u
 
 /-- An orbit model with finite fibres and unbounded active reach at the critical radius has
 a source and phase where the reachable contacts cannot all be avoided. -/
-theorem not_canAvoidContacts_criticalRadius (hT : G.HasTranslations) (n : ℕ)
-    (eval : ℂ → V → ℂ) (hfinite : ∀ x y : ℂ, {v | eval x v = y}.Finite)
-    (hedge : ∀ (x : ℂ) (s : ℝ) ⦃u v : V⦄, G.Active x s u → G.Active x s v →
+theorem not_canAvoidContacts_criticalRadius [ProperSpace E] (hT : G.HasTranslations)
+    (n : ℕ) (eval : E → V → ℂ) (hfinite : ∀ (x : E) (y : ℂ), {v | eval x v = y}.Finite)
+    (hedge : ∀ (x : E) (s : ℝ) ⦃u v : V⦄, G.Active x s u → G.Active x s v →
       G.Adj u v → eval x v ∈ orbit n n s s (eval x u))
     (hr : ∃ x u, G.ReachesUnbounded x (criticalRadius n) u) :
     ¬ G.CanAvoidContacts (criticalRadius n) := by
@@ -604,7 +544,78 @@ theorem not_canAvoidContacts_criticalRadius (hT : G.HasTranslations) (n : ℕ)
   obtain ⟨s, hs, x, u, hu⟩ := G.exists_lt_reachesUnbounded hT havoid hr
   exact hs.not_ge (criticalRadius_le (hu.infinite_GG n (eval x) (hfinite x) (hedge x s)))
 
-private theorem exists_dist_lt_and_dist_gt_of_two_contacts {x a b : ℂ} {r ε : ℝ}
+end
+
+variable (G : StripGraph V)
+
+/-- With algebraic centres and a transcendental radius, the phase can be perturbed to
+deactivate all vertices exactly at the radius. -/
+theorem exists_nearby_avoiding_contacts (halg : ∀ v, IsAlgebraic ℚ (G.center v))
+    {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
+    (x : ℂ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ y ∈ ball x ε, ∀ v, dist x (G.center v) = r → r < dist y (G.center v) := by
+  let S := (fun v ↦ G.center v - x) '' {v | dist x (G.center v) = r}
+  have hS : S ⊆ sphere 0 r := by
+    rintro _ ⟨v, hv, rfl⟩
+    rw [mem_sphere, dist_zero_right, ← dist_eq_norm, dist_comm]
+    exact hv
+  have hdist : ∀ a ∈ S, ∀ b ∈ S, IsAlgebraic ℚ (dist a b) := by
+    rintro _ ⟨a, _, rfl⟩ _ ⟨b, _, rfl⟩
+    rw [dist_eq_norm, sub_sub_sub_cancel_right, ← dist_eq_norm]
+    exact isAlgebraic_dist (halg a) (halg b)
+  have hex : ∃ q, ∀ a ∈ S, dist q a < r := by
+    by_contra! h
+    exact hr (isAlgebraic_radius_of_pairwise_dist hS h hdist)
+  obtain ⟨q₀, hq₀⟩ := hex
+  let q := q₀ + x
+  have hq (v : V) (hv : dist x (G.center v) = r) : dist q (G.center v) < r := by
+    have h := hq₀ (G.center v - x) ⟨v, hv, rfl⟩
+    convert h using 1
+    rw [dist_eq_norm, dist_eq_norm]
+    congr 1
+    dsimp [q]
+    abel
+  let t := ε / (‖x - q‖ + 1)
+  have hden : 0 < ‖x - q‖ + 1 := by positivity
+  have ht : 0 < t := div_pos hε hden
+  have htt : t * (‖x - q‖ + 1) = ε := div_mul_cancel₀ _ hden.ne'
+  let y := x + t • (x - q)
+  refine ⟨y, mem_ball.2 ?_, ?_⟩
+  · rw [dist_eq_norm, show y - x = t • (x - q) by dsimp [y]; abel, norm_smul,
+      Real.norm_of_nonneg ht.le]
+    linarith only [show t * ‖x - q‖ + t = ε by simpa only [mul_add, mul_one] using htt, ht]
+  · intro v hv
+    have h := hq v hv
+    rw [dist_eq_norm] at hv h ⊢
+    have heq : (1 + t) • (x - G.center v) =
+        (y - G.center v) + t • (q - G.center v) := by
+      change (1 + t) • (x - G.center v) =
+        (x + t • (x - q) - G.center v) + t • (q - G.center v)
+      simp only [add_smul, one_smul, smul_sub]
+      abel
+    have hn := norm_add_le (y - G.center v) (t • (q - G.center v))
+    rw [← heq, norm_smul, norm_smul, Real.norm_of_nonneg (by positivity : 0 ≤ 1 + t),
+      Real.norm_of_nonneg ht.le, hv] at hn
+    nlinarith only [hn, mul_lt_mul_of_pos_left h ht]
+
+private theorem canAvoidContacts_of_not_isAlgebraic (halg : ∀ v, IsAlgebraic ℚ (G.center v))
+    {r : ℝ} (hr : ¬ IsAlgebraic ℚ r) : G.CanAvoidContacts r := by
+  intro u x ε hε
+  obtain ⟨y, hy, h⟩ := G.exists_nearby_avoiding_contacts halg hr x hε
+  exact ⟨y, hy, fun v _ ↦ h v⟩
+
+/-- With algebraic centres, active paths to arbitrarily large heights persist below
+a transcendental radius. -/
+theorem isAlgebraic_or_exists_lt_reachesUnbounded (hT : G.HasTranslations)
+    (halg : ∀ v, IsAlgebraic ℚ (G.center v)) {r : ℝ}
+    (hr : ∃ x u, G.ReachesUnbounded x r u) :
+    IsAlgebraic ℚ r ∨ ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
+  by_cases hr' : IsAlgebraic ℚ r
+  · exact Or.inl hr'
+  exact Or.inr (G.exists_lt_reachesUnbounded hT (G.canAvoidContacts_of_not_isAlgebraic halg hr') hr)
+
+/-- An arbitrarily small complex phase perturbation moves away from both contacts. -/
+theorem exists_nearby_avoiding_two_contacts {x a b : ℂ} {r ε : ℝ}
     (ha : dist x a = r) (hb : dist x b = r) (hε : 0 < ε) :
     ∃ y ∈ ball x ε, r < dist y a ∧ r < dist y b := by
   classical
@@ -666,7 +677,7 @@ theorem exists_three_reachable_contacts {r : ℝ} (havoid : ¬ G.CanAvoidContact
         exact h ⟨u, p, a, b, c, ha.1, hb.1, hc.1, hab, hne.1.symm, hne.2.symm, ha.2, hb.2, hc.2⟩
       · exact ⟨a, ha, fun c hc ↦ Or.inl (not_ne_iff.mp fun hca ↦ hsecond ⟨c, hc, hca.symm⟩)⟩
     obtain ⟨b, hb, hall⟩ := hex
-    obtain ⟨y, hy, hya, hyb⟩ := exists_dist_lt_and_dist_gt_of_two_contacts ha.2 hb.2 hε
+    obtain ⟨y, hy, hya, hyb⟩ := exists_nearby_avoiding_two_contacts ha.2 hb.2 hε
     refine ⟨y, hy, fun v huv hv ↦ ?_⟩
     obtain h | h := hall v ⟨huv, hv⟩
     · rwa [h]
