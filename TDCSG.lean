@@ -94,6 +94,7 @@ public import TDCSG.CriticalRadius.SevenChordCopy
 public import TDCSG.CriticalRadius.SevenClosePair
 public import TDCSG.CriticalRadius.SevenConsequences
 public import TDCSG.CriticalRadius.SevenContacts
+public import TDCSG.CriticalRadius.SevenDirectionGeometry
 public import TDCSG.CriticalRadius.SevenDirections
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper
