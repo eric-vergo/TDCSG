@@ -14,6 +14,7 @@ public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
+public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.EvenOrderBarriers
