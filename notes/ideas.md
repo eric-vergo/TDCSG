@@ -347,14 +347,24 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Coset threshold and order-seven consequences](coset-threshold.md) ·
    [Bounded transverse offsets](strip-persistence.md#bounded-transverse-offsets)
 
-   **Bounded fibers of the height.** For critical walk offsets in $D=2\mathbb Z[q]$,
-   try to derive a bounded transverse cover from a uniform bound on the number of
-   displacements at each value of an integer height $h$. Suppose arbitrarily long
-   prefixes have offset sets $A$ with $|A-A|\le C|h(A)|$ for a fixed $C$. Use this in the
-   Plünnecke–Ruzsa bound on $|2A-A|$ to bound it by a constant times $|h(A)|$.
-   Adding one point of $A$ at each distinct height to a single height fiber in $A-A$
-   gives disjoint subsets of $2A-A$, so such a bound would bound the size of each fiber
-   uniformly.
+   **The small difference threshold.** Uniformly bounded height steps and
+   $|T-T|\le C|\pi(T)|$ for arbitrary prefix lengths are equivalent to a bounded
+   transverse cover at the same radius. Plünnecke–Ruzsa gives bounded fibers for
+   $2T-2T$ in one direction. The counting converse bounds the fibers of $T-T$
+   using the finitely many height-zero subgroup elements with both norms
+   bounded. The remaining question is whether the bounds can hold at $r_c(n)$
+   for the unresolved orders.
+   [Small difference threshold and proofs](small-differences.md)
+
+   **Endpoint membership at quartic orders.** Test the explicit upper orbits at
+   orders $5,8,10,12$ by routing between points on their fixed chords using the
+   finite lists of words from the upper bounds. Prefixes of those words send
+   each chord into finitely many lines. Track the accumulated rotation when
+   pulling the disk centres back, and seek a cover by cosets of rotated chord
+   subgroups with proper integer heights. The finite-family cover theorem
+   would then produce a walk covered by cosets of one such subgroup, and the
+   counting converse would give endpoint membership.
+   [Finite-family cover theorem](../TDCSG/CriticalRadius/FamilyCosetCover.lean)
 
    **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
    parallel line slices, the switches act as partial translations on intervals. Integrate
@@ -377,6 +387,24 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    taking these cumulative sums, so the resulting flow still has zero divergence.
    Test whether restricting it to the finite components on each side of a singular
    phase decomposes a new cycle into cycles already present.
+
+   **A shortest-length subtraction rule.** For finitely many positive step
+   lengths in $[0,w]$, subtract a shortest length $m$ from every other length
+   and from $w$, keeping the selected length. In an unending run let $I$ be
+   the labels selected infinitely often as minima. After a finite stage only
+   $I$ is selected. Since the remaining width is nonnegative, the sum of the
+   subtracted minima is bounded and the minima tend to zero. Each length in
+   $I$ is nonincreasing and is selected infinitely often, so their sum tends
+   to zero. It drops by $(|I|-1)m$ at each step once only $I$ is selected.
+   The tail sum of the minima is therefore the sum of the lengths in $I$ at
+   that stage divided by $|I|-1$. The unending case requires $|I|>1$, since a
+   single repeatedly selected length would stay positive and fixed.
+
+   Try proving that the interval threshold is the total subtracted length by
+   using two arbitrarily small incommensurate steps that still act on compatible
+   domains. For algebraic input lengths, the finite initial sum and the tail
+   formula would give algebraicity without a periodic subtraction pattern.
+   The connection to the restricted first-return domains remains open.
 
 9. **Renormalization by the axes of two reflections.** Let $n\ge5$, $t=\tan(\pi/n)$
    and $\zeta=\exp(2\pi i/n)$. In the physical coordinate $p=2z-1$ the axes of
