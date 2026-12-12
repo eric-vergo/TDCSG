@@ -10,6 +10,7 @@ public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
 public import TDCSG.CriticalRadius.BoundaryFreeOrbit
+public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
