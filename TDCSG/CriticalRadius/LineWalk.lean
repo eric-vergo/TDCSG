@@ -23,7 +23,9 @@ open scoped Real
 
 namespace TDCSG.CriticalRadius
 
-private theorem dist_mul_eq_dist_div_mul (x y : ℂ) {w : ℂ} (hw : w ≠ 0) :
+/-- Rescaling one endpoint of a distance is equivalent to dividing the other endpoint
+by the scale and scaling the resulting distance. -/
+theorem dist_mul_eq_dist_div_mul (x y : ℂ) {w : ℂ} (hw : w ≠ 0) :
     dist (x * w) y = dist x (y / w) * ‖w‖ := by
   rw [dist_eq_norm, dist_eq_norm, ← norm_mul, sub_mul, div_mul_cancel₀ _ hw]
 
@@ -118,13 +120,8 @@ theorem exists_not_movable_of_not_dense_coset_walk {n : ℕ} (hn : n ≠ 0)
   classical
   let a' (i : ℕ) := a i - a 0
   let p' := p - a 0
-  have ha' (i : ℕ) : a' i ∈ twiceRotationRing n := by
-    induction i with
-    | zero => simp [a']
-    | succ i ih =>
-      obtain ⟨k, hk⟩ := hstep i
-      have hdiff := sub_mem_twiceRotationRing_of_switch hn (hcenter i) (hcenter (i + 1)) hk
-      simpa only [a', sub_add_sub_cancel] using add_mem hdiff ih
+  have ha' (i : ℕ) : a' i ∈ twiceRotationRing n :=
+    sub_first_mem_twiceRotationRing hn hcenter hstep i
   have hinf' : (range a').Infinite := by
     rw [show range a' = (fun z : ℂ ↦ z - a 0) '' range a from range_comp' (· - a 0) a]
     exact hinf.image sub_left_injective.injOn
@@ -160,6 +157,25 @@ theorem exists_not_movable_of_not_dense_coset_walk {n : ℕ} (hn : n ≠ 0)
       (not_bddAbove_neg_height_of_walk k hproper' v hvinf hvactive hhigh)
   · exact not_movable_of_line_walk hn hw B k hproper' hshift hB hJ v hvactive hvstep hhigh
 
+open CosetWalk in
+/-- An obstruction to moving a phase line for the rescaled doubled rotation ring forces
+the original radius to be algebraic. -/
+theorem isAlgebraic_radius_of_not_movable_twiceRotationRing {n : ℕ} {r y : ℝ} {w : ℂ}
+    (hwD : w ∈ twiceRotationRing n) (hw : w ≠ 0)
+    (hy : ¬ ∃ d : ℝ, Movable ((fun z : ℂ ↦ z / w) '' (twiceRotationRing n : Set ℂ))
+      y (r / ‖w‖) d) : IsAlgebraic ℚ r := by
+  have hwK := mem_cyclotomicField_of_mem_twiceRotationRing hwD
+  have hr : IsAlgebraic ℚ (r / ‖w‖) := by
+    by_contra hr
+    refine hy (exists_movable_of_not_isAlgebraic ?_ hr y)
+    rintro _ ⟨z, hz, rfl⟩
+    exact isAlgebraic_of_mem_cyclotomicField
+      ((cyclotomicField n).div_mem (mem_cyclotomicField_of_mem_twiceRotationRing hz) hwK)
+  have hnorm : IsAlgebraic ℚ ‖w‖ := by
+    rw [← dist_zero_right]
+    exact isAlgebraic_dist (isAlgebraic_of_mem_cyclotomicField hwK) isAlgebraic_zero
+  simpa only [div_mul_cancel₀ _ (norm_pos_iff.2 hw).ne'] using hr.mul hnorm
+
 /-- An infinite normalized switch walk at the critical radius forces algebraicity when a
 finite union of cosets of a subgroup with a proper integer height covers its centres. -/
 theorem isAlgebraic_criticalRadius_of_finite_coset_cover {n : ℕ} (hn : n ≠ 0)
@@ -177,16 +193,6 @@ theorem isAlgebraic_criticalRadius_of_finite_coset_cover {n : ℕ} (hn : n ≠ 0
   obtain ⟨w, hwD, hw, y, hy⟩ :=
     exists_not_movable_of_not_dense_coset_walk hn A H h hdense hproper hinf hcoset hcenter
       hactive hstep
-  have hwK := mem_cyclotomicField_of_mem_twiceRotationRing hwD
-  have hr : IsAlgebraic ℚ (criticalRadius n / ‖w‖) := by
-    by_contra hr
-    refine hy (exists_movable_of_not_isAlgebraic ?_ hr y)
-    rintro _ ⟨z, hz, rfl⟩
-    exact isAlgebraic_of_mem_cyclotomicField
-      ((cyclotomicField n).div_mem (mem_cyclotomicField_of_mem_twiceRotationRing hz) hwK)
-  have hnorm : IsAlgebraic ℚ ‖w‖ := by
-    rw [← dist_zero_right]
-    exact isAlgebraic_dist (isAlgebraic_of_mem_cyclotomicField hwK) isAlgebraic_zero
-  simpa only [div_mul_cancel₀ _ (norm_pos_iff.2 hw).ne'] using hr.mul hnorm
+  exact isAlgebraic_radius_of_not_movable_twiceRotationRing hwD hw hy
 
 end TDCSG.CriticalRadius

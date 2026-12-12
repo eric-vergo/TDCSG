@@ -11,6 +11,7 @@ public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
 public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.BoundedCosets
+public import TDCSG.CriticalRadius.BoundedTransverseWalk
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
 public import TDCSG.CriticalRadius.CosetThreshold

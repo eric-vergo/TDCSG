@@ -96,6 +96,19 @@ theorem sub_mem_twiceRotationRing_of_switch {n : ℕ} (hn : n ≠ 0) {a b c d : 
   rw [← hinv, hk, heq]
   ring
 
+/-- The centres of a normalized switch walk lie in the doubled rotation ring after
+subtracting the first centre. -/
+theorem sub_first_mem_twiceRotationRing {n : ℕ} (hn : n ≠ 0) {a c : ℕ → ℂ}
+    (hcenter : ∀ i, c i ∈ DiskCenter)
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i)
+    (i : ℕ) : a i - a 0 ∈ twiceRotationRing n := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    obtain ⟨m, hm⟩ := hstep i
+    have hdiff := sub_mem_twiceRotationRing_of_switch hn (hcenter i) (hcenter (i + 1)) hm
+    simpa only [sub_add_sub_cancel] using add_mem hdiff ih
+
 /-- The finite set of possible offset changes bounds the height increase of every edge. -/
 theorem exists_step {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddSubgroup ℂ}
     (h : H →+ ℤ) :
@@ -156,7 +169,9 @@ theorem finite_vertices (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
     {v : Vertex A H | l ≤ h v.2.1 ∧ h v.2.1 ≤ L ∧ dist x (center v) ≤ r}.Finite :=
   finite_vertices_of_bounded_offset A h id Subtype.val hproper l L x r
 
-private theorem exists_large_height_near {E : Type} [NormedAddCommGroup E] [PerfectSpace E]
+/-- A dense image with a jointly proper height contains points of arbitrarily large positive
+height arbitrarily close to every point. -/
+theorem exists_large_height_near {E : Type} [NormedAddCommGroup E] [PerfectSpace E]
     {H : AddSubgroup ℂ} (h : H →+ ℤ) (g : H →+ E) (hdense : DenseRange g)
     (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite)
     (x : E) {ε : ℝ} (hε : 0 < ε) (m : ℤ) :
@@ -234,6 +249,22 @@ theorem not_bddAbove_neg_height_of_active_walk {V : Type*} {E : Type} [NormedAdd
     ¬ BddAbove (range fun i ↦ -G.height (v i)) :=
   not_bddAbove_neg_of_infinite_walk G.height (G.Active p r)
     (fun l L ↦ G.finite_vertices l L p r) v hinf hactive hhigh
+
+/-- The height or its negation is jointly proper and unbounded above along an active walk
+with infinitely many vertices. -/
+theorem exists_height_of_infinite_active_walk {n : ℕ} (hn : n ≠ 0) {E : Type}
+    [NormedAddCommGroup E] (A : Finset ℂ) {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (e : ℂ → E) (g : H →+ E)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖g z‖ ≤ R}.Finite)
+    {p : E} {r : ℝ} (v : ℕ → Vertex A H) (hinf : (range v).Infinite)
+    (hactive : ∀ i, (stripGraphOf hn A h e g hproper).Active p r (v i)) :
+    ∃ h' : H →+ ℤ, (∀ (L : ℤ) (R : ℝ), {z : H | |h' z| ≤ L ∧ ‖g z‖ ≤ R}.Finite) ∧
+      ¬ BddAbove (range fun i ↦ h' (v i).2.1) := by
+  by_cases hhigh : BddAbove (range fun i ↦ h (v i).2.1)
+  · refine ⟨-h, fun L R ↦ by simpa using hproper L R, ?_⟩
+    exact not_bddAbove_neg_height_of_active_walk (stripGraphOf hn A h e g hproper)
+      v hinf hactive hhigh
+  · exact ⟨h, hproper, hhigh⟩
 
 /-- If an active walk with infinitely many centres is bounded above in height, its
 negated heights are unbounded above. -/

@@ -27,7 +27,8 @@ namespace TDCSG.CriticalRadius
 
 local notation "O[" n "]" => Algebra.adjoin ℤ ({Letter.factor n Letter.a} : Set ℂ)
 
-private theorem countable_of_joint_proper {H : AddSubgroup ℂ} (h : H →+ ℤ) {k : ℕ}
+/-- A subgroup with a jointly proper integer height and transverse offsets is countable. -/
+theorem countable_of_joint_proper {H : AddSubgroup ℂ} (h : H →+ ℤ) {k : ℕ}
     (w : H →+ (Fin k → ℝ))
     (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite) :
     Countable H := by
@@ -90,18 +91,9 @@ theorem exists_three_contacts_criticalRadius_of_transverse_walk {n : ℕ} (hn : 
     change max (dist p (center (v i))) (dist 0 (0 + t • w (z i))) ≤ criticalRadius n
     rw [hv, zero_add, dist_zero_left, norm_smul, Real.norm_of_nonneg ht.le, max_le_iff]
     exact ⟨hactive i, ((mul_le_mul_of_nonneg_left (hzb i) ht.le).trans_lt htB).le⟩
-  let h' := if BddAbove (range fun i ↦ h (z i)) then -h else h
-  have hproper'' (L : ℤ) (R : ℝ) : {z : H | |h' z| ≤ L ∧ ‖g z‖ ≤ R}.Finite := by
-    by_cases hh : BddAbove (range fun i ↦ h (z i)) <;> simpa [h', hh] using hproper' L R
+  obtain ⟨h', hproper'', hunbounded⟩ :=
+    exists_height_of_infinite_active_walk hn A h e g hproper' v hvinf hactive'
   let G := stripGraphOf hn A h' e g hproper''
-  have hunbounded : ¬ BddAbove (range fun i ↦ G.height (v i)) := by
-    change ¬ BddAbove (range fun i ↦ h' (z i))
-    by_cases hh : BddAbove (range fun i ↦ h (z i))
-    · let G₀ := stripGraphOf hn A h e g hproper'
-      have hlow := not_bddAbove_neg_height_of_active_walk G₀ v hvinf hactive' hh
-      change ¬ BddAbove (range fun i ↦ -h (z i)) at hlow
-      simpa only [h', ite_eq_left hh, AddMonoidHom.neg_apply] using hlow
-    · simp [h', hh]
   have havoid : ¬ G.CanAvoidContacts (criticalRadius n) :=
     G.not_canAvoidContacts_criticalRadius (hasTranslationsOf hn A h' e g hdense' hproper'') n
       (fun x ↦ eval x.1) (fun x ↦ finite_eval_fiber A H x.1)
