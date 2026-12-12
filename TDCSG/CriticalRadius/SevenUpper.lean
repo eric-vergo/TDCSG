@@ -532,16 +532,18 @@ theorem foldReturn_point (t : ReturnType) (x : Coeffs) :
     Coeffs.point_star, Coeffs.point_rotateBy, foldWord_point, Coeffs.point_add]
 
 /-- The positive contraction factor of the substitutions. -/
-noncomputable def contraction : ℝ := 2 * θ ^ 2 - 3
+@[expose] public noncomputable def contraction : ℝ := 2 * θ ^ 2 - 3
 
-theorem contraction_pos : 0 < contraction := by
+/-- The contraction factor is positive. -/
+public theorem contraction_pos : 0 < contraction := by
   have hl : (1246979 / 1000000 : ℝ) < θ :=
     lt_trans (by norm_num [Coeffs.boundNum, Coeffs.boundDen]) Coeffs.theta_interval.1
   have h := pow_lt_pow_left₀ hl (by norm_num) (by decide : 2 ≠ 0)
   unfold contraction
   nlinarith only [h]
 
-theorem contraction_lt_one : contraction < 1 := by
+/-- The contraction factor is strictly less than one. -/
+public theorem contraction_lt_one : contraction < 1 := by
   have hr : θ < (1246980 / 1000000 : ℝ) :=
     lt_trans Coeffs.theta_interval.2 (by norm_num [Coeffs.boundNum, Coeffs.boundDen])
   have hθ : 0 ≤ θ := le_trans (by norm_num [Coeffs.boundNum, Coeffs.boundDen])
@@ -665,6 +667,24 @@ theorem seedCoeffs_point :
 /-- The physical seed for the folded returns at the candidate order-seven radius. -/
 noncomputable def seed : ℂ :=
   FoldedWalk.physical ((-5 + 3 * ζ - 6 * ζ ^ 2 + 3 * ζ ^ 3 - 3 * ζ ^ 4 + 3 * ζ ^ 6) / 4)
+
+/-- The seed carried to the first contact of the normalized three-disk region. -/
+noncomputable def inductionContact : ℂ := ζ ^ 2 * ((seed + 1) / 2)
+
+/-- The first contact lies on the circle of normalized candidate radius about zero. -/
+theorem norm_inductionContact : ‖inductionContact‖ = candidate / 2 := by
+  have hseed : (seed + 1) / 2 = seedCoeffs.point := by
+    rw [seed, ← seedCoeffs_point, FoldedWalk.physical]
+    ring
+  have hζ : ‖ζ‖ = 1 := Letter.norm_factor 7 .aInv
+  rw [inductionContact, hseed, norm_mul, norm_pow, hζ, one_pow, one_mul]
+  have h := Coeffs.twiceNormSq seedCoeffs
+  have hq : (seedCoeffs.star.mul seedCoeffs).twiceReal = ⟨-1120, -1824, 2400⟩ := rfl
+  rw [hq] at h
+  norm_num [Coeffs.Quadratic.value] at h
+  have hR : 0 ≤ candidate / 2 := by unfold candidate; positivity
+  apply (pow_left_inj₀ (norm_nonneg _) hR two_ne_zero).1
+  nlinarith only [h, candidate_four_sq]
 
 /-- The physical seed is algebraic over the rationals. -/
 theorem isAlgebraic_seed : IsAlgebraic ℚ seed := by

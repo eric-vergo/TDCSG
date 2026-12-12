@@ -5,8 +5,9 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 The [four-word certificate](seven-upper.md) gives an infinite orbit at the
 candidate normalized radius $R$. The tests below look for a converse
 by inducing on successively smaller regions of the folded walk. The
-reduction to three partial involutions is exact. The proposed descent
-through the critical chart remains open.
+reduction to three partial involutions is exact. Lean proves that descent
+would give the lower bound once a window satisfies the finiteness and
+first-return conditions below.
 
 ## Reduction to an intersection of three disks
 
@@ -115,11 +116,39 @@ d(z)\ge\min(d(x),d(y),\mu)
 $$
 for descaled endpoints $x,y$ and a fixed $\mu>0$ no larger than the
 distance from $V$ to $\beta$.
-An infinite component must have infinitely many window visits, and
-descaling identifies at most two hits per point. Repeated lifts would
-give an infinite component avoiding $d<\mu$, which would have to
-be ruled out separately. An orbit on $M_r$ for $r<R$ starts with
-$d\ge R-r$.
+
+Lean's `ReachOn.finite_of_firstReturn` proves one descent step. The
+initial outside excursion reaches finitely many first gate hits because
+the graph has finite degree. Their images reach finitely many vertices
+in the coarse graph, and each image has finitely many gate preimages.
+All remaining vertices lie in outside components reached from neighbors
+of those preimages. `FirstReturnDescent.finite_reachOn` iterates this
+argument from height $t>0$ by $t\mapsto\min(\mu,t/e)$ until it reaches
+the cutoff. [First-return descent](../TDCSG/CriticalRadius/FirstReturn.lean)
+
+Every vertex in $M_r$ for $r<R$ satisfies $d\ge R-r$ by the triangle
+inequality. In Lean, `region n s` takes the physical radius $s$, so
+`region_subset_heightAbove_dist` gives height at least $(r-s)/2$ at
+physical radius $s<r$. The general criterion
+`ThreeReflections.le_criticalRadius_of_firstReturn` also allows an
+outer polygon, provided every smaller disk region lies in a positive
+height subset. [Lower-bound criteria](../TDCSG/CriticalRadius/FirstReturn.lean)
+
+For the exact order-seven contacts and contraction above,
+`Seven.criticalRadius_eq_candidate_of_firstReturnWindow` proves
+equality with the physical candidate $2R$ if a window $V\subseteq M$
+stays at distance at least $\mu>0$ from $\beta$ and satisfies these
+three conditions with the chosen descaling map.
+
+1. All components in $M$ outside the two contracted window copies are finite.
+2. All components in $M\cap\{d\ge\mu\}$ are finite.
+3. Every first return from $p$ to $q$ lifts in $M$ between the descaled
+   endpoints with height at least $\min(\mu,d(p)/e,d(q)/e)$.
+
+Lean proves a preimage map exists for any window, including when the
+copies overlap. For any chosen map the gate fibers have at most two points,
+and a hit $p$ descales to height at least $\min(\mu,d(p)/e)$.
+[Two-window criterion](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
 The full shape $V=M$ fails the return inclusion. On a $12\times12$
 grid the two-window test found five missing coarse endpoints among
@@ -180,8 +209,9 @@ pairwise endpoint distance by $0.999$ to allow numerical tolerance.
 Counts use affine transformations as states, which can duplicate
 a geometric vertex at a symmetric root. Membership and endpoint
 comparisons use floating-point arithmetic. No adaptive search
-in the table reached the 60,000-state cap. The uniform outside
-bound and all-seed return inclusion remain unverified.
+in the table reached the 60,000-state cap. Finiteness outside the
+gate, finiteness at the cutoff, and the all-seed lift bound remain
+unproved for these windows.
 
 ## Smaller exact domain for further tests
 

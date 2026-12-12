@@ -16,6 +16,8 @@ public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.EvenOrderBarriers
 public import TDCSG.CriticalRadius.FamilyCosetCover
+public import TDCSG.CriticalRadius.FirstReturn
+public import TDCSG.CriticalRadius.FirstReturnWindow
 public import TDCSG.CriticalRadius.Five
 public import TDCSG.CriticalRadius.Five.Chord
 public import TDCSG.CriticalRadius.Five.Confinement

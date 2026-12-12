@@ -83,6 +83,14 @@ private theorem zeta_mul_conj (n : ℕ) : zeta n * conj (zeta n) = 1 := by
 private theorem B_apply_B (n : ℕ) (z : ℂ) : B n (B n z) = z := by
   simp only [B, map_mul, conj_conj, ← mul_assoc, zeta_mul_conj, one_mul]
 
+/-- The reflection `B` preserves the norm. -/
+theorem norm_B (n : ℕ) (z : ℂ) : ‖B n z‖ = ‖z‖ := by
+  simp only [B, norm_mul, norm_zeta, one_mul, norm_conj]
+
+/-- The reflection `B` preserves distance. -/
+theorem dist_B (n : ℕ) (x y : ℂ) : dist (B n x) (B n y) = dist x y := by
+  simp only [dist_eq_norm, B, ← mul_sub, ← map_sub, norm_mul, norm_zeta, one_mul, norm_conj]
+
 /-- Every vertex has at most three neighbors under `Step`. -/
 theorem finite_step_neighbors (n : ℕ) (x : ℂ) : {y | Step n x y}.Finite :=
   ((finite_singleton (C x)).insert (B n x)).insert (A x)
