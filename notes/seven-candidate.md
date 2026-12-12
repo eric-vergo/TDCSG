@@ -508,3 +508,6 @@ In particular one walk has this property simultaneously for all such subgroups.
 [Lean order-seven consequence](../TDCSG/CriticalRadius/SevenContacts.lean)
 
 The identification of $R$ with $\mathrm{criticalRadius}(7)$ remains open.
+The [first-return tests](seven-induction.md) reduce the full folded walk to
+three partial involutions on an intersection of disks and test proposed
+inductions near the critical contacts.
