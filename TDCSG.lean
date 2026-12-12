@@ -37,6 +37,7 @@ public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedOrbit
+public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.Statements
