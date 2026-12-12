@@ -10,9 +10,12 @@ import TDCSG.CriticalRadius.TransverseContacts
 /-!
 # Three critical contacts from a switch walk with bounded auxiliary coordinates
 
-A normalized switch walk in finitely many cosets can have a proper integer height only
-after auxiliary real coordinates are included. Joint density and bounded auxiliary offsets
-along the walk suffice to extract three complex contacts in the doubled rotation ring.
+Suppose an infinite-range normalized switch walk at the critical radius has a finite
+coset cover with bounded auxiliary offsets. If the covering subgroup has dense image in the
+product of the complex plane and the auxiliary space and its integer height is proper
+jointly with the product coordinates, a circle of the critical radius passes through
+three distinct points of twice the integral rotation ring. The auxiliary space may
+have dimension zero.
 -/
 
 @[expose] public section

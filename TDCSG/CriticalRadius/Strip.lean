@@ -12,9 +12,10 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 # Unbounded paths in strips
 
 For a directed graph with heights, a vertex is active when its centre is within a prescribed
-distance of the phase. When the graph admits arbitrarily high translations with dense shifts of
-the centres, an unbounded path persists below any radius at which nearby phase perturbations
-can deactivate the contacts reachable from each source.
+distance of the phase. Suppose the phase space is proper (closed balls are compact) and
+the graph admits arbitrarily high translations with dense shifts of the centres. If active
+paths reach arbitrarily large heights at a radius where arbitrarily small phase perturbations
+can deactivate all contacts reachable from any fixed vertex, they do so at some smaller radius.
 -/
 
 @[expose] public section

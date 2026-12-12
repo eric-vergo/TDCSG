@@ -13,9 +13,11 @@ import TDCSG.ForMathlib.BoundedLifts
 /-!
 # Coset separation for bounded transverse offsets
 
-A dense subgroup with an integer height proper jointly with its transverse coordinates
-has only finitely many points in a bounded window in common with a subgroup whose
-integer height is proper in the complex plane alone.
+Suppose a subgroup of the complex plane has auxiliary real coordinates in positive
+dimension. Assume its image is dense in the product of the complex plane and the
+auxiliary space, and its integer height is proper jointly with the product coordinates.
+Each bounded window in the product contains only finitely many points from the
+intersection with a subgroup whose integer height is proper in the complex plane.
 -/
 
 @[expose] public section

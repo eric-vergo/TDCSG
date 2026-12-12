@@ -24,7 +24,9 @@ in twice the integral rotation ring at the candidate radius. Consequently a circ
 that radius contains at most two points of any translate of twice the rotation ring.
 If the candidate is the critical radius, this obstructs a finite cover of an infinite-range
 normalized switch walk by cosets of subgroups with proper integer heights. It also
-obstructs finite coset covers with bounded transverse offsets and jointly proper heights.
+obstructs finite coset covers with bounded transverse offsets when the subgroup has
+dense image in the product of the complex plane and the transverse space and its
+integer height is jointly proper with the product coordinates.
 -/
 
 @[expose] public section
