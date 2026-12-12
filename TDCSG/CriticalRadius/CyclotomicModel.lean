@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude
+Authors: Eric Vergo, Claude, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
@@ -636,6 +636,40 @@ theorem of_endOK (hζ : IsRoot n m ζ) (hh₁ : 0 ≤ h₁.toReal) (hh₂ : 0 �
     have := of_wordOK hζ hh₂ hr H
     simpa [Lin.val, hB, hB'] using this
 
+/-- A reflexive and transitive relation on chord parameters that contains the action of every
+word in a checked family also contains the action of every rescaled member on its domain. -/
+theorem relation_of_checks (hζ : IsRoot n m ζ) (hh₁ : 0 ≤ h₁.toReal) (hh₂ : 0 ≤ h₂.toReal)
+    (hε : 0 < ε.toReal) (hreal : realizeOK R h₁ h₂ p V F = true)
+    (hclos : closureOK h₁ h₂ ε F P = true) {r : ℝ} (hr : √R.toReal ≤ r)
+    {S : ℝ → ℝ → Prop} (hrefl : ∀ t, S t t) (htrans : ∀ a b d, S a b → S b d → S a d)
+    (hword : ∀ w ∈ F.map Entry.word, ∀ {t s : ℝ},
+      applyWord n r w (embed ζ p + (t : ℂ) * embed ζ V) = embed ζ p + (s : ℂ) * embed ζ V →
+        S t s)
+    (k : ℕ) {i : ℕ} (hi : i < F.length) {t : ℝ}
+    (ht : t ∈ Set.Icc (ε.toReal ^ k * (F.getD i default).lo.val h₁ h₂)
+      (ε.toReal ^ k * (F.getD i default).hi.val h₁ h₂)) :
+    S t (ract (F.getD i default).pos (ε.toReal ^ k * ((F.getD i default).c.toReal / 2)) t) := by
+  refine renormalize (famS F) (famPos F) (famC F) (famLo F h₁ h₂) (famHi F h₁ h₂)
+    S hrefl htrans hε ?_ ?_ k hi ht
+  · intro j hj t ht
+    have hmem : F.getD j default ∈ F := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj, Option.getD_some]
+      exact List.getElem_mem hj
+    have hall := List.all_eq_true.1 hreal _ hmem
+    simp only [Bool.and_eq_true] at hall
+    obtain ⟨hlo, hhi⟩ := hall
+    obtain ⟨vlo, glo⟩ := of_endOK hζ hh₁ hh₂ hr hlo
+    obtain ⟨vhi, ghi⟩ := of_endOK hζ hh₁ hh₂ hr hhi
+    exact hword _ (List.mem_map_of_mem hmem)
+      (applyWord_ract (wordValid_of_ptValid vlo vhi) glo ghi ht)
+  · intro j hj s hs
+    have hall := List.all_eq_true.1 hclos j (List.mem_range.2 hj)
+    simp only at hall
+    have := exists_isComposite_of_piecesOK hh₁ hh₂ F hall s
+      (by rwa [Lin.val_scale, Lin.val_scale])
+    rw [Quad.toReal_mul, mul_div_assoc] at this
+    exact this
+
 /-- **Exact renormalization.** If a family passes the realization and closure checks, then for
 every `k` and every member `t ↦ ±t + c`, every point of parameter `t` in the domain rescaled by
 `ε ^ k` has the point of parameter `±t + ε ^ k c` in its orbit, for every radius `r ≥ √R`. -/
@@ -647,27 +681,12 @@ theorem mem_orbit_of_checks (hζ : IsRoot n m ζ) (hh₁ : 0 ≤ h₁.toReal) (h
       (ε.toReal ^ k * (F.getD i default).hi.val h₁ h₂)) :
     embed ζ p + (ract (F.getD i default).pos (ε.toReal ^ k * ((F.getD i default).c.toReal / 2))
       t : ℂ) * embed ζ V ∈ orbit n n r r (embed ζ p + t * embed ζ V) := by
-  refine renormalize (famS F) (famPos F) (famC F) (famLo F h₁ h₂) (famHi F h₁ h₂)
-    (fun t t' ↦ embed ζ p + (t' : ℂ) * embed ζ V ∈ orbit n n r r (embed ζ p + t * embed ζ V))
-    (fun t ↦ mem_orbit_self _ _ _ _ _) (fun _ _ _ h₁ h₂ ↦ mem_orbit_trans h₁ h₂) hε ?_ ?_ k hi ht
-  · intro j hj t ht
-    have hmem : F.getD j default ∈ F := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj, Option.getD_some]
-      exact List.getElem_mem hj
-    have hall := List.all_eq_true.1 hreal _ hmem
-    simp only [Bool.and_eq_true] at hall
-    obtain ⟨hlo, hhi⟩ := hall
-    obtain ⟨vlo, glo⟩ := of_endOK hζ hh₁ hh₂ hr hlo
-    obtain ⟨vhi, ghi⟩ := of_endOK hζ hh₁ hh₂ hr hhi
-    rw [← applyWord_ract (wordValid_of_ptValid vlo vhi) glo ghi ht]
-    exact applyWord_mem_orbit _ (mem_orbit_self _ _ _ _ _)
-  · intro j hj s hs
-    have hall := List.all_eq_true.1 hclos j (List.mem_range.2 hj)
-    simp only at hall
-    have := exists_isComposite_of_piecesOK hh₁ hh₂ F hall s
-      (by rwa [Lin.val_scale, Lin.val_scale])
-    rw [Quad.toReal_mul, mul_div_assoc] at this
-    exact this
+  refine relation_of_checks hζ hh₁ hh₂ hε hreal hclos hr
+    (S := fun t s ↦ embed ζ p + (s : ℂ) * embed ζ V ∈ orbit n n r r (embed ζ p + t * embed ζ V))
+    (fun t ↦ mem_orbit_self _ _ _ _ _) (fun _ _ _ h₁ h₂ ↦ mem_orbit_trans h₁ h₂) ?_ k hi ht
+  intro w _ t s heq
+  rw [← heq]
+  exact applyWord_mem_orbit _ (mem_orbit_self _ _ _ _ _)
 
 end CycQ
 
