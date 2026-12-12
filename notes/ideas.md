@@ -179,6 +179,13 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
 ## Other open questions
 
+**Strip persistence in higher rank.** For a lifted lattice walk confined to a bounded tube
+around an irrational line, try adding its bounded transverse coordinates to the phase space
+of the [strip model](strip-persistence.md). First restrict to the rational envelope, the
+smallest subspace spanned by rational vectors that contains the line. Its image in the
+physical plane is either the plane or a line in an algebraic direction. Can the dense and
+line contact arguments still give persistence with the extra phase coordinates?
+
 1. **The rank conjecture for $n = 7$.** The exact threshold data stop just short of a second period
    of the origin's pattern; testing rank 2 needs deeper orbits (some $2 \cdot 10^9$ points) or a seed
    whose orbit grows through many thresholds ([`rank-conjecture.md`](rank-conjecture.md)).

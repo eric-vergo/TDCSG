@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 For matching rotation orders, a finite coset cover of the pulled-back centers of an
 infinite normalized switch walk at the critical radius bounds the degree of the squared
-radius over the rotation field by two when the covering subgroup has a proper integer height.
+radius over the rotation field by two when each covering subgroup has a proper integer height.
 A dense subgroup gives three contacts on a critical circle. For a nondense subgroup, small
 shifts along a line give an obstruction to moving the phase line. If the squared critical
 radius lies in the rotation field, either case gives two contacts with a center in that field.
@@ -174,6 +174,32 @@ Every such walk visits infinitely many distinct cosets of every subgroup with a
 proper integer height.
 [Lean nonalgebraicity consequence](../TDCSG/CriticalRadius/SwitchWalk.lean)
 
+## Covers by different subgroups
+
+Suppose finitely many cosets $b_i+H_i$ cover an infinite-range switch walk at radius $r$.
+Take an injective walk in the graph of visited pairs $(a_j,c_j)$ and give each vertex the
+label of a coset that covers it. Its displacements, physical disk centers, and coset
+labels form a word over a finite alphabet. Choose a minimal set of labels that allows
+arbitrarily long contiguous blocks. Removing any one of those labels leaves a set that
+can only support bounded-length blocks. Thus within the chosen blocks, every label that
+occurs in the limiting word has bounded forward gaps.
+
+Compactness of the space of words produces an infinite word whose every prefix agrees
+with one of these blocks. Starting the new walk at zero, each finite prefix is a translate
+of a block of the injective walk on the original visited states. The new walk is injective
+on state pairs and satisfies the same switch equation.
+The translated phase constraints are closed disks, and each finite collection has a common
+point. Compactness gives one phase at radius $r$ for the entire walk. Differences between
+vertices with the same label still belong to that label's original subgroup.
+
+Fix the label of the new starting vertex. Every vertex is within a bounded number of
+steps of a vertex with this label. There are only finitely many displacements over that
+many steps, so the new walk lies in finitely many cosets of this one subgroup. This
+reduction works for arbitrary additive subgroups. If each covering subgroup has a proper
+integer height, the degree bounds and algebraicity criterion apply at the critical radius.
+[Lean finite-word compactness](../TDCSG/ForMathlib/FiniteWord.lean) ·
+[Lean reduction and degree bounds](../TDCSG/CriticalRadius/FamilyCosetCover.lean)
+
 ## Degree over the rotation field
 
 Write $K=\mathbb Q(q)$. In the dense case, the three translated contacts are in $K$.
@@ -225,6 +251,6 @@ $K$ and $r_c(n)^2$.
 
 At order seven the proposed radius has its square in $K$, and the candidate-radius
 contact obstruction rules out this pair of contacts. If the proposed radius equals $r_c(7)$,
-every infinite-range switch walk at that radius visits infinitely many cosets of
-every subgroup with a proper integer height.
+no finite family of cosets of subgroups with proper integer heights covers an infinite-range
+switch walk at that radius.
 [Candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius)

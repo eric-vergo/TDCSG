@@ -107,6 +107,57 @@ private theorem finite_switchAdj {n : ℕ} {p : ℂ} {r : ℝ} (hn : n ≠ 0)
   · obtain ⟨ha, hc⟩ := Prod.mk.inj h
     exact Prod.ext (Subtype.ext ha) hc
 
+/-- At a nonzero order, the switch equation allows only finitely many displacements. -/
+theorem finite_range_switch_displacement {n : ℕ} {a c : ℕ → ℂ} (hn : n ≠ 0)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (range fun i ↦ a (i + 1) - a i).Finite := by
+  let Q := ↥(nthRootsFinset n (1 : ℂ))
+  let f (v : DiskCenter × DiskCenter × Q) : ℂ := ((v.1 : ℂ) - (v.2.1 : ℂ)) / v.2.2
+  refine (finite_range f).subset ?_
+  rintro _ ⟨i, rfl⟩
+  obtain ⟨k, hk⟩ := hstep i
+  let q := Letter.factor n .a ^ k
+  have hq := factor_pow_mem_nthRootsFinset hn k
+  refine ⟨(⟨c (i + 1), hcenter (i + 1)⟩, ⟨c i, hcenter i⟩, ⟨q, hq⟩), ?_⟩
+  change (c (i + 1) - c i) / q = a (i + 1) - a i
+  change q * (a (i + 1) - a i) = c (i + 1) - c i at hk
+  rw [← hk, mul_div_cancel_left₀ _ (ne_zero_of_mem_nthRootsFinset one_ne_zero hq)]
+
+/-- An infinite-range switch walk admits an injective walk on its visited pairs of
+pulled-back and physical disk centres. -/
+theorem exists_injective_switch_walk_in_range {n : ℕ} {p : ℂ} {r : ℝ} {a c : ℕ → ℂ}
+    (hn : n ≠ 0) (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    ∃ a' c' : ℕ → ℂ, Function.Injective (fun i ↦ (a' i, c' i)) ∧
+      range (fun i ↦ (a' i, c' i)) ⊆ range (fun i ↦ (a i, c i)) ∧
+      (∀ i, ∃ k : ℕ,
+        exp (-(2 * π * I / n)) ^ k * (a' (i + 1) - a' i) = c' (i + 1) - c' i) := by
+  let v (i : ℕ) : SwitchVertex p r := (⟨a i, hactive i⟩, ⟨c i, hcenter i⟩)
+  let R (u w : SwitchVertex p r) := switchAdj n u w ∧ u ∈ range v ∧ w ∈ range v
+  have hreach (i : ℕ) : ReflTransGen R (v 0) (v i) := by
+    induction i with
+    | zero => exact ReflTransGen.refl
+    | succ i ih => exact ih.tail ⟨hstep i, mem_range_self i, mem_range_self (i + 1)⟩
+  have hR : {w | ReflTransGen R (v 0) w}.Infinite := by
+    intro hfin
+    apply hinf ((hfin.image (fun w ↦ (w.1 : ℂ))).subset ?_)
+    rintro _ ⟨i, rfl⟩
+    exact ⟨v i, hreach i, rfl⟩
+  obtain ⟨w, hwinj, hw⟩ := exists_injective_walk
+    (fun x ↦ (finite_switchAdj hn x).subset fun y hy ↦ hy.1) hR
+  let a' (i : ℕ) : ℂ := (w i).1
+  let c' (i : ℕ) : ℂ := (w i).2
+  refine ⟨a', c', ?_, ?_, fun i ↦ (hw i).1⟩
+  · intro i j hij
+    exact hwinj (Prod.ext (Subtype.ext (congrArg Prod.fst hij))
+      (Subtype.ext (congrArg Prod.snd hij)))
+  · rintro _ ⟨i, rfl⟩
+    obtain ⟨j, hj⟩ := (hw i).2.1
+    exact ⟨j, congrArg (fun t : SwitchVertex p r ↦ ((t.1 : ℂ), (t.2 : ℂ))) hj⟩
+
 private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} (hn : n ≠ 0)
     (hinf : Infinite (GG n n r r)) :
     ∃ (p : ℂ) (u : SwitchVertex p r), {v | ReflTransGen (switchAdj n) u v}.Infinite := by

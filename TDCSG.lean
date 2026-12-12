@@ -15,6 +15,7 @@ public import TDCSG.CriticalRadius.CyclotomicModel
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.EvenOrderBarriers
+public import TDCSG.CriticalRadius.FamilyCosetCover
 public import TDCSG.CriticalRadius.Five
 public import TDCSG.CriticalRadius.Five.Chord
 public import TDCSG.CriticalRadius.Five.Confinement
@@ -58,6 +59,7 @@ public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
 public import TDCSG.Finiteness
+public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.Group

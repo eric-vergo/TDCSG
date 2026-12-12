@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.CriticalRadius.FamilyCosetCover
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.SwitchWalk
 import TDCSG.CriticalRadius.LineField
@@ -20,8 +21,8 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 A point of the order-seven cyclotomic field cannot lie on two distinct circles centered
 in twice the integral rotation ring at the candidate radius. Consequently a circle of
 that radius contains at most two points of any translate of twice the rotation ring.
-If the candidate is the critical radius, this obstructs a finite coset cover of an
-infinite-range normalized switch walk by any subgroup with a proper integer height.
+If the candidate is the critical radius, this obstructs a finite cover of an infinite-range
+normalized switch walk by cosets of subgroups with proper integer heights.
 -/
 
 @[expose] public section
@@ -429,6 +430,25 @@ theorem infinite_coset_range_of_criticalRadius_eq_candidate (hr : criticalRadius
       hinf hA hcenter hactive hstep
   rw [hr] at hq₀ hqb
   exact hb₀ (eq_zero_of_norm_eq_candidate_of_norm_sub_two_mul_eq_candidate hq hb hq₀ hqb)
+
+/-- At the candidate critical radius, a finite family of cosets of subgroups with proper
+integer heights cannot cover an infinite-range normalized switch walk. -/
+theorem not_finite_family_coset_cover_of_criticalRadius_eq_candidate
+    (hr : criticalRadius 7 = candidate)
+    {ι : Type*} [Finite ι] (H : ι → AddSubgroup ℂ) (b : ι → ℂ) (h : ∀ i, H i →+ ℤ)
+    (hproper : ∀ (i : ι) (B : ℤ) (R : ℝ), {z : H i | |h i z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ j, c j ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ j, dist p (a j) ≤ criticalRadius 7)
+    (hstep : ∀ j, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (j + 1) - a j) = c (j + 1) - c j) :
+    ¬ ∀ j, ∃ i, a j - b i ∈ H i := by
+  intro hcover
+  obtain ⟨i, A, p', a', c', hinf', hcover', hcenter', hactive', hstep'⟩ :=
+    exists_infinite_switch_walk_of_finite_family_coset_cover (by decide)
+      H b hinf hcover hcenter hactive hstep
+  exact (infinite_coset_range_iff_not_finite_cover (H i) a').1
+    (infinite_coset_range_of_criticalRadius_eq_candidate hr (H i) (h i) (hproper i)
+      hinf' hcenter' hactive' hstep') ⟨A, hcover'⟩
 
 /-- If the candidate is the critical radius, one infinite-range normalized switch walk
 visits infinitely many cosets simultaneously for every subgroup with a proper integer height. -/
