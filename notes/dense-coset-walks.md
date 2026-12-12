@@ -4,16 +4,17 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 Lean proves that a dense coset walk exists at some radius exactly for matching
 orders $n=7,9,11$ and $n\ge13$. At all these orders, two distinct cosets suffice
-at physical radius $13$. At order seven, the close-pair construction gives a
-finite dense coset cover at radius $1.623576492$, and every such cover there
-requires at least three distinct cosets. At any radius admitting such a
+at physical radius $13$. At order seven, the exact threshold for at most two
+cosets is $2\sqrt 2$. The close-pair construction gives a finite dense coset
+cover at radius $1.623576492$, where every such cover requires at least three
+distinct cosets. At any radius admitting such a
 walk, one physical orbit closure contains an open ball, and every point in that
 closure has an infinite orbit. A witness at the exact critical radius would
 also give algebraicity. Existence at that endpoint remains open at the orders
 admitting dense coset walks.
 [Lean classification](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
 [Order-seven transfer](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
-[Order-seven obstruction](../TDCSG/CriticalRadius/SevenTwoCosets.lean) ·
+[Exact order-seven two-coset threshold](seven-two-cosets.md) ·
 [Orbit closure theorem](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
 
 ## The cover and its order classification
@@ -197,6 +198,17 @@ $r_c(n)^2\in K$, hence $r_c(n)$ is algebraic. Excluding interior for all
 critical orbit closures would exclude dense coset walks there.
 [Critical endpoint in Lean](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
 [Strip contacts and degree](strip-persistence.md#three-critical-contacts-for-a-dense-subgroup)
+
+## The exact order-seven two-coset threshold
+
+An infinite-range order-seven switch walk with a dense proper-height cover
+by at most two cosets exists exactly when $r\ge 2\sqrt 2$. Every finite
+cover of an infinite-range switch walk by cosets of such a subgroup below
+this radius requires at least three translates. The bound follows by
+normalizing the ray to four lattice directions and using the exact covering
+radius of the resulting lattice lens.
+[Proof and lattice construction](seven-two-cosets.md) ·
+[Lean threshold theorem](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean)
 
 ## At least three cosets at or below the longest order-seven chord
 

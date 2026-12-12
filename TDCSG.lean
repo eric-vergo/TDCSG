@@ -101,6 +101,7 @@ public import TDCSG.CriticalRadius.SevenLatticeHeight
 public import TDCSG.CriticalRadius.SevenLatticeLens
 public import TDCSG.CriticalRadius.SevenLatticeUpper
 public import TDCSG.CriticalRadius.SevenLocalCopy
+public import TDCSG.CriticalRadius.SevenTwoCosetThreshold
 public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch

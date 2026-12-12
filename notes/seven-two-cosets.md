@@ -2,14 +2,16 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-The proposed threshold is `2√2`. More precisely, an order-seven switch walk of
-infinite spatial range in a closed disk of radius `r`, covered by at most two
-translates of a dense additive subgroup of `ℂ` with a proper integer height,
-should exist if and only if `2√2 ≤ r`. Properness means that simultaneous
-bounds on the norm and the absolute value of the height leave only finitely many
-subgroup elements. This threshold is strictly above the unrestricted critical
-radius, for which Lean verifies
-[`criticalRadius_le_chordCopy`](../TDCSG/CriticalRadius/SevenChordCopy.lean).
+An order-seven switch walk of infinite spatial range in a closed disk of
+radius `r`, covered by at most two translates of a dense additive subgroup
+of `ℂ` with a proper integer height, exists exactly when `2√2 ≤ r`.
+Properness means that simultaneous bounds on the norm and the absolute value
+of the height leave only finitely many subgroup elements. Below `2√2`,
+every such finite cover needs at least three translates. The unrestricted
+critical radius is still unknown and is strictly below `2√2` by the
+certified upper bound `1.623576492`.
+[Exact threshold and cover bound](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean) ·
+[Unrestricted upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 Lean verifies the two lattice geometry statements in Section 3. Here
 `q = Letter.factor 7 .a`, `A = q`, `B = q⁻¹`, `C = q³`,
@@ -27,7 +29,10 @@ Sections 2 and 4 are verified in
 respectively. The construction in Section 5 is
 `TDCSG.Seven.exists_two_coset_walk_at_two_mul_sqrt_two` in
 [SevenLatticeUpper.lean](../TDCSG/CriticalRadius/SevenLatticeUpper.lean).
-The reduction in Section 1 is still to be formalized.
+The reduction in Section 1 and the final equivalence are
+`TDCSG.Seven.exists_lattice_step_walk_of_two_coset_cover` and
+`TDCSG.Seven.exists_two_coset_walk_iff` in
+[SevenTwoCosetThreshold.lean](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean).
 
 ## 1. Reduce to four directions
 
@@ -40,20 +45,24 @@ root. The direction labels take at most four values. A two-valued real
 projection on the root directions is impossible even after discarding the
 first step.
 
-Check all subsets of `Fin 7` with at most four elements. Each admits a
-reflection about some index `m` with at most two equivalence classes, or is a
-rotation or reflection of `{−1, 0, 1, 3}`. For a label `j`, its reflection
-class has representative `min (j − m) (m − j)` with differences in `Fin 7`.
-Multiplication by the root of index `−m` makes the real projection constant
-on such a class. The finite classification is slated for a kernel-checked Lean
-proof.
+Lean checks all subsets of `Fin 7` with at most four elements. Each admits a
+reflection about an index `m` with at most two equivalence classes, or is a
+rotation or reflection of the indices `{0, 1, −1, −3}` for the
+counterclockwise generator `ζ = q⁻¹`. For a label `j`, its reflection
+class has representative `min (j − m) (m − j)`, with differences in
+`Fin 7`. Multiplication by the root of index `−m` makes the real projection
+constant on each such class. The projection obstruction therefore forces
+the rotation or reflection into the four lattice directions.
+[Direction classification](../TDCSG/CriticalRadius/SevenDirectionGeometry.lean)
 
-Discard an initial vertex if needed to start on the left. Subtract the disk
-center and divide positions by two. Apply a rotation, and if necessary
-conjugation, to normalize the directions to `{A, B, C, 1}` with clockwise
-`q = exp(−2πi/7)`. In this chart a left-to-right edge is `x ↦ x + V`,
-the reverse edge is `x ↦ x − V`, and every allowed position has norm at most
-`R = r/2`.
+Subtract the disk center from each position and divide by two. Apply the
+rotation or reflection to normalize the directions to `{A, B, C, 1}`
+with clockwise `q = exp(−2πi/7)`. Left-to-right edges now take
+`x ↦ x + V`, and reverse edges take `x ↦ x − V`, for `V` in this
+four-element set. Norms are bounded by `R = r/2`. The change of coordinates
+is injective, so the ray still has infinite spatial range. For the level
+description below one may discard the first vertex if it starts on the
+right.
 
 ## 2. Separate the integer levels
 

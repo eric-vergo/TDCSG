@@ -6,11 +6,15 @@ module
 
 public import TDCSG.CriticalRadius.FoldedWalk
 
+import Mathlib.Analysis.Complex.Isometry
 import TDCSG.CriticalRadius.LocalCopy
 import TDCSG.CriticalRadius.SevenUpper
 
 /-!
-# Projections of order-seven directions below the longest chord
+# Projections and symmetries of order-seven directions
+
+Every set of at most four directions projects onto at most two real values or
+can be rotated or reflected into the directions of exponents `0, 1, -1, -3`.
 
 A sequence of distinct successive directions using at most four seventh roots has at most
 two projected values after discarding its first direction, provided its alternating sums
@@ -19,7 +23,7 @@ of length two and three satisfy bounds given by the longest chord.
 
 @[expose] public section
 
-open Complex
+open Complex Metric
 open scoped ComplexConjugate Real
 
 namespace TDCSG.Seven
@@ -179,6 +183,73 @@ private theorem re_mul_direction_eq (m y : Fin 7) :
   · rw [reflectionRepresentative, h]
   · rw [reflectionRepresentative, h, ← neg_sub y m, direction_neg, conj_re]
 
+private theorem exists_two_projections_of_card_image_le_two {S : Finset (Fin 7)} {m : Fin 7}
+    (hS : (S.image (reflectionRepresentative m)).card ≤ 2) :
+    ∃ U : ℂ, U ≠ 0 ∧ ∃ a b : ℝ, ∀ j ∈ S,
+      (U * direction j).re = a ∨ (U * direction j).re = b := by
+  let T := S.image (reflectionRepresentative m)
+  have hT : T.card ≤ 2 := hS
+  have hcover : ∃ a b : Fin 7, T ⊆ {a, b} := by
+    by_cases h₂ : T.card = 2
+    · obtain ⟨a, b, -, hab⟩ := Finset.card_eq_two.mp h₂
+      exact ⟨a, b, hab.le⟩
+    · obtain ⟨a, ha⟩ := Finset.card_le_one_iff_subset_singleton.mp (by omega : T.card ≤ 1)
+      exact ⟨a, a, by simpa using ha⟩
+  obtain ⟨a, b, hab⟩ := hcover
+  refine ⟨direction (-m), direction_ne_zero _, (direction a).re, (direction b).re, fun j hj ↦ ?_⟩
+  have hmem : reflectionRepresentative m j ∈ T := Finset.mem_image.mpr ⟨j, hj, rfl⟩
+  rw [re_mul_direction_eq]
+  exact (show reflectionRepresentative m j = a ∨ _ = b by simpa using hab hmem).imp
+    (congrArg fun x ↦ (direction x).re) (congrArg fun x ↦ (direction x).re)
+
+private def latticeDirectionIndices : Finset (Fin 7) := {0, 1, 6, 4}
+
+-- Check all subsets of at most four indices up to rotation and reflection.
+set_option maxRecDepth 4096 in
+private theorem card_le_four_reflection_or_normalizable :
+    ∀ S : Finset (Fin 7), S.card ≤ 4 →
+      (∃ m : Fin 7, (S.image (reflectionRepresentative m)).card ≤ 2) ∨
+      ∃ m : Fin 7, (∀ j ∈ S, j - m ∈ latticeDirectionIndices) ∨
+        ∀ j ∈ S, m - j ∈ latticeDirectionIndices := by
+  decide +kernel
+
+private theorem direction_mem_of_mem_latticeDirectionIndices {j : Fin 7}
+    (hj : j ∈ latticeDirectionIndices) :
+    direction j ∈ ({1, ζ, conj ζ, conj (ζ ^ 3)} : Set ℂ) := by
+  simp only [latticeDirectionIndices, Finset.mem_insert, Finset.mem_singleton] at hj
+  rcases hj with rfl | rfl | rfl | rfl
+  · simp [direction]
+  · simp [direction]
+  · rw [show (6 : Fin 7) = -1 by decide, direction_neg]
+    simp [direction]
+  · rw [show (4 : Fin 7) = -3 by decide, direction_neg]
+    simp [direction]
+
+/-- A direction sequence using at most four seventh roots that admits no two-valued
+real projection on its tail has a rotation or reflection into the lattice directions. -/
+theorem exists_normalizing_direction_isometry {k : ℕ → Fin 7} (hcard : (Set.range k).ncard ≤ 4)
+    (hproj : ¬ ∃ U : ℂ, U ≠ 0 ∧ ∃ a b : ℝ, ∀ i,
+      (U * ζ ^ (k (i + 1) : ℕ)).re = a ∨ (U * ζ ^ (k (i + 1) : ℕ)).re = b) :
+    ∃ F : ℂ ≃ₗᵢ[ℝ] ℂ, ∀ i, F (ζ ^ (k i : ℕ)) ∈
+      ({1, ζ, conj ζ, conj (ζ ^ 3)} : Set ℂ) := by
+  let S := (Set.range k).toFinite.toFinset
+  have hS : S.card ≤ 4 := by simpa only [S, ← Set.ncard_eq_toFinset_card] using hcard
+  have hk (i : ℕ) : k i ∈ S := (Set.range k).toFinite.mem_toFinset.mpr (Set.mem_range_self i)
+  rcases card_le_four_reflection_or_normalizable S hS with ⟨m, hm⟩ | ⟨m, hm⟩
+  · obtain ⟨U, hU, a, b, hab⟩ := exists_two_projections_of_card_image_le_two hm
+    exact (hproj ⟨U, hU, a, b, fun i ↦ hab _ (hk (i + 1))⟩).elim
+  let rot := _root_.rotation ⟨direction (-m), mem_sphere_zero_iff_norm.mpr (norm_direction _)⟩
+  have hrot (i : ℕ) : rot (ζ ^ (k i : ℕ)) = direction (k i - m) := by
+    change direction (-m) * direction (k i) = direction (k i - m)
+    rw [← direction_add, sub_eq_add_neg, add_comm]
+  rcases hm with hm | hm
+  · refine ⟨rot, fun i ↦ ?_⟩
+    rw [hrot]
+    exact direction_mem_of_mem_latticeDirectionIndices (hm _ (hk i))
+  · refine ⟨rot.trans conjLIE, fun i ↦ ?_⟩
+    rw [LinearIsometryEquiv.trans_apply, conjLIE_apply, hrot, ← direction_neg, neg_sub]
+    exact direction_mem_of_mem_latticeDirectionIndices (hm _ (hk i))
+
 /-- At or below the longest order-seven chord, a direction sequence using at most four
 roots projects onto at most two values from its second direction onward if every
 two-direction displacement is strictly shorter than the given bound. -/
@@ -193,16 +264,8 @@ theorem exists_two_direction_projections_of_lt {k : ℕ → Fin 7} {r : ℝ}
   have hS : S.card ≤ 4 := by simpa only [S, ← Set.ncard_eq_toFinset_card] using hcard
   have hk (i : ℕ) : k i ∈ S := (Set.range k).toFinite.mem_toFinset.mpr (Set.mem_range_self i)
   obtain ⟨m, hm⟩ := card_reflection_representatives S hS
-  let T := (S.filter (possibleMiddle S)).image (reflectionRepresentative m)
-  have hcover : ∃ a b : Fin 7, T ⊆ {a, b} := by
-    have hT : T.card ≤ 2 := hm
-    by_cases h₂ : T.card = 2
-    · obtain ⟨a, b, -, hab⟩ := Finset.card_eq_two.mp h₂
-      exact ⟨a, b, hab.le⟩
-    · obtain ⟨a, ha⟩ := Finset.card_le_one_iff_subset_singleton.mp (by omega : T.card ≤ 1)
-      exact ⟨a, a, by simpa using ha⟩
-  obtain ⟨a, b, hab⟩ := hcover
-  refine ⟨direction (-m), direction_ne_zero _, (direction a).re, (direction b).re, fun i ↦ ?_⟩
+  obtain ⟨U, hU, a, b, hab⟩ := exists_two_projections_of_card_image_le_two hm
+  refine ⟨U, hU, a, b, fun i ↦ hab _ (Finset.mem_filter.mpr ⟨hk _, ?_⟩)⟩
   have hl := allowed_difference (hne i).symm (by
     rw [norm_sub_rev]
     exact (hpair i).trans_le hr)
@@ -213,14 +276,7 @@ theorem exists_two_direction_projections_of_lt {k : ℕ → Fin 7} {r : ℝ}
     rw [← he] at ht
     exact ((two_lt_backtrack_norm hd).trans_le ht).not_ge
       (hr.trans norm_one_sub_zeta_cube_le_two)
-  have hmid := possibleMiddle_of_neighbors (hk i) (hk (i + 2)) hl hr' hback
-  have hmem : reflectionRepresentative m (k (i + 1)) ∈ T :=
-    Finset.mem_image.mpr ⟨_, Finset.mem_filter.mpr ⟨hk _, hmid⟩, rfl⟩
-  change (direction (-m) * direction (k (i + 1))).re = (direction a).re ∨
-    (direction (-m) * direction (k (i + 1))).re = (direction b).re
-  rw [re_mul_direction_eq]
-  exact (show reflectionRepresentative m (k (i + 1)) = a ∨ _ = b by simpa using hab hmem).imp
-    (congrArg fun x ↦ (direction x).re) (congrArg fun x ↦ (direction x).re)
+  exact possibleMiddle_of_neighbors (hk i) (hk (i + 2)) hl hr' hback
 
 /-- Below the longest order-seven chord, a direction sequence using at most four roots
 projects onto at most two values from its second direction onward. -/

@@ -559,11 +559,12 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) ·
    [Regularity scale, §8](proofs/regularity-scale.md)
 
-2. **Order-seven walks with a forbidden direction.** Lean rules out a
-   dense cover by two cosets at or below $2\sin(3\pi/7)$, including at
-   $r_c(7)$ and $1.623576492$. Try bounding the infinite-range switch
-   walks that omit a specified direction, allowing more than two cosets.
-   [Order-seven obstruction and proof](dense-coset-walks.md#at-least-three-cosets-at-or-below-the-longest-order-seven-chord)
+2. **Order-seven walks with a forbidden direction.** Lean gives $2\sqrt 2$
+   as the exact threshold for walks covered by at most two cosets of a
+   dense subgroup with a proper integer height. Try bounding the
+   infinite-range switch walks that omit a specified direction, allowing
+   more than two cosets.
+   [Exact two-coset threshold](seven-two-cosets.md)
 
 3. **Active critical contacts from strip persistence.** Try strengthening
    the three strip contacts to contacts all reachable in a single infinite
