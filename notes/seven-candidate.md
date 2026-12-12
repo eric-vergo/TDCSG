@@ -132,6 +132,166 @@ left no family. The 1452-switch witness itself includes a section of
 words and additional chords remain possible routes to an infinite-orbit
 certificate.
 
+## A self-similar interval walk
+
+Put $W=B_2-B_3$ and define three positive lengths
+$$
+a=B_2-2B_3,qquad b=2(B_1-B_2+B_3),qquad c=-2B_1+3B_2-2B_3.
+$$
+Their approximate values are $0.107160$, $0.481575$ and $0.493353$.
+Consider the abstract walk on $[0,w]$ whose edges are moves by
+$\pm a,\pm b,\pm c$ inside the interval. Its critical width is
+$W=(a+b+c)/2=0.541044\ldots$.
+
+To see this, consider any three positive lengths with shortest length $m$.
+If $w<m$, all vertices are isolated. Otherwise, restrict to $[0,w-m]$,
+keep the moves by $\pm m$, and replace each other length $d$ by $d-m$.
+A move by $d-m$ from $s$ lifts to the two moves
+$s\mapsto s+d\mapsto s+d-m$. Both are valid in $[0,w]$ because
+$s\le w-d$. Every original $d$-edge starts at a lower endpoint in
+$[0,w-d]$ and has this lift, followed by an $m$-edge to the upper
+endpoint. Each nonisolated vertex above $w-m$ has an $m$-edge down to
+$[0,w-m]$. These observations give the same component relation on
+$[0,w-m]$ and at most two original vertices per reduced vertex, apart
+from the isolated vertices. In particular, finiteness of all components
+is equivalent before and after reduction.
+
+For $(a,b,c)$ the shortest length is $a$ in the first four reductions
+and $b-4a$ in the fifth. The exact identities
+$$
+eb=b-4a,qquad ea=c-b,qquad ec=a-eb,qquad eW=W-b
+$$
+show that the five reductions leave lengths $(ea,eb,ec)$ and width
+$w-b$. They follow from the action of $e$ on sine coefficients given
+above. At $w=W$, every reduction is valid and a full cycle leaves the
+original problem scaled by $e$. In particular, the orbit of $0$
+contains $e^j a$ for every $j\ge0$, by lifting its single-edge move
+in the $j$th reduced interval. At $w<W$ the deficit $W-w$ stays
+constant under the comparison with the critical-width walk after
+each reduction. After $j$ full cycles the width would be
+$e^j W-(W-w)$, so some reduction must reach a width smaller than
+the shortest remaining move. That gives finiteness at every $w<W$.
+
+A second triple with the same width and scaling factor is
+$(a',B_3,b)$, where $a'=-2B_1+4B_2-5B_3$. Its shortest lengths in
+the first four reductions are $a',a',B_3-2a',b-B_3$. The total
+subtracted is $b$, and the remaining lengths are
+$(3a'-b,b-B_3,2B_3-2a'-b)=e(a',B_3,b)$. The same proof applies.
+
+### Comparison with the normalized walk
+
+At $R=\sqrt A/2$ write $u_*=x_0-3iW/2$, where
+$x_0=(-5+3\theta_1-3\theta_2)/4=0.019016\ldots$.
+The two charts are the chord at real coordinate $x_0$ on the left
+layer and the chord at $-x_0$ on the right layer. Write their heights
+as $t-3W/2$ for $0\le t\le3W$. Complex conjugation
+preserves the layer and sends $t$ to $3W-t$. The map
+$z\mapsto-\bar z$ swaps layers and preserves $t$. These generate a
+finite group of symmetries of the normalized graph. Infinitude of
+an orbit generated with these symmetries would imply an infinite
+normalized walk component, since the enlarged orbit is a finite
+union of images of that component.
+
+Here are exact checks outside Lean for words starting on the left
+chart. A word found from $t=0$ was tested at both endpoints of the
+given start interval. Each intermediate point depends affinely on
+$t$, so the disk's convexity verifies the whole interval for that word.
+The entries in the last column are switch counts in increasing order of $j$.
+
+| Height displacement | Destination layer | Start interval | Scales $j$ | Switches |
+| --- | --- | --- | --- | --- |
+| $2W$ | left | $[0,W]$ | | 4 |
+| $e^j b$ | left | $[0,e^j(W-b)]$ | $0,1,2,3$ | 6, 48, 266, 1452 |
+| $W-e^j a$ | right | $[0,e^j a]$ | $1,2,3$ | 13, 95, 545 |
+| $W-e^j c$ | right | $[0,e^{j+1}a]$ | $0,1,2,3$ | 9, 51, 279, 1547 |
+| $e^j B_3$ | right | $[0,e^j a]$ | $1,2,3,4$ | 9, 49, 295, 1645 |
+
+In particular, the first row and conjugation realize $t\mapsto W-t$
+on either chart modulo the finite symmetries. On the right chart use
+coordinate $s=W-t$ in $[0,W]$. In these coordinates the third row is a
+reflection $s\mapsto e^j a-s$ with full domain $[0,e^j a]$, starting
+on the left chart. The fourth row gives a partial reflection
+$s\mapsto e^j c-s$. For $j=1,2$ the full proposed domain
+$[0,e^j c]$ fails at its midpoint. The search exhausts the normalized
+component there after 190 and 9,188 vertices respectively, without
+the prescribed right-layer endpoint. The finite components are
+checked exactly.
+
+For a different comparison, take $s\in[0,e^jW]$ with $t=s$ on the
+left and $t=K+s$ on the right, where $K=W-e^j(a+c)$. The third row
+now realizes $s\mapsto s+e^j c$ from the left to the right on the
+full proposed domain for $j=1,2,3$. The fourth row realizes
+$s\mapsto s+e^j a$ near $s=0$. The latter move fails at
+$s=e^j(W-a)/2$ for $j=1,2$. The exact component sizes there are
+206 and 9,033. Searches from the opposite layer and searches for
+same-layer $e^j b$ starting near $K$ also found gaps in the proposed
+domains.
+
+The table below records further exact midpoint obstructions. For a
+triple with shortest length $d$ and scale factor $\lambda$, the start
+height is $mW+\lambda(W-d)/2$ and the prescribed terminal height is
+$nW+\lambda(W+d)/2$. On each chart the simulated coordinate ranges
+over $[0,\lambda W]$. We took both layer choices for the start up to
+the symmetry $z\mapsto-\bar z$. The entries are sizes of complete
+components omitting the prescribed endpoint.
+
+| Triple | $\lambda$ | Chart offsets checked | $m$ even | $m$ odd |
+| --- | --- | --- | ---: | ---: |
+| $(a,b,c)$ | $1$ | $m,n\in\{0,1,2\}$ of opposite parity | 14 | 1 |
+| $(a',B_3,b)$ | $1$ | $m,n\in\{0,1,2\}$ of the same parity | 14 | 1 |
+| $(a,b,c)$ | $e$ | $m,n\in\{0,1,2\}$ of opposite parity | 206 | 98 |
+| $(a',B_3,b)$ | $e$ | $m,n\in\{0,1,2\}$ of the same parity | 192 | 104 |
+| either | $2$ | $m=n\in\{0,1\}$ | 14 | 1 |
+| either | $1-e$ | $m=n\in\{0,1,2\}$ | 14 | 1 |
+
+To reproduce these tests, use the breadth-first search in $\mathbb Z^7$
+described above, replacing $u_*$ by the specified start point.
+A search from the left starts with a minus sign and one from the
+right starts with a plus sign. Within each depth use switch indices
+$0,\ldots,6$ in order. If the target height displacement has sine
+coefficients $(v_1,v_2,v_3)$, the target lattice vector satisfies
+$c_j-c_{7-j}=v_j$ for $j=1,2,3$. The remaining coordinates are
+determined by the real displacement and layer. For a same-chart
+return, $c_0=0$ and $(c_1+c_6,c_2+c_5,c_3+c_4)=(0,0,0)$.
+For left to right they are $c_0=2$ and $(-4,2,-1)$, with all signs
+reversed for right to left. Thus the displacement parity is
+$(0,0,0)$ on the same chart and $(0,0,1)$ across charts. All the
+midpoint tests above use opposite layers except at $\lambda=2,1-e$.
+For the folded $c$ test, use start height $e^j c/2$ and displacement
+$W-e^j c$ across layers. For the $K$ test, use start height
+$e^j(W-a)/2$ and displacement $K+e^j a$ across layers. Starting
+heights with rational sine coefficients can be added to the
+power basis as linear combinations of
+$i B_j=(\zeta^j-\zeta^{-j})/2$. Clear denominators and apply the
+same squared norm sign check as for the boundary seed. For the
+positive words, a cap of 1,100,000 vertices sufficed to find all
+targets in the table from $t=0$.
+
+A wider numerical closure search retained returns to $[0,W]$ or
+$[2W,3W]$ on either chart. It projected them to the left chart
+on $[0,W]$ using the layer-swapping symmetry and the $2W$
+translation. It started on the left chart at the heights
+$t=f e^jW$ for $j=0,1,2$ and
+$f\in\{0,1/16,1/8,1/4,1/2,3/4,7/8,1\}$, and at
+$b,eB_3,ea,ec$ and their halves. It kept one shortest word per
+visited vertex, with a cap of 320,000 vertices per start and
+2,048 switches per word. The resulting partial maps, their
+inverses and the reflection $t\mapsto W-t$ gave 523 map/domain
+pairs after merging overlapping intervals. For each pair the
+search tested five equally spaced points of the scaled domain,
+including endpoints, for the scaled action and its inverse. Each
+test allowed up to 96 compositions and 4,400 distinct affine
+transforms. Repeated removal of pairs that failed a test left no
+family. This search used the full intervals found for the maps.
+Restrictions to smaller intervals or returns through additional
+charts remain possible.
+
+The interval proof describes an abstract graph. The successful
+words realize parts of it, and the midpoint obstructions rule out
+the indicated full-interval realizations. A connection that would
+prove an infinite normalized walk at $\sqrt A/2$, or bound all
+walks at smaller radii, remains open.
+
 ## Bounds and a test of the boundary seed
 
 Lean proves that the origin orbit at $g(7)=|2-\zeta|$ is finite by enclosing it in
