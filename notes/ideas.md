@@ -333,34 +333,28 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Close-pair proof](seven-close-pair.md) · [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
-   switch walk at the critical radius implies algebraicity if the covering subgroup has a
-   proper integer height in the plane. Every larger radius has such a cover. An additional
-   criterion allows bounded auxiliary coordinates with joint density and joint properness.
-   In positive auxiliary dimension each proper-height coset in the plane meets such a walk
-   in only finitely many distinct centers. At order seven the candidate exceeds the
-   critical radius and admits a finite cover with a proper integer height. Can critical
-   walks at the unresolved orders be constructed with either cover? For a lifted lattice
+   switch walk at the critical radius gives a monic quadratic for its squared radius
+   over the rotation field if the cover has bounded auxiliary offsets and a jointly
+   proper integer height. For $n>2$, the rational degree of the radius is at most
+   twice the degree of the rotation field. Joint density in the plane with the
+   auxiliary coordinates gives three contacts. In positive auxiliary dimension,
+   under joint density each proper-height coset in the plane meets such a walk in
+   only finitely many distinct centers. Every larger radius has a cover with a proper
+   integer height in the plane, including the order-seven candidate. Can critical walks
+   at the unresolved orders be constructed with either type of cover? For a lifted lattice
    walk confined to a bounded tube around an irrational line, seek the coordinate maps
    in the smallest subspace spanned by rational vectors that contains the line.
    [Coset threshold and order-seven consequences](coset-threshold.md) ·
    [Bounded transverse offsets](strip-persistence.md#bounded-transverse-offsets)
 
-   **Removing joint density from the transverse criterion.** For the image of
-   $z\mapsto(z,w(z))$, take the real span $W$ of the sufficiently small joint shifts.
-   The span stabilizes as the cutoff decreases, by finite dimensionality. Test a reduction
-   using bases of arbitrarily small joint shifts in $W$. Rounding the coefficients of an
-   expansion in such a basis should approximate any vector in $W$ by joint shifts in $W$.
-   A finite cover of the bounded lifted offsets by small balls should then place them in
-   finitely many cosets of $W$, since differences in a small enough ball belong to $W$.
-
-   If the physical projection of $W$ is the plane, try choosing coordinates on $W$
-   with the physical projection as the first factor and adapting the product argument.
-   If the projection is a line, align that line horizontally and try extending the
-   `Movable` condition for horizontal phase lines to include auxiliary-coordinate
-   perturbations. The reduction and the product persistence argument for this line
-   case remain open.
-   [Product strip persistence](strip-persistence.md#bounded-transverse-offsets) ·
-   [Horizontal phase movement](../TDCSG/CriticalRadius/LineStrip.lean)
+   **Bounded fibers of the height.** For critical walk offsets in $D=2\mathbb Z[q]$,
+   try to derive a bounded transverse cover from a uniform bound on the number of
+   displacements at each value of an integer height $h$. Suppose arbitrarily long
+   prefixes have offset sets $A$ with $|A-A|\le C|h(A)|$ for a fixed $C$. Use this in the
+   Plünnecke–Ruzsa bound on $|2A-A|$ to bound it by a constant times $|h(A)|$.
+   Adding one point of $A$ at each distinct height to a single height fiber in $A-A$
+   gives disjoint subsets of $2A-A$, so such a bound would bound the size of each fiber
+   uniformly.
 
    **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
    parallel line slices, the switches act as partial translations on intervals. Integrate
@@ -369,6 +363,13 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    previously disconnected intervals that a newly activated endpoint joins. Does shrinking
    every interval by the same margin stabilize those counts near a critical slice and
    force an algebraic relation among its interval widths?
+
+   Each maximal open interval of seeds with the same finite orbit shape ends when a
+   vertex or excluded neighbor meets an interval endpoint. With finitely many
+   endpoints, test whether each one-sided germ at an endpoint determines only
+   finitely many adjacent finite shapes up to translation. This could express the
+   integral of reciprocal orbit size at criticality as a finite sum of lengths.
+   Check how those lengths and shapes depend on the chosen parallel lines.
 
    To study when new cycles appear, record the signed number of traversals of each edge
    type in a cycle. When all counts vanish, the cumulative sum of the signed cycle

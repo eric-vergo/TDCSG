@@ -2,21 +2,22 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-For matching rotation orders, a finite coset cover of the pulled-back centers of an
-infinite-range normalized switch walk at the critical radius bounds the degree of the squared
-radius over the rotation field by two when each covering subgroup has a proper integer height.
-A cover by cosets of different subgroups gives a new walk at the same radius covered by
-finitely many cosets of one of those subgroups. A single dense covering subgroup gives three
-contacts on a critical circle. For a nondense covering subgroup, small shifts along a line give
-an obstruction to moving the phase line. If the squared critical radius lies in the rotation
-field, either case gives two contacts with a center in that field.
+For matching rotation orders, suppose an infinite-range normalized switch walk at
+$r_c(n)$ has a finite coset cover with bounded auxiliary coordinates and a jointly
+proper integer height. The squared critical radius satisfies a monic quadratic over
+the rotation field $K=\mathbb Q(q)$. For $n>2$, the degree of $r_c(n)$ over $\mathbb Q$
+is at most $2[K:\mathbb Q]$. If $r_c(n)^2\in K$, the cover also gives two critical
+contacts with a center in $K$. Joint density gives three critical contacts.
 
-Bounded auxiliary coordinates give another criterion. If a critical walk has a finite coset
-cover with jointly dense offsets and a jointly proper integer height, it gives three
-physical contacts and forces the radius to be algebraic. With at least one auxiliary
-coordinate, every translate of a subgroup with a proper integer height in the plane meets
-the walk's range in finitely many distinct points.
-[Transverse criterion](#bounded-transverse-offsets)
+Taking zero auxiliary coordinates recovers the finite coset cover with a proper
+integer height in the plane. A cover by cosets of different such subgroups gives a
+new walk at the same radius covered by finitely many cosets of one of those subgroups.
+With at least one auxiliary coordinate and joint density, every translate of a
+subgroup with a proper integer height in the plane meets the walk's range in finitely
+many distinct points.
+[Transverse criterion](#bounded-transverse-offsets) ·
+[Degree bounds](#degree-over-the-rotation-field) ·
+[Finite intersections](#finite-intersections-with-proper-height-cosets)
 
 ## The coset walk
 
@@ -143,17 +144,33 @@ Let $n>0$ and let $a_i$ be the pulled-back centers of an infinite-range normaliz
 walk at $r=r_c(n)$. Suppose $H\le\mathbb C$ is an additive subgroup, $h:H\to\mathbb Z$
 and $w:H\to\mathbb R^k$ are additive, and a finite set $A\subset\mathbb C$ and a bound $B$
 give a representation $a_i=b_i+z_i$ with $b_i\in A$, $z_i\in H$ and $\|w(z_i)\|_\infty\le B$
-at every step. The two hypotheses on the subgroup concern the joint map
-$F(z)=(z,w(z))$.
+at every step. Require that the height be jointly proper for $F(z)=(z,w(z))$.
+For all bounds $L,R$, only finitely many $z\in H$ satisfy $|h(z)|\le L$, $|z|\le R$
+and $\|w(z)\|_\infty\le R$.
 
-- **Joint density.** The range of $F$ is dense in $\mathbb C\times\mathbb R^k$.
-- **Joint properness of the height.** For all bounds $L,R$, only finitely many $z\in H$ satisfy
-  $|h(z)|\le L$, $|z|\le R$ and $\|w(z)\|_\infty\le R$.
+These hypotheses force algebraicity. Translate by $-a_0$ so all walk centers belong to
+$D=2\mathbb Z[q]$. Recenter each occupied coset at a walk point so its offsets lie in
+$H\cap D$. The real span $W$ of joint shifts in $H\cap D$ below a given cutoff
+stabilizes for sufficiently small cutoffs. Rounding coordinates in bases of arbitrarily
+small shifts shows that the joint shifts lying in $W$ are dense in $W$. Cover the bounded
+lifted offsets by finitely many small balls. Offset differences inside each ball belong
+to $W$. The physical projection of $W$ is nonzero because the walk visits infinitely
+many distinct points. In coordinates on $W$, the refined cover has jointly dense
+offsets and a jointly proper height, with physical projection either the plane or a line.
+[Lean reduction to jointly dense covers](../TDCSG/CriticalRadius/TransverseReduction.lean)
 
-Under these hypotheses there is a circle of radius $r$ through three distinct points
-$0,2u,2v$ with $u,v\in\mathbb Z[q]$. In particular $r$ is algebraic. Taking $k=0$
-recovers the criterion for a dense subgroup with a proper integer height in the plane.
-[Lean criterion and three contacts](../TDCSG/CriticalRadius/TransverseWalk.lean)
+In the plane case the product contact argument gives a circle of radius $r$ through
+three distinct points $0,2u,2v$ with $u,v\in\mathbb Z[q]$. In the line case divide by a
+nonzero element of $D$ on the projected line, making the line horizontal. Product
+persistence then forces a horizontal phase line with no common transverse direction
+of movement. The contact equations on that line give the degree and field results
+below. With $k=0$ this covers the original proper-height criterion in the plane.
+[Lean algebraicity from bounded transverse covers](../TDCSG/CriticalRadius/BoundedTransverseWalk.lean) ·
+[Lean product persistence for horizontal lines](../TDCSG/CriticalRadius/TransverseLineStrip.lean)
+
+If the original range of $F$ is dense in $\mathbb C\times\mathbb R^k$, the plane
+case applies directly and gives three critical contacts.
+[Lean three-contact theorem under joint density](../TDCSG/CriticalRadius/TransverseWalk.lean)
 
 The phase distance is the largest of the physical distance and the absolute differences
 in the auxiliary coordinates. Joint properness makes $H$ countable by covering it
@@ -192,16 +209,16 @@ circle and algebraicity.
 
 A circle of the order-seven candidate radius can contain at most two distinct
 points of a translate of $2\mathbb Z[q]$. The resulting conditional exclusion
-of transverse covers assumes equality with $r_c(7)$. That premise is false
+of jointly dense transverse covers assumes equality with $r_c(7)$. That premise is false
 by the strict upper bound.
 [Lean obstruction for transverse covers](../TDCSG/CriticalRadius/SevenContacts.lean) ·
 [Close-pair proof](seven-close-pair.md)
 
 ## Finite intersections with proper-height cosets
 
-For $k>0$, the joint hypotheses also constrain any bounded sequence $a_i$ with the same
-coset cover and auxiliary bound. Let $D\le\mathbb C$ be any additive subgroup with an
-additive height $g:D\to\mathbb Z$ proper in the plane, meaning each set with bounded
+For $k>0$, joint density and joint properness also constrain any bounded sequence $a_i$
+with the same coset cover and auxiliary bound. Let $D\le\mathbb C$ be any additive
+subgroup with an additive height $g:D\to\mathbb Z$ proper in the plane, meaning each set with bounded
 $|g|$ and bounded physical norm is finite. For every $x\in\mathbb C$ the range of $a_i$
 meets $x+D$ in finitely many distinct points. In particular, an infinite-range sequence
 of this kind visits infinitely many distinct cosets of every such $D$. The covering
@@ -325,10 +342,10 @@ integer height, the degree bounds and algebraicity criterion apply at the critic
 
 ## Degree over the rotation field
 
-Write $K=\mathbb Q(q)$. In the dense case, the three translated contacts are in $K$.
-Conjugation preserves $K$, so their circumcenter is in $K$ and its squared distance
-to any contact belongs to $K$. For a nondense subgroup, the same argument applies
-if a phase on the rescaled line has three distinct contacts.
+Write $K=\mathbb Q(q)$ and assume the bounded transverse cover hypotheses. In the
+plane case, the three translated contacts are in $K$. Conjugation preserves $K$, so
+their circumcenter is in $K$ and its squared distance to any contact belongs to $K$.
+The same argument applies if a phase on the rescaled line has three distinct contacts.
 
 Without a triple contact, the obstruction to transverse motion gives an opposing
 pair that prevents movement upward and another that prevents movement downward.
@@ -353,9 +370,12 @@ When $\alpha=0$, this is linear with nonzero coefficient $A$, so $t\in K$.
 When $\alpha\ne0$, the leading coefficient is $\alpha^2$ and division gives a
 monic quadratic. Rescaling by $|w|^2=w\bar w\in K$ gives a monic quadratic for
 $r_c(n)^2$ over $K$. Its minimal polynomial has degree at most two.
-Substituting $X^2$ for $X$ in the minimal polynomial and applying the field
-degree formula gives $[\mathbb Q(r_c(n)):\mathbb Q]\le 4[K:\mathbb Q]$.
-[Lean degree bounds for finite coset covers](../TDCSG/CriticalRadius/LineDegree.lean)
+Substituting $X^2$ for $X$ in the minimal polynomial gives
+$[K(r_c(n)):K]\le 4$. In particular $[\mathbb Q(r_c(n)):\mathbb Q]\le 4[K:\mathbb Q]$.
+For $n>2$, the generator $q$ has nonzero imaginary part because
+$0<2\pi/n<\pi$. Since $\mathbb Q(r_c(n))$ is real, it is a proper subfield of
+$K(r_c(n))$. The degree formula then gives $[\mathbb Q(r_c(n)):\mathbb Q]\le 2[K:\mathbb Q]$.
+[Lean degree bounds for bounded transverse covers](../TDCSG/CriticalRadius/LineDegree.lean)
 
 ## Two critical contacts with a center in the rotation field
 
@@ -365,8 +385,8 @@ $|w|^2=w\bar w$ belongs to $K$. The same midpoint equations give $iy\in K$ in
 either case for the midpoint heights. Equidistance to either opposing pair then
 gives the real coordinate in $K$ as well.
 
-Multiply the center and its contacts by $w$, then translate one contact to zero.
-In either subgroup case we obtain $p\in K$ and nonzero $a\in\mathbb Z[q]$
+In the rescaled line case multiply the center and its contacts by $w$, then translate
+one contact to zero. In either case we obtain $p\in K$ and nonzero $a\in\mathbb Z[q]$
 with $|p|=|p-2a|=r_c(n)$. The same proof works in any intermediate field
 of $\mathbb Q\subseteq\mathbb C$ closed under conjugation and containing
 $K$ and $r_c(n)^2$.
