@@ -89,6 +89,7 @@ public import TDCSG.ForMathlib.BoundedLifts
 public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
+public import TDCSG.ForMathlib.SmallSubgroup
 public import TDCSG.Group
 public import TDCSG.Monotonicity
 public import TDCSG.SmallRadii
