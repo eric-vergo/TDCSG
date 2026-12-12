@@ -1,0 +1,528 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
+-/
+module
+
+public import TDCSG.CriticalRadius.AlgebraicContacts
+public import TDCSG.CriticalRadius.Basic
+
+/-!
+# Unbounded paths in strips
+
+For a directed graph with heights and algebraic centres, a vertex is active when its centre is
+within a prescribed distance of the phase. When the graph admits arbitrarily high translations
+with dense shifts of the centres, an unbounded path at a transcendental radius persists at some
+smaller radius.
+-/
+
+@[expose] public section
+
+open Filter Metric Set
+open scoped Topology
+
+namespace TDCSG.CriticalRadius
+
+/-- A directed graph with algebraic centres and a proper integer height coordinate. -/
+structure StripGraph (V : Type*) where
+  /-- The centre determining whether a vertex is active. -/
+  center : V → ℂ
+  /-- The integer height of a vertex. -/
+  height : V → ℤ
+  /-- The directed edge relation. -/
+  Adj : V → V → Prop
+  /-- A uniform positive upper bound on height increase along an edge. -/
+  step : ℤ
+  /-- The height increase bound is positive. -/
+  step_pos : 0 < step
+  /-- An edge can increase height by at most `step`. -/
+  height_le : ∀ ⦃u v⦄, Adj u v → height v ≤ height u + step
+  /-- Vertices with bounded height and bounded centres form a finite set. -/
+  finite_vertices : ∀ (l L : ℤ) (x : ℂ) (r : ℝ),
+    {v | l ≤ height v ∧ height v ≤ L ∧ dist x (center v) ≤ r}.Finite
+  /-- Each vertex centre is algebraic over the rationals. -/
+  isAlgebraic_center : ∀ v, IsAlgebraic ℚ (center v)
+
+namespace StripGraph
+
+variable {V : Type*} (G : StripGraph V)
+
+/-- A graph automorphism translating all centres and all heights. -/
+structure Translation where
+  /-- The underlying permutation of vertices. -/
+  equiv : V ≃ V
+  /-- The shift of the centres. -/
+  shift : ℂ
+  /-- The shift of the heights. -/
+  rise : ℤ
+  /-- The same shift applies to all centres. -/
+  center_apply : ∀ v, G.center (equiv v) = G.center v + shift
+  /-- The same rise applies to all heights. -/
+  height_apply : ∀ v, G.height (equiv v) = G.height v + rise
+  /-- The vertex permutation preserves edges in both directions. -/
+  adj_iff : ∀ u v, G.Adj (equiv u) (equiv v) ↔ G.Adj u v
+
+/-- Translations approximate any complex shift at arbitrarily large positive heights. -/
+def HasTranslations : Prop :=
+  ∀ (z : ℂ) (ε : ℝ), 0 < ε → ∀ m : ℤ, ∃ T : G.Translation,
+    dist T.shift z < ε ∧ m ≤ T.rise
+
+/-- A finite directed path all of whose vertices satisfy `P`. -/
+inductive Path (P : V → Prop) : V → V → Prop
+  /-- A path consisting of one vertex. -/
+  | nil {v : V} : P v → Path P v v
+  /-- Extend a path by prepending an edge. -/
+  | cons {u v w : V} : P u → G.Adj u v → Path P v w → Path P u w
+
+/-- A vertex is active when its centre is at distance at most `r` from the phase. -/
+def Active (x : ℂ) (r : ℝ) (v : V) : Prop := dist x (G.center v) ≤ r
+
+/-- A vertex connects by active paths to arbitrarily high vertices. -/
+def ReachesUnbounded (x : ℂ) (r : ℝ) (u : V) : Prop :=
+  ∀ L : ℤ, ∃ v, L ≤ G.height v ∧ G.Path (G.Active x r) u v
+
+namespace Path
+
+variable {G} {P Q : V → Prop} {u v w : V}
+
+/-- Every path's initial vertex satisfies its vertex predicate. -/
+theorem source (h : G.Path P u v) : P u := by
+  cases h with
+  | nil hu | cons hu _ _ => exact hu
+
+/-- Every path's terminal vertex satisfies its vertex predicate. -/
+theorem target (h : G.Path P u v) : P v := by
+  induction h with
+  | nil hv => exact hv
+  | cons _ _ _ ih => exact ih
+
+/-- Paths compose by concatenation. -/
+theorem trans (h : G.Path P u v) (h' : G.Path P v w) : G.Path P u w := by
+  induction h with
+  | nil => exact h'
+  | cons hu huv _ ih => exact .cons hu huv (ih h')
+
+/-- A vertex map preserving edges and vertex predicates maps paths to paths. -/
+theorem map (h : G.Path P u v) {f : V → V}
+    (hf : ∀ a b, G.Adj a b → G.Adj (f a) (f b))
+    (hP : ∀ a, P a → Q (f a)) : G.Path Q (f u) (f v) := by
+  induction h with
+  | nil ha => exact .nil (hP _ ha)
+  | cons ha hab _ ih => exact .cons (hP _ ha) (hf _ _ hab) ih
+
+/-- A path remains valid when its vertex predicate is weakened. -/
+theorem mono (h : G.Path P u v) (hP : ∀ a, P a → Q a) : G.Path Q u v :=
+  h.map (f := id) (fun _ _ h ↦ h) hP
+
+/-- Truncating upon first reaching height at least `L` bounds the heights along a path. -/
+theorem exists_bounded_prefix (h : G.Path P u v) {L : ℤ}
+    (hu : G.height u ≤ L + G.step) (hv : L ≤ G.height v) :
+    ∃ w, L ≤ G.height w ∧ G.Path (fun a ↦ P a ∧ G.height a ≤ L + G.step) u w := by
+  induction h with
+  | nil ha => exact ⟨_, hv, .nil ⟨ha, hu⟩⟩
+  | @cons a b c ha hab _ ih =>
+    by_cases hLa : L ≤ G.height a
+    · exact ⟨a, hLa, .nil ⟨ha, hu⟩⟩
+    · obtain ⟨w, hw, hp⟩ := ih (by have := G.height_le hab; omega) hv
+      exact ⟨w, hw, .cons ⟨ha, hu⟩ hab hp⟩
+
+private theorem stays_above_or_exists_last_entrance (h : G.Path P u v) {k : ℤ}
+    (hv : k ≤ G.height v) :
+    G.Path (fun a ↦ P a ∧ k ≤ G.height a) u v ∨
+      ∃ w, k ≤ G.height w ∧ G.height w < k + G.step ∧ G.Path P u w ∧
+        G.Path (fun a ↦ P a ∧ k ≤ G.height a) w v := by
+  induction h with
+  | nil ha => exact Or.inl (.nil ⟨ha, hv⟩)
+  | @cons a b c ha hab _ ih =>
+    obtain hb | ⟨w, hw, hw', hp, htail⟩ := ih hv
+    · by_cases hka : k ≤ G.height a
+      · exact Or.inl (.cons ⟨ha, hka⟩ hab hb)
+      · refine Or.inr ⟨b, hb.source.2, ?_, .cons ha hab (.nil hb.source.1), hb⟩
+        have := G.height_le hab
+        omega
+    · exact Or.inr ⟨w, hw, hw', .cons ha hab hp, htail⟩
+
+/-- A path starting below `k` and ending at or above `k` has a last entrance into the
+heights at least `k`. The entrance vertex has height less than `k + G.step`. -/
+theorem exists_last_entrance (h : G.Path P u v) {k : ℤ}
+    (hu : G.height u < k) (hv : k ≤ G.height v) :
+    ∃ w, k ≤ G.height w ∧ G.height w < k + G.step ∧ G.Path P u w ∧
+      G.Path (fun a ↦ P a ∧ k ≤ G.height a) w v :=
+  (h.stays_above_or_exists_last_entrance hv).resolve_left fun h' ↦ hu.not_ge h'.source.2
+
+end Path
+
+namespace Translation
+
+variable {G} (T : G.Translation)
+
+/-- The activity condition is invariant under simultaneous translation of phase and vertex. -/
+theorem active_iff {x : ℂ} {r : ℝ} {v : V} :
+    G.Active x r (T.equiv v) ↔ G.Active (x - T.shift) r v := by
+  simp only [Active, T.center_apply, dist_eq_norm]
+  abel_nf
+
+/-- Translating a path is equivalent to translating its vertex predicate. -/
+theorem path_iff {P Q : V → Prop} {u v : V} (hP : ∀ a, Q (T.equiv a) ↔ P a) :
+    G.Path Q (T.equiv u) (T.equiv v) ↔ G.Path P u v := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.map (fun a b ↦ (T.adj_iff a b).2) (fun a ↦ (hP a).2)⟩
+  have h' := h.map (f := T.equiv.symm) (Q := P) (fun a b hab ↦
+    (T.adj_iff (T.equiv.symm a) (T.equiv.symm b)).1 (by simpa using hab))
+    (fun a ha ↦ (hP (T.equiv.symm a)).1 (by simpa using ha))
+  simpa using h'
+
+/-- Shifting a last-entrance path down by a translation's rise. -/
+theorem untranslate_tail {x : ℂ} {r : ℝ} {u v : V}
+    (h : G.Path (fun a ↦ G.Active x r a ∧ T.rise ≤ G.height a) u v) :
+    G.Path (fun a ↦ G.Active (x - T.shift) r a ∧ 0 ≤ G.height a) (T.equiv.symm u)
+      (T.equiv.symm v) := by
+  apply (T.path_iff (Q := fun a ↦ G.Active x r a ∧ T.rise ≤ G.height a) ?_).1
+  · simpa using h
+  intro a
+  have hk : T.rise ≤ G.height a + T.rise ↔ 0 ≤ G.height a := by omega
+  rw [T.active_iff, T.height_apply, hk]
+
+end Translation
+
+/-- A source starts at height in `[0, G.step)` and reaches height at least `L` by an active
+path that stays at nonnegative heights. -/
+def sources (x : ℂ) (r : ℝ) (L : ℤ) : Set V :=
+  {u | 0 ≤ G.height u ∧ G.height u < G.step ∧
+    ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ G.Active x r a ∧ 0 ≤ G.height a) u v}
+
+/-- Sources lie in a bounded strip and are finite. -/
+theorem finite_sources (x : ℂ) (r : ℝ) (L : ℤ) : (G.sources x r L).Finite :=
+  (G.finite_vertices 0 G.step x r).subset fun _ ⟨hu, hu', _, _, hp⟩ ↦
+    ⟨hu, hu'.le, hp.source.1⟩
+
+/-- Increasing the target height can only remove sources. -/
+theorem sources_anti {x : ℂ} {r : ℝ} {L M : ℤ} (h : L ≤ M) :
+    G.sources x r M ⊆ G.sources x r L :=
+  fun _ ⟨hu, hu', v, hv, hp⟩ ↦ ⟨hu, hu', v, h.trans hv, hp⟩
+
+/-- At a fixed target height a source can be witnessed using a bounded strip. -/
+theorem mem_sources_iff_exists_bounded_path {x : ℂ} {r : ℝ} {L : ℤ} {u : V}
+    (hL : G.step ≤ L) :
+    u ∈ G.sources x r L ↔ 0 ≤ G.height u ∧ G.height u < G.step ∧
+      ∃ v, L ≤ G.height v ∧
+        G.Path (fun a ↦ (G.Active x r a ∧ 0 ≤ G.height a) ∧ G.height a ≤ L + G.step)
+          u v := by
+  constructor
+  · rintro ⟨hu, hu', v, hv, hp⟩
+    exact ⟨hu, hu', hp.exists_bounded_prefix (by omega) hv⟩
+  · rintro ⟨hu, hu', v, hv, hp⟩
+    exact ⟨hu, hu', v, hv, hp.mono fun _ ha ↦ ha.1⟩
+
+/-- Within a bounded height interval, perturbing the phase slightly does not activate
+any previously inactive vertex. -/
+theorem eventually_active_subset (x : ℂ) (r : ℝ) (l L : ℤ) :
+    ∀ᶠ y in 𝓝 x, ∀ v, l ≤ G.height v → G.height v ≤ L →
+      G.Active y r v → G.Active x r v := by
+  let S := {v | l ≤ G.height v ∧ G.height v ≤ L ∧ dist x (G.center v) ≤ r + 1}
+  have hS : S.Finite := G.finite_vertices l L x (r + 1)
+  have hlocal : ∀ᶠ y in 𝓝 x, ∀ v ∈ S, G.Active y r v → G.Active x r v := by
+    apply hS.eventually_all.2
+    intro v _
+    by_cases h : G.Active x r v
+    · exact Eventually.of_forall fun _ _ ↦ h
+    · have hopen : IsOpen {y : ℂ | r < dist y (G.center v)} :=
+        isOpen_lt continuous_const (continuous_id.dist continuous_const)
+      have hx : x ∈ {y : ℂ | r < dist y (G.center v)} := lt_of_not_ge h
+      filter_upwards [hopen.mem_nhds hx] with y hy hactive
+      exact ((show r < dist y (G.center v) from hy).not_ge hactive).elim
+  filter_upwards [hlocal, ball_mem_nhds x zero_lt_one] with y hy hy' v hv₁ hv₂ hv
+  have hxy : dist x y < 1 := by simpa only [mem_ball, dist_comm] using hy'
+  have hdist := dist_triangle x y (G.center v)
+  have hav : dist y (G.center v) ≤ r := hv
+  exact hy v ⟨hv₁, hv₂, by linarith only [hdist, hxy, hav]⟩ hv
+
+/-- The source set can only lose vertices under sufficiently small phase perturbations. -/
+theorem eventually_sources_subset (x : ℂ) (r : ℝ) {L : ℤ} (hL : G.step ≤ L) :
+    ∀ᶠ y in 𝓝 x, G.sources y r L ⊆ G.sources x r L := by
+  filter_upwards [G.eventually_active_subset x r 0 (L + G.step)] with y hy u hu
+  obtain ⟨hu₁, hu₂, v, hv, hp⟩ := (G.mem_sources_iff_exists_bounded_path hL).1 hu
+  exact ⟨hu₁, hu₂, v, hv, hp.mono fun a ha ↦ ⟨hy a ha.1.2 ha.2 ha.1.1, ha.1.2⟩⟩
+
+private theorem dist_sub_shift (x d y : ℂ) : dist (x - d) y = dist d (x - y) := by
+  rw [dist_comm d, dist_eq_norm, dist_eq_norm]
+  congr 1
+  abel
+
+/-- The terminal part of a path crossing a translation's rise gives a source at the
+corresponding translated phase. -/
+theorem Translation.exists_prefix_to_source {G : StripGraph V} (T : G.Translation)
+    {x : ℂ} {r : ℝ} {u v : V} {P : V → Prop} {L : ℤ} (hL : 0 ≤ L) (hu : G.height u < T.rise)
+    (hv : T.rise + L ≤ G.height v) (hp : G.Path P u v) (hP : ∀ a, P a → G.Active x r a) :
+    ∃ w ∈ G.sources (x - T.shift) r L, G.Path P u (T.equiv w) := by
+  obtain ⟨w, hw, hw', hpre, htail⟩ := hp.exists_last_entrance hu (by omega)
+  have hw_eq := T.height_apply (T.equiv.symm w)
+  have hv_eq := T.height_apply (T.equiv.symm v)
+  simp only [Equiv.apply_symm_apply] at hw_eq hv_eq
+  refine ⟨T.equiv.symm w, ⟨by omega, by omega, T.equiv.symm v, by omega,
+    T.untranslate_tail (htail.mono fun a ha ↦ ⟨hP a ha.1, ha.2⟩)⟩, ?_⟩
+  simpa using hpre
+
+/-- One phase with an unbounded active path supplies sources at every phase and target height. -/
+theorem sources_nonempty (hT : G.HasTranslations) {r : ℝ}
+    (hr : ∃ x u, G.ReachesUnbounded x r u) (x : ℂ) {L : ℤ} (hL : G.step ≤ L) :
+    (G.sources x r L).Nonempty := by
+  obtain ⟨y, u, hu⟩ := hr
+  obtain ⟨ε, hε, hsub⟩ := Metric.eventually_nhds_iff.1 (G.eventually_sources_subset x r hL)
+  obtain ⟨T, hclose, hheight⟩ := hT (y - x) ε hε (G.height u + 1)
+  obtain ⟨v, hv, hp⟩ := hu (T.rise + L)
+  have h₀ := G.step_pos
+  obtain ⟨w, hw, _⟩ := T.exists_prefix_to_source (x := y) (r := r)
+    (by omega) (by omega) hv hp (fun _ h ↦ h)
+  exact ⟨w, hsub (by rwa [dist_sub_shift]) hw⟩
+
+/-- Some neighbourhood has a common source set for all sufficiently high targets. -/
+theorem exists_eventually_sources_eq (r : ℝ) :
+    ∃ x : ℂ, ∃ L : ℤ, G.step ≤ L ∧
+      ∀ᶠ y in 𝓝 x, ∀ M ≥ L, G.sources y r M = G.sources x r L := by
+  classical
+  let P (m : ℕ) := ∃ x : ℂ, ∃ L : ℤ, G.step ≤ L ∧ (G.sources x r L).ncard = m
+  have hex : ∃ m, P m := ⟨_, 0, G.step, le_rfl, rfl⟩
+  obtain ⟨x, L, hL, hmin⟩ := Nat.find_spec hex
+  refine ⟨x, L, hL, ?_⟩
+  filter_upwards [G.eventually_sources_subset x r hL] with y hy M hM
+  have hsub := (G.sources_anti hM).trans hy
+  refine eq_of_subset_of_ncard_le hsub ?_ (G.finite_sources x r L)
+  rw [hmin]
+  exact Nat.find_min' hex ⟨y, M, hL.trans hM, rfl⟩
+
+/-- At a transcendental radius, the phase can be perturbed to deactivate all vertices
+exactly at the radius. -/
+theorem exists_nearby_avoiding_contacts {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
+    (x : ℂ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ y ∈ ball x ε, ∀ v, dist x (G.center v) = r → r < dist y (G.center v) := by
+  let S := (fun v ↦ G.center v - x) '' {v | dist x (G.center v) = r}
+  have hS : S ⊆ sphere 0 r := by
+    rintro _ ⟨v, hv, rfl⟩
+    rw [mem_sphere, dist_zero_right, ← dist_eq_norm, dist_comm]
+    exact hv
+  have hdist : ∀ a ∈ S, ∀ b ∈ S, IsAlgebraic ℚ (dist a b) := by
+    rintro _ ⟨a, _, rfl⟩ _ ⟨b, _, rfl⟩
+    rw [dist_eq_norm, sub_sub_sub_cancel_right, ← dist_eq_norm]
+    exact isAlgebraic_dist (G.isAlgebraic_center a) (G.isAlgebraic_center b)
+  have hex : ∃ q, ∀ a ∈ S, dist q a < r := by
+    by_contra! h
+    exact hr (isAlgebraic_radius_of_pairwise_dist hS h hdist)
+  obtain ⟨q₀, hq₀⟩ := hex
+  let q := q₀ + x
+  have hq (v : V) (hv : dist x (G.center v) = r) : dist q (G.center v) < r := by
+    have h := hq₀ (G.center v - x) ⟨v, hv, rfl⟩
+    convert h using 1
+    rw [dist_eq_norm, dist_eq_norm]
+    congr 1
+    dsimp [q]
+    abel
+  let t := ε / (‖x - q‖ + 1)
+  have hden : 0 < ‖x - q‖ + 1 := by positivity
+  have ht : 0 < t := div_pos hε hden
+  have htt : t * (‖x - q‖ + 1) = ε := div_mul_cancel₀ _ hden.ne'
+  let y := x + t • (x - q)
+  refine ⟨y, mem_ball.2 ?_, ?_⟩
+  · rw [dist_eq_norm, show y - x = t • (x - q) by dsimp [y]; abel, norm_smul,
+      Real.norm_of_nonneg ht.le]
+    linarith only [show t * ‖x - q‖ + t = ε by simpa only [mul_add, mul_one] using htt, ht]
+  · intro v hv
+    have h := hq v hv
+    rw [dist_eq_norm] at hv h ⊢
+    have heq : (1 + t) • (x - G.center v) =
+        (y - G.center v) + t • (q - G.center v) := by
+      change (1 + t) • (x - G.center v) =
+        (x + t • (x - q) - G.center v) + t • (q - G.center v)
+      simp only [add_smul, one_smul, smul_sub]
+      abel
+    have hn := norm_add_le (y - G.center v) (t • (q - G.center v))
+    rw [← heq, norm_smul, norm_smul, Real.norm_of_nonneg (by positivity : 0 ≤ 1 + t),
+      Real.norm_of_nonneg ht.le, hv] at hn
+    nlinarith only [hn, mul_lt_mul_of_pos_left h ht]
+
+/-- Sources persisting at nearby phases have paths through strictly active vertices at the
+original phase. -/
+theorem exists_strict_path_of_eventually_mem_sources {x : ℂ} {r : ℝ} {L : ℤ} {u : V}
+    (hr : ¬ IsAlgebraic ℚ r) (hL : G.step ≤ L)
+    (hu : ∀ᶠ y in 𝓝 x, u ∈ G.sources y r L) :
+    ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ dist x (G.center a) < r) u v := by
+  obtain ⟨ε, hε, hnear⟩ := Metric.eventually_nhds_iff.1
+    (hu.and (G.eventually_active_subset x r 0 (L + G.step)))
+  obtain ⟨y, hy, havoid⟩ := G.exists_nearby_avoiding_contacts hr x hε
+  obtain ⟨_, _, v, hv, hp⟩ :=
+    (G.mem_sources_iff_exists_bounded_path hL).1 (hnear (mem_ball.1 hy)).1
+  refine ⟨v, hv, hp.mono fun a ha ↦ ?_⟩
+  exact ((hnear (mem_ball.1 hy)).2 a ha.1.2 ha.2 ha.1.1).lt_of_ne
+    fun h ↦ (havoid a h).not_ge ha.1.1
+
+/-- A strictly active path remains active at a smaller radius for all phases near the original
+phase. -/
+theorem Path.exists_lt_eventually_active {G : StripGraph V} {x : ℂ} {r : ℝ} {u v : V}
+    (h : G.Path (fun a ↦ dist x (G.center a) < r) u v) :
+    ∃ s < r, ∀ᶠ y in 𝓝 x, G.Path (G.Active y s) u v := by
+  have hvertex (a : V) (ha : dist x (G.center a) < r) :
+      ∃ s < r, ∀ᶠ y in 𝓝 x, G.Active y s a := by
+    obtain ⟨s, hs₁, hs₂⟩ := exists_between ha
+    have hopen : IsOpen {y : ℂ | dist y (G.center a) < s} :=
+      isOpen_lt (continuous_id.dist continuous_const) continuous_const
+    have he : ∀ᶠ y in 𝓝 x, dist y (G.center a) < s := hopen.mem_nhds hs₁
+    exact ⟨s, hs₂, he.mono fun _ hy ↦ hy.le⟩
+  induction h with
+  | @nil a ha =>
+    obtain ⟨s, hs, ht⟩ := hvertex a ha
+    exact ⟨s, hs, ht.mono fun _ h ↦ .nil h⟩
+  | @cons a b c ha hab _ ih =>
+    obtain ⟨s, hs, ht⟩ := hvertex a ha
+    obtain ⟨s', hs', ht'⟩ := ih
+    refine ⟨max s s', max_lt hs hs', ?_⟩
+    filter_upwards [ht, ht'] with y hy hy'
+    exact .cons (hy.trans (le_max_left _ _)) hab (hy'.mono fun _ hz ↦ hz.trans (le_max_right _ _))
+
+/-- A bridge is an active path to a translated source, whose untranslated phase belongs to
+the prescribed set of phases. -/
+def HasBridge (B : Set ℂ) (S : Set V) (x : ℂ) (r : ℝ) (u : V) : Prop :=
+  ∃ T : G.Translation, 1 ≤ T.rise ∧ x - T.shift ∈ B ∧
+    ∃ v ∈ S, G.Path (G.Active x r) u (T.equiv v)
+
+/-- Bridges persist when the radius increases. -/
+theorem HasBridge.mono {G : StripGraph V} {B : Set ℂ} {S : Set V}
+    {x : ℂ} {s t : ℝ} {u : V} (h : G.HasBridge B S x s u) (hst : s ≤ t) :
+    G.HasBridge B S x t u := by
+  obtain ⟨T, hT, hx, v, hv, hp⟩ := h
+  exact ⟨T, hT, hx, v, hv, hp.mono fun _ ha ↦ ha.trans hst⟩
+
+/-- If every source has an active bridge at every phase in a set, then each source reaches
+arbitrarily high vertices. -/
+theorem reachesUnbounded_of_forall_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
+    (hS : ∀ u ∈ S, 0 ≤ G.height u)
+    (h : ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x r u) {x : ℂ} (hx : x ∈ B)
+    {u : V} (hu : u ∈ S) : G.ReachesUnbounded x r u := by
+  have height_reachable (N : ℕ) : ∀ x ∈ B, ∀ u ∈ S,
+      ∃ v, (N : ℤ) ≤ G.height v ∧ G.Path (G.Active x r) u v := by
+    induction N with
+    | zero =>
+      intro x hx u hu
+      obtain ⟨_, _, _, _, _, hp⟩ := h x hx u hu
+      exact ⟨u, hS u hu, .nil hp.source⟩
+    | succ N ih =>
+      intro x hx u hu
+      obtain ⟨T, hT, hx', w, hw, hp⟩ := h x hx u hu
+      obtain ⟨v, hv, hpath⟩ := ih (x - T.shift) hx' w hw
+      refine ⟨T.equiv v, ?_, hp.trans ((T.path_iff fun _ ↦ T.active_iff).2 hpath)⟩
+      rw [T.height_apply]
+      omega
+  intro L
+  obtain ⟨v, hv, hp⟩ := height_reachable L.toNat x hx u hu
+  exact ⟨v, by omega, hp⟩
+
+/-- Local bridges at radii below `r` give a common smaller radius on a compact set of
+phases and a finite set of sources. -/
+theorem exists_uniform_lt_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
+    (hB : IsCompact B) (hS : S.Finite) (hS' : S.Nonempty)
+    (h : ∀ x ∈ B, ∀ u ∈ S, ∃ s < r, ∀ᶠ y in 𝓝 x, G.HasBridge B S y s u) :
+    ∃ s < r, ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x s u := by
+  classical
+  let U (s : Iio r) := interior {x | ∀ u ∈ S, G.HasBridge B S x (s : ℝ) u}
+  have hmono : Monotone U := fun _ _ hs ↦ interior_mono fun _ hx u hu ↦ (hx u hu).mono hs
+  have hcover : B ⊆ ⋃ s, U s := by
+    intro x hx
+    have := hS.fintype
+    have : Nonempty S := let ⟨u, hu⟩ := hS'; ⟨⟨u, hu⟩⟩
+    choose s hs hnear using fun u : S ↦ h x hx u u.2
+    obtain ⟨u, _, hu⟩ := Finset.exists_max_image Finset.univ s Finset.univ_nonempty
+    refine mem_iUnion.2 ⟨⟨s u, hs u⟩, mem_interior_iff_mem_nhds.2 (hS.eventually_all.2 ?_)⟩
+    intro v hv
+    exact (hnear ⟨v, hv⟩).mono fun _ hy ↦ hy.mono (hu ⟨v, hv⟩ (Finset.mem_univ _))
+  have hdir : Directed (· ⊆ ·) U := by
+    intro s t
+    exact ⟨⟨max (s : ℝ) t, max_lt s.2 t.2⟩, hmono (le_max_left _ _),
+      hmono (le_max_right _ _)⟩
+  have : Nonempty (Iio r) := ⟨⟨r - 1, by simp⟩⟩
+  obtain ⟨s, hs⟩ := hB.elim_directed_cover U (fun _ ↦ isOpen_interior) hcover hdir
+  exact ⟨s, s.2, fun x hx ↦ interior_subset (hs hx)⟩
+
+/-- A common source set on an open ball can be continued at a smaller radius uniformly
+on the closed ball of half the radius. -/
+theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
+    (hr : ¬ IsAlgebraic ℚ r) {a : ℂ} {ε : ℝ} (hε : 0 < ε) {L : ℤ} (hL : G.step ≤ L)
+    (hstable : ∀ x ∈ ball a ε, ∀ M ≥ L, G.sources x r M = G.sources a r L)
+    (hS : (G.sources a r L).Nonempty) :
+    ∃ s < r, ∀ x ∈ closedBall a (ε / 2), ∀ u ∈ G.sources a r L,
+      G.HasBridge (closedBall a (ε / 2)) (G.sources a r L) x s u := by
+  let S := G.sources a r L
+  have hρ : 0 < ε / 2 := by positivity
+  have hρε : ε / 2 < ε := by linarith
+  apply G.exists_uniform_lt_hasBridge (isCompact_closedBall _ _) (G.finite_sources a r L) hS
+  intro x hx u hu
+  have hx' : x ∈ ball a ε := (closedBall_subset_ball hρε) hx
+  obtain ⟨T, hd, hk⟩ := hT (x - a) (ε / 2) hρ G.step
+  have hL' : L ≤ T.rise + L := by have := G.step_pos; omega
+  have hmem : ∀ᶠ y in 𝓝 x, u ∈ G.sources y r (T.rise + L) := by
+    filter_upwards [isOpen_ball.mem_nhds hx'] with y hy
+    rw [hstable y hy _ hL']
+    exact hu
+  obtain ⟨v, hv, hp⟩ := G.exists_strict_path_of_eventually_mem_sources hr (hL.trans hL') hmem
+  have hu' : G.height u < G.step := hu.2.1
+  obtain ⟨w, hw, hpref⟩ := T.exists_prefix_to_source (x := x) (r := r)
+    (by have := G.step_pos; omega) (hu'.trans_le hk) hv hp (fun _ ha ↦ ha.le)
+  have hphase : x - T.shift ∈ ball a (ε / 2) := by
+    rwa [mem_ball, dist_sub_shift]
+  have hwS : w ∈ S := by
+    rw [hstable _ (ball_subset_ball hρε.le hphase) _ le_rfl] at hw
+    exact hw
+  obtain ⟨s, hs, hnear⟩ := hpref.exists_lt_eventually_active
+  have hopen : IsOpen {y : ℂ | y - T.shift ∈ ball a (ε / 2)} :=
+    isOpen_ball.preimage (continuous_id.sub continuous_const)
+  have hnear' : ∀ᶠ y in 𝓝 x, y - T.shift ∈ ball a (ε / 2) := hopen.mem_nhds hphase
+  refine ⟨s, hs, ?_⟩
+  filter_upwards [hnear, hnear'] with y hy hy'
+  exact ⟨T, by have := G.step_pos; omega, ball_subset_closedBall hy', w, hwS, hy⟩
+
+/-- Active paths to arbitrarily large heights persist below a transcendental radius. -/
+theorem isAlgebraic_or_exists_lt_reachesUnbounded (hT : G.HasTranslations) {r : ℝ}
+    (hr : ∃ x u, G.ReachesUnbounded x r u) :
+    IsAlgebraic ℚ r ∨ ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
+  by_cases hr' : IsAlgebraic ℚ r
+  · exact Or.inl hr'
+  right
+  obtain ⟨a, L, hL, hstable⟩ := G.exists_eventually_sources_eq r
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 hstable
+  have hS := G.sources_nonempty hT hr a hL
+  obtain ⟨s, hs, hbridge⟩ := G.exists_uniform_bridge_on_closedBall hT hr' hε hL
+    (fun _ hx ↦ hball (mem_ball.1 hx)) hS
+  obtain ⟨u, hu⟩ := hS
+  exact ⟨s, hs, a, u, G.reachesUnbounded_of_forall_hasBridge
+    (S := G.sources a r L) (fun _ hv ↦ hv.1) hbridge (mem_closedBall_self (by positivity)) hu⟩
+
+/-- An orbit model with finite fibres and unbounded active reach at the critical radius certifies
+its algebraicity. -/
+theorem isAlgebraic_criticalRadius (hT : G.HasTranslations) (n : ℕ) (eval : ℂ → V → ℂ)
+    (hfinite : ∀ x y : ℂ, {v | eval x v = y}.Finite)
+    (hedge : ∀ (x : ℂ) (s : ℝ) ⦃u v : V⦄, G.Active x s u → G.Active x s v →
+      G.Adj u v → eval x v ∈ orbit n n s s (eval x u))
+    (hr : ∃ x u, G.ReachesUnbounded x (criticalRadius n) u) :
+    IsAlgebraic ℚ (criticalRadius n) := by
+  obtain ha | ⟨s, hs, x, u, hu⟩ := G.isAlgebraic_or_exists_lt_reachesUnbounded hT hr
+  · exact ha
+  exfalso
+  refine hs.not_ge (criticalRadius_le (infinite_GG_of_infinite_orbit (p := eval x u) ?_))
+  intro hfin
+  have hEval {v w : V} (hp : G.Path (G.Active x s) v w) :
+      eval x w ∈ orbit n n s s (eval x v) := by
+    induction hp with
+    | nil => exact mem_orbit_self _ _ _ _ _
+    | cons hv hvw hp ih =>
+      obtain ⟨g, hg, hg'⟩ := ih
+      rw [← hg']
+      exact apply_mem_orbit hg (hedge x s hv hp.source hvw)
+  let A := {v | eval x v ∈ orbit n n s s (eval x u)}
+  have hA : A.Finite := by
+    refine (hfin.biUnion fun y _ ↦ hfinite x y).subset ?_
+    intro v hv
+    exact mem_iUnion₂.2 ⟨eval x v, hv, rfl⟩
+  obtain ⟨L, hL⟩ := (hA.image G.height).bddAbove
+  obtain ⟨v, hv, hp⟩ := hu (L + 1)
+  exact (lt_of_lt_of_le (lt_add_one L) hv).not_ge (hL ⟨v, hEval hp, rfl⟩)
+
+end StripGraph
+
+end TDCSG.CriticalRadius
