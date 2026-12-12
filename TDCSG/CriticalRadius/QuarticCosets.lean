@@ -130,19 +130,15 @@ theorem finrank_cyclotomicField_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
   rw [cyclotomicField, IntermediateField.adjoin.finrank (hq.isIntegral hn').tower_top,
     ← cyclotomic_eq_minpoly_rat hq hn', natDegree_cyclotomic]
 
-private theorem exists_irrational_real_mem_cyclotomicField {n : ℕ} (hn : n ≠ 0)
-    (hdegree : 2 < n.totient) : ∃ α : ℝ, Irrational α ∧ (α : ℂ) ∈ cyclotomicField n := by
+/-- The sum of a rotation factor and its inverse is irrational when the rotation field
+has degree greater than two. -/
+theorem irrational_two_mul_re_factor {n : ℕ} (hdegree : 2 < n.totient) :
+    Irrational (2 * (Letter.factor n .a).re) := by
+  have hn : n ≠ 0 := (Nat.zero_lt_of_lt (hdegree.trans_le n.totient_le)).ne'
   let q := Letter.factor n .a
   have hq : q ≠ 0 := Complex.exp_ne_zero _
-  have hqK : q ∈ cyclotomicField n := IntermediateField.subset_adjoin _ _ (mem_singleton _)
-  have hconj : conj q = q⁻¹ := by
-    apply ((mul_eq_one_iff_inv_eq₀ hq).1 ?_).symm
-    simp [Complex.mul_conj', show ‖q‖ = 1 from Letter.norm_factor n .a]
-  let α : ℝ := (q + conj q).re
-  have hreal : (α : ℂ) = q + q⁻¹ := by
-    rw [← hconj]
-    apply Complex.ext <;> simp [α]
-  refine ⟨α, ?_, hreal ▸ add_mem hqK (inv_mem hqK)⟩
+  have hreal : ((2 * q.re : ℝ) : ℂ) = q + q⁻¹ := by
+    rw [Complex.inv_eq_conj (Letter.norm_factor n .a), Complex.add_conj]
   -- If the trace is rational, the rotation satisfies a monic quadratic over `ℚ`.
   by_contra hirr
   obtain ⟨t, ht⟩ := exists_rat_of_not_irrational hirr
@@ -160,6 +156,14 @@ private theorem exists_irrational_real_mem_cyclotomicField {n : ℕ} (hn : n ≠
   rw [← cyclotomic_eq_minpoly_rat (isPrimitiveRoot_factor hn) (Nat.pos_of_ne_zero hn),
     natDegree_cyclotomic] at hle
   exact (not_lt_of_ge hle) hdegree
+
+private theorem exists_irrational_real_mem_cyclotomicField {n : ℕ} (hdegree : 2 < n.totient) :
+    ∃ α : ℝ, Irrational α ∧ (α : ℂ) ∈ cyclotomicField n := by
+  let q := Letter.factor n .a
+  have hq : q ∈ cyclotomicField n := IntermediateField.subset_adjoin _ _ (mem_singleton _)
+  refine ⟨2 * q.re, irrational_two_mul_re_factor hdegree, ?_⟩
+  rw [← Complex.add_conj, ← Complex.inv_eq_conj (Letter.norm_factor n .a)]
+  exact add_mem hq (inv_mem hq)
 
 /-- At orders `5`, `8`, `10`, and `12`, an infinite-range switch walk at any radius visits
 infinitely many cosets of every dense complex subgroup with a proper integer height. -/
@@ -216,7 +220,7 @@ theorem infinite_coset_range_of_mem_quartic_orders {n : ℕ}
     · change ‖(z.1 : ℂ) - (z₀.1 : ℂ)‖ ≤ 2 * r
       rw [← dist_eq_norm, ← hi, ← hj, two_mul]
       exact (dist_triangle (a i) p (a j)).trans (add_le_add (dist_comm p _ ▸ hactive i) (hactive j))
-  obtain ⟨α, hα, hαK⟩ := exists_irrational_real_mem_cyclotomicField hn₀ (by simp [hdegree])
+  obtain ⟨α, hα, hαK⟩ := exists_irrational_real_mem_cyclotomicField (n := n) (by simp [hdegree])
   let : FiniteDimensional ℚ K :=
     IntermediateField.adjoin.finiteDimensional
       ((isPrimitiveRoot_factor hn₀).isIntegral (Nat.pos_of_ne_zero hn₀)).tower_top
