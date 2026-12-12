@@ -294,7 +294,8 @@ private theorem apply_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p x : ℂ} {g : 
   obtain ⟨q, hq, hx⟩ := mem_iUnion₂.1 hx
   exact mem_iUnion₂.2 ⟨q, hq, apply_mem_orbit hg hx⟩
 
-private theorem permA_pow_physical {n k : ℕ} {r : ℝ} {z : ℂ} (hz : ‖z‖ ≤ r / 2) :
+/-- Powers of the left generator act by rotation in folded coordinates. -/
+theorem permA_pow_physical {n k : ℕ} {r : ℝ} {z : ℂ} (hz : ‖z‖ ≤ r / 2) :
     (permA n r ^ k) (physical z) = physical (Letter.factor n .a ^ k * z) := by
   rw [Equiv.Perm.coe_pow, show (permA n r : ℂ → ℂ) = diskRotation n leftCenter r from rfl,
     iterate_diskRotation_of_mem (physical_mem_leftDisk.2 hz), iterate_rotation]
@@ -306,6 +307,15 @@ theorem factor_pow_mul_zeta_pow (n k : ℕ) :
     Letter.factor n .a ^ k * zeta n ^ k = 1 := by
   rw [← mul_pow, factor_mul_zeta, one_pow]
 
+/-- In the frame of the corresponding disk rotation, a valid switch is negation. -/
+theorem permA_pow_physical_step {n k : ℕ} {r : ℝ} {z : ℂ} (hz : ‖z‖ ≤ r / 2)
+    (hw : ‖step n k z‖ ≤ r / 2) :
+    (permA n r ^ k) (physical (step n k z)) = -(permA n r ^ k) (physical z) := by
+  rw [permA_pow_physical hz, permA_pow_physical hw, step_apply, mul_sub,
+    factor_pow_mul_zeta_pow]
+  unfold physical
+  ring
+
 /-- A folded switch with both endpoints in the disk preserves the symmetrized orbit. -/
 theorem step_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} (hn : n ≠ 0)
     (hz : ‖z‖ ≤ r / 2) (hw : ‖step n k z‖ ≤ r / 2)
@@ -313,12 +323,7 @@ theorem step_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} (hn : n ≠ 
     physical (step n k z) ∈ symmetrizedOrbit n r p := by
   let g := permA n r ^ k
   have hg : g ∈ GG n n r r := pow_mem (permA_mem_GG n n r r) k
-  have he : g (physical (step n k z)) = -g (physical z) := by
-    dsimp only [g]
-    rw [permA_pow_physical hz, permA_pow_physical hw, step_apply, mul_sub,
-      factor_pow_mul_zeta_pow]
-    unfold physical
-    ring
+  have he : g (physical (step n k z)) = -g (physical z) := permA_pow_physical_step hz hw
   have hm := apply_mem_symmetrizedOrbit (inv_mem hg)
     (neg_mem_symmetrizedOrbit hn (apply_mem_symmetrizedOrbit hg h))
   rw [← he] at hm

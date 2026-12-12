@@ -45,24 +45,33 @@ private theorem wordValid_add {n : ℕ} {w : List ℕ} {s ε : ℝ} {z x : ℂ}
     rw [hstep]
     exact ih hw.2 (by simpa only [norm_neg] using hx)
 
-private theorem norm_zeta_pow (n k : ℕ) : ‖zeta n ^ k‖ = 1 := by
+/-- Every power of the positive rotation factor has norm one. -/
+theorem norm_zeta_pow (n k : ℕ) : ‖zeta n ^ k‖ = 1 := by
   simp only [norm_pow, FoldedWalk.zeta, Letter.norm_factor, one_pow]
+
+/-- Within the available radius margin, an even folded word preserves offsets from its
+rotated starting point. -/
+theorem rotated_word_offset {n j : ℕ} {r s : ℝ} {x : ℂ} {w : List ℕ}
+    (hw : Even w.length) (hvalid : FoldedWalk.WordValid n s w (zeta n ^ j / 2))
+    (hx : ‖x‖ ≤ r / 2 - s) :
+    FoldedWalk.WordValid n (r / 2) w (zeta n ^ j * (1 / 2 + x)) ∧
+      FoldedWalk.word n w (zeta n ^ j * (1 / 2 + x)) =
+        FoldedWalk.word n w (zeta n ^ j / 2) + zeta n ^ j * x := by
+  have hvalid' := wordValid_add hvalid (show ‖zeta n ^ j * x‖ ≤ r / 2 - s by
+    rwa [norm_mul, norm_zeta_pow, one_mul])
+  rw [add_sub_cancel] at hvalid'
+  have harg : zeta n ^ j / 2 + zeta n ^ j * x = zeta n ^ j * (1 / 2 + x) := by ring
+  rw [harg] at hvalid'
+  exact ⟨hvalid', by rw [← harg, word_add, hw.neg_one_pow, one_mul]⟩
 
 private theorem rotated_word_mem_iff {n j : ℕ} {r s : ℝ} {seed x : ℂ} {w : List ℕ}
     (hn : n ≠ 0) (hw : Even w.length)
     (hvalid : FoldedWalk.WordValid n s w (zeta n ^ j / 2)) (hx : ‖x‖ ≤ r / 2 - s) :
     physical (FoldedWalk.word n w (zeta n ^ j / 2) + zeta n ^ j * x) ∈
       symmetrizedOrbit n r seed ↔ 2 * x ∈ symmetrizedOrbit n r seed := by
-  have hvalid' := wordValid_add hvalid (show ‖zeta n ^ j * x‖ ≤ r / 2 - s by
-    rwa [norm_mul, norm_zeta_pow, one_mul])
-  rw [add_sub_cancel] at hvalid'
-  have harg : zeta n ^ j / 2 + zeta n ^ j * x = zeta n ^ j * (1 / 2 + x) := by ring
-  rw [harg] at hvalid'
+  obtain ⟨hvalid', hword⟩ := rotated_word_offset hw hvalid hx
   have hnorm : ‖(1 / 2 : ℂ) + x‖ ≤ r / 2 := by
     simpa only [norm_mul, norm_zeta_pow, one_mul] using hvalid'.norm_le
-  have hword : FoldedWalk.word n w (zeta n ^ j * (1 / 2 + x)) =
-      FoldedWalk.word n w (zeta n ^ j / 2) + zeta n ^ j * x := by
-    rw [← harg, word_add, hw.neg_one_pow, one_mul]
   have hphys : physical (1 / 2 + x) = 2 * x := by unfold physical; ring
   rw [← hword, FoldedWalk.word_mem_symmetrizedOrbit_iff hn hvalid',
     FoldedWalk.rotate_mem_symmetrizedOrbit_iff hnorm, hphys]
