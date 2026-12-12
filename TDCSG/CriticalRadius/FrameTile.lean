@@ -109,13 +109,14 @@ private theorem norm_smul_add_smul_le {a b : ℝ} {v w : ℂ}
         (mul_le_mul_of_nonneg_right hb.2 (norm_nonneg _))
     _ = 2 * (‖v‖ + ‖w‖) := by rw [mul_add]
 
-private theorem FrameShift.exists_reduce_coeff {n : ℕ} {s r a b : ℝ} {p v w : ℂ}
-    (h : FrameShift n s p v) (hn : n ≠ 0) (hr : 2 * (‖v‖ + ‖w‖) ≤ r - s)
+private theorem exists_reduce_coeff {P : Set ℂ} {R a b : ℝ} {v w : ℂ}
+    (h : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - v‖ ≤ R → x ∈ P → x - v ∈ P)
+    (hR : 2 * (‖v‖ + ‖w‖) ≤ R)
     (ha : a ∈ Icc 0 2) (hb : b ∈ Icc 0 2)
-    (hmem : p + (a • v + b • w) ∈ orbit n n r r p) :
+    (hmem : a • v + b • w ∈ P) :
     ∃ (a' : ℝ) (i : ℤ), a' ∈ Icc 0 1 ∧
       a' • v + b • w = a • v + b • w - i • v ∧
-      p + (a' • v + b • w) ∈ orbit n n r r p := by
+      a' • v + b • w ∈ P := by
   by_cases hale : a ≤ 1
   · exact ⟨a, 0, ⟨ha.1, hale⟩, by simp, hmem⟩
   · have ha' : a - 1 ∈ Icc 0 1 := ⟨by linarith [lt_of_not_ge hale], by linarith [ha.2]⟩
@@ -123,24 +124,27 @@ private theorem FrameShift.exists_reduce_coeff {n : ℕ} {s r a b : ℝ} {p v w 
       rw [sub_smul, one_smul]
       abel
     have ha'' : a - 1 ∈ Icc 0 2 := ⟨ha'.1, ha'.2.trans (by norm_num)⟩
-    have hnext := h.neg.add_mem_orbit hn ((norm_smul_add_smul_le ha hb).trans hr)
-      (by rw [← sub_eq_add_neg, ← he]; exact (norm_smul_add_smul_le ha'' hb).trans hr) hmem
-    rw [← sub_eq_add_neg, ← he] at hnext
+    have hnext := h ((norm_smul_add_smul_le ha hb).trans hR)
+      (by rw [← he]; exact (norm_smul_add_smul_le ha'' hb).trans hR) hmem
+    rw [← he] at hnext
     exact ⟨a - 1, 1, ha', by simpa only [one_zsmul] using he, hnext⟩
 
-/-- A parallelogram certificate gives an infinite orbit once the radius margin allows both
-coefficients to reach two before reducing them back to the unit interval. -/
-theorem FrameTile.infinite_orbit {n : ℕ} {s r : ℝ} {p v w d : ℂ} (h : FrameTile n s p v w d)
-    (hn : n ≠ 0) (hr : s + 2 * (‖v‖ + ‖w‖) ≤ r) : (orbit n n r r p).Infinite := by
-  have hmargin : 2 * (‖v‖ + ‖w‖) ≤ r - s := by linarith only [hr]
+/-- A set containing zero is infinite if adding the tile displacement and subtracting
+either side preserve membership whenever both endpoints have norm at most the margin. -/
+theorem FrameTile.infinite_of_closed_under_shifts {n : ℕ} {s R : ℝ} {p v w d : ℂ}
+    (h : FrameTile n s p v w d) (hR : 2 * (‖v‖ + ‖w‖) ≤ R) {P : Set ℂ} (h0 : 0 ∈ P)
+    (hv : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - v‖ ≤ R → x ∈ P → x - v ∈ P)
+    (hw : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - w‖ ≤ R → x ∈ P → x - w ∈ P)
+    (hd' : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x + d‖ ≤ R → x ∈ P → x + d ∈ P) :
+    P.Infinite := by
   have hc {a : ℝ} (ha : a ∈ Icc 0 1) : a ∈ Icc 0 2 := ⟨ha.1, ha.2.trans (by norm_num)⟩
   obtain ⟨t, u, ht, hu, hd⟩ := h.exists_smul_add_smul
   have hiter (k : ℕ) : ∃ (a b : ℝ) (i j : ℤ), a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧
-      p + (a • v + b • w) ∈ orbit n n r r p ∧
+      a • v + b • w ∈ P ∧
       k • d = (a • v + b • w) + i • v + j • w := by
     induction k with
     | zero =>
-      exact ⟨0, 0, 0, 0, by simp, by simp, by simpa using mem_orbit_self n n r r p, by simp⟩
+      exact ⟨0, 0, 0, 0, by simp, by simp, by simpa using h0, by simp⟩
     | succ k ih =>
       obtain ⟨a, b, i, j, ha, hb, hmem, heq⟩ := ih
       have hat : a + t ∈ Icc 0 2 :=
@@ -150,12 +154,11 @@ theorem FrameTile.infinite_orbit {n : ℕ} {s r : ℝ} {p v w d : ℂ} (h : Fram
       have hnext : (a + t) • v + (b + u) • w = a • v + b • w + d := by
         rw [hd, add_smul, add_smul]
         abel
-      have hmem' := h.shift_d.add_mem_orbit hn
-        ((norm_smul_add_smul_le (hc ha) (hc hb)).trans hmargin)
-        (hnext ▸ (norm_smul_add_smul_le hat hbu).trans hmargin) hmem
+      have hmem' := hd' ((norm_smul_add_smul_le (hc ha) (hc hb)).trans hR)
+        (hnext ▸ (norm_smul_add_smul_le hat hbu).trans hR) hmem
       rw [← hnext] at hmem'
-      obtain ⟨a', i', ha', hei, hmi⟩ := h.shift_v.exists_reduce_coeff hn hmargin hat hbu hmem'
-      obtain ⟨b', j', hb', hej, hmj⟩ := h.shift_w.exists_reduce_coeff hn
+      obtain ⟨a', i', ha', hei, hmi⟩ := exists_reduce_coeff hv hR hat hbu hmem'
+      obtain ⟨b', j', hb', hej, hmj⟩ := exists_reduce_coeff hw
         (by rwa [add_comm ‖w‖ ‖v‖]) hbu (hc ha') (by simpa only [add_comm] using hmi)
       refine ⟨a', b', i + i', j + j', ha', hb', by simpa only [add_comm] using hmj, ?_⟩
       have hej' : a' • v + b' • w = a' • v + (b + u) • w - j' • w := by
@@ -163,12 +166,12 @@ theorem FrameTile.infinite_orbit {n : ℕ} {s r : ℝ} {p v w d : ℂ} (h : Fram
       rw [succ_nsmul, heq, add_zsmul, add_zsmul, hej', hei, hnext]
       abel
   choose a b i j _ _ hmem heq using hiter
-  let f (k : ℕ) := p + (a k • v + b k • w)
+  let f (k : ℕ) := a k • v + b k • w
   have hne {l m : ℕ} (hlm : l < m) : f l ≠ f m := by
     intro hsame
-    have he : a l • v + b l • w = a m • v + b m • w := add_left_cancel hsame
+    change a l • v + b l • w = a m • v + b m • w at hsame
     apply h.nat_smul_ne (m - l) (Nat.sub_pos_of_lt hlm) (i m - i l) (j m - j l)
-    rw [sub_nsmul _ hlm.le, heq m, heq l, ← he, sub_zsmul, sub_zsmul]
+    rw [sub_nsmul _ hlm.le, heq m, heq l, ← hsame, sub_zsmul, sub_zsmul]
     abel
   have hf : Function.Injective f := by
     intro l m he
@@ -177,6 +180,24 @@ theorem FrameTile.infinite_orbit {n : ℕ} {s r : ℝ} {p v w d : ℂ} (h : Fram
     · exact hlm
     · exact (hne hlm he.symm).elim
   exact (infinite_range_of_injective hf).mono (range_subset_iff.2 hmem)
+
+/-- A parallelogram certificate gives an infinite orbit once the radius margin allows both
+coefficients to reach two before reducing them back to the unit interval. -/
+theorem FrameTile.infinite_orbit {n : ℕ} {s r : ℝ} {p v w d : ℂ} (h : FrameTile n s p v w d)
+    (hn : n ≠ 0) (hr : s + 2 * (‖v‖ + ‖w‖) ≤ r) : (orbit n n r r p).Infinite := by
+  let P := {x : ℂ | p + x ∈ orbit n n r r p}
+  have hsub {q : ℂ} (hq : FrameShift n s p q) ⦃x : ℂ⦄ (hx : ‖x‖ ≤ r - s)
+      (hxq : ‖x - q‖ ≤ r - s) (hmem : x ∈ P) : x - q ∈ P := by
+    simpa only [P, mem_ofPred_eq, ← sub_eq_add_neg] using
+      hq.neg.add_mem_orbit hn hx (sub_eq_add_neg x q ▸ hxq) hmem
+  have hP : P.Infinite := h.infinite_of_closed_under_shifts (R := r - s) (P := P)
+    (by linarith only [hr])
+    (by simpa only [P, mem_ofPred_eq, add_zero] using mem_orbit_self n n r r p)
+    (hsub h.shift_v) (hsub h.shift_w)
+    (fun {x} hx hxd hmem ↦ h.shift_d.add_mem_orbit (r := r) (x := x) (q := p) hn hx hxd hmem)
+  exact (hP.image (add_right_injective p).injOn).mono (by
+    rintro _ ⟨x, hx, rfl⟩
+    exact hx)
 
 /-- The radius certified by an algebraic frame radius is algebraic. -/
 theorem FrameTile.isAlgebraic_radius {n : ℕ} {s : ℝ} {p v w d : ℂ}

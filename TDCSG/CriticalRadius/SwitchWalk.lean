@@ -26,7 +26,9 @@ open scoped Real
 
 namespace TDCSG.CriticalRadius
 
-private theorem exists_injective_walk {α : Type*} {R : α → α → Prop} {x : α}
+/-- A point that reaches infinitely many vertices in a finitely branching relation starts
+an infinite injective walk. -/
+theorem SwitchWalk.exists_injective_walk {α : Type*} {R : α → α → Prop} {x : α}
     (hfinite : ∀ x, {y | R x y}.Finite) (hinfinite : {y | ReflTransGen R x y}.Infinite) :
     ∃ f : ℕ → α, f 0 = x ∧ Function.Injective f ∧ ∀ i, R (f i) (f (i + 1)) := by
   classical
@@ -90,22 +92,29 @@ private theorem factor_pow_mem_nthRootsFinset {n : ℕ} (hn : n ≠ 0) (k : ℕ)
   exact (mem_nthRootsFinset (Nat.pos_of_ne_zero hn) _).2
     (by rw [pow_right_comm, hq, one_pow])
 
+/-- At a nonzero order, a switch from a fixed pair of centres has finitely many targets. -/
+theorem SwitchWalk.finite_targets {n : ℕ} (hn : n ≠ 0) (u : ℂ × ℂ) :
+    {v : ℂ × ℂ | v.2 ∈ DiskCenter ∧
+      ∃ k : ℕ, Letter.factor n .a ^ k * (v.1 - u.1) = v.2 - u.2}.Finite := by
+  let q := Letter.factor n .a
+  let g (t : DiskCenter × ↥(nthRootsFinset n (1 : ℂ))) : ℂ × ℂ :=
+    (u.1 + ((t.1 : ℂ) - u.2) / (t.2 : ℂ), t.1)
+  refine (finite_range g).subset ?_
+  rintro v ⟨hc, k, hk⟩
+  have hroot := factor_pow_mem_nthRootsFinset hn k
+  refine ⟨(⟨v.2, hc⟩, ⟨q ^ k, hroot⟩), Prod.ext ?_ rfl⟩
+  have hq : q ^ k ≠ 0 := ne_zero_of_mem_nthRootsFinset one_ne_zero hroot
+  change u.1 + (v.2 - u.2) / q ^ k = v.1
+  rw [← hk, mul_div_cancel_left₀ _ hq, add_sub_cancel]
+
 private theorem finite_switchAdj {n : ℕ} {p : ℂ} {r : ℝ} (hn : n ≠ 0)
     (u : SwitchVertex p r) : {v | switchAdj n u v}.Finite := by
-  let q := Letter.factor n .a
-  let f (v : SwitchVertex p r) : ℂ × DiskCenter := (v.1, v.2)
-  let g (t : DiskCenter × ↥(nthRootsFinset n (1 : ℂ))) : ℂ × DiskCenter :=
-    ((u.1 : ℂ) + ((t.1 : ℂ) - (u.2 : ℂ)) / (t.2 : ℂ), t.1)
-  refine Finite.of_finite_image (f := f) ((finite_range g).subset ?_) (fun v _ w _ h ↦ ?_)
-  · rintro _ ⟨v, ⟨k, hk⟩, rfl⟩
-    have hroot := factor_pow_mem_nthRootsFinset hn k
-    refine ⟨(v.2, ⟨q ^ k, hroot⟩), Prod.ext ?_ rfl⟩
-    have hq : q ^ k ≠ 0 := ne_zero_of_mem_nthRootsFinset one_ne_zero hroot
-    change (u.1 : ℂ) + ((v.2 : ℂ) - (u.2 : ℂ)) / q ^ k = (v.1 : ℂ)
-    change q ^ k * ((v.1 : ℂ) - (u.1 : ℂ)) = (v.2 : ℂ) - (u.2 : ℂ) at hk
-    rw [← hk, mul_div_cancel_left₀ _ hq, add_sub_cancel]
-  · obtain ⟨ha, hc⟩ := Prod.mk.inj h
-    exact Prod.ext (Subtype.ext ha) hc
+  let f (v : SwitchVertex p r) : ℂ × ℂ := (v.1, v.2)
+  refine Finite.of_finite_image (f := f)
+    ((SwitchWalk.finite_targets hn (f u)).subset ?_) (fun v _ w _ h ↦ ?_)
+  · rintro _ ⟨v, hv, rfl⟩
+    exact ⟨v.2.2, hv⟩
+  · exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
 
 /-- At a nonzero order, the switch equation allows only finitely many displacements. -/
 theorem finite_range_switch_displacement {n : ℕ} {a c : ℕ → ℂ} (hn : n ≠ 0)
@@ -146,7 +155,7 @@ theorem exists_injective_switch_walk_in_range {n : ℕ} {p : ℂ} {r : ℝ} {a c
     apply hinf ((hfin.image (fun w ↦ (w.1 : ℂ))).subset ?_)
     rintro _ ⟨i, rfl⟩
     exact ⟨v i, hreach i, rfl⟩
-  obtain ⟨w, _, hwinj, hw⟩ := exists_injective_walk
+  obtain ⟨w, _, hwinj, hw⟩ := SwitchWalk.exists_injective_walk
     (fun x ↦ (finite_switchAdj hn x).subset fun y hy ↦ hy.1) hR
   let a' (i : ℕ) : ℂ := (w i).1
   let c' (i : ℕ) : ℂ := (w i).2
@@ -158,19 +167,24 @@ theorem exists_injective_switch_walk_in_range {n : ℕ} {p : ℂ} {r : ℝ} {a c
     obtain ⟨j, hj⟩ := (hw i).2.1
     exact ⟨j, congrArg (fun t : SwitchVertex p r ↦ ((t.1 : ℂ), (t.2 : ℂ))) hj⟩
 
-private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+/-- A point with an infinite orbit belongs to at least one of the two disks. -/
+theorem SwitchWalk.exists_active_center_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
     (hp : (orbit n n r r p).Infinite) :
-    ∃ u : SwitchVertex p r, (u.1 : ℂ) = (u.2 : ℂ) ∧
-      {v | ReflTransGen (switchAdj n) u v}.Infinite := by
+    ∃ c : DiskCenter, dist p (c : ℂ) ≤ r := by
   have hpD : p ∈ diskUnion r r := by
     by_contra h
     refine hp ((finite_singleton p).subset ?_)
     rintro _ ⟨g, hg, rfl⟩
     exact mem_singleton_iff.2 (apply_eq_of_notMem_diskUnion hg h)
-  obtain ⟨c, hc⟩ : ∃ c : DiskCenter, dist p (c : ℂ) ≤ r := by
-    rcases hpD with h | h
-    · exact ⟨⟨leftCenter, by simp⟩, mem_closedBall.1 h⟩
-    · exact ⟨⟨rightCenter, by simp⟩, mem_closedBall.1 h⟩
+  rcases hpD with h | h
+  · exact ⟨⟨leftCenter, by simp⟩, mem_closedBall.1 h⟩
+  · exact ⟨⟨rightCenter, by simp⟩, mem_closedBall.1 h⟩
+
+private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (hp : (orbit n n r r p).Infinite) :
+    ∃ u : SwitchVertex p r, (u.1 : ℂ) = (u.2 : ℂ) ∧
+      {v | ReflTransGen (switchAdj n) u v}.Infinite := by
+  obtain ⟨c, hc⟩ := SwitchWalk.exists_active_center_of_infinite_orbit hp
   let u : SwitchVertex p r := (⟨c, hc⟩, c)
   refine ⟨u, rfl, fun hfin ↦ hp ?_⟩
   let W : Set (SwitchVertex p r) := {v | ReflTransGen (switchAdj n) u v}
@@ -218,7 +232,7 @@ theorem exists_infinite_switch_walk_of_infinite_orbit {n : ℕ} {r : ℝ} {p : �
       (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
       ∀ i, c (i + 1) ≠ c i := by
   obtain ⟨u, hu₀, hu⟩ := exists_infinite_switch_reach hn hp
-  obtain ⟨v, hv₀, hvinj, hv⟩ := exists_injective_walk (finite_switchAdj hn) hu
+  obtain ⟨v, hv₀, hvinj, hv⟩ := SwitchWalk.exists_injective_walk (finite_switchAdj hn) hu
   let a (i : ℕ) : ℂ := (v i).1
   let c (i : ℕ) : ℂ := (v i).2
   refine ⟨a, c, ?_, ?_, fun i ↦ (v i).2.2, fun i ↦ (v i).1.2, hv, ?_⟩
