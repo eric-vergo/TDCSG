@@ -346,13 +346,11 @@ line contact arguments still give persistence with the extra phase coordinates?
 
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
    switch walk at the critical radius implies algebraicity if the covering subgroup has a
-   proper integer height. For a dense subgroup the proof gives three contacts in twice
-   the integral rotation ring on a critical circle. This conditionally rules out the dense
-   case at the order-seven candidate. For a nondense subgroup a refinement gives shifts
-   along an algebraic line, and a phase perturbation preserves unbounded paths below a
-   transcendental radius. Can every remaining order be handled by constructing a switch
-   walk with a finite coset cover and a proper integer height?
-   [Proof and Lean references](strip-persistence.md)
+   proper integer height. Every larger radius has such a cover. At the order-seven
+   candidate, the contact obstruction would exclude both dense and nondense covers if the
+   candidate were critical. Can other orders be handled by constructing a switch walk with
+   a finite coset cover and a proper integer height at the critical radius?
+   [Threshold and order-seven equivalence](coset-threshold.md)
 
    **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
    parallel line slices, the switches act as partial translations on intervals. Integrate
@@ -397,3 +395,63 @@ line contact arguments still give persistence with the extra phase coordinates?
    Admissibility of the induced words remains open.
    [Three-reflection reduction](../TDCSG/CriticalRadius/ThreeReflections.lean) ·
    [Four-word certificate](seven-upper.md)
+
+10. **Homothetic covers from substitution blocks.** Suppose a labelled infinite walk
+    reproduces itself by expanding each occurrence of a label $k$ into a fixed block
+    of labels. If a vertex at $a_i$ with label $k$ gives a vertex at $b+t a_i$ at each
+    place of the block, with $b$ and $0<t<1$ depending only on $k$ and that place,
+    group the vertices by equal label. For each source label and block place, its
+    affine image of the source set lies in the target label's set. Every vertex
+    belongs to an image or to a finite initial set if only finitely many vertices
+    precede the expanded blocks. These are the conditions for a finite homothetic
+    cover.
+
+    At order seven, two expansions in the certificate charts have linear part
+    $(eM)^2=e^2$, since $M=-C$ with $C$ complex conjugation. Check whether the
+    expanded paths give one compatible labelled infinite switch walk whose block
+    positions satisfy the required rule. Applying the critical-radius theorem
+    would additionally require a walk at the critical radius.
+    [Four-word certificate](seven-upper.md#domains-and-induction) ·
+    [Homothetic cover criterion](homothetic-walk.md)
+
+11. **Collinear sequences inside homothetic covers.** In a finite homothetic cover
+    of an infinite set, start with an infinite member and follow incoming maps
+    from infinite members. At least one such map is available at each step, since
+    there are finitely many images and exceptions. A repeated member gives a cycle
+    whose composed positive contraction maps that infinite member into itself.
+    Iterating from a point distinct from the contraction's fixed point gives
+    infinitely many bounded, distinct points on one real line. If a finite family of
+    dense proper-height cosets covered them, one coset would contain infinitely
+    many of the points. Subtract one of them to obtain an infinite bounded
+    intersection of its subgroup with a line through zero, which the dense
+    subgroup theorem excludes. Explore this compatibility obstruction in Lean.
+    [Dense subgroup theorem](../TDCSG/CriticalRadius/DenseHeight.lean) ·
+    [Homothetic cover criterion](homothetic-walk.md)
+
+12. **Average signed switches at order seven.** A finite-coset injective walk at
+    radius $r$ visits boundedly many states per integer height. Use the height of
+    the difference from the assigned coset representative. For two vertices with
+    the same label and height the centre difference belongs to the kernel and has
+    norm at most $2r$. Properness bounds the number of distinct centres with that
+    label and height, and each centre has at most two states.
+
+    Extend the subgroup height to an additive map on $\mathbb C$ with values in
+    $\mathbb Q$, first by division on the rational span and then by a basis
+    extension. The walk's height changes are then linear combinations of the
+    signed switch counts along the seven root directions, up to a bounded correction
+    from the finitely many representatives. If all seven signed counts have zero
+    limiting average, the assigned heights grow sublinearly. The number of states
+    visited through vertex $m$ would then be sublinear in $m$, since the entire
+    range of heights through $m$ has sublinear width. Thus one signed count has
+    positive limsup of its absolute average.
+
+    Rotate the pulled-back centres and phase by powers of $q$ to reduce to one
+    observable. It counts $+2$ on a rightward switch and $-2$ on a leftward switch
+    when $a_{i+1}-a_i=c_{i+1}-c_i$, and gives zero on every other switch. Proving
+    zero average for every candidate walk would rule out the injective cover
+    furnished at the candidate by a strictly smaller critical radius. One possible
+    test is to approximate the observable uniformly by differences
+    $f(w)-f(v)$ of bounded functions on the normalized disk graph, since such
+    differences telescope along a walk. This is a prospective direction outside
+    Lean.
+    [Supercritical cover and order-seven equivalence](coset-threshold.md)
