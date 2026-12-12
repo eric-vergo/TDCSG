@@ -10,10 +10,11 @@ scaling gives the limiting squared displacement
 $$
 A=\frac{115-57\theta_1+75\theta_2}{4},\qquad \sqrt A=1.62357803128285\ldots.
 $$
-This gives a candidate for the critical radius. Proving equality requires
-finiteness at every smaller radius and an infinite orbit at $\sqrt A$.
-Lean defines this candidate, proves it algebraic, and shows that equality
-would give two disjoint infinite strict orbits in one full orbit at the critical radius.
+The [four-word construction](seven-upper.md) gives an infinite orbit at
+$\sqrt A$, so $\mathrm{criticalRadius}(7)\le\sqrt A$. Proving equality
+requires finiteness at every smaller radius. Lean defines this candidate,
+proves it algebraic, and shows that equality would give two disjoint infinite
+strict orbits in one full orbit at the critical radius.
 [Lean candidate and split condition](../TDCSG/CriticalRadius/SplitExamples.lean)
 
 ## The three thresholds
@@ -131,9 +132,9 @@ rescaling by $e$, as in the [order-eight proof](proofs/critical-radius-n8.md#23-
 used words of at most 384 switches and allowed the physical chord in
 either disk. Interval pruning with compositions of at most 65 maps
 left no family. The 1452-switch witness itself includes a section of
-1126 switches without a visit to either chart of that chord. Longer
-words and additional chords remain possible routes to an infinite-orbit
-certificate.
+1126 switches without a visit to either chart of that chord. The
+[upper-bound certificate](seven-upper.md) uses the repeated visits to
+other boundary charts.
 
 ## A self-similar interval walk
 
@@ -289,11 +290,11 @@ family. This search used the full intervals found for the maps.
 Restrictions to smaller intervals or returns through additional
 charts remain possible.
 
-The interval proof describes an abstract graph. The successful
-words realize parts of it, and the midpoint obstructions rule out
-the indicated full-interval realizations. A connection that would
-prove an infinite normalized walk at $\sqrt A/2$, or bound all
-walks at smaller radii, remains open.
+The successful words realize parts of the abstract interval walk, and
+the midpoint obstructions rule out the indicated full-interval
+realizations. The [upper-bound proof](seven-upper.md) uses substitutions
+between boundary charts. The interval comparison leaves open whether
+all normalized components are finite at every smaller radius.
 
 ## Projected corrections below the candidate radius
 
@@ -427,9 +428,9 @@ Lean kernel. An attempt to generate a certificate at $r=1.62$ reached the
 For the boundary seed $x$ above, the exact search exhausts the orbit at
 $r=1.623$ after 97,982 points. The same seed reaches the cap of 600,000 at
 $r=1.623574$ (the published estimate), $r=1.623577$, and $r=\sqrt A$. These caps
-give lower bounds on orbit size only. The three threshold calculations do
-not yet provide a sharp all-seed lower bound or a proved upper bound near
-$\sqrt A$.
+give lower bounds on orbit size. The [four-word certificate](seven-upper.md)
+supplies the upper bound $\sqrt A$. The sharp all-seed lower bound
+remains open.
 
 ## Reproduction
 
