@@ -3,11 +3,13 @@
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 For matching rotation orders, a finite coset cover of the pulled-back centers of an
-infinite normalized switch walk at the critical radius bounds the degree of the squared
+infinite-range normalized switch walk at the critical radius bounds the degree of the squared
 radius over the rotation field by two when each covering subgroup has a proper integer height.
-A dense subgroup gives three contacts on a critical circle. For a nondense subgroup, small
-shifts along a line give an obstruction to moving the phase line. If the squared critical
-radius lies in the rotation field, either case gives two contacts with a center in that field.
+A cover by cosets of different subgroups gives a new walk at the same radius covered by
+finitely many cosets of one of those subgroups. A single dense covering subgroup gives three
+contacts on a critical circle. For a nondense covering subgroup, small shifts along a line give
+an obstruction to moving the phase line. If the squared critical radius lies in the rotation
+field, either case gives two contacts with a center in that field.
 
 ## The coset walk
 
