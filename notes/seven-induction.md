@@ -3,11 +3,10 @@
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 The [four-word certificate](seven-upper.md) gives an infinite orbit at the
-candidate normalized radius $R$. The tests below look for a converse
-by inducing on successively smaller regions of the folded walk. The
-reduction to three partial involutions is exact. Lean proves that descent
-would give the lower bound once a window satisfies the finiteness and
-first-return conditions below.
+candidate normalized radius $R$. Lean gives a lower-bound criterion based
+on first returns to two contact neighborhoods. Exact interval searches
+outside Lean give explicit failures of lifting for several windows,
+including failures on the infinite component of the first contact.
 
 ## Reduction to an intersection of three disks
 
@@ -54,8 +53,8 @@ On $M_r$, $D$ can be replaced by $A,C$. For $\operatorname{Im}z\ge0$
 and $z,Dz\in M_r$, the point $Az=C(Dz)$ lies in the lens and is at
 most as far from $\zeta$ as $Dz$. Use $A$ followed by $C$.
 For $\operatorname{Im}z\le0$, $Cz\in M_r$ by the same distance
-comparison. Use $C$ followed by $A$. The tests kept $D$ so paths
-could use the short edge.
+comparison. Use $C$ followed by $A$. The tests keep $D$ as a short
+edge and write $B$ for $B_1$ in words and chart formulas.
 
 ## Tests in the four certificate charts
 
@@ -90,32 +89,23 @@ made outside-gate exploration reach the 6,000-state cap on 215 of
 ## Descent near the critical contacts
 
 Set $M=M_R$, $\alpha=\zeta^2u$ for the boundary seed $u$ in
-[the certificate](seven-upper.md), and $\beta=B_1\alpha$. Numerically,
+[the certificate](seven-upper.md), and $\beta=B\alpha$. Numerically,
 $\alpha=0.786987118+0.199129812i$ and
 $\beta=0.646364399+0.491135898i$. Both are on the circle centered at
-zero. Use
+zero. Lean proves that $\alpha$ belongs to $M$ and that its component
+under the four moves on $M$ is infinite.
+[`Seven.inductionContact_mem_region` and `Seven.infinite_reachOn_inductionContact`](../TDCSG/CriticalRadius/SevenUpper.lean)
+
+The contact chart is
 $$
 T(x)=\alpha-e\zeta^4\overline{x-\alpha}.
 $$
+Write $d(z)=\min(|z-\alpha|,|z-\beta|)$ for the contact height.
 For a region $V\subset M$, stop a walk at visits to
-$M\cap(T(V)\cup B_1T(V))$. A hit in $T(V)$ gives $T^{-1}z$.
-A hit in $B_1T(V)$ gives $T^{-1}B_1z$. All tested windows had
-disjoint copies in the two contact charts.
-
-A proof by descent would require finite components outside the
-window. It would also require every first return to lift to a
-coarse path on $M$ between the descaled endpoints. Such a lift
-must enlarge distance from the contacts. Put
-$d(z)=\min(|z-\alpha|,|z-\beta|)$. If a fine walk avoids
-$d<\epsilon$, descaling moves each returned endpoint at least
-$\epsilon/e$ away from $\alpha$. The window shape $V$ must also
-keep the descaled endpoint away from $\beta$. A sufficient lift
-bound is that all coarse vertices satisfy
-$$
-d(z)\ge\min(d(x),d(y),\mu)
-$$
-for descaled endpoints $x,y$ and a fixed $\mu>0$ no larger than the
-distance from $V$ to $\beta$.
+$W=M\cap(T(V)\cup BT(V))$. A hit in $T(V)$ gives $T^{-1}z$ in chart
+0. A hit in $BT(V)$ gives $T^{-1}Bz$ in chart 1. Lean permits a choice
+of preimage when the copies overlap and bounds each fiber by two.
+[`Seven.inductionChart` and `ThreeReflections.exists_windowRescale`](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
 Lean's `ReachOn.finite_of_firstReturn` proves one descent step. The
 initial outside excursion reaches finitely many first gate hits because
@@ -123,8 +113,9 @@ the graph has finite degree. Their images reach finitely many vertices
 in the coarse graph, and each image has finitely many gate preimages.
 All remaining vertices lie in outside components reached from neighbors
 of those preimages. `FirstReturnDescent.finite_reachOn` iterates this
-argument from height $t>0$ by $t\mapsto\min(\mu,t/e)$ until it reaches
-the cutoff. [First-return descent](../TDCSG/CriticalRadius/FirstReturn.lean)
+argument from height $t>0$ by $t\mapsto\min(\mu,\kappa t)$ with
+$\kappa>1$ until it reaches the cutoff.
+[First-return descent](../TDCSG/CriticalRadius/FirstReturn.lean)
 
 Every vertex in $M_r$ for $r<R$ satisfies $d\ge R-r$ by the triangle
 inequality. In Lean, `region n s` takes the physical radius $s$, so
@@ -134,21 +125,31 @@ physical radius $s<r$. The general criterion
 outer polygon, provided every smaller disk region lies in a positive
 height subset. [Lower-bound criteria](../TDCSG/CriticalRadius/FirstReturn.lean)
 
-For the exact order-seven contacts and contraction above,
-`Seven.criticalRadius_eq_candidate_of_firstReturnWindow` proves
-equality with the physical candidate $2R$ if a window $V\subseteq M$
-stays at distance at least $\mu>0$ from $\beta$ and satisfies these
-three conditions with the chosen descaling map.
+For the order-seven chart above,
+`Seven.criticalRadius_eq_candidate_of_pruned_firstReturnWindow` proves
+equality with $2R$ if $V\subseteq M$ stays at distance at least $\mu>0$
+from $\beta$, and the chosen descaling satisfies the following conditions
+for some $1<\kappa\le 1/e$.
 
-1. All components in $M$ outside the two contracted window copies are finite.
+1. All components in $M\setminus W$ are finite.
 2. All components in $M\cap\{d\ge\mu\}$ are finite.
-3. Every first return from $p$ to $q$ lifts in $M$ between the descaled
-   endpoints with height at least $\min(\mu,d(p)/e,d(q)/e)$.
+3. Every first return from $p$ to $q$ in an infinite component of $M$
+   lifts between the descaled endpoints in
+   $M\cap\{d\ge\min(\mu,\kappa\min(d(p),d(q)))\}$.
 
-Lean proves a preimage map exists for any window, including when the
-copies overlap. For any chosen map the gate fibers have at most two points,
-and a hit $p$ descales to height at least $\min(\mu,d(p)/e)$.
-[Two-window criterion](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
+The version `Seven.criticalRadius_eq_candidate_of_firstReturnWindow`
+asks for all first returns with $\kappa=1/e$. The general pruned theorem
+also applies to $T^2(x)=\alpha+e^2(x-\alpha)$, with contraction $e^2$.
+[`FirstReturnDescent.of_pruned` and the height iteration](../TDCSG/CriticalRadius/FirstReturn.lean) ·
+[Two-window criteria](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
+
+Even a lift into the unrestricted graph on $M$ has a necessary
+condition. If $\alpha$ is a gate point and its descaling fixes it, every
+other gate point in its component must descale into the component of
+$\alpha$. Split a walk from $\alpha$ at consecutive gate visits and
+concatenate the lifts. Every segment lies in the infinite fine component.
+[`ReachOn.map_of_firstReturn`](../TDCSG/CriticalRadius/FirstReturn.lean) ·
+[`Seven.reachOn_inductionContact_of_firstReturn`](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
 On a $12\times12$ grid the full shape $V=M$ gave five missed coarse
 endpoints among 118 nontrivial returned pairs. Four misses originate near
@@ -168,7 +169,7 @@ approximations, using regular tangents and additional tangents to
 $D_R(0)$ at $\alpha,\beta$, to $D_R(1)$ at $A\alpha,A\beta$, and to
 $D_R(\zeta)$ at $B_1A\alpha,B_1A\beta$, gave additional misses.
 
-## Adaptive windows
+## Sampled adaptive windows
 
 For the adaptive tests use the same real-part cut at $0.4$ and
 remove the open $\beta$-ball of radius $0.07$. Keep a point of
@@ -212,7 +213,7 @@ in the table reached the 60,000-state cap. These grid searches
 started in $T(V)$, so the table omits first returns that start in
 $B_1T(V)$ and reach a gate before visiting $T(V)$.
 
-## Exact first-return obstructions
+## Exact first-return obstructions from other seeds
 
 An integer-interval replay gives the following examples. Words are read
 from left to right, using $B$ for $B_1$. Each row has a unique preimage
@@ -259,6 +260,147 @@ areas at its listed sides. All replayed guard comparisons resolve
 strictly. Exhaustion for the last two rows checks 6,868 candidate
 matrices, including the 3,584 admissible states. In the height
 subset $d\ge0.01$ the same starts reach 414 admissible states.
+
+The full-window and two adaptive examples have finite fine components
+even when exploration continues past every gate hit. Start the affine
+search at the indicated fine point and omit the gate test. Every accepted
+image and rejected neighbor has a strict disk comparison. Pairwise
+disjoint coordinate boxes certify the count of distinct vertices. The
+minimum radial margin of the rejected neighbors bounds the displacement
+of the fine seed for which the affine trap still proves finiteness.
+
+| Case | Fine vertices | Affine states tested | Finiteness radius in fine coordinates, rounded down |
+| --- | ---: | ---: | ---: |
+| Full window $M$ | 21,616 | 41,328 | 0.000004516551 |
+| Adaptive windows, both words from the same fine point | 6,832 | 12,992 | 0.000027844869 |
+
+These bounds certify finiteness. Preservation of the geometric graph
+also requires excluding collisions between affine images as the fine
+seed varies. The pruned criterion permits discarding these finite fine
+components.
+
+## Exact obstructions on the infinite contact component
+
+Use $V\subseteq M$ with the common trims
+$\operatorname{Re}x,\operatorname{Re}Bx\ge0.4$ and
+$|x-\beta|\ge0.07$. A size gate adds the requirement that the
+four-move component of $x$ on $M$ have more than the given number
+of distinct vertices. An actual-hit gate with parameter $\eta$ requires
+finding a vertex with $d\le\eta$ among the first 60,000 discoveries in
+the coarse breadth-first search from $x$, including the root. The
+near-contact gate accepts a hit at $\eta=0.04$ or a component
+with more than 800 vertices.
+
+All fine walks below start at $\alpha$. At both ends of each walk
+the valid inverse chart is unique because the alternate inverse falls
+strictly outside one of the three disks. The initial inverse fixes
+$\alpha$ at both scales. The point $\alpha$ passes the trims, every
+size gate, and each actual-hit test with a hit at index zero. Each
+coarse endpoint in the next two tables passes the trims and lies in an
+exhausted component disjoint from both contacts. The necessary
+unrestricted lift therefore fails for any gate accepting the endpoints,
+also when the lift requirement is pruned to infinite fine components.
+The listed walks may contain intermediate gate visits.
+
+In the tables, an integer tuple $p$ denotes $\sum_{j=0}^6p_j\zeta^j/4$.
+Here $\alpha$ is `(3,6,-2,6,-3,6,0)` and $\beta$ is
+`(8,5,2,8,-1,8,0)`. All indices are zero-based discovery indices.
+The computations in this section use exact arithmetic and outward
+interval comparisons outside Lean.
+
+| Fine index at scale $T$ | Length | Chart | Fine numerator | Coarse numerator | Coarse size | Minimum $d$ (rounded) | Coarse hit index and threshold |
+| ---: | ---: | ---: | --- | --- | ---: | ---: | --- |
+| 74 | 18 | 1 | `(3,0,-2,5,-4,0,0)` | `(1,5,-3,6,-5,5,0)` | 28 | 0.0965482148569 | — |
+| 444 | 62 | 1 | `(-14,-1,-22,-2,-6,-23,0)` | `(0,5,-8,10,-9,4,0)` | 70 | 0.0862988661920 | — |
+| 4,630 | 219 | 1 | `(-59,-2,-40,-25,-24,-44,0)` | `(-1,15,-9,14,-9,13,0)` | 330 | 0.0229667172073 | 5 at 0.04 |
+| 156,394 | 1,338 | 1 | `(-50,1,14,-82,30,-37,0)` | `(-12,27,-20,2,5,0,0)` | 8,414 | 0.0025826297133 | 414 at 0.004 |
+| 172,889 | 1,407 | 1 | `(-204,-103,-70,-204,-21,-236,0)` | `(-61,22,-54,-2,-35,-22,0)` | 3,596 | 0.0032075750235 | 156 at 0.004 |
+| 172,940 | 1,407 | 1 | `(-195,3,-126,-163,29,-211,0)` | `(-20,40,-59,34,-16,-5,0)` | 8,270 | 0.0023482108152 | 156 at 0.004 |
+| 713,652 | 2,709 | 0 | `(-152,180,-223,196,-214,103,0)` | `(63,-47,90,-29,35,23,0)` | 8,270 | 0.0023482108152 | 0 at 0.004 |
+
+The first row rules out the trims alone. The second rules out adding
+size greater than 28. The third rules out size greater than 200 and
+the near-contact gate. Each of the last four rules out size greater
+than 500 and actual hits at 0.01 or 0.004. Their minimum heights
+exceed 0.001. The final coarse root attains its component's minimum.
+
+| Scale | Fine index | Length | Chart | Fine numerator | Coarse numerator | Coarse size | Coarse hit indices at 0.01 / 0.004 / 0.001 |
+| --- | ---: | ---: | ---: | --- | --- | ---: | --- |
+| $T$ | 6,560,509 | 7,875 | 1 | `(-987,-178,-596,-585,-272,-880,0)` | `(-105,123,-145,102,-113,49,0)` | 762,712 | 110 / 110 / 3,007 |
+| $T^2$ | 6,196,634 | 7,655 | 1 | `(844,-87,662,288,275,596,0)` | `(-61,22,-54,-2,-35,-22,0)` | 3,596 | 156 / 156 / — |
+| $T^2$ | 6,196,950 | 7,655 | 1 | `(1031,287,671,538,399,961,0)` | `(-20,40,-59,34,-16,-5,0)` | 8,270 | 156 / 156 / — |
+
+The scale $T$ example also rules out size greater than 10,000 and
+actual hits at 0.001, separately or together. Its minimum height is in
+$[0.000277474348939,0.000277474349240]$ at coarse index 67,473. The
+hit at index 3,007 already meets the bounded gate. The scale $T^2$
+examples rule out size greater than 500 and actual hits at 0.01 or
+0.004 at that scale. Their coarse roots agree with the two $T$ rows at
+indices 172,889 and 172,940. In each case the intermediate inverse
+$T^{-1}B$ gives the $B$ image of the corresponding fine endpoint at
+scale $T$. The minimum heights at scale $T^2$ lie in
+$[0.003207575023447,0.003207575023474]$ and
+$[0.002348210815171,0.002348210815219]$, respectively.
+
+### Joint predicates at both scales
+
+Consider a gate that requires the trims and a coarse test at both
+$T^{-1}$ and $T^{-2}$ in the same chart, and uses the first inverse for
+the lift. At fine index 180,283 and length 1,433, the fine numerator
+is `(227,24,214,101,48,256,0)` and chart 0 is unique at both scales.
+
+| Inverse | Coarse numerator | Coarse size | Coarse hit indices at 0.01 / 0.004 / 0.001 |
+| --- | --- | ---: | --- |
+| $T^{-1}$ | `(28,19,8,58,-35,64,0)` | 8,270 | 156 / 156 / — |
+| $T^{-2}$ | `(19,8,18,13,0,28,0)` | Infinite | 289 / 289 / 290 |
+
+The first component exhausts without either contact. The second reaches
+a contact at index 290, which certifies infinitude. Both images pass
+the trims. This rules out requiring both sizes to exceed 500 or both
+components to hit at threshold 0.01 or 0.004 when the lift uses $T^{-1}$.
+Requiring size greater than 10,000 or an actual hit at 0.001 at the
+second inverse still accepts this witness if the first inverse keeps
+one of those weaker predicates. Requiring the first inverse also to
+hit 0.001 excludes this particular witness.
+
+### Replaying contact walks and coarse components
+
+Use breadth-first search with a FIFO, starting with the numerator for
+$\alpha$ at index zero. In the order `ABCD`, the moves on a numerator
+$p$ give $4-\bar p$, $\zeta\bar p$, $\bar p$, and $4-p$. Normalize
+products by reducing exponents modulo seven and subtracting the last
+coefficient from every coefficient, using $1+\zeta+\cdots+\zeta^6=0$.
+The normalized tuple uniquely identifies each point. Assign each
+new admissible tuple the next index when it enters the queue. Record
+its parent and letter to recover its path. Stop after discovering
+index 6,560,509 to obtain all the listed walks. To save memory, keep
+discovery sets for only the previous, current, and next depth layers
+because the graph is undirected.
+
+For each disk test compare $(p-4c)\overline{(p-4c)}$ to
+$16|\alpha|^2$ for $c=0,1,\zeta$. Check equality with normalized
+coefficients. For a strict sign, bisect the unique root $\theta$ of
+$\theta^3+\theta^2-2\theta-1=0$ in $[1,2]$ and enclose
+$\zeta=\theta/2+i\sqrt{1-\theta^2/4}$ and its powers using outward
+integer arithmetic. The independent replay uses a $2^{-54}$ grid for
+the powers and resolves all disk comparisons by interval sign or
+exact equality. Apply the same test to every prefix and to both
+inverse charts at each endpoint.
+
+Use $e^{-1}=1+4\theta+2\theta^2$, which follows from the cubic, and
+$T^{-1}z=\alpha-e^{-1}\zeta^4\overline{z-\alpha}$. Compose the inverse
+twice for $T^{-2}$ and apply $B$ before the inverse in chart 1. At each
+coarse root check the three trims and start a new `ABCD` search using
+the same disk test. Exhaust the finite components and check all their
+tuples against the contact tuples. For a bounded hit compare the two
+squared contact distances to $\eta^2$ at the listed discovery index.
+For the infinite joint component, a prefix through more than 500
+discoveries and through the contact hit suffices.
+
+In a sample of the first 60,000,000 fine discoveries from $\alpha$,
+the trimmed $T^2$ images gave no finite coarse component of size
+greater than 10,000 or with a hit at 0.001. The sample covers this
+prefix of one component and uses numerical height estimates.
 
 ## Finite covers for the cutoff
 
@@ -331,6 +473,39 @@ enlargements of $Q$. For a three-disk region, such a cover gives a strict
 lower bound for an attained critical radius.
 [`forall_finite_reachOn_iff_frontier`, `forall_finite_reachOn_iff_frontier_finiteBallCover`, and `lt_criticalRadius_of_frontier_finiteBallCover`](../TDCSG/CriticalRadius/BallCover.lean)
 
+### Outside traps near the contacts
+
+An exact interval search proves outside finiteness for starts in the
+closed $0.0001$-balls about the contacts for the following scale $T$
+gates. Start an affine search at $\alpha$ on the three fine disks
+expanded by $\delta=0.0001$. Keep images with possible membership.
+Cut a branch when either chart certifies membership in the gate for
+every fine perturbation in the $\delta$-ball about that image. The
+search at $\alpha$ overcounts all outside walks from nearby points
+by the isometry argument. Reflection $B$ gives the same result at
+$\beta$.
+
+| Gate beyond the common trims | Retained affine states | Tested affine states | Uniform gate cuts |
+| --- | ---: | ---: | ---: |
+| None | 74 | 144 | 4 |
+| Size greater than 28 | 526 | 1,008 | 3 |
+| Size greater than 200 or, in a separate test, greater than 500 | 1,130 | 2,164 | 4 |
+| Near 0.04 or size greater than 800 | 1,130 | 2,164 | 4 |
+| Actual hit at 0.01 | 1,130 | 2,164 | 4 |
+
+To check a uniform cut, let $h=\delta/e$. Test both inverse charts
+with the real-part thresholds and the $\beta$ exclusion radius
+increased by $h$. Run the coarse search on the disks of radius $R-h$,
+requiring strict inclusion at every accepted image. For a size witness,
+greedily collect images with coordinate boxes separated by more than
+$2h$ in at least one coordinate from each previously collected box.
+For a near witness, require height strictly below $\eta-h$. For the
+actual-hit gate, also count possible discoveries through the witness
+depth on disks expanded to radius $R+h$. The uniform witnesses have
+depth at most 64, with at most 436 possible discoveries through that
+depth. This certifies a bounded hit for the whole perturbation ball.
+These traps address outside finiteness locally around the contacts.
+
 ## Smaller exact domain for further tests
 
 Since $C$ is partial, one can induce once more on
@@ -348,9 +523,8 @@ further stop the word as soon as it reaches $N_r$.
 The contact $\alpha$ lies on a 15-move $A,B_1$ segment between the
 points $0.646364399-0.009561279i$ and
 $0.604473698-0.029734777i$ of $N_R$. This gives two smaller chart
-neighborhoods to test. Proving a uniform cover of the outside
-components and all returned pairs, including window boundaries,
-would turn a successful sample into a lower-bound certificate. Each
-fixed word can be checked on a region specified by its disk predicates.
-A finite cover would need to account for the predicates of the adaptive
-window as well as those of the allowed moves.
+neighborhoods to test. Each fixed word can be checked on a region
+specified by its disk predicates. A lower-bound certificate needs
+outside finiteness and lifting over the full domains, including window
+boundaries. One approach is to keep the induced return edges and seek
+closure under descaling. [Reduced graph direction](ideas.md#other-open-questions)

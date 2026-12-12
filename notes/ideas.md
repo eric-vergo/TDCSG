@@ -180,11 +180,20 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 ## Other open questions
 
 **Strip persistence in higher rank.** For a lifted lattice walk confined to a bounded tube
-around an irrational line, try adding its bounded transverse coordinates to the phase space
-of the [strip model](strip-persistence.md). First restrict to the rational envelope, the
-smallest subspace spanned by rational vectors that contains the line. Its image in the
-physical plane is either the plane or a line in an algebraic direction. Can the dense and
-line contact arguments still give persistence with the extra phase coordinates?
+around an irrational line, first restrict to the rational envelope, the smallest subspace
+spanned by rational vectors that contains the line. Its image in the physical plane is
+either the plane or a line in an algebraic direction. Include the centers of bounded
+transverse windows in the phase and use a weighted product sup metric, with one physical
+factor and one real interval factor for each transverse coordinate.
+
+Extend the persistence argument if bounded height and bounded coordinates give finitely many
+states and translations approximate joint phase shifts at arbitrarily large positive heights.
+In each auxiliary coordinate, choose an interval half-width that avoids half the distance
+between any two distinct projected centers. Then the opposing sides in that coordinate cannot
+both be contacts at one phase. A small shift away from the contacting side in each auxiliary
+coordinate leaves the perturbation in the physical factor free. Test persistence with smaller
+physical radii and fixed auxiliary widths, or with slack in the auxiliary widths where needed.
+[Strip persistence](strip-persistence.md)
 
 1. **The rank conjecture for $n = 7$.** The exact threshold data stop just short of a second period
    of the origin's pattern; testing rank 2 needs deeper orbits (some $2 \cdot 10^9$ points) or a seed
@@ -338,12 +347,6 @@ line contact arguments still give persistence with the extra phase coordinates?
    applied in two rotated coordinates.
    [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
-   To seek a converse to the four-word substitution at order seven, study first returns
-   to a small neighborhood of the boundary seed. Test whether the graph outside this
-   neighborhood has uniformly bounded components and whether the four return maps on
-   enlarged domains generate all induced moves. A sharp lower bound requires control
-   of walks from arbitrary seeds. [Four-word substitution](seven-upper.md)
-
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
    switch walk at the critical radius implies algebraicity if the covering subgroup has a
    proper integer height. Every larger radius has such a cover. At the order-seven
@@ -366,10 +369,6 @@ line contact arguments still give persistence with the extra phase coordinates?
    taking these cumulative sums, so the resulting flow still has zero divergence.
    Test whether restricting it to the finite components on each side of a singular
    phase decomposes a new cycle into cycles already present.
-
-   Another proposed extension uses walks confined to bounded transverse windows in higher rank.
-   Include the window centers among the phase coordinates and look for a persistence argument
-   that enlarges the auxiliary windows slightly while shrinking the physical radius.
 
 9. **Renormalization by the axes of two reflections.** Let $n\ge5$, $t=\tan(\pi/n)$
    and $\zeta=\exp(2\pi i/n)$. In the physical coordinate $p=2z-1$ the axes of
@@ -448,10 +447,23 @@ line contact arguments still give persistence with the extra phase coordinates?
       weight sums over admissible words of bounded length. Each word has a
       closed disk-test domain.
       [Centering proof](../TDCSG/CriticalRadius/CenteredPotential.lean)
-    - **Full fine components of missed returns.** Revisit the order-seven pairs
-      where a first return in the fine graph has no lift in the coarse graph.
-      Certify the entire fine component at each missed pair, including moves
-      beyond the gate hits, to see whether it is finite. If all missed pairs
-      are uniformly confined to certified finite fine components, the lifting
-      argument may still apply to infinite components.
-      [Exact first-return obstructions](seven-induction.md#exact-first-return-obstructions)
+
+13. **Reduced graph on the order-seven contact neighborhoods.** Take two
+    neighborhoods exchanged by $B$ and identify their copies by $B$. For instance,
+    use contact balls of radius $0.004$, so the cutoff cover proves finiteness of
+    the outside components.
+    Keep an edge for every first return, with the domain given by the full disk
+    predicates along its word and the exclusion of intermediate gate visits.
+    This preserves reachability between gate hits and accounts for paths through
+    the finite outside components.
+
+    Use this graph as the coarse graph for descent. Test whether its edge maps
+    and domains absorb the descaled first returns. Where a descaled return has
+    no lift, add the necessary map on its descaled domain and repeat the test for
+    the enlarged graph. At each enlargement, check finite branching, outside and
+    cutoff finiteness, and whether the lifts meet the required height floor.
+    Closure and these checks must hold across the full domains, including their
+    boundaries. Exact misses from the infinite contact component give tests for
+    the first enlargements.
+    [Infinite contact obstructions](seven-induction.md#exact-obstructions-on-the-infinite-contact-component) ·
+    [Cutoff covers](seven-induction.md#finite-covers-for-the-cutoff)
