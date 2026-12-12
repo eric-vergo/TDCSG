@@ -37,8 +37,9 @@ theorem candidate_bounds : 1.6235766 < candidate ∧ candidate < 1.63 := by
   · nlinarith only [hlo, ht.2, candidate_four_sq]
   · nlinarith only [hhi, ht.1, candidate_four_sq]
 
-/-- The separation of the two rotation factors used in the close-pair criterion. -/
-theorem zeta_sub_zeta_pow_six_norm_lower : 1.55 ≤ ‖ζ - ζ ^ 6‖ := by
+/-- The two rotation factors used for the order-seven close pair are separated by at
+least `1.5636`. -/
+theorem zeta_sub_zeta_pow_six_norm_lower_strong : 1.5636 ≤ ‖ζ - ζ ^ 6‖ := by
   have hz : ‖ζ‖ = 1 := Letter.norm_factor 7 .aInv
   have him := Complex.sq_norm_sub_sq_re ζ
   rw [hz, Coeffs.zeta_re] at him
@@ -51,6 +52,10 @@ theorem zeta_sub_zeta_pow_six_norm_lower : 1.55 ≤ ‖ζ - ζ ^ 6‖ := by
   have ht₂ := pow_le_pow_left₀ hθ ht.2.le 2
   exact ((sq_lt_sq₀ (by norm_num) (norm_nonneg _)).1
     (by nlinarith only [hsq, ht₂])).le
+
+/-- The separation of the two rotation factors used in the close-pair criterion. -/
+theorem zeta_sub_zeta_pow_six_norm_lower : 1.55 ≤ ‖ζ - ζ ^ 6‖ := by
+  exact (by norm_num : (1.55 : ℝ) ≤ 1.5636).trans zeta_sub_zeta_pow_six_norm_lower_strong
 
 /-- A pair of valid even words with a small nonzero endpoint separation proves infinitude
 strictly below the candidate radius. -/

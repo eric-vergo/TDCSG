@@ -2403,8 +2403,14 @@ private theorem endpoint_gap {x y : ℂ} (hx : ‖x - pEnd.value‖ ≤ 58471 * 
   exact ⟨by linarith only [rounded_gap.1, hlo, hx, hy],
     by linarith only [rounded_gap.2, hhi, hx, hy]⟩
 
-/-- The folded close pair gives an upper bound for the order-seven critical radius. -/
-public theorem criticalRadius_le_closePair : criticalRadius 7 ≤ 1.6235766 := by
+/-- Two even order-seven folded words stay within the given radius and their endpoints
+have a small, positive separation. -/
+public theorem exists_close_folded_words :
+    ∃ w v : List ℕ, Even w.length ∧ Even v.length ∧
+      FoldedWalk.WordValid 7 0.81178713 w (ζ ^ 6 / 2) ∧
+      FoldedWalk.WordValid 7 0.81178713 v (ζ / 2) ∧
+      let d := ‖FoldedWalk.word 7 w (ζ ^ 6 / 2) - FoldedWalk.word 7 v (ζ / 2)‖
+      0 < d ∧ d ≤ 0.000000665 := by
   have hpe : Even p.word.length := by
     rw [show p.word.length = 58470 by simpa only [zero_add] using p.word_length]
     decide
@@ -2417,8 +2423,12 @@ public theorem criticalRadius_le_closePair : criticalRadius 7 ≤ 1.6235766 := b
     (by simpa only [zero_add, Nat.cast_one, one_mul] using seed_error 1 (by decide))
   have hgap := endpoint_gap (by exact_mod_cast hpp) (by exact_mod_cast hqp)
   rw [pow_one ζ] at hqv hgap
-  exact criticalRadius_le
-    (infinite_GG_of_close_folded_words p.word q.word hpe hqe hpv hqv hgap.1 hgap.2)
+  exact ⟨p.word, q.word, hpe, hqe, hpv, hqv, hgap⟩
+
+/-- The folded close pair gives an upper bound for the order-seven critical radius. -/
+public theorem criticalRadius_le_closePair : criticalRadius 7 ≤ 1.6235766 := by
+  obtain ⟨w, v, hw, hv, hvalidw, hvalidv, hpos, hgap⟩ := exists_close_folded_words
+  exact criticalRadius_le (infinite_GG_of_close_folded_words w v hw hv hvalidw hvalidv hpos hgap)
 
 /-- The order-seven critical radius is strictly below the candidate from the infinite orbit. -/
 public theorem criticalRadius_lt_candidate : criticalRadius 7 < candidate :=
