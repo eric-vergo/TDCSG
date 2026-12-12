@@ -110,6 +110,14 @@ most twice the degree of the rotation field.
 [Lean threshold and endpoint](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
 [Bounded transverse persistence](strip-persistence.md#bounded-transverse-offsets)
 
+For $n=5,8,10,12$, the chord returns at $r_c(n)$ give an infinite-range walk
+covered by finitely many cosets of a nondense subgroup with a proper integer
+height. The counting converse with zero auxiliary dimension supplies the
+uniform bounds at the endpoint. Thus `smallDifferenceRadii n` equals the set of
+radii with an infinite group, $[r_c(n),\infty)$, for these four orders.
+[Quartic chord and cover construction](coset-threshold.md#attainment-at-quartic-orders) ·
+[Lean endpoint and equality](../TDCSG/CriticalRadius/QuarticReturns.lean)
+
 The missing step at unresolved orders is a uniform bound on the height jumps
 and the ratio $|T-T|/|\pi(T)|$ at $r_c(n)$, or at the shrinking enlarged radii.
 The bounds supplied at individual supercritical radii may grow as the radius

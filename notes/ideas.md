@@ -356,15 +356,15 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    for the unresolved orders.
    [Small difference threshold and proofs](small-differences.md)
 
-   **Endpoint membership at quartic orders.** Test the explicit upper orbits at
-   orders $5,8,10,12$ by routing between points on their fixed chords using the
-   finite lists of words from the upper bounds. Prefixes of those words send
-   each chord into finitely many lines. Track the accumulated rotation when
-   pulling the disk centres back, and seek a cover by cosets of rotated chord
-   subgroups with proper integer heights. The finite-family cover theorem
-   would then produce a walk covered by cosets of one such subgroup, and the
-   counting converse would give endpoint membership.
-   [Finite-family cover theorem](../TDCSG/CriticalRadius/FamilyCosetCover.lean)
+   **Endpoint membership at quartic orders.** The finite lists of return words
+   at orders $5,8,10,12$ give infinitely many chord parameters at the exact
+   critical radii. The pulled-back centres lie on finitely many lines. Each
+   line gives a coset of a subgroup of rank at most two with a proper integer
+   height, so the finite-family cover theorem gives a walk covered by finitely
+   many cosets of a single nondense subgroup. Both prefix thresholds are
+   attained at these four orders.
+   [Quartic cover construction](coset-threshold.md#attainment-at-quartic-orders) ·
+   [Lean endpoint theorems](../TDCSG/CriticalRadius/QuarticReturns.lean)
 
    **Open direction for higher-rank subgroups on a line.** On a fixed finite family of
    parallel line slices, the switches act as partial translations on intervals. Integrate

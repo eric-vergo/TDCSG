@@ -97,10 +97,35 @@ therefore have degree at least six. At orders $5,8,10,12$ it has degree four and
 contains the irrational real $q+q^{-1}$. Thus at these orders an infinite-range
 walk at any radius visits infinitely many cosets of each dense proper-height
 subgroup. In particular, the finite cover constructed above the threshold at
-these orders uses a nondense subgroup. Finite covers by nondense subgroups
-at the critical radius are governed by the line persistence criterion.
-[Lean quartic obstruction](../TDCSG/CriticalRadius/QuarticCosets.lean) ·
-[Line persistence](strip-persistence.md#shifts-along-a-line-for-a-nondense-subgroup)
+these orders uses a nondense subgroup.
+[Lean quartic obstruction](../TDCSG/CriticalRadius/QuarticCosets.lean)
+
+## Attainment at quartic orders
+
+For $n=5,8,10,12$, a finite list of words gives infinitely many returns to
+a chord at $r_c(n)$. For $5$ and $10$, three words act on consecutive
+intervals as a translation modulo the chord's parameter length. Their
+orbits are infinite because the translation and length are incommensurate.
+For $8$ and $12$, the checked word families realize returns with parameters
+$arepsilon^k c/2$ for a nonzero doubled shift $c$ and $0<arepsilon<1$.
+
+The word prefixes put all intermediate points in finitely many affine
+lines. Pulling back the disk centres also preserves a finite family of lines,
+since the rotation factors and physical centres range over finite sets.
+The offsets on each line belong to the integer span of the switch
+displacements, a finitely generated subgroup of the quartic rotation field.
+Its intersection with the direction of that line has rank at most two,
+because its rational span and its nonreal rotation intersect only at zero.
+Such an intersection admits a proper integer height. The finite-family
+cover theorem produces an infinite-range walk at $r_c(n)$ covered by
+finitely many cosets of one of these line subgroups.
+
+Thus $r_c(n)$ belongs to `boundedCosetRadii n` and to
+`smallDifferenceRadii n`. Both sets equal $[r_c(n),\infty)$, the set of radii
+with an infinite group at these four orders.
+[Lean quartic chord returns](../TDCSG/CriticalRadius/QuarticReturns.lean) ·
+[Lean finite-line construction](../TDCSG/CriticalRadius/QuarticLines.lean) ·
+[Small difference threshold](small-differences.md#the-threshold-and-its-endpoint)
 
 ## Order seven
 
