@@ -154,7 +154,12 @@ private theorem restrictedReach_applyWord {n : ℕ} {r : ℝ} {S : Set ℂ} {p x
     have hbound' : m + n + n * w.length ≤ d := by
       simp only [List.length_cons, Nat.mul_succ] at hbound
       omega
-    have hc : l.center ∈ ({leftCenter, rightCenter} : Set ℂ) := by cases l <;> simp [Letter.center]
+    have hc : l.center ∈ ({leftCenter, rightCenter} : Set ℂ) := by
+      cases l
+      · exact Or.inl rfl
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+      · exact Or.inr rfl
     obtain ⟨k, hk, hl⟩ := letter_apply_eq_iterate hn r l x
     obtain ⟨hy, hyS⟩ := restrictedReach_iterate_diskRotation hc (show m + k ≤ d by omega) hx hxS
     rw [applyWord, hl]
