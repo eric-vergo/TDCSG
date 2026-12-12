@@ -158,14 +158,22 @@ def parseReal (F : CycField) (spec : String) : Except String RealQ := do
   | some q => return RealQ.ofRat F q
   | none => throw s!"cannot parse the real element {spec}"
 
-/-- Parse a squared radius given either as `--r2 SPEC` or as a rational radius `--r Q`. -/
+/-- Parse a squared radius given either as `--r2 SPEC` or as a rational radius `--r Q`. The radius
+of a closed disk is nonnegative, so a negative `Q` or a negative `SPEC` is an error. -/
 def parseRadiusSq (F : CycField) (r2 : Option String) (r : Option String) :
     Except String RadiusSq := do
   match r2, r with
-  | some s, none => parseReal F s
+  | some s, none =>
+    let x ← parseReal F s
+    match F.signReal x.num with
+    | some (-1) => throw s!"the squared radius {s} is negative"
+    | some _ => return x
+    | none => throw s!"cannot decide the sign of the squared radius {s}"
   | none, some s =>
     match parseRat s with
-    | some q => return RealQ.ofRat F (q * q)
+    | some q =>
+      if q < 0 then throw s!"the radius {s} is negative"
+      return RealQ.ofRat F (q * q)
     | none => throw s!"cannot parse the radius {s}"
   | _, _ => throw "give exactly one of --r2 and --r"
 

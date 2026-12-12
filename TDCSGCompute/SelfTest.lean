@@ -133,6 +133,15 @@ def testArithmetic (log : IO.Ref TestLog) : IO Unit := do
   check log "parseRat 2.5e-7" (parseRat "2.5e-7" == some ((25 : Rat) / 10 ^ 8))
   check log "parseRat -3/4" (parseRat "-3/4" == some (-(3 : Rat) / 4))
   check log "parseRat 1.0362" (parseRat "1.0362" == some ((10362 : Rat) / 10000))
+  -- radii: the radius of a closed disk is nonnegative, so a negative radius or squared radius is
+  -- an error, while `0` (disks that are single points) is a valid radius
+  let radius (k v : String) : Except String RadiusSq :=
+    if k == "--r2" then parseRadiusSq F5 (some v) none else parseRadiusSq F5 none (some v)
+  for (k, v) in [("--r", "-1"), ("--r", "-1/2"), ("--r2", "-1"), ("--r2", "touch-10"),
+      ("--r2", "re:-1")] do
+    check log s!"n=5, {k} {v} rejected" (radius k v).toOption.isNone
+  for (k, v) in [("--r", "0"), ("--r", "1"), ("--r2", "0"), ("--r2", "closed")] do
+    check log s!"n=5, {k} {v} accepted" (radius k v).toOption.isSome
 where
   orThrowTest {α : Type} [Inhabited α] : Except String α → IO α
     | .ok a => pure a
