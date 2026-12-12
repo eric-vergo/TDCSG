@@ -258,37 +258,22 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    turns. The origin orbit is therefore finite and $g(n)<r_c(n)$ at those orders.
    [Finite lens cycles](../TDCSG/CriticalRadius/LensCycles.lean)
 
-6. **An asymptotic upper bound from short words.** Try using $ABBA$ and $BAAB$ as the two
-   generators in the bounded-segment argument. Set $q=\exp(-2\pi i/n)$, $t=|1-q|$, and
-   $d=(q^2-1)(1-q)^2$. These words, read left to right, act near zero as
-   $Q_\pm(z)=q^4z\pm d$, where $|d|\le 2t^3$. At zero each word needs radius at most
-   $\max(g(n),1+|d|)$. The two middle turns use the same disk and require radius $g(n)$,
-   and the final turn tests the same distance as the endpoint. Starting either inverse word
-   at zero is equivalent to starting its forward word within $|d|$ of zero. An input of norm
-   $s$ therefore needs radius at most $g(n)+2|d|+s$ for any of the four words.
+6. **An asymptotic upper bound from short words.** For every order $n\ge25$, Lean proves
+   $r_c(n)\le g(n)+272t^4$ and the algebraicity of the upper bound, where
+   $q=\exp(-2\pi i/n)$ and $t=|1-q|$.
 
-   Apply the translation words of [`Nonempty.lean`](../TDCSG/CriticalRadius/Nonempty.lean)
-   to $Q_+$ and $Q_-$. They translate by $v=-2d$ and $-(q^4+q^{-4})v$. For $n\ge25$,
-   $q^4+q^{-4}=2\cos(8\pi/n)$ is an algebraic integer strictly between one and two, hence
-   irrational. The segment construction starts at zero, uses translation words with starting
-   norms at most $6|d|$, and has norms at most $12|d|$ between applications of $Q_\pm$ or
-   their inverses. This would give $r_c(n)\le g(n)+28t^3$. Together with the lower bound and
-   $g(n)^2=1+2t^2$, it gives the candidate leading limit
-   $n^2(r_c(n)-1)\to 4\pi^2$.
+   The blocks $ABBA$ and $BAAB$ act as $Q_\pm(z)=q^4z\pm d$, where
+   $d=(q^2-1)(1-q)^2$ and $|d|\le2t^3$. After $j$ blocks from zero, the point $z$ satisfies
+   $|z|\le2jt^3$ and $|\operatorname{Re} z|\le4j^2t^4$. The real-part bound uses
+   $q^4\overline d=-d$. For four blocks, these estimates bound each disk test by
+   $g(n)+208t^4$.
 
-   To investigate the smaller upper gap $r_c(n)-g(n)=O(t^4)$, set $Z=q^4$ and use words of six
-   $Q_\pm$ blocks from zero. Once the word tests are active, the difference of two endpoint
-   translations divided by their common orientation $Z^6$ realizes a shift $2dP(Z)/Z^6$ for any
-   polynomial $P$ of degree at most five with coefficients in $\{-1,0,1\}$. Take
-   $P(Z)=(Z-1)(Z^4-1)$ and $Q(Z)=Z(Z-1)(Z^2-1)$. Both have such coefficients and
-   $P(Z)=(Z+Z^{-1})Q(Z)$. The two shifts have size $O(t^5)$ and their ratio is irrational
-   for $n\ge25$, giving a candidate frame tile with a zero second side.
-
-   At each block start, $|z|=O(t^3)$ and $|\operatorname{Re}z|=O(t^4)$ by
-   $\overline d=-q^{-4}d$. The middle tests have the form $|qz\pm(2-q)|^2=g(n)^2+O(t^4)$.
-   The first and last tests have distance $1+O(t^3)$, while $g(n)-1$ has order $t^2$.
-   Uniform estimates for these finite word tests would give an algebraic frame radius
-   $g(n)+O(t^4)$, to which the tile adds only $O(t^5)$.
+   Write $Z=q^4$. Differences of four-block endpoints, divided by their common orientation
+   $Z^4$, give shifts $2dP(Z)/Z^4$ and $2dQ(Z)/Z^4$, where
+   $P(Z)=(Z-1)(Z^2+1)$ and $Q(Z)=Z(Z-1)$. The ratio $Z+Z^{-1}=2\cos(8\pi/n)$ is an
+   algebraic integer strictly between one and two, hence irrational. The shifts give a
+   frame tile with a zero second side. The tile adds at most $64t^4$ to the radius.
+   [Uniform upper bound](../TDCSG/CriticalRadius/UniformUpperBound.lean)
 
 7. **Infinite walks with strictly interior steps.** Can every infinite equal-order,
    equal-radius group realize an infinite orbit using only rotations at points strictly
