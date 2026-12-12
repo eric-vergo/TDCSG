@@ -10,6 +10,7 @@ public import TDCSG.CriticalRadius.SwitchWalk
 import TDCSG.CriticalRadius.LineField
 import TDCSG.CriticalRadius.Nonempty
 import TDCSG.CriticalRadius.SevenBox
+import TDCSG.CriticalRadius.TransverseWalk
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
@@ -22,7 +23,8 @@ A point of the order-seven cyclotomic field cannot lie on two distinct circles c
 in twice the integral rotation ring at the candidate radius. Consequently a circle of
 that radius contains at most two points of any translate of twice the rotation ring.
 If the candidate is the critical radius, this obstructs a finite cover of an infinite-range
-normalized switch walk by cosets of subgroups with proper integer heights.
+normalized switch walk by cosets of subgroups with proper integer heights. It also
+obstructs finite coset covers with bounded transverse offsets and jointly proper heights.
 -/
 
 @[expose] public section
@@ -397,6 +399,17 @@ theorem not_three_points_on_candidate_sphere {p t a b c : ℂ} (ha : a ∈ O) (h
   exact hab (sub_eq_zero.mp
     (eq_zero_of_norm_eq_candidate_of_norm_sub_two_mul_eq_candidate hq hb' hq₀ hq₁)).symm
 
+private theorem not_three_rotation_contacts_of_criticalRadius_eq_candidate
+    (hr : criticalRadius 7 = candidate) {q b d : ℂ} (hb : b ∈ O) (hd : d ∈ O)
+    (hb₀ : b ≠ 0) (hd₀ : d ≠ 0) (hbd : b ≠ d)
+    (hq : ‖q‖ = criticalRadius 7) (hqb : ‖q - 2 * b‖ = criticalRadius 7)
+    (hqd : ‖q - 2 * d‖ = criticalRadius 7) : False := by
+  rw [hr] at hq hqb hqd
+  apply not_three_points_on_candidate_sphere (t := 0) (zero_mem O) hb hd hb₀.symm hd₀.symm hbd
+  · simpa [mem_sphere, dist_comm (0 : ℂ)] using hq
+  · simpa only [zero_add, mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb
+  · simpa only [zero_add, mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd
+
 /-- The square of the proposed order-seven critical radius belongs to its rotation field. -/
 theorem candidate_sq_mem_cyclotomicField : (candidate : ℂ) ^ 2 ∈ K := by
   have hζ : ζ ∈ K := IntermediateField.subset_adjoin _ _ (mem_singleton _)
@@ -483,11 +496,26 @@ theorem not_coset_cover_of_criticalRadius_eq_candidate (hr : criticalRadius 7 = 
   obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
     exists_three_contacts_criticalRadius_of_coset_walk (by decide) A H h hdense hproper
       hinf hcoset hcenter hactive hstep
-  rw [hr] at hq hqb hqd
-  apply not_three_points_on_candidate_sphere (t := 0) (zero_mem O) hb hd hb₀.symm hd₀.symm hbd
-  · simpa [mem_sphere, dist_comm (0 : ℂ)] using hq
-  · simpa only [zero_add, mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb
-  · simpa only [zero_add, mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd
+  exact not_three_rotation_contacts_of_criticalRadius_eq_candidate hr hb hd hb₀ hd₀ hbd hq hqb hqd
+
+/-- If the candidate is the order-seven critical radius, an infinite-range normalized
+switch walk at that radius cannot have a finite coset cover with bounded transverse
+offsets under joint density and properness. -/
+theorem not_transverse_coset_cover_of_criticalRadius_eq_candidate
+    (hr : criticalRadius 7 = candidate)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ) {k : ℕ} (w : H →+ (Fin k → ℝ))
+    (B : ℝ) (hdense : DenseRange (fun z : H ↦ ((z : ℂ), w z)))
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius 7)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    ¬ ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B := by
+  intro hcoset
+  obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
+    exists_three_contacts_criticalRadius_of_transverse_walk (by decide) A H h w B hdense hproper
+      hinf hcoset hcenter hactive hstep
+  exact not_three_rotation_contacts_of_criticalRadius_eq_candidate hr hb hd hb₀ hd₀ hbd hq hqb hqd
 
 /-- If the candidate is the critical radius, there is an infinite-range switch walk
 visiting infinitely many cosets of every dense subgroup with a proper integer height. -/
