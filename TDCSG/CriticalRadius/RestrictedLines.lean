@@ -86,8 +86,8 @@ private theorem CoveredByLines.rotation_image {S : Set ℂ} (hS : CoveredByLines
   dsimp only [f, rotation, Letter.factor]
   ring
 
--- The union of the images of `S` under at most `k` global forward rotations.
-private noncomputable def rotationImages (n : ℕ) (S : Set ℂ) : ℕ → Set ℂ
+/-- The union of the images of `S` under at most `k` global forward rotations. -/
+noncomputable def rotationImages (n : ℕ) (S : Set ℂ) : ℕ → Set ℂ
   | 0 => S
   | k + 1 =>
     let T := rotationImages n S k
@@ -165,21 +165,40 @@ private theorem restrictedReach_applyWord {n : ℕ} {r : ℝ} {S : Set ℂ} {p x
     rw [applyWord, hl]
     exact ih hbound' hy (rotationImages_mono n S (Nat.add_le_add_left hk _) hyS)
 
+/-- An infinite set of chord returns with nonzero direction requires nonzero order. -/
+theorem ne_zero_of_infinite_chordReach {n : ℕ} {r : ℝ} {p V : ℂ} {W : List (List Letter)}
+    (hV : V ≠ 0) (h : {s | ChordReach n r p V W 0 s}.Infinite) : n ≠ 0 := by
+  rintro rfl
+  have hfix (w : List Letter) (z : ℂ) : applyWord 0 r w z = z := by
+    induction w generalizing z with
+    | nil => rfl
+    | cons l w ih =>
+      rw [applyWord, ih]
+      cases l <;> simp [Letter.perm, permA, permB, diskPerm_zero]
+  refine h ((finite_singleton (0 : ℝ)).subset ?_)
+  intro s hs
+  change ChordReach 0 r p V W 0 s at hs
+  unfold ChordReach at hs
+  induction hs with
+  | refl => exact mem_singleton _
+  | @tail t s _ hts ih =>
+    obtain ⟨w, _, hw⟩ := hts
+    rw [hfix] at hw
+    have he := ofReal_injective (mul_right_cancel₀ hV (add_left_cancel hw))
+    exact he ▸ ih
+
 /-- Infinitely many reachable returns to a chord give an infinite restricted orbit
-supported on finitely many lines, including the intermediate points of the return words. -/
-theorem exists_infinite_restrictedOrbit_of_chordReach {n : ℕ} {r : ℝ} {p V : ℂ}
+on the union of its images under a bounded number of rotations. -/
+theorem infinite_restrictedOrbit_rotationImages_of_chordReach {n : ℕ} {r : ℝ} {p V : ℂ}
     {W : List (List Letter)} (hn : n ≠ 0) (hV : V ≠ 0)
     (h : {s | ChordReach n r p V W 0 s}.Infinite) :
-    ∃ K : Set ℂ, CoveredByLines K ∧ (restrictedOrbit n r K p).Infinite := by
+    (restrictedOrbit n r
+      (rotationImages n (range fun t : ℝ ↦ p + (t : ℂ) * V) (n * (W.map List.length).sum))
+      p).Infinite := by
   let f (t : ℝ) : ℂ := p + (t : ℂ) * V
   let S := range f
   let d := n * (W.map List.length).sum
-  have hS : CoveredByLines S := by
-    refine ⟨{(p, V)}, ?_⟩
-    rintro _ ⟨t, rfl⟩
-    exact ⟨(p, V), Finset.mem_singleton_self _, t, rfl⟩
   have hf₀ : f 0 = p := by simp [f]
-  refine ⟨rotationImages n S d, coveredByLines_rotationImages hS n d, ?_⟩
   refine infinite_of_injOn_mapsTo (f := f) ?_ ?_ h
   · intro t _ s _ hts
     exact Complex.ofReal_injective (mul_right_cancel₀ hV (add_left_cancel hts))
@@ -201,6 +220,19 @@ theorem exists_infinite_restrictedOrbit_of_chordReach {n : ℕ} {r : ℝ} {p V :
         List.le_sum_of_mem (List.mem_map_of_mem hw)
       have hbound : 0 + n * w.length ≤ d := by simpa [d] using Nat.mul_le_mul_left n hwlen
       exact restrictedReach_applyWord hn hbound ih (mem_range_self t)
+
+/-- Infinitely many reachable returns to a chord give an infinite restricted orbit
+supported on finitely many lines, including the intermediate points of the return words. -/
+theorem exists_infinite_restrictedOrbit_of_chordReach {n : ℕ} {r : ℝ} {p V : ℂ}
+    {W : List (List Letter)} (hn : n ≠ 0) (hV : V ≠ 0)
+    (h : {s | ChordReach n r p V W 0 s}.Infinite) :
+    ∃ K : Set ℂ, CoveredByLines K ∧ (restrictedOrbit n r K p).Infinite := by
+  have hS : CoveredByLines (range fun t : ℝ ↦ p + (t : ℂ) * V) := by
+    refine ⟨{(p, V)}, ?_⟩
+    rintro _ ⟨t, rfl⟩
+    exact ⟨(p, V), Finset.mem_singleton_self _, t, rfl⟩
+  exact ⟨_, coveredByLines_rotationImages hS n _,
+    infinite_restrictedOrbit_rotationImages_of_chordReach hn hV h⟩
 
 end TDCSG.CriticalRadius
 

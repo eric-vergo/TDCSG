@@ -5,13 +5,16 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.ParallelSlices
+public import TDCSG.CriticalRadius.RestrictedLines
 import TDCSG.CriticalRadius.AlgebraicContacts
+import TDCSG.CriticalRadius.Nonempty
 
 /-!
 # Switch walks on algebraic lines
 
 An injective switch walk covered by finitely many algebraic lines eventually follows
-parallel lines. The parallel-slice theorem then gives algebraicity at the critical radius.
+parallel lines with algebraic heights. This gives a witness at the original radius and
+proves algebraicity when that radius is critical.
 -/
 
 @[expose] public section
@@ -20,6 +23,61 @@ namespace TDCSG.CriticalRadius
 
 open Complex Polynomial Set
 open scoped Real
+
+/-- An infinite switch walk at radius `r` contained in finitely many parallel slices
+with algebraic unit direction and algebraic signed heights relative to its seed. -/
+def HasAlgebraicSliceWalk (n : ℕ) (r : ℝ) : Prop :=
+  ∃ (p V : ℂ) (a c : ℕ → ℂ), ‖V‖ = 1 ∧ IsAlgebraic ℚ V ∧ (range a).Infinite ∧
+    (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧ (∀ i, dist p (a i) ≤ r) ∧
+    (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+    (range fun i ↦ ((a i - p) / V).im).Finite ∧ ∀ i, IsAlgebraic ℚ ((a i - p) / V).im
+
+/-- An algebraic slice walk remains active as the radius increases. -/
+theorem HasAlgebraicSliceWalk.mono {n : ℕ} {r s : ℝ} (h : HasAlgebraicSliceWalk n r)
+    (hrs : r ≤ s) : HasAlgebraicSliceWalk n s := by
+  obtain ⟨p, V, a, c, hV, hVa, ha, hc, hactive, hstep, hf, halg⟩ := h
+  exact ⟨p, V, a, c, hV, hVa, ha, hc, fun i ↦ (hactive i).trans hrs, hstep, hf, halg⟩
+
+/-- At order zero the switch steps allow only finitely many walk positions. -/
+private theorem HasAlgebraicSliceWalk.ne_zero {n : ℕ} {r : ℝ} (h : HasAlgebraicSliceWalk n r) :
+    n ≠ 0 := by
+  rintro rfl
+  obtain ⟨p, V, a, c, _, _, ha, hc, _, hstep, _, _⟩ := h
+  have hpos (i : ℕ) : a i = a 0 - c 0 + c i := by
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      obtain ⟨k, hk⟩ := hstep i
+      simp only [Nat.cast_zero, div_zero, neg_zero, exp_zero, one_pow, one_mul] at hk
+      linear_combination hk + ih
+  refine ha ((((finite_singleton rightCenter).insert leftCenter).image
+    (fun z ↦ a 0 - c 0 + z)).subset ?_)
+  rintro _ ⟨i, rfl⟩
+  exact ⟨c i, hc i, (hpos i).symm⟩
+
+/-- An infinite algebraic slice walk gives an infinite matching two-disk group. -/
+theorem HasAlgebraicSliceWalk.infinite_GG {n : ℕ} {r : ℝ} (h : HasAlgebraicSliceWalk n r) :
+    Infinite (GG n n r r) := by
+  have hn := h.ne_zero
+  obtain ⟨p, _, a, c, _, _, ha, hc, hactive, hstep, _, _⟩ := h
+  exact (infinite_GG_iff_exists_infinite_switch_walk hn).2 ⟨p, a, c, ha, hc, hactive, hstep⟩
+
+/-- Only order five and orders at least seven admit an infinite algebraic slice walk. -/
+theorem HasAlgebraicSliceWalk.order {n : ℕ} {r : ℝ} (h : HasAlgebraicSliceWalk n r) :
+    n = 5 ∨ 7 ≤ n :=
+  infiniteRadii_nonempty_iff.1 ⟨r, mem_infiniteRadii.2 h.infinite_GG⟩
+
+/-- If the matching group is finite at every radius, no radius admits an algebraic slice walk. -/
+theorem not_hasAlgebraicSliceWalk_of_not_nonempty {n : ℕ} {r : ℝ}
+    (h : ¬ (infiniteRadii n).Nonempty) : ¬ HasAlgebraicSliceWalk n r :=
+  fun hw ↦ h ⟨r, mem_infiniteRadii.2 hw.infinite_GG⟩
+
+/-- An algebraic slice walk at the critical radius forces that radius to be algebraic. -/
+theorem HasAlgebraicSliceWalk.isAlgebraic_criticalRadius {n : ℕ}
+    (h : HasAlgebraicSliceWalk n (criticalRadius n)) : IsAlgebraic ℚ (criticalRadius n) := by
+  have hn := h.ne_zero
+  obtain ⟨p, V, a, c, hV, hVa, ha, hc, hactive, hstep, hf, halg⟩ := h
+  exact isAlgebraic_criticalRadius_of_parallel_slices hn hV hVa ha hc hactive hstep hf halg
 
 /-- Every point of `S` lies on one of finitely many real affine lines in `ℂ` with
 algebraic anchors and directions. A zero direction represents a singleton. -/
@@ -93,16 +151,15 @@ private theorem exists_parallel_tail {p : ℂ} {a c : ℕ → ℂ} {l : ℕ → 
     refine ⟨z * s, ?_⟩
     rw [← Nat.add_assoc, hz, hs, ofReal_mul, mul_assoc]
 
-/-- An infinite switch walk at the critical radius forces algebraicity if its positions
-relative to the seed lie on finitely many algebraic lines. -/
-theorem isAlgebraic_criticalRadius_of_algebraic_lines {n : ℕ} (hn : n ≠ 0) {p : ℂ}
+/-- From an infinite switch walk on finitely many algebraic lines relative to its seed,
+extract an infinite walk on parallel algebraic slices at the same radius. -/
+theorem hasAlgebraicSliceWalk_of_algebraic_lines {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p : ℂ}
     {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
-    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ,
       exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
-    (hcover : CoveredByAlgebraicLines (range fun i ↦ a i - p)) :
-    IsAlgebraic ℚ (criticalRadius n) := by
+    (hcover : CoveredByAlgebraicLines (range fun i ↦ a i - p)) : HasAlgebraicSliceWalk n r := by
   classical
   obtain ⟨a', c', hinj, hsub, hstep'⟩ :=
     exists_injective_switch_walk_in_range hn hinf hcenter hactive hstep
@@ -148,8 +205,8 @@ theorem isAlgebraic_criticalRadius_of_algebraic_lines {n : ℕ} (hn : n ≠ 0) {
         ((t (N + i) * s * ‖v‖ : ℝ) : ℂ) := by
       rw [hs', ofReal_mul, ofReal_mul, ← mul_assoc, ← mul_assoc, mul_div_cancel_right₀ _ hV₀]
     rw [hpos, add_div, hscaled, add_im, ofReal_im, add_zero]
-  refine isAlgebraic_criticalRadius_of_parallel_slices (p := p) (a := fun i ↦ a' (N + i))
-    (c := fun i ↦ c' (N + i)) hn hV hVa ?_ (fun i ↦ hcenter' (N + i)) ?_ ?_ ?_ ?_
+  refine ⟨p, V, fun i ↦ a' (N + i), fun i ↦ c' (N + i), hV, hVa, ?_,
+    fun i ↦ hcenter' (N + i), ?_, ?_, ?_, ?_⟩
   · intro hfin
     have hpair : (range fun i ↦ (a' (N + i), c' (N + i))).Finite :=
       (hfin.prod hcenters).subset (by
@@ -157,27 +214,40 @@ theorem isAlgebraic_criticalRadius_of_algebraic_lines {n : ℕ} (hn : n ≠ 0) {
         exact ⟨mem_range_self i, mem_range_self (N + i)⟩)
     exact infinite_range_of_injective (fun _ _ h ↦ Nat.add_left_cancel (hinj h)) hpair
   · intro i
-    rw [← ha' (N + i)]
-    exact hactive (j (N + i))
+    change dist p (a' (N + i)) ≤ r
+    exact ha' (N + i) ▸ hactive (j (N + i))
   · intro i
     simpa only [Nat.add_assoc] using hstep' (N + i)
   · refine (T.finite_toSet.image fun l ↦ (l.1 / V).im).subset ?_
     rintro _ ⟨i, rfl⟩
     exact ⟨l (N + i), hl (N + i), (hheight i).symm⟩
   · intro i
+    change IsAlgebraic ℚ ((a' (N + i) - p) / V).im
     rw [hheight i, div_eq_mul_inv]
     exact isAlgebraic_im ((hT _ (hl (N + i))).1.mul hVa.inv)
 
-/-- An infinite restricted orbit in a set covered by finitely many algebraic lines
-forces the critical radius to be algebraic. -/
-theorem isAlgebraic_criticalRadius_of_infinite_restrictedOrbit_algebraic_lines
-    {n : ℕ} {K : Set ℂ} {p : ℂ} (hn : n ≠ 0) (hK : CoveredByAlgebraicLines K)
-    (hp : (restrictedOrbit n (criticalRadius n) K p).Infinite) :
-    IsAlgebraic ℚ (criticalRadius n) := by
+/-- An infinite switch walk at the critical radius forces algebraicity if its positions
+relative to the seed lie on finitely many algebraic lines. -/
+theorem isAlgebraic_criticalRadius_of_algebraic_lines {n : ℕ} (hn : n ≠ 0) {p : ℂ}
+    {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hcover : CoveredByAlgebraicLines (range fun i ↦ a i - p)) :
+    IsAlgebraic ℚ (criticalRadius n) :=
+  HasAlgebraicSliceWalk.isAlgebraic_criticalRadius
+    (hasAlgebraicSliceWalk_of_algebraic_lines hn hinf hcenter hactive hstep hcover)
+
+/-- An infinite restricted orbit on finitely many algebraic lines gives an algebraic
+slice walk at the same radius. -/
+theorem hasAlgebraicSliceWalk_of_infinite_restrictedOrbit_algebraic_lines
+    {n : ℕ} {r : ℝ} {K : Set ℂ} {p : ℂ} (hn : n ≠ 0) (hK : CoveredByAlgebraicLines K)
+    (hp : (restrictedOrbit n r K p).Infinite) : HasAlgebraicSliceWalk n r := by
   classical
   obtain ⟨a, c, _, ha, hc, hactive, hstep, _, heval⟩ :=
     SwitchWalk.exists_of_infinite_restrictedOrbit hn hp
-  apply isAlgebraic_criticalRadius_of_algebraic_lines hn ha hc hactive hstep
+  apply hasAlgebraicSliceWalk_of_algebraic_lines hn ha hc hactive hstep
   obtain ⟨T, hT, hcover⟩ := hK
   let centers : Finset ℂ := {leftCenter, rightCenter}
   let pullback (v : (ℂ × ℂ) × ℂ × ℂ) : ℂ × ℂ :=
@@ -209,6 +279,79 @@ theorem isAlgebraic_criticalRadius_of_infinite_restrictedOrbit_algebraic_lines
         rw [ht]
         dsimp only [pullback]
         ring
+
+/-- An infinite restricted orbit in a set covered by finitely many algebraic lines
+forces the critical radius to be algebraic. -/
+theorem isAlgebraic_criticalRadius_of_infinite_restrictedOrbit_algebraic_lines
+    {n : ℕ} {K : Set ℂ} {p : ℂ} (hn : n ≠ 0) (hK : CoveredByAlgebraicLines K)
+    (hp : (restrictedOrbit n (criticalRadius n) K p).Infinite) :
+    IsAlgebraic ℚ (criticalRadius n) :=
+  HasAlgebraicSliceWalk.isAlgebraic_criticalRadius
+    (hasAlgebraicSliceWalk_of_infinite_restrictedOrbit_algebraic_lines hn hK hp)
+
+/-- A union of sets covered by finitely many algebraic lines has such a cover. -/
+private theorem CoveredByAlgebraicLines.union {S T : Set ℂ} (hS : CoveredByAlgebraicLines S)
+    (hT : CoveredByAlgebraicLines T) : CoveredByAlgebraicLines (S ∪ T) := by
+  classical
+  obtain ⟨A, hA, hcoverA⟩ := hS
+  obtain ⟨B, hB, hcoverB⟩ := hT
+  refine ⟨A ∪ B, ?_, ?_⟩
+  · intro l hl
+    rcases Finset.mem_union.mp hl with hl | hl
+    · exact hA l hl
+    · exact hB l hl
+  · intro x hx
+    rcases hx with hx | hx
+    · obtain ⟨l, hl, t, ht⟩ := hcoverA x hx
+      exact ⟨l, Finset.mem_union_left _ hl, t, ht⟩
+    · obtain ⟨l, hl, t, ht⟩ := hcoverB x hx
+      exact ⟨l, Finset.mem_union_right _ hl, t, ht⟩
+
+/-- A rotation of an algebraic line cover about an algebraic centre preserves algebraicity. -/
+private theorem CoveredByAlgebraicLines.rotation_image {S : Set ℂ} (hS : CoveredByAlgebraicLines S)
+    {n : ℕ} (hn : n ≠ 0) {c : ℂ} (hc : IsAlgebraic ℚ c) :
+    CoveredByAlgebraicLines (rotation n c '' S) := by
+  classical
+  let q := exp (-(2 * π * I / n))
+  have hq : IsAlgebraic ℚ q := isAlgebraic_of_pow_eq_one hn (exp_rotationAngle_pow_self hn)
+  let f (l : ℂ × ℂ) : ℂ × ℂ := (rotation n c l.1, q * l.2)
+  obtain ⟨T, hT, hcover⟩ := hS
+  refine ⟨T.image f, ?_, ?_⟩
+  · intro l hl
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hl
+    obtain ⟨ha, hd⟩ := hT u hu
+    exact ⟨hc.add (hq.mul (ha.sub hc)), hq.mul hd⟩
+  · rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨l, hl, t, rfl⟩ := hcover x hx
+    refine ⟨f l, Finset.mem_image_of_mem _ hl, t, ?_⟩
+    dsimp only [f, q, rotation]
+    ring
+
+/-- Rotations about the disk centres through bounded-length words preserve finite
+algebraic line covers. -/
+theorem CoveredByAlgebraicLines.rotationImages {S : Set ℂ} (hS : CoveredByAlgebraicLines S)
+    {n : ℕ} (hn : n ≠ 0) (k : ℕ) : CoveredByAlgebraicLines (rotationImages n S k) := by
+  have hl : IsAlgebraic ℚ leftCenter := isAlgebraic_of_mem_centers (by simp)
+  have hr : IsAlgebraic ℚ rightCenter := isAlgebraic_of_mem_centers (by simp)
+  induction k with
+  | zero => exact hS
+  | succ _ ih => exact ih.union ((ih.rotation_image hn hl).union (ih.rotation_image hn hr))
+
+/-- Infinitely many reachable returns to an algebraic chord give an algebraic slice
+walk at the same radius. -/
+theorem hasAlgebraicSliceWalk_of_chordReach {n : ℕ} {r : ℝ} {p V : ℂ}
+    {W : List (List Letter)} (hV : V ≠ 0) (hp : IsAlgebraic ℚ p) (hVa : IsAlgebraic ℚ V)
+    (h : {s | ChordReach n r p V W 0 s}.Infinite) : HasAlgebraicSliceWalk n r := by
+  have hn := ne_zero_of_infinite_chordReach hV h
+  have hline : CoveredByAlgebraicLines (range fun t : ℝ ↦ p + (t : ℂ) * V) := by
+    refine ⟨{(p, V)}, ?_, ?_⟩
+    · intro l hl
+      obtain rfl := Finset.mem_singleton.mp hl
+      exact ⟨hp, hVa⟩
+    · rintro _ ⟨t, rfl⟩
+      exact ⟨(p, V), Finset.mem_singleton_self _, t, rfl⟩
+  exact hasAlgebraicSliceWalk_of_infinite_restrictedOrbit_algebraic_lines hn
+    (hline.rotationImages hn _) (infinite_restrictedOrbit_rotationImages_of_chordReach hn hV h)
 
 end TDCSG.CriticalRadius
 
