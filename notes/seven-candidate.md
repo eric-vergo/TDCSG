@@ -451,3 +451,44 @@ $B certify -n 7 --r 1.615 --max-pieces 500000 --max-circles 150000 --out .lake/s
 $B check-certificate .lake/seven-1615.cert
 $B orbit -n 7 --r2 re:115/4,-57/4,75/4 --start pow:1,-5,3,-6,3,-3 --scale 2 --cap 600000 --no-conj
 ```
+
+## Boundary contacts at the candidate radius
+
+Let $R$ be the proposed radius, $\zeta=\exp(-2\pi i/7)$, and
+$\theta=\zeta+\bar\zeta$. Put $K=\mathbb Q(\zeta)$ and
+$O=\mathbb Z[\zeta]$. If $p\in K$ and $a\in O$ satisfy
+$|p|=|p-2a|=R$, then $a=0$. In particular a circle of radius $R$
+contains at most two points of any translate of $2O$. To obtain this
+consequence, translate one of three proposed points to zero. All three
+translated points now belong to $K$, so their circumcenter lies in $K$
+by the circumcenter formula and closure under complex conjugation.
+[Lean proof](../TDCSG/CriticalRadius/SevenContacts.lean)
+
+For the double-contact proof, write $m=|a|^2$ and
+$f=4R^2=75\theta^2-57\theta-35$. Over both $\mathbb Z$ and
+$\mathbb Q$, powers of $\zeta$ reduce to $u+v\zeta$ with coefficients
+in the real subalgebra, using $\zeta^2=\theta\zeta-1$. The cubic
+$X^3+X^2-2X-1$ then reduces every real coefficient to a quadratic.
+In particular $m=u^2+\theta uv+v^2$ is an integer quadratic in
+$\theta$. Equal distances give
+$\overline{(p-a)\bar a}=-(p-a)\bar a$, so
+$y=2(\zeta-\bar\zeta)(p-a)\bar a$ is real and satisfies
+$$
+y^2=(f-4m)m(4-\theta^2).
+$$
+Averaging an expression $u+v\zeta$ with its conjugate expresses
+$y$ as a rational quadratic in $\theta$.
+
+The cubic is irreducible over $\mathbb Q$ by the rational root theorem.
+The squared identity therefore holds at all three real roots, and
+$m$ is nonzero at each if $a\ne 0$. The roots lie in $(-2,2)$ and
+$f$ is positive at each. The identity implies $0<m\le f/4$ there.
+Each conjugate of $y$ is integral since its square is integral.
+Their sum and product are rational by symmetry and hence integers.
+The arithmetic obstruction checks a finite box of integer coefficients
+of $m$ using exact interval bounds at the three roots. A square norm
+leaves a single triple of symmetric coefficients for the radicand, for
+which the trace equation has no solution modulo thirteen.
+[Arithmetic obstruction](../TDCSG/CriticalRadius/SevenBox.lean)
+
+The identification of $R$ with $\mathrm{criticalRadius}(7)$ remains open.

@@ -71,7 +71,8 @@ thresholds. -/
 noncomputable def candidate : ℝ :=
   √((115 - 57 * θ + 75 * (θ ^ 2 - 2)) / 4)
 
-private theorem theta_polynomial : θ ^ 3 + θ ^ 2 - 2 * θ - 1 = 0 := by
+/-- Twice the cosine of the first seventh-root angle satisfies the real cyclotomic cubic. -/
+theorem theta_polynomial : θ ^ 3 + θ ^ 2 - 2 * θ - 1 = 0 := by
   let t : ℝ := 2 * π / 7
   change (2 * Real.cos t) ^ 3 + (2 * Real.cos t) ^ 2 - 2 * (2 * Real.cos t) - 1 = 0
   have he : Real.cos (3 * t) = Real.cos (2 * (2 * t)) := by
@@ -85,30 +86,44 @@ private theorem theta_polynomial : θ ^ 3 + θ ^ 2 - 2 * θ - 1 = 0 := by
   rw [Real.cos_zero] at hcos
   exact (mul_eq_zero.1 hfactor).resolve_left (by linarith)
 
-/-- The proposed sevenfold critical radius is a root of an integer sextic. -/
-theorem candidate_polynomial :
-    64 * candidate ^ 6 - 5232 * candidate ^ 4 + 19848 * candidate ^ 2 - 17137 = 0 := by
+private theorem candidate_four_sq_polynomial {x : ℝ}
+    (hx : x ^ 3 + x ^ 2 - 2 * x - 1 = 0) :
+    let a := 75 * x ^ 2 - 57 * x - 35
+    a ^ 3 - 327 * a ^ 2 + 4962 * a - 17137 = 0 := by
+  dsimp only
+  linear_combination (634257 + 528525 * x - 1383750 * x ^ 2 + 421875 * x ^ 3) * hx
+
+/-- The squared-radius numerator is positive at every root of the real cyclotomic cubic. -/
+theorem candidate_four_sq_pos {x : ℝ} (hx : x ^ 3 + x ^ 2 - 2 * x - 1 = 0) :
+    0 < 75 * x ^ 2 - 57 * x - 35 := by
+  let a := 75 * x ^ 2 - 57 * x - 35
+  change 0 < a
+  have hpoly := candidate_four_sq_polynomial hx
+  by_contra! h
+  have hcube : a ^ 3 ≤ 0 := by
+    rw [pow_succ]
+    exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg a) h
+  linarith only [hpoly, h, sq_nonneg a, hcube]
+
+/-- Four times the squared candidate radius is an integer quadratic in the real generator. -/
+theorem candidate_four_sq : 4 * candidate ^ 2 = 75 * θ ^ 2 - 57 * θ - 35 := by
   let a := 75 * θ ^ 2 - 57 * θ - 35
-  have hpoly : a ^ 3 - 327 * a ^ 2 + 4962 * a - 17137 = 0 := by
-    dsimp [a]
-    linear_combination (634257 + 528525 * θ - 1383750 * θ ^ 2 + 421875 * θ ^ 3) *
-      theta_polynomial
-  have ha : 0 < a := by
-    by_contra! h
-    have hcube : a ^ 3 ≤ 0 := by
-      rw [pow_succ]
-      exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg a) h
-    linarith only [hpoly, h, sq_nonneg a, hcube]
+  have ha : 0 < a := candidate_four_sq_pos theta_polynomial
   have he : (115 - 57 * θ + 75 * (θ ^ 2 - 2)) / 4 = a / 4 := by
     dsimp [a]
     ring
-  have hsq : 4 * candidate ^ 2 = a := by
-    rw [candidate, he, Real.sq_sqrt (by positivity)]
-    ring
+  rw [candidate, he, Real.sq_sqrt (by positivity)]
+  ring
+
+/-- The proposed sevenfold critical radius is a root of an integer sextic. -/
+theorem candidate_polynomial :
+    64 * candidate ^ 6 - 5232 * candidate ^ 4 + 19848 * candidate ^ 2 - 17137 = 0 := by
   calc
     _ = (4 * candidate ^ 2) ^ 3 - 327 * (4 * candidate ^ 2) ^ 2 +
         4962 * (4 * candidate ^ 2) - 17137 := by ring
-    _ = 0 := by rw [hsq, hpoly]
+    _ = 0 := by
+      rw [candidate_four_sq]
+      exact candidate_four_sq_polynomial theta_polynomial
 
 /-- The proposed sevenfold critical radius is algebraic over the rationals. -/
 theorem isAlgebraic_candidate : IsAlgebraic ℚ candidate := by
