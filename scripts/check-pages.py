@@ -12,7 +12,8 @@ the `pilean` package): `pilean-verify` (the folder agrees with its manifest), th
 records, a moving picture element for element), the markup check (nothing active in a figure,
 nothing at all in an animation), the figures' pages against the manifest (with an animation's
 words, its table of steps, its stills and exactly the files of a motion), and a fresh render
-compared with the folder (`--check-figures`, through the site's generator). Every animation must
+compared with the folder (`--check-figures`, through the site's generator). Every link to a revision
+of a dependency names the commit `lake-manifest.json` pins. Every animation must
 be recorded as checked strictly (`checks` `fail`, `errorsLeft` 0) and with a narrow rendition
 (except those of `NO_NARROW`); an animation linked to a theorem keeps it (`LINKED_MOTIONS`), every
 other one is an illustration. A link written as a
@@ -52,6 +53,16 @@ proof_declarations = set()
 attached_to_proof = set()
 source_links = set()
 repository_links = set()
+# The Git dependencies on GitHub that `lake-manifest.json` pins, by repository (`owner/name` in
+# lower case), with their pinned commits. A link from the site to a revision of one of them must
+# name a pinned commit, so that it shows the sources, licence headers included, that the site is
+# built with.
+pinned_dependencies = {}
+for package in json.loads((repo_root / "lake-manifest.json").read_text())["packages"]:
+    match = re.fullmatch(r"https://github\.com/([^/]+/[^/]+?)(\.git)?", package.get("url") or "")
+    if match:
+        pinned_dependencies.setdefault(match.group(1).lower(), set()).add(package["rev"])
+dependency_links = set()
 verification_urls = set()
 pages = list(site.rglob("index.html"))
 assert site / "index.html" in pages
@@ -220,6 +231,8 @@ class Resources(HTMLParser):
                 owner_repo = "/".join(url.path.split("/")[1:3]).lower()
                 if owner_repo == repository.lower():
                     repository_links.add((page.relative_to(site).as_posix(), url.geturl()))
+                if owner_repo in pinned_dependencies:
+                    dependency_links.add((page.relative_to(site).as_posix(), url.geturl()))
             if url.scheme not in ("http", "https") or url.hostname != "eric-vergo.github.io":
                 continue
             assert url.path.startswith(prefix), (page, value, url.path)
@@ -312,6 +325,27 @@ for link_page, target, fragment in same_page_links:
     if f'id="{fragment}"' not in text and f'name="{fragment}"' not in text:
         dead.append(f"{link_page.relative_to(site)}: #{fragment} in {target.relative_to(site)}")
 assert not dead, f"links to places that do not exist: {sorted(set(dead))[:10]}"
+
+# A link to a revision of a dependency (`…/tree/<commit>`, `…/blob/<commit>/…`, `…/commit/<commit>`,
+# or the same on raw.githubusercontent.com) names the commit that `lake-manifest.json` pins.
+unpinned = []
+for link_page, href in sorted(dependency_links):
+    url = urlsplit(href)
+    parts = url.path.split("/")
+    if url.hostname == "raw.githubusercontent.com":
+        rev = parts[3] if len(parts) > 3 else None
+    elif len(parts) > 4 and parts[3] in ("blob", "tree", "raw", "blame", "commit"):
+        rev = parts[4]
+    else:
+        continue
+    pinned = pinned_dependencies["/".join(parts[1:3]).lower()]
+    if rev not in pinned:
+        unpinned.append(f"{link_page}: {href} names {rev}, "
+                        f"not the pinned {', '.join(sorted(pinned))}")
+assert dependency_links, "no link to a dependency's sources"
+assert not unpinned, "links to a dependency at a revision other than the pinned one:\n" + \
+    "\n".join(unpinned)
+print(f"links to dependencies: {len(dependency_links)}, all at the pinned revisions")
 
 missing = proof_declarations - linked_declarations - attached_to_proof
 assert not missing, f"declarations of a proof listed nowhere: {sorted(missing)}"

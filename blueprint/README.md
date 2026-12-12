@@ -114,7 +114,11 @@ PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, e
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
 or an animation (`markup_check.py`), each figure's page against the manifest, with an animation's
 words, its table of steps, its stills and its files (`page_check.py`); and a fresh render of the
-figures compared with the site's folder.
+figures compared with the site's folder. It also requires every link to a revision of a
+dependency (`…/tree/<commit>`, `…/commit/<commit>` and the like) to name the commit
+`lake-manifest.json` pins; the credits of the Verification chapter link to Verso Blueprint's
+sources through the role `pinnedSource` (`blueprint/TDCSGBlueprint/PinnedSource.lean`), which
+reads that commit from the manifest.
 
 `scripts/check-motion.py` calls PILean's browser checks of animations, on standalone files
 (`tools/motion-browser-check.py`) and on the site's pages (`tools/site/motion_browser.py`), with
