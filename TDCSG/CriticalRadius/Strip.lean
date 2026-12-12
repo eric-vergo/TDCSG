@@ -289,20 +289,29 @@ theorem sources_nonempty (hT : G.HasTranslations) {r : ℝ}
     (by omega) (by omega) hv hp (fun _ h ↦ h)
   exact ⟨w, hsub (by rwa [dist_sub_shift]) hw⟩
 
+/-- Along a continuous family of phases, some neighbourhood has a common source set for
+all sufficiently high targets. -/
+theorem exists_eventually_sources_eq_of_continuous {X : Type*} [TopologicalSpace X]
+    [Nonempty X] (f : X → ℂ) (hf : Continuous f) (r : ℝ) :
+    ∃ x : X, ∃ L : ℤ, G.step ≤ L ∧
+      ∀ᶠ y in 𝓝 x, ∀ M ≥ L, G.sources (f y) r M = G.sources (f x) r L := by
+  classical
+  let P (m : ℕ) := ∃ x : X, ∃ L : ℤ, G.step ≤ L ∧ (G.sources (f x) r L).ncard = m
+  have hex : ∃ m, P m := ⟨_, Classical.choice ‹Nonempty X›, G.step, le_rfl, rfl⟩
+  obtain ⟨x, L, hL, hmin⟩ := Nat.find_spec hex
+  refine ⟨x, L, hL, ?_⟩
+  filter_upwards [hf.continuousAt.eventually (G.eventually_sources_subset (f x) r hL)]
+    with y hy M hM
+  have hsub := (G.sources_anti hM).trans hy
+  refine eq_of_subset_of_ncard_le hsub ?_ (G.finite_sources (f x) r L)
+  rw [hmin]
+  exact Nat.find_min' hex ⟨y, M, hL.trans hM, rfl⟩
+
 /-- Some neighbourhood has a common source set for all sufficiently high targets. -/
 theorem exists_eventually_sources_eq (r : ℝ) :
     ∃ x : ℂ, ∃ L : ℤ, G.step ≤ L ∧
-      ∀ᶠ y in 𝓝 x, ∀ M ≥ L, G.sources y r M = G.sources x r L := by
-  classical
-  let P (m : ℕ) := ∃ x : ℂ, ∃ L : ℤ, G.step ≤ L ∧ (G.sources x r L).ncard = m
-  have hex : ∃ m, P m := ⟨_, 0, G.step, le_rfl, rfl⟩
-  obtain ⟨x, L, hL, hmin⟩ := Nat.find_spec hex
-  refine ⟨x, L, hL, ?_⟩
-  filter_upwards [G.eventually_sources_subset x r hL] with y hy M hM
-  have hsub := (G.sources_anti hM).trans hy
-  refine eq_of_subset_of_ncard_le hsub ?_ (G.finite_sources x r L)
-  rw [hmin]
-  exact Nat.find_min' hex ⟨y, M, hL.trans hM, rfl⟩
+      ∀ᶠ y in 𝓝 x, ∀ M ≥ L, G.sources y r M = G.sources x r L :=
+  G.exists_eventually_sources_eq_of_continuous id continuous_id r
 
 /-- With algebraic centres and a transcendental radius, the phase can be perturbed to
 deactivate all vertices exactly at the radius. -/
@@ -429,31 +438,51 @@ theorem reachesUnbounded_of_forall_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
   obtain ⟨v, hv, hp⟩ := height_reachable L.toNat x hx u hu
   exact ⟨v, by omega, hp⟩
 
+/-- An increasing family of properties holding near each point at some parameter below
+`r` holds on the whole compact set at a common parameter below `r`. -/
+theorem exists_uniform_lt_of_eventually {X : Type*} [TopologicalSpace X]
+    {B : Set X} {r : ℝ} {P : ℝ → X → Prop} (hB : IsCompact B)
+    (hmono : ∀ ⦃s t⦄, s ≤ t → ∀ ⦃x⦄, P s x → P t x)
+    (h : ∀ x ∈ B, ∃ s < r, ∀ᶠ y in 𝓝 x, P s y) :
+    ∃ s < r, ∀ x ∈ B, P s x := by
+  let U (s : Iio r) := interior {x | P (s : ℝ) x}
+  have hU : Monotone U := fun _ _ hs ↦ interior_mono fun _ hx ↦ hmono hs hx
+  have hcover : B ⊆ ⋃ s, U s := by
+    intro x hx
+    obtain ⟨s, hs, hnear⟩ := h x hx
+    exact mem_iUnion.2 ⟨⟨s, hs⟩, mem_interior_iff_mem_nhds.2 hnear⟩
+  have hdir : Directed (· ⊆ ·) U := by
+    intro s t
+    exact ⟨⟨max (s : ℝ) t, max_lt s.2 t.2⟩, hU (le_max_left _ _), hU (le_max_right _ _)⟩
+  have : Nonempty (Iio r) := ⟨⟨r - 1, by simp⟩⟩
+  obtain ⟨s, hs⟩ := hB.elim_directed_cover U (fun _ ↦ isOpen_interior) hcover hdir
+  exact ⟨s, s.2, fun x hx ↦ interior_subset (hs hx)⟩
+
+/-- A finite set of local properties that each hold below `r` share a common parameter
+below `r` when they are increasing in the parameter. -/
+theorem exists_lt_eventually_forall_mem {X I : Type*} [TopologicalSpace X]
+    {S : Set I} {r : ℝ} {x : X} {P : ℝ → X → I → Prop} (hS : S.Finite) (hS' : S.Nonempty)
+    (hmono : ∀ ⦃s t⦄, s ≤ t → ∀ ⦃y i⦄, P s y i → P t y i)
+    (h : ∀ u ∈ S, ∃ s < r, ∀ᶠ y in 𝓝 x, P s y u) :
+    ∃ s < r, ∀ᶠ y in 𝓝 x, ∀ u ∈ S, P s y u := by
+  classical
+  have := hS.fintype
+  have : Nonempty S := let ⟨u, hu⟩ := hS'; ⟨⟨u, hu⟩⟩
+  choose s hs hnear using fun u : S ↦ h u u.2
+  obtain ⟨u, _, hu⟩ := Finset.exists_max_image Finset.univ s Finset.univ_nonempty
+  refine ⟨s u, hs u, hS.eventually_all.2 ?_⟩
+  intro v hv
+  exact (hnear ⟨v, hv⟩).mono fun _ hy ↦ hmono (hu ⟨v, hv⟩ (Finset.mem_univ _)) hy
+
 /-- Local bridges at radii below `r` give a common smaller radius on a compact set of
 phases and a finite set of sources. -/
 theorem exists_uniform_lt_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
     (hB : IsCompact B) (hS : S.Finite) (hS' : S.Nonempty)
     (h : ∀ x ∈ B, ∀ u ∈ S, ∃ s < r, ∀ᶠ y in 𝓝 x, G.HasBridge B S y s u) :
-    ∃ s < r, ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x s u := by
-  classical
-  let U (s : Iio r) := interior {x | ∀ u ∈ S, G.HasBridge B S x (s : ℝ) u}
-  have hmono : Monotone U := fun _ _ hs ↦ interior_mono fun _ hx u hu ↦ (hx u hu).mono hs
-  have hcover : B ⊆ ⋃ s, U s := by
-    intro x hx
-    have := hS.fintype
-    have : Nonempty S := let ⟨u, hu⟩ := hS'; ⟨⟨u, hu⟩⟩
-    choose s hs hnear using fun u : S ↦ h x hx u u.2
-    obtain ⟨u, _, hu⟩ := Finset.exists_max_image Finset.univ s Finset.univ_nonempty
-    refine mem_iUnion.2 ⟨⟨s u, hs u⟩, mem_interior_iff_mem_nhds.2 (hS.eventually_all.2 ?_)⟩
-    intro v hv
-    exact (hnear ⟨v, hv⟩).mono fun _ hy ↦ hy.mono (hu ⟨v, hv⟩ (Finset.mem_univ _))
-  have hdir : Directed (· ⊆ ·) U := by
-    intro s t
-    exact ⟨⟨max (s : ℝ) t, max_lt s.2 t.2⟩, hmono (le_max_left _ _),
-      hmono (le_max_right _ _)⟩
-  have : Nonempty (Iio r) := ⟨⟨r - 1, by simp⟩⟩
-  obtain ⟨s, hs⟩ := hB.elim_directed_cover U (fun _ ↦ isOpen_interior) hcover hdir
-  exact ⟨s, s.2, fun x hx ↦ interior_subset (hs hx)⟩
+    ∃ s < r, ∀ x ∈ B, ∀ u ∈ S, G.HasBridge B S x s u :=
+  exists_uniform_lt_of_eventually hB (P := fun s x ↦ ∀ u ∈ S, G.HasBridge B S x s u)
+    (fun {_ _} hst {_} hx u hu ↦ (hx u hu).mono hst) fun x hx ↦
+      exists_lt_eventually_forall_mem hS hS' (fun {_ _} hst {_ _} hb ↦ hb.mono hst) (h x hx)
 
 /-- A common source set on an open ball can be continued at a smaller radius uniformly
 on the closed ball of half the radius. -/
@@ -522,6 +551,33 @@ theorem isAlgebraic_or_exists_lt_reachesUnbounded (hT : G.HasTranslations)
   · exact Or.inl hr'
   exact Or.inr (G.exists_lt_reachesUnbounded hT (G.canAvoidContacts_of_not_isAlgebraic halg hr') hr)
 
+/-- An unbounded active path gives an infinite orbit group under a finite-fibre evaluation
+that sends active edges into orbits. The graph and the orbit model may use different radii. -/
+theorem ReachesUnbounded.infinite_GG {G : StripGraph V} {x : ℂ} {s r : ℝ} {u : V}
+    (h : G.ReachesUnbounded x s u) (n : ℕ) (eval : V → ℂ)
+    (hfinite : ∀ y : ℂ, {v | eval v = y}.Finite)
+    (hedge : ∀ ⦃v w : V⦄, G.Active x s v → G.Active x s w →
+      G.Adj v w → eval w ∈ orbit n n r r (eval v)) :
+    Infinite (GG n n r r) := by
+  apply infinite_GG_of_infinite_orbit (p := eval u)
+  intro hfin
+  have hEval {v w : V} (hp : G.Path (G.Active x s) v w) :
+      eval w ∈ orbit n n r r (eval v) := by
+    induction hp with
+    | nil => exact mem_orbit_self _ _ _ _ _
+    | cons hv hvw hp ih =>
+      obtain ⟨g, hg, hg'⟩ := ih
+      rw [← hg']
+      exact apply_mem_orbit hg (hedge hv hp.source hvw)
+  let A := {v | eval v ∈ orbit n n r r (eval u)}
+  have hA : A.Finite := by
+    refine (hfin.biUnion fun y _ ↦ hfinite y).subset ?_
+    intro v hv
+    exact mem_iUnion₂.2 ⟨eval v, hv, rfl⟩
+  obtain ⟨L, hL⟩ := (hA.image G.height).bddAbove
+  obtain ⟨v, hv, hp⟩ := h (L + 1)
+  exact (lt_of_lt_of_le (lt_add_one L) hv).not_ge (hL ⟨v, hEval hp, rfl⟩)
+
 /-- An orbit model with finite fibres and unbounded active reach at the critical radius has
 a source and phase where the reachable contacts cannot all be avoided. -/
 theorem not_canAvoidContacts_criticalRadius (hT : G.HasTranslations) (n : ℕ)
@@ -532,24 +588,7 @@ theorem not_canAvoidContacts_criticalRadius (hT : G.HasTranslations) (n : ℕ)
     ¬ G.CanAvoidContacts (criticalRadius n) := by
   intro havoid
   obtain ⟨s, hs, x, u, hu⟩ := G.exists_lt_reachesUnbounded hT havoid hr
-  refine hs.not_ge (criticalRadius_le (infinite_GG_of_infinite_orbit (p := eval x u) ?_))
-  intro hfin
-  have hEval {v w : V} (hp : G.Path (G.Active x s) v w) :
-      eval x w ∈ orbit n n s s (eval x v) := by
-    induction hp with
-    | nil => exact mem_orbit_self _ _ _ _ _
-    | cons hv hvw hp ih =>
-      obtain ⟨g, hg, hg'⟩ := ih
-      rw [← hg']
-      exact apply_mem_orbit hg (hedge x s hv hp.source hvw)
-  let A := {v | eval x v ∈ orbit n n s s (eval x u)}
-  have hA : A.Finite := by
-    refine (hfin.biUnion fun y _ ↦ hfinite x y).subset ?_
-    intro v hv
-    exact mem_iUnion₂.2 ⟨eval x v, hv, rfl⟩
-  obtain ⟨L, hL⟩ := (hA.image G.height).bddAbove
-  obtain ⟨v, hv, hp⟩ := hu (L + 1)
-  exact (lt_of_lt_of_le (lt_add_one L) hv).not_ge (hL ⟨v, hEval hp, rfl⟩)
+  exact hs.not_ge (criticalRadius_le (hu.infinite_GG n (eval x) (hfinite x) (hedge x s)))
 
 private theorem exists_dist_lt_and_dist_gt_of_two_contacts {x a b : ℂ} {r ε : ℝ}
     (ha : dist x a = r) (hb : dist x b = r) (hε : 0 < ε) :
