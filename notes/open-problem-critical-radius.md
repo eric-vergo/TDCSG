@@ -1,8 +1,14 @@
 # The critical radius of two-disk compound symmetry groups for n = 5, 8, 10, 12
 
-Authors: Eric Vergo, Claude and OpenAI GPT-6.2 Astra
+Authors: Eric Vergo, Claude, OpenAI GPT-6.2 Astra, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-**Problem and status.** The exact fivefold threshold is $r_{\rm crit}(5)=\sqrt{3+\varphi}$. Lean proves finiteness at every smaller radius and an infinite orbit of zero at the threshold. The written proof also bounds conjugate translations by $O(1/(r_c^2-r^2))$. For $n=8,10,12$, infinitude at and above the proposed radii is machine-checked. Finiteness is proved modulo certified computations up to the radii in §3.2. The remaining problem is to close those three gaps. [Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Independent review](proofs/referee-report-sharp-lower-bound-n5-pentagrid.md) · [Lean theorem](../TDCSG/CriticalRadius/Five.lean).
+Lean proves the exact critical radii for $n=5,8,10,12$. At every smaller radius the group
+is finite, and at each cutoff there is an explicit infinite orbit. For $n=5$ the written
+proof also bounds conjugate translations by $O(1/(r_c^2-r^2))$. The certificate computations
+and renormalization reductions below describe the structure of orbits and cuts near these
+thresholds. The open questions concern that structure and the algebraicity of the remaining
+critical radii.
+[Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Projected barriers](coordinate-barriers.md) · [Lean equalities for orders 8, 10 and 12](../TDCSG/CriticalRadius/Statements.lean)
 
 Status labels used throughout: **machine-checked** (Lean 4 / Mathlib, no `sorry`, standard axioms only); **refereed proof** (a written proof with an independent referee report); **proved modulo a certified computation**; **computed, not certified**; **conjecture**. Claims attributed to a referee's own computation or analysis, not yet independently checked, are marked as such.
 
@@ -12,9 +18,15 @@ Status labels used throughout: **machine-checked** (Lean 4 / Mathlib, no `sorry`
 
 Let $n\ge2$, $\zeta=e^{2\pi i/n}$, and let $D_L=D_L(r)$, $D_R=D_R(r)$ be the **closed** disks of radius $r$ centred at $-1$ and $+1$. Let $A(z)=-1+\zeta^{-1}(z+1)$ and $B(z)=1+\zeta^{-1}(z-1)$ be the clockwise rotations by $2\pi/n$ about the two centres. Define $a=A$ on $D_L$ and $a=\mathrm{id}$ off $D_L$, and likewise $b=B$ on $D_R$ and $b=\mathrm{id}$ off $D_R$. Since $A(D_L)=D_L$, $a$ and $b$ are bijections of $\mathbb C$. Put $GG_n(r)=\langle a,b\rangle\le\mathrm{Sym}(\mathbb C)$. It is a group of piecewise isometries, and its pieces are cut out by circles of radius $r$.
 
-Orbits are non-decreasing in $r$ *as sets*. Finiteness of the group passes to smaller radii: if $GG_n(r)$ is finite, so is $GG_n(r')$ for every $r'\le r$ (refereed proof; machine-checked as `orbit_mono` and `finite_GG_of_le`). Hence
-$$r_{\rm crit}(n)=\inf\{r:\ GG_n(r)\text{ infinite}\}=\sup\{r:\ GG_n(r)\text{ finite}\}$$
-is well defined (`TDCSG.criticalRadius`, an `sInf`). For $r<1$ the group is finite. For $n\notin\{2,3,4,6\}$ it is infinite for large $r$ (paper, Theorem 1). For $\operatorname{lcm}\in\{1,2,3,4,6\}$ it is finite for all radii (refereed proof; machine-checked as `finite_GG`).
+The orbit sets grow as $r$ increases. If $GG_n(r)$ is finite, then $GG_n(r')$ is finite
+for every $r'\le r$. The group is finite for $r<1$. The orders with an infinite group at
+some radius are $n=5$ and all $n\ge7$. At those orders the critical radius is
+$$r_{\rm crit}(n)=\inf\{r:\ GG_n(r)\text{ infinite}\}=\sup\{r:\ GG_n(r)\text{ finite}\}.$$
+Lean proves that the infinite-group radii form the closed half-line starting at
+$r_{\rm crit}(n)$ and that a point on a disk boundary has an infinite orbit there.
+The group is finite at every radius at orders $2,3,4,6$, where Lean assigns critical radius
+zero.
+[Monotonicity and small radii](../TDCSG/CriticalRadius/Basic.lean) · [Orders admitting an infinite group](../TDCSG/CriticalRadius/Nonempty.lean) · [Attainment](../TDCSG/CriticalRadius/Attainment.lean)
 
 ## 2. Arithmetic structure
 
@@ -22,7 +34,7 @@ Along any word, the composite of the rotations actually applied to a point is a 
 
 Computed evidence: for $n=5$ the internal hull of orbits at $r^2=r_c^2-\delta$ is a round disk of radius $\approx6.49/\delta$, filled only in a fractal part. The full-plane group $\Gamma=\langle A,B\rangle\subset\mu_n\ltimes\mathbb Z[\zeta]$ is non-discrete exactly when $n\notin\{2,3,4,6\}$, and it then contains arbitrarily small translations (refereed proof). $GG_n(r)$ is its cut-down to two disks: $GG_n(r)z\subseteq\Gamma z\cap(D_L\cup D_R)$. The units $\varphi^{3}$ ($n=5,10$), $1+\sqrt2$, $2+\sqrt3$ contract one coordinate and expand the other, and govern the observed self-similarity.
 
-## 3. The problem
+## 3. Exact critical radii
 
 Write $r_c(n)$ for the closed form:
 
@@ -33,7 +45,12 @@ Write $r_c(n)$ for the closed form:
 | 10 | $4-\varphi$ | 1.543362 | $x^2-7x+11$ |
 | 12 | $40-22\sqrt3$ | 1.376547 | $x^2-80x+148$ |
 
-**Problem.** Prove $r_{\rm crit}(n)=r_c(n)$ for $n=8,10,12$ by showing that $GG_n(r)$ is finite at every smaller radius. For $n=5$ the equality is proved (written proof `notes/proofs/sharp-lower-bound-n5-pentagrid.md`) and machine-checked; the headline Lean theorem is `TDCSG.CriticalRadius.criticalRadius_five`.
+The equalities $r_{\rm crit}(n)=r_c(n)$ are `criticalRadius_five`, `criticalRadius_eight`,
+`criticalRadius_ten` and `criticalRadius_twelve` in the namespace `TDCSG.CriticalRadius`.
+The finiteness statement (B) used in §4 is that $GG_n(r)$ is finite for every $r<r_c(n)$.
+All four critical radii are algebraic over $\mathbb Q$. Universal algebraicity reduces to
+orders at least seven other than 8, 10 and 12.
+[Lean algebraicity proofs](../TDCSG/CriticalRadius/Algebraicity.lean) · [Order reduction](../TDCSG/CriticalRadius/Nonempty.lean)
 
 ### 3.1 Proved: infinitude for $r\ge r_c$ (machine-checked)
 
@@ -42,7 +59,7 @@ Write $r_c(n)$ for the closed form:
 - **$n=5$ (also $n=10$).** Let $E=\zeta-\zeta^2$, with $|E+1|^2=3+\varphi$. The chord $[-E,E]$ through $0$ is split at $\pm\varphi^{-1}E$ and $\pm\varphi^{-3}E$. Three explicit words act on three closed sub-segments as translations. Together they induce the rotation $t\mapsto t+2\varphi^{-1}\pmod 2$ of the chord, so the orbit of $0$ is infinite. $r_c$ is also where the lens corners become the lattice points $\pm(\zeta-\zeta^{-1})$. For $n=10$ three other words act on the chord $\{s\zeta^4:|s|\le\sqrt5\}$, with rotation number $1/(\varphi+2)$.
 - **$n=8$ (also $n=12$).** The point $p^\ast=-1+(2+i)(1-\zeta)$ lies on $\partial D_L$ exactly at $r_c$, since $|p^\ast+1|^2=5|1-\zeta|^2$. A finite family $\mathcal F$ of partial isometries of a chord through $p^\ast$ is realized by explicit words: 31 words of length $\le12$. $\mathcal F$ is closed under conjugation by the rescaling $t\mapsto\varepsilon t$ about $p^\ast$, $\varepsilon=\sqrt2-1$. Hence the orbit of $p^\ast$ contains $p^\ast+4i\varepsilon^{k+1}$ for all $k\ge0$. For $n=12$, $p^\ast=(2-\sqrt3)(1-2i)$, the family has 30 words of length $\le28$, and $\varepsilon=2-\sqrt3$. The closure data are checked by kernel reduction (`decide +kernel`).
 
-### 3.2 Proved: finiteness up to explicit radii (proved modulo a certified computation)
+### 3.2 Cut-set certificates at radii below the cutoff
 
 **Certificate theorem (refereed proof; no Lean counterpart).** Fix $r$. Let $K$ be a finite union of closed arcs of circles of radius $r$ such that:
 - (C1) $\partial D_L\cup\partial D_R\subseteq K$;
@@ -54,7 +71,7 @@ Then $GG_n(r)$ is finite, and by monotonicity so is $GG_n(r')$ for every $r'\le 
 
 The natural candidate is the cut set $K(r)$, the closure of the two boundary circles under the generators.
 
-**How the certificates are produced and checked.** A generator (`tdcsg-orbit certify`, an executable written in Lean) computes $K(r)$. Centres lie in $\mathbb Z[\zeta]$; endpoints are symbols for intersections of two lattice-centred circles; every disk test, tangency, coincidence and cyclic order is decided exactly by signs in quadratic towers over $K^+$ (a float filter with rigorous error bounds is used only when it decides). A separate float-free checker (`check-certificate`), sharing only the exact-arithmetic layer, verifies (C1)–(C4) from the file alone. At the refereed radii independent re-implementations agree (identical arc sets for $n=5$, identical counts for $n=10$, matching invariants for $n=8,12$); the four deepest certificates were regenerated byte for byte and re-checked independently; all are deterministic and recorded with SHA-256 checksums. The checker is a tested program, not a formally verified one. The certified ranges are therefore proved modulo the computation, with no Lean counterpart: the Lean library contains neither the certificate theorem nor a certificate predicate.
+**How the certificates are produced and checked.** A generator (`tdcsg-orbit certify`, an executable written in Lean) computes $K(r)$. Centres lie in $\mathbb Z[\zeta]$; endpoints are symbols for intersections of two lattice-centred circles; every disk test, tangency, coincidence and cyclic order is decided exactly by signs in quadratic towers over $K^+$ (a float filter with rigorous error bounds is used only when it decides). A separate float-free checker (`check-certificate`), sharing only the exact-arithmetic layer, verifies (C1)–(C4) from the file alone. At the refereed radii independent re-implementations agree (identical arc sets for $n=5$, identical counts for $n=10$, matching invariants for $n=8,12$); the four deepest certificates were regenerated byte for byte and re-checked independently; all are deterministic and recorded with SHA-256 checksums. The checker is a tested program, not a formally verified one. The certificates are checked by the program. The barrier arguments in §3.3 prove finiteness in Lean throughout the subcritical ranges.
 
 | $n$ | refereed range (independently reproduced) | deepest certified $r_*$ ($r_*^2=r_c^2-\delta$) | certificate size | distance $r_c-r_*$ |
 |---|---|---|---|---|
@@ -63,11 +80,24 @@ The natural candidate is the cut set $K(r)$, the closure of the two boundary cir
 | 10 | $\delta=1/16$, $r\le1.522979$ | $\delta=1/47$, $r_*=1.536454$; validity to $\delta\approx0.0212735$ | $4.2\cdot10^5$ circles, $3.9\cdot10^6$ arcs | 0.006908 |
 | 12 | $\delta=1/20$, $r\le1.358264$ | $\delta=1/180$, $r_*=1.374528$; validity to $\delta\approx0.0055543$ | $1.08\cdot10^6$ circles, $5.9\cdot10^6$ arcs | 0.002019 |
 
-Rows 5, 10, 12 are ordinary certificates (`notes/certificates.md`). The $n=8$ row (`notes/relative-certificates.md` §7) is a window-free closure stored one circle per orbit of $\pm z,\pm\bar z$, with (C1)–(C4) checked by the separate relative checker; it unfolds to an ordinary certificate by symmetry (argument in that note, refereed correct in `notes/proofs/referee-report-relative-certificates.md`). For $n=10,12$ an exact *interval of validity* (§8 there; argument refereed correct) shows the same symbolic arcs remain a certificate for every $r^2<\rho_1$, and the arcs moved just below $\rho_1$ were accepted by the ordinary checker. A closure at $\delta=1/250$ for $n=12$ exists, but its check is unfinished (computed, not certified). No single computation can close the windows: the cut set grows like a power of $\delta^{-1}$ (for $n=5$, about $\times20$ in circles per factor $\varphi^3$ in $\delta$). Its internal extent satisfies $\delta\cdot\max|\sigma(c)|\approx19$.
+Rows 5, 10, 12 are ordinary certificates (`notes/certificates.md`). The $n=8$ row (`notes/relative-certificates.md` §7) is a window-free closure stored one circle per orbit of $\pm z,\pm\bar z$, with (C1)–(C4) checked by the separate relative checker; it unfolds to an ordinary certificate by symmetry (argument in that note, refereed correct in `notes/proofs/referee-report-relative-certificates.md`). For $n=10,12$ an exact *interval of validity* (§8 there; argument refereed correct) shows the same symbolic arcs remain a certificate for every $r^2<\rho_1$, and the arcs moved just below $\rho_1$ were accepted by the ordinary checker. A closure at $\delta=1/250$ for $n=12$ exists, but its check is unfinished (computed, not certified). The cut sets become costly to compute as $r$ approaches $r_c$: the cut set grows like a power of $\delta^{-1}$ (for $n=5$, about $\times20$ in circles per factor $\varphi^3$ in $\delta$). Its internal extent satisfies $\delta\cdot\max|\sigma(c)|\approx19$.
+
+### 3.3 Finiteness for every $r<r_c$ (machine-checked)
+
+For order five, recurring cuts bound the labels of active disk centres. For orders 8, 10 and
+12, normalizing the displacement from the active centre turns each switch into a step by a
+signed root of unity in the disk of radius $r/2$. Marks near each cap and, at orders 8 and
+12, on its translated region correct an integer counter for the imaginary projection.
+Irrational recurrence gives uncrossable levels on both sides of the initial counter.
+Rotating the walk by a nonreal root of unity gives a second finite projection and therefore
+a finite walk. Every original orbit is finite because the centre and rotation factor take
+finitely many values. Matching-order attainment then gives group finiteness from orbit
+finiteness.
+[Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Projected barriers](coordinate-barriers.md)
 
 ## 4. The reduction obtained for $n=5$, and what transfers
 
-For $n=5$, finiteness below $r_c$ is proved directly by the integer-coordinate argument (`notes/proofs/sharp-lower-bound-n5-pentagrid.md`). The reduction recorded here is a separate route; it is kept because most of it transfers to $n=8,10,12$.
+For $n=5$, finiteness below $r_c$ is proved directly by the integer-coordinate argument (`notes/proofs/sharp-lower-bound-n5-pentagrid.md`). The reduction recorded here is a separate route; it describes quantitative and renormalization questions that also arise for $n=8,10,12$.
 
 Throughout, $\varepsilon=\varphi^{-3}=2\varphi-3$. It is a unit of norm $-1$ with $\sigma(\varepsilon)=-\varphi^3$. The levels are $r_k^2=3+\varphi-\varepsilon^k/10$.
 
@@ -142,12 +172,20 @@ where $w$ is a critical vector. So at every level $k\ge1$ the cut offsets of non
 
 ## 6. Questions for specialists
 
-1. **Integer-coordinate walls beyond $n=5$.** For $n=5$, finiteness below $r_c$ follows from cuts in the integer labels of active disk centres at which every crossing edge has a leaf endpoint; the cuts come from the golden rotation, and they bound $\sup|\sigma t|=O(1/\delta)$. For $n=8,10,12$ the corresponding midpoint abscissae depend on several integer combinations at once. Is there a known argument (simultaneous Diophantine approximation, or a different choice of cut) that produces uniformly spaced cuts of this kind for these fields? *An answer would give* the direct route that settled $n=5$.
+1. **Quantitative bounds from projected barriers.** For $n=5$, the integer-coordinate cuts
+   bound $\sup|\sigma t|=O(1/\delta)$. Can the corrected counters for $n=8,10,12$ yield a
+   bound of the same order on the conjugate translations?
 2. **Existing renormalization theorems.** Is there a renormalization theorem for planar piecewise rotations or isometries with quadratic-irrational parameters (5-, 8-, 10- and 12-fold) that applies to the first-return map on a neighbourhood of a tight point at $r=r_c$, or just below it? Candidates: references 2–8, 11, 12. *An answer would give* a limit system with a proved renormalization, or the reason this setting falls outside these frameworks.
 3. **Off-critical renormalization with curved cuts.** Here a one-parameter family of piecewise isometries has discontinuity curves that are circles of fixed radius $r$. As $r\uparrow r_c$ it converges to a system with an exact 1-D renormalization on a chord (golden rotation for $n=5,10$; a self-similar pseudogroup for $n=8,12$). Is there a framework for asymptotic self-similarity under rescaling by a unit, with curvature corrections of relative size $O(\varepsilon^k)$ controlled uniformly? *An answer would give* the matching step with an explicit starting level.
 4. **Uniform bounds on returns.** For $n=12$, finiteness below $r_c$ is equivalent to bounded returns to the 48 windows of §4.7; for $n=5$ the same holds with four small windows at $\pm E,\pm\bar E$ (refereed reductions). Is there a known mechanism that yields return-count bounds uniform across scales? (A height function in internal space, an odometer structure on first-return words, bounded distortion?) *An answer would give* the tight-class core statements uniformly; the $n=5$ data (§5.5) show visit counts near 1 500 while orbits grow ×14 per level. For $n=5$, a height function in internal space that decreases along the chord words is proved, but nothing of the kind is known beyond them.
 5. **Period and total positivity.** Is it known, for renormalization over a real quadratic field (round-off rotations, quadratic PETs, model sets with one-sided windows), that the renormalization period is 1 when the scaling unit is totally positive and 2 otherwise, through the sign of the unit on the one-dimensional internal line, and in what sense: exact from some level, only for orbit relations and not for first-return sets (as observed for $n=5$, where exact period two of first-return sets is refuted), or only asymptotically with defects at growing internal radius (as observed for $n=12$)? *An answer would give* the right form of the inductive statement for each $n$.
-6. **$n=12$ as the model case.** The open window is the narrowest ($0.002$), there is no parity obstruction, and the return relation is exactly level-independent up to an internal radius that grows with the level. An exact one-step induction (first-return map to the rescaled core conjugate to the previous level) is refuted from every starting level $\le3$; the attempt in the repository did not close the problem and leaves (R-core-t) and (R-bulk) for $n=12$ open. Is there a standard scheme that tolerates defects of this kind, for instance an induction on internal radius as well as on level, or a renormalization of the eventual relation $\sim_\infty$ ("same orbit at all large levels")? *An answer would give* the first complete case.
+6. **$n=12$ as a model for renormalization.** There is no parity obstruction, and the
+   return relation is level-independent on the observed samples up to a growing internal
+   radius. Exact one-step induction on the entire core is refuted for every starting
+   level $m_0\le3$. Can an induction on internal radius as well as on level accommodate
+   these defects, or can one renormalize the eventual relation $\sim_\infty$ of points
+   lying in the same orbit at all large levels? The statements (R-core-t) and (R-bulk)
+   remain open.
 7. **Monotone growth and lunes.** For $n=12$, first-return sets and core orbit classes are observed only to grow with the level, and every change is preceded by a lune point. Is there a known mechanism making induced relations monotone in the renormalization level for such families? The natural argument, that the rescaled disks contain the previous ones, fails because the rescaled generators rotate about different centres, so orbit monotonicity in $r$ does not apply. Can the lune lattice points be controlled by a Diophantine argument uniformly in the level, beyond bounded internal radius where the lune lemma already applies? *An answer would give* the monotone limit, reducing (R-core-t) to a bound on the classes of one limit object.
 8. **Type of the transition.** Orbits are model sets of $\mathbb Z[\zeta]$ with a radius-dependent window that is not fixed. Infinitude switches on when lattice points ($\pm E$, $\pm\bar E$, the lens corners, or $p^\ast$) reach a boundary circle. Is this a known type of bifurcation? Compare digital filters with overflow (Chua–Lin), outer billiards on kites (Schwartz), renormalizable PET families (Hooper, Schwartz). *An answer would give* a model in which "finite below, infinite at" has already been proved.
 9. **Exact self-similarity at $r_c$.** Is there a technique for proving local invariance of the infinite orbit at $r_c$ under the observed homothety ($\varphi^{-6}$ about $E$ for $n=5$, or $-\varphi^{-3}$ as an inclusion of orbit relations, ratio $2-\sqrt3$ about $p^\ast$ for $n=12$) by a finite set of conjugating words, a 2-D analogue of golden induction? *An answer would give* a route to the single-system statement (R-bulk-t), which needs no limit in $r$.
@@ -157,7 +195,8 @@ where $w$ is a critical vector. So at every level $k\ge1$ the cut offsets of non
 ## 7. What we can supply
 
 - Exact data: the critical points and their classes for all four $n$; the infinite-orbit words and the closure families (31 words for $n=8$, 30 for $n=12$, with exact domains); cut-set certificates for every row cited, with SHA-256 checksums and deterministic regeneration commands; restricted-closure outputs at $r_c$; exact orbit and first-return data at levels 1–5 for $n=5$ and 0–5 for $n=12$; relative certificates at $r_c$ for $n=5,8,10,12$ with checksums.
-- The Lean development: definitions, monotonicity, the exact fivefold threshold, infinitude at $r\ge r_c$ for $n=5,8,10,12$.
+- The Lean development includes definitions, monotonicity, matching-order attainment, and
+  the exact algebraic critical radii for $n=5,8,10,12$.
 - An exact engine (`tdcsg-orbit`, written in Lean): orbits, threshold sweeps, cut-set certificates with an independent checker, and relative (window-clipped) certificates.
 
 Repository notes by topic (paths relative to the repository root):

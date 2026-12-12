@@ -1,6 +1,6 @@
 # Two-disk compound symmetry groups: research overview
 
-Authors: Eric Vergo, Claude (Anthropic) and OpenAI GPT-6.2 Astra.
+Authors: Eric Vergo, Claude (Anthropic), OpenAI GPT-6.2 Astra, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol.
 
 This note collects what is currently known or suspected about the two-disk systems GG_n(r) of
 *Two-Disk Compound Symmetry Groups* (Hearn, Kretschmer, Rokicki, Streeter, Vergo, arXiv:2302.12950)
@@ -49,9 +49,9 @@ there remain preliminary. Values of r_c(n) quoted without that mark are from the
   `TDCSG/Compound/Basic.lean`: closed balls in a metric space, each with a group of its own
   isometries extended by the identity outside the ball) with the two disks and the cyclic groups
   of their rotations; `TDCSG.GG_eq_closure` identifies it with ⟨a, b⟩.
-- r_c(n) is the critical radius: the infimum of the radii at which GG_n(r) is infinite. For n = 5, 8, 10, 12 the
-  notes in [`proofs/`](proofs/) write r_c for the closed form below and r_crit(n) for the critical
-  radius, with equality proved for n = 5 and open for n = 8, 10, 12.
+- The critical radius r_c(n), also written r_crit(n), is the infimum of the radii at which
+  GG_n(r) is infinite. Older terminology in the proof notes uses r_c for the closed form and
+  r_crit(n) for the infimum. These values coincide at orders 5, 8, 10 and 12.
 - g(n) = |2 − ζ_n| = √(1 + 8 sin²(π/n)).
 
 ### Closed forms of r_c²
@@ -67,10 +67,11 @@ The four known closed forms are written throughout these notes as elements a + b
 
 The product forms show the scale units √2 − 1 = tan(π/8) and 2 − √3 = tan(π/12) as factors. The
 paper derived the closed forms for n = 8 and 12 from the assumption that a certain limit point lies
-on a disk boundary. For all four n, GG_n(r) is proved infinite at and above the closed form, in
-writing and in Lean. For n = 5, coordinate barriers bound all subcritical orbits uniformly, proving
-r_crit(5) = √(3+φ). For n = 8, 10, 12 the matching lower bounds remain open (§7).
-[Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Lean theorem](../TDCSG/CriticalRadius/Five.lean)
+on a disk boundary. At orders 5, 8, 10 and 12, Lean proves finiteness at every radius strictly
+below the closed form and exhibits an infinite orbit at the cutoff. The fivefold proof confines
+integer labels of the disk centres. For the other three orders, barriers confine the coordinates
+of a normalized walk in two projections.
+[Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Projected barriers](coordinate-barriers.md) · [Lean equalities](../TDCSG/CriticalRadius/Statements.lean)
 
 ## 1. Summary
 
@@ -123,8 +124,8 @@ Details in [`arithmetic.md`](arithmetic.md).
 
 ## 3. Units, regulators and renormalization
 
-- **Closed forms occur exactly when ℚ(ζ_n)⁺ is quadratic**, i.e. φ(n) = 4: n = 5, 8, 10, 12. These are
-  the cases of unit rank 1 [computed, against the paper's table].
+- **Known exact radii and quadratic fields** [proved]. The known positive closed forms are
+  those for n = 5, 8, 10 and 12, the orders for which ℚ(ζ_n)⁺ is quadratic and the unit rank is 1.
 - **Scale units divide r_c²** [computed]: see the product forms above.
 - **Growth law** [computed, preliminary]. N(r) ~ (r_c − r)^(−α) with α ≈ 1.7–1.9, modulated
   log-periodically with period the logarithm of the conjugate unit. Extrapolating the thresholds
@@ -146,15 +147,16 @@ Details in [`arithmetic.md`](arithmetic.md).
 
 Details in [`analytic-continuation.md`](analytic-continuation.md).
 
-- **Boundary contact** [proved]. If a point's orbit is infinite at radius r₀ and finite at radii
-  arbitrarily close below r₀, the orbit accumulates on a boundary circle from inside. This is the
-  analogue of "a power series has a singularity on its circle of convergence". Refereed proof:
-  [`proofs/boundary-contact.md`](proofs/boundary-contact.md); Lean:
-  `TDCSG.Statements.touchesBoundary_or_accumulatesInside` and its companions. It does not show
-  where the contact occurs. For n = 8 and 12 the closed-form radii no longer depend on that: the
-  infinite orbits are exhibited directly
-  ([`proofs/critical-radius-n8.md`](proofs/critical-radius-n8.md),
-  [`proofs/critical-radius-n12.md`](proofs/critical-radius-n12.md)).
+- **Boundary contact** [proved]. If a point has an infinite orbit at a radius and finite
+  orbits at radii arbitrarily close below it, the orbit meets a boundary circle or has
+  infinitely many points just inside one of the circles at each positive depth.
+  [Written proof](proofs/boundary-contact.md) · [Lean boundary dichotomy](../TDCSG/BoundaryContact.lean)
+- **Attainment for matching orders** [proved]. At a common radius, the group is infinite
+  exactly when some orbit is infinite. If such a radius exists, the infinite-group radii
+  form the closed half-line beginning at the critical radius. At that endpoint some point
+  on a disk boundary has an infinite orbit. The orders admitting an infinite group are 5
+  and all orders at least 7.
+  [Lean attainment proof](../TDCSG/CriticalRadius/Attainment.lean) · [Orders admitting an infinite group](../TDCSG/CriticalRadius/Nonempty.lean)
 - **Hecke groups** [proved/classical]. Adding the half-turn that swaps the disks gives a Euclidean
   Hecke group; for n = 3, 6 it is the (2,3,6) triangle group. The set {2, 3, 4, 6} also marks the
   arithmetic Hecke groups, for the same reason (ℚ(cos 2π/n) = ℚ), and the finiteness criterion has
@@ -215,28 +217,15 @@ Status of each item, as of the notes in this repository (details in the README's
 4. **Test the rank conjecture** with deep exact orbits for n = 7, 9, 11, 13: do the scale ratios form a
    two-unit regulator lattice? Exact threshold data in [`rank-conjecture.md`](rank-conjecture.md);
    the conjecture is untested in that form.
-5. **Prove the closed forms for φ(n) = 4.** Infinitude at and above the closed forms is proved for
-   n = 5, 8, 10, 12, in writing and in Lean, so the closed forms are upper bounds for the critical
-   radius. The fivefold value is exact by `TDCSG.CriticalRadius.criticalRadius_five`.
-   The other three cases have certified gaps r_c − r_* of 0.006404, 0.006908 and 0.002019.
-   [Certificates](certificates.md) · [Relative certificates](relative-certificates.md).
-   The refereed sharp-lower-bound notes
-   ([`proofs/sharp-lower-bound-n5.md`](proofs/sharp-lower-bound-n5.md),
-   [`-n8`](proofs/sharp-lower-bound-n8.md), [`-combined`](proofs/sharp-lower-bound-combined.md),
-   [`-limit-system`](proofs/sharp-lower-bound-limit-system.md),
-   [`-n12`](proofs/sharp-lower-bound-n12.md)) reduce the remaining cases, through relative
-   certificates at r_c, to bounded returns to small windows at the tight critical points (n = 12,
-   and the same reduction for n = 5) and to Conjecture S (n = 8); for n = 8, 10, 12 the
-   renormalization step is missing (exact period one from levels m₀ ≤ 3 refuted for n = 12, where
-   eventual period one is a conjecture; for n = 5, exact φ⁻³ matching and unrestricted period two
-   of first-return sets are refuted and monotone period-two growth of orbit classes is a
-   conjecture). For n = 5 the threshold does not depend on this route: it follows from the integer
-   coordinate barriers of the fivefold proof.
-   [`open-problem-critical-radius.md`](open-problem-critical-radius.md) states the problem for
-   specialists.
+5. **Exact critical radii for φ(n) = 4.** Lean proves all four exact values and their
+   algebraicity. Universal algebraicity reduces to the orders at least 7 other than 8, 10
+   and 12. The remaining renormalization questions concern exact periods and returns to
+   shrinking windows.
+   [Lean algebraicity proofs](../TDCSG/CriticalRadius/Algebraicity.lean) · [Order reduction](../TDCSG/CriticalRadius/Nonempty.lean) · [Renormalization questions](open-problem-critical-radius.md)
 6. **Compute the orbit-counting zeta function** and its poles for n = 5, 8, 12. Not started.
-7. **Measure r_A against r_c** (§4). Done for r_A: r_A(n) = sec(π/n), proved and refereed; r_A < r_c
-   for n = 5, 8, 10, 12 modulo the certified computations.
+7. **Measure r_A against r_c** (§4). The analytic threshold is r_A(n) = sec(π/n), proved and
+   refereed. Comparing it with the exact critical radii gives r_A < r_c at orders 5, 8, 10
+   and 12.
 8. **Assemble over n**: look for a single object built from all GG_n whose partition function is an
    Euler product. This is speculative.
 

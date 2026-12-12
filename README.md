@@ -257,16 +257,15 @@ programs, not kernel-checked proofs. Values are from [`notes/certificates.md`](n
 and [`notes/relative-certificates.md`](notes/relative-certificates.md) §10, which record every run
 and checksum.
 
-| n | r_c (proved in Lean to be an upper bound) | refereed r_* | best certified r_* (δ) | kind of certificate | distance r_c − r_* |
+| n | r_c (exact in Lean) | refereed r_* | best certified r_* (δ) | kind of certificate | distance r_c − r_* |
 |---|---|---|---|---|---|
 | 8 | √(10−5√2) ≈ 1.711412 | 1.669154 (δ = 1/7) | 1.705008 (δ = 547/25000 = 0.02188) | symmetry-reduced window-free closure, (C1)–(C4) checked by `check-relative-certificate` (ordinary certificate at δ = 1/36, r_* = 1.703278) | 0.006404 |
 | 10 | √(4−φ) ≈ 1.543362 | 1.522979 (δ = 1/16) | 1.536454 (δ = 1/47); 1.536455 (r² < ρ₁, δ ≈ 0.0212735) by the interval of validity | ordinary cut-set certificate, extended by the interval of validity | 0.006908 |
 | 12 | √(40−22√3) ≈ 1.376547 | 1.358264 (δ = 1/20) | 1.374528 (δ = 1/180); r² < ρ₁, δ ≈ 0.0055543, by the interval of validity | ordinary cut-set certificate, extended by the interval of validity | 0.002019 |
 
-For n = 5 the value is exact and proved in Lean (above). "Refereed r_*" is the range whose
-computation was reproduced during refereeing by an independent implementation. Finiteness
-throughout (r_*, r_c) is open. Since r_* > r_A(n), r_A < r_crit holds modulo the same
-computations. The best entries rest on arguments proved in `relative-certificates.md` and
+"Refereed r_*" is the range whose computation was reproduced during refereeing by an
+independent implementation. The certificates describe cut sets at particular radii below
+the exact cutoff. The best entries rest on arguments proved in `relative-certificates.md` and
 refereed correct in
 [`referee-report-relative-certificates.md`](notes/proofs/referee-report-relative-certificates.md):
 
@@ -332,12 +331,12 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   Theorems 3.1, 3.4).
 - **The closed forms for n = 8 and 12** were derived from the assumption that a limit point lies on
   a disk boundary. Infinitude at those radii is proved without it (in writing and in Lean):
-  the limit point is a lattice point p* that lies on ∂D_L exactly at r_c. That these radii are the
-  critical radii is open, as for n = 10. The paper's description of segments that "traverse
+  the limit point is a lattice point p* that lies on ∂D_L exactly at r_c. The projected barrier
+  proof gives the matching lower bounds. The paper's description of segments that "traverse
   angles of π/8" (n = 8) was not reproduced; the approach to p* found here is along a straight line
   ([`critical-radius-n8.md`](notes/proofs/critical-radius-n8.md) §2.6).
 - **n = 10.** The paper's estimate 1.543357 lies just below the closed form √(4−φ) ≈ 1.543362,
-  inside the open window, consistent with the stated accuracy of the table.
+  consistent with the stated accuracy of the table.
 
 ## Licence and authors
 

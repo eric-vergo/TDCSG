@@ -147,8 +147,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    arc set with conditions (C1)–(C4)) and a proof of the theorem itself, whose main cost is the cell
    decomposition of a finite arc arrangement.
 2. **A verified checker.** The certificate checker as a Lean function on a certificate data type, with
-   a soundness theorem from `check cert = true` to that Lean definition. With item 1 this would turn
-   each certified range for $n = 8, 10, 12$ into a Lean theorem.
+   a soundness theorem from `check cert = true` to that Lean definition. This would let the kernel
+   check the computed cut sets and their finiteness certificates.
 3. **The relative-certificate theorem in Lean.** Theorem 4.2 of `sharp-lower-bound-combined.md`
    (with Theorem H of `relative-certificates.md` as its window-free case), and the non-norm lemma
    (Lemma 2.2 of `sharp-lower-bound-n5.md`) in the form needed for $n = 8, 10, 12$.

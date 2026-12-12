@@ -1,11 +1,12 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
 import TDCSGFigureTheorems
+import TDCSG.CriticalRadius.Attainment
 import TDCSG.CriticalRadius.Statements
 import TDCSG.Finiteness
 
@@ -17,15 +18,10 @@ open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
 tag := "other-orders"
 %%%
 
-The main theorem is proved in Chapter 8. This chapter places it among the other rotation orders:
-what the Lean library proves for orders 8, 10 and 12, what holds for every order, and what is
-open. None of it is used in the proof of the main theorem.
-
-The chord construction suggests searching for new infinite orbits when the disks rotate through
-an eighth, tenth or twelfth turn. All three orders have proved upper bounds. Finiteness on the
-whole range below each bound is open. Certificates prove finiteness on initial ranges through a
-written theorem, with an independent referee report in the repository, and a computer check,
-neither of them in Lean, as described at the end of this chapter.
+The chord construction extends to infinite orbits when the disks rotate through an eighth,
+tenth or twelfth turn. A shared barrier argument gives finiteness below the corresponding
+cutoffs. The library also proves attainment of the critical radius for matching rotation
+orders and equal radii.
 
 :::theorem "other_upper" (lean := "TDCSG.CriticalRadius.criticalRadius_eight_le, TDCSG.CriticalRadius.criticalRadius_ten_le, TDCSG.CriticalRadius.criticalRadius_twelve_le, TDCSG.CriticalRadius.infinite_orbit_zero_ten, TDCSG.CriticalRadius.infinite_orbit_pStar_eight, TDCSG.CriticalRadius.infinite_orbit_pStar_twelve, TDCSG.CriticalRadius.pStar_eight_mem_sphere, TDCSG.CriticalRadius.pStar_twelve_mem_sphere") (uses := "critical_radius_def, infinite_of_orbit, generated_by_two")
 The critical radii for orders 8, 10 and 12 are at most
@@ -68,11 +64,41 @@ $`V=\zeta^5+\zeta^6`; on it lies the first orbit point $`q_0=p^*+(14-8\sqrt3)V`,
 $`p^*+2(2-\sqrt3)^{k+2}V` that follow accumulate at $`p^*`, too close to draw apart.
 :::
 
-*What is open.* Whether these three bounds are equalities is open. Equality would need the
-group to be finite at every radius below the bound, the counterpart of Part II for these orders;
-the certificates described below prove finiteness only on initial ranges. Whether, for a general
-order, the group is infinite at the critical radius itself is also open; for order five the main
-theorem settles it.
+:::theorem "matching_order_attainment" (lean := "TDCSG.infinite_GG_iff_exists_infinite_orbit, TDCSG.infiniteRadii_eq_Ici, TDCSG.exists_infinite_orbit_on_boundary_criticalRadius") (uses := "critical_radius_def, group_orbit, two_disk_finite")
+For matching rotation orders and a common radius, the group is infinite exactly when some
+orbit is infinite. If the group is infinite at some radius, then the set of radii with an
+infinite group is the closed half-line beginning at the critical radius. At the critical
+radius there is a point on a disk boundary with an infinite orbit.
+:::
+
+:::proof "matching_order_attainment"
+A finite orbit bounds the sizes of nearby orbits even for a small increase in radius.
+Each generator active at a perturbed point acts on its reference point by the same
+rotation. A compactness argument yields a uniform bound for a slightly larger radius if
+every orbit at the reference radius is finite. Thus the group cannot have all orbits finite
+at its critical radius. The set of seeds of infinite orbits is closed, so the boundary
+accumulation of an infinite orbit gives an infinite seed on the boundary.
+:::
+
+:::theorem "other_exact" (lean := "TDCSG.CriticalRadius.criticalRadius_eight, TDCSG.CriticalRadius.criticalRadius_ten, TDCSG.CriticalRadius.criticalRadius_twelve, TDCSG.CriticalRadius.finite_GG_eight_of_lt, TDCSG.CriticalRadius.finite_GG_ten_of_lt, TDCSG.CriticalRadius.finite_GG_twelve_of_lt") (uses := "other_upper, matching_order_attainment, critical_radius_of_iff")
+The critical radii for matching orders 8, 10 and 12 are
+$`\sqrt{10-5\sqrt2}`, $`\sqrt{4-\varphi}` and $`\sqrt{40-22\sqrt3}` respectively.
+At each of these orders the group is finite for every radius strictly below its cutoff.
+:::
+
+:::proof "other_exact"
+In a rotating frame centred on the current disk, changing disks adds a signed root of
+unity. Each normalized position lies within the disk of radius $`r/2`. Marks in a cap of
+this disk and, at orders 8 and 12, in its translate correct an integer counter for the
+imaginary projection. Irrational recurrence confines this counter between two levels the
+walk cannot cross. Applying the same argument in a rotated frame gives a second confined
+projection. Finitely many values of the projections, the disk centre and the rotation
+factor give a finite physical orbit. The matching-order orbit criterion yields a finite
+group. See the {repoFile "notes/coordinate-barriers.md"}[projected barrier proof].
+:::
+
+Each of these critical radii is algebraic over the rationals.
+See the {repoFile "TDCSG/CriticalRadius/Algebraicity.lean"}[rational quartic polynomials].
 
 :::theorem "crystallographic" (lean := "TDCSG.finite_GG") (uses := "group_orbit, generated_by_two, two_disk_support, two_disk_finite")
 For two possibly unequal orders, the group is finite at every pair of radii if the least
@@ -142,9 +168,9 @@ neither the theorem nor a definition of a certificate.
 The search and verification programs are separate. The checker reads a finished certificate
 and tests its closure conditions using exact arithmetic without floating point. The
 {repoFile "notes/certificates.md"}[certificate records]
-give input radii, commands and file checksums. The certified finiteness ranges for orders 8,
-10 and 12 are therefore proved modulo that computation, not in Lean. At order five no certificate
-is needed: finiteness on the whole range $`r<R` is proved in Lean, in Part II.
+give input radii, commands and file checksums. These computations describe cut sets at
+specific subcritical radii. The Lean finiteness proofs cover the full subcritical ranges
+at orders 5, 8, 10 and 12.
 
 The note on {repoFile "notes/relative-certificates.md"}[relative certificates] records a
 weaker kind of certificate, computed at the radius of the closed form itself. It fixes windows:
@@ -154,6 +180,5 @@ boundary circles and the boundaries of the windows, and is mapped into itself by
 and their inverses outside the windows. It does not prove finiteness by itself. It bounds the
 number of points that can be reached from a given point by moves whose intermediate points stay
 outside the windows, for every smaller radius at once, and so reduces finiteness to bounding how
-many points of an orbit lie in the windows. None of this is needed at order five, where the classification on
-this site uses integer-coordinate confinement and the chord construction of Part I, and every
-step of it is checked in Lean.
+many points of an orbit lie in the windows. This approach gives questions about the finer
+structure of the return maps near the critical radius.
