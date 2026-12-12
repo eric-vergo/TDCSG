@@ -206,15 +206,33 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    as rational approximations already show.
 
 5. **A lower bound from consecutive turns inside the lens.** Let
-   $\zeta = \exp(-2\pi i/n)$ and $g(n) = |2-\zeta|$. Join consecutive points of a generator
-   cycle when both are in the intersection of the disks. Along each rotation the points in the
-   intersection form a connected arc of a regular polygon, so these edges suffice for lens moves.
-   If $A$ and $B$ are the left and right turns, then
-   $|Az-1|^2+|Bz+1|^2=2(|z|^2+g(n)^2)$. The inverse turns give the same identity. For
-   $r<g(n)$ the two forward moves have disjoint compact domains, and so do the inverse moves.
-   Two sufficiently close points on an infinite path then have the same future turn labels
-   because each turn preserves their distance. This makes the label sequence periodic.
-   One period acts as a finite-order rotation or a translation, and a bounded periodic
-   itinerary would have only finitely many points. At $r=g(n)$ both forward or both inverse
-   moves are possible only at the origin. Check whether the closedness of the infinite-orbit seed
-   set then gives infinitude exactly when the origin has an infinite orbit.
+   $\zeta = \exp(-2\pi i/n)$ and $g(n) = |2-\zeta|$. The points of any one generator cycle in the
+   lens can be joined by consecutive turns in the lens. An infinite group has an infinite-orbit
+   lens point $z$ at which both forward turns or both inverse turns stay in the lens.
+   In the forward case, for left and right rotations $A$ and $B$,
+   $|Az-1|^2+|Bz+1|^2=2(|z|^2+g(n)^2)$, and the inverse turns give the same identity.
+   Thus $|z|^2\le r^2-g(n)^2$, giving $g(n)\le r_c(n)$ whenever the set of
+   infinite-group radii is nonempty. Equality holds exactly when the origin has an infinite
+   orbit at $g(n)$. Since $g(n)$ is algebraic, only the remaining orders where this orbit is
+   finite require an algebraicity proof.
+   [Lens cycles](../TDCSG/CriticalRadius/LensTurns.lean) ·
+   [Lower bound and equality criterion](../TDCSG/CriticalRadius/LensBranch.lean) ·
+   [Remaining orders](../TDCSG/CriticalRadius/Nonempty.lean)
+
+6. **An asymptotic upper bound from short words.** Try using $ABBA$ and $BAAB$ as the two
+   generators in the bounded-segment argument. Set $q=\exp(-2\pi i/n)$, $t=|1-q|$, and
+   $d=(q^2-1)(1-q)^2$. These words, read left to right, act near zero as
+   $Q_\pm(z)=q^4z\pm d$, where $|d|\le 2t^3$. At zero each word needs radius at most
+   $\max(g(n),1+|d|)$. The two middle turns use the same disk and require radius $g(n)$,
+   and the final turn tests the same distance as the endpoint. Starting either inverse word
+   at zero is equivalent to starting its forward word within $|d|$ of zero. An input of norm
+   $s$ therefore needs radius at most $g(n)+2|d|+s$ for any of the four words.
+
+   Apply the translation words of [`Nonempty.lean`](../TDCSG/CriticalRadius/Nonempty.lean)
+   to $Q_+$ and $Q_-$. They translate by $v=-2d$ and $-(q^4+q^{-4})v$. For $n\ge25$,
+   $q^4+q^{-4}=2\cos(8\pi/n)$ is an algebraic integer strictly between one and two, hence
+   irrational. The segment construction starts at zero, uses translation words with starting
+   norms at most $6|d|$, and has norms at most $12|d|$ between applications of $Q_\pm$ or
+   their inverses. This would give $r_c(n)\le g(n)+28t^3$. Together with the lower bound and
+   $g(n)^2=1+2t^2$, it gives the candidate leading limit
+   $n^2(r_c(n)-1)\to 4\pi^2$.

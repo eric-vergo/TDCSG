@@ -22,6 +22,8 @@ public import TDCSG.CriticalRadius.Five.Lens
 public import TDCSG.CriticalRadius.Five.LensTip
 public import TDCSG.CriticalRadius.Five.Levels
 public import TDCSG.CriticalRadius.FrameThreshold
+public import TDCSG.CriticalRadius.LensBranch
+public import TDCSG.CriticalRadius.LensTurns
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns

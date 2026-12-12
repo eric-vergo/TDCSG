@@ -6,6 +6,7 @@ module
 
 public import Mathlib.NumberTheory.Niven
 public import TDCSG.CriticalRadius.Algebraicity
+public import TDCSG.CriticalRadius.LensBranch
 
 /-!
 # Orders with a nonempty set of infinite-group radii
@@ -232,6 +233,19 @@ theorem algebraicity_iff_remaining_orders :
     · exact isAlgebraic_criticalRadius_ten
     · exact isAlgebraic_criticalRadius_twelve
   · exact h n hn hm
+
+/-- Among the remaining orders it suffices to consider those whose origin orbit is finite at
+the lower bound `‖2 - exp (-2πi / n)‖`. -/
+theorem algebraicity_iff_remaining_orders_of_finite_origin_orbit :
+    Algebraicity ↔ ∀ n : ℕ, 7 ≤ n → n ∉ ({8, 10, 12} : Finset ℕ) →
+      let g := ‖(2 : ℂ) - exp (-(2 * π * I / (n : ℂ)))‖
+      (orbit n n g g 0).Finite → IsAlgebraic ℚ (criticalRadius n) := by
+  rw [algebraicity_iff_remaining_orders]
+  refine ⟨fun h n hn hm _ ↦ h n hn hm, fun h n hn hm ↦ ?_⟩
+  let g := ‖(2 : ℂ) - exp (-(2 * π * I / (n : ℂ)))‖
+  by_cases hfin : (orbit n n g g 0).Finite
+  · exact h n hn hm hfin
+  · exact isAlgebraic_criticalRadius_of_infinite_origin_orbit_at_norm_two_sub_exp hfin
 
 end TDCSG.CriticalRadius
 

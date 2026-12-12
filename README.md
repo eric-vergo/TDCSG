@@ -163,6 +163,12 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   group has an infinite orbit. If the set of radii with infinite group is nonempty, it is a closed
   half-line with endpoint `TDCSG.criticalRadius n > 1`. At that endpoint, some point on a disk
   boundary has an infinite orbit. [Lean proof](TDCSG/CriticalRadius/Attainment.lean)
+- **A lower bound from turns in the lens.** For matching orders and equal radii, an infinite
+  group has an infinite-orbit point in the intersection of the disks from which both forward
+  turns or both inverse turns remain in that intersection. Writing g(n) = |2 − exp(−2πi/n)|,
+  the point has squared norm at most r² − g(n)². Hence any attained critical radius is at
+  least g(n), with equality exactly when the origin has an infinite orbit at g(n).
+  The bound is algebraic over ℚ. [Lean proof](TDCSG/CriticalRadius/LensBranch.lean)
 - **Orders admitting an infinite group.** For matching orders and equal radii, the set of
   infinite-group radii is nonempty exactly at order 5 and at all orders at least 7.
   At each order at least 7 the origin has an infinite orbit at radius 29.
@@ -170,8 +176,8 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **Algebraic frame thresholds.** The smallest radius admitting more than a given finite
   number of reachable affine frames is attained and is algebraic when the order admits an
   infinite group. The frame thresholds increase to the critical radius. Algebraicity of the
-  critical radius for all orders reduces to orders at least 7 other than 8, 10 and 12
-  (`algebraicity_iff_remaining_orders`).
+  critical radius for all orders reduces to orders at least 7 other than 8, 10 and 12 for
+  which the origin has a finite orbit at g(n) (`algebraicity_iff_remaining_orders_of_finite_origin_orbit`).
   [Threshold proof](TDCSG/CriticalRadius/FrameThreshold.lean) · [Order reduction](TDCSG/CriticalRadius/Nonempty.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
