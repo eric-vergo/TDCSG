@@ -655,6 +655,30 @@ theorem exists_nearby_avoiding_two_contacts {x a b : ℂ} {r ε : ℝ}
     nlinarith only [hle, mul_nonneg ht.le hc', pow_pos (half_pos hε) 2]
   exact ⟨hdist a ha hda, hdist b hb hdb⟩
 
+/-- An arbitrarily small complex phase perturbation moves away from a set of contacts
+with at most two distinct points. -/
+theorem exists_nearby_avoiding_contacts_of_not_exists_three {S : Set ℂ} {p : ℂ} {r ε : ℝ}
+    (hS : S ⊆ sphere p r)
+    (hthree : ¬ ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, a ≠ b ∧ a ≠ c ∧ b ≠ c) (hε : 0 < ε) :
+    ∃ y ∈ ball p ε, ∀ a ∈ S, r < dist y a := by
+  classical
+  by_cases hne : S.Nonempty
+  · obtain ⟨a, ha⟩ := hne
+    obtain ⟨b, hb, hcover⟩ : ∃ b ∈ S, ∀ c ∈ S, c = a ∨ c = b := by
+      by_cases hsecond : ∃ b ∈ S, a ≠ b
+      · obtain ⟨b, hb, hab⟩ := hsecond
+        refine ⟨b, hb, fun c hc ↦ ?_⟩
+        by_contra! h
+        exact hthree ⟨a, ha, b, hb, c, hc, hab, h.1.symm, h.2.symm⟩
+      · exact ⟨a, ha, fun c hc ↦ Or.inl (not_ne_iff.mp fun h ↦ hsecond ⟨c, hc, h.symm⟩)⟩
+    obtain ⟨y, hy, hya, hyb⟩ := exists_nearby_avoiding_two_contacts
+      (mem_sphere'.1 (hS ha)) (mem_sphere'.1 (hS hb)) hε
+    refine ⟨y, hy, fun c hc ↦ ?_⟩
+    obtain rfl | rfl := hcover c hc
+    · exact hya
+    · exact hyb
+  · exact ⟨p, mem_ball_self hε, fun a ha ↦ (hne ⟨a, ha⟩).elim⟩
+
 /-- Failure of contact avoidance gives three distinct centres on one circle, reachable from
 a common source in the underlying graph. -/
 theorem exists_three_reachable_contacts {r : ℝ} (havoid : ¬ G.CanAvoidContacts r) :
@@ -662,27 +686,18 @@ theorem exists_three_reachable_contacts {r : ℝ} (havoid : ¬ G.CanAvoidContact
       G.Path (fun _ ↦ True) u a ∧ G.Path (fun _ ↦ True) u b ∧ G.Path (fun _ ↦ True) u c ∧
       G.center a ≠ G.center b ∧ G.center a ≠ G.center c ∧ G.center b ≠ G.center c ∧
       dist p (G.center a) = r ∧ dist p (G.center b) = r ∧ dist p (G.center c) = r := by
-  classical
   by_contra h
   apply havoid
   intro u p ε hε
-  let S := {v | G.Path (fun _ ↦ True) u v ∧ dist p (G.center v) = r}
-  by_cases hS : S.Nonempty
-  · obtain ⟨a, ha⟩ := hS
-    have hex : ∃ b ∈ S, ∀ c ∈ S, G.center c = G.center a ∨ G.center c = G.center b := by
-      by_cases hsecond : ∃ b ∈ S, G.center a ≠ G.center b
-      · obtain ⟨b, hb, hab⟩ := hsecond
-        refine ⟨b, hb, fun c hc ↦ ?_⟩
-        by_contra! hne
-        exact h ⟨u, p, a, b, c, ha.1, hb.1, hc.1, hab, hne.1.symm, hne.2.symm, ha.2, hb.2, hc.2⟩
-      · exact ⟨a, ha, fun c hc ↦ Or.inl (not_ne_iff.mp fun hca ↦ hsecond ⟨c, hc, hca.symm⟩)⟩
-    obtain ⟨b, hb, hall⟩ := hex
-    obtain ⟨y, hy, hya, hyb⟩ := exists_nearby_avoiding_two_contacts ha.2 hb.2 hε
-    refine ⟨y, hy, fun v huv hv ↦ ?_⟩
-    obtain h | h := hall v ⟨huv, hv⟩
-    · rwa [h]
-    · rwa [h]
-  · exact ⟨p, mem_ball_self hε, fun v huv hv ↦ (hS ⟨v, huv, hv⟩).elim⟩
+  let S := G.center '' {v | G.Path (fun _ ↦ True) u v ∧ dist p (G.center v) = r}
+  have hS : S ⊆ sphere p r := by
+    rintro _ ⟨v, hv, rfl⟩
+    exact mem_sphere'.2 hv.2
+  have hthree : ¬ ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, a ≠ b ∧ a ≠ c ∧ b ≠ c := by
+    rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, _, ⟨c, hc, rfl⟩, hab, hac, hbc⟩
+    exact h ⟨u, p, a, b, c, ha.1, hb.1, hc.1, hab, hac, hbc, ha.2, hb.2, hc.2⟩
+  obtain ⟨y, hy, havoid'⟩ := exists_nearby_avoiding_contacts_of_not_exists_three hS hthree hε
+  exact ⟨y, hy, fun v hv hd ↦ havoid' _ ⟨v, ⟨hv, hd⟩, rfl⟩⟩
 
 /-- An orbit model with algebraic centres, finite fibres and unbounded active reach at the
 critical radius certifies its algebraicity. -/
