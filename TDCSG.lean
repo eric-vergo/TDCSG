@@ -42,6 +42,7 @@ public import TDCSG.CriticalRadius.HeightDrift
 public import TDCSG.CriticalRadius.HomotheticContacts
 public import TDCSG.CriticalRadius.HomotheticWalk
 public import TDCSG.CriticalRadius.IntervalWalk
+public import TDCSG.CriticalRadius.IntervalWidth
 public import TDCSG.CriticalRadius.LensBranch
 public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
