@@ -50,6 +50,7 @@ public import TDCSG.CriticalRadius.IntervalOrbit
 public import TDCSG.CriticalRadius.IntervalShape
 public import TDCSG.CriticalRadius.IntervalSystem
 public import TDCSG.CriticalRadius.IntervalWalk
+public import TDCSG.CriticalRadius.IntervalWeights
 public import TDCSG.CriticalRadius.IntervalWidth
 public import TDCSG.CriticalRadius.LensBranch
 public import TDCSG.CriticalRadius.LensCycles
