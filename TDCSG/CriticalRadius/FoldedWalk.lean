@@ -181,7 +181,8 @@ def physical (z : ℂ) : ℂ := 2 * z - 1
 def symmetrizedOrbit (n : ℕ) (r : ℝ) (p : ℂ) : Set ℂ :=
   ⋃ q ∈ ({p, -p, conj p, -conj p} : Set ℂ), orbit n n r r q
 
-private theorem physical_mem_leftDisk {r : ℝ} {z : ℂ} :
+/-- Membership in the physical left disk is a norm bound in the folded chart. -/
+theorem physical_mem_leftDisk {r : ℝ} {z : ℂ} :
     physical z ∈ leftDisk r ↔ ‖z‖ ≤ r / 2 := by
   change dist (2 * z - 1) (-1) ≤ r ↔ ‖z‖ ≤ r / 2
   simp only [dist_eq_norm, sub_neg_eq_add, sub_add_cancel, norm_mul, norm_ofNat]
@@ -263,7 +264,8 @@ private theorem conj_mem_orbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
   · simp [leftCenter]
   · simp [rightCenter]
 
-private theorem neg_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
+/-- Negation preserves the symmetrized orbit. -/
+theorem neg_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
     (hx : x ∈ symmetrizedOrbit n r p) : -x ∈ symmetrizedOrbit n r p := by
   obtain ⟨q, hq, hx⟩ := mem_iUnion₂.1 hx
   refine mem_iUnion₂.2 ⟨-q, ?_, neg_mem_orbit hn hx⟩
@@ -361,7 +363,8 @@ theorem post_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} {c : Bool} (
   · simpa only [post_apply, Bool.true_eq, ite_true, physical, map_sub, map_mul, map_ofNat, map_one]
       using! (conj_mem_symmetrizedOrbit hn hrot)
 
-private theorem finite_symmetrizedOrbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+/-- A finite physical orbit has finite symmetrized orbit. -/
+theorem finite_symmetrizedOrbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
     (hp : (orbit n n r r p).Finite) : (symmetrizedOrbit n r p).Finite := by
   have hneg {q : ℂ} (h : (orbit n n r r q).Finite) : (orbit n n r r (-q)).Finite := by
     refine (h.image Neg.neg).subset fun x hx ↦ ⟨-x, ?_, neg_neg _⟩

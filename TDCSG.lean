@@ -56,6 +56,7 @@ public import TDCSG.CriticalRadius.StrictSplit
 public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.Ten
+public import TDCSG.CriticalRadius.ThreeReflections
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.Disjoint

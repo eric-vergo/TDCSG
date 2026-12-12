@@ -372,3 +372,28 @@ line contact arguments still give persistence with the extra phase coordinates?
    Another proposed extension uses walks confined to bounded transverse windows in higher rank.
    Include the window centers among the phase coordinates and look for a persistence argument
    that enlarges the auxiliary windows slightly while shrinking the physical radius.
+
+9. **Renormalization by the axes of two reflections.** Let $n\ge5$, $t=\tan(\pi/n)$
+   and $\zeta=\exp(2\pi i/n)$. In the physical coordinate $p=2z-1$ the axes of
+   $A$ and $B$ meet at $it$. The chart $y=ip/t$ exchanges the formulas for $A$
+   and $C$ and takes $B$ to
+   $$y\longmapsto-\zeta\,\overline{y+1}-1.$$
+   The transformed physical lens $L'$ is given by
+   $$t^2|y|^2+2t|\operatorname{Im}y|\le r^2-1,$$
+   where $r$ is the physical radius. The transformed three-disk region is
+   $L'\cap B(L')$ with $B$ written in this chart.
+
+   The factor $-\zeta$ has order $m=2n/\gcd(n-2,4)$. Alternating the
+   transformed $A,B$ in the unrestricted group gives a rotation about $-1$
+   with factor $-\zeta$. A power gives the rotation through $2\pi/m$, which
+   composed with $A$ gives the reflection about the line of angle $\pi/m$
+   through $-1$. Characterize the induced domains by checking every
+   intermediate disk condition in the alternating word.
+
+   At $n=7$ the next order is $m=14$. The two factors satisfy
+   $\tan(\pi/7)\tan(\pi/14)=\sec(\pi/7)-1=1+4\cos(4\pi/7)$.
+   The latter equality follows from the sum of the seventh roots of unity.
+   This algebraic identity gives the scale $e$ in the four-word certificate.
+   Admissibility of the induced words remains open.
+   [Three-reflection reduction](../TDCSG/CriticalRadius/ThreeReflections.lean) ·
+   [Four-word certificate](seven-upper.md)

@@ -10,6 +10,11 @@ through the critical chart remains open.
 
 ## Reduction to an intersection of three disks
 
+Lean checks the equivalence for every nonzero order and every physical radius.
+The theorem `ThreeReflections.infinite_GG_iff` uses disks of radius half the
+physical radius. Its four-move version is `ThreeReflections.infinite_GG_iff_fourStep`.
+[Three-reflection reduction](../TDCSG/CriticalRadius/ThreeReflections.lean)
+
 For a normalized radius $r$, write $D_r(c)=\{z:|z-c|\le r\}$,
 $\zeta=\exp(2\pi i/7)$, and $L_r=D_r(0)\cap D_r(1)$. The folded
 switches are $z\mapsto\zeta^k-z$. Rotations by powers of $\zeta$

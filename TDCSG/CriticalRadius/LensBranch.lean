@@ -202,7 +202,9 @@ private theorem finite_orbit_of_disjoint_lens {n : ℕ} (hn : n ≠ 0) {r : ℝ}
     (mem_preserving_of_mapsTo hn (iterate_genA_self hn r) (hfixed hl))
     (mem_preserving_of_mapsTo hn (iterate_genB_self hn r) (hfixed hr)))
 
-private theorem finite_orbit_of_finite_lens_steps {n : ℕ} (hn : n ≠ 0) {r : ℝ} {S : Set ℂ}
+/-- A point in a finite subset of the lens closed under the adjacent forward and inverse
+turns within the lens has finite physical orbit. -/
+theorem finite_orbit_of_finite_lens_steps {n : ℕ} (hn : n ≠ 0) {r : ℝ} {S : Set ℂ}
     (hSfin : S.Finite) (hS : S ⊆ leftDisk r ∩ rightDisk r)
     (hnext : ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ), ∀ z ∈ S,
       rotation n c z ∈ leftDisk r ∩ rightDisk r → rotation n c z ∈ S)
