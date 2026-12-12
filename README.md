@@ -313,8 +313,9 @@ chains for all r < r_c, not finiteness of any GG_n(r).
 
 ### Open problems and conjectures
 
-- **Algebraicity of the remaining critical radii.** The cases are the orders at least 7
-  other than 8, 10 and 12. [Lean reduction](TDCSG/CriticalRadius/Nonempty.lean)
+- **Algebraicity of the remaining critical radii.** It suffices to consider orders at least 7
+  other than 8, 10 and 12 whose origin orbit is finite at g(n) = |2 − exp(−2πi/n)|.
+  [Lean reduction](TDCSG/CriticalRadius/Nonempty.lean)
 - **Unequal rotation orders.** For a common radius on both disks with different rotation orders,
   attainment of the group-level critical radius is outside the scope of the matching-order
   theorem. [Lean proof for matching orders](TDCSG/CriticalRadius/Attainment.lean)

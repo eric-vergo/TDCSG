@@ -171,26 +171,34 @@ Details in [`analytic-continuation.md`](analytic-continuation.md).
 
 ## 5. Findings about the critical-radius table
 
-Details in [`experiments.md`](experiments.md). The findings in this section come from the
-floating-point scripts; the exact engine's re-checks are in [`engine.md`](engine.md), and the
-large-n question is followed up in [`large-n-table.md`](large-n-table.md), where it remains
-undetermined.
+The floating-point computations are described in [`experiments.md`](experiments.md). The
+exact engine's rechecks are in [`engine.md`](engine.md), and the large-n searches are in
+[`large-n-table.md`](large-n-table.md).
 
-- **Baseline** [computed]. r_c(n) ≥ g(n) for all 95 table entries. g(n) is the radius at which the two
-  n-gon orbits of the origin first touch. For n ≥ 79 every entry equals g(n) to rounding, except
-  n = 84. Hence n²(r_c − 1) → 4π², which is geometry.
+- **Geometric lower bound** [proved]. The touching radius is g(n) = √(1 + 8 sin²(π/n)),
+  so n²(g(n) − 1) → 4π². For matching rotation orders and equal disk radii, if the group is
+  infinite at any radius then r_c(n) ≥ g(n). Equality holds exactly when the origin has
+  an infinite orbit at g(n). Since every order at least 7 admits an infinite group, the
+  lower bound gives lim inf n²(r_c(n) − 1) ≥ 4π² as n → ∞.
+  [Lean proof](../TDCSG/CriticalRadius/LensBranch.lean)
+- **Comparison with the table** [computed]. Among the tabulated orders at least 79, all
+  entries except n = 84 agree with g(n) to the printed precision.
+- **Large-n asymptotic** [conjecture]. The limit n²(r_c(n) − 1) → 4π² for the true
+  critical radii requires a matching upper bound.
+  [Proposed upper-bound argument](ideas.md#other-open-questions)
 - **n ≡ 4 mod 8** [computed, preliminary]. At r = g the origin's orbit has exactly n² − 3n + 1 points
   (n = 12, …, 100). It stays that size until a second threshold
-  r₁² = 1 + 8s² + 512 s⁶(1 − s²), s = sin(π/n). The table's excess r_c − g tracks r₁ − g.
-- **Open issue** [computed, preliminary, unresolved]. An infinite orbit at r ≈ g(n) could not be
-  reproduced for large n. For n = 33 the origin's orbit stays at 65,089 points up to g + 5e-5, and
-  random lens points stay finite. Either the infinite orbits sit on a thin set the search missed, or
-  the large-n table entries mark the onset of very large finite orbits and not the true critical
-  radius. Because these runs sit exactly at r = g, the floating-point membership test matters here
-  most.
-- **No arithmetic residue** [computed, preliminary]. Residuals of r_c(n) from the smooth curve do not
-  correlate with h⁻, |L'/L(1, χ)|, φ(n)/n, the number of prime factors, or primality
-  (all |ρ| ≤ 0.24). Nothing special appears at n = 23.
+  r₁² = 1 + 8s² + 512 s⁶(1 − s²), s = sin(π/n). The excess of the tabulated radii over g
+  tracks r₁ − g.
+- **Exact searches near the touching radius** [computed]. At r = g(33), the exact engine
+  exhausts the origin's orbit at 65,089 points. The equality criterion then gives
+  r_c(33) > g(33). At r > g(33), an exhausted orbit establishes finiteness for its seed,
+  and a search that reaches its cap establishes a lower bound on orbit size. The group may
+  have infinite orbits at other seeds. Whether the printed entry agrees with the true critical
+  radius to its stated precision remains open. [Exact searches](large-n-table.md)
+- **No arithmetic residue** [computed, preliminary]. Residuals of the tabulated radii from the
+  smooth curve do not correlate with h⁻, |L'/L(1, χ)|, φ(n)/n, the number of prime factors, or
+  primality (all |ρ| ≤ 0.24). Nothing special appears at n = 23.
 
 ## 6. What does not enter the dynamics
 
@@ -218,9 +226,9 @@ Status of each item, as of the notes in this repository (details in the README's
    two-unit regulator lattice? Exact threshold data in [`rank-conjecture.md`](rank-conjecture.md);
    the conjecture is untested in that form.
 5. **Exact critical radii for φ(n) = 4.** Lean proves all four exact values and their
-   algebraicity. Universal algebraicity reduces to the orders at least 7 other than 8, 10
-   and 12. The remaining renormalization questions concern exact periods and returns to
-   shrinking windows.
+   algebraicity. Universal algebraicity reduces to orders at least 7 other than 8, 10
+   and 12 whose origin orbit is finite at g(n). The remaining renormalization questions
+   concern exact periods and returns to shrinking windows.
    [Lean algebraicity proofs](../TDCSG/CriticalRadius/Algebraicity.lean) · [Order reduction](../TDCSG/CriticalRadius/Nonempty.lean) · [Renormalization questions](open-problem-critical-radius.md)
 6. **Compute the orbit-counting zeta function** and its poles for n = 5, 8, 12. Not started.
 7. **Measure r_A against r_c** (§4). The analytic threshold is r_A(n) = sec(π/n), proved and
