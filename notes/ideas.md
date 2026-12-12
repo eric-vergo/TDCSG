@@ -428,31 +428,30 @@ line contact arguments still give persistence with the extra phase coordinates?
     [Dense subgroup theorem](../TDCSG/CriticalRadius/DenseHeight.lean) ·
     [Homothetic cover criterion](homothetic-walk.md)
 
-12. **Average signed switches at order seven.** A finite-coset injective walk at
-    radius $r$ visits boundedly many states per integer height. Use the height of
-    the difference from the assigned coset representative. For two vertices with
-    the same label and height the centre difference belongs to the kernel and has
-    norm at most $2r$. Properness bounds the number of distinct centres with that
-    label and height, and each centre has at most two states.
+12. **Folded potentials and average signed switches.** For matching orders, a
+    single bounded folded potential for the weights of any fixed rational linear
+    functional with $f(1)=1$ characterizes finiteness. At prime orders the unit
+    weight also gives this equivalence. Arbitrarily accurate bounded unit-weight
+    potentials at the order-seven candidate would give the sharp lower bound by
+    forcing vanishing average signed switch counts.
+    [Folded potentials](folded-potentials.md) · [Supercritical coset cover](coset-threshold.md)
 
-    Extend the subgroup height to a real-valued additive map on $\mathbb C$.
-    The walk's height changes are then linear combinations of the signed switch
-    counts along the seven root directions, up to a bounded correction from the
-    finitely many representatives. If all seven signed counts have zero limiting
-    average, the assigned heights grow sublinearly. The number of states visited
-    through vertex $m$ would then be sublinear in $m$, since the entire range of
-    heights through $m$ has sublinear width. Thus one signed count fails to have
-    vanishing average. [Height drift](../TDCSG/CriticalRadius/HeightDrift.lean)
-
-    Rotating the pulled-back centres and phase by powers of $q$ reduces the
-    criterion to one observable. It counts $+2$ on a rightward switch and $-2$
-    on a leftward switch when $a_{i+1}-a_i=c_{i+1}-c_i$, and gives zero on every
-    other switch. For any order with an infinite group at some radius, the
-    critical radius is the supremum of radii at which every injective switch
-    walk has vanishing average for this observable. At order seven, proving
-    balance for every injective walk at the candidate would establish equality
-    with the critical radius. One possible test is to approximate the observable
-    uniformly by differences $f(w)-f(v)$ of bounded functions on the normalized
-    disk graph, since such differences telescope along a walk.
-    [Signed switch balance](../TDCSG/CriticalRadius/SignedSwitch.lean) ·
-    [Supercritical coset cover](coset-threshold.md)
+    - **Smoothing on a smaller disk.** If a bounded measurable exact potential
+      exists at a radius $s>r$, extend it by zero and convolve with an even smooth
+      kernel of mass one supported in a disk of radius less than $(s-r)/2$.
+      For a valid switch at radius $r$, the translated endpoints $z-t$ and
+      $\zeta^k-z+t$ stay inside the larger disk and still form a switch.
+      Evenness of the kernel pairs the two integrals, so the convolution is a
+      continuous exact solution on the smaller disk. Seek polynomial
+      approximations with certified uniform error on the disk. To address
+      measurability, try expressing the centered value as a maximum of signed
+      weight sums over admissible words of bounded length. Each word has a
+      closed disk-test domain.
+      [Centering proof](../TDCSG/CriticalRadius/CenteredPotential.lean)
+    - **Full fine components of missed returns.** Revisit the order-seven pairs
+      where a first return in the fine graph has no lift in the coarse graph.
+      Certify the entire fine component at each missed pair, including moves
+      beyond the gate hits, to see whether it is finite. If all missed pairs
+      are uniformly confined to certified finite fine components, the lifting
+      argument may still apply to infinite components.
+      [Exact first-return obstructions](seven-induction.md#exact-first-return-obstructions)
