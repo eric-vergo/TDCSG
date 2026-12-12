@@ -280,6 +280,31 @@ theorem dense_of_mem_rotation_differences {n : ℕ} (hn : 4 < n.totient) {H : Ad
   obtain ⟨hdet, α, β, hcoord, hind⟩ := rotation_differences_coordinates hn
   exact dense_of_mem_of_independent_coordinates hdet hv hw hd hcoord hind
 
+/-- A dense subgroup with a proper integer height containing both doubled rotation differences
+cannot contain the separation between the two physical centers. -/
+theorem two_notMem_of_rotation_differences {n : ℕ} (hn : 2 < n.totient)
+    {H : AddSubgroup ℂ} {h : H →+ ℤ} (hdense : Dense (H : Set ℂ))
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hv : 2 * (1 - Letter.factor n .a) ∈ H) (hw : 2 * (1 - (Letter.factor n .a)⁻¹) ∈ H) :
+    (2 : ℂ) ∉ H := by
+  intro h₂
+  let q := Letter.factor n .a
+  have h₄ : (4 : ℂ) ∈ H := by
+    rw [show (4 : ℂ) = 2 + 2 by norm_num]
+    exact H.add_mem h₂ h₂
+  have hsmul : (2 * q.re : ℝ) • (2 : ℂ) ∈ H := by
+    have he : (2 * q.re : ℝ) • (2 : ℂ) = 4 - 2 * (1 - q) - 2 * (1 - q⁻¹) := by
+      rw [Complex.real_smul, ← Complex.add_conj, Complex.inv_eq_conj (Letter.norm_factor n .a)]
+      ring
+    exact he ▸ H.sub_mem (H.sub_mem h₄ hv) hw
+  let y : H := ⟨2, h₂⟩
+  have hy : y ≠ 0 := by
+    intro he
+    have he' : (2 : ℂ) = 0 := congrArg (fun z : H ↦ (z : ℂ)) he
+    norm_num at he'
+  exact ne_irrational_smul_of_ne_zero hdense hproper (x := ⟨_, hsmul⟩) hy
+    (irrational_two_mul_re_factor hn) rfl
+
 /-- At cyclotomic degree greater than four, the three rotation differences lie in a dense
 additive subgroup with a proper integer height. The third difference has infinite order
 modulo the integer span of the first two. -/

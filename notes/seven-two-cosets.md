@@ -20,8 +20,14 @@ Lean verifies the two lattice geometry statements in Section 3. Here
 
 The statements are `TDCSG.Seven.LatticeWalk.exists_lens_translate` and
 `TDCSG.Seven.LatticeWalk.exists_lens_obstruction` in
-[SevenLatticeLens.lean](../TDCSG/CriticalRadius/SevenLatticeLens.lean). Sections 1,
-2, 4, and 5 describe the arguments still to be formalized.
+[SevenLatticeLens.lean](../TDCSG/CriticalRadius/SevenLatticeLens.lean).
+Sections 2 and 4 are verified in
+[SevenLatticeHeight.lean](../TDCSG/CriticalRadius/SevenLatticeHeight.lean) and
+[SevenLatticeConnection.lean](../TDCSG/CriticalRadius/SevenLatticeConnection.lean),
+respectively. The construction in Section 5 is
+`TDCSG.Seven.exists_two_coset_walk_at_two_mul_sqrt_two` in
+[SevenLatticeUpper.lean](../TDCSG/CriticalRadius/SevenLatticeUpper.lean).
+The reduction in Section 1 is still to be formalized.
 
 ## 1. Reduce to four directions
 
@@ -163,9 +169,9 @@ and double the positions to recover a walk of radius `2√2` with centers
 `−1,1`. An injective sequence of pairs has infinite spatial range because
 there are only two sides.
 
-The left positions after doubling are in `2H₀` and the right positions
-are in `2A + 2H₀ = 2 + 2H₀`. Scaling preserves density and properness
-of the transported height. Alternatively one can use the subgroup supplied
-by [`DenseGenerators`](../TDCSG/CriticalRadius/DenseGenerators.lean),
-which contains the three doubled differences and hence `2H₀`.
+The left positions after doubling are in `2H₀ ⊆ H₀` and the right
+positions are in `2A + 2H₀ = 2 + 2H₀ ⊆ 2 + H₀`. These cosets are
+distinct by
+[`two_notMem_of_rotation_differences`](../TDCSG/CriticalRadius/DenseGenerators.lean),
+since `H₀` contains both `2(1 − A)` and `2(1 − B)`.
 The same walk satisfies every larger radius bound.

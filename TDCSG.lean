@@ -99,6 +99,7 @@ public import TDCSG.CriticalRadius.SevenDirections
 public import TDCSG.CriticalRadius.SevenLatticeConnection
 public import TDCSG.CriticalRadius.SevenLatticeHeight
 public import TDCSG.CriticalRadius.SevenLatticeLens
+public import TDCSG.CriticalRadius.SevenLatticeUpper
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper

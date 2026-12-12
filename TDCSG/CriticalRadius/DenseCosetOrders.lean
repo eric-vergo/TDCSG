@@ -102,24 +102,7 @@ theorem exists_two_coset_walk_of_four_lt_totient {n : ℕ} (hn : 4 < n.totient) 
     exists_dense_addSubgroup_with_proper_height_of_totient_gt_four hn
   have hn₄ := hn.trans_le n.totient_le
   have hn₀ : n ≠ 0 := by omega
-  have htwo : (2 : ℂ) ∉ H := by
-    intro h₂
-    have h₄ : (4 : ℂ) ∈ H := by
-      rw [show (4 : ℂ) = 2 + 2 by norm_num]
-      exact H.add_mem h₂ h₂
-    have hsmul : (2 * q.re : ℝ) • (2 : ℂ) ∈ H := by
-      have he : (2 * q.re : ℝ) • (2 : ℂ) = 4 - v - w := by
-        dsimp only [v, w]
-        rw [Complex.real_smul, ← Complex.add_conj, Complex.inv_eq_conj (Letter.norm_factor n .a)]
-        ring
-      exact he ▸ H.sub_mem (H.sub_mem h₄ hv) hw
-    let y : H := ⟨2, h₂⟩
-    have hy : y ≠ 0 := by
-      intro he
-      have he' : (2 : ℂ) = 0 := congrArg (fun z : H ↦ (z : ℂ)) he
-      norm_num at he'
-    exact ne_irrational_smul_of_ne_zero hdense hproper (x := ⟨_, hsmul⟩) hy
-      (irrational_two_mul_re_factor (n := n) (by omega)) rfl
+  have htwo : (2 : ℂ) ∉ H := two_notMem_of_rotation_differences (by omega) hdense hproper hv hw
   have hq : q ^ n = 1 := exp_rotationAngle_pow_self hn₀
   have hqinv : q ^ (n - 1) = q⁻¹ := by
     have hq₀ : q ≠ 0 := exp_ne_zero _

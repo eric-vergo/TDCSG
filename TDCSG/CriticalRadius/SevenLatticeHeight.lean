@@ -85,7 +85,8 @@ theorem exists_dense_lattice_height :
       simpa only [nsmul_eq_mul, Nat.cast_ofNat] using H.nsmul_mem (H.add_mem hD hw) 2
   exact ⟨H, h, hD, hdense, hproper, hlattice, hone, fun z ↦ (hker z).trans mem_lattice.symm⟩
 
-private noncomputable def levelOffset (u : ℂ × Bool) : ℂ :=
+/-- Remove the first direction from a right vertex to express its position in the left lattice. -/
+noncomputable def levelOffset (u : ℂ × Bool) : ℂ :=
   u.1 - if u.2 then directionA else 0
 
 private theorem levelOffset_sub (x y : ℂ) :
@@ -122,8 +123,19 @@ private theorem Step.delta {R : ℝ} {u v : ℂ × Bool} (h : Step R u v) :
     · exact .inl (lattice.neg_mem h)
     · exact .inr (.inr ⟨congrArg Neg.neg h, rfl, heq⟩)
 
-private theorem Step.norm_source {R : ℝ} {u v : ℂ × Bool} (h : Step R u v) : ‖u.1‖ ≤ R := by
+/-- The source of a step lies in the radius bound. -/
+theorem Step.norm_source {R : ℝ} {u v : ℂ × Bool} (h : Step R u v) : ‖u.1‖ ≤ R := by
   cases h <;> assumption
+
+/-- A step changes its lattice offset by an element of the subgroup containing the
+lattice and the level step. -/
+theorem Step.levelOffset_sub_mem {R : ℝ} {u v : ℂ × Bool} (h : Step R u v)
+    {H : AddSubgroup ℂ} (hlattice : lattice ≤ H) (hD : levelStep ∈ H) :
+    levelOffset v - levelOffset u ∈ H := by
+  rcases h.delta with hlat | ⟨he, -, -⟩ | ⟨he, -, -⟩
+  · exact hlattice hlat
+  · exact he.symm ▸ hD
+  · exact he.symm ▸ H.neg_mem hD
 
 private theorem exists_up_crossing {height : ℕ → ℤ} {k : ℤ}
     (hstep : ∀ i, height (i + 1) ≤ height i + 1) (hinit : height 0 ≤ k)
@@ -149,12 +161,7 @@ theorem sqrt_two_le_of_infinite_step_walk {R : ℝ} (v : ℕ → ℂ × Bool)
     induction i with
     | zero => simpa only [x₀, sub_self] using H.zero_mem
     | succ i ih =>
-      have hdiff : levelOffset (v (i + 1)) - levelOffset (v i) ∈ H := by
-        rcases (hstep i).delta with hlat | ⟨he, -, -⟩ | ⟨he, -, -⟩
-        · exact hlattice hlat
-        · exact he.symm ▸ hD
-        · exact he.symm ▸ H.neg_mem hD
-      convert H.add_mem hdiff ih using 1
+      convert H.add_mem ((hstep i).levelOffset_sub_mem hlattice hD) ih using 1
       abel
   let g (i : ℕ) : H := ⟨levelOffset (v i) - x₀, hmem i⟩
   let height (i : ℕ) := h (g i)
