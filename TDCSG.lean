@@ -97,6 +97,7 @@ public import TDCSG.CriticalRadius.SevenContacts
 public import TDCSG.CriticalRadius.SevenDirectionGeometry
 public import TDCSG.CriticalRadius.SevenDirections
 public import TDCSG.CriticalRadius.SevenLocalCopy
+public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SliceChord

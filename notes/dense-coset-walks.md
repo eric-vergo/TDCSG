@@ -5,13 +5,15 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 Lean proves that a dense coset walk exists at some radius exactly for matching
 orders $n=7,9,11$ and $n\ge13$. At all these orders, two distinct cosets suffice
 at physical radius $13$. At order seven, the close-pair construction gives a
-finite dense coset cover at radius $1.623576492$. At any radius admitting such a
+finite dense coset cover at radius $1.623576492$, and every such cover there
+requires at least three distinct cosets. At any radius admitting such a
 walk, one physical orbit closure contains an open ball, and every point in that
 closure has an infinite orbit. A witness at the exact critical radius would
 also give algebraicity. Existence at that endpoint remains open at the orders
 admitting dense coset walks.
 [Lean classification](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
 [Order-seven transfer](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Order-seven obstruction](../TDCSG/CriticalRadius/SevenTwoCosets.lean) ·
 [Orbit closure theorem](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
 
 ## The cover and its order classification
@@ -195,6 +197,59 @@ $r_c(n)^2\in K$, hence $r_c(n)$ is algebraic. Excluding interior for all
 critical orbit closures would exclude dense coset walks there.
 [Critical endpoint in Lean](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
 [Strip contacts and degree](strip-persistence.md#three-critical-contacts-for-a-dense-subgroup)
+
+## At least three cosets at or below the longest order-seven chord
+
+Write $\zeta=\exp(2\pi i/7)$. At every physical radius
+$r\le |1-\zeta^3|=2\sin(3\pi/7)$, an infinite-range switch walk visits at
+least three distinct cosets of each dense subgroup with a proper integer
+height. This applies at $r_c(7)$, at the certified radius $1.623576492$,
+and at the original candidate radius. The latter two radii admit finite
+dense coset covers by the close-pair construction.
+[Lean obstruction and specializations](../TDCSG/CriticalRadius/SevenTwoCosets.lean) ·
+[Finite covers at both certified radii](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+
+Suppose the walk is covered by $b_0+H$ and $b_1+H$. Extract an injective
+ray on its visited pairs $(a_i,c_i)$. Its evaluations $c_i+p-a_i$ belong to
+one physical orbit, which meets each boundary circle in finitely many
+points. Each evaluation and physical centre determine the pair uniquely.
+Only finitely many pairs of the ray lie on the boundary, so a tail has
+$|p-a_i|<r$ at every vertex. The labels $c_i\in\{-1,1\}$ alternate. Reducing
+each direction index $k_i$ modulo seven gives
+$$
+a_{i+1}-a_i=(c_{i+1}-c_i)\zeta^{k_i}.
+$$
+Each $2\zeta^{k_i}$ belongs to $H+\mathbb Z(b_1-b_0)$, since the
+difference of representatives is zero or $\pm(b_1-b_0)$. Lifting an
+expression $z+m(b_1-b_0)$ to the coordinates
+$(z+m(b_1-b_0),h(z),m)$ gives a discrete subgroup of the four-dimensional
+real space $\mathbb C\times\mathbb R^2$. Properness makes the lifts in a
+bounded neighborhood of zero finite. Five distinct seventh roots would
+give five rationally independent lifts. This exceeds the rank bound for
+a discrete subgroup of that real space, so at most four directions occur.
+[Finite orbit intersections with circles](../TDCSG/CriticalRadius/OrbitSphere.lean) ·
+[Rank bound](../TDCSG/CriticalRadius/SevenDirections.lean)
+
+Successive indices are distinct because repeating one retraces an edge.
+Two switches with indices differing by $\pm3$ would displace the centres
+by the full diameter of the disk at the endpoint radius, or more than its
+diameter below that radius. Strict activity excludes this in both cases.
+Three switches of the form $x,y,x$ with $x-y=\pm2$ give an alternating sum
+of norm greater than $2$, which also exceeds the allowed radius for the
+alternating sum. Lean checks all subsets of at most four indices. In each
+case the indices that can appear as the middle of a permitted triple
+project onto at most two real values $s,t$ for a suitable nonzero
+projection $F(z)=\operatorname{Re}(Uz)$.
+[Direction geometry](../TDCSG/CriticalRadius/SevenDirectionGeometry.lean)
+
+For $i\ge1$, the corrected projection $F(a_i)-s\operatorname{Re}(c_i)$
+changes at each step by an integer multiple of $t-s$. Thus $F(a_i)$
+belongs to two translates of $(t-s)\mathbb Z$, with the initial term
+possibly adding one point. This is a closed countable subset of the real
+line. Since $F$ is continuous and open, the centre closure has empty
+interior. The ray retains the dense coset cover, whose interior theorem
+gives a contradiction.
+[Lean projection argument](../TDCSG/CriticalRadius/SevenTwoCosets.lean)
 
 ## Algebraic slice walks
 
