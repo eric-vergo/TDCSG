@@ -120,7 +120,8 @@ private theorem isPrimitiveRoot_factor {n : ℕ} (hn : n ≠ 0) :
   rw [Complex.exp_neg]
   exact (Complex.isPrimitiveRoot_exp n hn).inv
 
-private theorem finrank_cyclotomicField_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
+/-- The rational degree of the rotation field is Euler's totient of the order. -/
+theorem finrank_cyclotomicField_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     Module.finrank ℚ (cyclotomicField n) = n.totient := by
   have hn' := Nat.pos_of_ne_zero hn
   have hq := isPrimitiveRoot_factor hn

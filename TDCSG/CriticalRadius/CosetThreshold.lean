@@ -21,7 +21,8 @@ specialization appears in `SevenConsequences`.
 
 @[expose] public section
 
-open Set
+open Complex Set
+open scoped Real
 
 namespace TDCSG.CriticalRadius
 
@@ -30,13 +31,17 @@ at the enlarged radii `r + 1 / (m + 1)`. -/
 def boundedCosetRadii (n : ℕ) : Set ℝ :=
   {r | ∃ M : ℕ, ∀ m : ℕ, HasBoundedCosetSwitchPrefix n M m (r + 1 / ((m : ℝ) + 1))}
 
-/-- Above the critical radius a single finite coset bound works for every prefix length. -/
-theorem Ioi_criticalRadius_subset_boundedCosetRadii {n : ℕ} (hn : (infiniteRadii n).Nonempty) :
-    Ioi (criticalRadius n) ⊆ boundedCosetRadii n := by
+/-- An injective switch walk covered by finitely many cosets of a subgroup with a proper
+integer height gives bounded coset prefixes at its radius. -/
+theorem mem_boundedCosetRadii_of_injective_switch_walk_with_finite_coset_cover {n : ℕ}
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} (hinj : Function.Injective (fun i ↦ (a i, c i)))
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hcover : ∀ i, ∃ b ∈ A, a i - b ∈ H) : r ∈ boundedCosetRadii n := by
   classical
-  intro r hr
-  obtain ⟨p, a, c, A, H, h, hproper, _, hinj, _, hcenter, hactive, hstep, _, hcover⟩ :=
-    exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt hn (mem_Ioi.1 hr)
   choose b hb hbH using hcover
   let e := Fintype.equivFin ↥A
   refine ⟨Fintype.card ↥A, fun m ↦
@@ -45,6 +50,15 @@ theorem Ioi_criticalRadius_subset_boundedCosetRadii {n : ℕ} (hn : (infiniteRad
       fun i _ ↦ ?_⟩⟩
   · exact (hactive i).trans (le_add_of_nonneg_right (by positivity))
   · simpa only [Equiv.symm_apply_apply] using hbH i
+
+/-- Above the critical radius a single finite coset bound works for every prefix length. -/
+theorem Ioi_criticalRadius_subset_boundedCosetRadii {n : ℕ} (hn : (infiniteRadii n).Nonempty) :
+    Ioi (criticalRadius n) ⊆ boundedCosetRadii n := by
+  intro r hr
+  obtain ⟨p, a, c, A, H, h, hproper, _, hinj, _, hcenter, hactive, hstep, _, hcover⟩ :=
+    exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt hn (mem_Ioi.1 hr)
+  exact mem_boundedCosetRadii_of_injective_switch_walk_with_finite_coset_cover
+    A H h hproper hinj hcenter hactive hstep hcover
 
 /-- A uniform coset bound for arbitrarily long prefixes forces the radius to be at least
 the critical radius. -/

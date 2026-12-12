@@ -57,6 +57,7 @@ public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.QuarticCosets
+public import TDCSG.CriticalRadius.QuarticLines
 public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedLines

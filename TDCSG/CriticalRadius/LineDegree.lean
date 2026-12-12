@@ -266,7 +266,8 @@ private theorem natDegree_minpoly_criticalRadius_eq_finrank_adjoin {n : ℕ}
   rw [IntermediateField.adjoin.finrank hx, ← minpoly.algHom_eq g g.injective]
   rfl
 
-private theorem im_factor_a_ne_zero {n : ℕ} (hn : 2 < n) : (Letter.factor n .a).im ≠ 0 := by
+/-- The rotation factor is nonreal at orders greater than two. -/
+theorem im_factor_a_ne_zero {n : ℕ} (hn : 2 < n) : (Letter.factor n .a).im ≠ 0 := by
   have hn' : (2 : ℝ) < n := by exact_mod_cast hn
   have hn₀ : (0 : ℝ) < n := zero_lt_two.trans hn'
   have hθ : 2 * π / (n : ℝ) < π := by

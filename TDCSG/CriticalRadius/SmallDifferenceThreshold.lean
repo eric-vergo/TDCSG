@@ -240,22 +240,34 @@ theorem mem_smallDifferenceRadii_iff {n : ℕ} (hn : n ≠ 0) {r : ℝ} :
     exact ⟨k, p, a, c, b, hlength, hinj, hcenter, fun i hi ↦
       (hactive i hi).trans (le_add_of_nonneg_right (by positivity)), hstep, hheight, hcard⟩
 
-/-- Above the critical radius, uniform bounds on height jumps and difference sets
-work for all prefix lengths. -/
-theorem Ioi_criticalRadius_subset_smallDifferenceRadii {n : ℕ} (hn : (infiniteRadii n).Nonempty) :
-    Ioi (criticalRadius n) ⊆ smallDifferenceRadii n := by
-  intro r hr
-  have hn₀ := order_ne_zero_of_nonempty hn
-  obtain ⟨p, a, c, A, H, h, hproper, _, _, hinf, hcenter, hactive, hstep, _, hcover⟩ :=
-    exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt hn (mem_Ioi.1 hr)
-  refine (mem_smallDifferenceRadii_iff hn₀).2
+/-- An infinite-range switch walk covered by finitely many cosets of a subgroup with a proper
+integer height gives small difference prefixes at its radius. -/
+theorem mem_smallDifferenceRadii_of_infinite_switch_walk_with_finite_coset_cover {n : ℕ}
+    (hn : n ≠ 0) (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hcover : ∀ i, ∃ b ∈ A, a i - b ∈ H) : r ∈ smallDifferenceRadii n := by
+  refine (mem_smallDifferenceRadii_iff hn).2
     (exists_small_difference_prefixes_of_bounded_transverse_walk
-      hn₀ A H h (0 : H →+ (Fin 0 → ℝ)) 0
+      hn A H h (0 : H →+ (Fin 0 → ℝ)) 0
       (fun L R ↦ (hproper L R).subset fun _ hz ↦ ⟨hz.1, hz.2.1⟩)
       hinf ?_ hcenter hactive hstep)
   intro i
   obtain ⟨b, hb, hi⟩ := hcover i
   exact ⟨b, hb, ⟨a i - b, hi⟩, by simp, by simp⟩
+
+/-- Above the critical radius, uniform bounds on height jumps and difference sets
+work for all prefix lengths. -/
+theorem Ioi_criticalRadius_subset_smallDifferenceRadii {n : ℕ} (hn : (infiniteRadii n).Nonempty) :
+    Ioi (criticalRadius n) ⊆ smallDifferenceRadii n := by
+  intro r hr
+  obtain ⟨p, a, c, A, H, h, hproper, _, _, hinf, hcenter, hactive, hstep, _, hcover⟩ :=
+    exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt hn (mem_Ioi.1 hr)
+  exact mem_smallDifferenceRadii_of_infinite_switch_walk_with_finite_coset_cover
+    (order_ne_zero_of_nonempty hn) A H h hproper hinf hcenter hactive hstep hcover
 
 /-- Arbitrarily long small difference prefixes force the limiting radius to be
 at least the critical radius. -/
