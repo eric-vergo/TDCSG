@@ -277,11 +277,15 @@ two excluded-ball radii by $\delta$. Start an affine-state search
 at a mesh center $a$ using $Q_\delta$. Accept a state whenever
 interval comparisons leave membership possible. If this search
 exhausts, every point of $Q$ at distance at most $\delta$ from an
-accepted image $g(a)$ has a finite component in $Q$. Indeed, each
-prefix $h$ of a path from such a point $z$ satisfies
-$|h(z)-h(g(a))|\le\delta$, so the affine state $hg$ is included
-in the completed search. The possible interval states therefore
-bound all such paths.
+accepted image $g(a)$ has a finite component in $Q$. The triangle
+inequality puts every point within distance $\delta$ of $Q$ in
+$Q_\delta$. The accepted endpoints of an exhausted search therefore
+form a finite set closed under any move whose endpoint is within
+distance $\delta$ of $Q$. Lean proves finiteness from this condition
+by lifting paths from $z$ to that finite set. The displacement can
+only be conjugated and multiplied by a signed power of the rotation
+factor, so the lifted paths bound the set of possible endpoints.
+[`finite_reachOn_of_trap`](../TDCSG/CriticalRadius/BallCover.lean)
 
 Use closed square tiles of side $1/m$ in
 $[0,1]\times[-1/8,7/8]$, which contains the three-disk region.
@@ -314,22 +318,18 @@ and 35,000, respectively. All tiles are classified in each run.
 | $M_{0.81}$ | 4,096 | $10\colon15304$ | 4,642,011 | 12,135,205 | 584,452 | 18,730 |
 
 For a smaller certificate it suffices to cover the boundary of $Q$
-when $Q$ is compact. Fix the reachable affine states $G$ at a point
-of an infinite component. The compact set
-$K=\bigcap_{g\in G}g^{-1}(Q)$ is nonempty. At any $a\in K$ the
-states in $G$ still give infinitely many points, since the linear
-parts form a finite group and each state has a distinct translation
-within a fixed linear part. Take $a$ on the boundary of $K$ and
-approach it by $a_j\notin K$. For each $a_j$ some $g_j(a_j)$ is
-outside $Q$. The corresponding $g_j(a)$ lie in an infinite
-component and have distances to the complement of $Q$ tending to
-zero. A subsequential limit lies on the boundary of $Q$. At a point
-with a finite component there are finitely many reachable affine
-states and finitely many rejected neighbors, each at positive
-distance from $Q$. That component stays finite for sufficiently
-small perturbations of its start within $Q$. Thus points in infinite
-components form a closed subset of $Q$, and the boundary limit has
-an infinite component.
+when $Q$ is compact. Lean proves that the points in infinite components
+form a closed set $K$. If $K$ misses the boundary of $Q$, compactness
+gives a uniform positive distance from $K$ to the complement of $Q$.
+Any finite component based sufficiently close to $K$ would then give
+a finite set trapping an infinite component in $K$. Hence $K$ is open
+as well as compact. The complex plane is connected and noncompact, so
+$K$ is empty. Compactness of the boundary also
+makes boundary finiteness equivalent to a finite cover by open balls
+whose centers have finite reachable sets in the corresponding closed
+enlargements of $Q$. For a three-disk region, such a cover gives a strict
+lower bound for an attained critical radius.
+[`forall_finite_reachOn_iff_frontier`, `forall_finite_reachOn_iff_frontier_finiteBallCover`, and `lt_criticalRadius_of_frontier_finiteBallCover`](../TDCSG/CriticalRadius/BallCover.lean)
 
 ## Smaller exact domain for further tests
 

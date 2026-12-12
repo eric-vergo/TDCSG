@@ -417,15 +417,20 @@ The exact orbit engine counts 155 points and 28 disk tests on the boundary.
 It gives $27-16\theta_1+10\theta_2$ as the next squared radius where the origin
 orbit grows.
 
-A stronger all-seed lower bound comes from a cut-set certificate at
+A cut-set certificate gives an all-seed lower bound at
 $r=1.615$. The generator found 79,876 circles and 113,412 maximal arcs and
 the separate, float-free checker accepted the certificate. The
 [certificate theorem](certificates.md#1-the-statement-being-certified)
 implies finiteness at this radius and below. Together with
 [attainment](../TDCSG/CriticalRadius/Attainment.lean), this gives
 $1.615<\mathrm{criticalRadius}(7)$. The certificate was checked outside the
-Lean kernel. An attempt to generate a certificate at $r=1.62$ reached the
-500,000-piece cap.
+Lean kernel.
+
+An exact integer-interval cover gives the stronger all-seed bound
+$1.62<\mathrm{criticalRadius}(7)$. The cover checks were run outside Lean.
+Lean proves the finite-set and ball-cover criteria that give finiteness
+and the strict lower bound. The exact critical radius remains open.
+[Cover computation](seven-induction.md#finite-covers-for-the-cutoff) · [Lean criteria](../TDCSG/CriticalRadius/BallCover.lean)
 
 For the boundary seed $x$ above, the exact search exhausts the orbit at
 $r=1.623$ after 97,982 points. The same seed reaches the cap of 600,000 at

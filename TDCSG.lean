@@ -7,6 +7,7 @@ public import TDCSG.Compound.Basic
 public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.Attainment
+public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
 public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.CapBarriers
