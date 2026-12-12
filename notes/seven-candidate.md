@@ -26,7 +26,7 @@ $v=z+1$ for one representative entering the left disk.
 | --- | --- | ---: | --- |
 | 6 | `re:299,-172,184` | 8,843 | `pow:10,4,6,10,-3,16` |
 | 24 | `re:4389,-2514,2812` | 287,969 | `pow:50,26,10,54,2,55` |
-| 102 | `re:56697,-31934,37914` | | `pow:122,82,50,166,-39,208` (predicted) |
+| 102 | `re:56697,-31934,37914` | | `pow:122,82,50,166,-39,208` |
 
 Put $e=1+2\theta_2$ and let $p$ and $d$ have the following power-basis
 coordinates.
@@ -57,9 +57,8 @@ $271^2$ and $1501^2$ there. The predicted value at step 102 has conjugates
 between $0$ and those same bounds. Its difference from the actual threshold
 is a real cyclotomic integer with physical value of magnitude below
 $10^{-13}$, so its norm has magnitude below $10^{-13}\cdot271^2\cdot1501^2<1$.
-The difference is zero. This argument identifies the squared threshold. The
-displacement listed for step 102 is an exact vector with that squared norm;
-its membership in the entering pairs was not checked.
+The difference is zero. The walk below checks that the displacement listed
+for step 102 belongs to an entering pair.
 
 The first two entering points on the left circle approach
 $x=-1+p\simeq 0.2927288-0.9822718i$ along the line $x+\mathbb R d$ under the
@@ -68,10 +67,70 @@ $-2\pi/7$ makes it vertical. Indeed,
 $$
 2\zeta^{-1}d=(-4,-8,9,-26,18,-17),\qquad
 \operatorname{Re}(\zeta^{-1}d)=0,\qquad
-\operatorname{Re}(\zeta^{-1}p)=\frac{-5+3\theta_1-3\theta_2}{4}.
+\operatorname{Re}(\zeta^{-1}p)=\frac{-5+3\theta_1-3\theta_2}{2}.
 $$
-The scaling of these points does not yet give a group word or a family of
-words that generates further jumps.
+A construction that generates further jumps at all scales remains open.
+
+## Four scaled returns of the boundary seed
+
+Use the [normalized walk](coordinate-barriers.md#normalized-walk) at
+$R=\sqrt A/2$. Write $B_1=\sin(2\pi/7)$, $B_2=\sin(4\pi/7)$,
+$B_3=\sin(6\pi/7)$, and $u_*=\zeta^{-1}p/2$. The seed is on the left
+layer at $u_*$ with orientation $\zeta$. Even switches add a root
+of unity and odd switches subtract one, starting with switch 1. Put
+$\delta=2(B_1-B_2+B_3)$. The following returns to the left layer
+were checked in exact arithmetic outside Lean.
+
+| $j$ | Coefficients of $e^j\delta$ in $(2B_1,2B_2,2B_3)$ | Switches from $u_*$ to $u_*+ie^j\delta$ |
+| ---: | --- | ---: |
+| 0 | $(1,-1,1)$ | 6 |
+| 1 | $(1,-3,5)$ | 48 |
+| 2 | $(9,-13,13)$ | 266 |
+| 3 | $(17,-39,57)$ | 1452 |
+
+To reproduce the walks, search breadth-first from the zero vector in
+$\mathbb Z^7$ with $c$ representing $u_*+\sum_k c_k\zeta^k$.
+From each vertex try $c\pm\mathbf e_k$ in order $k=0,\dots,6$,
+using the minus sign when $\sum_k c_k=0$ and the plus sign when
+$\sum_k c_k=-1$. Enqueue a vertex on its first visit if its squared
+norm is at most $A/4$, recording its parent and switch index. The targets
+are $(0,a,b,c,-c,-b,-a)$ for the triples in the table. Reversing the
+parent list gives the walk. The triples also follow from multiplying by
+$e$, which sends $(a,b,c)$ to $(-a+2c,b-2c,2a-2b+c)$.
+
+For the exact checks, write each normalized point with denominator 4 in
+the power basis, using $4u_*=(-5,3,-6,3,-3,0,3)$ in seven coordinates.
+Multiply the numerator by its conjugate using cyclic convolution and
+reduce the result to the basis $(1,\theta_1,\theta_2)$ using
+$\theta_3=-1-\theta_1-\theta_2$. The sign of each squared norm gap can
+be checked on the rational isolating interval
+$[1.246979603717467061050009,1.246979603717467061050010]$
+for the root $\theta_1$ of $X^3+X^2-2X-1$, with
+$\theta_2=\theta_1^2-2$. On these four walks, the gap is zero at
+the seed and strictly positive at all later vertices.
+
+The last walk also identifies the step-102 entrant. Put
+$\tau=\operatorname{Im}(\zeta^{-1}d)/2$. Exact multiplication gives
+$(1-e^2)\tau=e^3\delta$, so translating the entire 1452-switch walk
+by $ie^2\tau$ gives endpoints $\zeta^{-1}(p+e^2d)/2$ and
+$\zeta^{-1}(p+d)/2$. For the squared norm checks, write
+$ie^2\tau=e^2(h-\bar h)/8$ with $h=2\zeta^{-1}d$ as above. The
+normalized squared norm has a strict maximum at the initial vertex, where it is
+$t_{102}/4$. Reverse the walk and omit its last switch. Since the
+forward walk begins with index 6, orienting the last right-layer point
+by $\zeta$ gives the physical point $-1+p+e^2d$. Thus the
+step-6 representative connects to this point at a radius strictly below
+$\sqrt{t_{102}}$. The left disk admits it exactly at
+$\sqrt{t_{102}}$, so the point and the left disk form an entering pair.
+
+A numerical search for a family of partial translations closed under
+rescaling by $e$, as in the [order-eight proof](proofs/critical-radius-n8.md#23-the-renormalization-lemma),
+used words of at most 384 switches and allowed the physical chord in
+either disk. Interval pruning with compositions of at most 65 maps
+left no family. The 1452-switch witness itself includes a section of
+1126 switches without a visit to either chart of that chord. Longer
+words and additional chords remain possible routes to an infinite-orbit
+certificate.
 
 ## Bounds and a test of the boundary seed
 
