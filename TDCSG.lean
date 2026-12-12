@@ -91,6 +91,7 @@ public import TDCSG.Finiteness
 public import TDCSG.ForMathlib.BoundedLifts
 public import TDCSG.ForMathlib.DifferenceFibers
 public import TDCSG.ForMathlib.FiniteWord
+public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.ForMathlib.SmallSubgroup
