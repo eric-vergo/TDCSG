@@ -53,10 +53,12 @@ theorem dist_linePoint_sq (x y : ℝ) (a : ℂ) :
   rw [dist_eq_norm, Complex.sq_norm]
   simp only [normSq_apply, sub_re, sub_im, linePoint_re, linePoint_im, pow_two]
 
-private noncomputable def bisectorRe (a b : ℂ) (y : ℝ) : ℝ :=
+/-- The horizontal coordinate of the perpendicular bisector at height `y`. -/
+noncomputable def bisectorRe (a b : ℂ) (y : ℝ) : ℝ :=
   (a.re + b.re) / 2 - (y - (a.im + b.im) / 2) * (a.im - b.im) / (a.re - b.re)
 
-private theorem dist_eq_iff_eq_bisectorRe {x y : ℝ} {a b : ℂ} (hab : a.re ≠ b.re) :
+/-- If the centers have different real parts, equidistance fixes the horizontal coordinate. -/
+theorem dist_eq_iff_eq_bisectorRe {x y : ℝ} {a b : ℂ} (hab : a.re ≠ b.re) :
     dist (linePoint x y) a = dist (linePoint x y) b ↔ x = bisectorRe a b y := by
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, dist_linePoint_sq, dist_linePoint_sq]
   unfold bisectorRe
@@ -78,6 +80,19 @@ theorem dist_linePoint_sq_of_eq_dist {x y : ℝ} {a b : ℂ} (hab : a.re ≠ b.r
   simp only [dist_eq_norm, Complex.sq_norm, normSq_apply, sub_re, sub_im]
   field_simp [sub_ne_zero.2 hab]
   ring
+
+/-- Two contacts with different real parts determine the squared height difference between
+the phase and their midpoint. -/
+theorem sq_sub_midpoint_im_of_contacts {x y r : ℝ} {a b : ℂ} (hab : a.re ≠ b.re)
+    (ha : dist (linePoint x y) a = r) (hb : dist (linePoint x y) b = r) :
+    (y - (a.im + b.im) / 2) ^ 2 =
+      (r ^ 2 - dist a b ^ 2 / 4) * (a.re - b.re) ^ 2 / dist a b ^ 2 := by
+  have hne : a ≠ b := fun h ↦ hab (congrArg Complex.re h)
+  have hquad := dist_linePoint_sq_of_eq_dist hab (ha.trans hb.symm)
+  rw [ha] at hquad
+  apply (eq_div_iff (pow_ne_zero _ (dist_ne_zero.2 hne))).2
+  rw [hquad, add_sub_cancel_left]
+  field_simp [sub_ne_zero.2 hab]
 
 private theorem quadratic_midpoint_eq {y A B M C D N : ℝ} (hy : Transcendental ℚ y)
     (hA₀ : A ≠ 0) (hA : IsAlgebraic ℚ A) (hB : IsAlgebraic ℚ B) (hM : IsAlgebraic ℚ M)

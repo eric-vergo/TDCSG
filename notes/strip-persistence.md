@@ -6,7 +6,8 @@ For matching rotation orders, a finite coset cover of the pulled-back centers of
 infinite normalized switch walk at the critical radius forces that radius to be algebraic
 when the covering subgroup has a proper integer height. A dense subgroup gives three
 contacts on a critical circle. For a nondense subgroup, small shifts along a line give
-an obstruction to moving the phase line.
+an obstruction to moving the phase line. If the squared critical radius lies in the rotation
+field, either case gives two contacts with a center in that field.
 
 ## The coset walk
 
@@ -127,10 +128,6 @@ complex numbers.
 [Lean coset-walk and algebraicity theorems](../TDCSG/CriticalRadius/CosetWalk.lean) ·
 [Algebraic circumcenters](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
 
-At order seven, the [candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius)
-excludes such a finite coset cover for every dense subgroup with a proper integer height if
-the proposed radius equals $r_c(7)$.
-
 ## Shifts along a line for a nondense subgroup
 
 Translate the phase and all centers by $-a_0$. The switch increments put the translated
@@ -176,3 +173,38 @@ empty-set value is zero. An infinite-range switch walk at $r_c(n)$ therefore exi
 Every such walk visits infinitely many distinct cosets of every subgroup with a
 proper integer height.
 [Lean nonalgebraicity consequence](../TDCSG/CriticalRadius/SwitchWalk.lean)
+
+## Two critical contacts with a center in the rotation field
+
+Write $K=\mathbb Q(q)$ and suppose $r_c(n)^2\in K$. For a dense subgroup, the
+same three contacts translated into $2\mathbb Z[q]$ have their circumcenter in $K$,
+since $K$ is closed under complex conjugation.
+
+For a nondense subgroup, let $R=r_c(n)/|w|$ be the rescaled radius. Then
+$R^2\in K$ since $|w|^2=w\bar w$ belongs to $K$. By horizontal persistence, there is no
+common transverse direction on the rescaled phase line. A phase with three distinct contacts
+already gives a circumcenter in $K$. Otherwise, an opposing pair, whose real coordinates
+straddle its phase, prevents movement upward, and an opposing pair prevents movement downward.
+Their midpoint heights $M,N$ satisfy $M\le y\le N$ at the height $y$ of the phase line.
+
+For a pair of rescaled centers $a,b$, equidistance and the squared contact radius give
+$$
+(y-M)^2=\frac{(R^2-|a-b|^2/4)(\operatorname{Re}a-\operatorname{Re}b)^2}{|a-b|^2}.
+$$
+Each term on the right lies in $K$. Conjugation also gives $iM,iN\in K$.
+If $M=N$, then $y=M$. If $M\ne N$, subtract the corresponding identities for
+$(iy-iM)^2$ and $(iy-iN)^2$ to solve for $iy$ in $K$. Equidistance to either
+opposing pair then gives the real coordinate in $K$ as well.
+
+Multiply the center and its contacts by $w$, then translate one contact to zero.
+In either subgroup case we obtain $p\in K$ and nonzero $a\in\mathbb Z[q]$
+with $|p|=|p-2a|=r_c(n)$. The same proof works in any intermediate field
+of $\mathbb Q\subseteq\mathbb C$ closed under conjugation and containing
+$K$ and $r_c(n)^2$.
+[Lean field-valued contact theorem](../TDCSG/CriticalRadius/LineField.lean)
+
+At order seven the proposed radius has its square in $K$, and the candidate-radius
+contact obstruction rules out this pair of contacts. If the proposed radius equals $r_c(7)$,
+every infinite-range switch walk at that radius visits infinitely many cosets of
+every subgroup with a proper integer height.
+[Candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius)

@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.SwitchWalk
+import TDCSG.CriticalRadius.LineField
 import TDCSG.CriticalRadius.Nonempty
 import TDCSG.CriticalRadius.SevenBox
 import Mathlib.Algebra.Polynomial.SpecificDegree
@@ -20,7 +21,7 @@ A point of the order-seven cyclotomic field cannot lie on two distinct circles c
 in twice the integral rotation ring at the candidate radius. Consequently a circle of
 that radius contains at most two points of any translate of twice the rotation ring.
 If the candidate is the critical radius, this obstructs a finite coset cover of an
-infinite-range normalized switch walk by a dense subgroup with a proper integer height.
+infinite-range normalized switch walk by any subgroup with a proper integer height.
 -/
 
 @[expose] public section
@@ -395,6 +396,58 @@ theorem not_three_points_on_candidate_sphere {p t a b c : ℂ} (ha : a ∈ O) (h
   exact hab (sub_eq_zero.mp
     (eq_zero_of_norm_eq_candidate_of_norm_sub_two_mul_eq_candidate hq hb' hq₀ hq₁)).symm
 
+/-- The square of the proposed order-seven critical radius belongs to its rotation field. -/
+theorem candidate_sq_mem_cyclotomicField : (candidate : ℂ) ^ 2 ∈ K := by
+  have hζ : ζ ∈ K := IntermediateField.subset_adjoin _ _ (mem_singleton _)
+  have hθ : (θ : ℂ) ∈ K := zeta_add_conj ▸ add_mem hζ (conj_mem_cyclotomicField hζ)
+  have hr := congrArg Complex.ofReal candidate_four_sq
+  simp only [ofReal_mul, ofReal_pow, ofReal_sub, ofReal_ofNat] at hr
+  rw [show (candidate : ℂ) ^ 2 = (75 * (θ : ℂ) ^ 2 - 57 * (θ : ℂ) - 35) / 4 by
+    simp only [ofReal_mul, ofReal_ofNat]
+    linear_combination hr / 4]
+  exact div_mem (sub_mem (sub_mem
+    (mul_mem (natCast_mem _ 75) (pow_mem hθ 2)) (mul_mem (natCast_mem _ 57) hθ))
+    (natCast_mem _ 35)) (natCast_mem _ 4)
+
+/-- At the candidate critical radius, every infinite-range normalized switch walk visits
+infinitely many cosets of each subgroup with a proper integer height. -/
+theorem infinite_coset_range_of_criticalRadius_eq_candidate (hr : criticalRadius 7 = candidate)
+    (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius 7)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (range fun i ↦ (a i : ℂ ⧸ H)).Infinite := by
+  apply (infinite_coset_range_iff_not_finite_cover H a).2
+  rintro ⟨A, hA⟩
+  have hr' : (criticalRadius 7 : ℂ) ^ 2 ∈ K := by
+    rw [hr]
+    exact candidate_sq_mem_cyclotomicField
+  obtain ⟨q, hq, b, hb, hb₀, hq₀, hqb⟩ :=
+    exists_two_contacts_criticalRadius_of_finite_coset_cover (by decide) hr' A H h hproper
+      hinf hA hcenter hactive hstep
+  rw [hr] at hq₀ hqb
+  exact hb₀ (eq_zero_of_norm_eq_candidate_of_norm_sub_two_mul_eq_candidate hq hb hq₀ hqb)
+
+/-- If the candidate is the critical radius, one infinite-range normalized switch walk
+visits infinitely many cosets simultaneously for every subgroup with a proper integer height. -/
+theorem exists_infinite_switch_walk_of_criticalRadius_eq_candidate_of_proper_height
+    (hr : criticalRadius 7 = candidate) :
+    ∃ (p : ℂ) (a c : ℕ → ℂ), (range a).Infinite ∧
+      (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
+      (∀ i, dist p (a i) ≤ criticalRadius 7) ∧
+      (∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+      ∀ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+        (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) →
+        (range fun i ↦ (a i : ℂ ⧸ H)).Infinite := by
+  have hn : (infiniteRadii 7).Nonempty := infiniteRadii_nonempty_iff.2 (.inr le_rfl)
+  obtain ⟨p, a, c, hinf, hcenter, hactive, hstep⟩ :=
+    exists_infinite_switch_walk_criticalRadius hn
+  exact ⟨p, a, c, hinf, hcenter, hactive, hstep, fun H h hproper ↦
+    infinite_coset_range_of_criticalRadius_eq_candidate hr H h hproper
+      hinf hcenter hactive hstep⟩
+
 /-- If the candidate is the order-seven critical radius, no finite set of cosets of a
 dense subgroup with a proper integer height covers a normalized switch walk visiting
 infinitely many pulled-back centres at that radius. -/
@@ -427,14 +480,9 @@ theorem exists_infinite_switch_walk_of_criticalRadius_eq_candidate
       ∀ (H : AddSubgroup ℂ) (h : H →+ ℤ), Dense (H : Set ℂ) →
         (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) →
         (range fun i ↦ (a i : ℂ ⧸ H)).Infinite := by
-  have hn : (infiniteRadii 7).Nonempty := infiniteRadii_nonempty_iff.2 (.inr le_rfl)
-  obtain ⟨p, a, c, hinf, hcenter, hactive, hstep⟩ :=
-    exists_infinite_switch_walk_criticalRadius hn
-  refine ⟨p, a, c, hinf, hcenter, hactive, hstep, fun H h hdense hproper ↦ ?_⟩
-  apply (infinite_coset_range_iff_not_finite_cover H a).2
-  rintro ⟨A, hA⟩
-  exact not_coset_cover_of_criticalRadius_eq_candidate hr A H h hdense hproper
-    hinf hcenter hactive hstep hA
+  obtain ⟨p, a, c, hinf, hcenter, hactive, hstep, hcoset⟩ :=
+    exists_infinite_switch_walk_of_criticalRadius_eq_candidate_of_proper_height hr
+  exact ⟨p, a, c, hinf, hcenter, hactive, hstep, fun H h _ hproper ↦ hcoset H h hproper⟩
 
 end TDCSG.Seven
 
