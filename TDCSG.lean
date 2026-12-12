@@ -121,6 +121,7 @@ public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
 public import TDCSG.Finiteness
 public import TDCSG.ForMathlib.BoundedLifts
+public import TDCSG.ForMathlib.BoundedSteps
 public import TDCSG.ForMathlib.DifferenceFibers
 public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.HeightProjection
