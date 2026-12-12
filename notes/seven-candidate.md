@@ -491,10 +491,11 @@ leaves a single triple of symmetric coefficients for the radicand, for
 which the trace equation has no solution modulo thirteen.
 [Arithmetic obstruction](../TDCSG/CriticalRadius/SevenBox.lean)
 
-If $R=r_c(7)$, any normalized switch walk at that radius with infinitely many
-distinct pulled-back centers visits infinitely many cosets of every dense additive
-subgroup of $\mathbb C$ with a proper integer height. A finite coset cover would force
-three points of a translate of $2O$ on a circle of radius $R$ by strip persistence.
+At $r_c(7)$, an infinite-range normalized switch walk exists by critical-radius attainment
+and the switch-walk equivalence. If $R=r_c(7)$, every such walk visits infinitely many
+cosets of every dense additive subgroup of $\mathbb C$ with a proper integer height.
+A finite coset cover would force three points of a translate of $2O$ on a circle of
+radius $R$ by strip persistence.
 The result allows arbitrary complex coset representatives and subgroup elements.
 [Strip persistence and the coset theorem](strip-persistence.md#three-critical-contacts) ·
 [Lean order-seven consequence](../TDCSG/CriticalRadius/SevenContacts.lean)

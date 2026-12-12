@@ -5,7 +5,8 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.SplitExamples
-import TDCSG.CriticalRadius.CosetWalk
+public import TDCSG.CriticalRadius.SwitchWalk
+import TDCSG.CriticalRadius.Nonempty
 import TDCSG.CriticalRadius.SevenBox
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
@@ -414,6 +415,26 @@ theorem not_coset_cover_of_criticalRadius_eq_candidate (hr : criticalRadius 7 = 
   · simpa [mem_sphere, dist_comm (0 : ℂ)] using hq
   · simpa only [zero_add, mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb
   · simpa only [zero_add, mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd
+
+/-- If the candidate is the critical radius, there is an infinite-range switch walk
+visiting infinitely many cosets of every dense subgroup with a proper integer height. -/
+theorem exists_infinite_switch_walk_of_criticalRadius_eq_candidate
+    (hr : criticalRadius 7 = candidate) :
+    ∃ (p : ℂ) (a c : ℕ → ℂ), (range a).Infinite ∧
+      (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
+      (∀ i, dist p (a i) ≤ criticalRadius 7) ∧
+      (∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+      ∀ (H : AddSubgroup ℂ) (h : H →+ ℤ), Dense (H : Set ℂ) →
+        (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) →
+        (range fun i ↦ (a i : ℂ ⧸ H)).Infinite := by
+  have hn : (infiniteRadii 7).Nonempty := infiniteRadii_nonempty_iff.2 (.inr le_rfl)
+  obtain ⟨p, a, c, hinf, hcenter, hactive, hstep⟩ :=
+    exists_infinite_switch_walk_criticalRadius hn
+  refine ⟨p, a, c, hinf, hcenter, hactive, hstep, fun H h hdense hproper ↦ ?_⟩
+  apply (infinite_coset_range_iff_not_finite_cover H a).2
+  rintro ⟨A, hA⟩
+  exact not_coset_cover_of_criticalRadius_eq_candidate hr A H h hdense hproper
+    hinf hcenter hactive hstep hA
 
 end TDCSG.Seven
 

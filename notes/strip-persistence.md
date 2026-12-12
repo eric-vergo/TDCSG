@@ -19,6 +19,21 @@ for some integer $k_i\ge 0$ at each step. In the normalized coordinates $v_i=(p-
 the two conditions say $|v_i|\le r/2$ and $q^{k_i}(v_{i+1}-v_i)=(c_i-c_{i+1})/2$.
 [Normalized walk](coordinate-barriers.md#normalized-walk)
 
+At any radius, the existence of such a walk with infinitely many distinct $a_i$ is
+equivalent to infinitude of the matching two-disk group. For the forward construction,
+choose a seed $p$ in an infinite orbit. A switch state $(a,c)$ gives the physical points
+$c+q^k(p-a)$ as $k$ varies. Applying a generator either leaves the physical point fixed
+or uses the active state for that disk and increments $k$. There are only finitely many
+powers of $q$ and finitely many successor states at each switch. Thus the orbit requires infinitely
+many reachable states. One can successively take a step into an infinite reachable set
+after deleting the current state. To see that such a step exists, group paths by their
+last exit from the current state and use finite branching. This gives distinct states
+and hence infinitely many pulled-back centers. Consecutive states with the same disk
+label would have the same center, so the labels alternate. Conversely, each switch preserves
+the orbit of the evaluation $c_i+p-a_i$, and each evaluation has at most two possible centers.
+Attainment gives such a walk at $r_c(n)$ whenever any radius admits an infinite group.
+[Lean switch-walk equivalence and attainment](../TDCSG/CriticalRadius/SwitchWalk.lean)
+
 Suppose the walk visits infinitely many distinct $a_i$ and every $a_i$ can be written $b_i+z_i$
 with $b_i$ in a finite set of representatives and $z_i$ in a dense additive subgroup
 $H$ of $\mathbb C$. Let $h:H\to\mathbb Z$ be additive. Assume only finitely many
@@ -111,6 +126,12 @@ algebraic. The representatives and subgroup elements in the coset cover may be a
 complex numbers.
 [Lean coset-walk and algebraicity theorems](../TDCSG/CriticalRadius/CosetWalk.lean) ·
 [Algebraic circumcenters](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+
+If $r_c(n)$ is nonalgebraic, the set of infinite-group radii is nonempty, since the
+empty-set value is zero. An infinite-range switch walk at $r_c(n)$ therefore exists.
+Every such walk visits infinitely many distinct cosets of each dense subgroup with a
+proper integer height.
+[Lean nonalgebraicity consequence](../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 At order seven, the [candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius)
 excludes such a finite coset cover for every dense subgroup with a proper integer height if
