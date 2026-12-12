@@ -300,7 +300,8 @@ private theorem permA_pow_physical {n k : ℕ} {r : ℝ} {z : ℂ} (hz : ‖z‖
   change -1 + Letter.factor n .a ^ k * ((2 * z - 1) - (-1)) = 2 * (Letter.factor n .a ^ k * z) - 1
   ring
 
-private theorem factor_pow_mul_zeta_pow (n k : ℕ) :
+/-- Opposite powers of the rotation factor cancel. -/
+theorem factor_pow_mul_zeta_pow (n k : ℕ) :
     Letter.factor n .a ^ k * zeta n ^ k = 1 := by
   rw [← mul_pow, factor_mul_zeta, one_pow]
 

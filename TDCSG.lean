@@ -29,6 +29,7 @@ public import TDCSG.CriticalRadius.Five.Cyclotomic
 public import TDCSG.CriticalRadius.Five.Labels
 public import TDCSG.CriticalRadius.Five.Lens
 public import TDCSG.CriticalRadius.Five.LensTip
+public import TDCSG.CriticalRadius.FoldedPotential
 public import TDCSG.CriticalRadius.FoldedWalk
 public import TDCSG.CriticalRadius.Five.Levels
 public import TDCSG.CriticalRadius.FrameCollision
