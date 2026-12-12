@@ -34,6 +34,7 @@ public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.Statements
 public import TDCSG.CriticalRadius.StrictOrbit
+public import TDCSG.CriticalRadius.StrictSplit
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
