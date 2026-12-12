@@ -289,22 +289,28 @@ private theorem left_mem_ball_midpoint_of_not_antipodal {a b p : ℂ} {r : ℝ}
       module]
   exact norm_combo_lt_of_ne hap hpb hne (by norm_num) (by norm_num) (by norm_num)
 
-/-- If all contacts of a minimum enclosing circle of a compact set are algebraic, its radius
-is algebraic. -/
-theorem isAlgebraic_of_isLeast_enclosing_radius {K : Set ℂ} {p : ℂ} {r : ℝ}
-    (hK : IsCompact K) (hsub : K ⊆ closedBall p r)
-    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, K ⊆ closedBall q s} r)
-    (halg : ∀ a ∈ K ∩ sphere p r, IsAlgebraic ℚ a) : IsAlgebraic ℚ r := by
+private theorem nonempty_of_isLeast_enclosing_radius {K : Set ℂ} {r : ℝ}
+    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, K ⊆ closedBall q s} r) : K.Nonempty := by
+  by_contra h
+  have hsub : K ⊆ closedBall (0 : ℂ) (r - 1) := by
+    rw [not_nonempty_iff_eq_empty.mp h]
+    exact empty_subset _
+  have hle : r ≤ r - 1 := hleast.2 ⟨0, hsub⟩
+  linarith
+
+/-- A positive-radius minimum enclosing disk of a compact set has two antipodal contacts
+or three distinct contacts. -/
+theorem exists_antipodal_pair_or_three_contacts_of_isLeast_enclosing_radius
+    {K : Set ℂ} {p : ℂ} {r : ℝ} (hK : IsCompact K) (hr : 0 < r)
+    (hsub : K ⊆ closedBall p r)
+    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, K ⊆ closedBall q s} r) :
+    (∃ a ∈ K ∩ sphere p r, ∃ b ∈ K ∩ sphere p r, a + b = 2 * p) ∨
+      (∃ a ∈ K ∩ sphere p r, ∃ b ∈ K ∩ sphere p r, ∃ c ∈ K ∩ sphere p r,
+        a ≠ b ∧ a ≠ c ∧ b ≠ c) := by
   classical
-  by_contra hr
-  have hnK : K.Nonempty := by
-    by_contra h
-    have he : K = ∅ := not_nonempty_iff_eq_empty.mp h
-    have hsub' : K ⊆ closedBall p (r - 1) := by rw [he]; exact empty_subset _
-    have hle : r ≤ r - 1 := hleast.2 ⟨p, hsub'⟩
-    linarith
   have hshrink {q : ℂ} (hq : K ∩ sphere p r ⊆ ball q r) : False := by
-    obtain ⟨s, hs, m, hsm⟩ := exists_lt_radius_of_contacts_subset_ball hK hnK hsub hq
+    obtain ⟨s, hs, m, hsm⟩ := exists_lt_radius_of_contacts_subset_ball hK
+      (nonempty_of_isLeast_enclosing_radius hleast) hsub hq
     exact hs.not_ge (hleast.2 ⟨m, hsm⟩)
   have hC : (K ∩ sphere p r).Nonempty := by
     by_contra h
@@ -312,9 +318,11 @@ theorem isAlgebraic_of_isLeast_enclosing_radius {K : Set ℂ} {p : ℂ} {r : ℝ
   obtain ⟨a, ha⟩ := hC
   by_cases hsecond : ∃ b ∈ K ∩ sphere p r, b ≠ a
   · obtain ⟨b, hb, hab⟩ := hsecond
-    have hnot : a + b ≠ 2 * p := fun heq ↦
-      hr (isAlgebraic_radius_of_antipodal (halg a ha) (halg b hb) ha.2 heq)
-    have hleft := left_mem_ball_midpoint_of_not_antipodal ha.2 hb.2 hnot
+    by_cases hanti : a + b = 2 * p
+    · exact Or.inl ⟨a, ha, b, hb, hanti⟩
+    right
+    by_contra hthree
+    have hleft := left_mem_ball_midpoint_of_not_antipodal ha.2 hb.2 hanti
     have hright : b ∈ ball (midpoint ℝ a b) r := by
       rw [mem_ball, ← dist_left_midpoint_eq_dist_right_midpoint]
       exact mem_ball.1 hleft
@@ -324,15 +332,29 @@ theorem isAlgebraic_of_isLeast_enclosing_radius {K : Set ℂ} {p : ℂ} {r : ℝ
     · simpa only [hca] using hleft
     by_cases hcb : c = b
     · simpa only [hcb] using hright
-    exact (hr (isAlgebraic_radius_of_three_points (halg a ha) (halg b hb) (halg c hc)
-      hab.symm (Ne.symm hca) (Ne.symm hcb) ha.2 hb.2 hc.2)).elim
-  · apply hshrink (q := a)
+    exact (hthree ⟨a, ha, b, hb, c, hc, hab.symm, Ne.symm hca, Ne.symm hcb⟩).elim
+  · exfalso
+    apply hshrink (q := a)
     intro b hb
     have hba : b = a := not_not.mp (fun hba ↦ hsecond ⟨b, hb, hba⟩)
     rw [hba]
-    have hrne : r ≠ 0 := fun h ↦ hr (h.symm ▸ isAlgebraic_zero)
-    have hrpos : 0 < r := (nonneg_of_mem_sphere ha.2).lt_of_ne hrne.symm
-    exact mem_ball_self hrpos
+    exact mem_ball_self hr
+
+/-- If all contacts of a minimum enclosing circle of a compact set are algebraic, its radius
+is algebraic. -/
+theorem isAlgebraic_of_isLeast_enclosing_radius {K : Set ℂ} {p : ℂ} {r : ℝ}
+    (hK : IsCompact K) (hsub : K ⊆ closedBall p r)
+    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, K ⊆ closedBall q s} r)
+    (halg : ∀ a ∈ K ∩ sphere p r, IsAlgebraic ℚ a) : IsAlgebraic ℚ r := by
+  rcases eq_or_ne r 0 with rfl | hr
+  · exact isAlgebraic_zero
+  obtain ⟨z, hz⟩ := nonempty_of_isLeast_enclosing_radius hleast
+  have hrpos : 0 < r := (nonneg_of_mem_closedBall (hsub hz)).lt_of_ne hr.symm
+  rcases exists_antipodal_pair_or_three_contacts_of_isLeast_enclosing_radius hK hrpos hsub hleast
+    with ⟨a, ha, b, hb, hanti⟩ | ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩
+  · exact isAlgebraic_radius_of_antipodal (halg a ha) (halg b hb) ha.2 hanti
+  · exact isAlgebraic_radius_of_three_points (halg a ha) (halg b hb) (halg c hc)
+      hab hac hbc ha.2 hb.2 hc.2
 
 /-- If the radius of an infinite orbit at the critical radius is transcendental, the closure
 of its pulled-back centers contains a transcendental point on the enclosing circle. -/

@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.FieldTheory.IntermediateField.Basic
+public import TDCSG.CriticalRadius.AlgebraicContacts
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
@@ -140,6 +141,57 @@ theorem mem_field_of_homothetic_cover {ι : Type*} [Finite ι]
     rw [heq]
     exact F.sub_mem (hA j (hmap ha)) (F.mul_mem htF (hA u.1 ha))
   exact ⟨u.1, w, hw, u.2.1, hbF, u.2.2, ht, ht', htF, rfl, hmap.closure e.continuous⟩
+
+/-- A set has a finite homothetic cover if it is a union of a finite family whose
+members are covered by finitely many points and translated positive contractions of
+family members. Every point and contracted copy used in a member's cover lies in that member. -/
+def HasHomotheticCover (S : Set ℂ) : Prop :=
+  ∃ (m : ℕ) (A : Fin m → Set ℂ) (exceptional : Fin m → Finset ℂ)
+    (pieces : Fin m → Finset (Fin m × ℂ × ℝ)),
+    S = ⋃ i, A i ∧
+    (∀ i, (exceptional i : Set ℂ) ⊆ A i) ∧
+    (∀ i, A i ⊆ (exceptional i : Set ℂ) ∪
+      ⋃ u ∈ pieces i, (fun y ↦ u.2.1 + u.2.2 • y) '' A u.1) ∧
+    (∀ i, ∀ u ∈ pieces i, 0 < u.2.2 ∧ u.2.2 < 1 ∧
+      MapsTo (fun y ↦ u.2.1 + u.2.2 • y) (A u.1) (A i))
+
+/-- Each contact of an enclosing circle of the closure of a set with a finite homothetic
+cover belongs to any intermediate field containing the set. -/
+theorem HasHomotheticCover.contact_mem {S : Set ℂ} (hcover : HasHomotheticCover S)
+    {F : IntermediateField ℚ ℂ} (hS : S ⊆ F) {p z : ℂ} {r : ℝ}
+    (hsub : closure S ⊆ closedBall p r) (hz : z ∈ closure S ∩ sphere p r) : z ∈ F := by
+  obtain ⟨m, A, exceptional, pieces, rfl, hexceptional, hcover, hpieces⟩ := hcover
+  have hA (i : Fin m) : A i ⊆ F := (subset_iUnion A i).trans hS
+  have hz' := hz.1
+  rw [closure_iUnion_of_finite] at hz'
+  obtain ⟨i, hi⟩ := mem_iUnion.1 hz'
+  exact mem_field_of_homothetic_cover F A exceptional pieces hA
+    (fun j ↦ (hexceptional j).trans (hA j)) hcover hpieces
+    ((closure_mono (subset_iUnion A i)).trans hsub) hi hz.2
+
+/-- A positive-radius minimum enclosing disk of the closure of a set with a finite
+homothetic cover has its center in any conjugation-closed intermediate field containing
+the set. Its radius is the norm of the displacement from the center to a contact. -/
+theorem HasHomotheticCover.center_mem_and_exists_norm_eq_of_isLeast_enclosing_radius
+    {S : Set ℂ} (hcover : HasHomotheticCover S) {F : IntermediateField ℚ ℂ}
+    (hS : S ⊆ F) (hconj : ∀ ⦃z⦄, z ∈ F → conj z ∈ F) {p : ℂ} {r : ℝ}
+    (hr : 0 < r) (hsub : closure S ⊆ closedBall p r)
+    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, closure S ⊆ closedBall q s} r) :
+    p ∈ F ∧ ∃ z ∈ F, ‖z‖ = r := by
+  have hcompact : IsCompact (closure S) :=
+    (isCompact_closedBall p r).of_isClosed_subset isClosed_closure hsub
+  have hmem (a : ℂ) (ha : a ∈ closure S ∩ sphere p r) : a ∈ F :=
+    hcover.contact_mem hS hsub ha
+  obtain ⟨a, ha, hp⟩ : ∃ a ∈ closure S ∩ sphere p r, p ∈ F := by
+    rcases exists_antipodal_pair_or_three_contacts_of_isLeast_enclosing_radius
+      hcompact hr hsub hleast with ⟨a, ha, b, hb, hanti⟩ | ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩
+    · have hp : p = (a + b) / 2 := by
+        apply (eq_div_iff (by norm_num : (2 : ℂ) ≠ 0)).2
+        linear_combination -hanti
+      exact ⟨a, ha, hp ▸ F.div_mem (F.add_mem (hmem a ha) (hmem b hb)) (natCast_mem F 2)⟩
+    · exact ⟨a, ha, center_mem_of_three_points hconj (hmem a ha) (hmem b hb) (hmem c hc)
+        hab hac hbc ha.2 hb.2 hc.2⟩
+  exact ⟨hp, a - p, F.sub_mem (hmem a ha) hp, (dist_eq_norm a p).symm.trans (mem_sphere.1 ha.2)⟩
 
 end TDCSG.CriticalRadius
 
