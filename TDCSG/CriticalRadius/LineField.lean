@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
-public import TDCSG.CriticalRadius.LineWalk
+public import TDCSG.CriticalRadius.BoundedTransverseWalk
 
 /-!
 # Field-valued centers from line contacts
@@ -185,25 +185,25 @@ theorem exists_two_contacts_mem_of_not_movable {K : IntermediateField ℚ ℂ}
   exact ⟨linePoint x y, K.add_mem hx hu, a, ha, b, hb,
     fun h ↦ hab (congrArg Complex.re h), hda, hdb⟩
 
-/-- A finite coset cover forces two critical contacts with a center in any conjugation-closed
-field containing the rotation field and the squared critical radius. -/
-theorem exists_two_contacts_criticalRadius_of_finite_coset_cover_of_le {n : ℕ} (hn : n ≠ 0)
+/-- A bounded transverse cover forces two critical contacts with a center in any
+conjugation-closed field containing the rotation field and the squared critical radius. -/
+theorem exists_two_contacts_criticalRadius_of_bounded_transverse_walk_of_le {n : ℕ} (hn : n ≠ 0)
     {K : IntermediateField ℚ ℂ} (hK : cyclotomicField n ≤ K)
     (hconj : ∀ ⦃z⦄, z ∈ K → conj z ∈ K) (hr : (criticalRadius n : ℂ) ^ 2 ∈ K)
-    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ) {k : ℕ} (w : H →+ (Fin k → ℝ))
+    (B : ℝ)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
     {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
-    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
-    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i) :
     ∃ p ∈ K, ∃ a ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ),
       a ≠ 0 ∧ ‖p‖ = criticalRadius n ∧ ‖p - 2 * a‖ = criticalRadius n := by
-  by_cases hdense : Dense (H : Set ℂ)
-  · obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
-      exists_three_contacts_criticalRadius_of_coset_walk hn A H h hdense hproper
-        hinf hcoset hcenter hactive hstep
-    have hdouble {z : ℂ} (hz : z ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ)) :
+  rcases exists_three_contacts_or_not_movable_of_bounded_transverse_walk hn A H h w B hproper
+      hinf hcoset hcenter hactive hstep with
+    ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ | ⟨w, hwD, hw, y, hy⟩
+  · have hdouble {z : ℂ} (hz : z ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ)) :
         2 * z ∈ K := hK (mem_cyclotomicField_of_mem_twiceRotationRing ⟨z, hz, rfl⟩)
     have hqK : q ∈ K := center_mem_of_three_points hconj (zero_mem K) (hdouble hb) (hdouble hd)
       (by simpa [mul_eq_zero] using hb₀) (by simpa [mul_eq_zero] using hd₀)
@@ -212,9 +212,6 @@ theorem exists_two_contacts_criticalRadius_of_finite_coset_cover_of_le {n : ℕ}
       (by simpa only [mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb)
       (by simpa only [mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd)
     exact ⟨q, hqK, b, hb, hb₀, hq, hqb⟩
-  obtain ⟨w, hwD, hw, y, hy⟩ :=
-    exists_not_movable_of_not_dense_coset_walk hn A H h hdense hproper hinf hcoset
-      hcenter hactive hstep
   have hwK : w ∈ K := hK (mem_cyclotomicField_of_mem_twiceRotationRing hwD)
   have hscaled : ((criticalRadius n / ‖w‖ : ℝ) : ℂ) ^ 2 ∈ K := by
     rw [ofReal_div, div_pow]
@@ -238,6 +235,43 @@ theorem exists_two_contacts_criticalRadius_of_finite_coset_cover_of_le {n : ℕ}
     (hK (mem_cyclotomicField_of_mem_twiceRotationRing ha)), v, hv, hv₀, hnorm a hqa, ?_⟩
   rw [← heq, sub_sub_sub_cancel_right]
   exact hnorm b hqb
+
+/-- A finite coset cover forces two critical contacts with a center in any conjugation-closed
+field containing the rotation field and the squared critical radius. -/
+theorem exists_two_contacts_criticalRadius_of_finite_coset_cover_of_le {n : ℕ} (hn : n ≠ 0)
+    {K : IntermediateField ℚ ℂ} (hK : cyclotomicField n ≤ K)
+    (hconj : ∀ ⦃z⦄, z ∈ K → conj z ∈ K) (hr : (criticalRadius n : ℂ) ^ 2 ∈ K)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    ∃ p ∈ K, ∃ a ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ),
+      a ≠ 0 ∧ ‖p‖ = criticalRadius n ∧ ‖p - 2 * a‖ = criticalRadius n := by
+  exact exists_two_contacts_criticalRadius_of_bounded_transverse_walk_of_le
+    hn hK hconj hr A H h (0 : H →+ (Fin 0 → ℝ)) 0
+    (fun L R ↦ (hproper L R).subset fun _ hz ↦ ⟨hz.1, hz.2.1⟩) hinf
+    (by simpa only [AddMonoidHom.zero_apply, norm_zero, le_refl, and_true] using hcoset)
+    hcenter hactive hstep
+
+/-- When the squared critical radius lies in the rotation field, a bounded transverse cover
+yields two critical contacts with a center in the rotation field. -/
+theorem exists_two_contacts_criticalRadius_of_bounded_transverse_walk {n : ℕ} (hn : n ≠ 0)
+    (hr : (criticalRadius n : ℂ) ^ 2 ∈ cyclotomicField n)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ) {k : ℕ} (w : H →+ (Fin k → ℝ))
+    (B : ℝ)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i) :
+    ∃ p ∈ cyclotomicField n, ∃ a ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ),
+      a ≠ 0 ∧ ‖p‖ = criticalRadius n ∧ ‖p - 2 * a‖ = criticalRadius n := by
+  exact exists_two_contacts_criticalRadius_of_bounded_transverse_walk_of_le hn le_rfl
+    (fun _ hz ↦ conj_mem_cyclotomicField hz) hr A H h w B hproper hinf hcoset hcenter hactive hstep
 
 /-- When the squared critical radius lies in the rotation field, a finite coset cover yields
 two critical contacts with a center in the rotation field. -/

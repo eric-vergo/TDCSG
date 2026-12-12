@@ -9,12 +9,13 @@ import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import Mathlib.FieldTheory.Minpoly.Finite
 
 /-!
-# Degree of the squared critical radius from a finite coset cover
+# Degree of the critical radius from a bounded transverse cover
 
-Three contacts give a squared radius in the rotation field. For a nondense covering
-subgroup, two opposing pairs can instead give an affine formula for the imaginary part
-of the phase in terms of the squared radius. Eliminating the phase bounds the degree
-of the squared radius over the rotation field by two.
+Three contacts give a squared radius in the rotation field. In the line case, two
+opposing pairs can give an affine formula for the imaginary part of the phase in terms
+of the squared radius. Eliminating the phase bounds the degree of the squared radius
+over the rotation field by two. A nonreal rotation generator also bounds the rational
+degree of the critical radius by twice the degree of the rotation field.
 -/
 
 @[expose] public section
@@ -113,26 +114,25 @@ private theorem exists_quadratic_sq_of_not_movable {K : IntermediateField ℚ �
     (ofReal_midpoint_im_mul_I_mem hconj (hS ha) (hS hb))
     (ofReal_midpoint_im_mul_I_mem hconj (hS hc) (hS hd)) hmn hAK hA hB hC hD heq₁ heq₂
 
-/-- A finite coset cover of an infinite switch walk at the critical radius yields
-a monic quadratic for the squared critical radius over the rotation field, provided
-the covering subgroup has a proper integer height. -/
-theorem exists_quadratic_criticalRadius_sq_of_finite_coset_cover {n : ℕ} (hn : n ≠ 0)
-    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+/-- A bounded transverse cover of an infinite switch walk at the critical radius yields
+a monic quadratic for the squared critical radius over the rotation field. -/
+theorem exists_quadratic_criticalRadius_sq_of_bounded_transverse_walk {n : ℕ} (hn : n ≠ 0)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ) {k : ℕ} (w : H →+ (Fin k → ℝ))
+    (B : ℝ)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
     {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
-    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
-    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i) :
     ∃ b ∈ cyclotomicField n, ∃ c ∈ cyclotomicField n,
       ((criticalRadius n : ℂ) ^ 2) ^ 2 + b * (criticalRadius n : ℂ) ^ 2 + c = 0 := by
   let K := cyclotomicField n
   have hconj : ∀ ⦃z : ℂ⦄, z ∈ K → conj z ∈ K := fun _ hz ↦ conj_mem_cyclotomicField hz
-  by_cases hdense : Dense (H : Set ℂ)
-  · obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
-      exists_three_contacts_criticalRadius_of_coset_walk hn A H h hdense hproper
-        hinf hcoset hcenter hactive hstep
-    have hdouble {z : ℂ} (hz : z ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ)) :
+  rcases exists_three_contacts_or_not_movable_of_bounded_transverse_walk hn A H h w B hproper
+      hinf hcoset hcenter hactive hstep with
+    ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ | ⟨w, hwD, hw, y, hy⟩
+  · have hdouble {z : ℂ} (hz : z ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ)) :
         2 * z ∈ K := mem_cyclotomicField_of_mem_twiceRotationRing ⟨z, hz, rfl⟩
     exact exists_quadratic_eq_zero_of_mem
       (sq_mem_of_three_contacts hconj K.zero_mem (hdouble hb) (hdouble hd)
@@ -140,9 +140,6 @@ theorem exists_quadratic_criticalRadius_sq_of_finite_coset_cover {n : ℕ} (hn :
         (fun he ↦ hbd (mul_left_cancel₀ (by norm_num) he))
         (by simpa using hq) (by simpa only [dist_eq_norm] using hqb)
         (by simpa only [dist_eq_norm] using hqd))
-  obtain ⟨w, hwD, hw, y, hy⟩ :=
-    exists_not_movable_of_not_dense_coset_walk hn A H h hdense hproper hinf hcoset
-      hcenter hactive hstep
   have hwK : w ∈ K := mem_cyclotomicField_of_mem_twiceRotationRing hwD
   have hS : (fun z : ℂ ↦ z / w) '' (twiceRotationRing n : Set ℂ) ⊆ K := by
     rintro _ ⟨z, hz, rfl⟩
@@ -162,6 +159,25 @@ theorem exists_quadratic_criticalRadius_sq_of_finite_coset_cover {n : ℕ} (hn :
       rw [add_mul, add_mul, mul_pow, mul_mul_mul_comm b s t s, ← pow_two]
     _ = 0 := by rw [heq, zero_mul]
 
+/-- A finite coset cover of an infinite switch walk at the critical radius yields
+a monic quadratic for the squared critical radius over the rotation field, provided
+the covering subgroup has a proper integer height. -/
+theorem exists_quadratic_criticalRadius_sq_of_finite_coset_cover {n : ℕ} (hn : n ≠ 0)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    ∃ b ∈ cyclotomicField n, ∃ c ∈ cyclotomicField n,
+      ((criticalRadius n : ℂ) ^ 2) ^ 2 + b * (criticalRadius n : ℂ) ^ 2 + c = 0 := by
+  exact exists_quadratic_criticalRadius_sq_of_bounded_transverse_walk
+    hn A H h (0 : H →+ (Fin 0 → ℝ)) 0
+    (fun L R ↦ (hproper L R).subset fun _ hz ↦ ⟨hz.1, hz.2.1⟩) hinf
+    (by simpa only [AddMonoidHom.zero_apply, norm_zero, le_refl, and_true] using hcoset)
+    hcenter hactive hstep
+
 private theorem isIntegral_and_natDegree_minpoly_le_two_of_quadratic {K : IntermediateField ℚ ℂ}
     {t b c : ℂ} (hb : b ∈ K) (hc : c ∈ K) (heq : t ^ 2 + b * t + c = 0) :
     IsIntegral K t ∧ (minpoly K t).natDegree ≤ 2 := by
@@ -175,6 +191,23 @@ private theorem isIntegral_and_natDegree_minpoly_le_two_of_quadratic {K : Interm
       add_assoc] using heq
   exact ⟨⟨p, hp, hroot⟩, (natDegree_le_of_dvd (minpoly.dvd K t hroot) hp.ne_zero).trans hdeg⟩
 
+/-- Under a bounded transverse cover, the squared critical radius is integral over
+the rotation field and its minimal polynomial has degree at most two. -/
+theorem isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_bounded_transverse_walk
+    {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    {k : ℕ} (w : H →+ (Fin k → ℝ)) (B : ℝ)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i) :
+    IsIntegral (cyclotomicField n) ((criticalRadius n : ℂ) ^ 2) ∧
+      (minpoly (cyclotomicField n) ((criticalRadius n : ℂ) ^ 2)).natDegree ≤ 2 := by
+  obtain ⟨b, hb, c, hc, heq⟩ := exists_quadratic_criticalRadius_sq_of_bounded_transverse_walk
+    hn A H h w B hproper hinf hcoset hcenter hactive hstep
+  exact isIntegral_and_natDegree_minpoly_le_two_of_quadratic hb hc heq
+
 /-- Under a finite coset cover with proper integer height, the squared critical radius is
 integral over the rotation field and its minimal polynomial has degree at most two. -/
 theorem isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_finite_coset_cover
@@ -187,24 +220,18 @@ theorem isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_finite_cose
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     IsIntegral (cyclotomicField n) ((criticalRadius n : ℂ) ^ 2) ∧
       (minpoly (cyclotomicField n) ((criticalRadius n : ℂ) ^ 2)).natDegree ≤ 2 := by
-  obtain ⟨b, hb, c, hc, heq⟩ := exists_quadratic_criticalRadius_sq_of_finite_coset_cover
-    hn A H h hproper hinf hcoset hcenter hactive hstep
-  exact isIntegral_and_natDegree_minpoly_le_two_of_quadratic hb hc heq
+  exact isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_bounded_transverse_walk
+    hn A H h (0 : H →+ (Fin 0 → ℝ)) 0
+    (fun L R ↦ (hproper L R).subset fun _ hz ↦ ⟨hz.1, hz.2.1⟩) hinf
+    (by simpa only [AddMonoidHom.zero_apply, norm_zero, le_refl, and_true] using hcoset)
+    hcenter hactive hstep
 
-/-- A finite coset cover with proper integer height bounds the degree of the critical
-radius over the rationals by four times the degree of the rotation field. -/
-theorem natDegree_minpoly_criticalRadius_le_four_mul_finrank_of_finite_coset_cover
-    {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
-    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
-    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
-    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
-    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
-    (minpoly ℚ (criticalRadius n)).natDegree ≤ 4 * Module.finrank ℚ (cyclotomicField n) := by
-  obtain ⟨hs, hdeg⟩ :=
-    isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_finite_coset_cover
-      hn A H h hproper hinf hcoset hcenter hactive hstep
+private theorem finiteDimensional_and_finrank_adjoin_criticalRadius_le_four_mul {n : ℕ}
+    (hs : IsIntegral (cyclotomicField n) ((criticalRadius n : ℂ) ^ 2))
+    (hdeg : (minpoly (cyclotomicField n) ((criticalRadius n : ℂ) ^ 2)).natDegree ≤ 2) :
+    let E := (IntermediateField.adjoin (cyclotomicField n)
+      {(criticalRadius n : ℂ)}).restrictScalars ℚ
+    FiniteDimensional ℚ E ∧ Module.finrank ℚ E ≤ 4 * Module.finrank ℚ (cyclotomicField n) := by
   let K := cyclotomicField n
   let r : ℂ := criticalRadius n
   let q : K[X] := (minpoly K (r ^ 2)).comp (X ^ 2)
@@ -223,17 +250,126 @@ theorem natDegree_minpoly_criticalRadius_le_four_mul_finrank_of_finite_coset_cov
   let : FiniteDimensional ℚ K :=
     IntermediateField.adjoin.finiteDimensional
       (isAlgebraic_of_mem_cyclotomicField hfactor).isIntegral
-  let : FiniteDimensional ℚ E := FiniteDimensional.trans ℚ K E
-  let f : E →ₐ[ℚ] ℂ := E.val.restrictScalars ℚ
-  let g : ℝ →ₐ[ℚ] ℂ := Complex.ofRealAm.restrictScalars ℚ
-  let x : E := IntermediateField.AdjoinSimple.gen K r
-  have hfin : (minpoly ℚ (criticalRadius n)).natDegree ≤ Module.finrank ℚ E := by
-    rw [← minpoly.algHom_eq g g.injective, show g (criticalRadius n) = f x from rfl,
-      minpoly.algHom_eq f f.injective]
-    exact minpoly.natDegree_le x
-  refine hfin.trans ?_
+  change FiniteDimensional ℚ E ∧ Module.finrank ℚ E ≤ 4 * Module.finrank ℚ K
+  refine ⟨FiniteDimensional.trans ℚ K E, ?_⟩
   rw [← Module.finrank_mul_finrank ℚ K E, IntermediateField.adjoin.finrank hr, mul_comm]
   exact Nat.mul_le_mul_right _
     ((natDegree_le_of_dvd (minpoly.dvd K r hroot) hq.ne_zero).trans hqdeg)
+
+private theorem natDegree_minpoly_criticalRadius_eq_finrank_adjoin {n : ℕ}
+    {E : IntermediateField ℚ ℂ} [FiniteDimensional ℚ E] (hr : (criticalRadius n : ℂ) ∈ E) :
+    (minpoly ℚ (criticalRadius n)).natDegree =
+      Module.finrank ℚ (IntermediateField.adjoin ℚ {(criticalRadius n : ℂ)}) := by
+  let g : ℝ →ₐ[ℚ] ℂ := Complex.ofRealAm.restrictScalars ℚ
+  let x : E := ⟨(criticalRadius n : ℂ), hr⟩
+  have hx : IsIntegral ℚ (criticalRadius n : ℂ) := (IsIntegral.of_finite ℚ x).map E.val
+  rw [IntermediateField.adjoin.finrank hx, ← minpoly.algHom_eq g g.injective]
+  rfl
+
+private theorem im_factor_a_ne_zero {n : ℕ} (hn : 2 < n) : (Letter.factor n .a).im ≠ 0 := by
+  have hn' : (2 : ℝ) < n := by exact_mod_cast hn
+  have hn₀ : (0 : ℝ) < n := zero_lt_two.trans hn'
+  have hθ : 2 * π / (n : ℝ) < π := by
+    apply (div_lt_iff₀ hn₀).2
+    rw [mul_comm 2]
+    exact mul_lt_mul_of_pos_left hn' Real.pi_pos
+  have hangle : -(2 * π * I / n : ℂ) = (↑(-(2 * π / n : ℝ)) : ℂ) * I := by
+    push_cast
+    ring
+  rw [Letter.factor, hangle, exp_ofReal_mul_I_im, Real.sin_neg, neg_ne_zero]
+  exact (Real.sin_pos_of_pos_of_lt_pi (by positivity) hθ).ne'
+
+/-- A bounded transverse cover bounds the degree of the critical radius over the rationals
+by four times the degree of the rotation field. -/
+theorem natDegree_minpoly_criticalRadius_le_four_mul_finrank_of_bounded_transverse_walk
+    {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    {k : ℕ} (w : H →+ (Fin k → ℝ)) (B : ℝ)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (minpoly ℚ (criticalRadius n)).natDegree ≤ 4 * Module.finrank ℚ (cyclotomicField n) := by
+  obtain ⟨hs, hdeg⟩ :=
+    isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_bounded_transverse_walk
+      hn A H h w B hproper hinf hcoset hcenter hactive hstep
+  let K := cyclotomicField n
+  let r : ℂ := criticalRadius n
+  let E := (IntermediateField.adjoin K {r}).restrictScalars ℚ
+  let S := IntermediateField.adjoin ℚ {r}
+  obtain ⟨hfinite, hbound⟩ :=
+    finiteDimensional_and_finrank_adjoin_criticalRadius_le_four_mul hs hdeg
+  let : FiniteDimensional ℚ E := hfinite
+  have hr : r ∈ E := IntermediateField.subset_adjoin K _ (mem_singleton _)
+  have hSE : S ≤ E := IntermediateField.adjoin_le_iff.2 (singleton_subset_iff.2 hr)
+  rw [natDegree_minpoly_criticalRadius_eq_finrank_adjoin hr]
+  exact (IntermediateField.finrank_le_of_le_right hSE).trans hbound
+
+/-- For rotation orders greater than two, a bounded transverse cover bounds the degree
+of the critical radius over the rationals by twice the degree of the rotation field. -/
+theorem natDegree_minpoly_criticalRadius_le_two_mul_finrank_of_bounded_transverse_walk
+    {n : ℕ} (hn : 2 < n) (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    {k : ℕ} (w : H →+ (Fin k → ℝ)) (B : ℝ)
+    (hproper : ∀ (L : ℤ) (R : ℝ), {z : H | |h z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R ∧ ‖w z‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) ∧ ‖w z‖ ≤ B)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ m : ℕ, exp (-(2 * π * I / n)) ^ m * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (minpoly ℚ (criticalRadius n)).natDegree ≤ 2 * Module.finrank ℚ (cyclotomicField n) := by
+  obtain ⟨hs, hdeg⟩ :=
+    isIntegral_and_natDegree_minpoly_criticalRadius_sq_le_two_of_bounded_transverse_walk
+      (by omega) A H h w B hproper hinf hcoset hcenter hactive hstep
+  let K := cyclotomicField n
+  let r : ℂ := criticalRadius n
+  let E := (IntermediateField.adjoin K {r}).restrictScalars ℚ
+  let S := IntermediateField.adjoin ℚ {r}
+  obtain ⟨hfinite, hbound⟩ :=
+    finiteDimensional_and_finrank_adjoin_criticalRadius_le_four_mul hs hdeg
+  let : FiniteDimensional ℚ E := hfinite
+  have hr : r ∈ E := IntermediateField.subset_adjoin K _ (mem_singleton _)
+  have hSE : S ≤ E := IntermediateField.adjoin_le_iff.2 (singleton_subset_iff.2 hr)
+  rw [natDegree_minpoly_criticalRadius_eq_finrank_adjoin hr]
+  let g : ℝ →ₐ[ℚ] ℂ := Complex.ofRealAm.restrictScalars ℚ
+  have hSreal : S ≤ g.fieldRange :=
+    IntermediateField.adjoin_le_iff.2 (singleton_subset_iff.2 ⟨criticalRadius n, rfl⟩)
+  have hne : S ≠ E := by
+    intro h
+    have hfactor : Letter.factor n .a ∈ K := IntermediateField.subset_adjoin ℚ _ (mem_singleton _)
+    have hq : Letter.factor n .a ∈ E :=
+      (IntermediateField.adjoin K {r}).algebraMap_mem (⟨_, hfactor⟩ : K)
+    obtain ⟨x, hx⟩ := hSreal (h ▸ hq)
+    exact im_factor_a_ne_zero hn (by rw [← hx]; exact ofReal_im x)
+  obtain ⟨d, hd⟩ := IntermediateField.finrank_dvd_of_le_right hSE
+  have hd₀ : d ≠ 0 := by
+    rintro rfl
+    exact Module.finrank_pos.ne' (by simpa using hd)
+  have hd₁ : d ≠ 1 := by
+    rintro rfl
+    exact hne (IntermediateField.eq_of_le_of_finrank_eq hSE (by simpa using hd.symm))
+  have hdouble : 2 * Module.finrank ℚ S ≤ Module.finrank ℚ E := by
+    rw [hd, mul_comm 2]
+    exact Nat.mul_le_mul_left _ (by omega)
+  change Module.finrank ℚ E ≤ 4 * Module.finrank ℚ K at hbound
+  change Module.finrank ℚ S ≤ 2 * Module.finrank ℚ K
+  omega
+
+/-- A finite coset cover with proper integer height bounds the degree of the critical
+radius over the rationals by four times the degree of the rotation field. -/
+theorem natDegree_minpoly_criticalRadius_le_four_mul_finrank_of_finite_coset_cover
+    {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    (minpoly ℚ (criticalRadius n)).natDegree ≤ 4 * Module.finrank ℚ (cyclotomicField n) := by
+  exact natDegree_minpoly_criticalRadius_le_four_mul_finrank_of_bounded_transverse_walk
+    hn A H h (0 : H →+ (Fin 0 → ℝ)) 0
+    (fun L R ↦ (hproper L R).subset fun _ hz ↦ ⟨hz.1, hz.2.1⟩) hinf
+    (by simpa only [AddMonoidHom.zero_apply, norm_zero, le_refl, and_true] using hcoset)
+    hcenter hactive hstep
 
 end TDCSG.CriticalRadius
