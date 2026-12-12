@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.FoldedWalk
 public import TDCSG.CriticalRadius.SplitExamples
+public import TDCSG.CriticalRadius.ThreeReflections
 
 /-!
 # An infinite order-seven orbit at the candidate radius
@@ -19,6 +20,7 @@ open scoped ComplexConjugate Real
 namespace TDCSG.Seven
 
 open CriticalRadius
+open CriticalRadius.ThreeReflections (FourStep region)
 
 local notation "ζ" => FoldedWalk.zeta 7
 local notation "θ" => (2 * Real.cos (2 * π / 7) : ℝ)
@@ -668,16 +670,17 @@ theorem seedCoeffs_point :
 noncomputable def seed : ℂ :=
   FoldedWalk.physical ((-5 + 3 * ζ - 6 * ζ ^ 2 + 3 * ζ ^ 3 - 3 * ζ ^ 4 + 3 * ζ ^ 6) / 4)
 
+private theorem seed_normalized : (seed + 1) / 2 = seedCoeffs.point := by
+  rw [seed, ← seedCoeffs_point, FoldedWalk.physical]
+  ring
+
 /-- The seed carried to the first contact of the normalized three-disk region. -/
 noncomputable def inductionContact : ℂ := ζ ^ 2 * ((seed + 1) / 2)
 
 /-- The first contact lies on the circle of normalized candidate radius about zero. -/
 theorem norm_inductionContact : ‖inductionContact‖ = candidate / 2 := by
-  have hseed : (seed + 1) / 2 = seedCoeffs.point := by
-    rw [seed, ← seedCoeffs_point, FoldedWalk.physical]
-    ring
   have hζ : ‖ζ‖ = 1 := Letter.norm_factor 7 .aInv
-  rw [inductionContact, hseed, norm_mul, norm_pow, hζ, one_pow, one_mul]
+  rw [inductionContact, seed_normalized, norm_mul, norm_pow, hζ, one_pow, one_mul]
   have h := Coeffs.twiceNormSq seedCoeffs
   have hq : (seedCoeffs.star.mul seedCoeffs).twiceReal = ⟨-1120, -1824, 2400⟩ := rfl
   rw [hq] at h
@@ -685,6 +688,22 @@ theorem norm_inductionContact : ‖inductionContact‖ = candidate / 2 := by
   have hR : 0 ≤ candidate / 2 := by unfold candidate; positivity
   apply (pow_left_inj₀ (norm_nonneg _) hR two_ne_zero).1
   nlinarith only [h, candidate_four_sq]
+
+/-- The first contact belongs to the normalized three-disk region at the candidate radius. -/
+theorem inductionContact_mem_region : inductionContact ∈ region 7 candidate := by
+  have hcontact : (seedCoeffs.rotateBy 2).point = inductionContact := by
+    rw [Coeffs.point_rotateBy, inductionContact, seed_normalized]
+  have h₁ : (⟨16, 0, 0, 0, 0, 0, 0⟩ : Coeffs).point = 1 := by
+    norm_num [Coeffs.point, Coeffs.value]
+  have hζ : (⟨0, 16, 0, 0, 0, 0, 0⟩ : Coeffs).point = ζ := by
+    norm_num [Coeffs.point, Coeffs.value]
+  refine ⟨⟨norm_inductionContact.le, ?_⟩, ?_⟩
+  · change ‖1 - inductionContact‖ ≤ candidate / 2
+    rw [← h₁, ← hcontact, ← Coeffs.point_sub]
+    exact Coeffs.norm_point_le (by decide +kernel)
+  · change ‖ζ - inductionContact‖ ≤ candidate / 2
+    rw [← hζ, ← hcontact, ← Coeffs.point_sub]
+    exact Coeffs.norm_point_le (by decide +kernel)
 
 /-- The physical seed is algebraic over the rationals. -/
 theorem isAlgebraic_seed : IsAlgebraic ℚ seed := by
@@ -709,6 +728,28 @@ theorem infinite_orbit_candidate : (orbit 7 7 candidate candidate seed).Infinite
     (fun t x hx ↦ (certificateCheck_vertex t hx).1)
     (fun t x hx ↦ (certificateCheck_vertex t hx).2)
     zero_mem_polygonVertices_A returnMap_A_zero_ne
+
+/-- The four-move component of the first contact is infinite at the candidate radius. -/
+theorem infinite_reachOn_inductionContact :
+    {z | ReachOn (region 7 candidate) (FourStep 7) inductionContact z}.Infinite := by
+  apply ThreeReflections.infinite_reachOn_of_infinite_orbit (by decide) inductionContact_mem_region
+  have hleft : FoldedWalk.physical inductionContact ∈ leftDisk candidate :=
+    FoldedWalk.physical_mem_leftDisk.2 norm_inductionContact.le
+  have hturn : (permA 7 candidate ^ 2) (FoldedWalk.physical inductionContact) = seed := by
+    rw [Equiv.Perm.coe_pow, show (permA 7 candidate : ℂ → ℂ) =
+      diskRotation 7 leftCenter candidate from rfl, iterate_diskRotation_of_mem hleft,
+      iterate_rotation]
+    change -1 + Letter.factor 7 .a ^ 2 * ((2 * inductionContact - 1) - (-1)) = seed
+    rw [inductionContact]
+    calc
+      _ = Letter.factor 7 .a ^ 2 * ζ ^ 2 * (seed + 1) - 1 := by ring
+      _ = seed := by rw [FoldedWalk.factor_pow_mul_zeta_pow, one_mul, add_sub_cancel_right]
+  have hmem : seed ∈ orbit 7 7 candidate candidate (FoldedWalk.physical inductionContact) := by
+    rw [← hturn]
+    exact apply_mem_orbit (pow_mem (permA_mem_GG 7 7 candidate candidate) 2)
+      (mem_orbit_self _ _ _ _ _)
+  rw [← orbit_eq_of_mem hmem]
+  exact infinite_orbit_candidate
 
 /-- The order-seven disk rotation group is infinite at the candidate radius. -/
 theorem infinite_GG_candidate : Infinite (GG 7 7 candidate candidate) :=

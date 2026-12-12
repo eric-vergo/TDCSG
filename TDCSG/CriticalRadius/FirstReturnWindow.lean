@@ -127,6 +127,17 @@ noncomputable def inductionChart (z : ℂ) : ℂ :=
   inductionContact -
     (contraction : ℂ) * CriticalRadius.FoldedWalk.zeta 7 ^ 4 * conj (z - inductionContact)
 
+/-- A lift of the first returns in infinite components carries gate hits reachable from the
+first contact to the lifted component of that contact when the rescale fixes it. -/
+theorem reachOn_inductionContact_of_firstReturn {W T : Set ℂ} {f : ℂ → ℂ} {y : ℂ}
+    (hxy : ReachOn (region 7 candidate) (FourStep 7) inductionContact y)
+    (hx : inductionContact ∈ W) (hy : y ∈ W) (hfix : f inductionContact = inductionContact)
+    (hreturn : ∀ ⦃u v⦄, FirstReturnOn (region 7 candidate) W (FourStep 7) u v →
+      {z | ReachOn (region 7 candidate) (FourStep 7) u z}.Infinite →
+        ReachOn T (FourStep 7) (f u) (f v)) : ReachOn T (FourStep 7) inductionContact (f y) := by
+  simpa only [hfix] using hxy.map_of_firstReturn (fourStep_symmetric 7)
+    ⟨inductionContact_mem_region, hx⟩ hy infinite_reachOn_inductionContact hreturn
+
 /-- At order seven, it suffices to lift first returns in infinite components of the candidate
 region. The height expansion can be any factor in `(1, 1 / contraction]`. -/
 theorem criticalRadius_eq_candidate_of_pruned_firstReturnWindow {μ κ : ℝ} (hμ : 0 < μ)

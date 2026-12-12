@@ -276,17 +276,10 @@ private theorem reachOn_of_mem_kleinOrbit {n : ℕ} {r : ℝ} {x y : ℂ}
   · exact .single ⟨hx, hy, .inl (.inr (.inr rfl))⟩
   · exact .single ⟨hx, hy, .inr rfl⟩
 
-private theorem infinite_fourStep_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠ 0)
-    (hinf : Infinite (GG n n r r)) :
-    ∃ z ∈ region n r, {w | ReachOn (region n r) (FourStep n) z w}.Infinite := by
+private theorem exists_infinite_reachOn_of_infinite_orbit {n : ℕ} {r : ℝ} {x : ℂ}
+    (hn : n ≠ 0) (hxL : x ∈ lens r) (hinf : (orbit n n r r (physical x)).Infinite) :
+    ∃ q ∈ kleinOrbit x ∩ region n r, {w | ReachOn (region n r) (FourStep n) q w}.Infinite := by
   by_contra! hfin
-  obtain ⟨p, hpL, hpinf, _⟩ := exists_infinite_orbit_mem_lens_with_two_turns hinf
-  let x := normalized p
-  have hxL : x ∈ lens r := by
-    apply physical_mem_lens.1
-    change physical (normalized p) ∈ leftDisk r ∩ rightDisk r
-    rw [physical_normalized]
-    exact ⟨hpL.1, hpL.2⟩
   -- The starting Klein orbit gives every possible first entrance into the region.
   -- Saturate each component reached there to include its excursions in the lens.
   let U := kleinOrbit x ∩ region n r
@@ -294,7 +287,7 @@ private theorem infinite_fourStep_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠
   let S := ⋃ y ∈ T, kleinOrbit y
   have hUfin : U.Finite := (finite_kleinOrbit x).inter_of_left _
   have hTfin : T.Finite :=
-    (finite_singleton x).union (hUfin.biUnion fun q hq ↦ hfin q hq.2)
+    (finite_singleton x).union (hUfin.biUnion fun q hq ↦ hfin q hq)
   have hSfin : S.Finite := hTfin.biUnion fun y _ ↦ finite_kleinOrbit y
   have hTS : T ⊆ S := fun y hy ↦ mem_iUnion₂.2 ⟨y, hy, mem_insert _ _⟩
   have hxS : x ∈ S := hTS (.inl rfl)
@@ -344,7 +337,7 @@ private theorem infinite_fourStep_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠
   have hcenter {c : ℂ} (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) :
       normalized c ∈ ({0, 1} : Set ℂ) := by
     rcases hc with rfl | rfl <;> norm_num [normalized, leftCenter, rightCenter]
-  refine hpinf (finite_orbit_of_finite_lens_steps hn (hSfin.image physical) ?_ ?_ ?_ ?_)
+  refine hinf (finite_orbit_of_finite_lens_steps hn (hSfin.image physical) ?_ ?_ ?_ ?_)
   · rintro _ ⟨z, hz, rfl⟩
     exact physical_mem_lens.2 (hSL hz)
   · rintro c hc _ ⟨z, hz, rfl⟩ hrot
@@ -355,7 +348,23 @@ private theorem infinite_fourStep_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠
       rw [← hwrot, ← rotationIsometry_apply, IsometryEquiv.symm_apply_apply]
     rw [he, ← physical_normalized c, rotationIsometry_symm_physical] at hw ⊢
     exact mem_image_of_mem _ (hturn (hcenter hc) (.inl rfl) hz (physical_mem_lens.1 hw))
-  · exact ⟨x, hxS, physical_normalized p⟩
+  · exact mem_image_of_mem _ hxS
+
+/-- A point of the region with infinite physical orbit has infinite four-move reachable set. -/
+theorem infinite_reachOn_of_infinite_orbit {n : ℕ} {r : ℝ} {x : ℂ} (hn : n ≠ 0)
+    (hx : x ∈ region n r) (hinf : (orbit n n r r (physical x)).Infinite) :
+    {y | ReachOn (region n r) (FourStep n) x y}.Infinite := by
+  obtain ⟨q, hq, hqinf⟩ := exists_infinite_reachOn_of_infinite_orbit hn hx.1 hinf
+  exact hqinf.mono fun _ hw ↦ (reachOn_of_mem_kleinOrbit hx hq.2 hq.1).trans hw
+
+private theorem infinite_fourStep_of_infinite_GG {n : ℕ} {r : ℝ} (hn : n ≠ 0)
+    (hinf : Infinite (GG n n r r)) :
+    ∃ z ∈ region n r, {w | ReachOn (region n r) (FourStep n) z w}.Infinite := by
+  obtain ⟨p, hpL, hpinf, _⟩ := exists_infinite_orbit_mem_lens_with_two_turns hinf
+  have hxL : normalized p ∈ lens r := physical_mem_lens.1 (by rwa [physical_normalized])
+  obtain ⟨q, hq, hqinf⟩ := exists_infinite_reachOn_of_infinite_orbit hn hxL
+    (by simpa only [physical_normalized] using hpinf)
+  exact ⟨q, hq.2, hqinf⟩
 
 /-- The two-disk group is infinite exactly when the four-move graph has an infinite
 component in the intersection of the three normalized disks. -/
