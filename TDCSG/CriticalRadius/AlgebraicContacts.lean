@@ -25,7 +25,8 @@ namespace TDCSG.CriticalRadius
 private theorem isAlgebraic_conj {z : ℂ} (hz : IsAlgebraic ℚ z) : IsAlgebraic ℚ (conj z) :=
   hz.algHom (conjAe.restrictScalars ℚ).toAlgHom
 
-private theorem isAlgebraic_dist {a b : ℂ} (ha : IsAlgebraic ℚ a) (hb : IsAlgebraic ℚ b) :
+/-- The distance between two algebraic points in the complex plane is algebraic. -/
+theorem isAlgebraic_dist {a b : ℂ} (ha : IsAlgebraic ℚ a) (hb : IsAlgebraic ℚ b) :
     IsAlgebraic ℚ (dist a b) := by
   rw [dist_eq_norm]
   apply IsAlgebraic.of_pow (n := 2) (by decide)
