@@ -6,6 +6,7 @@ module
 
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TDCSG.CriticalRadius.CosetWalk
+public import TDCSG.CriticalRadius.RestrictedOrbit
 import TDCSG.CriticalRadius.Algebraicity
 import TDCSG.CriticalRadius.FrameThreshold
 import TDCSG.CriticalRadius.LineWalk
@@ -167,75 +168,81 @@ theorem exists_injective_switch_walk_in_range {n : ℕ} {p : ℂ} {r : ℝ} {a c
     obtain ⟨j, hj⟩ := (hw i).2.1
     exact ⟨j, congrArg (fun t : SwitchVertex p r ↦ ((t.1 : ℂ), (t.2 : ℂ))) hj⟩
 
+private theorem mem_diskUnion_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
+    (hp : (orbit n n r r p).Infinite) : p ∈ diskUnion r r := by
+  by_contra h
+  refine hp ((finite_singleton p).subset ?_)
+  rintro _ ⟨g, hg, rfl⟩
+  exact mem_singleton_iff.2 (apply_eq_of_notMem_diskUnion hg h)
+
 /-- A point with an infinite orbit belongs to at least one of the two disks. -/
 theorem SwitchWalk.exists_active_center_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
     (hp : (orbit n n r r p).Infinite) :
     ∃ c : DiskCenter, dist p (c : ℂ) ≤ r := by
-  have hpD : p ∈ diskUnion r r := by
-    by_contra h
-    refine hp ((finite_singleton p).subset ?_)
-    rintro _ ⟨g, hg, rfl⟩
-    exact mem_singleton_iff.2 (apply_eq_of_notMem_diskUnion hg h)
-  rcases hpD with h | h
+  rcases mem_diskUnion_of_infinite_orbit hp with h | h
   · exact ⟨⟨leftCenter, by simp⟩, mem_closedBall.1 h⟩
   · exact ⟨⟨rightCenter, by simp⟩, mem_closedBall.1 h⟩
 
-private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
-    (hp : (orbit n n r r p).Infinite) :
+private def switchEvaluatesIn (n : ℕ) {p : ℂ} {r : ℝ} (K : Set ℂ)
+    (v : SwitchVertex p r) : Prop :=
+  ∃ k : ℕ, (v.2 : ℂ) + Letter.factor n .a ^ k * (p - (v.1 : ℂ)) ∈ K
+
+private theorem exists_infinite_switch_reach {n : ℕ} {r : ℝ} {p : ℂ} {K : Set ℂ}
+    (hn : n ≠ 0) (hp : (restrictedOrbit n r K p).Infinite) :
     ∃ u : SwitchVertex p r, (u.1 : ℂ) = (u.2 : ℂ) ∧
-      {v | ReflTransGen (switchAdj n) u v}.Infinite := by
-  obtain ⟨c, hc⟩ := SwitchWalk.exists_active_center_of_infinite_orbit hp
+      {v | ReflTransGen (fun v w ↦ switchAdj n v w ∧ switchEvaluatesIn n K w) u v}.Infinite := by
+  obtain ⟨c, hc⟩ := SwitchWalk.exists_active_center_of_infinite_orbit
+    (hp.mono (restrictedOrbit_subset_orbit n r K p))
   let u : SwitchVertex p r := (⟨c, hc⟩, c)
   refine ⟨u, rfl, fun hfin ↦ hp ?_⟩
-  let W : Set (SwitchVertex p r) := {v | ReflTransGen (switchAdj n) u v}
   let q := Letter.factor n .a
   let f (t : SwitchVertex p r × ℂ) : ℂ := (t.1.2 : ℂ) + t.2 * (p - (t.1.1 : ℂ))
-  let S := f '' (W ×ˢ range fun k : ℕ ↦ q ^ k)
   have hroot : (range fun k : ℕ ↦ q ^ k).Finite := by
     refine (Finset.finite_toSet (nthRootsFinset n (1 : ℂ))).subset ?_
     rintro _ ⟨k, rfl⟩
     exact factor_pow_mem_nthRootsFinset hn k
-  have hpS : p ∈ S := ⟨(u, 1), ⟨ReflTransGen.refl, ⟨0, pow_zero q⟩⟩, by simp [f, u]⟩
-  have hmaps (d : DiskCenter) : MapsTo (diskPerm n d r) S S := by
-    rintro _ ⟨⟨v, _⟩, ⟨hv, ⟨k, rfl⟩⟩, rfl⟩
-    by_cases hx : f (v, q ^ k) ∈ closedBall (d : ℂ) r
-    · let b := (v.1 : ℂ) + ((d : ℂ) - (v.2 : ℂ)) / q ^ k
-      have hq : q ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
-      have he : q ^ k * (b - (v.1 : ℂ)) = (d : ℂ) - (v.2 : ℂ) := by
-        dsimp only [b]
-        rw [add_sub_cancel_left, mul_div_cancel₀ _ hq]
-      have heval : f (v, q ^ k) = (d : ℂ) + q ^ k * (p - b) := by
-        dsimp only [f]
-        linear_combination he
-      have hb : dist p b ≤ r := by
-        rw [heval, mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_mul,
-          norm_pow, Letter.norm_factor, one_pow, one_mul] at hx
-        exact (dist_eq_norm p b).trans_le hx
-      let w : SwitchVertex p r := (⟨b, hb⟩, d)
-      refine ⟨(w, q ^ (k + 1)), ⟨ReflTransGen.tail hv ⟨k, he⟩, ⟨k + 1, rfl⟩⟩, ?_⟩
-      rw [diskPerm_apply, diskRotation_of_mem hx, heval]
-      change (d : ℂ) + q ^ (k + 1) * (p - b) = (d : ℂ) + q * ((d : ℂ) + q ^ k * (p - b) - d)
-      simp only [pow_succ', add_sub_cancel_left, mul_assoc]
-    · rw [diskPerm_apply, diskRotation_of_notMem hx]
-      exact ⟨(v, q ^ k), ⟨hv, ⟨k, rfl⟩⟩, rfl⟩
-  exact ((hfin.prod hroot).image f).subset (orbit_subset hpS
-    (mem_preserving_of_mapsTo hn (iterate_genA_self hn r) (hmaps ⟨leftCenter, by simp⟩))
-    (mem_preserving_of_mapsTo hn (iterate_genB_self hn r) (hmaps ⟨rightCenter, by simp⟩)))
+  refine ((hfin.prod hroot).image f).subset fun x hx ↦ ?_
+  change RestrictedReach n r K p x at hx
+  induction hx with
+  | self =>
+    exact ⟨(u, 1), ⟨ReflTransGen.refl, ⟨0, pow_zero q⟩⟩, by simp [f, u]⟩
+  | @step x d hx hd hxd _ ih =>
+    obtain ⟨⟨v, _⟩, ⟨hv, ⟨k, rfl⟩⟩, rfl⟩ := ih
+    let b := (v.1 : ℂ) + (d - (v.2 : ℂ)) / q ^ k
+    have hq : q ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
+    have he : q ^ k * (b - (v.1 : ℂ)) = d - (v.2 : ℂ) := by
+      dsimp only [b]
+      rw [add_sub_cancel_left, mul_div_cancel₀ _ hq]
+    have heval : f (v, q ^ k) = d + q ^ k * (p - b) := by
+      dsimp only [f]
+      linear_combination he
+    have hb : dist p b ≤ r := by
+      rw [heval, mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_mul,
+        norm_pow, Letter.norm_factor, one_pow, one_mul] at hxd
+      exact (dist_eq_norm p b).trans_le hxd
+    let w : SwitchVertex p r := (⟨b, hb⟩, ⟨d, hd⟩)
+    have hw : switchEvaluatesIn n K w := ⟨k, heval ▸ hx.mem⟩
+    refine ⟨(w, q ^ (k + 1)), ⟨ReflTransGen.tail hv ⟨⟨k, he⟩, hw⟩, ⟨k + 1, rfl⟩⟩, ?_⟩
+    rw [heval]
+    change d + q ^ (k + 1) * (p - b) = d + q * (d + q ^ k * (p - b) - d)
+    simp only [pow_succ', add_sub_cancel_left, mul_assoc]
 
-/-- A seed with an infinite orbit admits a normalized switch walk starting at an active
-physical centre, with infinitely many pulled-back centres and a switch at every step. -/
-theorem exists_infinite_switch_walk_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
-    (hp : (orbit n n r r p).Infinite) :
+/-- A seed with an infinite restricted orbit admits an infinite-range normalized switch walk.
+Every vertex evaluates to a point of the restriction set at some phase of the rotation. -/
+theorem SwitchWalk.exists_of_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {p : ℂ} {K : Set ℂ}
+    (hn : n ≠ 0) (hp : (restrictedOrbit n r K p).Infinite) :
     ∃ a c : ℕ → ℂ, a 0 = c 0 ∧ (range a).Infinite ∧
       (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
       (∀ i, dist p (a i) ≤ r) ∧
       (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
-      ∀ i, c (i + 1) ≠ c i := by
+      (∀ i, c (i + 1) ≠ c i) ∧
+      ∀ i, ∃ z ∈ nthRootsFinset n (1 : ℂ), c i + z * (p - a i) ∈ K := by
   obtain ⟨u, hu₀, hu⟩ := exists_infinite_switch_reach hn hp
-  obtain ⟨v, hv₀, hvinj, hv⟩ := SwitchWalk.exists_injective_walk (finite_switchAdj hn) hu
+  obtain ⟨v, hv₀, hvinj, hv⟩ := SwitchWalk.exists_injective_walk
+    (fun x ↦ (finite_switchAdj hn x).subset fun _ hy ↦ hy.1) hu
   let a (i : ℕ) : ℂ := (v i).1
   let c (i : ℕ) : ℂ := (v i).2
-  refine ⟨a, c, ?_, ?_, fun i ↦ (v i).2.2, fun i ↦ (v i).1.2, hv, ?_⟩
+  refine ⟨a, c, ?_, ?_, fun i ↦ (v i).2.2, fun i ↦ (v i).1.2, fun i ↦ (hv i).1, ?_, ?_⟩
   · change ((v 0).1 : ℂ) = ((v 0).2 : ℂ)
     rwa [hv₀]
   · intro ha
@@ -250,12 +257,36 @@ theorem exists_infinite_switch_walk_of_infinite_orbit {n : ℕ} {r : ℝ} {p : �
     obtain ⟨ha, hc⟩ := Prod.mk.inj h
     exact Prod.ext (Subtype.ext ha) hc
   · intro i hc
-    obtain ⟨k, hk⟩ := hv i
+    obtain ⟨k, hk⟩ := (hv i).1
     change exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i at hk
     rw [hc, sub_self] at hk
     have hq : exp (-(2 * π * I / n)) ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
     have ha : a (i + 1) = a i := sub_eq_zero.1 ((mul_eq_zero.1 hk).resolve_left hq)
     exact Nat.succ_ne_self i (hvinj (Prod.ext (Subtype.ext ha) (Subtype.ext hc)))
+  · intro i
+    have hi : switchEvaluatesIn n K (v i) := by
+      cases i with
+      | zero =>
+        refine ⟨0, ?_⟩
+        rw [hv₀, pow_zero, one_mul, hu₀, add_sub_cancel]
+        exact RestrictedReach.seed_mem hp.nonempty.choose_spec
+      | succ i => exact (hv i).2
+    obtain ⟨k, hk⟩ := hi
+    exact ⟨_, factor_pow_mem_nthRootsFinset hn k, hk⟩
+
+/-- A seed with an infinite orbit admits a normalized switch walk starting at an active
+physical centre, with infinitely many pulled-back centres and a switch at every step. -/
+theorem exists_infinite_switch_walk_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (hp : (orbit n n r r p).Infinite) :
+    ∃ a c : ℕ → ℂ, a 0 = c 0 ∧ (range a).Infinite ∧
+      (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
+      (∀ i, dist p (a i) ≤ r) ∧
+      (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+      ∀ i, c (i + 1) ≠ c i := by
+  rw [← restrictedOrbit_diskUnion_eq_orbit hn (mem_diskUnion_of_infinite_orbit hp)] at hp
+  obtain ⟨a, c, hzero, ha, hc, hactive, hstep, hswitch, _⟩ :=
+    SwitchWalk.exists_of_infinite_restrictedOrbit hn hp
+  exact ⟨a, c, hzero, ha, hc, hactive, hstep, hswitch⟩
 
 /-- An infinite matching two-disk group admits a normalized walk with infinitely many
 pulled-back centres and a change of physical disk centre at every step. -/

@@ -66,7 +66,8 @@ theorem restrictedOrbit_subset_orbit (n : ℕ) (r : ℝ) (K : Set ℂ) (p : ℂ)
     simpa only [diskPerm_apply, diskRotation_of_mem hxc] using
       apply_mem_orbit (diskPerm_mem_GG_of_mem_centers hc) ih
 
-private theorem restrictedOrbit_diskUnion_eq_orbit {n : ℕ} {r : ℝ} {p : ℂ}
+/-- Restricting an orbit starting in the disk union to that union preserves the orbit. -/
+theorem restrictedOrbit_diskUnion_eq_orbit {n : ℕ} {r : ℝ} {p : ℂ}
     (hn : n ≠ 0) (hp : p ∈ diskUnion r r) :
     restrictedOrbit n r (diskUnion r r) p = orbit n n r r p := by
   refine (restrictedOrbit_subset_orbit n r _ p).antisymm ?_
