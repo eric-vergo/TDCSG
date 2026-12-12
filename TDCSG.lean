@@ -15,6 +15,7 @@ public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.BoundedTransverseWalk
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
+public import TDCSG.CriticalRadius.ChordCopy
 public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
