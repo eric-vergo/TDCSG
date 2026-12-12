@@ -25,6 +25,7 @@ public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
 public import TDCSG.CriticalRadius.FrameTileConverse
 public import TDCSG.CriticalRadius.LensBranch
+public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.ProjectedBarriers

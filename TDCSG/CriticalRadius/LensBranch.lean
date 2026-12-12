@@ -458,6 +458,58 @@ private theorem dist_signedRotation_sq_add (n : ℕ) (reverse : Bool) (z : ℂ) 
     _ = _ := by
       rw [norm_mul, norm_signedFactor n reverse, one_mul, norm_two_sub_signedFactor n reverse]
 
+/-- At the branching bound, a finite symmetric subset of the lens with a successor and a
+predecessor in the subset at every point consists of finite-orbit points. -/
+theorem finite_orbit_of_finite_symmetric_lens_steps {n : ℕ} (hn : n ≠ 0) {S : Set ℂ}
+    (hfin : S.Finite) (hS : S ⊆ lens(g(n))) (hneg : MapsTo Neg.neg S S)
+    (hnext : ∀ z ∈ S, rotation n leftCenter z ∈ S ∨ rotation n rightCenter z ∈ S)
+    (hprev : ∀ z ∈ S, ∃ w ∈ S, rotation n leftCenter w = z ∨ rotation n rightCenter w = z)
+    {z : ℂ} (hz : z ∈ S) : (orbit n n g(n) g(n) z).Finite := by
+  have hzero (reverse : Bool) :
+      signedRotation n reverse rightCenter 0 = -signedRotation n reverse leftCenter 0 := by
+    simp only [signedRotation_apply, leftCenter, rightCenter]
+    ring
+  have hboth (reverse : Bool) {w : ℂ}
+      (ha : signedRotation n reverse leftCenter w ∈ lens(g(n)))
+      (hb : signedRotation n reverse rightCenter w ∈ lens(g(n))) : w = 0 := by
+    have hsa := pow_le_pow_left₀ dist_nonneg (mem_closedBall.1 ha.2) 2
+    have hsb := pow_le_pow_left₀ dist_nonneg (mem_closedBall.1 hb.1) 2
+    by_contra hne
+    nlinarith only [dist_signedRotation_sq_add n reverse w, hsa, hsb,
+      pow_pos (norm_pos_iff.2 hne) 2]
+  have hstep (reverse : Bool) {w : ℂ} (hw : w ∈ S) :
+      signedRotation n reverse leftCenter w ∈ S ∨ signedRotation n reverse rightCenter w ∈ S := by
+    cases reverse
+    · exact hnext w hw
+    · obtain ⟨v, hv, he | he⟩ := hprev w hw
+      · exact .inl (by
+          rw [← he, show rotation n leftCenter v = signedRotation n false leftCenter v from rfl]
+          exact (signedRotation_cancel n false leftCenter v).symm ▸ hv)
+      · exact .inr (by
+          rw [← he, show rotation n rightCenter v = signedRotation n false rightCenter v from rfl]
+          exact (signedRotation_cancel n false rightCenter v).symm ▸ hv)
+  have hclosed (reverse : Bool) (c : ℂ) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) (w : ℂ)
+      (hw : w ∈ S) (hrot : signedRotation n reverse c w ∈ lens(g(n))) :
+      signedRotation n reverse c w ∈ S := by
+    rcases hc with rfl | rfl
+    · rcases hstep reverse hw with ha | hb
+      · exact ha
+      · obtain rfl := hboth reverse hrot (hS hb)
+        have h := hneg hb
+        simpa only [hzero, neg_neg] using h
+    · rcases hstep reverse hw with ha | hb
+      · obtain rfl := hboth reverse (hS ha) hrot
+        rw [hzero]
+        exact hneg ha
+      · exact hb
+  refine finite_orbit_of_finite_lens_steps hn hfin hS (hclosed false) ?_ hz
+  intro c hc w hw v hv he
+  have hi : signedRotation n true c w = v := by
+    rw [← he]
+    exact signedRotation_cancel n false c v
+  rw [← hi]
+  exact hclosed true c hc w hw (hi.symm ▸ hv)
+
 /-- An infinite equal-order and equal-radius group has an infinite-orbit point in the lens
 with squared norm at most `r² - ‖2 - exp (-2πi / n)‖²`. -/
 theorem exists_infinite_orbit_mem_lens_and_norm_sq_le_of_infinite_GG {n : ℕ} {r : ℝ}
@@ -502,6 +554,13 @@ theorem criticalRadius_eq_norm_two_sub_exp_iff {n : ℕ} (hn : (infiniteRadii n)
     by_contra hne
     exact hz.not_gt (pow_pos (norm_pos_iff.2 hne) 2)
   rwa [hz0] at h
+
+/-- A finite orbit of the origin at the branching bound makes it a strict lower bound. -/
+theorem norm_two_sub_exp_lt_criticalRadius_of_finite_origin_orbit {n : ℕ}
+    (hn : (infiniteRadii n).Nonempty) (hfin : (orbit n n g(n) g(n) 0).Finite) :
+    g(n) < criticalRadius n :=
+  (norm_two_sub_exp_le_criticalRadius hn).lt_of_ne
+    fun he ↦ ((criticalRadius_eq_norm_two_sub_exp_iff hn).1 he.symm) hfin
 
 /-- The lower bound `‖2 - exp (-2πi / n)‖` is algebraic over the rationals. -/
 theorem isAlgebraic_norm_two_sub_exp (n : ℕ) : IsAlgebraic ℚ g(n) := by
