@@ -312,11 +312,12 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Chord criterion](../TDCSG/CriticalRadius/SplitContacts.lean) ·
    [Algebraicity statement](../TDCSG/CriticalRadius/AlgebraicityStatement.lean)
 
-   For $n=7$, test whether the projected heights along physical critical paths stay in one
-   component of either three-length interval walk after uniformly bounded corrections in the
-   sine coefficient lattice. Start by recursively reducing the interval moves for the scaled
-   returns through $j=3$. A compatible bounded correction throughout the strictly smaller
-   disks, with interval widths below the critical width, would give a lower bound when applied
-   also in a second rotated coordinate.
-   [Sevenfold candidate](seven-candidate.md#four-scaled-returns-of-the-boundary-seed) ·
-   [Interval walks](seven-candidate.md#a-self-similar-interval-walk)
+   For $n=7$, sine-coefficient corrections of size at most four place each of several complete
+   finite physical components in one component of the first three-length interval walk
+   at subcritical widths, for all seven coordinate rotations. The test that also requires
+   extensions across each edge within a small fixed number of interval steps already fails
+   at the third scale for corrections of size eight and distance 64. A universal edge rule
+   based only on height and layer is impossible. An all-scales correction bound that uses
+   the transverse coordinate or additional state would prove a sharp lower bound when
+   applied in two rotated coordinates.
+   [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)

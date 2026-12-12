@@ -292,6 +292,114 @@ the indicated full-interval realizations. A connection that would
 prove an infinite normalized walk at $\sqrt A/2$, or bound all
 walks at smaller radii, remains open.
 
+## Projected corrections below the candidate radius
+
+At each reduction for either triple, both longer moves exceed the
+reduced width. This follows at critical width from the first cycle
+and holds at smaller widths since the width deficit stays constant
+throughout the reductions. Each high vertex either is isolated or
+has a downward edge of the shortest length. Contracting these
+shortest edges takes the component to its reduced component without
+creating parallel edges. Since the subcritical reductions eventually
+remove all edges, the subcritical components are finite trees.
+
+At the critical width, the contraction and rescaling of a height
+$y$ takes the form $(y-s)/e$ with $s$ one of finitely many sums of
+subtracted lengths. Use $y/B_1$ in the integral basis
+$(1,\theta_1,\theta_1^2-1)$. At each of the two other real embeddings,
+$|e_i|>1$, and iteration contracts to a bounded interval. The
+physical height remains bounded by $W$. Every integral height
+therefore eventually reaches a periodic height. Two heights share a
+component exactly when their iterates at a common depth lie in the
+same component of the graph on periodic heights. In one direction a
+finite path eventually projects entirely to periodic heights. In
+the other direction the reduced path lifts through the contractions.
+
+The periodic graph can be enumerated by bounding its conjugate heights
+by $\max_s |s_i|/(|e_i|-1)$, where $s$ ranges over subset sums of the
+lengths subtracted in a cycle, and using $0\le y\le W$ at the
+physical embedding. Interpolating in the three embeddings gives
+absolute sine-coefficient bounds $(4,4,5)$ and $(4,5,6)$ respectively.
+For either triple the closed interval has seven
+periodic heights. The zero height and the three move lengths form
+one component, and the three other periodic heights are isolated.
+The four components correspond to the four cosets of the move
+lattice, determined by the first and third sine-coefficient parities
+for the first triple and the first and second for the second.
+Using $(0,W)$ instead sends the height $w-m$ down at a reduction
+from width $w$ by shortest length $m$. This yields eight periodic
+heights for either triple, each isolated in the periodic graph.
+The four cosets split into $3,3,1,1$ open-interval components.
+
+For the physical computations, project a normalized vertex $v$ to
+$3W/2+\operatorname{Im}(\zeta^k v)$. A correction adds
+$\sum_i \delta_i B_i$ with integer $\delta_i$. Its size is
+$\sum_i|\delta_i|$. The test requires a single interval component
+containing a corrected height for every vertex of the physical walk
+or component. At $k=0$, all vertices of the four return paths
+through $j=3$, including the seed, pass for both triples with size
+at most four at width $W-e^j(W-b)/8$. They also
+pass with the seed shifted upward by each of
+$f e^j(W-b)/8$ for $f\in\{1,2,3,4,6\}$. To make the finite-width
+test, reduce each corrected height until it becomes isolated, and
+compare its stopping depth and reduced height. These determine its
+component.
+
+The next tests use the shifted seed $u_*+3i e^j(W-b)/8$ at normalized
+radius squared $A/4-2^{-p}$. The breadth-first search uses numerical
+disk tests with exact comparisons near the cutoff. It exhausts the
+physical component in each row. For the first triple a correction
+size of four suffices at both widths and all seven rotations in
+every row. The last columns describe the second triple.
+
+| $j$ | $p$ | Physical vertices | Second triple at $W-B_1 2^{-p}$ | Second triple at $W-B_1 2^{-(p+4)}$ |
+| ---: | ---: | ---: | --- | --- |
+| 0 | 8 | 190 | Size four suffices | Size four suffices |
+| 1 | 11 | 8,936 | Size eight fails at $k=2,6$ | Size four suffices |
+| 2 | 15 | 287,541 | Size eight fails at $k=0$ | Size four suffices |
+
+A stronger test imposes a distance bound $D$ in the interval tree.
+For each physical edge, every surviving correction at either endpoint
+must have some surviving correction at the other endpoint at distance
+at most $D$. To test this, start with all allowed corrections into
+one interval component and repeatedly remove corrections that fail an
+edge condition. At $k=0$ for the first triple and width
+$W-B_1 2^{-p}$, the best component for size-four corrections passes
+at $D=1$ for $j=0$ and $D=26$ for $j=1$. For $j=2$ it fails at
+$D=90$ and passes at $D=95$. With size-eight corrections the best
+component for $j=1$ passes at $D=6$. For $j=2$ every component fails
+at $D=64$ with size-eight corrections, even at the wider width
+$W-B_1 2^{-19}$.
+
+The two failures at $j=2$, $D=64$ can be checked on connected physical
+subgraphs of 827 and 905 vertices respectively. To extract such a
+subgraph, record the neighbor and previously removed corrections
+responsible for each removal. Follow these dependencies back from
+an empty vertex in each tested interval component. Include vertices
+that exclude the remaining interval components and connect all the
+witnesses by physical search paths. A separate replay checked that
+every witness vertex lies strictly inside the smaller disk using
+rational enclosures of $\theta_1$. It checked the edges and reran
+pruning with direct distance-64 breadth-first searches in the
+interval. These are finite checks outside Lean. They leave open a
+bound with larger corrections or distances, and the all-scales
+statement without the distance restriction.
+
+A universal edge rule that picks from a finite set of corrections
+using only height and layer is impossible near the candidate radius.
+Put $L=B_1+B_3$. For any two heights $y,y+d\in[-L/2,L/2]$ with
+$d=B_1$ or $B_3$, the sum of the horizontal half-widths of their
+disk sections is at least $2\sqrt{R^2-L^2/4}$. Near $R=\sqrt A/2$
+this is greater than both $|\cos(2\pi/7)|$ and $|\cos(6\pi/7)|$.
+Thus each step of the two-length interval walk is the projection
+of some disk edge in either layer. Rotation by $B_1$ modulo $L$
+gives infinitely many heights by these steps because $B_1/L$ is
+irrational. A rule that preserves the target component along
+every realizable edge would send this walk to infinitely many
+corrected heights in a single subcritical interval component.
+An edge rule must use the transverse coordinate or additional
+state.
+
 ## Bounds and a test of the boundary seed
 
 Lean proves that the origin orbit at $g(7)=|2-\zeta|$ is finite by enclosing it in
