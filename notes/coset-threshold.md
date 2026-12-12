@@ -100,6 +100,12 @@ subgroup. In particular, the finite cover constructed above the threshold at
 these orders uses a nondense subgroup.
 [Lean quartic obstruction](../TDCSG/CriticalRadius/QuarticCosets.lean)
 
+The other orders admitting infinite groups are $7,9,11$ and $n\ge13$. They
+all have dense coset walks at radius $13$, with one distinct coset for each
+disk centre. At any radius, a dense coset walk gives a physical orbit
+closure with nonempty interior.
+[Classification and interior theorem](dense-coset-walks.md)
+
 ## Attainment at quartic orders
 
 For $n=5,8,10,12$, a finite list of words gives infinitely many returns to
@@ -129,15 +135,15 @@ with an infinite group at these four orders.
 
 ## Order seven
 
-Let $c$ be the order-seven candidate radius. The close-pair proof gives
-$r_c(7)\le 1.6235766<c$. Hence $c\in\texttt{boundedCosetRadii 7}$ and
-one finite coset bound $M$ works for all $m$ at $c+1/(m+1)$. More directly,
-there is one infinite injective normalized switch walk at $c$ with a finite
-cover by cosets of a subgroup with a proper integer height. Its prefixes
-already fit at $c$. The existence theorem leaves density of the subgroup
-unspecified.
+Let $c$ be the original order-seven candidate radius. The close-pair proof gives
+$r_c(7)\le 1.623576492<c$ and a dense coset walk at $1.623576492$, which
+also works at $c$. An injective ray in the switch graph of that walk retains
+its finite cover by cosets of a dense subgroup with a proper integer height.
+Its prefixes already fit at $c$, so $c\in\texttt{boundedCosetRadii 7}$ with
+one finite coset bound for every prefix length.
 [Close-pair proof](seven-close-pair.md) ·
-[Lean consequences at the candidate](../TDCSG/CriticalRadius/SevenConsequences.lean)
+[Lean dense witness at the candidate](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Lean prefix consequences](../TDCSG/CriticalRadius/SevenConsequences.lean)
 
 The equivalence between $r_c(7)=c$ and failure of every fixed coset bound
 has both sides false. The contact obstruction gives the conditional

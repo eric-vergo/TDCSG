@@ -2,19 +2,21 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-Lean constructs an infinite algebraic slice walk at physical radius
-$1.623576492$, giving
+Lean constructs an infinite algebraic slice walk and a dense coset walk
+at physical radius $1.623576492$, giving
 $$
 r_c(7)\le 1.623576492 < 1.6235766 < \texttt{Seven.candidate}
 = 1.62357803128285\ldots.
 $$
-The same pair of folded words transfers a chord from radius $29$ to
-$1.62361$, then from $1.62361$ to $1.623576492$. The exact critical
-radius, its algebraicity, and the existence of a slice walk at that
-radius remain open. The published numerical estimate $1.623574$ is
-approximate.
-[Lean chord and upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+The same pair of folded words transfers a chord from radius $29$ and a
+dense coset walk from radius $13$, both via $1.62361$. The dense coset
+walk gives a physical orbit closure containing an open ball of points
+with infinite orbits. The exact critical radius, its algebraicity,
+and the existence of either kind of walk there remain open. The
+published numerical estimate $1.623574$ is approximate.
+[Lean transfers and upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
 [Algebraic slice walks](interval-slices.md) ·
+[Dense coset walks and orbit closure](dense-coset-walks.md) ·
 [Origin thresholds and search estimates](seven-candidate.md)
 
 ## From two endpoints to a scaled orbit
@@ -68,7 +70,7 @@ $$
 $$
 The same norm bound holds on the disk about $-c$. Lean proves
 $0<|P-Q|\le 0.000000665$ and $|\zeta-\zeta^6|\ge 1.5636$.
-The two applications use the rational inequalities
+The two applications for the chord use the rational inequalities
 $$
 \begin{aligned}
 (1+29)\frac{0.000000665}{1.5636}
@@ -106,6 +108,26 @@ parallel slice walk at $1.623576492$ and at every larger radius.
 [Finite word simulation](../TDCSG/CriticalRadius/ChordCopy.lean) ·
 [Model chord and slice criterion](../TDCSG/CriticalRadius/SliceOrders.lean) ·
 [Order-seven chord construction](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+
+## Transferring a finite dense coset cover
+
+The radius-$13$ model has an infinite switch walk in two distinct
+cosets of a dense subgroup with a proper integer height. Pass to its
+infinite restricted orbit, including the intermediate turns. A fixed
+target word for each scaled generator simulates every active model
+turn. All intermediate points remain in a finite union of rotated
+and translated images of the scaled restriction set, which preserves
+a finite cover by dense proper-height cosets. The restricted-orbit
+equivalence then gives a dense coset walk at the target radius.
+
+The first displayed margin still holds with $R=13$ in place of $29$.
+The second margin is the same, with $R=1.62361$, and gives a finite
+cover at $1.623576492$. The monotonicity of the witness gives one
+at the original candidate radius as well.
+[Scaled-copy theorem](../TDCSG/CriticalRadius/DenseCosetCopy.lean) ·
+[Lean order-seven transfers](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+
+## The orbit copy from the original candidate
 
 The same close pair also gives the separately checked bound
 $r_c(7)\le 1.6235766$. That argument uses the infinite orbit supplied

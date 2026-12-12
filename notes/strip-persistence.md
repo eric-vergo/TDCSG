@@ -138,6 +138,13 @@ complex numbers.
 [Lean coset-walk and algebraicity theorems](../TDCSG/CriticalRadius/CosetWalk.lean) ·
 [Algebraic circumcenters](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
 
+The same graph translations, applied to the original walk at any radius,
+give nonempty interior for the closure of its pulled-back centres and for
+the closure of its physical orbit. Dense coset walks exist at some radius
+exactly at matching orders $7,9,11$ and $n\ge13$. Finding one at the exact
+critical radius remains open at those orders.
+[Dense coset classification and interior proof](dense-coset-walks.md)
+
 ## Bounded transverse offsets
 
 Let $n>0$ and let $a_i$ be the pulled-back centers of an infinite-range normalized switch

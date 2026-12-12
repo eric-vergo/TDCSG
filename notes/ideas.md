@@ -527,3 +527,75 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     Unequal orders require a separate argument.
     [Lean close-pair criterion](../TDCSG/CriticalRadius/LocalCopy.lean) ·
     [Order-seven application](seven-close-pair.md)
+
+## Ideas about dense coset walks and critical contacts
+
+1. **Continuous separation above the critical radius.** Fix any seed $p$
+   with an infinite orbit at $r_c$ and let $s>r_c$. If $p$ has arbitrarily
+   small nonparallel pairs of frame shifts, use
+   `exists_mem_norm_sub_le_of_bounded_steps` with
+   `FrameShift.add_mem_orbit` and `FrameShift.neg`. Try approximating
+   every displacement between points of $B(p,(s-r_c)/4)$ so closely that
+   each point of the ball has an orbit dense there. For a seed in the
+   ball, the distance to $p$ plus the length of the segment between the
+   starting and target points is below $3(s-r_c)/4$, leaving room
+   for rounding and for using open disks.
+
+   In the other case, all sufficiently small frame shifts lie along one
+   line. There are arbitrarily small nonzero shifts from pairs of nearby
+   orbit points reached by frames of the same linear part. The same
+   rounding argument with one vector should give a segment of that
+   direction in the orbit closure through every point of the ball.
+   This case should also give a finite line cover of the critical
+   orbit. Nearby orbit points with the same frame linear part differ
+   by a vector along the rotated line, so boundedness and the finitely
+   many linear parts would give a finite cover.
+
+   Either conclusion would give a point outside each orbit in the
+   ball that agrees with its seed on every continuous invariant, since
+   the orbits are countable. Check the open-disk argument and combine
+   it with Proposition 8.3 to settle the conjecture $r_{\rm sep}=r_c$.
+   [Bounded steps](../TDCSG/ForMathlib/BoundedSteps.lean) ·
+   [Frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) ·
+   [Regularity scale, §8](proofs/regularity-scale.md)
+
+2. **A lower bound for order-seven dense walks using at most two cosets.**
+   Try ruling them out below $2\sin(3\pi/7)$, in particular at $r_c(7)$.
+   For a proposed walk, take an injective ray in its switch graph.
+   Write $K=\mathbb Q(\zeta)$ for $\zeta=\exp(2\pi i/7)$,
+   $L=\operatorname{span}_{\mathbb Q}(H)\cap K$ and
+   $\tau=2\cos(2\pi/7)$. The dense proper-height obstruction to
+   irrational real ratios gives $L\cap\tau L=\{0\}$ after clearing
+   denominators, so $2\dim_{\mathbb Q}L\le6$. The roots used as switch
+   directions belong to $L$ plus the rational span of a single coset
+   difference, after choosing representatives at walk centres and
+   normalizing the first centre to zero. Any five seventh roots
+   are independent over $\mathbb Q$, so at most four directions occur.
+
+   With at most three roots, or with four roots giving parallel chords,
+   a suitable normal projects all used roots to at most two values.
+   Differences of consecutive directions then project to a cyclic group.
+   Group the switches in consecutive pairs and include the finitely many
+   single-step translates for odd indices. Boundedness would confine the
+   ray to finitely many lines, contrary to the interior theorem.
+   Check that the remaining four-subsets are the rotations and
+   reflections of $\{0,1,2,4\}$. Adjacent indices differing by $\pm3$
+   would make the two-switch displacement exceed the disk diameter.
+   Thus any occurrence of index $4$ after the first step would be part
+   of $2,4,2$, since adjacent equal indices backtrack in an injective ray.
+   That three-switch displacement is also too long because
+   $\|2\zeta^2-\zeta^4\|>r$. Discard the first step to finish the
+   argument if these reductions hold.
+   [Dense height obstruction](../TDCSG/CriticalRadius/DenseHeight.lean) ·
+   [Two-coset construction and interior](dense-coset-walks.md)
+
+3. **Active critical contacts from strip persistence.** Try strengthening
+   the three strip contacts to contacts all reachable in a single infinite
+   orbit at $r_c$. Restrict contact avoidance to vertices reachable along
+   paths active at the unperturbed phase $x$. Require it only for sources
+   that persist on a neighborhood of $x$ to arbitrarily high targets.
+   Check that the descent proof still works with these hypotheses and
+   that its failure gives three contacts together in the infinite
+   orbit of one persistent source.
+   [Strip source and persistence arguments](strip-persistence.md#persistence-under-phase-perturbations) ·
+   [Lean strip argument](../TDCSG/CriticalRadius/Strip.lean)

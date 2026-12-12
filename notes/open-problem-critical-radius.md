@@ -12,11 +12,14 @@ critical radii.
 
 For order seven, Lean proves $r_c(7)\le 1.623576492$, strictly below the
 algebraic candidate from the origin-orbit sweep. The proof uses two close
-folded endpoints to transfer an algebraic chord and obtain an infinite
-walk on finitely many parallel lines. Both the exact critical radius and
-its algebraicity remain open. A walk of this form at the exact critical
-radius would imply algebraicity.
-[Close-pair proof](seven-close-pair.md) · [Algebraic slice walks](interval-slices.md)
+folded endpoints to transfer an algebraic chord and a dense coset walk.
+The chord gives a walk on finitely many algebraic parallel lines. The
+dense coset walk gives an orbit closure containing an open ball of
+infinite-orbit seeds. Both the exact critical radius and its algebraicity
+remain open. Either kind of walk at the exact critical radius would
+imply algebraicity.
+[Close-pair proof](seven-close-pair.md) · [Algebraic slice walks](interval-slices.md) ·
+[Dense coset walks](dense-coset-walks.md)
 
 Status labels used throughout: **machine-checked** (Lean 4 / Mathlib, no `sorry`, standard axioms only); **refereed proof** (a written proof with an independent referee report); **proved modulo a certified computation**; **computed, not certified**; **conjecture**. Claims attributed to a referee's own computation or analysis, not yet independently checked, are marked as such.
 

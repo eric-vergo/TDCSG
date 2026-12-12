@@ -30,6 +30,14 @@ exact value and its algebraicity remain open.
 [Order theorems](../TDCSG/CriticalRadius/SliceOrders.lean) ·
 [Order-seven close pair](seven-close-pair.md)
 
+At $1.623576492$, order seven also admits a dense coset walk. Its
+pulled-back centre closure has nonempty interior, which rules out
+a finite line cover. The two walks give an open segment of
+infinite-orbit seeds and an open ball of infinite-orbit seeds,
+respectively. At the quartic orders only the slice criterion among
+these two kinds of walk can apply.
+[Dense coset walks and their relation to slice walks](dense-coset-walks.md#algebraic-slice-walks)
+
 ## How to construct a witness
 
 An equivalent criterion is a chord $P+tU$ in the physical plane, with
