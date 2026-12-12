@@ -2,10 +2,11 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-A normalized switch walk gives an algebraicity criterion for the matching two-disk critical
-radius when its pulled-back centers lie in finitely many cosets of a dense additive subgroup
-with a proper integer height. The criterion applies to any order for which such a walk can
-be exhibited at the critical radius.
+For matching rotation orders, an infinite normalized switch walk at the critical radius
+forces three distinct points of twice the integral rotation ring to lie on a circle of
+that radius if the walk's pulled-back centers lie in finitely many cosets of a dense
+additive subgroup with a proper integer height. The three points imply algebraicity
+of the critical radius.
 
 ## The coset walk
 
@@ -19,8 +20,8 @@ the two conditions say $|v_i|\le r/2$ and $q^{k_i}(v_{i+1}-v_i)=(c_i-c_{i+1})/2$
 [Normalized walk](coordinate-barriers.md#normalized-walk)
 
 Suppose the walk visits infinitely many distinct $a_i$ and every $a_i$ can be written $b_i+z_i$
-with $b_i$ in a finite set of algebraic representatives and $z_i$ in a dense additive subgroup
-$H$ of algebraic complex numbers. Let $h:H\to\mathbb Z$ be additive. Assume only finitely many
+with $b_i$ in a finite set of representatives and $z_i$ in a dense additive subgroup
+$H$ of $\mathbb C$. Let $h:H\to\mathbb Z$ be additive. Assume only finitely many
 $z\in H$ satisfy both $|h(z)|\le B$ and $|z|\le R$ for any fixed $B$ and $R$.
 
 Build a graph on triples $(b,z,c)$ with center $b+z$, height $h(z)$, and edges given by the
@@ -44,9 +45,9 @@ are valid. The edge equation says that these two iterates are equal, so the eval
 belong to the same orbit at $s$. Thus an unbounded active path gives an infinite orbit.
 [Lean coset-walk criterion](../TDCSG/CriticalRadius/CosetWalk.lean)
 
-## Persistence below a transcendental radius
+## Persistence under phase perturbations
 
-The strip argument uses a graph with algebraic centers, integer heights, a positive uniform
+The strip argument uses a graph with complex centers, integer heights, a positive uniform
 bound $K$ on upward steps, finitely many active vertices in bounded height intervals, and
 translations that approximate every shift at arbitrarily large positive heights. A vertex
 is active at phase $x$ and radius $r$ when its center is within distance $r$ of $x$. Suppose an
@@ -67,13 +68,20 @@ the nearby phase. Local containment of source sets makes it a source at the desi
 as well. Minimizing the size of the source set over phases and targets now gives an open
 ball on which the same nonempty set $S$ of sources works for all sufficiently high targets.
 
-If $r$ is transcendental, all centers at distance exactly $r$ from a phase $x$ fit in an
-open disk of radius $r$. Indeed, they lie on a common circle and their pairwise distances
-are algebraic. Failure to fit in an open disk of radius $r$ forces $r$ to be algebraic by
-the contact criterion. Moving $x$ a little away from a center of such an open disk deactivates
-every contact, by the triangle inequality. A source that persists at nearby phases therefore
-has a witnessing path at $x$ made entirely of strictly active vertices.
-[Contact criterion](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+The perturbation step uses the contacts of each source $u$ separately. Suppose for every
+phase $x$ and source $u$ there are arbitrarily nearby phases where all centers at distance
+exactly $r$ from $x$ and reachable from $u$ in the underlying graph have distance greater
+than $r$. A source that persists at nearby phases then has a witnessing path at $x$ made
+entirely of strictly active vertices. Indeed, take a bounded witness at a perturbed phase
+close enough that it can only use vertices active at $x$. Each vertex along the witness is
+reachable from $u$, so none can be a contact at $x$.
+
+With zero, one or two distinct reachable contact centers, such a perturbation always
+exists. For two centers, move perpendicular to the radius from the first center and
+choose the sign of the displacement so that its scalar product with the radius from the
+second center is nonnegative. In the squared distances to both centers, the positive
+square of the displacement ensures a strict increase, including for an antipodal pair.
+The same argument applies to one center and a contact at distance zero.
 
 Take the closed ball of half the radius of the open ball with common source set $S$.
 At any phase $x$ in the smaller ball, choose a translation $T$ of rise at least $K$ and
@@ -87,7 +95,23 @@ phase and source. Applying the accumulated translations to each continuation mak
 paths concatenate, raising the height by at least one each time. This gives unbounded
 active reach at $s$.
 
-In the coset model this would give an infinite matching two-disk orbit below $r_c(n)$,
-contradicting the definition of the critical radius. Thus a walk with the stated coset
-and height properties forces $r_c(n)$ to be algebraic.
 [Lean strip-persistence theorem](../TDCSG/CriticalRadius/Strip.lean)
+
+## Three critical contacts
+
+In the coset model, persistence would give an infinite matching two-disk orbit below
+$r_c(n)$, contradicting the definition of the critical radius. So there is a phase with
+three distinct contact centers reachable from a common source in the underlying graph.
+
+Each edge changes the center by $0$ or $\pm 2q^{-k}$. Since $q^n=1$, these increments lie in
+$2\mathbb Z[q]$. Summing along paths puts the three contacts in a single translate of this
+additive group. Translate the first contact to zero. The resulting circle of radius $r_c(n)$
+passes through three distinct algebraic points, so the circumcenter formula makes the radius
+algebraic. The representatives and subgroup elements in the coset cover may be arbitrary
+complex numbers.
+[Lean coset-walk and algebraicity theorems](../TDCSG/CriticalRadius/CosetWalk.lean) ·
+[Algebraic circumcenters](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+
+At order seven, the [candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius)
+excludes such a finite coset cover for every dense subgroup with a proper integer height if
+the proposed radius equals $r_c(7)$.

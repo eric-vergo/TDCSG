@@ -5,14 +5,16 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.Strip
+import TDCSG.CriticalRadius.OrbitSphere
 import TDCSG.CriticalRadius.StrictOrbit
 
 /-!
-# Algebraicity from a normalized walk in finitely many cosets
+# Three critical contacts from a normalized walk in finitely many cosets
 
 A normalized switch walk visits pulled-back disk centres within the critical radius of a
-common phase. If infinitely many centres occur in a finite union of algebraic cosets of a
-dense subgroup with a proper integer height, the critical radius is algebraic.
+common phase. If infinitely many centres occur in a finite union of cosets of a dense subgroup
+with a proper integer height, there is a circle of the critical radius through three distinct
+points of twice the integral rotation ring. In particular, the critical radius is algebraic.
 -/
 
 @[expose] public section
@@ -41,6 +43,32 @@ def Adj (n : ℕ) {A : Finset ℂ} {H : AddSubgroup ℂ}
     (u v : Vertex A H) : Prop :=
   ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (center v - center u) =
     (v.2.2 : ℂ) - (u.2.2 : ℂ)
+
+local notation "O[" n "]" => Algebra.adjoin ℤ ({Letter.factor n Letter.a} : Set ℂ)
+
+private theorem exists_center_sub_eq_two_mul_of_adj {n : ℕ} (hn : n ≠ 0)
+    {A : Finset ℂ} {H : AddSubgroup ℂ} {u v : Vertex A H} (huv : Adj n u v) :
+    ∃ a ∈ O[n], center v - center u = 2 * a := by
+  obtain ⟨k, hk⟩ := huv
+  let q := Letter.factor n .a
+  have hq : q ^ (n - 1) * q = 1 := by
+    rw [← pow_succ, Nat.sub_add_cancel (Nat.pos_of_ne_zero hn)]
+    exact exp_rotationAngle_pow_self hn
+  have hinv : (q ^ (n - 1)) ^ k * (q ^ k * (center v - center u)) = center v - center u := by
+    rw [← mul_assoc, ← mul_pow, hq, one_pow, one_mul]
+  have hcent (w : Vertex A H) : (w.2.2 : ℂ) = leftCenter ∨ (w.2.2 : ℂ) = rightCenter := by
+    simpa only [mem_insert_iff, mem_singleton_iff] using w.2.2.2
+  obtain ⟨d, hd, heq⟩ : ∃ d ∈ O[n], (v.2.2 : ℂ) - (u.2.2 : ℂ) = 2 * d := by
+    rcases hcent u with hu | hu <;> rcases hcent v with hv | hv
+    · exact ⟨0, zero_mem _, by rw [hu, hv, sub_self, mul_zero]⟩
+    · exact ⟨1, one_mem _, by rw [hu, hv]; norm_num [leftCenter, rightCenter]⟩
+    · exact ⟨-1, neg_mem (one_mem _), by rw [hu, hv]; norm_num [leftCenter, rightCenter]⟩
+    · exact ⟨0, zero_mem _, by rw [hu, hv, sub_self, mul_zero]⟩
+  have hqmem : q ∈ O[n] := Algebra.self_mem_adjoin_singleton ℤ q
+  refine ⟨(q ^ (n - 1)) ^ k * d, mul_mem (pow_mem (pow_mem hqmem _) _) hd, ?_⟩
+  change q ^ k * (center v - center u) = _ at hk
+  rw [← hinv, hk, heq]
+  ring
 
 /-- The finite set of possible offset changes bounds the height increase of every edge. -/
 theorem exists_step {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddSubgroup ℂ}
@@ -133,7 +161,7 @@ private theorem exists_large_height_near {H : AddSubgroup ℂ} (h : H →+ ℤ)
 
 /-- The strip graph of pulled-back centres in the given cosets, measured by `h`. -/
 noncomputable def stripGraph {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddSubgroup ℂ}
-    (h : H →+ ℤ) (hA : ∀ b ∈ A, IsAlgebraic ℚ b) (hH : ∀ z : H, IsAlgebraic ℚ (z : ℂ))
+    (h : H →+ ℤ)
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
     StripGraph (Vertex A H) where
   center := center
@@ -143,14 +171,24 @@ noncomputable def stripGraph {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ) {H : AddS
   step_pos := (exists_step hn A h).choose_spec.1
   height_le := (exists_step hn A h).choose_spec.2
   finite_vertices := finite_vertices A h hproper
-  isAlgebraic_center v := (hA _ v.1.2).add (hH v.2.1)
+
+private theorem exists_center_sub_eq_two_mul_of_path {n : ℕ} (hn : n ≠ 0)
+    {A : Finset ℂ} {H : AddSubgroup ℂ} {h : H →+ ℤ}
+    {hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite}
+    {P : Vertex A H → Prop} {u v : Vertex A H} (hp : (stripGraph hn A h hproper).Path P u v) :
+    ∃ a ∈ O[n], center v - center u = 2 * a := by
+  induction hp with
+  | nil => exact ⟨0, zero_mem _, by rw [sub_self, mul_zero]⟩
+  | cons _ huv _ ih =>
+    obtain ⟨a, ha, heq₁⟩ := exists_center_sub_eq_two_mul_of_adj hn huv
+    obtain ⟨b, hb, heq₂⟩ := ih
+    exact ⟨a + b, add_mem ha hb, by linear_combination heq₁ + heq₂⟩
 
 /-- Adding a subgroup element translates the pulled-back centres and their heights. -/
 noncomputable def translation {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
-    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hA : ∀ b ∈ A, IsAlgebraic ℚ b)
-    (hH : ∀ z : H, IsAlgebraic ℚ (z : ℂ))
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    (w : H) : (stripGraph hn A h hA hH hproper).Translation where
+    (w : H) : (stripGraph hn A h hproper).Translation where
   equiv := {
     toFun := fun v ↦ (v.1, v.2.1 + w, v.2.2)
     invFun := fun v ↦ (v.1, v.2.1 - w, v.2.2)
@@ -170,13 +208,12 @@ noncomputable def translation {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
 /-- For a dense subgroup with proper integer height, shifts of arbitrarily large height
 approximate every complex displacement. -/
 theorem hasTranslations {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
-    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hA : ∀ b ∈ A, IsAlgebraic ℚ b)
-    (hH : ∀ z : H, IsAlgebraic ℚ (z : ℂ)) (hdense : Dense (H : Set ℂ))
+    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
-    (stripGraph hn A h hA hH hproper).HasTranslations := by
+    (stripGraph hn A h hproper).HasTranslations := by
   intro x ε hε m
   obtain ⟨w, hw, hm⟩ := exists_large_height_near h hdense hproper x hε m
-  exact ⟨translation hn A h hA hH hproper w, hw, hm⟩
+  exact ⟨translation hn A h hproper w, hw, hm⟩
 
 /-- Evaluate a normalized vertex at a phase, before choosing a cumulative rotation. -/
 def eval {A : Finset ℂ} {H : AddSubgroup ℂ}
@@ -223,14 +260,13 @@ theorem eval_mem_orbit {n : ℕ} {A : Finset ℂ} {H : AddSubgroup ℂ}
 /-- A walk in active vertices with heights unbounded above gives unbounded active reach from
 its first vertex. -/
 theorem reachesUnbounded_of_walk {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
-    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hA : ∀ b ∈ A, IsAlgebraic ℚ b)
-    (hH : ∀ z : H, IsAlgebraic ℚ (z : ℂ))
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
     {p : ℂ} {r : ℝ} (v : ℕ → Vertex A H) (hv : ∀ i, dist p (center (v i)) ≤ r)
     (hstep : ∀ i, Adj n (v i) (v (i + 1)))
     (hunbounded : ¬ BddAbove (range fun i ↦ h (v i).2.1)) :
-    (stripGraph hn A h hA hH hproper).ReachesUnbounded p r (v 0) := by
-  let G := stripGraph hn A h hA hH hproper
+    (stripGraph hn A h hproper).ReachesUnbounded p r (v 0) := by
+  let G := stripGraph hn A h hproper
   have hpath (i : ℕ) : G.Path (G.Active p r) (v 0) (v i) := by
     induction i with
     | zero => exact .nil (hv 0)
@@ -239,27 +275,49 @@ theorem reachesUnbounded_of_walk {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
   obtain ⟨_, ⟨i, rfl⟩, hi⟩ := not_bddAbove_iff.1 hunbounded L
   exact ⟨v i, hi.le, hpath i⟩
 
-private theorem isAlgebraic_of_unbounded {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
-    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hA : ∀ b ∈ A, IsAlgebraic ℚ b)
-    (hH : ∀ z : H, IsAlgebraic ℚ (z : ℂ)) (hdense : Dense (H : Set ℂ))
+private theorem exists_three_contacts_of_unbounded {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
+    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
     {p : ℂ} (v : ℕ → Vertex A H) (hv : ∀ i, dist p (center (v i)) ≤ criticalRadius n)
     (hstep : ∀ i, Adj n (v i) (v (i + 1)))
     (hunbounded : ¬ BddAbove (range fun i ↦ h (v i).2.1)) :
-    IsAlgebraic ℚ (criticalRadius n) :=
-  (stripGraph hn A h hA hH hproper).isAlgebraic_criticalRadius
-    (hasTranslations hn A h hA hH hdense hproper) n eval (finite_eval_fiber A H) eval_mem_orbit
-    ⟨p, v 0, reachesUnbounded_of_walk hn A h hA hH hproper v hv hstep hunbounded⟩
+    ∃ p a b : ℂ, a ∈ O[n] ∧ b ∈ O[n] ∧ a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧
+      ‖p‖ = criticalRadius n ∧ ‖p - 2 * a‖ = criticalRadius n ∧
+      ‖p - 2 * b‖ = criticalRadius n := by
+  let G := stripGraph hn A h hproper
+  have havoid : ¬ G.CanAvoidContacts (criticalRadius n) :=
+    G.not_canAvoidContacts_criticalRadius (hasTranslations hn A h hdense hproper) n eval
+      (finite_eval_fiber A H) eval_mem_orbit
+      ⟨p, v 0, reachesUnbounded_of_walk hn A h hproper v hv hstep hunbounded⟩
+  obtain ⟨u, p', a, b, c, hua, hub, huc, hab, hac, hbc, ha, hb, hc⟩ :=
+    G.exists_three_reachable_contacts havoid
+  change center a ≠ center b at hab
+  change center a ≠ center c at hac
+  change center b ≠ center c at hbc
+  obtain ⟨a', ha', hea⟩ := exists_center_sub_eq_two_mul_of_path hn hua
+  obtain ⟨b', hb', heb⟩ := exists_center_sub_eq_two_mul_of_path hn hub
+  obtain ⟨c', hc', hec⟩ := exists_center_sub_eq_two_mul_of_path hn huc
+  have he₁ : 2 * (b' - a') = center b - center a := by linear_combination hea - heb
+  have he₂ : 2 * (c' - a') = center c - center a := by linear_combination hea - hec
+  refine ⟨p' - center a, b' - a', c' - a', sub_mem hb' ha', sub_mem hc' ha', ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact hab (by linear_combination he₁ - 2 * h)
+  · intro h
+    exact hac (by linear_combination he₂ - 2 * h)
+  · intro h
+    exact hbc (by linear_combination 2 * h - he₁ + he₂)
+  · rwa [← dist_eq_norm]
+  · rwa [he₁, sub_sub_sub_cancel_right, ← dist_eq_norm]
+  · rwa [he₂, sub_sub_sub_cancel_right, ← dist_eq_norm]
 
 end CosetWalk
 
 open CosetWalk in
-/-- An infinite normalized switch walk at the critical radius forces that radius to be
-algebraic when its pulled-back centres belong to finitely many algebraic translates of a dense
-additive subgroup of algebraic numbers with a proper integer height. -/
-theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
+/-- An infinite normalized switch walk at the critical radius, covered by finitely many
+cosets of a dense subgroup with a proper integer height, forces a circle of that radius
+through three distinct points of twice the integral rotation ring. -/
+theorem exists_three_contacts_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
     (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
-    (hA : ∀ b ∈ A, IsAlgebraic ℚ b) (hH : ∀ z : H, IsAlgebraic ℚ (z : ℂ))
     (hdense : Dense (H : Set ℂ))
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
     {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
@@ -267,7 +325,10 @@ theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
-    IsAlgebraic ℚ (criticalRadius n) := by
+    ∃ p a b : ℂ, a ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ) ∧
+      b ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ) ∧
+      a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ ‖p‖ = criticalRadius n ∧
+      ‖p - 2 * a‖ = criticalRadius n ∧ ‖p - 2 * b‖ = criticalRadius n := by
   choose b hb z hz using hcoset
   let v (i : ℕ) : Vertex A H := (⟨b i, hb i⟩, z i, ⟨c i, hcenter i⟩)
   have hv (i : ℕ) : center (v i) = a i := (hz i).symm
@@ -276,7 +337,7 @@ theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
   have hstep' (i : ℕ) : Adj n (v i) (v (i + 1)) := by
     simpa only [Adj, hv] using hstep i
   by_cases hhigh : BddAbove (range fun i ↦ h (z i))
-  · refine isAlgebraic_of_unbounded hn A (-h) hA hH hdense
+  · refine exists_three_contacts_of_unbounded hn A (-h) hdense
       (fun B R ↦ by simpa using hproper B R) v hactive' hstep' ?_
     rintro ⟨L, hL⟩
     obtain ⟨M, hM⟩ := hhigh
@@ -286,6 +347,37 @@ theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
     have hlo : -L ≤ h (z i) := by
       simpa [v, neg_le] using hL (mem_range_self i)
     exact ⟨v i, ⟨hlo, hM (mem_range_self i), hactive' i⟩, hv i⟩
-  · exact isAlgebraic_of_unbounded hn A h hA hH hdense hproper v hactive' hstep' hhigh
+  · exact exists_three_contacts_of_unbounded hn A h hdense hproper v hactive' hstep' hhigh
+
+open CosetWalk in
+/-- An infinite normalized switch walk at the critical radius forces that radius to be
+algebraic when its pulled-back centres lie in finitely many cosets of a dense additive subgroup
+with a proper integer height. -/
+theorem isAlgebraic_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠ 0)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ)
+    (hdense : Dense (H : Set ℂ))
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ))
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    IsAlgebraic ℚ (criticalRadius n) := by
+  obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
+    exists_three_contacts_criticalRadius_of_coset_walk hn A H h hdense hproper hinf hcoset
+      hcenter hactive hstep
+  have hring : Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ) ≤
+      (cyclotomicField n).toSubalgebra.restrictScalars ℤ := by
+    apply Algebra.adjoin_le
+    exact singleton_subset_iff.mpr (IntermediateField.subset_adjoin _ _ (mem_singleton _))
+  have htwo : IsAlgebraic ℚ (2 : ℂ) := isAlgebraic_natCast (R := ℚ) (A := ℂ) 2
+  exact isAlgebraic_radius_of_three_points isAlgebraic_zero
+    (htwo.mul (isAlgebraic_of_mem_cyclotomicField (hring hb)))
+    (htwo.mul (isAlgebraic_of_mem_cyclotomicField (hring hd)))
+    (by simpa [mul_eq_zero] using hb₀) (by simpa [mul_eq_zero] using hd₀)
+    (fun he ↦ hbd (mul_left_cancel₀ (by norm_num) he))
+    (by simpa [mem_sphere, dist_comm (0 : ℂ)] using hq)
+    (by simpa only [mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb)
+    (by simpa only [mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd)
 
 end TDCSG.CriticalRadius

@@ -331,10 +331,23 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    applied in two rotated coordinates.
    [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
-8. **Algebraicity from a coset walk.** A normalized walk at the critical radius that visits
-   infinitely many pulled-back centers suffices when its centers lie in finitely many
-   algebraic translates of a dense additive subgroup of algebraic numbers with a proper
-   integer height. The proof uses strip persistence to turn unbounded active paths at a
-   transcendental radius into unbounded active paths at a smaller radius. Finding such
-   a walk and subgroup at the remaining orders is open.
+8. **Three critical contacts from a coset walk.** A normalized walk at the critical radius
+   that visits infinitely many pulled-back centers forces three points of twice the integral
+   rotation ring onto a circle of that radius if its centers lie in finitely many translates
+   of a dense additive subgroup with a proper integer height. This gives algebraicity and
+   conditionally rules out such a coset cover at the order-seven candidate.
    [Proof and Lean references](strip-persistence.md)
+
+   One proposed extension uses subgroup shifts dense along an algebraic line. Rotate it to
+   the horizontal axis and consider disk slices at fixed transverse coordinate $y$. If two
+   contacts at one horizontal coordinate have opposite horizontal slopes, equality of squared
+   distances makes that horizontal coordinate an affine function of $y$. The squared contact
+   radius is then $Q(y)$ for a quadratic $Q$ with algebraic coefficients and positive leading
+   coefficient, for algebraic disk centers. A transcendental radius forces $y$ to be
+   transcendental, so every such quadratic at that $y$ is the same. Moving $y$ toward the
+   vertex of $Q$ opens an overlap for each formerly touching pair of intervals. Seek left and
+   right witnesses giving uniform bridges at a smaller radius by compactness.
+
+   Another proposed extension uses walks confined to bounded transverse windows in higher rank.
+   Include the window centers among the phase coordinates and look for a persistence argument
+   that enlarges the auxiliary windows slightly while shrinking the physical radius.

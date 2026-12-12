@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.SplitExamples
+import TDCSG.CriticalRadius.CosetWalk
 import TDCSG.CriticalRadius.SevenBox
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
@@ -17,6 +18,8 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 A point of the order-seven cyclotomic field cannot lie on two distinct circles centered
 in twice the integral rotation ring at the candidate radius. Consequently a circle of
 that radius contains at most two points of any translate of twice the rotation ring.
+If the candidate is the critical radius, this obstructs a finite coset cover of an
+infinite-range normalized switch walk by a dense subgroup with a proper integer height.
 -/
 
 @[expose] public section
@@ -390,6 +393,27 @@ theorem not_three_points_on_candidate_sphere {p t a b c : ℂ} (ha : a ∈ O) (h
     simpa only [mem_sphere, dist_comm (2 * (b - a)), dist_eq_norm] using hsphere hbp
   exact hab (sub_eq_zero.mp
     (eq_zero_of_norm_eq_candidate_of_norm_sub_two_mul_eq_candidate hq hb' hq₀ hq₁)).symm
+
+/-- If the candidate is the order-seven critical radius, no finite set of cosets of a
+dense subgroup with a proper integer height covers a normalized switch walk visiting
+infinitely many pulled-back centres at that radius. -/
+theorem not_coset_cover_of_criticalRadius_eq_candidate (hr : criticalRadius 7 = candidate)
+    (A : Finset ℂ) (H : AddSubgroup ℂ) (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius 7)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    ¬ ∀ i, ∃ b ∈ A, ∃ z : H, a i = b + (z : ℂ) := by
+  intro hcoset
+  obtain ⟨q, b, d, hb, hd, hb₀, hd₀, hbd, hq, hqb, hqd⟩ :=
+    exists_three_contacts_criticalRadius_of_coset_walk (by decide) A H h hdense hproper
+      hinf hcoset hcenter hactive hstep
+  rw [hr] at hq hqb hqd
+  apply not_three_points_on_candidate_sphere (t := 0) (zero_mem O) hb hd hb₀.symm hd₀.symm hbd
+  · simpa [mem_sphere, dist_comm (0 : ℂ)] using hq
+  · simpa only [zero_add, mem_sphere, dist_comm (2 * b), dist_eq_norm] using hqb
+  · simpa only [zero_add, mem_sphere, dist_comm (2 * d), dist_eq_norm] using hqd
 
 end TDCSG.Seven
 

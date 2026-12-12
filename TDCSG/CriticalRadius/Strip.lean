@@ -6,24 +6,25 @@ module
 
 public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Unbounded paths in strips
 
-For a directed graph with heights and algebraic centres, a vertex is active when its centre is
-within a prescribed distance of the phase. When the graph admits arbitrarily high translations
-with dense shifts of the centres, an unbounded path at a transcendental radius persists at some
-smaller radius.
+For a directed graph with heights, a vertex is active when its centre is within a prescribed
+distance of the phase. When the graph admits arbitrarily high translations with dense shifts of
+the centres, an unbounded path persists below any radius at which nearby phase perturbations
+can deactivate the contacts reachable from each source.
 -/
 
 @[expose] public section
 
 open Filter Metric Set
-open scoped Topology
+open scoped InnerProductSpace Topology
 
 namespace TDCSG.CriticalRadius
 
-/-- A directed graph with algebraic centres and a proper integer height coordinate. -/
+/-- A directed graph with complex centres and a proper integer height coordinate. -/
 structure StripGraph (V : Type*) where
   /-- The centre determining whether a vertex is active. -/
   center : V → ℂ
@@ -40,8 +41,6 @@ structure StripGraph (V : Type*) where
   /-- Vertices with bounded height and bounded centres form a finite set. -/
   finite_vertices : ∀ (l L : ℤ) (x : ℂ) (r : ℝ),
     {v | l ≤ height v ∧ height v ≤ L ∧ dist x (center v) ≤ r}.Finite
-  /-- Each vertex centre is algebraic over the rationals. -/
-  isAlgebraic_center : ∀ v, IsAlgebraic ℚ (center v)
 
 namespace StripGraph
 
@@ -81,6 +80,13 @@ def Active (x : ℂ) (r : ℝ) (v : V) : Prop := dist x (G.center v) ≤ r
 def ReachesUnbounded (x : ℂ) (r : ℝ) (u : V) : Prop :=
   ∀ L : ℤ, ∃ v, L ≤ G.height v ∧ G.Path (G.Active x r) u v
 
+/-- The phase can be perturbed by an arbitrarily small amount to deactivate every
+contact reachable from a fixed source in the underlying graph. -/
+def CanAvoidContacts (r : ℝ) : Prop :=
+  ∀ (u : V) (x : ℂ) ⦃ε : ℝ⦄, 0 < ε →
+    ∃ y ∈ ball x ε, ∀ v, G.Path (fun _ ↦ True) u v →
+      dist x (G.center v) = r → r < dist y (G.center v)
+
 namespace Path
 
 variable {G} {P Q : V → Prop} {u v w : V}
@@ -113,6 +119,14 @@ theorem map (h : G.Path P u v) {f : V → V}
 /-- A path remains valid when its vertex predicate is weakened. -/
 theorem mono (h : G.Path P u v) (hP : ∀ a, P a → Q a) : G.Path Q u v :=
   h.map (f := id) (fun _ _ h ↦ h) hP
+
+/-- To weaken a path predicate, it suffices to check vertices reachable from its source. -/
+theorem mono_of_reachable (h : G.Path P u v)
+    (hP : ∀ a, G.Path (fun _ ↦ True) u a → P a → Q a) : G.Path Q u v := by
+  induction h with
+  | nil ha => exact .nil (hP _ (.nil trivial) ha)
+  | cons ha hab _ ih =>
+    exact .cons (hP _ (.nil trivial) ha) hab (ih fun a h ↦ hP a (.cons trivial hab h))
 
 /-- Truncating upon first reaching height at least `L` bounds the heights along a path. -/
 theorem exists_bounded_prefix (h : G.Path P u v) {L : ℤ}
@@ -290,9 +304,10 @@ theorem exists_eventually_sources_eq (r : ℝ) :
   rw [hmin]
   exact Nat.find_min' hex ⟨y, M, hL.trans hM, rfl⟩
 
-/-- At a transcendental radius, the phase can be perturbed to deactivate all vertices
-exactly at the radius. -/
-theorem exists_nearby_avoiding_contacts {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
+/-- With algebraic centres and a transcendental radius, the phase can be perturbed to
+deactivate all vertices exactly at the radius. -/
+theorem exists_nearby_avoiding_contacts (halg : ∀ v, IsAlgebraic ℚ (G.center v))
+    {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
     (x : ℂ) {ε : ℝ} (hε : 0 < ε) :
     ∃ y ∈ ball x ε, ∀ v, dist x (G.center v) = r → r < dist y (G.center v) := by
   let S := (fun v ↦ G.center v - x) '' {v | dist x (G.center v) = r}
@@ -303,7 +318,7 @@ theorem exists_nearby_avoiding_contacts {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
   have hdist : ∀ a ∈ S, ∀ b ∈ S, IsAlgebraic ℚ (dist a b) := by
     rintro _ ⟨a, _, rfl⟩ _ ⟨b, _, rfl⟩
     rw [dist_eq_norm, sub_sub_sub_cancel_right, ← dist_eq_norm]
-    exact isAlgebraic_dist (G.isAlgebraic_center a) (G.isAlgebraic_center b)
+    exact isAlgebraic_dist (halg a) (halg b)
   have hex : ∃ q, ∀ a ∈ S, dist q a < r := by
     by_contra! h
     exact hr (isAlgebraic_radius_of_pairwise_dist hS h hdist)
@@ -342,17 +357,17 @@ theorem exists_nearby_avoiding_contacts {r : ℝ} (hr : ¬ IsAlgebraic ℚ r)
 /-- Sources persisting at nearby phases have paths through strictly active vertices at the
 original phase. -/
 theorem exists_strict_path_of_eventually_mem_sources {x : ℂ} {r : ℝ} {L : ℤ} {u : V}
-    (hr : ¬ IsAlgebraic ℚ r) (hL : G.step ≤ L)
+    (havoid : G.CanAvoidContacts r) (hL : G.step ≤ L)
     (hu : ∀ᶠ y in 𝓝 x, u ∈ G.sources y r L) :
     ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ dist x (G.center a) < r) u v := by
   obtain ⟨ε, hε, hnear⟩ := Metric.eventually_nhds_iff.1
     (hu.and (G.eventually_active_subset x r 0 (L + G.step)))
-  obtain ⟨y, hy, havoid⟩ := G.exists_nearby_avoiding_contacts hr x hε
+  obtain ⟨y, hy, hyavoid⟩ := havoid u x hε
   obtain ⟨_, _, v, hv, hp⟩ :=
     (G.mem_sources_iff_exists_bounded_path hL).1 (hnear (mem_ball.1 hy)).1
-  refine ⟨v, hv, hp.mono fun a ha ↦ ?_⟩
+  refine ⟨v, hv, hp.mono_of_reachable fun a hua ha ↦ ?_⟩
   exact ((hnear (mem_ball.1 hy)).2 a ha.1.2 ha.2 ha.1.1).lt_of_ne
-    fun h ↦ (havoid a h).not_ge ha.1.1
+    fun h ↦ (hyavoid a hua h).not_ge ha.1.1
 
 /-- A strictly active path remains active at a smaller radius for all phases near the original
 phase. -/
@@ -443,7 +458,7 @@ theorem exists_uniform_lt_hasBridge {B : Set ℂ} {S : Set V} {r : ℝ}
 /-- A common source set on an open ball can be continued at a smaller radius uniformly
 on the closed ball of half the radius. -/
 theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
-    (hr : ¬ IsAlgebraic ℚ r) {a : ℂ} {ε : ℝ} (hε : 0 < ε) {L : ℤ} (hL : G.step ≤ L)
+    (havoid : G.CanAvoidContacts r) {a : ℂ} {ε : ℝ} (hε : 0 < ε) {L : ℤ} (hL : G.step ≤ L)
     (hstable : ∀ x ∈ ball a ε, ∀ M ≥ L, G.sources x r M = G.sources a r L)
     (hS : (G.sources a r L).Nonempty) :
     ∃ s < r, ∀ x ∈ closedBall a (ε / 2), ∀ u ∈ G.sources a r L,
@@ -460,7 +475,7 @@ theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
     filter_upwards [isOpen_ball.mem_nhds hx'] with y hy
     rw [hstable y hy _ hL']
     exact hu
-  obtain ⟨v, hv, hp⟩ := G.exists_strict_path_of_eventually_mem_sources hr (hL.trans hL') hmem
+  obtain ⟨v, hv, hp⟩ := G.exists_strict_path_of_eventually_mem_sources havoid (hL.trans hL') hmem
   have hu' : G.height u < G.step := hu.2.1
   obtain ⟨w, hw, hpref⟩ := T.exists_prefix_to_source (x := x) (r := r)
     (by have := G.step_pos; omega) (hu'.trans_le hk) hv hp (fun _ ha ↦ ha.le)
@@ -477,33 +492,46 @@ theorem exists_uniform_bridge_on_closedBall (hT : G.HasTranslations) {r : ℝ}
   filter_upwards [hnear, hnear'] with y hy hy'
   exact ⟨T, by have := G.step_pos; omega, ball_subset_closedBall hy', w, hwS, hy⟩
 
-/-- Active paths to arbitrarily large heights persist below a transcendental radius. -/
-theorem isAlgebraic_or_exists_lt_reachesUnbounded (hT : G.HasTranslations) {r : ℝ}
-    (hr : ∃ x u, G.ReachesUnbounded x r u) :
-    IsAlgebraic ℚ r ∨ ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
-  by_cases hr' : IsAlgebraic ℚ r
-  · exact Or.inl hr'
-  right
+/-- If active paths reach arbitrarily large heights at a radius where contacts can be
+avoided, they do so at some smaller radius. -/
+theorem exists_lt_reachesUnbounded (hT : G.HasTranslations) {r : ℝ}
+    (havoid : G.CanAvoidContacts r) (hr : ∃ x u, G.ReachesUnbounded x r u) :
+    ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
   obtain ⟨a, L, hL, hstable⟩ := G.exists_eventually_sources_eq r
   obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 hstable
   have hS := G.sources_nonempty hT hr a hL
-  obtain ⟨s, hs, hbridge⟩ := G.exists_uniform_bridge_on_closedBall hT hr' hε hL
+  obtain ⟨s, hs, hbridge⟩ := G.exists_uniform_bridge_on_closedBall hT havoid hε hL
     (fun _ hx ↦ hball (mem_ball.1 hx)) hS
   obtain ⟨u, hu⟩ := hS
   exact ⟨s, hs, a, u, G.reachesUnbounded_of_forall_hasBridge
     (S := G.sources a r L) (fun _ hv ↦ hv.1) hbridge (mem_closedBall_self (by positivity)) hu⟩
 
-/-- An orbit model with finite fibres and unbounded active reach at the critical radius certifies
-its algebraicity. -/
-theorem isAlgebraic_criticalRadius (hT : G.HasTranslations) (n : ℕ) (eval : ℂ → V → ℂ)
-    (hfinite : ∀ x y : ℂ, {v | eval x v = y}.Finite)
+private theorem canAvoidContacts_of_not_isAlgebraic (halg : ∀ v, IsAlgebraic ℚ (G.center v))
+    {r : ℝ} (hr : ¬ IsAlgebraic ℚ r) : G.CanAvoidContacts r := by
+  intro u x ε hε
+  obtain ⟨y, hy, h⟩ := G.exists_nearby_avoiding_contacts halg hr x hε
+  exact ⟨y, hy, fun v _ ↦ h v⟩
+
+/-- With algebraic centres, active paths to arbitrarily large heights persist below
+a transcendental radius. -/
+theorem isAlgebraic_or_exists_lt_reachesUnbounded (hT : G.HasTranslations)
+    (halg : ∀ v, IsAlgebraic ℚ (G.center v)) {r : ℝ}
+    (hr : ∃ x u, G.ReachesUnbounded x r u) :
+    IsAlgebraic ℚ r ∨ ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
+  by_cases hr' : IsAlgebraic ℚ r
+  · exact Or.inl hr'
+  exact Or.inr (G.exists_lt_reachesUnbounded hT (G.canAvoidContacts_of_not_isAlgebraic halg hr') hr)
+
+/-- An orbit model with finite fibres and unbounded active reach at the critical radius has
+a source and phase where the reachable contacts cannot all be avoided. -/
+theorem not_canAvoidContacts_criticalRadius (hT : G.HasTranslations) (n : ℕ)
+    (eval : ℂ → V → ℂ) (hfinite : ∀ x y : ℂ, {v | eval x v = y}.Finite)
     (hedge : ∀ (x : ℂ) (s : ℝ) ⦃u v : V⦄, G.Active x s u → G.Active x s v →
       G.Adj u v → eval x v ∈ orbit n n s s (eval x u))
     (hr : ∃ x u, G.ReachesUnbounded x (criticalRadius n) u) :
-    IsAlgebraic ℚ (criticalRadius n) := by
-  obtain ha | ⟨s, hs, x, u, hu⟩ := G.isAlgebraic_or_exists_lt_reachesUnbounded hT hr
-  · exact ha
-  exfalso
+    ¬ G.CanAvoidContacts (criticalRadius n) := by
+  intro havoid
+  obtain ⟨s, hs, x, u, hu⟩ := G.exists_lt_reachesUnbounded hT havoid hr
   refine hs.not_ge (criticalRadius_le (infinite_GG_of_infinite_orbit (p := eval x u) ?_))
   intro hfin
   have hEval {v w : V} (hp : G.Path (G.Active x s) v w) :
@@ -522,6 +550,88 @@ theorem isAlgebraic_criticalRadius (hT : G.HasTranslations) (n : ℕ) (eval : �
   obtain ⟨L, hL⟩ := (hA.image G.height).bddAbove
   obtain ⟨v, hv, hp⟩ := hu (L + 1)
   exact (lt_of_lt_of_le (lt_add_one L) hv).not_ge (hL ⟨v, hEval hp, rfl⟩)
+
+private theorem exists_dist_lt_and_dist_gt_of_two_contacts {x a b : ℂ} {r ε : ℝ}
+    (ha : dist x a = r) (hb : dist x b = r) (hε : 0 < ε) :
+    ∃ y ∈ ball x ε, r < dist y a ∧ r < dist y b := by
+  classical
+  let d₀ := if x = a then 1 else Complex.I * (x - a)
+  have hd₀ : d₀ ≠ 0 := by
+    by_cases h : x = a
+    · simp [d₀, h]
+    · simpa [d₀, h, Complex.I_ne_zero] using sub_ne_zero.2 h
+  have horth : ⟪x - a, d₀⟫_ℝ = 0 := by
+    by_cases h : x = a
+    · simp [h]
+    · simp only [d₀, ite_eq_right h]
+      exact real_inner_I_smul_self ℂ (x - a)
+  obtain ⟨d, hd, hda, hdb⟩ : ∃ d : ℂ, d ≠ 0 ∧
+      0 ≤ ⟪x - a, d⟫_ℝ ∧ 0 ≤ ⟪x - b, d⟫_ℝ := by
+    rcases le_total 0 ⟪x - b, d₀⟫_ℝ with h | h
+    · exact ⟨d₀, hd₀, horth.ge, h⟩
+    · exact ⟨-d₀, neg_ne_zero.mpr hd₀, by simp [horth], by simpa using neg_nonneg.mpr h⟩
+  let t := ε / (2 * ‖d‖)
+  have hdpos : 0 < ‖d‖ := norm_pos_iff.2 hd
+  have ht : 0 < t := div_pos hε (by positivity)
+  have hstep : ‖t • d‖ = ε / 2 := by
+    rw [norm_smul, Real.norm_of_nonneg ht.le]
+    dsimp only [t]
+    field_simp
+  let y := x + t • d
+  refine ⟨y, mem_ball.2 ?_, ?_⟩
+  · rw [dist_eq_norm, show y - x = t • d by dsimp only [y]; abel, hstep]
+    linarith
+  have hdist (c : ℂ) (hc : dist x c = r) (hc' : 0 ≤ ⟪x - c, d⟫_ℝ) : r < dist y c := by
+    rw [dist_eq_norm] at hc ⊢
+    rw [← hc, show y - c = (x - c) + t • d by dsimp only [y]; abel]
+    by_contra! h
+    have hle : ‖(x - c) + t • d‖ ^ 2 ≤ ‖x - c‖ ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) h _
+    rw [norm_add_sq_real, real_inner_smul_right, hstep] at hle
+    nlinarith only [hle, mul_nonneg ht.le hc', pow_pos (half_pos hε) 2]
+  exact ⟨hdist a ha hda, hdist b hb hdb⟩
+
+/-- Failure of contact avoidance gives three distinct centres on one circle, reachable from
+a common source in the underlying graph. -/
+theorem exists_three_reachable_contacts {r : ℝ} (havoid : ¬ G.CanAvoidContacts r) :
+    ∃ (u : V) (p : ℂ) (a b c : V),
+      G.Path (fun _ ↦ True) u a ∧ G.Path (fun _ ↦ True) u b ∧ G.Path (fun _ ↦ True) u c ∧
+      G.center a ≠ G.center b ∧ G.center a ≠ G.center c ∧ G.center b ≠ G.center c ∧
+      dist p (G.center a) = r ∧ dist p (G.center b) = r ∧ dist p (G.center c) = r := by
+  classical
+  by_contra h
+  apply havoid
+  intro u p ε hε
+  let S := {v | G.Path (fun _ ↦ True) u v ∧ dist p (G.center v) = r}
+  by_cases hS : S.Nonempty
+  · obtain ⟨a, ha⟩ := hS
+    have hex : ∃ b ∈ S, ∀ c ∈ S, G.center c = G.center a ∨ G.center c = G.center b := by
+      by_cases hsecond : ∃ b ∈ S, G.center a ≠ G.center b
+      · obtain ⟨b, hb, hab⟩ := hsecond
+        refine ⟨b, hb, fun c hc ↦ ?_⟩
+        by_contra! hne
+        exact h ⟨u, p, a, b, c, ha.1, hb.1, hc.1, hab, hne.1.symm, hne.2.symm, ha.2, hb.2, hc.2⟩
+      · exact ⟨a, ha, fun c hc ↦ Or.inl (not_ne_iff.mp fun hca ↦ hsecond ⟨c, hc, hca.symm⟩)⟩
+    obtain ⟨b, hb, hall⟩ := hex
+    obtain ⟨y, hy, hya, hyb⟩ := exists_dist_lt_and_dist_gt_of_two_contacts ha.2 hb.2 hε
+    refine ⟨y, hy, fun v huv hv ↦ ?_⟩
+    obtain h | h := hall v ⟨huv, hv⟩
+    · rwa [h]
+    · rwa [h]
+  · exact ⟨p, mem_ball_self hε, fun v huv hv ↦ (hS ⟨v, huv, hv⟩).elim⟩
+
+/-- An orbit model with algebraic centres, finite fibres and unbounded active reach at the
+critical radius certifies its algebraicity. -/
+theorem isAlgebraic_criticalRadius (hT : G.HasTranslations)
+    (halg : ∀ v, IsAlgebraic ℚ (G.center v)) (n : ℕ) (eval : ℂ → V → ℂ)
+    (hfinite : ∀ x y : ℂ, {v | eval x v = y}.Finite)
+    (hedge : ∀ (x : ℂ) (s : ℝ) ⦃u v : V⦄, G.Active x s u → G.Active x s v →
+      G.Adj u v → eval x v ∈ orbit n n s s (eval x u))
+    (hr : ∃ x u, G.ReachesUnbounded x (criticalRadius n) u) :
+    IsAlgebraic ℚ (criticalRadius n) := by
+  by_contra hr'
+  exact G.not_canAvoidContacts_criticalRadius hT n eval hfinite hedge hr
+    (G.canAvoidContacts_of_not_isAlgebraic halg hr')
 
 end StripGraph
 
