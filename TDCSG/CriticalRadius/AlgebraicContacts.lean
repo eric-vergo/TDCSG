@@ -47,10 +47,10 @@ theorem isAlgebraic_radius_of_antipodal {a b p : ℂ} {r : ℝ} (ha : IsAlgebrai
   rw [← mem_sphere.1 hap]
   exact isAlgebraic_dist ha hpalg
 
-/-- The radius of a circle through three distinct algebraic points is algebraic. -/
-theorem isAlgebraic_radius_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlgebraic ℚ a)
+/-- The center of a circle through three distinct algebraic points is algebraic. -/
+theorem isAlgebraic_center_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlgebraic ℚ a)
     (hb : IsAlgebraic ℚ b) (hc : IsAlgebraic ℚ c) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
-    (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) : IsAlgebraic ℚ r := by
+    (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) : IsAlgebraic ℚ p := by
   let d := b - a
   let x := (p - a) / d
   let z := (c - a) / d
@@ -92,8 +92,14 @@ theorem isAlgebraic_radius_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlg
     rw [hx, div_eq_mul_inv]
     exact ((hzalg.mul hcalg).sub hzalg).mul (hcalg.sub hzalg).inv
   have hp : p = x * d + a := by simp [x, div_mul_cancel₀ _ hd]
+  exact hp ▸ (hxalg.mul hdalg).add ha
+
+/-- The radius of a circle through three distinct algebraic points is algebraic. -/
+theorem isAlgebraic_radius_of_three_points {a b c p : ℂ} {r : ℝ} (ha : IsAlgebraic ℚ a)
+    (hb : IsAlgebraic ℚ b) (hc : IsAlgebraic ℚ c) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hap : a ∈ sphere p r) (hbp : b ∈ sphere p r) (hcp : c ∈ sphere p r) : IsAlgebraic ℚ r := by
   rw [← mem_sphere.1 hap]
-  exact isAlgebraic_dist ha (hp ▸ (hxalg.mul hdalg).add ha)
+  exact isAlgebraic_dist ha (isAlgebraic_center_of_three_points ha hb hc hab hac hbc hap hbp hcp)
 
 private theorem exists_lt_radius_of_subset_ball {K : Set ℂ} {p : ℂ} {r : ℝ}
     (hK : IsCompact K) (hne : K.Nonempty) (hsub : K ⊆ ball p r) :

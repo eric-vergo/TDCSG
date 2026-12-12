@@ -8,6 +8,7 @@ public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.Basic
+public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CyclotomicModel
 public import TDCSG.CriticalRadius.Eight
@@ -32,6 +33,7 @@ public import TDCSG.CriticalRadius.OrbitTransport
 public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.Renormalization
+public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.Statements
 public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.CriticalRadius.StrictSplit
