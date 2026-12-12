@@ -203,7 +203,8 @@ theorem zeta_pow_order {n : ℕ} (hn : n ≠ 0) : zeta n ^ n = 1 := by
   change conj (exp (-(2 * π * I / n)) ^ n) = 1
   rw [exp_rotationAngle_pow_self hn, map_one]
 
-private theorem neg_diskPerm (n : ℕ) (r : ℝ) (c z : ℂ) :
+/-- Negating the plane exchanges disk rotations about opposite centers. -/
+theorem neg_diskPerm (n : ℕ) (r : ℝ) (c z : ℂ) :
     -(diskPerm n c r z) = diskPerm n (-c) r (-z) := by
   have hd : -z ∈ closedBall (-c) r ↔ z ∈ closedBall c r := by
     simp only [mem_closedBall, dist_neg_neg]
@@ -323,20 +324,31 @@ theorem step_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} (hn : n ≠ 
   rw [← he] at hm
   simpa using hm
 
+/-- The initial point of a valid word is in the folded disk. -/
+theorem WordValid.norm_le {n : ℕ} {R : ℝ} {z : ℂ} {w : List ℕ}
+    (h : WordValid n R w z) : ‖z‖ ≤ R := by
+  cases w
+  · exact h
+  · exact h.1
+
+/-- A valid folded word preserves membership in the symmetrized orbit in both directions. -/
+theorem word_mem_symmetrizedOrbit_iff {n : ℕ} {r : ℝ} {p z : ℂ} {w : List ℕ} (hn : n ≠ 0)
+    (hw : WordValid n (r / 2) w z) :
+    physical (word n w z) ∈ symmetrizedOrbit n r p ↔ physical z ∈ symmetrizedOrbit n r p := by
+  induction w generalizing z with
+  | nil => rfl
+  | cons k w ih =>
+    rw [word_cons, ih hw.2]
+    refine ⟨fun h ↦ ?_, step_mem_symmetrizedOrbit hn hw.1 hw.2.norm_le⟩
+    have hstep : step n k (step n k z) = z := by simp only [step_apply]; ring
+    have hz : ‖step n k (step n k z)‖ ≤ r / 2 := hstep.symm ▸ hw.1
+    simpa only [hstep] using step_mem_symmetrizedOrbit hn hw.2.norm_le hz h
+
 /-- A valid folded word preserves the symmetrized orbit. -/
 theorem word_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p z : ℂ} {w : List ℕ} (hn : n ≠ 0)
     (hw : WordValid n (r / 2) w z) (hz : physical z ∈ symmetrizedOrbit n r p) :
-    physical (word n w z) ∈ symmetrizedOrbit n r p := by
-  induction w generalizing z with
-  | nil => exact hz
-  | cons k w ih =>
-    rw [word_cons]
-    apply ih hw.2
-    have hstart {v : ℂ} {l : List ℕ} (h : WordValid n (r / 2) l v) : ‖v‖ ≤ r / 2 := by
-      cases l
-      · exact h
-      · exact h.1
-    exact step_mem_symmetrizedOrbit hn hw.1 (hstart hw.2) hz
+    physical (word n w z) ∈ symmetrizedOrbit n r p :=
+  (word_mem_symmetrizedOrbit_iff hn hw).2 hz
 
 private theorem norm_word_le {n : ℕ} {R : ℝ} {z : ℂ} {w : List ℕ}
     (h : WordValid n R w z) : ‖word n w z‖ ≤ R := by
@@ -344,10 +356,12 @@ private theorem norm_word_le {n : ℕ} {R : ℝ} {z : ℂ} {w : List ℕ}
   | nil => exact h
   | cons k w ih => exact ih h.2
 
-/-- The final change of folded coordinates preserves the symmetrized orbit inside the disk. -/
-theorem post_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} {c : Bool} (hn : n ≠ 0)
-    (hz : ‖z‖ ≤ r / 2) (h : physical z ∈ symmetrizedOrbit n r p) :
-    physical (post n k c z) ∈ symmetrizedOrbit n r p := by
+/-- A rotation in the folded disk preserves membership in the symmetrized orbit in both
+directions. -/
+theorem rotate_mem_symmetrizedOrbit_iff {n k : ℕ} {r : ℝ} {p z : ℂ}
+    (hz : ‖z‖ ≤ r / 2) :
+    physical (zeta n ^ k * z) ∈ symmetrizedOrbit n r p ↔
+      physical z ∈ symmetrizedOrbit n r p := by
   have hw : ‖zeta n ^ k * z‖ ≤ r / 2 := by
     simpa only [norm_mul, norm_pow, zeta, Letter.norm_factor, one_pow, one_mul] using hz
   let g := permA n r ^ k
@@ -355,10 +369,17 @@ theorem post_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} {c : Bool} (
   have he : g (physical (zeta n ^ k * z)) = physical z := by
     rw [show g (physical (zeta n ^ k * z)) = _ from permA_pow_physical hw, ← mul_assoc,
       factor_pow_mul_zeta_pow, one_mul]
-  have hrot : physical (zeta n ^ k * z) ∈ symmetrizedOrbit n r p := by
-    have hm := apply_mem_symmetrizedOrbit (inv_mem hg) h
-    rw [← he] at hm
-    simpa using hm
+  refine ⟨fun h ↦ he ▸ apply_mem_symmetrizedOrbit hg h, fun h ↦ ?_⟩
+  have hm := apply_mem_symmetrizedOrbit (inv_mem hg) h
+  rw [← he] at hm
+  simpa using hm
+
+/-- The final change of folded coordinates preserves the symmetrized orbit inside the disk. -/
+theorem post_mem_symmetrizedOrbit {n k : ℕ} {r : ℝ} {p z : ℂ} {c : Bool} (hn : n ≠ 0)
+    (hz : ‖z‖ ≤ r / 2) (h : physical z ∈ symmetrizedOrbit n r p) :
+    physical (post n k c z) ∈ symmetrizedOrbit n r p := by
+  have hrot : physical (zeta n ^ k * z) ∈ symmetrizedOrbit n r p :=
+    (rotate_mem_symmetrizedOrbit_iff hz).2 h
   cases c
   · exact hrot
   · simpa only [post_apply, Bool.true_eq, ite_true, physical, map_sub, map_mul, map_ofNat, map_one]

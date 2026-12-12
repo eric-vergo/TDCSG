@@ -48,6 +48,7 @@ public import TDCSG.CriticalRadius.LineDegree
 public import TDCSG.CriticalRadius.LineField
 public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
+public import TDCSG.CriticalRadius.LocalCopy
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTransport
@@ -60,6 +61,7 @@ public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenContacts
+public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SmallShifts

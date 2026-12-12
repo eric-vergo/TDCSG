@@ -124,11 +124,13 @@ private theorem zeta_im_pos : 0 < (ζ).im := by
   rw [zeta_exp, exp_ofReal_mul_I_im]
   exact Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
 
-private theorem zeta_re : (ζ).re = θ / 2 := by
+/-- The real part of the first seventh root of unity is half the real generator. -/
+public theorem zeta_re : (ζ).re = θ / 2 := by
   rw [zeta_exp, exp_ofReal_mul_I_re]
   ring
 
-private theorem conj_zeta : conj ζ = ζ ^ 6 := by
+/-- The sixth power of the first seventh root of unity is its conjugate. -/
+public theorem conj_zeta : conj ζ = ζ ^ 6 := by
   have hm : ζ * conj ζ = 1 := by
     rw [mul_conj', FoldedWalk.zeta, Letter.norm_factor]
     norm_num
@@ -283,6 +285,10 @@ private theorem theta_interval : lo < θ ∧ θ < hi := by
       mul_nonneg (zero_le_one.trans hx₁.le) (zero_le_one.trans hθ.le)
     linarith only [hx₁, hθ, hmul, sq_nonneg x, sq_nonneg (θ : ℝ)]
   rwa [← sub_eq_zero.mp ((mul_eq_zero.mp hdiff).resolve_right hpos.ne')]
+
+/-- Rational bounds for twice the cosine of the first seventh-root angle. -/
+public theorem theta_bounds : 1.246979603717467 < θ ∧ θ < 1.246979603717468 := by
+  convert theta_interval using 2 <;> norm_num [boundNum, boundDen]
 
 /-- The lower bound for a quadratic on the isolating interval times its denominator squared. -/
 def Quadratic.lower (q : Quadratic) : ℤ :=
