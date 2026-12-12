@@ -8,7 +8,7 @@ public import TDCSG.CriticalRadius.ChordCopy
 public import TDCSG.CriticalRadius.LocalCopy
 
 /-!
-# Algebraic chord copies from folded walks
+# Scaled disk copies from folded walks
 
 Two folded walks with distinct rotational parts and close endpoints realize a rotation of a
 scaled disk. The resulting scaled copy transports an algebraic chord.
@@ -78,18 +78,20 @@ private theorem word_isAlgebraic {n : ℕ} (hζ : IsAlgebraic ℚ (zeta n)) (w :
   | nil => exact hz
   | cons k w ih => exact ih ((hζ.pow k).sub hz)
 
-/-- Two even folded words with a nonzero endpoint gap transport an algebraic chord if
-their relative rotation generates the clockwise turn and the scaled disks fit within the
-available radius margin. -/
-theorem hasAlgebraicChord_of_close_folded_words {n j k m : ℕ} {R r s : ℝ} {u : ℂ}
+/-- Two even folded words realize a scaled right disk generator with a nonzero algebraic
+scale if their relative rotation gives the clockwise turn and the scaled disk fits within
+the available radius margin. -/
+theorem exists_algebraic_scaled_right_of_close_folded_words
+    {n j k m : ℕ} {R r s : ℝ} {u : ℂ}
     {w v : List ℕ} (hn : n ≠ 0) (hw : Even w.length) (hv : Even v.length)
     (hvalidw : FoldedWalk.WordValid n s w (zeta n ^ j / 2))
     (hvalidv : FoldedWalk.WordValid n s v (zeta n ^ k / 2))
     (hrot : zeta n ^ j = zeta n ^ k * u) (hpow : u ^ m = Letter.factor n .a)
-    (hparts : zeta n ^ k ≠ zeta n ^ j) (hmodel : HasAlgebraicChord n R) :
+    (hparts : zeta n ^ k ≠ zeta n ^ j) :
     let d := FoldedWalk.word n w (zeta n ^ j / 2) - FoldedWalk.word n v (zeta n ^ k / 2)
     d ≠ 0 → (1 + R) * (‖d‖ / ‖zeta n ^ k - zeta n ^ j‖) ≤ r / 2 - s →
-    HasAlgebraicChord n r := by
+    ∃ (C : ℂ) (g : Perm ℂ), C ≠ 0 ∧ IsAlgebraic ℚ C ∧ g ∈ GG n n r r ∧
+      ∀ z ∈ rightDisk R, g (C * z) = C * permB n R z := by
   intro d hd hmargin
   let c := d / (zeta n ^ k - zeta n ^ j)
   have hc : c ≠ 0 := div_ne_zero hd (sub_ne_zero.mpr hparts)
@@ -144,8 +146,8 @@ theorem hasAlgebraicChord_of_close_folded_words {n j k m : ℕ} {R r s : ℝ} {u
         simpa only [add_sub_cancel_left, norm_mul, norm_pow, hu, one_pow, one_mul] using hx
       rw [pow_succ' g l, Perm.mul_apply, ih, hstep hb, pow_succ' u l]
       ring
-  refine hmodel.of_scaled_right (C := 2 * c) (mul_ne_zero (by norm_num) hc)
-    ((isAlgebraic_natCast 2).mul hca) (pow_mem hg m) fun z hz ↦ ?_
+  refine ⟨2 * c, g ^ m, mul_ne_zero (by norm_num) hc, (isAlgebraic_natCast 2).mul hca,
+    pow_mem hg m, fun z hz ↦ ?_⟩
   have hnorm : ‖z - 1‖ ≤ R := by
     simpa only [rightDisk, mem_closedBall, rightCenter, dist_eq_norm] using hz
   have hzfit : ‖c * z - c‖ ≤ R * ‖c‖ := calc
@@ -156,6 +158,24 @@ theorem hasAlgebraicChord_of_close_folded_words {n j k m : ℕ} {R r s : ℝ} {u
   change 2 * (c + Letter.factor n .a * (c * z - c)) =
     2 * c * (1 + Letter.factor n .a * (z - 1))
   ring
+
+/-- Two even folded words with a nonzero endpoint gap transport an algebraic chord if
+their relative rotation generates the clockwise turn and the scaled disks fit within the
+available radius margin. -/
+theorem hasAlgebraicChord_of_close_folded_words {n j k m : ℕ} {R r s : ℝ} {u : ℂ}
+    {w v : List ℕ} (hn : n ≠ 0) (hw : Even w.length) (hv : Even v.length)
+    (hvalidw : FoldedWalk.WordValid n s w (zeta n ^ j / 2))
+    (hvalidv : FoldedWalk.WordValid n s v (zeta n ^ k / 2))
+    (hrot : zeta n ^ j = zeta n ^ k * u) (hpow : u ^ m = Letter.factor n .a)
+    (hparts : zeta n ^ k ≠ zeta n ^ j) (hmodel : HasAlgebraicChord n R) :
+    let d := FoldedWalk.word n w (zeta n ^ j / 2) - FoldedWalk.word n v (zeta n ^ k / 2)
+    d ≠ 0 → (1 + R) * (‖d‖ / ‖zeta n ^ k - zeta n ^ j‖) ≤ r / 2 - s →
+    HasAlgebraicChord n r := by
+  intro d hd hmargin
+  obtain ⟨C, g, hC, hCa, hg, himpl⟩ :=
+    exists_algebraic_scaled_right_of_close_folded_words hn hw hv hvalidw hvalidv hrot hpow
+      hparts hd hmargin
+  exact hmodel.of_scaled_right hC hCa hg himpl
 
 end TDCSG.CriticalRadius.LocalCopy
 
