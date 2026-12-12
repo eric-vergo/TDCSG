@@ -28,10 +28,12 @@ public import TDCSG.CriticalRadius.LensBranch
 public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
 public import TDCSG.CriticalRadius.Nonempty
+public import TDCSG.CriticalRadius.OrbitTransport
 public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.Statements
+public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
