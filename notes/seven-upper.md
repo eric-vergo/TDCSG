@@ -1,8 +1,8 @@
-# An upper bound for the order-seven critical radius
+# An infinite order-seven orbit at the candidate radius
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-The order-seven critical radius is at most
+The four-word construction gives an infinite orbit at physical radius
 $$
 2R=\sqrt{\frac{115-57\theta+75(\theta^2-2)}4},
 \qquad \theta=2\cos(2\pi/7).
@@ -12,7 +12,10 @@ proof constructs infinitely many points in one normalized walk component
 at radius $R$. It uses four words, a substitution on those words, and
 four polygons specifying where the words can be used. Lean checks the
 finite certificate in the kernel and proves that the explicit physical
-seed is algebraic. [Lean proof](../TDCSG/CriticalRadius/SevenUpper.lean)
+seed is algebraic. This orbit supplies the model for the scaled copy that
+proves $r_c(7)\le 1.6235766<2R$.
+[Lean proof of the infinite orbit](../TDCSG/CriticalRadius/SevenUpper.lean) ·
+[Close-pair proof of the stricter bound](seven-close-pair.md)
 
 ## Normalized walk and chart symmetries
 

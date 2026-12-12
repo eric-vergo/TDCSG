@@ -211,9 +211,10 @@ The orbit grows in big multiplicative jumps that recur with a fixed pattern. Sam
 - **Rank 1 matches closed forms.** The four n with closed forms are exactly those with φ(n) = 4, i.e.
   unit rank 1: a single scaling gives a geometric series and hence a closed form. For n = 7 (rank 2)
   the same-type ratios do not agree. This fits two incommensurate scalings and the paper's scale break
-  at about 5·10⁵ zoom. It is inconclusive, because r_c(7) is only known to 1e-6. The exact sweep to
-  10⁸ points ([`rank-conjecture.md`](rank-conjecture.md)) finds one repeating pattern of three jump
-  types, whose period matches the single Pisot unit θ⁻¹(1 + θ)³ in all three embeddings.
+  at about 5·10⁵ zoom. The exact origin sweep to 10⁸ points finds one repeating pattern of three
+  jump types, whose period matches the single Pisot unit θ⁻¹(1 + θ)³ in all three embeddings.
+  Lean gives a group-wide upper bound below the extrapolated radius for that pattern.
+  [Origin sweep](rank-conjecture.md) · [Close-pair proof](seven-close-pair.md)
 - **Aitken extrapolation** of same-type thresholds recovers the known r_c to about 1e-6 from runs of
   4–20 million points: n = 5 gives 2.1489621 against 2.1489611; n = 8 gives 1.7114167 against
   1.7114123. It also gives r_c(20) ≈ 1.100581–1.100583.

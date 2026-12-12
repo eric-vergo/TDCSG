@@ -2,11 +2,13 @@
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-The [four-word certificate](seven-upper.md) gives an infinite orbit at the
-candidate normalized radius $R$. Lean gives a lower-bound criterion based
-on first returns to two contact neighborhoods. Exact interval searches
-outside Lean give explicit failures of lifting for several windows,
+The four-word certificate gives an infinite orbit at the
+candidate normalized radius $R$. Lean's general lower-bound criterion uses
+first returns to two contact neighborhoods. At the candidate, its hypotheses
+cannot all hold because $r_c(7)\le 1.6235766<2R$. Exact interval searches
+outside Lean identify specific failures of lifting for several windows,
 including failures on the infinite component of the first contact.
+[Four-word certificate](seven-upper.md) · [Close-pair proof](seven-close-pair.md)
 
 ## Reduction to an intersection of three disks
 
@@ -140,6 +142,8 @@ for some $1<\kappa\le 1/e$.
 The version `Seven.criticalRadius_eq_candidate_of_firstReturnWindow`
 asks for all first returns with $\kappa=1/e$. The general pruned theorem
 also applies to $T^2(x)=\alpha+e^2(x-\alpha)$, with contraction $e^2$.
+For either scale, the strict upper bound forces at least one of the
+hypotheses of a descent proof up to $2R$ to fail.
 [`FirstReturnDescent.of_pruned` and the height iteration](../TDCSG/CriticalRadius/FirstReturn.lean) ·
 [Two-window criteria](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
@@ -524,7 +528,8 @@ The contact $\alpha$ lies on a 15-move $A,B_1$ segment between the
 points $0.646364399-0.009561279i$ and
 $0.604473698-0.029734777i$ of $N_R$. This gives two smaller chart
 neighborhoods to test. Each fixed word can be checked on a region
-specified by its disk predicates. A lower-bound certificate needs
-outside finiteness and lifting over the full domains, including window
-boundaries. One approach is to keep the induced return edges and seek
-closure under descaling. [Reduced graph direction](ideas.md#other-open-questions)
+specified by its disk predicates. A lower-bound certificate at a smaller
+cutoff needs outside finiteness and lifting over the full domains, including
+window boundaries. The induced graph can also be used to search for upper
+bounds by recording when return paths become admissible.
+[Reduced graph directions](ideas.md#other-open-questions)

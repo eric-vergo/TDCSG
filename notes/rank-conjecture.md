@@ -152,27 +152,26 @@ each other. Their norms N(·) from ℚ(ζ₇)⁺ to ℚ differ (17 192 against 1
 sign. This matches the rank-1 cases, where no gap is exactly u^e times an earlier gap.
 
 **Growth law.** Over one period N grows by about 33.4 while the gaps shrink by 9.098, so
-N ~ (r_c² − r²)^(−α) with α = log 33.4 / log 9.098 ≈ 1.59, modulated log-periodically with period
-log u.
+the fitted law is N ~ (r_*² − r²)^(−α), where r_* is an extrapolated limit and
+α = log 33.4 / log 9.098 ≈ 1.59. The modulation is log-periodic with period log u.
 
-**Estimating r_c(7).** The origin's orbit is finite (94 367 065 points) for r² < t₁₆₀ =
-2.6359821980, i.e. r < 1.6235708, and reaches the cap of 10⁸ at t₁₆₀. Treating each jump type as a
-geometric sequence with ratio u gives r_c² = t_last + (t_last − t_prev)/(u − 1):
+**Extrapolating the origin's orbit thresholds.** The origin's orbit is finite with 94 367 065
+points just below t₁₆₀ = 2.6359821980, corresponding to r ≈ 1.6235708. It reaches the cap of
+10⁸ at t₁₆₀. Treating each jump type as a geometric sequence with ratio u gives the
+squared-radius extrapolation t_last + (t_last − t_prev)/(u − 1).
 
-| type | r_c² with ratio u | r_c | r_c with the type's own ratio |
+| Type | Squared radius with ratio u | Radius with ratio u | Radius with the type's own ratio |
 |---|---|---|---|
 | ×5.3 | 2.6360056 | 1.623578 | 1.623578 |
 | ×1.8 | 2.6360108 | 1.623580 | 1.623582 |
 | ×3.2 | 2.6360224 | 1.623583 | 1.623591 |
 
-(Aitken extrapolation of the ×5.3 type gives the same 1.623578.) Using u for the types whose
-observed ratio differs from it is a modelling choice; together the estimates give
-**r_c(7) ≈ 1.623578–1.623591**. If the ratios approach their limit from below, as for n = 5, 8, 10,
-12, the u-based values are lower estimates. The range lies 4–17·10⁻⁶ above the table value
-1.623574, which is consistent with the paper's "about 5 decimal places" and with its remark that its
-estimates may be too low. A finite orbit does not bound r_c from below (the group
-is infinite as soon as any orbit is), and reaching the cap does not bound it from above; the bracket
-"finite up to r = 1.6235708, cap from there" concerns the origin's orbit only.
+Aitken extrapolation of the ×5.3 type also gives about 1.623578. The use of u for all three
+types is a modelling choice. All listed extrapolations exceed the proved group-wide upper
+bound r_c(7) ≤ 1.6235766. The paper gives 1.623574 to "about 5 decimal places" and remarks
+that its estimates may be too low. The bracket "finite up to r = 1.6235708, cap from there"
+concerns the origin's orbit alone.
+[Close-pair proof](seven-close-pair.md)
 
 ## n = 9
 

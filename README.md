@@ -171,6 +171,10 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   The bound is algebraic over ℚ. Finite origin orbits at g(n) make the bound strict for order 7
   and for n = 4m with m odd and at least 3.
   [Branching bound](TDCSG/CriticalRadius/LensBranch.lean) · [Finite lens cycles](TDCSG/CriticalRadius/LensCycles.lean)
+- **A strict upper bound at order seven.** Two close folded endpoints give a scaled copy
+  of an infinite orbit and prove r_c(7) ≤ 1.6235766, strictly below the candidate from the
+  origin-orbit sweep. The exact value and its algebraicity remain open.
+  [Proof and certificate](notes/seven-close-pair.md)
 - **An explicit asymptotic upper bound.** For n ≥ 25, the critical radius is at most
   g(n) + 272|1 − exp(−2πi/n)|⁴. This upper bound is algebraic.
   [Lean proof](TDCSG/CriticalRadius/UniformUpperBound.lean)

@@ -190,11 +190,12 @@ by the switch equations. Translation and the circumcenter formula give the claim
 circle and algebraicity.
 [Lean rescaling and contact perturbations](../TDCSG/CriticalRadius/TransverseContacts.lean)
 
-If the candidate radius equals $r_c(7)$, the order-seven contact obstruction excludes this
-cover for every $k$. A circle of the candidate radius can contain at most two distinct
-points of a translate of $2\mathbb Z[q]$.
+A circle of the order-seven candidate radius can contain at most two distinct
+points of a translate of $2\mathbb Z[q]$. The resulting conditional exclusion
+of transverse covers assumes equality with $r_c(7)$. That premise is false
+by the strict upper bound.
 [Lean obstruction for transverse covers](../TDCSG/CriticalRadius/SevenContacts.lean) ·
-[Candidate-radius contacts](seven-candidate.md#boundary-contacts-at-the-candidate-radius)
+[Close-pair proof](seven-close-pair.md)
 
 ## Finite intersections with proper-height cosets
 
@@ -371,8 +372,10 @@ of $\mathbb Q\subseteq\mathbb C$ closed under conjugation and containing
 $K$ and $r_c(n)^2$.
 [Lean field-valued contact theorem](../TDCSG/CriticalRadius/LineField.lean)
 
-At order seven the proposed radius has its square in $K$, and the candidate-radius
-contact obstruction rules out this pair of contacts. If the proposed radius equals $r_c(7)$,
-no finite family of cosets of subgroups with proper integer heights covers an infinite-range
-switch walk at that radius.
-[Candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius)
+The order-seven candidate has its square in $K$, and the contact obstruction
+rules out this pair of contacts at that radius. Its conditional exclusion of
+proper-height coset covers is vacuous because the candidate exceeds $r_c(7)$.
+In fact, the theorem for radii above $r_c(7)$ produces a finite coset cover
+with a proper integer height at the candidate.
+[Candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius) ·
+[Lean consequences at the candidate](../TDCSG/CriticalRadius/SevenConsequences.lean)

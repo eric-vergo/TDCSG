@@ -1,4 +1,4 @@
-# A candidate for the order-seven critical radius
+# The order-seven candidate radius
 
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
@@ -10,12 +10,11 @@ scaling gives the limiting squared displacement
 $$
 A=\frac{115-57\theta_1+75\theta_2}{4},\qquad \sqrt A=1.62357803128285\ldots.
 $$
-The [four-word construction](seven-upper.md) gives an infinite orbit at
-$\sqrt A$, so $\mathrm{criticalRadius}(7)\le\sqrt A$.
-[Lean verifies the infinite orbit and upper bound](../TDCSG/CriticalRadius/SevenUpper.lean).
-Proving equality requires finiteness at every smaller radius. The candidate
-is algebraic, and equality would give two disjoint infinite strict orbits
-in one full orbit at the critical radius.
+Lean proves $r_c(7)\le 1.6235766<\sqrt A$ by using two close folded endpoints
+to embed a scaled copy of an infinite orbit. The four-word construction
+supplies that infinite orbit at $\sqrt A$. The candidate itself is algebraic.
+The conditional split theorem with premise $r_c(7)=\sqrt A$ is vacuous.
+[Close-pair proof](seven-close-pair.md) · [Four-word certificate](seven-upper.md) ·
 [Lean candidate and split condition](../TDCSG/CriticalRadius/SplitExamples.lean)
 
 ## The three thresholds
@@ -295,8 +294,10 @@ charts remain possible.
 The successful words realize parts of the abstract interval walk, and
 the midpoint obstructions rule out the indicated full-interval
 realizations. The [upper-bound proof](seven-upper.md) uses substitutions
-between boundary charts. The interval comparison leaves open whether
-all normalized components are finite at every smaller radius.
+between boundary charts. The close-pair proof gives an infinite normalized
+component already below the candidate radius. Any comparison that proves
+finiteness of all components must use a smaller cutoff.
+[Close-pair proof](seven-close-pair.md)
 
 ## Projected corrections below the candidate radius
 
@@ -435,9 +436,9 @@ and the strict lower bound. The exact critical radius remains open.
 For the boundary seed $x$ above, the exact search exhausts the orbit at
 $r=1.623$ after 97,982 points. The same seed reaches the cap of 600,000 at
 $r=1.623574$ (the published estimate), $r=1.623577$, and $r=\sqrt A$. These caps
-give lower bounds on orbit size. The [four-word certificate](seven-upper.md)
-supplies the upper bound $\sqrt A$. The sharp all-seed lower bound
-remains open.
+give lower bounds on orbit size. The close-pair proof gives the group-wide
+upper bound $1.6235766$. The sharp all-seed lower bound remains open.
+[Close-pair proof](seven-close-pair.md)
 
 ## Reproduction
 
@@ -462,7 +463,7 @@ $B orbit -n 7 --r2 re:115/4,-57/4,75/4 --start pow:1,-5,3,-6,3,-3 --scale 2 --ca
 
 ## Boundary contacts at the candidate radius
 
-Let $R$ be the proposed radius, $\zeta=\exp(-2\pi i/7)$, and
+Let $R=\sqrt A$ be the physical candidate radius, $\zeta=\exp(-2\pi i/7)$, and
 $\theta=\zeta+\bar\zeta$. Put $K=\mathbb Q(\zeta)$ and
 $O=\mathbb Z[\zeta]$. If $p\in K$ and $a\in O$ satisfy
 $|p|=|p-2a|=R$, then $a=0$. In particular a circle of radius $R$
@@ -507,12 +508,14 @@ complex coset representatives and subgroup elements.
 [Field-valued contacts](strip-persistence.md#two-critical-contacts-with-a-center-in-the-rotation-field)
 
 An infinite-range normalized switch walk exists at $r_c(7)$ by attainment
-and the switch-walk equivalence. Conditional on $R=r_c(7)$, every such walk
-visits infinitely many cosets of each subgroup with a proper integer height.
-In particular one walk has this property simultaneously for all such subgroups.
-[Lean order-seven consequence](../TDCSG/CriticalRadius/SevenContacts.lean)
+and the switch-walk equivalence. The conditional coset exclusions above are
+vacuous because $r_c(7)<R$. At $R$ an injective normalized switch walk exists
+with its centers in finitely many cosets of a subgroup with a proper integer
+height. Its existence follows from the general theorem for radii above the
+critical radius, with subgroup density unspecified.
+[Lean contact obstruction](../TDCSG/CriticalRadius/SevenContacts.lean) ·
+[Lean consequences at the candidate](../TDCSG/CriticalRadius/SevenConsequences.lean)
 
-The identification of $R$ with $\mathrm{criticalRadius}(7)$ remains open.
-The [first-return tests](seven-induction.md) reduce the full folded walk to
-three partial involutions on an intersection of disks and test proposed
-inductions near the critical contacts.
+The first-return tests reduce the full folded walk to three partial
+involutions on an intersection of disks and give exact failures of proposed
+lifts near the candidate contacts. [First-return tests](seven-induction.md)

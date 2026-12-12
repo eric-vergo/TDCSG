@@ -140,16 +140,14 @@ is $r_c(n)$.
 
 ## Order seven
 
-Let $r_*=2R$ be the algebraic candidate. The four-word
-certificate gives an infinite group at $r_*$, so $r_c(7)\le r_*$ and
-there is no exact bounded unit-weight solution at $r_*$. Equality
-$r_c(7)=r_*$ is equivalent to having an exact bounded unit-weight
-solution at **every** radius below $r_*$. At $r_*$, either arbitrarily
-accurate bounded unit-weight solutions or signed switch balance for every
-injective walk would prove equality. Establishing the sharp
-lower bound remains open. Algebraicity of $r_c(n)$ in general also
-remains open.
-[Four-word certificate](seven-upper.md) ·
-[Order-seven exact criterion](../TDCSG/CriticalRadius/PrimePotential.lean) ·
-[Order-seven approximation criterion](../TDCSG/CriticalRadius/FoldedPotential.lean) ·
-[Candidate and bounds](seven-candidate.md#bounds-and-a-test-of-the-boundary-seed)
+Let $r_*=2R$ be the algebraic candidate. The close-pair proof gives
+$r_c(7)\le 1.6235766<r_*$. Signed switch balance fails at $r_*$ and
+some positive error tolerance admits no bounded unit-weight potential
+there. By the prime-order criterion an exact bounded unit-weight
+potential exists precisely at radii below $r_c(7)$. In particular it
+fails throughout $[1.6235766,r_*]$, so the condition requiring an exact
+potential at every radius below $r_*$ is false. The sharp lower bound
+and the algebraicity of $r_c(7)$ remain open.
+[Close-pair proof](seven-close-pair.md) ·
+[Lean exact criterion](../TDCSG/CriticalRadius/PrimePotential.lean) ·
+[Lean failure of balance and approximation](../TDCSG/CriticalRadius/SevenConsequences.lean)

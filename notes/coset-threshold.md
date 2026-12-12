@@ -104,14 +104,19 @@ at the critical radius are governed by the line persistence criterion.
 
 ## Order seven
 
-Let $c$ be the order-seven candidate radius. The four-word substitution gives
-$r_c(7)\le c$. If $r_c(7)=c$, the contact obstruction excludes a finite coset
-cover with proper integer height for every infinite-range switch walk at $c$.
-Prefix compactness then forces each fixed bound $M$ to fail at some length $m$,
-even at radius $c+1/(m+1)$. Conversely, if each $M$ fails at some length and
-$r_c(7)<c$, the supercritical walk at $c$ would provide a bound that works at all
-lengths. Thus the finite-prefix condition is equivalent to $r_c(7)=c$. Determining
-whether it holds remains open.
-[Four-word upper bound](seven-upper.md) ·
+Let $c$ be the order-seven candidate radius. The close-pair proof gives
+$r_c(7)\le 1.6235766<c$. Hence $c\in\texttt{boundedCosetRadii 7}$ and
+one finite coset bound $M$ works for all $m$ at $c+1/(m+1)$. More directly,
+there is one infinite injective normalized switch walk at $c$ with a finite
+cover by cosets of a subgroup with a proper integer height. Its prefixes
+already fit at $c$. The existence theorem leaves density of the subgroup
+unspecified.
+[Close-pair proof](seven-close-pair.md) ·
+[Lean consequences at the candidate](../TDCSG/CriticalRadius/SevenConsequences.lean)
+
+The equivalence between $r_c(7)=c$ and failure of every fixed coset bound
+has both sides false. The contact obstruction gives the conditional
+implication from equality. Whether $r_c(7)$ itself belongs to
+$\texttt{boundedCosetRadii 7}$ remains open.
 [Lean contact obstruction](../TDCSG/CriticalRadius/SevenContacts.lean) ·
 [Lean equivalence](../TDCSG/CriticalRadius/CosetThreshold.lean)

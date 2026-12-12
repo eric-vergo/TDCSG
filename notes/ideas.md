@@ -327,21 +327,22 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    extensions across each edge within a small fixed number of interval steps already fails
    at the third scale for corrections of size eight and distance 64. A universal edge rule
    based only on height and layer is impossible. An all-scales correction bound that uses
-   the transverse coordinate or additional state would prove a sharp lower bound when
-   applied in two rotated coordinates.
-   [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
+   the transverse coordinate or additional state could give a lower bound when applied
+   in two rotated coordinates. The cutoff would have to be below the candidate because
+   an infinite orbit already occurs below it.
+   [Close-pair proof](seven-close-pair.md) · [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
    switch walk at the critical radius implies algebraicity if the covering subgroup has a
    proper integer height in the plane. Every larger radius has such a cover. An additional
    criterion allows bounded auxiliary coordinates with joint density and joint properness.
    In positive auxiliary dimension each proper-height coset in the plane meets such a walk
-   in only finitely many distinct centers. At order seven, equality with the candidate
-   would exclude both types of cover. Can other orders be handled by constructing a critical
-   walk with either cover? For a lifted lattice walk confined to a bounded tube around
-   an irrational line, seek the coordinate maps in the smallest subspace spanned by
-   rational vectors that contains the line.
-   [Threshold and order-seven equivalence](coset-threshold.md) ·
+   in only finitely many distinct centers. At order seven the candidate exceeds the
+   critical radius and admits a finite cover with a proper integer height. Can critical
+   walks at the unresolved orders be constructed with either cover? For a lifted lattice
+   walk confined to a bounded tube around an irrational line, seek the coordinate maps
+   in the smallest subspace spanned by rational vectors that contains the line.
+   [Coset threshold and order-seven consequences](coset-threshold.md) ·
    [Bounded transverse offsets](strip-persistence.md#bounded-transverse-offsets)
 
    **Removing joint density from the transverse criterion.** For the image of
@@ -436,9 +437,9 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 12. **Folded potentials and average signed switches.** For matching orders, a
     single bounded folded potential for the weights of any fixed rational linear
     functional with $f(1)=1$ characterizes finiteness. At prime orders the unit
-    weight also gives this equivalence. Arbitrarily accurate bounded unit-weight
-    potentials at the order-seven candidate would give the sharp lower bound by
-    forcing vanishing average signed switch counts.
+    weight also gives this equivalence. At the order-seven candidate an injective walk
+    violates signed switch balance, so a sufficiently small positive error tolerance
+    excludes bounded unit-weight potentials there.
     [Folded potentials](folded-potentials.md) · [Supercritical coset cover](coset-threshold.md)
 
     - **Smoothing on a smaller disk.** If a bounded measurable exact potential
@@ -463,13 +464,37 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     This preserves reachability between gate hits and accounts for paths through
     the finite outside components.
 
-    Use this graph as the coarse graph for descent. Test whether its edge maps
-    and domains absorb the descaled first returns. Where a descaled return has
-    no lift, add the necessary map on its descaled domain and repeat the test for
-    the enlarged graph. At each enlargement, check finite branching, outside and
+    Use this graph to diagnose descent at the candidate and to test the method at
+    smaller radii. Test whether its edge maps and domains absorb the descaled first
+    returns. Where a descaled return has no lift, add the necessary map on its
+    descaled domain and repeat the test for the enlarged graph. At each enlargement, check finite branching, outside and
     cutoff finiteness, and whether the lifts meet the required height floor.
     Closure and these checks must hold across the full domains, including their
-    boundaries. Exact misses from the infinite contact component give tests for
-    the first enlargements.
+    boundaries. At the candidate the strict upper bound rules out simultaneous
+    satisfaction of the descent hypotheses. Exact misses from the infinite contact
+    component give tests for the first enlargements.
     [Infinite contact obstructions](seven-induction.md#exact-obstructions-on-the-infinite-contact-component) ·
     [Cutoff covers](seven-induction.md#finite-covers-for-the-cutoff)
+
+14. **First returns with radius weights at high orders.** Fix a gate independently
+    of the radius and enumerate a finite collection of reversible first-return
+    paths. At a fixed seed, store each path's least admissible radius, given by the
+    largest required disk radius along the path. Keep the affine map as well as
+    its value at the seed so searches retain pairs with distinct rotational parts.
+    Sorting the edge weights and merging connected components at each weight
+    would show where the enumerated components join, including ties at the closed
+    disk boundary. Search the resulting components for pairs of close endpoints
+    whose relative rotation generates the required turn. A certified pair of
+    words and an available model infinite orbit at the same order could give
+    a radius upper bound via the close-pair criterion.
+
+    Approximate coordinates may guide enumeration. Certified merge radii need
+    exact comparisons, including equality, and the upper bound needs certified
+    validity of the recorded words and a nonzero gap with sufficient margin.
+    A finite graph describes only the enumerated paths. A lower bound would
+    additionally require a proof that the graph accounts for all relevant paths.
+    The current close-pair theorem uses matching rotation orders. For each order
+    $n$, check that the exponent of the relative rotation is coprime to $n$.
+    Unequal orders require a separate argument.
+    [Lean close-pair criterion](../TDCSG/CriticalRadius/LocalCopy.lean) ·
+    [Order-seven application](seven-close-pair.md)
