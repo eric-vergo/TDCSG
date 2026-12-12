@@ -41,9 +41,11 @@ public import TDCSG.CriticalRadius.FrameTileConverse
 public import TDCSG.CriticalRadius.HeightDrift
 public import TDCSG.CriticalRadius.HomotheticContacts
 public import TDCSG.CriticalRadius.HomotheticWalk
+public import TDCSG.CriticalRadius.IntervalAnchors
 public import TDCSG.CriticalRadius.IntervalChain
 public import TDCSG.CriticalRadius.IntervalExamples
 public import TDCSG.CriticalRadius.IntervalOrbit
+public import TDCSG.CriticalRadius.IntervalSystem
 public import TDCSG.CriticalRadius.IntervalWalk
 public import TDCSG.CriticalRadius.IntervalWidth
 public import TDCSG.CriticalRadius.LensBranch
