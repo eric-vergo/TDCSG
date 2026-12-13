@@ -53,7 +53,9 @@ private theorem midpoint_mem_closedBall {x y c : ℂ} {r : ℝ}
   rw [div_pow]
   linarith [pow_le_pow_left₀ (norm_nonneg _) hx' 2, pow_le_pow_left₀ (norm_nonneg _) hy' 2]
 
-private theorem wordValid_midpoint {n : ℕ} {r : ℝ} {w : List Letter} {x y : ℂ}
+/-- A word valid at two seeds is valid at their midpoint with the squared radius reduced
+by one quarter of the squared distance between the seeds. -/
+theorem wordValid_midpoint {n : ℕ} {r : ℝ} {w : List Letter} {x y : ℂ}
     (hx : WordValid n r w x x) (hy : WordValid n r w y y) :
     WordValid n √(r ^ 2 - dist x y ^ 2 / 4) w ((x + y) / 2) ((x + y) / 2) := by
   induction w generalizing x y with
@@ -91,12 +93,12 @@ private theorem exists_wordTests (n : ℕ) (r : ℝ) (w : List Letter) (g : GG n
       rw [he h] at hv
       exact ⟨h, h, hv⟩
 
-/-- If a word is valid at the upper radius but at no point at the nonnegative lower radius,
-some radius in the gap admits a point isolated by finitely many disk tests. -/
-theorem exists_finitelyIsolated_of_word_gap {n : ℕ} (_hn : n ≠ 0) {a b : ℝ} (ha : 0 ≤ a)
+/-- The least feasible radius of a word in a gap has an isolated seed valid for that word. -/
+theorem exists_finitelyIsolated_and_wordValid_of_word_gap {n : ℕ} (_hn : n ≠ 0) {a b : ℝ}
+    (ha : 0 ≤ a)
     {w : List Letter} {p : ℂ} (hvalid : WordValid n b w p p)
     (hnot : ∀ q : ℂ, ¬ WordValid n a w q q) :
-    ∃ s : ℝ, a < s ∧ s ≤ b ∧ ∃ q : ℂ, FinitelyIsolated n s q := by
+    ∃ s : ℝ, a < s ∧ s ≤ b ∧ ∃ q : ℂ, FinitelyIsolated n s q ∧ WordValid n s w q q := by
   cases w with
   | nil => exact (hnot p trivial).elim
   | cons l w =>
@@ -112,7 +114,7 @@ theorem exists_finitelyIsolated_of_word_gap {n : ℕ} (_hn : n ≠ 0) {a b : ℝ
     have hqv : WordValid n s W q q :=
       (wordValid_iff_wordRadius_le (ha.trans hsa.le) W q).2 le_rfl
     obtain ⟨T, hT⟩ := exists_wordTests n s W 1
-    refine ⟨s, hsa, hsb, q, T, fun z hz ↦ ?_⟩
+    refine ⟨s, hsa, hsb, q, ⟨T, fun z hz ↦ ?_⟩, hqv⟩
     have htranslate (x : ℂ) :
         WordValid n s W x x ↔ ∀ t ∈ T, t ∈ diskTestSignature n s x := hT x
     have hzv := (htranslate z).2 fun t ht ↦ (hz t ht).1 ((htranslate q).1 hqv t ht)
@@ -125,6 +127,16 @@ theorem exists_finitelyIsolated_of_word_gap {n : ℕ} (_hn : n ≠ 0) {a b : ℝ
     have hmb : m ∈ closedBall l.center b := (hm.mono (hlt.le.trans hsb)).1
     have hmf : f m ≤ s' := (wordValid_iff_wordRadius_le (Real.sqrt_nonneg _) W m).1 hm
     exact hlt.not_ge ((hmin hmb).trans hmf)
+
+/-- If a word is valid at the upper radius but at no point at the nonnegative lower radius,
+some radius in the gap admits a point isolated by finitely many disk tests. -/
+theorem exists_finitelyIsolated_of_word_gap {n : ℕ} (hn : n ≠ 0) {a b : ℝ} (ha : 0 ≤ a)
+    {w : List Letter} {p : ℂ} (hvalid : WordValid n b w p p)
+    (hnot : ∀ q : ℂ, ¬ WordValid n a w q q) :
+    ∃ s : ℝ, a < s ∧ s ≤ b ∧ ∃ q : ℂ, FinitelyIsolated n s q := by
+  obtain ⟨s, hsa, hsb, q, hq, _⟩ :=
+    exists_finitelyIsolated_and_wordValid_of_word_gap hn ha hvalid hnot
+  exact ⟨s, hsa, hsb, q, hq⟩
 
 end TDCSG.Family
 

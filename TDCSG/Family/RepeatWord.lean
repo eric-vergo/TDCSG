@@ -20,7 +20,8 @@ open scoped Real
 
 namespace TDCSG.Family
 
-private theorem wordValid_append_iff {n : ℕ} {r : ℝ} (u w : List Letter) (p : ℂ) :
+/-- Validity of a concatenation at a seed is validity of each word at its starting point. -/
+theorem wordValid_append_iff {n : ℕ} {r : ℝ} (u w : List Letter) (p : ℂ) :
     WordValid n r (u ++ w) p p ↔
       WordValid n r u p p ∧ WordValid n r w (globalWord n u p) (globalWord n u p) := by
   induction u generalizing p with
@@ -29,7 +30,9 @@ private theorem wordValid_append_iff {n : ℕ} {r : ℝ} (u w : List Letter) (p 
     simp only [List.cons_append, globalWord, WordValid, ih]
     tauto
 
-private theorem wordValid_add {n : ℕ} {r : ℝ} {w : List Letter} {p v : ℂ}
+/-- A word remains valid after moving its seed by a vector and enlarging the radius by the
+norm of that vector. -/
+theorem wordValid_add {n : ℕ} {r : ℝ} {w : List Letter} {p v : ℂ}
     (h : WordValid n r w p p) : WordValid n (r + ‖v‖) w (p + v) (p + v) := by
   induction w generalizing p v with
   | nil => trivial
