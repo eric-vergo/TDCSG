@@ -30,6 +30,12 @@ has rational degree at most twice the degree of the rotation field.
 [Compression proof](transverse-compression.md) ·
 [Lean characterization and degree bound](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
 
+The same radii admit an infinite-range switch walk with one uniform bound
+on the number of centre displacements at each lag. At nonzero order it
+suffices to require a uniform bound on a set of lags of positive upper
+density. The criterion also holds for the physical evaluation points.
+[Lag displacement criterion and proof](lag-walks.md)
+
 ## Why the cover survives passage to an infinite walk
 
 Write $q=\exp(-2\pi i/n)$. A vertex letter records the exponent modulo $n$ used

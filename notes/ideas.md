@@ -368,11 +368,14 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    critical walk at each length, those prefixes would give critical membership
    in `smallDifferenceRadii n`.
 
-   More generally, suppose a fixed positive proportion of lengths $j\le m$
-   have bounded $|D_j(m)|$ uniformly along arbitrarily long critical prefixes.
-   Try using sumset bounds on their lengths and taking a limit walk with
-   uniformly bounded displacement counts at every length.
-   [Lean prefix criterion](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean)
+   For one infinite-range walk, a uniform count on a set of lags of positive
+   upper density gives a uniform count at every lag. The radii admitting such
+   a walk are exactly the bounded coset and small difference radii. For long
+   finite prefixes, ask whether a fixed positive proportion of lengths $j\le m$
+   with bounded $|D_j(m)|$ suffices to construct a limit walk with the same
+   property.
+   [Lean prefix criterion](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
+   [Lag displacement criterion and proof](lag-walks.md)
 
    **Endpoint membership at quartic orders.** The finite lists of return words
    at orders $5,8,10,12$ give infinitely many chord parameters at the exact

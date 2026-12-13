@@ -23,10 +23,13 @@ For any one switch walk, the following conditions are equivalent.
 2. For some $C$, the lags with $|D_j|\le C$ have positive upper density.
 3. Either bound holds for the physical evaluation points $c_i+p-a_i$.
 
-If the walk has infinite range, these conditions put $r$ in
-`boundedCosetRadii n`. The predicate `HasBoundedLagWalk n r`
-asserts existence of a walk with infinite range satisfying these conditions.
-[Lean switch-walk criterion](../TDCSG/CriticalRadius/LagWalk.lean)
+The predicate `HasBoundedLagWalk n r` asserts existence of a walk with
+infinite range satisfying these conditions. Such a walk exists exactly when
+`r ∈ boundedCosetRadii n`, equivalently when `r ∈ smallDifferenceRadii n`.
+Both radius sets and the lag criterion are empty at order zero. In that case
+the switch equation makes $a_i-c_i$ constant, leaving at most two centres.
+[Lean switch-walk criterion](../TDCSG/CriticalRadius/LagWalk.lean) ·
+[Lean threshold equivalence](../TDCSG/CriticalRadius/LagThreshold.lean)
 
 ## From positive upper density to all lags
 
@@ -74,7 +77,9 @@ Its displacement set is contained in $(F-F)-D_j$, which has size at most
 $|F-F||D_j|$. Applying the same formula with the evaluations in place of
 the centres recovers the centres, giving the reverse bound. In particular
 the same good lags can be used, with their constant multiplied by at most
-$|F-F|$.
+$|F-F|$. The physical evaluation criterion can also be expressed using
+matrices of monomial evaluations on sampled pairs.
+[Monomial rank tests](lag-rank.md)
 
 ## From uniform lag counts to bounded coset radii
 
@@ -110,7 +115,7 @@ every fixed $C$, the lags whose displacement counts are at most $C$
 have upper density zero. This applies to physical evaluations as well.
 [Lean degree bound from bounded cosets](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
 
-## Converse to formalize using the same-radius tile
+## From bounded coset radii to uniform lag counts
 
 Start with `r ∈ boundedCosetRadii n`. The exact-radius coset
 witness gives the input to the common-source shift theorem by taking the
@@ -125,8 +130,14 @@ shift $g$ starts at $z+\operatorname{center}(u)$ and ends at
 $z+g+\operatorname{center}(u')$ for a source $u'\in S$. Its vertices
 are active at phase $x$ and radius $r$, with pulled-back centres in
 $z+\operatorname{center}(P)$.
+There are finitely many possible active subsets of $P$ and finitely many
+pairs of endpoints. Choose a path for each reachable pair in each active
+subset. Taking the maximum of their lengths and $1$ gives a common length $L$.
+Extend each chosen path to length $L$ by repeating its terminal state.
+Such repetitions satisfy the switch equation because both differences vanish.
 [Lean common-source shifts](../TDCSG/CriticalRadius/CommonSourceShifts.lean) ·
-[Lean tile data](../TDCSG/CriticalRadius/ShortHeightTile.lean)
+[Lean tile data](../TDCSG/CriticalRadius/ShortHeightTile.lean) ·
+[Lean equal-length bridges](../TDCSG/CriticalRadius/LagBridges.lean)
 
 Define the successive tile displacements by
 $$
@@ -139,23 +150,19 @@ integer correction is zero or one for each side because
 $\alpha,\beta\in[0,1]$. The intermediate coordinates remain in
 $[0,2]^2$, and the resulting shift is $z_{i+1}$. Starting with any
 $u_0\in S$, use the terminal source of each path as the source of the next.
-Together the at most three paths connect markers at
+A correction of zero uses a constant path of length $L$ at the current
+source. Together the three length-$L$ paths connect markers at
 $z_i+\operatorname{center}(u_i)$ and
 $z_{i+1}+\operatorname{center}(u_{i+1})$, with their respective labels.
-Each path can be shortened to at most $|P|$ switches by erasing repeated
-vertices in the pool. Fix a positive integer $L\ge 3|P|$ and pad each
-marker-to-marker path to length $L$ by repeating its last state. The switch
-equation holds at those repetitions because both differences vanish.
+The bridges agree at their shared endpoints.
 
-Concatenating the padded paths gives one switch walk at the original radius
-$r$. For $0\le s<L$, its pulled-back centre at time $iL+s$ is
-$z_i+f_{i,s}$ with all $f_{i,s}$ in a fixed finite set $E$. For example,
-take the sum of $\operatorname{center}(P)$ and
-$\{0,d,d-V,d-W,d-V-W\}$. These are the possible offsets of the successive
-common-source paths and the padded terminal markers, relative to the
-beginning of the block.
+Concatenating these length-$K$ blocks, with $K=3L$, gives one switch walk
+at the original radius $r$. For $0\le s<K$, its pulled-back centre at
+time $iK+s$ is $z_i+f_{i,s}$ with all $f_{i,s}$ in the finite set
+$E=\{0,d,d-V\}+\operatorname{center}(P)$. The three translations are
+the possible starts of bridges relative to $z_i$.
 
-Fix a lag $j=q_0 L+\rho$, $0\le\rho<L$. Along a pair of times at this
+Fix a lag $j=q_0 K+\rho$, $0\le\rho<K$. Along a pair of times at this
 lag, the block index rises by $k=q_0$ or $k=q_0+1$. For fixed $k$,
 $$
 z_{i+k}-z_i=k d
@@ -169,6 +176,18 @@ four tile displacements for each $k$, and $|D_j|\le 8|E-E|$ for all
 $j$. The $z_i$ are pairwise distinct, since an equality would put a
 positive integer multiple of $d$ in the integer span of $V,W$.
 The finitely many values of $\operatorname{center}(u_i)$ then ensure
-that the markers have infinite range. The converse would give
-`HasBoundedLagWalk n r` from bounded coset membership at
-the same radius.
+that the markers have infinite range.
+[Lean tile sequence and lag bounds](../TDCSG/CriticalRadius/LagTile.lean) ·
+[Lean concatenation and converse](../TDCSG/CriticalRadius/LagThreshold.lean)
+
+## Critical and supercritical radii
+
+For every order with an infinite group at some radius, all $r>r_c(n)$
+admit a bounded lag walk. At $r=r_c(n)$ the existence of such a walk is
+equivalent to attainment of the bounded coset and small difference thresholds.
+At orders $5,8,10,12$, the quartic chord returns attain these thresholds.
+At each of these orders a bounded lag walk exists exactly at the radii with an
+infinite group, namely $[r_c(n),\infty)$.
+[Bounded coset threshold](coset-threshold.md) ·
+[Lean quartic chord returns](../TDCSG/CriticalRadius/QuarticReturns.lean) ·
+[Lean lag threshold consequences](../TDCSG/CriticalRadius/LagThreshold.lean)
