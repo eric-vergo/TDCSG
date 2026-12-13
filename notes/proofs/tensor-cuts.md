@@ -23,3 +23,22 @@ At a finite threshold a closed bit detects attainment.
 For an affine translate of a finite abelian group code $C$, the cut
 rank times $|C|$ equals the product of the cardinalities of the two
 projections of $C$. Consistent arrow phase equations are an instance.
+
+## Uniform cut profile
+
+Let $Y$ be a real shared tensor and $Y=Z+G+E$ obey the two-error
+hypotheses. Allow $Z$ to be a sum of $m$ complex tensors, each bounded
+on every site cut by the corresponding rank of one fixed shared
+tensor $T$. This includes independent choices of pointwise linear maps
+on $T$, with all occurrences at a site grouped. If the retained
+fraction $\rho$ of the two-error theorem is positive, the target bound is
+
+$$
+w(Y) \le w(T) + \Delta(\operatorname{sites}(Y))\log_2(m/\rho).
+$$
+
+In particular, when $T$ is a wire product its cost is weighted length.
+For a sequence of approximations to powers, fixed target sites, negligible
+bits of denominator per congruence bit, vanishing relative norm error
+and subexponentially many summands imply a lower bound of $w(Y)$ per
+copy in the limit.
