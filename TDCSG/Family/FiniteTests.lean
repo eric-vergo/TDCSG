@@ -153,7 +153,7 @@ private theorem exists_diskTest_support {n : ℕ} (hn : n ≠ 0) (r : ℝ) (p : 
 
 /-- If a set admits a strictly smaller enclosing disk, its radius-`r` disk can be moved
 away from its center by an arbitrarily small amount. -/
-private theorem exists_nearby_enclosing_center {A : Set ℂ} {p b : ℂ} {r s ε : ℝ}
+theorem exists_nearby_enclosing_center {A : Set ℂ} {p b : ℂ} {r s ε : ℝ}
     (hA : A ⊆ closedBall p r) (hB : A ⊆ closedBall b s) (hs : s < r) (hε : 0 < ε) :
     ∃ q ∈ ball p ε, q ≠ p ∧ A ⊆ closedBall q r := by
   obtain ⟨c, hcp, hc⟩ : ∃ c : ℂ, c ≠ p ∧ A ⊆ closedBall c r := by
