@@ -101,7 +101,9 @@ private theorem frameChain_of_near_valid_word {s : ℝ} {w : List Letter} {p b :
     have hjump : FrameChain n R ε x q 1 :=
       .jump hx hqi ((dist_triangle x p q).trans_lt (by linarith))
     have hturn : FrameChain n R ε q (l.glob n q) (l.factor n) :=
-      .frame hqi ⟨[l], ⟨hq, hq, trivial⟩, fun z ↦ by simp only [globalWord, Letter.glob]; ring⟩
+      .frame hqi ⟨[l], ⟨hq, hq, trivial⟩, fun z ↦ by
+        simp only [globalWord, Letter.glob]
+        ring⟩
     obtain ⟨β, c, -, hβ⟩ := exists_reachableFrame_of_wordValid hn hw.2.2
     have hcomp (z : ℂ) : globalWord n (l :: w) z =
         (β * l.factor n) * z + (β * (l.center - l.factor n * l.center) + c) := by

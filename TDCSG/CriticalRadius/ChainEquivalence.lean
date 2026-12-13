@@ -35,7 +35,8 @@ theorem forall_gt_mem_closure_orbit_iff_forall_isCompact_invariant
     (∀ s > criticalRadius n, y ∈ closure (orbit n n s s x)) ↔
       ∀ U : Set ℂ, IsCompact U →
         IsCompact ({z : ℂ | (orbit n n (criticalRadius n) (criticalRadius n) z).Infinite} \ U) →
-        (∀ z ∈ U, orbit n n (criticalRadius n) (criticalRadius n) z ⊆ U) → x ∈ U → y ∈ U := by
+        (∀ z ∈ U, orbit n n (criticalRadius n) (criticalRadius n) z ⊆ U) →
+        x ∈ U → y ∈ U := by
   constructor
   · intro h
     obtain ⟨α, hα⟩ := exists_factor_frameChain_of_forall_gt_mem_closure_orbit hx h
@@ -89,7 +90,8 @@ is the intersection of all relatively clopen orbit-invariant sets containing the
 theorem iInter_closure_orbit_eq_sInter_isCompact_invariant
     (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite) :
     (⋂ s > criticalRadius n, closure (orbit n n s s x)) =
-      ⋂₀ {U : Set ℂ | U ⊆ {z | (orbit n n (criticalRadius n) (criticalRadius n) z).Infinite} ∧
+      ⋂₀ {U : Set ℂ |
+        U ⊆ {z | (orbit n n (criticalRadius n) (criticalRadius n) z).Infinite} ∧
         IsCompact U ∧
         IsCompact ({z | (orbit n n (criticalRadius n) (criticalRadius n) z).Infinite} \ U) ∧
         (∀ z ∈ U, orbit n n (criticalRadius n) (criticalRadius n) z ⊆ U) ∧ x ∈ U} := by

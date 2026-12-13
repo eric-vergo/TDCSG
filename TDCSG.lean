@@ -332,8 +332,10 @@ public import TDCSG.Family.Spin
 public import TDCSG.Family.SpinDegree
 public import TDCSG.Family.SpinException
 public import TDCSG.Family.SpinFive
+public import TDCSG.Family.SpinHeight
 public import TDCSG.Family.SpinIntegral
 public import TDCSG.Family.SpinKernel
+public import TDCSG.Family.SpinLabel
 public import TDCSG.Family.SpinLift
 public import TDCSG.Family.SpinMatrix
 public import TDCSG.Family.SpinPath
