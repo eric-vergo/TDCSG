@@ -84,7 +84,8 @@ theorem GenericShift.crossing_vertices {u x : ℂ} (hu : GenericShift u) {i j : 
     · exact ⟨_, ha.add_basis (he hj), by rw [map_add, proj_basis]⟩
     · have hj' : gridHeight u x j = ((a + basis i) j : ℝ) := by
         simpa [basis_apply, hij.symm] using he hj
-      exact ⟨_, (ha.add_basis (he hi)).add_basis hj', by rw [map_add, map_add, proj_basis, proj_basis]⟩
+      exact ⟨_, (ha.add_basis (he hi)).add_basis hj',
+        by rw [map_add, map_add, proj_basis, proj_basis]⟩
 
 /-- Every generic crossing gives a unit rhomb with four Penrose vertices. -/
 theorem GridCrossing.exists_gridRhomb {u x : ℂ} (hx : GridCrossing u x) (hu : GenericShift u) :

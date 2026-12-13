@@ -35,14 +35,15 @@ theorem gridClosed_ceil (u x : ℂ) : GridClosed u x (fun i ↦ ⌈gridHeight u 
   exact ⟨by linarith [Int.ceil_lt_add_one (gridHeight u x i)], Int.le_ceil _⟩
 
 theorem gridClosed_finite (u x : ℂ) : {a : Label | GridClosed u x a}.Finite := by
-  refine (Set.Finite.pi' (fun i ↦ Set.finite_Icc ⌈gridHeight u x i⌉ ⌊gridHeight u x i + 1⌋)).subset ?_
+  refine (Set.Finite.pi' fun i ↦
+    Set.finite_Icc ⌈gridHeight u x i⌉ ⌊gridHeight u x i + 1⌋).subset ?_
   intro a ha i
   exact ⟨Int.ceil_le.mpr (ha i).2, Int.le_floor.mpr (by linarith [(ha i).1])⟩
 
 /-- The physical projection of each incident label is within five of the scaled point. -/
 theorem GridClosed.norm_proj_sub_le {u x : ℂ} {a : Label} (ha : GridClosed u x a) :
     ‖proj a - 5 / 2 * x‖ ≤ 5 := by
-  rw [← realProj_gridHeight, proj_apply, realProj, ← Finset.sum_sub_distrib]
+  rw [← realProj_gridHeight u x, proj_apply, realProj, ← Finset.sum_sub_distrib]
   refine (norm_sum_le _ _).trans (le_trans (Finset.sum_le_sum
     (g := fun _ ↦ (1 : ℝ)) fun i _ ↦ ?_) (by norm_num))
   rw [← sub_mul, norm_mul, norm_dir, mul_one, ← ofReal_intCast, ← ofReal_sub, norm_real,
@@ -71,7 +72,8 @@ theorem eventually_gridClosed (u x : ℂ) :
 noncomputable def gridStripPlane (n : ℤ) (t : ℝ) : ℝ := n * t - n * ((n : ℝ) - 1) / 2
 
 private theorem line_le (t : ℝ) (n : ℤ) :
-    gridStripPlane n t ≤ gridStripPlane ⌈t⌉ t ∧ (gridStripPlane n t = gridStripPlane ⌈t⌉ t ↔ n - (1 : ℝ) ≤ t ∧ t ≤ n) := by
+    gridStripPlane n t ≤ gridStripPlane ⌈t⌉ t ∧
+      (gridStripPlane n t = gridStripPlane ⌈t⌉ t ↔ n - (1 : ℝ) ≤ t ∧ t ≤ n) := by
   have hlo := Int.le_ceil t
   have hhi := Int.ceil_lt_add_one t
   have hdiff : gridStripPlane ⌈t⌉ t - gridStripPlane n t =
