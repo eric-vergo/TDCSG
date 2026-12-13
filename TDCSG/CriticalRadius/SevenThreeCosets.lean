@@ -53,6 +53,57 @@ private theorem sum_representative_difference {A : Finset ℂ} {b b₀ : ℂ} (h
       simp [hne]
     · simp
 
+/-- An alternating order-seven switch walk that uses all seven directions requires at least
+four coset representatives for any covering subgroup with a proper integer height. -/
+theorem four_le_card_dense_coset_cover_of_all_directions {a c : ℕ → ℂ} {k : ℕ → Fin 7}
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hswitch : ∀ i, c (i + 1) ≠ c i)
+    (hdir : ∀ i, a (i + 1) - a i = (c (i + 1) - c i) * ζ ^ (k i : ℕ))
+    (hsurj : Function.Surjective k) : 4 ≤ A.card := by
+  classical
+  by_contra! hA
+  choose i hi using fun j : Fin 6 ↦ hsurj j.castSucc
+  choose b hb hoffset using hcoset
+  let J := ↥(A.erase (b 0))
+  let U (j : J) : ℂ := (j : ℂ) - b 0
+  let m (i : ℕ) (j : J) : ℤ := if (j : ℂ) = b i then 1 else 0
+  have hsum (i : ℕ) : ∑ j : J, m i j • U j = b i - b 0 :=
+    sum_representative_difference (b₀ := b 0) (hb i)
+  have hcoeff (j : Fin 6) : ∃ e : J → ℤ, 2 * ζ ^ (j : ℕ) - ∑ t : J, e t • U t ∈ H := by
+    let e (t : J) := m (i j + 1) t - m (i j) t
+    have hrep : ∑ t : J, e t • U t = b (i j + 1) - b (i j) := by
+      calc
+        _ = ∑ t : J, (m (i j + 1) t • U t - m (i j) t • U t) :=
+          Finset.sum_congr rfl fun t _ ↦ sub_zsmul _ _ _
+        _ = _ := by rw [Finset.sum_sub_distrib, hsum, hsum]; ring
+    have hmem : a (i j + 1) - a (i j) - ∑ t : J, e t • U t ∈ H := by
+      convert H.sub_mem (hoffset (i j + 1)) (hoffset (i j)) using 1
+      rw [hrep]
+      ring
+    rw [hdir (i j), hi j, Fin.val_castSucc] at hmem
+    rcases center_difference (hcenter (i j)) (hcenter (i j + 1)) (hswitch (i j)) with hs | hs
+    · exact ⟨e, hs ▸ hmem⟩
+    · refine ⟨fun t ↦ -e t, ?_⟩
+      convert H.neg_mem (hs ▸ hmem) using 1
+      simp only [neg_zsmul, Finset.sum_neg_distrib]
+      ring
+  choose e he using hcoeff
+  let Z (j : Fin 6) : H := ⟨2 * ζ ^ (j : ℕ) - ∑ t : J, e j t • U t, he j⟩
+  have hscaled : LinearIndependent ℚ (fun j : Fin 6 ↦ 2 * ζ ^ (j : ℕ)) :=
+    linearIndependent_seven_zeta_pow.map_injOn (LinearMap.mulLeft ℚ 2)
+      (mul_right_injective₀ (two_ne_zero' ℂ)).injOn
+  have hind : LinearIndependent ℤ (fun j ↦ (Z j : ℂ) + ∑ t : J, e j t • U t) := by
+    simpa [Z] using hscaled.restrict_scalars' ℤ
+  have hbound := card_le_three_add_card_of_proper_height h hproper U Z e hind
+  have hJ : Fintype.card J ≤ 2 := by
+    rw [Fintype.card_coe, Finset.card_erase_of_mem (hb 0)]
+    omega
+  simp only [Fintype.card_fin] at hbound
+  omega
+
 /-- At radii at most `1.7`, a finite cover of an infinite-range order-seven switch walk by
 translates of a dense subgroup with a proper integer height needs at least four representatives. -/
 theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {A : Finset ℂ}
@@ -65,7 +116,6 @@ theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     4 ≤ A.card := by
   classical
-  by_contra! hA
   obtain ⟨x, y, hxyinj, hsub, hxy⟩ :=
     exists_injective_switch_walk_in_range (n := 7) (by decide) hinf hcenter hactive hstep
   have hdata (i : ℕ) : ∃ j : ℕ, a j = x i ∧ c j = y i := by
@@ -92,47 +142,10 @@ theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {
     intro he
     have hxe : x (i + 1) = x i := by simpa [he, sub_eq_zero] using hdir i
     exact Nat.succ_ne_self i (hxyinj (Prod.ext hxe he))
-  have hrange :=
-    range_eq_univ_of_dense_coset_switch_walk hr h hdense hproper hxinf hxcoset hy hswitch hx hdir
-  have hsurj := range_eq_univ.1 hrange
-  choose i hi using fun j : Fin 6 ↦ hsurj j.castSucc
-  choose b hb hoffset using hxcoset
-  let J := ↥(A.erase (b 0))
-  let U (j : J) : ℂ := (j : ℂ) - b 0
-  let m (i : ℕ) (j : J) : ℤ := if (j : ℂ) = b i then 1 else 0
-  have hsum (i : ℕ) : ∑ j : J, m i j • U j = b i - b 0 :=
-    sum_representative_difference (b₀ := b 0) (hb i)
-  have hcoeff (j : Fin 6) : ∃ e : J → ℤ, 2 * ζ ^ (j : ℕ) - ∑ t : J, e t • U t ∈ H := by
-    let e (t : J) := m (i j + 1) t - m (i j) t
-    have hrep : ∑ t : J, e t • U t = b (i j + 1) - b (i j) := by
-      calc
-        _ = ∑ t : J, (m (i j + 1) t • U t - m (i j) t • U t) :=
-          Finset.sum_congr rfl fun t _ ↦ sub_zsmul _ _ _
-        _ = _ := by rw [Finset.sum_sub_distrib, hsum, hsum]; ring
-    have hmem : x (i j + 1) - x (i j) - ∑ t : J, e t • U t ∈ H := by
-      convert H.sub_mem (hoffset (i j + 1)) (hoffset (i j)) using 1
-      rw [hrep]
-      ring
-    rw [hdir (i j), hi j, Fin.val_castSucc] at hmem
-    rcases center_difference (hy (i j)) (hy (i j + 1)) (hswitch (i j)) with hs | hs
-    · exact ⟨e, hs ▸ hmem⟩
-    · refine ⟨fun t ↦ -e t, ?_⟩
-      convert H.neg_mem (hs ▸ hmem) using 1
-      simp only [neg_zsmul, Finset.sum_neg_distrib]
-      ring
-  choose e he using hcoeff
-  let Z (j : Fin 6) : H := ⟨2 * ζ ^ (j : ℕ) - ∑ t : J, e j t • U t, he j⟩
-  have hscaled : LinearIndependent ℚ (fun j : Fin 6 ↦ 2 * ζ ^ (j : ℕ)) :=
-    linearIndependent_seven_zeta_pow.map_injOn (LinearMap.mulLeft ℚ 2)
-      (mul_right_injective₀ (two_ne_zero' ℂ)).injOn
-  have hind : LinearIndependent ℤ (fun j ↦ (Z j : ℂ) + ∑ t : J, e j t • U t) := by
-    simpa [Z] using hscaled.restrict_scalars' ℤ
-  have hbound := card_le_three_add_card_of_proper_height h hproper U Z e hind
-  have hJ : Fintype.card J ≤ 2 := by
-    rw [Fintype.card_coe, Finset.card_erase_of_mem (hb 0)]
-    omega
-  simp only [Fintype.card_fin] at hbound
-  omega
+  have hrange := range_eq_univ_of_dense_coset_switch_walk hr h hdense hproper hxinf hxcoset hy
+    hswitch hx hdir
+  exact four_le_card_dense_coset_cover_of_all_directions h hproper hxcoset hy hswitch hdir
+    (range_eq_univ.1 hrange)
 
 /-- At radii at most `1.7`, an infinite-range order-seven switch walk visits at least four
 cosets of every dense subgroup with a proper integer height. -/
