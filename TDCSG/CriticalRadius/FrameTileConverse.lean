@@ -140,18 +140,27 @@ private theorem isIntegral_determinant {v w : ℂ} (hv : IsIntegral ℤ v) (hw :
   rw [he]
   exact isIntegral_I.mul ((hv.mul (isIntegral_conj hw)).sub ((isIntegral_conj hv).mul hw))
 
-private theorem eq_smul_add_smul_of_determinant_ne_zero {v w z : ℂ}
+/-- Determinant ratios give the real coordinates of a vector in a nonparallel pair. -/
+theorem eq_smul_add_smul_of_determinant_ne_zero {v w z : ℂ}
     (h : determinant v w ≠ 0) :
     z = (determinant z w / determinant v w) • v + (determinant v z / determinant v w) • w := by
   apply Complex.ext <;> simp only [add_re, add_im, smul_re, smul_im, smul_eq_mul] <;>
     field_simp <;> unfold determinant <;> ring
 
+/-- Pairing a real linear combination with either side extracts the other side's coefficient. -/
+theorem determinant_smul_add_smul (v w : ℂ) (a b : ℝ) :
+    determinant (a • v + b • w) w = a * determinant v w ∧
+      determinant v (a • v + b • w) = b * determinant v w := by
+  constructor <;> simp only [determinant, smul_re, smul_im, add_re, add_im] <;> ring
+
 private theorem determinant_zsmul_add_zsmul (v w : ℂ) (i j : ℤ) :
     determinant (i • v + j • w) w = (i : ℝ) * determinant v w ∧
       determinant v (i • v + j • w) = (j : ℝ) * determinant v w := by
-  constructor <;>
-    simp only [determinant, zsmul_eq_mul, mul_re, mul_im, add_re, add_im, intCast_re,
-      intCast_im, zero_mul, sub_zero] <;> ring
+  simpa only [Int.cast_smul_eq_zsmul] using determinant_smul_add_smul v w i j
+
+/-- Pairing a vector with its quarter-turn gives twice its squared norm. -/
+theorem determinant_I_mul (v : ℂ) : determinant v (I * v) = 2 * normSq v := by
+  simp [determinant, mul_re, mul_im, normSq_apply]
 
 /-- Two nonparallel vectors and a displacement of infinite order modulo their integer span
 generate a subgroup with a proper displacement coefficient. The kernel is the integer span
@@ -379,9 +388,7 @@ theorem exists_frameTile_with_proper_height_of_infinite_orbit {n : ℕ} {r : ℝ
     -- coordinates, then replace this auxiliary side by zero.
     have hw : IsIntegral ℤ (I * v) := isIntegral_I.mul (hv.isIntegral hn)
     have hdet : determinant v (I * v) ≠ 0 := by
-      have he : determinant v (I * v) = 2 * normSq v := by
-        simp [determinant, mul_re, mul_im, normSq_apply]
-      rw [he]
+      rw [determinant_I_mul]
       exact mul_ne_zero (by norm_num) (fun h ↦ hvne (normSq_eq_zero.1 h))
     obtain ⟨d, a, b, hd, hdlt, ha, _, he, hb, hne⟩ :=
       exists_small_displacement hn hp (hv.isIntegral hn) hw hdet hε

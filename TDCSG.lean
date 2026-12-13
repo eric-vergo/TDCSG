@@ -108,6 +108,7 @@ public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenTwoCosetThreshold
 public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper
+public import TDCSG.CriticalRadius.ShortHeightTile
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SliceChord
 public import TDCSG.CriticalRadius.SliceOrders
