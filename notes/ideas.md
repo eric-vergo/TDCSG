@@ -638,40 +638,19 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    linear relation in the transcendental $h$, so first $k$ and then
    the contact separation $|c-d|$ should be common to all bends.
 
-   **Full invariance with at least three supported heights.** The
-   following argument remains to be formalized. Choose a seed $p$ whose
-   short shifts lie along a unit vector $V$ and whose full orbit
-   is dense in $K$. Suppose a normalized width support in the class of
-   $-\operatorname{Im}(p/V)$ has at least three heights. Lean gives
-   [no overlaps and at most one algebraic contact at each point](segment-crossings.md#three-or-more-supported-heights).
-   Thus the segments have no bends. Merge collinear segments that meet.
-   No isolated point can occur. A dense infinite strict orbit would
-   have to visit it and then consist entirely of isolated points by
-   local reversibility, but a finite union of segments has only
-   finitely many isolated points. Thus in a small closed ball about
-   each point, $K$ is a segment extending on one side at an endpoint
-   and on both sides elsewhere.
-
-   At a straight interior point $z$ with algebraic contact $c$, the
-   segment cannot be tangent to the circle. Its direction is parallel
-   to $\alpha V$ for a limiting multiplier $\alpha$, so tangency would
-   give $z=c\pm iR\alpha V$, contradicting the
-   [affine criterion](strict-thickening.md#algebraicity-in-the-segment-case).
-   One side therefore enters the disk. At an endpoint, strict rotations
-   and their local inverses preserve the property of being an endpoint.
-   There are only finitely many endpoints, so the strict orbit is finite.
-   The [nearby contact theorem](../TDCSG/Family/StrictInterior.lean)
-   places the adjacent segment in the unique closed contact disk near
-   the endpoint. Strict convexity puts its short open part inside.
-
-   Every equality test along a finite active word at $z$ pulls back
-   to the same contact centre. All tests should therefore hold strictly
-   on a short part of the same side of $K$. Closedness would put the
-   word endpoint in $K$, giving full invariance. The disjoint closed
-   sets of points with a given limiting multiplier would give a
-   locally constant label on $K$, multiplied by the rotation factor
-   under every active move, including boundary moves. What
-   restrictions would this impose on the collection of segments?
+   **Uniform trapping near a rigid minimal set.** The
+   [segment invariance theorem](segment-invariance.md) gives full invariance,
+   a common supercritical line cover and uniform spin return restrictions
+   from points of a rigid set $K$. Three or more supported heights force this
+   case at a transcendental critical radius. Extend these bounds to seeds
+   near $K$ by [transferring each frame](../TDCSG/Family/FrameReturn.lean)
+   to a nearby point of $K$ at a slightly larger radius. The return
+   displacement changes by at most twice the distance between the seeds,
+   and the endpoint changes by one of finitely many rotations of their
+   difference. This gives a route to uniform spin restrictions and
+   finite line covers for individual nearby seeds. If every minimal set
+   is rigid, can compactness of a set of seeds covered by these neighborhoods
+   give a common larger radius?
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
