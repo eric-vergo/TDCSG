@@ -3,9 +3,10 @@
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 Let $K$ be the field of real algebraic numbers and $R$ the equal-disk
-critical radius at an order $n\ne 0$. Consider an infinite switch walk in
-the closed disk of radius $R$ about its phase $p$. Suppose its centres
-$a_i$ visit finitely many lines parallel to a unit direction $V$. Set
+critical radius at an order $n\ne 0$. Consider a switch walk that visits
+infinitely many distinct positions in the closed disk of radius $R$ about
+its phase $p$. Suppose its centres $a_i$ lie on finitely many lines parallel
+to a unit direction $V$. Set
 $$
  y_i=\operatorname{Im}((a_i-p)/V),\qquad
  b(y)=\sqrt{R^2-y^2}\quad (|y|\le R).
@@ -64,7 +65,8 @@ widths already provide clearance, and the slices away from boundary contact
 have a uniform margin on a tail. With finitely many slices, one common
 transverse shift and a small radius decrease preserve an infinite component,
 contradicting criticality.
-[Weak inward persistence](../TDCSG/CriticalRadius/IntervalInwardCutoff.lean) ·
+[Weak inward persistence](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean) ·
+[Radius cutoff](../TDCSG/CriticalRadius/IntervalInwardCutoff.lean) ·
 [Boundary slice forcing](../TDCSG/CriticalRadius/SliceRelation.lean) ·
 [Inward velocities](inward-velocities.md)
 
