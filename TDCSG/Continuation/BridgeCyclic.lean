@@ -111,7 +111,8 @@ theorem arc_zero (n : ℕ) (c x : ℂ) (k : ℕ) : arc n c x k 0 = x := by
   simp [arc]
 
 theorem arc_one (n : ℕ) (c x : ℂ) (k : ℕ) : arc n c x k 1 = turn n c k x := by
-  simp only [arc, turn, Letter.factor, ← Complex.exp_nat_mul, show (1 : unitInterval).val = 1 from rfl]
+  simp only [arc, turn, Letter.factor, ← Complex.exp_nat_mul,
+    show (1 : unitInterval).val = 1 from rfl]
   push_cast
   congr 3
   ring

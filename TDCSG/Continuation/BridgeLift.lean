@@ -61,10 +61,10 @@ theorem entire (γ : Path x y) {f : ℂ → ℂ} (hf : ∀ w, AnalyticAt ℂ f w
     Lift γ f f := by
   have ha : AnalyticOnNhd ℂ f univ := fun z _ ↦ hf z
   refine ⟨f, f, hf _, hf _, rfl, rfl, ?_, ?_⟩
-  exact ⟨⟨fun t ↦ of (hf (γ t)), (continuous_sectionOf ha).comp
-    (γ.continuous.subtype_mk (fun _ ↦ mem_univ _))⟩,
-    of_congr γ.source _ _, of_congr γ.target _ _⟩
-  exact fun _ ↦ rfl
+  · exact ⟨⟨fun t ↦ of (hf (γ t)), (continuous_sectionOf ha).comp
+      (γ.continuous.subtype_mk (fun _ ↦ mem_univ _))⟩,
+      of_congr γ.source _ _, of_congr γ.target _ _⟩
+  · exact fun _ ↦ rfl
 
 private theorem rep {e : Element} (h : e.base = x) :
     ∃ (f : ℂ → ℂ) (hf : AnalyticAt ℂ f x), e = of hf := by

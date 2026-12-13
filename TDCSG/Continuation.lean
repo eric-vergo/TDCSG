@@ -27,6 +27,13 @@ public import TDCSG.Continuation.AttainmentRecenter
 public import TDCSG.Continuation.AttainmentTransfer
 public import TDCSG.Continuation.AttainmentUpper
 public import TDCSG.Continuation.AttainmentWalk
+public import TDCSG.Continuation.Bridge
+public import TDCSG.Continuation.BridgeAlgebra
+public import TDCSG.Continuation.BridgeCyclic
+public import TDCSG.Continuation.BridgeInverse
+public import TDCSG.Continuation.BridgeLift
+public import TDCSG.Continuation.BridgeObservable
+public import TDCSG.Continuation.BridgeTransport
 public import TDCSG.Continuation.CommonTranslations
 public import TDCSG.Continuation.Cost
 public import TDCSG.Continuation.CostExample
@@ -51,6 +58,9 @@ public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.Parameter
 public import TDCSG.Continuation.ParameterDisks
 public import TDCSG.Continuation.ParameterGerm
+public import TDCSG.Continuation.Polynomial
+public import TDCSG.Continuation.PolynomialCode
+public import TDCSG.Continuation.PolynomialHolonomy
 public import TDCSG.Continuation.Radius
 public import TDCSG.Continuation.RadiusEndpoint
 public import TDCSG.Continuation.RadiusLens

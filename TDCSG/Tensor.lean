@@ -1,0 +1,42 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+-/
+module
+
+public import TDCSG.Tensor.Code
+public import TDCSG.Tensor.Cut
+public import TDCSG.Tensor.CutWidth
+public import TDCSG.Tensor.Gaussian
+public import TDCSG.Tensor.GaussianCode
+public import TDCSG.Tensor.GaussianCut
+public import TDCSG.Tensor.GaussianPolar
+public import TDCSG.Tensor.GaussianThreshold
+public import TDCSG.Tensor.Hexagon
+public import TDCSG.Tensor.HexagonVertices
+public import TDCSG.Tensor.HexagonWidth
+public import TDCSG.Tensor.MinorEnergy
+public import TDCSG.Tensor.MinorExistence
+public import TDCSG.Tensor.MinorGrid
+public import TDCSG.Tensor.MinorKernel
+public import TDCSG.Tensor.MinorUpper
+public import TDCSG.Tensor.Orbit
+public import TDCSG.Tensor.OrbitDisk
+public import TDCSG.Tensor.OrbitWeight
+public import TDCSG.Tensor.Perimeter
+public import TDCSG.Tensor.Phase
+public import TDCSG.Tensor.PhaseTaylor
+public import TDCSG.Tensor.RobustCut
+public import TDCSG.Tensor.RobustIdentity
+public import TDCSG.Tensor.RobustLimit
+public import TDCSG.Tensor.RobustWire
+public import TDCSG.Tensor.Shared
+public import TDCSG.Tensor.SharedBlocks
+public import TDCSG.Tensor.SharedEnergy
+public import TDCSG.Tensor.SharedLimit
+public import TDCSG.Tensor.SharedRestriction
+public import TDCSG.Tensor.SharedSum
+public import TDCSG.Tensor.SpectralMatrix
+public import TDCSG.Tensor.SpectralOperations
+public import TDCSG.Tensor.Stadium
+public import TDCSG.Tensor.StadiumWidth

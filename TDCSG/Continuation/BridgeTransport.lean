@@ -79,7 +79,7 @@ def push (a : Motion n r x y) (hn : n ≠ 0) (e : Element) : Element :=
 theorem push_at_source (p : HolGerm x) :
     push a hn ⟨x, p⟩ = ⟨y, a.transport p⟩ := by
   obtain ⟨f, hf, rfl⟩ := p.exists_rep
-  show of (back_at a hn hf) = of (a.back_analytic hf)
+  change of (back_at a hn hf) = of (a.back_analytic hf)
   generalize_proofs h
   revert h
   rw [a.act_src]
