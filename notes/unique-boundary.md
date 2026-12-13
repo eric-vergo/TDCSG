@@ -72,14 +72,15 @@ width hypotheses the **original** ray has disjoint limiting continuations.
 At prime power orders their positive tails even have disjoint sets of
 pulled-back centers.
 
-There is also a [result without the width hypothesis](../TDCSG/CriticalRadius/PreferredLimits.lean).
-At a transcendental critical radius every preferred ray and every limit of
-such a ray admits disjoint limiting continuations. A preferred ray takes
-shortest paths and breaks ties by a fixed order on the first displacement.
-Given a critical ray on finitely many lines parallel to a unit direction $V$,
-one can choose a preferred replacement from the same initial state on those
-lines. The theorem does not require the two limits to start at the initial
-state of the replacement.
+The [general synchronization theorem](../TDCSG/CriticalRadius/RayLimits.lean)
+gives disjoint limiting continuations at a transcendental critical radius
+for every switch ray and every limit of late shifts. It needs no width,
+line or shortest-path hypothesis. The common starting state may differ
+from the initial state of the original ray. See the
+[argument using recurrent limits](recurrent-rays.md#disjoint-continuations-for-every-critical-ray).
+On finitely many parallel lines one can also choose a
+[preferred replacement](../TDCSG/CriticalRadius/PreferredLimits.lean)
+on those lines from the original initial state.
 
 ## Boundary branches at order seven
 

@@ -141,22 +141,83 @@ radius](../TDCSG/CriticalRadius/ParallelRejoin.lean). If the common
 starting centre is on the boundary, opposite approach sides would
 place it strictly inside the disk, so there is at most one history.
 
-## A possible extension to arbitrary rays
+## Disjoint continuations for every critical ray
 
-For a recurrent ray with uniform bounded synchronization, let $K$ be the
-closure of the centres with one physical label and set $D=K-K$.
-Chaining synchronized blocks could show that each small
-$\delta\in D$ is transported to within a bounded number of steps of
-every sufficiently late centre. The other label is accessible by a
-step from a finite alphabet. Thus one can look for a fixed finite set
-$F$ with $K+\delta\subset K+F$ for all small $\delta\in D$.
+[Uniform synchronization on any critical switch ray forces
+algebraicity](../TDCSG/CriticalRadius/RayLimits.lean). More precisely,
+suppose there are $\varepsilon>0$ and $M,N\in\mathbb N$ such that
+whenever $i,j\ge N$, $c_i=c_j$ and $|a_i-a_j|<\varepsilon$, we can
+advance by $m,k$ steps respectively, with $1\le m,k\le M$, so that
+$$
+c_{i+m}=c_{j+k},\qquad a_{i+m}-a_i=a_{j+k}-a_j.
+$$
+Then $R$ is algebraic over $\mathbb Q$. It also suffices for a single
+limit of late shifts to satisfy this condition.
 
-Partitioning $K$ into small cells would express every difference as a
-fixed translation plus two small differences. This would put $K+D$
-and $D+D$ inside finite unions of translates of $K$. Near zero, only
-translates containing zero can contribute, and each is contained in
-$D$. This would give local closure of $D$ under addition. A relative
-open patch of $D$ inside one of the finitely many translates of $K$
-could then provide a patch of $K$ stable under small $D$-translations.
-The remaining step is to use reversed translated prefixes to realize
-short jumps there and apply the bounded-lag argument.
+Consequently, if $R$ is transcendental, **every critical ray** has two
+limits from a common labelled state whose positive tails share no
+labelled state, even at different indices. This follows from the
+[bounded synchronization alternative](../TDCSG/CriticalRadius/SyncLimits.lean).
+The same conclusion applies to every limit of late shifts. At prime
+power orders [even the pulled-back centres are
+disjoint](../TDCSG/CriticalRadius/DisjointLimits.lean) on the two
+positive tails. The common start may differ from the ray's initial
+state. The proof does not identify the two limits with the continuations
+of the common past constructed above.
+
+### A patch preserved by translations
+
+[Uniform synchronization passes to a recurrent
+limit](../TDCSG/CriticalRadius/PreferredLimits.lean) with the same
+$\varepsilon$ and $M$. On this recurrent ray let
+$K=\overline{\{a_i\mid c_i=c_0\}}$ and $D=K-K$.
+[Chaining matching blocks](../TDCSG/CriticalRadius/UniformSync.lean)
+preserves the difference of the two starting centres. For any later
+index $t$, a matching endpoint occurs between $t$ and $t+M$. Its
+partner is at most one step from the initial physical label. These
+short displacements have finitely many possibilities. Taking closures
+gives a fixed finite $F$ with $K+z\subseteq K+F$ for every
+$z\in D$ of norm below $\varepsilon$.
+
+Applying the inclusion twice puts $x+z+w$ in $K+F+F$ for $x\in K$
+and small $z,w\in D$. Near a fixed $x$, only the closed translates
+containing $x$ can occur. Thus $z+w\in D$ for all sufficiently small
+$z,w\in D$. Now look at a small part of $x+D$ near $x$. Choose a point
+lying in as few of the translates $K+f$, $f\in F$, as possible. Nearby
+points of that part lie in the same translates. Shifting one of these
+translates back and using local addition in $D$ gives a
+[patch of $K$ stable under small differences](../TDCSG/CriticalRadius/SyncStability.lean).
+Every translation between matching labelled blocks of length $M+1$
+belongs to $D$, since these blocks contain the initial label.
+
+### Paths and cosets
+
+Fix a small such translation $z$. Recurrence and injectivity give
+a bound, depending on $z$, on the gap between a matching endpoint
+$u\in[t,t+M]$ and its partner $w$ for every sufficiently late $t$.
+Here $a_w=a_u+z$ and $c_w=c_u$. Inside the stable patch, avoid the
+finitely many boundary circle tests for the first $M$ steps. Follow
+the ray from $t$ to $w$ in either direction as needed. Then traverse
+the translated segment from $u$ back to $t$. The circle tests keep
+this segment active. All intermediate offsets from $a_t$ belong to
+a finite set depending on $z$. Closed disk constraints extend
+[these paths](../TDCSG/CriticalRadius/SyncLift.lean) to nearby
+starts in $K$.
+
+Choose [three small block translations](../TDCSG/CriticalRadius/SyncGenerators.lean)
+$v,w,d$ in a subgroup $H$ with a proper integer height. This means
+there is an additive map $H\to\mathbb Z$ for which bounding both the
+norm and the absolute height leaves finitely many elements. The third
+translation belongs to the real span of the first two and has infinite
+order modulo their integer span. From a fixed start $x$ in the smaller
+patch, use these three translations and their negatives. All
+intermediate centres stay in $x+F'+H$, where $F'$ combines the six
+finite sets of path offsets. The [bounded steps
+lemma](../TDCSG/ForMathlib/BoundedSteps.lean) gives infinitely many
+reachable endpoints within distance $|v|+|w|+|d|$ of $x$. The
+[restricted graph therefore contains a ray](../TDCSG/CriticalRadius/SyncReach.lean).
+Its centres lie in finitely many cosets of $H$, which
+[forces algebraicity](../TDCSG/CriticalRadius/LineWalk.lean).
+
+The argument leaves open whether a transcendental critical radius can
+occur. It gives no uniform synchronization bound for a general ray.

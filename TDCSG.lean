@@ -144,6 +144,7 @@ public import TDCSG.CriticalRadius.RadiusField
 public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.RayFork
 public import TDCSG.CriticalRadius.RayItinerary
+public import TDCSG.CriticalRadius.RayLimits
 public import TDCSG.CriticalRadius.RayOrbitClosure
 public import TDCSG.CriticalRadius.RayRejoin
 public import TDCSG.CriticalRadius.RayResynchronization
@@ -218,8 +219,11 @@ public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.SyncCosets
 public import TDCSG.CriticalRadius.SyncGenerators
+public import TDCSG.CriticalRadius.SyncLift
 public import TDCSG.CriticalRadius.SyncLimits
 public import TDCSG.CriticalRadius.SyncPatch
+public import TDCSG.CriticalRadius.SyncReach
+public import TDCSG.CriticalRadius.SyncStability
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.ThinAnnulus
 public import TDCSG.CriticalRadius.ThreeReflections
