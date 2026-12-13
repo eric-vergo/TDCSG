@@ -237,3 +237,9 @@ one-site ranks are $(2,2,1)$ and $(1,2,2)$. The direct sum gives
 $(3,4,3)$. Exponentiating the normalized integrated log ranks thus
 gives $36^{1/3}$ instead of $2\cdot4^{1/3}$, violating additivity.
 See [the cut calculations and remaining target](proofs/tensor-cuts.md).
+
+[The spectral proofs](proofs/tensor-spectral.md) derive the finite sum
+bound for any spectral point. They also give a Lean counterexample on a
+line. Two adjacent wires of size $q>1$ in separate blocks have integrated
+values $\log_2 q$ each, yet the value of their sum is
+$2\log_2(q+1)>\log_2 q+2$. The span of the three sites is two.
