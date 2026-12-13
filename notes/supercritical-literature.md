@@ -43,7 +43,7 @@ have no such reduction. A point other than the centre already has infinitely man
 images on one circle, even in disjoint disks. The finite set of linear parts used below
 is a substantive assumption. See also [spin coordinates](spin-family.md).
 
-## Internal results and the remaining step
+## Internal results
 
 [Stability](../TDCSG/Supercritical/Stability.lean) treats finite orbits by uniform
 neighbourhood bounds and proves $E(r)\Rightarrow I(r)$ for positive radii.
@@ -58,11 +58,16 @@ The [local periods argument](local-periods.md) concerns short differences in swi
 components. A full straight segment in a frontier below need not be an algebraic chord
 in the terminology of that note.
 
-### Proposed proof of $I(r)\Rightarrow A(s)$ for $2\le r<s$
+### Proof of $I(r)\Rightarrow A(s)$ for $2\le r<s$
 
-This is a proof strategy, separate from the checked descent theorem. It would identify
-the infima for $I,E,A$ whenever the set for $I$ is nonempty. It would settle neither
-density at the common infimum nor its explicit numerical value.
+[Density](../TDCSG/Supercritical/Density.lean) and
+[Equality](../TDCSG/Supercritical/Equality.lean) prove the implication and equality
+of the three infima for $m,n\ge3$ with $\mathrm{lcm}(m,n)\notin\{1,2,3,4,6\}$.
+[Local translations](../TDCSG/Supercritical/LocalShifts.lean),
+[frontier directions](../TDCSG/Supercritical/FrontierDirection.lean),
+[extension to chords](../TDCSG/Supercritical/FrontierChords.lean) and
+[crossing chords](../TDCSG/Supercritical/ChordGeometry.lean) supply the main steps.
+The proof below outlines why the strict radius increase is useful.
 
 1. Let $K$ be a proper orbit closure within $D_s$, and take its frontier inside $U_s$.
    It is relatively closed with empty interior since $K$ is closed. It is nonempty:
@@ -99,6 +104,28 @@ density at the common infimum nor its explicit numerical value.
 The strict inequality $s>r$ enters the uniform word domains. For the endpoint, a
 useful separate question is whether all infinite seeds on the frontier admit infinitely
 many images with one common positive clearance, after a fixed strict change of seed.
+
+## A checked fivefold covering
+
+For $n=5$ the [triangle certificate](../TDCSG/Supercritical/FiveCover.lean)
+works at $r=d_5$. Join the midpoints of the triangle with vertices $-1,0,q$,
+where $q=i\tan(\pi/5)$. With $A,B$ the clockwise generators, read each row
+from left to right.
+
+| Triangle | Moves into $\overline B(0,1/2)$ |
+|---|---|
+| At $-1$ | $B^{-1}A^{-1}B^{-1}ABA$ |
+| At $0$ | Empty word |
+| At $q$ | $BABA^{-1}B^{-1}A^{-1}B^{-1}$ |
+| Central | $B^{-1}A^{-1}B^{-1}$ |
+
+Double all coordinates. In the original coordinates $q=1+2\zeta+2\zeta^3$ for
+$\zeta=\exp(2\pi i/5)$, so every doubled vertex is in $\mathbb Z[\zeta]$.
+The doubled disk has squared radius $80-32\varphi$. The kernel checks all
+vertex tests, including the second move at $q$ where the disk test is an equality.
+Each word is valid and reaches the target on a convex set, so checking the vertices
+suffices. The squared-distance comparisons use the existing
+[cyclotomic model](../TDCSG/CriticalRadius/Five/Cyclotomic.lean).
 
 ## Exact computation of individual orbits
 
