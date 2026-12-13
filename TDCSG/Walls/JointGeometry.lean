@@ -69,7 +69,7 @@ theorem point_injective (hs : CommonSyndrome (r := r) P 0) : Function.Injective 
 
 /-- Even with overlapping charts, the chosen copies are disjoint. -/
 theorem bulk_injective (hs : CommonSyndrome (r := r) P 0)
-    {p : ℂ} (hp : ∀ t, P t ∈ ball p (1/2)) : Function.Injective (bulk P) := by
+    {p : ℂ} (hp : ∀ t, P t ∈ ball p (1 / 2)) : Function.Injective (bulk P) := by
   rintro ⟨a,s⟩ ⟨b,t⟩ h
   by_cases hab : a = b
   · subst b

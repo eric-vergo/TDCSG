@@ -90,17 +90,20 @@ Determine when this finite criterion controls the full disk.
 
 ## 7. How much does a length bound change recovery?
 
-In [the point code](walls-fold-knill-laflamme.md) replace all errors by
-the finite list of disk words of length at most $L$, counting generators
-and inverses. The off-diagonal test concerns collisions between images of
-two points. The diagonal test concerns words $h^{-1}g$ of length at most
-$2L$. At any fixed $L$, remove the finitely many pulled test circles and
-the isolated coincidences of distinct affine branches. Near a remaining
-point, two branches agree everywhere or have disjoint images of a
-sufficiently small ball. Formalize the resulting finite-length codes at
-and above $S=2\sqrt{4-\sqrt5}$. Bound the minimum separation
-of the error images at a prescribed alphabet size, optimizing the point
-placement. How fast must the best tolerance shrink as $L$ increases?
+At any positive radius and every fixed length budget $L$, there are
+point codes in the disk union for all finite alphabet sizes. At fivefold
+order and $r\ge S=2\sqrt{4-\sqrt5}$, the supremum of code diameters tends
+to zero as $L$ increases, even for two sites. Below $S$ one two-site
+code works at every budget. [Finite word balls](walls-finite-errors.md) ·
+[Uniform diameter bound](walls-uniform-access.md)
+
+Find upper and lower bounds on the largest code diameter as a function
+of $L$ and $r$. Separately, fix an alphabet size and maximize the minimum
+separation between error images of distinct logical sites. That measures
+the tolerance of a coordinate readout. Which estimates are uniform in
+$r$ near $S$? The off-diagonal equations concern collisions between
+images of two sites. The diagonal equations concern $h^{-1}g$, whose
+length is at most $2L$.
 
 ## 8. Can a stabilizer move every other point infinitely often?
 
@@ -139,16 +142,48 @@ considering a different Hilbert space.
 
 ## 10. Can one correct address erasure and an unknown word together?
 
-Model the errors as the maps obtained by fixing an address in the
-encoded amplitude table and then applying an arbitrary disk permutation
-to the surviving coordinate. For a fixed address the five logical basis
-symbols in [the three-register code](walls-fold-code.md) give a point code
-up to the common amplitude factor. This gives a necessary test for joint
-recovery. Also check the off-diagonal equations between different
-addresses. Below $S$ try placing all 25 surviving labels on one
-[common-syndrome segment](walls-fold-syndrome.md). Their pairwise disjoint
-orbits could remove cross-address collisions, while the common
-stabilizer makes the diagonal equations independent of the logical
-symbol. Verify injectivity after unfolding and distinguish freely
-chosen placements from the two specific placements in Section 12 of
-[the article](../walls.md#12-what-survives-erasing-an-address).
+For the three-register code, a placement correcting both errors exists
+exactly at $0<r<S$. At $r\ge S$ a single nonzero conditional branch with
+one site per logical basis vector forces the point-code obstruction.
+[Joint correction](walls-joint.md)
+
+Can a different code correct both errors at or above $S$ when logical
+basis states remain superpositions after conditioning on a fixed
+address? Test whether sums of amplitudes at coincident sites can satisfy
+both the within-address and cross-address equations. A general
+superposition obstruction in Section 9 would already apply to a
+nonzero conditional branch as soon as its identity equation makes that
+branch a scalar multiple of an isometry.
+
+## 11. Can a lossless code preserve the vertex graph in one disk orbit?
+
+For a middle-level vertex label $a$, put
+$I(a)=\sum_j a_j\zeta^{2j}$ and
+$\Phi(a)=2(\zeta-\zeta^2)\tau^k I(a)$. The internal coordinate $I(a)$
+is bounded and $|\tau|<1$, so a sufficiently large fixed $k$ puts all
+images near zero. Their differences belong to the unrestricted
+translation module $2(\zeta-\zeta^2)\mathbb Z[\zeta]$. At $r\ge S$,
+verify that all images lie in the orbit of zero and that the map is
+injective on the two middle levels.
+
+Each of the finitely many oriented edge steps gives a prescribed
+translation in the image. Seek a uniform word-length bound per edge
+by realizing these translations with strict tests in a compact
+neighborhood of zero. For a lower bound between coded vertices,
+delete the idle letters and use the congruence modulo two to force
+the resulting global word to be translational. Apply the inverse
+Galois map $\zeta\mapsto\zeta^3$ to compare the length with the
+physical separation of the original vertices. Determine how this
+estimate compares with shortest-path distance in the vertex graph.
+
+For the whole plane, try a Borel choice of chart and retain its
+local offset $u$ by encoding $\Phi(a)+\eta(u)$. Choose a line whose
+direction is parallel to no nonzero displacement in the translation
+module. Each copy with a nontrivial rotational part meets the line in
+at most one point. Remove these countably many intersections from a
+short segment and seek a Borel injection $\eta$ of the offset domain
+into the remaining points. Check injectivity, orbit separation
+between offsets and the edge bound for a fixed offset. This encoding
+would allow a discontinuous coordinate change. The continuous
+translated charts of Section 11 of [the article](../walls.md#11-folding-the-plane-into-the-two-disks)
+can overlap and give a different geometric problem.

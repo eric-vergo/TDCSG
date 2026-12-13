@@ -64,7 +64,8 @@ private theorem placed_ket (i j : Symbol) (t : Fin 25) :
     placed .address (ket j) i (index.symm t) =
       if label i j = t then uniform Symbol else 0 := by
   rw [placed_eq_encode, Patch.encode, Finset.sum_eq_single (j, i)]
-  · simp [ket, patch, place, row, label, Equiv.eq_symm_apply]
+  · simp only [patch, place, row, Fin.isValue, Equiv.refl_apply, Equiv.eq_symm_apply, and_true,
+      ket, ↓reduceIte, one_mul, label]
     exact if_congr Iff.rfl rfl rfl
   · rintro ⟨k, d⟩ _ h
     by_cases he : k = j

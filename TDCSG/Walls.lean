@@ -30,6 +30,8 @@ public import TDCSG.Walls.DeepSideThreshold
 public import TDCSG.Walls.DeepThreshold
 public import TDCSG.Walls.Detour
 public import TDCSG.Walls.Escape
+public import TDCSG.Walls.FiniteErrors
+public import TDCSG.Walls.FiniteErrorsGeometry
 public import TDCSG.Walls.FoldCode
 public import TDCSG.Walls.FoldCodeGeometry
 public import TDCSG.Walls.FoldCodeOrbit
@@ -50,6 +52,8 @@ public import TDCSG.Walls.Growth
 public import TDCSG.Walls.HalfTurn
 public import TDCSG.Walls.Intrinsic
 public import TDCSG.Walls.IntrinsicCost
+public import TDCSG.Walls.JointGeometry
+public import TDCSG.Walls.JointNoise
 public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
 public import TDCSG.Walls.ModelDensity
@@ -102,6 +106,9 @@ public import TDCSG.Walls.RhombStar
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
 public import TDCSG.Walls.Transverse
+public import TDCSG.Walls.UniformAccess
+public import TDCSG.Walls.UniformAccessSeparation
+public import TDCSG.Walls.UniformSeparation
 public import TDCSG.Walls.Visible
 public import TDCSG.Walls.WindowGauge
 public import TDCSG.Walls.WindowLimit
