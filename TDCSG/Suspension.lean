@@ -34,6 +34,7 @@ public import TDCSG.Suspension.PartialSearch
 public import TDCSG.Suspension.Seven
 public import TDCSG.Suspension.Sheets
 public import TDCSG.Suspension.SheetsWords
+public import TDCSG.Suspension.Split
 public import TDCSG.Suspension.Threshold
 public import TDCSG.Suspension.ThresholdBasic
 public import TDCSG.Suspension.Torus
