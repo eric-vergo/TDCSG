@@ -5,11 +5,10 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.UniqueBoundary
-public import TDCSG.Family.FramePair
+public import TDCSG.Family.ContactField
 public import TDCSG.Family.StrictInterior
 import TDCSG.CriticalRadius.LineDichotomy
 import TDCSG.CriticalRadius.SeedThreshold
-import TDCSG.Family.SegmentCrossing
 
 /-!
 # Finite strict orbits on segments
@@ -141,32 +140,9 @@ include hp hV hδ hdir hs hcard htr hz
 every limit of the full seed orbit has at most one algebraic contact center. -/
 theorem subsingleton_algebraic_contacts_of_mem_closure_orbit_of_three_le_card :
     {c : ℂ | IsAlgebraic ℚ c ∧ dist z c = criticalRadius n}.Subsingleton := by
-  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hp⟩
-  obtain ⟨a, b, -, hray, hf, hY⟩ := exists_switch_ray_of_frame_direction hp hV hδ hdir
-  have hVa := (isAlgebraic_criticalRadius_iff_isAlgebraic_frame_height hp hV hδ hdir).1
-  obtain ⟨α, hpow, hα, -⟩ := exists_frame_direction_of_segment hn hδ hdir
-    (show segment ℝ z z ⊆ closure (orbit n n (criticalRadius n) (criticalRadius n) p) by
-      rwa [segment_same, singleton_subset_iff])
-  have hnorm := norm_eq_one_of_pow_eq_one hpow hn
-  have hαa := isAlgebraic_of_pow_eq_one hn hpow
-  have hheight := isAlgebraic_im_sub_of_mem_closure_frameEndpoints hn hVa hδ hdir hα
-  rintro c ⟨hc, hzc⟩ d ⟨hd, hzd⟩
-  have hx : ‖(z - c) / α‖ = criticalRadius n := by
-    rw [norm_div, hnorm, div_one, ← dist_eq_norm, hzc]
-  have hy : IsAlgebraic ℚ ((-((z - c) / α) / V).im - -(p / V).im) := by
-    have hca := isAlgebraic_im (hc.mul (hαa.mul hVa).inv)
-    rw [← div_eq_mul_inv] at hca
-    rw [neg_div, ← div_mul_eq_div_div, neg_im, sub_div, sub_im]
-    convert hca.sub hheight using 1
-    ring
-  have hdiff : IsAlgebraic ℚ ((c - d) / α) := by
-    rw [div_eq_mul_inv]
-    exact (hc.sub hd).mul hαa.inv
-  have hzero := (IsNormalizedWidthSupport.norm_add_eq_iff_of_three_le_card
-    hn hray hV hf hs htr 0 hY hcard hx hy hdiff).mp (by
-      rw [← add_div, sub_add_sub_cancel, norm_div, hnorm, div_one, ← dist_eq_norm, hzd])
-  exact sub_eq_zero.mp ((div_eq_zero_iff.mp hzero).resolve_right
-    (norm_ne_zero_iff.mp (hnorm.trans_ne one_ne_zero)))
+  exact subsingleton_algebraic_contacts_of_mem_closure_orbit_of_sq_notMem_adjoin_frame_height
+    hp hV hδ hdir (sq_notMem_adjoin_frame_height_of_three_le_card hp hV hδ hdir hs hcard htr)
+    htr hz
 
 /-- In the three-height case, a point of the orbit closure lying inside a
 nondegenerate segment of infinite full orbits has infinite strict orbit. -/

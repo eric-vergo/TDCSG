@@ -109,7 +109,9 @@ theorem exists_switch_ray_of_frame_direction
   refine ⟨a, c, h₀, h.toIsSwitchRay, hf, ?_⟩
   rwa [sub_div, sub_im, sub_neg_eq_add, sub_add_cancel]
 
-private theorem exists_switch_ray_of_sq_mem_adjoin_frame_height
+/-- The squared radius belongs to the field of the initial height of a normalized
+switch ray whenever it belongs to the field of the seed height. -/
+theorem exists_switch_ray_of_sq_mem_adjoin_frame_height
     (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
     (hV : ‖V‖ = 1) (hδ : 0 < δ)
     (hdir : ∀ v : ℂ, FrameShift n (criticalRadius n) p v → ‖v‖ < δ → (v / V).im = 0)
@@ -128,6 +130,26 @@ private theorem exists_switch_ray_of_sq_mem_adjoin_frame_height
     simpa only [sub_neg_eq_add, add_sub_cancel_left] using
       F.sub_mem hm (mem_adjoin_simple_self K ((a 0 - p) / V).im)
   exact hle hsq
+
+/-- At a transcendental critical radius, field membership gives two boundary
+heights of opposite signs on a normalized switch ray with algebraic sum of half-widths. -/
+theorem exists_boundary_pair_of_sq_mem_adjoin_frame_height
+    (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
+    (hV : ‖V‖ = 1) (hδ : 0 < δ)
+    (hdir : ∀ v : ℂ, FrameShift n (criticalRadius n) p v → ‖v‖ < δ → (v / V).im = 0)
+    (htr : Transcendental ℚ (criticalRadius n))
+    (hsq : criticalRadius n ^ 2 ∈ K⟮(p / V).im⟯) :
+    ∃ a c : ℕ → ℂ, a 0 = c 0 ∧ IsSwitchRay n (criticalRadius n) p a c ∧
+      (range fun i ↦ ((a i - p) / V).im).Finite ∧
+      ∃ u ∈ boundarySliceHeights (criticalRadius n) p V a,
+      ∃ w ∈ boundarySliceHeights (criticalRadius n) p V a,
+        0 < u ∧ w < 0 ∧ u ^ 2 < criticalRadius n ^ 2 ∧ w ^ 2 < criticalRadius n ^ 2 ∧
+        IsAlgebraic ℚ (√(criticalRadius n ^ 2 - u ^ 2) + √(criticalRadius n ^ 2 - w ^ 2)) := by
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hp⟩
+  obtain ⟨a, c, hzero, h, hf, -, hm⟩ :=
+    exists_switch_ray_of_sq_mem_adjoin_frame_height hp hV hδ hdir hsq
+  exact ⟨a, c, hzero, h, hf, (sq_mem_adjoin_slice_height_iff_exists_boundary_pair
+    hn hV h.infinite_range_pulledBack h.center h.active h.step hf htr 0).mp hm⟩
 
 variable (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
   (hbase : ¬ HasSmallFrameBasis n (criticalRadius n) p)
@@ -185,14 +207,10 @@ theorem isAlgebraic_or_exists_boundary_pair_of_frame_overlap :
               IsAlgebraic ℚ
                 (√(criticalRadius n ^ 2 - u ^ 2) + √(criticalRadius n ^ 2 - w ^ 2)) := by
   refine or_iff_not_imp_left.mpr fun htr ↦ ?_
-  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hp⟩
   obtain ⟨hfin, hsq⟩ := (isAlgebraic_or_sq_mem_adjoin_frame_height_of_frame_overlap
     hp hbase ha hb hab).resolve_left htr
-  refine ⟨hfin, fun V δ hV hδ hdir ↦ ?_⟩
-  obtain ⟨a, c, hzero, h, hf, -, hm⟩ := exists_switch_ray_of_sq_mem_adjoin_frame_height
-    hp hV hδ hdir (hsq V δ hV hδ hdir)
-  exact ⟨a, c, hzero, h, hf, (sq_mem_adjoin_slice_height_iff_exists_boundary_pair
-    hn hV h.infinite_range_pulledBack h.center h.active h.step hf htr 0).mp hm⟩
+  exact ⟨hfin, fun V δ hV hδ hdir ↦ exists_boundary_pair_of_sq_mem_adjoin_frame_height
+    hp hV hδ hdir htr (hsq V δ hV hδ hdir)⟩
 
 /-- Three or more heights in the normalized support of the seed's slice class force
 algebraicity at a frame overlap. -/
