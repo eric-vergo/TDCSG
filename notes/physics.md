@@ -1,0 +1,799 @@
+# What survives a disk rotation? Quasicrystals, quantum records and spectra
+
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+
+**Abstract.** A single fivefold orbit contains locally matched Penrose
+rhombs at four scales while the group is still finite. At the critical
+radius the orbit escapes every bounded internal window. Above it, one
+orbit contains every finite cyclotomic pattern after sufficiently many
+golden contractions. To recover more information we keep the ordered
+disk tests. They localize any infinite-orbit critical seed to arbitrary
+precision, and exact finite localization forces algebraicity. On a
+critical chord the order of six returns distinguishes two paths with
+identical total transport. Their records give a quantum memory with an
+exactly computable loss of coherence beyond its erasure threshold.
+We contrast this recovery problem with the entanglement of permutation
+wires, where a spatial cut detects the onset of infinite orbits even
+in a model with a constant energy gap. Finally we test the lifted
+return and its arithmetic against spectral requirements for the zeta
+zeros. Each test isolates a specific obstruction.
+
+[Illustrated experiments](figures/physics/README.md) ·
+[Questions and proposed tests](physics-directions.md) ·
+[Lean modules](../TDCSG/Physics)
+
+## 1. Three different senses of quasicrystalline order
+
+A screenshot from [Bob Hearn's talk](https://youtu.be/uHyO7eVun08)
+suggests fitting Penrose tiles to a disk orbit. The
+[Gathering 4 Gardner archive](https://www.gathering4gardner.org/g4g-videos/)
+lists *From Twisty-Puzzle Fractals to Penrose Tiles*. Hearn, Kretschmer,
+Rokicki, Streeter and Vergo also mention quasicrystals beyond criticality
+in the [Bridges paper, p. 36](https://archive.bridgesmathart.org/2023/bridges2023-29.pdf#page=8).
+We take the visual observation as motivation. We have no calibrated
+coordinates for the overlay or verified transcript of the spoken claim.
+Below we give independent, reproducible placements.
+
+Put centers at $-1,1$. A forward letter $a,b$ rotates its closed disk
+clockwise by $2\pi/n$ and fixes its exterior. Capitals denote inverses.
+We read left to right. A **valid** word passes the membership test before
+every turn. Inactive letters may be deleted when finding an orbit point.
+Deleting them changes what the same word tests at another input.
+
+For order five write
+$$
+\zeta=e^{2\pi i/5},\quad \varphi=(1+\sqrt5)/2,\quad
+\alpha=1/\varphi,\quad E=\zeta-\zeta^2,\quad O=\mathbb Z[\zeta].
+$$
+Three radii separate the phenomena.
+
+| Radius | What is certified there |
+|---|---|
+| $r_*=\sqrt{79-46\varphi}$ | All six fans and an incompatible control occur. This is a sufficient radius. |
+| $R=\sqrt{3+\varphi}$ | First infinite group and first infinite orbit of zero. |
+| $S=2\sqrt{4-\sqrt5}$ | First complete realization of affine endpoints throughout the disk union. |
+
+![Comparison of finite searches near the fivefold threshold](figures/physics/01-radius.svg)
+
+**Experiment.** At $r_*$ and $R$ the searches through length 48 each
+find 3,181 points including zero. The [proof at the threshold](../TDCSG/CriticalRadius/Five.lean)
+distinguishes the two cases. Finite pictures can agree even when the
+corresponding infinite searches have different outcomes.
+
+### 1.1. A patch with arrows
+
+Set $v_j=2E\alpha^k(-\zeta^3)^j$. Consecutive rays $i,j$ at $c$ give
+the four corners $c,c+v_i,c+v_i+v_j,c+v_j$. The central angles are
+multiples of $36^\circ$. For example at zero with $k=1$, fan A uses
+rays $0,2,4,6$. Three thick rhombs leave $144^\circ$ for a thin one.
+The first two noncentral corners of its first tile are reached by
+`ababb` and `Ab`, the third by `ABABA`. The
+[witness table](proofs/physics-rhombs.md) gives all twenty tiles.
+[Lean](../TDCSG/Physics/Rhomb.lean) verifies the positions and every
+prefix inequality in the real quadratic field, for all $r\ge r_*$.
+
+![The first fan at its actual scale and the six fans magnified for comparison](figures/physics/02-fans.svg)
+
+In [de Bruijn's convention](https://new.math.uiuc.edu/oldnew/quasicrystals/papers/debruijnPenrose.pdf)
+a step changes a vertex index by $(-1)^j$. All indices must lie between
+one and four. On edges joining 2 to 3, the angles meeting at a chosen
+endpoint must agree in being acute or obtuse. Lean checks this local
+rule along with the indices. The witness note gives a **written**
+extension of each fan to a regular pentagrid dual by perturbing its grid
+shifts. Extension ignores the disks.
+
+The distinction matters even at a single center. Fan B replaces ray 6
+by 8 and overlaps A. In [control X](figures/physics/03-control.svg) the
+rays $4,5,8,1$ still have all corners reachable. The two possible central
+indices each force an arrow conflict. One cannot infer the tiles from
+the set of vertices. Even the elementary moving-center graph has no
+four-cycle. Two different lower labels with a common upper neighbor
+differ by $e_i-e_j$, which determines that neighbor uniquely. A drawn
+edge therefore needs its own interpretation.
+
+### 1.2. An internal window and a local orbit theorem
+
+For an integer vector $a$ of length five put
+$w=\sum a_j$, $P=\sum a_j\zeta^j$, $Q=\sum a_j\zeta^{2j}$.
+Every point in the orbit of zero has a unique label with $w=0$ and
+$P$ equal to the point. Indeed the moving frame gives
+$1-2P(n)=\zeta^j(y+1)$ with $w(n)=0$. Shift $e_0-2n-e_j$ cyclically
+to undo the phase. At fixed weight the only rational relation on the
+five powers, their sum, leaves no ambiguity. Fourier orthogonality gives
+
+$$
+w^2+2(|P|^2+|Q|^2)=5\sum a_j^2.
+$$
+
+The physical orbit stays bounded. Bounding the internal coordinate $Q$
+therefore leaves finitely many labels. [The lattice theorem](proofs/physics-lattice.md)
+gives unbounded internal projection exactly for $r\ge R$. Even a finite
+union of translated, rotated and rescaled bounded windows on fixed layers
+then catches only finitely many points. This excludes one fixed window
+description of the whole infinite orbit. It allows new scales for each
+finite observation.
+
+In fact let $p=-E$, $M=2EO$ and
+$$
+A(z)=\bigcup_{i=0}^4\bigl(\zeta^i(z+1)-1+M\bigr).
+$$
+The [local and global orbit theorems](proofs/physics-cloud.md) in Lean give
+$$
+\begin{aligned}
+r>R &\implies
+\operatorname{Orb}_r(p)\cap B(p,r-R)=A(p)\cap B(p,r-R),\\
+r>0,\ z\in D_r &\implies
+\bigl(\operatorname{Orb}_r(z)=A(z)\cap D_r\iff r\ge S\bigr),
+\end{aligned}
+$$
+where $D_r$ is the closed disk union. The local statement allows strict
+tests. At $S$ the global result includes contacts.
+
+Here is the mechanism. The critical chord implements shifts $u=2E\alpha$
+and $\alpha u$ on appropriate subsegments. Going forward by $u$ and back
+by $\alpha u$ implements $\alpha^2u$, so the construction iterates.
+Extra radius permits rotated copies. Four consecutive directions span
+$M$ because $\alpha$ is a unit. Bounded partial sums give short translations
+and subdivision by $1=\alpha+\alpha^2$ keeps the intermediate endpoints
+on a segment. For each $0<\rho<r-R$ the same word for a given displacement
+works wherever both endpoints lie in the closed $\rho$-ball about $p$,
+with a common test radius below $r$. Such uniform access to all small
+translations on a positive ball fails at $R$. At $S$, density lets one
+bring two prescribed endpoints into that ball independently, implement
+the conjugated affine motion there and undo the second approach.
+
+Consequently **every finite** $F\subset O$ occurs as $p+2E\alpha^kF$
+for all sufficiently large $k$ at any fixed $r>R$. Normalizing a connected
+Penrose patch at a vertex puts its edge vectors in $O$. The same argument
+works for incompatible patches. Increased reachability makes the arrow
+test more important.
+
+### 1.3. A word read from time
+
+There is also a canonical one-dimensional structure. On the half-open
+critical chord $(2x-1)E$, $0\le x<1$, the prescribed returns implement
+$x\mapsto\{x+\alpha\}$. The $k$th path takes $5+L_x(k)$ letters, where
+$$
+L_x(k)=\lfloor x+(k+1)\alpha\rfloor-\lfloor x+k\alpha\rfloor .
+$$
+In particular $L_\alpha$ is fixed by $1\mapsto10$, $0\mapsto1$.
+The ones start at $t_j=j+\lfloor(j+1)\alpha\rfloor$, so successive
+blocks have lengths $1+L_\alpha(j)$ and the claimed contents.
+[The Fibonacci proofs](proofs/physics-fibonacci.md) derive the bits
+from legal returns, including ties. Every finite deletion at known
+positions leaves a forward record determining $x$. Distinct intercepts
+disagree whenever the rotation visits a suitable open interval, hence
+arbitrarily far out.
+
+![The two limits at a seam disagree in adjacent positions](figures/physics/08-seam.svg)
+
+**Proposition (written).** In the product closure of the two-sided
+records, deleting a finite set of known sites preserves injectivity
+exactly when the set contains no adjacent pair.
+
+**Proof.** Choose records converging to a proposed element and pass to
+a subsequence whose intercepts converge on the circle. Lift them to
+real numbers near the limit and take one side, allowing equality on the
+right. Each floor in each fixed finite block then has its right value
+or its left limit. The latter is the ceiling minus one, with the constants
+canceling in differences. Both limits occur. For a fixed intercept
+at most one $j$ has $x+j\alpha$ integral. If there is one, the two records
+differ exactly at $j-1,j$. Every $j$ occurs for a suitable intercept.
+For distinct intercepts the infinitely many forward disagreements
+survive the possible two-site corrections. This proves both directions.
+The [formal seam example](../TDCSG/Physics/FibonacciErasure.lean)
+takes $j=0$. Compare the more general theory of
+[asymptotic Sturmian pairs](https://arxiv.org/abs/2011.08112).
+
+### 1.4. Which parts persist in other orders?
+
+For a power basis at orders 7, 8 and 12 the respective extra frequencies
+are $(2,3)$, $3$ and $5$. Including conjugates makes an invertible
+Vandermonde system, giving the same finiteness of bounded labels.
+This alone supplies no orbit lift. At orders 5, 8, 10 and 12
+[the suspension theorem](suspension.md) gives a different uniform result.
+At and above criticality the bottom-edge return of **any** finite gluing
+of unit squares by two permutations can be programmed with finitely
+many words at an irrational slope chosen for the order. For fixed sheet
+count even the placement and word pool are uniform in the gluing.
+The return is selected by the program. Other words can leave the
+section, and the selected path can visit it early.
+
+![Two long order-seven walks and the disk containment test](figures/physics/07-seven.svg)
+
+At seven we have an upper bound. Fold switches as $z\mapsto\zeta_7^k-z$.
+Two even walks of lengths 58,470 and 59,472 end at $P,Q$. The relative
+rotation fixes $c=(P-Q)/(\zeta_7-\zeta_7^6)$. Center the tests near $c$
+by propagating an offset $b$ with alternating sign and the respective
+initial phases. With folded bound $s$, a model disk of radius $R_0$
+fits if $R_0|c|+|c-b|\le r/2-s$. The
+[checked certificate](proofs/physics-seven.md) uses $R_0=1.623576492$,
+$s=0.811787388531$ and $|c-b|\le1.9\cdot10^{-13}$ to give
+$$
+r_c(7)\le 1.623576155885.
+$$
+At this upper bound one orbit closure contains a ball of infinite-orbit
+seeds. At the unknown critical radius, a scaled right turn on a whole
+model disk of radius at least this bound would transport a
+[dense coset walk](dense-coset-walks.md) and force algebraicity.
+There is no passage to that endpoint by rounding the bound.
+
+## 2. What makes a cut visible?
+
+A circle drawn through a cloud of endpoints can also be a test performed
+*before* the endpoint was reached. If the unrestricted prefix acts by
+$z\mapsto uz+b$, then the next test at $c=\pm1$ pulls back to center
+$a=(c-b)/u$. Write $D(w)$ for the finite set of such centers. At positive
+radius the validity region and its frontier are
+
+$$
+V_w=\bigcap_{a\in D(w)}\overline B(a,r),\qquad
+\partial V_w=V_w\cap\bigcup_{a\in D(w)}\partial B(a,r).
+$$
+
+Passing all previous tests makes the physical prefix agree with the
+unrestricted one. Strict inequalities persist locally. Equality excludes
+interior membership. Only the retained pieces of circles matter, and a
+piece can be a single point. A validity boundary alone need not cause
+a jump of the completed physical map.
+
+![Two contacts in the starting plane for an inverse chord word](figures/physics/04-pullback.svg)
+
+For example at $R$, `babABA` takes $(2\varphi-3)E$ to $E$. The seed
+is strictly inside both original disks, yet the last two pulled tests
+are tight. Their intersection with the other constraints still has
+positive area. How many contacts isolate a point?
+
+### 2.1. Approximate and exact localization
+
+**Theorem ([Lean](proofs/physics-boundary.md)).** Let $p$ have infinite
+orbit at $r=r_c(n)$. For any $\varepsilon>0$ one valid word at $p$
+has identity affine action and validity domain contained in
+$B(p,\varepsilon)$. At order seven one may choose such a seed on an
+original boundary.
+
+Take all active centers reached by valid paths at $p$. If a disk of
+radius $s<r$ enclosed them, its center could replay every such path
+at $s$. A finite subcritical orbit and finitely many slopes give
+only finitely many affine frames, contradicting infinitude at $p$.
+By compactness and planar Helly, at most three radius-$s$ constraints
+already have empty intersection. If $q$ passes their full paths at $r$,
+the midpoint identity forces
+$|p-q|^2<4(r^2-s^2)$, since otherwise that midpoint would satisfy all
+three smaller constraints. Choose $s$ close to $r$, retrace each path
+with inverse letters and concatenate. The three-path bound allows
+unbounded word length.
+
+For $n\ne0$, $r>0$, uniform bounded length at every precision is
+equivalent to a single word isolating $p$ exactly. There are finitely
+many words of bounded length. Even allowing negative answers to
+conjugated disk tests gives the same exact criterion. Follow the
+branches actually taken at $p$, including intermediate tests.
+Negative tests in these fixed affine frames are strict. Unless the
+active contacts isolate $p$, moving a short distance toward another
+feasible point preserves the contacts and all strict tests, hence
+the whole branch.
+At most three contacts suffice again, this time with open disks whose
+closed counterparts meet only at $p$. The resulting enclosing center
+and $r^2$ belong to $\mathbb Q(e^{2\pi i/n})$ by the
+[contact theorem](../TDCSG/Family/IsolationContacts.lean).
+Thus exact localization would settle algebraicity for that radius.
+Neither arbitrary precision nor a finite bank separating a fixed sample
+supplies that conclusion.
+
+### 2.2. Turning the strict exterior
+
+Now [change the dynamics](proofs/physics-exterior.md). Rotate only points **strictly outside** the
+disk, fixing its boundary and interior. For the branch taking every
+turn, the same centers give
+$$
+U_w=\mathbb C\setminus\bigcup_{a\in D(w)}\overline B(a,r).
+$$
+This is the complement of a union. It contains every sufficiently
+distant input. Two exterior words agree off a bounded set precisely
+when their unrestricted affine maps agree. Composing rotations of
+opposite angle at different centers yields a nonzero translation for
+$n>1$, hence infinitely many exterior actions at every finite radius.
+
+A run of left turns followed by right turns programs a walk of centers.
+Starting with $p_0=-1$, choose exponents $i,j$ and use between one and
+$n$ letters in each run to realize
+$$
+p_k\longrightarrow p_k+2\zeta_n^i
+\longrightarrow p_{k+1}=p_k+2(\zeta_n^i-\zeta_n^j).
+$$
+Here $\zeta_n=e^{2\pi i/n}$. Repeated turns in one run keep its center,
+while their accumulated phase chooses the direction to the next.
+At five this includes all ten orientations of a rhomb side of length
+$2|1-\zeta|$. The walk is in **test centers**. No physical starting
+point has to trace its edges.
+
+**Exposure theorem ([Lean](../TDCSG/Physics/ExteriorCuts.lean)).**
+For $n>1$ and $r>0$ every unbounded programmed walk produces infinitely
+many distinct circles carrying arcs of discontinuity for the corresponding
+prefix maps through the cutting turn. Indeed scan *all* tests, including
+the intervening right centers. A strict positive record $|a|$ exposes
+$x=a+ra/|a|$. Every earlier center $b$ satisfies
+$|x-b|\ge |a|+r-|b|>r$. The inequalities persist on an arc. Approaching
+from the two sides gives either the preceding image or its nontrivial
+rotation at distance $r$ from the pivot. Unboundedness supplies
+infinitely many records. Subsequent turns can cancel a jump.
+
+The converse intuition that each fresh vertex cuts fails even on a
+matched fan. In coordinates translated so the fan center is zero write
+$d_j=2(1-\zeta)\zeta^j$. The four rays $d_0,\ldots,d_3$ give fan A
+up to similarity. Traverse
+$$
+d_0+d_1,\ d_1,\ d_1+d_2,\ d_2,\ d_2+d_3,\ d_3,\ d_3+d_0,\ d_0,\ 0 .
+$$
+All nine vertices and the eight intervening right centers are
+[distinct](../TDCSG/Physics/HiddenWalk.lean). For every $r\ge R$ the
+[open disks at the four tips and the thin outer corner](../TDCSG/Physics/Hidden.lean)
+cover the closed disk at zero. The short vector $d_3+d_0=\alpha d_4$
+fills the missing fifth direction. The
+[last right disk](../TDCSG/Physics/HiddenBridge.lean), centered at 2,
+is also covered by earlier open disks. Consequently adding the last
+right test and the central test leaves the all-active region unchanged.
+The [explicit replay](proofs/physics-hidden.md) translates the first
+corner to $-1$ and compares the prefix ending in $a^3$ with its
+extension by $b^4a$. [Lean](../TDCSG/Physics/HiddenExterior.lean)
+proves equality of these domains. Other branches may behave differently.
+
+![Exposed exterior cuts and two fresh disks hidden behind earlier tests](figures/physics/09-exterior.svg)
+
+## 3. What cut data determine
+
+A test can split a finite set of orbit points. What is recorded by
+the rank across that split depends on which labels are shared.
+
+### 3.1. Intrinsic information
+
+Take the actual left permutation $f$ and a finite window of one orbit.
+Give each point incoming and outgoing binary ports. Match the outgoing
+bit at $z$ to the incoming bit at $f(z)$, keeping missing ports zero.
+Use amplitude one on compatible assignments. If $a,b$ directed edges
+lie inside the two sides and $c$ cross, the cut matrix has $2^c$ independent
+all-ones blocks of size $2^a\times2^b$ and unused zero rows or columns.
+The block label is the crossing assignment. Normalizing gives a reduced
+density matrix $\rho$ on the first side with
+
+$$
+\operatorname{rank}\rho=2^c,\qquad \rho^2=2^{-c}\rho,\qquad
+S_2=-\log_2\operatorname{tr}(\rho^2)=c .
+$$
+
+[Lean proves the spectrum and Rényi-2 formula](proofs/physics-entropy.md).
+Summing $-p\log_2 p$ over the flat nonzero spectrum gives the same
+von Neumann entropy on paper. A two-cycle across the cut contributes
+twice. A loop contributes nothing. With labelled sites, all singleton
+and pair entropies already recover the undirected multiplicities
+$$
+m_{ij}=\tfrac12\bigl(S_2(i)+S_2(j)-S_2(\{i,j\})\bigr),\qquad i\ne j.
+$$
+Edges to other sites cancel. Conversely summing these multiplicities
+across any cut recovers its entropy. No direction, loop or coordinate
+can be read from this invariant alone.
+
+There is a different [continuation tensor](continuation-tensors.md).
+The two germs $1,(z-x)^5$ retain their labels under inverse affine
+substitution at order five. Share one bit throughout each observed
+orbit class, allowing intermediate points outside the sample. A class
+with a hundred sites on either side contributes just one bit. To retain
+slope information, formal labels for $\zeta^a(z-x)$ instead obey
+$a_y-a_x=-k\pmod5$ along a slope-$\zeta^k$ arrow. A primitive loop
+can make this system inconsistent. The labels index a free basis even
+though the functions span a line. [Analytic continuation](holonomy.md)
+needs a continuous path of germs and separately acts on their values.
+Neither a disk word nor the bit tensor provides that path.
+
+### 3.2. Placement
+
+Place the sites at $z_i$. For the cut $U_{t,h}$ above projection
+threshold $h$ in direction $t$, integrate half the binary log rank over
+$h\in\mathbb R$ and $0\le t\le\pi$. A shared bit contributes on
+an interval of thresholds whose length is its projected width.
+Integrating yields half the convex hull perimeter, with a segment
+counted by its length. Thus the wire model sums directed edge lengths,
+while the class model sums half-perimeters. The former follows by
+applying the width calculation edge by edge. For one class the latter
+can stay bounded while more points are added.
+
+For instance take $Q=i\tan(\pi/5)$ at radius $S$. The supremum over
+finite samples of its strict orbit is $5-\sqrt5+4\tan(\pi/5)$ from a
+hexagon. Closed contact gives a dense orbit whose convex hull closure
+is the stadium $[-1,1]+\overline B(0,S)$, giving $2+\pi S$.
+Even the pair $B(Q),A(B(Q))$, where $A,B$ denote the two forward
+rotations, changes from zero to $2S\sin(\pi/5)$. The
+[geometric proofs](proofs/tensor-geometry.md) identify precisely which
+motion the strict test loses.
+
+[OpenAI's *Arithmetic tensor geometry*](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
+assigns calibrated values to shared indices using spectral systems
+that respect local restriction, products and direct sums.
+The [rank and placement calculations](orbit-tensors.md) above can be
+obtained directly. One cannot simply declare the integrated log rank
+to be such a system on arbitrary tensors. Put disjoint blocks carrying
+one size-$q$ wire each on successive unit segments at $0,1,2$.
+Each has integrated value $\log_2 q$. Their sum has rank $q+1$ at each
+interior threshold and value $2\log_2(q+1)>\log_2 q+2$ for $q>1$,
+violating the corresponding scaled sum bound. See the
+[formal counterexample](proofs/tensor-spectral.md). The preprint's
+general simultaneous norm and divisibility error theorem remains
+external. The [local formal bounds](proofs/tensor-robust.md) have
+additional hypotheses.
+
+## 4. A qubit in the order of six returns
+
+Two intercepts on the chord give the records
+$$
+x=1/10\longmapsto010110,\qquad x=1/5\longmapsto011010 .
+$$
+Each path takes 33 letters, wraps three times and has the same lifted
+transport (§6). Their cyclic triples also agree as multisets. Those two
+facts have different uses. Total transport forgets which path ran.
+Triple counts let us hide that information from a short interval while
+keeping it elsewhere.
+
+[Li and Boyle](https://arxiv.org/abs/2311.13040) use local
+indistinguishability of tilings and coherent sums over symmetries,
+including Fibonacci constructions. Here the disks supply two **finite
+classical strings**. We add a Hilbert space, shifts and coherent
+preparation. Closing either record into a ring creates adjacent zeros,
+which no fresh forward return can produce because $2\alpha>1$.
+
+### 4.1. A decoder and its two hypotheses
+
+Index rows by a logical symbol $b$ and a sample $i$ among $N$ possibilities.
+For a known erasure write the lost pattern as $E(b,i)$ and the retained
+one as $R(b,i)$. Give row $(b,i)$ amplitude $x_b/\sqrt N$. Suppose
+
+1. each retained row identifies $(b,i)$ uniquely, and
+2. the histogram of lost patterns is independent of $b$.
+
+Match samples with equal erased strings by permutations $\sigma_b$.
+On the retained support relabel
+$|R(b,\sigma_b i)\rangle\mapsto |b\rangle|i\rangle$.
+The first condition makes this isometric. The second factors the
+relabelled state as
+$$
+\Bigl(\sum_b x_b|b\rangle\Bigr)\otimes
+N^{-1/2}\sum_i|i\rangle|E(0,i)\rangle .
+$$
+Discarding the sample and lost systems leaves all logical matrix units
+intact. This is a constructive case of
+[Knill–Laflamme correction](https://arxiv.org/abs/quant-ph/9604034).
+[Lean proves the identities on the reached support](proofs/physics-code.md).
+To define a channel on all inputs one can first project onto that
+support and send the complementary outcome to a fixed state. This
+extension and physical gate synthesis are separate from the proof.
+
+For the six sites use all six cyclic shifts of each record with equal
+amplitudes. The twelve rows are distinct. Since all have weight three,
+any one missing bit is determined by the rest. Every position is one
+in three shifts of each row family. Thus any known one-site erasure is
+correctable. Simply writing down the two unshifted records would lose
+the relative phase upon erasing a differing bit.
+
+### 4.2. The exact cost of widening an erasure
+
+Repeat each bit $m\ge1$ times and double the resulting period. On this
+$12m$-site ring use the $6m$ distinct shifts of each doubled string.
+Every known subset of an interval of length $2m+1$ is correctable.
+Every such full interval sees at most three shifted blocks. Each seed
+has the cyclic triples
+`001`, `010`, `011`, `100`, `101`, `110` once each.
+Match the triples at fixed fine offset. The unbroken complement contains
+a period, which identifies both the seed and shift.
+
+![A seven-site burst for m equal to three, with the first leaking extension](figures/physics/06-records.svg)
+
+Now erase a full interval of length $2m+1+a$, $0\le a\le m$.
+Exactly $a$ of the $m$ possible offsets expose a fourth block. At four
+of the six triples its fourth bit differs between seeds. No alternative
+matching recovers these misses. Two unequal fine offsets would place
+a visible transition at different locations unless three consecutive
+bits agreed, which neither seed permits. The triple then fixes the
+coarse label. Hence the unmatched fraction is $D=4a/(6m)$.
+On tracing out the sample only rows with the same sample interfere.
+On tracing out the loss only equal lost strings interfere. Diagonals
+survive and off-diagonals acquire a factor $1-D$. In particular
+$$
+\mathcal C(X)=(1-a/(3m))X+(a/(3m))ZXZ,\qquad
+Z=\operatorname{diag}(1,-1).
+$$
+[Lean proves this channel](proofs/physics-approx.md) also with arbitrary
+finite reference systems, and optimality among sample permutations.
+
+**All decoders (written).** Without dividing the diamond norm by two,
+the minimum error is exactly $D$. The displayed channel gives the upper
+bound by unitary invariance. The encoded plus and minus input states
+after erasure have trace-norm difference $2(1-D)$, since each matched
+pair contributes an orthogonal two-dimensional block with eigenvalues
+$\pm1/(6m)$. Trace-norm contraction and the triangle inequality give
+$2\le 2\epsilon+2(1-D)$ for any decoder of diamond error $\epsilon$.
+Thus even one extra site prevents exact recovery, though its cost tends
+to zero with $m$. This result concerns a known interval. It gives no
+equal guarantee for as many scattered erasures. For general approximate
+correction using a different objective, see
+[Bény and Oreshkov](https://arxiv.org/abs/0907.5391).
+
+**Unequal Fibonacci blocks (written).** Under $h(1)=10$, $h(0)=1$
+the image lengths $(A,B)$ evolve from $(1,1)$ by $(A,B)\mapsto(B,A+B)$.
+For the doubled inflated seeds the [first leaking interval](proofs/physics-code.md)
+has length **exactly** $2(A+B)$ on $6(A+B)$ sites, giving a correctable
+fraction approaching one third. To see why, give bits positive costs
+$x,y$ and minimize the interior cost of a substring whose two counts
+differ. Both endpoint choices on both sides must give unequal counts,
+since shorter marginal counts agree. A minimizing interior after
+inflation thus starts and ends in one, so parses as $h(v)1$.
+Occurrence differences descend to those of $v$ with both endpoint
+bits complemented. The minimum satisfies $L_{k+1}(x,y)=y+L_k(y,x+y)$
+with $L_0(x,y)=x+y$. Setting both costs to one and restoring endpoints
+gives the stated length. The surviving full period identifies the row
+by unique cyclic parsing. The same note derives the optimum diamond
+error from the normalized lost histograms for any injective retained
+table with two logical symbols and uniform amplitudes. It is
+$1-\sum_e\sqrt{P_0(e)P_1(e)}$ by aligning normalized sums within
+each lost pattern. This is a written extension.
+
+## 5. Which boundary registers recover a subspace?
+
+In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees
+of freedom in a bulk are encoded on a boundary.
+[Steinberg, Feld and Jahn](https://link.springer.com/article/10.1038/s41467-023-42743-z)
+exhibit dependence of reconstruction on the bulk state in hyperinvariant
+networks. We isolate one finite question. Can the same bank of readings
+have different sufficient regions for different promised logical spaces?
+
+For a transported disk test $t=(g,c)$ write
+$b_t(x)=[|gx-c|\le r]$. The continuous spin lift (§6) implements
+$(-1)^{b_t(x)}I$ by a full turn at $gx$ and inverse transport.
+Reading a sign needs a phase reference. A coherent control on one arm
+of an interferometer followed by a Hadamard would record this bit.
+The formal readout starts with orthogonal bit labels. For $r>1$ two
+untransported probes give
+$$
+|-r\rangle\mapsto|10\rangle,\qquad
+|0\rangle\mapsto|11\rangle,\qquad
+|r\rangle\mapsto|01\rangle .
+$$
+On the first two inputs the right detector recovers arbitrary
+superpositions. On the last two the left one suffices after a basis
+swap. Neither detector suffices on the whole span. On the endpoint
+pair either detector distinguishes the two classical inputs, yet
+losing either destroys their relative phase.
+
+The [general criterion in Lean](proofs/physics-holography.md) for
+$|x\rangle\mapsto|B(x)\rangle|A(x)\rangle$ is injectivity of the
+retained label $A$ for diagonal observables, with **constancy of the
+lost label** $B$ additionally necessary and sufficient for full recovery.
+Indeed erasure multiplies a cross term by
+$\mathbf1_{B(x)=B(y)}$. This is the one-sample case of §4.
+The promise is a linear subspace known to the decoder. No measurement
+of an unknown logical state chooses the decoder.
+
+For $m$ distinct critical infinite-orbit seeds, at most $m^2$ probes
+separate the sample. With a reference copy of the input, the rank of
+$\sum_x |A(x)\rangle|x,B(x)\rangle$ across that cut is $|A(X)|$.
+Different rows have disjoint supports. Copying a separating label into
+the lost bank preserves full rank but prevents quantum recovery.
+For two distinct records without a reference, placing the registers
+in the plane gives integrated value equal to half the hull perimeter
+of the positions where they differ. For the endpoints above this is
+2 at the disk centers and zero for co-located detectors, with identical
+recoverability. These examples separate rank, placement and recovery.
+They give no hyperbolic geometry, boundary correlation law or gravitational
+dual. The continuum version of exact identification still faces the
+algebraicity obstruction in §2.
+
+## 6. Lifted returns, fermions and the transition
+
+### 6.1. A sign retained by the suspension
+
+Set $F(z)=\left(\begin{smallmatrix}1&z\\0&1\end{smallmatrix}\right)$,
+$D(u)=\operatorname{diag}(u,\bar u)$ and $s=e^{-\pi i/n}$. For the
+lift chosen continuously from the identity an active forward gate at
+$c$ is $F(c)D(s)F(-c)$. Its square phase gives the planar rotation.
+An inverse uses $s^{-1}$, an inactive gate uses 1. For a valid word
+taking $z$ to $y$ with signed turn count $e$, cancellation yields
+$$
+F(-y)MF(z)=D(s^e).
+$$
+This is unitary in the moving frame. The shear changes the metric.
+The original gate generally fails unitarity in the fixed Euclidean
+metric. A full active turn gives $-I$. Inserting it changes the sign
+without changing the planar action. A scalar sign on an isolated ray
+has no observable effect.
+
+![Planar turns, lifted phase and signs of the three chord branches](figures/physics/05-spin.svg)
+
+For the three fivefold branches the signed counts are $-5,5,0$.
+At ten they are all zero. For $k$ returns put $m=\lfloor x+k\tau\rfloor$
+where $\tau$ is the corresponding rotation number. The
+[transport calculation](proofs/physics-spin.md) gives the matrix
+$\chi(m,k)F((k\tau-m)D_0)$ for oriented chord vector $D_0$, with
+$$
+\chi_5(m,k)=(-1)^{k-m},\qquad \chi_{10}(m,k)=1.
+$$
+The two six-return paths therefore have identical matrix, including
+sign. The [suspension cover](proofs/suspension-torus.md) sends
+$(m,k)$ to $(2k-5m,k)$, preserving the fivefold sign because the
+exponent changes by an even integer. Its pullback disagrees with the
+tenfold sign on $(0,1)$. The comparison concerns closed lattice cycles.
+The irrational flow itself never closes. An endpoint gauge can change
+an open-path sign, and another generator lift can change the assigned
+character. A sign line alone does not construct a spin structure on a
+surface with cone points.
+
+### 6.2. An entanglement transition without a closing gap
+
+On the forward word ball $S_m$ reachable in at most $m$ moves split
+at $\operatorname{Re}z=-1$, assigning equality to the left. The
+[word-ball theorem](orbit-tensors.md) and §3 give for any infinite orbit
+$$
+S_2(S_m)\ge\lfloor m/(4n)\rfloor .
+$$
+Every right cycle has access to a noncentral point of the left disk,
+or the orbit would be finite. Its left cycle supplies a crossing.
+Going to that crossing and back costs at most $2(n-1)$ letters each way.
+Successive shells of thickness $4n$ therefore contribute distinct
+crossings. Conversely a finite orbit bounds every crossing count.
+Whenever the critical radius exists with some infinite-group radius,
+the existence of one seed with unbounded entropy starts exactly at
+$r_c(n)$, including at seven. The left-disk membership cut always has
+zero entropy for the left permutation. A transported test moves both
+the window and the permutation by conjugation when expressed in the
+new coordinates. Geometry and choice of generator enter together.
+
+**Finite fermionic realization (written).** Give each port a fermion
+mode, with creation operators anticommuting at different ports and
+$\{a_i,a_j^\dagger\}=\delta_{ij}$. For a directed internal wire
+$e$ with outgoing mode $u$ and incoming mode $v$, take
+$$
+|\Psi\rangle=\prod_e 2^{-1/2}(1+a_u^\dagger a_v^\dagger)|\Omega\rangle .
+$$
+The vacuum $|\Omega\rangle$ also fixes unused ports. Different factors
+commute because they are even and have disjoint modes. The state has
+even parity. Across a point cut order the modes by side, using fermionic
+exchanges. Move internal pairs together on their own sides. Passing
+a complete occupied pair across another mode contributes sign $+1$.
+The remaining crossing assignments may acquire signs from reordering
+occupied modes, but each labels a distinct occupation vector on each
+side. Their $2^c$ Schmidt coefficients all have modulus $2^{-c/2}$.
+This proves the same entropy using the fermionic mode cut. It does
+not identify all amplitudes in every qubit ordering or guarantee
+operational access to all entanglement under local parity restrictions.
+Compare [Botero and Reznik](https://arxiv.org/abs/quant-ph/0404176)
+and [Szalay et al.](https://arxiv.org/abs/2006.03087).
+
+For a concrete energy test let $H$ sum the complements of rank-one
+projectors $I-|\psi_e\rangle\langle\psi_e|$ on each pair, where
+$|\psi_e\rangle=(|00\rangle+|11\rangle)/\sqrt2$, and number operators
+on unused ports. These even terms commute on disjoint supports and have
+a unique simultaneous zero state. Their joint eigenvalues sum to
+integers. On a nonempty window the full Fock space gap is exactly one
+by exciting one factor. The even sector also has such an excitation
+whenever there is an internal wire, by using the minus combination.
+Thus this family can exhibit the entropy threshold while staying
+uniformly gapped. The mode set and pairings change with the window
+and radius. A thermodynamic phase transition for one fixed local model
+would require further structure. The lift in §6.1 supplies no
+anticommutation relations by itself.
+
+## 7. Three tests for a spectral interpretation of primes
+
+The Hilbert–Pólya question asks for a self-adjoint operator encoding
+the nontrivial zeta zeros. Self-adjointness alone says little about
+the counting function or the trace. We test a particular return,
+a choice of clock and finite arithmetic quotients separately. The
+[spectral proofs](proofs/physics-spectral.md) and
+[prime calculations](proofs/physics-primes.md) use no zeta-zero data.
+
+### 7.1. The spin return
+
+The sign from §6 gives the weighted pullback
+$$
+U_N f(x)=(-1)^{N-\lfloor x+N\alpha\rfloor} f(\{x+N\alpha\}).
+$$
+For periodic $f$, put $G(x)=e^{\pi i x}$ on the half-open interval and
+$w=e^{\pi i(\alpha-1)}$. Then
+$U_N(Gf)(x)=G(x)w^N f(x+N\alpha)$ even at a wrap. The floor signs
+cancel. In periodic coordinates the Fourier basis diagonalizes the
+one-step unitary, with eigenvalues
+$\lambda_k=w e^{2\pi i k\alpha}$, $k\in\mathbb Z$.
+They are countable and dense. Lean gives the full circle as spectrum
+and $[-1,1]$ for the self-adjoint part $(U+U^*)/2$.
+A finite block of modes $0,\dots,M-1$ has for each fixed $n>0$
+$$
+\left|\sum_{k=0}^{M-1}\lambda_k^n\right|
+\le 2/|1-e^{2\pi i n\alpha}|.
+$$
+The normalized traces vanish in the limit at each such $n$.
+This is neither uniform in $n$ nor a trace of the infinite unitary.
+
+Unwrapping the modes to $2\pi(k+1/2)$ gives only linearly many positive
+levels up to height $T$, even with bounded multiplicity. The
+[zero count](https://arxiv.org/abs/2107.06506) grows as
+$T\log T/(2\pi)$. This external comparison excludes that assignment
+as well as a direct use of the bounded self-adjoint part. It leaves
+different operators open.
+
+### 7.2. The clock
+
+On the support of a wire cut, $-\log\rho$ has just one energy
+$c\log 2$. Its phases all have period $2\pi/\log 2$.
+A separate obstruction concerns a trace construction assigning
+prime-power **lengths** directly to integer word times. In angular
+frequency units the [Guinand–Weil formula, Lemma 4](https://arxiv.org/pdf/1708.04122#page=17)
+samples frequencies at $\pm j\log p$. Even $\log 2$ and $\log 3$
+cannot both be integer multiples of a single tick. Their ratio would
+be rational, equating powers of coprime bases. This test does not
+exclude variable return times or a more general
+[trace interpretation](https://arxiv.org/abs/math/9811068).
+
+### 7.3. What arithmetic occurs without fitting a spectrum?
+
+A translation $2Ex$ in §1 has coefficient $x\in O$. Ask for a nonzero
+additive reading $f:O\to\mathbb F_p$ with $f(\zeta x)=a f(x)$.
+Normalize by $f(1)=1$, since a zero value there would annihilate the
+power basis. The relation on fifth roots forces $\Phi_5(a)=0$,
+and every such evaluation works. Distinct evaluations have distinct
+kernels. For $p\ne5$ the Frobenius map on primitive roots returns in
+$d=\operatorname{ord}_5(p)$ steps. The first two numeric columns below
+follow from [Lean](../TDCSG/Physics/PrimeModes.lean). The last uses
+[external cyclotomic splitting](proofs/physics-primes.md) for the
+Dedekind zeta function of $\mathbb Q(\zeta)$, with $T=p^{-s}$.
+
+| Prime | Readings | $d$ | Local factor |
+|---|---:|---:|---|
+| $p\equiv1\pmod5$ | 4 | 1 | $(1-T)^{-4}$ |
+| $p\equiv4\pmod5$ | 0 | 2 | $(1-T^2)^{-2}$ |
+| $p\equiv2,3\pmod5$ | 0 | 4 | $(1-T^4)^{-1}$ |
+| $p=5$ | 1 | ramified | $(1-T)^{-1}$ |
+
+These colors have actual physical representatives above $R$. Given
+a positive integer $b$ in the desired residue class,
+$x_k=b\alpha^{(p-1)k}$ keeps its color by Fermat's theorem since
+$\alpha$ is a unit. The translations tend to zero and eventually
+have strict words valid on a common positive ball about $-E$.
+Thus the color cannot vary continuously with displacement. Choosing
+a maximally entangled pair of quotient registers gives entropy $\log p$
+in natural units by [Lean](../TDCSG/Physics/PrimeEntropy.lean).
+Translation invariance also permits a uniform product state with zero
+entropy. The state choice is essential.
+
+Scalar readings miss whole residue classes. Even all Frobenius cycles
+give the wrong weights for the rational zeta function. Away from 5
+the negative logarithmic derivative gives
+$4\log p\sum_{j\ge1} T^{dj}$ for $|T|<1$, where the desired expression
+is $\log p\sum_{j\ge1}T^j$. The constant line of the permutation action
+on the four roots would contribute one rational factor. We have no
+dynamical construction selecting and combining those lines into a
+trace formula. [Sutherland's verification page](https://math.mit.edu/~drew/erh/)
+concerns separate formal challenge statements. No such development
+is imported here. These tests establish no conclusion about RH.
+
+## 8. What to verify
+
+1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
+   to compare A with X and the two hidden exterior tests with an exposed
+   record. The drawings are numerical. The word checks and coverage
+   inequalities live in the linked Lean modules.
+2. **Information.** Inspect [the recovery proofs](proofs/physics-approx.md)
+   for the two separate counting conditions, and
+   [the spectrum proof](proofs/physics-entropy.md) for the flatness
+   needed to turn log rank into entropy.
+3. **Scope.** The pentagrid extensions, full closed-record erasure
+   classification, unequal Fibonacci blocks, optimum over unrestricted
+   channels, fermionic Hamiltonian and zeta comparisons are written
+   arguments here or in the linked notes. External papers supply
+   comparisons and stated inputs. The
+   [research questions](physics-directions.md) identify the remaining
+   obstacles, especially at order seven.
+
+For the formal development run `lake build TDCSG.Physics` from the
+repository root. See the review reports on
+[geometry](proofs/referee-report-physics-geometry.md),
+[information](proofs/referee-report-physics-information.md) and
+[kernel checks](proofs/referee-report-physics-kernel.md) for their
+respective scopes.

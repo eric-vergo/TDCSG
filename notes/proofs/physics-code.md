@@ -13,7 +13,7 @@ The construction takes the local indistinguishability idea from
 [Li and Boyle, §§III–IV](https://arxiv.org/pdf/2311.13040) and uses the
 [Knill–Laflamme conditions](https://arxiv.org/abs/quant-ph/9604034).
 The proof below builds the recovery operation directly. All theorem names
-are in `TDCSG.Physics.Code`. The Fibonacci extension at the end is
+are in `TDCSG.Physics.Code`. The unequal Fibonacci block extension below is
 a separate paper argument.
 
 ## What the dynamics supplies
@@ -147,40 +147,102 @@ proves `Scale.longer_card` and the exact diagonal test
 necessity of the Knill–Laflamme conditions this interval cannot be
 corrected exactly.
 
-## Unequal Fibonacci blocks, a paper extension
+## Sharp threshold for unequal Fibonacci blocks (written proof)
 
-Use the inflation $1\mapsto10$, $0\mapsto1$ from
-[Li and Boyle, §IV](https://arxiv.org/pdf/2311.13040#page=4).
-After $k$ inflations the images of zero and one have lengths $A,B$
-starting at $(1,1)$ and evolving by $(A,B)\mapsto(B,A+B)$.
-The period has length $N=3(A+B)$ for both seeds. Double it and
-superpose $N$ distinct phases. A burst of length $2A+1$ spans at most
-three inflated letters since $A\le B$. Count its possible starts by
-the original triple and offset within the first inflated letter.
-Matching equal triples preserves the offset range and all observed bits,
-so the multiplicities agree even for unequal block lengths.
+Let $h(1)=10$, $h(0)=1$, as in
+[Li and Boyle, §IV](https://arxiv.org/pdf/2311.13040#page=5).
+After $k$ inflations let $A=|h^k(0)|$, $B=|h^k(1)|$. These lengths
+start at $(1,1)$ and evolve by $(A,B)\mapsto(B,A+B)$. The two inflated
+seeds each have period length $N=3(A+B)$. Double the period and
+superpose its $N$ shifts with equal amplitude as before.
 
-For this particular substitution the parsing is unique on a cyclic
-image. Pair every zero with its preceding one and read each unpaired
-one as a singleton. A rotation preserving the image must preserve this
-partition. It therefore induces a cyclic symmetry of the parent word.
-Inductively the parents are primitive, so every block is fixed and the
-rotation is trivial. Likewise an equivalence between the images would
-descend to an equivalence of the seeds. The unbroken complement of
-a burst contains a full period since $2A+1\le N$. It determines the
-seed and phase. The two patch hypotheses therefore apply, giving a
-guaranteed fraction $(2A+1)/(6(A+B))$ tending to
-$1/(3(1+\varphi))$, where $\varphi=(1+\sqrt5)/2$.
-This argument concerns finite rings. It makes no claim that the seeds
-extend to infinite Fibonacci tilings or that the inflation is a disk move.
+**Claim.** The first uncorrectable full interval has length
+$2(A+B)$ on $6(A+B)$ sites. Thus the exact guaranteed fraction tends
+to $1/3$. The first leaking lengths are $4,6,10,16,26,42$.
 
-## Side question for approximate recovery
+**Keeping the row.** Every cyclic image parses uniquely. Pair each zero
+with its preceding one and read each unpaired one as a singleton.
+A rotation preserving the image preserves this partition, inducing
+a rotation of the parent. Since both seeds are primitive, induction
+shows every such rotation fixes every block and is trivial. Likewise,
+equivalence of the images would descend to equivalence of the seeds.
+The complement of an interval of length at most $N$ contains a full
+period and therefore determines both the seed and shift.
 
-In the equal-block family, length $2m+1+a$ with $0\le a\le m$
-meets four shifted blocks for $a$ of the $m$ fine alignments.
-The complement still determines a full row. A possible extension is
-to align triples on the other $m-a$ alignments and use arbitrary
-permutations on the exceptional ones. Tracing out the alignment should
-give a mixture of exact recovery and a channel of weight $a/m$,
-suggesting a diamond norm error at most $2a/m$ even with an entangled
-reference. A formal channel proof and matching lower bounds remain open here.
+**Counting what is lost.** For a finite string $v$, let $D_k(v)$ be
+the difference of its occurrence counts in the two periodic strings
+at level $k$, counting one start per residue modulo $N$. Allow strings
+longer than one period. Single-bit counts agree because the two seeds
+have equal weights. Two-bit counts also agree. At level zero this
+follows by inspection. At positive levels there is no `00`, so each
+zero accounts for one `01` and one `10`, determining the remaining
+count as well.
+
+Give zeros and ones arbitrary positive costs $x,y$. Minimize the
+**interior** cost of $u$ over all witnesses $D_k(aub)\ne0$ with
+endpoint bits $a,b$. Write $L_k(x,y)$ for this minimum. Witnesses
+exist since a full period distinguishes the seeds, and bounded cost
+allows only finitely many interiors. For a minimizing $u$, the matrix
+$(D_k(aub))_{a,b}$ has every row and column sum zero. Indeed dropping
+one endpoint gives exactly the corresponding marginal, whose interior
+is strictly cheaper, or gives a two-bit string. Thus **all four**
+entries are nonzero, alternating in sign.
+
+At level zero the seeds are reversals. A palindrome $u$ would make
+this matrix antisymmetric under transpose, impossible because its
+diagonal is nonzero. A minimizing $u$ must therefore contain both bits.
+The witness `0101` has interior `10`, giving $L_0(x,y)=x+y$.
+
+At positive levels a minimizing interior begins and ends with one,
+since otherwise one possible endpoint would force `00`. Every one
+starts a block. Between the first and last one the unique parsing
+therefore gives $u=h(v)1$, allowing empty $v$. For every $v$,
+$$
+D_{k+1}(a\,h(v)1\,b)=D_k((1-a)\,v\,(1-b)).
+$$
+Indeed the symbol immediately before the initial block is the final
+symbol of the preceding block, the complement of its parent bit.
+The symbol following the terminal one is zero for a parent one and
+one for a parent zero. Each occurrence corresponds bijectively to a
+parent occurrence by these block starts, including across the seam.
+Consequently minimizing at level $k+1$ reduces to a parent minimum,
+and a parent witness gives the matching upper bound. We obtain
+$$
+L_{k+1}(x,y)=y+L_k(y,x+y).
+$$
+Equivalently $L_k(x,y)+x+y$ equals twice the sum of the two coordinates
+after $k$ iterations of $(x,y)\mapsto(y,x+y)$. Setting $x=y=1$ and
+restoring the two endpoints proves the claimed first unequal length.
+
+Below this length the erased histograms agree and the patch decoder
+applies. At equality, a differing count gives differing probabilities
+on the lost registers because the retained rows are distinct. This
+violates the necessary erasure condition. The construction concerns
+finite rings. Inflation and coherent shifts are additional operations
+on memory registers.
+
+## Beyond the exact threshold
+
+For equal blocks the [approximate recovery calculation](physics-approx.md)
+gives the optimal diamond error $2a/(3m)$ for a full burst of $2m+1+a$
+sites with $0\le a\le m$.
+
+**An optimal histogram decoder (written).** For any uniform binary patch
+with injective retained rows, let $P_b(e)$ be the erased histogram
+normalized to mass one. For each nonempty fiber take the normalized
+uniform sum $|v_{b,e}\rangle$ of its retained rows. These vectors are
+orthonormal, so relabel them isometrically by $|b\rangle|e\rangle$.
+Discard the second label. Indeed the encoded basis vector decomposes as
+$\sum_e\sqrt{P_b(e)}|v_{b,e}\rangle|e\rangle_{\rm lost}$ with zero
+terms omitted. The output keeps the diagonal and scales the coherence by
+$$
+F=\sum_e\sqrt{P_0(e)P_1(e)}.
+$$
+The induced phase flip has probability $(1-F)/2$. Before recovery
+the difference of the erased plus and minus states is a direct sum
+on the paired vectors $v_{0,e},v_{1,e}$ with eigenvalues
+$\pm\sqrt{P_0(e)P_1(e)}$ and zeros elsewhere. Its trace norm is $2F$,
+so the [same contraction argument](physics-approx.md) proves optimal
+diamond error $1-F$. This evaluates any doubled Fibonacci interval up
+to a period from its two histograms. A closed formula in the inflation
+level and excess length remains to be found.

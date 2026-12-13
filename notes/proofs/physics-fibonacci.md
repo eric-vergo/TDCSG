@@ -44,8 +44,7 @@ Use $1/\alpha=1+\alpha$ and irrationality for the second equality
 (ones, start_beatty). The gaps are $1+L_\alpha(n)$, so the block starting
 at $t_n$ reads 10 for a one and 1 for a zero. Theorem fixed_point proves
 that substituting the first $n$ bits gives exactly the first $t_n$ bits.
-Since $t_n\ge n$, this determines the whole word. The unequal block
-quantum memory extension is a separate question.
+Since $t_n\ge n$, this determines the whole word. The [unequal-block memory](physics-code.md) uses a finite cyclic substitution.
 
 ## Finite erasure and the choice of endpoints
 
@@ -62,8 +61,7 @@ the floor by one at every nonzero multiple of $\alpha$. Only bits $-1$
 and $0$ differ, so losing those two sites destroys uniqueness (seam,
 seam_erasure). These are classical uniqueness statements.
 
-A further question is whether a finite erased set defeats uniqueness in
-the closure exactly when it contains adjacent indices. One route is to
-extract a convergent subsequence of intercepts and approach its limit
-from one side. This should reduce every ambiguity to a translate of
-the seam pair. The full classification remains open here.
+A [written classification](../physics.md#13-a-word-read-from-time)
+shows that deletion of a finite set defeats uniqueness in the two-sided
+closure exactly when it contains adjacent indices. The Lean statements
+above treat the half-open records and the particular seam pair.

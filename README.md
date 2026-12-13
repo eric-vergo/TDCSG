@@ -47,6 +47,8 @@ positive exponent for which some centered power returns unchanged.
 
 [Read the holonomy paper](notes/holonomy.md) · [Inspect the polynomial criterion](TDCSG/Continuation/Polynomial.lean) · [Explore the tensor test](notes/continuation-tensors.md)
 
+[Disk orbits, quasicrystals and quantum records](notes/physics.md) · [Illustrated experiments](notes/figures/physics/README.md)
+
 ## Reproduce the independent check
 
 The challenge states one theorem using Mathlib alone: it defines the two generators, the group they generate and the radical $\sqrt{3+(1+\sqrt5)/2}$, and asserts
@@ -210,11 +212,11 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   at least 7. At orders 5, 8, 10 and 12 they exist exactly for r ≥ r_c(n). A walk of
   this form at the critical radius forces that radius to be algebraic.
   [Slice theorems](notes/interval-slices.md)
-- **A strict upper bound at order seven.** Two close folded walks transfer an algebraic
-  chord to radius 1.623576492. The resulting infinite slice walk gives
-  r_c(7) ≤ 1.623576492, strictly below the candidate from the origin-orbit sweep.
+- **A strict upper bound at order seven.** Two centered folded walks transfer an algebraic
+  chord to radius 1.623576155885. The resulting infinite slice walk gives
+  r_c(7) ≤ 1.623576155885, strictly below the candidate from the origin-orbit sweep.
   The exact value and its algebraicity remain open.
-  [Proof and certificate](notes/seven-close-pair.md)
+  [Proof and certificate](notes/proofs/physics-seven.md)
 - **An explicit asymptotic upper bound.** For n ≥ 25, the critical radius is at most
   g(n) + 272|1 − exp(−2πi/n)|⁴. This upper bound is algebraic.
   [Lean proof](TDCSG/CriticalRadius/UniformUpperBound.lean)
