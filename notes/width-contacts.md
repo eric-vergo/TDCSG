@@ -187,3 +187,50 @@ equal squares. Equal slopes would give an algebraic difference, contrary
 to the opposite-sign conclusion for the two points with positive
 horizontal coordinates. Thus the slopes cancel and $b(y)+b(z)\in K$.
 [Both equivalences](../TDCSG/CriticalRadius/HeightPair.lean)
+
+## The radius in the common field of slice widths
+
+Let $r$ be any real radius and set $s=r^2$. Take all reference heights $Y$
+for which a finite rational combination of admissible half-widths at
+heights $Y+h_i$, with $h_i\in K$, has a positive algebraic value $C$.
+Adjoin $s$, every such $Y$, and every half-width at an algebraic
+translate of each such $Y$ with nonnegative squared width, over the
+complex algebraic numbers $K_{\mathbb C}$. The resulting field contains
+$r$ exactly when $r$ is algebraic. At $r=R$, the positive width relation
+makes every signed height of every infinite critical parallel slice
+walk eligible. A half-width with coefficient zero can be added to a
+relation, including a half-width that vanishes.
+[Common field of slice widths](../TDCSG/CriticalRadius/CommonRadiusField.lean)
+
+For transcendental $r$, fix a valuation subring of $\mathbb C$
+containing $K_{\mathbb C}$ in which $s^{-1}$ is absent. For each
+relation, write the circle equations in the form
+$$
+ (w_i-e_i(Y+h_i))(w_i+e_i(Y+h_i))=s,\qquad e_i\in\{\mathrm i,-\mathrm i\}.
+$$
+Choose the sign at each index so the first factor is in the maximal
+ideal. The relation determines the residue of $Y$, since the signed
+sum $\sum_i q_i e_i h_i$ is purely imaginary and differs from $C$.
+Each complementary factor is a unit. If it also lay in the maximal
+ideal, the residue of $Y$ would equal $-h_i$ and the translated purely
+imaginary sum $\sum_j q_j e_j(h_j-h_i)$ would equal $C$.
+
+Adjoin the coordinates and the inverses of the complementary factors
+as an algebra, inside the same valuation subring. The quotient by
+$(s)$ is a copy of $K_{\mathbb C}$. The first factors vanish there,
+and the linear relation then makes $Y$, the widths and the inverses
+constants. This remains true for any finite union of the generators
+from different relations. The ideal is proper since $s^{-1}$ is
+absent, so $s$ is prime in each such algebra. A square in its fraction
+field has even multiplicity at $s$. Every field element uses a finite
+set of generators, so $s$ has no square root in the common field.
+[Choice of valuation and signs](../TDCSG/ForMathlib/CirclePlace.lean) ·
+[Primality and the common field at a fixed valuation](../TDCSG/ForMathlib/CirclePrime.lean)
+
+In particular $R\in K(R^2,Y)$ exactly when $R$ is algebraic. For a
+transcendental $R$, the quadratic $X^2-R^2$ gives degree two over
+$K(R^2,Y)$, so the tower law makes the degree of $R$ over $K(Y)$ even.
+Thus an odd degree of the radius over the field of a signed height
+forces algebraicity.
+[Individual slice field](../TDCSG/CriticalRadius/RadiusField.lean) ·
+[Odd degree of the radius](../TDCSG/CriticalRadius/RadiusDegree.lean)
