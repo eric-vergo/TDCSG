@@ -24,7 +24,7 @@ open Complex Metric Set
 namespace TDCSG.CriticalRadius
 
 /-- Each boundary hit pulls back to a point on a circle with an algebraic center. -/
-private theorem exists_pullback_of_mem_orbit_sphere {n : ℕ} {r : ℝ} {p a y : ℂ}
+theorem exists_pullback_of_mem_orbit_sphere {n : ℕ} {r : ℝ} {p a y : ℂ}
     (hn : n ≠ 0) (ha : IsAlgebraic ℚ a) (hy : y ∈ orbit n n r r p) (hya : y ∈ sphere a r) :
     ∃ d : ℂ, IsAlgebraic ℚ d ∧ p ∈ sphere d r := by
   rw [← image_reachableFrames_eq_orbit hn] at hy

@@ -87,6 +87,7 @@ public import TDCSG.CriticalRadius.IntervalTransport
 public import TDCSG.CriticalRadius.IntervalWalk
 public import TDCSG.CriticalRadius.IntervalWeights
 public import TDCSG.CriticalRadius.IntervalWidth
+public import TDCSG.CriticalRadius.InvariantSeparation
 public import TDCSG.CriticalRadius.LagBridges
 public import TDCSG.CriticalRadius.LagRank
 public import TDCSG.CriticalRadius.LagThreshold

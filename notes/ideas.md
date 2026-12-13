@@ -26,12 +26,11 @@ not imposed. The interval $(r_A, r_c)$ measures that freedom.
    elementary geometry?
 4. **Laplace eigenfunctions.** Do invariant eigenfunctions survive at or below $r_A$? Relation to the
    Euclidean Hecke-group picture in [`analytic-continuation.md`](analytic-continuation.md).
-5. **Bump thresholds and the Hausdorff picture.** The questions left open in
-   [`proofs/regularity-scale.md`](proofs/regularity-scale.md) §9: is every bump-class threshold equal
-   to $\max(2, d_n)$ (Conjecture 6.1); can $C^0$, $C^\infty$ and Gevrey rigidity differ below the
-   ergodicity radius; do infinite orbits have positive measure just above $r_c$ ($r_{\rm sep} = r_c$?);
-   and a referee's check of the parts written after its report (Lemma 1.3, Proposition 8.2 part 2 for
-   all $r > r_A$).
+5. **Bump thresholds and the Hausdorff picture.** In
+   [§9 of the regularity scale](proofs/regularity-scale.md), is every bump-class threshold
+   equal to $\max(2,d_n)$ (Conjecture 6.1)? Can $C^0$, $C^\infty$ and Gevrey rigidity differ
+   below the ergodicity radius? The referee report leaves Lemma 1.3 and the full range
+   of Proposition 8.2 for a further check.
 
 ## Renormalization at orders 8, 10, and 12
 
@@ -581,33 +580,27 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
 ## Ideas about dense coset walks and critical contacts
 
-1. **Continuous separation above the critical radius.** Fix any seed $p$
-   with an infinite orbit at $r_c$ and let $s>r_c$. If $p$ has arbitrarily
-   small nonparallel pairs of frame shifts, use
-   `exists_mem_norm_sub_le_of_bounded_steps` with
-   `FrameShift.add_mem_orbit` and `FrameShift.neg`. Try approximating
-   every displacement between points of $B(p,(s-r_c)/4)$ so closely that
-   each point of the ball has an orbit dense there. For a seed in the
-   ball, the distance to $p$ plus the length of the segment between the
-   starting and target points is below $3(s-r_c)/4$, leaving room
-   for rounding and for using open disks.
+1. **Continuous separation at the critical radius.** At every radius $s>r_c$,
+   a ball of radius $s-r_c$ consists entirely of seeds whose strict orbit closure
+   contains uncountably many points of the open disks. The supremum for almost
+   everywhere separation by continuous invariants is $r_c$. At $s=r_c$ itself,
+   uncountably many seeds with infinite strict orbits fail separation. Do they
+   have positive area? Away from a null set, the points with infinite strict
+   orbits are exactly those where continuous separation fails. A recurrent ray
+   gives a perfect set of limiting evaluations, but a perfect set can have zero area.
 
-   In the other case, all sufficiently small frame shifts lie along one
-   line. There are arbitrarily small nonzero shifts from pairs of nearby
-   orbit points reached by frames of the same linear part. The same
-   rounding argument with one vector should give a segment of that
-   direction in the orbit closure through every point of the ball.
-   This case should also give a finite line cover of the critical
-   orbit. Nearby orbit points with the same frame linear part differ
-   by a vector along the rotated line, so boundedness and the finitely
-   many linear parts would give a finite cover.
-
-   Either conclusion would give a point outside each orbit in the
-   ball that agrees with its seed on every continuous invariant, since
-   the orbits are countable. Check the open-disk argument and combine
-   it with Proposition 8.3 to settle the conjecture $r_{\rm sep}=r_c$.
+   A stronger question above the threshold concerns local density. At a seed $p$
+   with infinite critical orbit and arbitrarily small nonparallel frame shifts,
+   try using bounded steps to approximate every displacement in $B(p,(s-r_c)/4)$.
+   The distance to $p$ plus the segment length is below $3(s-r_c)/4$, leaving
+   room for rounding. In the parallel case, test whether one small shift gives
+   a segment in each orbit closure and whether the critical orbit lies on
+   finitely many lines, one direction for each frame linear part. Which of
+   these conclusions survive without increasing the radius?
    [Bounded steps](../TDCSG/ForMathlib/BoundedSteps.lean) ·
    [Frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) ·
+   [Orbit closures](../TDCSG/CriticalRadius/RayOrbitClosure.lean) ·
+   [Separation theorem](../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
    [Regularity scale, §8](proofs/regularity-scale.md)
 
 2. **Direction and coset bounds for order seven.** At physical radius at most

@@ -1,6 +1,6 @@
 # The regularity scale of a two-disk system
 
-Authors: Eric Vergo, Claude
+Authors: Eric Vergo, Claude, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 **Statement.** Let $n=5$ or $n\ge 7$. Consider functions on $\Omega_r=D_1\cup D_2$ (open disks of
 radius $r$ about $\mp1$) that are invariant under the $-2\pi/n$ rotation of each disk. For a class
@@ -40,6 +40,10 @@ in $\mathcal C$ is constant. Then:
      Theorem B of `critical-radius-n5.md`, and $r_c(5)\ge2.144727$ by the certificate recorded in
      [`../certificates.md`](../certificates.md).
    - Nothing below uses the lower bound.
+5. **Almost everywhere separation has threshold $r_c$.** At any radius, for almost every
+   point of $\Omega_r$, continuous invariants distinguish that point from every other orbit
+   exactly when its own orbit is finite. For $r>r_c$, separation fails throughout an open
+   ball of radius $r-r_c$ (§8).
 
 So, for the classes treated here (classes with unique continuation, Denjoy–Carleman classes and bump
 classes), $r_c(n)$ is not a rigidity threshold. The other characterization that $r_A$ has, besides
@@ -53,6 +57,9 @@ being the analytic threshold, is the radius where the orbit space stops being Ha
   - the general upper bound $R_{\rm erg}(n)$ of item 2.
 
   The proofs use Theorems 4.1 and 8.1 of [`analytic-radius.md`](analytic-radius.md), which are refereed.
+- **Proved in Lean.** The [separation theorem](../../TDCSG/CriticalRadius/InvariantSeparation.lean)
+  of item 5 uses the [orbit closure theorem](../../TDCSG/CriticalRadius/RayOrbitClosure.lean).
+  It leaves the almost everywhere separation property at $r=r_c$ undecided.
 - **Proved by exact computation**, and reproduced independently by the referee: the upper bound
   $3.662$ of item 4. The certificate is a finite orbit computation in $\mathbb Z[\zeta_5]$, with every
   disk test decided exactly in $\mathbb Q(\sqrt5)$; it is described in §5.3.
@@ -62,9 +69,8 @@ being the analytic threshold, is the radius where the orbit space stops being Ha
   the last explicit island dies (§6).
 - **Refereeing.** The note has been independently refereed; the report is
   [`referee-report-regularity-scale.md`](referee-report-regularity-scale.md), and §9 records its
-  verdicts. Two arguments were completed after the report and have not yet been refereed:
-  - the proof that a.e.-invariance and everywhere-invariance agree (Lemma 1.3);
-  - the extension of the non-Hausdorff statement to every $r>r_A$ (Proposition 8.2).
+  verdicts. The report does not cover Lemma 1.3, the full range of Proposition 8.2 or the
+  separation theorem in §8.
 
 ---
 
@@ -99,8 +105,9 @@ being the analytic threshold, is the radius where the orbit space stops being Ha
 8. **[proved]** (Proposition 8.2) $\Omega_r/P_r$ is Hausdorff for $0<r\le r_A$ and not Hausdorff for
    every $r>r_A$. The case $r>r_A$ in this generality is not yet refereed: the referee checked it on
    $(r_A,r_c)$ and above $R_{\rm erg}$ and suggested the general argument.
-9. **[proved]** (Proposition 8.3) For $r<r_c$, invariant smooth functions separate almost every orbit
-   from every other orbit. That this fails just above $r_c$ is a **[conjecture]**.
+9. **[proved]** (Proposition 8.3, Theorem 8.4) For $r<r_c$, invariant smooth functions separate
+   almost every point from all other orbits. For $r>r_c$, even continuous invariants fail to
+   do so throughout an open ball.
 
 ---
 
@@ -719,14 +726,17 @@ $2\sqrt{4-\sqrt5}$ for $n=5$, $2.0601$ for $n=7$, and $2$ for $n\ge8$.
 
 ## 8. Reinterpreting $r_c$, and the Hausdorff property
 
-**Proposition 8.1.** With open or closed disks:
-- $r_c=\sup\{r:\text{orbit sizes are bounded}\}$ [proved, `boundary-contact.md` Proposition 3.3];
-- $r_c\le r_c^{\rm orb}=\inf\{r:\text{some }P_r\text{-orbit is infinite}\}$ [proved, Lemma 1.2].
+**Proposition 8.1.** For both open and closed disks,
+$$
+r_c=\sup\{r>0:\text{orbit sizes are uniformly bounded at }r\}
+   =\inf\{r>0:\text{some orbit is infinite at }r\}.
+$$
 
-Equality is the paper's open question.
-
-So "$r_c=\sup\{r:\text{every pseudogroup orbit is finite}\}$" is exactly the statement
-$r_c=r_c^{\rm orb}$, which is open. It is not a separate characterization.
+Below $r_c$ the closed-disk group is finite, so its order bounds all orbit sizes for either
+convention. At $r_c$ an [infinite closed-disk orbit exists](../../TDCSG/CriticalRadius/Attainment.lean).
+By Lemma 1.2 this orbit is contained in an open-disk orbit at every larger radius. In fact
+the [strict orbit criterion](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) gives an
+infinite open-disk orbit at $r_c$ itself.
 
 **Proposition 8.2 (Hausdorff quotient)** [proved; part 2 in this generality is not yet refereed].
 Let $n=5$ or $n\ge7$, and let $Q_r=\Omega_r/P_r$.
@@ -774,12 +784,11 @@ The parallel the brief suggests therefore has a different shape. $r_A$ carries a
 - $Q_r$ is Hausdorff;
 - $Q_r$ is a Riemann surface.
 
-All four hold up to $r_A$ and fail just above it. Non-Hausdorffness, which implies the failure of
-the other three, fails for every $r>r_A$ by Proposition 8.2. Fullness fails at least on $(r_A,r_c)$
-(AR, Corollary 8.2). Invariant continuous functions already fail to
-separate orbits at $r_A$: they cannot separate $[p]$ from $[\gamma p]$ at a boundary point $p$ of a
-non-full domain. So "$r_c$ = where continuous invariants stop separating orbits" is false as stated.
-The correct statement is measure-theoretic.
+All four hold up to $r_A$ and fail just above it. Hausdorffness fails for every $r>r_A$
+by Proposition 8.2. Fullness fails at least on $(r_A,r_c)$ (AR, Corollary 8.2). Just above
+$r_A$, continuous invariants already fail to distinguish some distinct orbits. Indeed,
+two distinct values would give disjoint open neighbourhoods of the corresponding points in
+the quotient. The threshold $r_c$ concerns separation almost everywhere.
 
 **Proposition 8.3 (a.e. separation)** [proved]. If $r<r_c$, then for every $z\in{\rm Reg}_r$, which is
 a set of full measure by Proposition 4.2, and every $w\notin O_r(z)$, there is a $C^\infty$ (even
@@ -791,23 +800,61 @@ on $[0,a]$ for some $a<\varepsilon^2$, and zero on $[a,\infty)$.
   $w\notin O_r(z)$. So $f(w)<f(y_i)=f(z)$.
 - Otherwise $f(w)=0<f(z)$. ∎
 
-Let $r_{\rm sep}$ be the supremum of the radii at which invariant continuous functions separate almost
-every point from the points outside its orbit. Then
+**Theorem 8.4 (separation threshold)** [proved in Lean].
+Say that $x\in\Omega_r$ is *separated* if, for every $y\in\Omega_r\setminus O_r(x)$, some
+continuous invariant $f:\Omega_r\to\mathbb R$ satisfies $f(x)\ne f(y)$. For each fixed $r>0$,
+almost every $x\in\Omega_r$ is separated if and only if its own orbit is finite. More precisely,
+the equivalence holds at every $x$ whose closed-disk orbit avoids both boundary circles.
+For $r>r_c$ there is an open ball of radius $r-r_c$ in $\Omega_r$ all of whose points fail
+separation. Consequently
 $$
-r_c\le r_{\rm sep}\le r_{\rm erg}.
+r_{\rm sep}:=\sup\{r>0:\text{almost every }x\in\Omega_r\text{ is separated}\}=r_c.
 $$
 
-**[conjecture]** $r_{\rm sep}=r_c$. This would follow if, for $r>r_c$, the points with infinite orbits
-formed a set of positive measure on which orbits are somewhere dense. The random scans for $n=5$ at
-$r=2.2$ are consistent with this, but they do not decide it: 29% of the points had finite orbits
-below the cap.
+*Proof.* A strict orbit in Lean is the union of the closed-disk orbits at smaller radii.
+This is exactly $O_r(x)$, since every finite chain of strict moves has a common smaller
+radius. A closed-disk orbit hitting a boundary circle pulls that hit back to a circle
+of radius $r$ with algebraic centre. These countably many circles have total area zero.
+Away from them the two orbit conventions agree by Lemma 1.2.
 
-This would give the two ends a parallel description:
-- **$r_A$:** where the orbit space stops being Hausdorff, and where invariants of every class
-  satisfying (C0)–(C4) become constant;
-- **$r_c$:** (conjecturally) where smooth and continuous invariants stop separating almost every
-  orbit;
-- **$r_{\rm bump}$:** (conjecturally $\max(2,d_n)$) where they become constant.
+1. **Finite orbit.** Write $S=O^{\rm cl}_r(x)$. Choose $\varepsilon>0$ smaller than every
+   positive excess $|y-c|-r$ for $y\in S$ and $c=\pm1$. Set
+   $f(z)=\min(\varepsilon,\operatorname{dist}(z,S))$.
+   If $z$ is in a rotation disk and $f(z)<\varepsilon$, a nearest point $y\in S$ lies
+   in that closed disk. Turning both points preserves their distance and keeps the image
+   of $y$ in $S$. Thus $f$ cannot increase under a turn. At the cutoff the same inequality
+   holds automatically. Reversibility gives equality. This continuous invariant vanishes
+   precisely on $S$.
+2. **Infinite orbit.** The [orbit closure theorem](../../TDCSG/CriticalRadius/RayOrbitClosure.lean)
+   gives uncountably many points of $\Omega_r$ in the closure of an infinite closed-disk
+   orbit. Indeed a [recurrent limit](../recurrent-rays.md) of a switch ray in that orbit
+   has a perfect set of limiting evaluations. An interior evaluation has a neighbourhood
+   whose closure stays inside $\Omega_r$, giving a nonempty perfect subset there.
+   The orbit itself is countable. When the two orbit conventions agree, continuity forces
+   each invariant $f$ to take the value $f(x)$ at every additional point.
+3. **A ball above the threshold.** Take a recurrent switch ray at $r_c$ with first
+   evaluation $z$. Translating its phase by $x-z$ for $|x-z|<r-r_c$ keeps all its
+   evaluations active at the common smaller radius $r_c+|x-z|$. Their translated perfect
+   closure lies inside $\Omega_r$ and in the closure of $O_r(x)$. Thus separation fails
+   at every such $x$, including points whose closed-disk orbit hits a boundary.
+
+Below $r_c$ all orbits are finite. Above $r_c$ the ball has positive area. This proves
+the supremum formula. ∎
+
+**At the endpoint.** The [boundary-free orbit theorem](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+gives uncountably many seeds with infinite closed-disk orbits avoiding the boundary at $r_c$.
+Their strict orbits are infinite too, so the seeds belong to $\Omega_{r_c}$ and fail separation.
+Whether the exceptional set has positive area remains open.
+
+[Lean proof of Theorem 8.4](../../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
+[Orders admitting infinite orbits](../../TDCSG/CriticalRadius/Nonempty.lean)
+
+Proposition 8.3 gives the same lower bound for smooth and Gevrey invariants. The upper
+bound applies to every subclass of continuous invariants. This distinguishes three questions.
+
+- At $r_A$ the orbit space reaches the end of its Hausdorff range.
+- At $r_c$ continuous and smooth invariants reach the supremum for almost everywhere separation.
+- The threshold for all such invariants to be constant is conjecturally $\max(2,d_n)$.
 
 ---
 
@@ -834,6 +881,7 @@ incorporated.
 - Lemma 1.3 (a.e. versus everywhere invariance), which follows the referee's sketch;
 - Proposition 8.2 part 2 for all $r>r_A$, which follows the referee's sketch (issue 11);
 - the remark in §4 proving the $n=5$ centre island on $(2,|t|)$.
+- Theorem 8.4, whose continuous formulation is checked in Lean.
 
 **Not checked by the referee.**
 - AR's results (Theorems 4.1 and 8.1, Lemma 5.3). These are refereed in
@@ -869,7 +917,8 @@ referee. The computation is specified in §5.3; it is not in the repository.
    reaches inside $D(\pm1,r_A)$, or a classification of finite orbits for $r\in(d_n,R_{\rm erg})$.
 2. Whether $C^0$, $C^\infty$ and Gevrey rigidity can differ inside $[\max(2,d_n),r_{\rm erg}]$, for
    example through non-ergodic decompositions with fractal boundaries.
-3. **$r_{\rm sep}=r_c$?** Do infinite orbits have positive measure just above $r_c$?
+3. **At $r=r_c$.** Do the points with infinite strict orbits have positive area?
+   Equivalently, does almost everywhere separation by continuous invariants fail at the endpoint?
 4. The piece-counting scale $\kappa(r)$ of §7(a).
 5. Whether $H^{(1)}_r$ has infinite orbits just above $r_A$ for $5\le n<63$.
 6. Remove the dependence on the table for the remaining $n\ge7$ (all but $8,10,12$) by proving
