@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.SliceChord
+public import TDCSG.Family.WordCover
 
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -17,14 +18,17 @@ import TDCSG.CriticalRadius.FrameChord
 import TDCSG.CriticalRadius.FrameTileConverse
 import TDCSG.CriticalRadius.QuarticCosets
 import TDCSG.CriticalRadius.SmallFrameRank
+import TDCSG.Family.SplitChordAlgebraicity
 
 /-!
-# Algebraic chords at sextic orders
+# Algebraic chords and split chords at sextic orders
 
 If the rotation field has degree six, either the square of the critical radius
 belongs to the rotation field or every larger radius admits an algebraic chord.
 If the critical radius is transcendental, the chord radii are exactly the radii
-strictly above it.
+strictly above it. Each larger radius then also admits a split chord with one word
+per translation. The possible total lengths with a fixed cover bound tend to zero
+at the critical radius.
 
 A tile and a fourth small shift give four independent integer directions when the
 tile is nondegenerate. In a six-dimensional rotation field, their span meets an
@@ -35,6 +39,7 @@ required collinear shifts directly.
 public section
 
 open Complex Set
+open TDCSG.Family
 
 namespace TDCSG.CriticalRadius
 
@@ -230,34 +235,22 @@ private theorem exists_irrational_smul_mem_of_frameTile {n : ℕ} (hn : n.totien
   obtain ⟨x, hx, hαx⟩ := exists_smul_mem_of_int_rank_four hK f hf hfK hαK
   exact ⟨x, α, fun h ↦ hx (Subtype.ext h), hα, x.2, hαx⟩
 
-/-- If the rotation field has degree six, the square of the critical radius lies
-in that field or every strictly larger radius admits an algebraic chord. -/
-theorem sq_mem_cyclotomicField_or_forall_hasAlgebraicChord_of_totient_eq_six {n : ℕ}
-    (hn : n.totient = 6) :
-    (criticalRadius n : ℂ) ^ 2 ∈ cyclotomicField n ∨
-      ∀ r : ℝ, criticalRadius n < r → HasAlgebraicChord n r := by
-  have hn₀ : n ≠ 0 := by
-    rintro rfl
-    simp at hn
-  by_cases hinf : ¬ (infiniteRadii n).Nonempty
-  · exact .inl (by simp [criticalRadius_eq_zero_of_not_nonempty hinf])
-  have hinf' := not_not.mp hinf
-  by_cases hb : criticalRadius n ∈ boundedCosetRadii n
-  · rcases sq_mem_cyclotomicField_or_hasAlgebraicChord_of_mem_boundedCosetRadii hn₀ hb with h | h
-    · exact .inl h
-    · exact .inr fun _ hr ↦ (h.hasAlgebraicSliceWalk.mono hr.le).hasAlgebraicChord
-  right
-  intro r hr
-  obtain ⟨p, hp⟩ := exists_infinite_orbit_criticalRadius hinf'
+private theorem exists_small_collinear_frameShifts_of_totient_eq_six {n : ℕ}
+    (hn : n.totient = 6) (hinf : (infiniteRadii n).Nonempty)
+    (hb : criticalRadius n ∉ boundedCosetRadii n) {r : ℝ} (hr : criticalRadius n < r) :
+    ∃ (p : ℂ) (v : Fin 4 → ℂ) (x : ℂ) (α : ℝ), (∀ i, FrameShift n (criticalRadius n) p (v i)) ∧
+      (∀ i, ‖v i‖ < (r - criticalRadius n) / 16) ∧ x ≠ 0 ∧ Irrational α ∧
+      x ∈ AddSubgroup.closure (range v) ∧ α • x ∈ AddSubgroup.closure (range v) := by
+  obtain ⟨p, hp⟩ := exists_infinite_orbit_criticalRadius hinf
   let ε := (r - criticalRadius n) / 40
   have hε : 0 < ε := div_pos (sub_pos.mpr hr) (by norm_num)
   have hmargin : ε + ε < (r - criticalRadius n) / 16 := by dsimp [ε]; linarith
   have hsmallε : ε < (r - criticalRadius n) / 16 :=
     (le_add_of_nonneg_right hε.le).trans_lt hmargin
   obtain ⟨v, w, d, ht, hv, hw, H, h, hproper, hvH, hwH, hdH⟩ :=
-    exists_frameTile_with_proper_height_of_infinite_orbit hn₀ hp hε
+    exists_frameTile_with_proper_height_of_infinite_orbit (order_ne_zero_of_nonempty hinf) hp hε
   obtain ⟨e, he, he', heH⟩ :=
-    exists_small_frameShift_not_torsion_mod_of_not_mem_boundedCosetRadii hinf' hb hp hproper hε
+    exists_small_frameShift_not_torsion_mod_of_not_mem_boundedCosetRadii hinf hb hp hproper hε
   obtain ⟨a, b, ha, hb', hd⟩ := ht.exists_smul_add_smul
   have hd' : ‖d‖ ≤ ‖v‖ + ‖w‖ := calc
     ‖d‖ ≤ ‖a • v‖ + ‖b • w‖ := hd ▸ norm_add_le _ _
@@ -267,7 +260,7 @@ theorem sq_mem_cyclotomicField_or_forall_hasAlgebraicChord_of_totient_eq_six {n 
         (mul_le_of_le_one_left (norm_nonneg _) hb'.2)
   obtain ⟨x, α, hx, hα, hxG, hαG⟩ :=
     exists_irrational_smul_mem_of_frameTile hn ht he hvH hwH hdH heH
-  refine hasAlgebraicChord_of_small_frameShifts hn₀ (p := p) hr ?_ ?_ hx hα hxG hαG
+  refine ⟨p, ![v, w, d, e], x, α, ?_, ?_, hx, hα, hxG, hαG⟩
   · intro i
     fin_cases i
     · exact ht.shift_v
@@ -281,10 +274,54 @@ theorem sq_mem_cyclotomicField_or_forall_hasAlgebraicChord_of_totient_eq_six {n 
     · exact hd'.trans_lt ((add_lt_add hv hw).trans hmargin)
     · exact he'.trans hsmallε
 
+/-- If the rotation field has degree six, the square of the critical radius lies
+in that field or every strictly larger radius admits an algebraic chord. -/
+theorem sq_mem_cyclotomicField_or_forall_hasAlgebraicChord_of_totient_eq_six {n : ℕ}
+    (hn : n.totient = 6) :
+    (criticalRadius n : ℂ) ^ 2 ∈ cyclotomicField n ∨
+      ∀ r : ℝ, criticalRadius n < r → HasAlgebraicChord n r := by
+  by_cases hinf : (infiniteRadii n).Nonempty
+  · have hn₀ := order_ne_zero_of_nonempty hinf
+    by_cases hb : criticalRadius n ∈ boundedCosetRadii n
+    · rcases sq_mem_cyclotomicField_or_hasAlgebraicChord_of_mem_boundedCosetRadii hn₀ hb with h | h
+      · exact .inl h
+      · exact .inr fun _ hr ↦ (h.hasAlgebraicSliceWalk.mono hr.le).hasAlgebraicChord
+    · refine .inr fun r hr ↦ ?_
+      obtain ⟨p, v, x, α, hv, hsmall, hx, hα, hxG, hαG⟩ :=
+        exists_small_collinear_frameShifts_of_totient_eq_six hn hinf hb hr
+      exact hasAlgebraicChord_of_small_frameShifts hn₀ hr hv hsmall hx hα hxG hαG
+  · exact .inl (by simp [criticalRadius_eq_zero_of_not_nonempty hinf])
+
+/-- In the absence of an attained bounded coset certificate at a sextic order, every
+supercritical radius admits a positive split chord with one word per translation. -/
+theorem exists_hasSplitChord_of_totient_eq_six_of_not_mem_boundedCosetRadii {n : ℕ}
+    (hn : n.totient = 6) (hinf : (infiniteRadii n).Nonempty)
+    (hb : criticalRadius n ∉ boundedCosetRadii n) {r : ℝ} (hr : criticalRadius n < r) :
+    ∃ ε > 0, HasSplitChord n r 1 ε := by
+  obtain ⟨p, v, x, α, hv, hsmall, hx, hα, hxG, hαG⟩ :=
+    exists_small_collinear_frameShifts_of_totient_eq_six hn hinf hb hr
+  exact exists_hasSplitChord_of_small_frameShifts hr hv hsmall hx hα hxG hαG
+
 private theorem totient_eq_six_of_mem_sextic_orders {n : ℕ}
     (hn : n ∈ ({7, 9, 14, 18} : Finset ℕ)) : n.totient = 6 := by
   simp only [Finset.mem_insert, Finset.mem_singleton] at hn
   rcases hn with rfl | rfl | rfl | rfl <;> decide
+
+/-- At a sextic order with transcendental critical radius, each larger radius admits a
+positive split chord with one word per translation. Every fixed cover bound and positive
+length are excluded throughout a neighborhood of the critical radius. -/
+theorem hasSplitChord_forall_gt_and_width_tends_to_zero_of_totient_eq_six {n : ℕ}
+    (hn : n.totient = 6) (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) :
+    (∀ r : ℝ, criticalRadius n < r → ∃ ε > 0, HasSplitChord n r 1 ε) ∧
+      ∀ (M : ℕ) (ε : ℝ), 0 < ε →
+        ∃ s > criticalRadius n, ∀ r ≤ s, ¬ HasSplitChord n r M ε := by
+  have hinf : (infiniteRadii n).Nonempty := by
+    by_contra h
+    exact hR (isAlgebraic_criticalRadius_of_not_nonempty h)
+  have hb : criticalRadius n ∉ boundedCosetRadii n :=
+    fun h ↦ hR (isAlgebraic_criticalRadius_of_mem_boundedCosetRadii h)
+  exact ⟨fun _ ↦ exists_hasSplitChord_of_totient_eq_six_of_not_mem_boundedCosetRadii hn hinf hb,
+    fun M _ ↦ exists_not_hasSplitChord_of_not_isAlgebraic_criticalRadius hR M⟩
 
 /-- The square of the critical radius lies in the rotation field or every strictly
 larger radius admits an algebraic chord at orders `7`, `9`, `14`, and `18`. -/

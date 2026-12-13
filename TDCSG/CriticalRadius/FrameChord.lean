@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.FrameTile
 public import TDCSG.CriticalRadius.SliceOrders
+public import TDCSG.Family.WordCover
 
 import Mathlib.Algebra.Group.Subgroup.Finsupp
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
@@ -15,10 +16,11 @@ import TDCSG.Family.ShiftWord
 import TDCSG.ForMathlib.FiniteBoundedSteps
 
 /-!
-# Algebraic chords from small frame shifts
+# Chords from small frame shifts
 
 Collinear shifts with irrational ratio in the integer span of small frame shifts give
-two words that act as a wrapped translation on a chord.
+two words that act as a wrapped translation on a chord. They also produce a split chord
+whose two covers each consist of a single word.
 -/
 
 @[expose] public section
@@ -31,42 +33,43 @@ namespace TDCSG.CriticalRadius
 
 private theorem exists_word_of_frameShift {n : ℕ} {s r : ℝ} {p v : ℂ}
     (hv : FrameShift n s p v) :
-    ∃ w, ∀ y : ℂ, ‖y‖ ≤ r - s → ‖y + v‖ ≤ r - s →
-      applyWord n r w (p + y) = p + y + v := by
+    ∃ w, (∀ z, globalWord n w z = z + v) ∧
+      ∀ y : ℂ, ‖y‖ ≤ r - s → ‖y + v‖ ≤ r - s → WordValid n r w (p + y) (p + y) := by
   obtain ⟨u, b, hf, hg⟩ := hv
   obtain ⟨f, hfv, hfg, _⟩ := exists_word_of_reachableFrame hf
   obtain ⟨g, hgv, hgg, _⟩ := exists_word_of_reachableFrame hg
-  refine ⟨g ++ f.reverse.map inverseLetter, fun y hy hyv ↦ ?_⟩
-  have he : globalWord n g (p + y) = globalWord n f (p + (y + v)) := by
+  have he (z : ℂ) : globalWord n g z = globalWord n f (z + v) := by
     rw [hgg, hfg]
-    change u * (p + y) + (b + u * v) = u * (p + (y + v)) + b
+    change u * z + (b + u * v) = u * (z + v) + b
     ring
-  have hw : WordValid n r (g ++ f.reverse.map inverseLetter) (p + y) (p + y) := by
-    refine (wordValid_append_iff _ _ _).2 ⟨(wordValid_add hgv).mono (by linarith), ?_⟩
-    rw [he]
+  refine ⟨g ++ f.reverse.map inverseLetter, fun z ↦ ?_, fun y hy hyv ↦ ?_⟩
+  · rw [globalWord_append, he z, globalWord_reverse_inverse]
+  · refine (wordValid_append_iff _ _ _).2 ⟨(wordValid_add hgv).mono (by linarith), ?_⟩
+    rw [he, add_assoc]
     exact wordValid_reverse_inverse ((wordValid_add hfv).mono (by linarith))
-  rw [IntervalWalk.applyWord_eq_globalWord_of_valid hw, globalWord_append, he,
-    globalWord_reverse_inverse, add_assoc]
 
 private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d : ℂ}
     {v : Fin 4 → ℂ} (hv : ∀ i, FrameShift n s p (v i))
     (hsmall : ∀ i, ‖v i‖ < (r - s) / 16) (hd : d ∈ AddSubgroup.closure (range v))
     (hdsmall : ‖d‖ ≤ (r - s) / 4) :
-    ∃ w, ∀ y : ℂ, ‖y‖ ≤ (r - s) / 4 → applyWord n r w (p + y) = p + y + d := by
-  let P : Set ℂ := {z | ∃ w, ∀ y : ℂ, ‖y‖ ≤ (r - s) / 4 →
-    applyWord n r w (p + y) = p + y + z}
-  have hzero : 0 ∈ P := ⟨[], fun _ _ ↦ (add_zero _).symm⟩
+    ∃ w, (∀ z, globalWord n w z = z + d) ∧
+      ∀ y : ℂ, ‖y‖ ≤ (r - s) / 4 → WordValid n r w (p + y) (p + y) := by
+  let P : Set ℂ := {d | ∃ w, (∀ z, globalWord n w z = z + d) ∧
+    ∀ y : ℂ, ‖y‖ ≤ (r - s) / 4 → WordValid n r w (p + y) (p + y)}
+  have hzero : 0 ∈ P := ⟨[], fun z ↦ (add_zero z).symm, fun _ _ ↦ trivial⟩
   have hstep {u : ℂ} (hu : FrameShift n s p u) {z : ℂ} (hz : ‖z‖ ≤ (r - s) / 2)
       (hzu : ‖z + u‖ ≤ (r - s) / 2) (hzP : z ∈ P) : z + u ∈ P := by
-    obtain ⟨w, hw⟩ := hzP
-    obtain ⟨f, hf⟩ := exists_word_of_frameShift (r := r) hu
-    refine ⟨w ++ f, fun y hy ↦ ?_⟩
-    have h₁ : ‖y + z‖ ≤ r - s := (norm_add_le _ _).trans (by linarith [norm_nonneg y])
-    have h₂ : ‖y + z + u‖ ≤ r - s := by
-      rw [add_assoc]
-      exact (norm_add_le _ _).trans (by linarith [norm_nonneg y])
-    rw [applyWord_append, hw y hy, add_assoc p y z, hf _ h₁ h₂]
-    ac_rfl
+    obtain ⟨w, hw, hwvalid⟩ := hzP
+    obtain ⟨f, hf, hfvalid⟩ := exists_word_of_frameShift (r := r) hu
+    refine ⟨w ++ f, fun t ↦ ?_, fun y hy ↦ ?_⟩
+    · rw [globalWord_append, hf, hw, add_assoc]
+    · have h₁ : ‖y + z‖ ≤ r - s := (norm_add_le _ _).trans (by linarith [norm_nonneg y])
+      have h₂ : ‖y + z + u‖ ≤ r - s := by
+        rw [add_assoc]
+        exact (norm_add_le _ _).trans (by linarith [norm_nonneg y])
+      refine (wordValid_append_iff _ _ _).2 ⟨hwvalid y hy, ?_⟩
+      rw [hw, add_assoc]
+      exact hfvalid _ h₁ h₂
   obtain ⟨c, hc⟩ := AddSubgroup.mem_closure_range_iff_of_fintype.1 hd
   have hsum : ∑ i, ‖v i‖ ≤ (r - s) / 4 := by
     rw [Fin.sum_univ_four]
@@ -112,26 +115,11 @@ private theorem exists_small_irrational_smul_mem {G : AddSubgroup ℂ} {x : ℂ}
   rw [add_smul, mul_smul, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul]
   exact G.add_mem (G.zsmul_mem h₂ _) (G.zsmul_mem h₁ _)
 
-/-- Four small frame shifts whose integer span contains a nonzero vector and an irrational
-multiple of it give an algebraic chord at the enlarged radius. -/
-theorem hasAlgebraicChord_of_small_frameShifts {n : ℕ} (hn : n ≠ 0) {s r : ℝ}
-    {p : ℂ} {v : Fin 4 → ℂ} (hs : s < r) (hv : ∀ i, FrameShift n s p (v i))
-    (hsmall : ∀ i, ‖v i‖ < (r - s) / 16) {x : ℂ} {α : ℝ} (hx : x ≠ 0)
-    (hα : Irrational α) (h₁ : x ∈ AddSubgroup.closure (Set.range v))
-    (h₂ : α • x ∈ AddSubgroup.closure (Set.range v)) : HasAlgebraicChord n r := by
-  let G := AddSubgroup.closure (range v)
-  let ε := (r - s) / 8
-  have hε : 0 < ε := by dsimp [ε]; linarith
-  have hxn : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  have halg {z : ℂ} (hz : z ∈ G) : IsAlgebraic ℚ z := by
-    change z ∈ AddSubgroup.closure (range v) at hz
-    induction hz using AddSubgroup.closure_induction with
-    | mem _ h =>
-      obtain ⟨i, rfl⟩ := h
-      exact (hv i).isAlgebraic hn
-    | zero => exact isAlgebraic_zero
-    | add _ _ _ _ ha hb => exact ha.add hb
-    | neg _ _ ha => exact ha.neg
+private theorem exists_small_collinear_steps {G : AddSubgroup ℂ} {x : ℂ} {α ε : ℝ}
+    (hx : x ≠ 0) (hα : Irrational α) (h₁ : x ∈ G) (h₂ : α • x ∈ G) (hε : 0 < ε) :
+    ∃ β δ : ℝ, 0 < β ∧ 0 < δ ∧ δ < β ∧ Irrational (δ / β) ∧
+      β • x ∈ G ∧ δ • x ∈ G ∧ β * ‖x‖ < ε := by
+  have hxn := norm_pos_iff.mpr hx
   obtain ⟨β, hβ, hβbound, hβirr, hβG⟩ :=
     exists_small_irrational_smul_mem hα h₁ h₂
       (lt_min zero_lt_one (div_pos hε hxn)) (min_le_left ..)
@@ -154,12 +142,73 @@ theorem hasAlgebraicChord_of_small_frameShifts {n : ℕ} (hn : n ≠ 0) {s r : �
     dsimp only [δ]
     rw [sub_smul, one_smul, mul_smul, Int.cast_smul_eq_zsmul]
     exact G.sub_mem h₁ (G.zsmul_mem hβG _)
+  exact ⟨β, δ, hβ, hδ, hδβ, hδirr, hβG, hδG, hβnorm⟩
+
+private theorem hasWordCover_segment_of_word {n : ℕ} {r s : ℝ} {p u v : ℂ} {w : List Letter}
+    (hglob : ∀ z, globalWord n w z = z + u)
+    (hvalid : ∀ y : ℂ, ‖y‖ ≤ s → WordValid n r w (p + y) (p + y)) (hv : ‖v‖ ≤ s) :
+    HasWordCover n r 1 (segment ℝ p (p + v)) u := by
+  classical
+  refine ⟨{w}, by simp, ?_⟩
+  intro z hz
+  rw [segment_eq_image' ℝ] at hz
+  obtain ⟨t, ht, rfl⟩ := hz
+  simp only [add_sub_cancel_left]
+  refine ⟨w, Finset.mem_singleton_self _, hglob, hvalid _ ?_⟩
+  rw [norm_smul, Real.norm_of_nonneg ht.1]
+  exact (mul_le_of_le_one_left (norm_nonneg _) ht.2).trans hv
+
+/-- Four small frame shifts with an irrational collinear pair in their integer span give
+a split chord with one word for each translation at the enlarged radius. -/
+theorem exists_hasSplitChord_of_small_frameShifts {n : ℕ} {s r : ℝ} {p : ℂ} {v : Fin 4 → ℂ}
+    (hs : s < r) (hv : ∀ i, FrameShift n s p (v i)) (hsmall : ∀ i, ‖v i‖ < (r - s) / 16)
+    {x : ℂ} {α : ℝ} (hx : x ≠ 0) (hα : Irrational α)
+    (h₁ : x ∈ AddSubgroup.closure (range v)) (h₂ : α • x ∈ AddSubgroup.closure (range v)) :
+    ∃ ε > 0, HasSplitChord n r 1 ε := by
+  obtain ⟨β, δ, hβ, hδ, hδβ, hδirr, hβG, hδG, hβnorm⟩ :=
+    exists_small_collinear_steps hx hα h₁ h₂ (show 0 < (r - s) / 8 by linarith)
+  have hnorm {t : ℝ} (ht₀ : 0 ≤ t) (htβ : t ≤ β) : ‖t • x‖ ≤ (r - s) / 4 := by
+    rw [norm_smul, Real.norm_of_nonneg ht₀]
+    exact (mul_le_mul_of_nonneg_right htβ (norm_nonneg _)).trans (by linarith)
+  have hβsmall := hnorm hβ.le le_rfl
+  have hδsmall := hnorm hδ.le hδβ.le
+  obtain ⟨f, hf, hfvalid⟩ := exists_word_of_mem_frameShift_closure hv hsmall hβG hβsmall
+  obtain ⟨w, hw, hwvalid⟩ := exists_word_of_mem_frameShift_closure hv hsmall hδG hδsmall
+  have hne : β • x ≠ 0 := smul_ne_zero hβ.ne' hx
+  refine ⟨‖β • x‖ + ‖δ • x‖, add_pos_of_pos_of_nonneg (norm_pos_iff.mpr hne) (norm_nonneg _),
+    p, β • x, δ • x, hne, ⟨δ / β, div_pos hδ hβ, hδirr, ?_⟩, le_rfl,
+    hasWordCover_segment_of_word hf hfvalid hδsmall,
+    hasWordCover_segment_of_word hw hwvalid hβsmall⟩
+  rw [smul_smul, div_mul_cancel₀ _ hβ.ne']
+
+/-- Four small frame shifts whose integer span contains a nonzero vector and an irrational
+multiple of it give an algebraic chord at the enlarged radius. -/
+theorem hasAlgebraicChord_of_small_frameShifts {n : ℕ} (hn : n ≠ 0) {s r : ℝ}
+    {p : ℂ} {v : Fin 4 → ℂ} (hs : s < r) (hv : ∀ i, FrameShift n s p (v i))
+    (hsmall : ∀ i, ‖v i‖ < (r - s) / 16) {x : ℂ} {α : ℝ} (hx : x ≠ 0)
+    (hα : Irrational α) (h₁ : x ∈ AddSubgroup.closure (Set.range v))
+    (h₂ : α • x ∈ AddSubgroup.closure (Set.range v)) : HasAlgebraicChord n r := by
+  let G := AddSubgroup.closure (range v)
+  let ε := (r - s) / 8
+  have hε : 0 < ε := by dsimp [ε]; linarith
+  have hxn : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have halg {z : ℂ} (hz : z ∈ G) : IsAlgebraic ℚ z := by
+    change z ∈ AddSubgroup.closure (range v) at hz
+    induction hz using AddSubgroup.closure_induction with
+    | mem _ h =>
+      obtain ⟨i, rfl⟩ := h
+      exact (hv i).isAlgebraic hn
+    | zero => exact isAlgebraic_zero
+    | add _ _ _ _ ha hb => exact ha.add hb
+    | neg _ _ ha => exact ha.neg
+  obtain ⟨β, δ, hβ, hδ, hδβ, hδirr, hβG, hδG, hβnorm⟩ :=
+    exists_small_collinear_steps hx hα h₁ h₂ hε
   have hnorm {t : ℝ} (ht : |t| ≤ β) : ‖t • x‖ ≤ ε := by
     rw [norm_smul, Real.norm_eq_abs]
     exact (mul_le_mul_of_nonneg_right ht hxn.le).trans hβnorm.le
-  obtain ⟨w, hw⟩ := exists_word_of_mem_frameShift_closure hv hsmall hδG
+  obtain ⟨w, hw, hwvalid⟩ := exists_word_of_mem_frameShift_closure hv hsmall hδG
     ((hnorm (by rw [abs_of_pos hδ]; exact hδβ.le)).trans (by dsimp [ε]; linarith))
-  obtain ⟨f, hf⟩ := exists_word_of_mem_frameShift_closure hv hsmall
+  obtain ⟨f, hf, hfvalid⟩ := exists_word_of_mem_frameShift_closure hv hsmall
     (by rw [sub_smul]; exact G.sub_mem hδG hβG : (δ - β) • x ∈ G)
     ((hnorm (by rw [abs_of_neg (sub_neg.mpr hδβ)]; linarith)).trans
       (by dsimp [ε]; linarith))
@@ -175,12 +224,14 @@ theorem hasAlgebraicChord_of_small_frameShifts {n : ℕ} (hn : n ≠ 0) {s r : �
     ⟨le_rfl, hβ⟩ hδ (by simpa only [sub_zero] using hδβ) ?_ ?_ ?_
   · intro t ht _
     refine ReflTransGen.single ⟨w, by simp, ?_⟩
-    rw [← hpoint t, hw _ (hseed t ht), hpoint]
+    rw [← hpoint t, IntervalWalk.applyWord_eq_globalWord_of_valid (hwvalid _ (hseed t ht)),
+      hw, hpoint]
     simp only [ofReal_add, real_smul]
     ring
   · intro t ht _
     refine ReflTransGen.single ⟨f, by simp, ?_⟩
-    rw [← hpoint t, hf _ (hseed t ht), hpoint]
+    rw [← hpoint t, IntervalWalk.applyWord_eq_globalWord_of_valid (hfvalid _ (hseed t ht)),
+      hf, hpoint]
     simp only [sub_zero, ofReal_sub, ofReal_add, real_smul]
     ring
   · intro k m h
