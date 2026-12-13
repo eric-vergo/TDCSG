@@ -67,10 +67,15 @@ step inside one of the two unit disks, including its output.
 bounded witnesses and both infima. [The path check](../../TDCSG/Continuation/TangentPath.lean)
 uses exact inequalities.
 
-## Further direction
+## Finite-order generators allowing reflections
 
-A finite-order variant allowing reflections would replace A by conjugation
-and z ↦ q conjugate(z), both priced at |z|. Their two possible compositions
-realize A and A⁻¹. On the real seed their action on qᵏx changes k to −k
-or 1 − k. This preserves the same obstruction. This variant is a paper
-observation only and uses orientation-reversing generators.
+Replace A and its inverse by z ↦ conjugate(z) and z ↦ q conjugate(z),
+both priced at |z|. Each is an involution. Their two possible compositions
+realize A and A⁻¹ at exactly the original cost, since the intermediate
+reflection preserves the norm. On the real seed their action on qᵏx changes
+k to −k or 1 − k. Thus the closed obstruction, the two missed infima and
+the uniform bound on prefix images persist. All four generators have finite
+order. Two reverse orientation.
+
+[TangentReflections.lean](../../TDCSG/Continuation/TangentReflections.lean)
+proves these claims for the reflected system.

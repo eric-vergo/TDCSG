@@ -28,28 +28,39 @@ theorem exists_below {s : ℝ} (hs : 9 / 10 < s) :
   rw [Circle.coe_zpow] at hk
   exact path ⟨k, rfl⟩ (by rw [norm_seed]; linarith) hk
 
-private theorem bounded (w : List Step) (x : ℂ) (hx : ‖x‖ < 2)
-    (hw : disks.price w x < 1) : ‖disks.run w x‖ < 2 := by
+theorem bounded (S : System Step ℂ) (hc : ∀ i z, S.cost i z = ‖z - i.center‖)
+    (hb : ∀ i, (S.back i).center = i.center) (w : List Step) (x : ℂ) (hx : ‖x‖ < 2)
+    (hw : S.price w x < 1) : ‖S.run w x‖ < 2 := by
   induction w generalizing x with
   | nil => exact hx
   | cons i w ih =>
     rw [System.price, max_lt_iff] at hw
     apply ih _ _ hw.2
-    have hd : ‖disks.act i x - i.center‖ < 1 := by
-      simpa [disks, turn] using hw.1
-    have hc : ‖i.center‖ ≤ 1 := by cases i <;> simp [Step.center]
-    linarith [norm_sub_norm_le (disks.act i x) i.center]
+    have hd : ‖S.act i x - i.center‖ < 1 := by
+      rw [← hb i, ← hc, S.reverse_cost]
+      exact hw.1
+    have hi : ‖i.center‖ ≤ 1 := by cases i <;> simp [Step.center]
+    linarith [norm_sub_norm_le (S.act i x) i.center]
 
 /-- Near-optimal words can all be taken in a single bounded region. -/
-theorem bounded_witness {s : ℝ} (hs : 9 / 10 < s) :
-    ∃ w, disks.run w = shift ∧ disks.price w seed < s ∧
-      ∀ v : List Step, v <+: w → ‖disks.run v seed‖ < 2 := by
-  obtain ⟨w, he, hw⟩ := exists_below (lt_min hs (by norm_num : (9 : ℝ) / 10 < 1))
+theorem bounded_of_exists (S : System Step ℂ)
+    (hc : ∀ i z, S.cost i z = ‖z - i.center‖)
+    (hb : ∀ i, (S.back i).center = i.center)
+    (he : ∀ {s : ℝ}, 9 / 10 < s → ∃ w, S.run w = shift ∧ S.price w seed < s)
+    {s : ℝ} (hs : 9 / 10 < s) :
+    ∃ w, S.run w = shift ∧ S.price w seed < s ∧
+      ∀ v : List Step, v <+: w → ‖S.run v seed‖ < 2 := by
+  obtain ⟨w, he, hw⟩ := he (lt_min hs (by norm_num : (9 : ℝ) / 10 < 1))
   refine ⟨w, he, (lt_min_iff.mp hw).1, ?_⟩
   rintro v ⟨t, rfl⟩
-  apply bounded _ _ (by rw [norm_seed]; norm_num)
+  apply bounded S hc hb _ _ (by rw [norm_seed]; norm_num)
   rw [System.price_append] at hw
   exact (max_lt_iff.mp (lt_min_iff.mp hw).2).1
+
+theorem bounded_witness {s : ℝ} (hs : 9 / 10 < s) :
+    ∃ w, disks.run w = shift ∧ disks.price w seed < s ∧
+      ∀ v : List Step, v <+: w → ‖disks.run v seed‖ < 2 :=
+  bounded_of_exists disks (fun _ _ ↦ rfl) (by intro i; cases i <;> rfl) exists_below hs
 
 /-- The only point of the seed circle inside the closed right disk would require
 a left multiplier of minus one. -/
@@ -104,24 +115,31 @@ theorem missed_motion (w : List Step) (h : disks.run w = shift) :
     9 / 10 < disks.price w seed := missed_endpoint w (congrFun h seed)
 
 /-- The same positive infimum is missed for the translation and its endpoint. -/
-theorem radius_and_endpoint :
-    disks.radius shift seed = ENNReal.ofReal (9 / 10) ∧
-    disks.endpoint seed (shift seed) = ENNReal.ofReal (9 / 10) := by
+theorem infima (S : System Step ℂ)
+    (upper : ∀ {s : ℝ}, 9 / 10 < s → ∃ w, S.run w = shift ∧ S.price w seed < s)
+    (lower : ∀ w, S.run w seed = shift seed → 9 / 10 < S.price w seed) :
+    S.radius shift seed = ENNReal.ofReal (9 / 10) ∧
+    S.endpoint seed (shift seed) = ENNReal.ofReal (9 / 10) := by
   have hp : (0 : ℝ) < 9 / 10 := by norm_num
-  have hu : disks.radius shift seed ≤ ENNReal.ofReal (9 / 10) := by
+  have hu : S.radius shift seed ≤ ENNReal.ofReal (9 / 10) := by
     apply le_of_forall_gt
     intro c hc
     obtain ⟨r, _, h₁, h₂⟩ := ENNReal.lt_iff_exists_real_btwn.mp hc
     have hr := ENNReal.ofReal_pos.mp ((ENNReal.ofReal_pos.mpr hp).trans h₁)
     rw [ENNReal.ofReal_lt_ofReal_iff hr] at h₁
-    exact ((disks.radius_lt_ofReal_iff hr).mpr (exists_below h₁)).trans h₂
-  have hl : ENNReal.ofReal (9 / 10) ≤ disks.endpoint seed (shift seed) := by
+    exact ((S.radius_lt_ofReal_iff hr).mpr (upper h₁)).trans h₂
+  have hl : ENNReal.ofReal (9 / 10) ≤ S.endpoint seed (shift seed) := by
     by_contra! h
-    obtain ⟨w, hw, hc⟩ := disks.endpoint_lt_iff.mp h
+    obtain ⟨w, hw, hc⟩ := S.endpoint_lt_iff.mp h
     rw [ENNReal.ofReal_lt_ofReal_iff hp] at hc
-    exact hc.not_ge (missed_endpoint w hw).le
-  have hm := disks.endpoint_le_radius shift seed
+    exact hc.not_ge (lower w hw).le
+  have hm := S.endpoint_le_radius shift seed
   exact ⟨hu.antisymm (hl.trans hm), (hm.trans hu).antisymm hl⟩
+
+theorem radius_and_endpoint :
+    disks.radius shift seed = ENNReal.ofReal (9 / 10) ∧
+    disks.endpoint seed (shift seed) = ENNReal.ofReal (9 / 10) :=
+  infima disks exists_below missed_endpoint
 
 end TDCSG.Continuation.Tangent
 
