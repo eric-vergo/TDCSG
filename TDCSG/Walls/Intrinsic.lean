@@ -36,7 +36,8 @@ private theorem switches_append (w : List Letter) (l : Letter) (v : List Letter)
     simp only [List.cons_append, switches]
     induction w generalizing k with
     | nil => simp [afterLetter]
-    | cons i w ih => rw [List.cons_append, List.cons_append, afterLetter, afterLetter, ih, add_assoc]
+    | cons i w ih =>
+        rw [List.cons_append, List.cons_append, afterLetter, afterLetter, ih, add_assoc]
 
 /-- The terminal test closes the last pair and the first letter incurs no charge. -/
 theorem RunPairs.switches_snoc {allowed : ℕ → Prop} {n : ℕ} {w : List Letter}

@@ -41,13 +41,13 @@ def IsGoldenRoot (k : ℕ) (a : Label) : Prop :=
   ∃ i, a = goldenRoot k i ∨ a = -goldenRoot k i
 
 theorem shortChord_sq : shortChord ^ 2 = 3 - φ := by
-  rw [shortChord, Complex.sq_norm, normSq_sub, normSq_one, ← Complex.sq_norm, norm_zeta, one_mul, conj_re,
-    re_zeta]
+  rw [shortChord, Complex.sq_norm, normSq_sub, normSq_one, ← Complex.sq_norm, norm_zeta,
+    one_mul, conj_re, re_zeta]
   ring
 
 theorem longChord_sq : longChord ^ 2 = 2 + φ := by
-  rw [longChord, Complex.sq_norm, normSq_sub, normSq_one, ← Complex.sq_norm, norm_pow, norm_zeta, one_mul,
-    conj_re, re_zeta_sq]
+  rw [longChord, Complex.sq_norm, normSq_sub, normSq_one, ← Complex.sq_norm, norm_pow, norm_zeta,
+    one_mul, conj_re, re_zeta_sq]
   ring
 
 theorem shortChord_pos : 0 < shortChord := by

@@ -55,8 +55,8 @@ private theorem sole_positive {a : Label} (hw : weight a = 0) {i : Fin 5} (hi : 
   have hnon (j) (_ : j ∈ Finset.univ) : 0 ≤ g j := by
     by_cases hj : j = i
     · subst j
-      simp [g]
-      positivity
+      simp only [g, sub_self, dir_zero, Complex.one_re]
+      exact mul_nonneg (by positivity) (by norm_num)
     exact mul_nonneg_of_nonpos_of_nonpos (by exact_mod_cast
       (show a j ≤ 0 from le_of_not_gt fun h' ↦ hj (h j h')))
       (sub_nonpos.mpr (dir_bounds hj).2.le)

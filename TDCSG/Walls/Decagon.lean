@@ -84,7 +84,8 @@ private theorem sum_abs_iff (f : Fin 5 → ℝ) (hf : ∑ i, f i = 0) (r : ℝ) 
       omega
     have he : 2 * ∑ i ∈ s, f i = ∑ i, |f i| := by
       unfold s
-      rw [Finset.sum_filter, Finset.mul_sum, ← show (∑ i, |f i|) + ∑ i, f i = ∑ i, |f i| by rw [hf, add_zero],
+      rw [Finset.sum_filter, Finset.mul_sum,
+        ← show (∑ i, |f i|) + ∑ i, f i = ∑ i, |f i| by rw [hf, add_zero],
         ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro i _

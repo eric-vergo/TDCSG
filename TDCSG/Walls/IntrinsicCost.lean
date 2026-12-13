@@ -89,7 +89,7 @@ private theorem test_label (u w : List Letter) (l : Letter) (v : List Bool) (d :
     cases v with
     | nil => simp [tests] at hd
     | cons b v =>
-      simp [tests] at hd
+      simp only [tests, List.mem_singleton] at hd
       exact ⟨l, 0, by simp, by simp, by simp [hd]⟩
   | cons j w ih =>
     cases v with
