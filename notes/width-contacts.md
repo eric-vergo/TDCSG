@@ -133,37 +133,57 @@ for any such common-boundary witness, even without a frame hypothesis.
 [Frame-line reduction](../TDCSG/Family/FrameReturnTube.lean) ·
 [Orbit-closure pair criterion](../TDCSG/Family/PairContacts.lean)
 
-### A written criterion for the one-height field
+### When the squared radius belongs to the field of one height
 
-Under the same transcendental-radius hypotheses, $R^2\in K(Y)$ holds
-exactly when there is a pair of distinct circle points with algebraic
-displacement at heights in $Y+K$. The direction from the pair to field
-membership is the subtraction argument above. The following reverse
-direction is a written proof.
+Suppose $R$ is transcendental. For a visited height $Y$, the following
+three conditions are equivalent.
 
-Assume $R^2\in K(Y)$, take one positive boundary width in $K(Y)$, and
-write it as $P(Y)/Q(Y)$ in lowest terms. For each positively weighted
-width $w_i$ in the positive relation, the difference
-$w_i^2-(P/Q)^2=f_i(Y)$ is affine. Since $w_i\in K(Y)$ by descent and
-$(Qw_i)^2=P^2+Q^2 f_i$, integral closedness of $K[Y]$ gives
-$P_i=Qw_i\in K[Y]$. The positive relation becomes
-$\sum_i q_i P_i=CQ$, with $C\in K$ and $C>0$.
+1. $R^2\in K(Y)$.
+2. Two distinct points on the circle have algebraic displacement and
+   heights in $Y+K$.
+3. There are boundary heights $y>0>z$ with $y^2,z^2<R^2$ and
+   $b(y)+b(z)\in K$.
 
-If an irreducible polynomial $g$ divides $Q$, it is coprime to $2P$.
-From $P_i^2-P^2=Q^2 f_i$, choose $\varepsilon_i\in\{-1,1\}$ so that
-$g$ divides $P_i-\varepsilon_i P$ and is coprime to
-$P_i+\varepsilon_i P$. Reducing the relation modulo $g$ gives
-$\sum_i q_i\varepsilon_i=0$. It follows that
+The third condition gives the second by taking $(-b(y),y)$ and
+$(b(z),z)$. The subtraction argument above gives the first from the
+second. To prove the remaining implication, we show that every width at
+a height in $Y+K$ that belongs to $K(Y)$ is affine in $Y$.
+
+Write the positive relation as $\sum_i q_i w_i=C\ne0$ with
+$w_i=b(Y+a_i)$ and $a_i,q_i,C\in K$. Let $u=b(Y+a)$ for any $a\in K$.
+Take a valuation subring $A$ of $\mathbb R$ containing $K$, with maximal
+ideal $\mathfrak m$. We claim that $t,tY\in A$ implies $tu\in A$.
+Otherwise $(tu)^{-1}\in\mathfrak m$, so
 $$
- C=Q\sum_i \frac{q_i f_i}{P_i+\varepsilon_i P}.
+ \frac{(w_i-u)(w_i+u)}{u}
+ = t(a-a_i)(2Y+a+a_i)(tu)^{-1}\in\mathfrak m.
 $$
-Clearing the denominators and reducing modulo $g$ gives a contradiction,
-since $C$ is a nonzero constant and the denominators are coprime to $g$.
-Therefore $Q$ is constant. Every other field-valued width at an algebraic
-translate of $Y$ also has polynomial square, hence is polynomial.
+If both factors $w_i\pm u$ were outside $\mathfrak m$, both inverses
+would lie in $A$. Cancelling each factor in turn would put both
+$(w_i\pm u)/u$ in $\mathfrak m$, although their difference is $2$.
+Thus $w_i-\varepsilon_i u\in\mathfrak m$ for some signs
+$\varepsilon_i$. Summing gives
+$C-(\sum_i q_i\varepsilon_i)u\in\mathfrak m$. The coefficient of $u$
+cannot vanish because $C$ is a nonzero constant. Hence $u\in A$,
+contradicting $tu\notin A$.
 
-Take the field-valued widths $w_+,w_-$ at the positive and negative
-boundary heights. Their squared difference is a nonconstant affine
-polynomial, so one of $w_++w_-$ and $w_+-w_-$ is constant. Choosing the
-horizontal signs accordingly gives the claimed circle pair with algebraic
-displacement. The pair theorem forces the sum to be the constant factor.
+Now let $u=P(Y)/Q(Y)$ in lowest terms. If $Q$ is nonconstant, there is
+a valuation subring containing $K[Y]$ with $Q(Y)$ in its maximal ideal.
+Taking $t=1$ puts $u$ in this subring, so $P(Y)$ also lies in the maximal
+ideal, contradicting Bézout's identity. Thus $u$ is polynomial. Write
+$u=f+Y D(Y)$ with $f\in K$. When $Y\in A$ we have $D(Y)\in A$
+directly, and otherwise the bound with $t=1/Y$ gives the same result.
+A nonconstant $D$ would make $D(Y)$ transcendental, so some valuation
+subring containing $K$ would exclude $D(Y)$ by putting its inverse in
+the maximal ideal. This proves the affine claim.
+[Valuation subrings](../TDCSG/ForMathlib/CirclePlace.lean) ·
+[Width bound and affine form](../TDCSG/ForMathlib/WidthValuation.lean)
+
+If $R^2\in K(Y)$, the stationary widths in both directions give positive
+half-widths $b(y),b(z)\in K(Y)$ at boundary heights $y>0>z$. Write
+these widths as affine polynomials in $Y$. Comparing the quadratic
+coefficients in $b(y)^2+y^2=b(z)^2+z^2$ shows that their slopes have
+equal squares. Equal slopes would give an algebraic difference, contrary
+to the opposite-sign conclusion for the two points with positive
+horizontal coordinates. Thus the slopes cancel and $b(y)+b(z)\in K$.
+[Both equivalences](../TDCSG/CriticalRadius/HeightPair.lean)
