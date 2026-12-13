@@ -9,6 +9,7 @@ public import TDCSG.CriticalRadius.SwitchDiskReduction
 public import TDCSG.CriticalRadius.UniformCosetWalk
 import TDCSG.CriticalRadius.Nonempty
 import TDCSG.CriticalRadius.SmallFrameRank
+import TDCSG.Family.FrameReturn
 
 /-!
 # Dense coset walks just above the critical radius
@@ -87,13 +88,13 @@ theorem isAlgebraic_criticalRadius_of_forall_gt_hasDenseCosetWalk_of_not_hasSmal
   obtain ⟨p, hp, hb⟩ := exists_hasSmallFrameBasis_of_forall_gt_hasDenseCosetWalk htr h
   exact hbase p hp hb
 
-/-- The parallel lines covering each infinite critical orbit may have a direction and
-number of lines depending on that orbit. -/
+/-- At each infinite critical seed, it suffices to cover the endpoints of the reachable
+translations by finitely many parallel lines. The direction may depend on the seed. -/
 theorem isAlgebraic_criticalRadius_of_forall_gt_hasDenseCosetWalk_of_parallel_lines
     (h : ∀ s > criticalRadius n, HasDenseCosetWalk n s)
     (hlines : ∀ p : ℂ, (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite →
       ∃ V : ℂ, ‖V‖ = 1 ∧
-        ((fun z : ℂ ↦ (z / V).im) '' orbit n n (criticalRadius n) (criticalRadius n) p).Finite) :
+        ((fun z : ℂ ↦ (z / V).im) '' frameEndpoints n (criticalRadius n) p 1).Finite) :
     IsAlgebraic ℚ (criticalRadius n) := by
   apply isAlgebraic_criticalRadius_of_forall_gt_hasDenseCosetWalk_of_not_hasSmallFrameBasis h
   intro p hp hb
@@ -102,12 +103,15 @@ theorem isAlgebraic_criticalRadius_of_forall_gt_hasDenseCosetWalk_of_parallel_li
     (hasInfiniteSwitchHeights_iff_hasSmallFrameBasis hn).mpr hb
   obtain ⟨V, hV, hfin⟩ := hlines p hp
   have hf := reachableFrame_of_normalized_switch_walk hn ha hc hactive hstep
+  have hend (i : ℕ) : p + (c i - a i) ∈ frameEndpoints n (criticalRadius n) p 1 := by
+    rw [mem_frameEndpoints_iff_reachableFrame hn, one_mul, add_sub_cancel_left]
+    exact hf i
   have hcentres := ((finite_singleton rightCenter).insert leftCenter).image
     (fun d : ℂ ↦ (d / V).im)
   refine hheight V hV ((hcentres.image2 (· - ·) hfin).subset ?_)
   rintro _ ⟨i, rfl⟩
-  refine ⟨_, mem_image_of_mem _ (hc i), _, mem_image_of_mem _ (hf i).eval_mem_orbit, ?_⟩
-  simp only [one_mul]
+  refine ⟨_, mem_image_of_mem _ (hc i), _, mem_image_of_mem _ (hend i), ?_⟩
+  change (c i / V).im - ((p + (c i - a i)) / V).im = ((a i - p) / V).im
   rw [← sub_im, ← sub_div, show c i - (p + (c i - a i)) = a i - p by abel]
 
 /-- If a larger radius lacks dense coset walks while uniform finite heights fail at

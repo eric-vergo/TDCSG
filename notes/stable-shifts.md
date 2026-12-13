@@ -294,9 +294,14 @@ the fixed seed and subgroup give independent shifts at all larger
 radii, and the disk-dense walk criterion gives an infinite seed with
 independent shifts at $R$. These two seeds may differ.
 
-At any order, if every infinite critical orbit lies in finitely many
-parallel lines, dense coset walks at every larger radius force $R$ to
-be algebraic. The direction and the number of lines may vary with
-the orbit.
+At any order, consider each seed with infinite orbit at $R$ and the
+endpoints of its reachable frames with linear factor $1$. If these
+translation endpoints lie in finitely many parallel lines for each
+seed, dense coset walks at every larger radius force $R$ to be
+algebraic. The direction and number of lines may vary with the seed.
+Indeed, the translation endpoints include $p+c_i-a_i$ along every
+normalized switch walk. Since $c_i$ takes just two values, a finite
+set of transverse heights for those endpoints also gives finitely many
+heights for the pulled-back centres $a_i$.
 [Lean critical alternatives](../TDCSG/CriticalRadius/DenseCriticalAlternative.lean) ·
 [Disk-dense walk criterion](../TDCSG/CriticalRadius/SwitchDiskReduction.lean)
