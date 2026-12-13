@@ -65,21 +65,24 @@ def cost (k : Nat) (a : Label) : Nat :=
 def accepted (p q : Int) (a : Label) : Bool :=
   ((gauge a).scale q).le ⟨2*p, 2*p⟩
 
-/-- Parseval gives ∑ aⱼ² ≤ 2(12²+5²)/5 < 68. -/
-def candidates : Array Label := Id.run do
+/-- Enumerate exactly inside the two projection bounds. Parseval gives
+an upper bound on the sum of squared coordinates. -/
+def boundedLabels (physical internal bound : Nat) : Array Label := Id.run do
+  let maxSum := Int.ofNat (2 * (physical^2 + internal^2) / 5)
+  let width := 2 * bound + 1
   let mut pts := #[zero]
-  for i in [:17] do
-    for j in [:17] do
-      for k in [:17] do
-        for l in [:17] do
-          let a : Int := Int.ofNat i - 8
-          let b : Int := Int.ofNat j - 8
-          let c : Int := Int.ofNat k - 8
-          let d : Int := Int.ofNat l - 8
+  for i in [:width] do
+    for j in [:width] do
+      for k in [:width] do
+        for l in [:width] do
+          let a : Int := Int.ofNat i - Int.ofNat bound
+          let b : Int := Int.ofNat j - Int.ofNat bound
+          let c : Int := Int.ofNat k - Int.ofNat bound
+          let d : Int := Int.ofNat l - Int.ofNat bound
           let e := -(a+b+c+d)
-          if a^2+b^2+c^2+d^2+e^2 ≤ 67 && a^2+b^2+c^2+d^2+e^2 > 0 then
+          if a^2+b^2+c^2+d^2+e^2 ≤ maxSum && a^2+b^2+c^2+d^2+e^2 > 0 then
             let label := #[a,b,c,d,e]
-            if (sq label).le ⟨144,0⟩ && (sq label true).le ⟨25,0⟩ then
+            if (sq label).le ⟨Int.ofNat (physical^2),0⟩ && (sq label true).le ⟨Int.ofNat (internal^2),0⟩ then
               pts := pts.push label
   return pts
 
@@ -89,11 +92,11 @@ def check (ok : Bool) (msg : String) : IO Unit :=
 /-- The consecutive ratios for k and k+1 bracket every subsequent ratio.
 For accepted labels convexity suffices. For rejected labels the signs
 at τ give one linear inequality that fails at both ends. -/
-def stableAt (k : Nat) (a : Label) : Bool :=
+def stableAt (p q k : Nat) (a : Label) : Bool :=
   let ta := step a
   let ratios := [k,k+1]
-  if accepted 3 2 a then
-    ratios.all fun j ↦ 2 * cost j a ≤ 3 * fib (j+2)
+  if accepted (Int.ofNat p) (Int.ofNat q) a then
+    ratios.all fun j ↦ q * cost j a ≤ p * fib (j+2)
   else
     ratios.all fun j ↦
       let numerator := Int.ofNat (fib (j-1))
@@ -102,7 +105,7 @@ def stableAt (k : Nat) (a : Label) : Bool :=
         let r : Gold := ⟨-a[i]! - ta[i]!, a[i]!⟩
         let term := numerator * a[i]! - denominator * ta[i]!
         sum + if r.nonneg then term else -term) 0
-      2 * score > 6 * (2 * denominator + numerator)
+      Int.ofNat q * score > 2 * Int.ofNat p * (2 * denominator + numerator)
 
 /-- The five oriented positive root offsets occur at this center. -/
 def returns (points : Array Label) : Array Label := Id.run do
@@ -321,8 +324,117 @@ def repeatPlate (unit wider unitReturns widerReturns : Array Label) : String := 
   return frame "04" "An origin that cannot repeat" "Five oriented root offsets · one occurrence at unit scale"
     "Widen the acceptance window" left right
 
+/-! The right centers of the full observable pattern. All plotted
+coordinates now have denominator five, including the left layer. -/
+
+def scaled (n : Int) (a : Label) : Label := a.map (n * ·)
+
+def omega : Label := #[4,-1,-1,-1,-1]
+
+def rightLabels (base : Array Label) (s : Nat) : Array Label :=
+  let h : Int := (#[1,-2,-1,2] : Array Int)[s]!
+  base.filterMap fun a ↦
+    let b := diff (scaled 5 a) (scaled (-h) omega)
+    if (sq b).le ⟨900,0⟩ && (sq b true).le ⟨625,0⟩ then some b else none
+
+def finiteRight (k : Nat) (b : Label) : Bool :=
+  let evolved := (List.range k).foldl (fun a _ ↦ step a) b
+  (diff evolved omega).foldl (fun s j ↦ s + j.natAbs) 0 ≤ 10 * fib (k+2)
+
+/-- The consecutive ratios at k and k+1 bracket every later ratio.
+On the phase of k, δ runs between 0 and (-1)^k/Fₖ. At the four corners,
+evaluate the convex budget test or one fixed violating inequality. -/
+def stableRight (k : Nat) (b : Label) : Bool :=
+  let tb := step b
+  let inside := accepted 5 1 b
+  [k,k+1].all fun j ↦
+    ([0, if k % 2 == 0 then 1 else -1] : List Int).all fun sign ↦
+      let a := Int.ofNat (fib (j-1))
+      let d := Int.ofNat (fib j)
+      let f := Int.ofNat (fib k)
+      let score := (Array.range 5).foldl (fun sum i ↦
+        let residual : Gold := ⟨-b[i]! - tb[i]!, b[i]!⟩
+        let term := f * (a * b[i]! - d * tb[i]!) - sign * d * omega[i]!
+        sum + if inside then Int.ofNat term.natAbs else if residual.nonneg then term else -term) 0
+      let bound := 10 * f * (2 * d + a)
+      if inside then score ≤ bound else score > bound
+
+def leftLabels (base : Array Label) : Array Label :=
+  base.filter fun a ↦ (sq a).le ⟨36,0⟩ && (sq a true).le ⟨16,0⟩
+
+def phaseWitnesses : Array Label :=
+  let phi := diff omega (scaled (-1) (step omega))
+  #[omega,phi,scaled (-1) omega,scaled (-1) phi]
+
+def cyclePlate (limits : Array (Array Label)) (threshold : Nat) : String := Id.run do
+  let mut left := ""
+  let mut right :=
+    label 656 126 "A filled dot marks a real-axis position in the full patch." slate "small" ++
+    label 656 174 "PHASE" slate "eyebrow" ++ label 770 174 "POINTS" slate "eyebrow"
+  let headings : Array String := #["+1","+φ","−1","−φ"]
+  for i in [:4] do
+    let x := 898 + i.toFloat*70
+    right := right ++ label (x-7) 174 headings[i]! ink "mono"
+  for s in [:4] do
+    let x : Float := if s % 2 == 0 then 171 else 453
+    let y : Float := if s < 2 then 264 else 508
+    let v : View := ⟨x,y,3.4⟩
+    let yRow := 222+s.toFloat*54
+    left := left ++ label (x-102) (y-112) s!"k ≡ {s} (mod 4)" pale "mono" ++
+      ring (x,y) 102 "#526d87" ++ dots limits[s]! v 2.25 "#d3e4ee"
+    right := right ++ line (656,yRow+17) (1156,yRow+17) "#e2e9ed" ++
+      label 658 yRow (toString s) ink "mono" ++ label 775 yRow (toString limits[s]!.size) ink "mono"
+    for i in [:4] do
+      let mark := (898+i.toFloat*70,yRow-5)
+      right := right ++ if limits[s]!.contains phaseWitnesses[i]! then dot mark 5.5 ink
+        else ring mark 5.5 "#8ca1b3" 1.5
+  left := left ++ label 42 643 "Same scale and orientation in all four fields." pale "small"
+  right := right ++
+    label 656 438 "A half-turn exchanges the top and bottom of each column." ink ++
+    label 656 474 "Residues of the right labels follow −1, 2, 1, −2." slate "small" ++
+    label 656 499 "Negating a label switches residues and preserves its gauge." slate "small" ++
+    rect 656 541 500 69 "#eef4f6" ++ rect 656 541 5 69 teal ++
+    label 676 570 s!"For every k ≥ {threshold}, the finite patch matches its phase." ink ++
+    label 676 593 "Unit budget · closed disk of radius 6" slate "small"
+  return frame "05" "Four limits in one color" "Both sets of test centers · full observable pattern"
+    "Four witnesses without layer colors" left right
+
+def sameLabels (a b : Array Label) : Bool := a.size == b.size && a.all b.contains
+
+def checkCycle : IO String := do
+  -- |P(a)| ≤ 8 and |P*(a)| ≤ 7 follow by subtracting hΩ/5.
+  let base := boundedLabels 8 7 7
+  let left := leftLabels base
+  let common := (left.filter (accepted 1 1)).map (scaled 5)
+  let phases := (Array.range 4).map (rightLabels base)
+  let limits := phases.map fun group ↦ common ++ group.filter (accepted 5 1)
+  for s in [:4] do
+    let patch := limits[s]!
+    let residue := (#[4,2,1,3] : Array Int)[s]!
+    check (phases[s]!.all fun b ↦ (b.foldl (·+·) 0) == 0 &&
+      b.all (fun item ↦ item % 5 == residue)) "Invalid phase representatives"
+    check ((patch.filter phaseWitnesses.contains) == #[phaseWitnesses[s]!]) s!"Bad witness at phase {s}"
+    check (sameLabels (patch.map (scaled (-1))) limits[(s+2)%4]!) s!"Inversion failed at phase {s}"
+    IO.println s!"Phase {s}: {patch.size} points ({common.size} common)"
+  let certifies := fun k ↦ left.all (stableAt 1 1 k) &&
+    (Array.range 4).all fun i ↦ phases[(k+i)%4]!.all (stableRight (k+i))
+  let threshold := 7
+  check (certifies threshold) "Could not certify the full cycle tail"
+  IO.println s!"Uniform cycle certificate from k={threshold}"
+  for k in [:12] do
+    let finite := ((left.filter fun a ↦ cost k a ≤ fib (k+2)).map (scaled 5)) ++
+      phases[k%4]!.filter (finiteRight k)
+    let limit := limits[k%4]!
+    let missing := (limit.filter fun a ↦ !finite.contains a).size
+    let extra := (finite.filter fun a ↦ !limit.contains a).size
+    if k ≥ threshold then check (missing == 0 && extra == 0) s!"Phase mismatch at {k}"
+    if k + 1 == threshold then
+      check (missing + extra > 0) "The previous stage already equals its limit"
+    IO.println s!"Full patch k={k}, phase {k%4}: {finite.size} points, {missing} missing, {extra} extra"
+  return cyclePlate limits threshold
+
 def main : IO Unit := do
-  let pts := candidates
+  let pts := boundedLabels 12 5 8
   check (sq (root 0) == ⟨3,-1⟩ && sq (root 0) true == ⟨2,1⟩) "Wrong root lengths"
   check (pts.all fun a ↦ (a.foldl (·+·) 0 == 0) &&
     (sq a + sq a true).scale 2 == ⟨5 * a.foldl (fun s j ↦ s+j^2) 0,0⟩) "Parseval failure"
@@ -333,7 +445,7 @@ def main : IO Unit := do
       check (closest.size == 10 && closest.all signedRoots.contains) s!"Wrong nearest set at {k}, {m}"
   let localPts := pts.filter fun a ↦ (sq a).le ⟨64,0⟩
   let limit := localPts.filter (accepted 3 2)
-  check (localPts.all (stableAt 5)) "Fibonacci ratio bracket did not certify the tail"
+  check (localPts.all (stableAt 3 2 5)) "Fibonacci ratio bracket did not certify the tail"
   let mut rows := #[]
   for k in [:10] do
     let budget := 3 * fib (k+2) / 2
@@ -358,6 +470,7 @@ def main : IO Unit := do
   writePlate "02-budget" nearestPlate
   writePlate "03-window" (patchPlate localPts limit rows)
   writePlate "04-returns" (repeatPlate unit wider unitReturns widerReturns)
+  writePlate "05-cycle" (← checkCycle)
 
 end WallPlates
 
