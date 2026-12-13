@@ -165,7 +165,7 @@ only finitely many displacements in $P$. There are therefore infinitely
 many reachable states. The graph is finitely branching since there are
 two labels and the exponent of a switch can be reduced modulo $n$.
 Apply `SwitchWalk.exists_injective_walk` to obtain an injective walk
-in the restricted graph. Its range of physical centres is infinite,
+in the restricted graph. Its range of pulled-back centres is infinite,
 each pulled-back centre belongs to $H'+A'$, and every state is active
 at the original radius $r$.
 [Lean parallelogram iteration](../TDCSG/CriticalRadius/FrameTile.lean) ·
