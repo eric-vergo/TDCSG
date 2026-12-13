@@ -163,6 +163,71 @@ generator has $n$-th power $I$. Thus at a transcendental positive
 radius the splitting criterion is exactly odd order.
 [Parity of splitting](../TDCSG/Family/SpinSplitting.lean)
 
+## Returns to one point
+
+For $n>0$ and $r>0$, a lift $G$ gives a reachable affine frame at $p$ with
+linear coefficient $s(p)^2$ and translation $Gp-s(p)^2p$. An inverse
+generator can be written as a positive power because the $2n$-th power is
+the identity. This gives a forward word, with inactive steps omitted. Each
+reachable frame in turn comes from a lifted word.
+
+Two distinct frames evaluating to the same point give a return by following
+one path and reversing the other. The return has multiplier different from
+one. Conversely, such a return and the identity frame give a collision.
+Thus a frame collision at $p$ is equivalent to a lift fixing $p$ with
+$s(p)^2\ne1$. If the orbit meets a boundary circle, that returning rotation
+and a pulled-back boundary contact force finite isolation. At a critical
+radius outside the infinite isolation radii, every lift fixing a seed in a
+boundary-touching infinite orbit therefore has phase $1$ or $-1$ there.
+[Returning lifts](../TDCSG/Family/SpinReturn.lean) · [Collision and finite isolation](../TDCSG/Family/CollisionIsolation.lean)
+
+At the fivefold critical radius, the isolated chord orbit contains a seed
+on a boundary circle. It is finitely isolated, its orbit is infinite, and
+every lift returning to it has phase $1$ or $-1$. A collision at this seed
+would make $5r_c(5)/2$ an algebraic integer. This scaled radius is nonintegral.
+[Fivefold return phases](../TDCSG/Family/SpinReturn.lean) · [Scaled radius at order five](../TDCSG/CriticalRadius/SplitExamples.lean)
+
+## Frame thresholds from a seed in the rotation field
+
+Suppose $R=r_c(n)$ admits an infinite orbit seeded at $p\in K=\mathbb Q(q)$,
+where $q=e^{-2\pi i/n}$ and $2m=\varphi(n)$ with $m\ge2$. A frame
+collision at a seed in an infinite orbit supplies this field-membership
+hypothesis. Write $f_k=\operatorname{frameThreshold}(n,k)$. For every
+$\varepsilon>0$ there is a constant $c>0$ such that
+$$
+R-f_k\ge c(k+2)^{-2(m-1)-\varepsilon}.
+$$
+If $R^2\in K$, the same conclusion holds with $\varepsilon=0$.
+[Field membership from a collision](../TDCSG/CriticalRadius/FrameCollision.lean) · [Switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean)
+
+For a written proof, take an injective switch walk $(a_i,c_i)$ for this
+orbit, starting from a physical centre and passing to an injective walk
+on the visited pairs if necessary. Each $a_i-a_0$ is a sum of signed
+doubles of roots of unity, so all $a_i$ lie in $K$. Each value of $a_i$
+occurs at most twice. Set $z_i=p-a_i$, and choose a fixed positive integer
+$D$ with $Dz_i$ integral for all $i$. Only finitely many states lie on
+$|z_i|=R$, because the integral points of a fixed field on any circle
+centred at zero form a finite set. Start after these states. For the first
+$N$ remaining positions, every conjugate of $Dz_i$ is $O(N)$ since each
+step adds a signed double of a root of unity before scaling.
+
+Each block of $b=2(k+2)$ states contains a hit with $f_k\le |z_i|<R$.
+Distinct squared hit norms differ by at least $c_1N^{-2(m-1)}$ for a
+constant $c_1>0$. Indeed, $D^2(|z_i|^2-|z_j|^2)$ is an algebraic integer
+in the real subfield of $K$, of degree $m$, and its other conjugates
+are $O(N^2)$. For each fixed squared norm, the ideal divisor count bounds
+the number of hits by $O(N^\alpha)$ for every $\alpha>0$, with constants
+uniform over the norms in this prefix. Take $N$ comparable to
+$b^{1+\varepsilon/(2(m-1))}$ and choose $\alpha$ small enough that
+$\lfloor N/b\rfloor$ grows faster than $N^\alpha$. There must then be
+two different hit norms in the interval $[f_k,R)$. Their separation
+bounds $R^2-f_k^2$ below. When $R^2\in K$, enlarge $D$ to make $D^2R^2$
+integral and compare a hit in the first block directly to $R^2$ by the
+same norm argument. This gives the exponent $2(m-1)$. In both cases,
+$R+f_k\le2R$ converts the squared gap to the radius gap, and strictness
+of $f_k<R$ covers the finitely many initial indices.
+[Hit in each block](thin-annulus.md#overlapping-windows-along-a-critical-walk) · [Ideal divisor count](polynomial-convergence.md#counting-boundary-points-and-bounding-repeated-thresholds)
+
 ## A closed half-turn loop
 
 At order two and radius two, let $A$ and $B$ be the canonical left and

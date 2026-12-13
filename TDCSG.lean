@@ -202,6 +202,7 @@ public import TDCSG.Family.SpinKernel
 public import TDCSG.Family.SpinLift
 public import TDCSG.Family.SpinMatrix
 public import TDCSG.Family.SpinPath
+public import TDCSG.Family.SpinReturn
 public import TDCSG.Family.SpinSplitting
 public import TDCSG.Family.StrictInterior
 public import TDCSG.Family.StripIsolation
