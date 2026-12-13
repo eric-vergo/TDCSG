@@ -27,7 +27,12 @@ Points are `0`, `pow:c0,c1,…` (integers), `zeta:k` (`ζ ^ k`), `a0` (`a 0 = ζ
 
 namespace TDCSGCompute
 
-/-- Parse a rational number: an integer, `p/q`, or a decimal with optional exponent. -/
+/-- The largest absolute value of the exponent of a decimal that `parseRat` accepts: `10 ^ e` is
+computed exactly, so a larger exponent is refused rather than left to run out of time or memory. -/
+def maxExponent : Nat := 1000
+
+/-- Parse a rational number: an integer, `p/q`, or a decimal with optional exponent (at most
+`maxExponent` in absolute value). -/
 def parseRat (s : String) : Option Rat := do
   let s := s.trimAscii.toString
   let s := if s.startsWith "+" then (s.drop 1).toString else s
@@ -43,7 +48,10 @@ def parseRat (s : String) : Option Rat := do
       else if a.startsWith "+" then (false, (a.drop 1).toString) else (false, a)
     let (mant, ex) ← match (body.replace "E" "e").splitOn "e" with
       | [m] => some (m, (0 : Int))
-      | [m, e] => do let e ← e.toInt?; some (m, e)
+      | [m, e] => do
+        let e ← e.toInt?
+        if e.natAbs > maxExponent then none
+        some (m, e)
       | _ => none
     let (ip, fp) ← match mant.splitOn "." with
       | [i] => some (i, "")
@@ -158,17 +166,22 @@ def parseReal (F : CycField) (spec : String) : Except String RealQ := do
   | some q => return RealQ.ofRat F q
   | none => throw s!"cannot parse the real element {spec}"
 
+/-- Parse a squared radius `SPEC` (the value of `--r2`, `--lo`, `--hi`, `--from`, `--upto` or
+`--rc`). The radius of a closed disk is nonnegative, so a negative `SPEC` is an error; `0` is
+allowed. -/
+def parseRadiusSqSpec (F : CycField) (spec : String) : Except String RadiusSq := do
+  let x ← parseReal F spec
+  match F.signReal x.num with
+  | some (-1) => throw s!"the squared radius {spec} is negative"
+  | some _ => return x
+  | none => throw s!"cannot decide the sign of the squared radius {spec}"
+
 /-- Parse a squared radius given either as `--r2 SPEC` or as a rational radius `--r Q`. The radius
 of a closed disk is nonnegative, so a negative `Q` or a negative `SPEC` is an error. -/
 def parseRadiusSq (F : CycField) (r2 : Option String) (r : Option String) :
     Except String RadiusSq := do
   match r2, r with
-  | some s, none =>
-    let x ← parseReal F s
-    match F.signReal x.num with
-    | some (-1) => throw s!"the squared radius {s} is negative"
-    | some _ => return x
-    | none => throw s!"cannot decide the sign of the squared radius {s}"
+  | some s, none => parseRadiusSqSpec F s
   | none, some s =>
     match parseRat s with
     | some q =>
@@ -236,5 +249,26 @@ def showReal (F : CycField) (x : RealQ) : String :=
       else ""
     let prettyS := if pretty.isEmpty then "" else s!" = ({pretty}){denS}"
     s!"re:{basis}{denS}{prettyS}"
+
+/-- The lines that explain the symbols of a certificate, at the head of every certificate file. -/
+def symbolComment : Array String :=
+  #["arcs run counterclockwise; symbol (e, ±) on the circle about c is the intersection point",
+    "c + (d/2)(1 ± i h), d = e - c, h = sqrt(4 r²/|d|² - 1); coefficients in 1, ζ, …, ζ^(φ(n)-1)"]
+
+/-- The squared radius `r2`, given on the command line as `spec` (empty for `--r`), as the head
+line of a certificate names it. -/
+def radiusComment (F : CycField) (r2 : RadiusSq) (spec : String) : String :=
+  let specS := if spec.isEmpty then "" else s!" ({spec})"
+  s!"n = {F.n}, r² = {showReal F r2} ≈ {F.realToSci r2.num r2.den 17}{specS}"
+
+/-- The comment lines that `tdcsg-orbit certify` writes at the head of a certificate at `r2`. -/
+def certificateComment (F : CycField) (r2 : RadiusSq) (spec : String) : Array String :=
+  #[radiusComment F r2 spec] ++ symbolComment
+
+/-- The comment lines that `tdcsg-orbit certify-relative` writes at the head of a relative
+certificate at `r2` with the window shape `window` (its coefficients, separated by commas). -/
+def relativeCertificateComment (F : CycField) (r2 : RadiusSq) (spec window : String) :
+    Array String :=
+  #[s!"relative certificate: {radiusComment F r2 spec}, window shape {window}"] ++ symbolComment
 
 end TDCSGCompute
