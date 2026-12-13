@@ -13,6 +13,9 @@ Two reachable frames with the same linear part give a translation between nearby
 orbit. Three such translations certify an infinite orbit when one lies in the parallelogram
 spanned by the other two and has infinite order modulo their integer span. The certificate gives
 an algebraic upper bound on the critical radius when the frame radius is algebraic.
+
+The underlying coefficient argument also gives infinitude for sets closed under the three
+translations at starting points whose parallelogram coefficients are between zero and two.
 -/
 
 @[expose] public section
@@ -109,9 +112,9 @@ private theorem norm_smul_add_smul_le {a b : ℝ} {v w : ℂ}
         (mul_le_mul_of_nonneg_right hb.2 (norm_nonneg _))
     _ = 2 * (‖v‖ + ‖w‖) := by rw [mul_add]
 
-private theorem exists_reduce_coeff {P : Set ℂ} {R a b : ℝ} {v w : ℂ}
-    (h : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - v‖ ≤ R → x ∈ P → x - v ∈ P)
-    (hR : 2 * (‖v‖ + ‖w‖) ≤ R)
+private theorem exists_reduce_coeff {P : Set ℂ} {a b : ℝ} {v w : ℂ}
+    (h : ∀ ⦃a a' b : ℝ⦄, a ∈ Icc 0 2 → a' ∈ Icc 0 2 → b ∈ Icc 0 2 →
+      a' • v + b • w = a • v + b • w - v → a • v + b • w ∈ P → a' • v + b • w ∈ P)
     (ha : a ∈ Icc 0 2) (hb : b ∈ Icc 0 2)
     (hmem : a • v + b • w ∈ P) :
     ∃ (a' : ℝ) (i : ℤ), a' ∈ Icc 0 1 ∧
@@ -124,21 +127,19 @@ private theorem exists_reduce_coeff {P : Set ℂ} {R a b : ℝ} {v w : ℂ}
       rw [sub_smul, one_smul]
       abel
     have ha'' : a - 1 ∈ Icc 0 2 := ⟨ha'.1, ha'.2.trans (by norm_num)⟩
-    have hnext := h ((norm_smul_add_smul_le ha hb).trans hR)
-      (by rw [← he]; exact (norm_smul_add_smul_le ha'' hb).trans hR) hmem
-    rw [← he] at hnext
-    exact ⟨a - 1, 1, ha', by simpa only [one_zsmul] using he, hnext⟩
+    exact ⟨a - 1, 1, ha', by simpa only [one_zsmul] using he, h ha ha'' hb he hmem⟩
 
-/-- A set containing zero is infinite if adding the tile displacement and subtracting
-either side preserve membership whenever both endpoints have norm at most the margin. -/
-theorem FrameTile.infinite_of_closed_under_shifts {n : ℕ} {s R : ℝ} {p v w d : ℂ}
-    (h : FrameTile n s p v w d) (hR : 2 * (‖v‖ + ‖w‖) ≤ R) {P : Set ℂ} (h0 : 0 ∈ P)
-    (hv : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - v‖ ≤ R → x ∈ P → x - v ∈ P)
-    (hw : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - w‖ ≤ R → x ∈ P → x - w ∈ P)
-    (hd' : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x + d‖ ≤ R → x ∈ P → x + d ∈ P) :
+private theorem infinite_of_closed_under_parallelogram_steps {v w d : ℂ}
+    (hd : ∃ a b : ℝ, a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ d = a • v + b • w)
+    (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w)
+    {P : Set ℂ} (h0 : 0 ∈ P)
+    (hstep : ∀ ⦃a b a' b' : ℝ⦄, a ∈ Icc 0 2 → b ∈ Icc 0 2 → a' ∈ Icc 0 2 → b' ∈ Icc 0 2 →
+      a • v + b • w ∈ P →
+      (a' • v + b' • w = a • v + b • w - v ∨ a' • v + b' • w = a • v + b • w - w ∨
+        a' • v + b' • w = a • v + b • w + d) → a' • v + b' • w ∈ P) :
     P.Infinite := by
   have hc {a : ℝ} (ha : a ∈ Icc 0 1) : a ∈ Icc 0 2 := ⟨ha.1, ha.2.trans (by norm_num)⟩
-  obtain ⟨t, u, ht, hu, hd⟩ := h.exists_smul_add_smul
+  obtain ⟨t, u, ht, hu, hd⟩ := hd
   have hiter (k : ℕ) : ∃ (a b : ℝ) (i j : ℤ), a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧
       a • v + b • w ∈ P ∧
       k • d = (a • v + b • w) + i • v + j • w := by
@@ -154,12 +155,14 @@ theorem FrameTile.infinite_of_closed_under_shifts {n : ℕ} {s R : ℝ} {p v w d
       have hnext : (a + t) • v + (b + u) • w = a • v + b • w + d := by
         rw [hd, add_smul, add_smul]
         abel
-      have hmem' := hd' ((norm_smul_add_smul_le (hc ha) (hc hb)).trans hR)
-        (hnext ▸ (norm_smul_add_smul_le hat hbu).trans hR) hmem
-      rw [← hnext] at hmem'
-      obtain ⟨a', i', ha', hei, hmi⟩ := exists_reduce_coeff hv hR hat hbu hmem'
-      obtain ⟨b', j', hb', hej, hmj⟩ := exists_reduce_coeff hw
-        (by rwa [add_comm ‖w‖ ‖v‖]) hbu (hc ha') (by simpa only [add_comm] using hmi)
+      have hmem' := hstep (hc ha) (hc hb) hat hbu hmem (Or.inr (Or.inr hnext))
+      obtain ⟨a', i', ha', hei, hmi⟩ := exists_reduce_coeff
+        (fun {_ _ _} ha ha' hb he hm ↦ hstep ha hb ha' hb hm (Or.inl he)) hat hbu hmem'
+      obtain ⟨b', j', hb', hej, hmj⟩ := exists_reduce_coeff (v := w) (w := v)
+        (fun {_ _ _} hb hb' ha he hm ↦ by
+          have hnext' := hstep ha hb ha hb' (by simpa only [add_comm] using hm)
+            (Or.inr (Or.inl (by simpa only [add_comm] using he)))
+          simpa only [add_comm] using hnext') hbu (hc ha') (by simpa only [add_comm] using hmi)
       refine ⟨a', b', i + i', j + j', ha', hb', by simpa only [add_comm] using hmj, ?_⟩
       have hej' : a' • v + b' • w = a' • v + (b + u) • w - j' • w := by
         simpa only [add_comm] using hej
@@ -167,19 +170,57 @@ theorem FrameTile.infinite_of_closed_under_shifts {n : ℕ} {s R : ℝ} {p v w d
       abel
   choose a b i j _ _ hmem heq using hiter
   let f (k : ℕ) := a k • v + b k • w
-  have hne {l m : ℕ} (hlm : l < m) : f l ≠ f m := by
+  have hdistinct {l m : ℕ} (hlm : l < m) : f l ≠ f m := by
     intro hsame
     change a l • v + b l • w = a m • v + b m • w at hsame
-    apply h.nat_smul_ne (m - l) (Nat.sub_pos_of_lt hlm) (i m - i l) (j m - j l)
+    apply hne (m - l) (Nat.sub_pos_of_lt hlm) (i m - i l) (j m - j l)
     rw [sub_nsmul _ hlm.le, heq m, heq l, ← hsame, sub_zsmul, sub_zsmul]
     abel
   have hf : Function.Injective f := by
     intro l m he
     rcases lt_trichotomy l m with hlm | hlm | hlm
-    · exact (hne hlm he).elim
+    · exact (hdistinct hlm he).elim
     · exact hlm
-    · exact (hne hlm he.symm).elim
+    · exact (hdistinct hlm he.symm).elim
   exact (infinite_range_of_injective hf).mono (range_subset_iff.2 hmem)
+
+/-- If `d` lies in the parallelogram on `v` and `w` and has infinite order modulo their
+integer span, a set containing zero is infinite whenever it is closed under subtracting
+`v` and `w` and adding `d` at points with both coefficients in `[0, 2]`. -/
+theorem infinite_of_closed_under_parallelogram_shifts {v w d : ℂ}
+    (hd : ∃ a b : ℝ, a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ d = a • v + b • w)
+    (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w)
+    {P : Set ℂ} (h0 : 0 ∈ P)
+    (hshift : ∀ ⦃a b : ℝ⦄, a ∈ Icc 0 2 → b ∈ Icc 0 2 → a • v + b • w ∈ P →
+      a • v + b • w - v ∈ P ∧ a • v + b • w - w ∈ P ∧ a • v + b • w + d ∈ P) :
+    P.Infinite := by
+  refine infinite_of_closed_under_parallelogram_steps hd hne h0 ?_
+  intro a b a' b' ha hb _ _ hmem hstep
+  obtain ⟨hv, hw, hd'⟩ := hshift ha hb hmem
+  rcases hstep with he | he | he
+  · exact he.symm ▸ hv
+  · exact he.symm ▸ hw
+  · exact he.symm ▸ hd'
+
+/-- A set containing zero is infinite if adding the tile displacement and subtracting
+either side preserve membership whenever both endpoints have norm at most the margin. -/
+theorem FrameTile.infinite_of_closed_under_shifts {n : ℕ} {s R : ℝ} {p v w d : ℂ}
+    (h : FrameTile n s p v w d) (hR : 2 * (‖v‖ + ‖w‖) ≤ R) {P : Set ℂ} (h0 : 0 ∈ P)
+    (hv : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - v‖ ≤ R → x ∈ P → x - v ∈ P)
+    (hw : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x - w‖ ≤ R → x ∈ P → x - w ∈ P)
+    (hd' : ∀ ⦃x⦄, ‖x‖ ≤ R → ‖x + d‖ ≤ R → x ∈ P → x + d ∈ P) :
+    P.Infinite := by
+  refine infinite_of_closed_under_parallelogram_steps h.exists_smul_add_smul h.nat_smul_ne h0 ?_
+  intro a b a' b' ha hb ha' hb' hmem hstep
+  have hx := (norm_smul_add_smul_le (v := v) (w := w) ha hb).trans hR
+  have hy := (norm_smul_add_smul_le (v := v) (w := w) ha' hb').trans hR
+  rcases hstep with he | he | he
+  · rw [he]
+    exact hv hx (he ▸ hy) hmem
+  · rw [he]
+    exact hw hx (he ▸ hy) hmem
+  · rw [he]
+    exact hd' hx (he ▸ hy) hmem
 
 /-- A parallelogram certificate gives an infinite orbit once the radius margin allows both
 coefficients to reach two before reducing them back to the unit interval. -/
