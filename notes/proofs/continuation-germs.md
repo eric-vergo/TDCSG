@@ -160,3 +160,64 @@ is open by local injectivity and closed by Hausdorff separation. In
 particular the ordinary lift of a loop through the germ of an entire
 function returns that germ. This applies to $z-q$ even though the affine
 two-turn transport moves its germ at $q$.
+
+## Analytic hull and rigidity
+
+For $n=5$ or $n\ge7$ and $r>\sec(\pi/n)$, a real analytic invariant on
+$\Omega$ with values in any real normed space is constant. In particular
+[rigidity](../../TDCSG/Continuation/AnalyticRigidity.lean) holds for
+holomorphic functions and real-valued harmonic functions, by restriction
+of scalars and real analyticity of harmonic functions, respectively.
+
+The [hull](../../TDCSG/Continuation/AnalyticHull.lean) starts from strict
+maps and closes under composition, inverse and extension along connected
+open overlaps. The labels remain global words. Invariance under the hull
+holds as equality of germs. Composition and inversion preserve eventual
+equality by continuity, and extension follows from the identity theorem.
+Under fullness, induction on the same rules gives strict realizations.
+
+Write $L=-1$, $u=\exp(2\pi i/n)$, $q=i\tan(\pi/n)$, $p=-q$,
+$d=p-L$ and $t=2(u-1)$. A [period](../../TDCSG/Continuation/AnalyticPeriods.lean)
+here means a translation realized in the hull everywhere that its source
+and target lie in the left disk. The word $B$ followed by $A^{-1}$ is
+realized at $p$ and has displacement $t$. Its target is again in the left
+disk. The overlap of the disk with its translate is convex, so $t$ is a
+period. [Conjugation and inversion](../../TDCSG/Continuation/AnalyticTranslation.lean)
+give all rotated periods and their negatives. If $x,x+s,x+s+s'$ all lie
+in the left disk, the periods $s,s'$ give the period $s+s'$ by composition
+at $x$ and extension across the two-disk overlap for the sum.
+
+The key [triangle calculation](../../TDCSG/Continuation/AnalyticContraction.lean)
+uses $u d=q-L$, hence $(u+1)d=2$ and $d+t=u^2d$. In coordinates centered
+at $L$, take the triangle $d,d+t,d+t+vt$.
+
+* For $n=5$, use $v=u^2$. The last vertex is $u^4d$.
+* For $n\ge7$, use $v=-u^{-1}$. The last vertex is
+  $(u^2-u+u^{-1})d$. Its squared scale factor is
+  $1+4(\operatorname{Im}u)^2(1-2\operatorname{Re}u)\le1$, because
+  $|1-u^{-1}|<1$.
+
+In both cases $0<|1+v|<1$ and all vertices lie at distance at most
+$|d|=\sec(\pi/n)$ from the center. Multiplying the triangle by $(1+v)^k$
+keeps it in the disk. The addition rule now proves inductively that
+$(1+v)^k t$ is a nonzero period for every $k$. Thus the periods are
+arbitrarily small.
+
+For [density](../../TDCSG/Continuation/AnalyticApproach.lean), take a
+small period of length $a$ and rotate it at each step as close as possible
+to the direction toward the center. While the distance $D$ is at least
+$2a$, the next squared distance is at most $D^2-Da+a^2\le D^2-a^2$.
+The walk stays inside and reaches distance less than $2a$. Adding its
+steps gives one period. From two points $x,y$ in the disk, subtract the
+periods of these two walks. The resulting displacement takes $x$ within
+$4a$ of $y$. Choosing $4a$ below the distance from $y$ to the boundary
+makes the last addition legal.
+
+[Reflection](../../TDCSG/Continuation/AnalyticHullDensity.lean) exchanges
+the disks, so every open seed can approach zero by hull translations.
+Continuity at zero proves constancy. Under fullness these translations
+are strict. Then [every strict orbit](../../TDCSG/Continuation/AnalyticDensity.lean)
+from the open union is dense in the closed union. Indeed, its closure
+contains zero and is invariant under strict turns, and the strict orbit
+of zero approaches both disks. This forces $r>2$ since the left center
+would otherwise have singleton strict orbit.

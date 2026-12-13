@@ -24,10 +24,10 @@ namespace TDCSG.Continuation
 variable {n : ℕ} {r s : ℝ} {x y : ℂ} {f : ℂ → ℂ} {U D : Set ℂ}
 
 /-- Invariance under the generating rotations on their open disks. -/
-def Invariant (n : ℕ) (r : ℝ) (f : ℂ → ℂ) : Prop :=
+def Invariant {E : Type*} (n : ℕ) (r : ℝ) (f : ℂ → E) : Prop :=
   ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ), ∀ z ∈ ball c r, f (rotation n c z) = f z
 
-theorem Invariant.frame {a : ℂ × ℂ} (hf : Invariant n r f) (hs : s < r)
+theorem Invariant.frame {E : Type*} {f : ℂ → E} {a : ℂ × ℂ} (hf : Invariant n r f) (hs : s < r)
     (ha : ReachableFrame n s x a) : (fun z ↦ f (a.1 * z + a.2)) =ᶠ[𝓝 x] f := by
   induction ha with
   | one => simp
@@ -41,7 +41,7 @@ theorem Invariant.frame {a : ℂ × ℂ} (hf : Invariant n r f) (hs : s < r)
       c + Letter.factor n .a * (u * z + b - c)
     ring
 
-theorem Invariant.eventuallyEq (hf : Invariant n r f) (a : Motion n r x y) :
+theorem Invariant.eventuallyEq {E : Type*} {f : ℂ → E} (hf : Invariant n r f) (a : Motion n r x y) :
     f ∘ a.act =ᶠ[𝓝 x] f := by
   obtain ⟨s, hs, ha⟩ := a.legal
   refine EventuallyEq.trans (Eventually.of_forall fun z ↦ ?_) (hf.frame hs ha)
