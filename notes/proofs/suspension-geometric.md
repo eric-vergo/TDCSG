@@ -54,6 +54,22 @@ Here $V=\zeta_{12}^5+\zeta_{12}^6$ is nonzero. These are existence results
 at **every** larger radius. The words can depend on the radius and the
 requested chart size.
 
+## Sharpness of the strict threshold
+
+**Converse.** In any order, a chart with irrational step and both words strict
+on the closed ball of radius $|D|$ about its base requires
+$s>\operatorname{criticalRadius}(n)$. Indeed, take the maximum on that ball
+of the larger of the two cost functions. This maximum exists by continuity
+and compactness and is strictly below $s$. Choose a radius strictly between
+the maximum and $s$. Both words still realize the same rotation there, so
+the group at this smaller radius has an infinite orbit. The critical radius
+is at most the smaller radius.
+
+Consequently in both rows above a strict chart at the stated base and slope
+exists **if and only if** the radius is strictly above the critical value.
+This does not decide existence at equality under closed disk tests, which
+allow contact with a boundary.
+
 ## Disjoint copies and permutation labels
 
 For either order let $A$ be the left generator at radius $s$. The base point
@@ -81,5 +97,8 @@ $\delta$, which can itself be replaced by that minimum.
 `StrictRotation.point_injective`, `cost_lt` and `applyWord_eq` check the chart,
 strict tests and action of the actual disk words. In `GeometricExamples`,
 `eight_strictRotation` and `twelve_strictRotation` specialize the theorem.
-The all-phase infinitude deduction and permutation construction above are
-written consequences beyond the statements of these two modules.
+In `GeometricThreshold`,
+`StrictRotation.infinite_orbit` proves all-phase infinitude,
+`StrictRotation.above_critical` proves the converse and
+`eight_strictRotation_iff` and `twelve_strictRotation_iff` give the sharp thresholds.
+The permutation construction is a written consequence beyond these modules.
