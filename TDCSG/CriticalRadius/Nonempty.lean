@@ -76,11 +76,15 @@ private theorem applyWord_eq_globalWord_of_norm_le {n : ℕ} {r : ℝ} (w : List
     rw [applyWord, globalWord, Letter.perm_apply_of_mem hz]
     exact ih _ (by linarith [norm_glob_le n l z])
 
-/-- At radius `29`, orders at least seven have infinitely many reachable parameters on
-the chord through zero directed by the forward translation. -/
-theorem exists_infinite_chordReach_twentyNine_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
-    ∃ W : List (List Letter), 2 * (1 - Letter.factor n .a) ≠ 0 ∧
-      {s | ChordReach n 29 0 (2 * (1 - Letter.factor n .a)) W 0 s}.Infinite := by
+/-- At radius `29`, two fixed words translate a common segment by incommensurable steps. -/
+theorem translations_twentyNine_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
+    let τ : ℝ := 2 * Real.cos (2 * π / n)
+    let v : ℂ := 2 * (1 - Letter.factor n .a)
+    1 < τ ∧ Irrational τ ∧ v ≠ 0 ∧
+      (∀ x ∈ Ico (0 : ℝ) (τ + 1),
+        applyWord n 29 [.aInv, .b] (x * v) = ((x + 1 : ℝ) : ℂ) * v) ∧
+      (∀ x ∈ Ico (0 : ℝ) (τ + 1),
+        applyWord n 29 [.aInv, .bInv, .a, .a, .a, .bInv] (x * v) = ((x - τ : ℝ) : ℂ) * v) := by
   let θ : ℝ := 2 * π / n
   let τ : ℝ := 2 * Real.cos θ
   let u : ℂ := Letter.factor n .a
@@ -160,15 +164,24 @@ theorem exists_infinite_chordReach_twentyNine_of_seven_le {n : ℕ} (hn : 7 ≤ 
       rw [hlen]
       norm_num only [Nat.cast_ofNat]
       linarith only [hnorm x hx]
+  exact ⟨hτ₁, hτirr, hv, hfwd, hbwd⟩
+
+/-- At radius `29`, orders at least seven have infinitely many reachable parameters on
+the chord through zero directed by the forward translation. -/
+theorem exists_infinite_chordReach_twentyNine_of_seven_le {n : ℕ} (hn : 7 ≤ n) :
+    ∃ W : List (List Letter), 2 * (1 - Letter.factor n .a) ≠ 0 ∧
+      {s | ChordReach n 29 0 (2 * (1 - Letter.factor n .a)) W 0 s}.Infinite := by
+  let τ : ℝ := 2 * Real.cos (2 * π / n)
+  obtain ⟨hτ₁, hτirr, hv, hfwd, hbwd⟩ := translations_twentyNine_of_seven_le hn
   refine ⟨[forwardWord, backwardWord], hv, ?_⟩
   refine infinite_chordReach_of_wrapped_translation (a := 0) (b := τ + 1) (δ := 1)
     ⟨le_rfl, by linarith⟩ zero_lt_one (by linarith) ?_ ?_ ?_
   · intro x hx _
     exact ReflTransGen.single ⟨forwardWord, by simp, by
-      simpa only [zero_add] using hfwd x hx⟩
+      simpa only [zero_add, forwardWord] using hfwd x hx⟩
   · intro x hx _
     exact ReflTransGen.single ⟨backwardWord, by simp, by
-      simpa only [zero_add, show x + 1 - (τ + 1 - 0) = x - τ by ring] using hbwd x hx⟩
+      simpa only [zero_add, backwardWord, show x + 1 - (τ + 1 - 0) = x - τ by ring] using hbwd x hx⟩
   · intro k m hmixed
     simp only [mul_one, sub_zero] at hmixed
     by_contra hk

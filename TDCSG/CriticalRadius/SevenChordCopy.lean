@@ -29,7 +29,8 @@ open CriticalRadius
 
 local notation "ζ" => FoldedWalk.zeta 7
 
-private theorem exists_algebraic_scaled_right_of_closePair {R r : ℝ} (hR : 0 ≤ R)
+/-- The certified close pair implements the right generator on a scaled disk. -/
+theorem exists_algebraic_scaled_right_of_closePair {R r : ℝ} (hR : 0 ≤ R)
     (hmargin : (1 + R) * (0.000000665 / 1.5636) ≤ r / 2 - 0.81178713) :
     ∃ (C : ℂ) (g : Perm ℂ), C ≠ 0 ∧ IsAlgebraic ℚ C ∧ g ∈ GG 7 7 r r ∧
       ∀ z ∈ rightDisk R, g (C * z) = C * permB 7 R z := by

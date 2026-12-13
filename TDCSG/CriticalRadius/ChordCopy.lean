@@ -100,7 +100,8 @@ private theorem exists_finite_simulators {n : ℕ} {r R : ℝ} {C : ℂ} {fA fB 
       rw [show g (g⁻¹ z) = z from g.apply_symm_apply z] at hfw
       exact ⟨f⁻¹, mem_image_of_mem _ hf, Perm.inv_eq_iff_eq.mpr hfw.symm⟩
 
-private theorem exists_list_simulators {n : ℕ} {r R : ℝ} {C : ℂ} {fA fB : Perm ℂ}
+/-- A fixed model word admits finitely many target words covering all starting points. -/
+theorem exists_list_simulators {n : ℕ} {r R : ℝ} {C : ℂ} {fA fB : Perm ℂ}
     (hfA : fA ∈ GG n n r r) (hfB : fB ∈ GG n n r r)
     (hA : ∀ z ∈ leftDisk R, fA (C * z) = C * permA n R z)
     (hB : ∀ z ∈ rightDisk R, fB (C * z) = C * permB n R z) (w : List Letter) :
