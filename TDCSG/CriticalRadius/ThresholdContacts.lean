@@ -192,6 +192,13 @@ private theorem exists_active_center_of_reachableFrames
       exact (h c hc (by simpa only [hu, hb, one_mul, add_zero] using hmem)).elim
   exact hp.not_ge ((encard_le_encard hsub).trans (by simp))
 
+/-- Every attained frame threshold is nonnegative. -/
+theorem frameThreshold_nonneg (hn : (infiniteRadii n).Nonempty) (k : ℕ) :
+    0 ≤ frameThreshold n k := by
+  obtain ⟨p, hp⟩ := frameThreshold_mem_frameThresholdRadii hn k
+  obtain ⟨_, _, hmem⟩ := exists_active_center_of_reachableFrames hp
+  exact dist_nonneg.trans (mem_closedBall.1 hmem)
+
 private theorem ReachableFrame.exists_diskTests_midpoint {f : ℂ × ℂ}
     (hf : ReachableFrame n r p f) :
     ∃ T : Finset (GG n n r r × ({leftCenter, rightCenter} : Set ℂ)),
@@ -241,11 +248,7 @@ theorem exists_diskTests_dist_sq_le_of_reachableFrames (hn : (infiniteRadii n).N
     refine (le_encard_iff_exists_fin_injective _ _).2 ⟨f, fun i ↦ hmid i q ?_, hinj⟩
     intro u hu
     exact hq (Finset.mem_insert_of_mem (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ i, hu⟩))
-  have hnonneg : 0 ≤ frameThreshold n k := by
-    obtain ⟨x, hx⟩ := frameThreshold_mem_frameThresholdRadii hn k
-    obtain ⟨_, _, hx'⟩ := exists_active_center_of_reachableFrames hx
-    exact dist_nonneg.trans (mem_closedBall.1 hx')
-  have hsq := pow_le_pow_left₀ hnonneg hbound 2
+  have hsq := pow_le_pow_left₀ (frameThreshold_nonneg hn k) hbound 2
   rw [Real.sq_sqrt hrad] at hsq
   linarith
 

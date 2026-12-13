@@ -7,6 +7,7 @@ public import TDCSG.Compound.Basic
 public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.AlgebraicLines
 public import TDCSG.CriticalRadius.Algebraicity
+public import TDCSG.CriticalRadius.AnnulusSize
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
@@ -21,6 +22,7 @@ public import TDCSG.CriticalRadius.CommonSourceShifts
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
+public import TDCSG.CriticalRadius.CyclotomicSize
 public import TDCSG.CriticalRadius.DenseCosetCopy
 public import TDCSG.CriticalRadius.DenseCosetInterior
 public import TDCSG.CriticalRadius.DenseCosetOrders
@@ -45,6 +47,7 @@ public import TDCSG.CriticalRadius.FoldedPotential
 public import TDCSG.CriticalRadius.FoldedWalk
 public import TDCSG.CriticalRadius.Five.Levels
 public import TDCSG.CriticalRadius.FrameCollision
+public import TDCSG.CriticalRadius.FrameGap
 public import TDCSG.CriticalRadius.FrameShiftRank
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
@@ -157,6 +160,7 @@ public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.Ten
+public import TDCSG.CriticalRadius.ThinAnnulus
 public import TDCSG.CriticalRadius.ThreeReflections
 public import TDCSG.CriticalRadius.ThresholdContacts
 public import TDCSG.CriticalRadius.TransverseCompression
