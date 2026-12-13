@@ -27,7 +27,7 @@ namespace TDCSG.CriticalRadius
 variable {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
 
 /-- A sequence converging to a block eventually has its exact displacements and labels. -/
-private theorem IsSwitchRay.eventually_matches_block (h : IsSwitchRay n r p a c) (hn : n ≠ 0)
+theorem IsSwitchRay.eventually_matches_block (h : IsSwitchRay n r p a c) (hn : n ≠ 0)
     {s : ℕ → ℕ} {x : ℕ → ℂ × ℂ} (hx : Tendsto (switchRayShift a c ∘ s) atTop (𝓝 x))
     (m : ℕ) :
     ∀ᶠ q in atTop, ∀ l ≤ m, a (s q + l) - a (s q) = (x l).1 - (x 0).1 ∧
@@ -140,6 +140,28 @@ private theorem isSwitchRayLimit_of_tendsto_shift {s : ℕ → ℕ} {x : ℕ →
   exact subset_closure ⟨s q, hq, rfl⟩
 
 /-- Two sequences of close labelled starts admit simultaneous limits with a common root. -/
+theorem IsSwitchRay.exists_paired_shift_subseq (h : IsSwitchRay n r p a c)
+    {s t : ℕ → ℕ} {ε : ℕ → ℝ} (hε : Tendsto ε atTop (𝓝 0))
+    (hclose : ∀ q, dist (a (s q)) (a (t q)) ≤ ε q) (hlabel : ∀ q, c (s q) = c (t q)) :
+    ∃ (x y : ℕ → ℂ × ℂ) (φ : ℕ → ℕ), StrictMono φ ∧
+      Tendsto (switchRayShift a c ∘ (s ∘ φ)) atTop (𝓝 x) ∧
+      Tendsto (switchRayShift a c ∘ (t ∘ φ)) atTop (𝓝 y) ∧
+      x 0 = y 0 := by
+  obtain ⟨⟨x, y⟩, -, φ, hφ, hxy⟩ := (h.isCompact_closure_shifts.prod
+    h.isCompact_closure_shifts).tendsto_subseq
+      (x := fun q ↦ (switchRayShift a c (s q), switchRayShift a c (t q)))
+      (fun q ↦ ⟨subset_closure (mem_range_self (s q)), subset_closure (mem_range_self (t q))⟩)
+  have hx : Tendsto (switchRayShift a c ∘ (s ∘ φ)) atTop (𝓝 x) := hxy.fst_nhds
+  have hy : Tendsto (switchRayShift a c ∘ (t ∘ φ)) atTop (𝓝 y) := hxy.snd_nhds
+  have hstart : x 0 = y 0 := by
+    apply dist_le_zero.mp
+    refine le_of_tendsto_of_tendsto ((tendsto_pi_nhds.mp hx 0).dist (tendsto_pi_nhds.mp hy 0))
+      (hε.comp hφ.tendsto_atTop) (.of_forall fun q ↦ ?_)
+    simpa only [Function.comp_apply, switchRayShift, Nat.add_zero, Prod.dist_eq, hlabel (φ q),
+      dist_self, max_eq_left dist_nonneg] using hclose (φ q)
+  exact ⟨x, y, φ, hφ, hx, hy, hstart⟩
+
+/-- For late starts both limits are switch rays with the same sequence of labels. -/
 private theorem IsSwitchRay.exists_paired_shift_limits (h : IsSwitchRay n r p a c) (hn : n ≠ 0)
     {s t : ℕ → ℕ} (hs : Tendsto s atTop atTop) (ht : Tendsto t atTop atTop)
     {ε : ℕ → ℝ} (hε : Tendsto ε atTop (𝓝 0))
@@ -150,20 +172,9 @@ private theorem IsSwitchRay.exists_paired_shift_limits (h : IsSwitchRay n r p a 
       IsSwitchRayLimit a c (fun l ↦ (x l).1) (fun l ↦ (x l).2) ∧
       IsSwitchRayLimit a c (fun l ↦ (y l).1) (fun l ↦ (y l).2) ∧
       x 0 = y 0 ∧ ∀ l, (x l).2 = (y l).2 := by
-  obtain ⟨⟨x, y⟩, -, φ, hφ, hxy⟩ := (h.isCompact_closure_shifts.prod
-    h.isCompact_closure_shifts).tendsto_subseq
-      (x := fun q ↦ (switchRayShift a c (s q), switchRayShift a c (t q)))
-      (fun q ↦ ⟨subset_closure (mem_range_self (s q)), subset_closure (mem_range_self (t q))⟩)
-  have hx : Tendsto (switchRayShift a c ∘ (s ∘ φ)) atTop (𝓝 x) := hxy.fst_nhds
-  have hy : Tendsto (switchRayShift a c ∘ (t ∘ φ)) atTop (𝓝 y) := hxy.snd_nhds
+  obtain ⟨x, y, φ, hφ, hx, hy, hstart⟩ := h.exists_paired_shift_subseq hε hclose hlabel
   have hxlim := isSwitchRayLimit_of_tendsto_shift (hs.comp hφ.tendsto_atTop) hx
   have hylim := isSwitchRayLimit_of_tendsto_shift (ht.comp hφ.tendsto_atTop) hy
-  have hstart : x 0 = y 0 := by
-    apply dist_le_zero.mp
-    refine le_of_tendsto_of_tendsto ((tendsto_pi_nhds.mp hx 0).dist (tendsto_pi_nhds.mp hy 0))
-      (hε.comp hφ.tendsto_atTop) (.of_forall fun q ↦ ?_)
-    simpa only [Function.comp_apply, switchRayShift, Nat.add_zero, Prod.dist_eq, hlabel (φ q),
-      dist_self, max_eq_left dist_nonneg] using hclose (φ q)
   refine ⟨x, y, φ, hφ, hx, hy, hxlim, hylim, hstart, fun l ↦ ?_⟩
   induction l with
   | zero => exact congrArg Prod.snd hstart
