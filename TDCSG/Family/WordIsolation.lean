@@ -1,0 +1,131 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
+-/
+module
+
+public import TDCSG.Family.FiniteTests
+
+/-!
+# Finite isolation at the least radius of a word
+
+A word feasible at an upper radius and infeasible at a nonnegative lower radius has a least
+feasible radius between them. The unique seed there is isolated by the word's prefix tests.
+-/
+
+@[expose] public section
+
+open Equiv Metric Set
+open scoped Real
+
+namespace TDCSG.Family
+
+private noncomputable def wordRadius (n : ℕ) : List Letter → ℂ → ℝ
+  | [], _ => 0
+  | l :: w, p => max (dist p l.center) (wordRadius n w (l.glob n p))
+
+private theorem continuous_wordRadius (n : ℕ) (w : List Letter) :
+    Continuous (wordRadius n w) := by
+  induction w with
+  | nil => exact continuous_const
+  | cons l w ih =>
+    have hl : Continuous (l.glob n) := by
+      unfold Letter.glob
+      fun_prop
+    exact (continuous_id.dist continuous_const).max (ih.comp hl)
+
+private theorem wordValid_iff_wordRadius_le {n : ℕ} {r : ℝ} (hr : 0 ≤ r)
+    (w : List Letter) (p : ℂ) : WordValid n r w p p ↔ wordRadius n w p ≤ r := by
+  induction w generalizing p with
+  | nil => simp [WordValid, wordRadius, hr]
+  | cons l w ih => simp [WordValid, wordRadius, mem_closedBall, max_le_iff, ← ih]
+
+private theorem midpoint_mem_closedBall {x y c : ℂ} {r : ℝ}
+    (hx : x ∈ closedBall c r) (hy : y ∈ closedBall c r) :
+    (x + y) / 2 ∈ closedBall c √(r ^ 2 - dist x y ^ 2 / 4) := by
+  have hx' : ‖x - c‖ ≤ r := by simpa only [mem_closedBall, dist_eq_norm] using hx
+  have hy' : ‖y - c‖ ≤ r := by simpa only [mem_closedBall, dist_eq_norm] using hy
+  have hpara := parallelogram_law_with_norm ℝ (x - c) (y - c)
+  rw [show x - c - (y - c) = x - y by ring] at hpara
+  rw [mem_closedBall, dist_eq_norm, dist_eq_norm,
+    show (x + y) / 2 - c = (x - c + (y - c)) / 2 by ring, norm_div, Complex.norm_two]
+  apply Real.le_sqrt_of_sq_le
+  rw [div_pow]
+  linarith [pow_le_pow_left₀ (norm_nonneg _) hx' 2, pow_le_pow_left₀ (norm_nonneg _) hy' 2]
+
+private theorem wordValid_midpoint {n : ℕ} {r : ℝ} {w : List Letter} {x y : ℂ}
+    (hx : WordValid n r w x x) (hy : WordValid n r w y y) :
+    WordValid n √(r ^ 2 - dist x y ^ 2 / 4) w ((x + y) / 2) ((x + y) / 2) := by
+  induction w generalizing x y with
+  | nil => trivial
+  | cons l w ih =>
+    have hm := midpoint_mem_closedBall hx.1 hy.1
+    have hdist : dist (l.glob n x) (l.glob n y) = dist x y := by
+      rw [dist_eq_norm, dist_eq_norm,
+        show l.glob n x - l.glob n y = l.factor n * (x - y) by simp only [Letter.glob]; ring,
+        norm_mul, l.norm_factor, one_mul]
+    have hmid : l.glob n ((x + y) / 2) = (l.glob n x + l.glob n y) / 2 := by
+      simp only [Letter.glob]
+      ring
+    exact ⟨hm, hm, by simpa only [hdist, ← hmid] using ih hx.2.2 hy.2.2⟩
+
+private theorem exists_wordTests (n : ℕ) (r : ℝ) (w : List Letter) (g : GG n n r r) :
+    ∃ T : Finset (GG n n r r × ({leftCenter, rightCenter} : Set ℂ)), ∀ q : ℂ,
+      WordValid n r w ((g : Perm ℂ) q) ((g : Perm ℂ) q) ↔
+        ∀ t ∈ T, t ∈ diskTestSignature n r q := by
+  classical
+  induction w generalizing g with
+  | nil => exact ⟨∅, fun q ↦ by simp [WordValid]⟩
+  | cons l w ih =>
+    let c : ({leftCenter, rightCenter} : Set ℂ) := ⟨l.center, by cases l <;> simp [Letter.center]⟩
+    let f : GG n n r r := ⟨l.perm n r, l.perm_mem_GG n r⟩ * g
+    obtain ⟨T, hT⟩ := ih f
+    refine ⟨insert (g, c) T, fun q ↦ ?_⟩
+    rw [Finset.forall_mem_insert, ← hT q]
+    have he (h : (g : Perm ℂ) q ∈ closedBall l.center r) :
+        (f : Perm ℂ) q = l.glob n ((g : Perm ℂ) q) := l.perm_apply_of_mem h
+    constructor
+    · rintro ⟨h, -, hv⟩
+      exact ⟨h, by rwa [he h]⟩
+    · rintro ⟨h, hv⟩
+      rw [he h] at hv
+      exact ⟨h, h, hv⟩
+
+/-- If a word is valid at the upper radius but at no point at the nonnegative lower radius,
+some radius in the gap admits a point isolated by finitely many disk tests. -/
+theorem exists_finitelyIsolated_of_word_gap {n : ℕ} (_hn : n ≠ 0) {a b : ℝ} (ha : 0 ≤ a)
+    {w : List Letter} {p : ℂ} (hvalid : WordValid n b w p p)
+    (hnot : ∀ q : ℂ, ¬ WordValid n a w q q) :
+    ∃ s : ℝ, a < s ∧ s ≤ b ∧ ∃ q : ℂ, FinitelyIsolated n s q := by
+  cases w with
+  | nil => exact (hnot p trivial).elim
+  | cons l w =>
+    let W := l :: w
+    let f := wordRadius n W
+    have hp : p ∈ closedBall l.center b := hvalid.1
+    have hb : 0 ≤ b := dist_nonneg.trans hp
+    obtain ⟨q, hq, hmin⟩ := (isCompact_closedBall l.center b).exists_isMinOn ⟨p, hp⟩
+      (continuous_wordRadius n W).continuousOn
+    let s := f q
+    have hsa : a < s := lt_of_not_ge fun h ↦ hnot q ((wordValid_iff_wordRadius_le ha W q).2 h)
+    have hsb : s ≤ b := (hmin hp).trans ((wordValid_iff_wordRadius_le hb W p).1 hvalid)
+    have hqv : WordValid n s W q q :=
+      (wordValid_iff_wordRadius_le (ha.trans hsa.le) W q).2 le_rfl
+    obtain ⟨T, hT⟩ := exists_wordTests n s W 1
+    refine ⟨s, hsa, hsb, q, T, fun z hz ↦ ?_⟩
+    have htranslate (x : ℂ) :
+        WordValid n s W x x ↔ ∀ t ∈ T, t ∈ diskTestSignature n s x := hT x
+    have hzv := (htranslate z).2 fun t ht ↦ (hz t ht).1 ((htranslate q).1 hqv t ht)
+    by_contra hne
+    let m := (q + z) / 2
+    let s' := √(s ^ 2 - dist q z ^ 2 / 4)
+    have hlt : s' < s := (Real.sqrt_lt' (ha.trans_lt hsa)).2
+      (by linarith [sq_pos_of_pos (dist_pos.2 (show q ≠ z from fun he ↦ hne he.symm))])
+    have hm : WordValid n s' W m m := wordValid_midpoint hqv hzv
+    have hmb : m ∈ closedBall l.center b := (hm.mono (hlt.le.trans hsb)).1
+    have hmf : f m ≤ s' := (wordValid_iff_wordRadius_le (Real.sqrt_nonneg _) W m).1 hm
+    exact hlt.not_ge ((hmin hmb).trans hmf)
+
+end TDCSG.Family
+
+end
