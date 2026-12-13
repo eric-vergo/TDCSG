@@ -580,14 +580,14 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
 2. **Direction and coset bounds for order seven.** At physical radius at most
    $1.6236$, an exact finite trace forces every direction in each 45-step
-   injective alternating path. Thus any finite coset cover of an infinite-range
-   switch walk by a subgroup with a proper integer height requires at least
-   four translates. With a dense covering subgroup the four-translate bound
-   holds through radius $1.7$. Is there a larger radius bound without a density
-   hypothesis? Can the four-translate bound be raised to five near the
-   critical radius? One approach to the latter is to track the possible
-   representative changes in a four-coset cover along the same finite search.
-   [Exact trace and coset bounds](seven-two-cosets.md)
+   injective alternating path. A second trace rules out the seven indicators
+   supplied by a four-coset cover, so a finite cover by a subgroup with a
+   proper integer height requires at least five translates at these radii.
+   With a dense covering subgroup the four-translate bound holds through
+   radius $1.7$. Can the five-translate lower bound be extended to larger
+   radii? Can five translates cover an infinite-range switch walk at the
+   certified upper bound $1.623576492$?
+   [Exact traces and coset bounds](seven-two-cosets.md)
 
 3. **Critical contacts beyond strip persistence.** A dense coset walk
    at the critical radius yields finitely many reachable contacts that

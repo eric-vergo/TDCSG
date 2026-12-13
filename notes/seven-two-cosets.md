@@ -101,9 +101,27 @@ is nonzero and the traces distinguish the subsets. The direction functions
 are therefore distinct as well.
 [Lean indicator extraction](../TDCSG/CriticalRadius/SevenCosetIndicators.lean)
 
-This reduction applies whenever all seven directions occur, at any radius.
-A separate 19-step search concerns whether the seven traces can satisfy the
-distance bounds of a short path.
+### Five translates through radius $1.6236$
+
+A 19-step certificate rules out seven distinct nonzero direction functions
+of this kind on an injective alternating path at $r\le1.6236$. Start the
+path on the left and rotate its first direction to $\zeta$, relabelling the
+seven functions by the same rotation. The search records positions in
+integer root coordinates and keeps two bit sets of possible functions
+according to whether the current indicator value is zero or one. Every
+branch is excluded by a repeated position and side, an exact squared
+distance bound, or fewer than seven functions surviving the indicator
+updates.
+[Indicator bit sets](../TDCSG/CriticalRadius/SevenIndicatorBits.lean) ·
+[19-step certificate](../TDCSG/CriticalRadius/SevenIndicatorCertificate.lean)
+
+An infinite-range walk has an injective alternating path. Its first 45
+steps use all seven directions, so any four-coset cover would supply the
+seven indicator traces on its first 19 steps. Consequently every finite
+cover by cosets of a subgroup with a proper integer height needs at
+least five representatives at $r\le1.6236$. This includes the order-seven
+critical radius and the certified close-pair radius.
+[Five-translate lower bound](../TDCSG/CriticalRadius/SevenFourCosets.lean)
 
 ## 1. Reduce to four directions
 
