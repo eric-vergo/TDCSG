@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.MinimalStrict
+import Mathlib.Analysis.Convex.Topology
 import TDCSG.Family.StrictInterior
 
 /-!
@@ -12,7 +13,8 @@ import TDCSG.Family.StrictInterior
 
 Strict invariance passes to the interior. A minimal strict set with nonempty interior is the
 closure of that interior, and all its frontier points have finite strict orbits. At a
-transcendental radius, the interior points have infinite strict orbits.
+transcendental radius, the interior points have infinite strict orbits and every full orbit
+from the set stays in the set.
 -/
 
 @[expose] public section
@@ -76,6 +78,101 @@ theorem IsMinimalStrictSet.infinite_strictOrbit_of_mem_interior
   have hi := interior_mono hsub hp
   have hiso := Family.finitelyIsolated_of_mem_interior_infinite_orbit hK.order_ne_zero hfin hi
   exact hr (Family.isAlgebraic_of_mem_infiniteIsolationRadii ⟨p, hiso, interior_subset hi⟩)
+
+/-- At a transcendental radius, a finite path can be made strict by perturbing its seed. -/
+theorem ReachableFrame.mem_closure_exists_lt {f : ℂ × ℂ}
+    (hf : ReachableFrame n r p f) (hn : n ≠ 0) (hr : ¬ IsAlgebraic ℚ r) :
+    p ∈ closure {q : ℂ | ∃ s < r, ReachableFrame n s q f} := by
+  classical
+  obtain ⟨A, halg, hA, hreach⟩ := hf.exists_finite_support hn
+  rcases A.eq_empty_or_nonempty with hA₀ | hAne
+  · exact subset_closure ⟨r - 1, sub_lt_self _ zero_lt_one, hreach p _ (by simp [hA₀])⟩
+  have hsmaller : ∃ s < r, ∃ q : ℂ, (A : Set ℂ) ⊆ closedBall q s := by
+    by_contra! h
+    exact hr (isAlgebraic_of_isLeast_enclosing_radius A.finite_toSet.isCompact hA
+      ⟨⟨p, hA⟩, fun s ⟨q, hq⟩ ↦ not_lt.1 fun hs ↦ h s hs q hq⟩ fun a ha ↦ halg a ha.1)
+  obtain ⟨s, hs, q, hq⟩ := hsmaller
+  let D : Set ℂ := ⋂ a ∈ A, closedBall a r
+  have hD : Convex ℝ D := convex_iInter₂ fun a _ ↦ convex_closedBall a r
+  have hpD : p ∈ D := mem_iInter₂.2 fun a ha ↦
+    mem_closedBall.2 (by simpa only [dist_comm] using mem_closedBall.1 (hA ha))
+  have hqD : q ∈ interior D := by
+    refine interior_maximal (t := ⋂ a ∈ A, ball a r) ?_
+      (isOpen_biInter_finset fun _ _ ↦ isOpen_ball) ?_
+    · intro z hz
+      exact mem_iInter₂.2 fun a ha ↦ ball_subset_closedBall (mem_iInter₂.1 hz a ha)
+    · refine mem_iInter₂.2 fun a ha ↦ mem_ball.2 ?_
+      rw [dist_comm]
+      exact (mem_closedBall.1 (hq ha)).trans_lt hs
+  have hpC : p ∈ closure (interior D) :=
+    (hD.closure_interior_eq_closure_of_nonempty_interior ⟨q, hqD⟩).symm ▸ subset_closure hpD
+  refine closure_mono ?_ hpC
+  intro x hx
+  obtain ⟨a, ha, hmax⟩ := A.exists_max_image (fun b ↦ dist b x) hAne
+  have hxBall : x ∈ ball a r := by
+    rw [← interior_closedBall' a r]
+    have hsub : D ⊆ closedBall a r := fun _ hz ↦ mem_iInter₂.1 hz a ha
+    exact interior_mono hsub hx
+  exact ⟨dist a x, by simpa only [dist_comm] using mem_ball.1 hxBall,
+    hreach x _ fun b hb ↦ mem_closedBall.2 (hmax b hb)⟩
+
+/-- In any infinite full orbit, only finitely many points have finite strict orbits. -/
+theorem finite_orbit_inter_finite_strictOrbit (hn : n ≠ 0) (hp : (orbit n n r r p).Infinite) :
+    (orbit n n r r p ∩ {x : ℂ | (strictOrbit n r x).Finite}).Finite := by
+  classical
+  let O := orbit n n r r p
+  by_cases hdis : Disjoint O (diskBoundary r)
+  · refine finite_empty.subset ?_
+    rintro x ⟨hx, hxfin⟩
+    have heq := strictOrbit_eq_orbit_of_disjoint_diskBoundary hn hdis
+    have hxs : x ∈ strictOrbit n r p := heq.symm ▸ hx
+    have hxo := (strictOrbit_eq_of_mem hxs).trans heq
+    exact (hp (hxo ▸ hxfin)).elim
+  · obtain ⟨b, hb, hbB⟩ := not_disjoint_iff.1 hdis
+    have hcover : O = ⋃ y ∈ O ∩ diskBoundary r, strictOrbit n r y := by
+      rw [show O = orbit n n r r b from (orbit_eq_of_mem hb).symm]
+      exact orbit_eq_iUnion_strictOrbit hn hbB
+    let B := (O ∩ diskBoundary r) ∩ {x : ℂ | (strictOrbit n r x).Finite}
+    have hB : B.Finite := (finite_orbit_inter_diskBoundary_unconditional n r p).subset
+      inter_subset_left
+    refine (hB.biUnion fun _ h ↦ h.2).subset ?_
+    rintro x ⟨hx, hxfin⟩
+    obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (hcover.subset hx)
+    have hyfin : (strictOrbit n r y).Finite := (strictOrbit_eq_of_mem hxy) ▸ hxfin
+    exact mem_iUnion₂.2 ⟨y, ⟨hy, hyfin⟩, hxy⟩
+
+/-- Every point of a minimal strict set with nonempty interior can reach the interior by full
+moves. -/
+theorem IsMinimalStrictSet.exists_mem_interior_of_mem
+    (hK : IsMinimalStrictSet n r K) (hInt : (interior K).Nonempty) (hp : p ∈ K) :
+    (orbit n n r r p ∩ interior K).Nonempty := by
+  by_contra h
+  apply hK.infinite_restrictedOrbit hp
+  refine (finite_orbit_inter_finite_strictOrbit hK.order_ne_zero (hK.infinite p hp)).subset ?_
+  intro x hx
+  have hxO := restrictedOrbit_subset_orbit n r K p hx
+  refine ⟨hxO, not_infinite.1 fun hinf ↦ h ⟨x, hxO, ?_⟩⟩
+  exact hK.mem_interior_of_infinite_strictOrbit hInt (RestrictedReach.mem hx) hinf
+
+/-- At a transcendental radius, a minimal strict set with nonempty interior is invariant under
+full moves. -/
+theorem IsMinimalStrictSet.orbit_subset
+    (hK : IsMinimalStrictSet n r K) (hInt : (interior K).Nonempty)
+    (hr : ¬ IsAlgebraic ℚ r) (hp : p ∈ K) :
+    orbit n n r r p ⊆ K := by
+  intro x hx
+  obtain ⟨y, hyp, hy⟩ := hK.exists_mem_interior_of_mem hInt hp
+  have hyx : y ∈ orbit n n r r x := (orbit_eq_of_mem hx).symm ▸ hyp
+  rw [← image_reachableFrames_eq_orbit hK.order_ne_zero] at hyx
+  obtain ⟨f, hf, rfl⟩ := hyx
+  let U : Set ℂ := (fun z : ℂ ↦ f.1 * z + f.2) ⁻¹' interior K
+  have hcont : Continuous (fun z : ℂ ↦ f.1 * z + f.2) := by fun_prop
+  have hopen : IsOpen U := isOpen_interior.preimage hcont
+  have hnear := hopen.closure_inter ⟨ReachableFrame.mem_closure_exists_lt hf hK.order_ne_zero hr,
+    hy⟩
+  refine closure_minimal ?_ hK.compact.isClosed hnear
+  rintro z ⟨⟨s, hs, hz⟩, hzU⟩
+  exact hK.invariant _ (interior_subset hzU) (mem_strictOrbit_comm.1 ⟨s, hs, hz.eval_mem_orbit⟩)
 
 end TDCSG.CriticalRadius
 
