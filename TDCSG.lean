@@ -49,6 +49,7 @@ public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DirectionAtlas
 public import TDCSG.CriticalRadius.DirectionClass
 public import TDCSG.CriticalRadius.DirectionCover
+public import TDCSG.CriticalRadius.DirectionLength
 public import TDCSG.CriticalRadius.DirectionLimits
 public import TDCSG.CriticalRadius.DirectionOverlap
 public import TDCSG.CriticalRadius.DirectionRank
@@ -278,6 +279,10 @@ public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge
+public import TDCSG.CriticalRadius.SwitchDisk
+public import TDCSG.CriticalRadius.SwitchDiskChains
+public import TDCSG.CriticalRadius.SwitchDiskReduction
+public import TDCSG.CriticalRadius.SwitchPredicates
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.SyncCosets
@@ -431,6 +436,7 @@ public import TDCSG.ForMathlib.PositiveRadicals
 public import TDCSG.ForMathlib.RadicalVelocity
 public import TDCSG.ForMathlib.PreferredRay
 public import TDCSG.ForMathlib.Recurrence
+public import TDCSG.ForMathlib.RecurrentWalk
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.ForMathlib.SmallSubgroup
 public import TDCSG.ForMathlib.WidthProductPlace

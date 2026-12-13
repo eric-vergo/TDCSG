@@ -1,0 +1,96 @@
+# Switch walks dense in a disk
+
+Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
+
+Let $R=r_c(n)$. A normalized switch walk at radius $s$ from a seed
+$p$ starts with the same pulled-back and physical centre. Its centres
+$a_i$ and labels $d_i\in\{-1,1\}$ satisfy $|p-a_i|\le s$ and
+$q^{k_i}(a_{i+1}-a_i)=d_{i+1}-d_i$ for some $k_i$, where
+$q=\exp(-2\pi i/n)$.
+
+## From short shifts to one walk
+
+Suppose the physical disk about $c$ contains $p$ at radius $R$ and
+$p$ admits independent arbitrarily short frame shifts at every $s>R$.
+For each $s>R$, a single normalized walk from $(c,c)$ stays strictly
+inside the radius-$s$ constraint. In every tail, the closure of the
+pulled-back centres with label $c$ contains the closed disk about $c$
+of radius $s-R$. The seed and starting label are fixed as $s$ varies.
+
+Translation endpoints at an intermediate radius approximate points of
+the open disk about $p$ of radius $s-R$. An approximating word can
+start and finish with physical label $c$, since the radius increment
+leaves enough space at both endpoints. Unfolding it gives a finite
+path from $(c,c)$ to a vertex with label $c$ whose pulled-back centre
+approximates the target in the disk about $c$. Taking excursions to
+a countable dense family of targets, then following each path in
+reverse, gives one walk at radius $s$. The excursions can be repeated
+to give the conclusion in every tail. The walk allows repeated
+vertices and stationary steps.
+[Lean construction](../TDCSG/CriticalRadius/SwitchDisk.lean)
+
+## A local converse
+
+For any nonzero order and radius $t$, take a normalized switch walk
+from $p$ that visits infinitely many parallel lines in every direction.
+Its physical evaluations $p+d_i-a_i$ lie in the orbit of $p$. For each
+physical label, the evaluation determines the pulled-back centre, so
+the orbit is infinite. If the seed lacked independent arbitrarily short
+shifts at $t$, all sufficiently short shifts would lie along some unit
+direction $V$. Two close centres with the same physical label give a
+short shift by their difference, so their projected heights
+$\operatorname{Im}((a_i-p)/V)$ coincide. Finitely many small balls
+and the two labels would give finitely many heights, a contradiction.
+
+A walk whose centre closure contains a disk of positive radius visits
+infinitely many parallel lines in every direction. Any finite cover
+by parallel lines also contains the closure, since the lines are closed.
+Each line meets the disk's boundary circle in finitely many points.
+[Lean local converse and circle argument](../TDCSG/CriticalRadius/SwitchDiskReduction.lean)
+
+## The alternatives at a transcendental critical radius
+
+Either some infinite critical seed admits independent arbitrarily short
+frame shifts at $R$, or one finite segment atlas works above $R$. In the
+first case, fix that seed $p$ and a physical centre $c$ active at $R$.
+Monotonicity gives the disk-dense walks from $(c,c)$ at every $s>R$.
+
+In the second case, take $t>R$ strictly below the atlas radius. There
+are finite sets $D$ of algebraic unit directions and $H$ of algebraic
+real numbers common to all walks with infinitely many centres at radii
+at most $t$. For each walk, some $V\in D$ works for all pairs of
+centres: $\operatorname{Im}((a_i-a_j)/V)\in H$. The direction depends
+on the walk. Fixing $j$ gives absolute heights in a translate of $H$.
+The common algebraic set controls height differences. In particular
+the offsets measured from the seed $p$ can depend on $p$.
+
+The alternatives are exclusive. With $s=t$, a disk-dense walk at the
+fixed seed would have finitely many heights in its direction $V\in D$,
+contradicting the circle argument. Thus existence of one fixed infinite
+critical seed and centre with a disk-dense walk at every larger radius
+is equivalent to existence of an infinite critical seed with independent
+arbitrarily short shifts at $R$.
+[Lean atlas](../TDCSG/CriticalRadius/DirectionAtlas.lean) ·
+[Common heights](../TDCSG/CriticalRadius/AtlasSlices.lean) ·
+[Lean reduction](../TDCSG/CriticalRadius/SwitchDiskReduction.lean)
+
+## At a fixed critical seed
+
+Under transcendence, fix an infinite critical seed $p$ and any physical
+centre $c$ active at $R$. The following are equivalent.
+
+1. At most nine steps from $p$ reach a seed with independent arbitrarily
+   short shifts at $R$. A step from $x$ may go to any point of the closure
+   of the critical orbit of $x$.
+2. The seed $p$ has independent arbitrarily short shifts at every $s>R$.
+3. At every $s>R$ a normalized switch walk from $(c,c)$ has its pulled-back
+   centres with label $c$ dense in the disk of radius $s-R$ about $c$ in
+   every tail.
+4. At every $s>R$ a normalized switch walk from $p$ visits infinitely many
+   parallel lines in every direction.
+
+A finite chain transfers the last seed's shifts back to $p$ by allocating
+a positive part of the radius increment to each step. The bounded chain
+theorem gives the converse under transcendence.
+[Bounded chains](../TDCSG/CriticalRadius/DirectionLength.lean) ·
+[Lean switch-walk equivalences](../TDCSG/CriticalRadius/SwitchDiskChains.lean)

@@ -650,37 +650,52 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    structure force an algebraic point, or a point of odd degree in a
    larger orbit closure?
 
-   **Parallel slices and a disk of switch centers.** If a critical
-   seed $p$ has independent arbitrarily short shifts, then for every
-   $s>R$ the translation-frame endpoints from $p$ at radius $s$ are
-   dense in the closed disk of radius $s-R$ about $p$. Choose a center
-   $c$ whose critical disk contains $p$. For endpoints within
-   distance $s-R$ of $p$, both the start and finish can use the
-   $s$-disk centered at $c$. Try unfolding the corresponding words
-   with this common initial and final disk. This would give a
-   connected switch component from $(c,c)$ with centers dense in a
-   translated disk. Concatenating countably many finite excursions
-   and their reversals would give one infinite walk visiting those
-   centers, allowing repeated vertices. Can this and the finite
-   line covers for affine translations yield a two-sided
-   characterization of critical walks?
+   **An injective ray with interior in its centre closure.** The
+   [disk-density theorem](switch-disks.md) allows repeated vertices.
+   Try unfolding a fixed finite set of short shifts into switch paths
+   with common start and finish labels. Choose an additive integer
+   height on their displacements so that every shift raises this height
+   and their nonnegative integer sums are dense in the plane. One way
+   to get both properties is to orient a rational basis of short shifts
+   so that it has a real linear relation with all coefficients positive.
+   Rounding growing multiples of that relation close to integers would
+   allow the nonnegative sums to approximate every integer combination.
 
-   **A length bound for chains of critical orbit closures.** Try to
-   bound by $8n+1$ the number of steps from an infinite critical
-   seed $p$ to a seed with independent arbitrarily short shifts,
-   when such a seed is reachable at a transcendental critical
-   radius. In a shortest chain, each point before the penultimate
-   point has a full orbit closure without independent arbitrarily
-   short shifts, and all those points lie in one direction class.
-   Each intermediate step can pass through a mandatory boundary
-   contact in the infinite strict component containing its
-   destination. The contact belongs to the preceding full orbit
-   closure, and its full orbit closure contains the destination.
-   The common contact set has at most $4n$ candidates from the
-   frame factors, two centers and two longitudinal signs. A
-   contact used at two nonconsecutive steps would shorten the
-   chain. The same argument may bound the steps from $p$ to any
-   point of $D_R(p)$ when that set lacks independent short shifts.
+   Keep the paths inside the radius slack, using bounded rounding
+   paths to make their endpoints accumulate on a disk in every tail.
+   The finite family of switch paths gives a uniform bound on the
+   height excursions inside each path. The rising heights at the
+   endpoints would then bound the number of steps between two visits
+   to the same vertex. Erasing loops would leave an injective ray.
+   Each discarded vertex would be within a bounded number of switch
+   steps of a retained vertex, so finitely many translates of the
+   ray's centre closure would cover the disk. The Baire category
+   theorem would give interior in the ray's centre closure.
+
+   **One subgroup for dense coset walks at every larger radius.**
+   At a planar seed let $W$ be the stabilized rational span of
+   arbitrarily short shifts, as in [Local periods](local-periods.md).
+   Seek one fixed dense subgroup with a proper integer height giving
+   a finite coset cover of a walk at every $s>R$. The coset
+   representatives may depend on $s$. Over a basis $v,w$ of the
+   physical plane in $W$, a third vector with coordinates $\alpha$,
+   $\beta$ such that $1,\alpha,\beta$ are rationally independent
+   would give a dense triple.
+
+   If no basis gives such a triple, the coordinate pairs modulo
+   $\mathbb Q$ in $(\mathbb R/\mathbb Q)^2$ form a rational linear
+   space of matrices of rank at most one. Try to rule out a common
+   rational relation using density of the integral shifts and finite
+   generation. A common image line would put $W$ inside
+   $(\mathbb Q+\mathbb Q\tau)^2$. In the planar case the remaining
+   dimension to check is four, since dimension three would already
+   give a dense triple. Changing basis to $v,\tau w$ and testing
+   $\tau v+w$ should force $\tau$ to be quadratic. Such an
+   obstruction is unavailable when $\varphi(n)/2$ is odd. For a
+   fixed dense triple, try clearing its denominators against short
+   shifts and using bounded rounding paths and dense small frame
+   tiles to keep all walks within finitely many cosets of the same
+   subgroup.
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
