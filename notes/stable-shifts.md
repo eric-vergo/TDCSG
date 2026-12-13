@@ -251,3 +251,31 @@ at sufficiently large radii and this subgroup supports a ray there.
 The hypothesis transfers the subgroup to $p$ at every $s>r$,
 forcing $x\in W_+(r,p)$ by the two-generator test.
 [Lean fixed-seed criterion](../TDCSG/CriticalRadius/UniversalCosetWalk.lean)
+
+## One seed for every admissible subgroup
+
+Suppose the order $n$ admits an infinite orbit at some radius. Call a
+subgroup admissible if it supports a normalized coset ray somewhere at
+this order. The following conditions are equivalent.
+
+1. Every admissible subgroup supports a ray at every $s>r$. The seed
+   and initial centre may depend on both the subgroup and $s$.
+2. For each nonzero $x\in K$ and each $s>r$, some seed $q$ with infinite
+   orbit at $s$ satisfies $x\in W(s,q)$.
+3. A single seed $p$ has infinite orbit at $r$ and $W_+(r,p)=K$.
+
+For the first implication, test the two-generator subgroup attached to
+$x$. For the second, use the finite list $S$ and radius $t>r$ from the
+[uniform choice of seeds](#fixing-both-the-seed-and-the-subgroup).
+Each nonzero $x\in K$ belongs to some $W(t,q)$ and therefore to
+$W_+(r,p)$ for some $p\in S$. A rational vector space cannot be
+covered by finitely many proper subspaces. Hence one listed seed
+satisfies $W_+(r,p)=K$.
+
+Finally, any admissible subgroup contains a nondiscrete triple of
+vectors from $K$. At a seed satisfying the third condition, this
+triple supplies rays at every $s>r$. The same seed and any one
+physical centre active at $r$ work simultaneously for all admissible
+subgroups. The conclusion allows the coset count to grow as $s$
+decreases to $r$.
+[Lean universal seed theorem](../TDCSG/CriticalRadius/UniversalCosetSeeds.lean)
