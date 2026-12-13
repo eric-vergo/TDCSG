@@ -77,6 +77,7 @@ public import TDCSG.CriticalRadius.LineContacts
 public import TDCSG.CriticalRadius.LineDegree
 public import TDCSG.CriticalRadius.LineField
 public import TDCSG.CriticalRadius.LineMotion
+public import TDCSG.CriticalRadius.LineReturnMotion
 public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LocalCopy
@@ -88,6 +89,10 @@ public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTensor
 public import TDCSG.CriticalRadius.OrbitTransport
 public import TDCSG.CriticalRadius.ParallelSlices
+public import TDCSG.CriticalRadius.PlaneReturnMotion
+public import TDCSG.CriticalRadius.PlaneReturns
+public import TDCSG.CriticalRadius.PositiveReturns
+public import TDCSG.CriticalRadius.PositiveWalk
 public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
@@ -165,6 +170,7 @@ public import TDCSG.Family.IsolatedOrbits
 public import TDCSG.Family.IsolationSpectrum
 public import TDCSG.Family.NestedBound
 public import TDCSG.Family.NestedLift
+public import TDCSG.Family.PlaneReturnIsolation
 public import TDCSG.Family.RepeatCenter
 public import TDCSG.Family.RepeatWord
 public import TDCSG.Family.Return
