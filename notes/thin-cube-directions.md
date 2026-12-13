@@ -75,8 +75,8 @@ Since $r+R\le2R+1$, we can take $C=\gamma/(2R+1)$.
 
 Suppose $r_j\downarrow R$ from above, $L>0$ is fixed and
 $M_j(r_j-R)\to0$. If at each $r_j$ cubes with word bound $M_j$
-and $|v|\ge L$ exist for every
-$\eta>0$ with $\left|v/|v|-e\right|\le\varepsilon_j$ and $\varepsilon_j\to0$, then
+and $|v|\ge L$ exist for every $\eta>0$ with $0<|d|<\eta$ and
+$\left|v/|v|-e\right|\le\varepsilon_j$ and $\varepsilon_j\to0$, then
 $e$ must be tangent. The theorem would otherwise give a uniform positive
 lower bound on $M_j(r_j-R)$.
 
