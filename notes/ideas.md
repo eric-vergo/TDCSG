@@ -606,39 +606,70 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Separation theorem](../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
    [Regularity scale, §8](proofs/regularity-scale.md)
 
-   **Crossings in a finite union of segments.** The following argument
-   remains to be formalized. Suppose two nonparallel segments in a
-   [minimal strict set covered by finitely many lines](strict-thickening.md)
-   meet at $z$ at the critical radius $R$. Any strict path from $z$
-   can be written using only turns strictly inside the disks. The
-   same turns act by one isometry on sufficiently short portions of
-   both segments at $z$, giving another crossing in the set. There are only
-   finitely many intersections of the supporting lines, so the strict
-   orbit of $z$ is finite. The full orbit is infinite, giving a
-   [boundary contact](../TDCSG/CriticalRadius/SeedThreshold.lean)
-   $R=|z-c|$ with $c$ algebraic.
+   **Crossings in a finite union of segments.** The
+   [crossing and contact theorems](segment-crossings.md) in Lean show
+   that a minimal strict set $K$ covered by finitely many lines at a
+   transcendental critical radius $R$ has at most two arms at each point.
+   All bends have the same unoriented angle. A bend forces a pair of
+   opposite-sign boundary heights with algebraic sum of half-widths.
+   Are these heights compatible with the two inward contacts at a bend?
 
-   Let $A$ be the field of real algebraic numbers. Choose the seed $p$
-   from the [incidence argument](../TDCSG/CriticalRadius/ShiftLines.lean)
-   and a unit direction $V$ for its short shifts. A normalized switch
-   walk from $p$ visits [finitely many transverse heights](../TDCSG/Family/SegmentLine.lean)
-   and $V$ is [algebraic](../TDCSG/CriticalRadius/SliceRelation.lean).
-   Write $Y=\operatorname{Im}((a_0-p)/V)$ for its first height. Since
-   $a_0=\pm1$, $h=\operatorname{Im}(p/V)$ is an algebraic constant minus $Y$.
-   Each of the two supporting lines must coincide with a line of the
-   [finite frame cover](../TDCSG/Family/FrameReturnTube.lean), since
-   otherwise the cover would meet that segment in only finitely many
-   points. These lines have the form $\alpha V(t+ih)+b$ for real $t$
-   and algebraic $\alpha,V,b$. Solving the two nonparallel line
-   equations gives both coordinates of $z$ affine in $Y$ over $A$.
-   Hence $R^2=|z-c|^2\in A(Y)$.
+   **The angle between the arms and the distance between contacts.**
+   This argument is unformalized. Fix a seed $p$ as in the
+   [crossing theorem](segment-crossings.md#limiting-frames-and-the-critical-radius),
+   with unit direction $V$ for its short shifts. At a bend $z$ take
+   frame directions $A=\alpha V$, $B=\beta V$ parallel to the arms and
+   algebraic contact centres $c,d$, each entered by just one arm.
+   The perpendicular bisector of $c,d$ and the equation fixing
+   $\operatorname{Im}(z/A)-\operatorname{Im}(z/B)$ are real lines with
+   algebraic coefficients through $z$. They must coincide, since
+   otherwise $z$ and hence $R$ would be algebraic. Their normals give
+   $c-d\parallel i(A-B)\parallel A+B$. The projections of $A,B$ on
+   $A+B$ have the same positive sign, while the two inward arms have
+   opposite signs along $c-d$. So the cosine of the actual opening
+   angle should be $-\rho$, where $\rho=\operatorname{Re}(\alpha/\beta)$
+   is common to all bends.
 
-   If $R$ is transcendental, the [Lean height-pair theorem](../TDCSG/CriticalRadius/HeightPair.lean)
-   then forces two distinct points on the radius-$R$ circle with
-   algebraic displacement and heights in $Y+A$. One can take
-   opposite-sign boundary heights whose positive half-widths have
-   algebraic sum. Can the crossing and the two boundary heights be
-   compatible with the same switch walk?
+   Write $z=(c+d)/2+it(A+B)$ with $t$ real. For the fixed seed height
+   $h=\operatorname{Im}(p/V)$, the projection relation gives
+   $(1+\rho)t=h-k$ with $k$ algebraic. Hence
+   $R^2=|c-d|^2/4+2(h-k)^2/(1+\rho)$. Comparing two bends gives a
+   linear relation in the transcendental $h$, so first $k$ and then
+   the contact separation $|c-d|$ should be common to all bends.
+
+   **Full invariance with at least three supported heights.** The
+   following argument remains to be formalized. Choose a seed $p$ whose
+   short shifts lie along a unit vector $V$ and whose full orbit
+   is dense in $K$.
+   Suppose a normalized width support in the class of
+   $-\operatorname{Im}(p/V)$ has at least three heights. Lean gives
+   [no overlaps and at most one algebraic contact at each point](segment-crossings.md#three-or-more-supported-heights).
+   Thus the segments have no bends. Merge collinear segments that meet.
+   No isolated point can occur. A dense infinite strict orbit would
+   have to visit it and then consist entirely of isolated points by
+   local reversibility, but a finite union of segments has only
+   finitely many isolated points.
+
+   At a straight interior point $z$ with algebraic contact $c$, the
+   segment cannot be tangent to the circle. Its direction is parallel
+   to $\alpha V$ for a limiting multiplier $\alpha$, so tangency would
+   give $z=c\pm iR\alpha V$, contradicting the
+   [affine criterion](strict-thickening.md#algebraicity-in-the-segment-case).
+   One side therefore enters the disk. At an endpoint, strict rotations
+   and their local inverses preserve the property of being an endpoint.
+   There are only finitely many endpoints, so the strict orbit is finite.
+   The [nearby contact theorem](../TDCSG/Family/StrictInterior.lean)
+   places the adjacent segment in the unique closed contact disk near
+   the endpoint. Strict convexity puts its short open part inside.
+
+   Every equality test along a finite active word at $z$ pulls back
+   to the same contact centre. All tests should therefore hold strictly
+   on a short part of the same side of $K$. Closedness would put the
+   word endpoint in $K$, giving full invariance. The disjoint closed
+   sets of points with a given limiting multiplier would give a
+   locally constant label on $K$, multiplied by the rotation factor
+   under every active move, including boundary moves. What
+   restrictions would this impose on the collection of segments?
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
