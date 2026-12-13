@@ -33,6 +33,7 @@ public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CountClasses
 public import TDCSG.CriticalRadius.CountMinimal
+public import TDCSG.CriticalRadius.CrossingAngle
 public import TDCSG.CriticalRadius.CrossingHeightPair
 public import TDCSG.CriticalRadius.CutPath
 public import TDCSG.CriticalRadius.CutWindow
@@ -295,6 +296,7 @@ public import TDCSG.Family.FiniteIsolatedRadii
 public import TDCSG.Family.FiniteTests
 public import TDCSG.Family.FiveChordDensity
 public import TDCSG.Family.FiveFrameReturn
+public import TDCSG.Family.FrameAngle
 public import TDCSG.Family.FrameChain
 public import TDCSG.Family.FrameEndpoints
 public import TDCSG.Family.FrameLineChord
