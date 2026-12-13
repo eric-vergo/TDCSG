@@ -65,6 +65,7 @@ public import TDCSG.CriticalRadius.IntervalTransport
 public import TDCSG.CriticalRadius.IntervalWalk
 public import TDCSG.CriticalRadius.IntervalWeights
 public import TDCSG.CriticalRadius.IntervalWidth
+public import TDCSG.CriticalRadius.LagWalk
 public import TDCSG.CriticalRadius.LensBranch
 public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
