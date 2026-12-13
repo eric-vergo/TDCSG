@@ -108,6 +108,40 @@ strict orbit. It therefore equals $K$. At least one segment has positive
 length since $K$ contains an infinite strict orbit. Conversely, every finite
 union of segments admits a finite line cover.
 
+## Counting minimal strict sets
+
+At the critical radius $R$, only countably many minimal strict sets
+admit a finite line cover or have nonempty interior. The
+[countability theorem](../TDCSG/CriticalRadius/CountMinimal.lean)
+leaves open the number of sets with empty interior and no finite line
+cover.
+
+Write $X$ for the seeds with infinite **strict** orbit at $R$. It
+suffices to find a countable subset of $X$ meeting every set $K$ in
+these two cases. Indeed, $K=C_R(x)$ for any $x\in K\cap X$.
+
+For the sets with interior, take a countable dense subset of $X$.
+Every such $K$ has a point of $X$ in its interior, since some infinite
+strict orbit is dense in $K$. Thus the sample meets $K$. This argument
+works at [any fixed radius](../TDCSG/CriticalRadius/MinimalInterior.lean).
+
+For the sets with finite line covers there is a single countable
+family of lines covering all of them. Indeed, from each $x\in K$ the
+[orbit restricted to $K$ is infinite](../TDCSG/CriticalRadius/MinimalStrict.lean).
+It gives a [switch walk on finitely many lines](../TDCSG/CriticalRadius/RestrictedLines.lean),
+so the [common line cover](../TDCSG/CriticalRadius/LineDichotomy.lean)
+applies to $x$.
+
+On each line $L$ choose a countable dense subset of $X\cap L$.
+Suppose $K$ misses all these samples. For each segment $J$ in the
+finite decomposition of $K$, any point of $X\cap J\cap L$ must be an
+endpoint of $J\cap L$. Otherwise an open interval on $L$ around it
+would lie in $J$ and meet the sample. Thus $X\cap K$ would be
+countable. But [boundary avoidance](../TDCSG/CriticalRadius/MinimalStrict.lean)
+gives a point of $K$ outside any prescribed countable set whose full
+orbit misses both boundary circles. Its full orbit is infinite and
+equals its strict orbit, a contradiction.
+
 ## Algebraicity in the segment case
 
 Suppose $r=R$ is the critical radius and finitely many lines cover $K$.

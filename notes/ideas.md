@@ -606,6 +606,40 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Separation theorem](../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
    [Regularity scale, §8](proofs/regularity-scale.md)
 
+   **Crossings in a finite union of segments.** The following argument
+   remains to be formalized. Suppose two nonparallel segments in a
+   [minimal strict set covered by finitely many lines](strict-thickening.md)
+   meet at $z$ at the critical radius $R$. Any strict path from $z$
+   can be written using only turns strictly inside the disks. The
+   same turns act by one isometry on sufficiently short portions of
+   both segments at $z$, giving another crossing in the set. There are only
+   finitely many intersections of the supporting lines, so the strict
+   orbit of $z$ is finite. The full orbit is infinite, giving a
+   [boundary contact](../TDCSG/CriticalRadius/SeedThreshold.lean)
+   $R=|z-c|$ with $c$ algebraic.
+
+   Let $A$ be the field of real algebraic numbers. Choose the seed $p$
+   from the [incidence argument](../TDCSG/CriticalRadius/ShiftLines.lean)
+   and a unit direction $V$ for its short shifts. A normalized switch
+   walk from $p$ visits [finitely many transverse heights](../TDCSG/Family/SegmentLine.lean)
+   and $V$ is [algebraic](../TDCSG/CriticalRadius/SliceRelation.lean).
+   Write $Y=\operatorname{Im}((a_0-p)/V)$ for its first height. Since
+   $a_0=\pm1$, $h=\operatorname{Im}(p/V)$ is an algebraic constant minus $Y$.
+   Each of the two supporting lines must coincide with a line of the
+   [finite frame cover](../TDCSG/Family/FrameReturnTube.lean), since
+   otherwise the cover would meet that segment in only finitely many
+   points. These lines have the form $\alpha V(t+ih)+b$ for real $t$
+   and algebraic $\alpha,V,b$. Solving the two nonparallel line
+   equations gives both coordinates of $z$ affine in $Y$ over $A$.
+   Hence $R^2=|z-c|^2\in A(Y)$.
+
+   If $R$ is transcendental, the [Lean height-pair theorem](../TDCSG/CriticalRadius/HeightPair.lean)
+   then forces two distinct points on the radius-$R$ circle with
+   algebraic displacement and heights in $Y+A$. One can take
+   opposite-sign boundary heights whose positive half-widths have
+   algebraic sum. Can the crossing and the two boundary heights be
+   compatible with the same switch walk?
+
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
    from minimal compact restrictions to minimal strict sets. The

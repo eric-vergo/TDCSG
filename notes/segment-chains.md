@@ -2,11 +2,11 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 
-The equivalence of orbit limits, chains and invariant pieces below is a
-written proof. Lean checks the implication from chains to orbit limits
-under the independent shifts hypothesis, the lines and tubes theorem,
-and the fivefold example. [Spin returns and chords](spin-chords.md)
-tracks the rotation factor around a chain.
+Lean proves the equivalence of orbit limits, chains and invariant pieces
+both [at the critical radius](../TDCSG/CriticalRadius/ChainEquivalence.lean)
+and [under the independent shifts hypothesis](../TDCSG/CriticalRadius/OrbitChain.lean).
+[Spin returns and chords](spin-chords.md) tracks the rotation factor
+around a chain.
 
 Fix a matching order $n>0$. Write $O_s(x)$ for the orbit of $x$ at
 radius $s$ and $X_s$ for the set of seeds with infinite orbit. At any
@@ -28,7 +28,7 @@ Say that $z$ has **independent small shifts** if it admits pairs of
 real-linearly independent [frame shifts](../TDCSG/CriticalRadius/FrameTile.lean)
 at $R$ with arbitrarily small sum of norms.
 
-**Theorem.** Suppose $R=r_c(n)$ is an attained critical radius, or that
+**Theorem (Lean).** Suppose $R=r_c(n)$ is an attained critical radius, or that
 every point of $X_R$ has independent small shifts. For $x,y\in X_R$ the
 following conditions are equivalent.
 
@@ -74,6 +74,23 @@ $$
 uniformly in $x$, without any bound on word length or any assumption on
 frame shifts. In particular, condition 1 implies condition 2.
 
+The [uniform approximation theorem](../TDCSG/CriticalRadius/OrbitChain.lean),
+`exists_gt_frameChain_of_mem_closure_frameEndpoints`, also preserves
+a prescribed linear factor. Write $E_s(x,\alpha)$ for the endpoints of
+valid words from $x$ whose global action has linear part $z\mapsto\alpha z$.
+For every $\varepsilon>0$ there is one $s>R$ such that for **all**
+$x,y\in X_R$ and **all** $\alpha$, membership of $y$ in
+$\overline{E_s(x,\alpha)}$ gives an $\varepsilon$-chain from $x$ to
+$y$ at $R$ with factor $\alpha$. Replacing a turn preserves its factor,
+and each jump contributes $1$.
+
+Even when condition 1 specifies no factor, one $\alpha$ works for
+every jump bound. The factors for which $y\in\overline{E_s(x,\alpha)}$
+form nested nonempty subsets of the finite set of $n$th roots of
+unity as $s$ decreases to $R$. Apply the uniform theorem to a common
+factor. This is
+`exists_factor_frameChain_of_forall_gt_mem_closure_orbit`.
+
 ## Following chains using independent small shifts
 
 Fix $s>R$ and write $F=\overline{O_s(x)}$. If $z\in F$ and a word is
@@ -106,7 +123,9 @@ $1$, and the one-letter word for each active turn has that turn's factor.
 Forgetting the product gives the inclusion above.
 
 This proves that condition 2 implies condition 1 under the independent
-shifts hypothesis. It applies in particular whenever $X_R$ contains no
+shifts hypothesis. The [equivalence in Lean](../TDCSG/CriticalRadius/OrbitChain.lean)
+is `forall_gt_mem_closure_orbit_iff_forall_pos_exists_frameChain_of_hasSmallFrameBasis`.
+It applies in particular whenever $X_R$ contains no
 nondegenerate straight segment, by
 [`hasSmallFrameBasis_of_no_infinite_orbit_segment`](../TDCSG/Family/SegmentCubes.lean).
 
@@ -121,6 +140,9 @@ Conversely, a separator and its complement are disjoint nonempty compact
 sets, hence have positive distance. Active turns cannot cross between
 them by invariance and reversibility. Jumps shorter than their distance
 cannot cross either. This proves the equivalence of conditions 2 and 3.
+The [Lean statement](../TDCSG/CriticalRadius/OrbitChain.lean)
+`forall_pos_exists_frameChain_iff_forall_isCompact_invariant`
+expresses relative clopenness by compactness of both pieces in $X_R$.
 
 ## At the critical radius, including when there are segments
 
@@ -209,6 +231,9 @@ There are only countably many triples $(V,c_0,Y)$. On each fixed line,
 points assigned to it from different classes are $\Delta$-separated by
 the claim, so compactness again allows only finitely many such classes.
 Together these two cases give a countable quotient $X_R/{\sim_S}$.
+In [Lean](../TDCSG/CriticalRadius/CountClasses.lean),
+`countable_image_of_constant_on_larger_orbit_closures` proves that
+any map on $X_R$ constant on these classes has countable range.
 
 ### Separating the classes
 
@@ -230,13 +255,22 @@ under all active turns at $R$.
 
 Thus condition 3 implies $x\sim_S y$ for every $S>R$. Given any $t>R$,
 choose $R<S<t$ to obtain $y\in\overline{O_t(x)}$. This proves condition 1
-and completes the critical case.
+and completes the critical case. The
+[separation theorem](../TDCSG/CriticalRadius/OrbitQuotient.lean)
+`exists_clopen_separator_of_not_mem_closure_orbit` constructs the
+invariant separator whenever condition 1 fails. Combining it with the
+chain criterion gives the
+[critical equivalence](../TDCSG/CriticalRadius/ChainEquivalence.lean)
+`forall_gt_mem_closure_orbit_iff_forall_pos_exists_frameChain`.
 
 **Corollary.** Under either hypothesis of the theorem,
 $$
  D_R(x)=\bigcap_{\varepsilon>0}C_\varepsilon(x)
        =\bigcap\{A\subseteq X_R\mid x\in A,\ A\text{ relatively clopen and invariant}\}.
 $$
+At the critical radius, the [two intersection identities](../TDCSG/CriticalRadius/ChainEquivalence.lean)
+are `iInter_closure_orbit_eq_iInter_exists_frameChain` and
+`iInter_closure_orbit_eq_sInter_isCompact_invariant`.
 These compact classes partition $X_R$. Each is saturated under the
 radius-$R$ action, so it contains the full orbit of each of its members.
 It also contains the whole connected component in $X_R$ of each member,
