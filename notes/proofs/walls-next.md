@@ -123,6 +123,13 @@ can form an invariant set for all such conjugates.
 
 ## 9. Can superposed codewords evade the point obstruction?
 
+At order five, one-register point codes with an infinite site orbit
+have at most two symbols. For two given distinct sites with one infinite
+orbit, the Knill–Laflamme equations hold exactly when their stabilizers
+agree. The question here concerns codes whose logical states can be
+superpositions of site states.
+[Point code theorem](../walls.md#29-three-sites-with-equal-stabilizers)
+
 For a code with finite support $F$ choose $q\in F$ with nonzero
 projection onto the code. If the conjecture in Section 8 holds, each
 condition $gp=t$ for $p\in F\setminus\{q\}$, $t\in F$ excludes at most
@@ -337,13 +344,13 @@ orbit for $R<r<S$? A candidate in the disk union must have separation
 at most $2\sqrt{r^2-R^2}$. At $r\ge S$ the directed separation theorem
 of Section 24 rules out such pairs in the union.
 
-**Three sites.** The [three-point conjecture](walls-block.md#further-question-about-three-points)
-asks whether any three distinct sites with the same stabilizer have
-finite ordered orbit at every radius. The proposed argument compares
-the first failed turns in forward and inverse repetitions of a short
-translation. It remains to justify both comparisons with a common
-choice of coordinates and control possible fixed centres. The pair
-growth theorem alone leaves an infinite orbit of linear growth possible.
+**Three sites.** Three distinct sites with the same stabilizer have
+finite ordered orbit for any common radius and common order $n\ge2$.
+Replay of moving turns forces opposite cuts when two equally oriented
+configurations have nearby offsets. Three distinct sites cannot admit
+arbitrarily short opposite cuts.
+[Triple theorem](../walls.md#29-three-sites-with-equal-stabilizers) ·
+[Independent review](referee-report-walls-triple.md)
 
 ## 19. How much information can infinitely many site labels carry?
 

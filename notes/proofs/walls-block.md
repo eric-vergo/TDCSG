@@ -140,36 +140,16 @@ at least $R$. In particular, at $R$ every distinct pair with equal
 stabilizers has finite orbit.
 [Midpoint proof](../../TDCSG/Walls/BlockMidpoint.lean)
 
-## Further question about three points
+<a id="further-question-about-three-points"></a>
 
-**Conjecture.** Three distinct points with identical stabilizers have
-finite ordered orbit at every radius. The following is a proposed proof
-to verify.
+## Three points with equal stabilizers
 
-An infinite orbit would give arbitrarily close distinct configurations
-of the same orientation. Delete common idle letters from a word between
-them. The resulting unrestricted motion translates the triple by a
-nonzero $\delta$ as small as desired. Repeat this word until its first
-failure to move the triple as prescribed. Boundedness forces a failure.
-Run the inverse word in the opposite direction starting at the translated
-triple. At each first failure compare the turn with the corresponding
-turn of the preceding successful repetition. Pull the disk centres back
-through the common active prefixes. Equal stabilizers make all three
-sites fail together. To exclude a failed site at the centre use the
-positive gap between $r$ and any pair distance strictly greater than
-$r$, taking $|\delta|$ smaller than every such gap.
-
-The intended consequence is a pair of centres $c,d$ such that every
-original site $z$ satisfies
-
-$$
- |z-c|\le r<|z+\delta-c|,\qquad |z-d|\le r<|z-\delta-d|.
-$$
-
-Then $z$ lies closer to $c$ than to $d+\delta$, while $z+\delta$ lies
-closer to $d+\delta$ than to $c$. All three original sites must lie in
-one strip of width at most $|\delta|$ against the same perpendicular
-bisector. A noncollinear triangle has positive minimum width. For a
-collinear triple the middle site has a uniform positive margin inside
-every such disk containing the outer two, by the squared-distance
-identity above. Either case would contradict arbitrarily small shifts.
+Three distinct sites with equal stabilizers have finite ordered orbit
+for every common radius and common rotation order $n\ge2$. The proof
+compares opposite disk cuts forced by short translations. At order five
+it yields a two-symbol upper bound for one-register point codes with an
+infinite orbit, and an exact stabilizer test for two given distinct sites
+when one orbit is infinite. The existence question for infinite
+synchronized pairs in $R<r<S$ remains open.
+[Triple proof guide](walls-triple.md) ·
+[Independent review](referee-report-walls-triple.md)
