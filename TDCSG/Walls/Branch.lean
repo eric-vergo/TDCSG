@@ -118,6 +118,21 @@ theorem run_eq (hm : m ∈ masks w) (hx : x ∈ cell n r w m) :
     run n r w x = globalWord n (kept [] w m) x :=
   run_kept (u := []) hm hx
 
+/-- Nonincident cells can all be excluded in a single neighbourhood. -/
+theorem eventually_incident (n : ℕ) (r : ℝ) (w : List Letter) (x : ℂ) :
+    ∀ᶠ z in 𝓝 x, ∃ m ∈ masks w, z ∈ cell n r w m ∧ x ∈ closure (cell n r w m) := by
+  have ha : ∀ᶠ z in 𝓝 x, ∀ m ∈ masks w,
+      z ∈ cell n r w m → x ∈ closure (cell n r w m) := by
+    apply (finite_masks w).eventually_all.mpr
+    intro m _
+    by_cases h : x ∈ closure (cell n r w m)
+    · exact Eventually.of_forall fun _ _ ↦ h
+    rw [mem_closure_iff_frequently, not_frequently] at h
+    exact h.mono fun _ hz hmem ↦ (hz hmem).elim
+  filter_upwards [ha] with z hz
+  obtain ⟨m, ⟨hm, hc⟩, _⟩ := partition n r w z
+  exact ⟨m, hm, hc, hz m hm hc⟩
+
 /-- No regularity hypotheses on the contact, radius or order are needed. -/
 theorem continuousAt_iff :
     ContinuousAt (run n r w) x ↔
@@ -131,21 +146,21 @@ theorem continuousAt_iff :
     obtain ⟨z, hz, hz'⟩ := ((mem_closure_iff_frequently.mp hx).and_eventually ht).exists
     exact hz' (sub_eq_zero.mpr (run_eq hm hz).symm)
   · intro h s hs
-    have he : ∀ᶠ z in 𝓝 x, ∀ m ∈ masks w, z ∈ cell n r w m → run n r w z ∈ s := by
+    have he : ∀ᶠ z in 𝓝 x, ∀ m ∈ masks w, x ∈ closure (cell n r w m) →
+        globalWord n (kept [] w m) z ∈ s := by
       apply (finite_masks w).eventually_all.mpr
       intro m hm
       by_cases hx : x ∈ closure (cell n r w m)
       · rw [← h m hm hx] at hs
         filter_upwards [(isometry_global n (kept [] w m)).continuous.continuousAt hs]
-          with z hz hz'
-        rw [run_eq hm hz']
+          with z hz _
         exact hz
-      · rw [mem_closure_iff_frequently, not_frequently] at hx
-        exact hx.mono fun _ hz hmem ↦ (hz hmem).elim
-    apply mem_of_superset he
-    intro z hz
-    obtain ⟨m, ⟨hm, hc⟩, _⟩ := partition n r w z
-    exact hz m hm hc
+      exact Eventually.of_forall fun _ hcl ↦ (hx hcl).elim
+    apply mem_of_superset (he.and (eventually_incident n r w x))
+    rintro z ⟨hz, m, hm, hc, hcl⟩
+    change run n r w z ∈ s
+    rw [run_eq hm hc]
+    exact hz m hm hcl
 
 end
 
