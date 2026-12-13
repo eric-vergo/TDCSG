@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.ChordReach
+public import TDCSG.CriticalRadius.IntervalClosure
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.ForMathlib.RadicalVelocity
 import TDCSG.CriticalRadius.EnclosingDisk
@@ -23,7 +24,8 @@ endpoints of those intervals admit a rational-linear velocity that moves every w
 inward. Persistence then gives an infinite physical orbit at a smaller radius.
 
 At any radius, bounded returns to one label yield a finite list of physical return
-words for an open interval of seeds on an algebraic chord.
+words for an open interval of seeds on an algebraic chord. The closure of the orbit
+of the initial seed of any infinite parallel slice walk contains a closed segment.
 -/
 
 public section
@@ -62,6 +64,20 @@ private theorem exists_lt_radius_of_shrunken_slices {ι : Type*} [Finite ι] [No
     rw [← dist_zero_right, dist_linePoint_sq, zero_re, zero_im, sub_zero, sub_zero, hradius_sq]
     exact add_le_add_left hx' _
 
+private theorem eval_mem_orbit_of_mem_slice_component {ι κ : Type*}
+    (G : IntervalSystem ι κ) {n : ℕ} {s t : ℝ} {u w : ι × ℝ} (eval : ι × ℝ → ℂ)
+    (hedge : ∀ e ∈ G.edges t, eval (G.right e) ∈ orbit n n s s (eval (G.left e)))
+    (hw : w ∈ G.comp (G.edges t) u) : eval w ∈ orbit n n s s (eval u) := by
+  change G.Reach (G.edges t) u w at hw
+  induction hw with
+  | refl => exact mem_orbit_self _ _ _ _ _
+  | tail _ hstep ih =>
+    rw [← orbit_eq_of_mem ih]
+    obtain ⟨e, he, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ := hstep
+    · exact hedge e he
+    · rw [orbit_eq_of_mem (hedge e he)]
+      exact mem_orbit_self _ _ _ _ _
+
 /-- A slice-wise injective evaluation that respects the edges sends an infinite component
 into an infinite physical orbit. -/
 private theorem infinite_GG_of_infinite_slice_component {ι κ : Type*} [Finite ι]
@@ -70,17 +86,6 @@ private theorem infinite_GG_of_infinite_slice_component {ι κ : Type*} [Finite 
     (heval : ∀ i, Function.Injective (fun x ↦ eval (i, x)))
     (hedge : ∀ e ∈ G.edges t, eval (G.right e) ∈ orbit n n s s (eval (G.left e))) :
     Infinite (GG n n s s) := by
-  have horbit (w : ι × ℝ) (hw : w ∈ G.comp (G.edges t) u) :
-      eval w ∈ orbit n n s s (eval u) := by
-    change G.Reach (G.edges t) u w at hw
-    induction hw with
-    | refl => exact mem_orbit_self _ _ _ _ _
-    | tail _ hstep ih =>
-      rw [← orbit_eq_of_mem ih]
-      obtain ⟨e, he, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ := hstep
-      · exact hedge e he
-      · rw [orbit_eq_of_mem (hedge e he)]
-        exact mem_orbit_self _ _ _ _ _
   apply infinite_GG_of_infinite_orbit (p := eval u)
   intro hfin
   let f (w : ι × ℝ) : ι × ℂ := (w.1, eval w)
@@ -90,16 +95,26 @@ private theorem infinite_GG_of_infinite_slice_component {ι κ : Type*} [Finite 
     subst j
     exact Prod.ext rfl (heval i (congrArg Prod.snd h))
   exact hinf (((toFinite (univ : Set ι)).prod hfin).preimage hfinj.injOn |>.subset
-    fun w hw ↦ ⟨mem_univ _, horbit w hw⟩)
+    fun _ hw ↦ ⟨mem_univ _, eval_mem_orbit_of_mem_slice_component G eval hedge hw⟩)
 
 /-- Complex displacement from the phase of a vertex in the slice coordinates. -/
 private noncomputable def sliceGeometry {ι : Type*} (V : ℂ) (height : ι → ℝ) (w : ι × ℝ) : ℂ :=
   V * linePoint w.2 (height w.1)
 
+private theorem sliceGeometry_dist_zero_le {ι : Type*} {V : ℂ} {height : ι → ℝ} {r : ℝ}
+    {w : ι × ℝ} (hV : ‖V‖ = 1) (hr : 0 ≤ r) (hy : height w.1 ^ 2 ≤ r ^ 2)
+    (hx : |w.2| ≤ √(r ^ 2 - height w.1 ^ 2)) : dist 0 (sliceGeometry V height w) ≤ r := by
+  rw [dist_zero_left, sliceGeometry, norm_mul, hV, one_mul]
+  have hx' := (sq_le_sq₀ (abs_nonneg w.2) (Real.sqrt_nonneg (r ^ 2 - height w.1 ^ 2))).2 hx
+  rw [sq_abs, Real.sq_sqrt (sub_nonneg.2 hy)] at hx'
+  apply (sq_le_sq₀ (norm_nonneg _) hr).1
+  rw [← dist_zero_right, dist_linePoint_sq, zero_re, zero_im, sub_zero, sub_zero]
+  linarith only [hx']
+
 /-- A parallel slice walk gives an interval system with an infinite component. For each edge
 type one rotation exponent gives its switch equation at every longitudinal coordinate. -/
 private theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
-    (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ,
@@ -111,11 +126,12 @@ private theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) 
       (∀ i, height i ^ 2 ≤ r ^ 2) ∧ (∀ i, center i ∈ CosetWalk.DiskCenter) ∧
       G.lo = (fun i ↦ -√(r ^ 2 - height i ^ 2)) ∧
       G.hi = (fun i ↦ √(r ^ 2 - height i ^ 2)) ∧
-      (∀ e, IsAlgebraic ℚ (G.shift e)) ∧
+      (IsAlgebraic ℚ V → ∀ e, IsAlgebraic ℚ (G.shift e)) ∧
       (∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
         (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
           center (G.dst e) - center (G.src e)) ∧
-      ∃ u, (G.comp (G.edges 0) u).Infinite := by
+      ∃ u, (G.comp (G.edges 0) u).Infinite ∧
+        center u.1 - sliceGeometry V height u = c 0 + (p - a 0) := by
   classical
   have hr₀ : 0 ≤ r := dist_nonneg.trans (hactive 0)
   have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
@@ -175,7 +191,7 @@ private theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) 
     rw [heq, div_eq_mul_inv]
     exact ((isAlgebraic_of_mem_centers (hcenter (i + 1))).sub
       (isAlgebraic_of_mem_centers (hcenter i))).mul (hq.pow k).inv
-  have halg (e : κ) : IsAlgebraic ℚ (G.shift e) := by
+  have halg (hVa : IsAlgebraic ℚ V) (e : κ) : IsAlgebraic ℚ (G.shift e) := by
     obtain ⟨_, i, rfl⟩ := e
     change IsAlgebraic ℚ (δ i / V).re
     rw [div_eq_mul_inv]
@@ -227,13 +243,62 @@ private theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) 
     obtain ⟨_, j, rfl⟩ := i
     exact hcenter j
   refine ⟨ι, κ, inferInstance, inferInstance, G, height, center, hheight, hle, hcent, rfl, rfl,
-    halg, ?_, v 0, hcomponent⟩
-  intro e
-  obtain ⟨_, j, rfl⟩ := e
-  obtain ⟨k, hk⟩ := hstep j
-  refine ⟨k, fun z ↦ ?_⟩
-  rw [show geom _ - geom _ = δ j from hdisp ⟨edge j, mem_range_self j⟩ z]
-  exact hk
+    halg, ?_, v 0, hcomponent, ?_⟩
+  · intro e
+    obtain ⟨_, j, rfl⟩ := e
+    obtain ⟨k, hk⟩ := hstep j
+    refine ⟨k, fun z ↦ ?_⟩
+    rw [show geom _ - geom _ = δ j from hdisp ⟨edge j, mem_range_self j⟩ z]
+    exact hk
+  · change c 0 - V * linePoint (x 0) (y 0) = c 0 + (p - a 0)
+    rw [hcoord 0]
+    abel
+
+/-- An infinite switch walk on finitely many parallel slices puts a nontrivial closed segment
+in the closure of the physical orbit of its initial point. -/
+theorem exists_segment_subset_closure_orbit_of_parallel_slices {n : ℕ} {r : ℝ}
+    (hn : n ≠ 0) {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
+    ∃ (P : ℂ) (l u : ℝ), l < u ∧
+      ∀ x ∈ Icc l u, P - (x : ℂ) * V ∈ closure (orbit n n r r (c 0 + (p - a 0))) := by
+  obtain ⟨ι, κ, hι, hκ, G, height, center, -, hle, hcent, hlo, hhi, -, hswitch, v, hv, hv₀⟩ :=
+    exists_slice_interval_system hn hV hinf hcenter hactive hstep hf
+  let geom := sliceGeometry V height
+  let eval (w : ι × ℝ) := center w.1 - geom w
+  have hr : 0 ≤ r := dist_nonneg.trans (hactive 0)
+  have hnorm (w : ι × ℝ) (hw : G.Active 0 w) : dist 0 (geom w) ≤ r := by
+    rw [IntervalSystem.Active, hlo, hhi, add_zero, sub_zero] at hw
+    exact sliceGeometry_dist_zero_le hV hr (hle w.1) (abs_le.mpr hw)
+  have hedge : ∀ e ∈ G.edges 0, eval (G.right e) ∈ orbit n n r r (eval (G.left e)) := by
+    intro e he
+    obtain ⟨k, hk⟩ := hswitch e.1
+    simpa only [eval, IntervalSystem.left, IntervalSystem.right, zero_sub, sub_eq_add_neg, zero_add]
+      using CosetWalk.switch_eval_mem_orbit (p := 0)
+        (hcent (G.src e.1)) (hcent (G.dst e.1)) (hnorm _ he.1) (hnorm _ he.2) (hk e.2)
+  obtain ⟨i, l, u, hlu, hIoo⟩ := G.exists_Ioo_subset_closure_component_slice hv
+  have hIcc : Icc l u ⊆ closure (G.componentSlice 0 v i) := by
+    rw [← closure_Ioo hlu.ne]
+    exact closure_minimal hIoo isClosed_closure
+  have hlinePoint : Continuous (fun x : ℝ ↦ linePoint x (height i)) :=
+    continuous_linePoint.comp (continuous_id.prodMk continuous_const)
+  have hcont : Continuous (fun x : ℝ ↦ eval (i, x)) := by
+    change Continuous (fun x : ℝ ↦ center i - V * linePoint x (height i))
+    exact continuous_const.sub (continuous_const.mul hlinePoint)
+  have hline : closure (G.componentSlice 0 v i) ⊆
+      (fun x : ℝ ↦ eval (i, x)) ⁻¹' closure (orbit n n r r (eval v)) :=
+    closure_minimal (fun x hx ↦ subset_closure
+      (eval_mem_orbit_of_mem_slice_component G eval hedge (show (i, x) ∈ _ from hx)))
+      (isClosed_closure.preimage hcont)
+  refine ⟨eval (i, 0), l, u, hlu, fun x hx ↦ ?_⟩
+  have heval : eval (i, 0) - (x : ℂ) * V = eval (i, x) := by
+    simp only [eval, geom, sliceGeometry, linePoint, ofReal_zero, zero_add]
+    ring
+  rw [heval, ← show eval v = c 0 + (p - a 0) from hv₀]
+  exact hline (hIcc hx)
 
 /-- An infinite switch walk at the critical radius on finitely many parallel slices with
 algebraic unit direction forces algebraicity over any field `K` containing the real
@@ -253,8 +318,9 @@ theorem isAlgebraic_criticalRadius_over_of_parallel_slices (K : IntermediateFiel
   have hr₂ : Transcendental K (criticalRadius n ^ 2) :=
     fun h ↦ hr (IsAlgebraic.of_pow (n := 2) (by decide) h)
   have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
-  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, halg, hswitch, u, hu⟩ :=
-    exists_slice_interval_system hn hV hVa hinf hcenter hactive hstep hf
+  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, halg, hswitch,
+      u, hu, -⟩ :=
+    exists_slice_interval_system hn hV hinf hcenter hactive hstep hf
   let : Nonempty ι := ⟨u.1⟩
   have hsq' (i : ι) : height i ^ 2 ∈ K := by
     obtain ⟨j, hj⟩ := hheight i
@@ -272,7 +338,7 @@ theorem isAlgebraic_criticalRadius_over_of_parallel_slices (K : IntermediateFiel
     · intro i
       rw [hlo, map_neg, hD _ (mem_range_self i), neg_neg]
     · rw [hhi, hD _ (mem_range_self i)]
-  obtain ⟨t, ht, u, hcomp⟩ := G.exists_pos_infinite_component hvel halg ⟨u, hu⟩
+  obtain ⟨t, ht, u, hcomp⟩ := G.exists_pos_infinite_component hvel (halg hVa) ⟨u, hu⟩
   -- At positive time the windows fit in one strictly smaller disk.
   obtain ⟨s, hs, hnorm⟩ := exists_lt_radius_of_shrunken_slices height hr₀ ht hlt
   let geom := sliceGeometry V height
@@ -349,22 +415,16 @@ theorem exists_chordReach_interval_of_parallel_slices {n : ℕ} {r : ℝ} (hn : 
       U ≠ 0 ∧ IsAlgebraic ℚ P ∧ IsAlgebraic ℚ U ∧ l < 0 ∧ 0 < u ∧
         ∀ x ∈ Ioo l u, {s | ChordReach n r P U W x s}.Infinite := by
   classical
-  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, hshift, hswitch, v, hv⟩ :=
-    exists_slice_interval_system hn hV hVa hinf hcenter hactive hstep hf
+  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, hshift, hswitch,
+      v, hv, -⟩ :=
+    exists_slice_interval_system hn hV hinf hcenter hactive hstep hf
   let := Fintype.ofFinite κ
   let geom := sliceGeometry V height
   let eval (w : ι × ℝ) := center w.1 - geom w
   have hr₀ : 0 ≤ r := dist_nonneg.trans (hactive 0)
   have hnorm (w : ι × ℝ) (hw : G.Active 0 w) : dist 0 (geom w) ≤ r := by
-    rw [dist_zero_left, show geom w = V * linePoint w.2 (height w.1) from rfl,
-      norm_mul, hV, one_mul]
     rw [IntervalSystem.Active, hlo, hhi, add_zero, sub_zero] at hw
-    have hx := (sq_le_sq₀ (abs_nonneg w.2) (Real.sqrt_nonneg (r ^ 2 - height w.1 ^ 2))).2
-      (abs_le.mpr hw)
-    rw [sq_abs, Real.sq_sqrt (sub_nonneg.2 (hle w.1))] at hx
-    apply (sq_le_sq₀ (norm_nonneg _) hr₀).1
-    rw [← dist_zero_right, dist_linePoint_sq, zero_re, zero_im, sub_zero, sub_zero]
-    linarith
+    exact sliceGeometry_dist_zero_le hV hr₀ (hle w.1) (abs_le.mpr hw)
   -- A fixed word in each direction realizes every active occurrence of an edge type.
   choose turn hturn using hswitch
   let g (e : κ) : Perm ℂ :=
@@ -389,7 +449,7 @@ theorem exists_chordReach_interval_of_parallel_slices {n : ℕ} {r : ℝ} (hn : 
     · refine ⟨bw e, List.mem_flatMap.2 ⟨e, by simp, by simp⟩, (hbw e _).trans ?_⟩
       exact Perm.inv_eq_iff_eq.mpr (heval e z hz).symm
   obtain ⟨i, B, l, u, hlu, hwalk⟩ := G.exists_interval_injective_walk_bounded_returns
-    hshift ⟨v, hv⟩
+    (hshift hVa) ⟨v, hv⟩
   obtain ⟨q, hlq, hqu⟩ := exists_rat_btwn hlu
   let P := eval (i, (q : ℝ))
   have hP : IsAlgebraic ℚ P := by
