@@ -39,28 +39,9 @@ theorem HasSwitchTripod.exists_three_rays (ht : HasSwitchTripod a c) (h : IsSwit
       ∀ i j : ℕ, 0 < i → 0 < j → u i ≠ v j ∧ u i ≠ w j ∧ v i ≠ w j := by
   obtain ⟨x, e, f, hx, he, hroot, havoid⟩ := ht
   have hn := h.order_ne_zero
-  have hxinj : Function.Injective x := by
-    intro t u htu
-    let s := min t u
-    have hst : s ≤ t := min_le_left _ _
-    have hsu : s ≤ u := min_le_right _ _
-    have hit : s + ((t - s).toNat : ℤ) = t := by omega
-    have hiu : s + ((u - s).toNat : ℤ) = u := by omega
-    have heq : (t - s).toNat = (u - s).toNat :=
-      ((hx s).isSwitchRay hn h).injective (by simpa only [hit, hiu] using htu)
-    omega
-  have hback : IsSwitchRay n r p (fun i ↦ (x (-(i : ℤ))).1) (fun i ↦ (x (-(i : ℤ))).2) := by
-    refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_, fun i ↦ ?_, fun i ↦ ?_⟩
-    · have heq : -(i : ℤ) = -(j : ℤ) := hxinj hij
-      omega
-    · simpa only [Nat.cast_zero, add_zero] using
-        ((hx (-(i : ℤ))).isSwitchRay hn h).center 0
-    · simpa only [Nat.cast_zero, add_zero] using
-        ((hx (-(i : ℤ))).isSwitchRay hn h).active 0
-    · obtain ⟨k, hk⟩ := ((hx (-((i + 1 : ℕ) : ℤ))).isSwitchRay hn h).step 0
-      have hincr : -((i + 1 : ℕ) : ℤ) + (1 : ℕ) = -(i : ℤ) := by omega
-      simp only [Nat.zero_add, Nat.cast_zero, add_zero, hincr] at hk
-      exact ⟨k, by linear_combination -hk⟩
+  have hray := fun j ↦ (hx j).isSwitchRay hn h
+  have hxinj := IsSwitchRay.injective_of_two_sided hray
+  have hback := IsSwitchRay.reverse_of_two_sided hray
   have hforward : IsSwitchRayLimit a c (fun i ↦ (x i).1) (fun i ↦ (x i).2) := by
     simpa only [zero_add] using hx 0
   refine ⟨fun i ↦ x i, fun i ↦ x (-(i : ℤ)), fun i ↦ (e i, f i),

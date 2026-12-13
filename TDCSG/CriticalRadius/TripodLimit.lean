@@ -32,6 +32,37 @@ def HasSwitchTripod (a c : ℕ → ℂ) : Prop :=
     IsSwitchRayLimit a c e f ∧ x 0 = (e 0, f 0) ∧
     ∀ (t : ℤ) (k : ℕ), 0 < k → x t ≠ (e k, f k)
 
+/-- A two-sided walk is injective if every forward tail is a switch ray. -/
+theorem IsSwitchRay.injective_of_two_sided {x : ℤ → ℂ × ℂ}
+    (hx : ∀ j : ℤ, IsSwitchRay n r p (fun i ↦ (x (j + i)).1) (fun i ↦ (x (j + i)).2)) :
+    Function.Injective x := by
+  intro t u htu
+  let s := min t u
+  have hst : s ≤ t := min_le_left _ _
+  have hsu : s ≤ u := min_le_right _ _
+  have hit : s + ((t - s).toNat : ℤ) = t := by omega
+  have hiu : s + ((u - s).toNat : ℤ) = u := by omega
+  have heq : (t - s).toNat = (u - s).toNat :=
+    (hx s).injective (by simpa only [hit, hiu] using htu)
+  omega
+
+/-- Reading the past of a two-sided switch ray in reverse gives a switch ray. -/
+theorem IsSwitchRay.reverse_of_two_sided {x : ℤ → ℂ × ℂ}
+    (hx : ∀ j : ℤ, IsSwitchRay n r p (fun i ↦ (x (j + i)).1) (fun i ↦ (x (j + i)).2)) :
+    IsSwitchRay n r p (fun i ↦ (x (-(i : ℤ))).1) (fun i ↦ (x (-(i : ℤ))).2) := by
+  have hxinj := IsSwitchRay.injective_of_two_sided hx
+  refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_, fun i ↦ ?_, fun i ↦ ?_⟩
+  · have heq : -(i : ℤ) = -(j : ℤ) := hxinj hij
+    omega
+  · simpa only [Nat.cast_zero, add_zero] using
+      (hx (-(i : ℤ))).center 0
+  · simpa only [Nat.cast_zero, add_zero] using
+      (hx (-(i : ℤ))).active 0
+  · obtain ⟨k, hk⟩ := (hx (-((i + 1 : ℕ) : ℤ))).step 0
+    have hincr : -((i + 1 : ℕ) : ℤ) + (1 : ℕ) = -(i : ℤ) := by omega
+    simp only [Nat.zero_add, Nat.cast_zero, add_zero, hincr] at hk
+    exact ⟨k, by linear_combination -hk⟩
+
 private theorem IsSwitchRayLimit.shifted {b d : ℕ → ℂ} (hl : IsSwitchRayLimit a c b d)
     (j : ℕ) : IsSwitchRayLimit a c (fun i ↦ b (j + i)) (fun i ↦ d (j + i)) := by
   intro N

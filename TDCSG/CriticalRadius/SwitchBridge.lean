@@ -131,18 +131,12 @@ private theorem reachable_from_root (j : ℤ) :
       simp only [← neg_sub v.1 u.1, ← neg_sub v.2 u.2, mul_neg, hk]⟩⟩
   exact symm (reachable_interval hx hj (fun _ _ ↦ mem_univ _))
 
-private theorem injective_two_sided : Function.Injective x := by
-  intro i j he
-  obtain ⟨k, hk⟩ := Int.le.dest (min_le_left i j)
-  obtain ⟨l, hl⟩ := Int.le.dest (min_le_right i j)
-  have : k = l := (hx (min i j)).injective (by simpa only [hk, hl] using he)
-  omega
-
 private theorem exists_strict_tails :
     ∃ M : ℕ, ∀ i : ℤ, i < -(M : ℤ) ∨ (M : ℤ) < i → dist p (x i).1 < r := by
   have hF := SwitchWalk.finite_componentBoundary (p := p) (r := r) (hx 0).order_ne_zero (x 0)
   have hbad : {i | dist p (x i).1 = r}.Finite := by
-    refine Set.Finite.of_injOn (f := x) ?_ (injective_two_sided hx).injOn
+    refine Set.Finite.of_injOn (f := x) ?_
+      (IsSwitchRay.injective_of_two_sided hx).injOn
       (hF.prod ((finite_singleton rightCenter).insert leftCenter))
     exact fun i hi ↦ ⟨⟨mem_sphere'.mpr hi, (x i).2, reachable_from_root hx i⟩,
       by simpa only [Int.natCast_zero, add_zero] using (hx i).center 0⟩
