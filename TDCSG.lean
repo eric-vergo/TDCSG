@@ -113,6 +113,7 @@ public import TDCSG.CriticalRadius.SevenLatticeLens
 public import TDCSG.CriticalRadius.SevenLatticeUpper
 public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenMissingDirection
+public import TDCSG.CriticalRadius.SevenOffsetBounds
 public import TDCSG.CriticalRadius.SevenThreeCosets
 public import TDCSG.CriticalRadius.SevenTwoCosetThreshold
 public import TDCSG.CriticalRadius.SevenTwoCosets
@@ -166,9 +167,12 @@ public import TDCSG.Family.ShiftWord
 public import TDCSG.Family.SignatureOrbit
 public import TDCSG.Family.Similarity
 public import TDCSG.Family.Spin
+public import TDCSG.Family.SpinException
+public import TDCSG.Family.SpinKernel
 public import TDCSG.Family.SpinLift
 public import TDCSG.Family.SpinMatrix
 public import TDCSG.Family.SpinPath
+public import TDCSG.Family.SpinSplitting
 public import TDCSG.Family.StripIsolation
 public import TDCSG.Family.TileWord
 public import TDCSG.Family.Universal
