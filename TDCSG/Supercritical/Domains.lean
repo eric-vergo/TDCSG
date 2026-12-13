@@ -99,7 +99,8 @@ theorem infinite_inter_overlap (hp : (orbit m n r r p).Infinite) :
     exact ⟨hy, .inr ⟨mem_closedBall.mpr ((dist_rotation _ _ _).trans_le hxr),
       mem_iUnion₂.mpr ⟨q, hq, rotation_mem_rotOrbit hxq⟩⟩⟩
 
-private theorem finite_corners (r : ℝ) :
+/-- The intersection of the two boundary circles is finite. -/
+theorem finite_corners (r : ℝ) :
     (sphere leftCenter r ∩ sphere rightCenter r).Finite := by
   rcases (sphere leftCenter r ∩ sphere rightCenter r).eq_empty_or_nonempty with h | ⟨z, hz⟩
   · rw [h]; exact finite_empty
