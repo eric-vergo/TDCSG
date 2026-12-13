@@ -9,7 +9,9 @@ or lifting hypotheses.
 
 A certificate consists of finitely many patches. A patch has an open
 set of times, an open disk containing the corresponding path values,
-and a sequence of complex polynomials. The time sets cover the unit interval.
+and a sequence of polynomials. At each accuracy level a polynomial
+is encoded by a finite list of rational pairs, the real and imaginary
+parts of its coefficients. The time sets cover the unit interval.
 
 * On each disk, all pairs of polynomials with indices at least $k$ differ
   by at most $2^{-k}$ everywhere.
@@ -25,7 +27,14 @@ would lose exactly this possibility.
 Given a lift, choose around each time a sheet given by one analytic
 representative. Shrink the disk inside the radius of a power series for
 that representative. Taylor sums then converge uniformly there, so choose
-a sum with error at most $2^{-k}/2$ for each $k$. The triangle inequality
+a sum with error at most $2^{-k}/4$ for each $k$.
+[PolynomialCode.lean](../../TDCSG/Continuation/PolynomialCode.lean)
+proves that a polynomial with rational pairs of coefficients can
+approximate this sum within another $2^{-k}/4$. Indeed evaluation is
+jointly continuous in the coefficients and the point. Compactness of
+the closed disk gives one open neighborhood of the coefficient vector
+working for every point, and rational pairs are dense.
+The triangle inequality
 gives the first bound. On a shared time the two representatives have
 equal germs. The disk intersection is convex, so the identity theorem
 gives equality throughout it and hence the second bound. Compactness

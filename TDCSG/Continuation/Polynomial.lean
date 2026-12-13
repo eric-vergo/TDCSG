@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra
 module
 
 public import TDCSG.Continuation.BridgeLift
-public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import TDCSG.Continuation.PolynomialCode
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
@@ -28,9 +28,12 @@ structure Patch where
   times : Set unitInterval
   center : ℂ
   radius : ℝ
-  poly : ℕ → ℂ[X]
+  code : ℕ → PolyCode
 
 namespace Patch
+
+/-- Decode the finite rational coefficients at the requested precision. -/
+def poly (p : Patch) (k : ℕ) : ℂ[X] := decode (p.code k)
 
 def disk (p : Patch) : Set ℂ := ball p.center p.radius
 
@@ -91,19 +94,27 @@ private def Approx (p : Patch) (f : ℂ → ℂ) : Prop :=
   ∀ k : ℕ, ∀ z ∈ p.disk, dist (f z) ((p.poly k).eval z) ≤ (1 / 2 : ℝ) ^ k / 2
 
 private theorem approx_exists {f : ℂ → ℂ} (hf : AnalyticAt ℂ f x) :
-    ∃ (r : ℝ) (P : ℕ → ℂ[X]), 0 < r ∧ AnalyticOnNhd ℂ f (ball x r) ∧
-      ∀ k : ℕ, ∀ z ∈ ball x r, dist (f z) ((P k).eval z) ≤ (1 / 2 : ℝ) ^ k / 2 := by
+    ∃ (r : ℝ) (P : ℕ → PolyCode), 0 < r ∧ AnalyticOnNhd ℂ f (ball x r) ∧
+      ∀ k : ℕ, ∀ z ∈ ball x r, dist (f z) ((decode (P k)).eval z) ≤ (1 / 2 : ℝ) ^ k / 2 := by
   obtain ⟨p, R, h⟩ := hf
   obtain ⟨r, hr, hr'⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h.r_pos
   have hu := Metric.tendstoUniformlyOn_iff.mp (h.tendstoUniformlyOn' hr')
-  choose N hN using fun k : ℕ ↦ (hu ((1 / 2 : ℝ) ^ k / 2) (by positivity)).exists
-  refine ⟨r, fun k ↦ ∑ i ∈ Finset.range (N k), (X - C x) ^ i * C (p.coeff i),
-    by exact_mod_cast hr, h.analyticOnNhd.mono ?_, ?_⟩
+  let ε (k : ℕ) := (1 / 2 : ℝ) ^ k / 4
+  have hε (k : ℕ) : 0 < ε k := by unfold ε; positivity
+  choose N hN using fun k : ℕ ↦ (hu (ε k) (hε k)).exists
+  let Q (k : ℕ) : ℂ[X] := ∑ i ∈ Finset.range (N k), (X - C x) ^ i * C (p.coeff i)
+  choose P hP using fun k ↦ exists_code (Q k) x r (ε k) (hε k)
+  refine ⟨r, P, by exact_mod_cast hr, h.analyticOnNhd.mono ?_, ?_⟩
   · rw [← Metric.eball_coe]
     exact Metric.eball_subset_eball hr'.le
   · intro k z hz
-    simpa [FormalMultilinearSeries.partialSum, FormalMultilinearSeries.apply_eq_pow_smul_coeff,
-      Polynomial.eval_finsetSum] using (hN k z hz).le
+    have ht : dist (f z) ((Q k).eval z) < ε k := by
+      simpa [Q, FormalMultilinearSeries.partialSum,
+        FormalMultilinearSeries.apply_eq_pow_smul_coeff, Polynomial.eval_finsetSum] using hN k z hz
+    apply (dist_triangle _ ((Q k).eval z) _).trans
+    apply (add_le_add ht.le (hP k z hz).le).trans
+    unfold ε
+    linarith
 
 private theorem dist_bound {f g : ℂ → ℂ} (hp : p.Approx f) (hq : q.Approx g)
     {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) {z : ℂ} (hz : z ∈ p.disk) (hz' : z ∈ q.disk)
