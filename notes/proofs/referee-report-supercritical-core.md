@@ -122,50 +122,67 @@ the other centre and its two rotated copies form an invariant finite set below
 $2\sqrt3$. The two noncentral images are exactly that distance from the other centre.
 The strict comparison is essential as equality permits new moves.
 
+## Universal action
+
+[Universal](../../TDCSG/Supercritical/Universal.lean) compares **ordered generators in
+the same coordinates**. The rim point $c+|u|^2$ has image $c+u^2$. If a nonidentity
+turn agreed with another of smaller radius, this rim point would be fixed. Equality
+therefore forces equal radii, then equal squares, leaving the two possible signs.
+All real parameters, including zero, instead give the identity. Equality of generated
+subgroups or conjugacy of unmarked actions would be different questions.
+
+The cyclic span is taken in the existing representation on finitely supported
+functions indexed by spin pairs and points. The underlying basis vector supplies one
+seed in one fixed slice. Its orbit span has finite dimension exactly for a finite
+orbit by [UniversalLinear](../../TDCSG/Family/UniversalLinear.lean).
+The existential and universal criteria distinguish the first and supercritical radii.
+The assumption $r\ge0$ is used in decoding the spin parameters and ensures a
+nonempty closed union even at zero. This concerns the span for each individual seed.
+It does not equate infinite dimension with orbit density.
+
 ## Mechanical checks
 
-I ran 16 fresh Lean examples importing the compiled modules. These included expanding
+I ran 20 fresh Lean examples through the compiled top-level import `TDCSG`. These included expanding
 the closed union and the infimum in the propositions, deriving closure equality for
 every seed at the fivefold endpoint, applying the overlap equivalence directly to
 two closed balls, and testing the mixed orders $(3,4)$, $(4,3)$ and $(10,15)$.
-The examples also covered the empty overlap and admissibility exclusions. The 31
-selected declarations checked by `#print axioms` depended only on `propext`,
-`Classical.choice` and `Quot.sound`.
+Further examples covered the empty overlap, admissibility exclusions, the real-spin
+identity exception, unequal radii with the same nontrivial phase, and the cyclic-span
+criteria at zero and on the fivefold slice.
 
-The default Lean kernel accepted a `leanexport` stream with 19 selected theorem roots
-and their transitive dependencies, replayed using `leanchecker --from-export`.
-These roots were in `TDCSG.Supercritical`.
+### Kernel replay
 
-```text
-exists_pos_encard_orbit_le_of_finite
-infinite_GG_iff_exists_infinite_orbit
-isClosed_setOf_infinite_orbit
-isClosed_allInfinite_closedUnion
-HasDense.allInfinite
-all_properties_of_upperBound_le
-common_threshold
-firstRadius_eq_criticalRadius
-allInfinite_closedUnion_iff
-allDense_of_allInfinite_of_lt
-allInfinite_overlap_sInf
-halfTurn_obstructions
-five_thresholds
-superRadius_five
-denseRadius_five
-minimalRadius_five
-allInfinite_necklaceRadius_five
-five_reach_half
-five_core_strict_density
+The final check covered **173 public theorem roots in 32 modules**. I collected the
+fully qualified names from the theorem declarations under `TDCSG/Supercritical` and
+checked each with `#print axioms`. I then exported the same roots together from
+`TDCSG.Supercritical` using `leanexport` with their transitive dependencies. I decoded
+the name indices in the exported JSON lines and compared the actual `thm` records
+against the requested names. All 173 were present. Both the axiom checks and the
+exported axiom records gave only `propext`, `Classical.choice` and `Quot.sound`.
+The default Lean kernel accepted the entire export from an empty environment with
+`leanchecker --from-export` and exit status zero.
+
+This includes the mixed-order existence bound, the first-radius and common-threshold
+theorems, overlap attainment, all four physical scaling equalities, the spin and
+cyclic-span results, the other-order bounds and `five_properties_iff`.
+The following command reproduces the root list for these modules.
+
+```sh
+awk '/^theorem / { print "TDCSG.Supercritical." $2 }' TDCSG/Supercritical/*.lean | LC_ALL=C sort -u
 ```
 
-Individual module replays with `LEAN_NUM_THREADS=1 leanchecker -v` also passed for
-`Equality`, `FirstRadius`, `FiveCore`, `CoreTransfer`, `FiveEndpoint` and `OtherOrders`.
-Those checks replay the module against its imports. The additional axiom checks
-included `five_properties_iff`, `allDense_necklaceRadius_five`, `hasInfinite_domains_iff`,
-`GG_le_of_dvd` and `two_mul_sqrt_three_le_superRadius`.
+A separate 19-root export and individual module replays for `Equality`, `FirstRadius`,
+`FiveCore`, `CoreTransfer`, `FiveEndpoint` and `OtherOrders` also passed.
+The direct aggregate replay of compiled modules with `leanchecker -v TDCSG.Supercritical`
+did not complete. The two-worker run exited with status 139 and the single-worker run
+with status 1. Neither identified a rejected declaration. The successful full export
+above covers the named public theorems and their dependencies. I did not run a second
+implementation of the kernel or replay unused private declarations from scratch.
 
-**Limits.** A single namespace-wide replay did not complete. The two-worker invocation
-exited with status 139, and the one-worker invocation stopped after printing two
-module names with status 1. Neither printed a rejected declaration. The targeted
-checks above passed. They use Lean's default kernel. I did not run an independently
-implemented verifier or establish an explicit threshold for arbitrary mixed orders.
+### Integration
+
+The library built through `lake build TDCSG`, including the umbrella import.
+The local `lake test` driver reported 4,654 checks passed, zero failures, 16 animations
+checked without errors and zero labels violating the three-pixel separation check.
+The test driver exercises the orbit engine and figures. The Lean examples and kernel
+replay above exercise the new public theorems.
