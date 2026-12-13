@@ -175,6 +175,30 @@ theorem IsLabelledSegmentUnion.exists_segmentChart (hF : IsLabelledSegmentUnion 
     obtain ⟨hfx, hgx⟩ := hlabel x hx x (by simpa using hρ)
     rw [segmentHeight, hfx, hgx, sub_self]
 
+/-- Orbit limits from a point in a labelled segment union that occur at every
+larger radius still belong to the union. -/
+theorem IsLabelledSegmentUnion.iInter_closure_orbit_subset
+    (hF : IsLabelledSegmentUnion n r K f V) (hn : n ≠ 0)
+    (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) (hp : p ∈ K) :
+    (⋂ t > r, closure (orbit n n t t p)) ⊆ K := by
+  have hclosed : IsClosed K := by
+    obtain ⟨T, hT, -⟩ := hF.pieces
+    rw [hT]
+    refine isClosed_biUnion_finset fun e _ ↦ ?_
+    rw [segment_eq_image']
+    exact (isCompact_Icc.image (by fun_prop)).isClosed
+  calc
+    (⋂ t > r, closure (orbit n n t t p)) ⊆ ⋂ ε > (0 : ℝ), cthickening ε K := by
+      refine subset_iInter₂ fun ε hε z hz ↦ ?_
+      obtain ⟨s, hs, U, F, G, hKU, hU, hchart, -⟩ := hF.exists_segmentChart hn hV hVa hε
+      have hsub : orbit n n s s p ⊆ U := by
+        rw [← image_reachableFrames_eq_orbit hn]
+        rintro _ ⟨a, ha, rfl⟩
+        exact (hchart.transport_frame hn p (hKU hp) a ha).1
+      exact closure_minimal (hsub.trans (hU.trans (thickening_subset_cthickening ε K)))
+        isClosed_cthickening (mem_iInter₂.mp hz s hs)
+    _ = K := (closure_eq_iInter_cthickening K).symm.trans hclosed.closure_eq
+
 /-- A frame label on a minimal strict set covered by lines extends to a chart
 in any algebraic unit direction shared by the short shifts of the seed. -/
 theorem IsSegmentFrameLabel.exists_segmentChart (hF : IsSegmentFrameLabel n r K p f)
