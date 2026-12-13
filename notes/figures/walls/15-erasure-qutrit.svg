@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img">
+<title>Four registers protect a qutrit — Equality classes survive relabeling</title>
+<style>.title{font:34px Georgia,serif}.section{font:27px Georgia,serif}.note{font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.small{font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font:14px ui-monospace,monospace}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:2px}</style>
+<rect x="0.000000" y="0.000000" width="1200.000000" height="680.000000" fill="#eef1f3"/>
+<rect x="12.000000" y="12.000000" width="600.000000" height="656.000000" fill="#101c2c"/>
+<rect x="624.000000" y="12.000000" width="564.000000" height="656.000000" fill="#fff"/>
+<text x="42.000000" y="53.000000" class="eyebrow" fill="#85e8e1">FIVEFOLD WALLS  /  15</text>
+<text x="42.000000" y="96.000000" class="title" fill="#f5f9ff">Four registers protect a qutrit</text>
+<text x="42.000000" y="125.000000" class="small" fill="#b6c6d6">One known erasure · a common unknown permutation of physical sites</text>
+<text x="656.000000" y="53.000000" class="eyebrow" fill="#067e78">GEOMETRY</text>
+<text x="656.000000" y="96.000000" class="section" fill="#19334a">Equality classes survive relabeling</text>
+<text x="111.000000" y="178.000000" class="eyebrow" fill="#b6c6d6">REPRESENTATIVE</text>
+<text x="345.000000" y="178.000000" class="eyebrow" fill="#b6c6d6">COMPLEMENT</text>
+<rect x="42.000000" y="206.000000" width="540.000000" height="71.000000" fill="#203649"/>
+<text x="59.000000" y="247.000000" class="mono" fill="#ffffff">|0⟩</text>
+<text x="95.000000" y="251.000000" class="section" fill="#b6c6d6">(</text>
+<rect x="111.000000" y="225.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='125.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="144.000000" y="225.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='158.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="177.000000" y="225.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='191.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="210.000000" y="225.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='224.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<text x='301.000000' y='249.000000' class='section' fill='#ffffff' text-anchor='middle'>+</text>
+<rect x="345.000000" y="225.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='359.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="378.000000" y="225.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='392.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="411.000000" y="225.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='425.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="444.000000" y="225.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='458.500000' y='247.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<text x="480.000000" y="251.000000" class="section" fill="#b6c6d6">)</text>
+<text x="506.000000" y="247.000000" class="mono" fill="#b6c6d6">/ √2</text>
+<rect x="42.000000" y="302.000000" width="540.000000" height="71.000000" fill="#203649"/>
+<text x="59.000000" y="343.000000" class="mono" fill="#ffffff">|1⟩</text>
+<text x="95.000000" y="347.000000" class="section" fill="#b6c6d6">(</text>
+<rect x="111.000000" y="321.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='125.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="144.000000" y="321.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='158.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="177.000000" y="321.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='191.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="210.000000" y="321.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='224.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<text x='301.000000' y='345.000000' class='section' fill='#ffffff' text-anchor='middle'>+</text>
+<rect x="345.000000" y="321.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='359.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="378.000000" y="321.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='392.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="411.000000" y="321.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='425.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="444.000000" y="321.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='458.500000' y='343.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<text x="480.000000" y="347.000000" class="section" fill="#b6c6d6">)</text>
+<text x="506.000000" y="343.000000" class="mono" fill="#b6c6d6">/ √2</text>
+<rect x="42.000000" y="398.000000" width="540.000000" height="71.000000" fill="#203649"/>
+<text x="59.000000" y="439.000000" class="mono" fill="#ffffff">|2⟩</text>
+<text x="95.000000" y="443.000000" class="section" fill="#b6c6d6">(</text>
+<rect x="111.000000" y="417.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='125.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="144.000000" y="417.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='158.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="177.000000" y="417.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='191.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="210.000000" y="417.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='224.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<text x='301.000000' y='441.000000' class='section' fill='#ffffff' text-anchor='middle'>+</text>
+<rect x="345.000000" y="417.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='359.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<rect x="378.000000" y="417.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='392.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="411.000000" y="417.000000" width="29.000000" height="31.000000" fill="#85e8e1"/>
+<text x='425.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>0</text>
+<rect x="444.000000" y="417.000000" width="29.000000" height="31.000000" fill="#ffc875"/>
+<text x='458.500000' y='439.000000' class='mono' fill='#101c2c' text-anchor='middle'>1</text>
+<text x="480.000000" y="443.000000" class="section" fill="#b6c6d6">)</text>
+<text x="506.000000" y="439.000000" class="mono" fill="#b6c6d6">/ √2</text>
+<rect x="42.000000" y="494.000000" width="540.000000" height="71.000000" fill="#1a2d3d"/>
+<text x="51.000000" y="535.000000" class="mono" fill="#b6c6d6">extra</text>
+<text x="95.000000" y="539.000000" class="section" fill="#b6c6d6">(</text>
+<rect x="111.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='125.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>0</text>
+<rect x="144.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='158.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>0</text>
+<rect x="177.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='191.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>0</text>
+<rect x="210.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='224.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>0</text>
+<text x='301.000000' y='537.000000' class='section' fill='#b6c6d6' text-anchor='middle'>+</text>
+<rect x="345.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='359.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>1</text>
+<rect x="378.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='392.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>1</text>
+<rect x="411.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='425.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>1</text>
+<rect x="444.000000" y="513.000000" width="29.000000" height="31.000000" fill="#52697c"/>
+<text x='458.500000' y='535.000000' class='mono' fill='#ffffff' text-anchor='middle'>1</text>
+<text x="480.000000" y="539.000000" class="section" fill="#b6c6d6">)</text>
+<text x="506.000000" y="535.000000" class="mono" fill="#b6c6d6">/ √2</text>
+<circle cx="42.000000" cy="608.000000" r="4.000000" fill="#85e8e1"/>
+<text x="55.000000" y="613.000000" class="small" fill="#b6c6d6">0 = site A</text>
+<circle cx="162.000000" cy="608.000000" r="4.000000" fill="#ffc875"/>
+<text x="175.000000" y="613.000000" class="small" fill="#b6c6d6">1 = site B</text>
+<text x="42.000000" y="641.000000" class="small" fill="#b6c6d6">The constant complement pair is available when the alphabet is a block.</text>
+<text x="656.000000" y="126.000000" class="small" fill="#52697c">Example with register 1 erased. The surviving positions stay ordered.</text>
+<text x="674.000000" y="180.000000" class="eyebrow" fill="#52697c">LOGICAL</text>
+<text x="778.000000" y="180.000000" class="eyebrow" fill="#52697c">SURVIVING POSITIONS</text>
+<text x="1005.000000" y="180.000000" class="eyebrow" fill="#52697c">SINGLETON AT</text>
+<text x='797.000000' y='206.000000' class='mono' fill='#52697c' text-anchor='middle'>2</text>
+<text x='870.000000' y='206.000000' class='mono' fill='#52697c' text-anchor='middle'>3</text>
+<text x='943.000000' y='206.000000' class='mono' fill='#52697c' text-anchor='middle'>4</text>
+<line x1="656.000000" y1="267.000000" x2="1156.000000" y2="267.000000" stroke="#dce6ea" stroke-width="1.000000" />
+<text x='704.000000' y='245.000000' class='mono' fill='#19334a' text-anchor='middle'>|0⟩</text>
+<line x1="870.000000" y1="240.000000" x2="943.000000" y2="240.000000" stroke="#a6ddd6" stroke-width="2.000000" />
+<text x='1077.000000' y='245.000000' class='mono' fill='#9b4b18' text-anchor='middle'>2</text>
+<circle cx="797.000000" cy="240.000000" r="17.000000" fill="#f4e1d3"/>
+<text x='797.000000' y='245.000000' class='mono' fill='#9b4b18' text-anchor='middle'>U</text>
+<circle cx="870.000000" cy="240.000000" r="17.000000" fill="#e1f3ef"/>
+<text x='870.000000' y='245.000000' class='mono' fill='#067e78' text-anchor='middle'>V</text>
+<circle cx="943.000000" cy="240.000000" r="17.000000" fill="#e1f3ef"/>
+<text x='943.000000' y='245.000000' class='mono' fill='#067e78' text-anchor='middle'>V</text>
+<line x1="656.000000" y1="327.000000" x2="1156.000000" y2="327.000000" stroke="#dce6ea" stroke-width="1.000000" />
+<text x='704.000000' y='305.000000' class='mono' fill='#19334a' text-anchor='middle'>|1⟩</text>
+<path d='M797 300.000000 Q870 254.000000 943 300.000000' fill='none' stroke='#a6ddd6' stroke-width='2'/><text x='1077.000000' y='305.000000' class='mono' fill='#9b4b18' text-anchor='middle'>3</text>
+<circle cx="797.000000" cy="300.000000" r="17.000000" fill="#e1f3ef"/>
+<text x='797.000000' y='305.000000' class='mono' fill='#067e78' text-anchor='middle'>V</text>
+<circle cx="870.000000" cy="300.000000" r="17.000000" fill="#f4e1d3"/>
+<text x='870.000000' y='305.000000' class='mono' fill='#9b4b18' text-anchor='middle'>U</text>
+<circle cx="943.000000" cy="300.000000" r="17.000000" fill="#e1f3ef"/>
+<text x='943.000000' y='305.000000' class='mono' fill='#067e78' text-anchor='middle'>V</text>
+<line x1="656.000000" y1="387.000000" x2="1156.000000" y2="387.000000" stroke="#dce6ea" stroke-width="1.000000" />
+<text x='704.000000' y='365.000000' class='mono' fill='#19334a' text-anchor='middle'>|2⟩</text>
+<line x1="797.000000" y1="360.000000" x2="870.000000" y2="360.000000" stroke="#a6ddd6" stroke-width="2.000000" />
+<text x='1077.000000' y='365.000000' class='mono' fill='#9b4b18' text-anchor='middle'>4</text>
+<circle cx="797.000000" cy="360.000000" r="17.000000" fill="#e1f3ef"/>
+<text x='797.000000' y='365.000000' class='mono' fill='#067e78' text-anchor='middle'>V</text>
+<circle cx="870.000000" cy="360.000000" r="17.000000" fill="#e1f3ef"/>
+<text x='870.000000' y='365.000000' class='mono' fill='#067e78' text-anchor='middle'>V</text>
+<circle cx="943.000000" cy="360.000000" r="17.000000" fill="#f4e1d3"/>
+<text x='943.000000' y='365.000000' class='mono' fill='#9b4b18' text-anchor='middle'>U</text>
+<text x="656.000000" y="424.000000" class="small" fill="#52697c">U occurs once and V twice, even after a common relabeling.</text>
+<text x="656.000000" y="448.000000" class="small" fill="#52697c">These classes identify a logical basis tuple for coherent recovery.</text>
+<rect x="656.000000" y="477.000000" width="500.000000" height="145.000000" fill="#eef4f6"/>
+<text x="677.000000" y="500.000000" class="eyebrow" fill="#52697c">SHARP DIMENSION IN THE CLOSED DISK UNION</text>
+<line x1="906.000000" y1="519.000000" x2="906.000000" y2="606.000000" stroke="#cbd9df" stroke-width="1.000000" />
+<text x='778.000000' y='562.000000' class='title' fill='#067e78' text-anchor='middle'>4</text>
+<text x='1025.000000' y='562.000000' class='title' fill='#9b4b18' text-anchor='middle'>3</text>
+<text x='778.000000' y='593.000000' class='mono' fill='#19334a' text-anchor='middle'>0 ≤ r &lt; S</text>
+<text x='1025.000000' y='593.000000' class='mono' fill='#19334a' text-anchor='middle'>r ≥ S</text>
+<text x="656.000000" y="649.000000" class="small" fill="#52697c">S = 2√(4 − √5). The upper bounds allow arbitrary complex amplitudes.</text>
+</svg>

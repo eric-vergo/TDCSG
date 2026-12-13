@@ -1,15 +1,17 @@
-# Fivefold walls in ten paired plates
+# Fivefold walls in fifteen paired plates
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
 
 An exterior turn rotates points outside its closed disk and fixes points
 in the disk. A literal word can expose part of a transported circle, and
 a switch budget gives a finite set of possible test centers. The plates
 follow these two questions from one short word to the decagonal acceptance
 window, the four-phase limit of the full observable pattern, and Penrose
-vertices recovered at a different observer. The last four plates trace
-the contact and covering thresholds, then compare what paired fold
-coordinates and disk orbits retain.
+vertices recovered at a different observer. They then trace
+the contact and covering thresholds and compare what paired fold
+coordinates and disk orbits retain. Plates 11–15 follow Penrose edges
+into the disks, explain the obstruction at the critical radius, and
+compare synchronized motion, classical residuals and one-register erasure.
 
 The SVGs open offline. The generator compares distances, budgets and
 window memberships exactly. Rendering uses approximate coordinates.
@@ -303,13 +305,126 @@ the chart values, distances, and eight vertices. At $r\ge S$ all chart
 overlaps agree in orbit. Below $2$ the chart domains fail to cover the
 plane. [Same-input obstruction and sharp threshold](../../proofs/walls-fold-overlap.md)
 
+## 11. One patch, two projections
+
+![A one-sided Penrose rhomb patch and its magnified image inside the disks show the same four numbered vertices in a matching walk](11-star-image.svg)
+
+Each physical point $P(a)$ in the patch has a four-layer integer label
+$a$ of weight $1,2,3$ or $4$. The right panel shows the same finite set
+at the exact internal coordinates $I(a)=\sum_j a_j\zeta^{2j}$, with
+colors carrying the weights. These coordinates are obtained from the
+disk sites $C_{16}(P(a))=-E+2E\tau^{16}I(a)$ by translating by $E$ and
+dividing by $2E\tau^{16}$, where $E=\zeta-\zeta^2$. The thin dashed
+pentagons are the limiting acceptance windows. The plot clips the
+physical patch to $|P(a)|\le\sqrt{28}$.
+
+The highlighted $+e_0$ step runs from $e_3+e_4$ to $e_0+e_3+e_4$.
+At radius $11/5$ and depth 16, the shortest actual word for that step
+has length at least $\lceil 2\varphi^{16}\rceil=4{,}414$. An explicit
+word of $5{,}545$ letters gives the upper bound. The generator rebuilds
+that word from the golden recurrence and checks its disk tests and
+endpoint with exact labels. The other numbered steps show how a walk
+appears in the two projections.
+[Star encoding](../../proofs/walls-star-code.md) · [Word lower bound](../../proofs/walls-star-lower.md) · [Referee's explicit reconstruction](../../proofs/referee-report-walls-star.md#independent-examples)
+
+## 12. Sparse exits at the critical radius
+
+![A schematic strip with sparse portals at its cuts and a square grid whose intact column reaches its intact rows](12-portal-obstruction.svg)
+
+At $R=\sqrt{3+\varphi}$, the frame graph has recurring cuts transverse
+to the first label coordinate. On the selected cuts a crossing that
+can continue must use one of the sparse portals near lens tips. A
+crossing away from the portals has an endpoint of degree one. Avoiding
+the forbidden outputs $F$ confines walks to the strip outputs $A$ and
+the seed. The two cuts, crossings and grid on the plate are schematic.
+
+In the proof the first leg along row zero has time to reach one of the
+first $n$ columns before any prefix can reach a cut. If an edge word
+has length at most $b$ and at most $J$ grid vertices share an image,
+mark those vertices from which a word of length at most $b$ can reach
+$F$. Fewer than $n$ marks leave an intact column among the first $n$
+and at least $N-n$ intact rows of an $N\times N$ grid. The remaining
+legs along the intact column and rows avoid $F$ at every prefix. Thus
+$N(N-n)$ grid vertices land in $A\cup\{\text{seed}\}$, which can hold
+at most $J(|A|+1)<N(N-n)$. The uniform counting estimates choose the
+sizes to make both inequalities hold. Sampling the Penrose graph by
+short walks transfers the contradiction to all sufficiently large
+patches, for any fixed word budget and multiplicity bound.
+[Cut geometry and route](../../proofs/walls-portals.md) · [Uniform counting](../../proofs/walls-portal-count.md) · [Penrose threshold](../../proofs/walls-portal-penrose.md)
+
+## 13. Two tracks, one word at a time
+
+![Two exact common-word itineraries at the critical radius and a quadrant formed by advancing the two sites independently](13-paired-tracks.svg)
+
+Write $S(t)=1+\zeta^2(tE-1)$ for the rotated sheet, and
+$c=3-2\varphi$, $L=4-2\varphi$ for the start and width of its return
+window. The cyan site starts at $S(c)$, while the gold site starts at
+$-S(0)$. The first word $W_{31}$ has 18 letters and advances the cyan
+parameter by $4\varphi-6$. The next word $W_{323}$ has 24 letters and
+changes it by $6\varphi-10$. Both words return the gold site to its
+start. Every arc is a turn about one of the two marked centers, and
+the two independently computed masks show where each letter is active.
+
+In phase coordinates $t=c+Lx$ the returns implement
+$x\mapsto\{x+\tau\}$. Since $\tau$ is irrational, each track is
+injective. The advancing word fixes the full opposite window at its
+endpoint. Exchanging the disk centers yields control of the other track.
+In the quadrant $(i,j)\mapsto(P_i,-P_j)$, each edge uses one word on both
+sites. At most 24 letters suffice at $R$, even though a one-site quadrant
+requires $r>R$.
+[Exact words and phase return](../../proofs/walls-paired-chord.md) · [Quadrant theorem](../../../TDCSG/Walls/PairedChord.lean)
+
+## 14. A Penrose address and a residual
+
+![Two points share a Penrose residual and a third differs, with diagrams for storing a residual as a disk orbit or as a two-site difference](14-plane-residual.svg)
+
+Choose a nearest Penrose vertex $p(x)$ by breaking ties using a fixed
+enumeration. The displacement $u(x)=x-p(x)$ has norm at most $\tau$.
+The figure shows the same displacement at nearby vertices $p,q$ and
+a second displacement at $q$. The generator checks the three nearest
+vertices exactly. The full construction uses a Borel selector.
+
+Above $R$, the one-site Borel encoding $F$ gives the same orbit
+precisely at equal residuals. Its image has area zero. The ordered
+two-site construction instead stores $C_n(p)$ in the mean and $u$ in
+$(z_+-z_-)/(2\sigma)$. The same word moves both sites along a Penrose
+edge at a fixed residual when both points select the intended vertices.
+The diagrams on white summarize these two classical constructions.
+[One-site theorem](../../proofs/walls-plane-fold.md) · [Two-site geometry](../../proofs/walls-plane-pair.md)
+
+## 15. Four registers protect a qutrit
+
+![Three pairs of complementary four-bit words and a fourth constant pair, beside the survivor equality classes and sharp dimensions](15-erasure-qutrit.svg)
+
+Encode each logical basis state as $(|w\rangle+|\bar w\rangle)/\sqrt2$
+using $0011$, $0101$ and $0110$. The decoder knows which position was
+erased. In each lost-bit branch, $U$ is the image of the erased bit under
+the common physical permutation, and $V$ is the image of the other bit.
+In the displayed example, the singleton at position 2, 3 or 4 determines
+the logical basis label. The ordered syndrome $(U,V)$ can be discarded
+after coherent decoding, preserving all logical outer products. Both lost-bit branches give the same
+equality classes within the tuple. The generator checks these classes for all
+four erasure positions and both lost bits.
+
+The constant pair $0000,1111$ adds one dimension when the two input sites
+form a block, meaning every two images of the alphabet are equal or
+disjoint. Otherwise overlapping translates of the alphabet give a
+test of rank at most one on constant survivor tuples. The sharp upper bound then
+drops from four to three even for arbitrary complex encoding columns.
+Optimizing the alphabet inside the closed disk union realizes four
+below $S=2\sqrt{4-\sqrt5}$ and three at and above $S$. A residual
+carried by distinct orbit labels supplies classical information in the
+prospective combined construction, with a coherent qutrit at each
+fixed residual.
+[Recovery and classical residual labels](../../proofs/walls-erasure-code.md) · [Sharp dimension proof](../../proofs/walls-erasure-bound.md)
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
 [generator](../../../scripts/WallPlates.lean) imports only `Std`.
 
 ```sh
-lean --run scripts/WallPlates.lean
+lake env lean --run scripts/WallPlates.lean
 git diff --exit-code -- 'notes/figures/walls/*.svg'
 ```
 
@@ -334,6 +449,8 @@ Plate 6 reports the vertex and rhomb counts and verifies the small
 boundary regression. Plate 7 checks the explicit walk and the
 radius-one contact. Plate 8 checks the thick-rhomb distances and witness.
 Plates 9 and 10 check the two code realizations and the overlap construction.
-The clean diff checks
-regeneration on the same toolchain and platform. The linked proofs
+Plate 11 checks the star correspondences and the explicit positive-edge word.
+Plate 12 is schematic. Plates 13–15 check paired turn masks and endpoints,
+the three nearest vertices, and the erasure equality classes. The clean diff
+checks regeneration on the same toolchain and platform. The linked proofs
 establish the global results.

@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img">
+<title>Two tracks, one word at a time — A return that fixes the other track</title>
+<style>.title{font:34px Georgia,serif}.section{font:27px Georgia,serif}.note{font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.small{font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font:14px ui-monospace,monospace}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:2px}</style>
+<rect x="0.000000" y="0.000000" width="1200.000000" height="680.000000" fill="#eef1f3"/>
+<rect x="12.000000" y="12.000000" width="600.000000" height="656.000000" fill="#101c2c"/>
+<rect x="624.000000" y="12.000000" width="564.000000" height="656.000000" fill="#fff"/>
+<text x="42.000000" y="53.000000" class="eyebrow" fill="#85e8e1">FIVEFOLD WALLS  /  13</text>
+<text x="42.000000" y="96.000000" class="title" fill="#f5f9ff">Two tracks, one word at a time</text>
+<text x="42.000000" y="125.000000" class="small" fill="#b6c6d6">Exact turns at R · advancing site in cyan, returning site in gold</text>
+<text x="656.000000" y="53.000000" class="eyebrow" fill="#067e78">GEOMETRY</text>
+<text x="656.000000" y="96.000000" class="section" fill="#19334a">A return that fixes the other track</text>
+<circle cx="133.000000" cy="294.000000" r="83.809485" fill='#1f3b52' fill-opacity='.58' stroke='#446177'/>
+<circle cx="211.000000" cy="294.000000" r="83.809485" fill='#234258' fill-opacity='.36' stroke='#446177'/>
+<circle cx="133.000000" cy="294.000000" r="2.900000" fill="#b6c6d6"/>
+<circle cx="211.000000" cy="294.000000" r="2.900000" fill="#b6c6d6"/>
+<path d='M 101.448337 271.076375 A 39.000000 39.000000 0 0 1 145.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="145.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 145.051663 256.908796 A 75.663337 75.663337 0 0 1 225.896674 219.817592' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="225.896674" cy="219.817592" r="2.300000" fill="#ffc875"/>
+<path d='M 225.896674 219.817592 A 75.663337 75.663337 0 0 0 145.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="145.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 145.051663 256.908796 A 39.000000 39.000000 0 0 0 101.448337 271.076375' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="101.448337" cy="271.076375" r="2.300000" fill="#ffc875"/>
+<path d='M 101.448337 271.076375 A 39.000000 39.000000 0 0 1 145.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="145.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 145.051663 256.908796 A 75.663337 75.663337 0 0 1 225.896674 219.817592' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="225.896674" cy="219.817592" r="2.300000" fill="#ffc875"/>
+<path d='M 225.896674 219.817592 A 75.663337 75.663337 0 0 0 145.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="145.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 145.051663 256.908796 A 39.000000 39.000000 0 0 0 101.448337 271.076375' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="101.448337" cy="271.076375" r="2.300000" fill="#ffc875"/>
+<circle cx="101.448337" cy="271.076375" r="4.200000" fill="#ffc875"/>
+<circle cx="101.448337" cy="271.076375" r="7.600000" fill="none" stroke="#ffc875" stroke-width="2.200000"/>
+<path d='M 252.845012 320.268137 A 49.406680 49.406680 0 0 1 198.948337 341.914272' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="198.948337" cy="341.914272" r="2.300000" fill="#85e8e1"/>
+<path d='M 198.948337 341.914272 A 49.406680 49.406680 0 0 1 161.706651 297.344512' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="161.706651" cy="297.344512" r="2.300000" fill="#85e8e1"/>
+<path d='M 161.706651 297.344512 A 28.900823 28.900823 0 0 1 138.690023 322.335159' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="138.690023" cy="322.335159" r="2.300000" fill="#85e8e1"/>
+<path d='M 138.690023 322.335159 A 77.663466 77.663466 0 0 1 161.706651 233.985171' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="161.706651" cy="233.985171" r="2.300000" fill="#85e8e1"/>
+<path d='M 161.706651 233.985171 A 66.527074 66.527074 0 0 1 198.948337 302.756046' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="198.948337" cy="302.756046" r="2.300000" fill="#85e8e1"/>
+<path d='M 198.948337 302.756046 A 14.896674 14.896674 0 0 0 215.603326 308.167579' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="215.603326" cy="308.167579" r="2.300000" fill="#85e8e1"/>
+<path d='M 215.603326 308.167579 A 83.809485 83.809485 0 0 0 172.000000 219.817592' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="172.000000" cy="219.817592" r="2.300000" fill="#85e8e1"/>
+<path d='M 172.000000 219.817592 A 83.809485 83.809485 0 0 0 128.396674 308.167579' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="128.396674" cy="308.167579" r="2.300000" fill="#85e8e1"/>
+<path d='M 128.396674 308.167579 A 83.809485 83.809485 0 0 0 198.948337 376.938454' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="198.948337" cy="376.938454" r="2.300000" fill="#85e8e1"/>
+<path d='M 198.948337 376.938454 A 83.809485 83.809485 0 0 1 128.396674 308.167579' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="128.396674" cy="308.167579" r="2.300000" fill="#85e8e1"/>
+<path d='M 128.396674 308.167579 A 14.896674 14.896674 0 0 0 145.051663 302.756046' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="145.051663" cy="302.756046" r="2.300000" fill="#85e8e1"/>
+<path d='M 145.051663 302.756046 A 14.896674 14.896674 0 0 0 145.051663 285.243954' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="145.051663" cy="285.243954" r="2.300000" fill="#85e8e1"/>
+<path d='M 145.051663 285.243954 A 66.527074 66.527074 0 0 0 182.293349 354.014829' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="182.293349" cy="354.014829" r="2.300000" fill="#85e8e1"/>
+<path d='M 182.293349 354.014829 A 77.663466 77.663466 0 0 0 205.309977 265.664841' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="205.309977" cy="265.664841" r="2.300000" fill="#85e8e1"/>
+<path d='M 205.309977 265.664841 A 28.900823 28.900823 0 0 0 182.293349 290.655488' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="182.293349" cy="290.655488" r="2.300000" fill="#85e8e1"/>
+<path d='M 182.293349 290.655488 A 28.900823 28.900823 0 0 0 198.948337 320.268137' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="198.948337" cy="320.268137" r="2.300000" fill="#85e8e1"/>
+<path d='M 198.948337 320.268137 A 28.900823 28.900823 0 0 0 232.258314 313.579113' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="232.258314" cy="313.579113" r="2.300000" fill="#85e8e1"/>
+<circle cx="252.845012" cy="320.268137" r="4.200000" fill="#85e8e1"/>
+<circle cx="232.258314" cy="313.579113" r="7.600000" fill="none" stroke="#85e8e1" stroke-width="2.200000"/>
+<circle cx="411.000000" cy="294.000000" r="83.809485" fill='#1f3b52' fill-opacity='.58' stroke='#446177'/>
+<circle cx="489.000000" cy="294.000000" r="83.809485" fill='#234258' fill-opacity='.36' stroke='#446177'/>
+<circle cx="411.000000" cy="294.000000" r="2.900000" fill="#b6c6d6"/>
+<circle cx="489.000000" cy="294.000000" r="2.900000" fill="#b6c6d6"/>
+<path d='M 379.448337 271.076375 A 39.000000 39.000000 0 0 1 423.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 423.051663 256.908796 A 75.663337 75.663337 0 0 1 503.896674 219.817592' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="503.896674" cy="219.817592" r="2.300000" fill="#ffc875"/>
+<path d='M 503.896674 219.817592 A 75.663337 75.663337 0 0 0 423.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 423.051663 256.908796 A 39.000000 39.000000 0 0 0 379.448337 271.076375' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="379.448337" cy="271.076375" r="2.300000" fill="#ffc875"/>
+<path d='M 379.448337 271.076375 A 39.000000 39.000000 0 0 1 423.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 423.051663 256.908796 A 75.663337 75.663337 0 0 1 503.896674 219.817592' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="503.896674" cy="219.817592" r="2.300000" fill="#ffc875"/>
+<path d='M 503.896674 219.817592 A 75.663337 75.663337 0 0 0 423.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 423.051663 256.908796 A 39.000000 39.000000 0 0 0 379.448337 271.076375' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="379.448337" cy="271.076375" r="2.300000" fill="#ffc875"/>
+<path d='M 379.448337 271.076375 A 39.000000 39.000000 0 0 1 423.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 423.051663 256.908796 A 75.663337 75.663337 0 0 1 503.896674 219.817592' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="503.896674" cy="219.817592" r="2.300000" fill="#ffc875"/>
+<path d='M 503.896674 219.817592 A 75.663337 75.663337 0 0 0 423.051663 256.908796' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="256.908796" r="2.300000" fill="#ffc875"/>
+<path d='M 423.051663 256.908796 A 39.000000 39.000000 0 0 0 379.448337 271.076375' fill='none' stroke='#ffc875' stroke-width='1.8' opacity='.72'/><circle cx="379.448337" cy="271.076375" r="2.300000" fill="#ffc875"/>
+<circle cx="379.448337" cy="271.076375" r="4.200000" fill="#ffc875"/>
+<circle cx="379.448337" cy="271.076375" r="7.600000" fill="none" stroke="#ffc875" stroke-width="2.200000"/>
+<path d='M 510.258314 313.579113 A 28.900823 28.900823 0 0 1 476.948337 320.268137' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="476.948337" cy="320.268137" r="2.300000" fill="#85e8e1"/>
+<path d='M 476.948337 320.268137 A 28.900823 28.900823 0 0 1 460.293349 290.655488' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="460.293349" cy="290.655488" r="2.300000" fill="#85e8e1"/>
+<path d='M 460.293349 290.655488 A 49.406680 49.406680 0 0 1 429.413302 339.847250' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="429.413302" cy="339.847250" r="2.300000" fill="#85e8e1"/>
+<path d='M 429.413302 339.847250 A 75.183408 75.183408 0 0 1 426.983372 251.497262' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="426.983372" cy="251.497262" r="2.300000" fill="#85e8e1"/>
+<path d='M 426.983372 251.497262 A 45.408710 45.408710 0 0 1 456.361639 296.067022' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="456.361639" cy="296.067022" r="2.300000" fill="#85e8e1"/>
+<path d='M 456.361639 296.067022 A 32.703748 32.703748 0 0 0 480.880047 325.679670' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="480.880047" cy="325.679670" r="2.300000" fill="#85e8e1"/>
+<path d='M 480.880047 325.679670 A 76.725631 76.725631 0 0 0 462.723279 237.329683' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="462.723279" cy="237.329683" r="2.300000" fill="#85e8e1"/>
+<path d='M 462.723279 237.329683 A 62.465918 62.465918 0 0 0 426.983372 301.478556' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="426.983372" cy="301.478556" r="2.300000" fill="#85e8e1"/>
+<path d='M 426.983372 301.478556 A 17.646444 17.646444 0 0 1 408.826604 311.512091' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="408.826604" cy="311.512091" r="2.300000" fill="#85e8e1"/>
+<path d='M 408.826604 311.512091 A 82.063675 82.063675 0 0 1 447.570070 223.162104' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="447.570070" cy="223.162104" r="2.300000" fill="#85e8e1"/>
+<path d='M 447.570070 223.162104 A 79.720622 79.720622 0 0 1 489.671616 306.890089' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="489.671616" cy="306.890089" r="2.300000" fill="#85e8e1"/>
+<path d='M 489.671616 306.890089 A 79.720622 79.720622 0 0 1 423.051663 372.804410' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="423.051663" cy="372.804410" r="2.300000" fill="#85e8e1"/>
+<path d='M 423.051663 372.804410 A 79.720622 79.720622 0 0 0 489.671616 306.890089' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="489.671616" cy="306.890089" r="2.300000" fill="#85e8e1"/>
+<path d='M 489.671616 306.890089 A 12.907574 12.907574 0 0 1 476.948337 298.622002' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="476.948337" cy="298.622002" r="2.300000" fill="#85e8e1"/>
+<path d='M 476.948337 298.622002 A 12.907574 12.907574 0 0 1 480.880047 283.966465' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="480.880047" cy="283.966465" r="2.300000" fill="#85e8e1"/>
+<path d='M 480.880047 283.966465 A 70.596691 70.596691 0 0 1 442.136581 357.359341' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="442.136581" cy="357.359341" r="2.300000" fill="#85e8e1"/>
+<path d='M 442.136581 357.359341 A 78.807272 78.807272 0 0 1 414.260093 269.009353' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="414.260093" cy="269.009353" r="2.300000" fill="#85e8e1"/>
+<path d='M 414.260093 269.009353 A 25.202393 25.202393 0 0 1 435.774942 289.377998' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="435.774942" cy="289.377998" r="2.300000" fill="#85e8e1"/>
+<path d='M 435.774942 289.377998 A 53.425366 53.425366 0 0 0 468.156768 343.191761' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="468.156768" cy="343.191761" r="2.300000" fill="#85e8e1"/>
+<path d='M 468.156768 343.191761 A 75.410381 75.410381 0 0 0 475.446558 254.841774' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="475.446558" cy="254.841774" r="2.300000" fill="#85e8e1"/>
+<path d='M 475.446558 254.841774 A 41.437452 41.437452 0 0 0 447.570070 294.789532' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="447.570070" cy="294.789532" r="2.300000" fill="#85e8e1"/>
+<path d='M 447.570070 294.789532 A 41.437452 41.437452 0 0 0 476.948337 333.646184' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="476.948337" cy="333.646184" r="2.300000" fill="#85e8e1"/>
+<path d='M 476.948337 333.646184 A 41.437452 41.437452 0 0 0 522.981593 317.713157' fill='none' stroke='#85e8e1' stroke-width='1.8' opacity='.72'/><circle cx="522.981593" cy="317.713157" r="2.300000" fill="#85e8e1"/>
+<circle cx="510.258314" cy="313.579113" r="4.200000" fill="#85e8e1"/>
+<circle cx="522.981593" cy="317.713157" r="7.600000" fill="none" stroke="#85e8e1" stroke-width="2.200000"/>
+<text x='172.000000' y='173.000000' class='mono' fill='#85e8e1' text-anchor='middle'>0 → 1 · W₃₁ · 18 letters</text>
+<text x='450.000000' y='173.000000' class='mono' fill='#85e8e1' text-anchor='middle'>1 → 2 · W₃₂₃ · 24 letters</text>
+<circle cx="46.000000" cy="404.000000" r="4.200000" fill="#b6c6d6"/>
+<text x="59.000000" y="409.000000" class="small" fill="#b6c6d6">start</text>
+<circle cx="118.000000" cy="404.000000" r="5.000000" fill="none" stroke="#b6c6d6" stroke-width="1.500000"/>
+<text x="131.000000" y="409.000000" class="small" fill="#b6c6d6">end</text>
+<text x="194.000000" y="409.000000" class="small" fill="#b6c6d6">A start inside an end ring returns to the same site.</text>
+<line x1="42.000000" y1="431.000000" x2="581.000000" y2="431.000000" stroke="#365269" stroke-width="1.000000" />
+<text x="42.000000" y="466.000000" class="small" fill="#b6c6d6">W₃₁ advancing site</text>
+<text x='215.000000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='229.600000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='244.200000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='258.800000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='273.400000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='288.000000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='302.600000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='317.200000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='331.800000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='346.400000' y='466.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>a</text>
+<text x='361.000000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='375.600000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='390.200000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='404.800000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='419.400000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='434.000000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='448.600000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='463.200000' y='466.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x="42.000000" y="492.000000" class="small" fill="#b6c6d6">W₃₁ returning site</text>
+<text x='215.000000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>b</text>
+<text x='229.600000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>b</text>
+<text x='244.200000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>a</text>
+<text x='258.800000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>b</text>
+<text x='273.400000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>a</text>
+<text x='288.000000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>B</text>
+<text x='302.600000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>A</text>
+<text x='317.200000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='331.800000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='346.400000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>a</text>
+<text x='361.000000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>b</text>
+<text x='375.600000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>A</text>
+<text x='390.200000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>A</text>
+<text x='404.800000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>B</text>
+<text x='419.400000' y='492.000000' class='mono' fill='#ffc875' text-anchor='middle'>A</text>
+<text x='434.000000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='448.600000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='463.200000' y='492.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<line x1="42.000000" y1="512.000000" x2="581.000000" y2="512.000000" stroke="#365269" stroke-width="1.000000" />
+<text x="42.000000" y="544.000000" class="small" fill="#b6c6d6">W₃₂₃ advancing site</text>
+<text x='215.000000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='229.600000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='244.200000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='258.800000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='273.400000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='288.000000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='302.600000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='317.200000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='331.800000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='346.400000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='361.000000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='375.600000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='390.200000' y='544.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='404.800000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='419.400000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='434.000000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='448.600000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='463.200000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>b</text>
+<text x='477.800000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>a</text>
+<text x='492.400000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='507.000000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>A</text>
+<text x='521.600000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='536.200000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x='550.800000' y='544.000000' class='mono' fill='#85e8e1' text-anchor='middle'>B</text>
+<text x="42.000000" y="570.000000" class="small" fill="#b6c6d6">W₃₂₃ returning site</text>
+<text x='215.000000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>b</text>
+<text x='229.600000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>b</text>
+<text x='244.200000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>a</text>
+<text x='258.800000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>b</text>
+<text x='273.400000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>a</text>
+<text x='288.000000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>B</text>
+<text x='302.600000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>A</text>
+<text x='317.200000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='331.800000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>a</text>
+<text x='346.400000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>b</text>
+<text x='361.000000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>a</text>
+<text x='375.600000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>a</text>
+<text x='390.200000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>B</text>
+<text x='404.800000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>A</text>
+<text x='419.400000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>b</text>
+<text x='434.000000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>b</text>
+<text x='448.600000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>a</text>
+<text x='463.200000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>b</text>
+<text x='477.800000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>a</text>
+<text x='492.400000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>B</text>
+<text x='507.000000' y='570.000000' class='mono' fill='#ffc875' text-anchor='middle'>A</text>
+<text x='521.600000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='536.200000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x='550.800000' y='570.000000' class='mono' fill='#6e8ba3' text-anchor='middle'>B</text>
+<text x="42.000000" y="628.000000" class="small" fill="#b6c6d6">Color shows active letters. Muted letters are idle at that site.</text>
+<text x="42.000000" y="649.000000" class="small" fill="#b6c6d6">Lowercase turns clockwise · uppercase turns counterclockwise.</text>
+<text x="656.000000" y="127.000000" class="small" fill="#52697c">A common word can advance either coordinate at r = R.</text>
+<defs><marker id='phase-arrow' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6Z' fill='#067e78'/></marker></defs>
+<defs><marker id='paired-i' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6Z' fill='#067e78'/></marker></defs>
+<defs><marker id='paired-j' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6Z' fill='#9b4b18'/></marker></defs>
+<circle cx="779.000000" cy="245.000000" r="76.000000" fill="none" stroke="#d9e3e9" stroke-width="1.300000"/>
+<path d='M 779.000000 169.000000 A 76 76 0 1 1 727.662738 301.040035' fill='none' stroke='#067e78' stroke-width='2.4' marker-end='url(#phase-arrow)'/><text x='779.000000' y='250.000000' class='section' fill='#067e78' text-anchor='middle'>+τ</text>
+<circle cx="779.000000" cy="169.000000" r="4.700000" fill="#067e78"/>
+<circle cx="727.662738" cy="301.040035" r="4.700000" fill="#067e78"/>
+<circle cx="854.708999" cy="238.355645" r="4.700000" fill="#067e78"/>
+<text x='779.000000' y='160.000000' class='mono' fill='#52697c' text-anchor='middle'>0</text>
+<text x="711.662738" y="320.040035" class="mono" fill="#52697c">1</text>
+<text x="864.708999" y="242.355645" class="mono" fill="#52697c">2</text>
+<text x="907.000000" y="202.000000" class="section" fill="#19334a">Irrational return</text>
+<text x="907.000000" y="232.000000" class="note" fill="#52697c">Add τ = φ − 1 modulo 1.</text>
+<text x="907.000000" y="260.000000" class="note" fill="#52697c">No phase repeats.</text>
+<text x="907.000000" y="288.000000" class="small" fill="#52697c">The other site returns for every</text>
+<text x="907.000000" y="310.000000" class="small" fill="#52697c">parameter in its opposite window.</text>
+<line x1="656.000000" y1="359.000000" x2="1156.000000" y2="359.000000" stroke="#d6e0e4" stroke-width="1.000000" />
+<text x="656.000000" y="394.000000" class="section" fill="#19334a">Common words give an injective quadrant</text>
+<line x1="729.000000" y1="566.000000" x2="782.000000" y2="566.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="729.000000" y1="566.000000" x2="729.000000" y2="523.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="729.000000" cy="566.000000" r="4.200000" fill="#19334a"/>
+<line x1="782.000000" y1="566.000000" x2="835.000000" y2="566.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="782.000000" y1="566.000000" x2="782.000000" y2="523.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="782.000000" cy="566.000000" r="4.200000" fill="#19334a"/>
+<line x1="835.000000" y1="566.000000" x2="888.000000" y2="566.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="835.000000" y1="566.000000" x2="835.000000" y2="523.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="835.000000" cy="566.000000" r="4.200000" fill="#19334a"/>
+<line x1="888.000000" y1="566.000000" x2="888.000000" y2="523.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="888.000000" cy="566.000000" r="4.200000" fill="#19334a"/>
+<line x1="729.000000" y1="523.000000" x2="782.000000" y2="523.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="729.000000" y1="523.000000" x2="729.000000" y2="480.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="729.000000" cy="523.000000" r="4.200000" fill="#19334a"/>
+<line x1="782.000000" y1="523.000000" x2="835.000000" y2="523.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="782.000000" y1="523.000000" x2="782.000000" y2="480.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="782.000000" cy="523.000000" r="4.200000" fill="#19334a"/>
+<line x1="835.000000" y1="523.000000" x2="888.000000" y2="523.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="835.000000" y1="523.000000" x2="835.000000" y2="480.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="835.000000" cy="523.000000" r="4.200000" fill="#19334a"/>
+<line x1="888.000000" y1="523.000000" x2="888.000000" y2="480.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="888.000000" cy="523.000000" r="4.200000" fill="#19334a"/>
+<line x1="729.000000" y1="480.000000" x2="782.000000" y2="480.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="729.000000" y1="480.000000" x2="729.000000" y2="437.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="729.000000" cy="480.000000" r="4.200000" fill="#19334a"/>
+<line x1="782.000000" y1="480.000000" x2="835.000000" y2="480.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="782.000000" y1="480.000000" x2="782.000000" y2="437.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="782.000000" cy="480.000000" r="4.200000" fill="#19334a"/>
+<line x1="835.000000" y1="480.000000" x2="888.000000" y2="480.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<line x1="835.000000" y1="480.000000" x2="835.000000" y2="437.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="835.000000" cy="480.000000" r="4.200000" fill="#19334a"/>
+<line x1="888.000000" y1="480.000000" x2="888.000000" y2="437.000000" stroke="#c39371" stroke-width="1.450000" />
+<circle cx="888.000000" cy="480.000000" r="4.200000" fill="#19334a"/>
+<line x1="729.000000" y1="437.000000" x2="782.000000" y2="437.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<circle cx="729.000000" cy="437.000000" r="4.200000" fill="#19334a"/>
+<line x1="782.000000" y1="437.000000" x2="835.000000" y2="437.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<circle cx="782.000000" cy="437.000000" r="4.200000" fill="#19334a"/>
+<line x1="835.000000" y1="437.000000" x2="888.000000" y2="437.000000" stroke="#6da9a4" stroke-width="1.450000" />
+<circle cx="835.000000" cy="437.000000" r="4.200000" fill="#19334a"/>
+<circle cx="888.000000" cy="437.000000" r="4.200000" fill="#19334a"/>
+<line x1="729.000000" y1="566.000000" x2="782.000000" y2="566.000000" stroke="#067e78" stroke-width="3.000000" marker-end='url(#paired-i)'/>
+<line x1="729.000000" y1="566.000000" x2="729.000000" y2="523.000000" stroke="#9b4b18" stroke-width="3.000000" marker-end='url(#paired-j)'/>
+<text x="699.000000" y="594.000000" class="mono" fill="#52697c">(0,0)</text>
+<text x="897.000000" y="463.000000" class="note" fill="#067e78">(Pᵢ, −Pⱼ) → (Pᵢ₊₁, −Pⱼ)</text>
+<text x="897.000000" y="503.000000" class="note" fill="#9b4b18">(Pᵢ, −Pⱼ) → (Pᵢ, −Pⱼ₊₁)</text>
+<text x="897.000000" y="543.000000" class="small" fill="#52697c">Exchange disk centers for the second move.</text>
+<text x="656.000000" y="635.000000" class="small" fill="#52697c">At most 24 letters per edge at equality, with the same word at both sites.</text>
+</svg>

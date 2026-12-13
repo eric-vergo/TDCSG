@@ -944,6 +944,478 @@ def checkFoldOverlap : IO String := do
   return frame "10" "One point, two disk orbits" "One overlap · two weight-two chart addresses · r = 2"
     "The necklace detects the mismatch" left right
 
+/-! The same finite Penrose labels in physical and internal coordinates. -/
+
+def centeredLabel (x y : Float) (msg : String) (color := ink) (cls := "small") : String :=
+  s!"<text x='{x}' y='{y}' class='{cls}' fill='{color}' text-anchor='middle'>{msg}</text>\n"
+
+def arrow (id color : String) : String :=
+  s!"<defs><marker id='{id}' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0 0L6 3L0 6Z' fill='{color}'/></marker></defs>\n"
+
+def rotateLabel (a : Label) (i : Nat) : Label :=
+  (Array.range 5).map fun j ↦ a[(j+5-i%5)%5]!
+
+def timesReal (g : Gold) (a : Label) : Label :=
+  add (scaled (g.a + g.b) a) (scaled g.b (step a))
+
+def multiplyLabels (a b : Label) : Label :=
+  (Array.range 5).foldl (fun s i ↦ add s (scaled b[i]! (rotateLabel a i))) zero
+
+def starLabel (a : Label) : Label :=
+  (Array.range 5).map fun j ↦ a[(3*j)%5]!
+
+def chordDirection : Label := diff (basis 1) (basis 2)
+
+def oppositeLetter (l : Char) : Char :=
+  if l.isUpper then l.toLower else l.toUpper
+
+def inverseWord (w : List Char) : List Char := w.reverse.map oppositeLetter
+
+def turnCenter (l : Char) : Label := scaled (if l.toLower == 'a' then -1 else 1) (basis 0)
+
+def fullTurn (l : Char) (a : Label) : Label :=
+  let c := turnCenter l
+  add c (rotateLabel (diff a c) (if l.isUpper then 1 else 4))
+
+def Gold.timesTau (g : Gold) : Gold := ⟨g.b - g.a,g.a⟩
+
+/-- Referee's golden recurrence for an explicit witness in the positive e₀ direction. -/
+def positiveWord : Nat → Bool → Gold → List Char
+  | 0, true, t => if (t.scale 2).le ⟨-1,1⟩ then "AABAB".toList else "ababb".toList
+  | 0, false, _ => inverseWord "abaBAB".toList
+  | n+1, true, t => positiveWord n false t.timesTau
+  | n+1, false, t =>
+    positiveWord n true t.timesTau ++ inverseWord (positiveWord n false (t.timesTau + ⟨2,-1⟩))
+
+def physicalEdgeStart : Label := add (basis 3) (basis 4)
+def physicalEdgeEnd : Label := normalize (add physicalEdgeStart (basis 0))
+
+def drawStarPath (v : View) (path : Array Label) (internal : Bool) : String := Id.run do
+  let xy := path.map fun a ↦ v.place (project a internal)
+  let first := if internal then rust else gold
+  let rest := if internal then teal else cyan
+  let mut svg := ""
+  for i in [:xy.size-1] do
+    svg := svg ++ line xy[i]! xy[i+1]! (if i == 0 then first else rest) 3 "stroke-linecap='round'"
+  for i in [:xy.size] do
+    let q := xy[i]!
+    let fill := if i < 2 then first else rest
+    svg := svg ++ dot q 10 fill ++ centeredLabel q.1 (q.2+4.5) (toString i)
+      (if internal then "#ffffff" else dark)
+  return svg
+
+def starPlate (vertices : Array Label) (tiles : Array Rhomb) : IO String := do
+  let v : View := ⟨311,379,38⟩
+  let w : View := ⟨905,326,108⟩
+  let patch := vertices.filter fun a ↦ (sq a).le ⟨28,0⟩
+  let next := fun (a : Label) (seen : Array Label) ↦
+    patch.find? fun b ↦ length (normalize (diff a b)) == 1 && !seen.contains b && (sq b).le ⟨9,0⟩
+  let mut path := #[physicalEdgeStart,physicalEdgeEnd]
+  for _ in [:2] do
+    let some b := next path.back! path | throw (IO.userError "Cannot extend the illustrated path")
+    path := path.push b
+  check (path.all patch.contains && normalize (diff path[1]! path[0]!) == basis 0) "Wrong Penrose cost edge"
+  check (patch.all fun a ↦ patch.all fun b ↦ a == b || sq (diff a b) true != ⟨0,0⟩)
+    "Projected star vertices must be distinct"
+
+  let seed := scaled (-1) chordDirection
+  let deflated := (List.range 16).foldl (fun a _ ↦ step a) (scaled 2 chordDirection)
+  let code := fun a ↦ add seed (multiplyLabels deflated (starLabel a))
+  let word := positiveWord 15 true ⟨0,0⟩
+  let minCost : Gold := (List.range 16).foldl (fun ⟨a,b⟩ _ ↦ ⟨b,a+b⟩) ⟨2,0⟩
+  check ((⟨4413,0⟩ : Gold).le minCost && minCost != ⟨4413,0⟩ && minCost.le ⟨4414,0⟩)
+    "Wrong lower rounding for a unit edge"
+  let mut site := code physicalEdgeStart
+  let mut test := seed
+  let mut maximum : Gold := ⟨0,0⟩
+  for l in word do
+    let d := sq (diff test (turnCenter l))
+    if maximum.le d then maximum := d
+    check (d.le ⟨3,1⟩ && ((sq (diff site (turnCenter l))).scale 25).le ⟨121,0⟩)
+      "The positive e₀ word left a required closed disk"
+    site := fullTurn l site
+    test := fullTurn l test
+  check (word.length == 5545 && maximum == ⟨3,1⟩ && diff test seed == deflated &&
+    site == code physicalEdgeEnd) "Wrong length or endpoint of the positive e₀ word"
+  IO.println s!"Star image: {patch.size} exact correspondences; +e₀ uses {word.length} letters"
+
+  let weights : Array Int := #[1,2,-2,-1]
+  let warm := "#cf87ab"
+  let cool := "#adbbff"
+  let lightColors := #[cyan,"#e4ad7f",cool,warm]
+  let darkColors := #[teal,"#a45520","#4e5fbd","#a45078"]
+  let clipRadius := (Float.sqrt 28)*v.scale
+  let mut left :=
+    "<defs><clipPath id='physical-patch'>" ++ dot (v.x,v.y) clipRadius "#fff" ++ "</clipPath></defs>" ++
+    "<g clip-path='url(#physical-patch)'>" ++
+    drawRhombs v tiles "#274a60" "#20394e" "#38596d" ++ "</g>" ++
+    ring (v.x,v.y) clipRadius "#547084"
+  let mut right := label 656 126 "Translate by E, then divide by 2Eτ¹⁶ to show I(a)." slate "small" ++
+    line (713,w.y) (1096,w.y) "#e8eef1" ++ line (w.x,149) (w.x,504) "#e8eef1"
+  for i in [:weights.size] do
+    let a := patch.filter fun b ↦ labelWeight b == weights[i]!
+    let orientation : Float := if i == 0 || i == 2 then 1 else -1
+    let r := if i == 1 || i == 2 then 1 + tau else 1
+    let corners := (Array.range 5).map fun j ↦
+      w.place (orientation*r*(angle j).cos,orientation*r*(angle j).sin)
+    left := left ++ dots a v 2.8 lightColors[i]! ++
+      badge (43 + 104*i.toFloat) 614 lightColors[i]! s!"Weight {i+1}" pale
+    right := right ++ polygon corners s!"fill='none' stroke='{darkColors[i]!}' stroke-width='0.85' opacity='0.40' stroke-dasharray='3 4'"
+  for i in [:weights.size] do
+    right := right ++ dots (patch.filter fun a ↦ labelWeight a == weights[i]!) w 3.25 darkColors[i]! true
+  left := left ++ drawStarPath v path false ++
+    label 42 643 "0 → 1 is the positive e₀ edge. Numbers match across the two views." pale "small"
+  right := right ++ drawStarPath w path true ++
+    rect 656 531 500 104 "#eef4f6" ++ rect 656 531 5 104 rust ++
+    label 678 555 "ONE UNIT EDGE  /  r = 2.2  /  DEPTH 16" slate "eyebrow" ++
+    label 678 590 "4,414 ≤ shortest word length ≤ 5,545" ink "section" ++
+    label 678 613 "Lower bound from Galois conjugation · upper bound from an explicit word" slate "small"
+  return frame "11" "One patch, two projections" "A one-sided Penrose patch · unit physical edges"
+    "Magnify the coded disk sites" left right
+
+/-! Schematics for the critical obstruction and the two-site contrast. -/
+
+def portalMesh (x width : Float) (columns : Nat) : String := Id.run do
+  let atPoint := fun i j : Nat ↦
+    (x + i.toFloat*width/(columns-1).toFloat + (if j%2 == 0 then 0 else 9),
+      205 + 66*j.toFloat + ((3*i+5*j)%7).toFloat*3)
+  let mut mesh := ""
+  for j in [:6] do
+    for i in [:columns] do
+      let a := atPoint i j
+      if i+1 < columns then
+        mesh := mesh ++ line a (atPoint (i+1) j) "#456278" 1.3
+      if j+1 < 6 && (i+j)%2 == 0 then
+        mesh := mesh ++ line a (atPoint i (j+1)) "#456278" 1.3
+      mesh := mesh ++ dot a 3 "#69869c"
+  return mesh
+
+def portalPlate : String := Id.run do
+  let mut left :=
+    rect 202 168 220 392 "#1b3247" ++
+    line (202,164) (202,563) "#809bb1" 1.5 "stroke-dasharray='5 6'" ++
+    line (422,164) (422,563) "#809bb1" 1.5 "stroke-dasharray='5 6'" ++
+    centeredLabel 202 153 "a<tspan baseline-shift='sub' font-size='10'>0</tspan> = l" pale "mono" ++
+    centeredLabel 422 153 "a<tspan baseline-shift='sub' font-size='10'>0</tspan> = h" pale "mono" ++
+    portalMesh 62 103 4 ++ portalMesh 229 151 5 ++ portalMesh 450 96 4
+  for route in (#[#[(174,271),(202,286),(238,286)], #[(380,481),(422,484),(450,487)]] : Array (Array Point)) do
+    left := left ++ line route[0]! route[1]! gold 2.4 ++ line route[1]! route[2]! gold 2.4 ++
+      ring route[1]! 9 gold 1.4 ++ dot route[1]! 4.5 gold
+  for stub in #[((238,406),(184,411)), ((380,340),(442,343))] do
+    left := left ++ line stub.1 stub.2 "#8298aa" 1.5 "stroke-dasharray='4 5'" ++
+      ring stub.2 4 "#8298aa" 1.2
+  left := left ++
+    dot (304.5,343) 9 cyan ++ ring (304.5,343) 15 cyan 1 ++
+    label 324 337 "seed" cyan "mono" ++
+    label 42 590 "Every continuing crossing meets a portal." "#e6eff7" ++
+    badge 42 621 gold "Forbidden set F" pale ++
+    badge 183 621 cyan "Allowed strip outputs A ∪ {seed}" pale ++
+    label 42 647 "Schematic of the label strip · positions and counts are illustrative." pale "small"
+
+  let atGrid := fun i j : Nat ↦ (687 + 62*i.toFloat, 466 - 32*j.toFloat)
+  let marked : Array (Nat × Nat) := #[(5,0),(1,2),(0,4)]
+  let intact : Array Nat := #[1,3,5,6,7]
+  let mut right :=
+    arrow "grid-climb" teal ++ arrow "grid-entry" rust ++
+    label 656 126 "Mark every vertex that can reach F within one edge budget b." slate "small" ++
+    line (687,194) (873,194) "#8ca1b3" ++ line (687,194) (687,203) "#8ca1b3" ++
+    line (873,194) (873,203) "#8ca1b3" ++ centeredLabel 780 181 "first n columns (n = 4 shown)" slate
+  for j in [:8] do
+    for i in [:8] do
+      let a := atGrid i j
+      if i+1 < 8 then
+        right := right ++ line a (atGrid (i+1) j) "#d9e3e9"
+      if j+1 < 8 then
+        right := right ++ line a (atGrid i (j+1)) "#d9e3e9"
+  for j in intact do
+    right := right ++ line (atGrid 2 j) (atGrid 0 j) teal 2 "marker-end='url(#grid-climb)'" ++
+      line (atGrid 2 j) (atGrid 7 j) teal 2 "marker-end='url(#grid-climb)'"
+  right := right ++ line (atGrid 0 0) (atGrid 2 0) rust 2.4 "marker-end='url(#grid-entry)'" ++
+    line (atGrid 2 0) (atGrid 2 7) teal 2.4 "marker-end='url(#grid-climb)'"
+  for j in [:8] do
+    for i in [:8] do
+      let a := atGrid i j
+      if marked.contains (i,j) then
+        right := right ++ line (a.1-5,a.2-5) (a.1+5,a.2+5) red 2.4 ++
+          line (a.1-5,a.2+5) (a.1+5,a.2-5) red 2.4
+      else
+        right := right ++ dot a 3.7 (if intact.contains j || i == 2 then teal else "#a8bbc9")
+  right := right ++ dot (atGrid 0 0) 5 rust ++ label 679 493 "row 0" rust "mono" ++
+    badge 790 494 teal "Intact rows and column" ++ badge 1016 494 red "Marked vertex" ++
+    rect 656 523 500 116 "#eef4f6" ++ rect 656 523 5 116 teal ++
+    label 676 552 "Fewer than n marks leave an intact column and ≥ N−n rows." ink "small" ++
+    label 676 580 "The route sends at least N(N−n) grid vertices into A ∪ {seed}." ink "small" ++
+    label 676 611 "But multiplicity J permits at most J(|A| + 1) &lt; N(N−n)." red "note"
+  return frame "12" "Sparse exits at the critical radius" "One site · the frame graph at R = √(3 + φ)"
+    "An intact column reaches intact rows" left right
+
+structure TurnTrace where
+  sites : Array Label
+  active : Array Bool
+
+def actualTrace (w : List Char) (a : Label) : TurnTrace := Id.run do
+  let mut sites := #[a]
+  let mut active := #[]
+  for l in w do
+    let p := sites.back!
+    let inside := (sq (diff p (turnCenter l))).le ⟨3,1⟩
+    active := active.push inside
+    sites := sites.push (if inside then fullTurn l p else p)
+  return ⟨sites,active⟩
+
+def sheetSite (t : Gold) : Label :=
+  fullTurn 'B' (fullTurn 'B' (timesReal t chordDirection))
+
+def traceArc (v : View) (color : String) (w : List Char) (t : TurnTrace) : String := Id.run do
+  let mut svg := ""
+  for i in [:w.length] do
+    if t.active[i]! then
+      let a := v.place (project t.sites[i]!)
+      let b := v.place (project t.sites[i+1]!)
+      let c := v.place (project (turnCenter w[i]!))
+      let radius := Float.sqrt ((a.1-c.1)*(a.1-c.1)+(a.2-c.2)*(a.2-c.2))
+      let sweep := if w[i]!.isUpper then 0 else 1
+      svg := svg ++ s!"<path d='M {a.1} {a.2} A {radius} {radius} 0 0 {sweep} {b.1} {b.2}' fill='none' stroke='{color}' stroke-width='1.8' opacity='.72'/>" ++
+        dot b 2.3 color
+  let start := v.place (project t.sites[0]!)
+  let finish := v.place (project t.sites.back!)
+  return svg ++ dot start 4.2 color ++ ring finish 7.6 color 2.2
+
+def chordScene (v : View) (w : List Char) (moving fixed : TurnTrace) : String :=
+  let a := v.place (-1,0)
+  let b := v.place (1,0)
+  let r := v.scale*(4+tau).sqrt
+  circle a.1 a.2 r "fill='#1f3b52' fill-opacity='.58' stroke='#446177'" ++
+    circle b.1 b.2 r "fill='#234258' fill-opacity='.36' stroke='#446177'" ++
+    dot a 2.9 pale ++ dot b 2.9 pale ++
+    traceArc v gold w fixed ++ traceArc v cyan w moving
+
+def drawTraceMask (w : List Char) (t : TurnTrace) (y : Float) (color tag : String) : String :=
+  label 42 y tag pale "small" ++ String.join ((w.zipIdx).map fun (l,i) ↦
+    let x := 215 + 14.6*i.toFloat
+    if t.active[i]! then centeredLabel x y (String.singleton l) color "mono"
+    else centeredLabel x y (String.singleton l) "#6e8ba3" "mono")
+
+def pairedPlate : IO String := do
+  let first := "bbabaBABBabAABABBB".toList
+  let second := "bbabaBABabaaBAbbabaBABBB".toList
+  let c : Gold := ⟨3,-2⟩
+  let t₁ : Gold := c + ⟨-6,4⟩
+  let t₂ : Gold := t₁ + ⟨-10,6⟩
+  let other := scaled (-1) (sheetSite ⟨0,0⟩)
+  let m₁ := actualTrace first (sheetSite c)
+  let f₁ := actualTrace first other
+  let m₂ := actualTrace second (sheetSite t₁)
+  let f₂ := actualTrace second other
+  check (first.length == 18 && second.length == 24 && m₁.sites.back! == sheetSite t₁ &&
+    m₂.sites.back! == sheetSite t₂ && f₁.sites.back! == other && f₂.sites.back! == other &&
+    m₁.sites[0]! != m₁.sites.back! && m₂.sites[0]! != m₂.sites.back! &&
+    f₁.sites.any (· != other) && f₂.sites.any (· != other)) "Wrong critical paired-track itinerary"
+  IO.println s!"Critical paired tracks: {first.length} and {second.length} letters; both opposite endpoints return"
+  let left :=
+    chordScene ⟨172,294,39⟩ first m₁ f₁ ++ chordScene ⟨450,294,39⟩ second m₂ f₂ ++
+    centeredLabel 172 173 "0 → 1 · W₃₁ · 18 letters" cyan "mono" ++
+    centeredLabel 450 173 "1 → 2 · W₃₂₃ · 24 letters" cyan "mono" ++
+    dot (46,404) 4.2 pale ++ label 59 409 "start" pale "small" ++
+    ring (118,404) 5 pale 1.5 ++ label 131 409 "end" pale "small" ++
+    label 194 409 "A start inside an end ring returns to the same site." pale "small" ++
+    line (42,431) (581,431) "#365269" ++
+    drawTraceMask first m₁ 466 cyan "W₃₁ advancing site" ++
+    drawTraceMask first f₁ 492 gold "W₃₁ returning site" ++
+    line (42,512) (581,512) "#365269" ++
+    drawTraceMask second m₂ 544 cyan "W₃₂₃ advancing site" ++
+    drawTraceMask second f₂ 570 gold "W₃₂₃ returning site" ++
+    label 42 628 "Color shows active letters. Muted letters are idle at that site." pale "small" ++
+    label 42 649 "Lowercase turns clockwise · uppercase turns counterclockwise." pale "small"
+
+  let q : Point := (779,245)
+  let phasePoint := fun x : Float ↦ (q.1 + 76*(2*pi*x-pi/2).cos,q.2 + 76*(2*pi*x-pi/2).sin)
+  let p₀ := phasePoint 0
+  let p₁ := phasePoint tau
+  let p₂ := phasePoint (2*tau-1)
+  let mut right :=
+    label 656 127 "A common word can advance either coordinate at r = R." slate "small" ++
+    arrow "phase-arrow" teal ++ arrow "paired-i" teal ++ arrow "paired-j" rust ++
+    ring q 76 "#d9e3e9" 1.3 ++
+    s!"<path d='M {p₀.1} {p₀.2} A 76 76 0 1 1 {p₁.1} {p₁.2}' fill='none' stroke='{teal}' stroke-width='2.4' marker-end='url(#phase-arrow)'/>" ++
+    centeredLabel q.1 (q.2+5) "+τ" teal "section" ++
+    dot p₀ 4.7 teal ++ dot p₁ 4.7 teal ++ dot p₂ 4.7 teal ++
+    centeredLabel p₀.1 (p₀.2-9) "0" slate "mono" ++
+    label (p₁.1-16) (p₁.2+19) "1" slate "mono" ++
+    label (p₂.1+10) (p₂.2+4) "2" slate "mono" ++
+    label 907 202 "Irrational return" ink "section" ++
+    label 907 232 "Add τ = φ − 1 modulo 1." slate ++
+    label 907 260 "No phase repeats." slate ++
+    label 907 288 "The other site returns for every" slate "small" ++
+    label 907 310 "parameter in its opposite window." slate "small" ++
+    line (656,359) (1156,359) "#d6e0e4" ++
+    label 656 394 "Common words give an injective quadrant" ink "section"
+  let grid := fun i j : Nat ↦ (729 + 53*i.toFloat, 566 - 43*j.toFloat)
+  for j in [:4] do
+    for i in [:4] do
+      let a := grid i j
+      if i < 3 then
+        right := right ++ line a (grid (i+1) j) "#6da9a4" 1.45
+      if j < 3 then
+        right := right ++ line a (grid i (j+1)) "#c39371" 1.45
+      right := right ++ dot a 4.2 ink
+  right := right ++ line (grid 0 0) (grid 1 0) teal 3 "marker-end='url(#paired-i)'" ++
+    line (grid 0 0) (grid 0 1) rust 3 "marker-end='url(#paired-j)'" ++
+    label 699 594 "(0,0)" slate "mono" ++
+    label 897 463 "(Pᵢ, −Pⱼ) → (Pᵢ₊₁, −Pⱼ)" teal "note" ++
+    label 897 503 "(Pᵢ, −Pⱼ) → (Pᵢ, −Pⱼ₊₁)" rust "note" ++
+    label 897 543 "Exchange disk centers for the second move." slate "small" ++
+    label 656 635 "At most 24 letters per edge at equality, with the same word at both sites." slate "small"
+  return frame "13" "Two tracks, one word at a time" "Exact turns at R · advancing site in cyan, returning site in gold"
+    "A return that fixes the other track" left right
+
+def planeResidualPlate (vertices : Array Label) (tiles : Array Rhomb) : IO String := do
+  let p := physicalEdgeStart
+  let q := physicalEdgeEnd
+  let u := basis 1
+  let t := basis 4
+  let samples := #[(p,u),(q,u),(q,t)]
+  let v : View := ⟨309,227,121⟩
+  let mut points := #[]
+  for (a,d) in samples do
+    let num := add (scaled 4 a) d
+    let nearest := vertices.filter fun b ↦
+      (sq (diff num (scaled 4 b))).le (sq d)
+    check (nearest == #[a] && (sq num).le ⟨144,0⟩) "Wrong nearest Penrose vertex for a sample"
+    let (x,y) := project num
+    points := points.push (v.place (x/4,y/4))
+  IO.println "Classical residual: three exact nearest-vertex checks, two distinct residuals"
+  let a := v.place (project p)
+  let b := v.place (project q)
+  let x := points[0]!
+  let y := points[1]!
+  let z := points[2]!
+  let left :=
+    "<defs><clipPath id='plane-patch'>" ++ rect 42 158 540 413 "#fff" ++ "</clipPath></defs>" ++
+    arrow "residual-u" gold ++ arrow "residual-v" pink ++
+    "<g clip-path='url(#plane-patch)'>" ++
+    drawRhombs v tiles "#25495d" "#1e374c" "#3b5a70" ++
+    dots vertices v 2.2 "#a9bed0" ++ "</g>" ++
+    line a b cyan 2.4 "stroke-dasharray='5 5'" ++
+    line a x gold 2.1 "marker-end='url(#residual-u)'" ++
+    line b y gold 2.1 "marker-end='url(#residual-u)'" ++
+    line b z pink 2.1 "marker-end='url(#residual-v)'" ++
+    dot a 5 cyan ++ dot b 5 cyan ++ dot x 4 gold ++ dot y 4 gold ++ dot z 4 pink ++
+    label (a.1-25) (a.2+8) "p" cyan "mono" ++ label (b.1-22) (b.2+8) "q" cyan "mono" ++
+    label (x.1+10) (x.2-7) "x" gold "mono" ++ label (y.1+10) (y.2-7) "y" gold "mono" ++
+    label (z.1+10) (z.2+12) "z" pink "mono" ++
+    badge 42 608 gold "x = p + u, y = q + u" pale ++
+    badge 265 608 pink "z = q + v, v ≠ u" pale ++
+    label 42 642 "Subtract the nearest vertex to get the residual." pale "small"
+  let mean : Point := (910,516)
+  let plusSite : Point := (1025,466)
+  let minusSite : Point := (795,566)
+  let right :=
+    label 656 126 "Above R, the residual can be stored in the disks." slate "small" ++
+    rect 656 152 500 198 "#eef4f6" ++ rect 656 152 5 198 teal ++
+    label 677 184 "One site per plane point" ink "section" ++
+    label 677 211 "The Borel encoding F gives each residual a separate orbit." slate "small" ++
+    line (715,261) (895,261) rust 2 ++
+    dot (715,261) 7 rust ++ dot (895,261) 7 rust ++ dot (1047,261) 7 red ++
+    centeredLabel 715 288 "F(x)" rust "mono" ++ centeredLabel 895 288 "F(y)" rust "mono" ++
+    centeredLabel 1047 288 "F(z)" red "mono" ++
+    centeredLabel 805 245 "same orbit" rust ++ centeredLabel 1047 245 "different orbit" red ++
+    label 677 324 "The encoded image has area zero." slate "small" ++
+    label 656 399 "Two sites store the residual as a difference" ink "section" ++
+    label 656 429 "The mean gives the coded vertex. Divide the difference by 2σ to get u." slate "small" ++
+    arrow "pair-residual" rust ++
+    line minusSite plusSite "#b7cad3" 1.5 ++ line mean plusSite rust 2 "marker-end='url(#pair-residual)'" ++
+    dot minusSite 5.5 teal ++ dot plusSite 5.5 teal ++ dot mean 6 rust ++
+    label 1038 469 "z₊ = C<tspan baseline-shift='sub' font-size='10'>n</tspan>(p) + σu" teal "mono" ++
+    label 656 578 "z₋ = C<tspan baseline-shift='sub' font-size='10'>n</tspan>(p) − σu" teal "mono" ++
+    label 926 540 "mean C<tspan baseline-shift='sub' font-size='10'>n</tspan>(p)" rust "mono" ++
+    label 656 629 "One word moves both sites along a Penrose edge at fixed u." slate "small"
+  return frame "14" "A Penrose address and a residual" "Classical position x = p(x) + u(x) · p(x) a nearest vertex"
+    "The residual is a classical coordinate" left right
+
+def representativeWords : Array (Array Nat) :=
+  #[#[0,0,1,1],#[0,1,0,1],#[0,1,1,0],#[0,0,0,0]]
+
+def wordCells (x y : Float) (bits : Array Nat) (constant : Bool) : String := Id.run do
+  let mut svg := ""
+  for i in [:bits.size] do
+    let cellX := x+33*i.toFloat
+    let color := if constant then "#52697c" else if bits[i]! == 0 then cyan else gold
+    svg := svg ++ rect cellX (y-22) 29 31 color ++
+      centeredLabel (cellX+14.5) y (toString bits[i]!) (if constant then "#ffffff" else dark) "mono"
+  return svg
+
+def erasurePlate : IO String := do
+  let mut left :=
+    label 111 178 "REPRESENTATIVE" pale "eyebrow" ++ label 345 178 "COMPLEMENT" pale "eyebrow"
+  for i in [:representativeWords.size] do
+    let a := representativeWords[i]!
+    let b := a.map (1-·)
+    let y := 247 + 96*i.toFloat
+    let extra := i == 3
+    let tag := if extra then "extra" else s!"|{i}⟩"
+    left := left ++
+      rect 42 (y-41) 540 71 (if extra then "#1a2d3d" else "#203649") ++
+      label (if extra then 51 else 59) y tag (if extra then pale else "#ffffff") "mono" ++
+      label 95 (y+4) "(" pale "section" ++ wordCells 111 y a extra ++
+      centeredLabel 301 (y+2) "+" (if extra then pale else "#ffffff") "section" ++
+      wordCells 345 y b extra ++ label 480 (y+4) ")" pale "section" ++
+      label 506 y "/ √2" pale "mono"
+  left := left ++
+    badge 42 613 cyan "0 = site A" pale ++ badge 162 613 gold "1 = site B" pale ++
+    label 42 641 "The constant complement pair is available when the alphabet is a block." pale "small"
+
+  let mut right :=
+    label 656 126 "Example with register 1 erased. The surviving positions stay ordered." slate "small" ++
+    label 674 180 "LOGICAL" slate "eyebrow" ++ label 778 180 "SURVIVING POSITIONS" slate "eyebrow" ++
+    label 1005 180 "SINGLETON AT" slate "eyebrow" ++
+    centeredLabel 797 206 "2" slate "mono" ++ centeredLabel 870 206 "3" slate "mono" ++
+    centeredLabel 943 206 "4" slate "mono"
+  for i in [:3] do
+    let a := representativeWords[i]!
+    let row := a.extract 1 4
+    let ys : Float := 245 + 60*i.toFloat
+    let one := (Array.range 3).find? fun j ↦ row[j]! == 0
+    check (one == some i) "Wrong displayed singleton position"
+    let pairConnector := if i == 1 then
+        s!"<path d='M797 {ys-5} Q870 {ys-51} 943 {ys-5}' fill='none' stroke='#a6ddd6' stroke-width='2'/>"
+      else
+        let x := if i == 0 then 870 else 797
+        line (x,ys-5) (x+73,ys-5) "#a6ddd6" 2
+    right := right ++ line (656,ys+22) (1156,ys+22) "#dce6ea" ++
+      centeredLabel 704 ys s!"|{i}⟩" ink "mono" ++ pairConnector ++
+      centeredLabel 1077 ys (toString (i+2)) rust "mono"
+    for j in [:3] do
+      let x := 797 + 73*j.toFloat
+      let singleton := j == i
+      right := right ++ dot (x,ys-5) 17 (if singleton then "#f4e1d3" else "#e1f3ef") ++
+        centeredLabel x ys (if singleton then "U" else "V") (if singleton then rust else teal) "mono"
+  for erased in [:4] do
+    for k in [:3] do
+      let w := representativeWords[k]!
+      for lost in [:2] do
+        let row := (Array.range 4).filterMap (fun j ↦
+          if erased == j then none else some (if w[erased]! == lost then w[j]! else 1-w[j]!))
+        check ((row.filter (· == lost)).size == 1) "The erased bit must survive once"
+        let equalityClass := row.map (· == lost)
+        for l in [:k] do
+          let v := representativeWords[l]!
+          let other := (Array.range 4).filterMap (fun j ↦ if erased == j then none else some (v[j]! == v[erased]!))
+          check (equalityClass != other) "Two logical states have the same equality classes"
+  IO.println "Erasure qutrit: all four known erasures and both lost-bit branches retain distinct equality classes"
+
+  right := right ++
+    label 656 424 "U occurs once and V twice, even after a common relabeling." slate "small" ++
+    label 656 448 "These classes identify a logical basis tuple for coherent recovery." slate "small" ++
+    rect 656 477 500 145 "#eef4f6" ++
+    label 677 500 "SHARP DIMENSION IN THE CLOSED DISK UNION" slate "eyebrow" ++
+    line (906,519) (906,606) "#cbd9df" ++
+    centeredLabel 778 562 "4" teal "title" ++ centeredLabel 1025 562 "3" rust "title" ++
+    centeredLabel 778 593 "0 ≤ r &lt; S" ink "mono" ++ centeredLabel 1025 593 "r ≥ S" ink "mono" ++
+    label 656 649 "S = 2√(4 − √5). The upper bounds allow arbitrary complex amplitudes." slate "small"
+  return frame "15" "Four registers protect a qutrit" "One known erasure · a common unknown permutation of physical sites"
+    "Equality classes survive relabeling" left right
+
 def main : IO Unit := do
   let pts := boundedLabels 12 5 8
   check (sq (root 0) == ⟨3,-1⟩ && sq (root 0) true == ⟨2,1⟩) "Wrong root lengths"
@@ -988,6 +1460,11 @@ def main : IO Unit := do
   writePlate "08-covering" (← checkCovering vertices tiles)
   writePlate "09-fold-code" (← checkFoldCode)
   writePlate "10-fold-overlap" (← checkFoldOverlap)
+  writePlate "11-star-image" (← starPlate vertices tiles)
+  writePlate "12-portal-obstruction" portalPlate
+  writePlate "13-paired-tracks" (← pairedPlate)
+  writePlate "14-plane-residual" (← planeResidualPlate vertices tiles)
+  writePlate "15-erasure-qutrit" (← erasurePlate)
 
 end WallPlates
 
