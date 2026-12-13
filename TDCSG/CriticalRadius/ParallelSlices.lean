@@ -6,12 +6,12 @@ module
 
 public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.IntervalClosure
+public import TDCSG.CriticalRadius.LineContacts
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.ForMathlib.RadicalVelocity
 import TDCSG.CriticalRadius.EnclosingDisk
 import TDCSG.CriticalRadius.IntervalPersistence
 import TDCSG.CriticalRadius.IntervalReturns
-import TDCSG.CriticalRadius.LineContacts
 import TDCSG.CriticalRadius.StrictOrbit
 import Mathlib.Data.Finset.Max
 
@@ -98,10 +98,12 @@ private theorem infinite_GG_of_infinite_slice_component {ι κ : Type*} [Finite 
     fun _ hw ↦ ⟨mem_univ _, eval_mem_orbit_of_mem_slice_component G eval hedge hw⟩)
 
 /-- Complex displacement from the phase of a vertex in the slice coordinates. -/
-private noncomputable def sliceGeometry {ι : Type*} (V : ℂ) (height : ι → ℝ) (w : ι × ℝ) : ℂ :=
+@[expose] noncomputable def sliceGeometry {ι : Type*} (V : ℂ) (height : ι → ℝ)
+    (w : ι × ℝ) : ℂ :=
   V * linePoint w.2 (height w.1)
 
-private theorem sliceGeometry_dist_zero_le {ι : Type*} {V : ℂ} {height : ι → ℝ} {r : ℝ}
+/-- A phase in the horizontal window at its slice height has displacement at most the radius. -/
+theorem sliceGeometry_dist_zero_le {ι : Type*} {V : ℂ} {height : ι → ℝ} {r : ℝ}
     {w : ι × ℝ} (hV : ‖V‖ = 1) (hr : 0 ≤ r) (hy : height w.1 ^ 2 ≤ r ^ 2)
     (hx : |w.2| ≤ √(r ^ 2 - height w.1 ^ 2)) : dist 0 (sliceGeometry V height w) ≤ r := by
   rw [dist_zero_left, sliceGeometry, norm_mul, hV, one_mul]
@@ -113,7 +115,7 @@ private theorem sliceGeometry_dist_zero_le {ι : Type*} {V : ℂ} {height : ι �
 
 /-- A parallel slice walk gives an interval system with an infinite component. For each edge
 type one rotation exponent gives its switch equation at every longitudinal coordinate. -/
-private theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
+theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
     (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r)
