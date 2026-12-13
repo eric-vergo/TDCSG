@@ -72,6 +72,126 @@ For completeness, write $H=\mathbb Zv+\mathbb Zw$ and $T(x,y,z)=p+xv+yw+zd$ on $
 
 The hypothesized cover thus gives an infinite group at $R$, so $R\ge1$ by finiteness below radius $1$. If $R$ were transcendental, the persistence theorem would move the common seed and retain the same face covers at $R-t/2<R$. The three displacements and the relation between them are fixed. The orbit argument would give an infinite group below the critical radius, a contradiction. Hence an attained three-face cover of this form forces $\operatorname{criticalRadius}(n)$ to be algebraic. [Critical-radius bounds](../TDCSG/CriticalRadius/Basic.lean)
 
-## Formalization pointer
+## Results formalized in Lean
 
-An alternative construction of $D$ for a future formalization starts with `Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable` in `Mathlib.RingTheory.Smooth.Field`, over $\mathbb Q(R)$. Compose with formal smoothness of the localization $\mathbb Q[X]\to\mathbb Q(R)$, where $X$ maps to $R$. Give the dual numbers $\mathbb R[\epsilon]/(\epsilon^2)$ their $\mathbb Q[X]$-algebra structure by sending $X$ to $R+\epsilon$. Lift the identity on $\mathbb R$ through reduction modulo $\epsilon$. The $\epsilon$ coefficient of the lift is a derivation and sends $R$ to $1$.
+The parallelogram case of the persistence theorem is formalized as
+`eventually_cubeFace_cover`. It covers degenerate faces as well. The
+formal proof constructs the derivation using dual numbers and applies the
+contact calculation to the finite disk tests of each word.
+`SplitCube.eventually_descent` moves all three faces by the same vector
+with the same word bound. `SplitCube.isAlgebraic_criticalRadius` concludes
+algebraicity from a split cube at the critical radius.
+[Derivation](../TDCSG/Family/RealDerivation.lean) ·
+[Face descent and algebraicity](../TDCSG/Family/FaceDescent.lean)
+
+`SplitCube.infinite_orbit_at` gives an infinite orbit for every point
+parametrized by the coefficient cube. The singleton covers of a
+`WordCube` give a `SplitCube`. Split chords also give split cubes of at
+least half their width, with the word bound increased to one when
+necessary. Conversely, a split cube with collinear sides gives a split
+chord of at least half its width with the same word bound. Orders $5$,
+$8$, $10$, and $12$ have positive-width split cubes at their critical
+radii with at most four words on each face.
+[Definitions and singleton covers](../TDCSG/Family/SplitCube.lean) ·
+[Orbit argument](../TDCSG/Family/SplitCubeOrbit.lean) ·
+[Chord comparison and examples](../TDCSG/Family/SplitCubeChord.lean)
+
+When some radius gives an infinite group, every supercritical radius has a
+positive-width split cube with one word per face. If for every radius
+above the critical radius there is a split cube with one common word
+bound $M$ and width at least one common $\varepsilon>0$, then
+`hasSplitCube_criticalRadius_of_forall_gt` preserves both bounds at the
+critical radius. The algebraicity criterion follows. At a transcendental
+critical radius, for every fixed $M>0$ and $\varepsilon>0$ there is an
+$s>R$ such that all radii $r\le s$ exclude split cubes of width at
+least $\varepsilon$ with at most $M$ words per face.
+[Bounded-cover limit](../TDCSG/Family/SplitCubeLimit.lean) ·
+[Supercritical criterion](../TDCSG/Family/SplitCubeThreshold.lean)
+
+If the positive width bound $\varepsilon$ is uniform and the word count
+may depend on the radius, a segment of infinite orbits of length at least
+$\varepsilon/2$ still exists at the critical radius. The longer base edge
+has that length bound, and a limit of those edges retains infinite orbits
+at all its points.
+[Split cube segment](../TDCSG/Family/SplitCubeSegment.lean) ·
+[Segment compactness](../TDCSG/CriticalRadius/SegmentAttainment.lean)
+
+A grid gives an explicit word bound when the word count may vary with the
+radius. Subdividing each face's parameter square into $k\times k$ cells
+and choosing a word at each cell center at radius $s$ gives a cover at
+radius $r$ whenever $s+1\le k(r-s)$. If cubes of width at least
+$\varepsilon$ exist with finite covers at all radii above $R$, then for
+every $r>R$ there is such a cube with at most
+$\bigl(\lfloor(R+1)/(r-R)\rfloor_{+}+1\bigr)^2$ words per face.
+Here $\lfloor\cdot\rfloor_{+}$ is the natural-number floor.
+[Mesh bound](../TDCSG/Family/SplitCubeMesh.lean)
+
+An orbit closure with nonempty interior at a radius $R$ gives a common
+positive width for split cubes at every $r>R$, with a word count that can
+depend on $r$. A fixed rotation factor gives reachable frames dense in a
+ball. Conjugating short shifts by these frames and taking a finite cover
+of the ball supplies the moves. Repetition gives a cube with width at
+least one tenth the radius of the ball. At a transcendental critical
+radius with such an orbit closure, every fixed word bound fails
+sufficiently close to the threshold for cubes of that width. The
+interior criterion applies to dense-coset walks, including the close-pair
+certificate giving positive-width split cubes at every radius above
+$1.623576492$ for order seven.
+[Scaling in a common ball](../TDCSG/Family/SplitCubeScale.lean) ·
+[Orbit closure with interior](../TDCSG/Family/OrbitBall.lean) ·
+[Dense-coset and order-seven applications](../TDCSG/Family/OrbitBallExamples.lean)
+
+## Derivation by formal smoothness
+
+The Lean construction of $D$ starts with
+`Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable` over
+$\mathbb Q(R)$. It composes with formal smoothness of the localization
+$\mathbb Q[X]\to\mathbb Q(R)$, where $X$ maps to $R$. Sending $X$ to
+$R+\epsilon$ gives the dual numbers $\mathbb R[\epsilon]/(\epsilon^2)$
+their $\mathbb Q[X]$-algebra structure. Formal smoothness lifts the identity
+on $\mathbb R$ through reduction modulo $\epsilon$. The $\epsilon$
+coefficient of the lift is a derivation and sends $R$ to $1$.
+[Lean construction](../TDCSG/Family/RealDerivation.lean)
+
+## Positive returns on compact polytopes (paper proof)
+
+Let $P$ be a nonempty finite union of compact planar polytopes given by
+inequalities $a\cdot x\le b$ with real algebraic normals $a$ and arbitrary
+real intercepts $b$. At the critical radius $R$, suppose every point of
+$P$ has a valid word from a finite family of global translations taking it
+back into $P$, and one real-valued additive height is strictly increased
+by every displacement. This implies algebraicity of $R$ even when
+returns land on the boundary. The maximum-height argument already gives an
+infinite orbit at $R$, so $R>0$.
+[Positive return criterion](positive-returns.md)
+
+If $R$ is transcendental, choose $D$ as above and replace each intercept
+$b$ by $b-tD(b)$ to obtain $P(t)$, starting with the nonempty pieces of
+$P$. A point $x$ of an original piece gives $x-tD(x)$ in its moved piece
+for all sufficiently small $t>0$. Tight inequalities remain equalities
+since $D(a)=0$, and slack inequalities remain strict. The moved pieces
+are uniformly bounded as $t\to0$. An
+unbounded sequence in one moved piece would, after passing to a
+subsequence and normalizing, give a unit direction $e$ with
+$a\cdot e\le 0$ for each normal of that piece. It would give an unbounded
+ray in the original nonempty piece.
+
+Suppose returns fail at radius $R-t_j/2$ at points $q_j\in P(t_j)$ with
+$t_j\to0^+$. Pass to a subsequence in one moved piece with $q_j\to x$.
+The point $x$ lies in the original piece. Then
+$q_j+t_jD(x)$ is in the original piece for large $j$. At every tight
+inequality at $x$, membership transfers exactly because
+$a\cdot D(x)=D(b)$, and slack inequalities hold by convergence. Choose
+a further subsequence using one return word, of algebraic displacement
+$d$, and one target piece for the corrected returns. The disk calculation
+above transfers the validity of that word to $q_j$ at radius $R-t_j/2$.
+The corrected returns converge to $x+d$ in the target piece, and
+$D(x+d)=D(x)$. Thus the same exact transfer at tight inequalities and
+convergence at slack inequalities put $q_j+d$ in the moved target piece.
+This contradicts failure of the return.
+
+The positive returns therefore persist on the nonempty $P(t)$ at
+$R-t/2$ for all sufficiently small $t>0$. Maximizing height in the
+intersection of a hypothetical finite orbit with $P(t)$ contradicts the
+existence of another positive return. The resulting infinite orbit
+contradicts criticality.
