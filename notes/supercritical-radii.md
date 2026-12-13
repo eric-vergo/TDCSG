@@ -132,6 +132,19 @@ margin needed for [arbitrary precision](../TDCSG/Supercritical/TranslationContra
 Choosing directions toward a target then gives [density on the core](../TDCSG/Supercritical/TranslationDensity.lean#L61)
 and the [explicit bound](../TDCSG/Supercritical/Existence.lean#L64).
 
+Three further comparisons give more information for specific orders.
+
+* For equal orders [eight, ten and twelve](../TDCSG/Supercritical/OtherOrders.lean#L29)
+  the first radius is strictly less than two. Hence $F<T$ in each case.
+* If both orders are positive multiples of five, [density holds at every radius
+  at least $S$](../TDCSG/Supercritical/OtherOrders.lean#L87). Taking powers recovers
+  both fivefold turns, so the larger orders can only enlarge the orbits. This
+  gives an upper bound for pairs such as $(10,15)$.
+* For an admissible pair with either order three,
+  [$T\ge2\sqrt3$](../TDCSG/Supercritical/OtherOrders.lean#L136). The other center
+  and its images under the third-turn rotation form an equilateral triangle.
+  Below this bound the other disk misses both of the rotated vertices.
+
 The sharper implication from universal infinitude at $r$ to
 [universal density at $s>r$](../TDCSG/Supercritical/Density.lean#L61) uses only
 the extra margin. Infinitely many reachable points fit into a bounded region,
@@ -182,6 +195,8 @@ lake build TDCSG.Supercritical.FiveEndpoint TDCSG.Supercritical.FirstRadius TDCS
 
 Lean's `#print axioms` for `five_properties_iff`, `allDense_necklaceRadius_five`,
 `superRadius_five` and `common_threshold` reported only `propext`,
-`Classical.choice` and `Quot.sound`. The checks concern the local Lean library.
+`Classical.choice` and `Quot.sound`. The [mixed-order referee report](proofs/referee-report-supercritical-orders.md)
+records additional checks, including empty and tangent overlaps.
+The checks concern the local Lean library.
 The published blueprint and the comparator challenge track their own revisions
 and statements.
