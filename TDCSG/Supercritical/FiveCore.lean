@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra
 -/
 module
 
-public import TDCSG.Supercritical.Necklace
+public import TDCSG.Supercritical.FiveExact
 public import TDCSG.CriticalRadius.FrameBall
 import TDCSG.Family.FiveFrameReturn
 
@@ -20,20 +20,13 @@ a single strict orbit closure.
 public section
 
 open Metric Set TDCSG.Family TDCSG.CriticalRadius TDCSG.Five TDCSG.Five.Cyc
-open scoped Real goldenRatio
 
 namespace TDCSG.Supercritical
 
 /-- The fivefold radius increment is strictly greater than half a unit. -/
 theorem half_lt_necklaceRadius_sub_criticalRadius :
     1 / 2 < necklaceRadius 5 - criticalRadius 5 := by
-  rw [necklaceRadius_five, criticalRadius_five, Real.goldenRatio]
-  have hs : √5 < 56 / 25 := by
-    rw [Real.sqrt_lt' (by norm_num)]
-    norm_num
-  have hlo : 53 / 40 < √(4 - √5) := Real.lt_sqrt_of_sq_lt (by linarith)
-  have hhi : √(3 + (1 + √5) / 2) < 43 / 20 := (Real.sqrt_lt' (by norm_num)).mpr (by linarith)
-  linarith
+  linarith [five_half_margin]
 
 /-- Every seed in the closed half-unit ball can approximate the full ball using
 only strictly interior moves at the fivefold necklace radius. -/
