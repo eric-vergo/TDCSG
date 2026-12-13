@@ -114,6 +114,8 @@ algebraicity remain open.
 [Order-seven classification](../TDCSG/Supercritical/SevenExact.lean) ·
 [Proof guide](proofs/supercritical-seven-exact.md)
 
+![The twelve strict-orbit vertices and the closed two-turn escape at order-seven contact](figures/radii/01-necklace.svg)
+
 1. **Reach a triangle.** Choose a point whose squared distance to the left
    center is within one unit of the infimum over the symmetrized orbit in
    the left disk. A nearest power turns it toward the positive real axis
@@ -157,6 +159,8 @@ algebraicity remain open.
    gives density at every larger radius.
    [Endpoint and transfer](../TDCSG/Supercritical/SevenExact.lean)
 
+![Four source triangles and their images inside the central ball, with the second test from the upper corner at contact](figures/radii/02-cover.svg)
+
 At $N_7$, strict interior turns leave the twelve vertices of the two
 heptagons in a single finite orbit. All twelve belong to the open union,
 and every other seed there has strict orbit closure equal to the closed
@@ -164,7 +168,8 @@ union. A seed outside the open union is fixed under strict turns. The
 closed-disk orbit is dense even at each of the twelve vertices and at
 seeds on the boundary of the union.
 [Strict endpoint classification](../TDCSG/Continuation/Seven.lean) ·
-[Independent review](proofs/referee-report-supercritical-seven.md)
+[Independent review](proofs/referee-report-supercritical-seven.md) ·
+[Radius plates and reproduction](figures/radii/README.md)
 
 ## Different orders
 
@@ -445,6 +450,8 @@ union. Both sufficient bounds include equality.
 [Active core proof guide](proofs/supercritical-active-core.md) ·
 [Independent review](proofs/referee-report-supercritical-scale.md)
 
+![The mixed-order active core at radius three halves, a finite cycle, and the schematic ordering of the equal-order thresholds](figures/radii/03-active-core.svg)
+
 ## Rescaling, spin parameters and the universal representation
 
 For distinct physical centers $a,b$ at distance $d$, normalize a physical radius
@@ -525,6 +532,9 @@ its algebraicity and the equal-order limits.
 The [order-seven referee report](proofs/referee-report-supercritical-seven.md)
 records integration, vertex certificates, downstream examples and kernel
 replay for the closed and strict classifications.
+The [plate review](proofs/referee-report-walls-phase.md#radius-plate-checks)
+records the byte-identical reproduction and independent checks of all
+three radius figures.
 The checks concern the local Lean library.
 The published blueprint and the comparator challenge track their own revisions
 and statements.

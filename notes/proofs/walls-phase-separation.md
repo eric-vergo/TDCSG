@@ -65,9 +65,9 @@ Thus every open seed has dense strict orbit.
 
 At orders [five](../../TDCSG/Continuation/Five.lean) and
 [seven](continuation-seven.md) the corollaries also hold at the exact
-threshold. The left centre lies in the open union and is not a polygon
-vertex, since its two centre distances are zero and two while the
-polygon radius lies strictly between those values.
+threshold. The left centre lies in the open union. Its distances to
+the two centres are zero and two, while the circumradius of each
+polygon lies strictly between those values.
 
 For any fixed point alphabet in the union with at least two logical
 symbols, the identity and one permutation already violate the

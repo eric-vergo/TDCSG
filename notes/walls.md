@@ -1538,9 +1538,57 @@ union has infinite orbit for $R<r<S$ remains open.
 [Point code theorems](../TDCSG/Walls/Triple.lean) ·
 [Independent review](proofs/referee-report-walls-triple.md)
 
+## 30. Prescribed rotations and point stabilizers
+
+Use the interior action with equal orders $n>1$ and common radius $r>0$.
+If the orbit of $p$ approaches the left centre and that centre has dense
+strict orbit, active words from $p$ can approximate every point in the
+closed union with any prescribed $n$th root of unity as linear part.
+In particular, the endpoints of active translations are dense.
+[Prescribed rotation](../TDCSG/Walls/PhaseSeparation.lean)
+
+For a strict target from the left centre, choose a path at a smaller
+radius. A full orbit path brings $p$ arbitrarily close to the centre.
+Insert a power of the left turn at the start of the smaller-radius path
+to correct the total linear part. This power fixes the centre and its
+entire correction uses radius zero. The missing radius gives enough
+room to replay the corrected path from the nearby point. The endpoint
+error equals the initial distance to the centre.
+
+Suppose $p$ has dense orbit and every element fixing another site $q$
+in the closed union also fixes $p$. This inclusion persists under
+common words by conjugation. A turn active at $p$ preserves the
+distance between the two sites. A noncentral point in the active disk
+moves, forcing the other site into that disk. A turn started at the
+centre preserves the distance also when the other site is fixed
+outside. Following a path into a punctured neighbourhood of the left
+centre now bounds the separation by $r$. Hence even an active turn
+at the centre admits replay at both sites. The dense set of translations
+from $p$ then puts the translate of the entire closed union by $q-p$
+inside that union. Compactness forces $q-p=0$ by maximizing projection
+in the direction of the translation.
+[Separation proof](proofs/walls-phase-separation.md)
+
+The hypotheses hold throughout the closed union strictly above the
+universal infinitude threshold for admissible equal orders. At orders
+five and seven they also hold at the exact endpoints. Given distinct
+sites, some permutation fixes either prescribed site and moves the
+other. For each fixed alphabet of at least two distinct point labels,
+the identity and one other permutation already suffice to violate the
+Knill–Laflamme equations. Repeated labels fail the identity test.
+The two permutations fit in some finite
+word ball. The bound can depend on the alphabet, since every fixed
+finite word ball admits arbitrarily large finite point alphabets.
+At $r=2$ the left centre has singleton strict orbit, and this proof
+leaves separation at that endpoint open.
+[Threshold and code results](../TDCSG/Walls/PhaseSeparationThreshold.lean) ·
+[Finite-budget codes](../TDCSG/Walls/FiniteErrors.lean) ·
+[Independent review](proofs/referee-report-walls-phase.md)
+
 <a id="28-verification"></a>
 <a id="29-verification"></a>
+<a id="30-verification"></a>
 
-## 30. Verification
+## 31. Verification
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md)
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md)

@@ -107,10 +107,9 @@ theorem eq_of_stabilizer_inclusion_seven (hr : necklaceRadius 7 ≤ r) (hp : p �
     ((allDense_necklaceRadius_seven.mono_radius (by decide) (by decide) (by decide)
       two_lt_necklaceRadius_seven.le hr).2 p hp) (strict_dense_leftCenter_seven hr) hq h
 
-open scoped Classical
-
 variable {ι : Type*} [Nontrivial ι] {P : ι → ℂ}
 
+open Classical in
 /-- Every point alphabet with two or more symbols fails the Knill–Laflamme
 equations for some family consisting of the identity and one permutation.
 Repeated sites fail even for the identity alone. -/
@@ -131,22 +130,26 @@ theorem exists_wordBall_not_kl_of_dense (hn : 1 < n) (hr : 0 < r)
     (ha : AllDense n n r (closedUnion r))
     (hc : closedUnion r ⊆ closure (strictOrbit n r leftCenter))
     (hP : ∀ i, P i ∈ closedUnion r) : ∃ B, ¬ FiniteErrors.KL (FiniteErrors.wordBall n r B) P := by
+  classical
   obtain ⟨g, hg⟩ := exists_not_kl_of_dense hn hr ha hc hP
   obtain ⟨B, hB⟩ := FiniteErrors.exists_subset_wordBall {1, g}
   exact ⟨B, fun h ↦ hg (h.mono hB)⟩
 
+open Classical in
 theorem exists_not_kl_of_superRadius_lt (hn : Admissible n n)
     (hr : superRadius n n < r) (hP : ∀ i, P i ∈ closedUnion r) :
     ∃ g : GG n n r r, ¬ FiniteErrors.KL {1, g} P :=
   exists_not_kl_of_dense (by linarith [hn.left_le]) (by linarith [two_le_superRadius hn])
     (allDense_of_superRadius_lt hn hr) (strict_dense_leftCenter_of_superRadius_lt hn hr) hP
 
+open Classical in
 theorem exists_not_kl_five (hr : necklaceRadius 5 ≤ r) (hP : ∀ i, P i ∈ closedUnion r) :
     ∃ g : GG 5 5 r r, ¬ FiniteErrors.KL {1, g} P :=
   exists_not_kl_of_dense (by decide) (by linarith [two_lt_necklaceRadius_five])
     (allDense_necklaceRadius_five.mono_radius (by decide) (by decide) (by decide)
       two_lt_necklaceRadius_five.le hr) (strict_dense_leftCenter_five hr) hP
 
+open Classical in
 theorem exists_not_kl_seven (hr : necklaceRadius 7 ≤ r) (hP : ∀ i, P i ∈ closedUnion r) :
     ∃ g : GG 7 7 r r, ¬ FiniteErrors.KL {1, g} P :=
   exists_not_kl_of_dense (by decide) (by linarith [two_lt_necklaceRadius_seven])

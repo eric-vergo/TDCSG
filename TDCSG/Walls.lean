@@ -111,6 +111,8 @@ public import TDCSG.Walls.PentagridRhomb
 public import TDCSG.Walls.PentagridTiling
 public import TDCSG.Walls.PentagridWalk
 public import TDCSG.Walls.PentagridWindow
+public import TDCSG.Walls.PhaseSeparation
+public import TDCSG.Walls.PhaseSeparationThreshold
 public import TDCSG.Walls.PlaneFoldLimits
 public import TDCSG.Walls.PlaneWave
 public import TDCSG.Walls.PortalBudgets
