@@ -28,7 +28,9 @@ open scoped Real
 
 namespace TDCSG.Family
 
-private theorem exists_wordFace_of_frameShift {n : ℕ} {s r : ℝ} {p u v w : ℂ}
+/-- A frame shift gives a translation word on a face whenever the radius margin covers
+the shift and the two sides. -/
+theorem exists_wordFace_of_frameShift {n : ℕ} {s r : ℝ} {p u v w : ℂ}
     (hu : FrameShift n s p u) (hmargin : ‖u‖ + ‖v‖ + ‖w‖ ≤ r - s) :
     ∃ A : List Letter, WordFace n r p u v w A := by
   obtain ⟨a, b, hf, hg⟩ := hu
