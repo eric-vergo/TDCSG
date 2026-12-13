@@ -65,21 +65,28 @@ private theorem coveredByLines_closure_range_of_finite_heights {a : ℕ → ℂ}
   obtain ⟨l, hl, u, hu⟩ := mem_iUnion₂.mp (hcover hx)
   exact ⟨l, hl, u, hu.symm⟩
 
+/-- Centres whose closure contains a disk of positive radius visit infinitely many
+parallel lines in every nonzero direction. -/
+theorem infinite_heights_of_closedBall_subset_closure_range {a : ℕ → ℂ} {x V : ℂ} {ε : ℝ}
+    (hε : 0 < ε) (hball : closedBall x ε ⊆ closure (range a)) (hV : V ≠ 0) :
+    (range fun i ↦ ((a i - p) / V).im).Infinite := by
+  intro hfin
+  have hline := coveredByLines_closure_range_of_finite_heights hV hfin
+  refine ((Ico_infinite Real.two_pi_pos).image
+    (injOn_circleMap_of_abs_sub_le' (c := x) hε.ne' (by rw [sub_zero]))) ?_
+  refine (hline.finite_inter_sphere x ε).subset ?_
+  rintro _ ⟨θ, -, rfl⟩
+  exact ⟨hball (circleMap_mem_closedBall x hε.le θ), circleMap_mem_sphere x hε.le θ⟩
+
 /-- A walk dense in a disk of positive radius visits infinitely many parallel
 lines in every unit direction. -/
 theorem HasDiskDenseSwitchWalk.hasInfiniteSwitchHeights (h : HasDiskDenseSwitchWalk n r s p c)
     (hrs : r < s) : HasInfiniteSwitchHeights n s p := by
   obtain ⟨a, d, ha, hd, hc, hactive, hstep, hball⟩ := h
-  refine ⟨a, d, ha.trans hd.symm, hc, fun i ↦ (hactive i).le, hstep, fun V hV hfin ↦ ?_⟩
-  have hV₀ := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
-  have hline := coveredByLines_closure_range_of_finite_heights hV₀ hfin
-  have hsub := (hball 0).trans (closure_mono (image_subset_range _ _))
-  have hpos := sub_pos.mpr hrs
-  refine ((Ico_infinite Real.two_pi_pos).image
-    (injOn_circleMap_of_abs_sub_le' (c := c) hpos.ne' (by rw [sub_zero]))) ?_
-  refine (hline.finite_inter_sphere c (s - r)).subset ?_
-  rintro _ ⟨θ, -, rfl⟩
-  exact ⟨hsub (circleMap_mem_closedBall c hpos.le θ), circleMap_mem_sphere c hpos.le θ⟩
+  refine ⟨a, d, ha.trans hd.symm, hc, fun i ↦ (hactive i).le, hstep, fun V hV ↦ ?_⟩
+  exact infinite_heights_of_closedBall_subset_closure_range (sub_pos.mpr hrs)
+    ((hball 0).trans (closure_mono (image_subset_range _ _)))
+    (norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero))
 
 /-- The same walk visits infinitely many lines after enlarging the disks. -/
 theorem HasInfiniteSwitchHeights.mono (h : HasInfiniteSwitchHeights n t p) (ht : t ≤ s) :

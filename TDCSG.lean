@@ -284,6 +284,7 @@ public import TDCSG.CriticalRadius.SwitchBridge
 public import TDCSG.CriticalRadius.SwitchComponent
 public import TDCSG.CriticalRadius.SwitchDisk
 public import TDCSG.CriticalRadius.SwitchDiskChains
+public import TDCSG.CriticalRadius.SwitchDiskExamples
 public import TDCSG.CriticalRadius.SwitchDiskReduction
 public import TDCSG.CriticalRadius.SwitchPredicates
 public import TDCSG.CriticalRadius.SwitchPrefix

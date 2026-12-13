@@ -118,3 +118,43 @@ through distinct minimal strict sets.
 [Four minimal strict sets](../TDCSG/CriticalRadius/DirectionComponents.lean) ·
 [Bounded chains](../TDCSG/CriticalRadius/DirectionLength.lean) ·
 [Lean switch-walk equivalences](../TDCSG/CriticalRadius/SwitchDiskChains.lean)
+
+## Certified examples
+
+At order five take the negative endpoint $-E$ of the critical chord.
+Two distinct linear parts give dense frame endpoints along the
+chord and provide independent arbitrarily short frame shifts at the
+exact critical radius. The left disk is active at $-E$. The closed
+switch component from the left centre gives a recurrent walk with
+infinitely many heights in every direction at the critical radius.
+At each larger radius $s$, a walk from the same seed and left centre
+has the disk of radius $s-r_c(5)$ about that centre in the closure
+of the left-labeled pulled-back centres in every tail.
+[Fivefold short shifts](../TDCSG/Family/FiveFrameReturn.lean) ·
+[Lean switch-walk examples](../TDCSG/CriticalRadius/SwitchDiskExamples.lean)
+
+A dense proper-height coset cover of an infinite switch walk gives
+one injective normalized ray with the same subgroup. Extract an
+injective ray from the original walk's states and translate its phase,
+pulled-back centres and coset representatives by the same amount to
+normalize the first vertex. The dense coset interior theorem gives a
+closed disk of positive radius inside the interior of the centre
+closure. Removing a finite prefix cannot remove any point of that
+interior from the tail closure. Otherwise a neighborhood of that point
+inside the centre closure would consist of finitely many prefix
+centres. Thus the same disk is contained in every tail closure, and
+this ray has infinitely many heights in every direction. At each
+larger radius the resulting independent short shifts give a recurrent
+disk-dense walk from the same seed and first physical centre. These
+larger-radius walks have their own witnesses, with no coset-cover
+condition.
+
+The disk-dense coset condition is equivalent to the original dense
+coset cover at the same radius. It holds at order seven and radius
+$1.623576492$. The eligible orders are $7$, $9$, $11$ and every order
+at least $13$. Each of them admits the strengthened walk at radius
+$13$.
+[Dense coset interior](../TDCSG/CriticalRadius/DenseCosetInterior.lean) ·
+[Order-seven certificate](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Eligible orders](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
+[Lean switch-walk examples](../TDCSG/CriticalRadius/SwitchDiskExamples.lean)
