@@ -18,7 +18,8 @@ between cosets and between prefixes.
 Every state in the closure of a recurrent limit ray has a stronger local property. In each
 neighbourhood, arbitrarily late blocks of the original ray of a fixed length have visits
 escaping every family of a given size. In particular this holds simultaneously on a compact
-set of split contacts enclosing the origin.
+set of split contacts enclosing the origin. On the recurrent ray itself, every block of
+a suitable fixed length has such a visit.
 -/
 
 @[expose] public section
@@ -173,6 +174,50 @@ theorem exists_window_escaping_family_cosets {n : ℕ} (hn : n ≠ 0)
   obtain ⟨l, hl⟩ := hcover i hi
   exact ⟨e l, by simpa using hl⟩
 
+/-- If the indices satisfying a predicate have bounded forward gaps on a block of
+sufficient length, their centres escape every family of a given size on that block. -/
+theorem exists_window_escaping_family_cosets_of_bounded_gap {n : ℕ} (hn : n ≠ 0)
+    (htr : ¬ IsAlgebraic ℚ (criticalRadius n)) (B : ℕ) (ι : Type*) [Finite ι] :
+    ∃ m : ℕ, ∀ {p : ℂ} {a c : ℕ → ℂ}, IsSwitchRay n (criticalRadius n) p a c →
+      ∀ (j : ℕ) (P : ℕ → Prop), (∀ i ≤ m, ∃ k ≤ B, P (j + (i + k))) →
+      ∀ (H : ι → AddSubgroup ℂ) (u : ι → ℂ) (f : ∀ i, H i →+ ℤ),
+      (∀ (i : ι) (C : ℤ) (R : ℝ), {z : H i | |f i z| ≤ C ∧ ‖(z : ℂ)‖ ≤ R}.Finite) →
+      ∃ k ≤ m + B, P (j + k) ∧ ∀ i, a (j + k) - u i ∉ H i := by
+  obtain ⟨D, hD, hmem⟩ := exists_finite_switch_displacements hn B
+  let : Finite D := hD.to_subtype
+  obtain ⟨m, hm⟩ := exists_window_escaping_family_cosets hn htr (ι × D)
+  refine ⟨m, ?_⟩
+  intro p a c h j P hgap H u f hproper
+  -- Escape from all short translates forces the next return to escape.
+  obtain ⟨i, hi, havoid⟩ := hm h j (fun t ↦ H t.1) (fun t ↦ u t.1 - (t.2 : ℂ))
+    (fun t ↦ f t.1) (fun t ↦ hproper t.1)
+  obtain ⟨k, hk, hP⟩ := hgap i hi
+  refine ⟨i + k, Nat.add_le_add hi hk, hP, fun l ↦ ?_⟩
+  have hv : a (j + i + k) - a (j + i) ∈ D :=
+    hmem (m := j + i + k) (fun i _ ↦ h.center i) (fun i _ ↦ h.step i)
+      (j + i) k hk le_rfl
+  have ha := havoid (l, ⟨_, hv⟩)
+  change a (j + i) - (u l - (a (j + i + k) - a (j + i))) ∉ H l at ha
+  rwa [show a (j + i) - (u l - (a (j + i + k) - a (j + i))) =
+    a (j + (i + k)) - u l by rw [← Nat.add_assoc]; abel] at ha
+
+/-- On a recurrent ray, visits near a state in its closure escape every family of a given
+size within every block of a fixed length. The family can vary with the block. -/
+theorem IsRecurrentSwitchRay.exists_window_escaping_family_cosets {n : ℕ} (hn : n ≠ 0)
+    {p : ℂ} {a c : ℕ → ℂ} (hr : IsRecurrentSwitchRay a c)
+    (h : IsSwitchRay n (criticalRadius n) p a c) (htr : ¬ IsAlgebraic ℚ (criticalRadius n))
+    {z : ℂ × ℂ} (hz : z ∈ closure (range fun i ↦ (p - a i, c i)))
+    {U : Set (ℂ × ℂ)} (hU : U ∈ 𝓝 z) (ι : Type*) [Finite ι] :
+    ∃ L : ℕ, ∀ (j : ℕ) (H : ι → AddSubgroup ℂ) (u : ι → ℂ) (f : ∀ i, H i →+ ℤ),
+      (∀ (i : ι) (B : ℤ) (R : ℝ), {w : H i | |f i w| ≤ B ∧ ‖(w : ℂ)‖ ≤ R}.Finite) →
+      ∃ k ≤ L, (p - a (j + k), c (j + k)) ∈ U ∧ ∀ i, a (j + k) - u i ∉ H i := by
+  obtain ⟨V, hsub, hV, hzV⟩ := mem_nhds_iff.mp hU
+  obtain ⟨B, hB⟩ := hr.bounded_gap_state hV hz hzV
+  obtain ⟨m, hm⟩ := exists_window_escaping_family_cosets_of_bounded_gap hn htr B ι
+  refine ⟨m + B, fun j ↦ hm h j (fun i ↦ (p - a i, c i) ∈ U) (fun i _ ↦ ?_)⟩
+  obtain ⟨k, hk, hvisit⟩ := hB (j + i)
+  exact ⟨k, hk, by rw [← Nat.add_assoc]; exact hsub hvisit⟩
+
 /-- Every labelled offset limit on a recurrent limit ray has local escape on the
 original ray. -/
 theorem IsSwitchRayLimit.escapesLocalCosets {n : ℕ} (hn : n ≠ 0)
@@ -184,9 +229,7 @@ theorem IsSwitchRayLimit.escapesLocalCosets {n : ℕ} (hn : n ≠ 0)
   obtain ⟨V, hsub, hV, hzV⟩ := mem_nhds_iff.mp hU
   obtain ⟨B, hB⟩ := hr.bounded_gap_state hV hz hzV
   choose k hk hvisit using hB
-  obtain ⟨D, hD, hmem⟩ := exists_finite_switch_displacements hn B
-  let : Finite D := hD.to_subtype
-  obtain ⟨m, hm⟩ := exists_window_escaping_family_cosets hn htr (Fin M × D)
+  obtain ⟨m, hm⟩ := exists_window_escaping_family_cosets_of_bounded_gap hn htr B (Fin M)
   refine ⟨m + B, fun N ↦ ?_⟩
   -- The first m + 1 chosen returns persist in an open set of sequences.
   let W (i : ℕ) := (fun x : ℕ → ℂ × ℂ ↦ (p - (x (i + k i)).1, (x (i + k i)).2)) ⁻¹' V
@@ -195,18 +238,28 @@ theorem IsSwitchRayLimit.escapesLocalCosets {n : ℕ} (hn : n ≠ 0)
       ((continuous_const.sub (continuous_apply _).fst).prodMk (continuous_apply _).snd)
   obtain ⟨_, hw, j, hj, rfl⟩ := mem_closure_iff.mp (hl N) _ hopen
     (mem_iInter₂.mpr fun i _ ↦ hvisit i)
-  refine ⟨j, hj, fun H u f hproper ↦ ?_⟩
-  -- Escape from all short translates forces the chosen return to escape.
-  obtain ⟨i, hi, havoid⟩ := hm h j (fun t ↦ H t.1) (fun t ↦ u t.1 - (t.2 : ℂ))
-    (fun t ↦ f t.1) (fun t ↦ hproper t.1)
-  refine ⟨i + k i, Nat.add_le_add hi (hk i), hsub (mem_iInter₂.mp hw i hi), fun l ↦ ?_⟩
-  have hv : a (j + i + k i) - a (j + i) ∈ D :=
-    hmem (m := j + i + k i) (fun i _ ↦ h.center i) (fun i _ ↦ h.step i)
-      (j + i) (k i) (hk i) le_rfl
-  have ha := havoid (l, ⟨_, hv⟩)
-  change a (j + i) - (u l - (a (j + i + k i) - a (j + i))) ∉ H l at ha
-  rwa [show a (j + i) - (u l - (a (j + i + k i) - a (j + i))) =
-    a (j + (i + k i)) - u l by rw [← Nat.add_assoc]; abel] at ha
+  refine ⟨j, hj, hm h j (fun i ↦ (p - a i, c i) ∈ U) (fun i hi ↦ ?_)⟩
+  exact ⟨k i, hk i, hsub (mem_iInter₂.mp hw i hi)⟩
+
+/-- A recurrent ray is a limit of its own late shifts. -/
+theorem IsRecurrentSwitchRay.isSwitchRayLimit {a c : ℕ → ℂ}
+    (hr : IsRecurrentSwitchRay a c) : IsSwitchRayLimit a c a c := by
+  intro j
+  refine mem_closure_iff.mpr fun U hU hu ↦ ?_
+  have hzero : (fun i ↦ (a i, c i)) ∈ range (switchRayShift a c) :=
+    ⟨0, funext fun i ↦ by simp [switchRayShift]⟩
+  obtain ⟨B, hB⟩ := hr hU ⟨_, hu, subset_closure hzero⟩
+  obtain ⟨k, _, hk⟩ := hB j
+  exact ⟨_, hk, j + k, Nat.le_add_right _ _, rfl⟩
+
+/-- On a recurrent critical ray at a transcendental radius, local escape holds at
+every state in the closure of this same ray. -/
+theorem IsRecurrentSwitchRay.escapesLocalCosets {n : ℕ} (hn : n ≠ 0)
+    {p : ℂ} {a c : ℕ → ℂ} (hr : IsRecurrentSwitchRay a c)
+    (h : IsSwitchRay n (criticalRadius n) p a c) (htr : ¬ IsAlgebraic ℚ (criticalRadius n))
+    {z : ℂ × ℂ} (hz : z ∈ closure (range fun i ↦ (p - a i, c i))) :
+    EscapesLocalCosets p a c z := by
+  exact hr.isSwitchRayLimit.escapesLocalCosets hn hr h htr hz
 
 /-- At a transcendental critical radius, a switch ray has a recurrent limit ray
 whose entire state closure has local escape on the original ray. -/
