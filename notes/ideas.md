@@ -260,6 +260,38 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    turns. The origin orbit is therefore finite and $g(n)<r_c(n)$ at those orders.
    [Finite lens cycles](../TDCSG/CriticalRadius/LensCycles.lean)
 
+   **Quantitative gap for $n=4m$ with $m$ odd.** Seek a constant $c>0$
+   with $r_c(n)^2-g(n)^2\ge c\theta^{10}$ for $\theta=2\pi/n$.
+   Write $\delta=r^2-g(n)^2$. The branching tests on an infinite-orbit
+   lens point $z$ give $|z|\le\sqrt\delta$ and
+   $|\operatorname{Re}z|=O(\theta\sqrt\delta+\delta)$. The latter bound
+   follows by expanding the two squared tests and using that their
+   opposite linear terms have real coefficient $1+O(\theta)$ and
+   imaginary coefficient $O(\theta)$.
+
+   In the finite enclosure $X\cup A(X)$ at $g(n)$, replace each
+   $v=h(1-u)\in X$ by the candidates $v\pm uz$ and each $Av$ by
+   $Av\pm\zeta uz$. Include their negatives and retain the candidates
+   in the lens at $r$. The affine maps $A$ and $J=-BA$ transport the
+   perturbations with the same root multipliers as the original
+   polygon. The remaining task is to verify that the other forward
+   and inverse lens turns either leave the lens or stay in this
+   finite set.
+
+   For a nonzero $v$, the squared test for the other turn at the base
+   point exceeds $g(n)^2$ by at least $2|v|^2$, using the sum identity
+   and the valid polygon turn. The perturbation to either test is
+   $O((\theta+|1-u|)\sqrt\delta+\delta)$. Since
+   $h\asymp\theta^2$ and $|1-u|\ge c_1\theta$ for $u\ne1$, this is
+   smaller than the base margin if $\sqrt\delta\le c_2\theta^5$.
+   At $Av$ the base norm is bounded below by a constant times
+   $\theta$, so the turn exclusion has a larger margin. At the
+   base point $v=0$, the reflected candidates cover both turns.
+   Checking the enclosure at the enlarged lens would give a
+   candidate lower-gap theorem to formalize in Lean.
+   [Branching tests](../TDCSG/CriticalRadius/LensBranch.lean) ·
+   [Polygon enclosure](../TDCSG/CriticalRadius/LensCycles.lean)
+
 6. **Asymptotic upper bounds.** For every order $n\ge25$, Lean proves
    $r_c(n)\le g(n)+272t^4$ and the algebraicity of the upper bound, where
    $q=\exp(-2\pi i/n)$ and $t=|1-q|$.
