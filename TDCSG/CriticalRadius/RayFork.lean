@@ -113,11 +113,11 @@ private theorem IsSwitchRay.exists_near_fork (hn : n ≠ 0) (h : IsSwitchRay n r
     linear_combination ht' t le_rfl - hstep
 
 /-- Extend each shift to integer indices, padding the missing past with the initial state. -/
-private def window (a c : ℕ → ℂ) (j : ℕ) (k : ℤ) : ℂ × ℂ :=
+def window (a c : ℕ → ℂ) (j : ℕ) (k : ℤ) : ℂ × ℂ :=
   (a ((j : ℤ) + k).toNat, c ((j : ℤ) + k).toNat)
 
 /-- The padding disappears from every fixed tail as the central index tends to infinity. -/
-private theorem limit_of_tendsto_window {s : ℕ → ℕ} {x : ℤ → ℂ × ℂ}
+theorem limit_of_tendsto_window {s : ℕ → ℕ} {x : ℤ → ℂ × ℂ}
     (hs : Tendsto s atTop atTop) (hx : Tendsto (window a c ∘ s) atTop (𝓝 x)) (j : ℤ) :
     IsSwitchRayLimit a c (fun i ↦ (x (j + i)).1) (fun i ↦ (x (j + i)).2) := by
   intro N
@@ -131,7 +131,8 @@ private theorem limit_of_tendsto_window {s : ℕ → ℕ} {x : ℤ → ℂ × �
   simp only [switchRayShift, window, show ((s m : ℤ) + j).toNat + i =
     ((s m : ℤ) + (j + i)).toNat by omega]
 
-private theorem IsSwitchRay.exists_window_limits (h : IsSwitchRay n r p a c)
+/-- Two sequences of windows admit a common subsequence converging at every integer index. -/
+theorem IsSwitchRay.exists_window_limits (h : IsSwitchRay n r p a c)
     (s t : ℕ → ℕ) :
     ∃ (x y : ℤ → ℂ × ℂ) (φ : ℕ → ℕ), StrictMono φ ∧
       Tendsto (window a c ∘ s ∘ φ) atTop (𝓝 x) ∧ Tendsto (window a c ∘ t ∘ φ) atTop (𝓝 y) := by

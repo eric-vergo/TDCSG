@@ -154,7 +154,9 @@ private theorem exists_max_cut {P : ℕ → Prop} (hP : {i | P i}.Finite) {j : �
   · intro h
     simp [signAt, h] at hsucc
 
-private def cutMember (n : ℕ) (s : ℝ) (q : ℂ) (a c : ℕ → ℂ) (i : ℕ) : Prop :=
+/-- A state remains active and its evaluation lies in the initial orbit at phase `q`
+and radius `s`. -/
+def cutMember (n : ℕ) (s : ℝ) (q : ℂ) (a c : ℕ → ℂ) (i : ℕ) : Prop :=
   dist q (a i) ≤ s ∧ c i + (q - a i) ∈ orbit n n s s (c 0 + (q - a 0))
 
 private theorem IsSwitchRay.exists_cut {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
@@ -393,18 +395,45 @@ private theorem IsSwitchRay.limit_window {n : ℕ} {r : ℝ} {p z d : ℂ} {a c 
     rw [dist_eq_norm]
     exact isClosed_Iic.mem_of_frequently_of_tendsto hclosed hnorm
 
-private theorem exists_good_cut_signs {P G : ℕ → Prop} {m k B : ℕ}
-    (hm : 2 * B < m) (hk : m ≤ k) (hmax : ∀ l, cutScore P l ≤ cutScore P k)
-    (hcard : ∀ S : Finset ℕ, S ⊆ Finset.Ico (k - m) (k + m) →
-      (∀ i ∈ S, ¬ G i) → S.card ≤ B) :
-    (∃ i, G i ∧ P i) ∧ ∃ i, G i ∧ ¬ P i := by
-  classical
+private theorem card_filter_of_max_cut {P : ℕ → Prop} [DecidablePred P] {m k : ℕ}
+    (hk : m ≤ k) (hmax : ∀ l, cutScore P l ≤ cutScore P k) :
+    m ≤ 2 * ((Finset.Ico (k - m) k).filter P).card ∧
+    m ≤ 2 * ((Finset.Ico k (k + m)).filter fun i ↦ ¬ P i).card := by
   have hleft : 0 ≤ ∑ i ∈ Finset.Ico (k - m) k, signAt P i := by
     rw [Finset.sum_Ico_eq_sub _ (Nat.sub_le _ _)]
     exact sub_nonneg.2 (hmax _)
   have hright : ∑ i ∈ Finset.Ico k (k + m), signAt P i ≤ 0 := by
     rw [Finset.sum_Ico_eq_sub _ (Nat.le_add_right _ _)]
     exact sub_nonpos.2 (hmax _)
+  have hneg (i : ℕ) : signAt (fun i ↦ ¬ P i) i = -signAt P i := by
+    by_cases hi : P i <;> simp [signAt, hi]
+  have hr := sum_signAt (P := fun i ↦ ¬ P i) (Finset.Ico k (k + m))
+  rw [Finset.sum_congr rfl (fun i _ ↦ hneg i), Finset.sum_neg_distrib, Nat.card_Ico] at hr
+  rw [sum_signAt, Nat.card_Ico] at hleft
+  omega
+
+open Classical in
+/-- A subcritical perturbation in a prescribed direction has an exit after any given
+prefix. In every symmetric window about this cut, at least half of the indices before it
+belong to the cut and at least half of those starting at it lie outside the cut. -/
+theorem IsSwitchRay.exists_balanced_cut {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
+    (h : IsSwitchRay n (criticalRadius n) p a c)
+    (hstrict : ∀ i, dist p (a i) < criticalRadius n) (v : ℂ) (j : ℕ) :
+    ∃ t : ℝ, 0 < t ∧ t < 1 / (j + 1 : ℝ) ∧ ∃ k ≥ j + 1,
+      criticalRadius n - t ^ 2 < ‖p - a k + t • v‖ ∧
+      let P := cutMember n (criticalRadius n - t ^ 2) (p + t • v) a c
+      ∀ m ≤ k, m ≤ 2 * ((Finset.Ico (k - m) k).filter P).card ∧
+        m ≤ 2 * ((Finset.Ico k (k + m)).filter fun i ↦ ¬ P i).card := by
+  obtain ⟨t, ht, ht', k, hk, hmax, hout⟩ := h.exists_cut hstrict v j
+  exact ⟨t, ht, ht', k, hk, hout, fun _ hm ↦ card_filter_of_max_cut hm hmax⟩
+
+private theorem exists_good_cut_signs {P G : ℕ → Prop} {m k B : ℕ}
+    (hm : 2 * B < m) (hk : m ≤ k) (hmax : ∀ l, cutScore P l ≤ cutScore P k)
+    (hcard : ∀ S : Finset ℕ, S ⊆ Finset.Ico (k - m) (k + m) →
+      (∀ i ∈ S, ¬ G i) → S.card ≤ B) :
+    (∃ i, G i ∧ P i) ∧ ∃ i, G i ∧ ¬ P i := by
+  classical
+  obtain ⟨hleft, hright⟩ := card_filter_of_max_cut hk hmax
   constructor
   · by_contra! hn
     let S := (Finset.Ico (k - m) k).filter P
@@ -413,9 +442,7 @@ private theorem exists_good_cut_signs {P G : ℕ → Prop} {m k B : ℕ}
       obtain ⟨hi', _⟩ := Finset.mem_filter.1 hi
       obtain ⟨h₁, h₂⟩ := Finset.mem_Ico.1 hi'
       exact Finset.mem_Ico.2 ⟨h₁, by omega⟩) (fun i hi hGi ↦ hn i hGi (Finset.mem_filter.1 hi).2)
-    rw [sum_signAt, Nat.card_Ico] at hleft
-    change 0 ≤ 2 * (S.card : ℤ) - ((k - (k - m) : ℕ) : ℤ) at hleft
-    omega
+    exact hm.not_ge (hleft.trans (Nat.mul_le_mul_left 2 hc))
   · by_contra! hn
     let S := (Finset.Ico k (k + m)).filter fun i ↦ ¬ P i
     have hc : S.card ≤ B := hcard S (by
@@ -423,13 +450,7 @@ private theorem exists_good_cut_signs {P G : ℕ → Prop} {m k B : ℕ}
       obtain ⟨hi', _⟩ := Finset.mem_filter.1 hi
       obtain ⟨h₁, h₂⟩ := Finset.mem_Ico.1 hi'
       exact Finset.mem_Ico.2 ⟨by omega, h₂⟩) (fun i hi hGi ↦ (Finset.mem_filter.1 hi).2 (hn i hGi))
-    have hneg (i : ℕ) : signAt (fun i ↦ ¬ P i) i = -signAt P i := by
-      by_cases hi : P i <;> simp [signAt, hi]
-    have hr := sum_signAt (P := fun i ↦ ¬ P i) (Finset.Ico k (k + m))
-    rw [Finset.sum_congr rfl (fun i _ ↦ hneg i), Finset.sum_neg_distrib, Nat.card_Ico] at hr
-    change -(∑ i ∈ Finset.Ico k (k + m), signAt P i) =
-      2 * (S.card : ℤ) - ((k + m - k : ℕ) : ℤ) at hr
-    omega
+    exact hm.not_ge (hright.trans (Nat.mul_le_mul_left 2 hc))
 
 private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d : ℂ}
     {a c : ℕ → ℂ} (h : IsSwitchRay n (criticalRadius n) p a c)
