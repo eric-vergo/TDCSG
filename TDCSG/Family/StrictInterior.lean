@@ -6,7 +6,6 @@ module
 
 public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.Family.InfiniteIsolation
-import TDCSG.Family.FrameSet
 import TDCSG.Family.PlaneReturnIsolation
 import TDCSG.Family.WordIsolation
 
@@ -64,25 +63,6 @@ private theorem subset_strictReachableFrames_of_active {q : ℂ}
     exact mem_iUnion₂.2 ⟨max s (dist (u * p + b) c), max_lt hs hlt,
       (hf.mono (le_max_left _ _)).step hc (mem_closedBall.2 (le_max_right _ _))⟩
 
-private theorem exists_diskTests_of_frame_mem_closedBall {f : ℂ × ℂ} {c : ℂ}
-    (hf : ReachableFrame n r p f) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
-    (hp : f.1 * p + f.2 ∈ closedBall c r) :
-    ∃ T : Finset (GG n n r r × ({leftCenter, rightCenter} : Set ℂ)), ∀ q : ℂ,
-      (∀ t ∈ T, t ∈ diskTestSignature n r p ↔ t ∈ diskTestSignature n r q) →
-      f.1 * q + f.2 ∈ closedBall c r := by
-  obtain ⟨w, hw, hglob, _⟩ := exists_word_of_reachableFrame hf
-  obtain ⟨l, hl⟩ : ∃ l : Letter, l.center = c := by
-    rcases hc with rfl | rfl
-    · exact ⟨.a, rfl⟩
-    · exact ⟨.b, rfl⟩
-  obtain ⟨T, hT⟩ := exists_wordTests n r (w ++ [l]) 1
-  have hpw : WordValid n r (w ++ [l]) p p :=
-    wordValid_snoc_self_iff.2 ⟨hw, by simpa only [hglob, hl] using hp⟩
-  refine ⟨T, fun q hq ↦ ?_⟩
-  have hqtests : WordValid n r (w ++ [l]) q q :=
-    (hT q).2 fun t ht ↦ (hq t ht).1 ((hT p).1 hpw t ht)
-  simpa only [hglob, hl] using (wordValid_snoc_self_iff.1 hqtests).2
-
 /-- Every neighborhood of a seed that has a finite strict orbit and is not finitely isolated
 contains an open ball on which the full orbit size is at most the order times the strict orbit
 size of the original seed. -/
@@ -109,8 +89,8 @@ theorem mem_closure_interior_encard_orbit_le_of_not_finitelyIsolated (hn : n ≠
   let A : Set ((ℂ × ℂ) × ℂ) := (F ×ˢ C) ∩ {t | dist (t.1.1 * p + t.1.2) t.2 = r}
   have hFC : (F ×ˢ C).Finite := hF.prod ((finite_singleton rightCenter).insert leftCenter)
   let : Fintype A := ((hFC.subset inter_subset_left) : A.Finite).fintype
-  choose T hT using fun t : A ↦
-    exists_diskTests_of_frame_mem_closedBall (hreach t.2.1.1) t.2.1.2
+  choose T hTp hT using fun t : A ↦
+    exists_positive_diskTests_of_frame_mem_closedBall (hreach t.2.1.1) t.2.1.2
       (mem_closedBall.2 (le_of_eq t.2.2))
   have hexists (W : Finset (GG n n r r × C)) :
       ∃ z : ℂ, z ≠ p ∧ ∀ t ∈ W, t ∈ diskTestSignature n r p ↔ t ∈ diskTestSignature n r z := by
@@ -130,7 +110,7 @@ theorem mem_closure_interior_encard_orbit_le_of_not_finitelyIsolated (hn : n ≠
     rcases eq_or_lt_of_le hle with heq | hlt
     · let a : A := ⟨t, ht.1, heq.symm⟩
       have hzmem := mem_closedBall.1 (hT a z fun t' ht' ↦
-        hz t' (Finset.mem_biUnion.2 ⟨a, Finset.mem_univ a, ht'⟩))
+        (hz t' (Finset.mem_biUnion.2 ⟨a, Finset.mem_univ a, ht'⟩)).1 (hTp a ht'))
       change dist (t.1.1 * z + t.1.2) t.2 ≤ r at hzmem
       rw [hdist] at heq hzmem ⊢
       exact haway _ heq.symm hzmem

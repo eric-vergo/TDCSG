@@ -177,6 +177,7 @@ public import TDCSG.Family.Hopf
 public import TDCSG.Family.InfiniteIsolation
 public import TDCSG.Family.IsolatedExamples
 public import TDCSG.Family.IsolatedOrbits
+public import TDCSG.Family.IsolationContacts
 public import TDCSG.Family.IsolationSpectrum
 public import TDCSG.Family.NestedBound
 public import TDCSG.Family.NestedLift
@@ -197,6 +198,7 @@ public import TDCSG.Family.SpinLift
 public import TDCSG.Family.SpinMatrix
 public import TDCSG.Family.SpinPath
 public import TDCSG.Family.SpinSplitting
+public import TDCSG.Family.StrictInterior
 public import TDCSG.Family.StripIsolation
 public import TDCSG.Family.TileWord
 public import TDCSG.Family.Universal

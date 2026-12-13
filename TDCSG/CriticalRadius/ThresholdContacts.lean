@@ -104,6 +104,32 @@ theorem isLeast_enclosing_radius_frameTestCenters (hn : n ≠ 0)
   exact frameThreshold_le_of_mem ⟨q, hp.trans_le (encard_le_encard
     (reachableFrames_subset_of_frameTestCenters_subset_closedBall hn hq))⟩
 
+/-- The center of a minimum enclosing disk of a compact subset of the rotation field lies
+in that field, and the disk has a contact. -/
+theorem exists_contact_and_mem_cyclotomicField_of_isLeast_enclosing_radius
+    {S : Set ℂ} (hS : IsCompact S) (hsub : S ⊆ closedBall p r) (hfield : S ⊆ cyclotomicField n)
+    (hleast : IsLeast {s : ℝ | ∃ q : ℂ, S ⊆ closedBall q s} r) :
+    ∃ a ∈ S ∩ sphere p r, p ∈ cyclotomicField n := by
+  rcases le_or_gt r 0 with hr | hr
+  · have hne : S.Nonempty := by
+      by_contra h
+      have hle : r ≤ r - 1 := hleast.2 ⟨p, by
+        rw [not_nonempty_iff_eq_empty.mp h]
+        exact empty_subset _⟩
+      exact (sub_lt_self _ zero_lt_one).not_ge hle
+    obtain ⟨a, ha⟩ := hne
+    have hdist := mem_closedBall.1 (hsub ha)
+    have heq : a = p := dist_eq_zero.1 (le_antisymm (hdist.trans hr) dist_nonneg)
+    exact ⟨a, ⟨ha, mem_sphere.2 (le_antisymm hdist (hr.trans dist_nonneg))⟩, heq ▸ hfield ha⟩
+  rcases exists_antipodal_pair_or_three_contacts_of_isLeast_enclosing_radius
+    hS hr hsub hleast with
+    ⟨a, ha, b, hb, hanti⟩ | ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩
+  · have heq : p = (a + b) / 2 := by rw [hanti]; ring
+    exact ⟨a, ha, heq ▸ (cyclotomicField n).div_mem (add_mem (hfield ha.1) (hfield hb.1))
+      (natCast_mem _ 2)⟩
+  · exact ⟨a, ha, center_mem_of_three_points (fun _ hx ↦ conj_mem_cyclotomicField hx)
+      (hfield ha.1) (hfield hb.1) (hfield hc.1) hab hac hbc ha.2 hb.2 hc.2⟩
+
 private theorem exists_contact_and_mem_cyclotomicField_of_attains_frameThreshold
     (hn : (infiniteRadii n).Nonempty)
     (hp : (k + 1 : ℕ) < (reachableFrames n (frameThreshold n k) p).encard) :
@@ -111,33 +137,12 @@ private theorem exists_contact_and_mem_cyclotomicField_of_attains_frameThreshold
       p ∈ cyclotomicField n := by
   let r := frameThreshold n k
   have hn' := order_ne_zero_of_nonempty hn
-  have hleast := isLeast_enclosing_radius_frameTestCenters hn' hp
+  have hfin := finite_frameTestCenters (p := p) hn' (frameThreshold_lt_criticalRadius hn k)
   have hsub : frameTestCenters n r p ⊆ closedBall p r :=
     (frameTestCenters_subset_activeCenters hn').trans (activeCenters_subset_closedBall hn')
-  rcases le_or_gt r 0 with hr | hr
-  · have hne : (frameTestCenters n r p).Nonempty := by
-      by_contra h
-      have hle : r ≤ r - 1 := hleast.2 ⟨p, by
-        rw [show frameTestCenters n r p = ∅ from not_nonempty_iff_eq_empty.mp h]
-        exact empty_subset _⟩
-      exact (sub_lt_self _ zero_lt_one).not_ge hle
-    obtain ⟨a, ha⟩ := hne
-    have hdist := mem_closedBall.1 (hsub ha)
-    have heq : a = p := dist_eq_zero.1 (le_antisymm (hdist.trans hr) dist_nonneg)
-    exact ⟨a, ⟨ha, mem_sphere.2 (le_antisymm hdist (hr.trans dist_nonneg))⟩,
-      heq ▸ mem_cyclotomicField_of_mem_frameTestCenters ha⟩
-  have hfin := finite_frameTestCenters (p := p) hn' (frameThreshold_lt_criticalRadius hn k)
-  have hmem {a : ℂ} (ha : a ∈ frameTestCenters n r p ∩ sphere p r) :
-      a ∈ cyclotomicField n :=
-    mem_cyclotomicField_of_mem_frameTestCenters ha.1
-  rcases exists_antipodal_pair_or_three_contacts_of_isLeast_enclosing_radius
-    hfin.isCompact hr hsub hleast with
-    ⟨a, ha, b, hb, hanti⟩ | ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩
-  · have heq : p = (a + b) / 2 := by rw [hanti]; ring
-    exact ⟨a, ha, heq ▸ (cyclotomicField n).div_mem (add_mem (hmem ha) (hmem hb))
-      (natCast_mem _ 2)⟩
-  · exact ⟨a, ha, center_mem_of_three_points (fun _ hx ↦ conj_mem_cyclotomicField hx)
-      (hmem ha) (hmem hb) (hmem hc) hab hac hbc ha.2 hb.2 hc.2⟩
+  exact exists_contact_and_mem_cyclotomicField_of_isLeast_enclosing_radius hfin.isCompact hsub
+    (fun _ ↦ mem_cyclotomicField_of_mem_frameTestCenters)
+    (isLeast_enclosing_radius_frameTestCenters hn' hp)
 
 /-- Every seed attaining a frame threshold belongs to the rotation field. -/
 theorem mem_cyclotomicField_of_attains_frameThreshold (hn : (infiniteRadii n).Nonempty)

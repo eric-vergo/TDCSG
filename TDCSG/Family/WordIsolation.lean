@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.Family.FiniteTests
+import TDCSG.Family.FrameSet
 
 /-!
 # Finite isolation at the least radius of a word
@@ -19,6 +20,8 @@ open Equiv Metric Set
 open scoped Real
 
 namespace TDCSG.Family
+
+open CriticalRadius
 
 private noncomputable def wordRadius (n : ℕ) : List Letter → ℂ → ℝ
   | [], _ => 0
@@ -81,6 +84,29 @@ theorem exists_wordTests (n : ℕ) (r : ℝ) (w : List Letter) (g : GG n n r r) 
     · rintro ⟨h, hv⟩
       rw [he h] at hv
       exact ⟨h, h, hv⟩
+
+/-- Finitely many tests positive at the seed ensure that a reachable frame sends any seed
+passing the same tests into the specified disk. -/
+theorem exists_positive_diskTests_of_frame_mem_closedBall {n : ℕ} {r : ℝ} {p : ℂ}
+    {f : ℂ × ℂ} {c : ℂ}
+    (hf : ReachableFrame n r p f) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hp : f.1 * p + f.2 ∈ closedBall c r) :
+    ∃ T : Finset (GG n n r r × ({leftCenter, rightCenter} : Set ℂ)),
+      (T : Set _) ⊆ diskTestSignature n r p ∧
+      ∀ q : ℂ, (T : Set _) ⊆ diskTestSignature n r q →
+        f.1 * q + f.2 ∈ closedBall c r := by
+  obtain ⟨w, hw, hglob, _⟩ := exists_word_of_reachableFrame hf
+  obtain ⟨l, hl⟩ : ∃ l : Letter, l.center = c := by
+    rcases hc with rfl | rfl
+    · exact ⟨.a, rfl⟩
+    · exact ⟨.b, rfl⟩
+  obtain ⟨T, hT⟩ := exists_wordTests n r (w ++ [l]) 1
+  have hpw : WordValid n r (w ++ [l]) p p :=
+    wordValid_snoc_self_iff.2 ⟨hw, by simpa only [hglob, hl] using hp⟩
+  refine ⟨T, (hT p).1 hpw, fun q hq ↦ ?_⟩
+  have hqtests : WordValid n r (w ++ [l]) q q :=
+    (hT q).2 fun _ ht ↦ hq ht
+  simpa only [hglob, hl] using (wordValid_snoc_self_iff.1 hqtests).2
 
 /-- The least feasible radius of a word in a gap has an isolated seed valid for that word. -/
 theorem exists_finitelyIsolated_and_wordValid_of_word_gap {n : ℕ} (_hn : n ≠ 0) {a b : ℝ}
