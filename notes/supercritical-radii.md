@@ -164,7 +164,7 @@ diameter stays outside the other disk. This [obstructs universal infinitude](../
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
 
-## Rescaling and open questions
+## Rescaling, spin parameters and the universal representation
 
 For distinct physical centers $a,b$ at distance $d$, normalize a physical radius
 $\rho$ to $r=2\rho/d$. The [three domains](../TDCSG/Supercritical/Family.lean#L62)
@@ -173,6 +173,33 @@ Multiply every normalized threshold by $d/2$ for the
 [physical threshold](../TDCSG/Supercritical/FamilyThresholds.lean#L51).
 The [spin formulation](../TDCSG/Supercritical/FamilyThresholds.lean#L94)
 restricts the four corresponding sets of universal parameters to fixed turn orders.
+
+If the radii differ, the [normalized finite-order family](../TDCSG/Family/Universal.lean#L102)
+has two continuous ratios $2\rho_1/d,2\rho_2/d$ and two discrete orders $m,n$.
+The thresholds above follow the equal-radius line. The larger spin family allows
+arbitrary rotation angles. Each complex parameter $w$ gives radius $|w|^2$ and,
+for $w\ne0$, rotation multiplier $(w/|w|)^2$. The finite-order encoding is
+$w=\sqrt r\exp(-\pi i/n)$ for positive order $n$.
+
+At a fixed center $c$, [real parameters give precisely the identity](../TDCSG/Supercritical/Universal.lean#L44).
+Otherwise the rightmost moving point is $c+|w|^2$, and its image is $c+w^2$.
+Thus a nonidentity turn determines $w$ up to sign. Apply the rule independently
+on the left and right to [compare ordered generators](../TDCSG/Supercritical/Universal.lean#L103).
+This comparison fixes the coordinates and the generator labels. It leaves abstract
+group isomorphism as a separate question.
+
+The [universal representation](../TDCSG/Family/UniversalLinear.lean#L47) acts on
+finitely supported complex vectors with one basis vector for each parameter pair
+and point of the plane. Fix the parameters and start from the basis vector at a
+seed. The span of all its images, called its cyclic span, has one independent
+basis vector per reachable point. For an admissible encoded pair at $r\ge0$,
+[some seed in the closed union](../TDCSG/Supercritical/Universal.lean#L113)
+has an infinite-dimensional cyclic span exactly when $r\ge F$.
+[Every seed there](../TDCSG/Supercritical/Universal.lean#L121) has one exactly
+when $r\ge T$. The [fivefold slice](../TDCSG/Supercritical/Universal.lean#L131)
+gives the distinct values $R$ and $S$ above.
+
+## Open questions
 
 1. For general admissible orders, does one orbit become dense at $T$ itself?
    Does every orbit? The proof using an extra margin leaves both questions open
@@ -191,10 +218,12 @@ The Lean targets below built locally with the pinned toolchain.
 
 ```sh
 lake build TDCSG.Supercritical.FiveEndpoint TDCSG.Supercritical.FirstRadius TDCSG.Supercritical.FamilyThresholds
+lake build TDCSG.Supercritical.Universal
 ```
 
 Lean's `#print axioms` for `five_properties_iff`, `allDense_necklaceRadius_five`,
-`superRadius_five` and `common_threshold` reported only `propext`,
+`superRadius_five`, `common_threshold`, `ordered_generators_eq_iff` and
+`five_cyclicSpan_thresholds` reported only `propext`,
 `Classical.choice` and `Quot.sound`. The [mixed-order referee report](proofs/referee-report-supercritical-orders.md)
 records additional checks, including empty and tangent overlaps.
 The checks concern the local Lean library.

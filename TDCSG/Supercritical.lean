@@ -35,3 +35,4 @@ public import TDCSG.Supercritical.Thresholds
 public import TDCSG.Supercritical.TranslationContraction
 public import TDCSG.Supercritical.TranslationDensity
 public import TDCSG.Supercritical.Translations
+public import TDCSG.Supercritical.Universal
