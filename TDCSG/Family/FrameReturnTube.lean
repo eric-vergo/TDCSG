@@ -4,8 +4,10 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.Family.FrameReturn
 import TDCSG.CriticalRadius.HeightField
+import TDCSG.CriticalRadius.LineDichotomy
 import TDCSG.CriticalRadius.SmallFrameRank
 import TDCSG.Family.RepeatWord
 import TDCSG.Family.SegmentLine
@@ -225,6 +227,128 @@ theorem closedBall_subset_closure_orbit_of_forall_gt_hasNonrealFrameReturns
   closedBall_subset_closure_orbit_of_forall_gt_hasSmallFrameBasis
     (order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩)
     (fun _ hs ↦ hasSmallFrameBasis_of_forall_gt_hasNonrealFrameReturns hx h hs) hy ht
+
+private theorem exists_finite_near_frames (hx : (orbit n n R R x).Infinite) (hδ : 0 < δ) :
+    ∃ F : Finset (ℂ × ℂ), (↑F : Set (ℂ × ℂ)) ⊆ reachableFrames n R x ∧
+      ∀ α b, ReachableFrame n R x (α, b) → ∃ c, (α, c) ∈ F ∧ ‖b - c‖ < δ := by
+  classical
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+  have hcompact : IsCompact (diskUnion R R) :=
+    (isCompact_closedBall _ _).union (isCompact_closedBall _ _)
+  obtain ⟨B, -, hB, hcover⟩ := (hcompact.insert x).finite_cover_balls (half_pos hδ)
+  let A := reachableFrames n R x
+  let eval (f : A) := f.1.1 * x + f.1.2
+  have hnear (f : A) : ∃ p ∈ B, eval f ∈ ball p (δ / 2) := by
+    have hf : ReachableFrame n R x f.1 := f.2
+    obtain ⟨g, hg, he⟩ := hf.eval_mem_orbit
+    have hm : eval f ∈ insert x (diskUnion R R) := by
+      by_cases h : x ∈ diskUnion R R
+      · exact .inr (by rw [show eval f = g x from he.symm]; exact apply_mem_diskUnion hg h)
+      · exact .inl (he.symm.trans (apply_eq_of_notMem_diskUnion hg h))
+    obtain ⟨p, hp, hmem⟩ := mem_iUnion₂.mp (hcover hm)
+    exact ⟨p, hp, hmem⟩
+  choose p hp hd using hnear
+  let label (f : A) := (f.1.1, p f)
+  have hlabel : (range label).Finite := by
+    refine (((Polynomial.nthRootsFinset n (1 : ℂ)).finite_toSet).prod hB).subset ?_
+    rintro _ ⟨f, rfl⟩
+    have hf : ReachableFrame n R x f.1 := f.2
+    exact ⟨(Polynomial.mem_nthRootsFinset (Nat.pos_of_ne_zero hn) _).mpr
+      (hf.pow_fst_eq_one hn), hp f⟩
+  let : Finite (range label) := hlabel.to_subtype
+  let rep (l : range label) := (rangeSplitting label l).1
+  have hF := finite_range rep
+  refine ⟨hF.toFinset, ?_, fun α b hf ↦ ?_⟩
+  · rw [hF.coe_toFinset]
+    exact range_subset_iff.mpr fun l ↦ (rangeSplitting label l).2
+  let f : A := ⟨(α, b), hf⟩
+  let l := rangeFactorization label f
+  let g := rangeSplitting label l
+  have he : label g = label f := apply_rangeSplitting label l
+  have ha : g.1.1 = α := congrArg Prod.fst he
+  have hp' : p g = p f := congrArg Prod.snd he
+  refine ⟨g.1.2, hF.mem_toFinset.mpr ⟨l, Prod.ext ha rfl⟩, ?_⟩
+  have hdist : dist (eval f) (eval g) < δ := calc
+    _ ≤ dist (eval f) (p f) + dist (p f) (eval g) := dist_triangle _ _ _
+    _ < δ / 2 + δ / 2 := add_lt_add (mem_ball.mp (hd f))
+      (by rw [← hp', dist_comm]; exact mem_ball.mp (hd g))
+    _ = δ := add_halves _
+  change dist (α * x + b) (g.1.1 * x + g.1.2) < δ at hdist
+  rwa [ha, dist_eq_norm, add_sub_add_left_eq_sub] at hdist
+
+/-- Failure of independent small shifts puts the entire orbit closure on finitely many
+images of a single line through the seed under reachable frames. -/
+theorem exists_frame_lines_of_not_hasSmallFrameBasis (hx : (orbit n n R R x).Infinite)
+    (hb : ¬ HasSmallFrameBasis n R x) :
+    ∃ (V : ℂ) (F : Finset (ℂ × ℂ)), ‖V‖ = 1 ∧ IsAlgebraic ℚ V ∧
+      (↑F : Set (ℂ × ℂ)) ⊆ reachableFrames n R x ∧
+      ∀ y ∈ closure (orbit n n R R x), ∃ f ∈ F, ∃ t : ℝ, y = f.1 * (x + t * V) + f.2 := by
+  classical
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+  obtain ⟨V, δ, hV, hδ, hdir⟩ := exists_direction_of_not_hasSmallFrameBasis hn hx hb
+  obtain ⟨a, c, hzero, ha, hc, hactive, hstep, -⟩ :=
+    exists_infinite_switch_walk_of_infinite_orbit hn hx
+  have hfin := finite_switch_heights hδ hdir hc hactive
+    (reachableFrame_of_normalized_switch_walk hn hzero hc hactive hstep)
+  have hVa := isAlgebraic_direction_of_parallel_slices hn hV ha hc hstep hfin
+  have hV₀ := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
+  obtain ⟨F, hF, hnear⟩ := exists_finite_near_frames hx hδ
+  let L (f : ℂ × ℂ) := realAffineLine (f.1 * x + f.2, f.1 * V)
+  have hcover : orbit n n R R x ⊆ ⋃ f ∈ F, L f := by
+    rw [← image_reachableFrames_eq_orbit hn]
+    rintro _ ⟨⟨α, b⟩, hf, rfl⟩
+    obtain ⟨d, hd, hbd⟩ := hnear α b hf
+    have hα : ‖α‖ = 1 := norm_eq_one_of_pow_eq_one (ReachableFrame.pow_fst_eq_one hf hn) hn
+    have hα₀ := norm_ne_zero_iff.mp (hα.trans_ne one_ne_zero)
+    let u := (b - d) / α
+    have hu : FrameShift n R x u := by
+      refine ⟨α, d, hF hd, ?_⟩
+      dsimp only [u]
+      rwa [mul_div_cancel₀ _ hα₀, add_sub_cancel]
+    have him := hdir u hu (by rwa [show u = (b - d) / α from rfl, norm_div, hα, div_one])
+    have he : ((u / V).re : ℂ) = u / V := by
+      simpa only [him, ofReal_zero, zero_mul, add_zero] using re_add_im (u / V)
+    refine mem_iUnion₂.mpr ⟨(α, d), hd, (u / V).re, ?_⟩
+    change α * x + d + ((u / V).re : ℂ) * (α * V) = α * x + b
+    rw [he, mul_comm α V, ← mul_assoc, div_mul_cancel₀ _ hV₀,
+      show u = (b - d) / α from rfl, div_mul_cancel₀ _ hα₀, add_assoc, add_sub_cancel]
+  have hclosed : IsClosed (⋃ f ∈ F, L f) :=
+    isClosed_biUnion_finset fun _ _ ↦ isClosed_realAffineLine _
+  refine ⟨V, F, hV, hVa, hF, fun y hy ↦ ?_⟩
+  obtain ⟨f, hf, t, rfl⟩ := mem_iUnion₂.mp (closure_minimal hcover hclosed hy)
+  refine ⟨f, hf, t, ?_⟩
+  change f.1 * x + f.2 + (t : ℂ) * (f.1 * V) = _
+  ring
+
+/-- In the absence of independent small shifts, finitely many lines cover the orbit
+closure at the same radius. -/
+theorem coveredByLines_closure_orbit_of_not_hasSmallFrameBasis
+    (hx : (orbit n n R R x).Infinite) (hb : ¬ HasSmallFrameBasis n R x) :
+    CoveredByLines (closure (orbit n n R R x)) := by
+  classical
+  obtain ⟨V, F, -, -, -, h⟩ := exists_frame_lines_of_not_hasSmallFrameBasis hx hb
+  let L (f : ℂ × ℂ) := (f.1 * x + f.2, f.1 * V)
+  refine ⟨F.image L, fun y hy ↦ ?_⟩
+  obtain ⟨f, hf, t, rfl⟩ := h y hy
+  refine ⟨L f, Finset.mem_image_of_mem _ hf, t, ?_⟩
+  dsimp only [L]
+  ring
+
+/-- At any infinite seed either finitely many lines cover all points approximable at
+every larger radius, or the orbit closures contain the full tubes about those points. -/
+theorem coveredByLines_or_closedBall_subset_closure_orbit (hx : (orbit n n R R x).Infinite) :
+    CoveredByLines {y | ∀ s > R, y ∈ closure (orbit n n s s x)} ∨
+      ∀ y, (∀ s > R, y ∈ closure (orbit n n s s x)) →
+        ∀ t > R, closedBall y (t - R) ⊆ closure (orbit n n t t x) := by
+  by_cases hb : ∀ s > R, HasSmallFrameBasis n s x
+  · have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+    exact .inr fun _ hy _ ht ↦ closedBall_subset_closure_orbit_of_forall_gt_hasSmallFrameBasis
+      hn hb hy ht
+  · push Not at hb
+    obtain ⟨s, hs, hbad⟩ := hb
+    obtain ⟨T, hT⟩ := coveredByLines_closure_orbit_of_not_hasSmallFrameBasis
+      (hx.mono (orbit_mono n n hs.le hs.le x)) hbad
+    exact .inl ⟨T, fun y hy ↦ hT y (hy s hs)⟩
 
 end TDCSG.Family
 
