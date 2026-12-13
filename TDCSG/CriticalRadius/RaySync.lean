@@ -105,32 +105,43 @@ theorem IsSwitchRay.exists_not_resynchronizes_of_pair {n : ℕ} (hn : n ≠ 0) {
     v + k, hv.trans (Nat.le_add_right _ _), hd', hlabel⟩
   exact (Nat.lt_add_of_pos_right hm).not_ge (hmax _ hu')
 
-/-- In every tail of a critical switch ray there are arbitrarily close distinct starts
-with the same physical label that cannot resynchronize at the midpoint radius. -/
-theorem IsSwitchRay.exists_not_resynchronizes {n : ℕ} (hn : n ≠ 0) {p : ℂ} {a c : ℕ → ℂ}
-    (h : IsSwitchRay n (criticalRadius n) p a c) (N : ℕ) (ε : ℝ) (hε : 0 < ε) :
-    ∃ i j, N ≤ i ∧ N ≤ j ∧ a i ≠ a j ∧ dist (a i) (a j) < ε ∧ c i = c j ∧
-      ¬ SwitchRayResynchronizes (criticalRadius n) p a c i j := by
+/-- Any finite colouring gives arbitrarily close distinct starts of the same colour
+and physical label, even after discarding a finite prefix. -/
+theorem IsSwitchRay.exists_close_starts {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    (h : IsSwitchRay n r p a c) {ι : Type*} {l : ℕ → ι} (hl : (range l).Finite)
+    (N : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ i j, N ≤ i ∧ N ≤ j ∧ a i ≠ a j ∧ dist (a i) (a j) < ε ∧ c i = c j ∧ l i = l j := by
   obtain ⟨T, hT, hcover⟩ := Metric.totallyBounded_iff.1
-    (isCompact_closedBall p (criticalRadius n)).totallyBounded (ε / 2) (half_pos hε)
+    (isCompact_closedBall p r).totallyBounded (ε / 2) (half_pos hε)
   have hnear (i : ℕ) : ∃ b ∈ T, a i ∈ ball b (ε / 2) := by
-    have hi : a i ∈ closedBall p (criticalRadius n) :=
+    have hi : a i ∈ closedBall p r :=
       mem_closedBall.2 ((dist_comm _ _).trans_le (h.active i))
     obtain ⟨z, hz, hmem⟩ := mem_iUnion₂.1 (hcover hi)
     exact ⟨z, hz, hmem⟩
   choose b hb hdist using hnear
   have hC : ({leftCenter, rightCenter} : Set ℂ).Finite := (finite_singleton _).insert _
-  have hmap : MapsTo (fun i ↦ (b i, c i)) (Ici N) (T ×ˢ {leftCenter, rightCenter}) :=
-    fun i _ ↦ ⟨hb i, h.center i⟩
+  have hmap : MapsTo (fun i ↦ (b i, c i, l i)) (Ici N)
+      (T ×ˢ {leftCenter, rightCenter} ×ˢ range l) := fun i _ ↦ ⟨hb i, h.center i, mem_range_self i⟩
   obtain ⟨i, hi, j, hj, hij, he⟩ :=
-    (Ici_infinite N).exists_ne_map_eq_of_mapsTo hmap (hT.prod hC)
-  obtain ⟨hb', hc⟩ := Prod.mk.inj he
+    (Ici_infinite N).exists_ne_map_eq_of_mapsTo hmap (hT.prod (hC.prod hl))
+  obtain ⟨hb', he'⟩ := Prod.mk.inj he
+  obtain ⟨hc, hlabel⟩ := Prod.mk.inj he'
   have hne : a i ≠ a j := fun h' ↦ hij (h.injective (Prod.ext h' hc))
   have hclose : dist (a i) (a j) < ε := by
     have hdi := mem_ball.1 (hdist i)
     rw [hb'] at hdi
     exact (dist_triangle_right _ _ (b j)).trans_lt
       ((add_lt_add hdi (mem_ball.1 (hdist j))).trans_eq (add_halves ε))
+  exact ⟨i, j, hi, hj, hne, hclose, hc, hlabel⟩
+
+/-- In every tail of a critical switch ray there are arbitrarily close distinct starts
+with the same physical label that cannot resynchronize at the midpoint radius. -/
+theorem IsSwitchRay.exists_not_resynchronizes {n : ℕ} (hn : n ≠ 0) {p : ℂ} {a c : ℕ → ℂ}
+    (h : IsSwitchRay n (criticalRadius n) p a c) (N : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ i j, N ≤ i ∧ N ≤ j ∧ a i ≠ a j ∧ dist (a i) (a j) < ε ∧ c i = c j ∧
+      ¬ SwitchRayResynchronizes (criticalRadius n) p a c i j := by
+  obtain ⟨i, j, hi, hj, hne, hclose, hc, _⟩ :=
+    h.exists_close_starts (l := fun _ ↦ ()) finite_range_const N ε hε
   obtain ⟨u, v, hu, hv, hd, hc', hfail⟩ := h.exists_not_resynchronizes_of_pair hn hne hc
   have heq : dist (a u) (a v) = dist (a i) (a j) := by rw [dist_eq_norm', hd, ← dist_eq_norm']
   exact ⟨u, v, le_trans hi hu, le_trans hj hv, dist_pos.1 (heq.symm ▸ dist_pos.2 hne),
