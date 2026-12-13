@@ -1,0 +1,40 @@
+# A unique pulled-back boundary center
+
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
+
+## Proved in Lean
+
+Let $R$ be a transcendental critical radius. Suppose a critical switch ray with seed $p$
+has finitely many heights $t_i=\operatorname{Im}((a_i-p)/V)$ for a unit direction $V$.
+Let $Y$ differ from some $t_j$ by a real algebraic number. Suppose a normalized width
+relation in this height class has at least three heights in its support. Consider **any**
+$x$ with $|x|=R$ and $\operatorname{Im}(-x/V)-Y$ algebraic.
+
+Every nonzero real linear form with algebraic coefficients has transcendental value at
+$x$. Indeed, write $u=-x/V$ and let $K$ be the field of real algebraic numbers. The
+direction $V$ is algebraic and $\operatorname{Im}u$ is a transcendental element of
+$K(t_j)$. An algebraic value of the linear form would either make this height algebraic
+or put $\operatorname{Re}u$ in $K(t_j)$. The latter would give $R^2\in K(t_j)$, excluded
+by [the width support theorem](../TDCSG/CriticalRadius/SplitChord.lean).
+
+For a nonzero algebraic translation $\delta$, the equation $|x+\delta|=R$ would give
+$2\operatorname{Re}(\bar\delta x)=-|\delta|^2$, contradicting the linear form result.
+Consequently a reachable frame $f(z)=\alpha z+b$ sends $d+x$ to the circle about $e$
+exactly when $f(d)=e$. The new offset is then $\alpha x$ with $\alpha^n=1$. Two distinct
+offsets in the height class have disjoint full orbits for every choice of disk labels.
+Indeed, an algebraic affine map between them would give an algebraic value of
+$\operatorname{Im}((\alpha-1)x/V)$, forcing $\alpha=1$, and the translation must vanish.
+
+At prime power orders, all contacts are on the original circle. To see why, normalize
+two distinct centers $d,e$ to $0,1$. A frame sends $0$ to $P(\zeta)$ for an integer
+polynomial with $P(1)=0$, where $\zeta$ is the basic rotation factor. A rotation replaces
+$P$ by $XP$ or $1+X(P-1)$. If $P(\zeta)=1$, then $\Phi_n$ divides $1-P$. At $n=\ell^k$
+with $\ell$ prime and $k>0$, evaluation at $1$ would give $\ell\mid 1$. All rotations
+about the original center are attainable by iterating its disk move.
+[Lean proofs](../TDCSG/CriticalRadius/UniqueBoundary.lean)
+
+## Open question
+
+Can a ray with the stated hypotheses exist? The proof restricts exact boundary
+contacts. It leaves open the possibility of distinct limiting contacts approached
+through strictly interior moves.
