@@ -104,6 +104,7 @@ public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LinearRadicals
 public import TDCSG.CriticalRadius.LocalCopy
 public import TDCSG.CriticalRadius.MandatoryHeights
+public import TDCSG.CriticalRadius.MandatorySigns
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
 public import TDCSG.CriticalRadius.OrbitCrossings
