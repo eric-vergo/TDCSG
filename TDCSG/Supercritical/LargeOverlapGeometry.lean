@@ -57,6 +57,16 @@ private theorem intermediate_point (hd : ‖d‖ = 1) (hcd : c = -d)
   refine ⟨f t, ht, ?_⟩
   simp [f, hd]
 
+/-- A nearest turn takes the seed close to the unit circle about the opposite centre.
+The target on that circle retains the original distance from the turning centre. -/
+theorem exists_turn_near_unit_circle (hm : 3 ≤ m) (hd : ‖d‖ = 1) (hcd : c = -d)
+    (hlo : 1 ≤ dist p c) (hhi : dist p c ≤ 2) :
+    ∃ i : ℕ, ∃ y : ℂ, dist y c = dist p c ∧ dist y d = 1 ∧
+      dist ((rotation m c)^[i] p) y ≤ dist p c * (π / m) := by
+  obtain ⟨y, hyc, hyd⟩ := intermediate_point hd hcd hlo hhi
+  obtain ⟨i, hi⟩ := turn_error hm hyc
+  exact ⟨i, y, hyc, hyd, hi⟩
+
 private theorem two_turns {S : Set ℂ} (hk : 3 ≤ k) (hm : k ≤ m) (hn : k ≤ n)
     (hr : 1 + 7 / (k : ℝ) ≤ r) (hr' : r ≤ 2) (hd : ‖d‖ = 1) (hcd : c = -d)
     (hA : MapsTo (diskRotation m c r) S S) (hB : MapsTo (diskRotation n d r) S S)
@@ -65,8 +75,8 @@ private theorem two_turns {S : Set ℂ} (hk : 3 ≤ k) (hm : k ≤ m) (hn : k �
   have hk₀ : (0 : ℝ) < k := by exact_mod_cast (show 0 < k by omega)
   have angle {l : ℕ} (hl : k ≤ l) : π / l ≤ π / k :=
     div_le_div_of_nonneg_left Real.pi_pos.le hk₀ (by exact_mod_cast hl)
-  obtain ⟨y, hyc, hyd⟩ := intermediate_point hd hcd hlo (hhi.trans hr')
-  obtain ⟨i, hi⟩ := turn_error (hk.trans hm) hyc
+  obtain ⟨i, y, _, hyd, hi⟩ :=
+    exists_turn_near_unit_circle (hk.trans hm) hd hcd hlo (hhi.trans hr')
   let x := (rotation m c)^[i] p
   have hx : x ∈ S := by
     rw [show x = (diskRotation m c r)^[i] p from
