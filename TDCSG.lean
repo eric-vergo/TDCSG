@@ -103,6 +103,7 @@ public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LinearRadicals
 public import TDCSG.CriticalRadius.LocalCopy
+public import TDCSG.CriticalRadius.MandatoryHeights
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
 public import TDCSG.CriticalRadius.OrbitCrossings
@@ -177,6 +178,7 @@ public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitExamples
+public import TDCSG.CriticalRadius.SplitTriangle
 public import TDCSG.CriticalRadius.Statements
 public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.CriticalRadius.StrictSplit
@@ -198,6 +200,9 @@ public import TDCSG.CriticalRadius.TransverseWalk
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.CriticalRadius.WidthContacts
+public import TDCSG.CriticalRadius.WidthDerivative
+public import TDCSG.CriticalRadius.WidthIndependence
+public import TDCSG.CriticalRadius.WidthProduct
 public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
 public import TDCSG.Family.ApproximateSpinReturn
@@ -301,6 +306,8 @@ public import TDCSG.ForMathlib.DifferenceFibers
 public import TDCSG.ForMathlib.FiniteBoundedSteps
 public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.HeightProjection
+public import TDCSG.ForMathlib.HeightValuation
+public import TDCSG.ForMathlib.InverseWidths
 public import TDCSG.ForMathlib.LagDisplacements
 public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
@@ -312,6 +319,7 @@ public import TDCSG.ForMathlib.RadicalVelocity
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.ForMathlib.SmallSubgroup
+public import TDCSG.ForMathlib.WidthProductPlace
 public import TDCSG.ForMathlib.WidthValuation
 public import TDCSG.Group
 public import TDCSG.Monotonicity
