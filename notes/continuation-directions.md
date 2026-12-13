@@ -3,6 +3,8 @@
 Eric Vergo and OpenAI GPT-6.3 Astra
 
 Use the notation of [Algebraic continuation of two disk rotations](algebraic-continuation.md).
+The [holonomy theorems](holonomy.md) characterize finite affine changes
+of branch and describe inverse germs of a single cyclic quotient.
 Whenever we invoke rigidity above $\alpha$, we assume equal orders
 $n=5$ or $n\ge7$.
 The main open problems are to identify the surfaces selected by disk
@@ -200,6 +202,10 @@ a proof that the closed critical component excludes the target label.
 
 The [tensor test](continuation-tensors.md) assigns a shared binary index
 to each observed orbit. At the fivefold upper endpoint the resulting
-perimeter bound separates strict and closed transport. A next question
-is how much of the rotation data survives when phase variables are
-retained in the tensor.
+perimeter bound separates strict and closed transport. The [phase equations](../TDCSG/Tensor/PhaseTaylor.lean)
+detect a primitive loop as an inconsistency. When consistent, a change
+of basis removes the prescribed gains. One open question is how to
+retain the gains as variables and position them geometrically so that
+the resulting cut ranks detect further rotation data. Another is to
+prove the [unrestricted wire bound](proofs/tensor-cuts.md) in Lean when
+each summand may have a different wire product.

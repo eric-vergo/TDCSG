@@ -33,3 +33,28 @@ path or only after returning to its starting point.
 
 Work stays on the local branch `codex/holonomy`. Use up to three
 explicitly selected GPT-6.3 Astra agents at once, including reviewers.
+
+## Mathematical status
+
+1. [Path continuation](proofs/holonomy-bridge.md) gives an isomorphism
+   between the two algebras of liftable germs. For the motions themselves,
+   strict continuation along every eligible path is equivalent to fullness.
+   The fivefold contact supplies a counterexample at the upper endpoint.
+   [Polynomial approximation](proofs/holonomy-polynomial.md) characterizes
+   every lift with infinitely many precision conditions. Effective finite
+   tests for special classes of functions remain a research question.
+2. [Holonomy](holonomy.md) gives the exact least exponent for finite
+   affine returns, realizes every branch of a cyclic inverse by output
+   rotation and treats observables on that disk. Gluing two inverse
+   charts with their full domains remains a separate problem.
+3. The [tensor proofs](continuation-tensors.md) cover shared labels,
+   phases, abelian code ranks, planar Gaussian integration and the
+   fivefold perimeter formulas. The two-error rank estimate gives
+   a wire bound for two sites and for a common upper profile at many
+   sites. A fixed cut gives a spectral point. The unrestricted planar
+   spectral construction, its identification with the code integral
+   and the many-site bound with independent wire products remain
+   formalization targets.
+4. The linked modules give precise statements for these results.
+   Integration, kernel replay and independent review are separate
+   checks on the completed library.

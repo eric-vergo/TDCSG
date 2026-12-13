@@ -1,0 +1,382 @@
+# What algebra does analytic continuation preserve?
+
+Eric Vergo and OpenAI GPT-6.3 Astra
+
+**Abstract.** Every analytic continuation along a path belongs to a
+canonical isomorphism of complex algebras. We characterize its graph by
+uniform inequalities on polynomials over $\mathbb Q(i)$ on finitely many
+disks, at all precisions. We then ask when the change of branch around a
+loop can be realized by rotations of the values. If the returning germs
+are finite in number and all are invertible affine transforms of the
+initial germ, a single centered power returns unchanged. Its least positive
+exponent equals the number of distinct returning germs. For two disk
+rotations we determine exactly when a motion can be continued along every
+eligible path by legal words. A fivefold boundary contact shows why
+analytic continuation alone cannot guarantee such a word.
+
+## 1. Four meanings of algebraic continuation
+
+Can one always continue a function algebraically whenever one can
+continue it analytically? Consider a square root near $1$. On one turn
+around zero the root changes sign, its square remains the coordinate,
+and adding any other germ that continues on the same path commutes with
+continuation. The sign change acts on the output. A substitution in the
+input fixing $1$ would preserve the value at $1$.
+
+The question has different answers depending on what algebraic data
+one is given and which operation one wants to reproduce.
+
+| Desired operation | Answer |
+|---|---|
+| Continue all polynomial identities among germs lifting along one path | Always, with the coefficients continued as well |
+| Recognize the initial and final germs by matching polynomial approximations | Exactly equivalent to continuation, with infinitely many accuracy tests |
+| Obtain all returning branches by a finite group of affine changes of value | Exactly when a positive centered power returns unchanged |
+| Transport an arbitrary germ by a disk motion on its input | Can fail even between points joined by a legal motion |
+
+We use a *germ* $[f]_x$ to mean a holomorphic function near $x$ up to
+agreement on a neighborhood. Its marked value is $f(x)$. A continuous
+path $\gamma:[0,1]\to\mathbb C$ from $x$ to $y$ admits a *lift* from
+$a$ to $b$ if there is a family of germs over $\gamma(t)$ with those
+endpoints, locally in time represented by a single holomorphic function.
+These are precisely paths in the [space of analytic elements](../TDCSG/Continuation/AnalyticSpace.lean).
+The component of each germ is a [Riemann surface](../TDCSG/Continuation/AnalyticSurface.lean)
+with projection to the plane as local coordinate. Two lifts agreeing once
+agree throughout. Their equality set is open by local injectivity and
+closed by Hausdorff separation.
+
+Sections 2–6 explain the Lean theorems linked at each step. Section 7
+gives a finite measurement of disk transport and states the scope of the
+separate tensor results.
+
+## 2. An isomorphism for every path
+
+Write $\bar\gamma(t)=\gamma(1-t)$ and let $A_\gamma$ consist of the germs
+at $x$ admitting a lift along $\gamma$. The analogous domain at $y$ is
+$A_{\bar\gamma}$.
+
+**Theorem 1.** The pairs of germs joined by lifts along $\gamma$ are
+exactly the graph of a complex algebra isomorphism
+
+$$
+ T_\gamma:A_\gamma\xrightarrow{\sim} A_{\bar\gamma}.
+$$
+
+It takes the germ of any entire function to the germ of the same function
+at $y$. If $\delta$ starts at $y$, the path following $\gamma$ then
+$\delta$ has domain and action
+
+$$
+ A_{\gamma*\delta}=\{a\in A_\gamma:T_\gamma a\in A_\delta\},
+ \qquad T_{\gamma*\delta}a=T_\delta(T_\gamma a).
+$$
+
+*Proof.* Uniqueness makes the endpoint a function of the starting germ.
+Reversing a lift gives its inverse. For two lifts choose a common time
+neighborhood on which both have representatives. Adding or multiplying
+the representatives gives a local representative of the corresponding
+sum or product of germs. These constructions therefore give continuous
+lifts. Entire functions, in particular constants, supply their own
+representatives throughout. Finally one can split a lift at the joining
+time, or glue two lifts there if their middle germs agree.
+See [`Lift.map₂`](../TDCSG/Continuation/BridgeLift.lean) and
+[`continuation_iff` and `mem_domain_trans`](../TDCSG/Continuation/BridgeAlgebra.lean).
+
+In particular, for $a,p_0,\ldots,p_d\in A_\gamma$,
+
+$$
+ \sum_{j=0}^d p_j a^j=0
+ \quad\Longleftrightarrow\quad
+ \sum_{j=0}^d (T_\gamma p_j)(T_\gamma a)^j=0.
+$$
+
+This follows by applying the isomorphism and its inverse. The coefficients
+can themselves change branch. A polynomial equation alone may have
+several solutions at the end. The path and starting germ select a unique
+one whenever the lift exists.
+
+The domains matter even on loops. For example $1/z$ at $1$ cannot lift
+along a path through zero. The product with the coordinate would have
+to equal one at zero. Thus an arbitrary loop need not give an automorphism
+of the entire algebra of germs at its base.
+
+## 3. A polynomial criterion with no lift in its hypotheses
+
+**Theorem 2.** Fix $\gamma$ and endpoint germs $a,b$. There is a lift from
+$a$ to $b$ exactly when the following data exist.
+
+Choose a finite relatively open cover $(U_i)$ of $[0,1]$, open disks
+$D_i\supset\gamma(U_i)$ and polynomials
+$P_{i,k}\in\mathbb Q(i)[z]$ for $k=0,1,\ldots$. Require
+
+$$
+\begin{aligned}
+ |P_{i,m}(z)-P_{i,n}(z)|&\le 2^{-k}
+ &&(z\in D_i,\ m,n\ge k),\\
+ |P_{i,k}(z)-P_{j,k}(z)|&\le 2^{-k}
+ &&(z\in D_i\cap D_j,\ U_i\cap U_j\ne\varnothing).
+\end{aligned}
+$$
+
+In every patch containing time zero, the pointwise limit must have germ
+$a$ at $x$. Impose the corresponding condition for $b$ at time one.
+Matching is required when **times overlap**. A later visit to the same
+disk may use another branch.
+
+*Proof.* Given a lift, choose a local representative near each time and
+a disk with closure inside a disk of Taylor convergence. On that smaller
+disk choose a Taylor polynomial within $2^{-k}/4$ of the function.
+Approximate its coefficients by pairs of rationals so the additional
+error is at most $2^{-k}/4$. This is possible by uniform continuity of
+evaluation on the closed disk for coefficients in a compact neighborhood.
+Two representatives used at one time agree as germs there. The identity
+theorem extends equality throughout their convex disk intersection.
+The triangle inequality now gives both bounds, and compactness of the
+time interval gives a finite subcover.
+
+Conversely the first bound gives uniform convergence on each disk.
+The limit is holomorphic by the locally uniform limit theorem. The second
+bound makes the limits identical on every required overlap. Taking the
+germ of any active limit at $\gamma(t)$ thus gives a well-defined lift
+with the prescribed ends. See [the coefficient construction](../TDCSG/Continuation/PolynomialCode.lean)
+and [`lift_iff_polynomialTransport`](../TDCSG/Continuation/Polynomial.lean).
+
+Each polynomial has a finite rational description. There are infinitely
+many of them. The inequalities range over whole disks, and the endpoint
+conditions require equality on neighborhoods. The theorem supplies an
+exact criterion without a finite algorithm or a computability assumption
+on the path. In particular it imposes no algebraic equation over
+$\mathbb C(z)$ on the germ.
+
+## 4. Finite affine holonomy and the least exponent
+
+For a germ $f$ at $x$, let $\mathcal R(f)$ be the set of germs obtained
+by continuing $f$ around *any* loop based at $x$ that admits a lift from
+$f$. The constant loop includes $f$. We call these changes of branch
+the holonomy of $f$. Count distinct germs even when their values at
+$x$ coincide. Say $P(n,c)$ holds for $n>0$ if
+
+$$
+ (g-c)^n=(f-c)^n\qquad\text{as germs for every }g\in\mathcal R(f).
+$$
+
+By Theorem 1 this is the return of the centered power along exactly the
+lifts under consideration. The power may continue along additional paths.
+
+**Theorem 3.** The following conditions are equivalent.
+
+1. The set $\mathcal R(f)$ is finite and each member has the form
+   $uf+b$ with $u,b\in\mathbb C$ and $u\ne0$.
+2. Some $P(n,c)$ holds.
+
+Under these conditions write $m=|\mathcal R(f)|$. The least positive
+exponent, even allowing the center to vary, is $m$. At *every* working
+center the admissible exponents are precisely the positive multiples of
+$m$, and
+
+$$
+ \mathcal R(f)=
+ \{c+e^{-2\pi i k/m}(f-c):0\le k<m\}.
+$$
+
+*Proof.* First, equality of two centered $n$th powers as germs implies
+$g=c+\zeta^k(f-c)$ for some $\zeta=e^{-2\pi i/n}$ and fixed $k$.
+Pointwise an exponent always exists, including at zeros. One of the
+finitely many exponents works on a sequence of distinct points tending
+to the base. The identity theorem gives the germ equality. If $f$ is
+not identically $c$ the exponent modulo $n$ is unique, even if $f(x)=c$.
+This proves that condition 2 implies condition 1 and $m\le n$.
+
+Conversely, suppose condition 1 holds. Each affine map $h(z)=uz+b$
+taking $f$ to a returning germ permutes $\mathcal R(f)$. Indeed first
+follow the lift from $f$ to $h\circ f$, then postcompose a lift from
+$f$ to any $g$ by $h$. This realizes $h\circ g$ as a return. Injectivity
+on the finite set gives a permutation. Hence all these maps fix
+
+$$
+ c=\frac1m\sum_{g\in\mathcal R(f)}g(x).
+$$
+
+If one return is identically $c$, reversing its lift forces $f$ to be
+that constant and $m=1$. Otherwise take representatives near $x$ and
+a common nearby point $z$ where none takes the value $c$, possible by
+isolation of zeros. Shrink first so all the permutation identities for
+the chosen $h$ hold. Then
+
+$$
+ 0\ne\prod_g(g(z)-c)=\prod_g(h(g(z))-c)=u^m\prod_g(g(z)-c).
+$$
+
+Thus $u^m=1$ for every such map and $P(m,c)$ holds.
+
+At any other working center the rotations obtained in the first step
+already fix that center. Repeating the product argument gives $P(m,c)$
+there too. Counting yields the displayed orbit. If $P(n,c)$ holds,
+division of $n$ by $m$ gives equality of powers at the remainder whenever
+the remainder is positive. Cancel where $f-c$ is nonzero and use simultaneous
+vanishing elsewhere. A positive remainder contradicts $m\le n'$ for
+every working exponent $n'$. Conversely all positive multiples work by
+raising powers. See [`FiniteAffine.least`, `PowerReturns.orbit` and
+`PowerReturns.card_dvd`](../TDCSG/Continuation/PolynomialHolonomy.lean)
+and the [detailed proof](proofs/holonomy-polynomial.md).
+
+The average above can be anywhere in the plane. Suppose a working center
+is a generating disk center, the exponent agrees with its rotation order
+and $f(x)$ lies strictly inside that disk. Then the rotations are legal
+words on the values. These are additional geometric hypotheses.
+
+## 5. The two sides of composition
+
+For a motion $g$ sending $x$ to $y$, and a function germ $[f]_x$, there
+are two natural formulas.
+
+| Operation | Germ | Marked value |
+|---|---|---|
+| Change the input coordinate | $[f\circ g^{-1}]_y$ | $f(x)$ |
+| Apply $g$ to the output | $[g\circ f]_x$ | $g(f(x))$ |
+
+The first operation carries lifts over $\gamma$ to lifts over
+$g\circ\gamma$ by applying the same affine formula throughout. This
+commutation law follows by composing local representatives and using
+uniqueness. It makes no assertion about disk tests away from the
+starting point. In particular, take $x\ne y$ joined by a legal motion.
+Analytically continuing $z\mapsto z$ along the segment from $x$ to $y$
+changes the marked value. No input transport between the two points
+can do that. See [`push_unique` and `identity_counterexample`](../TDCSG/Continuation/BridgeTransport.lean).
+
+Output composition gives an exact positive result for inverse functions.
+
+**Theorem 4.** Let $q(z)=(z-c)^n$ with $n>0$. Start with an inverse
+germ $u$ at $w$ with value $x\ne c$. Put
+$R(z)=c+e^{-2\pi i/n}(z-c)$. Every lift of $u$ around a loop ends at
+$R^k\circ u$ for a unique $0\le k<n$, and every such germ occurs.
+For a generating center $c$ and $|x-c|<r$, each required rotation of
+the value is a strict disk word.
+
+*Proof.* For any entire $q$ the equation $q\circ u=\mathrm{id}$ persists
+by postcomposing a lift with $q$ and using uniqueness. The chain rule
+forces $q'(u(w))\ne0$. Conversely a regular point $x$ specifies a
+unique inverse germ over $q(x)$ by the inverse function theorem.
+Nearby regular points use the same local inverse representative.
+Evaluation therefore identifies the space of inverse elements
+[homeomorphically with the regular points](../TDCSG/Continuation/BridgeInverse.lean).
+
+For the stated power map the final value is one of the $n$ distinct
+points $R^kx$. The inverse germ is determined by that value, proving
+equality of whole germs. Conversely move the value along
+
+$$
+ x(t)=c+e^{-2\pi i kt/n}(x-c).
+$$
+
+The local inverse at $x(t)$ depends continuously on $t$, and $q(x(t))$
+is a loop avoiding zero. The entire arc stays at distance $|x-c|$
+from $c$. Repeating the generator $k$ times gives the strict motion
+on values. See [`Cyclic.loop`, `realize` and `strict_loop`](../TDCSG/Continuation/BridgeCyclic.lean).
+In particular the number in Theorem 3 is exactly $n$ in this example.
+
+For an observable $F$ holomorphic on $B(c,r)$, consider these inverse
+lifts with all values in that disk. The corresponding continuation of
+$F\circ u$ ends at $F\circ R^k\circ u$. The two germs agree precisely
+when $F\circ R^k=F$ near $x$, by local invertibility of $u$.
+Testing $k=1$ suffices for all of them. The identity theorem extends
+this one equality to the entire disk, where it can be iterated.
+See [`Cyclic.returns_iff`](../TDCSG/Continuation/BridgeObservable.lean).
+
+## 6. Continuing a disk motion itself
+
+Fix the two clockwise order-$n$ turns $A,B$ about $-1,1$ and a radius
+$r>0$. A word is *strict* at a seed if every letter starts strictly inside
+its own disk. Write $\Omega_r$ for the union of the open disks. For an
+affine function $g$ represented by a word, call
+$E_g=\Omega_r\cap g^{-1}\Omega_r$ its endpoint overlap. Its strict
+domain $D_g$ allows any word with that same global function.
+The analytic hull closes strict motions under composition, reversal and
+extension of a label over a connected open part of its endpoint overlap
+meeting its current domain.
+
+**Theorem 5.** Suppose a lift starts at the germ of a strict motion $g$,
+and both its base and its marked value stay in $\Omega_r$. At every time
+the lift is the germ of $g$ and the hull admits $g$ there. For $n=5$ or
+$n\ge7$, strict words exist at every time for **every** such lift exactly
+when
+
+$$
+ 0<r\le\sec(\pi/n)\quad\text{or}\quad r>T,
+$$
+
+where $T$ is the first positive radius at which all orbits in the closed
+disks are infinite, using closed tests. The words may change with time.
+
+*Proof.* The function $g$ is entire, so its lift is forced. The path stays
+in one component of $E_g$. This component is open and the hull extension
+rule applies. The same argument gives strict words if $D_g$ fills each
+component it meets. Conversely each such component is path connected.
+Starting at a strict point, follow a path to any prescribed point of the
+component and lift by the entire function $g$. Any strict motion agreeing
+with the resulting germ has global label $g$, by analytic uniqueness.
+Thus the universal strict assertion is equivalent to fullness.
+Apply the [classification of fullness](../TDCSG/Continuation/FullClassification.lean).
+See [`Hull.continue_path` and `pathFull_iff`](../TDCSG/Continuation/Bridge.lean).
+
+For five, the two thresholds are $\sqrt5-1$ and
+$S=2\sqrt{4-\sqrt5}$. At $S$ put $Q=i\tan(\pi/5)$ and $p=B(Q)$.
+The left turn at $p$ costs exactly $S$. It leaves the eight-point
+strict orbit of $Q$, even though $p$ and $A(p)$ are interior to the
+union. Points just inside the left disk approach $p$. Choose one in
+the same open component of $E_A$ and join it to $p$ there. The lift by
+$A$ remains in the hull and loses strict realizability at the endpoint
+([`five_exit_path`](../TDCSG/Continuation/Bridge.lean)).
+More precisely, at this radius a represented nonidentity label with
+interior endpoints fails strict realization exactly when one endpoint
+alone lies in the [eight-point orbit](../TDCSG/Continuation/FiveExact.lean).
+
+## 7. What finite samples measure
+
+For a strict motion $g(z)=y+u(z-x)$ the input operation multiplies
+Taylor coefficient $j$ by $u^{-j}$. In order five the germs $1$ and
+$(z-x)^5$ therefore carry a binary label unchanged between marked
+points. On a finite sample, assign an independent bit to each orbit
+meeting it and sum the elementary tensors over compatible assignments.
+Reachability allows intermediate points outside the sample.
+
+A cut of the sites makes this tensor a matrix. Each orbit split by the
+cut doubles the rank, since its two possible bits must agree across
+the cut. Internal bits contribute only repeated rows or columns.
+Integrating the binary log rank over line thresholds and half a turn,
+with factor $1/2$, gives the sum of half-perimeters of the convex hulls
+of the observed classes. For a pair of distinct sites this is their
+distance if related, zero otherwise. For the contact pair $p,A(p)$
+in §6 the [strict result](../TDCSG/Tensor/OrbitDisk.lean) is zero,
+and both closed and hull results are $2S\sin(\pi/5)$.
+
+The degree-one labels $\zeta^a(z-x)$, $\zeta=e^{2\pi i/5}$, record
+a different constraint. An arrow of slope $\zeta^k$ imposes
+$a_y-a_x=-k\bmod 5$. The formal tensor basis indexes phase labels.
+The functions themselves span a line. The [primitive loop at $Q$](../TDCSG/Tensor/PhaseTaylor.lean)
+makes its own constraint inconsistent, giving a zero tensor. This
+detects a loop missed by the binary labels.
+
+The [tensor account](continuation-tensors.md) gives the exact cut and
+Gaussian integrals, the orbit suprema and the quantitative bounds for
+approximation with two errors. The Lean many-site bound requires a
+common upper bound on the cut ranks of the summands supplied by one
+shared tensor. The unrestricted spectral bound for different wire
+products is an external result. The integrated cut rank by itself
+cannot supply the spectral direct sum law.
+
+## Questions left by the proofs
+
+1. Can the polynomial criterion be made effective for a specified
+   class of paths and input functions with certified convergence bounds?
+   The finite cover in Theorem 2 still uses infinite sequences.
+2. Which inverse surfaces arise by gluing the two cyclic quotient charts
+   along their lens? Theorem 4 determines the action for one chart.
+   Passing through the overlap requires controlling the domains of lifts.
+3. Can one construct a planar spectral system in Lean with the prescribed
+   values on all shared indices and prove the unrestricted two-error
+   bound? The [cut obstruction](proofs/tensor-cuts.md) explains why
+   choosing the largest summand on each cut is insufficient.
+
+The [path proofs](proofs/holonomy-bridge.md), [polynomial and holonomy
+proofs](proofs/holonomy-polynomial.md) and [research directions](continuation-directions.md)
+give further details.

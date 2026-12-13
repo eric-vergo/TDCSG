@@ -37,6 +37,16 @@ eight points account for every missing motion with interior endpoints.
 
 [Read the paper](notes/algebraic-continuation.md) · [Inspect the classification](TDCSG/Continuation/FullClassification.lean) · [Explore the open questions](notes/continuation-directions.md)
 
+## What analytic continuation preserves
+
+Along any path, the germs that admit continuation form a complex algebra.
+Continuation is an isomorphism onto the corresponding algebra for the reverse
+path. If a germ has finitely many returning branches and each is an invertible
+affine change of value, the number of distinct returning germs is the least
+positive exponent for which some centered power returns unchanged.
+
+[Read the holonomy paper](notes/holonomy.md) · [Inspect the polynomial criterion](TDCSG/Continuation/Polynomial.lean) · [Explore the tensor test](notes/continuation-tensors.md)
+
 ## Reproduce the independent check
 
 The challenge states one theorem using Mathlib alone: it defines the two generators, the group they generate and the radical $\sqrt{3+(1+\sqrt5)/2}$, and asserts
