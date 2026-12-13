@@ -281,7 +281,8 @@ positions and labels are possible, so the disjointness persists.
 gives three switch rays from the same root with pairwise disjoint
 positive tails. At prime-power orders the positive tails are disjoint
 even after forgetting the labels. For order seven the root lies in the
-open active disk, since a boundary state admits at most two neighbours.
+open active disk, since a boundary state in the labelled closure of an
+infinite switch ray [admits at most two neighbours](../TDCSG/CriticalRadius/SevenBoundaryBranches.lean).
 
 On a recurrent limit, **each of the three arms has the same closure
 of labelled states as that limit**, even after deleting any finite
@@ -294,6 +295,13 @@ length visits this smaller set on the recurrent ray. Visiting its
 closure in that window is a finite union of closed conditions, so it
 persists on every forward tail of $x$. End the window as far into the
 past as desired.
+
+### Open questions
+
+Can one choose a tripod and a finite set of labelled states so that
+removing this set from the switch graph leaves the three tails in
+distinct connected components? Disjoint arms alone allow other paths
+to connect them arbitrarily far from the root.
 
 The argument leaves open whether a transcendental critical radius can
 occur. It gives no uniform synchronization bound for a general ray.
