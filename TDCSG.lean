@@ -187,6 +187,7 @@ public import TDCSG.CriticalRadius.TransverseReduction
 public import TDCSG.CriticalRadius.TransverseWalk
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
+public import TDCSG.CriticalRadius.WidthContacts
 public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
 public import TDCSG.Family.ApproximateSpinReturn
@@ -290,6 +291,7 @@ public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
 public import TDCSG.ForMathlib.OddRadicalVelocity
 public import TDCSG.ForMathlib.PermutationWires
+public import TDCSG.ForMathlib.PositiveRadicals
 public import TDCSG.ForMathlib.RadicalVelocity
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
