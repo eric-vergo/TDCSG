@@ -24,7 +24,8 @@ open Set Metric MeasureTheory TDCSG.Supercritical
 
 namespace TDCSG.Five
 
-private theorem compact_closedUnion (r : ℝ) : IsCompact (closedUnion r) :=
+/-- The union is compact for every radius, including the empty case. -/
+theorem isCompact_closedUnion (r : ℝ) : IsCompact (closedUnion r) :=
   (isCompact_closedBall leftCenter r).union (isCompact_closedBall rightCenter r)
 
 private theorem open_openUnion (r : ℝ) : IsOpen (openUnion r) :=
@@ -37,7 +38,7 @@ theorem volume_closedUnion_pos {r : ℝ} (hr : 0 < r) : 0 < volume (closedUnion 
 
 /-- The area of the two closed disks is finite. -/
 theorem volume_closedUnion_ne_top (r : ℝ) : volume (closedUnion r) ≠ ⊤ :=
-  (compact_closedUnion r).measure_lt_top.ne
+  (isCompact_closedUnion r).measure_lt_top.ne
 
 /-- Passing to the open disks discards only subsets of the two circles. -/
 theorem volume_closedUnion_sdiff_openUnion (r : ℝ) :
@@ -55,7 +56,7 @@ theorem DiskInvariant.eq_smul_volume {r : ℝ} {μ : Measure ℂ} [IsFiniteMeasu
     (h : DiskInvariant r μ) (hr : necklaceRadius 5 ≤ r) (hs : μ (closedUnion r)ᶜ = 0) :
     μ = (μ univ / volume (closedUnion r)) • volume.restrict (closedUnion r) := by
   have hpos : 0 < r := lt_trans (by norm_num) (two_lt_necklaceRadius_five.trans_le hr)
-  exact localHaar_closed (compact_closedUnion r) (open_openUnion r) (openUnion_nonempty hpos)
+  exact localHaar_closed (isCompact_closedUnion r) (open_openUnion r) (openUnion_nonempty hpos)
     (openUnion_subset_closedUnion r) (volume_closedUnion_sdiff_openUnion r) hs
     dense_wordTranslations (fun _ ht _ ↦ h.measure_translate hr ht)
 
