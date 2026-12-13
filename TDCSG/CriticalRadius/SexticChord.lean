@@ -54,7 +54,8 @@ private theorem irrational_of_forall_nsmul_ne_zsmul {α : ℝ} {x : ℂ}
   rw [← Nat.cast_smul_eq_nsmul ℝ, ← Int.cast_smul_eq_zsmul ℝ, smul_smul, hq, hq']
   rw [mul_comm (q.den : ℝ), div_mul_cancel₀ _ (by exact_mod_cast q.den_ne_zero)]
 
-private theorem FrameTile.exists_irrational_smul_of_determinant_eq_zero {n : ℕ}
+/-- A collinear tile has a nonzero side whose irrational real multiple is the displacement. -/
+theorem FrameTile.exists_irrational_smul_of_determinant_eq_zero {n : ℕ}
     {s : ℝ} {p v w d : ℂ} (ht : FrameTile n s p v w d) (hdet : determinant v w = 0) :
     ∃ (x : ℂ) (α : ℝ), x ∈ ({v, w} : Set ℂ) ∧ x ≠ 0 ∧ Irrational α ∧ d = α • x := by
   obtain ⟨a, b, -, -, hd⟩ := ht.exists_smul_add_smul
