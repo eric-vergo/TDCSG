@@ -672,30 +672,43 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    ray's centre closure would cover the disk. The Baire category
    theorem would give interior in the ray's centre closure.
 
-   **One subgroup for dense coset walks at every larger radius.**
-   At a planar seed let $W$ be the stabilized rational span of
-   arbitrarily short shifts, as in [Local periods](local-periods.md).
-   Seek one fixed dense subgroup with a proper integer height giving
-   a finite coset cover of a walk at every $s>R$. The coset
-   representatives may depend on $s$. Over a basis $v,w$ of the
-   physical plane in $W$, a third vector with coordinates $\alpha$,
-   $\beta$ such that $1,\alpha,\beta$ are rationally independent
-   would give a dense triple.
+   **Fixed subgroups above a radius.** The
+   [stable shift space](stable-shifts.md) gives one proper-height
+   subgroup for all radii above an infinite seed. When independent
+   arbitrarily short shifts are available and $4\nmid\varphi(n)$,
+   a dense subgroup is available. A primitive squared spin phase
+   forces the whole rotation field into the stable space at larger
+   radii, which supplies a dense subgroup when $\varphi(n)>4$.
+   A quantifier exchange also fixes the seed and the subgroup when
+   covered rays exist at each larger radius with those choices
+   varying.
 
-   If no basis gives such a triple, the coordinate pairs modulo
-   $\mathbb Q$ in $(\mathbb R/\mathbb Q)^2$ form a rational linear
-   space of matrices of rank at most one. Try to rule out a common
-   rational relation using density of the integral shifts and finite
-   generation. A common image line would put $W$ inside
-   $(\mathbb Q+\mathbb Q\tau)^2$. In the planar case the remaining
-   dimension to check is four, since dimension three would already
-   give a dense triple. Changing basis to $v,\tau w$ and testing
-   $\tau v+w$ should force $\tau$ to be quadratic. Such an
-   obstruction is unavailable when $\varphi(n)/2$ is odd. For a
-   fixed dense triple, try clearing its denominators against short
-   shifts and using bounded rounding paths and dense small frame
-   tiles to keep all walks within finitely many cosets of the same
-   subgroup.
+   **The four-dimensional exceptional space.** If the
+   [dense-triple argument](stable-shifts.md#dense-triples-from-independent-small-shifts)
+   encounters a real quadratic ratio $\tau$, it gives nonparallel
+   $u,x$ with $u,x,\tau u,\tau x$ in the stable space. Under the
+   absence of a dense triple, every coordinate pair $(a,b)$ in that
+   basis should lie in $\mathbb Q(\tau)^2$. In $\mathbb R/\mathbb Q$,
+   if $[a]$ is independent of $[\tau]$, the pair $(a,b)$ forces
+   $[b]$ proportional to $[a]$, and testing $(a,b+\tau)$ contradicts
+   that dependence. Testing $(a+\tau,b)$ gives the other coordinate
+   constraint. This would make the exceptional space exactly
+   four-dimensional over $\mathbb Q$. Can transporting these spaces
+   between nearby seeds force invariance under a rotation of rational
+   degree greater than four?
+
+   **A bounded coset budget approaching the threshold.** A uniform
+   budget $M$ for covers at radii decreasing to $r_c(n)$ gives a
+   critical cover by [prefix compactness](coset-threshold.md#why-the-cover-survives-passage-to-an-infinite-walk).
+   The displacement alphabet is finite, and with $M$ coset labels there
+   are only finitely many transition patterns. The fixed subgroup
+   theorem allows the coset budget to grow toward the threshold. Can
+   the transition patterns give a bound on that growth or identify a
+   pattern that persists down to the threshold? Try adapting
+   [strip persistence](strip-persistence.md) while retaining the same
+   coset cover and allowed transitions. This could relate the least
+   radius for a given budget to the contact geometry of a single
+   labelled graph.
 
    **Conserved measures on a critical interval forest.** A written
    argument shows that a finite conserved signed measure on the edge

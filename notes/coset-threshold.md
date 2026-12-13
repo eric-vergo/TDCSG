@@ -89,6 +89,12 @@ prefixes with the same bound.
 [Lean tile construction](../TDCSG/CriticalRadius/FrameTileConverse.lean) ·
 [Lean covered walks above the threshold](../TDCSG/CriticalRadius/SupercriticalCosets.lean)
 
+The [stable shift space](stable-shifts.md) lets one fix the seed and the
+proper-height subgroup throughout the radii strictly above the threshold.
+The number of cosets and their representatives can depend on the radius.
+A bound uniform as the radius decreases would give membership at the
+threshold by the prefix argument above.
+
 ## Dense subgroups and quartic orders
 
 For a dense $H$ with proper integer height, a nonzero kernel vector and a
