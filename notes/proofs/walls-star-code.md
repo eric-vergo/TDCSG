@@ -65,8 +65,9 @@ Conversely the vertex set is infinite by relative density. If it injects
 into an orbit at radius $s$, the disk group there is infinite and
 $R\le s$. This proves the sharp statements
 `penrose_orbit_embedding_iff` and `starCloudWords_iff`. The converse
-uses the common smaller radius. It leaves open what can be done with
-closed tests exactly at $R$.
+uses the common smaller radius. The [critical walk argument](walls-star-walk.md)
+separately rules out uniformly bounded edge words for these affine
+encodings even with closed tests exactly at $R$.
 
 ## Encoding near zero
 
@@ -123,3 +124,36 @@ chosen vertex is at most three units from the source and reduces the
 distance remaining by at least one. Induction gives the stated upper
 bound. The same concatenated word works throughout the offset ball.
 The metric comparison concerns the encoded subset of the orbit.
+
+## Exact length of a shortest walk on the vertex graph
+
+[StarCodePath](../../TDCSG/Walls/StarCodePath.lean) gives the minimum
+number of Penrose edges between vertices with normalized labels $a,b$.
+
+$$
+m=\sum_{i=0}^4 |a_i-b_i|.
+$$
+
+An edge changes the normalized label by a single signed basis vector.
+Indeed the difference from this proposed step has zero projection, so
+its entries are constant. Its weight has absolute value less than five,
+forcing that constant to be zero. This proves the lower bound.
+
+To choose a first step when $a\ne b$, take a bounded patch containing
+both vertices and every unit neighbor of the first. It agrees with a
+generic window. In that pentagrid, join interior points of the two
+open cells by a segment. The [segment walk](../../TDCSG/Walls/PentagridWalk.lean)
+gives a first adjacent label incident to some point of the segment.
+For a positive step in direction $i$, the corresponding height must
+reach at least $a_i$. It starts strictly below $a_i$ and varies affinely,
+so the destination has $b_i>a_i$. A negative step gives $b_i<a_i$
+by the other boundary of the same strip. The adjacent label has a
+vertex in the original patch and the coordinate distance falls by one.
+Restarting from that vertex proves equality.
+
+With $d=\|P(a)-P(b)\|$ the same theorem series gives
+$d\le m$ and $m^2\le 2d^2+81$. The first inequality uses the unit
+edge length. For the second, Cauchy–Schwarz and Parseval bound $m^2$
+by the squared weight difference plus twice the sum of squared physical
+and internal differences. The weight difference has magnitude at most
+three and the internal difference at most six.
