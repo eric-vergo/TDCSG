@@ -427,14 +427,21 @@ private theorem exists_fourBlockTile {n : ℕ} (hn : 25 ≤ n) :
       exact norm_blockDisplacement_le hq
     _ = _ := by ring
 
+/-- The four-block construction makes the orbit of zero infinite at the uniform
+upper bound for every order at least twenty-five. -/
+theorem infinite_orbit_zero_norm_two_sub_exp_add {n : ℕ} (hn : 25 ≤ n) :
+    let r := g(Letter.factor n .a) + 272 * t(Letter.factor n .a) ^ 4
+    (orbit n n r r 0).Infinite := by
+  obtain ⟨v, d, htile, hv⟩ := exists_fourBlockTile hn
+  exact htile.infinite_orbit (by omega) (by
+    simp only [norm_zero, add_zero]
+    linarith only [hv])
+
 /-- The lens branching bound plus a uniform fourth-order margin bounds the critical radius
 from above for all orders at least twenty-five. -/
 theorem criticalRadius_le_norm_two_sub_exp_add {n : ℕ} (hn : 25 ≤ n) :
-    criticalRadius n ≤ g(Letter.factor n .a) + 272 * t(Letter.factor n .a) ^ 4 := by
-  obtain ⟨v, d, htile, hv⟩ := exists_fourBlockTile hn
-  exact criticalRadius_le (infinite_GG_of_infinite_orbit (htile.infinite_orbit (by omega) (by
-    simp only [norm_zero, add_zero]
-    linarith only [hv])))
+    criticalRadius n ≤ g(Letter.factor n .a) + 272 * t(Letter.factor n .a) ^ 4 :=
+  criticalRadius_le (infinite_GG_of_infinite_orbit (infinite_orbit_zero_norm_two_sub_exp_add hn))
 
 /-- The upper bound `‖2 - q‖ + 272 * ‖1 - q‖ ^ 4` is algebraic for a nonzero rotation order,
 where `q = exp (-2πi / n)`. -/
