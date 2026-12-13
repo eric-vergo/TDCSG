@@ -146,8 +146,8 @@ three conditions are equivalent.
 
 The third condition gives the second by taking $(-b(y),y)$ and
 $(b(z),z)$. The subtraction argument above gives the first from the
-second. To prove the remaining implication, we show that every width at
-a height in $Y+K$ that belongs to $K(Y)$ is affine in $Y$.
+second. To prove the remaining implication, take $y\in Y+K$ with $|y|\le R$.
+We show that if $b(y)\in K(Y)$, then $b(y)$ is affine in $Y$.
 
 Write the positive relation as $\sum_i q_i w_i=C\ne0$ with
 $w_i=b(Y+a_i)$ and $a_i,q_i,C\in K$. Let $u=b(Y+a)$ for any $a\in K$.
@@ -234,3 +234,21 @@ Thus an odd degree of the radius over the field of a signed height
 forces algebraicity.
 [Individual slice field](../TDCSG/CriticalRadius/RadiusField.lean) ·
 [Odd degree of the radius](../TDCSG/CriticalRadius/RadiusDegree.lean)
+
+### Equal-radius circle intersections and their orbits
+
+Take any two distinct algebraic centres $c,d\in\mathbb C$ and a point
+$p$ at distance $r$ from both. The common radius field contains $p$
+and both its real coordinates. Indeed, put $D=|d-c|$ and
+$u=(d-c)/D$. Both are algebraic. In the coordinate $z=(p-c)/u$ the
+centres are $0,D$, so $|z|=|z-D|=r$ gives
+$$
+ \operatorname{Re}z=D/2,\qquad (\operatorname{Im}z)^2+(D/2)^2=r^2.
+$$
+The single half-width $D/2$ is positive and algebraic, so the field
+contains $\operatorname{Im}z$ even in the tangent case. Returning to
+$p=uz+c$ preserves coordinate membership. Every point of an equal-disk
+orbit of $p$ at any positive order is also an affine image of $p$ with
+algebraic coefficients. The field therefore contains both coordinates
+of every such orbit point, even when the orbit uses a different disk radius.
+[Circle intersections and orbit coordinates](../TDCSG/CriticalRadius/CommonCirclePoints.lean)
