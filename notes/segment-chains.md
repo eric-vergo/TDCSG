@@ -232,3 +232,43 @@ These compact classes partition $X_R$. Each is saturated under the
 radius-$R$ action, so it contains the full orbit of each of its members.
 It also contains the whole connected component in $X_R$ of each member,
 since no relatively clopen set can split a connected set.
+
+## Lines and tubes
+
+**Corollary.** At an attained critical radius, each $x\in X_R$ satisfies
+at least one of the following conclusions. The two may overlap.
+
+1. Finitely many affine lines cover $D_R(x)$.
+2. For every $t>R$ and every $y\in D_R(x)$,
+   $B(y,t-R)\subseteq\overline{O_t(x)}$.
+
+If independent small shifts fail at $x$ at some $s>R$, all sufficiently
+short shifts at this radius lie on a line $L$ through zero. Cover the
+bounded orbit $O_s(x)$ by finitely many sets of diameter below that
+cutoff. Group its [reachable frames](../TDCSG/CriticalRadius/FrameThreshold.lean)
+by covering set of the endpoint and by linear factor $\alpha$, an $n$th
+root of unity. Two endpoints in one group differ by $\alpha$ times a
+short frame shift, so that group lies on a translate of $\alpha L$.
+The resulting finite union is closed and covers $D_R(x)$.
+
+Otherwise $x$ has independent small shifts at every $s>R$. For
+$y\in D_R(x)$ we also have $x\in D_R(y)$. Given $R<u<s$, take a
+reachable frame from $y$ at $u$ with endpoint within $s-u$ of $x$ and
+linear factor $\beta$. Prepending it to the
+[words witnessing](../TDCSG/Family/FrameSet.lean) shifts at $x$ at $u$
+gives shifts at $y$ at $s$ by perturbation. Each shift $h$ becomes
+$\beta^{-1}h$, since the two translation coefficients still differ by
+$\alpha h$ while their common linear factor changes from $\alpha$ to
+$\alpha\beta$. Thus $y$ has independent small shifts at every $s>R$.
+For $R<s<t$ the tube argument at $y\in\overline{O_t(x)}$ now gives
+$B(y,t-s)\subseteq\overline{O_t(x)}$. Let $s\downarrow R$.
+
+A sufficient condition for conclusion 2 is that at each $u>R$ reachable
+frames from $x$ with **nonreal linear factor** have endpoints arbitrarily
+close to $x$. For $R<u<s$ prepend such a frame returning within $s-u$
+of $x$ to witnesses of arbitrarily short nonzero shifts $h$ at $x$ at
+$R$. Both $h$ and $\beta^{-1}h$ are then shifts at $s$ and are independent
+because $\beta\notin\mathbb R$. In the
+[spin lift](../TDCSG/Family/SpinReturn.lean) the tested factor $\beta$
+is the **square** of the spin phase. A nonreal phase alone can have real
+square, as for the phase $i$.
