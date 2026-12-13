@@ -173,6 +173,7 @@ public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
+public import TDCSG.Family.CollisionIsolation
 public import TDCSG.Family.DenseIsolation
 public import TDCSG.Family.FiniteIsolatedRadii
 public import TDCSG.Family.FiniteTests
