@@ -127,6 +127,14 @@ Each word is valid and reaches the target on a convex set, so checking the verti
 suffices. The squared-distance comparisons use the existing
 [cyclotomic model](../TDCSG/CriticalRadius/Five/Cyclotomic.lean).
 
+[FiveExact](../TDCSG/Supercritical/FiveExact.lean) and
+[FiveEndpoint](../TDCSG/Supercritical/FiveEndpoint.lean) give the exact fivefold
+common threshold $2\sqrt{4-\sqrt5}$, including density at contact. The critical
+chord gives density in the target by [FiveCore](../TDCSG/Supercritical/FiveCore.lean).
+The [transfer argument](../TDCSG/Supercritical/CoreTransfer.lean) uses a dense set
+of seeds avoiding all boundary contacts to reverse paths on orbit closures.
+See the [core referee report](proofs/referee-report-supercritical-core.md).
+
 ## Exact computation of individual orbits
 
 **Computed, outside the Lean kernel.** The [engine](engine.md) exhausts a breadth-first
