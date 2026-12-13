@@ -26,6 +26,7 @@ public import TDCSG.CriticalRadius.DenseCosetInterior
 public import TDCSG.CriticalRadius.DenseCosetOrders
 public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
+public import TDCSG.CriticalRadius.DirectionRank
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.EvenOrderBarriers

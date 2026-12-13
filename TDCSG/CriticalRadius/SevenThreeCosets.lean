@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.SevenMissingDirection
 public import TDCSG.CriticalRadius.SplitExamples
+import TDCSG.CriticalRadius.DirectionRank
 import TDCSG.CriticalRadius.SevenChordCopy
 import TDCSG.CriticalRadius.SevenDirectionSearch
 import TDCSG.CriticalRadius.SevenDirections
@@ -23,7 +24,7 @@ contradicting rational independence.
 @[expose] public section
 
 open Complex Metric Set
-open scoped BigOperators Real
+open scoped Real
 
 namespace TDCSG.Seven
 
@@ -38,23 +39,6 @@ private theorem center_difference {x y : ℂ}
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;>
     first | contradiction | norm_num [leftCenter, rightCenter]
 
-private theorem sum_representative_difference {A : Finset ℂ} {b b₀ : ℂ} (hb : b ∈ A) :
-    letI := Classical.decEq ℂ
-    ∑ j : A.erase b₀, (if (j : ℂ) = b then (1 : ℤ) else 0) • ((j : ℂ) - b₀) = b - b₀ := by
-  classical
-  change ∑ j : A.erase b₀, (if (j : ℂ) = b then (1 : ℤ) else 0) • ((j : ℂ) - b₀) = _
-  by_cases h : b = b₀
-  · subst b
-    rw [sub_self]
-    exact Finset.sum_eq_zero fun j _ ↦ by simp [(Finset.mem_erase.1 j.2).1]
-  · let j₀ : A.erase b₀ := ⟨b, Finset.mem_erase.2 ⟨h, hb⟩⟩
-    rw [Finset.sum_eq_single j₀]
-    · simp [j₀]
-    · intro j _ hj
-      have hne : (j : ℂ) ≠ b := fun he ↦ hj (Subtype.ext he)
-      simp [hne]
-    · simp
-
 /-- An alternating order-seven switch walk that uses all seven directions requires at least
 four coset representatives for any covering subgroup with a proper integer height. -/
 theorem four_le_card_dense_coset_cover_of_all_directions {a c : ℕ → ℂ} {k : ℕ → Fin 7}
@@ -65,44 +49,20 @@ theorem four_le_card_dense_coset_cover_of_all_directions {a c : ℕ → ℂ} {k 
     (hswitch : ∀ i, c (i + 1) ≠ c i)
     (hdir : ∀ i, a (i + 1) - a i = (c (i + 1) - c i) * ζ ^ (k i : ℕ))
     (hsurj : Function.Surjective k) : 4 ≤ A.card := by
-  classical
-  by_contra! hA
   choose i hi using fun j : Fin 6 ↦ hsurj j.castSucc
-  choose b hb hoffset using hcoset
-  let J := ↥(A.erase (b 0))
-  let U (j : J) : ℂ := (j : ℂ) - b 0
-  let m (i : ℕ) (j : J) : ℤ := if (j : ℂ) = b i then 1 else 0
-  have hsum (i : ℕ) : ∑ j : J, m i j • U j = b i - b 0 :=
-    sum_representative_difference (b₀ := b 0) (hb i)
-  have hcoeff (j : Fin 6) : ∃ e : J → ℤ, 2 * ζ ^ (j : ℕ) - ∑ t : J, e t • U t ∈ H := by
-    let e (t : J) := m (i j + 1) t - m (i j) t
-    have hrep : ∑ t : J, e t • U t = b (i j + 1) - b (i j) := by
-      calc
-        _ = ∑ t : J, (m (i j + 1) t • U t - m (i j) t • U t) :=
-          Finset.sum_congr rfl fun t _ ↦ sub_zsmul _ _ _
-        _ = _ := by rw [Finset.sum_sub_distrib, hsum, hsum]; ring
-    have hmem : a (i j + 1) - a (i j) - ∑ t : J, e t • U t ∈ H := by
-      convert H.sub_mem (hoffset (i j + 1)) (hoffset (i j)) using 1
-      rw [hrep]
-      ring
-    rw [hdir (i j), hi j, Fin.val_castSucc] at hmem
+  have hdiff (j : Fin 6) : ∃ x y : ℕ, a x - a y = 2 * ζ ^ (j : ℕ) := by
+    have h := hdir (i j)
+    rw [hi j, Fin.val_castSucc] at h
     rcases center_difference (hcenter (i j)) (hcenter (i j + 1)) (hswitch (i j)) with hs | hs
-    · exact ⟨e, hs ▸ hmem⟩
-    · refine ⟨fun t ↦ -e t, ?_⟩
-      convert H.neg_mem (hs ▸ hmem) using 1
-      simp only [neg_zsmul, Finset.sum_neg_distrib]
-      ring
-  choose e he using hcoeff
-  let Z (j : Fin 6) : H := ⟨2 * ζ ^ (j : ℕ) - ∑ t : J, e j t • U t, he j⟩
+    · rw [hs] at h
+      exact ⟨i j + 1, i j, h⟩
+    · rw [hs] at h
+      exact ⟨i j, i j + 1, by linear_combination -h⟩
   have hscaled : LinearIndependent ℚ (fun j : Fin 6 ↦ 2 * ζ ^ (j : ℕ)) :=
     linearIndependent_seven_zeta_pow.map_injOn (LinearMap.mulLeft ℚ 2)
       (mul_right_injective₀ (two_ne_zero' ℂ)).injOn
-  have hind : LinearIndependent ℤ (fun j ↦ (Z j : ℂ) + ∑ t : J, e j t • U t) := by
-    simpa [Z] using hscaled.restrict_scalars' ℤ
-  have hbound := card_le_three_add_card_of_proper_height h hproper U Z e hind
-  have hJ : Fintype.card J ≤ 2 := by
-    rw [Fintype.card_coe, Finset.card_erase_of_mem (hb 0)]
-    omega
+  have hbound := card_le_card_add_two_of_independent_differences h hproper hcoset
+    (hscaled.restrict_scalars' ℤ) hdiff
   simp only [Fintype.card_fin] at hbound
   omega
 
