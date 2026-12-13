@@ -11,10 +11,11 @@ $$
 Every point in the closure of an infinite orbit at $s$ satisfies the
 strict reverse inequality. In particular, for $s\le 1.7$ the closed ball
 of radius $0.01$ about either crossing misses every infinite orbit closure.
-At $s=R$, the bound $R\le 1.6235766$ puts every such limit point more
-than $0.0864234$ from each crossing.
+At $s=R$, the bound $R\le 1.623576492$ puts every such limit point more
+than $0.086423508$ from each crossing.
 [Orbit exclusion](../TDCSG/CriticalRadius/SevenTipOrbit.lean) ·
-[Order-seven upper bound](seven-close-pair.md)
+[Order-seven upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Close-pair construction](seven-close-pair.md)
 
 ## Locating the two crossings
 
