@@ -43,49 +43,49 @@ private theorem reachableFrame_rotation_pow {n : ℕ} {r : ℝ} {p c : ℂ}
       rw [pow_succ']
       ring
 
-private theorem reachableFrame_of_normalized_switch_walk {n : ℕ} (hn : n ≠ 0)
+/-- Following a normalized switch preserves the linear part of a translation frame. -/
+theorem ReachableFrame.switch {n : ℕ} {r : ℝ} {p a b c d : ℂ}
+    (hf : ReachableFrame n r p (1, c - a)) (hn : n ≠ 0)
+    (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ)) (ha : dist p a ≤ r) (hb : dist p b ≤ r)
+    (hstep : ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (b - a) = d - c) :
+    ReachableFrame n r p (1, d - b) := by
+  let w := Letter.factor n .a
+  obtain ⟨k, hk⟩ := hstep
+  change w ^ k * (b - a) = d - c at hk
+  have hsrc : 1 * p + (c - a) ∈ closedBall c r := by
+    rw [mem_closedBall, dist_eq_norm, show 1 * p + (c - a) - c = p - a by ring, ← dist_eq_norm]
+    exact ha
+  have hg : ReachableFrame n r p (w ^ k, d - w ^ k * b) := by
+    have he : d - w ^ k * b = w ^ k * (c - a) + (c - w ^ k * c) := by linear_combination -hk
+    rw [he]
+    simpa only [Prod.fst, Prod.snd, mul_one] using hf.comp (reachableFrame_rotation_pow hc hsrc k)
+  have htgt : w ^ k * p + (d - w ^ k * b) ∈ closedBall d r := by
+    rw [mem_closedBall, dist_eq_norm, show w ^ k * p + (d - w ^ k * b) - d = w ^ k * (p - b)
+      by ring, norm_mul, norm_pow, Letter.norm_factor, one_pow, one_mul, ← dist_eq_norm]
+    exact hb
+  let m := k * n - k
+  have hw : w ^ n = 1 := exp_rotationAngle_pow_self hn
+  have hpower : w ^ m * w ^ k = 1 := by
+    rw [← pow_add, show m + k = k * n from Nat.sub_add_cancel (by
+      simpa only [Nat.mul_one] using Nat.mul_le_mul_left k (Nat.pos_of_ne_zero hn)),
+      Nat.mul_comm k n, pow_mul, hw, one_pow]
+  have hcomp := hg.comp (reachableFrame_rotation_pow hd htgt m)
+  change ReachableFrame n r p (w ^ m * w ^ k,
+    w ^ m * (d - w ^ k * b) + (d - w ^ m * d)) at hcomp
+  rwa [show w ^ m * (d - w ^ k * b) + (d - w ^ m * d) = d - (w ^ m * w ^ k) * b by ring,
+    hpower, one_mul] at hcomp
+
+/-- Every vertex of a normalized switch walk yields a reachable translation frame. -/
+theorem reachableFrame_of_normalized_switch_walk {n : ℕ} (hn : n ≠ 0)
     {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} (hzero : a 0 = c 0)
     (hc : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
     (i : ℕ) : ReachableFrame n r p (1, c i - a i) := by
-  let w := Letter.factor n .a
   induction i with
   | zero => rw [hzero, sub_self]; exact .one
-  | succ i ih =>
-    obtain ⟨k, hk⟩ := hstep i
-    change w ^ k * (a (i + 1) - a i) = c (i + 1) - c i at hk
-    have hsrc : 1 * p + (c i - a i) ∈ closedBall (c i) r := by
-      rw [mem_closedBall, dist_eq_norm,
-        show 1 * p + (c i - a i) - c i = p - a i by ring, ← dist_eq_norm]
-      exact hactive i
-    have hf : ReachableFrame n r p (w ^ k, c (i + 1) - w ^ k * a (i + 1)) := by
-      have he : c (i + 1) - w ^ k * a (i + 1) =
-          w ^ k * (c i - a i) + (c i - w ^ k * c i) := by linear_combination -hk
-      rw [he]
-      simpa only [Prod.fst, Prod.snd, mul_one] using
-        ih.comp (reachableFrame_rotation_pow (hc i) hsrc k)
-    have htgt : w ^ k * p + (c (i + 1) - w ^ k * a (i + 1)) ∈ closedBall (c (i + 1)) r := by
-      rw [mem_closedBall, dist_eq_norm,
-        show w ^ k * p + (c (i + 1) - w ^ k * a (i + 1)) - c (i + 1) =
-          w ^ k * (p - a (i + 1)) by ring,
-        norm_mul, norm_pow, Letter.norm_factor, one_pow, one_mul, ← dist_eq_norm]
-      exact hactive (i + 1)
-    let m := k * n - k
-    have hw : w ^ n = 1 := exp_rotationAngle_pow_self hn
-    have hpower : w ^ m * w ^ k = 1 := by
-      rw [← pow_add, show m + k = k * n from Nat.sub_add_cancel (by
-        simpa only [Nat.mul_one] using Nat.mul_le_mul_left k (Nat.pos_of_ne_zero hn)),
-        Nat.mul_comm k n, pow_mul, hw, one_pow]
-    have hb : w ^ m * (c (i + 1) - w ^ k * a (i + 1)) +
-        (c (i + 1) - w ^ m * c (i + 1)) = c (i + 1) - a (i + 1) := by
-      calc
-        _ = c (i + 1) - (w ^ m * w ^ k) * a (i + 1) := by ring
-        _ = _ := by rw [hpower, one_mul]
-    have hcomp := hf.comp (reachableFrame_rotation_pow (hc (i + 1)) htgt m)
-    change ReachableFrame n r p (w ^ m * w ^ k,
-      w ^ m * (c (i + 1) - w ^ k * a (i + 1)) + (c (i + 1) - w ^ m * c (i + 1))) at hcomp
-    simpa only [hpower, hb] using hcomp
+  | succ i ih => exact ih.switch hn (hc i) (hc (i + 1)) (hactive i) (hactive (i + 1)) (hstep i)
 
 private theorem infinite_range_mod_torsion_of_finite_steps {A : Type*} [AddCommGroup A]
     {z : ℕ → A} (hinf : (range z).Infinite) (hstep : (range fun i ↦ z (i + 1) - z i).Finite) :
