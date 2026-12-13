@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
-public import TDCSG.CriticalRadius.Basic
+public import TDCSG.Family.FrameChain
 import TDCSG.CriticalRadius.CountClasses
 import TDCSG.CriticalRadius.FrameBall
 import Mathlib.Topology.Maps.Proper.Basic
@@ -21,13 +21,13 @@ pull back to invariant pieces of the critical locus.
 
 public section
 
-open Complex Metric Set
+open Complex Metric Set TDCSG.Family
 
 namespace TDCSG.CriticalRadius
 
 /-- A closed relation on a compact Hausdorff space has a Hausdorff quotient. The quotient
 map is proper, so its square maps the closed relation to a closed diagonal. -/
-private theorem t2Space_quotient_of_isClosed {X : Type*} [TopologicalSpace X]
+theorem t2Space_quotient_of_isClosed {X : Type*} [TopologicalSpace X]
     [CompactSpace X] [T2Space X] (r : Setoid X) (hr : IsClosed {p : X × X | r p.1 p.2}) :
     T2Space (Quotient r) := by
   let q := Quotient.mk r
@@ -56,28 +56,66 @@ private theorem t2Space_quotient_of_isClosed {X : Type*} [TopologicalSpace X]
   change IsClosed {p : X × X | Quotient.mk r p.1 = Quotient.mk r p.2}
   simpa only [Quotient.eq] using hr
 
-/-- Transport a nearby orbit path to the limiting seed, using the spare radius to
-keep every turn active. The error at the endpoint equals the displacement of the seed. -/
-private theorem isClosed_larger_orbit_closures {n : ℕ} (hn : n ≠ 0) (S : ℝ) :
-    IsClosed {p : ℂ × ℂ | ∀ t > S, p.2 ∈ closure (orbit n n t t p.1)} := by
-  refine closure_subset_iff_isClosed.mp fun p hp t ht ↦ ?_
+/-- In a limit of frames at decreasing radii, fixing the initial point gives the same
+endpoints as allowing both points to vary. Increasing the radius by the displacement
+of the initial point suffices to transport the whole frame. -/
+theorem forall_gt_mem_closure_frameEndpoints_iff_mem_closure_graph {n : ℕ} (hn : n ≠ 0)
+    {S : ℝ} {x y α : ℂ} :
+    (∀ t > S, y ∈ closure (frameEndpoints n t x α)) ↔
+      ∀ t > S, (x, y) ∈ closure {p : ℂ × ℂ | p.2 ∈ frameEndpoints n t p.1 α} := by
+  constructor
+  · intro h t ht
+    exact (show MapsTo (Prod.mk x) (frameEndpoints n t x α)
+      {p : ℂ × ℂ | p.2 ∈ frameEndpoints n t p.1 α} from fun _ ha ↦ ha).closure
+        (continuous_const.prodMk continuous_id) (h t ht)
+  intro h t ht
   obtain ⟨u, hu, hut⟩ := exists_between ht
   refine Metric.mem_closure_iff.mpr fun ε hε ↦ ?_
-  have hε' : 0 < ε / 3 := by positivity
-  obtain ⟨q, hq, hd⟩ := Metric.mem_closure_iff.mp hp _ (lt_min (sub_pos.mpr hut) hε')
+  obtain ⟨⟨a, b⟩, hb, hd⟩ := Metric.mem_closure_iff.mp (h u hu) _
+    (lt_min (sub_pos.mpr hut) (half_pos hε))
   rw [Prod.dist_eq, max_lt_iff, lt_min_iff, lt_min_iff] at hd
-  obtain ⟨z, hz, he⟩ := Metric.mem_closure_iff.mp (hq u hu) _ hε'
-  rw [← image_reachableFrames_eq_orbit hn] at hz
-  obtain ⟨⟨a, b⟩, hf, rfl⟩ := hz
-  change ReachableFrame n u q.1 (a, b) at hf
-  refine ⟨a * p.1 + b, (hf.of_dist_le hd.1.1.le).eval_mem_orbit, ?_⟩
-  have hiso : dist (a * q.1 + b) (a * p.1 + b) = dist p.1 q.1 := by
-    rw [dist_comm, dist_eq_norm, add_sub_add_right_eq_sub, ← mul_sub, norm_mul,
-      norm_eq_one_of_pow_eq_one (hf.pow_fst_eq_one hn) hn, one_mul, ← dist_eq_norm]
-  apply (dist_triangle4 p.2 q.2 (a * q.1 + b) _).trans_lt
-  rw [hiso]
-  change dist q.2 (a * q.1 + b) < ε / 3 at he
-  linarith [hd.1.2, hd.2.2]
+  change b ∈ frameEndpoints n u a α at hb
+  have hf := (mem_frameEndpoints_iff_reachableFrame hn).mp hb
+  refine ⟨α * x + (b - α * a), (mem_frameEndpoints_iff_reachableFrame hn).mpr ?_, ?_⟩
+  · rw [add_sub_cancel_left]
+    exact hf.of_dist_le hd.1.1.le
+  apply (dist_triangle y b _).trans_lt
+  rw [dist_comm b, dist_eq_norm (α * x + _) b, ← add_sub_assoc, sub_right_comm,
+    add_sub_cancel_right,
+    ← mul_sub, norm_mul, norm_eq_one_of_pow_eq_one (pow_eq_one_of_mem_frameEndpoints hn hb) hn,
+    one_mul, ← dist_eq_norm]
+  exact (add_lt_add hd.2.2 hd.1.2).trans_eq (add_halves _)
+
+/-- With a prescribed linear factor, the relation of being an orbit limit at every
+larger radius is closed. -/
+theorem isClosed_larger_frameEndpoints {n : ℕ} (hn : n ≠ 0) (S : ℝ) (α : ℂ) :
+    IsClosed {p : ℂ × ℂ | ∀ t > S, p.2 ∈ closure (frameEndpoints n t p.1 α)} := by
+  simp_rw [forall_gt_mem_closure_frameEndpoints_iff_mem_closure_graph hn, Prod.mk.eta,
+    ofPred_forall]
+  exact isClosed_iInter fun t ↦ isClosed_iInter fun _ ↦ isClosed_closure
+
+/-- There are only finitely many possible linear factors. -/
+theorem finite_setOf_pow_eq_one {n : ℕ} (hn : n ≠ 0) : {α : ℂ | α ^ n = 1}.Finite := by
+  classical
+  refine (Polynomial.nthRootsFinset n (1 : ℂ)).finite_toSet.subset fun α hα ↦ ?_
+  exact (Polynomial.mem_nthRootsFinset (Nat.pos_of_ne_zero hn) _).mpr hα
+
+private theorem isClosed_larger_orbit_closures {n : ℕ} (hn : n ≠ 0) (S : ℝ) :
+    IsClosed {p : ℂ × ℂ | ∀ t > S, p.2 ∈ closure (orbit n n t t p.1)} := by
+  let U := {α : ℂ | α ^ n = 1}
+  let A (α : ℂ) := {p : ℂ × ℂ | ∀ t > S, p.2 ∈ closure (frameEndpoints n t p.1 α)}
+  have he : {p : ℂ × ℂ | ∀ t > S, p.2 ∈ closure (orbit n n t t p.1)} = ⋃ α ∈ U, A α := by
+    ext p
+    constructor
+    · intro hp
+      obtain ⟨α, hα, hmem⟩ := exists_factor_of_forall_gt_mem_closure_orbit hn hp
+      exact mem_iUnion₂.mpr ⟨α, hα, hmem⟩
+    · intro hp
+      obtain ⟨α, _, hα⟩ := mem_iUnion₂.mp hp
+      exact fun t ht ↦ closure_mono (frameEndpoints_subset_orbit hn) (hα t ht)
+  rw [he]
+  exact (finite_setOf_pow_eq_one hn).isClosed_biUnion fun α _ ↦
+    isClosed_larger_frameEndpoints hn S α
 
 /-- Orbit limits at every radius above a fixed cutoff define an equivalence relation. -/
 private theorem equivalence_larger_orbit_closures {n : ℕ} (hn : n ≠ 0) (S : ℝ) :
