@@ -27,3 +27,5 @@ def HasSmallFrameBasis (n : ℕ) (R : ℝ) (x : ℂ) : Prop :=
     ‖u‖ + ‖v‖ < ε ∧ determinant u v ≠ 0
 
 end TDCSG.Family
+
+end
