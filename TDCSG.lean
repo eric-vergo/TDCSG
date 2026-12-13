@@ -19,6 +19,7 @@ public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
 public import TDCSG.CriticalRadius.ChordCopy
 public import TDCSG.CriticalRadius.ChordReach
+public import TDCSG.CriticalRadius.CommonCirclePoints
 public import TDCSG.CriticalRadius.CommonRadiusField
 public import TDCSG.CriticalRadius.CommonSourceShifts
 public import TDCSG.CriticalRadius.CosetChord
@@ -202,6 +203,7 @@ public import TDCSG.DiskUnion
 public import TDCSG.Family.ApproximateSpinReturn
 public import TDCSG.Family.ChainChord
 public import TDCSG.Family.CollisionIsolation
+public import TDCSG.Family.CommonSpinDegree
 public import TDCSG.Family.DenseIsolation
 public import TDCSG.Family.FaceDescent
 public import TDCSG.Family.FiniteIsolatedRadii
@@ -245,6 +247,7 @@ public import TDCSG.Family.ShiftWord
 public import TDCSG.Family.SignatureOrbit
 public import TDCSG.Family.Similarity
 public import TDCSG.Family.Spin
+public import TDCSG.Family.SpinDegree
 public import TDCSG.Family.SpinException
 public import TDCSG.Family.SpinFive
 public import TDCSG.Family.SpinIntegral
