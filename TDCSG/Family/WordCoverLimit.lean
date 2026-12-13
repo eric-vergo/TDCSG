@@ -54,7 +54,8 @@ private theorem isClosed_wordCovered (n : ℕ) (d : ℂ) (W : Finset (List Lette
     W.finite_toSet.isClosed_biUnion fun w _ ↦ isClosed_const.inter (isClosed_wordValid n w)
   convert hC using 1
   ext x
-  simp [wordCovered, C, and_left_comm]
+  delta wordCovered
+  simp [C, and_left_comm]
 
 private theorem exists_uncovered_seeds {n : ℕ} {d : ℂ} {F : Finset (List Letter)}
     {R : ℝ} {S : Set ℂ} (hS : Preperfect S) {x : ℂ} (hx : x ∈ S)
@@ -106,8 +107,10 @@ theorem hasWordCover_criticalRadius_of_forall_gt {n M : ℕ} (hn : (infiniteRadi
     filter_upwards [mem_nhdsWithin_of_mem_nhds (t := Ioi R) (Iio_mem_nhds hs)] with r hr
     exact hr.le
   suffices ∀ m F, (∀ᶠ r in 𝓝[>] R, Extends F m r) → HasWordCover n R (F.card + m) S d by
-    simpa [Extends, HasWordCover] using this M ∅ (hgt.mono fun r hr ↦ by
-      simpa [Extends, wordCovered, HasWordCover] using h r hr)
+    simpa only [Finset.card_empty, zero_add] using this M ∅ (hgt.mono fun r hr ↦ by
+      dsimp only [Extends]
+      delta wordCovered
+      simpa only [Finset.empty_union, HasWordCover] using h r hr)
   intro m
   induction m with
   | zero =>
@@ -137,7 +140,7 @@ theorem hasWordCover_criticalRadius_of_forall_gt {n M : ℕ} (hn : (infiniteRadi
         rcases Finset.mem_union.1 hw with hw | hw
         · exact (havoid y y.property ⟨w, hw, ht, hv⟩).elim
         · exact ⟨w, hw, ht, hv⟩
-      simp only [wordCovered] at hTcover
+      delta wordCovered at hTcover
       choose f hf hft hfv using hTcover
       have hcard : W.card < T.attach.card := by
         rw [Finset.card_attach, hTcard]

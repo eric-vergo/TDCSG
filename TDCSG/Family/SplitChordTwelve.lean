@@ -66,9 +66,11 @@ theorem hasSplitChord_twelve : ∃ ε > 0, HasSplitChord 12 √(40 - 22 * √3) 
   apply hasSplitChord_of_translationCoverOK Twelve.isRoot_zeta hrad₁ hrad₂
     (by rw [Twelve.toReal_radiusSq]) hdir _ (by positivity) hirr _ firstCover_checked
     secondCover_checked
-  · norm_num [firstShift, Quad.toReal]
+  · delta firstShift
+    norm_num [Quad.toReal]
     linarith [Twelve.sqrt_three_bounds.1]
-  · norm_num [firstShift, secondShift, Quad.toReal]
+  · delta firstShift secondShift
+    norm_num [Quad.toReal]
     nlinarith [Twelve.sqrt_three_sq]
 
 /-- The order-twelve group at the explicit threshold is infinite. -/

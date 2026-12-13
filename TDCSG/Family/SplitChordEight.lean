@@ -56,9 +56,11 @@ theorem hasSplitChord_eight : ∃ ε > 0, HasSplitChord 8 √(10 - 5 * √2) 3 �
   apply hasSplitChord_of_translationCoverOK Eight.isRoot_zeta hrad hrad
     (by rw [Eight.toReal_radiusSq]) (by rw [Eight.embed_dirModel]; exact Complex.I_ne_zero)
     (a := √2) _ (by positivity) irrational_sqrt_two _ firstCover_checked secondCover_checked
-  · norm_num [firstShift, Quad.toReal]
+  · delta firstShift
+    norm_num [Quad.toReal]
     linarith [Eight.sqrt_two_bounds.1]
-  · norm_num [firstShift, secondShift, Quad.toReal]
+  · delta firstShift secondShift
+    norm_num [Quad.toReal]
     nlinarith [Eight.sqrt_two_sq]
 
 /-- The order-eight group at the explicit threshold is infinite. -/
