@@ -20,10 +20,13 @@ from $x$ by such chains. A subset of $X_R$ is **invariant** if it is
 closed under all active turns, and **relatively clopen** if both it and
 its complement in $X_R$ are relatively open.
 
-**Theorem.** Suppose every $z\in X_R$ admits pairs of real-linearly
-independent [frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) at $R$
-with arbitrarily small sum of norms. For $x,y\in X_R$ the following
-conditions are equivalent.
+Say that $z$ has **independent small shifts** if it admits pairs of
+real-linearly independent [frame shifts](../TDCSG/CriticalRadius/FrameTile.lean)
+at $R$ with arbitrarily small sum of norms.
+
+**Theorem.** Suppose $R=r_c(n)$ is an attained critical radius, or that
+every point of $X_R$ has independent small shifts. For $x,y\in X_R$ the
+following conditions are equivalent.
 
 1. For every $s>R$, $y\in\overline{O_s(x)}$.
 2. For every $\varepsilon>0$, $y\in C_\varepsilon(x)$.
@@ -67,7 +70,7 @@ $$
 uniformly in $x$, without any bound on word length or any assumption on
 frame shifts. In particular, condition 1 implies condition 2.
 
-## Following chains at a larger radius
+## Following chains using independent small shifts
 
 Fix $s>R$ and write $F=\overline{O_s(x)}$. If $z\in F$ and a word is
 [valid](../TDCSG/CriticalRadius/Basic.lean) at $z$ at some radius $t<s$,
@@ -78,7 +81,8 @@ Its global action is an isometry, so these orbit endpoints converge to
 the desired endpoint. In particular $F$ is closed under active turns
 at $R$.
 
-Now let $z\in X_R\cap F$ and $R<t<s$. Apply the
+Now suppose $z\in X_R\cap F$ has independent small shifts. For $R<t<s$
+apply the
 [local tube theorem](../TDCSG/Family/SegmentTube.lean),
 `HasSmallFrameBasis.ball_subset_closure_frameEndpoints`, with seed $z$.
 The empty word gives the required initial translation endpoint. Thus
@@ -87,12 +91,15 @@ $t$. Every such endpoint lies in $F$ by the preceding argument. Taking
 the union over $t$ gives $B(z,s-R)\subseteq F$. The words taking $x$ to
 the approximating points $a$ may have any rotation factor.
 
-Starting at $x$, we may therefore follow every $(s-R)$-chain inside $F$,
-which proves
+If every point of $X_R$ has independent small shifts, we may therefore
+follow every $(s-R)$-chain from $x$ inside $F$. In this case
 $$
  C_{s-R}(x)\subseteq X_R\cap\overline{O_s(x)}.
 $$
-This proves that condition 2 implies condition 1.
+This proves that condition 2 implies condition 1 under the independent
+shifts hypothesis. It applies in particular whenever $X_R$ contains no
+nondegenerate straight segment, by
+[`hasSmallFrameBasis_of_no_infinite_orbit_segment`](../TDCSG/Family/SegmentCubes.lean).
 
 ## Invariant pieces
 
@@ -106,10 +113,117 @@ sets, hence have positive distance. Active turns cannot cross between
 them by invariance and reversibility. Jumps shorter than their distance
 cannot cross either. This proves the equivalence of conditions 2 and 3.
 
-**Corollary.** If $X_R$ contains no nondegenerate straight segment, the
-[independent shifts theorem](../TDCSG/Family/SegmentCubes.lean),
-`hasSmallFrameBasis_of_no_infinite_orbit_segment`, supplies the hypothesis.
-Then
+## At the critical radius, including when there are segments
+
+Assume $R=r_c(n)$ is attained. Fix $S>R$ and define a relation on $X_R$ by
+$$
+ x\sim_S y\quad\Longleftrightarrow\quad
+ y\in\overline{O_t(x)}\ \text{for every }t>S.
+$$
+The freedom to use a radius strictly between $S$ and $t$ makes this a
+closed equivalence relation.
+
+Indeed, fix $t>S$ and put $u=(S+t)/2$. Reflexivity follows from the
+empty word. For symmetry, given $x\sim_S y$, take words valid at $x$
+at radius $u$ whose endpoints $b_j$ tend to $y$. Their
+[inverses](../TDCSG/Family/ShiftWord.lean) are valid at $b_j$ at $u$,
+so they are valid at $y$ at $t$ for all large $j$. Their endpoints there
+are at distance $|y-b_j|$ from $x$. For transitivity, if $x\sim_S y$
+and $y\sim_S z$, then $y\in\overline{O_t(x)}$. Every endpoint of a
+word valid at $y$ at $u$ belongs to that same closed set by the
+perturbation argument above. Such endpoints approximate $z$.
+
+For closedness let $x_j\sim_S y_j$ and $(x_j,y_j)\to(x,y)$. Choose a
+word valid at $x_j$ at $u$ with endpoint within $1/j$ of $y_j$. For large
+$j$ it is valid at $x$ at $t$, and its endpoint is within
+$|x-x_j|+1/j+|y_j-y|$ of $y$. In each argument $t>S$ was arbitrary.
+Finally, each active turn at $R$ stays active at every $t>S$, so its
+endpoints are equivalent.
+
+### Countably many classes at each fixed $S$
+
+Write $\Delta=S-R$. At a point $x$ with independent small shifts the
+tube argument gives $B(x,\Delta)\cap X_R\subseteq [x]_S$. Thus points
+of this kind chosen from distinct classes are $\Delta$-separated in
+the compact set $X_R$. Only finitely many classes meet this part.
+
+Take any remaining point $x$. By failure of independence at some scale
+there is a $\delta>0$ such that every pair of frame shifts of norms
+less than $\delta$ is linearly dependent over $\mathbb R$. There are
+[arbitrarily short nonzero shifts](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+at $x$. Normalize one of norm below $\delta$ to a unit vector $V$.
+All shifts shorter than $\delta$ lie in $\mathbb R V$. The vector $V$
+is algebraic over $\mathbb Q$ since frame shifts are algebraic and the
+norm of a nonzero algebraic complex number is algebraic.
+
+We claim that
+$$
+ (x+\mathbb R V)\cap B(x,\Delta)\cap X_R\subseteq [x]_S.
+$$
+For $y=x+\lambda V$ in this set take shifts $h$ tending to zero,
+nonzero and pointing toward $y$, using opposite shifts if needed. The
+case $y=x$ is immediate. Repeat $h$ exactly
+$\lfloor |\lambda|/|h|\rfloor$ times. At step $j$ starting from zero,
+$j|h|+|h|\le |\lambda|<\Delta$, so the
+[frame-shift margin lemma](../TDCSG/Family/WordCubeThreshold.lean)
+with offsets $jh,0$ realizes the step from $x+jh$ at radius $S$.
+The endpoints approach $y$, proving the claim by orbit monotonicity.
+
+There are only countably many possible **affine** lines $x+\mathbb R V$
+in this argument. To locate each line, take a
+[normalized switch walk](../TDCSG/CriticalRadius/SwitchWalk.lean) at $x$
+with pulled-back centers $a_i$ of infinite range and physical centers
+$c_i\in\{-1,1\}$. With $\zeta=\exp(-2\pi i/n)$ the walk satisfies
+$$
+ a_0=c_0,\qquad |a_i-x|\le R,\qquad
+ \zeta^{k_i}(a_{i+1}-a_i)=c_{i+1}-c_i
+$$
+for nonnegative integers $k_i$. Each translation by $c_i-a_i$ is a
+[reachable frame](../TDCSG/CriticalRadius/SmallFrameRank.lean) at $x$.
+Cover the closed radius-$R$ disk about $x$ by finitely many sets of
+diameter less than $\delta$. For two $a_i,a_j$ in one set with $c_i=c_j$,
+their difference is a frame shift obtained from those two translations.
+Hence $a_i-a_j\in\mathbb R V$. Grouping by covering set and physical
+center proves that the signed heights
+$\operatorname{Im}((a_i-x)/V)$ take only finitely many values, as in the
+[parallel slice argument](../TDCSG/Family/SegmentLine.lean).
+
+The [critical height theorem](../TDCSG/CriticalRadius/HeightField.lean),
+`exists_countable_set_of_critical_slice_heights`, places these heights
+in a single countable set $H_n$ common to all such walks and directions.
+In particular $Y=\operatorname{Im}((c_0-x)/V)\in H_n$. The line used
+for the repeated shifts is exactly
+$$
+ x+\mathbb R V=\{z\in\mathbb C\mid\operatorname{Im}((c_0-z)/V)=Y\}.
+$$
+There are only countably many triples $(V,c_0,Y)$. On each fixed line,
+points assigned to it from different classes are $\Delta$-separated by
+the claim, so compactness again allows only finitely many such classes.
+Together these two cases give a countable quotient $X_R/{\sim_S}$.
+
+### Separating the classes
+
+The quotient is compact as a continuous image of $X_R$. To see that
+it is Hausdorff, define the saturation of a set $A$ as the union of all
+classes meeting $A$. For closed $A$ this union is closed, being the
+projection onto the second coordinate of the compact set
+$\{(x,y)\in A\times X_R\mid x\sim_S y\}$.
+Two distinct compact classes have disjoint open neighborhoods
+in $X_R$. Removing the saturation of each neighborhood's complement
+gives disjoint saturated open neighborhoods of the two classes.
+
+By Urysohn's lemma any two distinct points of this compact Hausdorff
+quotient can be sent to $0$ and $1$ by a continuous function into
+$[0,1]$. Its countable image misses some $b\in(0,1)$, so the points
+where the function is less than $b$ form a clopen separator. Pulling
+this set back gives a relatively clopen subset of $X_R$ invariant
+under all active turns at $R$.
+
+Thus condition 3 implies $x\sim_S y$ for every $S>R$. Given any $t>R$,
+choose $R<S<t$ to obtain $y\in\overline{O_t(x)}$. This proves condition 1
+and completes the critical case.
+
+**Corollary.** Under either hypothesis of the theorem,
 $$
  D_R(x)=\bigcap_{\varepsilon>0}C_\varepsilon(x)
        =\bigcap\{A\subseteq X_R\mid x\in A,\ A\text{ relatively clopen and invariant}\}.
