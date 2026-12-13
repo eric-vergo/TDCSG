@@ -64,3 +64,61 @@ of the seed. Generator invariance there gives equality of the two germs.
 The identity theorem for analytic functions on a preconnected set extends
 their equality throughout the stated overlap. This does not extend the
 domain on which a strict word realizes the motion.
+
+## What loop tests and local charts detect
+
+A [transcendental seed](../../TDCSG/Continuation/HolonomyExtension.lean)
+has no nonidentity loop. Indeed, a loop has the form $z\mapsto uz+b$ with
+both coefficients algebraic, so $u\ne 1$ would imply $x=b/(1-u)$ algebraic.
+Hence every germ there is path independent. At the outer radius
+$S=\texttt{necklaceRadius}\ 5$, a strict orbit of zero is dense in the disk
+union. An invariant is constant on this orbit. Continuity at any point of its
+closure forces the same value there. Therefore a nonconstant germ at a
+transcendental point in the open union passes every loop test and still has
+no invariant analytic extension to the union.
+
+Let $\Omega$ be the open union. For a global map $g$, let $D_g$ consist of
+all seeds admitting a strict word for $g$. Its [openness](../../TDCSG/Continuation/GermDomain.lean)
+follows from continuity of each finite word's cost. The
+[motion space](../../TDCSG/Continuation/GermSpace.lean) is the disjoint union
+of the $D_g\cap\Omega$ with the projection to the source. The label is
+discrete. On each sheet projection is an open embedding, so the map is locally
+a homeomorphism. It is a covering exactly when the set of available labels
+is locally constant. For necessity, lift paths from a given label. The lifted
+label is constant and path components of $\Omega$ are open. Conversely,
+a neighborhood with a fixed set of labels is evenly covered by the associated
+sections. These [sheet arguments](../../TDCSG/Continuation/GermSheets.lean)
+apply to any locally path connected base.
+
+For order five and $r>1$ the open union is path connected. The left turn $A$
+is available at $-1$. At the real point $r$ its image has distance $r+1$
+from the left center and squared distance $(r+1)^2-4\operatorname{Re}A(r)$
+from the right center. As $\cos(2\pi/5)\le1/2$, both distances exceed $r$.
+Every active word starting in the union ends in the closed union, so the
+label $A$ disappears. This proves failure of covering.
+
+## Extension with both endpoints in the open union
+
+[Fullness](../../TDCSG/Continuation/GermFullness.lean) requires $D_g$ to
+contain every connected piece of $\Omega\cap g^{-1}\Omega$ that it meets.
+Equivalently $D_g$ is relatively closed on this overlap. Equivalently, at
+each $x,y\in\Omega$ there are neighborhoods $U,V$ such that every motion
+realized at some $z\in U$ with $g(z)\in V$ is realized throughout $U$.
+The word realizing the label may vary with the source.
+
+Indeed, relative closedness and openness imply fullness by connectedness.
+For the uniform extension property choose balls about $x,y$ of common
+radius $d$ with the source ball and the triple target ball in $\Omega$.
+An isometry taking one source point into the target ball sends the whole
+source ball into the triple target ball by the triangle inequality. Apply
+fullness to the source ball. Finally, at a limit point $x$ of $D_g$ with
+both $x,g(x)$ in the open union, use the uniform neighborhoods for this
+pair. Continuity of $g$ provides a nearby realization with image in the
+target neighborhood. The extension property then includes $x$.
+
+At $S$ the [exit turn](../../TDCSG/Continuation/GermFiveExit.lean) violates
+relative closedness. Its source is the necklace vertex $B(q)$ on the left
+boundary. Its target has a dense strict orbit and so lies in the open union,
+since exterior points have singleton strict orbits. The source is approached
+from the open left disk, but no strict word realizes the same turn there.
+Consequently both fullness and uniform extension fail at $S$.
