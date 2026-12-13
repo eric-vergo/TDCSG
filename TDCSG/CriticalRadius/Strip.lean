@@ -454,10 +454,12 @@ theorem exists_uniform_lt_hasBridge {B : Set E} {S : Set V} {r : ℝ}
     (fun {_ _} hst {_} hx u hu ↦ (hx u hu).mono hst) fun x hx ↦
       exists_lt_eventually_forall_mem hS hS' (fun {_ _} hst {_ _} hb ↦ hb.mono hst) (h x hx)
 
-/-- A common source set on an open ball can be continued at a smaller radius uniformly
-on the closed ball of half the radius. -/
-theorem exists_uniform_bridge_on_closedBall [ProperSpace E] (hT : G.HasTranslations)
-    {r : ℝ} (havoid : G.CanAvoidContacts r) {a : E} {ε : ℝ} (hε : 0 < ε)
+private theorem exists_uniform_bridge_on_closedBall_of_strict_paths [ProperSpace E]
+    (hT : G.HasTranslations) {r : ℝ}
+    (hstrict : ∀ (x : E) (u : V) (L : ℤ), G.step ≤ L → G.ReachesUnbounded x r u →
+      (∀ᶠ y in 𝓝 x, u ∈ G.sources y r L) →
+      ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ dist x (G.center a) < r) u v)
+    {a : E} {ε : ℝ} (hε : 0 < ε)
     {L : ℤ} (hL : G.step ≤ L)
     (hstable : ∀ x ∈ ball a ε, ∀ M ≥ L, G.sources x r M = G.sources a r L)
     (hS : (G.sources a r L).Nonempty) :
@@ -475,7 +477,13 @@ theorem exists_uniform_bridge_on_closedBall [ProperSpace E] (hT : G.HasTranslati
     filter_upwards [isOpen_ball.mem_nhds hx'] with y hy
     rw [hstable y hy _ hL']
     exact hu
-  obtain ⟨v, hv, hp⟩ := G.exists_strict_path_of_eventually_mem_sources havoid (hL.trans hL') hmem
+  have hunbounded : G.ReachesUnbounded x r u := by
+    intro M
+    have hsource : u ∈ G.sources x r (max L M) := by
+      rwa [hstable x hx' _ (le_max_left _ _)]
+    obtain ⟨_, _, v, hv, hp⟩ := hsource
+    exact ⟨v, (le_max_right _ _).trans hv, hp.mono fun _ ha ↦ ha.1⟩
+  obtain ⟨v, hv, hp⟩ := hstrict x u (T.rise + L) (hL.trans hL') hunbounded hmem
   have hu' : G.height u < G.step := hu.2.1
   obtain ⟨w, hw, hpref⟩ := T.exists_prefix_to_source (x := x) (r := r)
     (by have := G.step_pos; omega) (hu'.trans_le hk) hv hp (fun _ ha ↦ ha.le)
@@ -492,29 +500,52 @@ theorem exists_uniform_bridge_on_closedBall [ProperSpace E] (hT : G.HasTranslati
   filter_upwards [hnear, hnear'] with y hy hy'
   exact ⟨T, by have := G.step_pos; omega, ball_subset_closedBall hy', w, hwS, hy⟩
 
-/-- If active paths reach arbitrarily large heights at a radius where contacts can be
-avoided, they do so at some smaller radius. -/
-theorem exists_lt_reachesUnbounded [ProperSpace E] (hT : G.HasTranslations) {r : ℝ}
-    (havoid : G.CanAvoidContacts r) (hr : ∃ x u, G.ReachesUnbounded x r u) :
-    ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
+/-- A common source set on an open ball can be continued at a smaller radius uniformly
+on the closed ball of half the radius. -/
+theorem exists_uniform_bridge_on_closedBall [ProperSpace E] (hT : G.HasTranslations)
+    {r : ℝ} (havoid : G.CanAvoidContacts r) {a : E} {ε : ℝ} (hε : 0 < ε)
+    {L : ℤ} (hL : G.step ≤ L)
+    (hstable : ∀ x ∈ ball a ε, ∀ M ≥ L, G.sources x r M = G.sources a r L)
+    (hS : (G.sources a r L).Nonempty) :
+    ∃ s < r, ∀ x ∈ closedBall a (ε / 2), ∀ u ∈ G.sources a r L,
+      G.HasBridge (closedBall a (ε / 2)) (G.sources a r L) x s u :=
+  G.exists_uniform_bridge_on_closedBall_of_strict_paths hT
+    (fun _ _ _ hL' _ hu ↦ G.exists_strict_path_of_eventually_mem_sources havoid hL' hu)
+    hε hL hstable hS
+
+/-- If unbounded sources that persist near a phase have strictly active paths to their target
+heights, unbounded reach persists at a smaller radius. -/
+theorem exists_lt_reachesUnbounded_of_strict_paths [ProperSpace E] (hT : G.HasTranslations)
+    {r : ℝ}
+    (hstrict : ∀ (x : E) (u : V) (L : ℤ), G.step ≤ L → G.ReachesUnbounded x r u →
+      (∀ᶠ y in 𝓝 x, u ∈ G.sources y r L) →
+      ∃ v, L ≤ G.height v ∧ G.Path (fun a ↦ dist x (G.center a) < r) u v)
+    (hr : ∃ x u, G.ReachesUnbounded x r u) : ∃ s < r, ∃ x u, G.ReachesUnbounded x s u := by
   obtain ⟨a, L, hL, hstable⟩ := G.exists_eventually_sources_eq r
   obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 hstable
   have hS := G.sources_nonempty hT hr a hL
-  obtain ⟨s, hs, hbridge⟩ := G.exists_uniform_bridge_on_closedBall hT havoid hε hL
-    (fun _ hx ↦ hball (mem_ball.1 hx)) hS
+  obtain ⟨s, hs, hbridge⟩ := G.exists_uniform_bridge_on_closedBall_of_strict_paths hT hstrict
+    hε hL (fun _ hx ↦ hball (mem_ball.1 hx)) hS
   obtain ⟨u, hu⟩ := hS
   exact ⟨s, hs, a, u, G.reachesUnbounded_of_forall_hasBridge
     (S := G.sources a r L) (fun _ hv ↦ hv.1) hbridge (mem_closedBall_self (by positivity)) hu⟩
 
-/-- An unbounded active path gives an infinite orbit group under a finite-fibre evaluation
-that sends active edges into orbits. The graph and the orbit model may use different radii. -/
-theorem ReachesUnbounded.infinite_GG {G : StripGraph V E} {x : E} {s r : ℝ} {u : V}
+/-- If active paths reach arbitrarily large heights at a radius where contacts can be
+avoided, they do so at some smaller radius. -/
+theorem exists_lt_reachesUnbounded [ProperSpace E] (hT : G.HasTranslations) {r : ℝ}
+    (havoid : G.CanAvoidContacts r) (hr : ∃ x u, G.ReachesUnbounded x r u) :
+    ∃ s < r, ∃ x u, G.ReachesUnbounded x s u :=
+  G.exists_lt_reachesUnbounded_of_strict_paths hT
+    (fun _ _ _ hL _ hu ↦ G.exists_strict_path_of_eventually_mem_sources havoid hL hu) hr
+
+/-- An unbounded active path gives an infinite orbit under a finite-fibre evaluation that
+sends active edges into orbits. The graph and the orbit model may use different radii. -/
+theorem ReachesUnbounded.infinite_orbit {G : StripGraph V E} {x : E} {s r : ℝ} {u : V}
     (h : G.ReachesUnbounded x s u) (n : ℕ) (eval : V → ℂ)
     (hfinite : ∀ y : ℂ, {v | eval v = y}.Finite)
     (hedge : ∀ ⦃v w : V⦄, G.Active x s v → G.Active x s w →
       G.Adj v w → eval w ∈ orbit n n r r (eval v)) :
-    Infinite (GG n n r r) := by
-  apply infinite_GG_of_infinite_orbit (p := eval u)
+    (orbit n n r r (eval u)).Infinite := by
   intro hfin
   have hEval {v w : V} (hp : G.Path (G.Active x s) v w) :
       eval w ∈ orbit n n r r (eval v) := by
@@ -532,6 +563,16 @@ theorem ReachesUnbounded.infinite_GG {G : StripGraph V E} {x : E} {s r : ℝ} {u
   obtain ⟨L, hL⟩ := (hA.image G.height).bddAbove
   obtain ⟨v, hv, hp⟩ := h (L + 1)
   exact (lt_of_lt_of_le (lt_add_one L) hv).not_ge (hL ⟨v, hEval hp, rfl⟩)
+
+/-- An unbounded active path gives an infinite disk group under a finite-fibre evaluation
+that sends active edges into orbits. The graph and the orbit model may use different radii. -/
+theorem ReachesUnbounded.infinite_GG {G : StripGraph V E} {x : E} {s r : ℝ} {u : V}
+    (h : G.ReachesUnbounded x s u) (n : ℕ) (eval : V → ℂ)
+    (hfinite : ∀ y : ℂ, {v | eval v = y}.Finite)
+    (hedge : ∀ ⦃v w : V⦄, G.Active x s v → G.Active x s w →
+      G.Adj v w → eval w ∈ orbit n n r r (eval v)) :
+    Infinite (GG n n r r) :=
+  infinite_GG_of_infinite_orbit (h.infinite_orbit n eval hfinite hedge)
 
 /-- An orbit model with finite fibres and unbounded active reach at the critical radius has
 a source and phase where the reachable contacts cannot all be avoided. -/
