@@ -173,3 +173,14 @@ guaranteed fraction $(2A+1)/(6(A+B))$ tending to
 $1/(3(1+\varphi))$, where $\varphi=(1+\sqrt5)/2$.
 This argument concerns finite rings. It makes no claim that the seeds
 extend to infinite Fibonacci tilings or that the inflation is a disk move.
+
+## Side question for approximate recovery
+
+In the equal-block family, length $2m+1+a$ with $0\le a\le m$
+meets four shifted blocks for $a$ of the $m$ fine alignments.
+The complement still determines a full row. A possible extension is
+to align triples on the other $m-a$ alignments and use arbitrary
+permutations on the exceptional ones. Tracing out the alignment should
+give a mixture of exact recovery and a channel of weight $a/m$,
+suggesting a diamond norm error at most $2a/m$ even with an entangled
+reference. A formal channel proof and matching lower bounds remain open here.
