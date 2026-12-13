@@ -122,3 +122,41 @@ boundary. Its target has a dense strict orbit and so lies in the open union,
 since exterior points have singleton strict orbits. The source is approached
 from the open left disk, but no strict word realizes the same turn there.
 Consequently both fullness and uniform extension fail at $S$.
+
+## Analytic elements
+
+The [space of holomorphic germs](../../TDCSG/Continuation/AnalyticSpace.lean)
+uses a different topology. An open set containing a germ of $f$ at $x$ must
+contain the germs of $f$ at all sufficiently close points. This condition
+does not depend on the representative since agreement on a neighborhood
+implies agreement of the germs throughout that neighborhood.
+
+Projection to the plane is open and continuous. The germs of a fixed
+representative over an open disk give an open section. These charts cover
+the space and have identity coordinate changes. Elements at different
+points are separated by projecting to the plane. At the same point,
+choose a disk on which both representatives are analytic. If their sheets
+meet anywhere on the disk, the identity theorem makes them agree
+throughout the disk, including at the original point. This proves Hausdorff
+separation. For a Riemann surface in the usual connected, second-countable
+sense, restrict to a connected second-countable open family. The entire
+space is not second countable because the constant germs give uncountably
+many disjoint open sheets. The Lean results give the topological charts
+and separation. They do not install a complex manifold instance.
+
+The [covering criterion](../../TDCSG/Continuation/AnalyticCover.lean)
+requires a common connected open neighborhood at each base point such
+that **every** element above the neighborhood extends over the entire
+neighborhood within the chosen open family. By uniqueness of lifts,
+sections agreeing once agree throughout. Choosing one extension through
+each element of the central fiber therefore enumerates every fiber without
+repetition, and the resulting open sections give a trivialization. On a
+simply connected open domain a covering gives a unique continuous section
+through each chosen element.
+
+Uniqueness alone needs no covering assumption. Any two continuous lifts
+of a path with a common initial element agree, since their equality locus
+is open by local injectivity and closed by Hausdorff separation. In
+particular the ordinary lift of a loop through the germ of an entire
+function returns that germ. This applies to $z-q$ even though the affine
+two-turn transport moves its germ at $q$.
