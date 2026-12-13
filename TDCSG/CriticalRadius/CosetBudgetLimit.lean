@@ -39,13 +39,17 @@ theorem cosetBudgetRadii_eq_empty_of_not_nonempty (hn : ¬(infiniteRadii n).None
     exact hr
   exact hn (hne.mono (cosetBudgetRadii_subset_infiniteRadii hn₀))
 
+/-- A nonempty budget guarantees an infinite group at some radius. -/
+theorem infiniteRadii_nonempty_of_cosetBudgetRadii_nonempty
+    (hne : (cosetBudgetRadii n M P).Nonempty) : (infiniteRadii n).Nonempty := by
+  by_contra he
+  rw [cosetBudgetRadii_eq_empty_of_not_nonempty he] at hne
+  exact not_nonempty_empty hne
+
 /-- Every nonempty budget has infimum at least the critical radius. -/
 theorem criticalRadius_le_sInf_cosetBudgetRadii (hne : (cosetBudgetRadii n M P).Nonempty) :
     criticalRadius n ≤ sInf (cosetBudgetRadii n M P) := by
-  have hn : (infiniteRadii n).Nonempty := by
-    by_contra he
-    rw [cosetBudgetRadii_eq_empty_of_not_nonempty he] at hne
-    exact not_nonempty_empty hne
+  have hn := infiniteRadii_nonempty_of_cosetBudgetRadii_nonempty hne
   exact csInf_le_csInf (bddBelow_infiniteRadii n) hne
     (cosetBudgetRadii_subset_infiniteRadii (order_ne_zero_of_nonempty hn))
 
