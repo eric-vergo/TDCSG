@@ -589,14 +589,34 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    orbits are exactly those where continuous separation fails. A recurrent ray
    gives a perfect set of limiting evaluations, but a perfect set can have zero area.
 
-   A stronger question above the threshold concerns local density. At a seed $p$
-   with infinite critical orbit and arbitrarily small nonparallel frame shifts,
-   try using bounded steps to approximate every displacement in $B(p,(s-r_c)/4)$.
-   The distance to $p$ plus the segment length is below $3(s-r_c)/4$, leaving
-   room for rounding. In the parallel case, test whether one small shift gives
-   a segment in each orbit closure and whether the critical orbit lies on
-   finitely many lines, one direction for each frame linear part. Which of
-   these conclusions survive without increasing the radius?
+   **A common strict orbit closure above the threshold.** Suppose a
+   [minimal strict set](strict-regions.md) $K$ at $R=r_c$ admits no finite
+   cover by lines. For $s>R$, try to prove that all points at distance
+   less than $s-R$ from $K$ have the same strict orbit closure at $s$.
+   The claim would apply even for $K$ with empty interior.
+
+   Start with a dense strict orbit from $p$ at $R$. A frame shift is
+   the displacement between two images with the same linear part,
+   rotated back to the coordinates of the seed. Seek arbitrarily small
+   pairs of nonparallel shifts at $p$. Otherwise the small shifts would
+   all lie on a line. Group the images by linear part and cover each
+   group by finitely many small balls. The images in each ball would
+   then lie on one line, giving a finite line cover of $K$.
+
+   Inside $B(p,s-R)$ each such shift preserves strict orbit membership
+   when both endpoints stay in the ball. Round the coefficients of a
+   displacement in the two shifts, using their total length as an error
+   bound. For an interior target the error can be made smaller than the
+   remaining margin. This should put the ball in the strict orbit closure
+   from $p$. For a point near the edge of the ball, subdivide its
+   segment back to $p$ into steps shorter than half the remaining
+   margin. Apply the same approximation from each intermediate point,
+   using strict invariance of the orbit closure to pass to the next
+   step. Finally transport the balls along the dense critical orbit. The
+   paths at $R$ act by isometries throughout the balls at $s$, so this
+   would cover the whole open $(s-R)$-neighbourhood. In the parallel
+   case, test whether one small shift gives a segment in each orbit
+   closure. Which conclusions survive without increasing the radius?
    [Bounded steps](../TDCSG/ForMathlib/BoundedSteps.lean) ·
    [Frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) ·
    [Orbit closures](../TDCSG/CriticalRadius/RayOrbitClosure.lean) ·
@@ -652,20 +672,12 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Folded coordinates](angular-localization.md) ·
    [Positive returns](positive-returns.md)
 
-5. **Formalize two-sided stability of moving disks in Lean.** The
-   [written argument](strict-regions.md#extending-above-the-critical-radius)
-   treats both moving and fixed radii. First formalize the case of
-   closed disks with algebraic centres and common radius $s$. Prove
-   that every finite pattern of passes and failures occurring arbitrarily
-   close to a transcendental radius $R$ also occurs at $R$. Merge
-   duplicate tests. If all tests fail, a distant witness suffices.
-   Otherwise take a limiting witness in a bounded disk. At most two
-   circles pass through it.
-   To pass both tests strictly, move towards the midpoint of the centres.
-   To fail both, move away from it. For a pass at $a$ and a failure
-   at $b$, move a little in direction $a-b$. At a point equidistant
-   from $a$ and $b$ this decreases the first squared distance and
-   increases the second to first order. Other strict comparisons persist.
-   Try using these perturbations to extend the
-   [moving disk description](strict-regions.md#moving-all-disk-radii-together)
-   to full invariance above the critical radius.
+5. **Allow fixed radii alongside moving disks.** Lean proves
+   [stability of finite disk patterns](../TDCSG/CriticalRadius/DiskStability.lean)
+   for a common radius near a transcendental value. This gives
+   [full invariance and density above the critical radius](strict-regions.md#extending-above-the-critical-radius)
+   and a [uniform exterior bound](../TDCSG/CriticalRadius/MovingNeighborhood.lean)
+   on both sides. The [mixed-radius argument](strict-regions.md#fixed-and-moving-tests)
+   also allows disks with fixed algebraic radii and equality tests at
+   algebraic points. Formalizing this extension would allow a fixed
+   target disk or a fixed observation region in the same pattern theorem.

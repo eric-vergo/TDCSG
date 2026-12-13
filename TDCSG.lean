@@ -40,6 +40,8 @@ public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DirectionRank
 public import TDCSG.CriticalRadius.DisjointLimits
+public import TDCSG.CriticalRadius.DiskSigns
+public import TDCSG.CriticalRadius.DiskStability
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.EndpointBalance
@@ -126,6 +128,9 @@ public import TDCSG.CriticalRadius.MinimalLargeOrbits
 public import TDCSG.CriticalRadius.MinimalMoving
 public import TDCSG.CriticalRadius.MinimalRay
 public import TDCSG.CriticalRadius.MinimalStrict
+public import TDCSG.CriticalRadius.MovingExterior
+public import TDCSG.CriticalRadius.MovingNeighborhood
+public import TDCSG.CriticalRadius.MovingSaturation
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
 public import TDCSG.CriticalRadius.OrbitCrossings
@@ -171,6 +176,8 @@ public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.ReturnGerm
+public import TDCSG.CriticalRadius.SeedNeighborhood
+public import TDCSG.CriticalRadius.SeedThreshold
 public import TDCSG.CriticalRadius.SegmentAttainment
 public import TDCSG.CriticalRadius.SevenBoundaryBranches
 public import TDCSG.CriticalRadius.SevenBox
