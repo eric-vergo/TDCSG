@@ -157,6 +157,13 @@ Details in [`analytic-continuation.md`](analytic-continuation.md).
   on a disk boundary has an infinite orbit. The orders admitting an infinite group are 5
   and all orders at least 7.
   [Lean attainment proof](../TDCSG/CriticalRadius/Attainment.lean) · [Orders admitting an infinite group](../TDCSG/CriticalRadius/Nonempty.lean)
+- **Square-tiled returns** [proved]. For each nonempty finite square gluing at orders
+  5, 8, 10 and 12, finitely many legal words realize its labelled return in some
+  irrational direction exactly when the disk group is infinite. At each fixed degree
+  one affine placement works for all gluings throughout the closed radius range.
+  The selected words may skip visits. The construction also works at order seven
+  from 1.623576492 and at all orders at least seven from 29.
+  [Suspension surfaces and analytic transport](suspension.md) · [Sharp theorem](../TDCSG/Suspension/Threshold.lean)
 - **Hecke groups** [proved/classical]. Adding the half-turn that swaps the disks gives a Euclidean
   Hecke group; for n = 3, 6 it is the (2,3,6) triangle group. The set {2, 3, 4, 6} also marks the
   arithmetic Hecke groups, for the same reason (ℚ(cos 2π/n) = ℚ), and the finiteness criterion has

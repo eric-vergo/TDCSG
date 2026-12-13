@@ -2,47 +2,55 @@
 
 Eric Vergo and OpenAI GPT-6.3 Astra
 
-## Research plan
+See [the integrated account](suspension.md) for the sharp theorem,
+proofs, examples, experiments and literature. The following research
+questions concern stronger requirements on a selected return.
 
-1. Realize the fivefold and tenfold chord returns on tori. Transport the
-   literal disk words, check each prefix and boundary contact, record the
-   required radius and follow whole germs.
-2. Test the [five-sheeted covering](proofs/suspension-torus.md) against
-   marks, clocks, words, costs, germs and the full actions. Distinguish
-   preserving selected returns from intertwining the disk generators.
-3. Induce on smaller sections by first return. Determine the role of
-   $\varphi^3$ and track what happens to the records carried by each step.
-4. Compare suspensions with analytic continuation surfaces. Examine paths,
-   lifts and loop actions on germs.
-5. Seek higher genus from actual sections. Test partial maps at orders
-   seven, eight and twelve and spell out where returns are defined.
+## 1. Approach the order-seven threshold
 
-Work locally on `codex/holonomy` with at most three GPT-6.3 Astra agents
-at once, including independent review. Pair Lean statements and proofs
-with reproducible experiments and a written account. Separate verified
-results, experimental observations and research proposals.
+Look for two finite translation covers at successively smaller radii,
+checking the closed endpoints of each piece. Track the total width of
+the split chord and the number of words in each cover. Uniform positive
+width and bounded cover size down to the threshold would let us apply
+the [split-chord limit argument](../TDCSG/Family/SplitChordLimit.lean).
+Watch for collapse of the scale in the [close-pair construction](seven-close-pair.md).
 
-## Research idea for square-tiled surfaces
+## 2. Keep a fixed direction
 
-Write the fivefold chord as $tE$, $-1\le t<1$, where
-$E=\zeta-\zeta^2$ and $\zeta=\exp(2\pi i/5)$. Label five sheets by
-the right-disk rotations $B^j$, $0\le j<5$. To test disjointness solve
+At order five test larger families of disjoint copies using words with
+different translation parts. The [five rotated copies](proofs/suspension-sheets.md)
+provide a baseline. For $E=\zeta-\zeta^2$, $\zeta=\exp(2\pi i/5)$,
+the intersection equation $tE-1=\zeta^k(sE-1)$ has candidates
+$(\varphi-1,1)$ and $(0,\varphi)$ for $k=1,2$. The half-open convention
+excludes both. For new copies check the endpoints, costs and multipliers
+with the three-square L and five-square staircase first. Then ask whether
+one fixed speed can serve every degree at the critical radius.
 
-$$
-tE-1=\zeta^k(sE-1).
-$$
+## 3. Control intermediate visits
 
-For $k=1$ the candidate is $(t,s)=(\varphi-1,1)$ and for $k=2$ it is
-$(0,\varphi)$. Reversing the pairs handles $k=4,3$. The half-open
-convention excludes all four intersections, including the endpoint
-that would otherwise glue two labels.
+For each piece of a proposed placement, intersect the affine image under
+each nonempty proper prefix with every half-open section. Record isolated
+contacts separately from overlaps. A successful avoidance check would
+give a first visit along the specified itinerary. A first return of a
+single deterministic disk map would also require consistent choices of
+the next letter wherever different paths meet.
 
-For horizontal and vertical gluing permutations $h,v$, undo the starting
-rotation, execute the chord word, then rotate into the destination sheet.
-A wrap crosses the horizontal identification before the top, so use
-$v(h(j))$ on a wrap and $v(j)$ otherwise. Test the three-square
-genus-two surface with $h=(0\ 1)$, $v=(0\ 2)$ and a five-square
-genus-three staircase. Verify the disk tests, corner conventions,
-connectedness and genus separately. Even a successful encoding specifies
-a chosen return rule. The other disk words may leave the section or
-connect states in additional ways.
+For the opposite extreme, vary the packing and count skipped visits.
+Fix $0<\eta<1/(2(d+1))$ and take arbitrarily large $k$ with
+$\{k\tau\}\in(\eta,2\eta)$. From phase zero, each earlier visit to
+$(0,\eta)$ lands inside the first packed interval. Density gives
+arbitrarily many such visits before the selected step, which takes at
+least $k$ moves. This is a written observation across different packings.
+It suggests measuring the smallest possible worst-case skip count for
+each degree.
+
+## 4. Keep more than the section dynamics
+
+1. Follow the right and left limits of each word switch through golden
+   induction. Test whether a refined partition gives a substitution
+   recording every contact and the clock measured in letters.
+2. Compare the cost of a selected word with the infimum over all words
+   having the same affine motion. Ask which contacts can be removed.
+3. For a branch defined by $q\circ u=f$, study the agreement test near
+   a critical point of $q$, where cancellation by local injectivity
+   fails. Track the alternatives by lifting loops in the plane.

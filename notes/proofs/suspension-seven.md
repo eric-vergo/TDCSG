@@ -24,11 +24,13 @@ $D=1+\tau$. For $n\ge7$, the algebraic integer $\tau$ lies strictly
 between 1 and 2, so it is irrational. Thus $\delta=D^{-1}$ is irrational
 and lies in $(0,1)$. At radius 29 the following identities hold on
 the entire segment $0\le x<D$, reading the letters from left to right.
+Lowercase letters denote clockwise turns and uppercase letters their
+inverses.
 
 | Word | Start | End |
 | --- | --- | --- |
-| $A^{-1} B$ | $xv$ | $(x+1)v$ |
-| $A^{-1} B^{-1} A A A B^{-1}$ | $xv$ | $(x-\tau)v$ |
+| `Ab` | $xv$ | $(x+1)v$ |
+| `ABaaaB` | $xv$ | $(x-\tau)v$ |
 
 [Nonempty.lean](../../TDCSG/CriticalRadius/Nonempty.lean) proves both
 identities in `translations_twentyNine_of_seven_le`. Indeed $\|xv\|\le12$,
