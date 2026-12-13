@@ -189,3 +189,31 @@ number of cosets as $s$ decreases to $R$. Fixing the subgroup does not
 supply that bound. Nor does the degree bound prove algebraicity of the
 limit. Decreasing sequences of rationals can already converge to a
 transcendental number.
+
+## Convergence under a subgroup restriction
+
+Still assume the group is infinite at some radius. For any condition $P$
+on the subgroup, the exact criterion is
+$$
+\lim_{M\to\infty}\inf U_M(P)=R
+\quad\Longleftrightarrow\quad
+\forall s>R\ \exists M,\quad s\in U_M(P).
+$$
+For the forward direction, $R\ge1$ means that every sufficiently late
+infimum is positive, so its budget is nonempty. The corresponding minimum
+eventually falls below $s$, and the same walk works at $s$. Conversely,
+choose $t$ strictly between $R$ and $s$. If $t\in U_M(P)$, then
+$R\le u_N(P)\le t<s$ for every $N\ge M$. This also proves eventual
+nonemptiness. At orders for which every group is finite, every budget
+is empty and the infima and $R$ are all zero.
+[Convergence criterion and fixed subgroup](../TDCSG/CriticalRadius/CosetBudgetLimit.lean)
+
+If $R$ were transcendental, the fixed subgroup $H_0$ above would give
+the following conclusion for **every** $P$ admitting $H_0$. The minima,
+once defined, would all be strictly greater than $R$ and algebraic of
+degree at most $2\varphi(n)$. For each $s>R$ the interval $(R,s)$ would
+contain infinitely many distinct minima. Indeed, eventually all minima
+lie in that interval, and a finite set of such values would have a
+positive gap from $R$. This applies both to $H_0$ alone and to the
+unrestricted budget.
+[Algebraic approximation theorem](../TDCSG/CriticalRadius/CosetBudgetApproximation.lean)
