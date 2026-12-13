@@ -88,3 +88,51 @@ displacement breaking ties. Each argument works both in the full plane
 and on finitely many parallel lines. On those lines, a translation
 joining two allowed centres and smaller than the separation of the
 heights preserves every allowed line.
+
+## Synchronization near a common state
+
+At the critical radius, [arbitrarily close late starts fail
+midpoint synchronization](../TDCSG/CriticalRadius/RaySync.lean). Two
+blocks synchronize when they end with the same displacement and label
+and one stays active at the smaller midpoint radius. If nearby starts
+always synchronized this way, their fixed separation would allow the
+blocks to be chained into a walk at that smaller radius.
+
+Passing to simultaneous limits gives two distinct first steps from a
+common state. At any labelled rejoin, [each branch contains a boundary
+centre absent from the other](../TDCSG/CriticalRadius/RayResynchronization.lean).
+A boundary centre shared by the branches stays active at the midpoint
+radius of the nearby starts because both approximating centres occur on
+the original ray. Strict interior centres stay active by continuity.
+
+The [bounded synchronization
+alternative](../TDCSG/CriticalRadius/SyncLimits.lean) ignores activity at
+the midpoint radius. Either all sufficiently close late starts
+synchronize in bounded length or two limits from a common state have
+disjoint positive tails. In a preferred ray's limit, a [regular open
+patch](../TDCSG/CriticalRadius/SyncPatch.lean) is available for any such
+length bound. The patch avoids the finitely many circle tests for all
+short displacements. Aligned blocks passing through the patch can be
+translated to each other's starts while remaining strictly active and
+within the restriction. Preferred comparison then makes the aligned
+blocks agree.
+
+## A possible extension to arbitrary rays
+
+For a recurrent ray with uniform bounded synchronization, let $K$ be the
+closure of the centres with one physical label and set $D=K-K$.
+Chaining synchronized blocks could show that each small
+$\delta\in D$ is transported to within a bounded number of steps of
+every sufficiently late centre. The other label is accessible by a
+step from a finite alphabet. Thus one can look for a fixed finite set
+$F$ with $K+\delta\subset K+F$ for all small $\delta\in D$.
+
+Partitioning $K$ into small cells would express every difference as a
+fixed translation plus two small differences. This would put $K+D$
+and $D+D$ inside finite unions of translates of $K$. Near zero, only
+translates containing zero can contribute, and each is contained in
+$D$. This would give local closure of $D$ under addition. A relative
+open patch of $D$ inside one of the finitely many translates of $K$
+could then provide a patch of $K$ stable under small $D$-translations.
+The remaining step is to use reversed translated prefixes to realize
+short jumps there and apply the bounded-lag argument.

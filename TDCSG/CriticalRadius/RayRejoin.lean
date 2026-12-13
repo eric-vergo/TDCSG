@@ -71,27 +71,28 @@ theorem isSwitchRayRestriction_of_finite_heights (p V : ℂ) {H : Set ℝ} (hH :
 variable {n : ℕ} {r : ℝ} {p : ℂ} {S : Set ℂ} {order : LinearOrder ℂ}
   {a c b d e f : ℕ → ℂ}
 
-private theorem IsSwitchRayLimit.mem_allowed (hl : IsSwitchRayLimit a c b d)
+/-- Limits stay inside a closed restriction on the pulled-back centres. -/
+theorem IsSwitchRayLimit.mem_allowed (hl : IsSwitchRayLimit a c b d)
     (hS : IsClosed S) (ha : ∀ i, a i ∈ S) (i : ℕ) : b i ∈ S := by
   exact closure_minimal (image_subset_iff.mpr fun j _ ↦ ha j) hS
     (hl.closure_subset continuous_fst 0 (subset_closure (mem_range_self i)))
 
-/-- The comparison after any shared state uses one translation for the entire block.
-A boundary centre may be transferred even if the original block visits it at another index. -/
-private theorem IsPreferredSwitchRay.compare_suffixes
+/-- A competing block transfers if each translated centre is allowed and is either
+strictly active or already visited by the comparison block. -/
+private theorem IsPreferredSwitchRay.exists_translated_competitor
     (h : IsPreferredSwitchRay n r p S order a c) (hn : n ≠ 0)
     (hS : IsSwitchRayRestriction S) (hb : IsSwitchRayLimit a c b d)
-    (he : IsSwitchRayLimit a c e f) {i j m k : ℕ}
-    (hend : (b (i + m), d (i + m)) = (e (j + k), f (j + k)))
-    (hboundary : ∀ l ≤ k, dist p (e (j + l)) = r → ∃ t ≤ m, e (j + l) = b (i + t)) :
-    ∀ l ≤ m, l ≤ k → (b (i + l), d (i + l)) = (e (j + l), f (j + l)) →
-      m ≤ k ∧ (m = k → l < m →
-        order.le (b (i + (l + 1)) - b (i + l)) (e (j + (l + 1)) - e (j + l))) := by
-  let T : Set ℕ := {l | l ≤ k ∧ dist p (e (j + l)) < r}
+    {w : ℂ} {i j m k : ℕ} (hallowed : ∀ l ≤ k, e (j + l) + w ∈ S)
+    (hactive : ∀ l ≤ k, dist p (e (j + l) + w) < r ∨
+      ∃ t ≤ m, e (j + l) + w = b (i + t)) :
+    ∃ q : ℕ, ∃ v : ℂ,
+      (∀ l ≤ m, a (q + l) = b (i + l) + v ∧ c (q + l) = d (i + l)) ∧
+      ∀ l ≤ k, e (j + l) + w + v ∈ S ∧ dist p (e (j + l) + w + v) ≤ r := by
+  let T : Set ℕ := {l | l ≤ k ∧ dist p (e (j + l) + w) < r}
   have hT : T.Finite := (finite_Iic k).subset fun _ hl ↦ hl.1
-  have hopen (l : ℕ) : IsOpen {v : ℂ | dist p (e (j + l) + v) < r} :=
+  have hopen (l : ℕ) : IsOpen {v : ℂ | dist p (e (j + l) + w + v) < r} :=
     isOpen_lt (continuous_const.dist (continuous_const.add continuous_id)) continuous_const
-  have hnear : ∀ᶠ v : ℂ in 𝓝 0, ∀ l ∈ T, dist p (e (j + l) + v) < r :=
+  have hnear : ∀ᶠ v : ℂ in 𝓝 0, ∀ l ∈ T, dist p (e (j + l) + w + v) < r :=
     hT.eventually_all.mpr fun l hl ↦ (hopen l).mem_nhds (by simpa using hl.2)
   obtain ⟨ε, hε, hnear⟩ := Metric.eventually_nhds_iff.mp hnear
   obtain ⟨δ, hδ, htranslate⟩ := hS.exists_translation_radius
@@ -102,28 +103,39 @@ private theorem IsPreferredSwitchRay.compare_suffixes
       ⟨b i, hb.mem_allowed hS.isClosed h.mem_allowed i, by
         have hq : a q = b i + v := by simpa only [Nat.add_zero] using (hblock 0 (Nat.zero_le m)).1
         exact hq ▸ h.mem_allowed q⟩
-  let z (t : ℕ) : ℂ × ℂ := (e (j + t) + v, f (j + t))
-  have heRay := he.isSwitchRay hn h.toIsSwitchRay
-  have hvertex (t : ℕ) (ht : t ≤ k) :
-      (z t).1 ∈ S ∧ dist p (z t).1 ≤ r ∧ (z t).2 ∈ CosetWalk.DiskCenter := by
-    refine ⟨hSv _ (he.mem_allowed hS.isClosed h.mem_allowed _), ?_, heRay.center _⟩
-    rcases lt_or_eq_of_le (heRay.active (j + t)) with hlt | heq
-    · exact (hnear (by simpa only [dist_zero_right] using hv.trans_le (min_le_right _ _))
-        t ⟨ht, hlt⟩).le
-    · obtain ⟨s, hs, hes⟩ := hboundary t ht heq
-      change dist p (e (j + t) + v) ≤ r
-      rw [hes, ← (hblock s hs).1]
-      exact h.active _
+  refine ⟨q, v, hblock, fun l hl ↦ ⟨hSv _ (hallowed l hl), ?_⟩⟩
+  rcases hactive l hl with hlt | ⟨t, ht, he⟩
+  · exact (hnear (by simpa only [dist_zero_right] using hv.trans_le (min_le_right _ _))
+      l ⟨hl, hlt⟩).le
+  · rw [he, ← (hblock t ht).1]
+    exact h.active _
+
+/-- One translated competitor suffices for comparisons after every shared state. -/
+private theorem IsPreferredSwitchRay.compare_suffixes
+    (h : IsPreferredSwitchRay n r p S order a c) (he : IsSwitchRay n r p e f)
+    {w : ℂ} {i j m k : ℕ}
+    (hend : (b (i + m), d (i + m)) = (e (j + k) + w, f (j + k)))
+    (hcopy : ∃ q : ℕ, ∃ v : ℂ,
+      (∀ l ≤ m, a (q + l) = b (i + l) + v ∧ c (q + l) = d (i + l)) ∧
+      ∀ l ≤ k, e (j + l) + w + v ∈ S ∧ dist p (e (j + l) + w + v) ≤ r) :
+    ∀ l ≤ m, l ≤ k → (b (i + l), d (i + l)) = (e (j + l) + w, f (j + l)) →
+      m ≤ k ∧ (m = k → l < m →
+        order.le (b (i + (l + 1)) - b (i + l)) (e (j + (l + 1)) - e (j + l))) := by
+  obtain ⟨q, v, hblock, hvertex⟩ := hcopy
+  let z (t : ℕ) : ℂ × ℂ := (e (j + t) + w + v, f (j + t))
+  have hz (t : ℕ) (ht : t ≤ k) :
+      (z t).1 ∈ S ∧ dist p (z t).1 ≤ r ∧ (z t).2 ∈ CosetWalk.DiskCenter :=
+    ⟨(hvertex t ht).1, (hvertex t ht).2, he.center _⟩
   have hmatch (l t : ℕ) (hl : l ≤ m)
-      (hlt : (b (i + l), d (i + l)) = (e (j + t), f (j + t))) :
+      (hlt : (b (i + l), d (i + l)) = (e (j + t) + w, f (j + t))) :
       z t = (a (q + l), c (q + l)) := by
     obtain ⟨ha, hc⟩ := Prod.mk.inj hlt
     simpa only [z, ← ha, ← hc] using (Prod.ext (hblock l hl).1 (hblock l hl).2).symm
   intro l hlm hlk hl
   let y (t : ℕ) := z (l + t)
   have hy (t : ℕ) (ht : t < k - l) : SwitchWalk.restrictedAdj n r p S (y t) (y (t + 1)) := by
-    refine ⟨hvertex (l + t) (by omega), hvertex (l + (t + 1)) (by omega), ?_⟩
-    simpa only [y, z, Nat.add_assoc, add_sub_add_right_eq_sub] using heRay.step (j + (l + t))
+    refine ⟨hz (l + t) (by omega), hz (l + (t + 1)) (by omega), ?_⟩
+    simpa only [y, z, Nat.add_assoc, add_sub_add_right_eq_sub] using he.step (j + (l + t))
   have hy₀ : y 0 = (a (q + l), c (q + l)) := by
     simpa only [y, Nat.add_zero] using hmatch l l hlm hl
   have hyend : y (k - l) = (a (q + l + (m - l)), c (q + l + (m - l))) := by
@@ -136,6 +148,22 @@ private theorem IsPreferredSwitchRay.compare_suffixes
     (hblock (l + 1) (by omega)).1, (hblock l hlm).1] at hdisp
   simpa only [y, z, Nat.add_zero, add_sub_add_right_eq_sub] using hdisp
 
+/-- Boundary centres of a competing limit block may match the first block at any index. -/
+private theorem IsPreferredSwitchRay.exists_translated_competitor_of_boundary_subset
+    (h : IsPreferredSwitchRay n r p S order a c) (hn : n ≠ 0)
+    (hS : IsSwitchRayRestriction S) (hb : IsSwitchRayLimit a c b d)
+    (he : IsSwitchRayLimit a c e f) {i j m k : ℕ}
+    (hboundary : ∀ l ≤ k, dist p (e (j + l)) = r → ∃ t ≤ m, e (j + l) = b (i + t)) :
+    ∃ q : ℕ, ∃ v : ℂ,
+      (∀ l ≤ m, a (q + l) = b (i + l) + v ∧ c (q + l) = d (i + l)) ∧
+      ∀ l ≤ k, e (j + l) + 0 + v ∈ S ∧ dist p (e (j + l) + 0 + v) ≤ r := by
+  refine h.exists_translated_competitor hn hS hb
+    (fun l _ ↦ by simpa only [add_zero] using he.mem_allowed hS.isClosed h.mem_allowed (j + l))
+    (fun l hl ↦ ?_)
+  rw [add_zero]
+  have hle := (he.isSwitchRay hn h.toIsSwitchRay).active (j + l)
+  exact (lt_or_eq_of_le hle).imp id (hboundary l hl)
+
 /-- A competing limiting block with the same endpoints and no new boundary centres is at
 least as long. At equal positive length its first displacement is at least as large. -/
 theorem IsPreferredSwitchRay.le_length_of_rejoin
@@ -145,9 +173,72 @@ theorem IsPreferredSwitchRay.le_length_of_rejoin
     (hstart : (b i, d i) = (e j, f j)) (hend : (b (i + m), d (i + m)) = (e (j + k), f (j + k)))
     (hboundary : ∀ l ≤ k, dist p (e (j + l)) = r → ∃ t ≤ m, e (j + l) = b (i + t)) :
     m ≤ k ∧ (m = k → 0 < m → order.le (b (i + 1) - b i) (e (j + 1) - e j)) := by
-  have h₀ : (b (i + 0), d (i + 0)) = (e (j + 0), f (j + 0)) := by simpa using hstart
+  have h₀ : (b (i + 0), d (i + 0)) = (e (j + 0) + 0, f (j + 0)) := by
+    simpa only [Nat.add_zero, add_zero] using hstart
+  have hend' : (b (i + m), d (i + m)) = (e (j + k) + 0, f (j + k)) := by
+    simpa only [add_zero] using hend
   simpa only [Nat.add_zero, Nat.zero_add] using
-    h.compare_suffixes hn hS hb he hend hboundary 0 (Nat.zero_le m) (Nat.zero_le k) h₀
+    h.compare_suffixes (he.isSwitchRay hn h.toIsSwitchRay) hend'
+      (h.exists_translated_competitor_of_boundary_subset hn hS hb he hboundary)
+      0 (Nat.zero_le m) (Nat.zero_le k) h₀
+
+private theorem symm_aligned_state {x y c d w : ℂ}
+    (h : (x, c) = (y + w, d)) : (y, d) = (x + -w, c) := by
+  obtain ⟨hx, hc⟩ := Prod.mk.inj h
+  exact Prod.ext (by linear_combination -hx) hc.symm
+
+/-- Two admissible translated competitors uniquely determine their common block. -/
+private theorem IsPreferredSwitchRay.eq_of_aligned_competitors
+    (h : IsPreferredSwitchRay n r p S order a c) (hb : IsSwitchRay n r p b d)
+    (he : IsSwitchRay n r p e f) {w : ℂ} {i j m k : ℕ}
+    (hstart : (b i, d i) = (e j + w, f j))
+    (hend : (b (i + m), d (i + m)) = (e (j + k) + w, f (j + k)))
+    (hbe : ∃ q : ℕ, ∃ v : ℂ,
+      (∀ l ≤ m, a (q + l) = b (i + l) + v ∧ c (q + l) = d (i + l)) ∧
+      ∀ l ≤ k, e (j + l) + w + v ∈ S ∧ dist p (e (j + l) + w + v) ≤ r)
+    (heb : ∃ q : ℕ, ∃ v : ℂ,
+      (∀ l ≤ k, a (q + l) = e (j + l) + v ∧ c (q + l) = f (j + l)) ∧
+      ∀ l ≤ m, b (i + l) + -w + v ∈ S ∧ dist p (b (i + l) + -w + v) ≤ r) :
+    m = k ∧ ∀ l ≤ m, (b (i + l), d (i + l)) = (e (j + l) + w, f (j + l)) := by
+  let _ : LinearOrder ℂ := order
+  have hforward := h.compare_suffixes he hend hbe
+  have hback := h.compare_suffixes hb (symm_aligned_state hend) heb
+  have h₀ : (b (i + 0), d (i + 0)) = (e (j + 0) + w, f (j + 0)) := by simpa using hstart
+  have hmk := le_antisymm (hforward 0 (Nat.zero_le _) (Nat.zero_le _) h₀).1
+    (hback 0 (Nat.zero_le _) (Nat.zero_le _) (symm_aligned_state h₀)).1
+  refine ⟨hmk, fun l hl ↦ ?_⟩
+  induction l with
+  | zero => exact h₀
+  | succ l ih =>
+    have hlm : l < m := hl
+    have hlk : l < k := hmk ▸ hlm
+    have hstate := ih hlm.le
+    have hstep := le_antisymm ((hforward l hlm.le hlk.le hstate).2 hmk hlm)
+      ((hback l hlk.le hlm.le (symm_aligned_state hstate)).2 hmk.symm hlk)
+    obtain ⟨hcenter, hlabel⟩ := Prod.mk.inj hstate
+    have hd := hb.center_succ (i + l)
+    have hf := he.center_succ (j + l)
+    rw [Nat.add_assoc] at hd hf
+    exact Prod.ext (by linear_combination hstep + hcenter)
+      (hd.trans ((congrArg Neg.neg hlabel).trans hf.symm))
+
+/-- Limiting blocks whose endpoints align under translation agree if each block, moved
+to the other start, is strictly active and lies in the allowed set. -/
+theorem IsPreferredSwitchRay.eq_of_aligned_strict_blocks
+    (h : IsPreferredSwitchRay n r p S order a c) (hn : n ≠ 0)
+    (hS : IsSwitchRayRestriction S) (hb : IsSwitchRayLimit a c b d)
+    (he : IsSwitchRayLimit a c e f) {w : ℂ} {i j m k : ℕ}
+    (hstart : (b i, d i) = (e j + w, f j))
+    (hend : (b (i + m), d (i + m)) = (e (j + k) + w, f (j + k)))
+    (hbe : ∀ l ≤ k, e (j + l) + w ∈ S ∧ dist p (e (j + l) + w) < r)
+    (heb : ∀ l ≤ m, b (i + l) + -w ∈ S ∧ dist p (b (i + l) + -w) < r) :
+    m = k ∧ ∀ l ≤ m, (b (i + l), d (i + l)) = (e (j + l) + w, f (j + l)) :=
+  h.eq_of_aligned_competitors (hb.isSwitchRay hn h.toIsSwitchRay)
+    (he.isSwitchRay hn h.toIsSwitchRay) hstart hend
+    (h.exists_translated_competitor hn hS hb (fun l hl ↦ (hbe l hl).1)
+      (fun l hl ↦ Or.inl (hbe l hl).2))
+    (h.exists_translated_competitor hn hS he (fun l hl ↦ (heb l hl).1)
+      (fun l hl ↦ Or.inl (heb l hl).2))
 
 /-- Two limiting blocks with the same endpoints and the same set of boundary centres
 have the same length and agree at every state. The boundary centres may initially be
@@ -160,27 +251,14 @@ theorem IsPreferredSwitchRay.eq_of_rejoin_of_boundary_eq
     (hbe : ∀ l ≤ k, dist p (e (j + l)) = r → ∃ t ≤ m, e (j + l) = b (i + t))
     (heb : ∀ l ≤ m, dist p (b (i + l)) = r → ∃ t ≤ k, b (i + l) = e (j + t)) :
     m = k ∧ ∀ l ≤ m, (b (i + l), d (i + l)) = (e (j + l), f (j + l)) := by
-  let _ : LinearOrder ℂ := order
-  have hforward := h.compare_suffixes hn hS hb he hend hbe
-  have hback := h.compare_suffixes hn hS he hb hend.symm heb
-  have h₀ : (b (i + 0), d (i + 0)) = (e (j + 0), f (j + 0)) := by simpa using hstart
-  have hmk := le_antisymm (hforward 0 (Nat.zero_le _) (Nat.zero_le _) h₀).1
-    (hback 0 (Nat.zero_le _) (Nat.zero_le _) h₀.symm).1
-  refine ⟨hmk, fun l hl ↦ ?_⟩
-  induction l with
-  | zero => exact h₀
-  | succ l ih =>
-    have hlm : l < m := hl
-    have hlk : l < k := hmk ▸ hlm
-    have hstate := ih hlm.le
-    have hstep := le_antisymm ((hforward l hlm.le hlk.le hstate).2 hmk hlm)
-      ((hback l hlk.le hlm.le hstate.symm).2 hmk.symm hlk)
-    obtain ⟨hcenter, hlabel⟩ := Prod.mk.inj hstate
-    have hd := (hb.isSwitchRay hn h.toIsSwitchRay).center_succ (i + l)
-    have hf := (he.isSwitchRay hn h.toIsSwitchRay).center_succ (j + l)
-    rw [Nat.add_assoc] at hd hf
-    exact Prod.ext (by linear_combination hstep + hcenter)
-      (hd.trans ((congrArg Neg.neg hlabel).trans hf.symm))
+  have hstart' : (b i, d i) = (e j + 0, f j) := by simpa only [add_zero] using hstart
+  have hend' : (b (i + m), d (i + m)) = (e (j + k) + 0, f (j + k)) := by
+    simpa only [add_zero] using hend
+  have hbe' := h.exists_translated_competitor_of_boundary_subset hn hS hb he hbe
+  have heb' := h.exists_translated_competitor_of_boundary_subset hn hS he hb heb
+  simpa only [add_zero] using h.eq_of_aligned_competitors
+    (hb.isSwitchRay hn h.toIsSwitchRay) (he.isSwitchRay hn h.toIsSwitchRay) hstart' hend'
+    hbe' (by simpa only [neg_zero] using heb')
 
 /-- If two distinct forward steps lead to the same labelled state, one branch hits the
 boundary strictly between the fork and the rejoin. -/
