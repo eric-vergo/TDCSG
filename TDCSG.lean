@@ -127,6 +127,7 @@ public import TDCSG.CriticalRadius.LocalCopy
 public import TDCSG.CriticalRadius.LocalEscape
 public import TDCSG.CriticalRadius.MandatoryDetours
 public import TDCSG.CriticalRadius.MandatoryHeights
+public import TDCSG.CriticalRadius.MandatoryPoints
 public import TDCSG.CriticalRadius.MandatorySigns
 public import TDCSG.CriticalRadius.MinimalAvoidance
 public import TDCSG.CriticalRadius.MinimalBoundary
@@ -198,6 +199,8 @@ public import TDCSG.CriticalRadius.SegmentBranch
 public import TDCSG.CriticalRadius.SegmentChart
 public import TDCSG.CriticalRadius.SegmentClip
 public import TDCSG.CriticalRadius.SegmentCollar
+public import TDCSG.CriticalRadius.SegmentDecomposition
+public import TDCSG.CriticalRadius.SegmentDirection
 public import TDCSG.CriticalRadius.SegmentEntry
 public import TDCSG.CriticalRadius.SegmentFrameLabel
 public import TDCSG.CriticalRadius.SegmentHeight

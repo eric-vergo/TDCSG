@@ -134,6 +134,15 @@ theorem HasSegmentAtlas.exists_uniform_bounds (h : HasSegmentAtlas n s) :
   obtain ⟨l, hl, a, ha⟩ := hT t ht y hy
   exact ⟨l, hl, a, ha.symm⟩
 
+/-- Each seed with infinite orbit at the atlas radius has a finite line
+cover of its orbit closure at any smaller radius. -/
+theorem HasSegmentAtlas.coveredByLines_closure_orbit (h : HasSegmentAtlas n s) (ht : t ≤ s)
+    (hx : (orbit n n s s x).Infinite) : CoveredByLines (closure (orbit n n t t x)) := by
+  have hn := order_ne_zero_of_nonempty ⟨s, infinite_GG_of_infinite_orbit hx⟩
+  obtain ⟨m, U, f, g, V, hchart, hcov⟩ := h
+  obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov hx)
+  exact (hchart i).coveredByLines_closure_orbit hn ht hi
+
 /-- The atlas excludes independent arbitrarily short shifts at each smaller
 radius for all seeds with infinite orbits at the atlas radius. -/
 theorem HasSegmentAtlas.not_hasSmallFrameBasis (h : HasSegmentAtlas n s) (ht : t ≤ s)
