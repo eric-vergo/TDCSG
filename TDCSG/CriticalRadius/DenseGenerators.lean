@@ -58,7 +58,9 @@ private theorem determinant_eq_zero_of_transverse {a v w : ℂ} (ha : a ≠ 0)
   simp only [determinant, smul_re, smul_im]
   ring
 
-private theorem nat_smul_ne_of_independent_coordinates {v w d : ℂ} {α β : ℝ}
+/-- A vector with independent coordinates together with `1` has infinite order modulo the
+integer span of its two coordinate vectors. -/
+theorem nat_smul_ne_of_independent_coordinates {v w d : ℂ} {α β : ℝ}
     (hdet : determinant v w ≠ 0) (hcoord : d = α • v + β • w)
     (hind : ∀ i j k : ℤ, (i : ℝ) * α + (j : ℝ) * β = k → i = 0 ∧ j = 0)
     (k : ℕ) (hk : 0 < k) (i j : ℤ) : k • d ≠ i • v + j • w := by
