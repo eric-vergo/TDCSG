@@ -67,9 +67,13 @@ public import TDCSG.CriticalRadius.IntervalExamples
 public import TDCSG.CriticalRadius.IntervalForest
 public import TDCSG.CriticalRadius.IntervalGerm
 public import TDCSG.CriticalRadius.IntervalGermReturns
+public import TDCSG.CriticalRadius.IntervalInward
+public import TDCSG.CriticalRadius.IntervalInwardCutoff
+public import TDCSG.CriticalRadius.IntervalInwardPersistence
 public import TDCSG.CriticalRadius.IntervalLimit
 public import TDCSG.CriticalRadius.IntervalOrbit
 public import TDCSG.CriticalRadius.IntervalPersistence
+public import TDCSG.CriticalRadius.IntervalPositiveWidths
 public import TDCSG.CriticalRadius.IntervalReturns
 public import TDCSG.CriticalRadius.IntervalShape
 public import TDCSG.CriticalRadius.IntervalSystem
@@ -96,6 +100,7 @@ public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LocalCopy
 public import TDCSG.CriticalRadius.Nonempty
+public import TDCSG.CriticalRadius.OddHeight
 public import TDCSG.CriticalRadius.OrbitCrossings
 public import TDCSG.CriticalRadius.OrbitOperator
 public import TDCSG.CriticalRadius.OrbitRankGrowth
@@ -207,6 +212,7 @@ public import TDCSG.Family.IsolationContacts
 public import TDCSG.Family.IsolationSpectrum
 public import TDCSG.Family.NestedBound
 public import TDCSG.Family.NestedLift
+public import TDCSG.Family.OddFrameHeight
 public import TDCSG.Family.OrbitBall
 public import TDCSG.Family.OrbitBallExamples
 public import TDCSG.Family.PlaneReturnIsolation
@@ -282,6 +288,7 @@ public import TDCSG.ForMathlib.HeightProjection
 public import TDCSG.ForMathlib.LagDisplacements
 public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
+public import TDCSG.ForMathlib.OddRadicalVelocity
 public import TDCSG.ForMathlib.PermutationWires
 public import TDCSG.ForMathlib.RadicalVelocity
 public import TDCSG.ForMathlib.Recurrence

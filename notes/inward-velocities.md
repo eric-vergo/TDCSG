@@ -2,12 +2,17 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-This is a written proof outside Lean. The
-[equal-speed theorem](../TDCSG/CriticalRadius/IntervalPersistence.lean)
-requires a rational-linear map taking every lower endpoint to $1$ and
-every upper endpoint to $-1$. Here the signs suffice. This gives a
-[positive width relation](#positive-width-relation) for critical slices,
-including the nonzero algebraic value needed in the
+The [Lean persistence theorem](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
+`exists_pos_infinite_component_of_inward` allows different speeds at
+every endpoint. It assumes algebraic shifts and a
+[rational-linear velocity map](../TDCSG/CriticalRadius/IntervalInward.lean)
+that vanishes on all real algebraic numbers. The proof below also works
+for arbitrary real shifts when the map vanishes on those shifts.
+The [equal-speed theorem](../TDCSG/CriticalRadius/IntervalPersistence.lean)
+is the case with lower velocities $1$ and upper velocities $-1$.
+
+The sign conditions give a [positive width relation](#positive-width-relation)
+for critical slices, including the nonzero algebraic value used in the
 [odd-degree argument](affine-height.md#odd-degree-over-the-radius).
 
 ## Persistence theorem
@@ -71,8 +76,9 @@ finite degree. Processing them in order preserves connectivity of
 each processed prefix and adds no cycle.
 [Forest count](../TDCSG/CriticalRadius/IntervalForest.lean)
 
-We prove the following version of the
-[uniform cutoff](../TDCSG/CriticalRadius/IntervalCutoff.lean). For each
+The [moving cutoff](../TDCSG/CriticalRadius/IntervalInwardCutoff.lean)
+and the [uniform cutoff](../TDCSG/CriticalRadius/IntervalCutoff.lean)
+use the same reference component. For each
 type $e$, either there are no discards in any $G^t$ with $t>0$ or
 there is a number $c_e$, a lower endpoint minus a signed sum of shifts,
 such that **among available occurrences**
@@ -145,6 +151,13 @@ Its maximum level is at least $c_e$, so by item 2 a vertex of the
 original witness requires $x\ge F_\tau(c_e)$, a contradiction. This
 proves (1). The translation into $C$ is what allows the same $\tau$
 bound for every competing path, regardless of its length.
+
+In Lean, `exists_cutoff` supplies the minimizing walk and the strict
+margin in (2). `Cutoff.discard_iff` and
+`Cutoff.eventually_discard_deform_iff` give the two tests in (1).
+The proof compares the vertex levels with $c_e$ and the upper tests
+with $U_e$ on the component reached using only earlier occurrences.
+This subset of $C$ contains every translated competing walk.
 
 ## The integral and the limit
 
@@ -238,6 +251,11 @@ Thus the omitted reciprocal weight is positive on an interval and
 nonnegative everywhere, contradicting $W(\tau)=T_{N_0}(\tau)$. This
 proves persistence.
 
+The [Lean proof](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
+uses the same finite activity tests as the truncated weight. It finds an
+open interval preserving every test at the root, so a small component
+there would force the original component to be small as well.
+
 ## Positive width relation
 
 **Corollary.** Suppose the windows are symmetric, $[-b_i,b_i]$, and
@@ -255,6 +273,15 @@ this case. Empty and singleton labels can be dropped first. Deleting
 finitely many vertices from an infinite connected graph of finite
 degree leaves an infinite component, since only finitely many pieces
 can be adjacent to the deleted vertices.
+
+For algebraic shifts and strictly positive half-widths, the
+[Lean proof](../TDCSG/CriticalRadius/IntervalPositiveWidths.lean)
+gives the rational convex combination in
+`exists_pos_isAlgebraic_convex_combination_halfWidths` and the integer
+sum in `exists_pos_isAlgebraic_sum_halfWidths`. It separates the
+half-widths from the real algebraic numbers by a rational-linear
+functional when no positive combination exists. The argument below
+allows an arbitrary rational subspace $A$ containing the shifts.
 
 For the **nonzero value alone**, put
 $B=\operatorname{span}_{\mathbb Q}\{b_i:b_i>0\}$.
