@@ -26,6 +26,16 @@ port has exactly one matching outgoing port.
 
 ## The rank criterion in Lean
 
+For a finite window, let $c$ be the number of directed edges with both
+endpoints in the window and on opposite sides of the cut.
+`PermutationWires.rank_tensor_eq` proves that the cut rank is $2^c$,
+counting both crossing directions. A row and column give a nonzero entry
+exactly when each satisfies its internal and boundary wire equations and
+their crossing bits agree. The matrix therefore factors through the
+$2^c$ crossing assignments. Extending each such assignment by zero on
+all other wires selects an identity submatrix of size $2^c$.
+[Exact rank theorem](../TDCSG/ForMathlib/PermutationWires.lean)
+
 For any $k$ distinct left-to-right $f$-edges, take any window containing
 all their endpoints. Keep the outgoing port at each chosen source and the
 incoming port at its target, with all other ports fixed at zero. These
@@ -67,12 +77,11 @@ the fixed coordinates leaves a product of shared indices grouped by
 point. The same tensor is the indicator tensor of a finite abelian code.
 The local groups are $(\mathbb Z/2\mathbb Z)^2$, and the code is the
 subgroup of assignments satisfying the linear equality and zero
-constraints. A loop keeps one binary index at a single point. From the
-paper's shared-index rank formula, the rank across any cut is $2^c$,
-where $c$ counts the edges wholly in $S$ that cross the cut in either
-direction. For nonempty $S$ placed at its points in the plane, the
-paper's Gaussian cut formula gives a common spectral value equal to the
-sum of lengths of the directed edges wholly in $S$. Each crossing
+constraints. A loop keeps one binary index at a single point. The
+paper's shared-index rank formula gives the same cut rank. For nonempty
+$S$ placed at its points in the plane, the paper's Gaussian cut formula
+gives a common spectral value equal to the sum of lengths of the directed
+edges wholly in $S$. Each crossing
 contributes one to the base-two log rank. The expected interval length of
 thresholds separating two placed points is their distance times
 $\sqrt{2/\pi}$, which cancels the normalizing factor in the formula.
@@ -109,10 +118,10 @@ linear restrictions.
   unbounded rank over finite windows and supplies no growth rate in word
   length. Quantitative growth would require lower bounds on how many
   crossing edge endpoints appear in the same word ball.
-- Formalize the rank formula for both crossing directions and its
-  relation to the total edge length. The geometric crossing theorem
-  already supplies, at each order, a uniform positive lower bound on
-  the lengths of infinitely many edges in every infinite orbit.
+- Formalize the relation between the cut ranks and the total edge
+  length. The geometric crossing theorem supplies, at each order, a
+  uniform positive lower bound on the lengths of infinitely many edges
+  in every infinite orbit.
 - Investigate whether there are natural approximations of these orbit
   tensors satisfying the preprint's two error hypotheses uniformly in
   the window. A connection to algebraicity would additionally require
