@@ -51,6 +51,17 @@ private theorem orbitWindowLeft_disjoint_right (s : Finset ℂ) :
   intro z hl hr
   exact (Finset.mem_filter.1 hr).2.not_ge (Finset.mem_filter.1 hl).2
 
+open scoped Classical in
+/-- The cut rank is two to the power of the number of internal directed edges crossing
+between the two half-planes in either direction. -/
+theorem rank_orbitCutTensor_eq (n : ℕ) (r : ℝ) (s : Finset ℂ) :
+    (orbitCutTensor n r s).rank =
+      2 ^ ((PermutationWires.crossingSources (permA n r) (orbitWindowLeft s)
+        (orbitWindowRight s)).card +
+        (PermutationWires.crossingSources (permA n r) (orbitWindowRight s)
+          (orbitWindowLeft s)).card) :=
+  PermutationWires.rank_tensor_eq (permA n r) (orbitWindowLeft_disjoint_right s)
+
 /-- Any window containing both endpoints of each selected left-to-right edge admits a
 product of local coordinate projections onto the identity indexed by their bit assignments. -/
 theorem orbitCutTensor_extraction_eq_one {n k : ℕ} {r : ℝ} {p : ℂ} {s : Finset ℂ}

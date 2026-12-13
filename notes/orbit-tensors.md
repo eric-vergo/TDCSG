@@ -69,6 +69,34 @@ $r\ge r_c(n)$, including at $r=r_c(n)$.
 [Orbit crossing theorem](../TDCSG/CriticalRadius/OrbitCrossings.lean) ·
 [Rank and critical-radius theorems](../TDCSG/CriticalRadius/OrbitTensor.lean)
 
+## Exponential growth on word balls
+
+Let $S_m$ consist of all points reachable from $p$ by at most $m$ moves,
+each applying the left generator $A$ or the right generator $B$. If the
+orbit is infinite, then
+
+$$
+\operatorname{rank}(\operatorname{orbitCutTensor}(n,r,S_m))
+\ge 2^{\lfloor m/(4n)\rfloor}.
+$$
+
+Both generators have period dividing $n$. Every right-generator cycle
+in an infinite orbit meets the left disk away from the left center.
+Otherwise $A$ fixes the whole cycle and $B$ preserves it, giving a finite
+orbit. The left cycle of a point in the left disk away from its center
+has a left-to-right crossing. Its source and the starting point can
+therefore reach each other in at most $2(n-1)$ forward moves each way.
+
+The balls grow strictly because equality of successive balls makes the
+smaller one invariant under both generators. For every $d\ge 0$, take
+$x\in S_{d+2n}\setminus S_{d+2n-1}$ and a nearby crossing source $z$.
+If $z\in S_d$, the return path would put $x$ inside $S_{d+2n-1}$.
+The forward path puts both $z$ and $Az$ inside $S_{d+4n}$.
+Using $d=0,4n,8n,\ldots$ gives the distinct directed crossing edges
+counted in the bound. Consequently the ranks on the word balls alone
+are unbounded exactly when the orbit of $p$ is infinite.
+[Word-ball rank growth](../TDCSG/CriticalRadius/OrbitRankGrowth.lean)
+
 ## Connections with Arithmetic tensor geometry
 
 Each edge with both endpoints in $S$ contributes a shared binary
@@ -113,15 +141,10 @@ linear restrictions.
 
 ## Further questions
 
-- Measure the growth of the ranks for windows consisting of the points
-  reached by words of length at most $m$. The present theorem asserts
-  unbounded rank over finite windows and supplies no growth rate in word
-  length. Quantitative growth would require lower bounds on how many
-  crossing edge endpoints appear in the same word ball.
-- Formalize the relation between the cut ranks and the total edge
-  length. The geometric crossing theorem supplies, at each order, a
-  uniform positive lower bound on the lengths of infinitely many edges
-  in every infinite orbit.
+- Relate the cut ranks of word balls to the lengths of crossing edges
+  with both endpoints in those balls. Over arbitrary finite crossing
+  sets, the sum of lengths is unbounded exactly when the orbit is infinite.
+  [Length-sum criterion](../TDCSG/CriticalRadius/OrbitOperator.lean)
 - Investigate whether there are natural approximations of these orbit
   tensors satisfying the preprint's two error hypotheses uniformly in
   the window. A connection to algebraicity would additionally require

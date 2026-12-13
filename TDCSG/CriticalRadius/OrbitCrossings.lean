@@ -7,6 +7,7 @@ module
 public import Mathlib.Dynamics.PeriodicPts.Defs
 public import TDCSG.CriticalRadius.LineDegree
 public import TDCSG.CriticalRadius.Nonempty
+import TDCSG.CriticalRadius.StrictOrbit
 
 /-!
 # Left-to-right edges of infinite orbits
@@ -66,6 +67,17 @@ private theorem mem_cycleClosure_reverse {α : Type*} {f : α → α} {n : ℕ}
   refine ⟨_, mem_singleton _, n - k % n, ?_⟩
   rw [← hperiod.iterate_mod_apply k, ← iterate_add_apply,
     Nat.sub_add_cancel (Nat.mod_lt k hn).le, hf, id_eq]
+
+private theorem exists_lt_iterate_eq_of_mem_cycleClosure_singleton {α : Type*} {f : α → α}
+    {n : ℕ} (hn : 0 < n) (hf : f^[n] = id) {x y : α} (hy : y ∈ cycleClosure f {x}) :
+    ∃ k < n, f^[k] x = y := by
+  obtain ⟨z, hz, k, rfl⟩ := hy
+  rw [mem_singleton_iff] at hz
+  subst z
+  have hperiod : IsPeriodicPt f n x := by
+    change f^[n] x = x
+    rw [hf, id_eq]
+  exact ⟨k % n, Nat.mod_lt _ hn, hperiod.iterate_mod_apply k⟩
 
 private theorem factor_a_ne_one {n : ℕ} (hn : 2 < n) : Letter.factor n .a ≠ 1 := by
   intro h
@@ -262,10 +274,56 @@ private theorem infinite_large_left_of_infinite_orbit {n : ℕ} (hn : 2 < n)
     (mem_preserving_of_mapsTo (by omega) hA hWA)
     (mem_preserving_of_mapsTo (by omega) hB (mapsTo_cycleClosure _ _))))
 
-private theorem two_lt_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
+/-- An equal-radius orbit can be infinite only at an order greater than two. -/
+theorem two_lt_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
     (hinf : (orbit n n r r p).Infinite) : 2 < n := by
   have h : (infiniteRadii n).Nonempty := ⟨r, infinite_GG_of_infinite_orbit hinf⟩
   rcases infiniteRadii_nonempty_iff.1 h with h | h <;> omega
+
+/-- From any point of an infinite orbit a left-to-right crossing source is reachable by
+fewer than `n` right moves followed by fewer than `n` left moves. The point is reachable
+from the source with the generators in reverse order, under the same bounds. -/
+theorem exists_nearby_leftToRight {n : ℕ} {r : ℝ} {p x : ℂ}
+    (hinf : (orbit n n r r p).Infinite) (hx : x ∈ orbit n n r r p) :
+    ∃ z ∈ leftToRight n r p, (∃ i < n, ∃ j < n, (genA n r)^[j] ((genB n r)^[i] x) = z) ∧
+      ∃ i < n, ∃ j < n, (genB n r)^[j] ((genA n r)^[i] z) = x := by
+  have hn := two_lt_of_infinite_orbit hinf
+  have hn' : 0 < n := by omega
+  let A := genA n r
+  let B := genB n r
+  let Y := cycleClosure B {x}
+  have hA : A^[n] = id := iterate_genA_self hn'.ne' r
+  have hB : B^[n] = id := iterate_genB_self hn'.ne' r
+  have hBmaps : MapsTo B Y Y := mapsTo_cycleClosure _ _
+  have hy : ∃ y ∈ Y, y ∈ leftDisk r ∧ y ≠ leftCenter := by
+    by_contra! h
+    have hAmaps : MapsTo A Y Y := by
+      intro y hy
+      have hfix : A y = y := by
+        by_cases hdisk : y ∈ leftDisk r
+        · have hc := h y hy hdisk
+          change diskRotation n leftCenter r y = y
+          rw [diskRotation_of_mem hdisk, hc, rotation_self]
+        · exact diskRotation_of_notMem hdisk
+      rwa [hfix]
+    have hY : Y.Finite := cycleClosure_finite hn' hB (finite_singleton x)
+    apply hinf
+    rw [← orbit_eq_of_mem hx]
+    exact hY.subset (orbit_subset (subset_cycleClosure _ _ (mem_singleton x))
+      (mem_preserving_of_mapsTo hn'.ne' hA hAmaps)
+      (mem_preserving_of_mapsTo hn'.ne' hB hBmaps))
+  obtain ⟨y, hy, hdy, hcy⟩ := hy
+  have hy' : y ∈ orbit n n r r p :=
+    cycleClosure_subset (singleton_subset_iff.2 hx)
+      (fun _ ht ↦ apply_mem_orbit (permB_mem_GG n n r r) ht) hy
+  obtain ⟨z, hz, hyz⟩ := exists_iterate_leftToRight hn hy' hdy hcy
+  obtain ⟨i, hi, hix⟩ := exists_lt_iterate_eq_of_mem_cycleClosure_singleton hn' hB hy
+  obtain ⟨j, hj, hjy⟩ := exists_lt_iterate_eq_of_mem_cycleClosure_singleton hn' hA
+    (mem_cycleClosure_reverse hn' hA hyz)
+  obtain ⟨k, hk, hkz⟩ := exists_lt_iterate_eq_of_mem_cycleClosure_singleton hn' hA hyz
+  obtain ⟨l, hl, hly⟩ := exists_lt_iterate_eq_of_mem_cycleClosure_singleton hn' hB
+    (mem_cycleClosure_reverse hn' hB hy)
+  exact ⟨z, hz, ⟨i, hi, j, hj, by rw [hix, hjy]⟩, k, hk, l, hl, by rw [hkz, hly]⟩
 
 /-- At each order, a uniform positive length cutoff leaves infinitely many left-to-right crossing
 edges in every infinite orbit. -/
