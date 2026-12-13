@@ -60,7 +60,8 @@ theorem FrameShift.isIntegral {n : ℕ} {r : ℝ} {p v : ℂ} (hv : FrameShift n
       (hg.isIntegral_snd hn).sub (hf.isIntegral_snd hn)
   simpa only [← mul_assoc, hprod, one_mul] using (isIntegral_conj hui).mul hb
 
-private theorem exists_nonzero_frameShift_norm_lt {n : ℕ} {r : ℝ} {p : ℂ}
+/-- An infinite orbit has arbitrarily short nonzero frame shifts. -/
+theorem exists_nonzero_frameShift_norm_lt {n : ℕ} {r : ℝ} {p : ℂ}
     (hn : n ≠ 0) (hp : (orbit n n r r p).Infinite) {ε : ℝ} (hε : 0 < ε) :
     ∃ v : ℂ, FrameShift n r p v ∧ v ≠ 0 ∧ ‖v‖ < ε := by
   classical
@@ -278,13 +279,14 @@ private theorem eq_zero_of_integral_of_small_of_nat_mul_eq_int {x : ℝ} (hx : I
   rw [← Int.cast_abs, ← Int.cast_one] at hsmall
   exact_mod_cast Int.abs_lt_one_iff.1 (Int.cast_lt.1 hsmall)
 
-private theorem exists_small_displacement {n : ℕ} {r : ℝ} {p v w : ℂ}
-    (hn : n ≠ 0) (hp : (orbit n n r r p).Infinite)
-    (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) (hdet : determinant v w ≠ 0)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ (d : ℂ) (a b : ℝ), FrameShift n r p d ∧ ‖d‖ < ε ∧ |a| < 1 ∧ |b| < 1 ∧
-      d = a • v + b • w ∧ (determinant v d = 0 → b = 0) ∧
-      ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w := by
+/-- For two nonparallel algebraic integers, sufficiently small nonzero algebraic integers
+have both real coordinates of absolute value less than one and have infinite order modulo
+the integer span of the pair. -/
+theorem exists_integral_displacement_bound {v w : ℂ}
+    (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) (hdet : determinant v w ≠ 0) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ d : ℂ, IsIntegral ℤ d → d ≠ 0 → ‖d‖ < δ →
+      ∃ a b : ℝ, |a| < 1 ∧ |b| < 1 ∧ d = a • v + b • w ∧ (determinant v d = 0 → b = 0) ∧
+        ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w := by
   let D := determinant v w
   let a (z : ℂ) := determinant z w / D
   let b (z : ℂ) := determinant v z / D
@@ -298,11 +300,11 @@ private theorem exists_small_displacement {n : ℕ} {r : ℝ} {p v w : ℂ}
         (isOpen_lt (continuous_const.mul hb).abs continuous_const)))
   have hVzero : (0 : ℂ) ∈ V := by simp [V, a, b, determinant]
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 hV 0 hVzero
-  obtain ⟨d, hd, hdne, hdlt⟩ := exists_nonzero_frameShift_norm_lt hn hp (lt_min hδ hε)
-  have hdV : d ∈ V := hball (by simpa using hdlt.trans_le (min_le_left δ ε))
+  refine ⟨δ, hδ, fun d hd hdne hdlt ↦ ?_⟩
+  have hdV : d ∈ V := hball (by simpa using hdlt)
   obtain ⟨ha', hb', hma', hmb'⟩ := hdV
   have hrep : d = a d • v + b d • w := eq_smul_add_smul_of_determinant_ne_zero hdet
-  refine ⟨d, a d, b d, hd, hdlt.trans_le (min_le_right δ ε), ha', hb', hrep, ?_, ?_⟩
+  refine ⟨a d, b d, ha', hb', hrep, ?_, ?_⟩
   · intro h
     simp [b, h]
   intro k hk i j he
@@ -330,9 +332,21 @@ private theorem exists_small_displacement {n : ℕ} {r : ℝ} {p v w : ℂ}
     have hm' : (m : ℝ) ≠ 0 := by exact_mod_cast hm
     have hzero := eq_zero_of_integral_of_small_of_nat_mul_eq_int hi hlt hk hkl'
     exact (mul_eq_zero.1 hzero).resolve_left hm'
-  have hda : a d = 0 := hz (isIntegral_determinant (hd.isIntegral hn) hw) hma' hi
-  have hdb : b d = 0 := hz (isIntegral_determinant hv (hd.isIntegral hn)) hmb' hj
+  have hda : a d = 0 := hz (isIntegral_determinant hd hw) hma' hi
+  have hdb : b d = 0 := hz (isIntegral_determinant hv hd) hmb' hj
   exact hdne (by simpa only [hda, hdb, zero_smul, add_zero] using hrep)
+
+private theorem exists_small_displacement {n : ℕ} {r : ℝ} {p v w : ℂ}
+    (hn : n ≠ 0) (hp : (orbit n n r r p).Infinite)
+    (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) (hdet : determinant v w ≠ 0)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ (d : ℂ) (a b : ℝ), FrameShift n r p d ∧ ‖d‖ < ε ∧ |a| < 1 ∧ |b| < 1 ∧
+      d = a • v + b • w ∧ (determinant v d = 0 → b = 0) ∧
+      ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w := by
+  obtain ⟨δ, hδ, hbound⟩ := exists_integral_displacement_bound hv hw hdet
+  obtain ⟨d, hd, hdne, hdlt⟩ := exists_nonzero_frameShift_norm_lt hn hp (lt_min hδ hε)
+  obtain ⟨a, b, hab⟩ := hbound d (hd.isIntegral hn) hdne (hdlt.trans_le (min_le_left _ _))
+  exact ⟨d, a, b, hd, hdlt.trans_le (min_le_right _ _), hab⟩
 
 private theorem FrameShift.exists_abs_smul {n : ℕ} {r : ℝ} {p v : ℂ}
     (hv : FrameShift n r p v) (a : ℝ) :
