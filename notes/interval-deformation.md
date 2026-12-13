@@ -440,10 +440,11 @@ radius, as do minima approached from both sides by equal multiplicities.
 
 ## A side of constant multiplicity
 
-We give a stronger local minimum test when no two distinct endpoint
-positions at the minimum differ by a real algebraic number. Here the
-positions are the actual left and right ends, with their signs. As
-before we exclude singleton windows.
+Assume that the positions of any two distinct indexed endpoints at the
+minimum do not differ by a real algebraic number. This excludes coincident
+positions too, even on different labels. An endpoint is indexed by its
+label and side, and its position is the actual left or right end with
+its sign. As before we exclude singleton windows.
 
 **Theorem.** Suppose $m$ is constant on an open interval immediately to
 one side of $z$, possibly with a different value at $z$. After shortening
