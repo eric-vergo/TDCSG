@@ -151,7 +151,8 @@ theorem letterSection_global (hL : 0 < a + b * τ) (p : Torus) :
   let x := AddCircle.equivIco (1 : ℝ) 0 (p.1 - ↑(τ * s))
   have hx : (↑x.val : Circle) = p.1 - ↑(τ * s) := AddCircle.coe_equivIco
   refine ⟨x.val, by simpa using x.property, b * x.val + s * (a + b * τ), ?_⟩
-  rw [letterSection, ← letterFlow_add, neg_add_cancel_left, letterFlow, mul_div_cancel_right₀ _ hL.ne']
+  rw [letterSection, ← letterFlow_add, neg_add_cancel_left, letterFlow,
+    mul_div_cancel_right₀ _ hL.ne']
   simp only [flow, hx, sub_add_cancel, zero_add, hs]
 
 end

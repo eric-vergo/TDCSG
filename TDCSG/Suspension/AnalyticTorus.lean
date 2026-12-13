@@ -83,7 +83,8 @@ theorem elements_constant {s : Torus → Element} (hs : Continuous s)
   funext p
   obtain ⟨z, rfl⟩ := torusProj_surjective p
   simpa only [comp_apply, map_zero] using
-    hf.apply_eq_apply_of_bounded (hb.subset (range_comp_subset_range torusProj (Element.base ∘ s))) z 0
+    hf.apply_eq_apply_of_bounded
+      (hb.subset (range_comp_subset_range torusProj (Element.base ∘ s))) z 0
 
 /-- Entire maps with additive lattice increments are affine. -/
 theorem affine_of_increments {F : ℂ → ℂ} (hF : Differentiable ℂ F) {ρ : ℤ × ℤ → ℂ}
@@ -134,7 +135,9 @@ theorem no_entire_development {F : ℂ → ℂ} (hF : Differentiable ℂ F) :
   have h₂ := ha (0, 1)
   rw [show lattice (1, 0) = 1 by simp [lattice]; rfl] at h₁
   rw [show lattice (0, 1) = Complex.I by simp [lattice]; rfl] at h₂
-  simp [period, transverse] at h₁ h₂
+  simp only [period, transverse, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Complex.real_smul,
+    Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_intCast, Int.cast_zero, zero_mul,
+    Int.cast_one, zero_sub, neg_mul, one_mul, mul_one, sub_zero] at h₁ h₂
   rw [← h₁, neg_mul, mul_comm C.spanVec, ← neg_mul] at h₂
   have he := mul_right_cancel₀ C.spanVec_ne h₂
   simpa using congrArg Complex.im he

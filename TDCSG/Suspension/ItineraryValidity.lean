@@ -35,7 +35,8 @@ theorem cost_lt_of_openSegment (hr : 0 < r) (hw : WordValid n r w x y) (hne : x 
   | cons l w ih =>
     have hm := (strictConvex_closedBall ℝ l.center r).openSegment_subset hw.1 hw.2.1 hne hz
     rw [interior_closedBall' l.center r] at hm
-    refine max_lt (mem_ball.mp hm) (ih hw.2.2 (fun h ↦ hne ((disks n).isometry l |>.injective <| h)) ?_)
+    refine max_lt (mem_ball.mp hm)
+      (ih hw.2.2 (fun h ↦ hne ((disks n).isometry l |>.injective <| h)) ?_)
     rw [openSegment_eq_image'] at hz ⊢
     obtain ⟨t, ht, rfl⟩ := hz
     exact ⟨t, ht, (l.glob_affine n x y t).symm⟩

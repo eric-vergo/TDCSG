@@ -417,4 +417,5 @@ public import TDCSG.Monotonicity
 public import TDCSG.SmallRadii
 public import TDCSG.Statements
 public import TDCSG.Supercritical
+public import TDCSG.Suspension
 public import TDCSG.Tensor
