@@ -123,6 +123,7 @@ public import TDCSG.CriticalRadius.PositiveWalk
 public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
+public import TDCSG.CriticalRadius.PrunedSlices
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.QuarticCosets
 public import TDCSG.CriticalRadius.QuarticLines
@@ -186,6 +187,7 @@ public import TDCSG.CriticalRadius.StrictSplit
 public import TDCSG.CriticalRadius.StrictThreshold
 public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
+public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.Ten
