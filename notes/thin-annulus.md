@@ -18,9 +18,9 @@ $$
 R-f_k \ge
 \frac{(k+2)^{-4(m-1)}}{96B^3(6\cdot24^4)^{m-1}}.
 $$
-No algebraicity hypothesis on $R$ is needed. The
-[frame gap theorem](../TDCSG/CriticalRadius/FrameGap.lean) takes
-$B=R+1$. For the bound in the other direction see
+Lean verifies [both lower bounds](../TDCSG/CriticalRadius/FrameGap.lean)
+for every $B\ge R$. No algebraicity hypothesis on $R$ is needed.
+For the bound in the other direction see
 [Polynomial convergence](polynomial-convergence.md).
 
 The key is that points close enough to a circle must lie on one exact
