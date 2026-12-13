@@ -58,3 +58,24 @@ the last matching state before the first different step. As the block
 length grows and the translation tends to zero, compactness gives a
 common past. The outgoing steps stay distinct in the limit because their
 possible displacements form a finite set.
+
+## Future direction outside Lean
+
+Choose a fixed order on the finite alphabet of labelled displacements.
+In an infinite, locally finite component of the switch graph, try choosing
+a ray whose every finite subpath is lexicographically first among the
+shortest paths with those endpoints. One way to construct it is to take
+limits of preferred paths from a fixed root to vertices going to infinity.
+
+Suppose two branches of a limiting fork first rejoin at a common state.
+Prefer the shorter connecting path, breaking ties by the fixed order.
+If all its intermediate states are strictly active, a sufficiently small
+translation keeps them active. Approximate the other path by a translated
+block of the original ray. Its endpoints are also the endpoints of the
+translated preferred path. Replacing the block would contradict the
+choice of ray. Thus the preferred path should have a boundary contact
+strictly between the fork and the first rejoining.
+
+Can recurrent trees of continuations, or many such forks, force enough
+relations among boundary contacts to prove algebraicity of the critical
+radius?
