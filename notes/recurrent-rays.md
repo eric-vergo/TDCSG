@@ -59,23 +59,32 @@ length grows and the translation tends to zero, compactness gives a
 common past. The outgoing steps stay distinct in the limit because their
 possible displacements form a finite set.
 
-## Future direction outside Lean
+## Preferred rays and rejoining branches
 
-Choose a fixed order on the finite alphabet of labelled displacements.
-In an infinite, locally finite component of the switch graph, try choosing
-a ray whose every finite subpath is lexicographically first among the
-shortest paths with those endpoints. One way to construct it is to take
-limits of preferred paths from a fixed root to vertices going to infinity.
+An infinite switch walk in a prescribed set of allowed centres starts a
+[preferred ray](../TDCSG/CriticalRadius/PreferredSwitch.lean). Every segment
+is shortest among active paths with the same labelled endpoints. A fixed
+order on displacements determines the first step among shortest paths.
 
-Suppose two branches of a limiting fork first rejoin at a common state.
-Prefer the shorter connecting path, breaking ties by the fixed order.
-If all its intermediate states are strictly active, a sufficiently small
-translation keeps them active. Approximate the other path by a translated
-block of the original ray. Its endpoints are also the endpoints of the
-translated preferred path. Replacing the block would contradict the
-choice of ray. Thus the preferred path should have a boundary contact
-strictly between the fork and the first rejoining.
+Suppose two limiting blocks have the same labelled endpoints. A block can
+compete with the other if every boundary centre it visits also occurs in
+the other block. Take a sufficiently close translated copy of the other
+block on the original ray. Under the same translation, the competing
+block's strictly active centres stay active. Its boundary centres are
+active because their translates already occur in the copied block. These
+matches need equality of the pulled-back centres and can use any label.
 
-Can recurrent trees of continuations, or many such forks, force enough
-relations among boundary contacts to prove algebraicity of the critical
-radius?
+The same translation makes all suffixes of the competing block active.
+If the two boundary sets coincide, comparing both ways first forces the
+lengths to agree. After each shared state, both comparisons force the
+same next displacement. The alternating labels therefore give
+[identical labelled blocks](../TDCSG/CriticalRadius/RayRejoin.lean).
+
+In particular, the two forward tails of a preferred ray's limiting fork
+are disjoint as labelled states or some rejoining pair of branches has a
+boundary contact strictly between the fork and the rejoin. A fork with
+such a rejoin forces a contact on the shorter branch, with the first
+displacement breaking ties. Each argument works both in the full plane
+and on finitely many parallel lines. On those lines, a translation
+joining two allowed centres and smaller than the separation of the
+heights preserves every allowed line.

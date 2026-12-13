@@ -127,6 +127,7 @@ public import TDCSG.CriticalRadius.PlaneReturnMotion
 public import TDCSG.CriticalRadius.PlaneReturns
 public import TDCSG.CriticalRadius.PositiveReturns
 public import TDCSG.CriticalRadius.PositiveWalk
+public import TDCSG.CriticalRadius.PreferredSwitch
 public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
@@ -141,6 +142,7 @@ public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.RayFork
 public import TDCSG.CriticalRadius.RayItinerary
 public import TDCSG.CriticalRadius.RayOrbitClosure
+public import TDCSG.CriticalRadius.RayRejoin
 public import TDCSG.CriticalRadius.RaySplit
 public import TDCSG.CriticalRadius.RecurrentRay
 public import TDCSG.CriticalRadius.Renormalization
@@ -186,6 +188,7 @@ public import TDCSG.CriticalRadius.SliceWidthField
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk
+public import TDCSG.CriticalRadius.SmallGenerators
 public import TDCSG.CriticalRadius.SmallFrameRank
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
@@ -217,6 +220,7 @@ public import TDCSG.CriticalRadius.TransverseReduction
 public import TDCSG.CriticalRadius.TransverseWalk
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
+public import TDCSG.CriticalRadius.UniqueBoundary
 public import TDCSG.CriticalRadius.WidthContacts
 public import TDCSG.CriticalRadius.WidthDerivative
 public import TDCSG.CriticalRadius.WidthIndependence
@@ -326,6 +330,7 @@ public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.HeightProjection
 public import TDCSG.ForMathlib.HeightValuation
 public import TDCSG.ForMathlib.InverseWidths
+public import TDCSG.ForMathlib.LabelDisplacements
 public import TDCSG.ForMathlib.LagDisplacements
 public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
@@ -334,6 +339,7 @@ public import TDCSG.ForMathlib.PairRadicals
 public import TDCSG.ForMathlib.PermutationWires
 public import TDCSG.ForMathlib.PositiveRadicals
 public import TDCSG.ForMathlib.RadicalVelocity
+public import TDCSG.ForMathlib.PreferredRay
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.ForMathlib.SmallSubgroup
