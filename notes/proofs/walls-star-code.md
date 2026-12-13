@@ -1,0 +1,99 @@
+# Encoding an infinite Penrose graph in one disk orbit
+
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+
+Let $\zeta$ be the primitive fifth root used for the five directions,
+$E=\zeta-\zeta^2$, $\varphi=(1+\sqrt5)/2$ and $\tau=\varphi-1$.
+An integer label $a\in\mathbb Z^5$ has weight $\sum_j a_j$, physical
+projection $P(a)=\sum_j a_j\zeta^j$ and internal projection
+$I(a)=\sum_j a_j\zeta^{2j}$. For either one-sided Penrose vertex set,
+join two vertices when their difference is $\pm\zeta^j$.
+
+**The threshold with common strict slack is $R=\sqrt{3+\varphi}$.**
+For every $r>R$, one can encode all vertices in a single orbit at some
+$s<r$. One fixed disk word per directed edge direction works across the
+whole graph. Conversely, even an injection into a single orbit at some
+$s<r$ requires $r>R$. The words and the encoding need only be chosen
+once for both one-sided sets.
+
+## Why the internal coordinate retains every vertex
+
+[StarCode](../../TDCSG/Walls/StarCode.lean) proves that $P$ and $I$
+have the same kernel, the constant labels. Indeed, if $P(a)=0$ then
+$5a$ has the same weight and physical projection as the constant vector
+with entries $\sum_j a_j$. Uniqueness at fixed weight gives equality.
+Permuting the directions by doubling modulo five takes $P$ to $I$
+and preserves constant vectors. Thus $I$ determines $P$ and conversely.
+Among weights 1 through 4 even the label itself is unique.
+
+The four pentagonal windows have circumradii at most $\varphi$. A
+one-sided vertex lies in a shifted window with shift of norm at most
+one, so $\|I(a)\|\le 3$ suffices. Adding the constant vector of ones
+converts weights $-2,-1$ into $3,4$ without changing either projection.
+
+## A fixed disk word for every occurrence of a direction
+
+[StarCodeCloud](../../TDCSG/Walls/StarCodeCloud.lean) uses the encoding
+
+$$
+C_n(P(a))=-E+c_n I(a),\qquad c_n=2E\tau^n.
+$$
+
+Given $r>R$, choose $\rho>0$ with $4\rho<r-R$. The
+[local translation theorem](../../TDCSG/Physics/Cloud.lean) supplies
+$s<r$ such that each translation in $2E\mathbb Z[\zeta]$ of norm at
+most $2\rho$ has a single word valid at radius $s$ throughout the
+closed ball of radius $2\rho$ about $-E$.
+
+Choose $n$ large enough that $6\|c_n\|\le\rho$. Since
+$\tau=\zeta+\zeta^4$, the translation $c_n d$ is in the module for
+each $d\in\mathbb Z[\zeta]$. For $\|d\|\le6$ it has the required
+size. Every source $C_n(P(a))+u$ with $\|u\|\le\rho$ lies in the
+common ball. Taking $d=I(a)$ puts each code in the orbit of $-E+u$
+for the same offset $u$. Taking $d=I(b)-I(a)$ realizes any directed
+difference. In particular the ten choices $d=\pm\zeta^{2j}$ give
+ten words for all edges. Validity persists at every larger radius.
+The finite maximum of their lengths bounds the number of disk turns
+per edge.
+
+For an explicit example, `starCloudWords_eleven_fifths` proves that
+$r=11/5$, $n=16$ and $\rho=1/100$ suffice. Here
+$R<11/5<S=2\sqrt{4-\sqrt5}$. The finite necklace orbit still exists,
+while another orbit carries the entire graph.
+
+Conversely the vertex set is infinite by relative density. If it injects
+into an orbit at radius $s$, the disk group there is infinite and
+$R\le s$. This proves the sharp statements
+`penrose_orbit_embedding_iff` and `starCloudWords_iff`. The converse
+uses the common smaller radius. It leaves open what can be done with
+closed tests exactly at $R$.
+
+## Encoding near zero
+
+At $r\ge S$ the encoding $P(a)\mapsto c_{16}I(a)$ also works, in the
+orbit of zero. Its norm is at most $1/100$. The
+[edge construction](../../TDCSG/Walls/StarCodeEdges.lean) covers the
+whole closed ball of radius $1/50$ about zero for every signed direction.
+Both endpoints lie within $1/20$ of zero, away from the exceptional
+necklace sites. The strict endpoint theorem gives a word at each source
+whose tests hold with slack. Its maximum required radius is continuous
+in the source. A finite subcover and a maximum over the ten directions
+give one finite menu and one radius strictly below $S$. Here the choice
+within the menu may depend on the source.
+
+## Which internal starts actually occur?
+
+[StarCodeLens](../../TDCSG/Walls/StarCodeLens.lean) proves density of
+the internal starts for a step $d=\zeta^{2j}$ throughout the open lens
+
+$$
+\|x\|<5/4,\qquad \|x+d\|<5/4.
+$$
+
+Indeed the physical projection of the weight-zero layer is relatively
+dense and admits arbitrarily small golden contractions within itself.
+It is therefore dense. Doubling the indices and shifting by one label
+give internal density at every integral weight. Both middle pentagons
+have inradius $\varphi^2/2>5/4$, so small enough displacements in either
+one-sided limit retain every weight-two start in the lens and its
+weight-three endpoint.
