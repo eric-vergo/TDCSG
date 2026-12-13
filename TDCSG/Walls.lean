@@ -9,6 +9,9 @@ public import TDCSG.Walls.BranchArc
 public import TDCSG.Walls.BranchExceptions
 public import TDCSG.Walls.BranchRigidity
 public import TDCSG.Walls.BranchSingle
+public import TDCSG.Walls.Coset
+public import TDCSG.Walls.CycleGeometry
+public import TDCSG.Walls.CycleLimit
 public import TDCSG.Walls.Decagon
 public import TDCSG.Walls.DecagonOrigin
 public import TDCSG.Walls.DecagonRegular

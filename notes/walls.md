@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with a decagonal model set. At positive rational scales the left limit is repetitive exactly at the nonintegers.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -106,7 +106,7 @@ Use the 32 sign choices to write the test as a conjunction of affine inequalitie
 
 ![The scale-three-halves physical patch, its internal decagon and finite budget discrepancies](figures/walls/03-window.svg)
 
-**Finite computation.** At scale $3/2$ the closed observation disk of radius eight contains 351 limiting points. Stage three already matches, stage four adds 30 points, and all stages from five onwards match. The entire tail in this disk is certified by checking a Fibonacci-ratio bracket, with exact comparisons in $\mathbb Z[\varphi]$. [Generator and four plates](figures/walls/README.md) · [Plate review](proofs/referee-report-walls-plates.md)
+**Finite computation.** At scale $3/2$ the closed observation disk of radius eight contains 351 limiting points. Stage three already matches, stage four adds 30 points, and all stages from five onwards match. The entire tail in this disk is certified by checking a Fibonacci-ratio bracket, with exact comparisons in $\mathbb Z[\varphi]$. [Generator and five plates](figures/walls/README.md) · [Plate review](proofs/referee-report-walls-plates.md)
 
 ## 6. Arithmetic of patch repetition
 
@@ -120,8 +120,61 @@ At nonintegral rational scale there are no internal boundary hits. Only finitely
 
 The construction uses the cut-and-project scheme $(P,P^*)(A_4)$, a full rank lattice in the product of the two planes. The lattice assertion follows from Parseval and the two projections on the real zero-sum subspace. Injectivity in the physical plane follows from the fifth cyclotomic polynomial, and density in the internal plane follows by rescaling two independent projected roots with powers of $T^{-1}$. A polygonal window is regular in the measure-theoretic sense of having boundary of zero area, including here at integer scales. Avoidance of projected labels on the boundary is the stronger nonsingularity condition relevant to patch returns. General model-set results give the context for Meyer separation and nonsingular repetition. The divisibility test and explicit obstruction at every integral scale come from the switch window proved here. [Moody, Model sets: a survey](https://arxiv.org/abs/math/0002020) · [Baake, Lenz and Moody, Characterization of model sets by dynamical systems](https://arxiv.org/abs/math/0511648)
 
-The cyclotomic plane and decagonal window also appear in projection models for the Tübingen triangle tiling. In that construction the centred decagon gives a singular model set, and almost every displacement of the window gives a nonsingular one. Window placement, scale, orientation and treatment of the boundary matter in identifying a specific set. Rhombic Penrose tilings have their own window and adjacency data. Our construction gives unadorned point sets from a specified normalization of a single family of circle centres. Determining all limits and repetition properties for the **uncolored union** of the two observable families under the same magnifications is a separate question. [Baake et al., Discrete tomography of planar model sets, §3.2.1(d)](https://arxiv.org/pdf/math/0609393#page=12) · [Mazáč, Patch frequencies in rhombic Penrose tilings](https://journals.iucr.org/a/issues/2023/05/00/nv5007/index.html)
+The cyclotomic plane and decagonal window also appear in projection models for the Tübingen triangle tiling. In that construction the centred decagon gives a singular model set, and almost every displacement of the window gives a nonsingular one. Window placement, scale, orientation and treatment of the boundary matter in identifying a specific set. Rhombic Penrose tilings have their own window and adjacency data. Our construction gives point sets of circle centres with a specified normalization. [Baake et al., Discrete tomography of planar model sets, §3.2.1(d)](https://arxiv.org/pdf/math/0609393#page=12) · [Mazáč, Patch frequencies in rhombic Penrose tilings](https://journals.iucr.org/a/issues/2023/05/00/nv5007/index.html)
 
-## 7. Verification
+## 7. Four phases of the full observable pattern
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md)
+Keep the same normalization $z=(c+1)/(2\tau^k)$ and include both families at
+budget $2m_k$. Write $\Omega=5e_0-(1,1,1,1,1)$. A right centre
+$c=1-2P(a)$ gives $z=P(b)/5$ for $b=T^{-k}(\Omega-5a)$.
+Since $T^{-1}=I+T$ triples a common residue modulo five, every
+coordinate of $b$ has residue $-3^k$ modulo five. The exact finite
+right budget is $L(T^kb-\Omega)\le10m_k$. [Right-layer reindexing and stabilization](proofs/walls-coset.md)
+
+Write $G(b)=\sum_j|\tau b_j-(Tb)_j|$. The limiting right layer $D_k$
+consists of those $P(b)/5$ for weight-zero $b$ with the required residue
+and $qG(b)\le10p(2+\tau)$. Equality would force $2u+v=0$ for the sums
+$u$ of the $b_j$ and $v$ of the $(Tb)_j$ over the positive residuals.
+Modulo five, $2u+v$ equals four times the common residue times the size
+of that nonempty proper index set. This is nonzero, so the right window
+has no boundary labels at rational scales. The offset and budget rounding
+contribute a bounded error before division by $F_k$. The strict gap in
+the window test and the finite search on each bounded disk then give
+eventual exact agreement with $X_k=S_{p/q}\cup D_k$, uniformly for all
+positive physical radii. [Local stabilization in Lean](../TDCSG/Walls/CycleLimit.lean)
+
+**Four uncolored limits.** For $p,q>0$, each right residue class has
+points inside its window. After multiplying physical coordinates by
+five, injectivity of $P$ on $A_4$ separates the four nonzero residue
+classes from each other and from the left class of residue zero. Thus
+distinct phases intersect in precisely $S_{p/q}$ and a single fixed
+disk distinguishes all four, even in the actual finite patterns for
+sufficiently large stages and different positive physical radii.
+Also $X_{k+2}=-X_k$. At unit scale the real points $1,\varphi,-1,-\varphi$
+distinguish the four phases in that order. The radius-six patches
+contain 186, 181, 186 and 181 points, with 101 in common. [Four phases and their geometry](proofs/walls-phases.md) · [Exact plate computation](figures/walls/README.md#5-four-limits-in-one-color)
+
+![Four uncolored limits at unit scale with one real-axis witness per phase](figures/walls/05-cycle.svg)
+
+Each phase contains the left model set at scale $p/q$ and is contained,
+after dilation by five, in the left model set at scale $5p/q$.
+This gives bounded gaps and uniform separation of the phase and its
+difference set. Bounded internal projection excludes nonzero periods.
+At nonintegral scale, shifts by $P(a)$ with small internal projection
+preserve the left window decisions in a given patch. They add $5a$ to
+the right labels, preserving all four residues. The right boundary
+exclusion gives a common tolerance for these shifts. Thus a relatively
+dense set of shifts returns all four patches simultaneously. At integral
+scale $h>0$, dilation by five sends the five oriented offsets of scale
+$h$ into the unique pentagon of scale $5h$ in the left window, so only
+the zero shift can return a patch containing those offsets.
+[Exact return and geometry theorems](../TDCSG/Walls/CycleGeometry.lean)
+
+The distinct phases are classified here as subsets of the fixed
+normalized plane at rational scale. The results leave open the
+corresponding classifications at irrational scales and along odd
+switch budgets.
+
+## 8. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md)

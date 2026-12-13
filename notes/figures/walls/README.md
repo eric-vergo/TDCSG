@@ -103,53 +103,51 @@ occurs only at zero.
 
 ![Four full observable center patterns in one color, beside tests at plus and minus one and the golden ratio](05-cycle.svg)
 
-Use (m_k=F_{k+2}) and normalize every observable center (c) by
-(z=(c+1)/(2	au^k)). At any radius (r>0), a center is observable
-when some word with at most (2m_k) switches jumps at infinitely many
-points of its circle. Either starting disk is free. Each field includes
-all such centers in the limiting patch, with the same symbol for both
-layers. The four closed radius-six patches have 186, 181, 186 and 181
-points, with 101 points shared by all four.
-See the [observable center classification](../../proofs/walls-intrinsic.md)
-and the [phase stabilization theorem](../../../TDCSG/Walls/CycleLimit.lean).
+Use $m_k=F_{k+2}$ and normalize every observable centre $c$ by
+$z=(c+1)/(2\tau^k)$. At any radius $r>0$, a centre is observable when
+some word with at most $2m_k$ switches jumps at infinitely many points
+of its circle. Either starting disk is free. Each field includes all
+such centres in the limiting patch, with the same symbol for both layers.
+The four closed radius-six patches have 186, 181, 186 and 181 points,
+with 101 points shared by all four. [Observable centre classification](../../proofs/walls-intrinsic.md) · [Phase stabilization](../../../TDCSG/Walls/CycleLimit.lean)
 
-The left layer has the same limit for every phase. For the right layer put
-(Omega=(4,-1,-1,-1,-1)), so (P(Omega)=5), and plot (P(b)/5)
-for weight-zero labels (b). The finite test is
-(lVert T^k b-Omega
-Vert_1le10F_{k+2}) with every entry of (b)
-congruent to (-3^kmod 5). The limiting test uses that same residue
-and (G(b)le10(2+	au)). The phases (0,1,2,3) have respective
-witnesses (1,arphi,-1,-arphi), with labels
-(Omega,(I+T)Omega,-Omega,-(I+T)Omega). Each witness belongs to
-exactly one full patch. No left label can supply it because multiplying
-a left label by five gives residue zero. Negation preserves the gauge
-and interchanges phases two apart, turning each top field into the one
-under it. See [the residue calculation](../../proofs/walls-coset.md) and
-[the full-pattern geometry](../../../TDCSG/Walls/CycleGeometry.lean).
+The left layer has the same limit for every phase. For the right layer
+put $\Omega=(4,-1,-1,-1,-1)$, so $P(\Omega)=5$, and plot $P(b)/5$
+for weight-zero labels $b$. The finite test is
+$\lVert T^k b-\Omega\rVert_1\le10F_{k+2}$ with every entry of $b$
+congruent to $-3^k$ modulo five. The limiting test uses that same
+residue and $G(b)\le10(2+\tau)$. The phases $0,1,2,3$ have respective
+witnesses $1,\varphi,-1,-\varphi$, with labels
+$\Omega,(I+T)\Omega,-\Omega,-(I+T)\Omega$. Each witness belongs to
+exactly one full patch. Multiplying a left label by five gives residue
+zero, which excludes those witnesses from the left layer. Negation
+preserves the gauge and interchanges phases two apart, turning each top
+field into the one under it. [Residue calculation](../../proofs/walls-coset.md) · [Full-pattern geometry](../../../TDCSG/Walls/CycleGeometry.lean)
 
-**Exact radius-six experiment.** For a given phase use
-(b=5a+hOmega) with (h) respectively (1,-2,-1,2) and (a) of
-weight zero. Every relevant right label has (|P^*(b)|/5le2arphi+1<5).
-For finite budgets this follows by bounding
-(|P^*(T^k b-Omega)|) by its coordinate length and dividing by
-(5arphi^k). Eventual membership gives the limiting bound. Subtracting
-(hOmega/5) puts (a) inside (|P(a)|le8), (|P^*(a)|le7).
-Parseval then bounds every coordinate by 7.
+**Exact radius-six experiment.** For a given phase use $b=5a+h\Omega$
+with $h$ respectively $1,-2,-1,2$ and $a$ of weight zero. Every right
+label passing either test has $|P^*(b)|/5\le2\varphi+1<5$. For finite
+budgets this follows by bounding $|P^*(T^k b)|$ by the sum of
+$|P^*(T^k b-\Omega)|$ and $|P^*(\Omega)|$, and dividing by
+$5\varphi^k$. Eventual membership gives the limiting bound.
+Subtracting $h\Omega/5$ from $b/5$ puts $a$ inside
+$|P(a)|\le8$ and $|P^*(a)|\le7$. Parseval then bounds every coordinate
+by 7. The left labels satisfy $|P^*(a)|\le2\varphi<4$ by the same
+finite budget bound without the offset.
 
-At (k=6) there are two extra points. Every stage from (k=7)
-matches its phase. To certify the tail, for each phase start at its
-first (kge7). Divide the right budget inequality by (F_k) after
-removing the sign ((-1)^k) inside the absolute values. The residuals
-become (t b_j-(Tb)_j-deltaOmega_j) with (t=F_{k-1}/F_k) and
-(delta=(-1)^k/F_k); the bound is (10(2+t)).
+At $k=6$ there are two extra points. Every stage from $k=7$ matches its
+phase. To certify the tail, start at the first $k\ge7$ in each phase.
+Divide the right budget inequality by $F_k$ and factor out $(-1)^k$
+inside each absolute value. The residuals become
+$t b_j-(Tb)_j-\delta\Omega_j$ with $t=F_{k-1}/F_k$ and
+$\delta=(-1)^k/F_k$. The bound is $10(2+t)$.
 Two consecutive Fibonacci ratios bracket all later ratios. Within the
-phase, (delta) lies between zero and its initial value. The generator
+phase, $\delta$ lies between zero and its initial value. The generator
 tests the four rectangle corners for each candidate. For accepted
 labels convexity extends the inequality throughout. For rejected labels
 the limiting residual signs select one linear inequality that fails at
 all four corners. The left layer uses the same ratio test as plate 3
-with its own budget.
+with its own budget. [Cycle review](../../proofs/referee-report-walls-cycle.md)
 
 ## Reproduce and inspect
 
