@@ -3,11 +3,10 @@
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 Fix an order $n$ with an infinite group at its critical radius $R$.
-A full move is a rotation by a power of
-the given root about either centre, starting in that centre's closed
-radius-$R$ disk. A strict move starts in its open disk. Their respective
-orbits are the full orbit and the strict orbit. Taking all powers permits
-reversal with the same disk test.
+A full move is a rotation by a power of the given root about either
+centre, starting in that centre's closed radius-$R$ disk. A strict move
+starts in its open disk. Their respective orbits are the full orbit and
+the strict orbit. Taking all powers permits reversal with the same disk test.
 [Attainment](../TDCSG/CriticalRadius/Attainment.lean) ·
 [Strict orbits](../TDCSG/CriticalRadius/StrictOrbit.lean)
 
@@ -21,11 +20,12 @@ Such sets exist and every one contains an inclusion-minimal one. The
 third condition matters since a single finite strict orbit can satisfy
 the first two.
 
-Lean proves [existence and minimality](../TDCSG/CriticalRadius/MinimalStrict.lean). The
-[interior results](../TDCSG/CriticalRadius/MinimalInterior.lean)
-include closure of the interior, the strict orbit classification and
-invariance under full moves. The description by circular arcs and the
-claims about varying the radius are written arguments.
+Lean proves [existence and minimality](../TDCSG/CriticalRadius/MinimalStrict.lean),
+the [interior and full-orbit properties](../TDCSG/CriticalRadius/MinimalInterior.lean),
+the [exterior bound at $R$](../TDCSG/CriticalRadius/MinimalInteriorIsolation.lean)
+and the [moving disk description from below](../TDCSG/CriticalRadius/MinimalMoving.lean).
+The description of the boundary by circular arcs and the extension
+to $s>R$ are written arguments outside Lean.
 
 **Theorem.** Suppose $R$ is transcendental and a minimal $K$ has nonempty
 planar interior. Then $K$ is a finite union of intersections of closed
@@ -84,6 +84,11 @@ Strict moves also preserve interior in both directions. Thus if the
 interior is nonempty, every infinite strict orbit lies in it and $K$ is
 the closure of its interior. Every boundary point has finite strict orbit.
 
+For every $x\in K$, the [part of its full orbit inside $K$](../TDCSG/CriticalRadius/MinimalInteriorIsolation.lean)
+is dense in $K$. Indeed, the orbit restricted to $K$ is infinite and
+contains a point with infinite strict orbit. In the case of full
+invariance this says that the full orbit itself has closure $K$.
+
 There are [uncountably many distinct full orbits](../TDCSG/CriticalRadius/MinimalRay.lean)
 in $K$ that miss both disk boundaries. Each equals one infinite strict
 orbit and has closure exactly $K$. Indeed, the
@@ -91,6 +96,40 @@ orbit and has closure exactly $K$. Indeed, the
 inside $K$ allows us to exclude any countable set of seeds. Each full
 orbit is countable, so we can exclude the union of any countable list
 of orbits.
+
+## Uniform visits without an interior assumption
+
+Let $U$ be any open set meeting $K$. There are $t<R$ and integers
+$j,M$ such that for every $t\le s\le R$, if a full orbit at $s$ is
+**contained in $K$** and has more than $M$ points, each of its points
+can reach $U$ in at most $j$ forward generator moves. This
+[uniform bound](../TDCSG/CriticalRadius/MinimalAvoidance.lean) holds
+even when $K$ has empty interior and needs no transcendence assumption.
+For $s<R$ the containment condition follows from starting in $K$,
+since every move at $s$ is strict at $R$.
+
+Remove the points that can reach $U$ using a bounded number of moves
+at a radius strictly below a chosen cutoff less than $R$. The remainder
+is compact. As the length bound increases and the cutoff rises to $R$,
+these sets decrease to the points whose strict orbits miss $U$. If
+none of the remainders had a uniform bound on the sizes of orbits
+restricted to it, compactness would give an infinite restricted orbit
+in the intersection. Boundary avoidance would then give an infinite
+strict orbit there. Density in $K$ rules this out.
+
+Choose a remainder with bound $M$. From any point in a full orbit of
+size greater than $M$, at least $M+1$ distinct points are reachable
+within $M$ moves. If all paths of that length or shorter stayed in the
+remainder, the orbit restricted to it at radius $R$ would exceed its
+bound. A first exit gives a short continuation to $U$ at the current
+radius, provided it is at least the chosen cutoff.
+
+Cover $K$ by finitely many balls of radius $\varepsilon/2$ centred in
+$K$. Taking maxima of the three bounds for those balls gives a
+[uniform length bound for $\varepsilon$-density](../TDCSG/CriticalRadius/MinimalMoving.lean).
+For every sufficiently large orbit contained in $K$ and every starting
+point on that orbit, the points reachable within this bound come within
+$\varepsilon$ of every point of $K$.
 
 ## Finite paths near a point
 
@@ -159,11 +198,54 @@ the exit description, the only tests that can vary are the radius-$R$
 tests. The finite circle arrangement therefore gives the asserted arcs
 and the positive tests put $K$ on their inner sides.
 
-## Moving the radius
+## Moving all disk radii together
 
-Define $K_s$ by the same finite path formula using $U$ and the bound
-$N$ at radius $s$. It increases with $s$. We give the required stability
-argument to clarify the scope of this finite description.
+There is a [single finite family](../TDCSG/CriticalRadius/MinimalMoving.lean)
+$\mathcal T$ of finite sets of algebraic centres, an integer $m$ and
+a cutoff $t<R$ for which
+$$
+K_s=\bigcup_{B\in\mathcal T}\bigcap_{a\in B}\overline B(a,s)
+=\{x\in K:|\operatorname{Orb}_s(x)|>m\}\qquad(t\le s\le R).
+$$
+Here $\operatorname{Orb}_s(x)$ is the full orbit at radius $s$.
+Every disk in the formula has radius $s$. At $s=R$ the set is $K$
+because all full orbits from $K$ are infinite.
+
+For the proof, take a finite intersection $V_R$ of radius-$R$ disks
+with algebraic centres that has nonempty interior and lies in
+$\operatorname{int}K$. Such intersections can be fitted inside any
+open neighbourhood by [separating a point from the exterior](../TDCSG/CriticalRadius/MinimalInteriorWords.lean)
+and taking a finite subcover. Let $V_s$ use the same centres at the
+smaller radius. Fix $v<R$ so a point interior to $V_R$ still passes
+all tests strictly at $v$. Thus for $v\le s\le R$ we have
+$U_0\subseteq V_s\subseteq V_R$, with $U_0$ a fixed nonempty open set.
+
+Apply the uniform visit bound to $U_0$. Conversely, on the compact
+target $V_R$ every strict orbit is infinite. Any prescribed finite
+number of distinct strict images persists on a neighbourhood at some
+smaller radius. Compactness gives [uniform growth of the orbit
+sizes](../TDCSG/CriticalRadius/MinimalLargeOrbits.lean) throughout
+$V_R$ as $s$ increases to $R$. In particular all orbits reaching
+$V_s$ exceed the visit bound $m$ for $s$ sufficiently close to $R$.
+Full invariance at $R$ keeps them inside $K$. Thus $K_s$ consists
+exactly of the points reaching $V_s$ within the fixed visit length.
+Pulling the disk tests back along the finitely many words gives
+$\mathcal T$.
+
+The sets are nonempty, compact, increasing with $s$ and invariant
+under all moves at $s$. Growth on $V_R$ transfers to every orbit
+in $K_s$. The uniform density bound above now applies to **all** of
+these orbits, with a length bound depending on $\varepsilon$.
+Since $K_s\subseteq K$, even one such orbit gives convergence of
+$K_s$ to $K$ in Hausdorff distance. On $W\setminus K$, decreasing
+the radius preserves the exterior size bound at $R$. On $K\setminus K_s$
+the formula supplies the bound $m$. Choose $M$ to dominate both bounds.
+Then $M$ works throughout $W\setminus K_s$.
+
+## Extending above the critical radius
+
+The following written argument extends the construction to both sides
+of $R$. Use the same finite disk formula for $K_s$ at $s>R$.
 
 Any finite Boolean combination of disk tests with algebraic centres and
 radii either algebraic or equal to $s$, and equality tests at fixed
@@ -188,20 +270,10 @@ one move. So is a point of $W\setminus K_s$ with orbit larger than $M$,
 by checking paths of length at most $M$ for $M+1$ distinct values.
 Equality of affine evaluations is constant or an equality at an
 algebraic point. These failures are absent at $R$ and remain absent.
-Upper Hausdorff convergence follows by compactness and the finite closed
-path formula. For lower convergence, each $x\in K$ has a path into
-$\operatorname{int}U$ that becomes strict at arbitrarily close points.
-These witnesses persist for nearby radii, and a finite net suffices.
-
-Finally choose finitely many closed algebraic disks in
-$\operatorname{int}K$ so that hitting all of them gives
-$\varepsilon$-density in $K$. Such a list exists since $K$ is the
-closure of its interior. For each disk the bounded reachability
-argument gives a length bound at $R$. The inclusion of $K_s$ in
-each corresponding reachability set persists by finite test stability,
-with the respective length bound. This proves the uniform density
-claim. For any prescribed number of points take disjoint target disks
-to obtain the divergence of the minimum size.
+Upper Hausdorff convergence follows by compactness and the finite
+closed disk formula. For $s>R$ each $K_s$ contains $K$ by monotonicity.
+The density and minimum size statements from below already follow
+from the uniform bounds.
 
 ## Scope
 

@@ -651,3 +651,17 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    made sharp? [Long direction runs](long-direction-runs.md) ·
    [Folded coordinates](angular-localization.md) ·
    [Positive returns](positive-returns.md)
+
+5. **Two-sided stability of moving disks.** Can every finite pattern of
+   pass and fail tests on closed disks with algebraic centres and common
+   radius $s$ be realized at a transcendental radius $R$ whenever it
+   occurs arbitrarily close to $R$? After merging duplicate tests,
+   take a limiting witness. At most two circles pass through it.
+   To pass both tests strictly move towards the midpoint of the centres,
+   and to fail both move away from it. For a pass at $a$ and a failure
+   at $b$, move a little in direction $a-b$. At a point equidistant
+   from $a$ and $b$ this decreases the first squared distance and
+   increases the second to first order. Other strict comparisons persist.
+   Try using these perturbations to extend the
+   [moving disk description](strict-regions.md#moving-all-disk-radii-together)
+   to full invariance above the critical radius.
