@@ -43,3 +43,15 @@ of `n` pairs gives a word with `2n` switches. The pattern stabilization
 theorems therefore apply to these terminal tests on each closed bounded
 observation window, with budgets `Fₖ₊₂`, `⌊3Fₖ₊₂/2⌋`, or more generally
 `⌊pFₖ₊₂/q⌋` for nonnegative integers `p` and positive integers `q`.
+
+To compare intermediate tests against the final test along a chosen direction,
+sort the two lists of signed run displacements by their projections in that
+direction. The even prefixes are prefixes of the sorted list of pair sums.
+A positive proper prefix of an ascending list must contain a positive term,
+so its remaining terms are all positive and the full sum is strictly larger.
+The odd prefixes start with the first left displacement and then add the
+ascending sums of the shifted pairs. They are bounded above by the larger of
+the first and the last odd prefix. If the first left displacement is negative,
+the last right displacement is positive, and the full sum is positive, both
+bounds are strictly below the full sum. These comparisons are formalized in
+`TDCSG/Walls/PathSort.lean`.
