@@ -48,7 +48,9 @@ private theorem exists_word_of_frameShift {n : ℕ} {s r : ℝ} {p v : ℂ}
     rw [he, add_assoc]
     exact wordValid_reverse_inverse ((wordValid_add hfv).mono (by linarith))
 
-private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d : ℂ}
+/-- Every short integer combination of four small frame shifts is a translation
+by a single word valid on a common closed ball at the larger radius. -/
+theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d : ℂ}
     {v : Fin 4 → ℂ} (hv : ∀ i, FrameShift n s p (v i))
     (hsmall : ∀ i, ‖v i‖ < (r - s) / 16) (hd : d ∈ AddSubgroup.closure (range v))
     (hdsmall : ‖d‖ ≤ (r - s) / 4) :
