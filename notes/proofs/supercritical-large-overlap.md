@@ -102,7 +102,8 @@ See [allDense_two_of_central_ball](../../TDCSG/Supercritical/LargeOverlapTransfe
 
 ## Further questions
 
-These ideas go beyond the formal results above.
+The [inverse-square bounds](supercritical-quadratic.md) give a sharper scale
+for $F-1$ and $U-1$. The following questions concern the remaining gap.
 
 1. **Describe the orbit closures below two.** Let $K(r)$ be the union of the
    images of the closed overlap under all powers of each single turn. This is a
@@ -112,18 +113,7 @@ These ideas go beyond the formal results above.
    single turn to open-overlap targets before taking the closure should give
    density in all of $K(r)$ for every seed there.
 
-2. **Try for an upper bound of order $k^{-2}$.** Put $H=r^2-1$. The intermediate
-   point satisfies $|y|^2=(a^2-1)/2\le H/2$. A first angular error $\alpha$
-   changes the squared distance to the opposite centre by at most
-   $2a\alpha^2+4|\operatorname{Im}y|\,|\alpha|$, by expanding the rotation.
-   This is small compared with $H$ if $k\sqrt H$ is large. Aim the second turn
-   from the actual point towards zero. The remaining imaginary part is of order
-   $1/k$ and the real part should be small compared with $H$. Track these two
-   coordinates separately through every prefix of the bounded words realizing
-   the shifts. Each shift itself has size of order at most $k^{-2}$. The goal is
-   to fit these paths inside the thin overlap when $r-1\ge C/k^2$.
-
-3. **Seek matching lower bounds using axial seeds.** Suppose $7\le m=k\le n$
+2. **Seek stronger lower bounds using axial seeds.** Suppose $7\le m=k\le n$
    and $1<r<\sec(2\pi/k)$. The point $x=r-1$ is on the left rim.
    Its circle about the right centre touches the left disk only at $x$.
    A distinct image under a left power could return to the overlap only if
