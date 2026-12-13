@@ -84,6 +84,7 @@ public import TDCSG.CriticalRadius.LensCycles
 public import TDCSG.CriticalRadius.LensTurns
 public import TDCSG.CriticalRadius.LineContacts
 public import TDCSG.CriticalRadius.LineDegree
+public import TDCSG.CriticalRadius.LineDichotomy
 public import TDCSG.CriticalRadius.LineField
 public import TDCSG.CriticalRadius.LineMotion
 public import TDCSG.CriticalRadius.LineReturnMotion

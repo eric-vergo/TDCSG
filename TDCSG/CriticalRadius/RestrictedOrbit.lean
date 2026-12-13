@@ -85,17 +85,17 @@ theorem restrictedOrbit_diskUnion_eq_orbit {n : ℕ} {r : ℝ} {p : ℂ}
     (mem_preserving_of_mapsTo hn (iterate_genA_self hn r) (hmaps (by simp)))
     (mem_preserving_of_mapsTo hn (iterate_genB_self hn r) (hmaps (by simp)))
 
-/-- If a restricted orbit in a closed set is finite, nearby restricted orbits are finite. -/
-theorem isClosed_setOf_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K : Set ℂ}
-    (hn : n ≠ 0) (hK : IsClosed K) : IsClosed {p : ℂ | (restrictedOrbit n r K p).Infinite} := by
+/-- Near a point with a finite restricted orbit in a closed set, every reachable
+point is the evaluation of one of finitely many invertible affine maps. -/
+theorem exists_eventually_restrictedOrbit_subset_affine {n : ℕ} {r : ℝ} {K : Set ℂ} {p : ℂ}
+    (hn : n ≠ 0) (hK : IsClosed K) (hp : (restrictedOrbit n r K p).Finite) :
+    ∃ T : Set (ℂ × ℂ), T.Finite ∧ (∀ t ∈ T, t.2 ≠ 0) ∧
+      ∀ᶠ q in 𝓝 p, ∀ y ∈ restrictedOrbit n r K q, ∃ t ∈ T, y = t.1 + t.2 * q := by
   classical
-  rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
-  intro p hp
-  have hpfin : (restrictedOrbit n r K p).Finite := not_infinite.1 hp
   by_cases hpK : p ∉ K
-  · filter_upwards [hK.isOpen_compl.mem_nhds hpK] with q hq
-    change ¬ (restrictedOrbit n r K q).Infinite
-    exact not_infinite.2 (finite_empty.subset fun _ hx ↦ (hq (RestrictedReach.seed_mem hx)).elim)
+  · refine ⟨∅, finite_empty, by simp, ?_⟩
+    filter_upwards [hK.isOpen_compl.mem_nhds hpK] with q hq
+    exact fun _ hy ↦ (hq (RestrictedReach.seed_mem hy)).elim
   have hpK' : p ∈ K := not_not.1 hpK
   let R := restrictedOrbit n r K p
   let V : Set ℂ := ↑(nthRootsFinset n (1 : ℂ))
@@ -108,7 +108,7 @@ theorem isClosed_setOf_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K : Set ℂ
     unfold rotation
     fun_prop
   have hV : V.Finite := Finset.finite_toSet _
-  have hRV : (R ×ˢ V).Finite := hpfin.prod hV
+  have hRV : (R ×ˢ V).Finite := hp.prod hV
   have hC : C.Finite := (finite_singleton rightCenter).insert leftCenter
   have hguard : ∀ᶠ q in 𝓝 p, ∀ z ∈ R ×ˢ V, ∀ c ∈ C, f q z ∈ A c → z.1 ∈ A c := by
     refine hRV.eventually_all.2 fun z _ ↦ hC.eventually_all.2 fun c _ ↦ ?_
@@ -119,27 +119,46 @@ theorem isClosed_setOf_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K : Set ℂ
       have hq : ∀ᶠ q in 𝓝 p, f q z ∉ A c :=
         ((hA c).isOpen_compl.preimage hcont).mem_nhds hm
       exact hq.mono fun _ hq h ↦ (hq h).elim
+  let g (z : ℂ × ℂ) : ℂ × ℂ := (z.1 - z.2 * p, z.2)
+  refine ⟨g '' (R ×ˢ V), hRV.image g, ?_, ?_⟩
+  · rintro _ ⟨z, hz, rfl⟩
+    exact ne_zero_of_mem_nthRootsFinset one_ne_zero hz.2
   filter_upwards [hguard] with q hq
-  change ¬ (restrictedOrbit n r K q).Infinite
-  apply not_infinite.2
-  refine (hRV.image (f q)).subset fun x hx ↦ ?_
-  change RestrictedReach n r K q x at hx
-  have hn' := Nat.pos_of_ne_zero hn
-  have hu : u ∈ nthRootsFinset n (1 : ℂ) :=
-    (mem_nthRootsFinset hn' _).2 (exp_rotationAngle_pow_self hn)
-  induction hx with
-  | self =>
-    exact ⟨(p, 1), ⟨RestrictedReach.self hpK', one_mem_nthRootsFinset hn'⟩, by simp [f]⟩
-  | @step x c _ hc hxc hxK ih =>
-    obtain ⟨⟨y, v⟩, hyv, rfl⟩ := ih
-    have hy : y ∈ A c := hq (y, v) hyv c hc ⟨hxc, hxK⟩
-    have hv : v ∈ nthRootsFinset n (1 : ℂ) := hyv.2
-    have huv : u * v ∈ V := by
-      change u * v ∈ nthRootsFinset n (1 : ℂ)
-      simpa only [one_mul] using mul_mem_nthRootsFinset hu hv
-    refine ⟨(rotation n c y, u * v), ⟨RestrictedReach.step hyv.1 hc hy.1 hy.2, huv⟩, ?_⟩
-    dsimp [f, rotation, u, Letter.factor]
-    ring
+  have hsub (x : ℂ) (hx : x ∈ restrictedOrbit n r K q) : x ∈ f q '' (R ×ˢ V) := by
+    change RestrictedReach n r K q x at hx
+    have hn' := Nat.pos_of_ne_zero hn
+    have hu : u ∈ nthRootsFinset n (1 : ℂ) :=
+      (mem_nthRootsFinset hn' _).2 (exp_rotationAngle_pow_self hn)
+    induction hx with
+    | self =>
+      exact ⟨(p, 1), ⟨RestrictedReach.self hpK', one_mem_nthRootsFinset hn'⟩, by simp [f]⟩
+    | @step x c _ hc hxc hxK ih =>
+      obtain ⟨⟨y, v⟩, hyv, rfl⟩ := ih
+      have hy : y ∈ A c := hq (y, v) hyv c hc ⟨hxc, hxK⟩
+      have hv : v ∈ nthRootsFinset n (1 : ℂ) := hyv.2
+      have huv : u * v ∈ V := by
+        change u * v ∈ nthRootsFinset n (1 : ℂ)
+        simpa only [one_mul] using mul_mem_nthRootsFinset hu hv
+      refine ⟨(rotation n c y, u * v), ⟨RestrictedReach.step hyv.1 hc hy.1 hy.2, huv⟩, ?_⟩
+      dsimp [f, rotation, u, Letter.factor]
+      ring
+  intro x hx
+  obtain ⟨z, hz, rfl⟩ := hsub x hx
+  refine ⟨g z, mem_image_of_mem _ hz, ?_⟩
+  dsimp [g, f]
+  ring
+
+/-- If a restricted orbit in a closed set is finite, nearby restricted orbits are finite. -/
+theorem isClosed_setOf_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K : Set ℂ}
+    (hn : n ≠ 0) (hK : IsClosed K) : IsClosed {p : ℂ | (restrictedOrbit n r K p).Infinite} := by
+  rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
+  intro p hp
+  obtain ⟨T, hT, -, hq⟩ := exists_eventually_restrictedOrbit_subset_affine hn hK (not_infinite.1 hp)
+  filter_upwards [hq] with q hq
+  apply not_infinite.2 ((hT.image fun t ↦ t.1 + t.2 * q).subset ?_)
+  intro x hx
+  obtain ⟨t, ht, he⟩ := hq x hx
+  exact ⟨t, ht, he.symm⟩
 
 private theorem finite_rotation_images {n : ℕ} {S : Set ℂ} (hS : S.Finite) :
     (⋃ c ∈ ({leftCenter, rightCenter} : Set ℂ), rotation n c '' S).Finite :=
