@@ -188,6 +188,7 @@ public import TDCSG.Family.DenseIsolation
 public import TDCSG.Family.FaceDescent
 public import TDCSG.Family.FiniteIsolatedRadii
 public import TDCSG.Family.FiniteTests
+public import TDCSG.Family.FrameEndpoints
 public import TDCSG.Family.FrameSet
 public import TDCSG.Family.Hopf
 public import TDCSG.Family.InfiniteIsolation
@@ -204,6 +205,14 @@ public import TDCSG.Family.RealDerivation
 public import TDCSG.Family.RepeatCenter
 public import TDCSG.Family.RepeatWord
 public import TDCSG.Family.Return
+public import TDCSG.Family.SegmentCover
+public import TDCSG.Family.SegmentCoverPlane
+public import TDCSG.Family.SegmentCoverScale
+public import TDCSG.Family.SegmentCubes
+public import TDCSG.Family.SegmentLine
+public import TDCSG.Family.SegmentLineChord
+public import TDCSG.Family.SegmentMesh
+public import TDCSG.Family.SegmentTube
 public import TDCSG.Family.Separation
 public import TDCSG.Family.ShiftWord
 public import TDCSG.Family.SignatureOrbit
@@ -237,6 +246,9 @@ public import TDCSG.Family.SplitCubeSegment
 public import TDCSG.Family.SplitCubeThreshold
 public import TDCSG.Family.StrictInterior
 public import TDCSG.Family.StripIsolation
+public import TDCSG.Family.ThinCubeAbove
+public import TDCSG.Family.ThinCubeBound
+public import TDCSG.Family.ThinCubeThreshold
 public import TDCSG.Family.TileWord
 public import TDCSG.Family.Universal
 public import TDCSG.Family.UniversalLinear
