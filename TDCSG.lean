@@ -27,11 +27,13 @@ public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CommonCirclePoints
 public import TDCSG.CriticalRadius.CommonRadiusField
 public import TDCSG.CriticalRadius.CommonSourceShifts
+public import TDCSG.CriticalRadius.ContactPatch
 public import TDCSG.CriticalRadius.CosetChord
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CountClasses
 public import TDCSG.CriticalRadius.CountMinimal
+public import TDCSG.CriticalRadius.CrossingHeightPair
 public import TDCSG.CriticalRadius.CutPath
 public import TDCSG.CriticalRadius.CutWindow
 public import TDCSG.CriticalRadius.CyclotomicModel
@@ -189,6 +191,7 @@ public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.SeedNeighborhood
 public import TDCSG.CriticalRadius.SeedThreshold
 public import TDCSG.CriticalRadius.SegmentAttainment
+public import TDCSG.CriticalRadius.SegmentBranch
 public import TDCSG.CriticalRadius.SegmentClip
 public import TDCSG.CriticalRadius.SevenBoundaryBranches
 public import TDCSG.CriticalRadius.SevenBox
@@ -295,6 +298,8 @@ public import TDCSG.Family.FiveFrameReturn
 public import TDCSG.Family.FrameChain
 public import TDCSG.Family.FrameEndpoints
 public import TDCSG.Family.FrameLineChord
+public import TDCSG.Family.FrameOverlap
+public import TDCSG.Family.FramePair
 public import TDCSG.Family.FrameReturn
 public import TDCSG.Family.FrameReturnTube
 public import TDCSG.Family.FrameSet
@@ -319,6 +324,7 @@ public import TDCSG.Family.Return
 public import TDCSG.Family.SegmentCover
 public import TDCSG.Family.SegmentCoverPlane
 public import TDCSG.Family.SegmentCoverScale
+public import TDCSG.Family.SegmentCrossing
 public import TDCSG.Family.SegmentCubes
 public import TDCSG.Family.SegmentLine
 public import TDCSG.Family.SegmentLineChord
