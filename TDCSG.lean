@@ -52,6 +52,7 @@ public import TDCSG.CriticalRadius.HomotheticContacts
 public import TDCSG.CriticalRadius.HomotheticWalk
 public import TDCSG.CriticalRadius.IntervalAnchors
 public import TDCSG.CriticalRadius.IntervalChain
+public import TDCSG.CriticalRadius.IntervalClosure
 public import TDCSG.CriticalRadius.IntervalCutoff
 public import TDCSG.CriticalRadius.IntervalExamples
 public import TDCSG.CriticalRadius.IntervalForest
