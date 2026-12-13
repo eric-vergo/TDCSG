@@ -334,21 +334,15 @@ private theorem exists_finite_near_frames (hx : (orbit n n R R x).Infinite) (hδ
   change dist (α * x + b) (g.1.1 * x + g.1.2) < δ at hdist
   rwa [ha, dist_eq_norm, add_sub_add_left_eq_sub] at hdist
 
-/-- Failure of independent small shifts puts the entire orbit closure on finitely many
-images of a single line through the seed under reachable frames. -/
-theorem exists_frame_lines_of_not_hasSmallFrameBasis (hx : (orbit n n R R x).Infinite)
-    (hb : ¬ HasSmallFrameBasis n R x) :
-    ∃ (V : ℂ) (F : Finset (ℂ × ℂ)), ‖V‖ = 1 ∧ IsAlgebraic ℚ V ∧
-      (↑F : Set (ℂ × ℂ)) ⊆ reachableFrames n R x ∧
+/-- A chosen direction for short shifts gives a finite cover of the orbit closure by
+images of the line through the seed in that direction under reachable frames. -/
+theorem exists_frame_lines_of_direction (hx : (orbit n n R R x).Infinite)
+    (hV : ‖V‖ = 1) (hδ : 0 < δ)
+    (hdir : ∀ v : ℂ, FrameShift n R x v → ‖v‖ < δ → (v / V).im = 0) :
+    ∃ F : Finset (ℂ × ℂ), (↑F : Set (ℂ × ℂ)) ⊆ reachableFrames n R x ∧
       ∀ y ∈ closure (orbit n n R R x), ∃ f ∈ F, ∃ t : ℝ, y = f.1 * (x + t * V) + f.2 := by
   classical
   have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
-  obtain ⟨V, δ, hV, hδ, hdir⟩ := exists_direction_of_not_hasSmallFrameBasis hn hx hb
-  obtain ⟨a, c, hzero, ha, hc, hactive, hstep, -⟩ :=
-    exists_infinite_switch_walk_of_infinite_orbit hn hx
-  have hfin := finite_switch_heights hδ hdir hc hactive
-    (reachableFrame_of_normalized_switch_walk hn hzero hc hactive hstep)
-  have hVa := isAlgebraic_direction_of_parallel_slices hn hV ha hc hstep hfin
   have hV₀ := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
   obtain ⟨F, hF, hnear⟩ := exists_finite_near_frames hx hδ
   let L (f : ℂ × ℂ) := realAffineLine (f.1 * x + f.2, f.1 * V)
@@ -372,11 +366,29 @@ theorem exists_frame_lines_of_not_hasSmallFrameBasis (hx : (orbit n n R R x).Inf
       show u = (b - d) / α from rfl, div_mul_cancel₀ _ hα₀, add_assoc, add_sub_cancel]
   have hclosed : IsClosed (⋃ f ∈ F, L f) :=
     isClosed_biUnion_finset fun _ _ ↦ isClosed_realAffineLine _
-  refine ⟨V, F, hV, hVa, hF, fun y hy ↦ ?_⟩
+  refine ⟨F, hF, fun y hy ↦ ?_⟩
   obtain ⟨f, hf, t, rfl⟩ := mem_iUnion₂.mp (closure_minimal hcover hclosed hy)
   refine ⟨f, hf, t, ?_⟩
   change f.1 * x + f.2 + (t : ℂ) * (f.1 * V) = _
   ring
+
+/-- Failure of independent small shifts puts the entire orbit closure on finitely many
+images of a single line through the seed under reachable frames. -/
+theorem exists_frame_lines_of_not_hasSmallFrameBasis (hx : (orbit n n R R x).Infinite)
+    (hb : ¬ HasSmallFrameBasis n R x) :
+    ∃ (V : ℂ) (F : Finset (ℂ × ℂ)), ‖V‖ = 1 ∧ IsAlgebraic ℚ V ∧
+      (↑F : Set (ℂ × ℂ)) ⊆ reachableFrames n R x ∧
+      ∀ y ∈ closure (orbit n n R R x), ∃ f ∈ F, ∃ t : ℝ, y = f.1 * (x + t * V) + f.2 := by
+  classical
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+  obtain ⟨V, δ, hV, hδ, hdir⟩ := exists_direction_of_not_hasSmallFrameBasis hn hx hb
+  obtain ⟨a, c, hzero, ha, hc, hactive, hstep, -⟩ :=
+    exists_infinite_switch_walk_of_infinite_orbit hn hx
+  have hfin := finite_switch_heights hδ hdir hc hactive
+    (reachableFrame_of_normalized_switch_walk hn hzero hc hactive hstep)
+  have hVa := isAlgebraic_direction_of_parallel_slices hn hV ha hc hstep hfin
+  obtain ⟨F, hF, hcover⟩ := exists_frame_lines_of_direction hx hV hδ hdir
+  exact ⟨V, F, hV, hVa, hF, hcover⟩
 
 /-- In the absence of independent small shifts, finitely many lines cover the orbit
 closure at the same radius. -/

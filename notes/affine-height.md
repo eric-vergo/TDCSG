@@ -96,10 +96,14 @@ throughout the closed ball of radius $t-R$ about $y$.
 
 ### A single orbit closure
 
-**Written corollary.** Let $x$ have infinite orbit at $R$ and suppose
-independent small shifts at $x$ fail at some $s\ge R$. If even the
-single closure $\overline{O_s(x)}$ contains a point $y=Ra+b$ with
-complex algebraic $a,b$, then $R$ is algebraic.
+Let $x$ have infinite orbit at $R$ and suppose independent small
+shifts at $x$ fail at some $s\ge R$. The
+[single-closure theorem in Lean](../TDCSG/Family/OddFrameHeight.lean)
+states that **$R$ is algebraic** if the closure $\overline{O_s(x)}$
+contains a point $y$ whose two coordinates belong to one common real
+extension $F$ of odd finite degree over $K(R)$. This includes $y=x$,
+and it includes the case $F=K(R)$ of rational functions of the radius.
+In particular, a point $y=Ra+b$ with complex algebraic $a,b$ suffices.
 
 Take the unit direction $V$ of all shifts at $s$ shorter than some
 $\delta>0$. Every such short shift at $R$ is also a shift at $s$, so
@@ -124,10 +128,20 @@ Both $\alpha$ and $d$ are algebraic. Taking imaginary parts eliminates
 the unknown $t$ and gives
 $$
  \operatorname{Im}\frac{x}{V}
- =R\operatorname{Im}\frac{a}{\alpha V}
-  +\operatorname{Im}\frac{b-d}{\alpha V}.
+ =\operatorname{Im}\frac{y-d}{\alpha V}\in F.
 $$
-This is the required affine frame height at $R$.
+The first height of the normalized walk is
+$\operatorname{Im}(c/V)-\operatorname{Im}(x/V)$ with $c=\pm1$, so it
+also lies in $F$. Its degree over $K(R)$ divides $[F:K(R)]$ and is
+odd. The [odd-degree theorem](#odd-degree-over-the-radius) applies.
+
+For the affine case $y=Ra+b$, the projection reads
+$$
+ \operatorname{Im}\frac{x}{V}
+ =R\operatorname{Im}\frac{a}{\alpha V}
+  +\operatorname{Im}\frac{b-d}{\alpha V},
+$$
+which also gives the affine frame height criterion directly.
 
 ## Odd degree over the radius
 
