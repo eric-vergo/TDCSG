@@ -116,6 +116,7 @@ public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk
 public import TDCSG.CriticalRadius.SmallShifts
+public import TDCSG.CriticalRadius.SourceBridges
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.Statements
