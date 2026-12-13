@@ -61,8 +61,10 @@ public import TDCSG.CriticalRadius.FoldedChordCopy
 public import TDCSG.CriticalRadius.FoldedPotential
 public import TDCSG.CriticalRadius.FoldedWalk
 public import TDCSG.CriticalRadius.Five.Levels
+public import TDCSG.CriticalRadius.FrameBall
 public import TDCSG.CriticalRadius.FrameChord
 public import TDCSG.CriticalRadius.FrameCollision
+public import TDCSG.CriticalRadius.FrameFrontier
 public import TDCSG.CriticalRadius.FrameGap
 public import TDCSG.CriticalRadius.FrameShiftRank
 public import TDCSG.CriticalRadius.FrameThreshold
@@ -121,12 +123,14 @@ public import TDCSG.CriticalRadius.MandatoryHeights
 public import TDCSG.CriticalRadius.MandatorySigns
 public import TDCSG.CriticalRadius.MinimalAvoidance
 public import TDCSG.CriticalRadius.MinimalBoundary
+public import TDCSG.CriticalRadius.MinimalDichotomy
 public import TDCSG.CriticalRadius.MinimalInterior
 public import TDCSG.CriticalRadius.MinimalInteriorIsolation
 public import TDCSG.CriticalRadius.MinimalInteriorWords
 public import TDCSG.CriticalRadius.MinimalLargeOrbits
 public import TDCSG.CriticalRadius.MinimalMoving
 public import TDCSG.CriticalRadius.MinimalRay
+public import TDCSG.CriticalRadius.MinimalSegments
 public import TDCSG.CriticalRadius.MinimalStrict
 public import TDCSG.CriticalRadius.MovingExterior
 public import TDCSG.CriticalRadius.MovingNeighborhood
@@ -179,6 +183,7 @@ public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.SeedNeighborhood
 public import TDCSG.CriticalRadius.SeedThreshold
 public import TDCSG.CriticalRadius.SegmentAttainment
+public import TDCSG.CriticalRadius.SegmentClip
 public import TDCSG.CriticalRadius.SevenBoundaryBranches
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenChordCopy
@@ -208,6 +213,7 @@ public import TDCSG.CriticalRadius.SevenTwoCosetThreshold
 public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper
 public import TDCSG.CriticalRadius.SexticChord
+public import TDCSG.CriticalRadius.ShiftLines
 public import TDCSG.CriticalRadius.ShortHeightTile
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SliceChord
@@ -230,8 +236,10 @@ public import TDCSG.CriticalRadius.SplitEndpointBalance
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.SplitTriangle
 public import TDCSG.CriticalRadius.Statements
+public import TDCSG.CriticalRadius.StrictClassBoundary
 public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.CriticalRadius.StrictSplit
+public import TDCSG.CriticalRadius.StrictThickening
 public import TDCSG.CriticalRadius.StrictThreshold
 public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
