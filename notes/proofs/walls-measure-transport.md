@@ -74,3 +74,37 @@ respect to planar area.
 proves `unique_diskInvariant_probability_iff`, `ergodicSMul_diskProbability_iff`
 and `diskInvariant_probability_family`. Ergodicity here concerns the
 whole group. It makes no assertion about the iterates of a single word.
+
+## Next question · Weak mixing
+
+**Conjecture.** For $r\ge S$, the action on $(D,P)$ is weakly mixing.
+Equivalently, the only finite-dimensional invariant subspaces of the
+action on square-integrable functions by composition with inverse disk
+words consist of constants. The following proposed argument remains to
+be verified. It would allow almost invariant functions without requiring
+a spectral gap.
+
+Let $F:D\to V$ be measurable with $V$ a finite-dimensional complex vector
+space, and suppose $F(gx)=\rho(g)F(x)$ almost everywhere for each $g\in G$,
+where the maps $\rho(g)$ form a linear representation by invertible maps.
+For an open patch, take the smallest linear subspace containing almost
+all values of $F$ there. Choose a nonempty open patch $U$ inside the
+open disks for which this dimension is minimal, say $d$.
+
+At $r=S$ remove the [eight necklace points](../../TDCSG/Continuation/Five.lean)
+from the open union. For $r>S$ keep the whole open union. Every remaining
+point has a dense strict orbit. A word taking that point into $U$ with
+strict tests agrees with a single affine isometry on a small neighborhood.
+Equivariance and invertibility then bound the dimension on this neighborhood
+by $d$, hence force equality. Two overlapping neighborhoods have the same
+subspace because their open intersection also has dimension at least $d$.
+Connectedness after removing finitely many points gives a common subspace.
+A countable subcover should allow the almost-everywhere conclusions to
+hold simultaneously.
+
+Each generator fixes a nonempty open part of the other disk. Equivariance
+there forces the common subspace into the fixed subspace of that generator.
+Both generators therefore act trivially on almost all values of $F$.
+Ergodicity should force $F$ to be almost everywhere constant. Applying
+this argument to the vector of basis functions of a finite-dimensional
+invariant subspace would give the conjecture.
