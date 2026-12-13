@@ -48,7 +48,8 @@ private theorem reachableFrame_rotation_pow {c : ℂ} (hc : c ∈ ({leftCenter, 
       rw [pow_succ']
       ring
 
-private theorem reachableFrame_inv (hn : n ≠ 0) {f : ℂ × ℂ} (hf : ReachableFrame n r p f) :
+/-- Reversing the rotations realizes the inverse affine frame at the endpoint. -/
+theorem reachableFrame_inv (hn : n ≠ 0) {f : ℂ × ℂ} (hf : ReachableFrame n r p f) :
     ReachableFrame n r (f.1 * p + f.2) (f.1⁻¹, -(f.1⁻¹ * f.2)) := by
   let w := Letter.factor n .a
   have hw : w ≠ 0 := exp_ne_zero _
