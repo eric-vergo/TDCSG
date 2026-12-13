@@ -17,6 +17,7 @@ public import TDCSG.CriticalRadius.BlockSync
 public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.BoundedTransverseWalk
+public import TDCSG.CriticalRadius.BridgeOrbit
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
 public import TDCSG.CriticalRadius.ChordCopy
@@ -27,6 +28,8 @@ public import TDCSG.CriticalRadius.CommonSourceShifts
 public import TDCSG.CriticalRadius.CosetChord
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
+public import TDCSG.CriticalRadius.CutPath
+public import TDCSG.CriticalRadius.CutWindow
 public import TDCSG.CriticalRadius.CyclotomicModel
 public import TDCSG.CriticalRadius.CyclotomicSize
 public import TDCSG.CriticalRadius.DenseCosetCopy
@@ -217,6 +220,7 @@ public import TDCSG.CriticalRadius.StrictThreshold
 public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
+public import TDCSG.CriticalRadius.SwitchBridge
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.SyncCosets

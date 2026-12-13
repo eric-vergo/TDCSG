@@ -2,10 +2,10 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-This is a written proof outside Lean. Fix a matching order $n$ admitting
-an infinite group, put $R=r_c(n)$ and let $q=\exp(-2\pi i/n)$. Write
-$J_n$ for the positive radii with a finitely isolated seed of infinite
-orbit. Each member of $J_n$ is algebraic.
+Fix a matching order $n$ admitting an infinite group, put $R=r_c(n)$
+and let $q=\exp(-2\pi i/n)$. Write $J_n$ for the positive radii with
+a finitely isolated seed of infinite orbit. Each member of $J_n$ is
+algebraic.
 [Attainment](../TDCSG/CriticalRadius/Attainment.lean) ·
 [Isolation radii](isolation-radii.md)
 
@@ -59,15 +59,31 @@ frames in the orbit of a given seed. Here the contact is on a two-sided
 limit of the chosen path, with the split witnessed by its two tails
 unless the isolation conclusion holds.
 
-Lean proves that for $R\notin J_n$ a given critical switch ray has a
-compact set $E$ of split-contact offsets. For each direction $v$, some
+### Scope of the Lean results
+
+[The directional bridge theorem](../TDCSG/CriticalRadius/SwitchBridge.lean)
+proves (1) and separation of the two tails in the strict switch graph
+for every critical ray. Lean records the position $z$ as $p-b$, where
+$p$ is the phase and $b$ the pulled-back centre. Each forward tail of
+the bridge is a limit of arbitrarily late shifts. In the closed graph
+removing both labels at each boundary centre of the root component
+separates the same tails. This set of centres is finite. For
+transcendental $R$ it has at most two elements, and Lean proves
+[disjointness of the strict physical orbits](../TDCSG/CriticalRadius/BridgeOrbit.lean)
+of sufficiently distant opposite states. For a recurrent ray both
+tails have its full [labelled closure](recurrent-rays.md).
+
+The general alternative between disjoint physical orbits and finite
+isolation, the arithmetic conclusions above and the compact-family
+argument below remain outside Lean. A separate Lean theorem proves
+that for $R\notin J_n$ a given critical switch ray has a compact set $E$
+of split-contact offsets. For each direction $v$, some
 $z\in E$ satisfies $|z+t v|\ge R$ for every $t\ge0$. Each offset is
 approached on every tail and its limiting physical evaluation has two
 disjoint infinite strict orbits rooted at boundary points in its full
-orbit. In the written bridge theorem, the two tails of a single
-recentered walk witness the split. Lean also proves
-that the ray has either antipodal split offsets or three distinct split
-offsets enclosing zero with strictly positive barycentric weights.
+orbit. Lean also proves that the ray has either antipodal split
+offsets or three distinct split offsets enclosing zero with strictly
+positive barycentric weights.
 When the ray visits finitely many parallel lines, the split-contact set
 is finite, and an antipodal pair or a set of at most two split offsets
 forces $R$ to be algebraic.
@@ -144,6 +160,17 @@ are constant sufficiently far out on either side. By (2) the negative
 tail has sign $+1$ and the positive tail sign $-1$. Each tail is strict
 and they cannot be joined by a strict path. This proves the bridge
 claim without a uniform bound on the numbers of boundary visits.
+
+The [formal cut](../TDCSG/CriticalRadius/RaySplit.lean) tests activity
+and membership of the evaluation in the initial physical orbit. Both
+tests hold throughout the translated prefix. A switch between active
+states preserves membership in that orbit. The
+[window argument](../TDCSG/CriticalRadius/CutWindow.lean) uses the
+counts underlying (2) to find a pair of fixed indices beyond
+any prescribed central block where opposite signs recur together.
+The [strict path argument](../TDCSG/CriticalRadius/CutPath.lean)
+rules out a connection for each such pair, which suffices because
+each tail is connected.
 
 ## Passing to physical orbits
 

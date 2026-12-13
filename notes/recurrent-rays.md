@@ -296,7 +296,50 @@ closure in that window is a finite union of closed conditions, so it
 persists on every forward tail of $x$. End the window as far into the
 past as desired.
 
-### Open questions
+## Separating two dense tails
+
+For every critical switch ray and every direction $v$, a
+[two-sided limit](../TDCSG/CriticalRadius/SwitchBridge.lean)
+$x_i=(b_i,d_i)$ has a boundary contact at zero with
+$$
+|p-b_0|=R,\qquad \operatorname{Re}(\overline{p-b_0}\,v)\ge 0.
+$$
+Its sufficiently distant negative and positive tails lie in distinct
+components of the **strict** switch graph, which uses $|p-b|<R$.
+Every forward tail of $x$ is a limit of arbitrarily late shifts of
+the given ray. No preferred order is needed.
+
+The [cut construction](strict-bridges.md) perturbs the phase along
+$v$ and lowers the radius. Test whether the translated state is active
+and its evaluation belongs to the initial orbit. In each symmetric
+window about a maximizing cut, at least half the indices on the left
+pass the test and at least half on the right fail it. A
+[limiting window](../TDCSG/CriticalRadius/CutWindow.lean) retains a
+pair of opposite test results beyond each prescribed central block
+along a subsequence. A [fixed strict path](../TDCSG/CriticalRadius/CutPath.lean)
+between those two limiting states would translate back to a path
+forcing equal results. Beyond the finitely many boundary visits the
+walk itself joins all states on each side. A path from one tail to
+the other would therefore connect such a pair.
+
+Even in the **closed** switch graph a finite deletion separates these
+tails. Remove both labels at each boundary centre in the component of
+$x_0$. Any surviving path from either tail stays in that component
+and is therefore strict. The deleted centres differ from $b_0$ by
+cyclotomic integers on a fixed circle, a
+[finite set](../TDCSG/CriticalRadius/OrbitSphere.lean). If $R$ is
+transcendental there are **at most two** such centres, including $b_0$.
+Three distinct ones would give a circle through three algebraic
+points after translation and hence an
+[algebraic radius](../TDCSG/CriticalRadius/AlgebraicContacts.lean).
+
+A single recurrent critical ray supplies these bridges in all
+directions. As for the tripod, each tail has the full labelled
+closure of that ray even after deleting an arbitrary finite prefix.
+At a transcendental radius the opposite tails also evaluate into
+[disjoint strict physical orbits](../TDCSG/CriticalRadius/BridgeOrbit.lean).
+
+## Open questions
 
 Can one choose a tripod and a finite set of labelled states so that
 removing this set from the switch graph leaves the three tails in
