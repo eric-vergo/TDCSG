@@ -33,12 +33,6 @@ with $\ell$ prime and $k>0$, evaluation at $1$ would give $\ell\mid 1$. All rota
 about the original center are attainable by iterating its disk move.
 [Lean proofs](../TDCSG/CriticalRadius/UniqueBoundary.lean)
 
-## Open question
-
-Can a ray with the stated hypotheses exist? The proof restricts exact boundary
-contacts. It leaves open the possibility of distinct limiting contacts approached
-through strictly interior moves.
-
 ## Counting paths that rejoin
 
 For two fixed labelled states, a history is the full list of states between them
@@ -57,6 +51,36 @@ center over all limiting rays through a given state. If two histories between th
 same endpoints differ, one visits that center and the other is strictly active at
 every step. [Lean proofs](../TDCSG/CriticalRadius/RejoinCount.lean)
 
+## Disjoint limiting continuations
+
+Take a critical ray at any nonzero order. A labelled state records both the
+pulled-back center and its disk label. A limit is obtained by starting the
+ray arbitrarily late and taking a limit of the resulting sequences. The
+[branching alternative](../TDCSG/CriticalRadius/DisjointLimits.lean) proves
+that at least one of the following occurs.
+
+1. Two limits have the same first state and share no labelled state after it,
+   even at different indices.
+2. Two distinct limiting boundary offsets $x,w$ give points $d+x,e+w$ in one
+   infinite physical orbit for suitable disk labels $d,e$. A sequence of
+   allowed moves takes the first to the second by a translation. The difference
+   $w-x$ lies in $2\mathbb Z[\zeta]$.
+
+For a transcendental radius on finitely many parallel lines the second
+possibility gives $R^2\in K(t_j)$ for every visited height. Thus under the
+width hypotheses the **original** ray has disjoint limiting continuations.
+At prime power orders their positive tails even have disjoint sets of
+pulled-back centers.
+
+There is also a [result without the width hypothesis](../TDCSG/CriticalRadius/PreferredLimits.lean).
+At a transcendental critical radius every preferred ray and every limit of
+such a ray admits disjoint limiting continuations. A preferred ray takes
+shortest paths and breaks ties by a fixed order on the first displacement.
+Given a critical ray on finitely many lines parallel to a unit direction $V$,
+one can choose a preferred replacement from the same initial state on those
+lines. The theorem does not require the two limits to start at the initial
+state of the replacement.
+
 ## Boundary branches at order seven
 
 At order seven each point on a critical circle with infinite physical orbit has
@@ -72,3 +96,9 @@ The same bound applies to switches from a limiting boundary state. Under the
 width hypotheses, a full orbit with a strict split has exactly two boundary
 points with infinite strict orbits, and these strict orbits are disjoint.
 [Lean proofs](../TDCSG/CriticalRadius/SevenBoundaryBranches.lean)
+
+## Open question
+
+Can a ray with the stated width hypotheses exist? The restrictions on exact
+boundary contacts and the existence of disjoint limiting continuations leave
+this open. They do not settle algebraicity of the critical radius for all orders.
