@@ -170,6 +170,8 @@ public import TDCSG.Family.SignatureOrbit
 public import TDCSG.Family.Similarity
 public import TDCSG.Family.Spin
 public import TDCSG.Family.SpinException
+public import TDCSG.Family.SpinFive
+public import TDCSG.Family.SpinIntegral
 public import TDCSG.Family.SpinKernel
 public import TDCSG.Family.SpinLift
 public import TDCSG.Family.SpinMatrix

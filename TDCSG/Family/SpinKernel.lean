@@ -301,19 +301,19 @@ theorem pure_spinLiftPhase_sq_eq_one_of_not_finitelyIsolated {n : ℕ} (hn : n �
   by_contra h
   exact hz (finitelyIsolated_of_pure_spinLiftPhase_sq_ne_one hn hr hG h)
 
-/-- When no point is finitely isolated, a lift fixing the plane acts by fibrewise signs. -/
-theorem exists_signPerm_of_pure_spinLift_of_not_finitelyIsolated {n : ℕ} (hn : n ≠ 0)
+/-- A lift fixing the plane with all squared phases equal to one acts by fibrewise signs. -/
+theorem exists_signPerm_of_pure_spinLift_of_phase_sq_eq_one {n : ℕ} (hn : n ≠ 0)
     {r : ℝ} (hr : 0 < r) {G : Perm SpinBundle}
     (hG : ((1 : Perm ℂ), G) ∈ spinLiftGroup n r)
-    (hno : ∀ z : ℂ, ¬ FinitelyIsolated n r z) : ∃ S : Set ℂ, G = signPerm S := by
+    (hphase : ∀ z : ℂ, spinLiftPhase ((1 : Perm ℂ), G) z ^ 2 = 1) :
+    ∃ S : Set ℂ, G = signPerm S := by
   classical
   let S : Set ℂ := {z | spinLiftPhase ((1 : Perm ℂ), G) z = -1}
   refine ⟨S, Perm.ext fun ⟨z, v⟩ ↦ ?_⟩
   obtain ⟨w, rfl⟩ := affineFrame_mulVec_surjective z v
   have h := spinLift_apply_affineFrame hn hr hG z w
-  have hs := pure_spinLiftPhase_sq_eq_one_of_not_finitelyIsolated hn hr hG (hno z)
   have hsign : spinLiftPhase ((1 : Perm ℂ), G) z = 1 ∨
-      spinLiftPhase ((1 : Perm ℂ), G) z = -1 := sq_eq_one_iff.mp hs
+      spinLiftPhase ((1 : Perm ℂ), G) z = -1 := sq_eq_one_iff.mp (hphase z)
   change G (z, affineFrame z *ᵥ w) = signPerm S (z, affineFrame z *ᵥ w)
   rcases hsign with hpos | hneg
   · have hz : z ∉ S := by norm_num [S, hpos]
@@ -322,6 +322,14 @@ theorem exists_signPerm_of_pure_spinLift_of_not_finitelyIsolated {n : ℕ} (hn :
   · have hz : z ∈ S := hneg
     simpa only [signPerm_apply, ite_eq_left hz, hneg, phaseDiagonal_neg_one, neg_mulVec,
       one_mulVec, mulVec_neg, Perm.one_apply] using h
+
+/-- When no point is finitely isolated, a lift fixing the plane acts by fibrewise signs. -/
+theorem exists_signPerm_of_pure_spinLift_of_not_finitelyIsolated {n : ℕ} (hn : n ≠ 0)
+    {r : ℝ} (hr : 0 < r) {G : Perm SpinBundle}
+    (hG : ((1 : Perm ℂ), G) ∈ spinLiftGroup n r)
+    (hno : ∀ z : ℂ, ¬ FinitelyIsolated n r z) : ∃ S : Set ℂ, G = signPerm S := by
+  exact exists_signPerm_of_pure_spinLift_of_phase_sq_eq_one hn hr hG fun z ↦
+    pure_spinLiftPhase_sq_eq_one_of_not_finitelyIsolated hn hr hG (hno z)
 
 /-- At a transcendental radius, every lift fixing the plane acts by fibrewise signs. -/
 theorem exists_signPerm_of_pure_spinLift_of_not_isAlgebraic {n : ℕ} (hn : n ≠ 0)

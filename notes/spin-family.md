@@ -191,7 +191,7 @@ centre and gives finite isolation there.
 For every $n\ge5$, the first positive radius admitting a lift that fixes the
 plane and has a phase other than $\pm1$ is
 $$
-\alpha=r_A(n)=\frac{2}{|1+q|}=\sec(\pi/n),\qquad q=e^{-2\pi i/n}.
+\alpha=\frac{2}{|1+q|}=\sec(\pi/n),\qquad q=e^{-2\pi i/n}.
 $$
 Write $A,B$ for the planar left and right turns and $\widehat A,\widehat B$
 for their canonical lifts. An active forward turn has moving-frame phase
@@ -211,7 +211,8 @@ Thus equality holds throughout, $r=\rho=\alpha$, and $\operatorname{Re}x=1$.
 The only possible points are $p,-p$, where $p=(q-1)/(q+1)$ is purely
 imaginary and $|p+1|=|p-1|=\alpha$. The same conclusion holds for right
 rotations by symmetry. Both points are active for both turns, with
-$Bp=-p$ and $A(-p)=p$.
+$Bp=-p$ and $A(-p)=p$. The same radius is denoted $r_A(n)$ for the orders
+covered by the analytic-radius theorem.
 [Geometry of the necklace radius](proofs/analytic-radius.md#1-setting-and-notation)
 
 Below $\alpha$, each nontrivial rotation cycle meets the other disk in at
@@ -298,8 +299,9 @@ $25r_c(5)^2/4$ has norm $625\cdot11/16$. This is nonintegral, which rules
 out nonsign phases throughout the kernel at $r_c(5)$, even on the
 finitely isolated seed with an infinite orbit. The projection splits
 there by the odd-order argument above, since that argument uses only the
-sign condition on the kernel. The integrality obstruction and its
-application to the phase are written proofs.
+sign condition on the kernel.
+[Integral displacement and radius](../TDCSG/Family/SpinIntegral.lean) ·
+[Fivefold kernel and splitting](../TDCSG/Family/SpinFive.lean) ·
 [Fivefold critical radius](../TDCSG/CriticalRadius/Five.lean) ·
 [Isolated infinite-orbit seed](../TDCSG/Family/IsolatedOrbits.lean) ·
 [Odd-order splitting argument](../TDCSG/Family/SpinSplitting.lean)

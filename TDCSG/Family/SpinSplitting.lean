@@ -81,8 +81,10 @@ private theorem generator_pow_succ_mem_rootPhaseSubgroup {n : ℕ} (hn : n ≠ 0
     show (n + 1) * n = (2 * n) * (k + 1) by rw [hk]; ring,
     pow_mul, spinLiftPhase_pow hn hr hG, one_pow]
 
-private theorem spinLiftSplits_of_odd {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
-    (hno : ∀ z : ℂ, ¬ FinitelyIsolated n r z) (ho : Odd n) : SpinLiftSplits n hr.le := by
+/-- At odd order, a sign-valued kernel gives a section of the projection. -/
+theorem spinLiftSplits_of_odd_of_sign_kernel {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
+    (ho : Odd n) (hsign : ∀ G : Perm SpinBundle, ((1 : Perm ℂ), G) ∈ spinLiftGroup n r →
+      ∃ S : Set ℂ, G = signPerm S) : SpinLiftSplits n hr.le := by
   let K := rootPhaseSubgroup hn hr
   have hK : K ≤ spinLiftGroup n r := fun _ h ↦ h.1
   let i : K →* spinLiftGroup n r := Subgroup.inclusion hK
@@ -109,7 +111,7 @@ private theorem spinLiftSplits_of_odd {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0
     rintro ⟨⟨g, G⟩, hm⟩ he
     have hg : g = 1 := congrArg Subtype.val he
     subst g
-    obtain ⟨S, rfl⟩ := exists_signPerm_of_pure_spinLift_of_not_finitelyIsolated hn hr hm.1 hno
+    obtain ⟨S, rfl⟩ := hsign G hm.1
     have hS : S = ∅ := by
       apply eq_empty_iff_forall_notMem.2
       intro z hz
@@ -177,10 +179,14 @@ private theorem not_spinLiftSplits_of_even {n : ℕ} (hn : n ≠ 0) {r : ℝ} (h
 theorem spinLiftSplits_iff_odd_of_not_finitelyIsolated {n : ℕ} (hn : n ≠ 0) {r : ℝ}
     (hr : 0 < r) (hno : ∀ z : ℂ, ¬ FinitelyIsolated n r z) :
     SpinLiftSplits n hr.le ↔ Odd n := by
-  refine ⟨fun hs ↦ ?_, spinLiftSplits_of_odd hn hr hno⟩
-  rcases n.even_or_odd with he | ho
-  · exact (not_spinLiftSplits_of_even hn hr (hno leftCenter) he hs).elim
-  · exact ho
+  constructor
+  · intro hs
+    rcases n.even_or_odd with he | ho
+    · exact (not_spinLiftSplits_of_even hn hr (hno leftCenter) he hs).elim
+    · exact ho
+  · intro ho
+    exact spinLiftSplits_of_odd_of_sign_kernel hn hr ho fun _ hG ↦
+      exists_signPerm_of_pure_spinLift_of_not_finitelyIsolated hn hr hG hno
 
 /-- At a transcendental radius, the spin-lift projection splits exactly at odd orders. -/
 theorem spinLiftSplits_iff_odd_of_not_isAlgebraic {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
