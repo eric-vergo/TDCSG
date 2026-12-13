@@ -243,6 +243,25 @@ theorem infinite_restrictedOrbit_iInter {ι : Type*} [Nonempty ι] {n : ℕ} {r 
         ⟨mem_iUnion₂.2 ⟨c, hc, mem_image_of_mem _ ih⟩, h⟩ hxK
     exact RestrictedReach.step ih hc hxc hL
 
+/-- A downward directed family of compact restrictions supporting infinite orbits has a
+single seed with an infinite restricted orbit in their intersection. -/
+theorem exists_infinite_restrictedOrbit_iInter {ι : Type*} [Nonempty ι] {n : ℕ} {r : ℝ}
+    {K : ι → Set ℂ} (hn : n ≠ 0) (hd : Directed (· ⊇ ·) K) (hc : ∀ i, IsCompact (K i))
+    (h : ∀ i, ∃ p : ℂ, (restrictedOrbit n r (K i) p).Infinite) :
+    ∃ p : ℂ, (restrictedOrbit n r (⋂ i, K i) p).Infinite := by
+  let B (i : ι) := {p : ℂ | (restrictedOrbit n r (K i) p).Infinite}
+  have hBc (i : ι) : IsClosed (B i) := isClosed_setOf_infinite_restrictedOrbit hn (hc i).isClosed
+  have hBd : Directed (· ⊇ ·) B := by
+    intro i j
+    obtain ⟨k, hki, hkj⟩ := hd i j
+    exact ⟨k, fun _ hp ↦ hp.mono fun _ hx ↦ RestrictedReach.mono hx hki,
+      fun _ hp ↦ hp.mono fun _ hx ↦ RestrictedReach.mono hx hkj⟩
+  have hBcomp (i : ι) : IsCompact (B i) := (hc i).of_isClosed_subset (hBc i)
+    fun _ hp ↦ RestrictedReach.seed_mem hp.nonempty.choose_spec
+  obtain ⟨p, hp⟩ :=
+    IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed B hBd h hBcomp hBc
+  exact ⟨p, infinite_restrictedOrbit_iInter hd (fun i ↦ (hc i).isClosed) (mem_iInter.1 hp)⟩
+
 /-- Minimize a compact set supporting an infinite restricted orbit while retaining a property
 preserved by intersections of nonempty descending chains. -/
 theorem exists_minimal_compact_restrictedOrbit_of_infinite {n : ℕ} {r : ℝ} {S : Set ℂ}
@@ -265,19 +284,7 @@ theorem exists_minimal_compact_restrictedOrbit_of_infinite {n : ℕ} {r : ℝ} {
     have hPK := hP A hA hchain (fun _ hi ↦ (hAF hi).2.2.1)
     refine ⟨⋂ i, K i, ⟨hS.of_isClosed_subset (isClosed_iInter hc) hsub, hsub, hPK, ?_⟩,
       fun L hL ↦ iInter_subset K ⟨L, hL⟩⟩
-    let B (i : A) := {p : ℂ | (restrictedOrbit n r (K i) p).Infinite}
-    have hBc (i : A) : IsClosed (B i) := isClosed_setOf_infinite_restrictedOrbit hn (hc i)
-    have hBd : Directed (· ⊇ ·) B := by
-      intro i j
-      obtain ⟨k, hki, hkj⟩ := hd i j
-      exact ⟨k, fun _ hp ↦ hp.mono fun _ hx ↦ RestrictedReach.mono hx hki,
-        fun _ hp ↦ hp.mono fun _ hx ↦ RestrictedReach.mono hx hkj⟩
-    have hBn (i : A) : (B i).Nonempty := (hk i).2.2.2
-    have hBcomp (i : A) : IsCompact (B i) := (hk i).1.of_isClosed_subset (hBc i)
-      fun _ hp ↦ RestrictedReach.seed_mem hp.nonempty.choose_spec
-    obtain ⟨p, hp⟩ :=
-      IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed B hBd hBn hBcomp hBc
-    exact ⟨p, infinite_restrictedOrbit_iInter hd hc (mem_iInter.1 hp)⟩
+    exact exists_infinite_restrictedOrbit_iInter hn hd (fun i ↦ (hk i).1) (fun i ↦ (hk i).2.2.2)
   obtain ⟨K, _, hK⟩ :=
     zorn_superset_nonempty F (fun A hAF hc ↦ hlb A hAF hc.symm) S ⟨hS, Subset.rfl, hPS, h⟩
   obtain ⟨hcomp, hsub, hPK, hInf⟩ := hK.prop

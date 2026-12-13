@@ -28,7 +28,8 @@ noncomputable def orbitWordBall (n : ℕ) (r : ℝ) : ℕ → ℂ → Finset ℂ
     let S := orbitWordBall n r m p
     exact S ∪ S.image (genA n r) ∪ S.image (genB n r)
 
-private theorem orbitWordBall_mono (n : ℕ) (r : ℝ) (p : ℂ) :
+/-- Increasing the word length bound enlarges the word ball. -/
+theorem orbitWordBall_mono (n : ℕ) (r : ℝ) (p : ℂ) :
     Monotone (fun m ↦ orbitWordBall n r m p) := by
   classical
   apply monotone_nat_of_le_succ
@@ -36,14 +37,16 @@ private theorem orbitWordBall_mono (n : ℕ) (r : ℝ) (p : ℂ) :
   rw [orbitWordBall]
   exact Finset.mem_union_left _ (Finset.mem_union_left _ hz)
 
-private theorem genA_mem_orbitWordBall_succ {n m : ℕ} {r : ℝ} {p x : ℂ}
+/-- One more move allows the left generator. -/
+theorem genA_mem_orbitWordBall_succ {n m : ℕ} {r : ℝ} {p x : ℂ}
     (hx : x ∈ orbitWordBall n r m p) :
     genA n r x ∈ orbitWordBall n r (m + 1) p := by
   classical
   rw [orbitWordBall]
   exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hx))
 
-private theorem genB_mem_orbitWordBall_succ {n m : ℕ} {r : ℝ} {p x : ℂ}
+/-- One more move allows the right generator. -/
+theorem genB_mem_orbitWordBall_succ {n m : ℕ} {r : ℝ} {p x : ℂ}
     (hx : x ∈ orbitWordBall n r m p) :
     genB n r x ∈ orbitWordBall n r (m + 1) p := by
   classical
@@ -79,25 +82,42 @@ theorem orbitWordBall_subset_orbit (n : ℕ) (r : ℝ) (m : ℕ) (p : ℂ) :
     · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hz
       exact apply_mem_orbit (permB_mem_GG n n r r) (ih hx)
 
-private theorem orbitWordBall_ssubset_succ {n : ℕ} {r : ℝ} {p : ℂ}
-    (hinf : (orbit n n r r p).Infinite) (m : ℕ) :
-    orbitWordBall n r m p ⊂ orbitWordBall n r (m + 1) p := by
-  classical
-  have hn : n ≠ 0 := by
-    have := two_lt_of_infinite_orbit hinf
-    omega
-  apply lt_of_le_of_ne (orbitWordBall_mono n r p (Nat.le_succ m))
-  intro he
-  change orbitWordBall n r m p = orbitWordBall n r (m + 1) p at he
+/-- Once a word ball stops growing it is the full orbit. -/
+theorem orbitWordBall_eq_orbit_of_eq_succ {n m : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (he : orbitWordBall n r m p = orbitWordBall n r (m + 1) p) :
+    (orbitWordBall n r m p : Set ℂ) = orbit n n r r p := by
   have hp : p ∈ orbitWordBall n r m p :=
     orbitWordBall_mono n r p (Nat.zero_le m) (Finset.mem_singleton_self p)
-  refine hinf ((orbitWordBall n r m p).finite_toSet.subset (orbit_subset hp ?_ ?_))
+  refine (orbitWordBall_subset_orbit n r m p).antisymm (orbit_subset hp ?_ ?_)
   · refine mem_preserving_of_mapsTo hn (iterate_genA_self hn r) fun x hx ↦ ?_
     change genA n r x ∈ orbitWordBall n r m p
     exact he.symm ▸ genA_mem_orbitWordBall_succ hx
   · refine mem_preserving_of_mapsTo hn (iterate_genB_self hn r) fun x hx ↦ ?_
     change genB n r x ∈ orbitWordBall n r m p
     exact he.symm ▸ genB_mem_orbitWordBall_succ hx
+
+/-- An orbit with more than `m` points already has more than `m` points within `m` moves. -/
+theorem lt_card_orbitWordBall_of_lt_encard {n m : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
+    (h : ↑m < (orbit n n r r p).encard) : m < (orbitWordBall n r m p).card := by
+  induction m with
+  | zero => simp [orbitWordBall]
+  | succ m ih =>
+    by_cases he : orbitWordBall n r m p = orbitWordBall n r (m + 1) p
+    · rw [← orbitWordBall_eq_orbit_of_eq_succ hn he, encard_coe_eq_coe_finsetCard, he] at h
+      exact ENat.natCast_lt_natCast.1 h
+    have hlt := Finset.ssubset_iff_subset_ne.2 ⟨orbitWordBall_mono n r p (Nat.le_succ m), he⟩
+    exact Nat.lt_of_le_of_lt (ih ((Nat.cast_le.mpr (Nat.le_succ m)).trans_lt h))
+      (Finset.card_lt_card hlt)
+
+/-- Word balls of an infinite orbit grow strictly at each step. -/
+theorem orbitWordBall_ssubset_succ {n : ℕ} {r : ℝ} {p : ℂ}
+    (hinf : (orbit n n r r p).Infinite) (m : ℕ) :
+    orbitWordBall n r m p ⊂ orbitWordBall n r (m + 1) p := by
+  have hn : n ≠ 0 := by
+    have := two_lt_of_infinite_orbit hinf
+    omega
+  refine Finset.ssubset_iff_subset_ne.2 ⟨orbitWordBall_mono n r p (Nat.le_succ m), fun he ↦ ?_⟩
+  exact hinf ((orbitWordBall_eq_orbit_of_eq_succ hn he) ▸ (orbitWordBall n r m p).finite_toSet)
 
 private theorem exists_crossing_in_wordBall_annulus {n : ℕ} {r : ℝ} {p : ℂ}
     (hinf : (orbit n n r r p).Infinite) (m : ℕ) :
