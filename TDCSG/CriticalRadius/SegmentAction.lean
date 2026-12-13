@@ -26,7 +26,8 @@ namespace TDCSG.CriticalRadius
 
 variable {n : ℕ} {δ : ℝ} {p V : ℂ} {K : Set ℂ}
 
-private theorem not_hasSmallFrameBasis_of_direction {r : ℝ}
+/-- A common unit direction for short shifts precludes arbitrarily small bases. -/
+theorem not_hasSmallFrameBasis_of_direction {r : ℝ}
     (hV : ‖V‖ = 1) (hδ : 0 < δ)
     (hdir : ∀ v : ℂ, FrameShift n r p v → ‖v‖ < δ → (v / V).im = 0) :
     ¬ HasSmallFrameBasis n r p := by
