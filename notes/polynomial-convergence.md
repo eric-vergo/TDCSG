@@ -3,10 +3,12 @@
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 The [algebraic frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
-approach the critical radius strictly from below. Lean verifies strictness
-and a rank bound on small shifts. The written proof below gives a uniform
-bound on subcritical orbit sizes and an effective rate of convergence.
-It applies whether or not a critical walk lies on finitely many lines.
+approach the critical radius strictly from below. Lean verifies strictness,
+a rank bound on small shifts, field membership at the thresholds and a
+quantitative bound from finite disk tests. The written proof below gives
+a uniform bound on subcritical orbit sizes and an effective rate of
+convergence. It applies whether or not a critical walk lies on finitely
+many lines.
 
 ## Result
 
@@ -284,6 +286,43 @@ in $1/\varepsilon$ and the input length for each fixed $n$. The rate
 and the field containing the squared approximants do not establish
 algebraicity of their limit.
 
+## Locating a seed by finite spin tests
+
+A disk test at $x$ asks whether $g(x)$ belongs to the closed disk
+about $c$, for a group element $g$ and $c\in\{-1,1\}$. For $r>0$,
+this is a sign measurement in the [spin lift](../TDCSG/Family/SpinLift.lean).
+Let $G$ lift $g$ and let $S_c$ be the lifted full turn about $c$.
+Then $G^{-1}S_cG$ fixes the base point and acts by $-1$ on the
+spin fibre precisely when the answer is yes.
+Thus a *positive disk test* corresponds to a *negative spin sign*.
+
+Suppose $x$ has at least $k+2$ reachable frames at radius $r$.
+[Lean proves](../TDCSG/CriticalRadius/ThresholdContacts.lean) that
+finitely many tests positive at $x$ suffice to ensure that every
+point $y$ passing them satisfies
+$$
+|x-y|^2\le 4(r^2-f_k^2).
+$$
+Choose words for $k+2$ distinct frames and take their
+[prefix tests](../TDCSG/Family/WordIsolation.lean). Include an
+initial disk containing $x$, so $|x-y|\le 2r$ even when $f_k=0$.
+At the midpoint the same words remain valid at squared radius
+$r^2-|x-y|^2/4$ by the parallelogram law. This is at least $f_k^2$.
+
+At $r=f_k$ the finite tests determine $x$ exactly. The group is
+finite, so only finitely many signatures and hence finitely many
+attaining seeds exist. In particular, for $f_k>0$ finitely many
+conjugated full-turn signs distinguish each such seed from every
+other point of the plane.
+
+At $r=R$ every infinite-orbit seed admits this estimate for all $k$.
+Since $f_k\to R$, a finite set of tests locates the seed to any
+prescribed precision. The set can depend on the precision.
+Passing all positive tests forces equality. For
+[algebraicity via finite isolation](../TDCSG/Family/IsolatedOrbits.lean)
+it would suffice to find even one critical infinite-orbit seed
+determined exactly by a fixed finite set of test answers.
+
 ## The arithmetic of an attaining seed
 
 Put $K^+=K\cap\mathbb R$, of degree $m$ over $\mathbb Q$. Fix $k$ and
@@ -295,6 +334,13 @@ There is at least one contact because the list contains a test and
 otherwise the radius could be decreased. At such a test the physical
 point immediately before the turn is on a boundary circle. Thus the
 orbit of $x$ meets the boundary.
+
+[ThresholdContacts.lean](../TDCSG/CriticalRadius/ThresholdContacts.lean)
+proves this boundary hit, $x\in K$ and $f_k^2\in K^+$.
+Its proof uses all active tests pulled back along reachable frames.
+Their centres are cyclotomic integers and form a finite set at $f_k$.
+The height estimates below use the shorter words from step 1 and
+are part of the written proof.
 
 Write $f_k^2=N_k/D_k$ with $N_k,D_k$ algebraic integers of $K^+$ and
 $D_k>0$. We can choose a nonzero algebraic integer $d\in K$ with
