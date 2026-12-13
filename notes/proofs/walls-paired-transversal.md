@@ -1,6 +1,6 @@
 # A Borel transversal on opposite tracks
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 For each $a,v\in\mathbb C$ with $v\ne0$, put $P(t)=a+tv$ and
 $Q(u)=-a-uv$. There is a Borel embedding $\eta$ of $\mathbb C$ into
@@ -14,11 +14,12 @@ compared with itself, admit such a motion with the sites exchanged.
 
 Write $t=1/2+s$ and $u=1/2+\alpha s$ for $|s|<1/2$. Choose
 $\alpha\in(0,1)$ outside a countable set of slopes associated to pairs
-of projected integer labels. Each label is the translation part of a
-fivefold affine word. If two translations carry an ordered pair onto
-another, their components along the common track direction change $s$
-and $-\alpha s$ by amounts in the countable projected group. The chosen
-slope prevents this unless the parameter agrees. A translation fixing
+of projected integer labels. The translation part of each fivefold
+affine word is the projection of such a label. If two translations carry
+an ordered pair onto another, their components along the common
+track direction change $s$ and $-\alpha s$ by amounts in the countable
+projected group. The chosen slope prevents this unless the parameter
+agrees. A translation fixing
 one point is the identity.
 
 For a word with a nontrivial rotational part, the image of one track's
@@ -42,6 +43,9 @@ index-zero point by an actual word at the critical radius. If points at
 arbitrary indices are related by disk words, append the routes to and
 from index zero. Replacing each actual segment of this motion by its
 active unrestricted subword gives a pair of unrestricted words between
-the starting phases. The two conclusions above therefore hold for
-independent actual orbit comparisons at arbitrary indices and radii.
+the starting phases. Thus two ordered orbit matches force equality
+of the inputs, and two exchanged matches are impossible. The two
+comparisons can use different radii. The identity conclusion for the
+unrestricted maps between phase origins says nothing about the action
+of the original disk words on other points.
 [Chord specialization](../../TDCSG/Walls/PairedTransversalTrack.lean)

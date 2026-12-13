@@ -81,6 +81,7 @@ public import TDCSG.Walls.OffsetShift
 public import TDCSG.Walls.Orbit
 public import TDCSG.Walls.OrbitDensity
 public import TDCSG.Walls.OrbitFive
+public import TDCSG.Walls.PairedPlaneFold
 public import TDCSG.Walls.Path
 public import TDCSG.Walls.PathExpose
 public import TDCSG.Walls.PathExposeRuns

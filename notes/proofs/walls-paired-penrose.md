@@ -1,6 +1,6 @@
 # Common words on the Penrose graph
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 ## Statements
 

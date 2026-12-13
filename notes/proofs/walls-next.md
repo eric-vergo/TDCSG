@@ -252,22 +252,33 @@ allowed ball of starting points.
 
 ## 15. Can one common word move two registers independently at equality?
 
-If registers have independent controls, a pair of sites carries a square
-grid already at $r=R$. The infinite orbit of zero is locally finite as a
-word graph. The tree of shortest paths starting there has an infinite ray
-by finite branching. Put the $i$th and $j$th sites of this ray in separate
-registers at $(i,j)$. Each edge uses one letter on one register. Below
-$R$ the product of the two finite orbits cannot contain the quadrant.
+**Yes.** At $r=R$, a word of at most 24 letters advances any chosen
+index while fixing the entire opposite interval. The same construction
+in reverse roles gives the other grid direction. It yields a Borel
+two-site encoding of the plane with at most 288 letters on Penrose
+edges at equal residual. The threshold for all three constructions is
+$r\ge R$. [Critical tracks](walls-paired-chord.md) ·
+[Penrose edges](walls-paired-penrose.md) · [Plane encoding](walls-paired-plane-fold.md)
 
-Require instead that every letter act on both registers. Search the
-product of two [critical chord](../../TDCSG/CriticalRadius/Five/Chord.lean)
-tracks. Choose small intervals $U$ and $-U$, allowing different rotated
-copies of the chord. Split each interval according to the branches of
-its first return. On each resulting rectangle, seek a short word inducing
-the return on the first track and the identity on the second. Also
-require the reverse roles. Check the test inequalities on the intervals,
-including endpoints, and verify that the two return sequences are
-infinite and injective. Independent controls alone give no such words.
+**How short can the common words be?** Here are improvements to check
+in Lean. The three wrapped words end in `BBB`. Replacing these letters
+by `bb` preserves the order-five permutation on both sites, bringing
+the bound to 23. The signed fifth-root directions $d$ satisfy
+$\lceil 3|\Re d|\rceil+\lceil 3|\Im d|\rceil\le5$. The interlacing
+of positive and negative indices doubles this to at most ten steps,
+giving 230 letters. Extend the tracks to integer indices by the same
+fractional-part formula, returning to index zero by inverse words
+when needed. Dropping the interlacing would give 115.
+
+Try scale $7/3$ in place of three for a bound of $4\cdot23=92$.
+The cells have diameter $3\sqrt2/7<\tau$. To prove separation by
+$\tau$, take vertices less than one unit apart. Any tile covering
+their midpoint contains both vertices by
+[separation from a tile](../../TDCSG/Walls/RhombStar.lean) applied
+twice. Its shortest possible diagonal is $\tau$. Finally check the
+coordinate ceilings at this scale. They sum to three for a horizontal
+edge and at most four for the other directions. Seek lower bounds
+for both the track control and the unrestricted choice of encoding.
 
 ## 16. Is the deflated cloud coarsely dense in its own orbit?
 
@@ -377,3 +388,27 @@ excitation carrying that state in each of the $N$ possible positions.
 Each marginal is a mixture of vacuum and the input with input weight
 $1/N$. Check the corresponding sharp bounds for recovery error with a
 reference system and for extra collective disk errors separately.
+
+## 20. Can one decoder return a classical residual and a quantum state?
+
+Use a [paired plane encoding](walls-paired-plane-fold.md) for the
+alphabet of the [nonconstant complement code](walls-erasure-code.md).
+Fix the known erased position and allow a common disk word on the
+survivors, possibly depending on the erased bit. Both labels survive.
+A coherent change of basis should split off the logical label and
+the syndrome, the two observed sites in odd-then-even multiplicity
+order. This order may reverse the original alphabet.
+
+Enumerate pairs of inverse words and both orientations. Take the first
+choice carrying the syndrome into the Borel image of the plane encoding.
+Existence follows by undoing the actual word and ordering. The first
+successful test is Borel by countability. Apply the inverse chart and
+take the residual. Check that swap exclusion forces the orientation
+and that independent orbit separation makes the residual independent
+of which successful test was used. The address can change.
+
+Record the residual classically and trace out the noisy syndrome.
+Prove recovery on all logical outer products at each fixed input
+point, then extend to classical mixtures. This question assumes exact
+site readout with unbounded precision. It asks for no preservation
+of superpositions across different residuals.

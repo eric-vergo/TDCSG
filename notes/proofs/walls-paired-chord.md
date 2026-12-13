@@ -1,6 +1,6 @@
 # Common disk words on two critical chords
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 ## Statements
 
@@ -26,7 +26,9 @@ position against the closed disk for that letter.
 
 The following words are read left to right. Capital letters are inverses
 and dashes mark inactive turns. The moving column starts on the original
-chord at $tE$. The fixed column starts at $-S(u)$ for any $u\in U$.
+chord at $tE$. For branches 1, 2 and 3 the respective closed intervals
+are $[-1,1-\varphi]$, $[1-\varphi,c]$ and $[c,1]$. The fixed column
+starts at $-S(u)$ for any $u\in[c,c+L]$.
 
 | Branch | Common word | Moving site | Fixed site |
 | --- | --- | --- | --- |
@@ -49,6 +51,11 @@ moving intervals and the closed opposite window, including all ties.
 | $[c,v)$ | $W_{31}$ | 18 | $4\varphi-6$ |
 | $[v,w]$ | $W_{313}$ | 24 | $6\varphi-10$ |
 | $(w,c+L)$ | $W_{323}$ | 24 | $6\varphi-10$ |
+
+At $v$ the short word would land at $c+L$, outside the half-open
+window. The chosen word lands at $c$. At $w$ the two long words
+agree on the result. Their active letters can differ.
+[Endpoint and mask checks](referee-report-walls-paired.md#exact-segment-check)
 
 A search can use pairs of directed segments as states. Start with the
 two input segments. For each letter rotate a segment when both endpoints
