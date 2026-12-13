@@ -67,25 +67,34 @@ private theorem short_walk {x y : ℂ} (hx : x ∈ penroseSide k) (hy : y ∈ pe
 
 /-- Sampling the square grid of spacing two via the sharp Penrose covering radius.
 The error is strictly less than one, so different sites give different vertices. -/
-theorem exists_penrose_grid (k : ℕ) :
+theorem exists_penrose_grid_near (k : ℕ) (c : ℂ) :
     ∃ g : ℕ × ℕ → ℂ, Function.Injective g ∧ (∀ p, g p ∈ penroseSide k) ∧
+      (∀ p, dist (g p) c ≤ 2 * ((p.1 : ℝ) + p.2) + 1) ∧
       ∀ i j : ℕ, (∃ m ≤ 10, PenroseWalk k m (g (i, j)) (g (i + 1, j))) ∧
         ∃ m ≤ 10, PenroseWalk k m (g (i, j)) (g (i, j + 1)) := by
-  choose g hg hg' using fun p ↦ penroseSide_cover k (site p)
-  have hd (p) : dist (site p) (g p) < 1 := by
+  choose g hg hg' using fun p ↦ penroseSide_cover k (c + site p)
+  have hd (p) : dist (c + site p) (g p) < 1 := by
     rw [dist_eq_norm]
     linarith [hg' p, Real.goldenRatio_lt_two]
-  refine ⟨g, ?_, hg, fun i j ↦ ?_⟩
+  refine ⟨g, ?_, hg, ?_, fun i j ↦ ?_⟩
   · intro p q h
     apply site_eq
     have h' := hd p
     rw [h] at h'
-    linarith [dist_triangle_right (site p) (site q) (g q), hd q]
+    rw [← dist_add_left c]
+    linarith [dist_triangle_right (c + site p) (c + site q) (g q), hd q]
+  · intro p
+    have hs : dist (c + site p) c ≤ 2 * ((p.1 : ℝ) + p.2) := by
+      rw [dist_eq_norm, add_sub_cancel_left, site, norm_mul, Complex.norm_ofNat]
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      exact (norm_add_le ..).trans (by simp)
+    linarith [dist_triangle (g p) (c + site p) c, hd p, dist_comm (g p) (c + site p)]
   · have step (p q) (h : dist (site p) (site q) = 2) :
         ∃ m ≤ 10, PenroseWalk k m (g p) (g q) := by
       apply short_walk (hg p) (hg q)
-      linarith [dist_triangle (g p) (site p) (g q), dist_triangle (site p) (site q) (g q),
-        dist_comm (site p) (g p), hd p, hd q]
+      rw [← dist_add_left c] at h
+      linarith [dist_triangle (g p) (c + site p) (g q),
+        dist_triangle (c + site p) (c + site q) (g q), dist_comm (c + site p) (g p), hd p, hd q]
     constructor
     · apply step
       have he : site (i + 1, j) = site (i, j) + 2 := by simp [site]; ring
@@ -94,6 +103,14 @@ theorem exists_penrose_grid (k : ℕ) :
       have he : site (i, j + 1) = site (i, j) + 2 * Complex.I := by simp [site]; ring
       rw [he, dist_comm, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_ofNat,
         Complex.norm_I, mul_one]
+
+/-- A single sampled quadrant with a uniform walk bound. -/
+theorem exists_penrose_grid (k : ℕ) :
+    ∃ g : ℕ × ℕ → ℂ, Function.Injective g ∧ (∀ p, g p ∈ penroseSide k) ∧
+      ∀ i j : ℕ, (∃ m ≤ 10, PenroseWalk k m (g (i, j)) (g (i + 1, j))) ∧
+        ∃ m ≤ 10, PenroseWalk k m (g (i, j)) (g (i, j + 1)) := by
+  obtain ⟨g, hi, hg, -, hp⟩ := exists_penrose_grid_near k 0
+  exact ⟨g, hi, hg, hp⟩
 
 /-- Concatenating the actual words along a walk. -/
 theorem PenroseBound.walk (h : PenroseBound k r B f) {m : ℕ} {x y : ℂ}
