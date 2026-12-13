@@ -221,7 +221,8 @@ theorem finite_raySplitContacts_of_parallel_slices {n : ℕ} {r : ℝ}
         exact neg_injective habs
     exact neg_injective ((div_left_inj₀ hV₀).mp (Complex.ext hre him))
 
-private theorem IsSwitchRay.infinite_range_pulledBack {n : ℕ} {r : ℝ} {p : ℂ}
+/-- An injective switch ray visits infinitely many pulled-back centres. -/
+theorem IsSwitchRay.infinite_range_pulledBack {n : ℕ} {r : ℝ} {p : ℂ}
     {a c : ℕ → ℂ} (h : IsSwitchRay n r p a c) : (range a).Infinite := by
   intro hfin
   refine infinite_range_of_injective h.injective
