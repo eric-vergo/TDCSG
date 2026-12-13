@@ -177,14 +177,12 @@ private theorem realAffineLine_subset_of_two_points {l m : ℂ × ℂ} {x y : �
   rw [ofReal_add, ofReal_mul, ofReal_sub]
   linear_combination hs + ht - hw - ((s : ℂ) - w) * hd
 
-/-- A minimal strict set covered by finitely many lines contains a segment whose
-intersection with some open set is a nonempty relatively open part of the set. -/
-theorem IsMinimalStrictSet.exists_segment_patch_of_coveredByLines {n : ℕ} {r : ℝ} {K : Set ℂ}
-    (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K) :
-    ∃ p q : ℂ, p ≠ q ∧ segment ℝ p q ⊆ K ∧
-      ∃ U : Set ℂ, IsOpen U ∧ (K ∩ U).Nonempty ∧ K ∩ U ⊆ segment ℝ p q := by
+/-- In a set covered by finitely many lines, every nontrivial segment contained in
+the set contains a nonempty relatively open part of it. -/
+theorem CoveredByLines.exists_segment_patch {K : Set ℂ} {p q : ℂ}
+    (hline : CoveredByLines K) (hpq : p ≠ q) (hseg : segment ℝ p q ⊆ K) :
+    ∃ U : Set ℂ, IsOpen U ∧ (K ∩ U).Nonempty ∧ K ∩ U ⊆ segment ℝ p q := by
   classical
-  obtain ⟨p, q, hpq, hseg⟩ := hK.exists_segment_of_coveredByLines hline
   obtain ⟨T, hT⟩ := hline
   let l : ℂ × ℂ := (p, q - p)
   let f (t : ℝ) := p + (t : ℂ) * (q - p)
@@ -212,7 +210,7 @@ theorem IsMinimalStrictSet.exists_segment_patch_of_coveredByLines {n : ℕ} {r :
   have hfx : f t ∈ realAffineLine l := ⟨t, rfl⟩
   let U := g ⁻¹' Ioo 0 1 ∩ Cᶜ
   have hU : IsOpen U := (isOpen_Ioo.preimage (by dsimp only [g]; fun_prop)).inter hC.isOpen_compl
-  refine ⟨p, q, hpq, hseg, U, hU, ⟨f t, hseg ?_, ?_⟩, ?_⟩
+  refine ⟨U, hU, ⟨f t, hseg ?_, ?_⟩, ?_⟩
   · rw [hfSeg]
     exact mem_image_of_mem _ (Ioo_subset_Icc_self ht)
   · exact ⟨by simpa only [mem_preimage, hg] using ht, fun h ↦ hex ⟨hfx, h⟩⟩
@@ -228,6 +226,15 @@ theorem IsMinimalStrictSet.exists_segment_patch_of_coveredByLines {n : ℕ} {r :
   have hzI : g z ∈ Ioo 0 1 := hzU.1
   rw [← hv, hg] at hzI
   exact mem_image_of_mem _ (Ioo_subset_Icc_self hzI)
+
+/-- A minimal strict set covered by finitely many lines contains a segment whose
+intersection with some open set is a nonempty relatively open part of the set. -/
+theorem IsMinimalStrictSet.exists_segment_patch_of_coveredByLines {n : ℕ} {r : ℝ} {K : Set ℂ}
+    (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K) :
+    ∃ p q : ℂ, p ≠ q ∧ segment ℝ p q ⊆ K ∧
+      ∃ U : Set ℂ, IsOpen U ∧ (K ∩ U).Nonempty ∧ K ∩ U ⊆ segment ℝ p q := by
+  obtain ⟨p, q, hpq, hseg⟩ := hK.exists_segment_of_coveredByLines hline
+  exact ⟨p, q, hpq, hseg, hline.exists_segment_patch hpq hseg⟩
 
 end TDCSG.CriticalRadius
 
