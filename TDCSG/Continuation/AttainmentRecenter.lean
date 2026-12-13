@@ -52,16 +52,30 @@ private theorem mem_center (l : Letter) (h : ‖x - l.center‖ ≤ r) : x ∈ c
   have hm := mem_closedBall.mpr (by rwa [dist_eq_norm] : dist x l.center ≤ r)
   cases l <;> first | exact Or.inl hm | exact Or.inr hm
 
-private theorem strict_correction (hn : 3 ≤ n) (hδ : 0 < δ)
+/-- The recentering argument uses strict letters, composition and reversal of
+translations. It also applies to enlarged domains satisfying these rules. -/
+structure RecenterRules (n : ℕ) (r : ℝ) (D : (ℂ → ℂ) → Set ℂ) : Prop where
+  strict : ∀ {g x}, x ∈ strictDomain n r g → x ∈ D g
+  comp : ∀ {g f x}, x ∈ D g → g x ∈ D f → x ∈ D (f ∘ g)
+  sub : ∀ {x v}, x - v ∈ D (fun z ↦ z + v) → x ∈ D (fun z ↦ z - v)
+
+namespace RecenterRules
+
+variable {D : (ℂ → ℂ) → Set ℂ} (hd : RecenterRules n r D)
+
+include hd
+
+private theorem correction (hn : 3 ≤ n) (hδ : 0 < δ)
     (hv : (2 * n + 1 : ℝ) * ‖v‖ ≤ δ)
     (hs : ∀ k : ℕ, ∀ z ∈ closedUnion (1 + 5 * δ),
-      z ∈ strictDomain n r (fun w ↦ w + Letter.factor n .a ^ k * v))
+      z ∈ D (fun w ↦ w + Letter.factor n .a ^ k * v))
     (l : Letter) (hx : ‖x - l.center‖ ≤ 1 + δ) (hy : ‖x + y - l.center‖ ≤ 1 + δ)
-    (hc : Correction n v y) : x ∈ strictDomain n r (fun z ↦ z + y) := by
+    (hc : Correction n v y) : x ∈ D (fun z ↦ z + y) := by
   let u := x - l.center
   let a (i : Fin n) := Letter.factor n .a ^ (i : ℕ) * v
-  let P (p : ℂ) := x ∈ strictDomain n r (fun z ↦ z + (p - u))
+  let P (p : ℂ) := x ∈ D (fun z ↦ z + (p - u))
   have hi : P u := by
+    apply hd.strict
     refine ⟨r - 1, by linarith, [], ?_, trivial⟩
     funext z
     simp [globalWord]
@@ -78,13 +92,13 @@ private theorem strict_correction (hn : 3 ≤ n) (hδ : 0 < δ)
       rw [sub_right_comm, he]
       linarith [norm_sub_le p (a i), ha i]
     constructor
-    · convert strict_comp hp (hs i _ h₁) using 2
+    · convert hd.comp hp (hs i _ h₁) using 2
       funext z
       simp only [a, Function.comp_apply]
       abel
-    · have hm : x + (p - u) ∈ strictDomain n r (fun z ↦ z - a i) :=
-        strict_sub (hs i _ h₂)
-      convert strict_comp hp hm using 2
+    · have hm : x + (p - u) ∈ D (fun z ↦ z - a i) :=
+        hd.sub (hs i _ h₂)
+      convert hd.comp hp hm using 2
       funext z
       simp only [Function.comp_apply]
       abel
@@ -96,16 +110,17 @@ private theorem strict_correction (hn : 3 ≤ n) (hδ : 0 < δ)
   have hp := bounded_lattice_walk (norm_nonneg v) ha P step b u hi hx hb
   simpa only [P, ← he', add_sub_cancel_left] using hp
 
-private theorem strict_corrected_word (hn : 3 ≤ n) (hδ : 0 < δ) (hr : 1 + δ < r)
+private theorem corrected_word (hn : 3 ≤ n) (hδ : 0 < δ) (hr : 1 + δ < r)
     (hv : 0 < ‖v‖) (hb : (2 * n + 1 : ℝ) * ‖v‖ ≤ δ)
     (hs : ∀ k : ℕ, ∀ z ∈ closedUnion (1 + 5 * δ),
-      z ∈ strictDomain n r (fun w ↦ w + Letter.factor n .a ^ k * v))
+      z ∈ D (fun w ↦ w + Letter.factor n .a ^ k * v))
     (hx : ‖x‖ ≤ δ) (w : List Letter) :
     ∃ c, Correction n v c ∧ ‖globalWord n w x + c‖ ≤ δ ∧
-      x ∈ strictDomain n r (fun z ↦ globalWord n w z + c) := by
+      x ∈ D (fun z ↦ globalWord n w z + c) := by
   induction w using List.reverseRecOn with
   | nil =>
-    refine ⟨0, .zero, by simpa [globalWord], 1 + δ, hr, [], ?_, trivial⟩
+    refine ⟨0, .zero, by simpa [globalWord], hd.strict ?_⟩
+    refine ⟨1 + δ, hr, [], ?_, trivial⟩
     funext z
     simp [globalWord]
   | append_singleton w l ih =>
@@ -113,23 +128,38 @@ private theorem strict_corrected_word (hn : 3 ≤ n) (hδ : 0 < δ) (hr : 1 + δ
     let p := globalWord n w x + c
     have hl : p ∈ closedBall l.center (1 + δ) :=
       mem_closedBall.mpr (by rw [dist_eq_norm]; exact near_center l hp)
-    have ha : p ∈ strictDomain n r (l.glob n) := ⟨_, hr, [l], rfl, hl, hl, trivial⟩
-    obtain ⟨d, hd, hm⟩ := Correction.exists_near hn hv (l.glob n p)
+    have ha : p ∈ D (l.glob n) := hd.strict ⟨_, hr, [l], rfl, hl, hl, trivial⟩
+    obtain ⟨d, hd', hm⟩ := Correction.exists_near hn hv (l.glob n p)
     have hsmall : ‖l.glob n p + d‖ ≤ δ := by
       have hn' : (3 : ℝ) ≤ n := by exact_mod_cast hn
       nlinarith
     have hk : ‖l.glob n p - l.center‖ ≤ 1 + δ := by
       rw [← dist_eq_norm, l.dist_glob]
       exact hl
-    have ht := strict_correction hn hδ hb hs l hk (near_center l hsmall) hd
+    have ht := hd.correction hn hδ hb hs l hk (near_center l hsmall) hd'
     have he (z : ℂ) : globalWord n (w ++ [l]) z + (l.factor n * c + d) =
         l.glob n (globalWord n w z + c) + d := by
       rw [globalWord_append]
       simp only [globalWord, Letter.glob]
       ring
-    refine ⟨_, (hc.turn hn l).add hd, by rw [he]; exact hsmall, ?_⟩
+    refine ⟨_, (hc.turn hn l).add hd', by rw [he]; exact hsmall, ?_⟩
     simp only [he]
-    exact strict_comp (strict_comp hg ha) ht
+    exact hd.comp (hd.comp hg ha) ht
+
+/-- A single sufficiently small step in all rotated directions suffices to
+realize all represented motions between small endpoints. -/
+theorem of_small_endpoints (hn : 3 ≤ n) (hδ : 0 < δ) (hr : 1 + δ < r)
+    (hv : 0 < ‖v‖) (hb : (2 * n + 1 : ℝ) * ‖v‖ ≤ δ)
+    (ht : ∀ k : ℕ, ∀ z ∈ closedUnion (1 + 5 * δ),
+      z ∈ D (fun w ↦ w + Letter.factor n .a ^ k * v))
+    (hg : ∃ w, globalWord n w = g) (hx : ‖x‖ ≤ δ) (hy : ‖g x‖ ≤ δ) : x ∈ D g := by
+  obtain ⟨w, rfl⟩ := hg
+  obtain ⟨c, hc, hp, ha⟩ := hd.corrected_word hn hδ hr hv hb ht hx w
+  have he : ‖globalWord n w x + c + -c‖ ≤ δ := by simpa
+  have hk := hd.correction hn hδ hb ht .a (near_center .a hp) (near_center .a he) hc.neg
+  simpa only [Function.comp_def, add_neg_cancel_right] using hd.comp ha hk
+
+end RecenterRules
 
 /-- Small translations on both thickened disks let any represented global motion connect
 two sufficiently small endpoints, with strict activation at every step. -/
@@ -139,13 +169,10 @@ theorem strict_of_small_endpoints (hn : 3 ≤ n) (hδ : 0 < δ) (hr : 1 + δ < r
         z ∈ strictDomain n r (fun w ↦ w + Letter.factor n .a ^ k * v))
     (hg : ∃ w, globalWord n w = g) (hx : ‖x‖ ≤ δ) (hy : ‖g x‖ ≤ δ) :
     x ∈ strictDomain n r g := by
-  obtain ⟨w, rfl⟩ := hg
   obtain ⟨v, hv, hb, ht⟩ := hs (δ / (2 * n + 1)) (by positivity)
   have hv' := (lt_div_iff₀' (by positivity : (0 : ℝ) < 2 * n + 1)).mp hb
-  obtain ⟨c, hc, hp, ha⟩ := strict_corrected_word hn hδ hr hv hv'.le ht hx w
-  have he : ‖globalWord n w x + c + -c‖ ≤ δ := by simpa
-  have hk := strict_correction hn hδ hv'.le ht .a (near_center .a hp) (near_center .a he) hc.neg
-  simpa only [Function.comp_def, add_neg_cancel_right] using strict_comp ha hk
+  have hd : RecenterRules n r (strictDomain n r) := ⟨id, strict_comp, strict_sub⟩
+  exact hd.of_small_endpoints hn hδ hr hv hv'.le ht hg hx hy
 
 end TDCSG.Continuation
 
