@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude Opus 5.5
 -/
 import VersoManual
+import TDCSGBlueprint.PinnedRevision
 
 /-!
 # Links to a dependency's sources at its pinned revision
@@ -13,7 +14,7 @@ import VersoManual
 root). The site is built from exactly that revision, so the link shows the files, and their
 headers, that went into it. The manifest is the nearest `lake-manifest.json` above the chapter's
 source file, read when the chapter is elaborated; a package missing from it, or not a Git
-dependency on GitHub pinned to a full commit hash, is an error.
+dependency on GitHub pinned to a full commit hash, is an error (`treeUrl`).
 -/
 
 namespace TDCSGBlueprint.PinnedSource
@@ -27,25 +28,6 @@ structure PinnedSourceArgs where
 
 instance {m} [Monad m] [MonadError m] : FromArgs PinnedSourceArgs m where
   fromArgs := PinnedSourceArgs.mk <$> .positional `package (ValDesc.string.as "package name")
-
-/-- The address of the source tree of `package` at the revision that `manifest`, the text of a
-`lake-manifest.json`, pins for it. -/
-def treeUrl (manifest package : String) : Except String String := do
-  let json ← Json.parse manifest
-  let packages ← json.getObjValAs? (Array Json) "packages"
-  let some entry := packages.find? fun p ↦ (p.getObjValAs? String "name").toOption == some package
-    | throw s!"lake-manifest.json has no package {package}"
-  let url ← entry.getObjValAs? String "url"
-  let rev ← entry.getObjValAs? String "rev"
-  let url := if url.endsWith ".git" then (url.dropEnd 4).toString else url
-  unless url.startsWith "https://github.com/" do
-    throw s!"the package {package} is not a Git dependency on GitHub: {url}"
-  unless rev.length == 40 && rev.all fun c ↦ c.isDigit || ('a' ≤ c && c ≤ 'f') do
-    throw s!"the package {package} is not pinned to a full commit hash: {rev}"
-  let dir := match entry.getObjValAs? String "subDir" with
-    | .ok d => if d.isEmpty then "" else "/" ++ d
-    | .error _ => ""
-  return s!"{url}/tree/{rev}{dir}"
 
 /-- The nearest `lake-manifest.json` in `dir` or a folder above it. -/
 partial def findManifest (dir : System.FilePath) : IO (Option System.FilePath) := do
