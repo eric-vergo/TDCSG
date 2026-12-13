@@ -652,13 +652,17 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Folded coordinates](angular-localization.md) ·
    [Positive returns](positive-returns.md)
 
-5. **Two-sided stability of moving disks.** Can every finite pattern of
-   pass and fail tests on closed disks with algebraic centres and common
-   radius $s$ be realized at a transcendental radius $R$ whenever it
-   occurs arbitrarily close to $R$? After merging duplicate tests,
-   take a limiting witness. At most two circles pass through it.
-   To pass both tests strictly move towards the midpoint of the centres,
-   and to fail both move away from it. For a pass at $a$ and a failure
+5. **Formalize two-sided stability of moving disks in Lean.** The
+   [written argument](strict-regions.md#extending-above-the-critical-radius)
+   treats both moving and fixed radii. First formalize the case of
+   closed disks with algebraic centres and common radius $s$. Prove
+   that every finite pattern of passes and failures occurring arbitrarily
+   close to a transcendental radius $R$ also occurs at $R$. Merge
+   duplicate tests. If all tests fail, a distant witness suffices.
+   Otherwise take a limiting witness in a bounded disk. At most two
+   circles pass through it.
+   To pass both tests strictly, move towards the midpoint of the centres.
+   To fail both, move away from it. For a pass at $a$ and a failure
    at $b$, move a little in direction $a-b$. At a point equidistant
    from $a$ and $b$ this decreases the first squared distance and
    increases the second to first order. Other strict comparisons persist.
