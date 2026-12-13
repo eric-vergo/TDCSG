@@ -213,3 +213,157 @@ supported on it would violate (2).
 These conclusions concern exact relations. They do not exclude a
 sequence of changing algebraic constants converging to a transcendental
 partial sum of widths.
+
+## Algebraic thresholds at a jump of any size in cycle rank
+
+The following application is a written proof outside Lean. Use the
+[finite interval graph and threshold function](interval-deformation.md#local-minima-of-the-radius-as-the-offset-varies)
+there. The shifts and the offsets $h_i$ of the labels are real algebraic.
+Write $f(u)$ for the least radius permitting an infinite component at
+transverse offset $u$. Assume this radius is finite at some offset, so
+it is finite, positive and attained at every offset. Write $x_u$ for the
+outward endpoint vector at $(f(u),u)$. The two entries on an active label
+$i$ are both $sqrt{f(u)^2-(u+h_i)^2}$. Let $c_u$ be the rational rank of
+the signed traversal counts of cycles admitting a positive interval of
+translations at $x_u$.
+
+**Theorem.** Suppose $c_u=c_a+k$ on an open interval immediately to
+one side of $a$, for any integer $k>0$. Then $a$ and $f(a)$ are both
+algebraic. More generally the conclusion holds if there is a sequence
+$u	o a$ with $c_u>c_a$ for which only finitely many modules of
+positive-width cycles occur. Here the module is the span of the
+cycle columns over the group ring of the shifts, computed at a
+sufficiently small positive erosion of $x_u$.
+
+This extends the
+[argument for a jump of one](interval-deformation.md#algebraic-offsets-at-a-change-of-one-in-cycle-rank).
+The point $a$ need not be a local minimum, and ties between translated
+endpoints are allowed.
+
+### Selecting two relations
+
+If there is a singleton label at $a$, then $a=sigma f(a)-h_j$ for
+some $j$ and $sigma=pm1$. Delete all singleton labels. A tail of
+an injective ray survives, and the threshold at $a$ stays the same.
+The remaining graph gives a positive algebraic sum of widths by the
+[endpoint count](interval-deformation.md#the-integer-that-decreases),
+which uses only finiteness below the threshold at that offset. Along
+$u=sigma r-h_j$ each squared width in this sum is
+$-2sigma(h_i-h_j)r-(h_i-h_j)^2$. Every such affine function has
+positive slope since it is positive at $r=f(a)$. Thus the equation
+isolates $f(a)$ in a semialgebraic set over $K$, proving $f(a)in K$
+and then $ain K$.
+
+Otherwise the list of positive labels stays fixed near $a$ by
+continuity of $f$. Omit empty labels. On an adjacent interval of
+constant rank, after shortening it, a
+[single cycle module](interval-deformation.md#one-formula-for-the-cycles)
+works throughout. That argument uses just constancy of rank, since
+the module at each threshold can be computed in a fixed small erosion
+throughout a neighborhood of that threshold on the interval. In the
+sequence version, pass to a subsequence with a single module and a
+single rank $c_a+k$, $k>0$.
+
+Choose a cutoff $M$ bounding all finite component sizes at $x_a$ for
+every choice of open and closed endpoints. Let $H_M$ integrate the
+reciprocal of component size on components larger than $M$, using zero
+on infinite ones. Let $F_M$ be total vertex length minus total edge
+length minus the reciprocal-size integral on components of size at
+most $M$. Use the
+[functions of moving endpoints](interval-deformation.md#moving-endpoints-and-two-component-cutoffs)
+$$
+ B^-(w)=D(w-arepsilonmathbf1)+2arepsilon c_a,qquad
+ A(w)=F_M(w)+B^-(w),
+$$
+where $D$ is total discarded length and $arepsilon>0$ is a fixed
+small rational erosion preserving rank $c_a$ near $x_a$. Let $B^+$
+be the [determinant formula](interval-cycle-rank.md#a-fixed-module-and-its-width)
+for the single module along the sequence, and set $G=B^+-B^-$.
+
+For each selected $u$ sufficiently close to $a$, take generic finite
+systems tending to $x_u$ of rank exactly $c_a+k$. These exist by
+small strict erosion and a still smaller generic perturbation keeping
+a basis of positive cycles. Near $x_u$ the function $B^+$ gives $D$
+on these approximations. Indeed a fixed sufficiently small erosion
+at $x_u$ computes that module locally, and on the approximations
+the entire erosion down to it has the same rank. The determinant
+formula undoes the erosion by adding twice its size times the rank.
+Thus on the approximations, locally,
+$$
+                 G=D-B^-,qquad H_M=A+G .                       	ag{7}
+$$
+The second identity passes to $x_u$ and then $x_a$ by continuity.
+We have $H_M(x_a)=A(x_a)=0$, hence $G(x_a)=0$.
+
+On the approximations the coordinate derivatives of $G$ are
+nonnegative integers by the comparison of discarded lengths at two
+erosions. They sum to $2k$ by uniform erosion. Those of $H_M$ are
+nonpositive integers with sum at most $-2$ by
+[the endpoint and diagram counts](interval-deformation.md#period-ranks-in-the-diagram-of-large-components),
+using equations (2) and (5) there. Thus $-partial A$ dominates
+$partial G$ coordinatewise and has strictly larger total.
+
+Both $A$ and $G$ use fixed finite lists of affine formulas with
+algebraic constants. Select the same pair of formulas along a
+subsequence of approximations for each $u$, then along a subsequence
+of offsets. The formulas give the values at the selected $x_u$ and
+at $x_a$ by continuity. Group the two ends of every label and all
+labels of the same height together. Writing $b_i(u)$ for the
+distinct-height widths, we obtain
+$$
+ egin{aligned}
+    G(x_u)&=sum_i p_iigl(b_i(u)-b_i(a)igr),\
+    A(x_u)&=-sum_i n_iigl(b_i(u)-b_i(a)igr),
+ end{aligned}
+$$
+where $0le p_ile n_i$ are integers, $sum_i p_i=2k$ and
+$sum_i n_ige 2k+2$. The vanishing of the formulas at $x_a$ gives
+both $sum_i p_i b_i(a)in K$ and $sum_i n_i b_i(a)in K$.
+
+### Proportionality forces a negative count
+
+At each selected $x_u$ the extra discarded length $G(x_u)$ is strictly
+positive. Fix $u$ and choose $0<delta<arepsilon$ so that $c_a+k$
+independent cycles survive erosion of $x_u$ by $2delta$. Erosion by
+$delta$ preserves that rank on sufficiently close approximations.
+All $c_a+k$ positive discarded widths there exceed $2delta$, by the
+[erosion rule](interval-cycle-rank.md#fundamental-cycles-in-a-uniformly-finite-graph).
+The function $B^-$ counts just the $c_a$ widths exceeding
+$2arepsilon$, so $G(x_u)ge2kdelta$ by continuity.
+
+Suppose $f(a)$ is transcendental. Applying (2) at $x_a$ gives
+$n_i=lambda p_i$ for every $i$, with
+$lambda=(sum_i n_i)/(2k)>1$. Consequently (7) yields
+$$
+                 H_M(x_u)=(1-lambda)G(x_u)<0 ,
+$$
+contradicting nonnegativity. Thus $f(a)$ is algebraic. With this
+radius fixed, $sum_i p_isqrt{f(a)^2-(u+h_i)^2}$ is strictly concave
+near $a$, since every width has negative second derivative and some
+$p_i>0$. Its value at $a$ is algebraic, so its level set near $a$
+has at most two points and is semialgebraic over $K$ on a sufficiently
+small interval with algebraic endpoints. Hence $a$ is algebraic.
+
+## Accumulation near a transcendental local minimum
+
+Let $z$ be a local minimum of $f$ with $f(z)$ transcendental. On every
+[descending side](interval-deformation.md#the-cycle-rank-must-change-on-the-descending-side)
+there are offsets $a$ arbitrarily close to $z$ with **both $a$ and
+$f(a)$ algebraic**. This follows without a bound on the excess of
+multiplicity over period rank.
+
+Indeed, near $z$ on that side the ranks are strictly greater than $c_z$
+and are constant on no whole adjacent interval, by the linked result.
+There are finitely many possible ranks, bounded by the number of edge
+types. Take the largest rank occurring arbitrarily close to $z$ on
+the side and shorten the interval so that no larger rank occurs.
+Its locus is open there by persistence of positive-width cycles.
+Choose offsets in this locus tending to $z$. The nearer endpoint of
+each corresponding maximal open interval lies strictly between the
+chosen offset and $z$, since the locus contains no entire interval
+adjacent to $z$. At that endpoint the rank is strictly lower. Apply
+the jump theorem to these endpoints, which tend to $z$.
+
+The theorem allows infinitely many different modules to occur along
+the selected intervals. Algebraicity of the accumulating thresholds
+does not imply algebraicity of their limit.
