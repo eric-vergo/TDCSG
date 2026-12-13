@@ -6,6 +6,7 @@ module
 
 public import TDCSG.Family.FrameSet
 import TDCSG.CriticalRadius.FrameTileConverse
+import TDCSG.Family.RepeatWord
 
 /-!
 # Small translation words in infinite disk groups
@@ -46,15 +47,6 @@ theorem globalWord_append (n : ℕ) (w v : List Letter) (z : ℂ) :
   | nil => rfl
   | cons l w ih => exact ih (l.glob n z)
 
-private theorem wordValid_append_self_iff {n : ℕ} {r : ℝ} {w v : List Letter} {z : ℂ} :
-    WordValid n r (w ++ v) z z ↔
-      WordValid n r w z z ∧ WordValid n r v (globalWord n w z) (globalWord n w z) := by
-  induction w generalizing z with
-  | nil => simp [WordValid, globalWord]
-  | cons l w ih =>
-    simp only [List.cons_append, WordValid, globalWord, ih]
-    tauto
-
 /-- Reversing the order and inverting every letter undoes the global word. -/
 theorem globalWord_reverse_inverse (n : ℕ) (w : List Letter) (z : ℂ) :
     globalWord n (w.reverse.map inverseLetter) (globalWord n w z) = z := by
@@ -74,7 +66,7 @@ theorem wordValid_reverse_inverse {n : ℕ} {r : ℝ} {w : List Letter} {z : ℂ
   | nil => trivial
   | cons l w ih =>
     obtain ⟨hz, _, hw⟩ := hw
-    rw [List.reverse_cons, List.map_append, wordValid_append_self_iff]
+    rw [List.reverse_cons, List.map_append, wordValid_append_iff]
     refine ⟨ih hw, ?_⟩
     change WordValid n r [inverseLetter l]
       (globalWord n (w.reverse.map inverseLetter) (globalWord n w (l.glob n z)))
@@ -109,7 +101,7 @@ theorem exists_small_translation_word {n : ℕ} {r : ℝ} (hr : Infinite (GG n n
   obtain ⟨g, hgv, hgg, _⟩ := exists_word_of_reachableFrame hg
   refine ⟨globalWord n f p, u * t, f.reverse.map inverseLetter ++ g, mul_ne_zero hune htne,
     by simpa only [norm_mul, hunorm, one_mul] using htlt, ?_, ?_⟩
-  · refine wordValid_append_self_iff.2 ⟨wordValid_reverse_inverse hfv, ?_⟩
+  · refine (wordValid_append_iff _ _ _).2 ⟨wordValid_reverse_inverse hfv, ?_⟩
     rwa [globalWord_reverse_inverse]
   · intro z
     obtain ⟨y, hy⟩ : ∃ y, globalWord n f y = z := by
