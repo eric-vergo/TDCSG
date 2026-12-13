@@ -98,8 +98,8 @@ private theorem active_deform_iff_mem_movingIcc (D : ℝ →ₗ[ℚ] ℝ) (t : �
   simp [Active, deform, movingIcc]
 
 /-- Under inward deformation, the truncated reciprocal weight has a moving integral. -/
-theorem hasMovingIntegral_truncated_deform [Finite κ] (hD : G.Inward D)
-    (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) (i : ι) (M : ℕ) :
+theorem WeakInward.hasMovingIntegral_truncated_deform {G : IntervalSystem ι κ} [Finite κ]
+    (hD : G.WeakInward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) (i : ι) (M : ℕ) :
     HasMovingIntegral D (fun t x ↦ (G.deform D t).truncated M 0 (i, x)) := by
   classical
   obtain ⟨F, hF, hroot, halg, _, hshape⟩ := G.exists_finite_shape_test_deform D ha i M
@@ -117,8 +117,8 @@ theorem hasMovingIntegral_truncated_deform [Finite κ] (hD : G.Inward D)
   · intro t x s y htests
     have hactive (p : ι × ℝ) (hp : p ∈ F) :
         (G.deform D t).Active 0 (move x p) ↔ (G.deform D s).Active 0 (move y p) := by
-      rw [G.active_deform_move_iff_mem_movingIcc hD t x p (halg p hp),
-        G.active_deform_move_iff_mem_movingIcc hD s y p (halg p hp)]
+      rw [hD.active_deform_move_iff_mem_movingIcc t x p (halg p hp),
+        hD.active_deform_move_iff_mem_movingIcc s y p (halg p hp)]
       exact htests (endpoints p) (mem_image_of_mem endpoints hp)
     have hroot' : (G.deform D t).Active 0 (i, x) ↔ (G.deform D s).Active 0 (i, y) := by
       simpa only [move, zero_add] using hactive (i, 0) hroot
@@ -131,6 +131,12 @@ theorem hasMovingIntegral_truncated_deform [Finite κ] (hD : G.Inward D)
         hs (((G.deform D s).small_iff_of_shape_eq
           (hshape s y t x (fun p hp ↦ (hactive p hp).symm) h)).1 h)
       simp [truncated, hs, hs']
+
+/-- The truncated integral for strictly inward velocities. -/
+theorem hasMovingIntegral_truncated_deform [Finite κ] (hD : G.Inward D)
+    (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) (i : ι) (M : ℕ) :
+    HasMovingIntegral D (fun t x ↦ (G.deform D t).truncated M 0 (i, x)) :=
+  hD.weak.hasMovingIntegral_truncated_deform ha i M
 
 /-- The truncated reciprocal weight has a moving integral for each label. -/
 theorem hasMovingIntegral_truncated [Finite κ] (hD : G.Velocity D)

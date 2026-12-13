@@ -41,7 +41,7 @@ theorem truncated_le_weight (M : ℕ) (t : ℝ) (v : ι × ℝ) :
   · exact le_rfl
   · exact G.weight_nonneg t v
 
-private theorem weight_sub_truncated_le (hD : G.Inward D) (M : ℕ) {t : ℝ} (ht : 0 ≤ t)
+private theorem weight_sub_truncated_le (hD : G.WeakInward D) (M : ℕ) {t : ℝ} (ht : 0 ≤ t)
     (i : ι) (x : ℝ)
     (hfin : ((G.deform D t).comp ((G.deform D t).edges 0) (i, x)).Finite) :
     (G.deform D t).weight 0 (i, x) - (G.deform D t).truncated M 0 (i, x) ≤
@@ -50,9 +50,9 @@ private theorem weight_sub_truncated_le (hD : G.Inward D) (M : ℕ) {t : ℝ} (h
   by_cases hactive : (G.deform D t).Active 0 (i, x)
   · have hx : x ∈ Icc (G.lo i) (G.hi i) := by
       simp only [Active, deform, add_zero, sub_zero] at hactive
-      exact ⟨(le_add_of_nonneg_right (mul_nonneg ht (hD.lo i).le)).trans hactive.1,
+      exact ⟨(le_add_of_nonneg_right (mul_nonneg ht (hD.lo i))).trans hactive.1,
         hactive.2.trans (add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos ht
-          (hD.hi i).le))⟩
+          (hD.hi i)))⟩
     rw [indicator_of_mem hx]
     by_cases hsmall : (G.deform D t).Small 0 (i, x) M
     · simp only [truncated, ite_eq_left hsmall, sub_self]
@@ -87,11 +87,17 @@ private theorem exists_truncated_eq_weight (t : ℝ) :
     simp [truncated, hweight]
 
 /-- The reciprocal component weight is integrable at every deformation parameter. -/
-theorem integrable_weight_deform (hD : G.Inward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
-    (t : ℝ) (i : ι) : Integrable (fun x ↦ (G.deform D t).weight 0 (i, x)) := by
+theorem WeakInward.integrable_weight_deform {G : IntervalSystem ι κ}
+    (hD : G.WeakInward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) (t : ℝ) (i : ι) :
+    Integrable (fun x ↦ (G.deform D t).weight 0 (i, x)) := by
   obtain ⟨M, hM⟩ := (G.deform D t).exists_truncated_eq_weight 0
   rw [← hM M le_rfl]
-  exact (G.hasMovingIntegral_truncated_deform hD ha i M).integrable t
+  exact (hD.hasMovingIntegral_truncated_deform ha i M).integrable t
+
+/-- Integrability of the reciprocal component weight for strictly inward velocities. -/
+theorem integrable_weight_deform (hD : G.Inward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
+    (t : ℝ) (i : ι) : Integrable (fun x ↦ (G.deform D t).weight 0 (i, x)) :=
+  hD.weak.integrable_weight_deform ha t i
 
 /-- At each parameter, the reciprocal component weight of a label is integrable. -/
 theorem integrable_weight (hD : G.Velocity D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
@@ -102,7 +108,7 @@ end
 
 variable [Fintype ι]
 
-private theorem integral_gap_le (hD : G.Inward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
+private theorem integral_gap_le (hD : G.WeakInward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
     (M : ℕ) {t : ℝ} (ht : 0 ≤ t)
     (hfin : ∀ v, ((G.deform D t).comp ((G.deform D t).edges 0) v).Finite) :
     (∑ i, ∫ x : ℝ, (G.deform D t).weight 0 (i, x)) -
@@ -110,8 +116,8 @@ private theorem integral_gap_le (hD : G.Inward D) (ha : ∀ e, IsAlgebraic ℚ (
       (∑ i, max (G.hi i - G.lo i) 0) * ((M : ℝ) + 1)⁻¹ := by
   rw [← Finset.sum_sub_distrib, Finset.sum_mul]
   refine Finset.sum_le_sum fun i _ ↦ ?_
-  have hw := G.integrable_weight_deform hD ha t i
-  have hm := (G.hasMovingIntegral_truncated_deform hD ha i M).integrable t
+  have hw := hD.integrable_weight_deform ha t i
+  have hm := (hD.hasMovingIntegral_truncated_deform ha i M).integrable t
   have hb : Integrable ((Icc (G.lo i) (G.hi i)).indicator (fun _ ↦ ((M : ℝ) + 1)⁻¹)) :=
     (integrable_indicator_iff measurableSet_Icc).2 (integrableOn_const measure_Icc_lt_top.ne)
   have h := integral_mono (hw.sub hm) hb fun x ↦
@@ -128,11 +134,12 @@ private theorem eventually_sum_integral_eq {f : ι → ℝ → ℝ → ℝ}
 
 variable [LinearOrder κ]
 
-/-- When every positive uniform erosion has finite components, a single truncation bound
-captures the full integral for all sufficiently small positive inward deformations. -/
-theorem eventually_integral_weight_eq_truncated_deform
-    (hD : G.Inward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
-    (hfin : ∀ t > 0, ∀ v, (G.comp (G.edges t) v).Finite) :
+/-- If components are finite under positive uniform erosion and positive weakly inward
+deformation, one truncation bound captures the full integral for all small positive deformations. -/
+theorem WeakInward.eventually_integral_weight_eq_truncated_deform {G : IntervalSystem ι κ}
+    (hD : G.WeakInward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
+    (hfin : ∀ t > 0, ∀ v, (G.comp (G.edges t) v).Finite)
+    (hdef : ∀ t > 0, ∀ v, ((G.deform D t).comp ((G.deform D t).edges 0) v).Finite) :
     ∃ M : ℕ, ∀ᶠ t in 𝓝[>] (0 : ℝ),
       (∑ i, ∫ x : ℝ, (G.deform D t).weight 0 (i, x)) =
         ∑ i, ∫ x : ℝ, (G.deform D t).truncated M 0 (i, x) := by
@@ -150,10 +157,10 @@ theorem eventually_integral_weight_eq_truncated_deform
     have htest' := htest t
     rw [heq] at hgt htest'
     rw [(G.deform D t).integral_tallyWith_eq_integral_weight G.prior ha
-      (hD.finite_comp_deform hfin ht) htest'] at hgt
+      (hdef t ht) htest'] at hgt
     exact hgt
   have hT (M : ℕ) : ∀ᶠ t in 𝓝[>] (0 : ℝ), T M t = T M 0 + t * D (T M 0) :=
-    (eventually_sum_integral_eq fun i ↦ G.hasMovingIntegral_truncated_deform hD ha i M).filter_mono
+    (eventually_sum_integral_eq fun i ↦ hD.hasMovingIntegral_truncated_deform ha i M).filter_mono
       nhdsWithin_le_nhds
   have haffine (a b : ℝ) :
       Tendsto (fun t : ℝ ↦ a + t * b) (𝓝[>] 0) (𝓝 a) := by
@@ -166,12 +173,12 @@ theorem eventually_integral_weight_eq_truncated_deform
   have hlower (M : ℕ) : T M 0 ≤ A := by
     refine le_of_tendsto_of_tendsto (hTlim M) hWlim (Eventually.of_forall fun t ↦ ?_)
     exact Finset.sum_le_sum fun i _ ↦
-      integral_mono ((G.hasMovingIntegral_truncated_deform hD ha i M).integrable t)
-        (G.integrable_weight_deform hD ha t i)
+      integral_mono ((hD.hasMovingIntegral_truncated_deform ha i M).integrable t)
+        (hD.integrable_weight_deform ha t i)
         (fun x ↦ (G.deform D t).truncated_le_weight M 0 (i, x))
   have hupper (M : ℕ) : A - T M 0 ≤ C * ((M : ℝ) + 1)⁻¹ :=
     le_of_tendsto (hWlim.sub (hTlim M)) <| hpos.mono fun t ht ↦
-      G.integral_gap_le hD ha M ht.le (hD.finite_comp_deform hfin ht)
+      G.integral_gap_le hD ha M ht.le (hdef t ht)
   obtain ⟨M₀, hM₀⟩ := (G.deform D 0).exists_truncated_eq_weight 0
   have hstable (M : ℕ) (hM : M₀ ≤ M) : T M 0 = T M₀ 0 := by
     simp only [T, hM₀ M hM, hM₀ M₀ le_rfl]
@@ -189,6 +196,16 @@ theorem eventually_integral_weight_eq_truncated_deform
   filter_upwards [hW, hT M₀] with t hw ht
   change W t = T M₀ t
   rw [hw, ht, heq]
+
+/-- For strictly inward velocities, finiteness after positive uniform erosion suffices. -/
+theorem eventually_integral_weight_eq_truncated_deform
+    (hD : G.Inward D) (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
+    (hfin : ∀ t > 0, ∀ v, (G.comp (G.edges t) v).Finite) :
+    ∃ M : ℕ, ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      (∑ i, ∫ x : ℝ, (G.deform D t).weight 0 (i, x)) =
+        ∑ i, ∫ x : ℝ, (G.deform D t).truncated M 0 (i, x) :=
+  hD.weak.eventually_integral_weight_eq_truncated_deform ha hfin fun _ ht ↦
+    hD.finite_comp_deform hfin ht
 
 /-- When all components are finite at positive parameters, a single truncation bound
 captures the full integral for all sufficiently small positive parameters. -/

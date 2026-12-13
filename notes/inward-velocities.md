@@ -3,15 +3,15 @@
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 The [Lean persistence theorem](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
-`exists_pos_infinite_component_of_inward` allows different speeds at
-every endpoint. It assumes algebraic shifts and a
+`exists_pos_infinite_component_of_weakInward` allows different speeds at
+every endpoint, including zero. It assumes algebraic shifts and a
 [rational-linear velocity map](../TDCSG/CriticalRadius/IntervalInward.lean)
 that vanishes on all real algebraic numbers. The proof below also works
 for arbitrary real shifts when the map vanishes on those shifts.
 The [equal-speed theorem](../TDCSG/CriticalRadius/IntervalPersistence.lean)
 is the case with lower velocities $1$ and upper velocities $-1$.
 
-The sign conditions give a [positive width relation](#positive-width-relation)
+Strict signs give a [positive width relation](#positive-width-relation)
 for critical slices, including the nonzero algebraic value used in the
 [odd-degree argument](affine-height.md#odd-degree-over-the-radius).
 
@@ -27,25 +27,30 @@ with reversed bounds is empty.
 Write $G^t$ for the uniform erosion with windows $[\ell_i+t,u_i-t]$.
 Suppose a single $\mathbb Q$-linear map $D:\mathbb R\to\mathbb R$ satisfies
 $$
- D(s_e)=0,\qquad D(\ell_i)>0,\qquad D(u_i)<0 .
+ D(s_e)=0,\qquad D(\ell_i)\ge0,\qquad D(u_i)\le0 .
 $$
 Put $F_\tau(z)=z+\tau D(z)$ and let $H_\tau$ use windows
 $[F_\tau(\ell_i),F_\tau(u_i)]$ with the same shifts.
 
-**Theorem.** If $G^0=H_0$ has an infinite component, then some $G^t$
-with $t>0$ has an infinite component. Equivalently, $H_\tau$ has an
-infinite component for all sufficiently small $\tau>0$.
+**Weakly inward velocities.** If $G^0=H_0$ has an infinite component,
+then $H_\tau$ has an infinite component for some $\tau>0$, hence for all
+sufficiently small $\tau>0$ by nesting. The conclusion concerns the
+specified deformation, which may fix some windows.
 
-Indeed, let $m,M$ be the minimum and maximum of the finitely many
-positive speeds $D(\ell_i),-D(u_i)$, assuming there is at least one
-label. Then
-$$
-                     G^{M\tau}\subseteq H_\tau\subseteq G^{m\tau}
-                     \quad(\tau>0).
-$$
-This proves the equivalence by inclusion. For a contradiction assume
-every $G^t$ with $t>0$ has only finite components. This also covers
-every $H_\tau$ with $\tau>0$.
+**Strictly inward velocities.** If $D(\ell_i)>0$ and $D(u_i)<0$ for all
+$i$, an infinite component at zero implies an infinite component in
+some $G^t$ with $t>0$. This is `exists_pos_infinite_component_of_inward`.
+Indeed the minimum $m$ of the finitely many inward speeds
+$D(\ell_i),-D(u_i)$ is positive, so $H_\tau\subseteq G^{m\tau}$.
+The existence of a component ensures there is at least one label.
+
+To prove the weak statement by contradiction, assume that every
+$H_\tau$ with $\tau>0$ has only finite components. For each fixed
+$t>0$ the **reverse inclusion** $G^t\subseteq H_\tau$ holds for all
+sufficiently small positive $\tau$. Each endpoint moves a distance
+less than $t$ by continuity, and there are finitely many endpoints.
+Thus all components of $G^t$ are finite as well. This direction of
+inclusion works even when a speed vanishes.
 
 We use two facts about $F_\tau$. It fixes all signed sums of shifts, so
 $F_\tau(z-d)=F_\tau(z)-d$ for each such offset $d$. On any fixed finite
@@ -90,8 +95,24 @@ $$
      &\iff x\ge F_\tau(c_e) &&(0<\tau\text{ sufficiently small}).
 \end{aligned} \tag{1}
 $$
-The no-discard case transfers to every $H_\tau$ with $\tau>0$ by
-inclusion in $G^{m\tau}$ and the fixed priority.
+If no positive uniform erosion has a discard of type $e$, there is one
+further possibility in the weak case. A discard in $H_\tau$ lies in
+$G^0$ together with its earlier path, by nesting. If $x<U_e$, set
+$\varepsilon=(U_e-x)/2>0$. Translate the occurrence and path to the
+right by $\varepsilon$. All lower tests now have at least
+$\varepsilon$ clearance. Each earlier occurrence started with upper
+clearance at least $U_e-x=2\varepsilon$, so all upper tests still have
+at least $\varepsilon$ clearance. Priority is unchanged. This gives a
+discard in $G^\varepsilon$, a contradiction.
+
+Thus only $x=U_e$ can be discarded in this case. If it is discarded
+at some $\tau>0$, the same earlier path persists at every smaller
+positive parameter. For all sufficiently small such parameters the
+availability interval contains $U_e$ and lies in $[L_e,U_e]$, so
+$F_\tau(U_e)=U_e$. The discard set is then the stationary singleton
+$[F_\tau(U_e),F_\tau(U_e)]$. If there is no such discard the set is
+empty. The Lean theorem `WeakInward.kept_deform_cutoff` covers these
+cases as well as (1).
 
 Fix $e$. Describe a path joining the ends of $(e,x)$ relative to $x$.
 Write $(k,x+d)$ for a path vertex and $(f,x+d_f)$ for an occurrence
@@ -142,7 +163,7 @@ This proves discard, including at equality.
 Conversely, suppose $x<F_\tau(c_e)$ and an earlier witness exists in
 $H_\tau$. Each of its vertices satisfies
 $$
-              \ell_k-d < F_\tau(\ell_k-d)\le x < x_0-t_0 .
+              \ell_k-d \le F_\tau(\ell_k-d)\le x < x_0-t_0 .
 $$
 Thus translating the witness by $x_0-x$ meets every lower test in
 $G^{t_0}$. All upper tests there follow from the original priority and
@@ -154,7 +175,8 @@ bound for every competing path, regardless of its length.
 
 In Lean, `exists_cutoff` supplies the minimizing walk and the strict
 margin in (2). `Cutoff.discard_iff` and
-`Cutoff.eventually_discard_deform_iff` give the two tests in (1).
+`Cutoff.eventually_discard_deform_iff_of_weakInward` give the two
+tests in (1).
 The proof compares the vertex levels with $c_e$ and the upper tests
 with $U_e$ on the component reached using only earlier occurrences.
 This subset of $C$ contains every translated competing walk.
@@ -190,8 +212,8 @@ bounds the path lengths needed to test connectivity, hence only
 finitely many target labels and offsets occur per source label. For
 each pair, translation of the coordinate equates the sent and received
 integrals. The connectivity and size tests use finitely many translated
-intervals, and the tally uses (1), so these are bounded measurable
-functions of bounded support.
+intervals. The tally uses (1) and the possible singleton test. These
+are bounded measurable functions of bounded support.
 [Mass transport](../TDCSG/CriticalRadius/IntervalTransport.lean)
 
 Thus $W(\tau)$ is total window length minus total kept length. For a
@@ -199,8 +221,9 @@ type with a cutoff, its kept set is exactly
 $$
  [F_\tau(L_e),F_\tau(U_e)]\setminus [F_\tau(c_e),F_\tau(U_e)] .
 $$
-Otherwise it is the entire availability interval. Therefore there is
-a constant $a$ with $W(\tau)=F_\tau(a)$ near zero on the positive side.
+Otherwise the kept set is the entire availability interval, possibly
+with its upper endpoint removed. This does not change its length.
+Therefore there is a constant $a$ with $W(\tau)=F_\tau(a)$ near zero on the positive side.
 Indeed, order the finitely many intercepts. Each length is a sum of
 differences of consecutive moved endpoints, ignoring singleton cells.
 The same rational-linear rule holds for the signed sum. This uses the
@@ -237,24 +260,24 @@ $a=T_{N_0}(0)$. Both affine expressions therefore agree for all
 sufficiently small positive $\tau$.
 [Stabilization](../TDCSG/CriticalRadius/IntervalLimit.lean)
 
-Choose a finite connected set of more than $N_0$ vertices of the
-infinite component at zero, with coordinates $x+d$ relative to a
-root at $x$. The allowable root interval has bounds
-$$
-             p=\max(\ell_k-d),\qquad q=\min(u_k-d)
-$$
-over this set. We have $p\le x\le q$ and $D(p)>0>D(q)$, hence $p<q$.
-For small positive $\tau$ every root in the nonempty open interval
-$(F_\tau(p),F_\tau(q))$ carries the translated connected set. Its
-component is finite by assumption and has size greater than $N_0$.
-Thus the omitted reciprocal weight is positive on an interval and
-nonnegative everywhere, contradicting $W(\tau)=T_{N_0}(\tau)$. This
-proves persistence.
+We now choose the root **after** fixing $N_0$. In the infinite
+component at zero, at least one label $i$ occurs at infinitely many
+distinct coordinates. The finite activity tests for this label and
+bound $N_0$ have only finitely many endpoints $\ell_k-d,u_k-d$.
+Choose a vertex $(i,x)$ in the component avoiding all of them. In
+particular $(i,x)$ is active, since inactive vertices are isolated.
 
-The [Lean proof](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
-uses the same finite activity tests as the truncated weight. It finds an
-open interval preserving every test at the root, so a small component
-there would force the original component to be small as well.
+For all sufficiently small $\tau>0$, every $z\in(x,x+\tau)$ has the
+same activity tests in $H_\tau$ as $x$ had at zero. Indeed each test
+endpoint below $x$ stays below $x$ and each one above $x$ stays above
+$x+\tau$, by strict comparison at zero and continuity. This works even
+when a lower and an upper test coincide elsewhere. If the component
+of $(i,z)$ had at most $N_0$ vertices, the shape test would give the
+same bound at $(i,x)$, a contradiction. That component is finite by
+assumption, so the omitted reciprocal weight is positive throughout
+the open interval and nonnegative everywhere. This contradicts
+$W(\tau)=T_{N_0}(\tau)$ and proves
+[persistence](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean).
 
 ## Positive width relation
 
