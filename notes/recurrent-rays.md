@@ -339,6 +339,35 @@ closure of that ray even after deleting an arbitrary finite prefix.
 At a transcendental radius the opposite tails also evaluate into
 [disjoint strict physical orbits](../TDCSG/CriticalRadius/BridgeOrbit.lean).
 
+### Detours on the original ray
+
+At a transcendental critical radius, the bridge cut gives an
+[obstruction on the original ray](../TDCSG/CriticalRadius/BridgeBypass.lean).
+The cut determines an integer $m>0$ and a set $F$ of at most two
+offsets. With these fixed, choose any $B\ge 2m$, any finite set $G$
+of allowed offsets and any $\varepsilon>0$. For arbitrarily late
+$i$, the following hold.
+
+* Each $z\in a_i+F$ satisfies $|p-z|>R-\varepsilon$. The ray hits
+  $a_i+F$ at step $i+m$ and avoids it at $i$ and every $i+L$ with
+  $2m\le L\le B$.
+* For every such $L$, no path from $(a_i,c_i)$ to
+  $(a_{i+L},c_{i+L})$ uses only centres in $a_i+(G\setminus F)$.
+
+Take a bridge segment starting $m$ steps before the root on the
+strict negative tail. Measure the deleted centres relative to this
+start. A sufficiently close translated copy of the segment occurs
+arbitrarily late on the original ray. Since $G$ is finite, any offset
+in $G$ active at the copy is active at the limit. A permitted path
+would therefore translate back to one avoiding the bridge cut.
+
+This gives an algebraicity criterion. For each $m,F$, find a bound
+$B$, a finite set $G$ and a tolerance $\varepsilon>0$ such that on
+every sufficiently late block satisfying the first test, some landing
+time $L$ in the stated range admits a path using $a_i+(G\setminus F)$.
+The landing time may depend on $i$. The obstruction allows paths that
+need offsets outside any fixed finite set as the starting index varies.
+
 ## Open questions
 
 Can one choose a tripod and a finite set of labelled states so that

@@ -17,6 +17,7 @@ public import TDCSG.CriticalRadius.BlockSync
 public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.BoundedTransverseWalk
+public import TDCSG.CriticalRadius.BridgeBypass
 public import TDCSG.CriticalRadius.BridgeOrbit
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
