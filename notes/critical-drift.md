@@ -315,14 +315,16 @@ Consequently the span of the heights, the annihilator of $\ker F$,
 is one of a countable list of hyperplanes specified by $H$ and $p$ alone.
 Moreover there is a positive-area compact set $A$ in a single patch
 such that **all** displacements of paths between points of $A$ lie in
-$H\cap V$. This subgroup has an integer
-height proper jointly with planar norm.
+$H\cap V$. This subgroup has an integer height proper jointly with
+planar norm.
 
 ### A compact graph of logarithms
 
 Use the [density identities](planar-forest.md#the-exceptional-heights-for-area),
-discarding the saturated null sets where they may fail. Take a compact
-positive-area subset $A$ in a single patch on which the logarithms of
+discarding the saturated null sets where they may fail. Also discard all
+$\Lambda$-translates of the boundary circle, a countable union of null
+sets. Every closed switch path from a remaining position is strict. Take
+a compact positive-area subset $A$ in a single patch on which the logarithms of
 the $d-3$ densities $f_i$ are finite and continuous as functions on
 $A$, by Lusin's theorem. Put
 $$
