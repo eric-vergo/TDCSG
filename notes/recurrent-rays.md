@@ -117,6 +117,30 @@ translated to each other's starts while remaining strictly active and
 within the restriction. Preferred comparison then makes the aligned
 blocks agree.
 
+On a recurrent critical ray, [uniform synchronization together with a
+regular patch forces algebraicity](../TDCSG/CriticalRadius/SyncCosets.lean).
+Each small same-label displacement can then be realized by a bounded
+change of index at visits to that patch. The coset argument uses these
+realizations to obtain algebraicity. Hence [every preferred
+critical ray and every late-shift limit of one has disjoint limiting
+positive tails](../TDCSG/CriticalRadius/PreferredLimits.lean) if the
+critical radius is transcendental. This applies to the unrestricted
+graph and to the graph restricted to finitely many parallel lines.
+
+## Approach sides on parallel lines
+
+On finitely many parallel lines, sufficiently close translations
+approaching a limiting block run along the lines. Arbitrarily late
+approximations can avoid the zero translation by injectivity. Thus some
+side approaches each block arbitrarily closely. If two blocks with the
+same labelled endpoints approach from the same side, a translation of
+one block with smaller magnitude than an active translation of the
+other keeps the second block active by convexity. Comparison in both
+directions gives [at most two histories at any
+radius](../TDCSG/CriticalRadius/ParallelRejoin.lean). If the common
+starting centre is on the boundary, opposite approach sides would
+place it strictly inside the disk, so there is at most one history.
+
 ## A possible extension to arbitrary rays
 
 For a recurrent ray with uniform bounded synchronization, let $K$ be the

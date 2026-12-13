@@ -37,36 +37,46 @@ structure IsSwitchRayRestriction (S : Set ℂ) : Prop where
 theorem isSwitchRayRestriction_univ : IsSwitchRayRestriction (univ : Set ℂ) := by
   exact ⟨isClosed_univ, 1, one_pos, fun _ _ _ _ _ ↦ mem_univ _⟩
 
-/-- A finite family of parallel lines is an allowed restriction. -/
-theorem isSwitchRayRestriction_of_finite_heights (p V : ℂ) {H : Set ℝ} (hH : H.Finite) :
-    IsSwitchRayRestriction {z : ℂ | ((z - p) / V).im ∈ H} := by
+private theorem translated_height (p V x v : ℂ) :
+    ((x + v - p) / V).im = ((x - p) / V).im + (v / V).im := by
+  rw [show x + v - p = (x - p) + v by abel, add_div, add_im]
+
+/-- A sufficiently small translation between two centres on finitely many parallel lines
+has zero transverse component. -/
+theorem exists_translation_radius_of_finite_heights (p V : ℂ) {H : Set ℝ} (hH : H.Finite) :
+    ∃ ε > 0, ∀ {z v : ℂ}, ‖v‖ < ε → ((z - p) / V).im ∈ H →
+      ((z + v - p) / V).im ∈ H → (v / V).im = 0 := by
   let D : Set ℝ := ((fun x : ℝ × ℝ ↦ x.2 - x.1) '' (H ×ˢ H)) \ {0}
   have hD : D.Finite := ((hH.prod hH).image _).sdiff
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hD.isClosed.isOpen_compl 0 (by simp [D])
+  refine ⟨δ / (‖V⁻¹‖ + 1), by positivity, ?_⟩
+  intro z v hv hz hzv
+  by_contra hne
+  have hmem : (v / V).im ∈ D := by
+    refine ⟨⟨(_, _), ⟨hz, hzv⟩, ?_⟩, fun h ↦ hne (mem_singleton_iff.mp h)⟩
+    change ((z + v - p) / V).im - ((z - p) / V).im = (v / V).im
+    rw [translated_height, add_sub_cancel_left]
+  apply hball ?_ hmem
+  rw [mem_ball, Real.dist_eq, sub_zero]
+  refine (abs_im_le_norm _).trans_lt ?_
+  rw [div_eq_mul_inv, norm_mul]
+  calc
+    ‖v‖ * ‖V⁻¹‖ ≤ ‖v‖ * (‖V⁻¹‖ + 1) :=
+      mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (norm_nonneg _)
+    _ < δ := (lt_div_iff₀ (by positivity)).mp hv
+
+/-- A finite family of parallel lines is an allowed restriction. -/
+theorem isSwitchRayRestriction_of_finite_heights (p V : ℂ) {H : Set ℝ} (hH : H.Finite) :
+    IsSwitchRayRestriction {z : ℂ | ((z - p) / V).im ∈ H} := by
   have hheight_cont : Continuous (fun z : ℂ ↦ ((z - p) / V).im) :=
     continuous_im.comp ((continuous_id.sub continuous_const).div_const V)
-  refine ⟨hH.isClosed.preimage hheight_cont, δ / (‖V⁻¹‖ + 1), by positivity, ?_⟩
+  obtain ⟨ε, hε, hclose⟩ := exists_translation_radius_of_finite_heights p V hH
+  refine ⟨hH.isClosed.preimage hheight_cont, ε, hε, ?_⟩
   rintro v hv ⟨z, hz, hzv⟩ w hw
-  have hheight (x : ℂ) : ((x + v - p) / V).im = ((x - p) / V).im + (v / V).im := by
-    rw [show x + v - p = (x - p) + v by abel, add_div, add_im]
-  change ((z + v - p) / V).im ∈ H at hzv
-  have hvim : (v / V).im = 0 := by
-    by_contra hne
-    have hmem : (v / V).im ∈ D := by
-      refine ⟨⟨(_, _), ⟨hz, hzv⟩, ?_⟩, fun h ↦ hne (mem_singleton_iff.mp h)⟩
-      change ((z + v - p) / V).im - ((z - p) / V).im = (v / V).im
-      rw [hheight, add_sub_cancel_left]
-    apply hball ?_ hmem
-    rw [mem_ball, Real.dist_eq, sub_zero]
-    refine (abs_im_le_norm _).trans_lt ?_
-    rw [div_eq_mul_inv, norm_mul]
-    calc
-      ‖v‖ * ‖V⁻¹‖ ≤ ‖v‖ * (‖V⁻¹‖ + 1) :=
-        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (norm_nonneg _)
-      _ < δ := (lt_div_iff₀ (by positivity)).mp hv
   change ((w - p) / V).im ∈ H at hw
   change ((w + v - p) / V).im ∈ H
-  simpa only [hheight, hvim, add_zero] using hw
+  rw [translated_height, hclose hv hz hzv, add_zero]
+  exact hw
 
 variable {n : ℕ} {r : ℝ} {p : ℂ} {S : Set ℂ} {order : LinearOrder ℂ}
   {a c b d e f : ℕ → ℂ}
@@ -188,7 +198,7 @@ private theorem symm_aligned_state {x y c d w : ℂ}
   exact Prod.ext (by linear_combination -hx) hc.symm
 
 /-- Two admissible translated competitors uniquely determine their common block. -/
-private theorem IsPreferredSwitchRay.eq_of_aligned_competitors
+theorem IsPreferredSwitchRay.eq_of_aligned_competitors
     (h : IsPreferredSwitchRay n r p S order a c) (hb : IsSwitchRay n r p b d)
     (he : IsSwitchRay n r p e f) {w : ℂ} {i j m k : ℕ}
     (hstart : (b i, d i) = (e j + w, f j))
