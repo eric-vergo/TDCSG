@@ -75,8 +75,11 @@ are strict and their targets tend to y. If a completeness pair existed,
 each such germ sufficiently near x would extend over its source neighborhood.
 On the connected component containing x the extension must equal A by
 rigidity of Euclidean motions. That supplies the forbidden germ at x.
-This deduction uses the Lean exit theorem and an ordinary connectedness
-argument. The latter is given here on paper. A theorem requiring completeness
+The [Lean exit proof](../TDCSG/Continuation/GermFiveExit.lean) gives
+`five_not_complete` and `five_not_full` directly by relative closedness.
+The [equivalence theorem](../TDCSG/Continuation/GermFullness.lean) uses
+uniform source and target neighborhoods, allowing the word realizing a
+fixed label to vary across the neighborhood. A theorem requiring completeness
 cannot be invoked just because individual formulas extend to the whole plane.
 
 ## Analytic continuation and monodromy
@@ -97,8 +100,9 @@ common domain of two analytic expressions, by the
 [identity theorem and continuation principle](https://dlmf.nist.gov/1.10#ii).
 This enlarges the available *identities*. The note gives the threshold
 sec(π/n) with strict inequality for constancy under its hypotheses.
-Its componentwise extension condition and the uniform completeness condition
-above ask different questions. Neither an identity of invariant functions
+For the strict disk pseudogroup at positive radius, `full_iff_complete`
+proves that componentwise extension of motion labels and the uniform
+completeness condition coincide. Neither an identity of invariant functions
 nor a common value at one point supplies a legal intervening word.
 For n = 5 the analytic threshold √5 − 1, first infinite threshold
 √(3 + φ), and universal closed density threshold 2√(4 − √5)

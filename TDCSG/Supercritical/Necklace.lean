@@ -140,7 +140,8 @@ theorem necklaceLeft_dist {x : ℂ} (hn : 5 ≤ n) (hx : x ∈ necklaceLeft n) :
   obtain ⟨k, rfl⟩ := hx
   exact left_dist hn _
 
-private theorem opposite {x : ℂ} (hn : 5 ≤ n) (hx : x ∈ necklaceLeft n) :
+/-- A left vertex outside the shared corners has at least the contact distance to the right. -/
+theorem necklaceLeft_opposite {x : ℂ} (hn : 5 ≤ n) (hx : x ∈ necklaceLeft n) :
     x = necklacePoint n ∨ x = -necklacePoint n ∨ necklaceRadius n ≤ dist x rightCenter := by
   obtain ⟨k, rfl⟩ := hx
   change (rotation n leftCenter)^[k.val] _ = _ ∨ _
@@ -180,7 +181,7 @@ private theorem count (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ < necklaceRa
     ext x
     constructor
     · rintro ⟨hx, y, hy, rfl⟩
-      rcases opposite hn hx with h | h | h
+      rcases necklaceLeft_opposite hn hx with h | h | h
       · exact .inl h
       · exact .inr h
       · rw [reflect, necklaceLeft_dist hn hy] at h
@@ -223,7 +224,7 @@ private theorem rotation_closed (hn : 5 ≤ n) (hr : r < necklaceRadius n) {x : 
   apply turn_left hn
   rcases hx with h | ⟨y, hy, rfl⟩
   · exact h
-  rcases opposite hn hy with rfl | rfl | he
+  rcases necklaceLeft_opposite hn hy with rfl | rfl | he
   · exact necklacePoint_neg_mem_left hn
   · simpa using upper_mem hn
   · rw [leftDisk, mem_closedBall, reflect'] at hd
@@ -304,7 +305,7 @@ theorem necklace_avoids_boundary (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ <
   have ha {y : ℂ} (hy : y ∈ necklaceLeft n) :
       dist y leftCenter ≠ r ∧ dist y rightCenter ≠ r := by
     refine ⟨((necklaceLeft_dist hn hy).trans_lt hs).ne, ?_⟩
-    rcases opposite hn hy with rfl | rfl | h
+    rcases necklaceLeft_opposite hn hy with rfl | rfl | h
     · rw [← reflect', necklaceLeft_dist hn (necklacePoint_neg_mem_left hn)]
       exact hs.ne
     · rw [reflect, necklaceLeft_dist hn (upper_mem hn)]
