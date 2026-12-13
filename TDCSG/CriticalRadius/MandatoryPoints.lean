@@ -6,7 +6,6 @@ module
 
 public import TDCSG.CriticalRadius.SegmentDirection
 import TDCSG.CriticalRadius.MandatoryHeights
-import TDCSG.CriticalRadius.OrbitQuotient
 import TDCSG.CriticalRadius.QuarticCosets
 import TDCSG.CriticalRadius.SmallFrameRank
 import TDCSG.CriticalRadius.WidthContacts
@@ -18,13 +17,13 @@ import TDCSG.Family.SegmentLine
 For a fixed direction and reference height, each critical infinite orbit whose
 short shifts have the prescribed direction and whose height differs from the
 reference by an algebraic number must approach one of finitely many points.
-At a transcendental critical radius four full orbits suffice to supply all
-these contacts, independently of the order.
+At a transcendental critical radius four points suffice, independently of
+the order. Each point can be approached from its own closed disk.
 -/
 
 public section
 
-open Complex Set TDCSG.Family
+open Complex Metric Set TDCSG.Family
 
 namespace TDCSG.CriticalRadius
 
@@ -39,7 +38,8 @@ private theorem exists_widthSupport_with_orbit_contacts
     ∃ (S : Finset ℝ) (q : ℝ → ℚ), IsNormalizedWidthSupport (criticalRadius n) (-h) S q ∧
       ∀ u ∈ S, ∃ z d : ℂ, d ∈ ({leftCenter, rightCenter} : Set ℂ) ∧
         ‖z‖ = criticalRadius n ∧
-        d + z ∈ closure (orbit n n (criticalRadius n) (criticalRadius n) x) ∧
+        d + z ∈ closure (orbit n n (criticalRadius n) (criticalRadius n) x ∩
+          closedBall d (criticalRadius n)) ∧
         (-z / W).im = u ∧ |(-z / W).re| = Real.sqrt (criticalRadius n ^ 2 - u ^ 2) := by
   have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
   obtain ⟨a, c, hzero, ha, hc, hactive, hstep, -⟩ :=
@@ -56,33 +56,59 @@ private theorem exists_widthSupport_with_orbit_contacts
   obtain ⟨z, d, hd⟩ := exists_boundarySliceContact_of_mem_boundarySliceHeights
     ha hc hactive hstep (hboundary u hu)
   refine ⟨z, d, hd.center, hd.norm, ?_, hd.height, (hd.halfWidth_eq hW).symm⟩
-  simpa only [hzero, add_comm (c 0), sub_add_cancel] using hd.mem_closure_orbit
+  -- Keep the disk label while taking the limit of the active switch states.
+  let r := criticalRadius n
+  let S (e : ℂ) := orbit n n r r x ∩ closedBall e r
+  have hfin : ({leftCenter, rightCenter} : Set ℂ).Finite := (finite_singleton _).insert _
+  have hlim : (d + z, d) ∈ closure (⋃ e ∈ ({leftCenter, rightCenter} : Set ℂ),
+      S e ×ˢ ({e} : Set ℂ)) := by
+    have hm : MapsTo (fun p : ℂ × ℂ ↦ (p.2 + p.1, p.2))
+        ((fun i ↦ (x - a i, c i)) '' {i | 0 ≤ i ∧ ((a i - x) / W).im = u})
+        (⋃ e ∈ ({leftCenter, rightCenter} : Set ℂ), S e ×ˢ ({e} : Set ℂ)) := by
+      rintro _ ⟨i, -, rfl⟩
+      refine mem_iUnion₂.mpr ⟨c i, hc i, ⟨?_, ?_⟩, rfl⟩
+      · convert (reachableFrame_of_normalized_switch_walk
+          hn hzero hc hactive hstep i).eval_mem_orbit using 1
+        dsimp only
+        ring
+      · simpa only [mem_closedBall, dist_eq_norm, add_sub_cancel_left] using hactive i
+    exact hm.closure (by fun_prop) (hd.tail 0)
+  rw [hfin.closure_biUnion] at hlim
+  obtain ⟨e, -, he⟩ := mem_iUnion₂.mp hlim
+  rw [closure_prod_eq, closure_singleton] at he
+  obtain rfl : d = e := mem_singleton_iff.mp he.2
+  exact he.1
 
-private theorem orbit_eq_of_rotation {r : ℝ} {d z β : ℂ} (hn : n ≠ 0)
-    (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ)) (hz : ‖z‖ = r) (hβ : β ^ n = 1) :
-    orbit n n r r (d + z) = orbit n n r r (d + β * z) := by
+private theorem rotation_mem_closure_orbit_inter_closedBall {r : ℝ} {d z β : ℂ}
+    (hn : n ≠ 0) (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ)) (hβ : β ^ n = 1)
+    (hz : d + z ∈ closure (orbit n n r r x ∩ closedBall d r)) :
+    d + β * z ∈ closure (orbit n n r r x ∩ closedBall d r) := by
   let := NeZero.mk hn
-  obtain ⟨k, -, rfl⟩ := (isPrimitiveRoot_factor hn).eq_pow_of_pow_eq_one hβ
-  have hmem : d + z ∈ Metric.closedBall d r := by
-    rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_left, hz]
-  apply Eq.symm
-  apply orbit_eq_of_mem
-  convert (reachableFrame_rotation_pow (n := n) hd hmem k).eval_mem_orbit using 1
-  dsimp only
-  ring
+  let S := orbit n n r r x ∩ closedBall d r
+  have hm : MapsTo (fun y ↦ d + β * (y - d)) S S := by
+    rintro y ⟨hy, hball⟩
+    refine ⟨?_, ?_⟩
+    · obtain ⟨k, -, rfl⟩ := (isPrimitiveRoot_factor hn).eq_pow_of_pow_eq_one hβ
+      rw [← orbit_eq_of_mem hy]
+      convert (reachableFrame_rotation_pow (n := n) hd hball k).eval_mem_orbit using 1
+      dsimp only
+      ring
+    · simpa only [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_mul,
+        norm_eq_one_of_pow_eq_one hβ hn, one_mul] using hball
+  simpa only [add_sub_cancel_left] using hm.closure (by fun_prop) hz
 
-/-- Four orbits supply a common finite set of contacts for a fixed direction and
-height class. The two choices are the disk center and the sign of the real
-coordinate on a common slice. Rotating the frame leaves the orbit unchanged. -/
-theorem exists_four_orbits_of_shiftDirection
+/-- Each seed of the class approaches one of four points from its own closed disk.
+The choices are the disk center and the sign of the real coordinate on a fixed
+slice. Rotating active switch states removes the frame factor. -/
+theorem exists_four_contacts_of_shiftDirection
     (htr : Transcendental ℚ (criticalRadius n)) (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) (h : ℝ) :
-    ∃ B : Set ℂ, B.Finite ∧ ∃ c : Bool × Bool → ℂ, ∀ x α : ℂ, α ^ n = 1 →
+    ∃ c d : Bool × Bool → ℂ, ∀ x α : ℂ, α ^ n = 1 →
       (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite →
       HasShiftDirection n (criticalRadius n) x (α * V) →
       IsAlgebraic ℚ ((x / (α * V)).im - h) →
-      ∃ b ∈ B ∩ closure (orbit n n (criticalRadius n) (criticalRadius n) x),
-        ∃ i, orbit n n (criticalRadius n) (criticalRadius n) b =
-          orbit n n (criticalRadius n) (criticalRadius n) (c i) := by
+      ∃ i, d i ∈ ({leftCenter, rightCenter} : Set ℂ) ∧ dist (c i) (d i) = criticalRadius n ∧
+        c i ∈ closure (orbit n n (criticalRadius n) (criticalRadius n) x ∩
+          closedBall (d i) (criticalRadius n)) := by
   by_cases hex : ∃ x α : ℂ, α ^ n = 1 ∧
       (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite ∧
       HasShiftDirection n (criticalRadius n) x (α * V) ∧ IsAlgebraic ℚ ((x / (α * V)).im - h)
@@ -97,13 +123,9 @@ theorem exists_four_orbits_of_shiftDirection
       hdir.2 hh
     obtain ⟨u, hu⟩ := hS.nonempty
     let w := Real.sqrt (criticalRadius n ^ 2 - u ^ 2)
-    let P := {β : ℂ | β ^ n = 1} ×ˢ ({leftCenter, rightCenter} : Set ℂ) ×ˢ ({w, -w} : Set ℝ)
-    let contact (p : ℂ × ℂ × ℝ) : ℂ := p.2.1 - ((p.2.2 : ℂ) + (u : ℂ) * I) * (p.1 * V)
-    have hP : P.Finite := (finite_setOf_pow_eq_one hn).prod
-      (((finite_singleton rightCenter).insert leftCenter).prod ((finite_singleton (-w)).insert w))
-    let c (i : Bool × Bool) := contact (1, if i.1 then leftCenter else rightCenter,
-      if i.2 then w else -w)
-    refine ⟨contact '' P, hP.image _, c, fun y β hβ hy hyDir hyh ↦ ?_⟩
+    let D (i : Bool × Bool) := if i.1 then leftCenter else rightCenter
+    let c (i : Bool × Bool) : ℂ := D i - (((if i.2 then w else -w : ℝ) : ℂ) + (u : ℂ) * I) * V
+    refine ⟨c, D, fun y β hβ hy hyDir hyh ↦ ?_⟩
     obtain ⟨T, b, hT, hcontact⟩ := exists_widthSupport_with_orbit_contacts hy
       (hnorm hβ) (halg hβ) hyDir.2 hyh
     have huT : u ∈ T := (hS.unique hT hR htr).1 ▸ hu
@@ -114,23 +136,26 @@ theorem exists_four_orbits_of_shiftDirection
     have hcoord : ((-z / (β * V)).re : ℂ) + (u : ℂ) * I = -z / (β * V) := by
       rw [← hzim]
       exact re_add_im _
-    have hne := norm_ne_zero_iff.mp ((hnorm hβ).trans_ne one_ne_zero)
-    have he : contact (β, d, (-z / (β * V)).re) = d + z := by
-      change d - (_ + (u : ℂ) * I) * (β * V) = d + z
-      rw [hcoord, div_mul_cancel₀ _ hne, sub_neg_eq_add]
-    refine ⟨d + z, ⟨⟨(β, d, (-z / (β * V)).re), ⟨hβ, hd, hmem⟩, he⟩, hz⟩, ?_⟩
-    have hrot : d + β⁻¹ * z = contact (1, d, (-z / (β * V)).re) := by
-      change d + β⁻¹ * z = d - (_ + (u : ℂ) * I) * (1 * V)
-      rw [hcoord, one_mul, div_mul_eq_div_div, div_mul_cancel₀ _
-        (norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)), neg_div, sub_neg_eq_add, div_eq_inv_mul]
-    rw [orbit_eq_of_rotation hn hd hnormz (β := β⁻¹) (by rw [inv_pow, hβ, inv_one]), hrot]
-    rcases hd with rfl | rfl <;> rcases hmem with hmem | hmem <;>
-      rw [show (-z / (β * V)).re = _ from hmem]
-    · exact ⟨(true, true), rfl⟩
-    · exact ⟨(true, false), rfl⟩
-    · exact ⟨(false, true), rfl⟩
-    · exact ⟨(false, false), rfl⟩
-  · exact ⟨∅, finite_empty, fun _ ↦ 0, fun x α hα hx hdir hh ↦ (hex ⟨x, α, hα, hx, hdir, hh⟩).elim⟩
+    let t := (-z / (β * V)).re
+    obtain ⟨i, hD, ht⟩ : ∃ i, D i = d ∧ (if i.2 then w else -w) = t := by
+      rcases hd with rfl | rfl <;> rcases hmem with hmem | hmem
+      · exact ⟨(true, true), rfl, hmem.symm⟩
+      · exact ⟨(true, false), rfl, (mem_singleton_iff.mp hmem).symm⟩
+      · exact ⟨(false, true), rfl, hmem.symm⟩
+      · exact ⟨(false, false), rfl, (mem_singleton_iff.mp hmem).symm⟩
+    have hrot : c i = d + β⁻¹ * z := by
+      unfold c
+      rw [hD, ht, show (t : ℂ) + (u : ℂ) * I = _ from hcoord,
+        div_mul_eq_div_div, div_mul_cancel₀ _ (norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)),
+        neg_div, sub_neg_eq_add, div_eq_inv_mul]
+    refine ⟨i, ?_⟩
+    rw [hD, hrot]
+    refine ⟨hd, ?_, rotation_mem_closure_orbit_inter_closedBall hn hd
+      (by rw [inv_pow, hβ, inv_one]) hz⟩
+    rw [dist_eq_norm, add_sub_cancel_left, norm_mul, norm_inv,
+      norm_eq_one_of_pow_eq_one hβ hn, inv_one, one_mul, hnormz]
+  · exact ⟨fun _ ↦ 0, fun _ ↦ 0, fun x α hα hx hdir hh ↦
+      (hex ⟨x, α, hα, hx, hdir, hh⟩).elim⟩
 
 /-- At a transcendental critical radius, every infinite seed with the prescribed
 short shift direction and reference height has an orbit closure meeting one
@@ -142,10 +167,10 @@ theorem exists_finite_inter_closure_orbit_of_shiftDirection
       HasShiftDirection n (criticalRadius n) x (α * V) →
       IsAlgebraic ℚ ((x / (α * V)).im - h) →
       (B ∩ closure (orbit n n (criticalRadius n) (criticalRadius n) x)).Nonempty := by
-  obtain ⟨B, hB, c, hhit⟩ := exists_four_orbits_of_shiftDirection htr hV hVa h
-  refine ⟨B, hB, fun x α hα hx hdir hh ↦ ?_⟩
-  obtain ⟨b, hb, -⟩ := hhit x α hα hx hdir hh
-  exact ⟨b, hb⟩
+  obtain ⟨c, d, hhit⟩ := exists_four_contacts_of_shiftDirection htr hV hVa h
+  refine ⟨range c, finite_range c, fun x α hα hx hdir hh ↦ ?_⟩
+  obtain ⟨i, -, -, hi⟩ := hhit x α hα hx hdir hh
+  exact ⟨c i, mem_range_self i, closure_mono inter_subset_left hi⟩
 
 end TDCSG.CriticalRadius
 

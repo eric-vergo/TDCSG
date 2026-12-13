@@ -5,21 +5,18 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.DirectionLimits
+public import TDCSG.CriticalRadius.DirectionComponents
 import TDCSG.CriticalRadius.DirectionOverlap
-import TDCSG.CriticalRadius.MandatoryPoints
 import TDCSG.CriticalRadius.SegmentDecomposition
-import TDCSG.CriticalRadius.StrictThickening
-import Mathlib.Data.Fintype.Pigeonhole
 
 /-!
-# Nine critical orbit limits suffice
+# Five critical orbit limits suffice
 
 Consider a shortest chain of orbit limits reaching independent short shifts,
 or reaching a prescribed point when independent short shifts are absent.
-Before the last step, each step lands in a minimal strict set meeting one of
-four common orbits. If two nonconsecutive steps use the same orbit then two
-steps through a contact replace at least three steps of the chain. Thus at
-most four even indices occur before the last step.
+Before the last step, each step lands in a minimal strict set of one direction
+class. No such set can occur twice, since a single step would then reach the
+later endpoint. The class contains at most four minimal strict sets.
 -/
 
 public section
@@ -83,29 +80,6 @@ local notation "R" => criticalRadius n
 local notation "D" => (⋂ t > R, closure (orbit n n t t p))
 local notation "L" => (fun x y ↦ y ∈ closure (orbit n n R R x))
 
-/-- Each new limit in the class can also be reached in two steps through
-a point on one of four orbits. -/
-private theorem exists_four_orbits_for_new_limits {V : ℂ} (htr : Transcendental ℚ R)
-    (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) (h : ℝ) :
-    ∃ c : Bool × Bool → ℂ, ∀ x ∈ directionClass n V h,
-      (∀ y ∈ closure (orbit n n R R x), ¬ HasSmallFrameBasis n R y) →
-      ∀ y ∈ closure (orbit n n R R x), y ∉ orbit n n R R x →
-      ∃ i b, L x b ∧ orbit n n R R b = orbit n n R R (c i) ∧ L b y := by
-  obtain ⟨B, -, c, hhit⟩ := exists_four_orbits_of_shiftDirection htr hV hVa h
-  refine ⟨c, fun x hx hlocal y hy hny ↦ ?_⟩
-  have hclass := closure_orbit_subset_directionClass hlocal hx
-  obtain ⟨α, hα⟩ := hx
-  obtain ⟨K, hsub, hK, hyK⟩ := exists_minimalStrictSet_of_mem_closure_orbit_of_notMem_orbit
-    hα.infinite hα.dir.not_hasSmallFrameBasis hy hny
-  obtain ⟨w, hw, -, hfree⟩ := hK.exists_boundary_free (S := ∅) countable_empty
-  obtain ⟨β, hβ⟩ := hclass (hsub hw)
-  have he := strictOrbit_eq_orbit_of_disjoint_diskBoundary hK.order_ne_zero hfree
-  have hdense : closure (orbit n n R R w) = K :=
-    he ▸ hK.dense w hw (he.symm ▸ hβ.infinite)
-  obtain ⟨b, ⟨-, hb⟩, i, hi⟩ := hhit w β hβ.pow hβ.infinite hβ.dir hβ.height
-  have hbK : b ∈ K := hdense ▸ hb
-  exact ⟨i, b, hsub hbK, hi, hK.subset_closure_orbit hbK hyK⟩
-
 variable (htr : Transcendental ℚ (criticalRadius n))
     (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
 include htr hp
@@ -113,7 +87,7 @@ include htr hp
 private theorem exists_short_chain {P : ℂ → Prop}
     (hgoal : ∀ y, ReflTransGen L p y → HasSmallFrameBasis n R y → P y)
     (h : ∃ y, ReflTransGen L p y ∧ P y) :
-    ∃ k ≤ 9, ∃ f : ℕ → ℂ, f 0 = p ∧ (∀ i < k, L (f i) (f (i + 1))) ∧ P (f k) := by
+    ∃ k ≤ 5, ∃ f : ℕ → ℂ, f 0 = p ∧ (∀ i < k, L (f i) (f (i + 1))) ∧ P (f k) := by
   obtain ⟨m, f, h0, hstep, hP, hmin, hshort⟩ := exists_shortest_path h
   refine ⟨m, ?_, f, h0, hstep, hP⟩
   by_contra! hm
@@ -134,42 +108,53 @@ private theorem exists_short_chain {P : ℂ → Prop}
     | zero => rw [h0]; exact ⟨1, hV⟩
     | succ i ih =>
       exact closure_orbit_subset_directionClass (hlocal i hi) (ih (by omega)) (hstep i (by omega))
-  obtain ⟨c, hc⟩ := exists_four_orbits_for_new_limits htr hV.norm hV.algebraic (p / V).im
-  have hcontact (i : ℕ) (hi : i + 1 < m) :
-      ∃ a b, L (f i) b ∧ orbit n n R R b = orbit n n R R (c a) ∧ L b (f (i + 1)) := by
-    refine hc _ (hclass i (by omega)) (hlocal i hi) _ (hstep i (by omega)) ?_
-    -- An actual orbit step can be absorbed into the next step.
-    intro ho
-    have hnext : f (i + 2) ∈ closure (orbit n n R R (f i)) := by
-      rw [← orbit_eq_of_mem ho]
-      exact hstep (i + 1) hi
-    exact (Nat.not_succ_le_self _) (hshort (i + 2) hi _ ((hpre i (by omega)).tail hnext))
-  choose a b hin he hout using fun i : Fin 5 ↦ hcontact (2 * i.val) (by omega)
-  have hlt : ∀ i j : Fin 5, i < j → a i ≠ a j := by
-    intro i j hij heq
-    have hbj : L (b i) (f (2 * j.val + 1)) := by
-      change f _ ∈ closure (orbit n n R R (b i))
-      rw [he i, heq, ← he j]
-      exact hout j
-    have ht := ((hpre (2 * i.val) (by omega)).tail (hin i)).tail hbj
-    have := hshort (2 * j.val + 1) (by omega) _ ht
+  let S := {K | IsMinimalStrictSet n R K ∧ K ⊆ directionClass n V (p / V).im}
+  have hpiece (i : Fin 5) : ∃ K ∈ S, K ⊆ closure (orbit n n R R (f i.val)) ∧
+      f (i.val + 1) ∈ K := by
+    have hi : i.val + 1 < m := by omega
+    have hnew : f (i.val + 1) ∉ orbit n n R R (f i.val) := by
+      -- An actual orbit step can be absorbed into the next step.
+      intro ho
+      have hnext : f (i.val + 2) ∈ closure (orbit n n R R (f i.val)) := by
+        rw [← orbit_eq_of_mem ho]
+        exact hstep (i.val + 1) hi
+      exact (Nat.not_succ_le_self _) (hshort (i.val + 2) hi _ ((hpre _ (by omega)).tail hnext))
+    have hx := hclass i.val (by omega)
+    have hsub := closure_orbit_subset_directionClass (hlocal i.val hi) hx
+    obtain ⟨α, hα⟩ := hx
+    obtain ⟨K, hK, hminK, hmem⟩ := exists_minimalStrictSet_of_mem_closure_orbit_of_notMem_orbit
+      hα.infinite hα.dir.not_hasSmallFrameBasis (hstep i.val (by omega)) hnew
+    exact ⟨K, ⟨hminK, hK.trans hsub⟩, hK, hmem⟩
+  choose K hK hsub hmem using hpiece
+  have hne (i j : Fin 5) (hij : i < j) : K i ≠ K j := by
+    intro he
+    have hs := hsub i
+    rw [he] at hs
+    have ht := (hpre i.val (by omega)).tail (hs (hmem j))
+    have := hshort (j.val + 1) (by omega) _ ht
     omega
-  obtain ⟨i, j, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt a (by simp)
-  exact (lt_or_gt_of_ne hne).elim (fun hij ↦ hlt i j hij heq) (fun hji ↦ hlt j i hji heq.symm)
+  have hinj : Function.Injective K := by
+    intro i j he
+    exact le_antisymm (le_of_not_gt fun h ↦ hne j i h he.symm)
+      (le_of_not_gt fun h ↦ hne i j h he)
+  have hcard : (univ : Set (Fin 5)).encard ≤ 4 :=
+    (encard_le_encard_of_injOn (fun i _ ↦ hK i) hinj.injOn).trans
+      (encard_minimalStrictSet_subset_directionClass_le_four htr V (p / V).im)
+  norm_num [encard_univ, ENat.card_eq_coe_fintype_card] at hcard
 
 /-- Independent small shifts at every larger radius can be witnessed after at
-most nine steps of taking critical orbit limits. -/
+most five steps of taking critical orbit limits. -/
 theorem exists_short_chain_hasSmallFrameBasis (hall : ∀ s > R, HasSmallFrameBasis n s p) :
-    ∃ k ≤ 9, ∃ f : ℕ → ℂ, f 0 = p ∧ (∀ i < k, L (f i) (f (i + 1))) ∧
+    ∃ k ≤ 5, ∃ f : ℕ → ℂ, f 0 = p ∧ (∀ i < k, L (f i) (f (i + 1))) ∧
       HasSmallFrameBasis n R (f k) :=
   exists_short_chain htr hp (fun _ _ hb ↦ hb)
     ((forall_gt_hasSmallFrameBasis_iff_exists_reflTransGen_closure_orbit htr hp).mp hall)
 
 /-- In the absence of independent small shifts in the intersection of the
-larger orbit closures, every point there is reached in at most nine steps. -/
+larger orbit closures, every point there is reached in at most five steps. -/
 theorem exists_short_chain_of_mem_iInter_closure_orbit
     (hbase : ∀ x ∈ D, ¬ HasSmallFrameBasis n R x) (hz : z ∈ D) :
-    ∃ k ≤ 9, ∃ f : ℕ → ℂ, f 0 = p ∧ (∀ i < k, L (f i) (f (i + 1))) ∧ f k = z := by
+    ∃ k ≤ 5, ∃ f : ℕ → ℂ, f 0 = p ∧ (∀ i < k, L (f i) (f (i + 1))) ∧ f k = z := by
   have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hp⟩
   have hb : ∀ y, ReflTransGen L p y → ¬ HasSmallFrameBasis n R y :=
     fun y hy ↦ hbase y (mem_iInter_closure_orbit_of_reflTransGen hn hy)
