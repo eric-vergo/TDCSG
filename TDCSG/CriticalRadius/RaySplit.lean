@@ -14,7 +14,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 At the critical radius, each tail of an injective switch ray accumulates on boundary contacts
 whose full orbits split into distinct infinite strict orbits, unless the radius admits a
-finitely isolated seed with infinite orbit.
+finitely isolated seed with infinite orbit. A single compact set of these contacts contains
+an outward contact for every displacement direction.
 -/
 
 @[expose] public section
@@ -428,15 +429,16 @@ private theorem exists_good_cut_signs {P G : ℕ → Prop} {m k B : ℕ}
       2 * (S.card : ℤ) - ((k + m - k : ℕ) : ℤ) at hr
     omega
 
-private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d v : ℂ}
+private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d : ℂ}
     {a c : ℕ → ℂ} (h : IsSwitchRay n (criticalRadius n) p a c)
     (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n)
-    {t : ℕ → ℝ} {k : ℕ → ℕ} (ht : Tendsto t atTop (𝓝 0)) (hk : Tendsto k atTop atTop)
+    {t : ℕ → ℝ} {δ : ℕ → ℂ} {k : ℕ → ℕ} (ht : Tendsto t atTop (𝓝 0))
+    (hδ : Tendsto δ atTop (𝓝 0)) (hk : Tendsto k atTop atTop)
     (hlim : Tendsto (fun j ↦ (p - a (k j), c (k j))) atTop (𝓝 (z, d)))
     (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ)) (hz : ‖z‖ = criticalRadius n)
     (hmax : ∀ j l,
-      cutScore (cutMember n (criticalRadius n - t j ^ 2) (p + t j • v) a c) l ≤
-        cutScore (cutMember n (criticalRadius n - t j ^ 2) (p + t j • v) a c) (k j)) :
+      cutScore (cutMember n (criticalRadius n - t j ^ 2) (p + δ j) a c) l ≤
+        cutScore (cutMember n (criticalRadius n - t j ^ 2) (p + δ j) a c) (k j)) :
     HasStrictSplit n (criticalRadius n) (d + z) := by
   classical
   let r := criticalRadius n
@@ -479,19 +481,17 @@ private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d v : ℂ
     rw [← hEm]
     exact h.window_orbit b m w hb i hi
   obtain ⟨F⟩ := nonempty_orbitTransport_of_not_hasFrameCollision hn hno
-  let Q (j : ℕ) := d + (p - a (k j) + t j • v)
+  let Q (j : ℕ) := d + (p - a (k j) + δ j)
   let s (j : ℕ) := r - t j ^ 2
-  let A (j i : ℕ) := p - a (k j) + a (b + m) + t j • v - a (b + i)
-  have htv : Tendsto (fun j ↦ t j • v) atTop (𝓝 (0 : ℂ)) := by
-    simpa using ht.smul (tendsto_const_nhds (x := v))
+  let A (j i : ℕ) := p - a (k j) + a (b + m) + δ j - a (b + i)
   have hflim : Tendsto (fun j ↦ p - a (k j)) atTop (𝓝 z) :=
     (continuous_fst.tendsto (z, d)).comp hlim
   have hQ : Tendsto Q atTop (𝓝 x) := by
-    simpa [Q, x] using (hflim.add htv).const_add d
+    simpa [Q, x] using (hflim.add hδ).const_add d
   have hs : Tendsto s atTop (𝓝 r) := by
     simpa [s] using (tendsto_const_nhds (x := r)).sub (ht.pow 2)
   have hA (i : ℕ) : Tendsto (A · i) atTop (𝓝 (w - a (b + i))) := by
-    simpa [A, w] using (((hflim.add_const (a (b + m))).add htv).sub_const (a (b + i)))
+    simpa [A, w] using (((hflim.add_const (a (b + m))).add hδ).sub_const (a (b + i)))
   have hF (j i : ℕ) (hi : i ≤ 2 * m) : F.toFun (Q j) (E i) = c (b + i) + A j i := by
     have htr := h.window_transport b m w hb hEm.symm F (Q j) i hi
     change F.toFun (Q j) (E i) = E i + (Q j - x) at htr
@@ -521,17 +521,17 @@ private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d v : ℂ
     filter_upwards [(hA i).norm.eventually_lt hs hstrict, hball, hradius] with j hact hball' hr'
     exact fun _ ↦ ⟨hact.le, hF j i hi ▸ htransport _ hball' _ hr'.le⟩
   obtain ⟨j, ⟨hj, heq⟩, hlocal'⟩ := (hfreq.and_eventually (eventually_all.2 hlocal)).exists
-  let P := cutMember n (s j) (p + t j • v) a c
+  let P := cutMember n (s j) (p + δ j) a c
   let G (i : ℕ) := i ∈ Finset.Ico (k j - m) (k j + m) ∧ E (i - (k j - m)) ∉ T
-  have hG (i : ℕ) (hi : G i) : dist (p + t j • v) (a i) ≤ s j ∧
-      c i + (p + t j • v - a i) ∈ orbit n n (s j) (s j) (F.toFun (Q j) y) := by
+  have hG (i : ℕ) (hi : G i) : dist (p + δ j) (a i) ≤ s j ∧
+      c i + (p + δ j - a i) ∈ orbit n n (s j) (s j) (F.toFun (Q j) y) := by
     obtain ⟨hi₁, hi₂⟩ := Finset.mem_Ico.1 hi.1
     have hil : i - (k j - m) ≤ 2 * m := by omega
     let l : Fin (2 * m + 1) := ⟨i - (k j - m), by omega⟩
     have hl : k j - m + l = i := by dsimp [l]; omega
     obtain ⟨hdist, hcol⟩ := heq l hil
     rw [hl] at hdist hcol
-    have hArg : p + t j • v - a i = A j l := by dsimp [A]; linear_combination hdist
+    have hArg : p + δ j - a i = A j l := by dsimp [A]; linear_combination hdist
     rw [dist_eq_norm, hArg, hcol]
     exact hlocal' l hi.2
   have hcard (S : Finset ℕ) (hS : S ⊆ Finset.Ico (k j - m) (k j + m))
@@ -556,12 +556,57 @@ private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d v : ℂ
   exact hlP ⟨(hG l hlG).1,
     ((orbit_eq_of_mem (hG i hiG).2).symm.trans (orbit_eq_of_mem hiP.2)).subset (hG l hlG).2⟩
 
-/-! ## Directional contacts and their chord distances -/
+/-! ## A compact family of cuts -/
 
-private theorem exists_raySplitContact_of_strict {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
-    (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n)
+-- Both the displacement and the change of radius vanish as the required cut index grows.
+private def cutStates (n : ℕ) (r : ℝ) (p : ℂ) (a c : ℕ → ℂ) (j : ℕ) : Set (ℂ × ℂ) :=
+  (fun k ↦ (p - a k, c k)) '' {k | j ≤ k ∧
+    ∃ (t : ℝ) (δ : ℂ), |t| ≤ 1 / (j + 1 : ℝ) ∧ ‖δ‖ ≤ 1 / (j + 1 : ℝ) ∧
+      ∀ l, cutScore (cutMember n (r - t ^ 2) (p + δ) a c) l ≤
+        cutScore (cutMember n (r - t ^ 2) (p + δ) a c) k}
+
+private noncomputable def cutLimits (n : ℕ) (r : ℝ) (p : ℂ) (a c : ℕ → ℂ) : Set (ℂ × ℂ) :=
+  (sphere 0 r ×ˢ ({leftCenter, rightCenter} : Set ℂ)) ∩
+    ⋂ j, closure (cutStates n r p a c j)
+
+private theorem isCompact_cutLimits (n : ℕ) (r : ℝ) (p : ℂ) (a c : ℕ → ℂ) :
+    IsCompact (cutLimits n r p a c) := by
+  have hC : ({leftCenter, rightCenter} : Set ℂ).Finite := (finite_singleton _).insert _
+  exact ((isCompact_sphere _ _).prod hC.isCompact).inter_right
+    (isClosed_iInter fun _ ↦ isClosed_closure)
+
+private theorem IsSwitchRay.image_cutLimits_subset {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
+    (h : IsSwitchRay n (criticalRadius n) p a c)
+    (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n) :
+    Prod.fst '' cutLimits n (criticalRadius n) p a c ⊆
+      raySplitContacts n (criticalRadius n) p a c := by
+  rintro _ ⟨⟨z, d⟩, ⟨⟨hz, hd⟩, hcuts⟩, rfl⟩
+  have hz' : ‖z‖ = criticalRadius n := by simpa only [mem_sphere, dist_zero_right] using hz
+  have happrox (j : ℕ) : ∃ (k : ℕ) (t : ℝ) (δ : ℂ), j ≤ k ∧
+      |t| ≤ 1 / (j + 1 : ℝ) ∧ ‖δ‖ ≤ 1 / (j + 1 : ℝ) ∧
+      dist (p - a k, c k) (z, d) ≤ 1 / (j + 1 : ℝ) ∧
+      ∀ l, cutScore (cutMember n (criticalRadius n - t ^ 2) (p + δ) a c) l ≤
+        cutScore (cutMember n (criticalRadius n - t ^ 2) (p + δ) a c) k := by
+    obtain ⟨_, ⟨k, ⟨hk, t, δ, ht, hδ, hm⟩, rfl⟩, hdist⟩ :=
+      Metric.mem_closure_iff.1 (mem_iInter.1 hcuts j) (1 / (j + 1 : ℝ)) (by positivity)
+    exact ⟨k, t, δ, hk, ht, hδ, (dist_comm _ _).trans_le hdist.le, hm⟩
+  choose k t δ hk ht hδ hdist hm using happrox
+  have hk' : Tendsto k atTop atTop := tendsto_atTop_mono hk tendsto_id
+  have ht' : Tendsto t atTop (𝓝 0) :=
+    (tendsto_zero_iff_abs_tendsto_zero t).2 <|
+      squeeze_zero (fun _ ↦ abs_nonneg _) ht tendsto_one_div_add_atTop_nhds_zero_nat
+  have hδ' : Tendsto δ atTop (𝓝 0) := tendsto_zero_iff_norm_tendsto_zero.2 <|
+    squeeze_zero (fun _ ↦ norm_nonneg _) hδ tendsto_one_div_add_atTop_nhds_zero_nat
+  have hlim : Tendsto (fun j ↦ (p - a (k j), c (k j))) atTop (𝓝 (z, d)) :=
+    tendsto_iff_dist_tendsto_zero.2 <|
+      squeeze_zero (fun _ ↦ dist_nonneg) hdist tendsto_one_div_add_atTop_nhds_zero_nat
+  refine ⟨hz', d, fun j ↦ ?_, h.hasStrictSplit_of_cut_limit hr ht' hδ' hk' hlim hd hz' hm⟩
+  exact isClosed_closure.mem_of_tendsto hlim ((hk'.eventually_ge_atTop j).mono
+    fun i hi ↦ subset_closure ⟨k i, hi, rfl⟩)
+
+private theorem exists_cutLimit_of_strict {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
     (h : IsSwitchRay n (criticalRadius n) p a c) (ha : ∀ i, dist p (a i) < criticalRadius n)
-    (v : ℂ) : ∃ z ∈ raySplitContacts n (criticalRadius n) p a c,
+    (v : ℂ) : ∃ z ∈ Prod.fst '' cutLimits n (criticalRadius n) p a c,
       ∀ l : ℝ, 0 ≤ l → criticalRadius n ≤ ‖z + l • v‖ := by
   let r := criticalRadius n
   choose t ht htlt k hk hmax hout using h.exists_cut ha v
@@ -628,10 +673,38 @@ private theorem exists_raySplitContact_of_strict {n : ℕ} {p : ℂ} {a c : ℕ 
         (mul_le_mul_of_nonneg_left hj.le hu₀)
       _ = r - u * l * T j := by ring
       _ = r - T j ^ 2 := by rw [heu, pow_two])
-  refine ⟨z, ⟨hz, d, fun j ↦ ?_, h.hasStrictSplit_of_cut_limit hr hT hL hlim hdK hz
-    (fun j l ↦ hmax (φ j) l)⟩, houtward⟩
-  exact isClosed_closure.mem_of_tendsto hlim ((hL.eventually_ge_atTop j).mono
-    fun i hi ↦ subset_closure ⟨L i, hi, rfl⟩)
+  refine ⟨z, ⟨(z, d), ⟨⟨?_, hdK⟩, mem_iInter.2 fun j ↦ ?_⟩, rfl⟩, houtward⟩
+  · simpa only [mem_sphere, dist_zero_right] using hz
+  · have hpos : (0 : ℝ) < 1 / (j + 1 : ℝ) := by positivity
+    apply isClosed_closure.mem_of_tendsto hlim
+    filter_upwards [hL.eventually_ge_atTop j,
+      ((tendsto_zero_iff_abs_tendsto_zero T).1 hT).eventually (gt_mem_nhds hpos),
+      (tendsto_zero_iff_norm_tendsto_zero.1 hv).eventually (gt_mem_nhds hpos)] with i hi hiT hiδ
+    exact subset_closure ⟨L i, ⟨hi, T i, T i • v, hiT.le, hiδ.le, hmax (φ i)⟩, rfl⟩
+
+/-! ## Directional contacts and their chord distances -/
+
+/-- Outside the isolation radii, a single compact subset of the limiting split contacts
+of a critical switch ray supplies a contact pointing weakly outwards in every direction. -/
+theorem IsSwitchRay.exists_isCompact_subset_raySplitContacts {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
+    (h : IsSwitchRay n (criticalRadius n) p a c)
+    (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n) :
+    ∃ E : Set ℂ, IsCompact E ∧ E ⊆ raySplitContacts n (criticalRadius n) p a c ∧
+      ∀ v : ℂ, ∃ z ∈ E, ∀ l : ℝ, 0 ≤ l → criticalRadius n ≤ ‖z + l • v‖ := by
+  obtain ⟨j, hj⟩ := h.exists_strict_tail
+  let a' (i : ℕ) := a (j + i)
+  let c' (i : ℕ) := c (j + i)
+  have h' : IsSwitchRay n (criticalRadius n) p a' c' :=
+    ⟨fun _ _ he ↦ Nat.add_left_cancel (h.injective he), fun i ↦ h.center (j + i),
+      fun i ↦ h.active (j + i), fun i ↦ h.step (j + i)⟩
+  refine ⟨Prod.fst '' cutLimits n (criticalRadius n) p a' c',
+    (isCompact_cutLimits _ _ _ _ _).image continuous_fst, ?_,
+    exists_cutLimit_of_strict h' (fun i ↦ hj (j + i) (Nat.le_add_right _ _))⟩
+  refine (h'.image_cutLimits_subset hr).trans ?_
+  rintro z ⟨hz, d, htail, hsplit⟩
+  refine ⟨hz, d, fun l ↦ closure_mono ?_ (htail l), hsplit⟩
+  rintro _ ⟨i, hi, rfl⟩
+  exact ⟨j + i, (show l ≤ i from hi).trans (Nat.le_add_left i j), rfl⟩
 
 /-- At the critical radius outside the isolation radii, for every direction some split contact
 in the closure of every tail of the ray stays on or outside the circle under every nonnegative
@@ -642,17 +715,9 @@ theorem exists_raySplitContact_forall_smul_of_notMem_infiniteIsolationRadii
     (h : IsSwitchRay n (criticalRadius n) p a c) (v : ℂ) :
     let r := criticalRadius n
     ∃ z ∈ raySplitContacts n r p a c, ∀ l : ℝ, 0 ≤ l → r ≤ ‖z + l • v‖ := by
-  obtain ⟨j, hj⟩ := h.exists_strict_tail
-  let a' (i : ℕ) := a (j + i)
-  let c' (i : ℕ) := c (j + i)
-  have h' : IsSwitchRay n (criticalRadius n) p a' c' :=
-    ⟨fun _ _ he ↦ Nat.add_left_cancel (h.injective he), fun i ↦ h.center (j + i),
-      fun i ↦ h.active (j + i), fun i ↦ h.step (j + i)⟩
-  obtain ⟨z, ⟨hz, d, htail, hsplit⟩, hout⟩ :=
-    exists_raySplitContact_of_strict hr h' (fun i ↦ hj (j + i) (Nat.le_add_right _ _)) v
-  refine ⟨z, ⟨hz, d, fun l ↦ closure_mono ?_ (htail l), hsplit⟩, hout⟩
-  rintro _ ⟨i, hi, rfl⟩
-  exact ⟨j + i, (show l ≤ i from hi).trans (Nat.le_add_left i j), rfl⟩
+  obtain ⟨_, _, hsub, hdir⟩ := h.exists_isCompact_subset_raySplitContacts hr
+  obtain ⟨z, hz, hout⟩ := hdir v
+  exact ⟨z, hsub hz, hout⟩
 
 /-- At the critical radius outside the isolation radii, every displacement direction moves
 some split contact in the closure of every tail of a given switch ray to or beyond the circle. -/
