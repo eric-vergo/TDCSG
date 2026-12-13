@@ -620,6 +620,101 @@ def checkPenrose : IO String := do
   IO.println s!"Rhombs in radius eight: {(tiles.filter (·.thin)).size} thin, {(tiles.filter (fun t ↦ !t.thin)).size} thick"
   return penrosePlate displayed even odd raw tiles
 
+/-- Relative coordinates of the ordered middle-layer walk. -/
+def ringWalk : Array Label :=
+  (Array.range 4).flatMap (fun i ↦
+    let j := (i + 3) % 5
+    let b := diff (basis i) (basis j)
+    #[basis i, b, add b (basis (i + 1)), diff (basis (i + 1)) (basis j)]) ++
+    #[basis 4, zero]
+
+def drawRingWalk (offsets : Array Label) : String := Id.run do
+  let v : View := ⟨315, 378, 83⟩
+  let xy := offsets.map (fun a ↦ v.place (project a))
+  let mut drawing :=
+    "<defs><marker id='walk-arrow' markerWidth='6' markerHeight='6' refX='4.5' " ++
+    "refY='3' orient='auto'><path d='M 0 0 L 6 3 L 0 6 Z' fill='#7495aa'/>" ++
+    "</marker></defs>" ++
+    ring (v.x,v.y) v.scale "#314b62"
+  for i in [:xy.size - 1] do
+    let a := xy[i]!
+    let b := xy[i + 1]!
+    let near := (a.1 + (b.1 - a.1) * 0.65, a.2 + (b.2 - a.2) * 0.65)
+    drawing := drawing ++ line a near "#7495aa" 1.8 "marker-end='url(#walk-arrow)'" ++
+      line near b "#7495aa" 1.8
+  for i in [:xy.size] do
+    let pt := xy[i]!
+    let color := if i == 17 then "#f5f9ff" else if i % 4 == 0 then cyan
+      else if i % 2 == 0 then gold else "#a2bad0"
+    drawing := drawing ++ dot pt 13 color ++
+      s!"<text x='{pt.1}' y='{pt.2 + 4.4}' class='small' fill='{dark}' text-anchor='middle'>{i + 1}</text>\n"
+  return drawing ++ badge 42 626 cyan "Five earlier neighbors" pale ++
+    badge 217 626 gold "Other level-3 sites" pale ++ badge 390 626 "#a2bad0" "Level-2 sites" pale ++
+    label 42 650 "Site 18 is p = (−4, −1, 4, 4, −1). Each arrow is one coordinate step." pale "small"
+
+def contactDiagram (v : View) (r : Float) (clipId : String) (offsets : Array Label)
+    (atThreshold : Bool) : String := Id.run do
+  let coords := offsets.map fun a ↦
+    let (x,y) := project a
+    v.place (2*x,2*y)
+  let radius := r * v.scale
+  let center := (v.x,v.y)
+  let mut drawing := s!"<defs><clipPath id='{clipId}'>" ++
+    rect (v.x - 112) (v.y - 109) 224 218 "#fff" ++ "</clipPath></defs>" ++
+    s!"<g clip-path='url(#{clipId})'>"
+  if !atThreshold then
+    for i in [:coords.size - 1] do
+      if i % 4 != 0 then
+        drawing := drawing ++ ring coords[i]! radius "#e7e9ed"
+  for i in [:5] do
+    let q := coords[4*i]!
+    drawing := drawing ++ circle q.1 q.2 radius
+      "fill='#83d8ce' fill-opacity='0.36' stroke='#56a79e' stroke-width='1.3'"
+  if atThreshold then
+    for i in [2,3] do
+      drawing := drawing ++ line center coords[4*i]! "#619b99" 1.0 "stroke-dasharray='3 4'"
+  drawing := drawing ++ ring center radius red 2.4 ++ dot center 3.2 ink
+  for i in [:5] do
+    drawing := drawing ++ dot coords[4*i]! 3 teal
+  let witness := (v.x - radius,v.y)
+  return drawing ++ dot witness 4.2 red ++ "</g>"
+
+def checkRing : IO String := do
+  let center : Label := #[-4,-1,4,4,-1]
+  let prior := ringWalk.extract 0 17
+  let sites := ringWalk.map (add center)
+  check (sites.size == 18 && sites.back! == center) "Wrong middle-layer walk size or endpoint"
+  for i in [:sites.size] do
+    check (labelWeight sites[i]! == if i % 2 == 0 then 3 else 2) "Wrong middle-layer weight"
+    let a := if labelWeight sites[i]! == 3 then sites[i]!.map (· - 1) else sites[i]!
+    check (inPenroseWindow a 1 101 && inPenroseWindow a (-1) 101) "Site misses a shifted window"
+    for j in [:i] do
+      check (sq (diff sites[i]! sites[j]!) != ⟨0,0⟩) "Repeated projected center"
+    if i > 0 then
+      check (length (diff sites[i]! sites[i-1]!) == 1) "Nonunit step in middle-layer walk"
+  check ((Array.range 5).all (fun i ↦ prior[4*i]! == basis i)) "Missing earlier neighbor"
+  for a in prior do
+    let twiceRe := (Array.range 5).foldl (fun s j ↦ s + (doubleCos j).scale a[j]!) (⟨0,0⟩ : Gold)
+    let margin := (sq a).scale 4 + twiceRe.scale 2
+    check (margin != ⟨0,0⟩ && margin.nonneg) "The radius-1 illustrated contact is occluded"
+  IO.println "Middle-layer walk: 18 distinct sites, 17 unit steps, both shifted windows, radius-1 clearance"
+  let left := drawRingWalk ringWalk
+  let right :=
+    label 656 129 "Centers are scaled by 2 and translated so the final center is at zero." slate "small" ++
+    label 656 177 "r = 1 &lt; 2τ" ink ++ label 916 177 "r = 2τ" ink ++
+    contactDiagram ⟨768, 306, 34⟩ 1 "smaller-contact" ringWalk false ++
+    contactDiagram ⟨1028, 306, 34⟩ (2 * tau) "threshold-contact" ringWalk true ++
+    label 656 429 "The leftmost contact is clear." slate "small" ++
+    label 916 429 "Five earlier disks cover the circle." slate "small" ++
+    line (656,454) (1156,454) "#d6e0e4" ++
+    label 656 485 "A previous neighbor covers a contact when r cos θ ≥ 1." ink ++
+    label 656 514 "Every radial direction is within 36° of a neighbor." slate ++
+    label 656 543 "At equality the least r cos θ is 2τ · φ/2 = 1." slate ++
+    label 656 587 "Below 2τ the outward horizontal contact always clears" slate ++
+    label 656 612 "the earlier disks in any simple walk on the middle levels." slate
+  return frame "07" "The last contact disappears" "18 sites · two middle levels · follow the arrows"
+    "The sharp contact radius" left right
+
 def main : IO Unit := do
   let pts := boundedLabels 12 5 8
   check (sq (root 0) == ⟨3,-1⟩ && sq (root 0) true == ⟨2,1⟩) "Wrong root lengths"
@@ -659,6 +754,7 @@ def main : IO Unit := do
   writePlate "04-returns" (repeatPlate unit wider unitReturns widerReturns)
   writePlate "05-cycle" (← checkCycle)
   writePlate "06-penrose" (← checkPenrose)
+  writePlate "07-deep-ring" (← checkRing)
 
 end WallPlates
 

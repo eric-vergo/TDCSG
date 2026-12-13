@@ -1,4 +1,4 @@
-# Fivefold walls in six paired plates
+# Fivefold walls in seven paired plates
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -7,7 +7,8 @@ in the disk. A literal word can expose part of a transported circle, and
 a switch budget gives a finite set of possible test centers. The plates
 follow these two questions from one short word to the decagonal acceptance
 window, the four-phase limit of the full observable pattern, and Penrose
-vertices recovered at a different observer.
+vertices recovered at a different observer. The final plate finds the
+sharp contact radius for simple walks on the two middle Penrose levels.
 
 The SVGs open offline. The generator compares distances, budgets and
 window memberships exactly. Rendering uses approximate coordinates.
@@ -198,6 +199,31 @@ The layer counts for even starts are $(38,83,90,35)$, and the odd counts
 reverse them. [Four windows](../../proofs/walls-penrose-window.md) ·
 [Nonsingular shifts](../../proofs/walls-penrose-generic.md)
 
+## 7. The sharp contact radius
+
+![An ordered 18-site walk with a clear terminal contact below the threshold and coverage at equality](07-deep-ring.svg)
+
+The dark panel numbers the walk from 1 to 18. The teal points
+are the five unit neighbors $p+e_i$, visited at sites 1, 5, 9, 13
+and 17. The final site $p=(-4,-1,4,4,-1)$ is white. The arrows
+show the actual one-coordinate steps, and the projection is
+translated so the final site is at the center of the drawing.
+
+The white panel uses physical test centers $2P(a)$. The red
+circle is the last test. At radius one, its leftmost point is
+strictly outside every earlier disk. The faint outlines show
+other earlier disks where they enter the view. At $2\tau$,
+the five teal disks suffice to cover the red circle. The red dot
+then lies on the two neighboring disk boundaries. The same
+horizontal direction stays clear below $2\tau$ for any
+simple walk ending at weight two. Reverse the direction for
+weight three. [Sharp contact radius](../../proofs/walls-deep-ring.md)
+
+The standalone generator verifies all 18 distinct projected
+centers, the alternating weights, the 17 unit steps, membership
+at both shifts $\pm1/101$, and strict clearance at the
+illustrated radius-one contact using exact arithmetic.
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
@@ -226,6 +252,7 @@ tail behavior in plate 3, and the 50 versus zero boundary hits and one
 versus 61 motif occurrences in plate 4. Plate 5 reports the common
 count, four phase counts and the certified start of the full cycle.
 Plate 6 reports the vertex and rhomb counts and verifies the small
-boundary regression. The clean diff checks
+boundary regression. Plate 7 checks the explicit walk and the
+radius-one contact. The clean diff checks
 regeneration on the same toolchain and platform. The linked proofs
 establish the global results.
