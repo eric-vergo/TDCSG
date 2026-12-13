@@ -103,7 +103,9 @@ theorem isAlgebraic_criticalRadius_of_positive_word_returns {ι : Type*} [Finite
   refine ⟨i, (htest i (criticalRadius n / ‖V‖) y x).mpr ?_, hret⟩
   rwa [div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hV)]
 
-private theorem exists_active_sublist (n : ℕ) (r : ℝ) (w : List Letter) (p : ℂ) :
+/-- At any point, a word acts as the global composite of the sublist of letters whose disk
+tests succeed at that point along the trajectory. -/
+theorem exists_active_sublist (n : ℕ) (r : ℝ) (w : List Letter) (p : ℂ) :
     ∃ v : List Letter, v.Sublist w ∧ WordValid n r v p p ∧
       globalWord n v p = applyWord n r w p := by
   induction w generalizing p with
@@ -140,6 +142,21 @@ private theorem dist_chart (V : ℂ) (x z y : ℝ) :
       simp only [linePoint, Complex.ofReal_sub]; ring,
     norm_mul, Complex.norm_real, Real.norm_eq_abs]
 
+/-- A global word with two chart-to-chart pairs in the same strict additive order has the
+same chart displacement on both pairs. -/
+theorem sub_eq_of_globalWord_increasing_pairs {n : ℕ} {w : List Letter} {V : ℂ} (hV : V ≠ 0)
+    {y u v u' v' : ℝ} (h : ℝ →+ ℝ) (hsource : h u < h v) (htarget : h u' < h v')
+    (hu : globalWord n w (V * linePoint u y) = V * linePoint u' y)
+    (hv : globalWord n w (V * linePoint v y) = V * linePoint v' y) : u' - u = v' - v := by
+  have hdist := dist_globalWord_eq n w (V * linePoint u y) (V * linePoint v y)
+  rw [hu, hv, dist_chart, dist_chart] at hdist
+  rcases abs_eq_abs.mp (mul_left_cancel₀ (norm_ne_zero_iff.mpr hV) hdist) with heq | heq
+  · linarith only [heq]
+  · have heq' : u' + u = v' + v := by linarith only [heq]
+    have hH := congrArg h heq'
+    simp only [map_add] at hH
+    linarith only [hsource, htarget, hH]
+
 private theorem exists_lt_addHom_in_Ioo {h : ℝ →+ ℝ} {p q : ℝ}
     (hp : 0 < p) (hq : 0 < q) (hhp : 0 < h p) (hhq : h q < 0)
     {a b : ℝ} (hab : a < b) (M : ℝ) : ∃ x ∈ Ioo a b, M < h x := by
@@ -170,30 +187,20 @@ private theorem exists_lt_addHom_in_Ioo {h : ℝ →+ ℝ} {p q : ℝ}
     rw [map_add, hmul]
     linarith only [hmM, mul_lt_mul_of_pos_left htH hm₀]
 
-/-- A finite family of words may contain inactive letters and may realize different motions
-at different points. If its returns from an open interval to a closed subinterval always
-admit a strict increase of a common additive function, the critical radius is algebraic. -/
-theorem isAlgebraic_criticalRadius_of_increasing_word_returns {n : ℕ} (hn : n ≠ 0)
+/-- For a finite family of return words it suffices to cover points with arbitrarily high
+values of the additive function in every open subinterval. At those points, increasing
+returns must be translations, whose closed validity sets then cover the whole interval. -/
+theorem isAlgebraic_criticalRadius_of_increasing_word_returns_on_dense_high_values
+    {n : ℕ} (hn : n ≠ 0)
     {V : ℂ} (hV : V ≠ 0) (hValg : IsAlgebraic ℚ V) (W : Finset (List Letter)) (h : ℝ →+ ℝ)
-    {A a b B y : ℝ} (hAa : A < a) (hab : a ≤ b) (hbB : b < B)
-    (hcover : ∀ x ∈ Ioo A B, ∃ w ∈ W, ∃ z ∈ Icc a b,
+    {A a b B y : ℝ} (hAa : A < a) (hab : a ≤ b) (hbB : b < B) {S : Set ℝ}
+    (hdense : ∀ M : ℝ, Ioo A B ⊆ closure {x | x ∈ S ∧ x ∈ Ioo A B ∧ M < h x})
+    (hcover : ∀ x ∈ S, x ∈ Ioo A B → ∃ w ∈ W, ∃ z ∈ Icc a b,
       applyWord n (criticalRadius n) w (V * linePoint x y) = V * linePoint z y ∧ h x < h z) :
     IsAlgebraic ℚ (criticalRadius n) := by
   classical
   let r := criticalRadius n
   let p (x : ℝ) := V * linePoint x y
-  -- The two ends of the cover supply increases in both physical directions.
-  obtain ⟨_, _, zl, hzl, _, hl⟩ := hcover ((A + a) / 2)
-    ⟨by linarith only [hAa], by linarith only [hAa, hab, hbB]⟩
-  obtain ⟨_, _, zr, hzr, _, hr⟩ := hcover ((b + B) / 2)
-    ⟨by linarith only [hAa, hab, hbB], by linarith only [hbB]⟩
-  have hbig {l u : ℝ} (hlu : l < u) (M : ℝ) : ∃ x ∈ Ioo l u, M < h x := by
-    apply exists_lt_addHom_in_Ioo (p := zl - (A + a) / 2) (q := (b + B) / 2 - zr)
-      _ _ _ _ hlu M
-    · linarith only [hzl.1, hAa]
-    · linarith only [hzr.2, hbB]
-    · rwa [map_sub, sub_pos]
-    · rwa [map_sub, sub_neg]
   let W₀ := W.biUnion fun w ↦ w.sublists.toFinset
   let I := {w : ↑W₀ // ∃ x z, globalWord n (w : List Letter) (p x) = p z}
   let word (i : I) : List Letter := i.1
@@ -217,8 +224,8 @@ theorem isAlgebraic_criticalRadius_of_increasing_word_returns {n : ℕ} (hn : n 
       (isClosed_Icc.preimage (continuous_id.add continuous_const))
   let bound (i : I) := max (h (x₀ i)) ((h (x₀ i) + h (z₀ i)) / 2)
   obtain ⟨M, hM⟩ := (finite_range bound).bddAbove
-  have hgood (x : ℝ) (hx : x ∈ Ioo A B) (hMx : M < h x) : x ∈ U := by
-    obtain ⟨w, hw, z, hz, heq, hlt⟩ := hcover x hx
+  have hgood (x : ℝ) (hS : x ∈ S) (hx : x ∈ Ioo A B) (hMx : M < h x) : x ∈ U := by
+    obtain ⟨w, hw, z, hz, heq, hlt⟩ := hcover x hS hx
     obtain ⟨v, hv, hvvalid, hvword⟩ := exists_active_sublist n r w (p x)
     have hvW : v ∈ W₀ := Finset.mem_biUnion.mpr ⟨w, hw, by simpa using List.mem_sublists.mpr hv⟩
     have he : globalWord n v (p x) = p z := hvword.trans heq
@@ -257,18 +264,45 @@ theorem isAlgebraic_criticalRadius_of_increasing_word_returns {n : ℕ} (hn : n 
       linarith only [hMx, hlt, heqH, hle]
   refine isAlgebraic_criticalRadius_of_positive_returns hV hValg h hd hF hreal
     (y := y) hAa hab hbB fun x hx ↦ ?_
-  have hxU : x ∈ U := hU.closure_subset (Metric.mem_closure_iff.2 fun ε hε ↦ ?_)
-  · exact mem_iUnion.mp hxU
-  · let δ := min ε (B - x) / 2
-    have hδ : 0 < δ := half_pos (lt_min hε (sub_pos.mpr hx.2))
-    have hδε : δ < ε := (half_lt_self (lt_min hε (sub_pos.mpr hx.2))).trans_le (min_le_left _ _)
-    have hδB : δ < B - x :=
-      (half_lt_self (lt_min hε (sub_pos.mpr hx.2))).trans_le (min_le_right _ _)
-    obtain ⟨z, hz, hzM⟩ := hbig (lt_add_of_pos_right x hδ) M
-    refine ⟨z, hgood z ⟨hx.1.trans hz.1, hz.2.trans ?_⟩ hzM, ?_⟩
-    · linarith only [hδB]
-    · rw [Real.dist_eq, abs_of_neg (sub_neg.mpr hz.1)]
-      linarith only [hz.2, hδε]
+  have hsubset : {z | z ∈ S ∧ z ∈ Ioo A B ∧ M < h z} ⊆ U := by
+    rintro z ⟨hzS, hzI, hMz⟩
+    exact hgood z hzS hzI hMz
+  exact mem_iUnion.mp (hU.closure_subset (closure_mono hsubset (hdense M hx)))
+
+/-- A finite family of words may contain inactive letters and may realize different motions
+at different points. If its returns from an open interval to a closed subinterval always
+admit a strict increase of a common additive function, the critical radius is algebraic. -/
+theorem isAlgebraic_criticalRadius_of_increasing_word_returns {n : ℕ} (hn : n ≠ 0)
+    {V : ℂ} (hV : V ≠ 0) (hValg : IsAlgebraic ℚ V) (W : Finset (List Letter)) (h : ℝ →+ ℝ)
+    {A a b B y : ℝ} (hAa : A < a) (hab : a ≤ b) (hbB : b < B)
+    (hcover : ∀ x ∈ Ioo A B, ∃ w ∈ W, ∃ z ∈ Icc a b,
+      applyWord n (criticalRadius n) w (V * linePoint x y) = V * linePoint z y ∧ h x < h z) :
+    IsAlgebraic ℚ (criticalRadius n) := by
+  -- The two ends of the cover supply increases in both physical directions.
+  obtain ⟨_, _, zl, hzl, _, hl⟩ := hcover ((A + a) / 2)
+    ⟨by linarith only [hAa], by linarith only [hAa, hab, hbB]⟩
+  obtain ⟨_, _, zr, hzr, _, hr⟩ := hcover ((b + B) / 2)
+    ⟨by linarith only [hAa, hab, hbB], by linarith only [hbB]⟩
+  have hbig {l u : ℝ} (hlu : l < u) (M : ℝ) : ∃ x ∈ Ioo l u, M < h x := by
+    apply exists_lt_addHom_in_Ioo (p := zl - (A + a) / 2) (q := (b + B) / 2 - zr)
+      _ _ _ _ hlu M
+    · linarith only [hzl.1, hAa]
+    · linarith only [hzr.2, hbB]
+    · rwa [map_sub, sub_pos]
+    · rwa [map_sub, sub_neg]
+  refine isAlgebraic_criticalRadius_of_increasing_word_returns_on_dense_high_values hn hV hValg W h
+    (y := y) hAa hab hbB (S := univ) (fun M x hx ↦ ?_) fun x _ hx ↦ hcover x hx
+  refine Metric.mem_closure_iff.2 fun ε hε ↦ ?_
+  have hmin : 0 < min ε (B - x) := lt_min hε (sub_pos.mpr hx.2)
+  let δ := min ε (B - x) / 2
+  have hδε : δ < ε := (half_lt_self hmin).trans_le (min_le_left _ _)
+  have hδB : δ < B - x := (half_lt_self hmin).trans_le (min_le_right _ _)
+  obtain ⟨z, hz, hzM⟩ := hbig (lt_add_of_pos_right x (half_pos hmin)) M
+  have hz' : z < x + δ := hz.2
+  have hzB : z < B := by linarith only [hz', hδB]
+  refine ⟨z, ⟨mem_univ _, ⟨hx.1.trans hz.1, hzB⟩, hzM⟩, ?_⟩
+  rw [Real.dist_eq, abs_of_neg (sub_neg.mpr hz.1)]
+  linarith only [hz', hδε]
 
 end IntervalWalk
 
