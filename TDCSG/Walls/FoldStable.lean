@@ -71,7 +71,8 @@ theorem cappedDist_invariant {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0)
         fun x hx ↦ (hG (permB_mem_GG m n t t) x hx).1
       exact fun x hx ↦ (cappedDist_le hO h x).trans hx
   intro g hg x
-  refine le_antisymm ((sub (cappedDist r t O x) hg x (show cappedDist r t O x ≤ _ from le_rfl)).1) ?_
+  refine le_antisymm
+    ((sub (cappedDist r t O x) hg x (show cappedDist r t O x ≤ _ from le_rfl)).1) ?_
   have h : cappedDist r t O (g⁻¹ (g x)) ≤ cappedDist r t O (g x) :=
     (sub (cappedDist r t O (g x)) hg (g x) (show cappedDist r t O (g x) ≤ _ from le_rfl)).2
   simpa using h

@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -286,6 +286,8 @@ Meyer and contain no infinite arithmetic progression with nonzero step.
 [Separation and aperiodicity](proofs/walls-penrose-periods.md) ·
 [Penrose rhomb geometry](https://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/)
 
+![The sharp covering by vertex disks and a thick rhomb attaining the bound](figures/walls/08-covering.svg)
+
 Keep only the vertices of weights two and three. Their covering
 radius is $s$. At each crossing both intermediate corners belong
 to these levels and cover the entire rhomb with disks of radius $s$.
@@ -330,6 +332,169 @@ histories can move the test centers.
 [Word construction](proofs/walls-deep-program.md) ·
 [Persistence through the suffix](proofs/walls-deep-persistent.md)
 
-## 11. Verification
+## 11. Folding the plane into the two disks
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md)
+The middle levels give a way back from the exterior construction to
+the **interior** model. From here on a disk turn rotates its **closed**
+disk and fixes the exterior. Write $D_r$ for the union of the two closed
+disks and $G_r$ for the group generated by these fivefold turns. For
+either one-sided tiling, choose a middle-level label $a$ with
+$|x-2P(a)|\le r$. Its weight decides which disk receives the point.
+The address $a$ specifies the translation
+
+$$
+f_a(x)=x-2P(a)+d_a,\qquad d_a=2\operatorname{wt}(a)-5\in\{-1,1\}.
+$$
+
+Every point of $D_r$ has a preimage, using just one address per layer.
+Every point of the plane has an address exactly when $r\ge2$.
+Retaining the address gives the inverse $y\mapsto y-d_a+2P(a)$.
+The address set is countable. **No finite tag suffices**, even with
+arbitrary choices of both address and tag at every point. On the
+doubled middle-level vertices, the displacements from the selected
+centres lie in a bounded part of a uniformly separated difference
+set. There are only finitely many folded values on these infinitely
+many vertices. Some value and tag must recur infinitely often.
+[Charts and loss](proofs/walls-folding.md)
+
+Set $S=2\sqrt{4-\sqrt5}$, the necklace radius. For $r\ge S$ and
+any two valid addressed points,
+
+$$
+f_b(y)\in G_r f_a(x)
+\quad\Longleftrightarrow\quad y-5\in G_5^{\rm aff}(x-5),
+$$
+
+where $G_5^{\rm aff}$ denotes the unrestricted group of Section 1.
+Indeed $f_a(x)-(x-5)=2\sum_j a_j(1-\zeta^j)$ is an unrestricted
+translation vector. A prescribed unrestricted motion between shifted
+points, with the two changes of chart, admits a word valid at the
+folded input with that same unrestricted affine action. For $r>0$,
+even one valid source tested against **all** valid targets detects
+this threshold. [Affine orbit test](../TDCSG/Walls/FoldingOrbit.lean)
+
+## 12. What survives erasing an address?
+
+There is an important distinction between recovering an arbitrary
+point and recovering a state deliberately encoded across several
+points. Use three registers with five possible values each. For
+logical amplitudes $x_j$, encode the state as
+
+$$
+\frac{1}{\sqrt5}\sum_{j,i\in\mathbb Z/5}x_j\,|i,i+j,i+2j\rangle.
+$$
+
+Any pair of entries determines $j,i$, and each single entry at fixed
+$j$ runs through all five values once. When the location of one lost
+register is known, relabel the surviving pair by $j$ and the lost
+value. Summing over that value recovers every entry of $xy^*$ for
+arbitrary inputs $x,y$, including the off-diagonal entries that
+record relative phases. A normalized input leaves the lost register
+maximally mixed, with matrix $I/5$.
+[Three-register proof](proofs/walls-fold-code.md) ·
+[Cleve, Gottesman and Lo, How to share a quantum secret](https://arxiv.org/abs/quant-ph/9901025)
+
+For a geometric realization take $h=(3,1,-2,-2,1)$ and the five addresses
+$h+e_a$. Place the basis triple $(a,b,c)$ at
+$2P(h+e_a)+u(b,c)$. With representatives $0,\ldots,4$ for the symbols,
+either choice below gives 125 distinct locations. For $r\ge1/2$ the
+indicated charts send them to 25 points $-1+u(b,c)$ in the left disk.
+The encoding uses 25 of the 125 triples. Address erasure means summing
+the diagonal address blocks of the density matrix, retaining both
+indices of the surviving matrix.
+
+* **Direction and radius.** With $u(b,c)=\zeta^b(c+1)/10$, a left
+  turn cycles all directions at each radius. The full folded matrix
+  recovers the state. Tracing out direction too leaves $I/5$ for
+  every normalized input. Separately, every orbit-invariant event in
+  a position measurement has input-independent probability.
+* **Radius alone.** With $u(b,c)=(5b+c+1)/50$, the 25 points belong to
+  distinct actual disk orbits. An orbit relation would make the five
+  coordinates of $m e_0-n e_d$ equal modulo 100 for two numerators
+  $m,n$ and a phase $d$. A coordinate outside $\{0,d\}$ forces the
+  common residue to be zero, hence $d=0$ and $m=n$. Relabelling the
+  two matrix indices by these orbits preserves exact recovery. A
+  classical measurement instead gives each label for logical symbol
+  $j$ probability $|x_j|^2/5$. It loses the relative phases.
+
+![The five address patches and two ways to store the surviving pair in the left disk](figures/walls/09-fold-code.svg)
+
+This use of orbit labels assumes coherent access to a matrix in a
+basis indexed by 25 chosen orbits. At $r\ge S$ the closure of each
+orbit is all of $D_r$. No positive coordinate tolerance can distinguish
+arbitrary members of different orbits. The spacing of the selected
+representatives alone gives no such guarantee.
+[Radial proof and limitations](proofs/walls-fold-radial.md)
+
+## 13. When the disk word is unknown
+
+The threshold $S$ has two different effects on information. Above
+and including it, folded images from overlapping charts agree in
+orbit. Stable readout and correction of arbitrary disk permutations
+on a point code are possible strictly below it.
+
+| Property | Radii for $r>0$ |
+| --- | --- |
+| Valid address everywhere | $r\ge2$ |
+| Valid address everywhere and orbit agreement on every overlap | $r\ge S$ |
+| Nonconstant 1-Lipschitz invariant on $D_r$ | $r<S$ |
+| Point code in $D_r$ for any prescribed finite alphabet of size at least two, correcting all disk words | $r<S$ |
+
+**Two charts suffice to detect disagreement.** For $2\le r<S$, take
+$a=h+e_3$, $b=h+e_2$ and $p=\mathrm i\tan(\pi/5)$. At
+$x=2P(a)+1+p$, both charts are valid. Their values are $p$ and
+$-\sqrt5\,p$. The first has a finite orbit made of two pentagons
+sharing two vertices. The second has squared distance $26-10\sqrt5$
+from each centre and misses both pentagons. At equality $r=S$ the
+affine orbit test already ensures agreement.
+[Overlap proof](proofs/walls-fold-overlap.md)
+
+![One point in two left charts, with one image on the necklace and one off both pentagons](figures/walls/10-fold-overlap.svg)
+
+**Stable classical readout.** A 1-Lipschitz function changes by at most
+the displacement of its input. Below $S$, choose a slightly larger
+radius $t$ with a finite orbit $O$ meeting the open left disk at
+radius $r$. Then $\min(t-r,\operatorname{dist}(z,O))$ is 1-Lipschitz
+and invariant under $G_r$. Nearby reference points turn with the
+input in the larger disk. Along a short segment this function reads
+the displacement exactly. Any finite alphabet can be spaced along
+that segment with a positive error tolerance around every orbit
+image. The tolerance can depend on the radius and alphabet size.
+At $r\ge S$, density forces every continuous invariant to be constant
+on $D_r$. [Stable readout](proofs/walls-fold-stable.md)
+
+**Unknown permutation errors.** Give each logical basis symbol $i$
+one orthogonal point state at $P_i\in D_r$. The Knill–Laflamme
+equations require that for all $g,h\in G_r$,
+
+$$
+\mathbf1_{gP_i=hP_j}=\alpha(g,h)\,\mathbf1_{i=j}.
+$$
+
+Off the diagonal this requires disjoint orbits. On the diagonal it
+requires equal stabilizers, the subgroups fixing the points, since
+$gP_i=hP_i$ means $h^{-1}g$ fixes $P_i$. These conditions let us
+label each reached point $gP_i$ by $(i,gP_0)$. The second entry,
+called the *syndrome*, records the effect of the error independently
+of the logical symbol. Discarding it recovers the logical state.
+A finite coherent sum of errors similarly factors into a logical
+amplitude and a syndrome amplitude. The unnormalized density matrix
+acquires the squared norm of the syndrome as a scalar.
+[Equations and decoder](proofs/walls-fold-knill-laflamme.md)
+
+Below $S$ a finite orbit avoids both boundaries. A short segment
+offset from one of its vertices supplies as many points as needed.
+Every word acts rigidly near the vertex on the same small ball.
+Lengths of positive offsets distinguish their orbits, and agreement
+at one offset forces agreement throughout the segment. At $r\ge S$
+equal stabilizers force equal points on $D_r$, excluding every such
+code of dimension at least two. The obstruction concerns one point
+per logical basis vector. Codes whose basis vectors are themselves
+superpositions remain a separate question.
+[Common syndrome](proofs/walls-fold-syndrome.md) ·
+[Stabilizers](proofs/walls-fold-stabilizer.md) ·
+[Further questions](proofs/walls-next.md)
+
+## 14. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md)

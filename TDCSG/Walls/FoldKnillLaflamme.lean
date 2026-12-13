@@ -218,7 +218,7 @@ theorem syndromeAmplitude_eq_zero {E : Type*} [Fintype E] {p : ℂ} {g : E → G
   exact Finset.sum_eq_zero fun e _ ↦ ite_eq_right fun he ↦
     hz (Finset.mem_image.mpr ⟨e, Finset.mem_univ _, he⟩)
 
-/-- Read the affected density matrix in logical and syndrome coordinates, then trace the syndrome. -/
+/-- Trace out the syndrome in the logical and syndrome coordinates. -/
 def decodeTrace {P : Fin N → ℂ} {a : Fin N} (hs : CommonSyndrome (r := r) P a)
     (ρ : affectedSupport r P → affectedSupport r P → ℂ)
     (i j : Fin N) : ℂ :=

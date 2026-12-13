@@ -27,8 +27,6 @@ def addressLabel (a : Symbol) : Label := shallowCenter + basis a
 
 noncomputable section
 
-open scoped Classical
-
 def radialLevel (c : Symbol) : ℝ := ((c.val : ℝ) + 1) / 10
 
 def offset (s : Pair) : ℂ := radialLevel s.2 * dir s.1
@@ -40,6 +38,7 @@ def folded (s : Pair) : ℂ := -1 + offset s
 /-- Extend the amplitude table by zero off the finite set of physical points. -/
 def physicalState (x : Symbol → ℂ) : ℂ → ℂ := Function.extend point (state x) 0
 
+open Classical in
 /-- Trace out the address, summing diagonal address blocks in the translated charts. -/
 def foldedDensity (x y : Symbol → ℂ) (z w : ℂ) : ℂ :=
   if z ∈ Set.range folded ∧ w ∈ Set.range folded then
