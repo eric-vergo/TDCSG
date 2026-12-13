@@ -43,7 +43,17 @@ structure Inward : Prop where
 @[simp] theorem deform_zero : G.deform D 0 = G := by
   simp [deform]
 
-variable {G D} [Finite ι]
+variable {D}
+
+/-- At an algebraic offset, activity is a moving interval test on the root coordinate. -/
+theorem active_deform_move_iff_mem_movingIcc (hD : G.Inward D) (t x : ℝ) (p : ι × ℝ)
+    (hp : IsAlgebraic ℚ p.2) :
+    (G.deform D t).Active 0 (move x p) ↔
+      x ∈ movingIcc D t (G.lo p.1 - p.2) (G.hi p.1 - p.2) := by
+  simp only [Active, deform, move, movingIcc, map_sub, hD.alg _ hp, sub_zero, add_zero, mem_Icc]
+  refine and_congr ?_ ?_ <;> constructor <;> intro h <;> linarith
+
+variable {G} [Finite ι]
 
 /-- A positive deformation is contained in a positive uniform erosion. -/
 theorem Inward.exists_edges_deform_subset (hD : G.Inward D) {t : ℝ} (ht : 0 < t) :
