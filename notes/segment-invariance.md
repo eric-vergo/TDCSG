@@ -163,5 +163,107 @@ The [global reduction](../TDCSG/CriticalRadius/SegmentAtlas.lean) gives
 four alternatives. The radius is algebraic, some minimal strict set
 has no finite line cover, a line-covered minimal strict set has a switch
 ray boundary pair, or there is such a finite family of charts at a
-larger radius. The final three alternatives are open routes to a
-general algebraicity proof.
+larger radius.
+
+## Direction classes and a shorter reduction
+
+For an infinite seed without independent arbitrarily short shifts,
+the shifts share an algebraic unit direction. Group seeds by this
+direction up to a frame factor and by their transverse height modulo
+real algebraic numbers. At a transcendental radius, the height
+condition distinguishes the two signs, so the frame factor labeling
+each seed in this class is unique. The label extends to points in the
+closure of a member's orbit whenever the points also lack independent
+short shifts.
+[Direction class theorem](../TDCSG/CriticalRadius/DirectionClass.lean)
+
+Without independent arbitrarily short shifts at an infinite seed,
+its full orbit closure is a finite union of singletons and
+line-covered minimal strict sets. In such a minimal set, two
+contained segments with nonparallel directions and a common
+endpoint force independent arbitrarily short shifts at that
+endpoint.
+[Orbit closure decomposition](../TDCSG/CriticalRadius/SegmentDecomposition.lean) ·
+[Independent shifts at bends](../TDCSG/CriticalRadius/SegmentDirection.lean)
+
+For each direction class, the mandatory normalized width support
+supplies a common boundary height. For each frame factor, both disk
+centers and the two possible signs of the longitudinal coordinate give
+a finite set of physical contacts. Every member's full orbit closure
+meets this set. In a set preserved by critical orbit closures and
+without independent short shifts, the class is a finite union of full
+orbit closures. An infinite strict orbit closure is covered using a
+boundary-free dense seed and one of the common contacts. A finite
+strict orbit belongs to a full orbit with an infinite strict orbit
+through a boundary point. Only finitely many such boundary points
+occur in the finite line covers of the orbit closures already found.
+[Boundary points](../TDCSG/CriticalRadius/MandatoryPoints.lean) ·
+[Finite orbit cover](../TDCSG/CriticalRadius/DirectionCover.lean)
+
+The orbit closures glue to a [labelled finite union of segments](../TDCSG/CriticalRadius/DirectionSegments.lean)
+with an open chart at a larger radius. For an infinite
+critical seed $p$, let
+$$
+ D_R(p)=\bigcap_{t>R}\overline{\operatorname{orb}_t(p)}.
+$$
+If $R$ is transcendental and a set $P$ contains $p$, is preserved
+by critical orbit closures, and has no independent arbitrarily
+short shifts, then $D_R(p)$ is contained in $P$. In particular, when $D_R(p)$ itself satisfies the
+shift hypothesis, it is a labelled finite union of segments and
+lies in an open chart at a larger radius, with the chart height
+zero throughout $D_R(p)$.
+
+For a transcendental radius and an infinite critical seed $p$,
+independent arbitrarily short shifts exist from $p$ at every larger
+radius exactly when a point of $D_R(p)$ already has independent
+arbitrarily short shifts at $R$. Equivalently, such a point is
+reachable from $p$ in finitely many steps of taking critical orbit
+limits. If none is reachable, those finite chains reach every point
+of $D_R(p)$.
+
+When $D_R(p)$ lacks independent arbitrarily short shifts at $R$,
+algebraicity follows if at every larger radius one of its seeds
+has a spin return with phase other than a sign, or if at every
+larger radius the orbit closures from $D_R(p)$ have no common
+finite line cover. Algebraicity also follows if at every larger
+radius the orbit closure of some seed in $D_R(p)$ contains an
+algebraic point. For the original seed $p$, finding an algebraic
+point in each larger orbit closure is equivalent to algebraicity.
+[Orbit limit criteria](../TDCSG/CriticalRadius/DirectionLimits.lean)
+
+A spin return at a critical infinite seed with no independent
+arbitrarily short shifts already forces algebraicity if its phase
+squares to a value other than $1$. This applies even to a seed with
+finite strict orbit.
+[Critical spin criterion](../TDCSG/CriticalRadius/DirectionOverlap.lean)
+
+At a transcendental critical radius, a finite atlas exists at
+some larger radius exactly when every infinite critical seed lacks
+independent arbitrarily short shifts. Thus the critical radius is
+algebraic, some infinite critical seed has independent arbitrarily
+short shifts, or the finite atlas exists.
+[Direction atlas theorem](../TDCSG/CriticalRadius/DirectionAtlas.lean)
+
+## Translation endpoints and frame translations
+
+The [translation reduction](../TDCSG/CriticalRadius/DirectionReduction.lean)
+gives three alternatives. The critical radius is algebraic, an
+infinite critical seed has independent arbitrarily short shifts,
+or all translation terms of reachable frames at one larger radius
+lie on finitely many algebraic lines. In the independent-shifts
+case, for every $t>R$ the closure of the translation-frame
+endpoints from the seed contains the closed disk about that seed
+of radius $t-R$.
+
+In the atlas case, the finite line cover of the translation terms
+holds at every radius strictly smaller than the atlas radius.
+A reachable frame sends $p$ to $\alpha p+b$ with linear factor $\alpha$ and
+translation term $b$. Each line in the common cover
+can be specified by an algebraic point and direction. The union
+covers all translation terms over all seeds at the chosen radius.
+It also gives a common finite line cover for the pulled-back
+centers of normalized switch walks and for pairwise differences
+of pulled-back centers of any switch walk at that radius.
+[Frame translation theorem](../TDCSG/CriticalRadius/AtlasFrames.lean)
+
+Universal algebraicity remains open.

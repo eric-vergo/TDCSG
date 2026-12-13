@@ -10,6 +10,7 @@ public import TDCSG.CriticalRadius.AlgebraicLines
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.AnnulusSize
 public import TDCSG.CriticalRadius.AsymmetricSlices
+public import TDCSG.CriticalRadius.AtlasFrames
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
@@ -47,8 +48,10 @@ public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DirectionAtlas
 public import TDCSG.CriticalRadius.DirectionClass
 public import TDCSG.CriticalRadius.DirectionCover
+public import TDCSG.CriticalRadius.DirectionLimits
 public import TDCSG.CriticalRadius.DirectionOverlap
 public import TDCSG.CriticalRadius.DirectionRank
+public import TDCSG.CriticalRadius.DirectionReduction
 public import TDCSG.CriticalRadius.DirectionSegments
 public import TDCSG.CriticalRadius.DisjointLimits
 public import TDCSG.CriticalRadius.DiskSigns

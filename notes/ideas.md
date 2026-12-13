@@ -640,14 +640,47 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
    **Uniform trapping near a rigid minimal set.** Each rigid minimal
    set has an [open invariant neighborhood](segment-invariance.md#open-invariant-neighborhoods)
-   at a larger radius. It carries a continuous transverse displacement
-   preserved by the moves, and each level lies on finitely many lines.
-   If every critical minimal strict set is rigid, compactness gives
-   a [finite family of charts at one larger radius](segment-invariance.md#a-common-radius-for-all-infinite-seeds)
-   covering every seed with an infinite orbit there. This gives uniform
-   line-count and spin return bounds. Can the chart structure force an
-   algebraic point, or a point of odd degree in a larger orbit closure?
-   Can the boundary-pair case admit the same global trapping?
+   at a larger radius. The neighborhood carries a continuous transverse
+   displacement preserved by the moves, and each level lies on finitely
+   many lines. The [direction atlas theorem](segment-invariance.md#direction-classes-and-a-shorter-reduction)
+   extends this to every infinite critical seed if independent
+   arbitrarily short shifts are absent at all such seeds and the
+   radius is transcendental. Compactness gives uniform line-count and
+   spin return bounds at a common larger radius. Can the chart
+   structure force an algebraic point, or a point of odd degree in a
+   larger orbit closure?
+
+   **Parallel slices and a disk of switch centers.** If a critical
+   seed $p$ has independent arbitrarily short shifts, then for every
+   $s>R$ the translation-frame endpoints from $p$ at radius $s$ are
+   dense in the closed disk of radius $s-R$ about $p$. Choose a center
+   $c$ whose critical disk contains $p$. For endpoints within
+   distance $s-R$ of $p$, both the start and finish can use the
+   $s$-disk centered at $c$. Try unfolding the corresponding words
+   with this common initial and final disk. This would give a
+   connected switch component from $(c,c)$ with centers dense in a
+   translated disk. Concatenating countably many finite excursions
+   and their reversals would give one infinite walk visiting those
+   centers, allowing repeated vertices. Can this and the finite
+   line covers for affine translations yield a two-sided
+   characterization of critical walks?
+
+   **A length bound for chains of critical orbit closures.** Try to
+   bound by $8n+1$ the number of steps from an infinite critical
+   seed $p$ to a seed with independent arbitrarily short shifts,
+   when such a seed is reachable at a transcendental critical
+   radius. In a shortest chain, each point before the penultimate
+   point has a full orbit closure without independent arbitrarily
+   short shifts, and all those points lie in one direction class.
+   Each intermediate step can pass through a mandatory boundary
+   contact in the infinite strict component containing its
+   destination. The contact belongs to the preceding full orbit
+   closure, and its full orbit closure contains the destination.
+   The common contact set has at most $4n$ candidates from the
+   frame factors, two centers and two longitudinal signs. A
+   contact used at two nonconsecutive steps would shorten the
+   chain. The same argument may bound the steps from $p$ to any
+   point of $D_R(p)$ when that set lacks independent short shifts.
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
