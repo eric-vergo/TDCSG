@@ -3,6 +3,8 @@
 Eric Vergo and OpenAI GPT-6.3 Astra
 
 Use the notation of [Algebraic continuation of two disk rotations](algebraic-continuation.md).
+Whenever we invoke rigidity above $\alpha$, we assume equal orders
+$n=5$ or $n\ge7$.
 The main open problems are to identify the surfaces selected by disk
 invariants and to decide attainment for finite-order turns. The statements
 labelled deductions below are ordinary mathematical arguments. The proposed
@@ -24,7 +26,7 @@ is an open embedding since the projection inverts it. Its image is stable
 under strict transport by invariance. Conversely a section over the union
 stable under every strict arrow evaluates to a holomorphic invariant, by
 [`section_analytic`](../TDCSG/Continuation/AnalyticSection.lean).
-Above $\alpha$ only constant sections qualify. In this case $X_e$ is
+Above $\alpha$ only the sections of constant functions qualify. In this case $X_e$ is
 itself the constant sheet over the plane, since that sheet is open,
 its complement is open by the identity theorem, and it is connected.
 An arbitrary germ at a transcendental point still passes every loop
@@ -45,7 +47,10 @@ $\Omega_r$. Paths leaving that set may introduce additional branches.
 The [written quotient proof, §5](proofs/analytic-radius.md) describes
 $Y_r$ for $1<r\le\alpha$ by gluing two rotation quotients along the lens.
 At a finite stabilizer of order $m$ the local quotient coordinate is
-$(z-p)^m$. Thus the orbit projection can branch while $\pi_e$ remains
+$(z-p)^m$. Away from the marked value, choose a local inverse branch
+near each point of a chart overlap. For $m>1$ no single branch works
+on a whole punctured disk about that value.
+Thus the orbit projection can branch while $\pi_e$ remains
 unramified. Keeping the stabilizer order at each marked point records
 the local symmetry lost by passing to the ordinary quotient.
 
@@ -81,8 +86,9 @@ points determine the normalized radius.
    At $\alpha$ the open quotient still exists. Immediately above it the
    hull acquires shrinking periods. Quantify how far the normalized
    coordinate can continue across the rim while preserving both generator
-   equations. An invariant extension to an entire larger pair with
-   radius above $\alpha$ is ruled out by rigidity. This leaves open where
+   equations. Rigidity rules out extending a nonconstant invariant
+   to the full union of two larger disks of radius above $\alpha$
+   while preserving both equations. This leaves open where
    a particular branch first fails.
 2. At $S$ the strict orbit quotient already fails the separation axiom
    that singletons be closed. A dense strict orbit misses the necklace.

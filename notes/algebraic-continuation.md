@@ -73,8 +73,8 @@ every seed of $K_r$ has infinite closed orbit. The following are equivalent.
    $z\in U\cap D_g$ and $gz\in V$ imply $U\subseteq D_g$.
 3. $0<r\le\alpha$ or $r>T$.
 
-**Theorem 2 (exact domains).** Under the order hypothesis of Theorem 1,
-for every $g\in\Gamma$ other than the identity,
+**Theorem 2 (exact domains).** Suppose $n=5$ or $n\ge7$.
+For every $g\in\Gamma$ other than the identity,
 
 $$
 \begin{aligned}
