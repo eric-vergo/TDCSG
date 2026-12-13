@@ -29,7 +29,9 @@ namespace TDCSG.CriticalRadius
 variable {n : ℕ} {r : ℝ} {p : ℂ} {S : Set ℂ} {order : LinearOrder ℂ}
   {a c b d : ℕ → ℂ}
 
-private theorem IsSwitchRay.finite_centres_on_sphere (h : IsSwitchRay n r p b d) (hn : n ≠ 0)
+/-- A sphere of the ray's radius contains only finitely many pulled-back centres of the
+ray. -/
+theorem IsSwitchRay.finite_centres_on_sphere (h : IsSwitchRay n r p b d) (hn : n ≠ 0)
     (q : ℂ) : (range b ∩ sphere q r).Finite := by
   refine Set.Finite.of_injOn (f := fun z ↦ z - b 0) ?_
     (fun _ _ _ _ he ↦ sub_left_inj.mp he) (finite_cyclotomicIntegers_inter_sphere n (q - b 0) r)
@@ -39,6 +41,27 @@ private theorem IsSwitchRay.finite_centres_on_sphere (h : IsSwitchRay n r p b d)
   change b i - b 0 ∈ {z | z ∈ cyclotomicField n ∧ IsIntegral ℤ z} ∩ sphere (q - b 0) r
   refine ⟨⟨hw ▸ w.property, hw ▸ hwint.map ((cyclotomicField n).val.restrictScalars ℤ)⟩, ?_⟩
   rwa [mem_sphere, dist_sub_right]
+
+/-- Away from the boundaries of finitely many translated disks, activity in those disks
+is locally constant and every active point lies in the corresponding open disk. -/
+theorem exists_activity_neighbourhood {D : Set ℂ} (hD : D.Finite) {v : ℂ}
+    (hne : ∀ z ∈ D, dist p (v + z) ≠ r) :
+    ∃ δ > 0, ∀ x y : ℂ, dist x v < δ → dist y v < δ →
+      ∀ z ∈ D, dist p (x + z) ≤ r → dist p (y + z) < r := by
+  have hev : ∀ᶠ x in 𝓝 v, ∀ z ∈ D,
+      (dist p (x + z) ≤ r → dist p (v + z) < r) ∧
+      (dist p (v + z) < r → dist p (x + z) < r) := by
+    refine hD.eventually_all.mpr fun z hz ↦ ?_
+    have hcont : Continuous (fun x : ℂ ↦ dist p (x + z)) := by fun_prop
+    rcases lt_or_gt_of_ne (hne z hz) with hlt | hgt
+    · have hlt' : ∀ᶠ x in 𝓝 v, dist p (x + z) < r :=
+        (isOpen_lt hcont continuous_const).mem_nhds hlt
+      exact hlt'.mono fun _ hx ↦ ⟨fun _ ↦ hlt, fun _ ↦ hx⟩
+    · have hgt' : ∀ᶠ x in 𝓝 v, r < dist p (x + z) :=
+        (isOpen_lt continuous_const hcont).mem_nhds hgt
+      exact hgt'.mono fun _ hx ↦ ⟨fun hle ↦ (hx.not_ge hle).elim, fun hlt ↦ (hgt.not_gt hlt).elim⟩
+  obtain ⟨δ, hδ, hδ'⟩ := Metric.eventually_nhds_iff.mp hev
+  exact ⟨δ, hδ, fun x y hx hy z hz ha ↦ (hδ' hy z hz).2 ((hδ' hx z hz).1 ha)⟩
 
 /-- Finitely many translated circle tests have locally constant strict activity near
 some centre of the ray. -/
@@ -51,25 +74,9 @@ private theorem IsSwitchRay.exists_activity_patch (h : IsSwitchRay n r p b d) (h
   obtain ⟨t, ht⟩ : ∃ t, b t ∉ B := by
     by_contra! hsub
     exact h.infinite_range_pulledBack (hB.subset (range_subset_iff.mpr hsub))
-  have hne (z : ℂ) (hz : z ∈ D) : dist p (b t + z) ≠ r := by
-    intro he
-    refine ht (mem_iUnion₂.mpr ⟨z, hz, mem_range_self t, ?_⟩)
-    rw [mem_sphere, dist_comm, ← dist_add_right _ _ z, sub_add_cancel]
-    exact he
-  have hev : ∀ᶠ x in 𝓝 (b t), ∀ z ∈ D,
-      (dist p (x + z) ≤ r → dist p (b t + z) < r) ∧
-      (dist p (b t + z) < r → dist p (x + z) < r) := by
-    refine hD.eventually_all.mpr fun z hz ↦ ?_
-    have hcont : Continuous (fun x : ℂ ↦ dist p (x + z)) := by fun_prop
-    rcases lt_or_gt_of_ne (hne z hz) with hlt | hgt
-    · have hlt' : ∀ᶠ x in 𝓝 (b t), dist p (x + z) < r :=
-        (isOpen_lt hcont continuous_const).mem_nhds hlt
-      exact hlt'.mono fun _ hx ↦ ⟨fun _ ↦ hlt, fun _ ↦ hx⟩
-    · have hgt' : ∀ᶠ x in 𝓝 (b t), r < dist p (x + z) :=
-        (isOpen_lt continuous_const hcont).mem_nhds hgt
-      exact hgt'.mono fun _ hx ↦ ⟨fun hle ↦ (hx.not_ge hle).elim, fun hlt ↦ (hgt.not_gt hlt).elim⟩
-  obtain ⟨δ, hδ, hδ'⟩ := Metric.eventually_nhds_iff.mp hev
-  exact ⟨t, δ, hδ, fun x y hx hy z hz ha ↦ (hδ' hy z hz).2 ((hδ' hx z hz).1 ha)⟩
+  refine ⟨t, exists_activity_neighbourhood hD fun z hz he ↦ ht (mem_iUnion₂.mpr
+    ⟨z, hz, mem_range_self t, ?_⟩)⟩
+  rwa [mem_sphere, dist_comm, ← dist_add_right _ _ z, sub_add_cancel]
 
 /-- On an open patch of a preferred ray's limit set, all sufficiently close
 synchronizations have corresponding states throughout any short block visiting the patch. -/
