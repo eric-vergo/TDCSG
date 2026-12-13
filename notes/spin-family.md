@@ -267,6 +267,43 @@ $\alpha<r_c(n)$.
 [Bounded-orbit criterion](../TDCSG/Monotonicity.lean) ·
 [Attainment](../TDCSG/CriticalRadius/Attainment.lean)
 
+## A finitely isolated point with only kernel signs
+
+A necessary condition for a nonsign kernel phase at positive integer order
+$n$ is that $n^2r^2/4$ be an algebraic integer. To see this, put
+$q=e^{-2\pi i/n}$ and work in the coordinate $z+1$. Each branch of every
+generator and its inverse multiplies this coordinate by a power of $q$
+and adds an element of $2\mathbb Z[q]$. If a word fixes the plane and has
+phase square $\lambda\ne1$ at $x$, tracing its branches gives
+$$
+(1-\lambda)(x+1)\in 2\mathbb Z[q].
+$$
+Since $\lambda^n=1$ and $\lambda\ne1$, the sum
+$\sum_{j=0}^{n-1}(1-\lambda^j)=n$ is divisible by $1-\lambda$ in
+$\mathbb Z[q]$. Hence $n(x+1)\in2\mathbb Z[q]$.
+
+At least one disk test along this word must touch its boundary. Otherwise
+the finitely many tests would have the same answers in a neighbourhood of
+$x$, by continuity of the affine maps along those branches. The word
+would fix that neighbourhood with affine multiplier $\lambda\ne1$, which
+is impossible. Let $y$ be a tested point on the boundary about $c\in\{-1,1\}$.
+The branch formulas give $n(y+1)\in2\mathbb Z[q]$, and subtracting $n(c+1)$
+gives $n(y-c)/2\in\mathbb Z[q]$. Complex conjugation preserves
+$\mathbb Z[q]$, so its squared norm $n^2r^2/4$ belongs to $\mathbb Z[q]$
+and is an algebraic integer.
+
+At order five, $r_c(5)^2=3+\varphi$, where $\varphi=(1+\sqrt5)/2$.
+The norm of $3+\varphi$ in $\mathbb Q(\sqrt5)$ is $11$, so
+$25r_c(5)^2/4$ has norm $625\cdot11/16$. This is nonintegral, which rules
+out nonsign phases throughout the kernel at $r_c(5)$, even on the
+finitely isolated seed with an infinite orbit. The projection splits
+there by the odd-order argument above, since that argument uses only the
+sign condition on the kernel. The integrality obstruction and its
+application to the phase are written proofs.
+[Fivefold critical radius](../TDCSG/CriticalRadius/Five.lean) ·
+[Isolated infinite-orbit seed](../TDCSG/Family/IsolatedOrbits.lean) ·
+[Odd-order splitting argument](../TDCSG/Family/SpinSplitting.lean)
+
 ## Transfer for nested disks
 
 Let $n\ge2$, $q=e^{-2\pi i/n}$, $m=\operatorname{lcm}(n,2)$, and let $r,R$
