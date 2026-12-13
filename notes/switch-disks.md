@@ -111,10 +111,10 @@ a positive part of the radius increment to each step. The bounded chain
 theorem gives the converse under transcendence. Before the final
 step, the intermediate seeds lie in a single direction class. A
 minimal strict set in that class approaches one of four common
-contact points from the interior of its associated disk. Two such
-sets approaching the same contact coincide. A shortest chain can
-therefore have at most four intermediate steps through distinct
-minimal strict sets.
+contact points from the interior of its associated disk. Two sets
+approaching the same contact from inside the same disk coincide.
+A shortest chain can therefore have at most four intermediate steps
+through distinct minimal strict sets.
 [Four minimal strict sets](../TDCSG/CriticalRadius/DirectionComponents.lean) ·
 [Bounded chains](../TDCSG/CriticalRadius/DirectionLength.lean) ·
 [Lean switch-walk equivalences](../TDCSG/CriticalRadius/SwitchDiskChains.lean)
