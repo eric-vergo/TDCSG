@@ -165,17 +165,16 @@ private theorem hasLineShifts_of_infinite_bounded_subset {w : ℂ} (hw : w ≠ 0
   · rw [map_add]
     omega
 
-/-- A bounded infinite set in a finite union of cosets of a nondense subgroup can be covered by
-finitely many cosets of a subgroup on a line, with line shifts of unbounded height. The line
-generator, coset representatives and subgroup can all be taken in an ambient subgroup containing
-the set. -/
-theorem exists_line_cosets_of_not_dense {D H : AddSubgroup ℂ} (h : H →+ ℤ)
+/-- A bounded infinite set covered by finitely many cosets of a nondense subgroup has a refined
+cover whose representatives lie in the set and whose subgroup lies on a line inside the original
+subgroup. The line admits shifts of unbounded height. -/
+theorem exists_line_cosets_of_not_dense_subset {D H : AddSubgroup ℂ} (h : H →+ ℤ)
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
     (hdense : ¬ Dense (H : Set ℂ)) {S : Set ℂ} (hinf : S.Infinite)
     (hbounded : Bornology.IsBounded S) (hS : S ⊆ D) (A : Finset ℂ)
     (hcoset : ∀ x ∈ S, ∃ b ∈ A, ∃ z : H, x = b + (z : ℂ)) :
     ∃ (w : ℂ) (B : Finset ℂ) (J : AddSubgroup ℂ) (k : J →+ ℤ),
-      w ≠ 0 ∧ w ∈ D ∧ (∀ b ∈ B, b ∈ D) ∧ J ≤ D ∧
+      w ≠ 0 ∧ w ∈ D ∧ (∀ b ∈ B, b ∈ S) ∧ J ≤ D ∧ J ≤ H ∧
       (∀ z : J, ((z : ℂ) / w).im = 0) ∧
       (∀ x ∈ S, ∃ b ∈ B, ∃ z : J, x = b + (z : ℂ)) ∧
       (∀ (L : ℤ) (R : ℝ), {z : J | |k z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
@@ -202,18 +201,38 @@ theorem exists_line_cosets_of_not_dense {D H : AddSubgroup ℂ} (h : H →+ ℤ)
         exact ⟨H.neg_mem hxH, D.neg_mem hxD, by simp [neg_div, hx]⟩ }
   have hTJ : T ⊆ J := fun _ ⟨hzH, hzD, hzn⟩ ↦
     ⟨hzH, hzD, hcollinear hwH hzH hw₀ hwn hzn⟩
-  let j : J →+ H := AddSubgroup.inclusion (fun _ hz ↦ hz.1)
+  have hJ : J ≤ H := fun _ hz ↦ hz.1
+  let j : J →+ H := AddSubgroup.inclusion hJ
   let k := h.comp j
   have hproper' (L : ℤ) (R : ℝ) : {z : J | |k z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R}.Finite :=
     (hproper L R).preimage (f := j) fun x _ y _ heq ↦
       Subtype.ext (congrArg (fun z : H ↦ (z : ℂ)) heq)
   have hline (z : J) : ((z : ℂ) / w).im = 0 := z.property.2.2
-  refine ⟨w, B, J, k, hw₀, hwD, fun b hb ↦ hS (hB b hb), fun _ hz ↦ hz.2.1, hline,
+  refine ⟨w, B, J, k, hw₀, hwD, hB, fun _ hz ↦ hz.2.1, hJ, hline,
     ?_, hproper', hasLineShifts_of_infinite_bounded_subset hw₀ hline k hproper' hT ?_ hTJ⟩
   · intro x hx
     obtain ⟨b, hb, hz⟩ := hTcover x hx
     exact ⟨b, hb, ⟨x - b, hTJ hz⟩, (add_sub_cancel b x).symm⟩
   · exact (isBounded_ball (x := (0 : ℂ)) (r := ε)).subset fun z hz ↦
       mem_ball_zero_iff.2 hz.2.2
+
+/-- A bounded infinite set in a finite union of cosets of a nondense subgroup can be covered by
+finitely many cosets of a subgroup on a line, with line shifts of unbounded height. The line
+generator, coset representatives and subgroup can all be taken in an ambient subgroup containing
+the set. -/
+theorem exists_line_cosets_of_not_dense {D H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hdense : ¬ Dense (H : Set ℂ)) {S : Set ℂ} (hinf : S.Infinite)
+    (hbounded : Bornology.IsBounded S) (hS : S ⊆ D) (A : Finset ℂ)
+    (hcoset : ∀ x ∈ S, ∃ b ∈ A, ∃ z : H, x = b + (z : ℂ)) :
+    ∃ (w : ℂ) (B : Finset ℂ) (J : AddSubgroup ℂ) (k : J →+ ℤ),
+      w ≠ 0 ∧ w ∈ D ∧ (∀ b ∈ B, b ∈ D) ∧ J ≤ D ∧
+      (∀ z : J, ((z : ℂ) / w).im = 0) ∧
+      (∀ x ∈ S, ∃ b ∈ B, ∃ z : J, x = b + (z : ℂ)) ∧
+      (∀ (L : ℤ) (R : ℝ), {z : J | |k z| ≤ L ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
+      HasLineShifts w k := by
+  obtain ⟨w, B, J, k, hw, hwD, hB, hJ, _, hline, hcover, hproper', hshift⟩ :=
+    exists_line_cosets_of_not_dense_subset h hproper hdense hinf hbounded hS A hcoset
+  exact ⟨w, B, J, k, hw, hwD, fun b hb ↦ hS (hB b hb), hJ, hline, hcover, hproper', hshift⟩
 
 end TDCSG.CriticalRadius
