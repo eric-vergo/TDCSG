@@ -82,7 +82,8 @@ private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d
   have he : z + v i + -v i = z := add_neg_cancel_right z (v i)
   exact he ▸ hstep (hv i).neg (hzv.trans hbound) (he.symm ▸ hz.trans hbound) h
 
-private theorem exists_algebraic_near (p : ℂ) {ε : ℝ} (hε : 0 < ε) :
+/-- Algebraic complex numbers approximate every complex number. -/
+theorem exists_algebraic_near (p : ℂ) {ε : ℝ} (hε : 0 < ε) :
     ∃ q : ℂ, IsAlgebraic ℚ q ∧ ‖q - p‖ < ε := by
   obtain ⟨a, ha₁, ha₂⟩ := exists_rat_btwn (show p.re - ε / 2 < p.re + ε / 2 by linarith)
   obtain ⟨b, hb₁, hb₂⟩ := exists_rat_btwn (show p.im - ε / 2 < p.im + ε / 2 by linarith)
