@@ -625,9 +625,10 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    algebraic coefficients through $z$. They must coincide, since
    otherwise $z$ and hence $R$ would be algebraic. Their normals give
    $c-d\parallel i(A-B)\parallel A+B$. The projections of $A,B$ on
-   $A+B$ have the same positive sign, while the two inward arms have
-   opposite signs along $c-d$. So the cosine of the actual opening
-   angle should be $-\rho$, where $\rho=\operatorname{Re}(\alpha/\beta)$
+   $A+B$ have the same positive sign. The arm entering just the disk
+   at $c$ has positive projection on $c-d$, and the other arm has
+   negative projection. So the cosine of the actual opening angle
+   should be $-\rho$, where $\rho=\operatorname{Re}(\alpha/\beta)$
    is common to all bends.
 
    Write $z=(c+d)/2+it(A+B)$ with $t$ real. For the fixed seed height
@@ -640,15 +641,16 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    **Full invariance with at least three supported heights.** The
    following argument remains to be formalized. Choose a seed $p$ whose
    short shifts lie along a unit vector $V$ and whose full orbit
-   is dense in $K$.
-   Suppose a normalized width support in the class of
+   is dense in $K$. Suppose a normalized width support in the class of
    $-\operatorname{Im}(p/V)$ has at least three heights. Lean gives
    [no overlaps and at most one algebraic contact at each point](segment-crossings.md#three-or-more-supported-heights).
    Thus the segments have no bends. Merge collinear segments that meet.
    No isolated point can occur. A dense infinite strict orbit would
    have to visit it and then consist entirely of isolated points by
    local reversibility, but a finite union of segments has only
-   finitely many isolated points.
+   finitely many isolated points. Thus in a small closed ball about
+   each point, $K$ is a segment extending on one side at an endpoint
+   and on both sides elsewhere.
 
    At a straight interior point $z$ with algebraic contact $c$, the
    segment cannot be tangent to the circle. Its direction is parallel
