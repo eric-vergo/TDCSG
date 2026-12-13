@@ -77,14 +77,50 @@ private theorem block_active {r : ℝ} {x : ℂ} (n k : ℕ) (l : Letter)
     rw [List.replicate_succ, Active, step, ite_eq_left h]
     exact ⟨h, ih (by rwa [Letter.dist_glob])⟩
 
+private theorem outward_turn {n : ℕ} (hn : 1 < n) (l m : Letter)
+    (hlm : l = .a ∧ m = .b ∨ l = .b ∧ m = .a) (x : ℂ) :
+    ∃ j : ℕ, let p := zeta n ^ j * (l.center - m.center)
+             let d := p - zeta n * p
+             d ≠ 0 ∧ 0 ≤ ⟪x - l.center, d⟫ ∧ 0 ≤ ⟪p, d⟫ ∧
+               pull n (List.replicate j l) m = l.center - p ∧
+               ‖x - l.center‖ < ‖x - l.center + p‖ := by
+  have hab : l.center ≠ m.center := by
+    rcases hlm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> norm_num [Letter.center, leftCenter, rightCenter]
+  obtain ⟨j, hd, hp, hu, hv⟩ :=
+    outward_edge hn (x - l.center) (l.center - m.center) (sub_ne_zero.mpr hab)
+  let p := zeta n ^ j * (l.center - m.center)
+  refine ⟨j, hd, hu, hv, ?_, ?_⟩
+  · have ha : (inverseLetter l).factor n = zeta n := by
+      rcases hlm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl
+    have hq := pull_block n [] l m j
+    simp only [List.nil_append, List.reverse_nil, List.map_nil, globalWord, ha] at hq
+    rw [hq]
+    ring
+  · have hne : p ≠ 0 := by
+      intro h
+      change p - zeta n * p ≠ 0 at hd
+      simp [h] at hd
+    change 0 ≤ ⟪x - l.center, p⟫ at hp
+    change ‖x - l.center‖ < ‖x - l.center + p‖
+    nlinarith [norm_nonneg (x - l.center + p), norm_add_sq_real (x - l.center) p,
+      norm_pos_iff.mpr hne]
+
+/-- A turn about one centre makes the distance to the other centre strictly larger
+than the original radius, even for a point on the test circle. -/
+theorem exists_far_turn {n : ℕ} (hn : 1 < n) (l m : Letter)
+    (hlm : l = .a ∧ m = .b ∨ l = .b ∧ m = .a) (x : ℂ) :
+    ∃ j : ℕ, dist x l.center < dist (globalWord n (List.replicate j l) x) m.center := by
+  obtain ⟨j, -, -, -, hq, hlt⟩ := outward_turn hn l m hlm x
+  refine ⟨j, ?_⟩
+  rw [← dist_pull, hq, dist_eq_norm, dist_eq_norm, sub_sub_eq_add_sub, add_sub_right_comm]
+  exact hlt
+
 private theorem escape_from {n : ℕ} {r : ℝ} {x : ℂ} (hn : 1 < n)
     (l m : Letter) (hlm : l = .a ∧ m = .b ∨ l = .b ∧ m = .a)
     (hx : r < dist x l.center) :
     ∃ d : ℂ, d ≠ 0 ∧ ∃ w : List Letter, (∀ z, globalWord n w z = z + d) ∧
       ∀ k : ℕ, Active n r w (x + k * d) := by
   let c := inverseLetter l
-  have hab : l.center ≠ m.center := by
-    rcases hlm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> norm_num [Letter.center, leftCenter, rightCenter]
   have hc : c.center = l.center := by cases l <;> rfl
   have ha : (inverseLetter l).factor n = zeta n := by
     rcases hlm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl
@@ -94,8 +130,7 @@ private theorem escape_from {n : ℕ} {r : ℝ} {x : ℂ} (hn : 1 < n)
     rcases hlm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> exact h
   have hac : zeta n * l.factor n = 1 := by
     rcases hlm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> exact h
-  obtain ⟨j, hd, hp, hu, hv⟩ :=
-    outward_edge hn (x - l.center) (l.center - m.center) (sub_ne_zero.mpr hab)
+  obtain ⟨j, hd, hu, hv, hq, hlt⟩ := outward_turn hn l m hlm x
   let p := zeta n ^ j * (l.center - m.center)
   let d := p - zeta n * p
   let w := List.replicate j l ++ [m]
@@ -114,20 +149,11 @@ private theorem escape_from {n : ℕ} {r : ℝ} {x : ℂ} (hn : 1 < n)
   refine ⟨d, hd, w ++ t, hword, fun k ↦ ?_⟩
   have hw : Active n r w (x + k * d) := by
     refine (active_snoc ..).mpr ⟨block_active n j l (hfar k), ?_⟩
-    have hq : pull n (List.replicate j l) m = l.center - p := by
-      have hq := pull_block n [] l m j
-      simp only [List.nil_append, List.reverse_nil, List.map_nil, globalWord, ha] at hq
-      rw [hq]
-      unfold p
-      ring
-    have hle : ‖x - l.center‖ ≤ ‖x - l.center + p‖ := by
-      change 0 ≤ ⟪x - l.center, p⟫ at hp
-      nlinarith [norm_nonneg (x - l.center + p), norm_add_sq_real (x - l.center) p,
-        sq_nonneg ‖p‖]
+    change pull n (List.replicate j l) m = l.center - p at hq
     rw [hq, dist_eq_norm, show x + k * d - (l.center - p) =
       x - l.center + p + k * d by ring]
     rw [dist_eq_norm] at hx
-    exact (hx.trans_le hle).trans_le (norm_le_outward _ _ (by
+    exact (hx.trans hlt).trans_le (norm_le_outward _ _ (by
       rw [inner_add_left]; exact add_nonneg hu hv) k)
   refine (active_append ..).mpr ⟨hw, block_active n (j + 1) c ?_⟩
   rw [hw.run_eq, ← (isometry_global n t).dist_eq, ← globalWord_append, hword,
