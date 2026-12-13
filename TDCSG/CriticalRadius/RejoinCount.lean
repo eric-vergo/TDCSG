@@ -24,6 +24,13 @@ open Complex Metric Set
 
 namespace TDCSG.CriticalRadius
 
+/-- Two limiting rays from one labelled state whose positive tails never
+share a labelled state. -/
+def HasDisjointSwitchLimits (a c : ℕ → ℂ) : Prop :=
+  ∃ b d e : ℕ → ℂ, IsSwitchRayLimit a c b d ∧ IsSwitchRayLimit a c e d ∧ b 0 = e 0 ∧
+    Disjoint (range fun i : ℕ ↦ (b (i + 1), d (i + 1)))
+      (range fun i : ℕ ↦ (e (i + 1), d (i + 1)))
+
 /-- All labelled paths from `u` to `v` occurring in limits of arbitrarily late shifts.
 The lists include both endpoints. -/
 def rejoinHistories (a c : ℕ → ℂ) (u v : ℂ × ℂ) : Set (List (ℂ × ℂ)) :=

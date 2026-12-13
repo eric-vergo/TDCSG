@@ -34,6 +34,7 @@ public import TDCSG.CriticalRadius.DenseCosetOrders
 public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DirectionRank
+public import TDCSG.CriticalRadius.DisjointLimits
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
 public import TDCSG.CriticalRadius.EndpointBalance
@@ -143,7 +144,9 @@ public import TDCSG.CriticalRadius.RayFork
 public import TDCSG.CriticalRadius.RayItinerary
 public import TDCSG.CriticalRadius.RayOrbitClosure
 public import TDCSG.CriticalRadius.RayRejoin
+public import TDCSG.CriticalRadius.RayResynchronization
 public import TDCSG.CriticalRadius.RaySplit
+public import TDCSG.CriticalRadius.RaySync
 public import TDCSG.CriticalRadius.RecurrentRay
 public import TDCSG.CriticalRadius.RejoinCount
 public import TDCSG.CriticalRadius.Renormalization
@@ -193,6 +196,7 @@ public import TDCSG.CriticalRadius.SmallGenerators
 public import TDCSG.CriticalRadius.SmallFrameRank
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
+public import TDCSG.CriticalRadius.SparseLabels
 public import TDCSG.CriticalRadius.SplitChord
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitCosets
@@ -220,6 +224,7 @@ public import TDCSG.CriticalRadius.TransverseLineStrip
 public import TDCSG.CriticalRadius.TransverseReduction
 public import TDCSG.CriticalRadius.TransverseWalk
 public import TDCSG.CriticalRadius.Twelve
+public import TDCSG.CriticalRadius.UniformSync
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.CriticalRadius.UniqueBoundary
 public import TDCSG.CriticalRadius.WidthContacts
