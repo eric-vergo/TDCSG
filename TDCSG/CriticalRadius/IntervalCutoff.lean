@@ -95,6 +95,24 @@ private theorem prior_move_iff (p q : κ × ℝ) (s : ℝ) :
     G.prior (move s p) (move s q) ↔ G.prior p q := by
   simp only [prior, move, ← sub_sub, sub_lt_sub_iff_right, sub_left_inj]
 
+/-- A discarded occurrence below its upper bound persists at a positive erosion. Translating
+by half its upper slack gives the same clearance at both ends of every earlier occurrence. -/
+theorem exists_pos_discard_of_lt_upper {e : κ} {x : ℝ} (hp : (e, x) ∈ G.edges 0)
+    (hx : x < G.upper e)
+    (hr : G.Reach (earlier (G.edges 0) G.prior (e, x)) (G.left (e, x)) (G.right (e, x))) :
+    ∃ s > 0, ∃ y, (e, y) ∈ G.edges s ∧
+      G.Reach (earlier (G.edges s) G.prior (e, y)) (G.left (e, y)) (G.right (e, y)) := by
+  let s := (G.upper e - x) / 2
+  have hmove {f : κ} {y : ℝ} (hq : (f, y) ∈ G.edges 0)
+      (hslack : G.upper e - x ≤ G.upper f - y) : (f, y + s) ∈ G.edges s := by
+    obtain ⟨hl, _⟩ := G.mem_edges_iff.mp hq
+    exact G.mem_edges_iff.mpr ⟨by linarith, by dsimp only [s]; linarith⟩
+  refine ⟨s, half_pos (sub_pos.mpr hx), x + s, hmove hp le_rfl, ?_⟩
+  have h := hr.move (s := s) (F := earlier (G.edges s) G.prior (move s (e, x))) fun q hq ↦
+    ⟨hmove hq.1 (hq.2.elim le_of_lt fun h ↦ h.1.ge), (G.prior_move_iff _ _ s).mpr hq.2⟩
+  rw [← left_move, ← right_move] at h
+  exact h
+
 /-- Translate one coordinate to another by their difference. -/
 private theorem move_sub_coordinate {α : Type*} (e : α) (x y : ℝ) :
     move (y - x) (e, x) = (e, y) := by
