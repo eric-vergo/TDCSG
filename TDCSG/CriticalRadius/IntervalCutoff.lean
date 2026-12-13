@@ -90,19 +90,22 @@ instance : IsStrictTotalOrder (κ × ℝ) G.prior where
     rw [htype] at hslack
     linarith
 
+/-- Translating both occurrences preserves their priority. -/
 private theorem prior_move_iff (p q : κ × ℝ) (s : ℝ) :
     G.prior (move s p) (move s q) ↔ G.prior p q := by
   simp only [prior, move, ← sub_sub, sub_lt_sub_iff_right, sub_left_inj]
 
+/-- Translate one coordinate to another by their difference. -/
 private theorem move_sub_coordinate {α : Type*} (e : α) (x y : ℝ) :
     move (y - x) (e, x) = (e, y) := by
   simp [move]
 
+/-- Opposite differences give inverse translations. -/
 private theorem move_sub_cancel {α : Type*} (x y : ℝ) (p : α × ℝ) :
     move (y - x) (move (x - y) p) = p := by
   rw [move_move, sub_add_sub_cancel, sub_self, move_zero]
 
--- Earlier occurrences satisfy their upper tests whenever the reference type is available.
+/-- Earlier occurrences satisfy their upper tests whenever the reference type is available. -/
 private theorem earlier_move_iff {e : κ} {x₀ x t : ℝ} (hp : (e, x) ∈ G.edges t) (q : κ × ℝ) :
     move (x - x₀) q ∈ earlier (G.edges t) G.prior (e, x) ↔
       G.prior q (e, x₀) ∧
@@ -137,6 +140,166 @@ private theorem earlier_move_iff {e : κ} {x₀ x t : ℝ} (hp : (e, x) ∈ G.ed
       change q.2 + (x - x₀) ≤ G.hi (G.dst q.1) - G.shift q.1 - t at hut
       linarith
 
+/-- The ends of `p` lie in `S` and can be joined inside `S` by earlier occurrences in `E`.
+Both ends are tested even for the empty walk. -/
+def Bypass (E : Set (κ × ℝ)) (p : κ × ℝ) (S : Set (ι × ℝ)) : Prop :=
+  p ∈ G.edgesOn S ∧
+    G.Reach (earlier E G.prior p ∩ G.edgesOn S) (G.left p) (G.right p)
+
+/-- A bypass only tests vertices in the component of the source in the earlier graph. -/
+theorem Bypass.mono {G : IntervalSystem ι κ} {E : Set (κ × ℝ)} {p : κ × ℝ}
+    {S T : Set (ι × ℝ)} (h : G.Bypass E p S)
+    (hST : ∀ v ∈ G.comp (earlier E G.prior p) (G.left p), v ∈ S → v ∈ T) :
+    G.Bypass E p T := by
+  let C := G.comp (earlier E G.prior p) (G.left p)
+  have hright : G.right p ∈ C := h.2.mono inter_subset_left
+  refine ⟨⟨hST _ mem_comp_self h.1.1, hST _ hright h.1.2⟩, ?_⟩
+  have hwalk := h.2
+  generalize G.right p = v at hwalk ⊢
+  induction hwalk with
+  | refl => exact ReflTransGen.refl
+  | @tail v w hv hs ih =>
+    have hvC : v ∈ C := Reach.mono hv inter_subset_left
+    have hwC : w ∈ C := Reach.trans hvC (reach_of_step (hs.mono inter_subset_left))
+    obtain ⟨q, hq, hends⟩ := hs
+    have hendsC : G.left q ∈ C ∧ G.right q ∈ C := by
+      rcases hends with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact ⟨hvC, hwC⟩
+      · exact ⟨hwC, hvC⟩
+    exact ReflTransGen.tail ih ⟨q, ⟨hq.1, hST _ hendsC.1 hq.2.1, hST _ hendsC.2 hq.2.2⟩,
+      hends⟩
+
+/-- Every vertex on an earlier walk has at least the original upper slack of the source. -/
+theorem upper_le_of_mem_earlier_comp {E : Set (κ × ℝ)} {e : κ} {x₀ : ℝ} {v : ι × ℝ}
+    (hv : v ∈ G.comp (earlier E G.prior (e, x₀)) (G.left (e, x₀))) :
+    G.upper e ≤ G.hi v.1 - (v.2 - x₀) := by
+  let S := {w : ι × ℝ | G.upper e ≤ G.hi w.1 - (w.2 - x₀)}
+  refine G.comp_subset_of_step (S := S) ?_ ?_ hv
+  · simp only [S, mem_ofPred_eq, left, sub_self, sub_zero]
+    exact min_le_left _ _
+  · rintro u w _ ⟨q, hq, hends⟩
+    have hslack : G.upper e - x₀ ≤ G.upper q.1 - q.2 :=
+      hq.2.elim le_of_lt (fun h ↦ h.1.ge)
+    have hu : G.upper q.1 ≤ G.hi (G.src q.1) := min_le_left _ _
+    have hv : G.upper q.1 ≤ G.hi (G.dst q.1) - G.shift q.1 := min_le_right _ _
+    rcases hends with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      simp only [S, mem_ofPred_eq, left, right] <;> linarith
+
+/-- Translate an earlier walk to a new system of windows, keeping the priority fixed. -/
+theorem Bypass.reach_move {G : IntervalSystem ι κ} {E : Set (κ × ℝ)} {e : κ} {x₀ x : ℝ}
+    {S : Set (ι × ℝ)} (h : G.Bypass E (e, x₀) (move (x - x₀) ⁻¹' S)) :
+    G.Reach (earlier (G.edgesOn S) G.prior (e, x)) (G.left (e, x)) (G.right (e, x)) := by
+  have hm := h.2.move (s := x - x₀) (F := earlier (G.edgesOn S) G.prior (e, x)) fun q hq ↦ by
+    refine ⟨?_, ?_⟩
+    · change G.left (move _ q) ∈ S ∧ G.right (move _ q) ∈ S
+      rw [left_move, right_move]
+      exact hq.2
+    · rw [← move_sub_coordinate e x₀ x, prior_move_iff]
+      exact hq.1.2
+  simpa only [← left_move, ← right_move, move_sub_coordinate] using hm
+
+/-- An earlier walk in other windows translates back to the reference graph if all its
+possible lower tests fit there. The original priority gives the upper tests. -/
+theorem bypass_of_discard {S : Set (ι × ℝ)} {e : κ} {x₀ t₀ x : ℝ}
+    (hp₀ : (e, x₀) ∈ G.edges t₀) (hl : ∀ v ∈ S, G.lo v.1 - (v.2 - x) ≤ x₀ - t₀)
+    (hp : (e, x) ∈ G.edgesOn S)
+    (hr : G.Reach (earlier (G.edgesOn S) G.prior (e, x)) (G.left (e, x)) (G.right (e, x))) :
+    G.Bypass (G.edges t₀) (e, x₀) (move (x - x₀) ⁻¹' S) := by
+  let F := earlier (G.edges t₀) G.prior (e, x₀) ∩ G.edgesOn (move (x - x₀) ⁻¹' S)
+  refine ⟨?_, ?_⟩
+  · change move _ (G.left (e, x₀)) ∈ S ∧ move _ (G.right (e, x₀)) ∈ S
+    rw [← left_move, ← right_move, move_sub_coordinate]
+    exact hp
+  · have hm := hr.move (s := x₀ - x) (F := F) fun q hq ↦ by
+      refine ⟨(G.earlier_move_iff hp₀ q).2 ⟨hq.2, hl _ hq.1.1, hl _ hq.1.2⟩, ?_⟩
+      change move _ (G.left (move _ q)) ∈ S ∧ move _ (G.right (move _ q)) ∈ S
+      rw [← left_move, ← right_move, move_sub_cancel]
+      exact hq.1
+    simpa only [← left_move, ← right_move, move_sub_coordinate] using hm
+
+/-- A cutoff is a minimum of the largest lower endpoint tests along earlier walks in
+a reference component. The reference occurrence has strict slack above this minimum. -/
+structure Cutoff (e : κ) (x₀ t₀ c : ℝ) : Prop where
+  /-- The reference graph has positive erosion. -/
+  pos : 0 < t₀
+  /-- The reference occurrence is available. -/
+  available : (e, x₀) ∈ G.edges t₀
+  /-- A strict margin allows small perturbations of the cutoff. -/
+  lt : c < x₀ - t₀
+  /-- The cutoff is attained at a vertex of the reference component. -/
+  level : ∃ v ∈ G.comp (G.edges t₀) (G.left (e, x₀)), G.lo v.1 - (v.2 - x₀) = c
+  /-- There is an earlier walk with all lower tests at most `c`. -/
+  witness : G.Bypass (G.edges t₀) (e, x₀) {v | G.lo v.1 - (v.2 - x₀) ≤ c}
+  /-- No earlier walk has all lower tests strictly below `c`. -/
+  minimal : ¬ G.Bypass (G.edges t₀) (e, x₀) {v | G.lo v.1 - (v.2 - x₀) < c}
+
+/-- A discarded occurrence at a positive erosion yields a cutoff at half that erosion. -/
+theorem exists_cutoff (hfin : ∀ s > 0, ∀ u, (G.comp (G.edges s) u).Finite)
+    {e : κ} {x₀ s : ℝ} (hs : 0 < s) (hp : (e, x₀) ∈ G.edges s)
+    (hr : G.Reach (earlier (G.edges s) G.prior (e, x₀)) (G.left (e, x₀)) (G.right (e, x₀))) :
+    ∃ c, G.Cutoff e x₀ (s / 2) c := by
+  classical
+  let p₀ := (e, x₀)
+  let E₀ := G.edges (s / 2)
+  let C := G.comp E₀ (G.left p₀)
+  let level (v : ι × ℝ) := G.lo v.1 - (v.2 - x₀)
+  let P (z : ℝ) := G.Bypass E₀ p₀ {v | level v ≤ z}
+  have hsub : G.edges s ⊆ E₀ := by
+    rintro ⟨f, y⟩ hy
+    obtain ⟨hl, hu⟩ := G.mem_edges_iff.1 hy
+    exact G.mem_edges_iff.2 ⟨by linarith, by linarith⟩
+  have hlevel {v : ι × ℝ} (hv : G.Active s v) : level v ≤ x₀ - s := by
+    dsimp only [level]
+    linarith [hv.1]
+  have hP : P (x₀ - s) :=
+    ⟨⟨hlevel hp.1, hlevel hp.2⟩, hr.mono fun _ hq ↦
+      ⟨⟨hsub hq.1, hq.2⟩, hlevel hq.1.1, hlevel hq.1.2⟩⟩
+  let B := (hfin (s / 2) (half_pos hs) (G.left p₀)).toFinset.image level
+  have hB {v : ι × ℝ} (hv : v ∈ C) : level v ∈ B :=
+    Finset.mem_image.mpr ⟨v, Set.Finite.mem_toFinset _ |>.2 hv, rfl⟩
+  -- A bypass has a largest allowed level among the vertices in the reference component.
+  have hdiscrete (T : Set ℝ) (h : G.Bypass E₀ p₀ {v | level v ∈ T}) :
+      ∃ b ∈ B, b ∈ T ∧ P b := by
+    let S := B.filter (· ∈ T)
+    have hS : S.Nonempty := ⟨_, Finset.mem_filter.mpr ⟨hB mem_comp_self, h.1.1⟩⟩
+    let b := S.max' hS
+    have hb : b ∈ B ∧ b ∈ T := Finset.mem_filter.mp (S.max'_mem hS)
+    refine ⟨b, hb.1, hb.2, h.mono fun v hv hvT ↦ ?_⟩
+    have hvC : v ∈ C := Reach.mono hv fun _ hq ↦ hq.1
+    exact S.le_max' _ (Finset.mem_filter.mpr ⟨hB hvC, hvT⟩)
+  let W := B.filter P
+  obtain ⟨b, hb, hb₀, hPb⟩ := hdiscrete (Iic (x₀ - s)) hP
+  have hbW : b ∈ W := Finset.mem_filter.mpr ⟨hb, hPb⟩
+  have hW : W.Nonempty := ⟨b, hbW⟩
+  let c := W.min' hW
+  have hc : c ∈ B ∧ P c := Finset.mem_filter.mp (W.min'_mem hW)
+  have hle : c ≤ x₀ - s := (W.min'_le _ hbW).trans hb₀
+  refine ⟨c, half_pos hs, hsub hp, by linarith, ?_, hc.2, fun h ↦ ?_⟩
+  · obtain ⟨v, hv, hvlevel⟩ := Finset.mem_image.mp hc.1
+    exact ⟨v, (Set.Finite.mem_toFinset _).1 hv, hvlevel⟩
+  · obtain ⟨a, ha, halt, hPa⟩ := hdiscrete (Iio c) h
+    exact (not_lt.2 (W.min'_le a (Finset.mem_filter.mpr ⟨ha, hPa⟩))) halt
+
+/-- Among available occurrences, a uniform erosion adds exactly `t` to the cutoff. -/
+theorem Cutoff.discard_iff {G : IntervalSystem ι κ} {e : κ} {x₀ t₀ c t x : ℝ}
+    (hc : G.Cutoff e x₀ t₀ c) (hp : (e, x) ∈ G.edges t) :
+    G.Reach (earlier (G.edges t) G.prior (e, x)) (G.left (e, x)) (G.right (e, x)) ↔
+      c ≤ x - t := by
+  let S := {v | G.Active t v}
+  constructor
+  · intro hr
+    by_contra! hlt
+    have hl (v : ι × ℝ) (hv : v ∈ S) : G.lo v.1 - (v.2 - x) ≤ x₀ - t₀ := by
+      have hv' : G.Active t v := hv
+      linarith [hv'.1, hc.lt]
+    have hb := G.bypass_of_discard hc.available hl hp hr
+    exact hc.minimal (hb.mono fun v _ hv ↦ ((G.lower_move_iff _ _ _ _).1 hv.1).trans_lt hlt)
+  · intro h
+    refine Bypass.reach_move (S := S) (x₀ := x₀) (hc.witness.mono fun v hv hl ↦ ?_)
+    refine ⟨(G.lower_move_iff _ _ _ _).2 (hl.trans h), ?_⟩
+    change v.2 + (x - x₀) ≤ G.hi v.1 - t
+    linarith [G.upper_le_of_mem_earlier_comp hv, (G.mem_edges_iff.1 hp).2]
+
 /-- For each type, either every available occurrence is kept or the kept occurrences are
 exactly the available ones below a single cutoff. Its intercept differs from a lower
 endpoint by an algebraic number. -/
@@ -150,95 +313,18 @@ theorem kept_cutoff (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
   by_cases hex : ∃ t > 0, ∃ x, (e, x) ∈ G.edges t ∧
       G.Reach (earlier (G.edges t) G.prior (e, x)) (G.left (e, x)) (G.right (e, x))
   · right
-    obtain ⟨t₀, ht₀, x₀, hp₀, hr₀⟩ := hex
-    let p₀ := (e, x₀)
-    let E₀ := G.edges t₀
-    let C := G.comp E₀ (G.left p₀)
-    let level (v : ι × ℝ) := G.lo v.1 - (v.2 - x₀)
-    let Q (z : ℝ) := earlier E₀ G.prior p₀ ∩ G.edgesOn {v | level v ≤ z}
-    let P (z : ℝ) := (level (G.left p₀) ≤ z ∧ level (G.right p₀) ≤ z) ∧
-      G.Reach (Q z) (G.left p₀) (G.right p₀)
-    have hroot {t x : ℝ} (hp : (e, x) ∈ G.edges t) :
-        level (G.left p₀) ≤ x - t ∧ level (G.right p₀) ≤ x - t := by
-      change G.Active t (G.left (e, x)) ∧ G.Active t (G.right (e, x)) at hp
-      rw [← move_sub_coordinate e x₀ x, left_move, right_move] at hp
-      exact ⟨(G.lower_move_iff _ _ _ _).1 hp.1.1, (G.lower_move_iff _ _ _ _).1 hp.2.1⟩
-    have hmono : Monotone P := by
-      intro a b hab h
-      exact ⟨⟨h.1.1.trans hab, h.1.2.trans hab⟩, h.2.mono fun q hq ↦
-        ⟨hq.1, ⟨hq.2.1.trans hab, hq.2.2.trans hab⟩⟩⟩
-    have href (q : κ × ℝ) : q ∈ earlier E₀ G.prior p₀ ↔
-        G.prior q p₀ ∧ level (G.left q) ≤ x₀ - t₀ ∧ level (G.right q) ≤ x₀ - t₀ := by
-      simpa only [sub_self, move_zero] using G.earlier_move_iff (x₀ := x₀) hp₀ q
-    have hP₀ : P (x₀ - t₀) :=
-      ⟨hroot hp₀, hr₀.mono fun q hq ↦ ⟨hq, ((href q).1 hq).2⟩⟩
-    -- All witnesses below the reference threshold translate back to the reference component.
-    have hcutoff {t x : ℝ} (hp : (e, x) ∈ G.edges t) :
-        G.Reach (earlier (G.edges t) G.prior (e, x)) (G.left (e, x)) (G.right (e, x)) ↔
-          P (x - t) := by
-      constructor
-      · intro hr
-        by_cases hz : x - t ≤ x₀ - t₀
-        · refine ⟨hroot hp, ?_⟩
-          have hm := hr.move (s := x₀ - x) (F := Q (x - t)) fun q hq ↦ by
-            have hq' := (G.earlier_move_iff hp (move (x₀ - x) q)).1
-              (move_sub_cancel x₀ x q ▸ hq)
-            exact ⟨(href _).2 ⟨hq'.1, hq'.2.1.trans hz, hq'.2.2.trans hz⟩, hq'.2⟩
-          simpa only [← left_move, ← right_move, move_sub_coordinate] using hm
-        · exact hmono (le_of_not_ge hz) hP₀
-      · intro h
-        have hm := h.2.move (s := x - x₀) (F := earlier (G.edges t) G.prior (e, x)) fun q hq ↦
-          (G.earlier_move_iff hp q).2 ⟨hq.1.2, hq.2⟩
-        simpa only [← left_move, ← right_move, p₀, move_sub_coordinate] using hm
-    let B := (hfin t₀ ht₀ (G.left p₀)).toFinset.image level
-    have hB {v : ι × ℝ} (hv : v ∈ C) : level v ∈ B :=
-      Finset.mem_image.mpr ⟨v, Set.Finite.mem_toFinset _ |>.2 hv, rfl⟩
-    have hleft : G.left p₀ ∈ C := mem_comp_self
-    have hright : G.right p₀ ∈ C := hr₀.mono fun _ hq ↦ hq.1
-    -- A witness at any threshold also works at the greatest candidate below that threshold.
-    have hdiscrete {z : ℝ} (hz : P z) : ∃ b ∈ B, b ≤ z ∧ P b := by
-      let S := B.filter (· ≤ z)
-      have hS : S.Nonempty := ⟨_, Finset.mem_filter.mpr ⟨hB hleft, hz.1.1⟩⟩
-      let b := S.max' hS
-      have hb : b ∈ B ∧ b ≤ z := Finset.mem_filter.mp (S.max'_mem hS)
-      have hround {v : ι × ℝ} (hv : v ∈ C) (h : level v ≤ z) : level v ≤ b :=
-        S.le_max' _ (Finset.mem_filter.mpr ⟨hB hv, h⟩)
-      have hroundWalk {u : ι × ℝ} (hwalk : G.Reach (Q z) (G.left p₀) u) :
-          G.Reach (Q b) (G.left p₀) u := by
-        induction hwalk with
-        | refl => exact ReflTransGen.refl
-        | @tail v w hv hs ih =>
-          have hvC : v ∈ C := Reach.mono (G := G) hv fun _ hq ↦ hq.1.1
-          have hwC : w ∈ C := Reach.trans hvC (reach_of_step (hs.mono fun _ hq ↦ hq.1.1))
-          obtain ⟨q, hq, hends⟩ := hs
-          have hendsC : G.left q ∈ C ∧ G.right q ∈ C := by
-            rcases hends with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-            · exact ⟨hvC, hwC⟩
-            · exact ⟨hwC, hvC⟩
-          exact ReflTransGen.tail ih ⟨q, ⟨hq.1, hround hendsC.1 hq.2.1, hround hendsC.2 hq.2.2⟩,
-            hends⟩
-      exact ⟨b, hb.1, hb.2, ⟨hround hleft hz.1.1, hround hright hz.1.2⟩, hroundWalk hz.2⟩
-    let W := B.filter P
-    have hW : W.Nonempty := by
-      obtain ⟨b, hb, _, hPb⟩ := hdiscrete hP₀
-      exact ⟨b, Finset.mem_filter.mpr ⟨hb, hPb⟩⟩
-    let c := W.min' hW
-    have hc : c ∈ B ∧ P c := Finset.mem_filter.mp (W.min'_mem hW)
-    have hP {z : ℝ} : P z ↔ c ≤ z := by
-      refine ⟨fun h ↦ ?_, fun h ↦ hmono h hc.2⟩
-      obtain ⟨b, hb, hbz, hPb⟩ := hdiscrete h
-      exact (W.min'_le _ (Finset.mem_filter.mpr ⟨hb, hPb⟩)).trans hbz
+    obtain ⟨s, hs, x₀, hp₀, hr₀⟩ := hex
+    obtain ⟨c, hc⟩ := G.exists_cutoff hfin hs hp₀ hr₀
     refine ⟨c, ?_, ?_⟩
-    · obtain ⟨v, hv, hvlevel⟩ := Finset.mem_image.mp hc.1
-      have hvC : G.Reach E₀ (G.left p₀) v := (Set.Finite.mem_toFinset _).1 hv
-      have ha' : IsAlgebraic ℚ (v.2 - x₀) := hvC.isAlgebraic_sub ha
+    · obtain ⟨v, hv, hvlevel⟩ := hc.level
+      have ha' : IsAlgebraic ℚ (v.2 - x₀) := Reach.isAlgebraic_sub hv ha
       refine ⟨v.1, ?_⟩
-      rw [← hvlevel, show level v - G.lo v.1 = -(v.2 - x₀) by dsimp [level]; linarith]
+      rw [← hvlevel, sub_right_comm, sub_self, zero_sub]
       exact ha'.neg
     · intro t _ x
       by_cases hp : (e, x) ∈ G.edges t
       · change (_ ∧ ¬ _) ↔ _
-        rw [hcutoff hp, hP, not_le, sub_lt_iff_lt_add]
+        rw [hc.discard_iff hp, not_le, sub_lt_iff_lt_add]
       · exact ⟨fun h ↦ (hp h.1).elim, fun h ↦ (hp h.1).elim⟩
   · exact Or.inl fun t ht x ↦
       ⟨fun h ↦ h.1, fun h ↦ ⟨h, fun hr ↦ hex ⟨t, ht, x, h, hr⟩⟩⟩
