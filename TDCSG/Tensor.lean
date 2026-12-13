@@ -36,7 +36,10 @@ public import TDCSG.Tensor.SharedEnergy
 public import TDCSG.Tensor.SharedLimit
 public import TDCSG.Tensor.SharedRestriction
 public import TDCSG.Tensor.SharedSum
+public import TDCSG.Tensor.Spectral
+public import TDCSG.Tensor.SpectralFailure
 public import TDCSG.Tensor.SpectralMatrix
 public import TDCSG.Tensor.SpectralOperations
+public import TDCSG.Tensor.SpectralSum
 public import TDCSG.Tensor.Stadium
 public import TDCSG.Tensor.StadiumWidth

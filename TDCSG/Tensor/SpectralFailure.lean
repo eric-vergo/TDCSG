@@ -90,9 +90,12 @@ theorem cutValue_label (K : Type*) [Field K] (z : P → ℂ) (s : Finset P) {q :
   let : NeZero q := ⟨hq.ne'⟩
   let : ∀ b : Bool, Nonempty (Fin (if b then q else 1)) := by
     intro b
-    cases b <;> simp <;> infer_instance
+    cases b
+    · exact ⟨⟨0, Nat.zero_lt_one⟩⟩
+    · exact ⟨⟨0, hq⟩⟩
   let a (p : P) := @decide (p ∈ (s : Set P)) (Classical.propDecidable _)
-  rw [label, cutValue_shared (z := z) (p := a) K (fun b ↦ Fin (if b then q else 1)), Fintype.sum_bool]
+  rw [label, cutValue_shared (z := z) (p := a) K (fun b ↦ Fin (if b then q else 1)),
+    Fintype.sum_bool]
   simp [sites, a]
 
 namespace Line
@@ -105,7 +108,10 @@ private theorem span : delta (Finset.univ.image z) = 2 := by
     simp [Fin.exists_fin_succ, z, eq_comm]
   have hw : width {0,1,2} = width {0,2} := by
     funext t
-    simp [width, proj]
+    simp only [width, Finset.insert_nonempty, ↓reduceDIte, proj, Finset.sup'_insert,
+      Complex.zero_re, zero_mul, Complex.zero_im, add_zero, Finset.singleton_nonempty,
+      Complex.one_re, one_mul, Complex.one_im, Finset.sup'_singleton, Complex.re_ofNat,
+      Complex.im_ofNat, Finset.inf'_insert, Finset.inf'_singleton]
     rcases le_total (cos t) 0 with h|h <;> grind
   rw [he, delta, hw]
   change delta {0,2} = 2

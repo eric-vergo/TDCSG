@@ -38,6 +38,7 @@ public import TDCSG.Continuation.CommonTranslations
 public import TDCSG.Continuation.Cost
 public import TDCSG.Continuation.CostExample
 public import TDCSG.Continuation.Experiments
+public import TDCSG.Continuation.FiniteHolonomy
 public import TDCSG.Continuation.Five
 public import TDCSG.Continuation.FiveExact
 public import TDCSG.Continuation.FiveExit

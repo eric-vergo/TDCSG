@@ -54,7 +54,9 @@ theorem rank_label (K : Type*) [Field K] (S U : Set P) {q : ℕ} (hq : 0 < q) :
   let : NeZero q := ⟨hq.ne'⟩
   let : ∀ b : Bool, Nonempty (Fin (if b then q else 1)) := by
     intro b
-    cases b <;> simp <;> infer_instance
+    cases b
+    · exact ⟨⟨0, Nat.zero_lt_one⟩⟩
+    · exact ⟨⟨0, hq⟩⟩
   let a (p : P) := @decide (p ∈ S) (Classical.propDecidable _)
   rw [label, rank_shared K a (fun b ↦ Fin (if b then q else 1)) U]
   simp only [Fintype.card_fin]
