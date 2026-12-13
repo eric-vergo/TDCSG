@@ -32,7 +32,16 @@ which some seed has at least $k+2$ reachable frames. For every $k\ge0$,
 $$
 \boxed{\quad 0<R-f_k\le B\left(\frac{n C}{k+2}\right)^{1/p}.\quad} \tag{1}
 $$
-For instance, the exponent $1/p$ in the error is $1/8$ for $n=7$.
+There is also a lower bound. For every $\varepsilon>0$ there is
+$c_{n,\varepsilon}>0$ such that
+$$
+R-f_k\ge c_{n,\varepsilon}(k+2)^{-10(m-1)-\varepsilon}. \tag{2}
+$$
+For instance, at $n=7$ the upper and lower bounds have exponents
+$-1/8$ and $-20-\varepsilon$. The lower bound uses the number of
+orbit points on the two boundary circles when a threshold is attained.
+Neither bound assumes algebraicity of $R$.
+
 The constants are chosen for a direct proof. The bound is for orbit
 sizes, with no corresponding polynomial claim about the group order.
 
@@ -130,7 +139,7 @@ each step is twice a signed root of unity.
 For a nonzero algebraic integer $b\in K$ with all its conjugates
 bounded in modulus by $T$, we have
 $$
-|b|\ge T^{-(m-1)}. \tag{2}
+|b|\ge T^{-(m-1)}. \tag{3}
 $$
 Indeed the absolute norm is a positive integer. Pairing the $2m$
 embeddings by complex conjugation bounds it above by
@@ -138,10 +147,10 @@ $|b|^2 T^{2m-2}$.
 
 If $G=0$, a cell contains at most one state. In rank one, fix a
 nonzero short period $g$. Each nonzero $d\in D$ is a rational multiple
-of $g$. If $|d|\ge |g|$, apply (2) to $g$. Otherwise the rational
+of $g$. If $|d|\ge |g|$, apply (3) to $g$. Otherwise the rational
 multiplier has modulus less than one, so every conjugate of $d$ has
 modulus at most $2M$. Since $d\in G\subseteq2\mathbb Z[q]$, we can
-apply (2) to $d$. Either way $|d|\ge(2M)^{-(m-1)}$. All differences
+apply (3) to $d$. Either way $|d|\ge(2M)^{-(m-1)}$. All differences
 within one cell lie on the same line, giving at most
 $$
 1+\delta(2M)^{m-1}
@@ -156,17 +165,17 @@ multiple of $F(g,h)$, with multiplier given by the determinant of the
 coordinates. Both values are algebraic integers. Every conjugate of
 $F(g,h)$ has modulus at most $8M^2$ by the period bounds, since
 embeddings of $K$ commute with conjugation. If $F(u,v)\ne0$, apply
-(2) to the smaller of the two values in modulus as in rank one. Thus
+(3) to the smaller of the two values in modulus as in rank one. Thus
 $$
 F(u,v)\ne0\quad\Longrightarrow\quad
-\tfrac12|F(u,v)|\ge A,\qquad A=\tfrac12(8M^2)^{-(m-1)}. \tag{3}
+\tfrac12|F(u,v)|\ge A,\qquad A=\tfrac12(8M^2)^{-(m-1)}. \tag{4}
 $$
 
 Take a shortest nonzero vector in $D$, of length $\lambda$. We have
 $\lambda\le\delta$, and there is a vector of $D$ independent of it,
-also of length at most $\delta$. By (3) we have $A\le\lambda\delta$.
+also of length at most $\delta$. By (4) we have $A\le\lambda\delta$.
 In one cell group the states into rows parallel to the shortest
-vector. Distinct rows are at least $A/\lambda$ apart by (3) applied
+vector. Distinct rows are at least $A/\lambda$ apart by (4) applied
 to the shortest vector and the difference of states on the two rows.
 Along a row the spacing is at least $\lambda$. Thus a cell contains at most
 $$
@@ -261,7 +270,7 @@ with $O_n(\log(k+2))$ bits. Indeed the list entries and all frame
 translations have integer coefficients of size $O_n(k+2)$, and
 division in the fixed field solves a fixed-size rational linear system.
 Exact signs can be found by testing zero in the basis, then clearing
-denominators and applying (2) to the resulting nonzero integer of
+denominators and applying (3) to the resulting nonzero integer of
 $K$. The other conjugates and the denominator are polynomially bounded,
 so $O_n(\log(k+2))$ bits of precision suffice. The fixed root $q$ can
 be evaluated to that precision by bisection of isolating intervals
@@ -275,33 +284,124 @@ in $1/\varepsilon$ and the input length for each fixed $n$. The rate
 and the field containing the squared approximants do not establish
 algebraicity of their limit.
 
-## A lower bound conditional on algebraicity
+## The arithmetic of an attaining seed
 
-Suppose $R$ is algebraic. Write $E=(K\cap\mathbb R)(R^2)$ and
-$e=[E:\mathbb Q]$. There is a constant $c>0$ independent of $k$ such that
-$$
-R-f_k\ge c(k+2)^{-(6e-2)}.
-$$
+Put $K^+=K\cap\mathbb R$, of degree $m$ over $\mathbb Q$. Fix $k$ and
+write $l=k+2$. Take **any** seed $x$ with at least $l$ frames at $f_k$.
+Apply steps 1 and 3 of the algorithm to it. The disk with centre $x$
+and radius $f_k$ is a least enclosing disk of its chosen test centres.
+In particular $x$ is determined by one, two or three of those contacts.
+There is at least one contact because the list contains a test and
+otherwise the radius could be decreased. At such a test the physical
+point immediately before the turn is on a boundary circle. Thus the
+orbit of $x$ meets the boundary.
 
-To see this, write $f_k^2=N/D$ with $N,D$ algebraic integers of
-$K\cap\mathbb R$ and $D>0$. For one contact use $0/1$, and for a
-diameter with difference $a$ use $|a|^2/4$. For three noncollinear
-contacts translate one to zero and call the others $a,b$. The
-circumradius formula gives
-$$
-N=|a|^2|b|^2|a-b|^2,\qquad D=|a\bar b-\bar a b|^2.
-$$
-Use the actual test centres in the witnessing words of step 1. Under
-every embedding of $K$, each contact difference has modulus at most
-$4(k+2)$. Thus all conjugates of $N,D$ are bounded by constant
-multiples of $(k+2)^6,(k+2)^4$ respectively.
+Write $f_k^2=N_k/D_k$ with $N_k,D_k$ algebraic integers of $K^+$ and
+$D_k>0$. We can choose a nonzero algebraic integer $d\in K$ with
+$d x$ integral and $D_k=d\bar d$. Here are explicit choices.
 
-Choose a positive integer $t$ making $tR^2$ integral. Strictness
-ensures $t(R^2D-N)$ is a nonzero algebraic integer of $E$. At the
-given real embedding its absolute value is
-$tD(R+f_k)(R-f_k)$, at most a constant times $(k+2)^4(R-f_k)$.
-At the other $e-1$ embeddings the bound is a constant times $(k+2)^6$.
-The absolute field norm is at least one, giving the claimed lower bound.
-Consequently a subsequence with errors decreasing faster than every
-inverse power of the index would imply transcendence. No such subsequence
-is known here.
+* For a singleton disk use $N_k=0$ and $d=1$.
+* For a diameter with difference $a$ use $N_k=|a|^2$ and $d=2$.
+* For three noncollinear contacts translate one to zero and call the
+  others $a,b$. Write $u$ for the translated centre. Then
+  $u\bar a+\bar u a=|a|^2$ and $u\bar b+\bar u b=|b|^2$. Thus
+  $$
+  d=b\bar a-a\bar b,\qquad du=|a|^2 b-|b|^2 a,\qquad
+  N_k=|a|^2|b|^2|a-b|^2 .
+  $$
+  Indeed $N_k=|du|^2$. The subtracted contact is integral, so $dx$
+  is integral as well.
+
+Under every embedding of $K$ each difference of actual test centres
+has modulus at most $4l$ by the word length bound. At the given
+embedding all contacts lie in the same disk of radius at most $B$,
+so their differences have modulus at most $2B$. Consequently
+$$
+|\sigma N_k|\le (4l)^6,\qquad |\sigma D_k|\le 4(4l)^4,
+\qquad D_k\le64 B^4. \tag{5}
+$$
+These bounds hold uniformly in the choice of the attaining seed.
+
+## Counting boundary points and bounding repeated thresholds
+
+Let $y$ be a point of this orbit on the circle about $c\in\{-1,1\}$.
+It has the form $y=q^j x+b$ with $b\in\mathbb Z[q]$. Thus
+$$
+w=d(y-c)\quad\text{is integral in }K,\qquad w\bar w=N_k.
+$$
+This gives a quantitative version of the
+[finite intersection with a circle](../TDCSG/CriticalRadius/OrbitSphere.lean).
+We show the number of possible $w$ is $O_{n,\alpha}(l^\alpha)$
+for every $\alpha>0$. When $N_k=0$ only $w=0$ is possible.
+
+For $N_k\ne0$ use unique factorization of nonzero ideals in the ring
+of integers of $K$. The principal ideal $(w)$ divides $(N_k)$.
+For each ideal there are only boundedly many solutions generating it.
+Indeed the ratio of any two such solutions is a unit $z$ with
+$z\bar z=1$. Since conjugation commutes with all embeddings of $K$,
+every conjugate of $z$ has modulus one. There are finitely many
+such algebraic integers in a fixed number field. For example the
+coefficients of their monic minimal polynomials are integers bounded
+by the binomial coefficients of degree $2m$.
+
+For completeness, the number of ideal divisors of a nonzero integral
+ideal of norm $A$ is $O_{K,\beta}(A^\beta)$ for each $\beta>0$. The
+norm here is the index of the ideal in the ring of integers. A prime
+ideal of norm $P$ and exponent $a$ contributes $a+1$ choices, at most
+$2^a\le P^{\beta a}$ when $P^\beta\ge2$. Only finitely many prime
+ideals have smaller norm, since a finite-rank free abelian group has
+only finitely many subgroups of bounded index. For each of those
+primes $(a+1)/P^{\beta a}$ is bounded uniformly over $a\ge0$.
+Multiplying proves the estimate. By (5) the norm of $(N_k)$ is at most
+$(4l)^{12m}$, so taking $\beta=\alpha/(12m)$ proves the asserted
+count. There are two choices of $c$, and $w$ determines $y$ for each.
+
+At every $s<f_k$ all seeds have at most $k+1$ frames and hence at
+most $k+1$ orbit points. Thus every strict orbit at $f_k$ has at most
+$k+1$ points. Any $k+2$ distinct points in the union defining a strict
+orbit would belong to a common smaller-radius orbit by taking the
+maximum of their witnessing radii.
+
+Re-root the orbit at any of its boundary points. It is the union of
+the strict orbits of its boundary points by
+[the strict orbit decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean).
+This bounds its size by $O_{n,\alpha}(l^{1+\alpha})$. A given orbit
+point admits at most $n$ frames, one per linear coefficient. Seeds
+with fewer than $l$ frames already satisfy the same bound. Therefore
+**the maximum number of frames over all seeds at $f_k$ is
+$O_{n,\alpha}(l^{1+\alpha})$ for every $\alpha>0$**. By attainment
+and monotonicity of the thresholds, there is an index $j>k$ with
+$$
+f_j>f_k,\qquad j+2=O_{n,\alpha}(l^{1+\alpha}). \tag{6}
+$$
+Indeed, choose $j+2$ just above the maximum number of frames at $f_k$.
+
+## Lower error bounds
+
+For the index in (6) consider the nonzero algebraic integer
+$N_j D_k-N_k D_j$ in $K^+$. At the given embedding it equals
+$$
+D_j D_k(f_j+f_k)(f_j-f_k)\le 2B(64B^4)^2(R-f_k).
+$$
+At each of the other $m-1$ embeddings its modulus is
+$O_{n,\alpha}(l^{10+6\alpha})$ by (5) and (6). The absolute field norm
+is at least one. Taking $B=29$ and
+$\alpha=\varepsilon/(6(m-1))$ proves (2).
+
+There is a further comparison if $R$ is algebraic. Write
+$E=K^+(R^2)$ and $e=[E:\mathbb Q]$. Choose a positive integer $t$
+making $tR^2$ integral. Strictness ensures $t(R^2D_k-N_k)$ is a
+nonzero algebraic integer of $E$. At the given real embedding its
+absolute value is $t D_k(R+f_k)(R-f_k)=O_n(R-f_k)$ by (5).
+At the other $e-1$ embeddings the bound is $O_n(l^6)$. The same
+norm argument gives
+$$
+R-f_k\ge c_n(k+2)^{-6(e-1)}
+$$
+for some $c_n>0$. In particular the exponent is $-6(m-1)$ if
+$R^2\in K^+$.
+
+The unconditional estimate (2) rules out proving transcendence by
+finding a subsequence of these thresholds whose errors decrease
+faster than every inverse power of their indices. It places no such
+restriction on arbitrary rational approximations to $R$.
