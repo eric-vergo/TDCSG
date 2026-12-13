@@ -1,0 +1,106 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 680' role='img' aria-labelledby='title desc'>
+<title id='title'>Four paths to the central ball — The four images</title>
+<desc id='desc'>Four source triangles with a certified word each. The right panel shows their actual images in equal views of the central ball. A six-turn chronology highlights the unique radius-N-seven test before the second turn from vertex 04.</desc>
+<style>.title{font:34px Georgia,serif}.section{font:27px Georgia,serif}.note{font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.small{font:14px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font:14px ui-monospace,monospace}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:1.6px}.number{font:bold 14px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}</style>
+<rect x='0.000000' y='0.000000' width='1200.000000' height='680.000000' fill='#eef1f3'/>
+<rect x='12.000000' y='12.000000' width='600.000000' height='656.000000' fill='#101c2c'/>
+<rect x='624.000000' y='12.000000' width='564.000000' height='656.000000' fill='#fff'/>
+<text x='42.000000' y='53.000000' class='eyebrow' fill='#85e8e1' text-anchor='start'>TWO-DISK RADII  /  02</text>
+<text x='42.000000' y='96.000000' class='title' fill='#f5f9ff' text-anchor='start'>Four paths to the central ball</text>
+<text x='42.000000' y='126.000000' class='small' fill='#b6c6d6' text-anchor='start'>Equal order 7 · a, b clockwise · A, B inverse · read left to right</text>
+<text x='656.000000' y='53.000000' class='eyebrow' fill='#067e78' text-anchor='start'>GEOMETRY</text>
+<text x='656.000000' y='96.000000' class='section' fill='#19334a' text-anchor='start'>The four images</text>
+<polygon points='98.000000,411.000000 426.500000,411.000000 317.000000,305.535158' fill='#244c59' stroke='#85e8e1' stroke-width='1.7'/>
+<circle cx='280.500000' cy='375.845053' r='12.000000' fill='#101c2c'/>
+<text x='280.500000' y='380.845053' class='number' fill='#85e8e1' text-anchor='middle'>1</text>
+<polygon points='536.000000,411.000000 317.000000,305.535158 426.500000,411.000000' fill='#5b4536' stroke='#ffc875' stroke-width='1.7'/>
+<circle cx='426.500000' cy='375.845053' r='12.000000' fill='#101c2c'/>
+<text x='426.500000' y='380.845053' class='number' fill='#ffc875' text-anchor='middle'>2</text>
+<polygon points='317.000000,305.535158 207.500000,252.802738 98.000000,411.000000' fill='#344765' stroke='#a9caff' stroke-width='1.7'/>
+<circle cx='207.500000' cy='323.112632' r='12.000000' fill='#101c2c'/>
+<text x='207.500000' y='328.112632' class='number' fill='#a9caff' text-anchor='middle'>3</text>
+<polygon points='207.500000,252.802738 98.000000,200.070317 98.000000,411.000000' fill='#583c51' stroke='#fa9aaf' stroke-width='1.7'/>
+<circle cx='134.500000' cy='287.957685' r='12.000000' fill='#101c2c'/>
+<text x='134.500000' y='292.957685' class='number' fill='#fa9aaf' text-anchor='middle'>4</text>
+<circle cx='98.000000' cy='411.000000' r='4.000000' fill='#f5f9ff'/>
+<text x='87.000000' y='434.000000' class='mono' fill='#f5f9ff' text-anchor='start'>00</text>
+<circle cx='426.500000' cy='411.000000' r='4.000000' fill='#f5f9ff'/>
+<text x='417.500000' y='434.000000' class='mono' fill='#f5f9ff' text-anchor='start'>30</text>
+<circle cx='317.000000' cy='305.535158' r='4.000000' fill='#f5f9ff'/>
+<text x='322.000000' y='293.535158' class='mono' fill='#f5f9ff' text-anchor='start'>22</text>
+<circle cx='536.000000' cy='411.000000' r='4.000000' fill='#f5f9ff'/>
+<text x='543.000000' y='416.000000' class='mono' fill='#f5f9ff' text-anchor='start'>40</text>
+<circle cx='207.500000' cy='252.802738' r='4.000000' fill='#f5f9ff'/>
+<text x='211.500000' y='240.802738' class='mono' fill='#f5f9ff' text-anchor='start'>13</text>
+<circle cx='98.000000' cy='200.070317' r='4.000000' fill='#fa9aaf'/>
+<text x='67.000000' y='193.070317' class='mono' fill='#fa9aaf' text-anchor='start'>04</text>
+<text x='42.000000' y='459.000000' class='mono' fill='#b6c6d6' text-anchor='start'>ij = (i/4, j tan(π/7)/4)</text>
+<line x1='42.000000' y1='482.000000' x2='582.000000' y2='482.000000' stroke='#40566c' stroke-width='1.000000' />
+<text x='42.000000' y='508.000000' class='eyebrow' fill='#fa9aaf' text-anchor='start'>04  /  TESTS IN TURN ORDER</text>
+<rect x='42.000000' y='525.000000' width='78.000000' height='63.000000' fill='#1b3147'/>
+<text x='81.000000' y='549.000000' class='mono' fill='#f5f9ff' text-anchor='middle'>1  A</text>
+<text x='81.000000' y='573.000000' class='mono' fill='#b6c6d6' text-anchor='middle'>&lt; 2</text>
+<rect x='131.000000' y='525.000000' width='78.000000' height='63.000000' fill='#493a2c'/>
+<text x='170.000000' y='549.000000' class='mono' fill='#f5f9ff' text-anchor='middle'>2  B</text>
+<text x='170.000000' y='573.000000' class='mono' fill='#ffc875' text-anchor='middle'>N₇</text>
+<rect x='220.000000' y='525.000000' width='78.000000' height='63.000000' fill='#1b3147'/>
+<text x='259.000000' y='549.000000' class='mono' fill='#f5f9ff' text-anchor='middle'>3  A</text>
+<text x='259.000000' y='573.000000' class='mono' fill='#b6c6d6' text-anchor='middle'>&lt; 2</text>
+<rect x='309.000000' y='525.000000' width='78.000000' height='63.000000' fill='#1b3147'/>
+<text x='348.000000' y='549.000000' class='mono' fill='#f5f9ff' text-anchor='middle'>4  A</text>
+<text x='348.000000' y='573.000000' class='mono' fill='#b6c6d6' text-anchor='middle'>&lt; 2</text>
+<rect x='398.000000' y='525.000000' width='78.000000' height='63.000000' fill='#1b3147'/>
+<text x='437.000000' y='549.000000' class='mono' fill='#f5f9ff' text-anchor='middle'>5  B</text>
+<text x='437.000000' y='573.000000' class='mono' fill='#b6c6d6' text-anchor='middle'>&lt; 2</text>
+<rect x='487.000000' y='525.000000' width='78.000000' height='63.000000' fill='#1b3147'/>
+<text x='526.000000' y='549.000000' class='mono' fill='#f5f9ff' text-anchor='middle'>6  A</text>
+<text x='526.000000' y='573.000000' class='mono' fill='#b6c6d6' text-anchor='middle'>&lt; 2</text>
+<text x='42.000000' y='628.000000' class='small' fill='#b6c6d6' text-anchor='start'>All other vertex paths are legal at radius 2.</text>
+<text x='656.000000' y='132.000000' class='small' fill='#52697c' text-anchor='start'>Each word carries its entire triangle into the same ball.</text>
+<circle cx='730.000000' cy='169.000000' r='4.000000' fill='#067e78'/>
+<text x='743.000000' y='173.000000' class='small' fill='#19334a' text-anchor='start'>1   babABA</text>
+<circle cx='782.000000' cy='261.000000' r='67.510000' fill='#f2f6f8'/>
+<circle cx='782.000000' cy='261.000000' r='67.510000' fill='none' stroke='#7892a5' stroke-width='1.200000' />
+<line x1='777.000000' y1='261.000000' x2='787.000000' y2='261.000000' stroke='#8296a5' stroke-width='1.000000' />
+<line x1='782.000000' y1='256.000000' x2='782.000000' y2='266.000000' stroke='#8296a5' stroke-width='1.000000' />
+<polygon points='716.390518,246.025064 834.140518,246.025064 794.890518,208.221456' fill='#c8eae6' stroke='#067e78' stroke-width='1.7'/>
+<circle cx='716.390518' cy='246.025064' r='3.000000' fill='#067e78'/>
+<circle cx='834.140518' cy='246.025064' r='3.000000' fill='#067e78'/>
+<circle cx='794.890518' cy='208.221456' r='3.000000' fill='#067e78'/>
+<circle cx='978.000000' cy='169.000000' r='4.000000' fill='#9b4b18'/>
+<text x='991.000000' y='173.000000' class='small' fill='#19334a' text-anchor='start'>2   babba</text>
+<circle cx='1030.000000' cy='261.000000' r='67.510000' fill='#f2f6f8'/>
+<circle cx='1030.000000' cy='261.000000' r='67.510000' fill='none' stroke='#7892a5' stroke-width='1.200000' />
+<line x1='1025.000000' y1='261.000000' x2='1035.000000' y2='261.000000' stroke='#8296a5' stroke-width='1.000000' />
+<line x1='1030.000000' y1='256.000000' x2='1030.000000' y2='266.000000' stroke='#8296a5' stroke-width='1.000000' />
+<polygon points='1068.775798,234.016097 1049.387899,318.960033 1077.509744,272.282018' fill='#fae7cd' stroke='#9b4b18' stroke-width='1.7'/>
+<circle cx='1068.775798' cy='234.016097' r='3.000000' fill='#9b4b18'/>
+<circle cx='1049.387899' cy='318.960033' r='3.000000' fill='#9b4b18'/>
+<circle cx='1077.509744' cy='272.282018' r='3.000000' fill='#9b4b18'/>
+<circle cx='730.000000' cy='367.000000' r='4.000000' fill='#345e9c'/>
+<text x='743.000000' y='371.000000' class='small' fill='#19334a' text-anchor='start'>3   bab</text>
+<circle cx='782.000000' cy='459.000000' r='67.510000' fill='#f2f6f8'/>
+<circle cx='782.000000' cy='459.000000' r='67.510000' fill='none' stroke='#7892a5' stroke-width='1.200000' />
+<line x1='777.000000' y1='459.000000' x2='787.000000' y2='459.000000' stroke='#8296a5' stroke-width='1.000000' />
+<line x1='782.000000' y1='454.000000' x2='782.000000' y2='464.000000' stroke='#8296a5' stroke-width='1.000000' />
+<polygon points='760.481056,519.632279 804.045269,519.632279 814.804741,451.512532' fill='#d6e4fb' stroke='#345e9c' stroke-width='1.7'/>
+<circle cx='760.481056' cy='519.632279' r='3.000000' fill='#345e9c'/>
+<circle cx='804.045269' cy='519.632279' r='3.000000' fill='#345e9c'/>
+<circle cx='814.804741' cy='451.512532' r='3.000000' fill='#345e9c'/>
+<circle cx='978.000000' cy='367.000000' r='4.000000' fill='#a62d51'/>
+<text x='991.000000' y='371.000000' class='small' fill='#19334a' text-anchor='start'>4   ABAABA</text>
+<circle cx='1030.000000' cy='459.000000' r='67.510000' fill='#f2f6f8'/>
+<circle cx='1030.000000' cy='459.000000' r='67.510000' fill='none' stroke='#7892a5' stroke-width='1.200000' />
+<line x1='1025.000000' y1='459.000000' x2='1035.000000' y2='459.000000' stroke='#8296a5' stroke-width='1.000000' />
+<line x1='1030.000000' y1='454.000000' x2='1030.000000' y2='464.000000' stroke='#8296a5' stroke-width='1.000000' />
+<polygon points='1092.308669,467.823591 1082.614720,425.351624 1023.502619,472.491951' fill='#f5dce4' stroke='#a62d51' stroke-width='1.7'/>
+<circle cx='1092.308669' cy='467.823591' r='3.000000' fill='#a62d51'/>
+<circle cx='1082.614720' cy='425.351624' r='3.000000' fill='#a62d51'/>
+<circle cx='1082.614720' cy='425.351624' r='6.000000' fill='none' stroke='#a62d51' stroke-width='1.500000' />
+<text x='1092.614720' y='419.351624' class='mono' fill='#a62d51' text-anchor='start'>04</text>
+<circle cx='1023.502619' cy='472.491951' r='3.000000' fill='#a62d51'/>
+<line x1='656.000000' y1='553.000000' x2='1156.000000' y2='553.000000' stroke='#dce5eb' stroke-width='1.000000' />
+<text x='656.000000' y='581.000000' class='note' fill='#19334a' text-anchor='start'>Each image is drawn to scale in |z| ≤ 43/100.</text>
+<text x='656.000000' y='608.000000' class='small' fill='#52697c' text-anchor='start'>Affine turns preserve convex combinations at each step.</text>
+<text x='656.000000' y='631.000000' class='small' fill='#52697c' text-anchor='start'>Disk convexity extends the vertex tests to the whole piece.</text>
+</svg>
