@@ -272,3 +272,38 @@ because $\beta\notin\mathbb R$. In the
 [spin lift](../TDCSG/Family/SpinReturn.lean) the tested factor $\beta$
 is the **square** of the spin phase. A nonreal phase alone can have real
 square, as for the phase $i$.
+
+## Fivefold exact and approximate returns
+
+Take $\varphi=(1+\sqrt5)/2$, $\zeta=e^{2\pi i/5}$, $E=\zeta-\zeta^2$,
+$x=-E$ and $R=r_c(5)=\sqrt{3+\varphi}$. Here $|x-1|=R$. An
+[exact return](../TDCSG/Family/SpinReturn.lean) with phase outside
+$\{1,-1\}$ would give a frame collision at this boundary point, forcing
+[$5R/2$ to be an algebraic integer](../TDCSG/CriticalRadius/FrameCollision.lean).
+The [fivefold calculation](../TDCSG/CriticalRadius/SplitExamples.lean)
+excludes this. Since $|x+1|^2=5-3\varphi<R^2$, the left turn is active.
+Both signs occur since [five left turns](../TDCSG/Family/SpinLift.lean)
+fix the base point and change the sign.
+
+The inverse left turn takes $x$ to
+$$
+ -1+\zeta(1-E)=(1-\varphi)E,
+ \qquad \varphi E=1-\zeta^3.
+$$
+On $tE$ for $-1\le t<1$, the [three chord words](../TDCSG/CriticalRadius/Five/Chord.lean)
+act by [translations](../TDCSG/Family/SplitChordExamples.lean) realizing
+$t\mapsto t+2/\varphi\pmod 2$. This irrational rotation gives dense
+endpoints on $[-E,E]$ from either starting point. Thus frames from $x$
+with factor $1$ and those with factor $\zeta$ each have dense endpoints
+there. In particular both phases $\pm e^{\pi i/5}$ occur in returns
+arbitrarily close to $x$ at $R$, since prepending the five-turn loop
+changes the sign. Within each family, arbitrarily short nonzero endpoint differences
+give frame shifts after division by the common factor. Their directions
+$E$ and $\zeta^{-1}E$ are independent already at $R$.
+
+At every $r>R$ all ten phases occur in approximate returns. For tolerance
+$\varepsilon>0$ choose a factor-$\zeta$ word valid at $x$ at $R$ with
+return error $e<\min(r-R,\varepsilon)/5$. Its first four positive powers
+are valid at $r$ since the error after $j$ copies is at most $je$ by
+isometry. They give factors $\zeta,\ldots,\zeta^4$. The translation
+family supplies factor $1$, and the loop supplies both signs for each.
