@@ -29,21 +29,29 @@ open SwitchWalk (restrictedAdj)
 
 variable {n : ℕ} {R s t : ℝ} {p c : ℂ}
 
-/-- Pulling back a physical disk centre by an active frame gives a reachable switch
-vertex whenever the seed is strictly inside that pulled-back disk. -/
-theorem ReachableFrame.exists_pow_and_switch_path {f : ℂ × ℂ} (hf : ReachableFrame n t p f)
-    (hc : c ∈ DiskCenter) (hp : dist p c < s) (ht : t < s) :
-    ∃ k : ℕ, f.1 = Letter.factor n .a ^ k ∧
-      ∀ d ∈ DiskCenter, ∀ a : ℂ, f.1 * a + f.2 = d → dist p a < s →
-        ReflTransGen (restrictedAdj n s p (ball p s)) (c, c) (a, d) := by
+/-- Switching between two active disks can be reversed at the same phase. -/
+theorem SwitchWalk.restrictedAdj_symm (n : ℕ) (s : ℝ) (p : ℂ) (S : Set ℂ) :
+    Std.Symm (restrictedAdj n s p S) := by
+  constructor
+  rintro u v ⟨hu, hv, k, hk⟩
+  refine ⟨hv, hu, k, ?_⟩
+  rw [← neg_sub v.1, mul_neg, hk, neg_sub]
+
+/-- A reachable frame sends a reachable pulled-back centre to its physical label.
+The allowed set must contain the initial centre and all centres active at radius `t`. -/
+theorem ReachableFrame.exists_switch_vertex {f : ℂ × ℂ} (hf : ReachableFrame n t p f)
+    (hc : c ∈ DiskCenter) (hp : dist p c ≤ s) (ht : t ≤ s)
+    {S : Set ℂ} (hcS : c ∈ S) (hS : closedBall p t ⊆ S) :
+    ∃ (k : ℕ) (a d : ℂ), f.1 = Letter.factor n .a ^ k ∧ f.1 * a + f.2 = d ∧
+      (a ∈ S ∧ dist p a ≤ s ∧ d ∈ DiskCenter) ∧
+      ReflTransGen (restrictedAdj n s p S) (c, c) (a, d) := by
   induction hf with
   | one =>
-    refine ⟨0, (pow_zero _).symm, fun d hd a he ha ↦ .single
-      ⟨⟨mem_ball'.mpr hp, hp.le, hc⟩, ⟨mem_ball'.mpr ha, ha.le, hd⟩, 0, ?_⟩⟩
-    simpa only [pow_zero, one_mul, add_zero, sub_left_inj] using he
+    exact ⟨0, c, c, (pow_zero _).symm, by simp, ⟨hcS, hp, hc⟩, .refl⟩
   | @step u b d _ hd hmem ih =>
-    obtain ⟨k, hk, hpath⟩ := ih
+    obtain ⟨k, a', d', hk, ha', hv, hpath⟩ := ih
     change u = Letter.factor n .a ^ k at hk
+    change u * a' + b = d' at ha'
     have hu : ‖u‖ = 1 := by rw [hk, norm_pow, Letter.norm_factor, one_pow]
     -- Composing with the rotation about d preserves the preimage a of d.
     let a := (d - b) / u
@@ -51,17 +59,33 @@ theorem ReachableFrame.exists_pow_and_switch_path {f : ℂ × ℂ} (hf : Reachab
       have hu₀ : u ≠ 0 := norm_ne_zero_iff.mp (hu.trans_ne one_ne_zero)
       dsimp only [a]
       rw [mul_div_cancel₀ _ hu₀, sub_add_cancel]
-    have hpa : dist p a < s := by
+    have hpa : dist p a ≤ t := by
       have hdist : dist (u * p + b) d = dist p a := by
         rw [← ha, dist_add_right, dist_eq_norm, ← mul_sub, norm_mul, hu, one_mul, dist_eq_norm]
-      exact hdist ▸ (mem_closedBall.mp hmem).trans_lt ht
-    refine ⟨k + 1, by dsimp only; rw [hk, pow_succ'], fun e he a' ha' hpa' ↦
-      (hpath d hd a ha hpa).tail
-        ⟨⟨mem_ball'.mpr hpa, hpa.le, hd⟩, ⟨mem_ball'.mpr hpa', hpa'.le, he⟩, k + 1, ?_⟩⟩
-    change (Letter.factor n .a * u) * a' + (d + Letter.factor n .a * (b - d)) = e at ha'
-    change Letter.factor n .a ^ (k + 1) * (a' - a) = e - d
-    rw [pow_succ', ← hk]
-    linear_combination ha' - Letter.factor n .a * ha
+      exact hdist ▸ mem_closedBall.mp hmem
+    have hw : a ∈ S ∧ dist p a ≤ s ∧ d ∈ DiskCenter :=
+      ⟨hS (mem_closedBall'.mpr hpa), hpa.trans ht, hd⟩
+    refine ⟨k + 1, a, d, by dsimp only; rw [hk, pow_succ'], ?_, hw, hpath.tail ⟨hv, hw, k, ?_⟩⟩
+    · dsimp only
+      linear_combination Letter.factor n .a * ha
+    · change Letter.factor n .a ^ k * (a - a') = d - d'
+      rw [← hk]
+      linear_combination ha - ha'
+
+/-- Pulling back a physical disk centre by an active frame gives a reachable switch
+vertex whenever the seed is strictly inside that pulled-back disk. -/
+theorem ReachableFrame.exists_pow_and_switch_path {f : ℂ × ℂ} (hf : ReachableFrame n t p f)
+    (hc : c ∈ DiskCenter) (hp : dist p c < s) (ht : t < s) :
+    ∃ k : ℕ, f.1 = Letter.factor n .a ^ k ∧
+      ∀ d ∈ DiskCenter, ∀ a : ℂ, f.1 * a + f.2 = d → dist p a < s →
+        ReflTransGen (restrictedAdj n s p (ball p s)) (c, c) (a, d) := by
+  obtain ⟨k, a, d, hk, ha, hv, hpath⟩ := hf.exists_switch_vertex hc hp.le ht.le
+    (mem_ball'.mpr hp) (closedBall_subset_ball ht)
+  refine ⟨k, hk, fun e he a' ha' hpa' ↦ hpath.tail
+    ⟨hv, ⟨mem_ball'.mpr hpa', hpa'.le, he⟩, k, ?_⟩⟩
+  change Letter.factor n .a ^ k * (a' - a) = e - d
+  rw [← hk]
+  linear_combination ha' - ha
 
 /-- A translation endpoint in the original physical disk unfolds to a path ending
 at the same label with the opposite displacement. -/
@@ -115,11 +139,7 @@ theorem exists_switch_walk_of_forall_gt_hasSmallFrameBasis (hn : n ≠ 0)
       (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = d (i + 1) - d i) ∧
       ∀ m : ℕ, closedBall c (s - R) ⊆ closure (a '' {i | m ≤ i ∧ d i = c}) := by
   let E := restrictedAdj n s p (ball p s)
-  have : Std.Symm E := by
-    constructor
-    rintro u v ⟨hu, hv, k, hk⟩
-    refine ⟨hv, hu, k, ?_⟩
-    rw [← neg_sub v.1, mul_neg, hk, neg_sub]
+  have : Std.Symm E := SwitchWalk.restrictedAdj_symm n s p (ball p s)
   have hpc : dist p c < s := hp.trans_lt hs
   have hloop : E (c, c) (c, c) :=
     ⟨⟨mem_ball'.mpr hpc, hpc.le, hc⟩, ⟨mem_ball'.mpr hpc, hpc.le, hc⟩, 0, by simp⟩
