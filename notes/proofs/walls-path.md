@@ -36,3 +36,10 @@ is active and its radius circle is met. The locus theorem
 (`Exterior.exists_local_cut`) realizes an unrestricted centre at every
 mobile point on its circle. That theorem gives a separate realizing word
 and places no bound on its depth.
+
+At scale `k`, an observation coordinate `z` corresponds to the terminal
+left test at `-1 + 2(φ − 1)ᵏz`. Appending that test letter to a prefix
+of `n` pairs gives a word with `2n` switches. The pattern stabilization
+theorems therefore apply to these terminal tests on each closed bounded
+observation window, with budgets `Fₖ₊₂`, `⌊3Fₖ₊₂/2⌋`, or more generally
+`⌊pFₖ₊₂/q⌋` for nonnegative integers `p` and positive integers `q`.
