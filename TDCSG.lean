@@ -21,6 +21,7 @@ public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.BoundedTransverseWalk
 public import TDCSG.CriticalRadius.BridgeBypass
 public import TDCSG.CriticalRadius.BridgeOrbit
+public import TDCSG.CriticalRadius.BudgetPersistence
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
 public import TDCSG.CriticalRadius.ChainEquivalence
@@ -30,9 +31,19 @@ public import TDCSG.CriticalRadius.CommonCirclePoints
 public import TDCSG.CriticalRadius.CommonRadiusField
 public import TDCSG.CriticalRadius.CommonSourceShifts
 public import TDCSG.CriticalRadius.ContactPatch
+public import TDCSG.CriticalRadius.CosetBudget
+public import TDCSG.CriticalRadius.CosetBudgetApproximation
+public import TDCSG.CriticalRadius.CosetBudgetAttainment
+public import TDCSG.CriticalRadius.CosetBudgetCandidates
+public import TDCSG.CriticalRadius.CosetBudgetCyclotomicScaling
+public import TDCSG.CriticalRadius.CosetBudgetLimit
+public import TDCSG.CriticalRadius.CosetBudgetPatterns
+public import TDCSG.CriticalRadius.CosetBudgetPrefix
+public import TDCSG.CriticalRadius.CosetBudgetScaling
 public import TDCSG.CriticalRadius.CosetChord
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
+public import TDCSG.CriticalRadius.CosetWalkRadii
 public import TDCSG.CriticalRadius.CountClasses
 public import TDCSG.CriticalRadius.CountMinimal
 public import TDCSG.CriticalRadius.CrossingAngle
@@ -41,6 +52,7 @@ public import TDCSG.CriticalRadius.CutPath
 public import TDCSG.CriticalRadius.CutWindow
 public import TDCSG.CriticalRadius.CyclotomicModel
 public import TDCSG.CriticalRadius.CyclotomicSize
+public import TDCSG.CriticalRadius.DenseCosetBudgetCandidates
 public import TDCSG.CriticalRadius.DenseCosetCopy
 public import TDCSG.CriticalRadius.DenseCosetInterior
 public import TDCSG.CriticalRadius.DenseCosetOrders
@@ -285,6 +297,7 @@ public import TDCSG.CriticalRadius.StrictSplit
 public import TDCSG.CriticalRadius.StrictThickening
 public import TDCSG.CriticalRadius.StrictThreshold
 public import TDCSG.CriticalRadius.Strip
+public import TDCSG.CriticalRadius.StripPaths
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge
@@ -293,6 +306,7 @@ public import TDCSG.CriticalRadius.SwitchDisk
 public import TDCSG.CriticalRadius.SwitchDiskChains
 public import TDCSG.CriticalRadius.SwitchDiskExamples
 public import TDCSG.CriticalRadius.SwitchDiskReduction
+public import TDCSG.CriticalRadius.SwitchDisplacements
 public import TDCSG.CriticalRadius.SwitchPredicates
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk

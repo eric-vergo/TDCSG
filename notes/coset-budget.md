@@ -221,9 +221,15 @@ For the unrestricted budget write $u_M$ whenever defined. Assume
 $n=5$ or $n\ge7$. Every walk gives an infinite group, and
 [every radius above $R$ admits a finite cover](coset-threshold.md#why-every-larger-radius-has-a-uniform-bound).
 Thus the minima exist for all sufficiently large $M$, are nonincreasing
-there and converge to $R$ from above, allowing equality. A finite budget
-reaches $R$ exactly when $R$ belongs to
-[the bounded prefix threshold set](coset-threshold.md).
+there and converge to $R$ from above, allowing equality.
+
+The [bounded prefix criterion](coset-threshold.md) preserves the exact
+budget. An injective walk in $M$ cosets gives prefixes with at most $M$
+labels. Conversely, following a limiting labelled word gives a walk
+covered by at most $M$ cosets, even if the subgroup varies between
+prefixes. Thus $u_M=R$ for some $M$ exactly when $R$ belongs to
+`boundedCosetRadii n`.
+[Prefix equivalence in Lean](../TDCSG/CriticalRadius/CosetBudgetPrefix.lean)
 
 One can [fix a subgroup and seed](stable-shifts.md#coset-rays-with-a-fixed-subgroup)
 that work at every $s>R$ with a finite cover depending on $s$. The
