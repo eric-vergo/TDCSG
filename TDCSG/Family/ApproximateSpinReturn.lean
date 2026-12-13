@@ -4,8 +4,10 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.CriticalRadius.ChainEquivalence
 public import TDCSG.Family.FrameEndpoints
 public import TDCSG.Family.SpinReturn
+import TDCSG.CriticalRadius.RestrictedOrbit
 import TDCSG.Family.FrameReturn
 import TDCSG.Family.RepeatWord
 import TDCSG.Family.ShiftWord
@@ -75,6 +77,25 @@ theorem HasApproximateSpinReturn.mem_closure_frameEndpoints (h : HasApproximateS
   obtain ⟨G, hG, hnear, hphase⟩ := h ε hε
   refine ⟨G.1 p, (mem_frameEndpoints_iff_reachableFrame hn).2 ?_, by rwa [dist_comm]⟩
   simpa only [hphase] using reachableFrame_spinLift (p := p) hn hr hG
+
+/-- An infinite critical seed has approximate returns with a given spin phase at
+every larger radius exactly when it admits arbitrarily fine chains from itself to
+itself with the squared phase as linear factor. -/
+theorem forall_gt_hasApproximateSpinReturn_iff_forall_pos_frameChain
+    (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite) :
+    (∀ r > criticalRadius n, HasApproximateSpinReturn n r p s) ↔
+      ∀ ε > 0, FrameChain n (criticalRadius n) ε p p (s ^ 2) := by
+  have hinf : (infiniteRadii n).Nonempty := ⟨_, infinite_GG_of_infinite_orbit hp⟩
+  have hn := order_ne_zero_of_nonempty hinf
+  have hR := zero_lt_one.trans (one_lt_criticalRadius hinf)
+  refine Iff.trans ?_ (forall_gt_mem_closure_frameEndpoints_iff_forall_pos_frameChain hp hp)
+  constructor
+  · intro h r hr
+    exact (h r hr).mem_closure_frameEndpoints hn (hR.trans hr)
+  · intro h r hr
+    have hpr := hp.mono (orbit_mono n n hr.le hr.le p)
+    exact hasApproximateSpinReturn_of_mem_closure_frameEndpoints hn (hR.trans hr)
+      (setOf_infinite_orbit_subset_diskUnion n r hpr) (h r hr) rfl
 
 /-- At a larger radius, near-returns with a given frame factor can be concatenated to
 obtain near-returns with each natural power of that factor. -/

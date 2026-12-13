@@ -19,7 +19,8 @@ open Metric Set
 
 namespace TDCSG
 
-private theorem isClosed_infinite_orbit_radius_seed (n : ℕ) :
+/-- Infinitude of the orbit is closed jointly in the radius and seed. -/
+theorem isClosed_infinite_orbit_radius_seed (n : ℕ) :
     IsClosed {z : ℝ × ℂ | (orbit n n z.1 z.1 z.2).Infinite} := by
   rw [← isOpen_compl_iff]
   refine Metric.isOpen_iff.2 fun p hp ↦ ?_

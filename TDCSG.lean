@@ -21,6 +21,7 @@ public import TDCSG.CriticalRadius.BridgeBypass
 public import TDCSG.CriticalRadius.BridgeOrbit
 public import TDCSG.CriticalRadius.CapBarriers
 public import TDCSG.CriticalRadius.CenteredPotential
+public import TDCSG.CriticalRadius.ChainEquivalence
 public import TDCSG.CriticalRadius.ChordCopy
 public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CommonCirclePoints
@@ -29,6 +30,8 @@ public import TDCSG.CriticalRadius.CommonSourceShifts
 public import TDCSG.CriticalRadius.CosetChord
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
+public import TDCSG.CriticalRadius.CountClasses
+public import TDCSG.CriticalRadius.CountMinimal
 public import TDCSG.CriticalRadius.CutPath
 public import TDCSG.CriticalRadius.CutWindow
 public import TDCSG.CriticalRadius.CyclotomicModel
@@ -66,6 +69,7 @@ public import TDCSG.CriticalRadius.FrameChord
 public import TDCSG.CriticalRadius.FrameCollision
 public import TDCSG.CriticalRadius.FrameFrontier
 public import TDCSG.CriticalRadius.FrameGap
+public import TDCSG.CriticalRadius.FrameQuotient
 public import TDCSG.CriticalRadius.FrameShiftRank
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
@@ -137,8 +141,10 @@ public import TDCSG.CriticalRadius.MovingNeighborhood
 public import TDCSG.CriticalRadius.MovingSaturation
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
+public import TDCSG.CriticalRadius.OrbitChain
 public import TDCSG.CriticalRadius.OrbitCrossings
 public import TDCSG.CriticalRadius.OrbitOperator
+public import TDCSG.CriticalRadius.OrbitQuotient
 public import TDCSG.CriticalRadius.OrbitRankGrowth
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTensor
