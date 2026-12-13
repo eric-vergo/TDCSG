@@ -103,24 +103,33 @@ theorem sum_even_prefix_lt {xs ys : List ℝ} (hx : xs.Pairwise (· ≤ ·))
   · rwa [sum_take_zipWith_add he, sum_zipWith_add he] at h
 
 /-- The odd prefix of an interleaving is bounded by the first and last odd
-prefixes. If the first term is negative and the last term of the whole list is
-positive, these bounds are strictly below the positive total. -/
-theorem sum_odd_prefix_lt {x y : ℝ} {xs ys : List ℝ}
+prefixes. Both bounds lie strictly below the total if the first term is below
+the total and the final term is positive. -/
+theorem sum_odd_prefix_lt_of_first_lt {x y : ℝ} {xs ys : List ℝ}
     (hx : (x :: xs).Pairwise (· ≤ ·)) (hy : (ys ++ [y]).Pairwise (· ≤ ·))
-    (he : xs.length = ys.length) (hxneg : x < 0) (hypos : 0 < y)
-    (hs : 0 < (x :: xs).sum + (ys ++ [y]).sum) {n : ℕ} (hn : n ≤ ys.length) :
+    (he : xs.length = ys.length) (hxlt : x < (x :: xs).sum + (ys ++ [y]).sum)
+    (hypos : 0 < y) {n : ℕ} (hn : n ≤ ys.length) :
     ((x :: xs).take (n + 1)).sum + ((ys ++ [y]).take n).sum <
       (x :: xs).sum + (ys ++ [y]).sum := by
   have hp := sum_take_le_max
     (pairwise_zipWith_add (List.pairwise_cons.mp hx).2 (List.pairwise_append.mp hy).1) n
   rw [sum_take_zipWith_add he, sum_zipWith_add he] at hp
   rw [List.take_append_of_le_length hn]
-  simp only [List.take_succ_cons, List.sum_cons, List.sum_append, List.sum_nil, add_zero] at hs ⊢
+  simp only [List.take_succ_cons, List.sum_cons, List.sum_append, List.sum_nil, add_zero] at hxlt ⊢
   rcases le_total 0 (xs.sum + ys.sum) with h | h
   · rw [max_eq_right h] at hp
     linarith
   · rw [max_eq_left h] at hp
     linarith
+
+/-- A negative first term is below a positive total. -/
+theorem sum_odd_prefix_lt {x y : ℝ} {xs ys : List ℝ}
+    (hx : (x :: xs).Pairwise (· ≤ ·)) (hy : (ys ++ [y]).Pairwise (· ≤ ·))
+    (he : xs.length = ys.length) (hxneg : x < 0) (hypos : 0 < y)
+    (hs : 0 < (x :: xs).sum + (ys ++ [y]).sum) {n : ℕ} (hn : n ≤ ys.length) :
+    ((x :: xs).take (n + 1)).sum + ((ys ++ [y]).take n).sum <
+      (x :: xs).sum + (ys ++ [y]).sum :=
+  sum_odd_prefix_lt_of_first_lt hx hy he (hxneg.trans hs) hypos hn
 
 end TDCSG.Exterior
 
