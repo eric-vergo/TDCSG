@@ -12,8 +12,9 @@ public import TDCSG.CriticalRadius.SevenLocalCopy
 Two valid even folded walks start at differently rotated copies of `1 / 2`. With
 these initial rotations, their endpoint maps have distinct rotational parts and
 sufficiently close values to apply the close-pair criterion. The kernel checks each
-block on a dyadic grid. The rounding error grows by at most the error in one root
-of unity per switch.
+block on a dyadic grid, both at the original starts and at a shift approximating the
+rotation center. The rounding error grows by at most the error in one root of unity per
+switch.
 -/
 
 open Complex
@@ -25,7 +26,7 @@ open CriticalRadius
 
 local notation "ζ" => FoldedWalk.zeta 7
 local notation "θ" => (2 * Real.cos (2 * π / 7) : ℝ)
-local notation "ε" => (0.000000000000008 : ℝ)
+local notation "ε" => (0.0000000000000000025 : ℝ)
 
 private def scale : ℕ := 4611686018427387904
 
@@ -62,23 +63,35 @@ private theorem zeta_im_pos : 0 < (ζ).im := by
   rw [he, exp_ofReal_mul_I_im]
   exact Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
 
-private theorem first_root_error : ‖ζ - (root 1).value‖ ≤ 0.000000000000001 := by
-  obtain ⟨htlo, hthi⟩ := Coeffs.theta_bounds
-  have hrelo : 0.6234898018587335 ≤ (ζ).re := by rw [Coeffs.zeta_re]; linarith only [htlo]
-  have hrehi : (ζ).re ≤ 0.623489801858734 := by rw [Coeffs.zeta_re]; linarith only [hthi]
-  have hsqlo := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 0.6234898018587335) hrelo 2
-  have hsqhi := pow_le_pow_left₀ ((by norm_num : (0 : ℝ) ≤ 0.6234898018587335).trans hrelo)
+private theorem first_root_error : ‖ζ - (root 1).value‖ ≤ 0.00000000000000000022 := by
+  have hb : 1 < θ := lt_trans (by norm_num) Coeffs.theta_bounds.1
+  have hp (x : ℝ) (hx : 1 < x) : 0 < x ^ 2 + x * θ + θ ^ 2 + x + θ - 2 := by
+    have hmul : 0 ≤ x * θ :=
+      mul_nonneg (zero_le_one.trans hx.le) (zero_le_one.trans hb.le)
+    linarith only [hx, hb, hmul, sq_nonneg x, sq_nonneg (θ : ℝ)]
+  have htlo : 1.24697960371746706105 < θ := by
+    apply lt_of_sub_pos
+    apply pos_of_mul_pos_left _ (hp 1.24697960371746706105 (by norm_num)).le
+    linarith only [theta_polynomial]
+  have hthi : θ < 1.24697960371746706106 := by
+    apply lt_of_sub_pos
+    apply pos_of_mul_pos_left _ (hp 1.24697960371746706106 (by norm_num)).le
+    linarith only [theta_polynomial]
+  have hrelo : 0.623489801858733530525 ≤ (ζ).re := by rw [Coeffs.zeta_re]; linarith only [htlo]
+  have hrehi : (ζ).re ≤ 0.62348980185873353053 := by rw [Coeffs.zeta_re]; linarith only [hthi]
+  have hsqlo := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 0.623489801858733530525) hrelo 2
+  have hsqhi := pow_le_pow_left₀ ((by norm_num : (0 : ℝ) ≤ 0.623489801858733530525).trans hrelo)
     hrehi 2
   have hsq := Complex.sq_norm_sub_sq_re ζ
   rw [zeta_norm] at hsq
-  have hlo : 0.7818314824680294 ≤ (ζ).im :=
+  have hlo : 0.78183148246802980870 ≤ (ζ).im :=
     (sq_le_sq₀ (by norm_num) zeta_im_pos.le).1 (by nlinarith only [hsq, hsqhi])
-  have hhi : (ζ).im ≤ 0.7818314824680299 :=
+  have hhi : (ζ).im ≤ 0.78183148246802980871 :=
     (sq_le_sq₀ zeta_im_pos.le (by norm_num)).1 (by nlinarith only [hsq, hsqlo])
-  have hre : |(ζ - (root 1).value).re| ≤ 0.0000000000000005 := by
+  have hre : |(ζ - (root 1).value).re| ≤ 0.00000000000000000012 := by
     rw [sub_re, abs_le]
     constructor <;> norm_num [root, GridPoint.value, scale] <;> linarith only [hrelo, hrehi]
-  have him : |(ζ - (root 1).value).im| ≤ 0.0000000000000005 := by
+  have him : |(ζ - (root 1).value).im| ≤ 0.00000000000000000010 := by
     rw [sub_im, abs_le]
     constructor <;> norm_num [root, GridPoint.value, scale] <;> linarith only [hlo, hhi]
   exact (norm_le_abs_re_add_abs_im _).trans ((add_le_add hre him).trans (by norm_num))
@@ -106,7 +119,7 @@ private theorem root_error (k : ℕ) (hk : k < 7) : ‖ζ ^ k - (root k).value�
   have ha : ‖(root 1).value‖ ≤ 1 := by
     apply (sq_le_sq₀ (norm_nonneg _) zero_le_one).1
     norm_num [Complex.sq_norm, Complex.normSq_apply, root, GridPoint.value, scale]
-  have hr : ‖(root 1).value ^ k - (root k).value‖ ≤ 0.00000000000000001 := by
+  have hr : ‖(root 1).value ^ k - (root k).value‖ ≤ 0.000000000000000001 := by
     interval_cases k <;> refine (norm_le_abs_re_add_abs_im _).trans ?_ <;>
       norm_num [pow_succ, root, GridPoint.value, scale, mul_re, mul_im, one_re, one_im, sub_re,
         sub_im]
@@ -114,7 +127,7 @@ private theorem root_error (k : ℕ) (hk : k < 7) : ‖ζ ^ k - (root k).value�
   calc
     _ ≤ ‖ζ ^ k - (root 1).value ^ k‖ + ‖(root 1).value ^ k - (root k).value‖ :=
       norm_sub_le_norm_sub_add_norm_sub _ _ _
-    _ ≤ (k : ℝ) * 0.000000000000001 + 0.00000000000000001 :=
+    _ ≤ (k : ℝ) * 0.00000000000000000022 + 0.000000000000000001 :=
       add_le_add (pow_error ha zeta_norm first_root_error k) hr
     _ ≤ ε := by linarith only [hk']
 
@@ -123,7 +136,7 @@ private def GridPoint.half (p : GridPoint) : GridPoint :=
 
 private theorem seed_error (k : ℕ) (hk : k < 7) :
     ‖ζ ^ k / 2 - (root k).half.value‖ ≤ ε := by
-  have hr : ‖(root k).value / 2 - (root k).half.value‖ ≤ 0.00000000000000001 := by
+  have hr : ‖(root k).value / 2 - (root k).half.value‖ ≤ 0.000000000000000001 := by
     interval_cases k <;> refine (norm_le_abs_re_add_abs_im _).trans ?_ <;>
       norm_num [root, GridPoint.half, GridPoint.value, scale, sub_re, sub_im, div_ofNat_re,
         div_ofNat_im]
@@ -156,21 +169,50 @@ private theorem GridPoint.distSq_eq (p q : GridPoint) :
   field_simp
   ring_nf
 
-private def GridPoint.inDisk (p : GridPoint) : Bool :=
-  decide (p.distSq origin * 10000000000000000 ≤ (81178712 * scale) ^ 2)
+-- The offset in the first word has positive real part. In the second it is negative.
+-- The disk center is the negative of the offset, alternating sign after each step.
+private def center (second shifted : Bool) (m : ℕ) : GridPoint :=
+  if shifted then
+    if m % 2 = 0 then
+      ⟨if second then 2 * scale + 1531010731148 else 2 * scale - 1531010731148,
+        2 * scale - 1220940316184⟩
+    else
+      ⟨if second then 2 * scale - 1531010731148 else 2 * scale + 1531010731148,
+        2 * scale + 1220940316184⟩
+  else .origin
 
-private theorem GridPoint.norm_le {p : GridPoint} (hp : p.inDisk = true) :
-    ‖p.value‖ ≤ 0.81178712 := by
-  have h : p.distSq origin * 10000000000000000 ≤ (81178712 * scale) ^ 2 :=
-    of_decide_eq_true hp
-  have hc : (p.distSq origin : ℝ) * 10000000000000000 ≤ (81178712 * (scale : ℝ)) ^ 2 := by
-    exact_mod_cast h
-  have ho : origin.value = 0 := by
-    apply Complex.ext <;> norm_num [origin, value, scale]
-  rw [p.distSq_eq origin, ho, sub_zero] at hc
-  apply (sq_le_sq₀ (norm_nonneg _) (by norm_num)).1
-  norm_num [scale] at hc
-  linarith only [hc]
+private theorem center_succ (second shifted : Bool) (m : ℕ) :
+    (center second shifted (m + 1)).value = -(center second shifted m).value := by
+  rcases Nat.mod_two_eq_zero_or_one m with hm | hm <;>
+    cases second <;> cases shifted <;> apply Complex.ext <;>
+    norm_num [center, Nat.add_mod, hm, GridPoint.value, GridPoint.origin, scale]
+
+private def GridPoint.inDisk (p : GridPoint) (second : Bool) (m : ℕ) : Bool :=
+  decide (p.distSq origin * 10000000000000000 ≤ (81178712 * scale) ^ 2) &&
+  decide (p.distSq (center second true m) * 10 ^ 30 ≤ (811787388530814 * scale) ^ 2)
+
+private noncomputable def radius (shifted : Bool) : ℝ :=
+  if shifted then 0.811787388531 else 0.81178713
+
+private theorem GridPoint.norm_le {p : GridPoint} {second : Bool} {m : ℕ}
+    (hp : p.inDisk second m = true) (shifted : Bool) :
+    ‖p.value - (center second shifted m).value‖ ≤ radius shifted - 60001 * ε := by
+  simp only [inDisk, Bool.and_eq_true, decide_eq_true_eq] at hp
+  cases shifted
+  · have hc : (p.distSq origin : ℝ) * 10000000000000000 ≤ (81178712 * (scale : ℝ)) ^ 2 := by
+      exact_mod_cast hp.1
+    rw [p.distSq_eq] at hc
+    apply (sq_le_sq₀ (norm_nonneg _) (by norm_num [radius])).1
+    norm_num [scale] at hc
+    norm_num [radius, center]
+    linarith only [hc]
+  · have hc : (p.distSq (center second true m) : ℝ) * 10 ^ 30 ≤
+        (811787388530814 * (scale : ℝ)) ^ 2 := by exact_mod_cast hp.2
+    rw [p.distSq_eq] at hc
+    apply (sq_le_sq₀ (norm_nonneg _) (by norm_num [radius])).1
+    norm_num [scale] at hc
+    norm_num [radius]
+    linarith only [hc]
 
 private def GridPoint.canStep (p : GridPoint) (k : ℕ) : Bool :=
   decide (p.re ≤ (root k).re + 2 * scale) &&
@@ -200,31 +242,29 @@ private theorem digits_length (n code : ℕ) : (digits n code).length = n := by
   | zero => rfl
   | succ n ih => simp only [digits, List.length_cons, ih]
 
-private def check (finish : GridPoint) : ℕ → ℕ → GridPoint → Bool
-  | 0, code, p => decide (code = 0) && p.inDisk && decide (p = finish)
-  | n + 1, code, p =>
+private def check (second : Bool) (finish : GridPoint) : ℕ → ℕ → ℕ → GridPoint → Bool
+  | m, 0, code, p => decide (code = 0) && p.inDisk second m && decide (p = finish)
+  | m, n + 1, code, p =>
     let k := code % 8
-    p.inDisk && decide (k < 7) && p.canStep k &&
-      check finish n (code / 8) (p.step k)
+    p.inDisk second m && decide (k < 7) && p.canStep k &&
+      check second finish (m + 1) n (code / 8) (p.step k)
 
-private theorem norm_le_of_error {m : ℕ} {p : GridPoint} {z : ℂ}
-    (hm : m ≤ 60000) (hp : p.inDisk = true) (hz : ‖z - p.value‖ ≤ ((m + 1 : ℕ) : ℝ) * ε) :
-    ‖z‖ ≤ 0.81178713 := by
+private theorem norm_le_of_error {m : ℕ} {p : GridPoint} {z : ℂ} {second shifted : Bool}
+    (hm : m ≤ 60000) (hp : p.inDisk second m = true)
+    (hz : ‖z - (p.value - (center second shifted m).value)‖ ≤ ((m + 1 : ℕ) : ℝ) * ε) :
+    ‖z‖ ≤ radius shifted := by
   have hm' : ((m + 1 : ℕ) : ℝ) ≤ 60001 := by
     exact_mod_cast (show m + 1 ≤ 60001 by omega)
-  calc
-    ‖z‖ = ‖z - p.value + p.value‖ := by rw [sub_add_cancel]
-    _ ≤ ‖z - p.value‖ + ‖p.value‖ := norm_add_le _ _
-    _ ≤ 60001 * ε + 0.81178712 :=
-      add_le_add (hz.trans (mul_le_mul_of_nonneg_right hm' (by norm_num))) (p.norm_le hp)
-    _ ≤ 0.81178713 := by norm_num
+  have h := hz.trans (mul_le_mul_of_nonneg_right hm' (by norm_num))
+  exact (norm_le_norm_sub_add z _).trans ((add_le_add h (p.norm_le hp shifted)).trans (by linarith))
 
-private theorem check_sound (root_error : ∀ k : ℕ, k < 7 → ‖ζ ^ k - (root k).value‖ ≤ ε)
+private theorem check_sound {second shifted : Bool}
     {finish : GridPoint} {n code m : ℕ} {p : GridPoint} {z : ℂ}
-    (h : check finish n code p = true) (hlen : m + n ≤ 60000)
-    (hz : ‖z - p.value‖ ≤ ((m + 1 : ℕ) : ℝ) * ε) :
-    FoldedWalk.WordValid 7 0.81178713 (digits n code) z ∧
-      ‖FoldedWalk.word 7 (digits n code) z - finish.value‖ ≤ ((m + n + 1 : ℕ) : ℝ) * ε := by
+    (h : check second finish m n code p = true) (hlen : m + n ≤ 60000)
+    (hz : ‖z - (p.value - (center second shifted m).value)‖ ≤ ((m + 1 : ℕ) : ℝ) * ε) :
+    FoldedWalk.WordValid 7 (radius shifted) (digits n code) z ∧
+      ‖FoldedWalk.word 7 (digits n code) z -
+        (finish.value - (center second shifted (m + n)).value)‖ ≤ ((m + n + 1 : ℕ) : ℝ) * ε := by
   induction n generalizing m code p z with
   | zero =>
     simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h
@@ -232,24 +272,27 @@ private theorem check_sound (root_error : ∀ k : ℕ, k < 7 → ‖ζ ^ k - (ro
       using And.intro (norm_le_of_error (by omega) h.1.2 hz) hz
   | succ n ih =>
     simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h
-    have hstep : ‖FoldedWalk.step 7 (code % 8) z - (p.step (code % 8)).value‖ ≤
+    have hstep : ‖FoldedWalk.step 7 (code % 8) z -
+        ((p.step (code % 8)).value - (center second shifted (m + 1)).value)‖ ≤
         (((m + 1) + 1 : ℕ) : ℝ) * ε := by
-      rw [FoldedWalk.step_apply, GridPoint.step_value h.1.2]
-      rw [show ζ ^ (code % 8) - z - ((root (code % 8)).value - p.value) =
-          (ζ ^ (code % 8) - (root (code % 8)).value) - (z - p.value) by abel]
+      rw [FoldedWalk.step_apply, GridPoint.step_value h.1.2, center_succ]
+      rw [show ζ ^ (code % 8) - z - ((root (code % 8)).value - p.value -
+          -(center second shifted m).value) =
+          (ζ ^ (code % 8) - (root (code % 8)).value) -
+            (z - (p.value - (center second shifted m).value)) by abel]
       refine (norm_sub_le _ _).trans ((add_le_add (root_error _ h.1.1.2) hz).trans_eq ?_)
       push_cast
       ring_nf
     obtain ⟨hpath, hend⟩ := ih h.2 (m := m + 1) (by omega) hstep
     refine ⟨⟨norm_le_of_error (by omega) h.1.1.1 hz, hpath⟩, ?_⟩
-    rw [digits, FoldedWalk.word_cons, show m + (n + 1) + 1 = m + 1 + n + 1 by omega]
+    rw [digits, FoldedWalk.word_cons, show m + (n + 1) = m + 1 + n by omega]
     exact hend
 
-private theorem append_sound (a b : List ℕ) (z : ℂ) :
+private theorem append_sound (shifted : Bool) (a b : List ℕ) (z : ℂ) :
     FoldedWalk.word 7 (a ++ b) z = FoldedWalk.word 7 b (FoldedWalk.word 7 a z) ∧
-      (FoldedWalk.WordValid 7 0.81178713 a z →
-        FoldedWalk.WordValid 7 0.81178713 b (FoldedWalk.word 7 a z) →
-        FoldedWalk.WordValid 7 0.81178713 (a ++ b) z) := by
+      (FoldedWalk.WordValid 7 (radius shifted) a z →
+        FoldedWalk.WordValid 7 (radius shifted) b (FoldedWalk.word 7 a z) →
+        FoldedWalk.WordValid 7 (radius shifted) (a ++ b) z) := by
   induction a generalizing z with
   | nil => simp
   | cons k a ih =>
@@ -258,36 +301,39 @@ private theorem append_sound (a b : List ℕ) (z : ℂ) :
 
 /-- A chain of checked blocks with matching grid positions at the joins. The indices count
 switches before the first point and before the last point. -/
-private inductive Certificate : ℕ → ℕ → GridPoint → GridPoint → Type
-  | block {first : ℕ} (size code : ℕ) {p q : GridPoint} (valid : check q size code p = true) :
-      Certificate first (first + size) p q
+private inductive Certificate (second : Bool) : ℕ → ℕ → GridPoint → GridPoint → Type
+  | block {first : ℕ} (size code : ℕ) {p q : GridPoint}
+      (valid : check second q first size code p = true) :
+      Certificate second first (first + size) p q
   | append {first middle last : ℕ} {p q r : GridPoint} :
-      Certificate first middle p q → Certificate middle last q r → Certificate first last p r
+      Certificate second first middle p q → Certificate second middle last q r →
+        Certificate second first last p r
 
-private def Certificate.word {m n : ℕ} {p q : GridPoint} :
-    Certificate m n p q → List ℕ
+private def Certificate.word {second : Bool} {m n : ℕ} {p q : GridPoint} :
+    Certificate second m n p q → List ℕ
   | .block n code _ => digits n code
   | .append a b => a.word ++ b.word
 
-private theorem Certificate.word_length {m n : ℕ} {p q : GridPoint}
-    (c : Certificate m n p q) : m + c.word.length = n := by
+private theorem Certificate.word_length {second : Bool} {m n : ℕ} {p q : GridPoint}
+    (c : Certificate second m n p q) : m + c.word.length = n := by
   induction c with
   | block => rw [Certificate.word, digits_length]
   | append a b ha hb =>
     simp only [Certificate.word, List.length_append, ← add_assoc, ha, hb]
 
-private theorem Certificate.sound (root_error : ∀ k : ℕ, k < 7 → ‖ζ ^ k - (root k).value‖ ≤ ε)
-    {m n : ℕ} {p q : GridPoint} (c : Certificate m n p q) (hn : n ≤ 60000) {z : ℂ}
-    (hz : ‖z - p.value‖ ≤ ((m + 1 : ℕ) : ℝ) * ε) :
-    FoldedWalk.WordValid 7 0.81178713 c.word z ∧
-      ‖FoldedWalk.word 7 c.word z - q.value‖ ≤ ((n + 1 : ℕ) : ℝ) * ε := by
+private theorem Certificate.sound {second shifted : Bool}
+    {m n : ℕ} {p q : GridPoint} (c : Certificate second m n p q) (hn : n ≤ 60000) {z : ℂ}
+    (hz : ‖z - (p.value - (center second shifted m).value)‖ ≤ ((m + 1 : ℕ) : ℝ) * ε) :
+    FoldedWalk.WordValid 7 (radius shifted) c.word z ∧
+      ‖FoldedWalk.word 7 c.word z - (q.value - (center second shifted n).value)‖ ≤
+        ((n + 1 : ℕ) : ℝ) * ε := by
   induction c generalizing z with
-  | block _ _ h => exact check_sound root_error h hn hz
+  | block _ _ h => exact check_sound h hn hz
   | append a b ha hb =>
     have hmiddle := b.word_length
     obtain ⟨hva, hea⟩ := ha (by omega) hz
     obtain ⟨hvb, heb⟩ := hb hn hea
-    obtain ⟨hend, hvalid⟩ := append_sound a.word b.word z
+    obtain ⟨hend, hvalid⟩ := append_sound shifted a.word b.word z
     exact ⟨hvalid hva hvb, hend ▸ heb⟩
 
 -- Pack the 256-bit limbs from least to most significant.
@@ -299,7 +345,7 @@ private def pEnd : GridPoint := ⟨12848359895795872016, 10133255385315485207⟩
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 0 in
 -- Kernel reduction checks every switch in each 512-digit block.
-private noncomputable opaque p : Certificate 0 58470 (root 6).half pEnd :=
+private noncomputable opaque p : Certificate false 0 58470 (root 6).half pEnd :=
   .append (middle := 29696) (q := ⟨12614096482454036300, 9645049999321952189⟩)
     (.append (middle := 14848) (q := ⟨11053425378003650009, 11549741829096255453⟩)
       (.append (middle := 7680) (q := ⟨5984199476249091014, 10355003821121870635⟩)
@@ -1336,7 +1382,7 @@ private def qEnd : GridPoint := ⟨12848362957817334311, 10133255385315485207⟩
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 0 in
 -- Kernel reduction checks every switch in each 512-digit block.
-private noncomputable opaque q : Certificate 0 59472 (root 1).half qEnd :=
+private noncomputable opaque q : Certificate true 0 59472 (root 1).half qEnd :=
   .append (middle := 30208) (q := ⟨10296462677289365084, 10754302916587591871⟩)
     (.append (middle := 15360) (q := ⟨12401227328078816138, 11019435876911901876⟩)
       (.append (middle := 7680) (q := ⟨8307559066316522132, 12355939394433309739⟩)
@@ -2403,6 +2449,31 @@ private theorem endpoint_gap {x y : ℂ} (hx : ‖x - pEnd.value‖ ≤ 58471 * 
   exact ⟨by linarith only [rounded_gap.1, hlo, hx, hy],
     by linarith only [rounded_gap.2, hhi, hx, hy]⟩
 
+private theorem center_zero (second : Bool) (m : ℕ) : (center second false m).value = 0 := by
+  apply Complex.ext <;> norm_num [center, GridPoint.origin, GridPoint.value, scale]
+
+private theorem unshifted {second : Bool} {n k : ℕ} {a : GridPoint}
+    (w : Certificate second 0 n (root k).half a) (hk : k < 7) (hn : n ≤ 60000) :
+    FoldedWalk.WordValid 7 0.81178713 w.word (ζ ^ k / 2) ∧
+      ‖FoldedWalk.word 7 w.word (ζ ^ k / 2) - a.value‖ ≤ ((n + 1 : ℕ) : ℝ) * ε := by
+  have h := w.sound (shifted := false) hn (z := ζ ^ k / 2)
+    (by simpa only [zero_add, Nat.cast_one, one_mul, center_zero, sub_zero] using seed_error k hk)
+  simpa only [radius, Bool.false_eq_true, ite_false, center_zero, sub_zero] using h
+
+private theorem even_p : Even p.word.length := by
+  rw [show p.word.length = 58470 by simpa only [zero_add] using p.word_length]
+  decide
+
+private theorem even_q : Even q.word.length := by
+  rw [show q.word.length = 59472 by simpa only [zero_add] using q.word_length]
+  decide
+
+private theorem gap :
+    let d := ‖FoldedWalk.word 7 p.word (ζ ^ 6 / 2) - FoldedWalk.word 7 q.word (ζ ^ 1 / 2)‖
+    0 < d ∧ d ≤ 0.000000665 :=
+  endpoint_gap (by exact_mod_cast (unshifted p (by decide) (by decide)).2)
+    (by exact_mod_cast (unshifted q (by decide) (by decide)).2)
+
 /-- Two even order-seven folded words stay within the given radius and their endpoints
 have a small, positive separation. -/
 public theorem exists_close_folded_words :
@@ -2411,19 +2482,58 @@ public theorem exists_close_folded_words :
       FoldedWalk.WordValid 7 0.81178713 v (ζ / 2) ∧
       let d := ‖FoldedWalk.word 7 w (ζ ^ 6 / 2) - FoldedWalk.word 7 v (ζ / 2)‖
       0 < d ∧ d ≤ 0.000000665 := by
-  have hpe : Even p.word.length := by
-    rw [show p.word.length = 58470 by simpa only [zero_add] using p.word_length]
-    decide
-  have hqe : Even q.word.length := by
-    rw [show q.word.length = 59472 by simpa only [zero_add] using q.word_length]
-    decide
-  obtain ⟨hpv, hpp⟩ := p.sound root_error (by decide) (z := ζ ^ 6 / 2)
-    (by simpa only [zero_add, Nat.cast_one, one_mul] using seed_error 6 (by decide))
-  obtain ⟨hqv, hqp⟩ := q.sound root_error (by decide) (z := ζ ^ 1 / 2)
-    (by simpa only [zero_add, Nat.cast_one, one_mul] using seed_error 1 (by decide))
-  have hgap := endpoint_gap (by exact_mod_cast hpp) (by exact_mod_cast hqp)
-  rw [pow_one ζ] at hqv hgap
-  exact ⟨p.word, q.word, hpe, hqe, hpv, hqv, hgap⟩
+  refine ⟨p.word, q.word, even_p, even_q, (unshifted p (by decide) (by decide)).1, ?_, ?_⟩
+  · simpa only [pow_one] using (unshifted q (by decide) (by decide)).1
+  · simpa only [pow_one] using gap
+
+local notation "β" => ((0.000000424624793969362 : ℂ) * I)
+
+private theorem shifted_seed (second : Bool) (k : ℕ)
+    (hk : (second = false ∧ k = 6) ∨ (second = true ∧ k = 1)) :
+    ‖ζ ^ k / 2 + ζ ^ k * β - ((root k).half.value - (center second true 0).value)‖ ≤ ε := by
+  have he := root_error k (by rcases hk with h | h <;> omega)
+  have hr : ‖(root k).value / 2 + (root k).value * β -
+      ((root k).half.value - (center second true 0).value)‖ ≤ 0.000000000000000001 := by
+    rcases hk with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      refine (norm_le_abs_re_add_abs_im _).trans ?_ <;>
+      norm_num [GridPoint.value, GridPoint.half, root, center, scale, sub_re, sub_im, add_re,
+        add_im, mul_re, mul_im, div_ofNat_re, div_ofNat_im]
+  have hb : ‖1 / 2 + β‖ ≤ 0.6 := by
+    refine (norm_add_le _ _).trans ?_
+    norm_num [norm_div, norm_mul]
+  rw [show ζ ^ k / 2 + ζ ^ k * β = (ζ ^ k - (root k).value) * (1 / 2 + β) +
+      ((root k).value / 2 + (root k).value * β) by ring, add_sub_assoc]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_mul]
+  exact (add_le_add (mul_le_mul he hb (norm_nonneg _) (by norm_num)) hr).trans (by norm_num)
+
+/-- The shifted endpoints agree to within the combined grid errors. The residual
+controls the distance from the rational imaginary shift to the exact rotation center. -/
+public theorem exists_shifted_folded_words :
+    ∃ w v : List ℕ, Even w.length ∧ Even v.length ∧
+      FoldedWalk.WordValid 7 0.811787388531 w (ζ ^ 6 / 2 + ζ ^ 6 * β) ∧
+      FoldedWalk.WordValid 7 0.811787388531 v (ζ ^ 1 / 2 + ζ ^ 1 * β) ∧
+      let d := FoldedWalk.word 7 w (ζ ^ 6 / 2) - FoldedWalk.word 7 v (ζ ^ 1 / 2)
+      d ≠ 0 ∧ ‖d - (ζ ^ 1 - ζ ^ 6) * β‖ ≤ 0.000000000000295 := by
+  obtain ⟨hp, hp'⟩ := p.sound (shifted := true) (by decide)
+    (z := ζ ^ 6 / 2 + ζ ^ 6 * β) (by simpa using shifted_seed false 6 (by decide))
+  obtain ⟨hq, hq'⟩ := q.sound (shifted := true) (by decide)
+    (z := ζ ^ 1 / 2 + ζ ^ 1 * β) (by simpa using shifted_seed true 1 (by decide))
+  refine ⟨p.word, q.word, even_p, even_q, hp, hq, norm_pos_iff.mp gap.1, ?_⟩
+  have hd : ‖(pEnd.value - (center false true 58470).value) -
+      (qEnd.value - (center true true 59472).value)‖ ≤ 0.000000000000000001 := by
+    refine (norm_le_abs_re_add_abs_im _).trans ?_
+    norm_num [GridPoint.value, pEnd, qEnd, center, scale, sub_re, sub_im]
+  rw [LocalCopy.word_add, even_p.neg_one_pow, one_mul] at hp'
+  rw [LocalCopy.word_add, even_q.neg_one_pow, one_mul] at hq'
+  rw [show ∀ a b : ℂ, a - b - (ζ ^ 1 - ζ ^ 6) * β =
+    (a + ζ ^ 6 * β) - (b + ζ ^ 1 * β) by intros; ring]
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (pEnd.value - (center false true 58470).value)
+    _).trans ?_
+  refine (add_le_add hp' (norm_sub_le_norm_sub_add_norm_sub _
+    (qEnd.value - (center true true 59472).value) _)).trans ?_
+  rw [norm_sub_rev (qEnd.value - _)]
+  exact (add_le_add le_rfl (add_le_add hd hq')).trans (by norm_num)
 
 /-- The folded close pair gives an upper bound for the order-seven critical radius. -/
 public theorem criticalRadius_le_closePair : criticalRadius 7 ≤ 1.6235766 := by

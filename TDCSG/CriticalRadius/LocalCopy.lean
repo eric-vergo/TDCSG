@@ -21,7 +21,8 @@ namespace TDCSG.CriticalRadius.LocalCopy
 
 open FoldedWalk (physical symmetrizedOrbit zeta)
 
-private theorem word_add (n : ℕ) (w : List ℕ) (z x : ℂ) :
+/-- Offsetting a folded start changes the sign of the offset at each step. -/
+theorem word_add (n : ℕ) (w : List ℕ) (z x : ℂ) :
     FoldedWalk.word n w (z + x) = FoldedWalk.word n w z + (-1 : ℂ) ^ w.length * x := by
   induction w generalizing z x with
   | nil => simp
@@ -32,7 +33,8 @@ private theorem word_add (n : ℕ) (w : List ℕ) (z x : ℂ) :
       ih, List.length_cons, pow_succ]
     ring
 
-private theorem wordValid_add {n : ℕ} {w : List ℕ} {s ε : ℝ} {z x : ℂ}
+/-- A uniform offset costs at most its norm in the folded radius. -/
+theorem wordValid_add {n : ℕ} {w : List ℕ} {s ε : ℝ} {z x : ℂ}
     (hw : FoldedWalk.WordValid n s w z) (hx : ‖x‖ ≤ ε) :
     FoldedWalk.WordValid n (s + ε) w (z + x) := by
   induction w generalizing z x with

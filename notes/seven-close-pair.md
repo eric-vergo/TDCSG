@@ -8,6 +8,9 @@ $$
 r_c(7)\le 1.623576492 < 1.6235766 < \texttt{Seven.candidate}
 = 1.62357803128285\ldots.
 $$
+[Centering the same words](proofs/physics-seven.md) gives the stronger bound
+$r_c(7)\le 1.623576155885$.
+
 The same pair of folded words transfers a chord from radius $29$ and a
 dense coset walk from radius $13$, both via $1.62361$. The dense coset
 walk gives a physical orbit closure containing an open ball of points
@@ -171,7 +174,7 @@ word. Each full block has $512$ digits.
 The grid proof encloses the first root of unity using the real cyclotomic
 cubic and the positive imaginary part of the unit complex number. A power
 estimate and rational calculations give a norm error at most
-$\varepsilon=8\cdot10^{-15}$ for every grid root and each half-root start.
+$\varepsilon=2.5\cdot10^{-18}$ for every grid root and each half-root start.
 Each exact switch subtracts the input from the corresponding root, so it
 increases the bound on the norm error by at most $\varepsilon$.
 Through $60{,}000$ switches the error is at most $60{,}001\varepsilon$.

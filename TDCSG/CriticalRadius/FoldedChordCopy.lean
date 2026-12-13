@@ -54,15 +54,22 @@ private theorem exists_perm_realizing_word {n : ℕ} {r : ℝ} (w : List ℕ) :
       List.length_cons, pow_succ, Perm.mul_apply]
     ring
 
-private theorem exists_perm_realizing_rotated_word {n j : ℕ} {r s : ℝ} {w : List ℕ}
-    (hw : Even w.length) (hvalid : FoldedWalk.WordValid n s w (zeta n ^ j / 2)) :
-    ∃ g ∈ GG n n r r, ∀ x : ℂ, ‖x‖ ≤ r / 2 - s →
+private theorem exists_perm_realizing_rotated_word {n j : ℕ} {b : ℂ} {r s : ℝ} {w : List ℕ}
+    (hw : Even w.length) (hvalid : FoldedWalk.WordValid n s w (zeta n ^ j / 2 + zeta n ^ j * b)) :
+    ∃ g ∈ GG n n r r, ∀ x : ℂ, ‖x - b‖ ≤ r / 2 - s →
       g (2 * x) = physical (FoldedWalk.word n w (zeta n ^ j / 2) + zeta n ^ j * x) := by
   obtain ⟨g, hg, hreal⟩ := exists_perm_realizing_word (n := n) (r := r) w
   let a := permA n r ^ j
   have ha : a ∈ GG n n r r := pow_mem (permA_mem_GG n n r r) j
   refine ⟨g * a⁻¹, mul_mem hg (inv_mem ha), fun x hx ↦ ?_⟩
-  obtain ⟨hvalid', hword⟩ := rotated_word_offset hw hvalid hx
+  have hvalid' := wordValid_add hvalid (show ‖zeta n ^ j * (x - b)‖ ≤ r / 2 - s by
+    rwa [norm_mul, norm_zeta_pow, one_mul])
+  rw [add_sub_cancel, show zeta n ^ j / 2 + zeta n ^ j * b + zeta n ^ j * (x - b) =
+    zeta n ^ j * (1 / 2 + x) by ring] at hvalid'
+  have hword : FoldedWalk.word n w (zeta n ^ j * (1 / 2 + x)) =
+      FoldedWalk.word n w (zeta n ^ j / 2) + zeta n ^ j * x := by
+    rw [show zeta n ^ j * (1 / 2 + x) = zeta n ^ j / 2 + zeta n ^ j * x by ring,
+      word_add, hw.neg_one_pow, one_mul]
   have hrotate : a (physical (zeta n ^ j * (1 / 2 + x))) = 2 * x := by
     dsimp only [a]
     rw [FoldedWalk.permA_pow_physical hvalid'.norm_le, ← mul_assoc,
@@ -79,21 +86,21 @@ private theorem word_isAlgebraic {n : ℕ} (hζ : IsAlgebraic ℚ (zeta n)) (w :
   | cons k w ih => exact ih ((hζ.pow k).sub hz)
 
 /-- Two even folded words realize a scaled right disk generator with a nonzero algebraic
-scale if their relative rotation gives the clockwise turn and the scaled disk fits within
-the available radius margin. -/
-theorem exists_algebraic_scaled_right_of_close_folded_words
-    {n j k m : ℕ} {R r s : ℝ} {u : ℂ}
+scale if their relative rotation gives the clockwise turn and the scaled disk fits
+within the available radius margin around the chosen shift `b`. -/
+theorem exists_algebraic_scaled_right_of_shifted_words
+    {n j k m : ℕ} {R r s : ℝ} {u b : ℂ}
     {w v : List ℕ} (hn : n ≠ 0) (hw : Even w.length) (hv : Even v.length)
-    (hvalidw : FoldedWalk.WordValid n s w (zeta n ^ j / 2))
-    (hvalidv : FoldedWalk.WordValid n s v (zeta n ^ k / 2))
+    (hvalidw : FoldedWalk.WordValid n s w (zeta n ^ j / 2 + zeta n ^ j * b))
+    (hvalidv : FoldedWalk.WordValid n s v (zeta n ^ k / 2 + zeta n ^ k * b))
     (hrot : zeta n ^ j = zeta n ^ k * u) (hpow : u ^ m = Letter.factor n .a)
     (hparts : zeta n ^ k ≠ zeta n ^ j) :
     let d := FoldedWalk.word n w (zeta n ^ j / 2) - FoldedWalk.word n v (zeta n ^ k / 2)
-    d ≠ 0 → (1 + R) * (‖d‖ / ‖zeta n ^ k - zeta n ^ j‖) ≤ r / 2 - s →
+    let c := d / (zeta n ^ k - zeta n ^ j)
+    d ≠ 0 → (∀ x : ℂ, ‖x - c‖ ≤ R * ‖c‖ → ‖x - b‖ ≤ r / 2 - s) →
     ∃ (C : ℂ) (g : Perm ℂ), C ≠ 0 ∧ IsAlgebraic ℚ C ∧ g ∈ GG n n r r ∧
       ∀ z ∈ rightDisk R, g (C * z) = C * permB n R z := by
-  intro d hd hmargin
-  let c := d / (zeta n ^ k - zeta n ^ j)
+  intro d c hd hfit
   have hc : c ≠ 0 := div_ne_zero hd (sub_ne_zero.mpr hparts)
   have hζ : IsAlgebraic ℚ (zeta n) :=
     isAlgebraic_of_pow_eq_one hn (FoldedWalk.zeta_pow_order hn)
@@ -112,13 +119,6 @@ theorem exists_algebraic_scaled_right_of_close_folded_words
   have hcenter : (zeta n ^ k - zeta n ^ j) * c = d := by
     dsimp only [c]
     field_simp [sub_ne_zero.mpr hparts]
-  have hfit {x : ℂ} (hx : ‖x - c‖ ≤ R * ‖c‖) : ‖x‖ ≤ r / 2 - s :=
-    calc
-      ‖x‖ = ‖x - c + c‖ := by rw [sub_add_cancel]
-      _ ≤ ‖x - c‖ + ‖c‖ := norm_add_le _ _
-      _ ≤ R * ‖c‖ + ‖c‖ := add_le_add_left hx _
-      _ = (1 + R) * ‖c‖ := by ring
-      _ ≤ r / 2 - s := by simpa only [c, norm_div] using hmargin
   obtain ⟨gW, hgW, hgw⟩ := exists_perm_realizing_rotated_word (r := r) hw hvalidw
   obtain ⟨gV, hgV, hgv⟩ := exists_perm_realizing_rotated_word (r := r) hv hvalidv
   let g := gV⁻¹ * gW
@@ -136,7 +136,7 @@ theorem exists_algebraic_scaled_right_of_close_folded_words
         ring
       _ = _ := by rw [← hcenter, hrot]; dsimp only [y]; ring
     change (gV⁻¹ * gW) (2 * x) = 2 * y
-    rw [Perm.mul_apply, Perm.inv_eq_iff_eq, hgw x (hfit hx), hgv y (hfit hy), hjoined]
+    rw [Perm.mul_apply, Perm.inv_eq_iff_eq, hgw x (hfit x hx), hgv y (hfit y hy), hjoined]
   have hturn {x : ℂ} (hx : ‖x - c‖ ≤ R * ‖c‖) (l : ℕ) :
       (g ^ l) (2 * x) = 2 * (c + u ^ l * (x - c)) := by
     induction l with
@@ -158,6 +158,33 @@ theorem exists_algebraic_scaled_right_of_close_folded_words
   change 2 * (c + Letter.factor n .a * (c * z - c)) =
     2 * c * (1 + Letter.factor n .a * (z - 1))
   ring
+
+/-- Two even folded words realize a scaled right disk generator with a nonzero algebraic
+scale if their relative rotation gives the clockwise turn and the scaled disk fits within
+the available radius margin. -/
+theorem exists_algebraic_scaled_right_of_close_folded_words
+    {n j k m : ℕ} {R r s : ℝ} {u : ℂ}
+    {w v : List ℕ} (hn : n ≠ 0) (hw : Even w.length) (hv : Even v.length)
+    (hvalidw : FoldedWalk.WordValid n s w (zeta n ^ j / 2))
+    (hvalidv : FoldedWalk.WordValid n s v (zeta n ^ k / 2))
+    (hrot : zeta n ^ j = zeta n ^ k * u) (hpow : u ^ m = Letter.factor n .a)
+    (hparts : zeta n ^ k ≠ zeta n ^ j) :
+    let d := FoldedWalk.word n w (zeta n ^ j / 2) - FoldedWalk.word n v (zeta n ^ k / 2)
+    d ≠ 0 → (1 + R) * (‖d‖ / ‖zeta n ^ k - zeta n ^ j‖) ≤ r / 2 - s →
+    ∃ (C : ℂ) (g : Perm ℂ), C ≠ 0 ∧ IsAlgebraic ℚ C ∧ g ∈ GG n n r r ∧
+      ∀ z ∈ rightDisk R, g (C * z) = C * permB n R z := by
+  intro d hd hmargin
+  refine exists_algebraic_scaled_right_of_shifted_words (b := 0) (s := s) hn hw hv
+    (by simpa using hvalidw) (by simpa using hvalidv) hrot hpow hparts hd ?_
+  intro x hx
+  rw [sub_zero]
+  let c := d / (zeta n ^ k - zeta n ^ j)
+  calc
+    ‖x‖ = ‖x - c + c‖ := by rw [sub_add_cancel]
+    _ ≤ ‖x - c‖ + ‖c‖ := norm_add_le _ _
+    _ ≤ R * ‖c‖ + ‖c‖ := add_le_add_left hx _
+    _ = (1 + R) * ‖c‖ := by ring
+    _ ≤ r / 2 - s := by simpa only [c, norm_div] using hmargin
 
 /-- Two even folded words with a nonzero endpoint gap transport an algebraic chord if
 their relative rotation generates the clockwise turn and the scaled disks fit within the
