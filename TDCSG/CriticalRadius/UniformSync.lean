@@ -124,6 +124,63 @@ theorem IsSwitchRay.exists_bounded_sync_lag (hn : n ≠ 0) (h : IsSwitchRay n r 
     (hyc'.trans (hxc.trans (hvc.symm.trans hyc.symm))))
   exact ⟨w, by omega, by omega, hwc, hwa.trans hgap⟩
 
+/-- Even without alignment at an exact target, a matching endpoint occurs within `M` steps. -/
+private theorem UniformRaySyncAt.advance_near (hs : UniformRaySyncAt a c ε M N)
+    {i j t : ℕ} {z : ℂ} (hi : N ≤ i) (hj : N ≤ j) (hc : c i = c j)
+    (ha : a j - a i = z) (hz : ‖z‖ < ε) (ht : i ≤ t) {L : ℕ} (hL : t ≤ i + L) :
+    ∃ u ∈ Icc t (t + M), ∃ w, j ≤ w ∧ w ≤ j + L * M ∧ c u = c w ∧ a w - a u = z := by
+  induction L generalizing i j with
+  | zero =>
+    obtain rfl : i = t := le_antisymm ht hL
+    exact ⟨i, ⟨le_rfl, Nat.le_add_right _ _⟩, j, le_rfl, Nat.le_add_right _ _, hc, ha⟩
+  | succ L ih =>
+    obtain ⟨m, k, hm, hmM, hk, hkM, he, hd⟩ :=
+      hs i j hi hj hc (by rwa [dist_eq_norm', ha])
+    have hgap : a (j + k) - a (i + m) = z := by rw [← ha]; linear_combination -hd
+    rw [Nat.succ_mul]
+    by_cases hle : t ≤ i + m
+    · exact ⟨i + m, ⟨hle, by omega⟩, j + k, by omega, by omega, he, hgap⟩
+    obtain ⟨u, hu, w, hw, hw', hwc, hwa⟩ :=
+      ih (by omega) (by omega) he hgap (by omega) (by omega)
+    exact ⟨u, hu, w, by omega, by omega, hwc, hwa⟩
+
+/-- Without an alignment patch, a translation shared by two matching blocks of length
+`M` still occurs with bounded lag at some position in every sufficiently late window
+of length `M`. -/
+theorem IsSwitchRay.exists_nearby_bounded_sync_lag (hn : n ≠ 0) (h : IsSwitchRay n r p a c)
+    (hr : IsRecurrentSwitchRay a c) (hs : UniformRaySyncAt a c ε M N)
+    {i j : ℕ} {z : ℂ} (hz : ‖z‖ < ε)
+    (hblock : ∀ l ≤ M, c (i + l) = c (j + l) ∧ a (j + l) - a (i + l) = z) :
+    ∃ B T : ℕ, ∀ t ≥ T, ∃ u ∈ Icc t (t + M), ∃ w,
+      w ≤ u + B ∧ u ≤ w + B ∧ c w = c u ∧ a w - a u = z := by
+  -- Repeat both blocks together, preserving their displacement at every internal position.
+  obtain ⟨K, hK⟩ := hr.bounded_gap_block hn h 0 (max i j + M) one_pos
+  let S := K + max i j
+  have hvisit (t : ℕ) : ∃ x y, t ≤ x ∧ x ≤ t + S ∧ t ≤ y ∧ y ≤ t + S ∧
+      ∀ l ≤ M, c (x + l) = c (y + l) ∧ a (y + l) - a (x + l) = z := by
+    obtain ⟨s, hs, v, _, hrep⟩ := hK t
+    simp only [zero_add] at hrep
+    refine ⟨t + s + i, t + s + j, by omega, by omega, by omega, by omega, fun l hl ↦ ?_⟩
+    obtain ⟨hai, hci⟩ := hrep (i + l) (by omega)
+    obtain ⟨haj, hcj⟩ := hrep (j + l) (by omega)
+    rw [Nat.add_assoc, Nat.add_assoc (t + s) j, hci, hcj, haj, hai, add_sub_add_right_eq_sub]
+    exact hblock l hl
+  obtain ⟨i₀, j₀, hi, _, hj, _, h₀⟩ := hvisit N
+  obtain ⟨hc, ha⟩ := h₀ 0 (Nat.zero_le _)
+  refine ⟨M + S + M + (M + S) * M, i₀, fun t ht ↦ ?_⟩
+  obtain ⟨u, ⟨hu, hu'⟩, w, hw, _, hwc, hwa⟩ :=
+    hs.advance_near hi hj hc ha hz ht (Nat.le_add_left t i₀)
+  -- The next endpoint near x must coincide with a position in the repeated second block.
+  obtain ⟨x, y, hx, hx', hy, hy', hxy⟩ := hvisit (t + M)
+  obtain ⟨x', ⟨hx₁, hx₂⟩, y', hy₁, hy₂, he, hd⟩ :=
+    hs.advance_near (hi.trans (ht.trans hu)) (hj.trans hw) hwc hwa hz (hu'.trans hx)
+      (L := M + S) (by omega)
+  obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hx₁
+  obtain ⟨he', hd'⟩ := hxy l (by omega)
+  have heq : y' = y + l :=
+    h.injective (Prod.ext (sub_left_inj.1 (hd.trans hd'.symm)) (he.symm.trans he'))
+  exact ⟨u, ⟨hu, hu'⟩, w, by omega, by omega, hwc.symm, hwa⟩
+
 end TDCSG.CriticalRadius
 
 end
