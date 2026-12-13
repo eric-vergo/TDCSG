@@ -65,24 +65,6 @@ private noncomputable def Translation.divCenters {G : StripGraph V} (T : G.Trans
 
 end StripGraph
 
-/-- If a translate of a coset cover refines another cover, every radius for the finer
-cover works for the coarser one, by translating the phase and centres together. -/
-theorem cosetWalkRadii_subset_of_translate {n : ℕ} {A B : Finset ℂ} {H J : AddSubgroup ℂ}
-    (hJ : J ≤ H) (t : ℂ) (hB : ∀ b ∈ B, ∃ a ∈ A, ∃ z : H, b + t = a + (z : ℂ)) :
-    cosetWalkRadii n B J ⊆ cosetWalkRadii n A H := by
-  rintro r ⟨p, x, c, hinf, hcover, hcenter, hactive, hstep⟩
-  refine ⟨p + t, fun i ↦ x i + t, c, ?_, ?_, hcenter, ?_, ?_⟩
-  · rw [range_comp' (· + t) x]
-    exact hinf.image (fun _ _ _ _ he ↦ add_right_cancel he)
-  · intro i
-    obtain ⟨b, hb, z, hz⟩ := hcover i
-    obtain ⟨a, ha, w, hw⟩ := hB b hb
-    refine ⟨a, ha, w + ⟨z, hJ z.2⟩, ?_⟩
-    change x i + t = a + ((w : ℂ) + (z : ℂ))
-    rw [hz, add_right_comm, hw, add_assoc]
-  · simpa only [dist_add_right] using hactive
-  · simpa only [add_sub_add_right_eq_sub] using hstep
-
 open CosetWalk in
 private theorem not_movable_of_line_walk {n : ℕ} (hn : n ≠ 0) {w : ℂ} (hw : w ≠ 0)
     (B : Finset ℂ) {J : AddSubgroup ℂ} (k : J →+ ℤ)
