@@ -82,9 +82,11 @@ theorem HasMovingIntegral.sum {ι : Type*} {f : ι → ℝ → ℝ → ℝ} (s :
     simpa only [Finset.sum_insert hi] using
       (h i (Finset.mem_insert_self _ _)).add (ih fun j hj ↦ h j (Finset.mem_insert_of_mem hj))
 
-private abbrev moveEndpoint (D : ℝ →ₗ[ℚ] ℝ) (t a : ℝ) : ℝ := a + t * D a
+/-- The position of a moving endpoint at parameter `t`. -/
+noncomputable abbrev moveEndpoint (D : ℝ →ₗ[ℚ] ℝ) (t a : ℝ) : ℝ := a + t * D a
 
-private theorem eventually_moveEndpoint_le {a b : ℝ} (h : a ≤ b) :
+/-- Any fixed comparison of endpoints persists for small parameters. -/
+theorem eventually_moveEndpoint_le {a b : ℝ} (h : a ≤ b) :
     ∀ᶠ t in 𝓝 (0 : ℝ), moveEndpoint D t a ≤ moveEndpoint D t b := by
   rcases h.eq_or_lt with rfl | h
   · exact Eventually.of_forall fun _ ↦ le_rfl
@@ -92,7 +94,8 @@ private theorem eventually_moveEndpoint_le {a b : ℝ} (h : a ≤ b) :
       continuousAt_const.add (continuousAt_id.mul continuousAt_const)
     exact ((hc a).eventually_lt (hc b) (by simpa [moveEndpoint] using h)).mono fun _ ht ↦ ht.le
 
-private theorem eventually_moveEndpoint_max_min (a b : ℝ) :
+/-- Near zero, moving two endpoints commutes with taking their maximum and minimum. -/
+theorem eventually_moveEndpoint_max_min (a b : ℝ) :
     ∀ᶠ t in 𝓝 (0 : ℝ),
       max (moveEndpoint D t a) (moveEndpoint D t b) = moveEndpoint D t (max a b) ∧
       min (moveEndpoint D t a) (moveEndpoint D t b) = moveEndpoint D t (min a b) := by
