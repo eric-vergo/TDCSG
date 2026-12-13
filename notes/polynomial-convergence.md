@@ -2,9 +2,10 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-This is a mathematical proof outside Lean. It gives a uniform bound on
-subcritical orbit sizes and an effective rate of convergence for the
-[algebraic frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean).
+The [algebraic frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
+approach the critical radius strictly from below. Lean verifies strictness
+and a rank bound on small shifts. The written proof below gives a uniform
+bound on subcritical orbit sizes and an effective rate of convergence.
 It applies whether or not a critical walk lies on finitely many lines.
 
 ## Result
@@ -29,7 +30,7 @@ For $0\le r<R$ put $\eta=(R-r)/B$. Then
 Let $f_k=\operatorname{frameThreshold}(n,k)$ be the least radius at
 which some seed has at least $k+2$ reachable frames. For every $k\ge0$,
 $$
-\boxed{\quad 0\le R-f_k\le B\left(\frac{n C}{k+2}\right)^{1/p}.\quad} \tag{1}
+\boxed{\quad 0<R-f_k\le B\left(\frac{n C}{k+2}\right)^{1/p}.\quad} \tag{1}
 $$
 For instance, the exponent $1/p$ in the error is $1/8$ for $n=7$.
 The constants are chosen for a direct proof. The bound is for orbit
@@ -88,6 +89,14 @@ This is also the [bounded steps lemma](../TDCSG/ForMathlib/BoundedSteps.lean).
 Translating any fixed state gives infinitely many states in a subcritical
 component, a contradiction. This proves the rank equality. Since $D$ is
 finite, clearing denominators in the real basis gives discreteness.
+
+There is also a [Lean rank theorem for frame shifts](../TDCSG/CriticalRadius/FrameShiftRank.lean).
+For one seed, a frame shift $d$ is witnessed by reachable frames
+$(u,b)$ and $(u,b+ud)$. Any set of these shifts with $3|d|<R-r$
+has equal rational and real ranks, at most two, and its integer span
+meets every bounded set in finitely many points. In this version the
+two frames give equal evaluations when the seeds differ by $d$.
+This lets the same bounded steps argument run directly in the orbit.
 
 ## Short generators
 
@@ -197,9 +206,16 @@ the reachable frames under evaluation at $x$.
 Lean proves $0\le f_k\le R$, attainment with at least $k+2$ frames,
 algebraicity of $f_k$, and monotone convergence to $R$.
 [Frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
-If $f_k<R$, applying the frame count at $r=f_k$ gives (1). This also
-covers $f_k=0$, since the component bound includes radius zero. If
-$f_k=R$, the error vanishes.
+
+In fact $f_k<R$ for every $k$. Take a seed at $R$ with infinite orbit
+disjoint from both boundary circles. Choose $k+2$ distinct reachable
+frames. Every active test in the finitely many chosen words is strict
+since it is made at an orbit point. Thus the same seed reaches all
+these frames at some common radius below $R$. This proves strictness
+and, by convergence, there must be a larger threshold after each index.
+Applying the frame count at $r=f_k$ gives (1), including when $f_k=0$.
+[Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) ·
+[Strict thresholds in Lean](../TDCSG/CriticalRadius/StrictThreshold.lean)
 
 ## A finite algorithm for each threshold
 
@@ -258,3 +274,34 @@ $[f_k,f_k+\varepsilon]$. With $B=29$ this yields an algorithm polynomial
 in $1/\varepsilon$ and the input length for each fixed $n$. The rate
 and the field containing the squared approximants do not establish
 algebraicity of their limit.
+
+## A lower bound conditional on algebraicity
+
+Suppose $R$ is algebraic. Write $E=(K\cap\mathbb R)(R^2)$ and
+$e=[E:\mathbb Q]$. There is a constant $c>0$ independent of $k$ such that
+$$
+R-f_k\ge c(k+2)^{-(6e-2)}.
+$$
+
+To see this, write $f_k^2=N/D$ with $N,D$ algebraic integers of
+$K\cap\mathbb R$ and $D>0$. For one contact use $0/1$, and for a
+diameter with difference $a$ use $|a|^2/4$. For three noncollinear
+contacts translate one to zero and call the others $a,b$. The
+circumradius formula gives
+$$
+N=|a|^2|b|^2|a-b|^2,\qquad D=|a\bar b-\bar a b|^2.
+$$
+Use the actual test centres in the witnessing words of step 1. Under
+every embedding of $K$, each contact difference has modulus at most
+$4(k+2)$. Thus all conjugates of $N,D$ are bounded by constant
+multiples of $(k+2)^6,(k+2)^4$ respectively.
+
+Choose a positive integer $t$ making $tR^2$ integral. Strictness
+ensures $t(R^2D-N)$ is a nonzero algebraic integer of $E$. At the
+given real embedding its absolute value is
+$tD(R+f_k)(R-f_k)$, at most a constant times $(k+2)^4(R-f_k)$.
+At the other $e-1$ embeddings the bound is a constant times $(k+2)^6$.
+The absolute field norm is at least one, giving the claimed lower bound.
+Consequently a subsequence with errors decreasing faster than every
+inverse power of the index would imply transcendence. No such subsequence
+is known here.
