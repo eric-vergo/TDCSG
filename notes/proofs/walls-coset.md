@@ -59,3 +59,44 @@ $G(Tb)=\varphi G(b)$. For phase $s$ take $b=T^{-(s+4n)}\Omega$.
 Its residue is $-3^s$ and its gauge tends to zero as $n$ grows.
 Every positive rational window therefore contains a point of each
 phase in its interior.
+
+## One threshold on a whole ball
+
+Fix $p\ge0$, $q>0$ integral and $m_k=\lfloor pF_{k+2}/q\rfloor$.
+For a fixed weight-zero $b$ in any of the four classes, the
+[Fibonacci coordinate formula](../../TDCSG/Walls/WindowLimit.lean)
+gives
+
+$$
+\frac{q\|T^k b\|_1-10pF_{k+2}}{F_k}
+\longrightarrow qG(b)-10p(2+\tau).
+$$
+
+Indeed $F_{k-1}/F_k\to\tau$ and $F_{k+2}=2F_k+F_{k-1}$. Replacing the
+numerator by $q(\|T^k b-\Omega\|_1-10m_k)$ changes it by at most
+$18q$, since $\|\Omega\|_1=8$ and rounding loses less than one pair.
+The limit is nonzero by the boundary argument. Eventually the exact
+cost test therefore agrees with $qG(b)\le10p(2+\tau)$.
+
+For $\|z\|\le R$ we only need labels with $\|P(b)\|\le5R$.
+Any label passing the finite cost test satisfies
+
+$$
+\|T^k b\|_1\le 10pF_{k+2}+8\le 2(5p+4)F_{k+2}.
+$$
+
+The [internal projection bound](../../TDCSG/Walls/WindowPattern.lean)
+therefore gives $\|P^\star(b)\|\le2(5p+4)\varphi$, where $P^\star$
+replaces each fifth root by its square. The same bound holds for
+each candidate passing the limiting test, since it eventually passes
+the cost test. Bounding both projections at fixed weight leaves
+[only finitely many labels](../../TDCSG/Physics/Lattice.lean), so a
+single threshold works for all of them.
+
+At index $k$, keep precisely the right labels of residue $-3^k$.
+Taking the union with the [left window](walls-window.md) gives exact
+agreement with the uncoloured observable pattern on the ball for all
+sufficiently large $k$. The same threshold works for every positive
+disk radius because the intrinsic centre criterion is independent of
+that radius. See $\mathrm{eventually\_observablePattern\_eq}$ in
+[CycleLimit.lean](../../TDCSG/Walls/CycleLimit.lean).
