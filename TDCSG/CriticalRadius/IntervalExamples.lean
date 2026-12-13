@@ -112,7 +112,9 @@ private theorem add_line_coordinates (p q dp dq : ℤ) :
   push_cast
   ring
 
-private theorem valid_and_run_of_wordCheck {M : Model} {n : ℕ} (hM : M.IsSound n) {r : ℝ}
+/-- A checked word is valid at the two embedded endpoints and has the prescribed global
+images there. -/
+theorem valid_and_run_of_wordCheck {M : Model} {n : ℕ} (hM : M.IsSound n) {r : ℝ}
     (hr : √(M.α + M.β * φ) ≤ r) {word : List Letter} {P Q P' Q' : Cyc}
     (hcheck : M.wordCheck word P Q P' Q' = true) :
     WordValid n r word (embed P) (embed Q) ∧
