@@ -2,8 +2,8 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-This is a written proof outside Lean. Fix an order $n$ with an infinite
-group at its critical radius $R$. A full move is a rotation by a power of
+Fix an order $n$ with an infinite group at its critical radius $R$.
+A full move is a rotation by a power of
 the given root about either centre, starting in that centre's closed
 radius-$R$ disk. A strict move starts in its open disk. Their respective
 orbits are the full orbit and the strict orbit. Taking all powers permits
@@ -20,6 +20,12 @@ Consider compact sets $K$ with the following properties.
 Such sets exist and every one contains an inclusion-minimal one. The
 third condition matters since a single finite strict orbit can satisfy
 the first two.
+
+Lean proves [existence and minimality](../TDCSG/CriticalRadius/MinimalStrict.lean). The
+[interior results](../TDCSG/CriticalRadius/MinimalInterior.lean)
+include closure of the interior, the strict orbit classification and
+invariance under full moves. The description by circular arcs and the
+claims about varying the radius are written arguments.
 
 **Theorem.** Suppose $R$ is transcendental and a minimal $K$ has nonempty
 planar interior. Then $K$ is a finite union of intersections of closed
@@ -77,6 +83,14 @@ has the three properties since strict moves persist on neighborhoods.
 Strict moves also preserve interior in both directions. Thus if the
 interior is nonempty, every infinite strict orbit lies in it and $K$ is
 the closure of its interior. Every boundary point has finite strict orbit.
+
+There are [uncountably many distinct full orbits](../TDCSG/CriticalRadius/MinimalRay.lean)
+in $K$ that miss both disk boundaries. Each equals one infinite strict
+orbit and has closure exactly $K$. Indeed, the
+[boundary avoidance argument](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+inside $K$ allows us to exclude any countable set of seeds. Each full
+orbit is countable, so we can exclude the union of any countable list
+of orbits.
 
 ## Finite paths near a point
 
@@ -191,9 +205,15 @@ to obtain the divergence of the minimum size.
 
 ## Scope
 
-The theorem concerns minimal sets for **all strict moves**. A minimal
-family of two-sided limits of spanning-tree paths can have a smaller
-position set. An open patch in that position set would give
-[finite isolation](critical-tree-words.md). The argument here does not
-give such a patch. Nor does it exclude minimal strict sets with empty
+At a transcendental critical radius, [a single recurrent switch
+ray](recurrent-rays.md#physical-orbits-in-a-minimal-strict-set) in any
+minimal $K$ gives both tripods and directional bridges. Every arm
+eventually evaluates into a strict orbit dense in $K$. This statement
+concerns the points reachable from an arm by **all strict moves**.
+The closure of the evaluations along the arm itself could be smaller.
+
+Likewise, a minimal family of two-sided limits of spanning-tree paths
+can have a smaller position set. An open patch in that position set
+would give [finite isolation](critical-tree-words.md). The argument here
+does not give such a patch or exclude minimal strict sets with empty
 interior.

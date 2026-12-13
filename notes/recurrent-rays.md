@@ -368,6 +368,39 @@ time $L$ in the stated range admits a path using $a_i+(G\setminus F)$.
 The landing time may depend on $i$. The obstruction allows paths that
 need offsets outside any fixed finite set as the starting index varies.
 
+## Physical orbits in a minimal strict set
+
+Suppose $R$ is transcendental. Fix any [minimal compact set $K$ for
+strict moves](strict-regions.md), allowing empty interior.
+[One recurrent ray](../TDCSG/CriticalRadius/MinimalRay.lean) evaluating
+in $K$ supplies both a tripod and bridges in every direction. On each
+of the three tripod arms and each of the two tails of every bridge,
+all sufficiently late evaluations share one infinite strict orbit with
+closure **exactly $K$**.
+
+To choose the phase $p$, take any point of $K$ whose full orbit avoids
+both disk boundaries. Its full orbit equals its strict orbit and stays
+inside $K$. Start a preferred ray at an active centre with initial
+evaluation $p$. Every evaluation $c_i+(p-a_i)$ belongs to that orbit.
+Evaluation is continuous, so a recurrent limit and every further limit
+still evaluate inside the closed set $K$. Apply the tripod and bridge
+constructions to this same recurrent ray.
+
+Read the past of each two-sided limit in reverse. Each resulting ray
+has only finitely many boundary visits. After those visits, consecutive
+evaluations belong to a common orbit already at the smaller radius
+$\max(|p-a_i|,|p-a_{i+1}|)$. They therefore share one strict orbit.
+A physical evaluation determines the pulled-back centre once the label
+is given. With only two labels, injectivity of the ray forces infinitely
+many distinct evaluations. Minimality now gives the claimed closure.
+
+The two tails of each bridge give **disjoint** strict orbits inside
+one full orbit. Each contains a point of $K$ on a disk boundary because
+the full orbit passes through the boundary contact and is the union
+of the strict orbits of its boundary points. The tripod gives pairwise
+disjoint positive tails of labelled states. Its three strict orbits
+could coincide.
+
 ## Open questions
 
 Can one choose a tripod and a finite set of labelled states so that
