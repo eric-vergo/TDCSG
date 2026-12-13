@@ -128,6 +128,8 @@ an algebraic line direction. Their separation exceeds $\sqrt{2}R$ if
 $R$ is transcendental. Thus a pair at separation at most $\sqrt{2}R$
 forces algebraicity under these hypotheses. For the two physical centres,
 this gives the conditional common-boundary result when $R\ge\sqrt{2}$.
+At order seven, the [crossing exclusion](seven-tip.md) forces $s>1.71$
+for any such common-boundary witness, even without a frame hypothesis.
 [Frame-line reduction](../TDCSG/Family/FrameReturnTube.lean) ·
 [Orbit-closure pair criterion](../TDCSG/Family/PairContacts.lean)
 
