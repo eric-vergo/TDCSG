@@ -155,38 +155,18 @@ superposition obstruction in Section 9 would already apply to a
 nonzero conditional branch as soon as its identity equation makes that
 branch a scalar multiple of an isometry.
 
-## 11. Can a lossless code preserve the vertex graph in one disk orbit?
+## 11. Can arbitrary encodings preserve bounded edge lengths at the critical radius?
 
-For a middle-level vertex label $a$, put
-$I(a)=\sum_j a_j\zeta^{2j}$ and
-$\Phi(a)=2(\zeta-\zeta^2)\tau^k I(a)$. The internal coordinate $I(a)$
-is bounded and $|\tau|<1$, so a sufficiently large fixed $k$ puts all
-images near zero. Their differences belong to the unrestricted
-translation module $2(\zeta-\zeta^2)\mathbb Z[\zeta]$. At $r\ge S$,
-verify that all images lie in the orbit of zero and that the map is
-injective on the two middle levels.
-
-Each of the finitely many oriented edge steps gives a prescribed
-translation in the image. Seek a uniform word-length bound per edge
-by realizing these translations with strict tests in a compact
-neighborhood of zero. For a lower bound between coded vertices,
-delete the idle letters and use the congruence modulo two to force
-the resulting global word to be translational. Apply the inverse
-Galois map $\zeta\mapsto\zeta^3$ to compare the length with the
-physical separation of the original vertices. Determine how this
-estimate compares with shortest-path distance in the vertex graph.
-
-For the whole plane, try a Borel choice of chart and retain its
-local offset $u$ by encoding $\Phi(a)+\eta(u)$. Choose a line whose
-direction is parallel to no nonzero displacement in the translation
-module. Each copy with a nontrivial rotational part meets the line in
-at most one point. Remove these countably many intersections from a
-short segment and seek a Borel injection $\eta$ of the offset domain
-into the remaining points. Check injectivity, orbit separation
-between offsets and the edge bound for a fixed offset. This encoding
-would allow a discontinuous coordinate change. The continuous
-translated charts of Section 11 of [the article](../walls.md#11-folding-the-plane-into-the-two-disks)
-can overlap and give a different geometric problem.
+An affine internal encoding with uniformly bounded disk words on the
+Penrose edges exists exactly at $r>R=\sqrt{3+\varphi}$. At $r=R$ the orbit
+of zero is already infinite, so there is an injection of the countable
+vertex set into that orbit. Does any injection into a single endpoint orbit
+admit a uniform bound on disk word length for every edge? Separately,
+can one also bound disk word length below by a positive multiple of
+shortest-path distance? Compare the finite word balls in a selected
+endpoint orbit with the balls in the Penrose graph, whose distance is
+the sum of the absolute differences of normalized integer coordinates.
+[Edge threshold and metrics](../walls.md#19-penrose-edge-words-in-one-disk-orbit)
 
 ## 12. Does the ergodic action weakly mix?
 
@@ -207,3 +187,40 @@ number and a wavelength comparable to $\varepsilon$. Compare with
 algebraic separation of unrestricted endpoints and seek a matching upper
 bound using translations that can be executed locally.
 [Wave estimate](walls-golden-modes.md#further-question-on-word-length)
+
+## 13. Can a Borel residual tag encode the full plane with uniform edge words?
+
+Choose charts for the whole plane by a Borel selector and let $u$ be the
+residual offset in a chart. For each offset, try a code of the form
+$C_n(P(a))+\eta(u)$, where $C_n$ is the deflated internal encoding and
+$\eta$ has image inside its tolerance ball. Seek a Borel injection
+$\eta$ whose images label distinct disk orbits, so the point can be
+recovered from the code and vertices with a fixed residual can share the
+same words across each signed direction.
+
+Choose a line whose direction is parallel to no nonzero displacement in
+$2(\zeta-\zeta^2)\mathbb Z[\zeta]$. Nontrivial rotational affine
+parts carry this line to lines in different directions, each having at
+most one point of intersection. Remove those countably many intersections
+from a short segment and check that a Borel injection from the residual
+domain into the remaining set can be chosen with Borel inverse on its
+image. Verify the selector, uniqueness on overlaps and the edge claims
+for the resulting map of the whole plane.
+[Uniform offset words](walls-star-code.md#a-fixed-disk-word-for-every-occurrence-of-a-direction) ·
+[Original translated charts](../walls.md#11-folding-the-plane-into-the-two-disks)
+
+## 14. Does disk validity force extra turns for a deflated unit step?
+
+For the translation $2E\tau^n$, record the signed phase changes on the
+five cyclic phase edges separately for turns about each centre. Test
+whether the right-centre counts recover the coefficients of $\tau^n$ up to
+a cyclic shift, sign and the addition of a constant vector. The left-centre
+counts must compensate for these changes up to the net winding number.
+Minimize the two sums of absolute counts by subtracting a median. With
+$\tau^n=(-1)^n(F_{n-1}-F_n\tau)$ for $n\ge1$, this suggests a sharper
+lower bound of $2F_{n+2}$ for the unrestricted length. At depth 16 the
+candidate lower bound is 5,168 turns. The 5,545-turn word in the review
+exceeds it by $F_{14}=377$. Determine whether disk validity forces any
+of that gap, and whether a shorter valid word can work on the full
+allowed ball of starting points.
+[Explicit word](referee-report-walls-star.md#independent-examples)

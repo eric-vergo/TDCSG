@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Affine encodings of a one-sided Penrose vertex set into a disk orbit admit uniformly bounded edge words exactly above the fivefold critical radius. The shortest physical walks have an exact integer-coordinate length, and the minimum disk word length for the deflated encoding grows linearly with physical distance.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -672,6 +672,122 @@ along each word. Weak mixing remains open in the formal development.
 [High-frequency integrals](proofs/walls-wave-integrals.md) ·
 [Weak mixing question](proofs/walls-measure-transport.md#next-question--weak-mixing)
 
-## 19. Verification
+## 19. Penrose edge words in one disk orbit
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md)
+The closed disks now carry the rotations as in Sections 11–18. Put
+$R=\sqrt{3+\varphi}$, $\tau=\varphi-1$, $E=\zeta-\zeta^2$ for
+$\zeta=e^{2\pi i/5}$, and write $P$ and $I$ for the physical and internal
+projections of an integer label. The kernels of $P$ and $I$ both consist
+of constant labels, since doubling the indices sends one projection to
+the other. Thus the internal coordinate determines the physical vertex.
+Each vertex has a unique lift of weight 1, 2, 3 or 4, and the internal
+coordinates of both one-sided sets have norm at most three.
+[Vertex code](proofs/walls-star-code.md#why-the-internal-coordinate-retains-every-vertex)
+
+For either side and any real radius $r$, there exist $c,d\in\mathbb C$,
+$d\ne0$, and an integer $B$ such that every directed basis edge
+$a\to a+e_j$ can be carried by at most $B$ turns from $c+dI(a)$ to
+$c+dI(a+e_j)$ **exactly when $r>R$**. The bound is common to all edges.
+Each edge can select a word using its full source and direction. Inverting
+a word realizes the reverse edge with the same bound.
+[Sharp threshold](proofs/walls-star-walk.md)
+
+Above $R$, the constructive result gives one radius $s<r$ and one tolerance
+$\rho>0$. For every sufficiently large $n$ the map
+$$
+ C_n(P(a))=-E+2E\tau^n I(a)
+$$
+injects each side into the orbit of $-E$ at radius $s$. For a common offset
+$\|u\|\le\rho$, all the points $C_n(P(a))+u$ lie in the orbit of $-E+u$.
+For each signed direction there is a single translating word, valid at
+every source of either side and throughout this offset ball. The choices
+of $s$ and $\rho$ are common to all sufficiently deep deflations. Words
+may depend on the depth. At $r=11/5$, depth 16 and tolerance $1/100$
+suffice. Here $R<11/5<S=2\sqrt{4-\sqrt5}$, so a finite necklace orbit
+coexists with an orbit carrying the whole graph. At $r\ge S$ another
+encoding, $2E\tau^{16}I(a)$, works in the orbit of zero. Its finite edge menu
+allows the choice of word to depend on the source and offset.
+[Uniform words and the two seeds](proofs/walls-star-code.md#a-fixed-disk-word-for-every-occurrence-of-a-direction)
+
+For the converse, the internal starts of each positive basis edge are
+dense in the open lens where both endpoints have norm less than $5/4$.
+A uniform length bound gives finitely many words. Along an actual
+trajectory one can delete the inactive letters. An unrestricted affine
+word whose action differs from the requested translation can agree with
+it at at most one point. The remaining words have closed validity domains
+formed by intersecting equal-radius test disks. Where these domains cover
+an open set, failure of strict validity forces two distinct test circles
+to meet. Indeed, if every word valid near a boundary point used the same
+tight test disk, it could not cover points just outside that disk. The
+possible single-point agreements and circle intersections together give a
+finite exceptional set. Compactness then gives a common smaller radius
+for the steps on any compact patch avoiding the exceptions in the internal
+disk of radius $6/5$.
+[Strictness off a finite set](proofs/walls-star-finite.md)
+
+Two horizontal segments in that disk can be shifted together to miss
+any finite set. Starting on the first segment, apply $+e_0$ when the real
+phase is nonpositive. For positive phase apply $-e_2,-e_3$, using the second
+segment between those steps. The real phase stays in $[-1,1]$ while the
+real physical projection increases by $1$ or $\varphi$ at every completed
+move. Thus the patch forces an infinite orbit at the common smaller radius
+$s$. The fivefold finiteness theorem gives $R\le s<r$. An injection of the
+vertex set into a single orbit at some $s<r$ already requires $r>R$ without
+any edge condition. At the stated radius $r=R$, the orbit of zero is infinite
+and can hold an arbitrary injection of the countable vertex set. The
+bounded-edge obstruction at equality concerns the affine internal encoding.
+[Compact walk](proofs/walls-star-walk.md) ·
+[Critical orbit of zero](../TDCSG/CriticalRadius/Five.lean)
+
+## 20. Physical walks and disk word lengths
+
+Let $x=P(a)$ and $y=P(b)$ be vertices on one side, with the lifts of weight
+1 through 4. Their shortest physical walk has length
+$$
+ d_{\mathrm{graph}}(x,y)=\sum_{j=0}^4 |a_j-b_j|.
+$$
+A unit edge changes precisely one coordinate by one, giving the lower
+bound. For the opposite inequality, match a bounded neighborhood of the
+two vertices by a generic pentagrid. Join points in their two open grid
+cells by a straight segment. The first unit step of the induced cell
+walk reduces the integer coordinate distance by one, since each grid
+height on the segment lies between its two endpoint heights. The next
+vertex lies within one physical unit of the source, so it belongs to the
+same matched patch. Iterating this argument gives a walk of the claimed
+length in the one-sided set. The graph distance satisfies
+$\|x-y\|\le d_{\mathrm{graph}}(x,y)$ and
+$d_{\mathrm{graph}}(x,y)^2\le 2\|x-y\|^2+81$.
+[Shortest physical walks](../TDCSG/Walls/StarCodePath.lean)
+
+Fix a depth and a test radius that supply the words for $C_n$. At every
+larger radius the minimum actual disk word length $m$ from $C_n(x)$ to
+$C_n(y)$ satisfies, for one constant $B$ common to both sides and all those
+radii,
+$$
+ 2\varphi^n\|x-y\|\ \le\ m\ \le\ B\lceil\|x-y\|\rceil.
+$$
+The lower bound counts all letters, including idle turns. After deleting
+idle turns, affine nonresonance at $-E$ forces the remaining word to be a
+translation between the codes. One unrestricted letter contributes at
+most one long chord to the internal norm of its translation label. The
+Galois map $\zeta\mapsto\zeta^2$ takes $\tau$ to $-\varphi$ and the coded
+translation to a displacement of norm
+$2|1-\zeta^2|\varphi^n\|x-y\|$, giving the stated factor. The same lower
+bound holds for the code about zero and at any other nonresonant seed.
+[Word lower bound](proofs/walls-star-lower.md)
+
+For the upper bound, pairs within distance three have only finitely many
+possible label differences, because their weights and both projections
+are bounded. Take the largest length among translations for these
+differences. For a more distant pair, move two units toward the target
+and take a vertex within one unit of that point. Each such step costs at
+most the chosen bound and reduces the remaining distance by at least one.
+The same concatenated word works throughout the common offset ball. For
+the offset-zero metric, the physical graph comparison and uniform vertex
+separation therefore also give linear bounds in shortest-path distance.
+The constants are for a fixed encoding and test radius.
+[Metric bounds](../TDCSG/Walls/StarCodeMetric.lean)
+
+## 21. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md)
