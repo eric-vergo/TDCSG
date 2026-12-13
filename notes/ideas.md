@@ -599,46 +599,15 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Critical dense coset walks](../TDCSG/Family/DenseIsolation.lean) ·
    [Written switch-tree argument](critical-tree-words.md)
 
-4. **Long runs of one outer sign near the large-order threshold.** Seek a
-   run of at least a constant times $n$ consecutive outer moves with one
-   relative label $k\in\{-1,1\}$ in every infinite injective folded walk
-   at $r=|2-q|+O(\theta^6)$. Such a run would force a comparable number of
-   absolute directions because the chart index advances by $2k$ per outer
-   move. The following reduction is conjectural beyond the local
-   estimates. [Folded coordinates](angular-localization.md) ·
-   [Sixth-order bound](long-lens-returns.md)
-
-   Write $W$ for the signed post-outer coordinate and
-   $b=2(1-\cos\theta)$. At a reversal from $k$ to $-k$ through a middle
-   move, the two disk tests take the form
-   $|1+bq^k\pm q^{2k}W|\le r$. The parallelogram identity and
-   $|1+bq^k|=|2-q|$ give $W=O(\theta^3)$ and
-   $\operatorname{Re}(q^{2k}W)=O(\theta^6)$. For the latter estimate, the
-   bound from subtracting the squared tests first controls
-   $\operatorname{Re}(q^{2k}W)+b\operatorname{Re}(q^kW)$. The two real
-   parts differ by $O(\theta^4)$.
-
-   Between reversals, a pair of consecutive outer moves of the same
-   label $k$, with sign $\sigma$ at the intermediate state, gives
-   $$
-   W' = q^{-4k}W-2ik\sigma b\sin(\theta)q^{-2k}.
-   $$
-   Put $x=\operatorname{Re}(W)/\theta^4$,
-   $z=\operatorname{Im}(W)/\theta^3$, and $y=x+2kz$, with $k$ now the
-   outgoing label. At entry from a reversal $y=o(1)$. On bounded runs
-   the leading updates are
-   $$
-   z'=z-2k\sigma+o(1),\qquad
-   y'=y+4kz'+o(1),\qquad
-   x'-2kz'=y+o(1).
-   $$
-   The intermediate disk test gives $\sigma y\le o(1)$. Thus the leading
-   second difference of $y$ is $-8\sigma$, the sign of $y$ away from zero.
-   Use this to separate very short returns to $y\approx0$ from long
-   runs of one label. For consecutive short returns, look for exact
-   translations in $q^{-2k}W$ and show that a nonreversal change of chart
-   can only occur within $o(\theta^3)$ of the lattice origin. A finite
-   confinement proof would follow if all such short returns reduce to
-   rotating a single residual by roots of unity. The missing steps are
-   the uniform run-length dichotomy and exact confinement across the
-   short returns.
+4. **Long runs of one outer sign near the large-order threshold.** At
+   $r\le|2-q|+C\theta^6$, every infinite injective folded ray has runs of
+   $n/4-O(1)$ outer moves of a single relative label. In particular, every
+   infinite switch walk in this radius range uses $\Omega(n)$ root
+   directions, requires $\Omega(n)$ lines to cover its centres, and
+   requires $\Omega(\varphi(n))$ cosets for a cover by a single subgroup
+   with a proper integer height. Can the local equations at the ends of
+   the long runs constrain the critical radius, or yield return words
+   that certify its algebraicity? Can the run length and cover bounds be
+   made sharp? [Long direction runs](long-direction-runs.md) ·
+   [Folded coordinates](angular-localization.md) ·
+   [Positive returns](positive-returns.md)
