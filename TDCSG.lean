@@ -11,6 +11,7 @@ public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.AnnulusSize
 public import TDCSG.CriticalRadius.AsymmetricSlices
 public import TDCSG.CriticalRadius.AtlasFrames
+public import TDCSG.CriticalRadius.AtlasSlices
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic

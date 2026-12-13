@@ -208,8 +208,9 @@ $$
 $$
 If $R$ is transcendental and a set $P$ contains $p$, is preserved
 by critical orbit closures, and has no independent arbitrarily
-short shifts, then $D_R(p)$ is contained in $P$. In particular, when $D_R(p)$ itself satisfies the
-shift hypothesis, it is a labelled finite union of segments and
+short shifts, then $D_R(p)$ is contained in $P$. When $D_R(p)$
+itself satisfies the shift hypothesis, it is a labelled finite
+union of segments and
 lies in an open chart at a larger radius, with the chart height
 zero throughout $D_R(p)$.
 
@@ -266,4 +267,11 @@ centers of normalized switch walks and for pairwise differences
 of pulled-back centers of any switch walk at that radius.
 [Frame translation theorem](../TDCSG/CriticalRadius/AtlasFrames.lean)
 
-Universal algebraicity remains open.
+There is also a fixed finite set of algebraic unit directions and
+a fixed finite set of algebraic transverse height differences
+for all infinite switch walks below the atlas radius. Each walk
+has a direction from that set in which the differences of every
+pair of its vertex heights lie in the common height set.
+[Uniform switch heights](../TDCSG/CriticalRadius/AtlasSlices.lean)
+
+The reduction leaves the universal algebraicity goal open.
