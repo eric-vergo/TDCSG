@@ -150,7 +150,7 @@ second. To prove the remaining implication, take $y\in Y+K$ with $|y|\le R$.
 We show that if $b(y)\in K(Y)$, then $b(y)$ is affine in $Y$.
 
 Write the positive relation as $\sum_i q_i w_i=C\ne0$ with
-$w_i=b(Y+a_i)$ and $a_i,q_i,C\in K$. Let $u=b(Y+a)$ for any $a\in K$.
+$w_i=b(Y+a_i)$ and $a_i,q_i,C\in K$. Let $u=b(y)$ and $a=y-Y\in K$.
 Take a valuation subring $A$ of $\mathbb R$ containing $K$, with maximal
 ideal $\mathfrak m$. We claim that $t,tY\in A$ implies $tu\in A$.
 Otherwise $(tu)^{-1}\in\mathfrak m$, so
