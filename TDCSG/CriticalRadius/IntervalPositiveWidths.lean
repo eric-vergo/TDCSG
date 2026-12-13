@@ -145,6 +145,34 @@ theorem exists_negative_of_no_nonneg_combination [Fintype ι] (b : ι → ℝ)
     have hgi : 0 < g (b i) := hpos _ (mem_range_self i)
     simpa using neg_neg_of_pos (show (0 : ℝ) < (g (b i) : ℝ) by exact_mod_cast hgi)
 
+/-- When no rational-linear map vanishing on algebraic numbers makes all positive
+half-widths move inward, a convex combination has positive algebraic value. -/
+theorem exists_pos_isAlgebraic_convex_combination_of_no_inward_velocity [Fintype ι]
+    (b : ι → ℝ) (hb : ∀ i, 0 < b i)
+    (h : ∀ D : ℝ →ₗ[ℚ] ℝ, (∀ x, IsAlgebraic ℚ x → D x = 0) → (∀ i, D (b i) < 0) → False) :
+    ∃ q : ι → ℚ, (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1 ∧
+      0 < ∑ i, q i • b i ∧ IsAlgebraic ℚ (∑ i, q i • b i) := by
+  have hraw : ∃ q : ι → ℚ, (∀ i, 0 ≤ q i) ∧ 0 < ∑ i, q i • b i ∧
+      IsAlgebraic ℚ (∑ i, q i • b i) := by
+    by_contra! hno
+    obtain ⟨D, hD, hhi⟩ := exists_negative_of_no_nonneg_combination b hb hno
+    exact h D hD hhi
+  obtain ⟨q, hq, hval, halg⟩ := hraw
+  have hsum : 0 < ∑ i, q i := by
+    obtain ⟨i, hi⟩ : ∃ i, 0 < q i := by
+      by_contra! h
+      have hz (i : ι) : q i = 0 := le_antisymm (h i) (hq i)
+      simp [hz] at hval
+    exact Finset.sum_pos' (fun i _ ↦ hq i) ⟨i, Finset.mem_univ _, hi⟩
+  let c := (∑ i, q i)⁻¹
+  have hc : 0 < c := inv_pos.mpr hsum
+  refine ⟨fun i ↦ c * q i, fun i ↦ mul_nonneg hc.le (hq i), ?_, ?_⟩
+  · rw [← Finset.mul_sum, inv_mul_cancel₀ hsum.ne']
+  · simp only [mul_smul, ← Finset.smul_sum]
+    refine ⟨smul_pos hc hval, ?_⟩
+    rw [Rat.smul_def]
+    exact (isAlgebraic_algebraMap (R := ℚ) (A := ℝ) c).mul halg
+
 private theorem exists_common_denominator [Finite ι] (q : ι → ℚ) (hq : ∀ i, 0 ≤ q i) :
     ∃ d : ℕ, 0 < d ∧ ∃ n : ι → ℕ, ∀ i, (n i : ℚ) = d * q i := by
   let := Fintype.ofFinite ι
@@ -169,28 +197,11 @@ theorem exists_pos_isAlgebraic_convex_combination_halfWidths
     (hfin : ∀ t > 0, ∀ v, (G.comp (G.edges t) v).Finite) :
     ∃ q : ι → ℚ, (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1 ∧
       0 < ∑ i, q i • G.hi i ∧ IsAlgebraic ℚ (∑ i, q i • G.hi i) := by
-  have hraw : ∃ q : ι → ℚ, (∀ i, 0 ≤ q i) ∧ 0 < ∑ i, q i • G.hi i ∧
-      IsAlgebraic ℚ (∑ i, q i • G.hi i) := by
-    by_contra! h
-    obtain ⟨D, hD, hhi⟩ := exists_negative_of_no_nonneg_combination G.hi hpos h
-    have hin : G.Inward D := ⟨hD, fun i ↦ by rw [hsym, map_neg]; exact neg_pos.mpr (hhi i), hhi⟩
-    obtain ⟨t, ht, v, hv⟩ := G.exists_pos_infinite_component_of_inward hin ha hinf
-    exact hv (hfin t ht v)
-  obtain ⟨q, hq, hval, halg⟩ := hraw
-  have hsum : 0 < ∑ i, q i := by
-    obtain ⟨i, hi⟩ : ∃ i, 0 < q i := by
-      by_contra! h
-      have hz (i : ι) : q i = 0 := le_antisymm (h i) (hq i)
-      simp [hz] at hval
-    exact Finset.sum_pos' (fun i _ ↦ hq i) ⟨i, Finset.mem_univ _, hi⟩
-  let c := (∑ i, q i)⁻¹
-  have hc : 0 < c := inv_pos.mpr hsum
-  refine ⟨fun i ↦ c * q i, fun i ↦ mul_nonneg hc.le (hq i), ?_, ?_⟩
-  · rw [← Finset.mul_sum, inv_mul_cancel₀ hsum.ne']
-  · simp only [mul_smul, ← Finset.smul_sum]
-    refine ⟨smul_pos hc hval, ?_⟩
-    rw [Rat.smul_def]
-    exact (isAlgebraic_algebraMap (R := ℚ) (A := ℝ) c).mul halg
+  refine exists_pos_isAlgebraic_convex_combination_of_no_inward_velocity G.hi hpos ?_
+  intro D hD hhi
+  have hin : G.Inward D := ⟨hD, fun i ↦ by rw [hsym, map_neg]; exact neg_pos.mpr (hhi i), hhi⟩
+  obtain ⟨t, ht, v, hv⟩ := G.exists_pos_infinite_component_of_inward hin ha hinf
+  exact hv (hfin t ht v)
 
 /-- At a critical system of positive symmetric windows, a sum of the half-widths with
 natural-number coefficients has positive algebraic value. -/

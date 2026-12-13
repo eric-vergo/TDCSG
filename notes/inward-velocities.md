@@ -326,8 +326,16 @@ gives (3) using only retained labels.
 For disk slices $b_i=\sqrt{R^2-y_i^2}>0$, a positive uniform erosion
 fits in a smaller disk at the same heights. Each surviving slice has
 $x^2+y_i^2\le (b_i-t)^2+y_i^2<R^2$, and there are finitely many labels.
-Thus finiteness below the critical radius gives precisely the erosion
-hypothesis. Repeated heights may be combined by summing coefficients.
-This strengthens the signed relation in
-[SliceRelation](../TDCSG/CriticalRadius/SliceRelation.lean) for such
-rays. This argument gives no uniform bound on the integers in (3).
+Thus finiteness below the critical radius gives the erosion hypothesis.
+
+In [SliceRelation](../TDCSG/CriticalRadius/SliceRelation.lean),
+`exists_pos_isAlgebraic_convex_boundary_slice_width_of_parallel_slices`
+gives a rational convex combination with positive algebraic value for
+an infinite critical switch walk on finitely many parallel slices.
+It uses only heights of positive half-width approached arbitrarily close
+to the boundary on every tail. The proof takes a ray with a tail strictly
+inside the disk, so singleton slices drop out. If the retained half-widths
+admitted an inward velocity, each slice with slack could be narrowed
+using $b_*+q$ for some $q\in\mathbb Q$. This keeps the velocity of
+$b_*$ and would produce an infinite orbit at a smaller radius.
+The argument gives no uniform bound on the integers in (3).
