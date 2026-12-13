@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.SwitchWalk
-import TDCSG.CriticalRadius.FrameTileConverse
+public import TDCSG.CriticalRadius.FrameTileConverse
 
 /-!
 # Finite coset covers above the critical radius
@@ -110,6 +110,82 @@ private theorem exists_coset_switch_path_of_frameShift {n : ℕ} {p δ : ℂ} {s
   rw [hk₁]
   linear_combination hb₂ - hb₁
 
+/-- A frame tile in a fixed subgroup yields a normalized injective ray in finitely many
+cosets once the radius margin accommodates the tile. The initial centre can be any centre
+active at the enlarged radius. -/
+theorem FrameTile.exists_infinite_switch_walk_with_finite_coset_cover
+    {n : ℕ} {p v w d : ℂ} {s r : ℝ} {H : AddSubgroup ℂ} {c₀ c₁ : DiskCenter}
+    (ht : FrameTile n s p v w d) (hn : n ≠ 0) (hr : 2 * (‖v‖ + ‖w‖) ≤ r - s)
+    (hvH : v ∈ H) (hwH : w ∈ H) (hdH : d ∈ H)
+    (hc₀ : dist p (c₀ : ℂ) ≤ s) (hc₁ : dist p (c₁ : ℂ) ≤ r) :
+    ∃ (a c : ℕ → ℂ) (A : Finset ℂ),
+      a 0 = c₁ ∧ c 0 = c₁ ∧ Function.Injective (fun i ↦ (a i, c i)) ∧ (range a).Infinite ∧
+      (∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧
+      (∀ i, dist p (a i) ≤ r) ∧
+      (∀ i, ∃ k : ℕ, exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) ∧
+      (∀ i, c (i + 1) ≠ c i) ∧
+      ∀ i, ∃ b ∈ A, a i - b ∈ H := by
+  classical
+  obtain ⟨Av, hpathv⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_v.neg
+    (H.neg_mem hvH)
+  obtain ⟨Aw, hpathw⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_w.neg
+    (H.neg_mem hwH)
+  obtain ⟨Ad, hpathd⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_d hdH
+  let A : Finset ℂ := {↑c₀, ↑c₁} ∪ (Av ∪ Aw ∪ Ad)
+  have hA : Av ∪ Aw ∪ Ad ⊆ A := Finset.subset_union_right
+  let S := cosetAdj n p r A H
+  let start (x : ℂ) : ℂ × ℂ := (↑c₀ - x, ↑c₀)
+  let P : Set ℂ := {x | x ∈ H ∧ ReflTransGen S (start 0) (start x)}
+  have hP : P.Infinite := by
+    refine ht.infinite_of_closed_under_shifts (R := r - s) (P := P)
+      hr ⟨H.zero_mem, .refl⟩ ?_ ?_ ?_
+    · intro x hx hxv hmem
+      refine ⟨H.sub_mem hmem.1 hvH, hmem.2.trans ?_⟩
+      simpa only [← sub_eq_add_neg] using
+        hpathv (B := A) (Finset.subset_union_left.trans (Finset.subset_union_left.trans hA))
+          hmem.1 hx (sub_eq_add_neg x v ▸ hxv)
+    · intro x hx hxw hmem
+      refine ⟨H.sub_mem hmem.1 hwH, hmem.2.trans ?_⟩
+      simpa only [← sub_eq_add_neg] using
+        hpathw (B := A) (Finset.subset_union_right.trans (Finset.subset_union_left.trans hA))
+          hmem.1 hx (sub_eq_add_neg x w ▸ hxw)
+    · intro x hx hxd hmem
+      exact ⟨H.add_mem hmem.1 hdH, hmem.2.trans
+        (hpathd (Finset.subset_union_right.trans hA) hmem.1 hx hxd)⟩
+  have hstart : Function.Injective start := by
+    intro x y hxy
+    exact sub_right_inj.1 (congrArg Prod.fst hxy)
+  -- Both initial centres evaluate to the same seed, so one switch joins them.
+  have hedge : S (↑c₁, ↑c₁) (start 0) := by
+    have hc₀' : dist p (c₀ : ℂ) ≤ r := by linarith only [hc₀, hr, norm_nonneg v, norm_nonneg w]
+    simp only [S, start, cosetAdj, CosetVertex, sub_zero]
+    exact ⟨⟨hc₁, c₁.2, ↑c₁, by simp [A], by simp⟩,
+      ⟨hc₀', c₀.2, ↑c₀, by simp [A], by simp⟩, 0, by simp⟩
+  have hreach : {z | ReflTransGen S (↑c₁, ↑c₁) z}.Infinite :=
+    (hP.image hstart.injOn).mono (by rintro _ ⟨x, hx, rfl⟩; exact hx.2.head hedge)
+  have hfinite (x : ℂ × ℂ) : {y | S x y}.Finite := by
+    refine (SwitchWalk.finite_targets hn x).subset ?_
+    rintro y ⟨_, ⟨_, hc, _⟩, hk⟩
+    exact ⟨hc, hk⟩
+  obtain ⟨z, hz₀, hzinj, hz⟩ := SwitchWalk.exists_injective_walk hfinite hreach
+  let a (i : ℕ) := (z i).1
+  let c (i : ℕ) := (z i).2
+  have hcenter (i : ℕ) : c i ∈ DiskCenter := (hz i).1.2.1
+  refine ⟨a, c, A, congrArg Prod.fst hz₀, congrArg Prod.snd hz₀, hzinj, ?_, hcenter,
+    fun i ↦ (hz i).1.1, fun i ↦ (hz i).2.2, ?_, fun i ↦ (hz i).1.2.2⟩
+  · intro ha
+    apply infinite_range_of_injective hzinj
+    refine (ha.prod ((finite_singleton rightCenter).insert leftCenter)).subset ?_
+    rintro _ ⟨i, rfl⟩
+    exact ⟨mem_range_self i, hcenter i⟩
+  · intro i hc
+    obtain ⟨k, hk⟩ := (hz i).2.2
+    change Letter.factor n .a ^ k * (a (i + 1) - a i) = c (i + 1) - c i at hk
+    rw [hc, sub_self] at hk
+    have hq : Letter.factor n .a ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
+    have ha : a (i + 1) = a i := sub_eq_zero.1 ((mul_eq_zero.1 hk).resolve_left hq)
+    exact Nat.succ_ne_self i (hzinj (Prod.ext ha hc))
+
 /-- Every radius strictly above the attained critical radius admits an infinite normalized
 switch walk covered by finitely many cosets of a subgroup with a proper integer height. -/
 theorem exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt
@@ -130,60 +206,9 @@ theorem exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt
   obtain ⟨v, w, d, ht, hv, hw, H, h, hproper, hvH, hwH, hdH⟩ :=
     exists_frameTile_with_proper_height_of_infinite_orbit hn₀ hp
       (show 0 < (r - s) / 4 by linarith only [hr])
-  obtain ⟨Av, hpathv⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_v.neg
-    (H.neg_mem hvH)
-  obtain ⟨Aw, hpathw⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_w.neg
-    (H.neg_mem hwH)
-  obtain ⟨Ad, hpathd⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_d hdH
-  let A := Av ∪ Aw ∪ Ad
-  let S := cosetAdj n p r A H
-  let start (x : ℂ) : ℂ × ℂ := (↑c₀ - x, ↑c₀)
-  let P : Set ℂ := {x | x ∈ H ∧ ReflTransGen S (start 0) (start x)}
-  have hP : P.Infinite := by
-    refine ht.infinite_of_closed_under_shifts (R := r - s) (P := P)
-      (by linarith only [hv, hw]) ⟨H.zero_mem, .refl⟩ ?_ ?_ ?_
-    · intro x hx hxv hmem
-      refine ⟨H.sub_mem hmem.1 hvH, hmem.2.trans ?_⟩
-      simpa only [← sub_eq_add_neg] using
-        hpathv (B := A) (Finset.subset_union_left.trans Finset.subset_union_left)
-          hmem.1 hx (sub_eq_add_neg x v ▸ hxv)
-    · intro x hx hxw hmem
-      refine ⟨H.sub_mem hmem.1 hwH, hmem.2.trans ?_⟩
-      simpa only [← sub_eq_add_neg] using
-        hpathw (B := A) (Finset.subset_union_right.trans Finset.subset_union_left)
-          hmem.1 hx (sub_eq_add_neg x w ▸ hxw)
-    · intro x hx hxd hmem
-      exact ⟨H.add_mem hmem.1 hdH, hmem.2.trans
-        (hpathd (B := A) Finset.subset_union_right hmem.1 hx hxd)⟩
-  have hstart : Function.Injective start := by
-    intro x y hxy
-    exact sub_right_inj.1 (congrArg Prod.fst hxy)
-  have hreach : {z | ReflTransGen S (start 0) z}.Infinite :=
-    (hP.image hstart.injOn).mono (by rintro _ ⟨x, hx, rfl⟩; exact hx.2)
-  have hfinite (x : ℂ × ℂ) : {y | S x y}.Finite := by
-    refine (SwitchWalk.finite_targets hn₀ x).subset ?_
-    rintro y ⟨_, ⟨_, hc, _⟩, hk⟩
-    exact ⟨hc, hk⟩
-  obtain ⟨z, hz₀, hzinj, hz⟩ := SwitchWalk.exists_injective_walk hfinite hreach
-  let a (i : ℕ) := (z i).1
-  let c (i : ℕ) := (z i).2
-  have hcenter (i : ℕ) : c i ∈ DiskCenter := (hz i).1.2.1
-  refine ⟨p, a, c, A, H, h, hproper, ?_, hzinj, ?_, hcenter, fun i ↦ (hz i).1.1,
-    fun i ↦ (hz i).2.2, ?_, fun i ↦ (hz i).1.2.2⟩
-  · change (z 0).1 = (z 0).2
-    rw [hz₀]
-    exact sub_zero _
-  · intro ha
-    apply infinite_range_of_injective hzinj
-    refine (ha.prod ((finite_singleton rightCenter).insert leftCenter)).subset ?_
-    rintro _ ⟨i, rfl⟩
-    exact ⟨mem_range_self i, hcenter i⟩
-  · intro i hc
-    obtain ⟨k, hk⟩ := (hz i).2.2
-    change Letter.factor n .a ^ k * (a (i + 1) - a i) = c (i + 1) - c i at hk
-    rw [hc, sub_self] at hk
-    have hq : Letter.factor n .a ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
-    have ha : a (i + 1) = a i := sub_eq_zero.1 ((mul_eq_zero.1 hk).resolve_left hq)
-    exact Nat.succ_ne_self i (hzinj (Prod.ext ha hc))
+  obtain ⟨a, c, A, ha, hc, hwalk⟩ :=
+    ht.exists_infinite_switch_walk_with_finite_coset_cover hn₀
+      (r := r) (by linarith only [hv, hw]) hvH hwH hdH hc₀ (hc₀.trans hr.le)
+  exact ⟨p, a, c, A, H, h, hproper, ha.trans hc.symm, hwalk⟩
 
 end TDCSG.CriticalRadius
