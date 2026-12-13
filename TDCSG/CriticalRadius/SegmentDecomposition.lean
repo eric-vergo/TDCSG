@@ -67,6 +67,24 @@ private theorem exists_finite_strictOrbit_cover (hn : n ≠ 0) (r : ℝ) (x : �
   exact ⟨hfin.toFinset, by simp,
     by simpa using orbit_eq_iUnion_strictOrbit hn hzb⟩
 
+/-- A new point of the full orbit closure must come from an infinite strict
+orbit. In the absence of independent small shifts its strict component is
+minimal. -/
+theorem exists_minimalStrictSet_of_mem_closure_orbit_of_notMem_orbit {y : ℂ}
+    (hx : (orbit n n r r x).Infinite) (hb : ¬ HasSmallFrameBasis n r x)
+    (hy : y ∈ closure (orbit n n r r x)) (hny : y ∉ orbit n n r r x) :
+    ∃ K ⊆ closure (orbit n n r r x), IsMinimalStrictSet n r K ∧ y ∈ K := by
+  have hn := order_ne_zero_of_nonempty ⟨r, infinite_GG_of_infinite_orbit hx⟩
+  obtain ⟨S, hS, he⟩ := exists_finite_strictOrbit_cover hn r x
+  rw [he, S.closure_biUnion] at hy
+  obtain ⟨z, hz, hyz⟩ := mem_iUnion₂.mp hy
+  have hsub := (strictOrbit_subset_orbit n r z).trans (orbit_eq_of_mem (hS hz)).subset
+  have hi : (strictOrbit n r z).Infinite := fun hf ↦
+    hny (hsub (hf.isClosed.closure_eq.subset hyz))
+  obtain ⟨L, hL⟩ := coveredByLines_closure_orbit_of_not_hasSmallFrameBasis hx hb
+  exact ⟨_, closure_mono hsub, isMinimalStrictSet_closure_strictOrbit_of_coveredByLines hi
+    ⟨L, fun w hw ↦ hL w (closure_mono hsub hw)⟩, hyz⟩
+
 /-- Without independent small shifts the full orbit closure is a finite union
 of singletons and minimal strict sets covered by finitely many lines. -/
 theorem exists_minimalStrictSet_decomposition_of_not_hasSmallFrameBasis
