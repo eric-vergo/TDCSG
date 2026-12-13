@@ -1,5 +1,7 @@
 # Branches of the completed exterior action
 
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+
 For a word $w$ and a Boolean list $m$ of the same length, keep exactly the letters
 marked true to obtain $u_m$. At each test pull its centre back by the inverse of
 the **kept** prefix. The cell $C_m$ requires distance strictly greater than $r$

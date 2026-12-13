@@ -40,7 +40,7 @@ private theorem forward_power (n k : ℕ) :
 
 private theorem zeta_ne_zero (n : ℕ) : zeta n ≠ 0 := Complex.exp_ne_zero _
 
-private theorem forward_complement (hn : 0 < n) :
+private theorem forward_complement {n : ℕ} (hn : 0 < n) :
     (Letter.factor n .b) ^ (n - 1) = zeta n := by
   apply mul_right_cancel₀ (pow_ne_zero (n - 1) (zeta_ne_zero n))
   rw [forward_power, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ (zeta_ne_zero n)),

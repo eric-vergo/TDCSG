@@ -420,3 +420,4 @@ public import TDCSG.Statements
 public import TDCSG.Supercritical
 public import TDCSG.Suspension
 public import TDCSG.Tensor
+public import TDCSG.Walls
