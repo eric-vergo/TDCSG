@@ -95,11 +95,18 @@ constant $C=(4L+1)M(2M)$ at the exact radius.
 
 ## The threshold and its endpoint
 
-For orders with an infinite group at some radius, strictly above $r_c(n)$
-the finite coset cover theorem gives an infinite walk with a proper integer
-height. Taking the auxiliary space to have dimension zero gives the cover
-used by the counting converse. In the other direction, the prefix condition
-gives an infinite walk at its limiting radius. Thus
+Transverse compression gives an injective walk at $r$ in finitely many
+cosets of one subgroup with a proper integer height in the plane. The
+counting converse with zero auxiliary dimension proves the reverse
+implication. Thus `smallDifferenceRadii n = boundedCosetRadii n` at every
+order. At order zero both sets are empty because $a_i-c_i$ is constant
+and three states repeat one of the two labels.
+[Compression proof](transverse-compression.md) ·
+[Lean threshold equivalence](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
+
+For orders with an infinite group at some radius, the finite coset cover
+theorem gives a walk with a proper integer height above $r_c(n)$.
+Membership gives an infinite walk at the limiting radius. Thus
 $$
 (r_c(n),\infty)\subseteq \texttt{smallDifferenceRadii n}
   \subseteq [r_c(n),\infty).

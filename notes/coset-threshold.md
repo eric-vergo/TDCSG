@@ -21,6 +21,15 @@ The infimum is therefore $r_c(n)$. If the infimum belongs to the set, $r_c(n)$
 is algebraic over $\mathbb Q$.
 [Lean threshold theorems](../TDCSG/CriticalRadius/CosetThreshold.lean)
 
+Membership is equivalent to the existence of an injective switch walk at
+the exact radius $r$ in finitely many cosets of one planar proper-height
+subgroup. Transverse compression gives the same characterization for
+small difference prefixes, so `boundedCosetRadii n = smallDifferenceRadii n`
+at every order. A critical radius that belongs to this set at order $n>2$
+has rational degree at most twice the degree of the rotation field.
+[Compression proof](transverse-compression.md) ·
+[Lean characterization and degree bound](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
+
 ## Why the cover survives passage to an infinite walk
 
 Write $q=\exp(-2\pi i/n)$. A vertex letter records the exponent modulo $n$ used

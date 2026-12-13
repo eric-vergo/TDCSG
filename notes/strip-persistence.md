@@ -155,7 +155,15 @@ at every step. Require that the height be jointly proper for $F(z)=(z,w(z))$.
 For all bounds $L,R$, only finitely many $z\in H$ satisfy $|h(z)|\le L$, $|z|\le R$
 and $\|w(z)\|_\infty\le R$.
 
-These hypotheses force algebraicity. Translate by $-a_0$ so all walk centers belong to
+At any radius, these cover hypotheses give an injective walk at the same
+radius with a finite coset cover by a subgroup whose height is proper in the
+plane. The compression may change the phase and walk, and the new subgroup
+can be nondense. At the critical radius the hypotheses also force
+algebraicity.
+[Compression proof](transverse-compression.md) ·
+[Lean compression](../TDCSG/CriticalRadius/TransverseCompression.lean)
+
+To prove algebraicity, translate by $-a_0$ so all walk centers belong to
 $D=2\mathbb Z[q]$. Recenter each occupied coset at a walk point so its offsets lie in
 $H\cap D$. The real span $W$ of joint shifts in $H\cap D$ below a given cutoff
 stabilizes for sufficiently small cutoffs. Rounding coordinates in bases of arbitrarily
@@ -232,6 +240,11 @@ of this kind visits infinitely many distinct cosets of every such $D$. The cover
 subgroup is $H$ and the separation statement applies to all such $D$, whether dense or
 nondense.
 [Lean finite intersections and infinite coset range](../TDCSG/CriticalRadius/TransverseCosets.lean)
+
+These intersections concern the original sequence. When it is an
+infinite-range switch walk, compression produces another walk at the
+same radius with a finite planar cover.
+[Compression proof](transverse-compression.md)
 
 The proof uses uniformly bounded lifts of integer multiples. For an additive map $f$
 into a finite-dimensional real normed space and an integer height $g$, suppose elements

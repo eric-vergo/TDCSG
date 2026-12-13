@@ -83,6 +83,7 @@ public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTensor
 public import TDCSG.CriticalRadius.OrbitTransport
 public import TDCSG.CriticalRadius.ParallelSlices
+public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
 public import TDCSG.CriticalRadius.QuadraticSigns

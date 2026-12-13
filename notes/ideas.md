@@ -351,12 +351,28 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
    **The small difference threshold.** Uniformly bounded height steps and
    $|T-T|\le C|\pi(T)|$ for arbitrary prefix lengths are equivalent to a bounded
-   transverse cover at the same radius. Plünnecke–Ruzsa gives bounded fibers for
-   $2T-2T$ in one direction. The counting converse bounds the fibers of $T-T$
-   using the finitely many height-zero subgroup elements with both norms
-   bounded. The remaining question is whether the bounds can hold at $r_c(n)$
-   for the unresolved orders.
-   [Small difference threshold and proofs](small-differences.md)
+   transverse cover at the same radius. Compression makes this equivalent to the
+   existence of an injective walk with a finite planar proper-height cover. The
+   remaining question is whether any of these conditions holds at $r_c(n)$ for
+   the unresolved orders.
+   [Small difference threshold and proofs](small-differences.md) ·
+   [Transverse compression](transverse-compression.md)
+
+   **Displacements along critical walks.** For an injective critical switch walk,
+   let $D_j(m)=\{a_{i+j}-a_i:0\le i\le m-j\}$ be its displacements along
+   length-$j$ subpaths of the first $m$ steps. At a hypothetical transcendental
+   critical radius, $m^{-1}\sum_{j=1}^m |D_j(m)|$ tends to infinity uniformly
+   over the walks. Formalize this consequence by taking $b_i=i$. Then
+   $|\pi(T)|=m+1$ and $|T-T|=1+2\sum_{j=1}^m|D_j(m)|$. If one uniform bound
+   held along an unbounded sequence of lengths with a possibly different
+   critical walk at each length, those prefixes would give critical membership
+   in `smallDifferenceRadii n`.
+
+   More generally, suppose a fixed positive proportion of lengths $j\le m$
+   have bounded $|D_j(m)|$ uniformly along arbitrarily long critical prefixes.
+   Try using sumset bounds on their lengths and taking a limit walk with
+   uniformly bounded displacement counts at every length.
+   [Lean prefix criterion](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean)
 
    **Endpoint membership at quartic orders.** The finite lists of return words
    at orders $5,8,10,12$ give infinitely many chord parameters at the exact
