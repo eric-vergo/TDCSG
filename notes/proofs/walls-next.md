@@ -155,18 +155,35 @@ superposition obstruction in Section 9 would already apply to a
 nonzero conditional branch as soon as its identity equation makes that
 branch a scalar multiple of an isometry.
 
-## 11. Can arbitrary encodings preserve bounded edge lengths at the critical radius?
+## 11. How large a square can fit at the critical radius?
 
-An affine internal encoding with uniformly bounded disk words on the
-Penrose edges exists exactly at $r>R=\sqrt{3+\varphi}$. At $r=R$ the orbit
-of zero is already infinite, so there is an injection of the countable
-vertex set into that orbit. Does any injection into a single endpoint orbit
-admit a uniform bound on disk word length for every edge? Separately,
-can one also bound disk word length below by a positive multiple of
-shortest-path distance? Compare the finite word balls in a selected
-endpoint orbit with the balls in the Penrose graph, whose distance is
-the sum of the absolute differences of normalized integer coordinates.
-[Edge threshold and metrics](../walls.md#19-penrose-edge-words-in-one-disk-orbit)
+At $R=\sqrt{3+\varphi}$ no assignment of the Penrose graph or the square
+quadrant has both uniformly bounded edge words and uniformly bounded
+multiplicity. Above $R$ the deflated codes even give two-sided bounds
+on disk distance in terms of graph distance.
+[Threshold and distances](../walls.md#21-bounded-turns-on-arbitrary-vertex-assignments)
+
+For $J\ge1$ let $N(B,J)$ be the largest side length of a square admitting
+an assignment at $R$ with budgets $B,J$. How fast does $N(B,J)$ grow?
+For $B\ge1$ we have $N(B,J)\ge BJ$. In the infinite orbit of zero,
+arbitrarily long shortest paths exist because word balls are finite.
+Take one with successive vertices $z_0,z_1,\ldots$ long enough for the
+following assignment on a square of side $BJ$.
+$$
+  f(i,j)=z_{\lfloor i/J\rfloor+Bj},\qquad 0\le i,j<BJ .
+$$
+Each site is used $J$ times. Horizontal edges cost at most one turn
+and vertical edges cost $B$. At $B=0$ the grid must be constant and
+$N(0,J)=\lfloor\sqrt J\rfloor$. Can the linear lower bound in $B$
+be improved by using more of the orbit?
+
+For an upper bound make the tolerance and the gap between cuts explicit.
+Use the product of the two squared projection norms of a nonzero
+weight-zero difference, a positive integer, to bound its physical norm
+below. Use Fibonacci approximants to control the gaps at that tolerance.
+The count of all short permutations may be very wasteful. Try counting
+possible preimages of one forbidden point by their frame labels instead.
+[Cut budgets](walls-portal-count.md) · [Critical square obstruction](walls-portals.md)
 
 ## 12. Does the ergodic action weakly mix?
 

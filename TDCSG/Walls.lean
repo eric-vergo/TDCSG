@@ -103,6 +103,8 @@ public import TDCSG.Walls.PentagridTiling
 public import TDCSG.Walls.PentagridWalk
 public import TDCSG.Walls.PentagridWindow
 public import TDCSG.Walls.PlaneWave
+public import TDCSG.Walls.PortalBudgets
+public import TDCSG.Walls.PortalPenrose
 public import TDCSG.Walls.Record
 public import TDCSG.Walls.RecordObstruction
 public import TDCSG.Walls.RecordRay

@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Affine encodings of a one-sided Penrose vertex set into a disk orbit admit uniformly bounded edge words exactly above the fivefold critical radius. The shortest physical walks have an exact integer-coordinate length, and the minimum disk word length for the deflated encoding grows linearly with physical distance.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -734,8 +734,8 @@ move. Thus the patch forces an infinite orbit at the common smaller radius
 $s$. The fivefold finiteness theorem gives $R\le s<r$. An injection of the
 vertex set into a single orbit at some $s<r$ already requires $r>R$ without
 any edge condition. At the stated radius $r=R$, the orbit of zero is infinite
-and can hold an arbitrary injection of the countable vertex set. The
-bounded-edge obstruction at equality concerns the affine internal encoding.
+and can hold an injection of the countable vertex set. Section 21 excludes
+a uniform edge bound at equality for every such injection.
 [Compact walk](proofs/walls-star-walk.md) ·
 [Critical orbit of zero](../TDCSG/CriticalRadius/Five.lean)
 
@@ -788,6 +788,152 @@ separation therefore also give linear bounds in shortest-path distance.
 The constants are for a fixed encoding and test radius.
 [Metric bounds](../TDCSG/Walls/StarCodeMetric.lean)
 
-## 21. Verification
+## 21. Bounded turns on arbitrary vertex assignments
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md)
+Continue with the **interior** rotations of order five. The distance between
+two points in one disk orbit is the least number of letters taking one to
+the other. A letter is one turn or inverse turn of either disk, with its
+actual test at the running point. Every letter counts, even for successive
+turns of the same disk. Set the distance between different orbits to infinity.
+
+**Sharp threshold.** Take either one-sided Penrose graph, or the square
+grid on $\mathbb N^2$ with horizontal and vertical unit edges. Fix any
+integer $J\ge1$. There is a map $f$ of the vertices into the plane with
+at most $J$ preimages per point and a single finite upper bound $B$ on the
+disk distance across every edge **if and only if**
+$$
+ r>R=\sqrt{3+\varphi}.
+$$
+In particular this holds for injections ($J=1$). A separate word can be
+chosen for each edge. There is no affine hypothesis, no prescribed seed and
+no requirement of validity at a smaller radius. Connectivity puts the image
+in a single orbit. For the grid, one map and one budget work on all finite
+squares at once. The same $J$ on every square bounds the whole fiber,
+since any $J+1$ vertices fit in some square.
+[Thresholds in Lean](../TDCSG/Walls/PortalPenrose.lean)
+
+The obstruction is **local**. For every pair of nonnegative integer budgets
+$B,J$, one can choose the following sizes before knowing $r\le R$ or $f$.
+
+* In a square of side $N$ (that is, $N^2$ vertices), any assignment meeting
+  the edge budget sends at least $J+1$ vertices to one point.
+* In every closed ball of radius $D$ on either Penrose side, the same
+  conclusion follows from the edge budget just for edges with both ends in
+  the ball. The vertex patch is finite and the centre is arbitrary.
+
+Restricting to the indicated square or ball gives the conclusion for
+larger ones as well. The colliding vertices and their common image may
+vary with the patch. These are sufficient sizes, with no claim of
+optimality. [Finite squares](../TDCSG/Walls/PortalGridObstruction.lean) ·
+[Finite patches](../TDCSG/Walls/PortalPenrosePatch.lean)
+
+For example, at $R$ the four points
+$-1+\zeta^{i+2j}$, $i,j\in\{0,1\}$, give an injective two-by-two square
+with budget two. They are at distance one from the left centre, so one
+or two positive-angle turns there realize the steps. In fact every finite
+patch can be injected into the infinite orbit of zero if the budget may
+depend on the patch. Conversely a constant map always works with the
+empty word if multiplicity is unrestricted. The obstruction needs both
+uniform bounds.
+
+### Sampling and distances
+
+Given a centre $c$, choose a Penrose vertex $g(i,j)$ within
+$\tau=\varphi-1<1$ of $c+2(i+\mathrm i j)$ for each grid site. Distinct
+sites cannot choose the same vertex. Neighbours give vertices at distance
+less than four, so the squared graph distance is at most
+$2\cdot4^2+81=113<11^2$ by Section 20. Each grid step thus costs at most
+ten Penrose edges. The walks may intersect. For the first $N$ by $N$
+sites, all sampled vertices are within $4N+1$ of $c$, and all the walks
+stay within $4N+11$. Taking the square obstruction at budgets $10B,J$
+therefore gives $D=4N+11$ for the Penrose obstruction.
+[Sampling proof](proofs/walls-portal-penrose.md)
+
+Above $R$, the deflated map $C_n$ of Section 19 works on the Penrose graph
+and $C_n\circ g$ works on the grid, for example at $11/5$ with $n=16$.
+For these particular maps the disk distance $m$ controls graph distance
+in both directions. Here are two deductions from Section 20, with $B$ the
+unit-edge budget there.
+
+* For Penrose graph distance $q$, we have $q/10\le m\le Bq$. Indeed
+  $m\ge 2\|x-y\|$, so $q^2\le m^2/2+81$. For distinct vertices $m\ge1$
+  by injectivity. The upper bound follows by concatenation.
+* For grid distance $p=|\Delta i|+|\Delta j|$,
+  $2\varphi^n(\sqrt2-2\tau)p\le m\le 10Bp$. For $p\ge1$ the sampled
+  vertices are at least $\sqrt2\,p-2\tau\ge(\sqrt2-2\tau)p$ apart.
+  The coefficient is positive since $\tau^2=2-\varphi<1/2$.
+
+The estimates concern minimum word length in the orbit. The encoded points
+themselves stay in a bounded region of the plane. The threshold theorem
+requires only an upper edge bound and a multiplicity bound.
+
+### Why the critical orbit cannot carry large squares
+
+Delete idle letters along each assigned edge at $r\le R$. The resulting
+word still works at $R$ since every retained turn stays active. Write $b=B+1$
+to have a positive budget even when $B=0$. For a proposed square let
+$z=f(0,0)$ and $x=(z+1)/2$. Track a prefix output $y$ by
+$$
+ 2(x-P(a))=\zeta^j(y+1),\qquad \sum_i a_i=0 .
+$$
+The two centre labels $a,a+e_j$ correspond to available turns exactly
+when their respective projections lie in the closed window of radius
+$R/2$ about $x$. Turning about one centre preserves its label. Switching
+between available centres follows an edge of the graph joining such pairs.
+After $m$ letters every coordinate of $a$ has absolute value at most $m$.
+[Frame proof](../TDCSG/Walls/PortalFrame.lean)
+
+Look at edges $a\to a+e_0$ crossing a level $a_0=l$. Their signed horizontal
+midpoints relative to the window are
+$$
+ (1+\varphi/2)l+1/2-\operatorname{Re}x+(\varphi-1/2)(a_1+a_4).
+$$
+The ratio of the two coefficients of integers is $\varphi$. Irrational
+rotation gives levels with bounded gaps where every midpoint is almost
+half a period or more from zero. On such a level, an edge joining two
+vertices that both have other neighbours must have $P(a)$ close to one
+of four specified positions. These come from the extreme points of the
+lenses cut out by a second neighbour in direction $1$ or $4$. Call the
+weight-zero labels in those neighbourhoods *portals*. The gap bound
+depends only on the chosen tolerance.
+[Critical lens and recurring levels](proofs/walls-portals.md#crossing-a-cut-requires-a-point-near-a-lens-tip)
+
+Choose two such levels $l<0<h$. Let $F$ consist of the five possible
+left-centred outputs over each portal at the two levels with $|a_1|\le M$,
+where $M=3bN$. For words of length at most $M$, avoiding $F$ from prefix
+length $\min(-l,h)$ onward confines the output to the seed or a finite
+set $A$ over the strip $l\le a_0\le h+1$. Indeed earlier prefixes cannot
+reach a cut. With the portals removed, a crossing edge has an endpoint
+of degree one, so a path from well inside the strip cannot continue past
+the crossing without returning.
+[Confinement](proofs/walls-portals.md#from-words-to-walks-between-two-cuts)
+
+Let $W$ count the distinct permutations of words of length at most $b$
+at $R$. One can fix $0<n<N$ independently of $z$ and place the levels
+for that seed so that
+$$
+ bn\le\min(-l,h),\qquad JW|F|<n,\qquad J(|A|+1)<N(N-n).
+$$
+To see the different scales, fixing the weight and first two coordinates
+leaves boundedly many labels in the window. The strip count is at most
+$C(h-l+2)(M+2)$. Choose $N/n$ large with strip width at most $(2b+8)n$.
+For any prescribed integer $H>0$, shrinking the tolerance separates
+distinct portal labels at the same level and tip by more than $H$ in
+coordinate one. This gives $|F|\le80(\lfloor M/H\rfloor+1)$. Choose $H$
+large after fixing $N/n$, then take $n$ large compared with the resulting
+gap bound. [Uniform choices](proofs/walls-portal-count.md)
+
+Mark each grid vertex from whose image some word of length at most $b$
+reaches $F$, including the empty word. Each permutation has just one
+preimage per forbidden point. With multiplicity at most $J$, fewer than
+$n$ vertices are marked. Hence a whole column among the first $n$ and at
+least $N-n$ whole rows are unmarked. Travel along row zero to that column
+in at most $bn$ letters, then up the column to an unmarked row and along
+it in either direction. Every intermediate prefix on these last two legs
+avoids $F$. The route uses at most $M$ letters. Thus at least $N(N-n)$
+vertices map into $A\cup\{z\}$, contradicting the last inequality.
+[Routing proof](proofs/walls-portals.md#an-intact-column-reaches-too-many-intact-rows)
+
+## 22. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md)
