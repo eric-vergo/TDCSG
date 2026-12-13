@@ -128,6 +128,7 @@ public import TDCSG.CriticalRadius.PlaneReturnMotion
 public import TDCSG.CriticalRadius.PlaneReturns
 public import TDCSG.CriticalRadius.PositiveReturns
 public import TDCSG.CriticalRadius.PositiveWalk
+public import TDCSG.CriticalRadius.PreferredLimits
 public import TDCSG.CriticalRadius.PreferredSwitch
 public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
@@ -216,6 +217,8 @@ public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.SyncCosets
 public import TDCSG.CriticalRadius.SyncGenerators
+public import TDCSG.CriticalRadius.SyncLimits
+public import TDCSG.CriticalRadius.SyncPatch
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.ThinAnnulus
 public import TDCSG.CriticalRadius.ThreeReflections
