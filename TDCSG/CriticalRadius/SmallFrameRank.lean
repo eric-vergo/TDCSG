@@ -23,7 +23,8 @@ open scoped Real
 
 namespace TDCSG.CriticalRadius
 
-private theorem reachableFrame_rotation_pow {n : ℕ} {r : ℝ} {p c : ℂ}
+/-- All powers of a rotation about an active center are reachable frames. -/
+theorem reachableFrame_rotation_pow {n : ℕ} {r : ℝ} {p c : ℂ}
     (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) (hp : p ∈ closedBall c r) (k : ℕ) :
     ReachableFrame n r p (Letter.factor n .a ^ k, c - Letter.factor n .a ^ k * c) := by
   let w := Letter.factor n .a

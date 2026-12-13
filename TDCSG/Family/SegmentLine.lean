@@ -25,7 +25,9 @@ open scoped Real
 
 namespace TDCSG.Family
 
-private theorem exists_direction_of_not_hasSmallFrameBasis {n : ℕ} {R : ℝ} {x : ℂ}
+/-- When small shifts fail to span the plane, the sufficiently short ones all lie
+along a common unit direction. -/
+theorem exists_direction_of_not_hasSmallFrameBasis {n : ℕ} {R : ℝ} {x : ℂ}
     (hn : n ≠ 0) (hx : (orbit n n R R x).Infinite) (hb : ¬ HasSmallFrameBasis n R x) :
     ∃ (V : ℂ) (δ : ℝ), ‖V‖ = 1 ∧ 0 < δ ∧
       ∀ v : ℂ, FrameShift n R x v → ‖v‖ < δ → (v / V).im = 0 := by
@@ -44,7 +46,9 @@ private theorem exists_direction_of_not_hasSmallFrameBasis {n : ℕ} {R : ℝ} {
     rw [div_div_eq_mul_div, mul_div_right_comm, mul_im, h, ofReal_im]
     ring
 
-private theorem finite_switch_heights {n : ℕ} {R δ : ℝ} {x V : ℂ} {a c : ℕ → ℂ}
+/-- If small shifts are parallel to a fixed direction, the bounded positions of
+a switch walk with reachable translation frames have only finitely many heights. -/
+theorem finite_switch_heights {n : ℕ} {R δ : ℝ} {x V : ℂ} {a c : ℕ → ℂ}
     (hδ : 0 < δ) (hdir : ∀ v : ℂ, FrameShift n R x v → ‖v‖ < δ → (v / V).im = 0)
     (hc : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (ha : ∀ i, dist x (a i) ≤ R) (hf : ∀ i, ReachableFrame n R x (1, c i - a i)) :
