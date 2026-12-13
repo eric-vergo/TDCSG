@@ -41,7 +41,7 @@ critical-radius algebraicity remains open. Finite isolation is proved at the
 known critical radii for chord seeds at orders five and ten and the boundary
 seeds at orders eight and twelve. In each certificate two active word paths
 give antipodal contact tests at the seed, forcing its uniqueness.
-[Enclosing disk](../TDCSG/CriticalRadius/EnclosingDisk.lean) · [Algebraic contacts](../TDCSG/CriticalRadius/AlgebraicContacts.lean) · [Finite isolation examples](../TDCSG/Family/IsolatedExamples.lean)
+[Enclosing disk](../TDCSG/CriticalRadius/EnclosingDisk.lean) · [Algebraic contacts](../TDCSG/CriticalRadius/AlgebraicContacts.lean) · [Finite isolation examples](../TDCSG/Family/IsolatedExamples.lean) · [Accumulation of isolation radii](isolation-radii.md)
 
 If some radius gives an infinite group, the critical radius is attained and
 has an infinite orbit. At this radius every infinite-orbit point $p$ is
