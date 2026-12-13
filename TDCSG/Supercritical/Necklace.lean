@@ -68,7 +68,8 @@ private theorem vertex (hn : 5 ≤ n) (k : ℕ) :
   push_cast
   ring
 
-private theorem first (hn : 5 ≤ n) :
+/-- The first clockwise turn sends the upper corner to the lower corner. -/
+theorem necklacePoint_first (hn : 5 ≤ n) :
     (rotation n leftCenter)^[1] (necklacePoint n) = -necklacePoint n := by
   have h := vertex hn 1
   norm_num only [Nat.cast_one, show (1 : ℝ) - 2 * 1 = -1 by norm_num, neg_one_mul,
@@ -129,10 +130,12 @@ private theorem right_dist (hn : 5 ≤ n) {k : ℕ} (hk : 2 ≤ k) (hkn : k < n)
 private theorem upper_mem (hn : 5 ≤ n) : necklacePoint n ∈ necklaceLeft n :=
   ⟨⟨0, by omega⟩, rfl⟩
 
-private theorem lower_mem (hn : 5 ≤ n) : -necklacePoint n ∈ necklaceLeft n :=
-  ⟨⟨1, by omega⟩, first hn⟩
+/-- The lower corner belongs to the left polygon. -/
+theorem necklacePoint_neg_mem_left (hn : 5 ≤ n) : -necklacePoint n ∈ necklaceLeft n :=
+  ⟨⟨1, by omega⟩, necklacePoint_first hn⟩
 
-private theorem own {x : ℂ} (hn : 5 ≤ n) (hx : x ∈ necklaceLeft n) :
+/-- The left polygon has constant distance from its centre. -/
+theorem necklaceLeft_dist {x : ℂ} (hn : 5 ≤ n) (hx : x ∈ necklaceLeft n) :
     dist x leftCenter = (Real.cos (π / n))⁻¹ := by
   obtain ⟨k, rfl⟩ := hx
   exact left_dist hn _
@@ -146,7 +149,7 @@ private theorem opposite {x : ℂ} (hn : 5 ≤ n) (hx : x ∈ necklaceLeft n) :
   right
   by_cases hk : k.val = 1
   · left
-    simpa only [hk] using (first hn)
+    simpa only [hk] using (necklacePoint_first hn)
   · exact .inr (right_dist hn (by omega) k.isLt)
 
 private theorem reflect (x : ℂ) : dist (-x) rightCenter = dist x leftCenter := by
@@ -160,7 +163,7 @@ private theorem reflect' (x : ℂ) : dist (-x) leftCenter = dist x rightCenter :
 private theorem vertex_inj (hn : 5 ≤ n) :
     Function.Injective (fun k : Fin n ↦ (rotation n leftCenter)^[k.val] (necklacePoint n)) := by
   have hq : necklacePoint n - leftCenter ≠ 0 := by
-    rw [← norm_ne_zero_iff, ← dist_eq_norm, own hn (upper_mem hn)]
+    rw [← norm_ne_zero_iff, ← dist_eq_norm, necklaceLeft_dist hn (upper_mem hn)]
     exact (inv_pos.mpr (cos_pos hn)).ne'
   have hu : IsPrimitiveRoot (exp (-(2 * π * I / n))) n := by
     rw [exp_neg]
@@ -180,17 +183,17 @@ private theorem count (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ < necklaceRa
       rcases opposite hn hx with h | h | h
       · exact .inl h
       · exact .inr h
-      · rw [reflect, own hn hy] at h
+      · rw [reflect, necklaceLeft_dist hn hy] at h
         exact absurd h hs.not_ge
     · rintro (rfl | h)
-      · exact ⟨upper_mem hn, _, lower_mem hn, neg_neg _⟩
+      · exact ⟨upper_mem hn, _, necklacePoint_neg_mem_left hn, neg_neg _⟩
       · rw [mem_singleton_iff] at h
         exact h ▸ (show -necklacePoint n ∈ necklaceLeft n ∩ Neg.neg '' necklaceLeft n from
-          ⟨lower_mem hn, _, upper_mem hn, rfl⟩)
+          ⟨necklacePoint_neg_mem_left hn, _, upper_mem hn, rfl⟩)
   have hnq : necklacePoint n ≠ -necklacePoint n := by
     intro he
     have h : (⟨0, by omega⟩ : Fin n) = ⟨1, by omega⟩ :=
-      vertex_inj hn (he.trans (first hn).symm)
+      vertex_inj hn (he.trans (necklacePoint_first hn).symm)
     exact Nat.zero_ne_one (congrArg Fin.val h)
   have hc : (necklaceLeft n).ncard = n := by
     unfold necklaceLeft
@@ -221,7 +224,7 @@ private theorem rotation_closed (hn : 5 ≤ n) (hr : r < necklaceRadius n) {x : 
   rcases hx with h | ⟨y, hy, rfl⟩
   · exact h
   rcases opposite hn hy with rfl | rfl | he
-  · exact lower_mem hn
+  · exact necklacePoint_neg_mem_left hn
   · simpa using upper_mem hn
   · rw [leftDisk, mem_closedBall, reflect'] at hd
     exact absurd (he.trans hd) hr.not_ge
@@ -254,10 +257,10 @@ private theorem necklace_sub (hn : 5 ≤ n) (hr : r < necklaceRadius n) :
 private theorem necklace_sup (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ ≤ r) :
     necklaceLeft n ∪ Neg.neg '' necklaceLeft n ⊆ orbit n n r r (necklacePoint n) := by
   have hA : necklacePoint n ∈ leftDisk r := by
-    rw [leftDisk, mem_closedBall, own hn (upper_mem hn)]
+    rw [leftDisk, mem_closedBall, necklaceLeft_dist hn (upper_mem hn)]
     exact hs
   have hB : -necklacePoint n ∈ rightDisk r := by
-    rw [rightDisk, mem_closedBall, reflect, own hn (upper_mem hn)]
+    rw [rightDisk, mem_closedBall, reflect, necklaceLeft_dist hn (upper_mem hn)]
     exact hs
   have hleft : necklaceLeft n ⊆ orbit n n r r (necklacePoint n) := by
     rintro _ ⟨k, rfl⟩
@@ -277,7 +280,7 @@ private theorem necklace_sup (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ ≤ r
   rw [← he, ← iterate_diskRotation_of_mem hB]
   exact (show MapsTo (genB n r) (orbit n n r r (necklacePoint n)) _ from
     fun _ h ↦ apply_mem_orbit (permB_mem_GG n n r r) h).iterate k.val
-      (hleft (lower_mem hn))
+      (hleft (necklacePoint_neg_mem_left hn))
 
 end Necklace
 
@@ -300,11 +303,11 @@ theorem necklace_avoids_boundary (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ <
     dist x leftCenter ≠ r ∧ dist x rightCenter ≠ r := by
   have ha {y : ℂ} (hy : y ∈ necklaceLeft n) :
       dist y leftCenter ≠ r ∧ dist y rightCenter ≠ r := by
-    refine ⟨((own hn hy).trans_lt hs).ne, ?_⟩
+    refine ⟨((necklaceLeft_dist hn hy).trans_lt hs).ne, ?_⟩
     rcases opposite hn hy with rfl | rfl | h
-    · rw [← reflect', own hn (lower_mem hn)]
+    · rw [← reflect', necklaceLeft_dist hn (necklacePoint_neg_mem_left hn)]
       exact hs.ne
-    · rw [reflect, own hn (upper_mem hn)]
+    · rw [reflect, necklaceLeft_dist hn (upper_mem hn)]
       exact hs.ne
     · exact (hr.trans_le h).ne'
   rcases necklace_sub hn hr hx with h | ⟨y, hy, rfl⟩
@@ -312,21 +315,22 @@ theorem necklace_avoids_boundary (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ <
   · rw [reflect', reflect]
     exact (ha hy).symm
 
-private theorem inner_five : (Real.cos (π / (5 : ℕ)))⁻¹ = √5 - 1 := by
+/-- The common circumradius of the pentagons. -/
+theorem necklace_inner_five : (Real.cos (π / (5 : ℕ)))⁻¹ = √5 - 1 := by
   rw [Nat.cast_ofNat, Real.cos_pi_div_five]
   field_simp
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
 
 /-- The exact fivefold outer radius of the necklace. -/
 theorem necklaceRadius_five : necklaceRadius 5 = 2 * √(4 - √5) := by
-  rw [necklaceRadius, inner_five, Nat.cast_ofNat, Real.sin_sq_eq_half_sub,
+  rw [necklaceRadius, necklace_inner_five, Nat.cast_ofNat, Real.sin_sq_eq_half_sub,
     Real.cos_two_mul, Real.cos_pi_div_five,
     show (√5 - 1) ^ 2 + 16 * (1 / 2 - (2 * ((1 + √5) / 4) ^ 2 - 1) / 2) =
         2 ^ 2 * (4 - √5) by nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)],
     Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
 
 private theorem inner_five_lt_critical : (Real.cos (π / (5 : ℕ)))⁻¹ < criticalRadius 5 := by
-  rw [inner_five, CriticalRadius.criticalRadius_five, Real.goldenRatio]
+  rw [necklace_inner_five, CriticalRadius.criticalRadius_five, Real.goldenRatio]
   apply Real.lt_sqrt_of_sq_lt
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5), Real.sqrt_nonneg 5]
 
@@ -350,9 +354,9 @@ theorem five_coexistence (h : criticalRadius 5 ≤ r) (hr : r < necklaceRadius 5
   refine ⟨CriticalRadius.infinite_orbit_zero_five (CriticalRadius.criticalRadius_five ▸ h), ?_⟩
   have hf := (necklace_orbit (n := 5) le_rfl hs.le hr).2.2
   obtain ⟨δ, hδ, N, hN⟩ := exists_pos_encard_orbit_le_of_finite hf
-  have hl := own (n := 5) le_rfl (upper_mem le_rfl)
+  have hl := necklaceLeft_dist (n := 5) le_rfl (upper_mem le_rfl)
   have hb : dist (necklacePoint 5) rightCenter = (Real.cos (π / (5 : ℕ)))⁻¹ :=
-    (reflect' _).symm.trans (own le_rfl (lower_mem le_rfl))
+    (reflect' _).symm.trans (necklaceLeft_dist le_rfl (necklacePoint_neg_mem_left le_rfl))
   let ε := min δ (r - (Real.cos (π / (5 : ℕ)))⁻¹)
   have he : 0 < ε := lt_min hδ (sub_pos.mpr hs)
   refine ⟨ε, he, ?_, ?_⟩
@@ -382,8 +386,9 @@ theorem necklace_not_allInfinite (hn : 5 ≤ n) (hs : (Real.cos (π / n))⁻¹ <
     (hr : r < necklaceRadius n) (D : Set ℂ)
     (hD : D = closedUnion r ∨ D = openUnion r ∨ D = overlap r) :
     ¬ AllInfinite n n r D := by
-  have hl := (own hn (upper_mem hn)).trans_lt hs
-  have hb := (reflect' (necklacePoint n)).symm.trans_lt ((own hn (lower_mem hn)).trans_lt hs)
+  have hl := (necklaceLeft_dist hn (upper_mem hn)).trans_lt hs
+  have hb := (reflect' (necklacePoint n)).symm.trans_lt
+    ((necklaceLeft_dist hn (necklacePoint_neg_mem_left hn)).trans_lt hs)
   have hq : necklacePoint n ∈ D := by
     rcases hD with rfl | rfl | rfl
     · exact .inl (mem_closedBall.mpr hl.le)

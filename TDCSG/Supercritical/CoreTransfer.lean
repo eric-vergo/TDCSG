@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra
 module
 
 public import TDCSG.Supercritical.Existence
+public import TDCSG.CriticalRadius.StrictOrbit
 import TDCSG.CriticalRadius.BoundaryFreeOrbit
 import Mathlib.Analysis.Normed.Module.Convex
 
@@ -21,7 +22,8 @@ open Set Metric TDCSG.CriticalRadius
 
 namespace TDCSG.Supercritical
 
-private theorem dense_strict_eq (n : ℕ) (hn : n ≠ 0) (s : ℝ) :
+/-- A dense set of seeds can realize every endpoint by strictly interior turns. -/
+theorem dense_strict_eq (n : ℕ) (hn : n ≠ 0) (s : ℝ) :
     Dense {x | strictOrbit n s x = orbit n n s s x} := by
   let A := {a : ℂ | IsAlgebraic ℚ a}
   let : Countable A := (Algebraic.countable ℚ ℂ).to_subtype
