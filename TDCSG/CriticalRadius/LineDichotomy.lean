@@ -485,24 +485,22 @@ theorem dense_no_finite_line_switch_walk_of_isOpen {n : ℕ} (hn : n ≠ 0) {U :
   rw [interior_realAffineLine] at hsub
   exact hne.ne_empty (eq_empty_of_subset_empty hsub)
 
-/-- A nonempty relatively open target in a minimal compact restriction receives two
-distinct translates with the same nonzero linear part from all points of some
-nonempty relatively open source. -/
-theorem exists_equal_multiplier_affine_pair_on_open_patch {n : ℕ} (hn : n ≠ 0) {r : ℝ}
-    {K U : Set ℂ} (hK : IsCompact K) (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
-    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
-    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) :
-    ∃ (d b c : ℂ) (W : Set ℂ), d ≠ 0 ∧ b ≠ c ∧ IsOpen W ∧ (K ∩ W).Nonempty ∧
+private theorem exists_equal_multiplier_affine_pair_on_open_patch_of_separates
+    {n : ℕ} (hn : n ≠ 0) {r : ℝ} {K U : Set ℂ} (hK : IsCompact K)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) {P : ℂ → Prop}
+    (hsep : ∀ {p z : ℂ} {ε : ℝ}, p ∈ K → z ∈ K → 0 < ε →
+      ∀ d : ↑(restrictedOrbit n r K p ∩ ball z ε) → ℂ, (∀ x, d x ∈ nthRootsFinset n 1) →
+        ∃ x y, d x = d y ∧ P ((x : ℂ) - (y : ℂ))) :
+    ∃ (d b c : ℂ) (W : Set ℂ), d ≠ 0 ∧ P (b - c) ∧ IsOpen W ∧ (K ∩ W).Nonempty ∧
       ∀ p ∈ K ∩ W, b + d * p ∈ K ∩ U ∧ c + d * p ∈ K ∩ U := by
   classical
   obtain ⟨z, hzK, hzU⟩ := hne
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds hzU)
   let B := closedBall z (ε / 2)
   have hBU : B ⊆ U := (closedBall_subset_ball (half_lt_self hε)).trans hball
-  have hballne : (K ∩ ball z (ε / 2)).Nonempty := ⟨z, hzK, mem_ball_self (half_pos hε)⟩
   let D : Set ℂ := nthRootsFinset n (1 : ℂ)
   let A : Set ℂ := {v | IsAlgebraic ℚ v}
-  let T : Set (ℂ × ℂ × ℂ) := {v | v.1 ∈ D ∧ v.2.1 ∈ A ∧ v.2.2 ∈ A ∧ v.2.1 ≠ v.2.2}
+  let T : Set (ℂ × ℂ × ℂ) := {v | v.1 ∈ D ∧ v.2.1 ∈ A ∧ v.2.2 ∈ A ∧ P (v.2.1 - v.2.2)}
   have hA : A.Countable := Algebraic.countable ℚ ℂ
   have hD : D.Countable := (Finset.finite_toSet _).countable
   have hT : T.Countable := by
@@ -517,34 +515,107 @@ theorem exists_equal_multiplier_affine_pair_on_open_patch {n : ℕ} (hn : n ≠ 
   have hcover : K ⊆ ⋃ v ∈ T, F v := by
     intro p hp
     let S := restrictedOrbit n r K p ∩ ball z (ε / 2)
-    have hS : S.Infinite :=
-      infinite_restrictedOrbit_inter_of_isOpen hK hmin (hinf p hp) isOpen_ball hballne
     have hcode (x : S) : ∃ d ∈ D, ∃ b, b ∈ A ∧ (x : ℂ) = b + d * p :=
       exists_algebraic_affine_of_restrictedReach hn x.2.1
     choose d hd b hb he using hcode
-    have hpair : ∃ x y : S, d x = d y ∧ x ≠ y := by
-      by_contra! h
-      have hs : Finite S := Finite.of_injective (fun x : S ↦ (⟨d x, hd x⟩ : D))
-        (fun x y hxy ↦ h x y (congrArg Subtype.val hxy))
-      exact hS (Set.finite_coe_iff.mp hs)
-    obtain ⟨x, y, hxy, hne'⟩ := hpair
-    have hbne : b x ≠ b y := by
-      intro h
-      apply hne'
-      apply Subtype.ext
-      rw [he, he, h, hxy]
+    obtain ⟨x, y, hxy, hsep'⟩ := hsep hp hzK (half_pos hε) d hd
+    have hsep'' : P (b x - b y) := by
+      have heq : (x : ℂ) - (y : ℂ) = b x - b y := by
+        rw [he x, he y, hxy]
+        ring
+      exact heq ▸ hsep'
     have hxB : b x + d x * p ∈ K ∩ B := by
       rw [← he]
       exact ⟨RestrictedReach.mem x.2.1, ball_subset_closedBall x.2.2⟩
     have hyB : b y + d x * p ∈ K ∩ B := by
       rw [hxy, ← he]
       exact ⟨RestrictedReach.mem y.2.1, ball_subset_closedBall y.2.2⟩
-    exact mem_iUnion₂.mpr ⟨(d x, b x, b y), ⟨hd x, hb x, hb y, hbne⟩, hxB, hyB⟩
+    exact mem_iUnion₂.mpr ⟨(d x, b x, b y), ⟨hd x, hb x, hb y, hsep''⟩, hxB, hyB⟩
   obtain ⟨v, hv, W, hW, hWne, hWF⟩ :=
     exists_open_patch_of_countable_closed_cover hK ⟨z, hzK⟩ hT (fun v _ ↦ hF v) hcover
   refine ⟨v.1, v.2.1, v.2.2, W, ne_zero_of_mem_nthRootsFinset one_ne_zero hv.1,
     hv.2.2.2, hW, hWne, fun p hp ↦ ?_⟩
   have h := hWF hp
   exact ⟨⟨h.1.1, hBU h.1.2⟩, ⟨h.2.1, hBU h.2.2⟩⟩
+
+/-- If a minimal compact restriction has no finite line cover, pairs of affine
+hits of an open patch can be chosen with displacements transverse to any fixed
+nonzero direction. -/
+theorem exists_equal_multiplier_affine_pair_transverse_on_open_patch
+    {n : ℕ} (hn : n ≠ 0) {r : ℝ} {K U : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) (hKline : ¬ CoveredByLines K) {v : ℂ}
+    (hv : v ≠ 0) :
+    ∃ (d b c : ℂ) (W : Set ℂ), d ≠ 0 ∧ ((b - c) / v).im ≠ 0 ∧
+      IsOpen W ∧ (K ∩ W).Nonempty ∧
+      ∀ p ∈ K ∩ W, b + d * p ∈ K ∩ U ∧ c + d * p ∈ K ∩ U := by
+  classical
+  apply exists_equal_multiplier_affine_pair_on_open_patch_of_separates hn (r := r) hK hU hne
+    (P := fun a ↦ (a / v).im ≠ 0)
+  intro p z ε hp hz hε d hd
+  let S := restrictedOrbit n r K p ∩ ball z ε
+  by_contra! h
+  have hdf : (range d).Finite :=
+    (Finset.finite_toSet (nthRootsFinset n (1 : ℂ))).subset (range_subset_iff.mpr hd)
+  let I := ↥(range d)
+  let : Finite I := hdf.to_subtype
+  let x (k : I) : S := k.2.choose
+  have hx (k : I) : d (x k) = k := k.2.choose_spec
+  let line (k : I) : ℂ × ℂ := (x k, v)
+  let T := range line
+  have hT : T.Finite := finite_range _
+  have hS : S ⊆ ⋃ l ∈ T, realAffineLine l := by
+    intro w hw
+    let a : S := ⟨w, hw⟩
+    let j : I := ⟨d a, mem_range_self a⟩
+    refine mem_iUnion₂.mpr ⟨line j, mem_range_self j, ?_⟩
+    rw [realAffineLine_eq_of_ne_zero (line j) hv]
+    exact h a (x j) (hx j).symm
+  have hclosed : IsClosed (⋃ l ∈ T, realAffineLine l) :=
+    hT.isClosed_biUnion fun l _ ↦ isClosed_realAffineLine l
+  have hdense : K ∩ ball z ε ⊆ closure S := by
+    intro q hq
+    apply _root_.mem_closure_iff.mpr
+    intro W hW hqW
+    have hne' : (K ∩ (ball z ε ∩ W)).Nonempty := ⟨q, hq.1, hq.2, hqW⟩
+    obtain ⟨y, hy, hyB, hyW⟩ := (infinite_restrictedOrbit_inter_of_isOpen hK hmin
+      (hinf p hp) (isOpen_ball.inter hW) hne').nonempty
+    exact ⟨y, hyW, hy, hyB⟩
+  have hcover : K ∩ ball z ε ⊆ ⋃ l ∈ T, realAffineLine l :=
+    hdense.trans (closure_minimal hS hclosed)
+  apply hKline (coveredByLines_of_covered_open_patch hn hK hinf hmin
+    isOpen_ball ⟨z, hz, mem_ball_self hε⟩ ?_)
+  refine ⟨hT.toFinset, fun q hq ↦ ?_⟩
+  obtain ⟨l, hl, t, ht⟩ := mem_iUnion₂.mp (hcover hq)
+  exact ⟨l, hT.mem_toFinset.mpr hl, t, ht.symm⟩
+
+/-- A nonempty relatively open target in a minimal compact restriction receives two
+distinct translates with the same nonzero linear part from all points of some
+nonempty relatively open source. -/
+theorem exists_equal_multiplier_affine_pair_on_open_patch {n : ℕ} (hn : n ≠ 0) {r : ℝ}
+    {K U : Set ℂ} (hK : IsCompact K) (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) :
+    ∃ (d b c : ℂ) (W : Set ℂ), d ≠ 0 ∧ b ≠ c ∧ IsOpen W ∧ (K ∩ W).Nonempty ∧
+      ∀ p ∈ K ∩ W, b + d * p ∈ K ∩ U ∧ c + d * p ∈ K ∩ U := by
+  classical
+  have hsep {p z : ℂ} {ε : ℝ} (hp : p ∈ K) (hz : z ∈ K) (hε : 0 < ε)
+      (d : ↑(restrictedOrbit n r K p ∩ ball z ε) → ℂ)
+      (hd : ∀ x, d x ∈ nthRootsFinset n 1) :
+      ∃ x y, d x = d y ∧ (x : ℂ) - (y : ℂ) ≠ 0 := by
+    let S := restrictedOrbit n r K p ∩ ball z ε
+    have hS : S.Infinite :=
+      infinite_restrictedOrbit_inter_of_isOpen hK hmin (hinf p hp)
+        isOpen_ball ⟨z, hz, mem_ball_self hε⟩
+    by_contra! h
+    have hs : Finite S :=
+      Finite.of_injective (fun x : S ↦ (⟨d x, hd x⟩ : ↥(nthRootsFinset n (1 : ℂ))))
+        (fun x y hxy ↦ Subtype.ext (sub_eq_zero.mp (h x y (congrArg Subtype.val hxy))))
+    exact hS (Set.finite_coe_iff.mp hs)
+  obtain ⟨d, b, c, W, hd, hbc, hW, hWne, hWB⟩ :=
+    exists_equal_multiplier_affine_pair_on_open_patch_of_separates hn (r := r) hK hU hne
+      (P := fun a ↦ a ≠ 0) hsep
+  exact ⟨d, b, c, W, hd, sub_ne_zero.mp hbc, hW, hWne, hWB⟩
 
 end TDCSG.CriticalRadius
