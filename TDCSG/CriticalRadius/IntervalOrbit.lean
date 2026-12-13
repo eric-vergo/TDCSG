@@ -141,7 +141,9 @@ private theorem linePoint_add_real (t a y : ℝ) :
   simp only [linePoint, Complex.ofReal_add]
   ring
 
-private theorem globalWord_translation_of_endpoints {a b : ℝ}
+/-- If a global word translates two distinct points by the same chart displacement,
+its action on the plane is that translation. -/
+theorem globalWord_translation_of_endpoints {a b : ℝ}
     (hn : n ≠ 0) (hV : V ≠ 0) (huv : u ≠ v)
     (hu : globalWord n word (V * linePoint (u + a) y) = V * linePoint (u + b) y)
     (hv : globalWord n word (V * linePoint (v + a) y) = V * linePoint (v + b) y) :
