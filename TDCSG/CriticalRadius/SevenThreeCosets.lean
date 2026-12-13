@@ -106,12 +106,15 @@ theorem four_le_card_dense_coset_cover_of_all_directions {a c : ℕ → ℂ} {k 
   simp only [Fintype.card_fin] at hbound
   omega
 
-private theorem exists_alternating_switch_walk_in_range {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+/-- An infinite-range order-seven switch walk admits an injective alternating walk with root
+directions and with all spatial positions in the range of the original walk. -/
+theorem exists_injective_alternating_switch_walk_in_range {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
-    ∃ (x y : ℕ → ℂ) (k : ℕ → Fin 7), (range x).Infinite ∧ (range x ⊆ range a) ∧
+    ∃ (x y : ℕ → ℂ) (k : ℕ → Fin 7), Function.Injective (fun i ↦ (x i, y i)) ∧
+      (range x).Infinite ∧ (range x ⊆ range a) ∧
       (∀ i, y i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧ (∀ i, y (i + 1) ≠ y i) ∧
       (∀ i, dist p (x i) ≤ r) ∧
       (∀ i, x (i + 1) - x i = (y (i + 1) - y i) * ζ ^ (k i : ℕ)) := by
@@ -141,7 +144,9 @@ private theorem exists_alternating_switch_walk_in_range {r : ℝ} {p : ℂ} {a c
     intro he
     have hxe : x (i + 1) = x i := by simpa [he, sub_eq_zero] using hdir i
     exact Nat.succ_ne_self i (hxyinj (Prod.ext hxe he))
-  exact ⟨x, y, k, hxinf, by rintro _ ⟨i, rfl⟩; exact ⟨j i, (hj i).1⟩, hy, hswitch, hx, hdir⟩
+  refine ⟨x, y, k, hxyinj, hxinf, ?_, hy, hswitch, hx, hdir⟩
+  rintro _ ⟨i, rfl⟩
+  exact ⟨j i, (hj i).1⟩
 
 /-- At radii at most `1.7`, a finite cover of an infinite-range order-seven switch walk by
 translates of a dense subgroup with a proper integer height needs at least four representatives. -/
@@ -154,8 +159,8 @@ theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     4 ≤ A.card := by
-  obtain ⟨x, y, k, hxinf, hsub, hy, hswitch, hx, hdir⟩ :=
-    exists_alternating_switch_walk_in_range hinf hcenter hactive hstep
+  obtain ⟨x, y, k, -, hxinf, hsub, hy, hswitch, hx, hdir⟩ :=
+    exists_injective_alternating_switch_walk_in_range hinf hcenter hactive hstep
   have hxcoset (i : ℕ) : ∃ b ∈ A, x i - b ∈ H := by
     obtain ⟨j, hj⟩ := hsub (mem_range_self i)
     exact hj ▸ hcoset j
@@ -164,12 +169,14 @@ theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {
   exact four_le_card_dense_coset_cover_of_all_directions h hproper hxcoset hy hswitch hdir
     (range_eq_univ.1 hrange)
 
-private theorem four_le_encard_of_card_coset_covers {a : ℕ → ℂ} {H : AddSubgroup ℂ}
-    (hcard : ∀ A : Finset ℂ, (∀ i, ∃ b ∈ A, a i - b ∈ H) → 4 ≤ A.card) :
-    4 ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
+/-- A lower bound on the number of representatives in every finite coset cover is also a
+lower bound on the cardinality of the walk's image in the quotient. -/
+theorem le_encard_of_le_card_coset_covers {m : ℕ} {a : ℕ → ℂ} {H : AddSubgroup ℂ}
+    (hcard : ∀ A : Finset ℂ, (∀ i, ∃ b ∈ A, a i - b ∈ H) → m ≤ A.card) :
+    (m : ENat) ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
   classical
   let Q := range fun i ↦ (a i : ℂ ⧸ H)
-  change 4 ≤ Q.encard
+  change (m : ENat) ≤ Q.encard
   by_cases hQ : Q.Finite
   · choose b hb using fun q : ℂ ⧸ H ↦ QuotientAddGroup.mk_surjective q
     let A := hQ.toFinset.image b
@@ -190,7 +197,7 @@ theorem four_le_encard_switch_cosets {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     4 ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
-  exact four_le_encard_of_card_coset_covers fun A hcoset ↦
+  exact le_encard_of_le_card_coset_covers (m := 4) fun _ hcoset ↦
     four_le_card_dense_coset_cover h hdense hproper hr hinf hcoset hcenter hactive hstep
 
 /-- At radius at most `1.6236`, a finite cover of an infinite-range order-seven switch walk
@@ -204,8 +211,8 @@ theorem four_le_card_switch_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     4 ≤ A.card := by
-  obtain ⟨x, y, k, hxinf, hsub, hy, hswitch, hx, hdir⟩ :=
-    exists_alternating_switch_walk_in_range hinf hcenter hactive hstep
+  obtain ⟨x, y, k, -, hxinf, hsub, hy, hswitch, hx, hdir⟩ :=
+    exists_injective_alternating_switch_walk_in_range hinf hcenter hactive hstep
   have hxcoset (i : ℕ) : ∃ b ∈ A, x i - b ∈ H := by
     obtain ⟨j, hj⟩ := hsub (mem_range_self i)
     exact hj ▸ hcoset j
@@ -223,7 +230,7 @@ theorem four_le_encard_switch_cosets_of_radius_le {r : ℝ} {p : ℂ} {a c : ℕ
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     4 ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
-  exact four_le_encard_of_card_coset_covers fun A hcoset ↦
+  exact le_encard_of_le_card_coset_covers (m := 4) fun _ hcoset ↦
     four_le_card_switch_coset_cover h hproper hr hinf hcoset hcenter hactive hstep
 
 /-- At the order-seven critical radius, an infinite-range switch walk visits at least four
