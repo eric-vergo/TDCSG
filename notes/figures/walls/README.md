@@ -1,4 +1,4 @@
-# Fivefold walls in seven paired plates
+# Fivefold walls in ten paired plates
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -7,8 +7,9 @@ in the disk. A literal word can expose part of a transported circle, and
 a switch budget gives a finite set of possible test centers. The plates
 follow these two questions from one short word to the decagonal acceptance
 window, the four-phase limit of the full observable pattern, and Penrose
-vertices recovered at a different observer. The final plate finds the
-sharp contact radius for simple walks on the two middle Penrose levels.
+vertices recovered at a different observer. The last four plates trace
+the contact and covering thresholds, then compare what paired fold
+coordinates and disk orbits retain.
 
 The SVGs open offline. The generator compares distances, budgets and
 window memberships exactly. Rendering uses approximate coordinates.
@@ -224,6 +225,84 @@ centers, the alternating weights, the 17 unit steps, membership
 at both shifts $\pm1/101$, and strict clearance at the
 illustrated radius-one contact using exact arithmetic.
 
+## 8. The vertices cover the plane
+
+![The all-vertex disk covering drawn over Penrose rhombs, beside the thick-rhomb circumcenter and disk-model thresholds](08-covering.svg)
+
+Use the even one-sided patch from plate 6. The dark field is clipped
+to $|z|\le6$ in unit-edge coordinates. It includes disks of radius
+$\tau=1/\varphi$ at every vertex whose disk can enter the field, since
+$6+\tau<8$. A rhomb meeting the field has all its vertices in $|z|\le8$.
+The gold point is the circumcenter of one acute triangle of a thick rhomb.
+
+In the redraw on white, the tile edge has length $s$. Write $A$ for the
+acute base, $B,C$ for its neighboring corners and $D$ for the opposite
+corner. Then $c=A+((B-A)+(C-A))/(1+\varphi)$. The three distances from
+$c$ to $A,B,C$ are $s/\varphi$, and the distance to $D$ is $s$. The
+per-tile upper bound and separation from other tiles give the exact
+covering radius $s/\varphi$. The generator checks the four distances
+and that no vertex in its enumerated patch is closer. A closer vertex
+would have norm below $2+\tau<8$ in the displayed unit-edge patch.
+[Covering upper bound](../../proofs/walls-rhomb-radius.md) · [Sharp hole](../../proofs/walls-rhomb-hole.md)
+
+In source coordinates the edge length is $s=2$. The all-vertex disks
+cover at $2/\varphi$. The middle-layer chart domains cover at $2$.
+The interior disk group first becomes infinite at $R=\sqrt{3+\varphi}$.
+Complete chart coverage together with orbit agreement on every overlap
+holds from $S=2\sqrt{4-\sqrt5}$ onward.
+[Middle-layer covering](../../proofs/walls-deep-cover.md) · [First infinite radius](../../../TDCSG/CriticalRadius/Five.lean) · [Joint threshold](../../proofs/walls-fold-overlap.md)
+
+## 9. Five addresses, one disk
+
+![Five pentagonal arrays of code sites at weight-two vertices, beside their angular and radial realizations in the left disk](09-fold-code.svg)
+
+Let $h=(3,1,-2,-2,1)$ and let $a,b,c\in\{0,1,2,3,4\}$. The five bulk
+centers are $2P(h+e_a)$, with the common translation $2P(h)$ removed in
+the drawing. At center $a$, the angular site $(b,c)$ is displaced by
+$((c+1)/10)\zeta^b$. The five charts send their centers to $-1$ and retain
+the displacements. The geometry uses 125 distinct bulk points and 25
+distinct folded points. The gold marks trace the terms with logical
+symbol $j=2$ of the encoding $5^{-1/2}\sum_{i,j} x_j|i,i+j,i+2j\rangle$,
+with all three indices taken modulo five. Both versions fit in the
+left disk for $r\ge1/2$.
+[Code and charts](../../proofs/walls-fold-code.md)
+
+In the angular version, the address partial trace sums the five diagonal
+blocks in disk coordinates. Coherent access to the surviving pair can
+recover the entire logical density matrix. The actual left turn cycles
+the directions at each radius, so each orbit-invariant event in this
+realization has input-independent probability. A second partial trace,
+over direction, gives the radial matrix $I/5$.
+[Angular orbit and partial trace](../../../TDCSG/Walls/FoldCodeOrbit.lean)
+
+For the radial version, put the pair $(b,c)$ at displacement
+$(5b+c+1)/50$ along the positive real axis. The corresponding 25 actual
+orbits are distinct. Classical identification of an exact orbit label
+reads the logical populations. Coherent access to the chosen orbit-label
+basis recovers the full state. At $r\ge S$, each orbit is dense in the
+closed disk union and distances between distinct orbit sets are zero.
+The generator checks both bulk point sets, angular cycling, and the
+modulo-100 test for radial orbit separation with integer labels.
+[Radial orbits and recovery](../../proofs/walls-fold-radial.md)
+
+## 10. One point, two disk orbits
+
+![Two overlapping chart disks share an input, whose folded positions are the upper necklace corner and a point outside the necklace orbit](10-fold-overlap.svg)
+
+Use $a=h+e_3$ and $b=h+e_2$ from plate 9. The common input is
+$x=2P(a)+1+p$ for $p=i\tan(\pi/5)$. The two charts give $f_a(x)=p$
+and $f_b(x)=-\sqrt5\,p$. Both charts are valid at $r=2$, the illustrated
+radius. On the right, the two regular pentagons share $p$ and $-p$.
+Their eight distinct vertices form the entire orbit of $p$ whenever
+$2\le r<S$. Each vertex has distance $\sqrt5-1$ to the center of its own
+pentagon. The other folded output has squared distance $26-10\sqrt5$
+to either disk center, which excludes it from both pentagons' vertex sets.
+
+The generator uses $p=\tau(\zeta^2-\zeta^3)$ as an exact label and checks
+the chart values, distances, and eight vertices. At $r\ge S$ all chart
+overlaps agree in orbit. Below $2$ the chart domains fail to cover the
+plane. [Same-input obstruction and sharp threshold](../../proofs/walls-fold-overlap.md)
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
@@ -253,6 +332,8 @@ versus 61 motif occurrences in plate 4. Plate 5 reports the common
 count, four phase counts and the certified start of the full cycle.
 Plate 6 reports the vertex and rhomb counts and verifies the small
 boundary regression. Plate 7 checks the explicit walk and the
-radius-one contact. The clean diff checks
+radius-one contact. Plate 8 checks the thick-rhomb distances and witness.
+Plates 9 and 10 check the two code realizations and the overlap construction.
+The clean diff checks
 regeneration on the same toolchain and platform. The linked proofs
 establish the global results.

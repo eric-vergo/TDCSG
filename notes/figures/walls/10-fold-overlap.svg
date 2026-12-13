@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img">
+<title>One point, two disk orbits — The necklace detects the mismatch</title>
+<style>.title{font:34px Georgia,serif}.section{font:27px Georgia,serif}.note{font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.small{font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font:14px ui-monospace,monospace}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:2px}</style>
+<rect x="0.000000" y="0.000000" width="1200.000000" height="680.000000" fill="#eef1f3"/>
+<rect x="12.000000" y="12.000000" width="600.000000" height="656.000000" fill="#101c2c"/>
+<rect x="624.000000" y="12.000000" width="564.000000" height="656.000000" fill="#fff"/>
+<text x="42.000000" y="53.000000" class="eyebrow" fill="#85e8e1">FIVEFOLD WALLS  /  10</text>
+<text x="42.000000" y="96.000000" class="title" fill="#f5f9ff">One point, two disk orbits</text>
+<text x="42.000000" y="125.000000" class="small" fill="#b6c6d6">One overlap · two weight-two chart addresses · r = 2</text>
+<text x="656.000000" y="53.000000" class="eyebrow" fill="#067e78">GEOMETRY</text>
+<text x="656.000000" y="96.000000" class="section" fill="#19334a">The necklace detects the mismatch</text>
+<circle cx="291.501553" cy="461.641076" r="144.000000" fill='#85e8e1' fill-opacity='.15' stroke='#85e8e1' stroke-width='1.7'/>
+<circle cx="291.501553" cy="292.358924" r="144.000000" fill='#ffc875' fill-opacity='.15' stroke='#ffc875' stroke-width='1.7'/>
+<line x1="291.501553" y1="461.641076" x2="363.501553" y2="409.330014" stroke="#85e8e1" stroke-width="1.600000" />
+<line x1="291.501553" y1="292.358924" x2="363.501553" y2="409.330014" stroke="#ffc875" stroke-width="1.600000" />
+<circle cx="291.501553" cy="461.641076" r="4.300000" fill="#85e8e1"/>
+<circle cx="291.501553" cy="292.358924" r="4.300000" fill="#ffc875"/>
+<circle cx="363.501553" cy="409.330014" r="5.500000" fill="#f5f9ff"/>
+<text x="258.501553" y="480.641076" class="mono" fill="#85e8e1">2P(a)</text>
+<text x="258.501553" y="278.358924" class="mono" fill="#ffc875">2P(b)</text>
+<text x="374.501553" y="397.330014" class="mono" fill="#f5f9ff">x</text>
+<text x="42.000000" y="621.000000" class="small" fill="#b6c6d6">a = h + e₃, b = h + e₂ · coordinates translated by −2P(h)</text>
+<text x="656.000000" y="126.000000" class="small" fill="#52697c">Both charts land in the left disk. Here the disk radius is 2.</text>
+<circle cx="835.000000" cy="324.000000" r="136.000000" fill="none" stroke="#bdcbd4" stroke-width="1.100000"/>
+<circle cx="971.000000" cy="324.000000" r="136.000000" fill="none" stroke="#bdcbd4" stroke-width="1.100000"/>
+<polygon points='903.000000,274.595108 903.000000,373.404892 809.026311,403.938794 750.947378,324.000000 809.026311,244.061206' fill='#e1f4f1' stroke='#318d87' stroke-width='1.7'/>
+<polygon points='903.000000,373.404892 903.000000,274.595108 996.973689,244.061206 1055.052622,324.000000 996.973689,403.938794' fill='#fcf0e2' stroke='#b36f35' stroke-width='1.7'/>
+<circle cx="903.000000" cy="274.595108" r="3.500000" fill="#067e78"/>
+<circle cx="903.000000" cy="373.404892" r="3.500000" fill="#067e78"/>
+<circle cx="809.026311" cy="403.938794" r="3.500000" fill="#067e78"/>
+<circle cx="750.947378" cy="324.000000" r="3.500000" fill="#067e78"/>
+<circle cx="809.026311" cy="244.061206" r="3.500000" fill="#067e78"/>
+<circle cx="903.000000" cy="373.404892" r="3.500000" fill="#9b4b18"/>
+<circle cx="903.000000" cy="274.595108" r="3.500000" fill="#9b4b18"/>
+<circle cx="996.973689" cy="244.061206" r="3.500000" fill="#9b4b18"/>
+<circle cx="1055.052622" cy="324.000000" r="3.500000" fill="#9b4b18"/>
+<circle cx="996.973689" cy="403.938794" r="3.500000" fill="#9b4b18"/>
+<circle cx="835.000000" cy="324.000000" r="3.000000" fill="#19334a"/>
+<circle cx="971.000000" cy="324.000000" r="3.000000" fill="#19334a"/>
+<text x="812.000000" y="345.000000" class="mono" fill="#52697c">−1</text>
+<text x="964.000000" y="345.000000" class="mono" fill="#52697c">+1</text>
+<circle cx="903.000000" cy="274.595108" r="5.500000" fill="#067e78"/>
+<text x="913.000000" y="267.595108" class="mono" fill="#067e78">p</text>
+<text x="911.000000" y="390.404892" class="mono" fill="#52697c">−p</text>
+<line x1="909.000000" y1="432.472697" x2="940.000000" y2="419.472697" stroke="#a62d51" stroke-width="1.000000" />
+<circle cx="903.000000" cy="434.472697" r="5.500000" fill="#a62d51"/>
+<text x="946.000000" y="421.472697" class="mono" fill="#a62d51">−√5 p</text>
+<line x1="656.000000" y1="480.000000" x2="1156.000000" y2="480.000000" stroke="#d6e0e4" stroke-width="1.000000" />
+<text x="656.000000" y="509.000000" class="mono" fill="#067e78">f_a(x) = p = i tan(π/5)</text>
+<text x="912.000000" y="509.000000" class="mono" fill="#a62d51">f_b(x) = −√5 p</text>
+<text x="656.000000" y="541.000000" class="note" fill="#19334a">For 2 ≤ r &lt; S, the orbit of p is the eight necklace vertices.</text>
+<text x="656.000000" y="566.000000" class="small" fill="#52697c">The second output is farther from both centers than any</text>
+<text x="656.000000" y="586.000000" class="small" fill="#52697c">necklace vertex is from its own center.</text>
+<text x="656.000000" y="626.000000" class="note" fill="#19334a">Every overlap agrees in orbit once r ≥ S = 2√(4 − √5).</text>
+</svg>

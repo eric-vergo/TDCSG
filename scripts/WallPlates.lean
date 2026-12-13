@@ -582,7 +582,7 @@ def penrosePlate (large even odd closed : Array Label) (tiles : Array Rhomb) : S
   return frame "06" "Rhombs from four observations" "Observer 9 · stages 12–15 · closed disk of radius 8"
     "A boundary decides the small patch" left right
 
-def checkPenrose : IO String := do
+def checkPenrose : IO (String × Array Label × Array Rhomb) := do
   let base := boundedLabels 16 6 10
   let windows := (#[1,2,-2,-1] : Array Int).flatMap (fun w ↦ boundedLabels 8 3 5 w)
   let positive := pentagonPatch windows 1
@@ -618,7 +618,7 @@ def checkPenrose : IO String := do
     for j in [i+1:tiles.size] do
       check (disjointInteriors tiles[i]! tiles[j]!) s!"Rhomb interiors overlap at {i}, {j}"
   IO.println s!"Rhombs in radius eight: {(tiles.filter (·.thin)).size} thin, {(tiles.filter (fun t ↦ !t.thin)).size} thick"
-  return penrosePlate displayed even odd raw tiles
+  return (penrosePlate displayed even odd raw tiles, displayed, tiles)
 
 /-- Relative coordinates of the ordered middle-layer walk. -/
 def ringWalk : Array Label :=
@@ -715,6 +715,235 @@ def checkRing : IO String := do
   return frame "07" "The last contact disappears" "18 sites · two middle levels · follow the arrows"
     "The sharp contact radius" left right
 
+def polygon (points : Array Point) (style : String) : String :=
+  let xy := points.toList.map fun (x,y) ↦ s!"{x},{y}"
+  s!"<polygon points='{String.intercalate " " xy}' {style}/>\n"
+
+/-- The thick-rhomb circumcenter is A + (1-τ)(D-A), where D is opposite A. -/
+def thickCircumcenter (tile : Rhomb) : Label :=
+  let a := tile.corners[0]!
+  let diagonal := diff tile.corners[2]! a
+  add a (diff diagonal (step diagonal))
+
+def coveringProof : String := Id.run do
+  let v : View := ⟨771, 271, 148⟩
+  let u := ((pi/5).cos, -(pi/5).sin)
+  let w := (u.1, -u.2)
+  let a := v.place (0,0)
+  let b := v.place u
+  let d := v.place (u.1+w.1,0)
+  let e := v.place w
+  let c := v.place (tau,0)
+  return label 656 126 "The short diagonal splits each tile into two triangles." slate "small" ++
+    polygon #[a,b,d,e] "fill='#eef4f6' stroke='#8299ab' stroke-width='1.5'" ++
+    polygon #[a,b,e] "fill='#e0f4ee' stroke='#8299ab' stroke-width='1.5'" ++
+    ring c (tau*v.scale) "#c2d7d5" ++
+    line c d slate 1.4 "stroke-dasharray='4 5'" ++
+    String.join (#[a,b,e].toList.map fun vertex ↦ line c vertex teal 2.1) ++
+    String.join (#[a,b,d,e].toList.map fun vertex ↦ dot vertex 4 ink) ++ dot c 5 rust ++
+    label (a.1-24) (a.2+5) "A" ink "mono" ++ label (b.1-3) (b.2+22) "B" ink "mono" ++
+    label (e.1-3) (e.2-12) "C" ink "mono" ++ label (d.1+13) (d.2+5) "D" ink "mono" ++
+    label (c.1-13) (c.2-11) "c" rust "mono" ++
+    label (a.1+29) (a.2-10) "s/φ" teal "mono" ++ label (c.1+69) (c.2-9) "s" slate "mono" ++
+    label 656 417 "c = A + ((B − A) + (C − A))/(1 + φ)" ink "mono" ++
+    label 656 446 "A, B and C are at distance s/φ. D is at distance s." ink ++
+    label 656 470 "No vertex outside the tile is closer. Thin tiles need a smaller radius." slate "small" ++
+    line (656,491) (1156,491) "#d6e0e4" ++
+    label 656 515 "RADIUS IN THE DISK MODEL  ·  s = 2" slate "eyebrow" ++
+    label 656 544 "2/φ ≈ 1.236" teal "mono" ++ label 829 544 "Coverage by all vertices" ++
+    label 656 572 "2" ink "mono" ++ label 829 572 "Coverage by middle-layer charts" ++
+    label 656 600 "R = √(3 + φ)" ink "mono" ++ label 829 600 "First infinite interior group" ++
+    label 656 628 "S = 2√(4 − √5)" ink "mono" ++ label 829 628 "Coverage and orbit agreement on overlaps"
+
+def checkCovering (vertices : Array Label) (tiles : Array Rhomb) : IO String := do
+  let some tile := tiles.find? (fun t ↦ !t.thin && (sq (thickCircumcenter t)).le ⟨4,0⟩)
+    | throw (IO.userError "No thick rhomb witness near the origin")
+  let center := thickCircumcenter tile
+  check (tile.corners.map (fun a ↦ sq (diff a center)) == #[⟨2,-1⟩,⟨2,-1⟩,⟨1,0⟩,⟨2,-1⟩])
+    "Wrong distances at the thick-rhomb circumcenter"
+  check (vertices.all fun a ↦ (⟨2,-1⟩ : Gold).le (sq (diff a center)))
+    "A vertex is closer than the thick-rhomb circumradius"
+  check ((⟨8,-4⟩ : Gold).le ⟨4,0⟩ && (⟨4,0⟩ : Gold).le ⟨3,1⟩ &&
+    (⟨3,1⟩ : Gold).le ⟨20,-8⟩) "Covering thresholds out of order"
+  let v : View := ⟨312,371,36⟩
+  let clip := 6*v.scale
+  let radius := tau*v.scale
+  let witness := v.place (project center)
+  let disks := String.join (vertices.toList.map fun a ↦
+    let p := v.place (project a)
+    circle p.1 p.2 radius "fill='#278983' fill-opacity='.14' stroke='#589895' stroke-opacity='.58' stroke-width='.8'")
+  let left := "<defs><clipPath id='covering-field'>" ++ dot (v.x,v.y) clip "#fff" ++
+    "</clipPath></defs><g clip-path='url(#covering-field)'>" ++
+    drawRhombs v tiles "#182e43" "#142739" "#466275" ++ disks ++
+    dots vertices v 2.1 "#c6e5e6" ++
+    polygon (tile.corners.map fun a ↦ v.place (project a)) s!"fill='none' stroke='{gold}' stroke-width='1.9'" ++
+    dot witness 4.2 gold ++ "</g>" ++ ring (v.x,v.y) clip "#4c697e" 1.3 ++
+    badge 42 621 cyan "Disks of radius s/φ" pale ++ badge 222 621 gold "Thick tile and witness c" pale
+  IO.println "All-vertex covering: exact thick-rhomb distances and nearest-vertex witness checked"
+  return frame "08" "The vertices cover the plane" "One-sided Penrose tiling · all four vertex weights"
+    "A thick rhomb sets the radius" left coveringProof
+
+/-! The angular and radial code displacements use integer labels divided by 50. -/
+
+def clockwise (a : Label) : Label := (Array.range 5).map fun j ↦ a[(j+1)%5]!
+
+def five : Array Nat := Array.range 5
+
+def codePairs : Array (Nat × Nat) := five.flatMap fun b ↦ five.map fun c ↦ (b,c)
+
+def angularOffset (b c : Nat) : Label := scaled (5 * Int.ofNat (c+1)) (basis b)
+
+def radialIndex (b c : Nat) : Nat := 5*b+c+1
+
+def codePair (a j : Nat) : Nat × Nat := ((a+j)%5,(a+2*j)%5)
+
+def examplePair (b c : Nat) : Bool := five.any fun a ↦ codePair a 2 == (b,c)
+
+def placeCode (v : View) (a : Label) : Point :=
+  let (x,y) := project a
+  v.place (x/50,y/50)
+
+def drawAngular (v : View) (center : Label) (field : Bool) (highlight : Nat → Nat → Bool) : String :=
+  let origin := placeCode v center
+  let rings := String.join (five.toList.map fun c ↦
+    ring origin (v.scale * (c+1).toFloat / 10) (if field then "#3b576c" else "#bcd4d3"))
+  let marks := String.join (codePairs.toList.map fun (b,c) ↦
+    let p := placeCode v (add center (angularOffset b c))
+    if highlight b c then dot p (if field then 4.6 else 5.2) (if field then gold else rust)
+    else dot p (if field then 2.5 else 3.4) (if field then cyan else teal))
+  rings ++ marks
+
+def drawRadial : String := Id.run do
+  let v : View := ⟨681,468,867⟩
+  let origin := (v.x,v.y)
+  let endpt := v.place (0.5,0)
+  let mut diagram := line origin endpt "#bcd4d3" 1.4 ++ ring origin 3.5 slate 1.3
+  for (b,c) in codePairs do
+    let p := placeCode v (scaled (Int.ofNat (radialIndex b c)) (basis 0))
+    diagram := diagram ++ if examplePair b c then dot p 5.1 rust else dot p 3.65 teal
+  return diagram ++ label 669 498 "−1" slate "mono" ++ label 1081 498 "−1/2" slate "mono"
+
+def foldCodePlate : String := Id.run do
+  let v : View := ⟨311,368,97⟩
+  let centers := five.map fun a ↦ scaled 100 (basis a)
+  let addresses := centers.map (placeCode v)
+  let labels : Array Point := #[(489,442),(429,187),(87,204),(87,536),(435,572)]
+  let mut left := polygon addresses "fill='none' stroke='#47657d' stroke-width='1.2' stroke-dasharray='4 6'"
+  for a in five do
+    let center := centers[a]!
+    let p := addresses[a]!
+    let (x,y) := labels[a]!
+    left := left ++ line (v.x,v.y) p "#365066" 1 "stroke-dasharray='3 5'" ++
+      drawAngular v center true (fun b c ↦ codePair a 2 == (b,c)) ++ label x y s!"a = {a}" pale "mono"
+  left := left ++ ring (v.x,v.y) 4 "#7796b1" 1.2 ++
+    label 326 374 "2P(h)" pale "mono" ++
+    label 42 609 "(a, b, c) = (i, i+j, i+2j) modulo 5" pale "mono" ++
+    badge 42 639 gold "Five terms for logical symbol j = 2" pale
+  let right :=
+    label 656 126 "Each chart moves its address center to −1. The offsets stay fixed." slate "small" ++
+    label 656 164 "ANGULAR REALIZATION" teal "eyebrow" ++
+    drawAngular ⟨904,270,150⟩ (scaled (-50) (basis 0)) false examplePair ++
+    label 856 205 "25 points, indexed by (b, c)" ink ++
+    label 856 228 "Direction ζᵇ and radius (c + 1)/10" slate "small" ++
+    label 856 259 "The folded matrix retains all coherences." slate "small" ++
+    label 856 284 "The left turn cycles all five directions" slate "small" ++
+    label 856 304 "at each radius. Classical orbit events" slate "small" ++
+    label 856 324 "have input-independent probabilities." slate "small" ++
+    label 856 349 "Tracing out direction gives I/5." slate "small" ++
+    line (656,380) (1156,380) "#d6e0e4" ++
+    label 656 409 "RADIAL REALIZATION" teal "eyebrow" ++
+    label 656 434 "Place (b, c) at −1 + (5b + c + 1)/50." slate "small" ++ drawRadial ++
+    label 656 531 "The 25 representatives belong to distinct actual disk orbits." ink ++
+    label 656 556 "Classical orbit labels recover logical populations." slate "small" ++
+    label 656 578 "Coherent access to the orbit-label basis recovers the full state." slate "small" ++
+    rect 656 601 500 44 "#eef4f6" ++ rect 656 601 4 44 teal ++
+    label 672 628 "At r ≥ S the 25 dense orbit sets have zero pairwise distance." slate "small"
+  return frame "09" "Five addresses, one disk" "125 bulk sites · five weight-two addresses around h"
+    "What the folded basis retains" left right
+
+def checkFoldCode : IO String := do
+  let h : Label := #[3,1,-2,-2,1]
+  let addresses := five.map fun a ↦ add h (basis a)
+  check (addresses.all fun a ↦ labelWeight a == 2 &&
+    inPenroseWindow a 1 101 && inPenroseWindow a (-1) 101) "Invalid fold code addresses"
+  let offsets := codePairs.map fun (b,c) ↦ angularOffset b c
+  let radialOffsets := codePairs.map fun (b,c) ↦ scaled (Int.ofNat (radialIndex b c)) (basis 0)
+  for chartOffsets in #[offsets,radialOffsets] do
+    let points := addresses.flatMap fun a ↦ chartOffsets.map (add (scaled 100 a))
+    for i in [:points.size] do
+      for j in [:i] do
+        check (sq (diff points[i]! points[j]!) != ⟨0,0⟩) "Repeated bulk point in the fold code"
+    check (chartOffsets.all fun a ↦ (sq a).le ⟨625,0⟩) "A code point is outside its half-unit chart"
+  for (b,c) in codePairs do
+    check (clockwise (angularOffset b c) == angularOffset ((b+4)%5) c) "Wrong angular cycle"
+    let n := Int.ofNat (radialIndex b c)
+    for (u,v) in codePairs do
+      let m := Int.ofNat (radialIndex u v)
+      for d in five do
+        let delta := diff (scaled m (basis 0)) (scaled n (basis d))
+        let sameResidue := delta.all (fun x ↦ (x-delta[0]!) % 100 == 0)
+        check (sameResidue == (m == n && d == 0)) "Unresolved congruence of radial orbit labels"
+  IO.println "Fold code: 125 distinct points in each realization, exact angular cycles and radial residues checked"
+  return foldCodePlate
+
+/-- The upper necklace corner is τ(ζ²−ζ³). The second chart shifts by
+twice ζ³−ζ². All plotted centers and corner points have integer labels. -/
+def checkFoldOverlap : IO String := do
+  let e := basis 0
+  let leftCenter := scaled (-1) e
+  let a := scaled 2 (basis 3)
+  let b := scaled 2 (basis 2)
+  let p := step (diff (basis 2) (basis 3))
+  let q := add p (diff a b)
+  let x := add (add a e) p
+  let leftOrbit := five.map fun k ↦
+    add leftCenter ((List.range k).foldl (fun z _ ↦ clockwise z) (add p e))
+  let rightOrbit := leftOrbit.map (scaled (-1))
+  let orbit := (leftOrbit ++ rightOrbit).foldl (fun (set : LabelSet) z ↦ set.insert (normalize z)) {}
+  check (diff (diff x a) e == p && diff (diff x b) e == q) "Overlap chart values are wrong"
+  check (sq (diff p leftCenter) == ⟨8,-4⟩ && sq (diff q leftCenter) == ⟨36,-20⟩ &&
+    sq (diff q e) == ⟨36,-20⟩ && (⟨36,-20⟩ : Gold).le ⟨4,0⟩) "Wrong overlap distances"
+  check (orbit.size == 8 && !orbit.contains (normalize q)) "Wrong necklace orbit geometry"
+  let v : View := ⟨408,377,72⟩
+  let av := v.place (project a)
+  let bv := v.place (project b)
+  let xv := v.place (project x)
+  let disk := fun (pt : Point) color ↦ circle pt.1 pt.2 (2*v.scale)
+    s!"fill='{color}' fill-opacity='.15' stroke='{color}' stroke-width='1.7'"
+  let left := disk av cyan ++ disk bv gold ++
+    line av xv cyan 1.6 ++ line bv xv gold 1.6 ++
+    dot av 4.3 cyan ++ dot bv 4.3 gold ++ dot xv 5.5 "#f5f9ff" ++
+    label (av.1-33) (av.2+19) "2P(a)" cyan "mono" ++
+    label (bv.1-33) (bv.2-14) "2P(b)" gold "mono" ++
+    label (xv.1+11) (xv.2-12) "x" "#f5f9ff" "mono" ++
+    label 42 621 "a = h + e₃, b = h + e₂ · coordinates translated by −2P(h)" pale "small"
+  let w : View := ⟨903,324,68⟩
+  let draw := fun z ↦ w.place (project z)
+  let pv := draw p
+  let nv := draw (scaled (-1) p)
+  let qv := draw q
+  let right :=
+    label 656 126 "Both charts land in the left disk. Here the disk radius is 2." slate "small" ++
+    ring (draw leftCenter) (2*w.scale) "#bdcbd4" 1.1 ++ ring (draw e) (2*w.scale) "#bdcbd4" 1.1 ++
+    polygon (leftOrbit.map draw) "fill='#e1f4f1' stroke='#318d87' stroke-width='1.7'" ++
+    polygon (rightOrbit.map draw) "fill='#fcf0e2' stroke='#b36f35' stroke-width='1.7'" ++
+    dots leftOrbit w 3.5 teal ++ dots rightOrbit w 3.5 rust ++
+    dot (draw leftCenter) 3 ink ++ dot (draw e) 3 ink ++
+    label 812 345 "−1" slate "mono" ++ label 964 345 "+1" slate "mono" ++
+    dot pv 5.5 teal ++ label (pv.1+10) (pv.2-7) "p" teal "mono" ++
+    label (nv.1+8) (nv.2+17) "−p" slate "mono" ++
+    line (qv.1+6,qv.2-2) (qv.1+37,qv.2-15) red 1.0 ++
+    dot qv 5.5 red ++ label (qv.1+43) (qv.2-13) "−√5 p" red "mono" ++
+    line (656,480) (1156,480) "#d6e0e4" ++
+    label 656 509 "f_a(x) = p = i tan(π/5)" teal "mono" ++ label 912 509 "f_b(x) = −√5 p" red "mono" ++
+    label 656 541 "For 2 ≤ r &lt; S, the orbit of p is the eight necklace vertices." ink ++
+    label 656 566 "The second output is farther from both centers than any" slate "small" ++
+    label 656 586 "necklace vertex is from its own center." slate "small" ++
+    label 656 626 "Every overlap agrees in orbit once r ≥ S = 2√(4 − √5)." ink
+  IO.println "Fold overlap: exact chart values, distances, and eight necklace vertices checked"
+  return frame "10" "One point, two disk orbits" "One overlap · two weight-two chart addresses · r = 2"
+    "The necklace detects the mismatch" left right
+
 def main : IO Unit := do
   let pts := boundedLabels 12 5 8
   check (sq (root 0) == ⟨3,-1⟩ && sq (root 0) true == ⟨2,1⟩) "Wrong root lengths"
@@ -753,8 +982,12 @@ def main : IO Unit := do
   writePlate "03-window" (patchPlate localPts limit rows)
   writePlate "04-returns" (repeatPlate unit wider unitReturns widerReturns)
   writePlate "05-cycle" (← checkCycle)
-  writePlate "06-penrose" (← checkPenrose)
+  let (penrose, vertices, tiles) ← checkPenrose
+  writePlate "06-penrose" penrose
   writePlate "07-deep-ring" (← checkRing)
+  writePlate "08-covering" (← checkCovering vertices tiles)
+  writePlate "09-fold-code" (← checkFoldCode)
+  writePlate "10-fold-overlap" (← checkFoldOverlap)
 
 end WallPlates
 
