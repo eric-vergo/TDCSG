@@ -20,6 +20,12 @@ Such sets exist and every one contains an inclusion-minimal one. The
 third condition matters since a single finite strict orbit can satisfy
 the first two.
 
+For minimal strict sets with or without interior, see
+[segments and open classes of strict orbit closures](strict-thickening.md).
+A finite line cover gives a finite union of segments. In the other case
+every increase in radius gives an open neighbourhood of $K$ whose
+points share a strict orbit closure.
+
 Lean proves [existence and minimality](../TDCSG/CriticalRadius/MinimalStrict.lean),
 the [interior and full-orbit properties](../TDCSG/CriticalRadius/MinimalInterior.lean),
 the [bounds from below](../TDCSG/CriticalRadius/MinimalMoving.lean),

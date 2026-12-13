@@ -589,39 +589,54 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    orbits are exactly those where continuous separation fails. A recurrent ray
    gives a perfect set of limiting evaluations, but a perfect set can have zero area.
 
-   **A common strict orbit closure above the threshold.** Suppose a
-   [minimal strict set](strict-regions.md) $K$ at $R=r_c$ admits no finite
-   cover by lines. For $s>R$, try to prove that all points at distance
-   less than $s-R$ from $K$ have the same strict orbit closure at $s$.
-   The claim would apply even for $K$ with empty interior.
-
-   Start with a dense strict orbit from $p$ at $R$. A frame shift is
-   the displacement between two images with the same linear part,
-   rotated back to the coordinates of the seed. Seek arbitrarily small
-   pairs of nonparallel shifts at $p$. Otherwise the small shifts would
-   all lie on a line. Group the images by linear part and cover each
-   group by finitely many small balls. The images in each ball would
-   then lie on one line, giving a finite line cover of $K$.
-
-   Inside $B(p,s-R)$ each such shift preserves strict orbit membership
-   when both endpoints stay in the ball. Round the coefficients of a
-   displacement in the two shifts, using their total length as an error
-   bound. For an interior target the error can be made smaller than the
-   remaining margin. This should put the ball in the strict orbit closure
-   from $p$. For a point near the edge of the ball, subdivide its
-   segment back to $p$ into steps shorter than half the remaining
-   margin. Apply the same approximation from each intermediate point,
-   using strict invariance of the orbit closure to pass to the next
-   step. Finally transport the balls along the dense critical orbit. The
-   paths at $R$ act by isometries throughout the balls at $s$, so this
-   would cover the whole open $(s-R)$-neighbourhood. In the parallel
-   case, test whether one small shift gives a segment in each orbit
-   closure. Which conclusions survive without increasing the radius?
-   [Bounded steps](../TDCSG/ForMathlib/BoundedSteps.lean) ·
-   [Frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) ·
+   **At the threshold itself.** The
+   [lines and tubes theorem](../TDCSG/Family/FrameReturnTube.lean)
+   gives a finite line cover when independent small shifts fail at an
+   infinite seed. Independent small shifts at all larger radii give
+   closed balls in the larger **full** orbit closures. The
+   [strict closure theorem](strict-thickening.md) identifies a common
+   **strict** orbit closure throughout the open neighbourhood of a
+   minimal strict set $K$ without a finite line cover. Its radius is the
+   increase in disk radius. When finitely many lines cover $K$, the
+   set itself is a finite union of segments. Which properties of the
+   open classes persist at the critical radius in the case without a
+   finite line cover? In the segment case, can one force a point
+   satisfying the [odd-degree criterion](strict-thickening.md#algebraicity-in-the-segment-case)?
    [Orbit closures](../TDCSG/CriticalRadius/RayOrbitClosure.lean) ·
    [Separation theorem](../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
    [Regularity scale, §8](proofs/regularity-scale.md)
+
+   **Polynomial zero sets on minimal strict sets.** Try to extend the
+   [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
+   from minimal compact restrictions to minimal strict sets. The
+   following argument for strict sets remains to be formalized.
+
+   First suppose a nonempty relatively open patch of $K$ lies on
+   finitely many lines. By the [uniform visit bound](../TDCSG/CriticalRadius/MinimalAvoidance.lean),
+   every point of a dense infinite strict orbit can reach the patch
+   by a strict word of bounded length. Pull back the lines by the
+   finitely many possible affine maps. Their union is closed and covers
+   the dense orbit, so it covers $K$.
+
+   Suppose now $K$ has no finite line cover. If a nonzero polynomial
+   in the two real coordinates vanishes on a nonempty relatively open
+   patch, choose such a polynomial $P$ of least degree over all patches.
+   Group the hits of a dense strict orbit in that patch by the
+   multiplier of the word from its seed. Some group contains three
+   noncollinear points, since otherwise finitely many lines would
+   cover the patch. Pair the first word with each of the others.
+   The differences of their translation terms are independent.
+
+   All three strict words still land in the patch on a relatively open
+   neighbourhood of the seed. The first word maps this neighbourhood
+   onto a relatively open set in $K$ by strict reversibility. For each
+   difference $v$ from the first image to one of the other two, the
+   polynomial $P(z+v)-P(z)$ vanishes there. It has smaller degree
+   unless it is zero, so it vanishes identically. Two independent periods
+   force a polynomial to be constant, a contradiction. Applying the
+   Baire category theorem to the countably many nonzero polynomials
+   over the real algebraic numbers would give a dense set of seeds with
+   algebraically independent coordinates in $K$.
 
 2. **Direction and coset bounds for order seven.** At physical radius at most
    $1.6236$, an exact finite trace forces every direction in each 45-step
