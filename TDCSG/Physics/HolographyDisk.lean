@@ -139,4 +139,22 @@ theorem subspace_recovery (n : ℕ) (hr : 1 < r) :
   simp only [recoverable_iff, Function.Injective]
   decide
 
+/-- The lift group realizes the sign while acting trivially on the base. -/
+theorem reading_lift (hn : n ≠ 0) (hr : 0 < r) (t : Probe n r) :
+    (1, signPerm {z | reading t z = true}) ∈ spinLiftGroup n r := by
+  simp only [reading, decide_eq_true_eq]
+  exact signPerm_preimage_mem_spinLiftGroup hn hr t.1.property t.2.property
+
+/-- A finite all-positive reading localizes a critical infinite seed as
+accurately as desired. The bank may depend on the tolerance. -/
+theorem local_bank {p : ℂ}
+    (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ T : Finset (Probe n (criticalRadius n)), bank T p = (fun _ ↦ true) ∧
+      ∀ q, bank T p = bank T q → q ∈ ball p ε := by
+  obtain ⟨w, -, hw, hu⟩ := exists_returning_word_subset_ball hp hε
+  obtain ⟨T, hT⟩ := word_bank n (criticalRadius n) w
+  have he := (hT p).2 hw
+  exact ⟨T, he, fun q hq ↦ hu q ((hT q).1 (hq.symm.trans he))⟩
+
 end TDCSG.Physics.Holography
