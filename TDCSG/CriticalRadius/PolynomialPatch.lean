@@ -8,6 +8,7 @@ public import TDCSG.CriticalRadius.LineDichotomy
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+import TDCSG.CriticalRadius.SliceChord
 import Mathlib.Algebra.MonoidAlgebra.Cardinal
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
@@ -20,13 +21,13 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 # Polynomial zero sets in minimal compact restricted orbits
 
 If a nonzero real polynomial vanishes on a nonempty open patch of a minimal compact
-restriction, the restriction is covered by finitely many lines. A rational polynomial
-zero set containing such a patch forces algebraicity of the critical radius.
+restriction, the restriction is covered by finitely many lines. Rational polynomial
+patches give algebraic lines and characterize the radii admitting algebraic slice walks.
 -/
 
 public section
 
-open Complex IntermediateField MvPolynomial Set
+open Complex IntermediateField Metric MvPolynomial Set
 open scoped Topology
 
 namespace TDCSG.CriticalRadius
@@ -454,16 +455,15 @@ private theorem exists_algebraic_line_of_rational_polynomial {P : MvPolynomial (
   push_cast
   ring
 
-/-- A nonzero rational polynomial cannot vanish on a relatively open patch of a
-minimal compact critical restriction at a transcendental radius. -/
-theorem not_polynomial_open_patch_of_transcendental_criticalRadius {n : ℕ} (hn : n ≠ 0)
-    (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K U : Set ℂ} (hK : IsCompact K)
-    (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
-    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
-      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite)
+/-- A relatively open patch on a nonzero rational polynomial zero set gives a finite
+algebraic line cover of the whole minimal compact restriction. -/
+theorem coveredByAlgebraicLines_of_rational_polynomial_open_patch {n : ℕ} (hn : n ≠ 0)
+    {r : ℝ} {K U : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
     (hU : IsOpen U) (hne : (K ∩ U).Nonempty) {P : MvPolynomial (Fin 2) ℚ}
-    (hP : P ≠ 0) : ¬ ∀ z ∈ K ∩ U, aeval (planarCoordinates z) P = 0 := by
-  intro hzero
+    (hP : P ≠ 0) (hzero : ∀ z ∈ K ∩ U, aeval (planarCoordinates z) P = 0) :
+    CoveredByAlgebraicLines K := by
   let Q := map (algebraMap ℚ ℝ) P
   have hQ : Q ≠ 0 := fun h ↦
     hP (map_injective _ (algebraMap ℚ ℝ).injective (h.trans (map_zero _).symm))
@@ -499,7 +499,7 @@ theorem not_polynomial_open_patch_of_transcendental_criticalRadius {n : ℕ} (hn
     exact (interior_subset hy' : y ∈ F l)
   have hinfinite : (K ∩ (U ∩ V)).Infinite := by
     refine (infinite_restrictedOrbit_inter_of_isOpen hK hmin (hinf z z.2.1) hW hWne).mono ?_
-    intro x (hx : x ∈ restrictedOrbit n (criticalRadius n) K z ∩ (U ∩ V))
+    intro x (hx : x ∈ restrictedOrbit n r K z ∩ (U ∩ V))
     exact ⟨RestrictedReach.mem hx.1, hx.2⟩
   have hl : l.2 ≠ 0 := by
     intro hl
@@ -512,18 +512,21 @@ theorem not_polynomial_open_patch_of_transcendental_criticalRadius {n : ℕ} (hn
     (fun x hx ↦ hQzero x ⟨hx.1, hx.2.1⟩)
   obtain ⟨a, v, ha, hv, hav⟩ := exists_algebraic_line_of_rational_polynomial hP hl
     (fun x hx ↦ (eval₂_eq_eval_map _ _ _).trans (hQline x hx))
-  exact hR (isAlgebraic_criticalRadius_of_algebraic_line_patch hn hK hinf hmin hW hWne
-    ha hv (hline.trans hav))
+  apply coveredByAlgebraicLines_of_covered_open_patch hn hK hinf hmin hW hWne
+  refine ⟨{(a, v)}, ?_, fun x hx ↦ ?_⟩
+  · intro m hm
+    obtain rfl := Finset.mem_singleton.mp hm
+    exact ⟨ha, hv⟩
+  · obtain ⟨t, ht⟩ := hav (hline hx)
+    exact ⟨(a, v), Finset.mem_singleton_self _, t, ht.symm⟩
 
-/-- In a minimal compact critical restriction at a transcendental radius, the seeds
-with algebraically independent coordinates over the real algebraic numbers are dense. -/
-theorem dense_algebraicIndependent_of_transcendental_criticalRadius {n : ℕ} (hn : n ≠ 0)
-    (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K : Set ℂ} (hK : IsCompact K)
-    (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
-    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
-      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite) :
-    Dense {z : K |
-      AlgebraicIndependent (↥(algebraicClosure ℚ ℝ)) (planarCoordinates z)} := by
+/-- In the absence of an algebraic slice walk, seeds with algebraically independent
+coordinates over the real algebraic numbers are dense in any minimal compact restriction. -/
+theorem dense_algebraicIndependent_of_not_hasAlgebraicSliceWalk {n : ℕ} (hn : n ≠ 0)
+    {r : ℝ} (hwalk : ¬ HasAlgebraicSliceWalk n r) {K : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite) :
+    Dense {z : K | AlgebraicIndependent (↥(algebraicClosure ℚ ℝ)) (planarCoordinates z)} := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let T := {P : MvPolynomial (Fin 2) ℚ | P ≠ 0}
   let Z (P : MvPolynomial (Fin 2) ℚ) : Set K := {z | aeval (planarCoordinates z) P = 0}
@@ -536,7 +539,9 @@ theorem dense_algebraicIndependent_of_transcendental_criticalRadius {n : ℕ} (h
     obtain ⟨z, hz⟩ := nonempty_iff_ne_empty.mpr h
     obtain ⟨U, hU, hUeq⟩ := isOpen_induced_iff.mp (isOpen_interior (s := Z P))
     have hzU : (z : ℂ) ∈ U := show z ∈ Subtype.val ⁻¹' U from hUeq.symm ▸ hz
-    refine not_polynomial_open_patch_of_transcendental_criticalRadius hn hR hK hinf hmin hU
+    refine hwalk
+      (hasAlgebraicSliceWalk_of_infinite_restrictedOrbit_algebraic_lines hn ?_ (hinf z z.2))
+    refine coveredByAlgebraicLines_of_rational_polynomial_open_patch hn hK hinf hmin hU
       ⟨z, z.2, hzU⟩ hP ?_
     intro x hx
     have hxU : (⟨x, hx.1⟩ : K) ∈ Subtype.val ⁻¹' U := hx.2
@@ -551,6 +556,146 @@ theorem dense_algebraicIndependent_of_transcendental_criticalRadius {n : ℕ} (h
     exact (mem_iInter₂.mp hx P hp) hP
   exact h.algebraicClosure
 
+/-- When no algebraic slice walk exists, rationally algebraically independent
+coordinate pairs are dense in every minimal compact restriction. -/
+theorem dense_rat_algebraicIndependent_of_not_hasAlgebraicSliceWalk {n : ℕ} (hn : n ≠ 0)
+    {r : ℝ} (hwalk : ¬ HasAlgebraicSliceWalk n r) {K : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite) :
+    Dense {z : K | AlgebraicIndependent ℚ (planarCoordinates z)} := by
+  apply (dense_algebraicIndependent_of_not_hasAlgebraicSliceWalk hn hwalk hK hinf hmin).mono
+  intro z hz
+  change AlgebraicIndependent (↥(algebraicClosure ℚ ℝ)) (planarCoordinates z) at hz
+  exact hz.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℝ)).injective
+
+/-- A nonzero rational polynomial cannot vanish on a relatively open patch of a
+minimal compact critical restriction at a transcendental radius. -/
+theorem not_polynomial_open_patch_of_transcendental_criticalRadius {n : ℕ} (hn : n ≠ 0)
+    (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K U : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
+      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) {P : MvPolynomial (Fin 2) ℚ}
+    (hP : P ≠ 0) : ¬ ∀ z ∈ K ∩ U, aeval (planarCoordinates z) P = 0 := by
+  intro hzero
+  exact hR (isAlgebraic_criticalRadius_of_infinite_restrictedOrbit_algebraic_lines hn
+    (coveredByAlgebraicLines_of_rational_polynomial_open_patch hn hK hinf hmin hU hne hP hzero)
+    (hinf _ hne.choose_spec.1))
+
+/-- In a minimal compact critical restriction at a transcendental radius, the seeds
+with algebraically independent coordinates over the real algebraic numbers are dense. -/
+theorem dense_algebraicIndependent_of_transcendental_criticalRadius {n : ℕ} (hn : n ≠ 0)
+    (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
+      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite) :
+    Dense {z : K |
+      AlgebraicIndependent (↥(algebraicClosure ℚ ℝ)) (planarCoordinates z)} := by
+  exact dense_algebraicIndependent_of_not_hasAlgebraicSliceWalk hn
+    (fun h ↦ hR h.isAlgebraic_criticalRadius) hK hinf hmin
+
+/-- An algebraic slice walk gives an infinite restricted orbit in a compact set
+covered by finitely many algebraic lines. -/
+theorem HasAlgebraicSliceWalk.exists_compact_algebraic_line_restrictedOrbit {n : ℕ} {r : ℝ}
+    (h : HasAlgebraicSliceWalk n r) :
+    ∃ S : Set ℂ, IsCompact S ∧ CoveredByAlgebraicLines S ∧
+      ∃ p, (restrictedOrbit n r S p).Infinite := by
+  have hn := h.ne_zero
+  obtain ⟨p, V, W, hV, hp, hVa, hreach⟩ := h.hasAlgebraicChord
+  let D := diskUnion r r
+  let L := realAffineLine (p, V)
+  let B := rotationImages n L (n * (W.map List.length).sum)
+  have hinf : (restrictedOrbit n r B p).Infinite :=
+    infinite_restrictedOrbit_rotationImages_of_chordReach hn hV hreach
+  have hpD : p ∈ D := by
+    by_contra hpD
+    apply hinf ((finite_singleton p).subset ?_)
+    intro x hx
+    obtain ⟨g, hg, hgx⟩ := restrictedOrbit_subset_orbit n r B p hx
+    exact mem_singleton_iff.mpr (hgx ▸ apply_eq_of_notMem_diskUnion hg hpD)
+  have hL : CoveredByAlgebraicLines L := by
+    refine ⟨{(p, V)}, ?_, ?_⟩
+    · intro l hl
+      obtain rfl := Finset.mem_singleton.mp hl
+      exact ⟨hp, hVa⟩
+    · rintro z ⟨t, rfl⟩
+      exact ⟨(p, V), Finset.mem_singleton_self _, t, rfl⟩
+  obtain ⟨T, hT, hB⟩ := hL.rotationImages hn (n * (W.map List.length).sum)
+  let A := ⋃ l ∈ (T : Set (ℂ × ℂ)), realAffineLine l
+  let S := A ∩ D
+  have hBA : B ⊆ A := by
+    intro x hx
+    obtain ⟨l, hl, t, ht⟩ := hB x hx
+    exact mem_iUnion₂.mpr ⟨l, hl, t, ht.symm⟩
+  have hA : IsClosed A :=
+    T.finite_toSet.isClosed_biUnion fun l _ ↦ isClosed_realAffineLine l
+  have hD : IsCompact D := (isCompact_closedBall _ _).union (isCompact_closedBall _ _)
+  refine ⟨S, hD.inter_left hA, ⟨T, hT, ?_⟩, p, hinf.mono ?_⟩
+  · intro x hx
+    obtain ⟨l, hl, t, ht⟩ := mem_iUnion₂.mp hx.1
+    exact ⟨l, hl, t, ht.symm⟩
+  · intro x (hx : RestrictedReach n r B p x)
+    change RestrictedReach n r S p x
+    induction hx with
+    | self hpB => exact .self ⟨hBA hpB, hpD⟩
+    | @step y c _ hc hyc hyB ih =>
+      have hyD := apply_mem_diskUnion (diskPerm_mem_GG_of_mem_centers (n := n) (r := r) hc)
+        (RestrictedReach.mem ih).2
+      rw [diskPerm_apply, diskRotation_of_mem hyc] at hyD
+      exact .step ih hc hyc ⟨hBA hyB, hyD⟩
+
+private theorem not_algebraicIndependent_of_mem_algebraic_line {a v z : ℂ}
+    (ha : IsAlgebraic ℚ a) (hv : IsAlgebraic ℚ v) (hz : z ∈ realAffineLine (a, v)) :
+    ¬ AlgebraicIndependent ℚ (planarCoordinates z) := by
+  intro hai
+  let F := algebraicClosure ℚ ℝ
+  have hF : AlgebraicIndependent F (planarCoordinates z) := hai.algebraicClosure
+  let ar : F := ⟨a.re, mem_algebraicClosure_iff.mpr (isAlgebraic_re ha)⟩
+  let ai : F := ⟨a.im, mem_algebraicClosure_iff.mpr (isAlgebraic_im ha)⟩
+  let vr : F := ⟨v.re, mem_algebraicClosure_iff.mpr (isAlgebraic_re hv)⟩
+  let vi : F := ⟨v.im, mem_algebraicClosure_iff.mpr (isAlgebraic_im hv)⟩
+  obtain ⟨t, rfl⟩ := hz
+  change AlgebraicIndependent F (planarCoordinates (a + (t : ℂ) * v)) at hF
+  have hre : (a + (t : ℂ) * v).re = a.re + t * v.re := by simp [add_re, mul_re]
+  have him : (a + (t : ℂ) * v).im = a.im + t * v.im := by simp [add_im, mul_im]
+  by_cases hvr : v.re = 0
+  · let P : MvPolynomial (Fin 2) F := X 0 - C ar
+    have hP : aeval (planarCoordinates (a + (t : ℂ) * v)) P = 0 := by
+      simp only [P, map_sub, aeval_X, aeval_C]
+      change (a + (t : ℂ) * v).re - a.re = 0
+      simp [hre, hvr]
+    have hz₀ := congrArg (aeval ![a.re + 1, a.im]) (hF.eq_zero_of_aeval_eq_zero P hP)
+    simp only [P, map_sub, aeval_X, aeval_C, map_zero] at hz₀
+    change a.re + 1 - a.re = 0 at hz₀
+    linarith
+  · let P : MvPolynomial (Fin 2) F := C vr * (X 1 - C ai) - C vi * (X 0 - C ar)
+    have hP : aeval (planarCoordinates (a + (t : ℂ) * v)) P = 0 := by
+      simp only [P, map_sub, map_mul, aeval_X, aeval_C]
+      change v.re * ((a + (t : ℂ) * v).im - a.im) -
+        v.im * ((a + (t : ℂ) * v).re - a.re) = 0
+      rw [hre, him]
+      ring
+    have hz₀ := congrArg (aeval ![a.re, a.im + 1]) (hF.eq_zero_of_aeval_eq_zero P hP)
+    simp only [P, map_sub, map_mul, aeval_X, aeval_C, map_zero] at hz₀
+    change v.re * (a.im + 1 - a.im) - v.im * (a.re - a.re) = 0 at hz₀
+    exact hvr (by linarith [show v.re * (a.im + 1 - a.im) -
+      v.im * (a.re - a.re) = v.re by ring])
+
+
+/-- Algebraic dependence of every point in a compact set supporting an infinite
+restricted orbit forces an algebraic slice walk at the same radius. -/
+theorem hasAlgebraicSliceWalk_of_compact_algebraic_dependence {n : ℕ} (hn : n ≠ 0) {r : ℝ}
+    {S : Set ℂ} (hS : IsCompact S) (hinf : ∃ p, (restrictedOrbit n r S p).Infinite)
+    (hdep : ∀ z ∈ S, ¬ AlgebraicIndependent ℚ (planarCoordinates z)) :
+    HasAlgebraicSliceWalk n r := by
+  by_contra hwalk
+  obtain ⟨K, hK, hKne, hKS, hKinf, hKmin⟩ :=
+    exists_minimal_compact_restrictedOrbit_subset hn hS hinf
+  let : Nonempty K := hKne.to_subtype
+  obtain ⟨z, hz⟩ :=
+    (dense_rat_algebraicIndependent_of_not_hasAlgebraicSliceWalk hn hwalk hK hKinf hKmin).nonempty
+  exact hdep z (hKS z.2) hz
+
 /-- A compact set supporting an infinite critical restricted orbit whose points
 all have algebraically dependent real and imaginary coordinates forces algebraicity
 of the critical radius. -/
@@ -558,12 +703,67 @@ theorem isAlgebraic_criticalRadius_of_compact_algebraic_dependence {n : ℕ} (hn
     {S : Set ℂ} (hS : IsCompact S) (hinf : ∃ p, (restrictedOrbit n (criticalRadius n) S p).Infinite)
     (hdep : ∀ z ∈ S, ¬ AlgebraicIndependent ℚ (planarCoordinates z)) :
     IsAlgebraic ℚ (criticalRadius n) := by
-  by_contra hR
-  obtain ⟨K, hK, hKne, hKS, hKinf, hKmin⟩ :=
-    exists_minimal_compact_restrictedOrbit_subset hn hS hinf
-  let : Nonempty K := hKne.to_subtype
-  obtain ⟨z, hz⟩ :=
-    (dense_algebraicIndependent_of_transcendental_criticalRadius hn hR hK hKinf hKmin).nonempty
-  exact hdep z (hKS z.2) (hz.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℝ)).injective)
+  exact HasAlgebraicSliceWalk.isAlgebraic_criticalRadius
+    (hasAlgebraicSliceWalk_of_compact_algebraic_dependence hn hS hinf hdep)
+
+/-- The existence of a compact restriction with an infinite orbit and algebraically
+dependent coordinates at every point characterizes algebraic slice walks. -/
+theorem exists_compact_algebraic_dependence_iff_hasAlgebraicSliceWalk {n : ℕ} {r : ℝ} :
+    (∃ S : Set ℂ, IsCompact S ∧ (∃ p, (restrictedOrbit n r S p).Infinite) ∧
+      ∀ z ∈ S, ¬ AlgebraicIndependent ℚ (planarCoordinates z)) ↔ HasAlgebraicSliceWalk n r := by
+  constructor
+  · rintro ⟨S, hS, ⟨p, hp⟩, hdep⟩
+    have hn : n ≠ 0 := by
+      rintro rfl
+      apply hp ((finite_singleton p).subset ?_)
+      intro x (hx : RestrictedReach 0 r S p x)
+      induction hx with
+      | self => exact mem_singleton _
+      | step _ _ _ _ ih => rwa [rotation_zero]
+    exact hasAlgebraicSliceWalk_of_compact_algebraic_dependence hn hS ⟨p, hp⟩ hdep
+  · intro h
+    obtain ⟨S, hS, ⟨T, hT, hcover⟩, hp⟩ := h.exists_compact_algebraic_line_restrictedOrbit
+    refine ⟨S, hS, hp, fun z hz ↦ ?_⟩
+    obtain ⟨l, hl, t, ht⟩ := hcover z hz
+    exact not_algebraicIndependent_of_mem_algebraic_line (hT l hl).1 (hT l hl).2 ⟨t, ht.symm⟩
+
+/-- At the critical radius, an algebraic slice walk exists exactly when the radius
+is algebraic and some normalized infinite switch walk lies on finitely many lines. -/
+theorem hasAlgebraicSliceWalk_criticalRadius_iff_finite_line_switch_walk {n : ℕ} :
+    HasAlgebraicSliceWalk n (criticalRadius n) ↔ IsAlgebraic ℚ (criticalRadius n) ∧
+      ∃ p, HasFiniteLineSwitchWalk n (criticalRadius n) p := by
+  constructor
+  · intro h
+    obtain ⟨S, -, ⟨T, -, hcover⟩, p, hp⟩ := h.exists_compact_algebraic_line_restrictedOrbit
+    obtain ⟨a, c, hzero, ha, hc, hactive, hstep, -, hline⟩ :=
+      exists_infinite_switch_walk_of_infinite_restrictedOrbit h.ne_zero ⟨T, hcover⟩ hp
+    exact ⟨h.isAlgebraic_criticalRadius, p, a, c, hzero, ha, hc, hactive, hstep, hline⟩
+  · rintro ⟨hR, p, a, c, hzero, hinf, hc, hactive, hstep, hline⟩
+    have hn : n ≠ 0 := by
+      rintro rfl
+      have hpos (i : ℕ) : a i = c i := by
+        induction i with
+        | zero => exact hzero
+        | succ i ih =>
+          obtain ⟨k, hk⟩ := hstep i
+          simp only [Nat.cast_zero, div_zero, neg_zero, exp_zero, one_pow, one_mul] at hk
+          linear_combination hk + ih
+      refine hinf (((finite_singleton rightCenter).insert leftCenter).subset ?_)
+      rintro _ ⟨i, rfl⟩
+      exact hpos i ▸ hc i
+    obtain ⟨V, b, d, hV, hVa, hb, hd, hactive', hstep', hf, -⟩ :=
+      exists_parallel_slice_walk_of_finite_line_cover hn hinf hc hactive hstep hline
+    exact ⟨p, V, b, d, hV, hVa, hb, hd, hactive', hstep', hf, fun i ↦
+      (isAlgebraic_criticalRadius_iff_isAlgebraic_slice_height
+        hn hV hb hd hactive' hstep' hf i).mp hR⟩
+
+/-- At each quartic order, a compact restriction of the critical dynamics supports
+an infinite orbit and has algebraically dependent coordinates at every point. -/
+theorem exists_compact_algebraic_dependence_of_mem_quartic_orders {n : ℕ}
+    (hn : n ∈ ({5, 8, 10, 12} : Finset ℕ)) :
+    ∃ S : Set ℂ, IsCompact S ∧ (∃ p, (restrictedOrbit n (criticalRadius n) S p).Infinite) ∧
+      ∀ z ∈ S, ¬ AlgebraicIndependent ℚ (planarCoordinates z) := by
+  exact exists_compact_algebraic_dependence_iff_hasAlgebraicSliceWalk.mpr
+    (hasAlgebraicSliceWalk_criticalRadius_of_mem_quartic_orders hn)
 
 end TDCSG.CriticalRadius
