@@ -100,7 +100,8 @@ theorem exists_measurableEmbedding_pairedTransversal (a v : ℂ) (hv : v ≠ 0) 
       (((countable_trackCrossings ..).union (countable_trackCrossings ..)).preimage hopp)
   let swapA (k : Label) := -((Label.proj k + (a - -a)) / v).re - 1
   let swapB (k : Label) := ((Label.proj k + (-a - a)) / v).re - 1
-  let swaps : Set ℝ := range fun p : Label × Label ↦ (swapA p.1 - α * swapB p.2) / (1 - α ^ 2)
+  let swaps : Set ℝ := range fun p : Label × Label ↦
+    (swapA p.1 - α * swapB p.2) / (1 - α ^ 2)
   have hswaps : swaps.Countable := countable_range _
   let S := Ioo (-(1 / 2) : ℝ) (1 / 2) \ (rotations ∪ swaps)
   have hS : MeasurableSet S := measurableSet_Ioo.diff (hrot.union hswaps).measurableSet
@@ -129,7 +130,8 @@ theorem exists_measurableEmbedding_pairedTransversal (a v : ℂ) (hv : v ≠ 0) 
       exact (mul_le_of_le_one_left (abs_nonneg _) hαI.2.le).trans_lt (abs_lt.mpr (e x).2.1)
     obtain ⟨hx₁, hx₂⟩ := (e x).2.1
     obtain ⟨hy₁, hy₂⟩ := abs_lt.mp hαx
-    change 1 / 2 + (e x : ℝ) ∈ Ioo (0 : ℝ) 1 ∧ -(-(1 / 2 + α * (e x : ℝ))) ∈ Ioo (0 : ℝ) 1
+    change 1 / 2 + (e x : ℝ) ∈ Ioo (0 : ℝ) 1 ∧
+      -(-(1 / 2 + α * (e x : ℝ))) ∈ Ioo (0 : ℝ) 1
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
   · intro x y g h hg hh
     change globalWord 5 g (a + (main (e x) : ℂ) * v) = a + (main (e y) : ℂ) * v at hg
