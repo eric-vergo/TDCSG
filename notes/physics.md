@@ -534,7 +534,15 @@ by unique cyclic parsing. The same note derives the optimum diamond
 error from the normalized lost histograms for any injective retained
 table with two logical symbols and uniform amplitudes. It is
 $1-\sum_e\sqrt{P_0(e)P_1(e)}$ by aligning normalized sums within
-each lost pattern. This is a written extension.
+each lost pattern. For the inflated seeds put $S=A+B$. At erased length
+$2S-1+d$, $0\le d\le S+1$, the [written calculation](proofs/physics-code.md#the-whole-fibonacci-error-curve-through-one-period-written-proof)
+gives the minimum error
+$$
+\frac{2\min(d,S)+\min(d,A)+\min(d,B)}{3S}.
+$$
+A maximal matching run $v$ inflates to $h(v)1$. Only four original runs
+between the seeds can contribute at these lengths. Counting the windows
+inside them gives the formula.
 
 ## 5. Which boundary registers recover a subspace?
 
@@ -575,8 +583,8 @@ of an unknown logical state chooses the decoder.
 For $m$ distinct critical infinite-orbit seeds, at most $m^2$ probes
 separate the sample. With a reference copy of the input, the rank of
 $\sum_x |A(x)\rangle|x,B(x)\rangle$ across that cut is $|A(X)|$.
-Different rows have disjoint supports. Copying a separating label into
-the lost bank preserves full rank but prevents quantum recovery.
+Different rows have disjoint supports. For $m>1$, copying a separating
+label into the lost bank preserves full rank but prevents quantum recovery.
 For two distinct records without a reference, placing the registers
 in the plane gives integrated value equal to half the hull perimeter
 of the positions where they differ. For the endpoints above this is
@@ -666,8 +674,8 @@ operational access to all entanglement under local parity restrictions.
 Compare [Botero and Reznik](https://arxiv.org/abs/quant-ph/0404176)
 and [Szalay et al.](https://arxiv.org/abs/2006.03087).
 
-For a concrete energy test let $H$ sum the complements of rank-one
-projectors $I-|\psi_e\rangle\langle\psi_e|$ on each pair, where
+For a concrete energy test let $H$ sum the penalties
+$I-|\psi_e\rangle\langle\psi_e|$ on each pair, where
 $|\psi_e\rangle=(|00\rangle+|11\rangle)/\sqrt2$, and number operators
 on unused ports. These even terms commute on disjoint supports and have
 a unique simultaneous zero state. Their joint eigenvalues sum to

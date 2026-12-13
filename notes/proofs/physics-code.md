@@ -244,5 +244,77 @@ on the paired vectors $v_{0,e},v_{1,e}$ with eigenvalues
 $\pm\sqrt{P_0(e)P_1(e)}$ and zeros elsewhere. Its trace norm is $2F$,
 so the [same contraction argument](physics-approx.md) proves optimal
 diamond error $1-F$. This evaluates any doubled Fibonacci interval up
-to a period from its two histograms. A closed formula in the inflation
-level and excess length remains to be found.
+to a period from its two histograms.
+
+## The whole Fibonacci error curve through one period (written proof)
+
+Put $S=A+B$, so the period is $N=3S$. Erase $\ell=2S-1+d$ consecutive
+sites with $0\le d\le S+1$. The minimum diamond error is
+$$
+\boxed{\displaystyle
+\frac{2\min(d,S)+\min(d,A)+\min(d,B)}{3S}.}
+$$
+In particular the first leaking interval costs $4/N$. At length $N-1$
+all coherence is lost. Below $2S-1$ the error is zero by the threshold
+proof above.
+
+**Matching runs.** Compare two periodic words at every pair of starting
+residues, advancing both indices together. A maximal run is a string of
+matches with a mismatch immediately before and after it. Include empty
+runs between consecutive mismatches. For a word compared with itself,
+exclude the identical alignment. Primitivity and inequivalence ensure
+every remaining alignment has mismatches.
+
+After one inflation the nonempty maximal runs correspond bijectively
+to the parent runs, with
+$$
+v\longmapsto h(v)1.
+$$
+Indeed a maximal match must begin and end in one, as a matched zero
+would also match its predecessor and successor. The initial ones mark
+block starts on both sides, and parsing up to the terminal ones recovers
+the same parent substring on both sides. The mismatches flanking the
+run correspond to unequal parent letters by the endpoint rule above.
+Conversely those parent mismatches force exactly these two ends.
+The starting block boundaries recover both parent residues uniquely.
+For self-comparisons distinct starts remain distinct in both directions.
+
+After $k$ steps a run with $a$ zeros and $b$ ones at level zero has length
+$$
+aA+bB+S-2.
+$$
+The extra terminal ones contribute $\sum_{j=0}^{k-1}|h^j(1)|=S-2$
+by telescoping the length recurrence. Any run descending from an empty
+run at a later level is therefore at most $S-2$ long.
+
+The table lists all level-zero runs of length at least two. The entries
+are the two starting residues, numbered from zero. To reproduce it, scan
+the pairs with unequal preceding bits and equal next two bits, then
+extend to the first mismatch.
+
+| Comparison | Starts | Run |
+| --- | --- | --- |
+| First seed against itself | $(0,2),(2,0)$ | 01 |
+| First seed against itself | $(1,4),(4,1)$ | 10 |
+| First against second | $(0,3)$ | 010 |
+| First against second | $(1,2)$ | 101 |
+| First against second | $(2,0)$ | 0110 |
+| First against second | $(4,4)$ | 1001 |
+
+The second seed is the reversal of the first, so its self-comparison
+has the same run lengths and letter counts. Runs of at most one bit
+at level zero yield length at most $B+S-2$. Thus self-matches have
+length at most $2S-2$, and every lost pattern of length $\ell$ occurs
+at most once per seed. Each common pattern contributes exactly $1/N$
+to $F$.
+
+The four long runs between seeds have lengths $2S+A-2$, $2S+B-2$,
+$3S-2$, $3S-2$. A run of length $r$ supplies $\max(0,r-\ell+1)$
+matching pairs of starts, including any windows wrapping at the seam.
+Each pair belongs to exactly one run. Summing gives
+$$
+NF=(A-d)_++(B-d)_++2(S-d)_+,\qquad u_+=\max(0,u).
+$$
+Subtracting from $N$ and dividing by $N$ gives the claimed error.
+The argument uses injectivity on the retained period. Longer erasures
+need a separate check of that hypothesis.

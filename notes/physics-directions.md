@@ -70,12 +70,11 @@ rank cannot certify this. See also the
 ## 4. How does the memory fail?
 
 The [unequal-block proof](proofs/physics-code.md) gives the sharp
-threshold and a finite histogram formula for optimal recovery. Derive
-a recurrence for the entire histogram overlap after inflation. Interior
-witnesses parse uniquely, but the two ends of a general window can fall
-inside blocks. Include these partial blocks as states. Verify the
-recurrence first at the initial leaking lengths $4,6,10,16,26,42$.
-Then test two separated losses of prescribed total length, recording
+threshold and the optimal diamond error through a full period.
+The longest match between seeds has length $N-2$ for period $N$,
+so a retained interval first has a collision at that length as it shrinks.
+Determine the minimum error when rows coincide. Test two
+separated losses of prescribed total length as well, recording
 both histogram differences and retained-row collisions. A collision
 invalidates the histogram decoder's hypothesis.
 

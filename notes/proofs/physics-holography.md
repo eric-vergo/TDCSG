@@ -82,7 +82,7 @@ $$\sum_{x\in X}|A(x)\rangle\,|x,B(x)\rangle$$
 has Schmidt rank $|A(X)|$ across the displayed cut (`rank_atlas`).
 Rows with different visible labels have disjoint support thanks to the
 reference $x$. Taking one column per nonempty row gives an identity
-minor. Thus the separating bank has full rank even though copying its
+minor. Thus the separating bank has full rank. For $m>1$, copying its
 labels into another bank would prevent quantum recovery after losing
 that copy.
 
