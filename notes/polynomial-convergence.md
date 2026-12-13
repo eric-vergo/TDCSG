@@ -34,15 +34,13 @@ which some seed has at least $k+2$ reachable frames. For every $k\ge0$,
 $$
 \boxed{\quad 0<R-f_k\le B\left(\frac{n C}{k+2}\right)^{1/p}.\quad} \tag{1}
 $$
-There is also a lower bound. For every $\varepsilon>0$ there is
-$c_{n,\varepsilon}>0$ such that
+The [thin annulus argument](thin-annulus.md) gives an explicit lower bound
 $$
-R-f_k\ge c_{n,\varepsilon}(k+2)^{-10(m-1)-\varepsilon}. \tag{2}
+\boxed{\quad R-f_k\ge
+\frac{(k+2)^{-p}}{96B^3(6\cdot24^4)^{m-1}}.\quad} \tag{2}
 $$
 For instance, at $n=7$ the upper and lower bounds have exponents
-$-1/8$ and $-20-\varepsilon$. The lower bound uses the number of
-orbit points on the two boundary circles when a threshold is attained.
-Neither bound assumes algebraicity of $R$.
+$-1/8$ and $-8$. Neither bound assumes algebraicity of $R$.
 
 The constants are chosen for a direct proof. The bound is for orbit
 sizes, with no corresponding polynomial claim about the group order.
@@ -429,15 +427,32 @@ Indeed, choose $j+2$ just above the maximum number of frames at $f_k$.
 
 ## Lower error bounds
 
+For (2), set $b=2(k+2)$ and take an injective switch walk at $R$.
+Every block of $b$ states contains a position of norm at least $f_k$,
+since it gives at least $k+2$ distinct physical evaluations at its maximum
+radius. If $R^2-f_k^2$ were sufficiently small, all such positions in
+each window of $6b$ steps would lie on a single circle. Consecutive
+windows share at least three distinct such positions, so the circle
+would be the same along the whole walk. This would put infinitely many
+cyclotomic integers on a circle after translating by the first position.
+The [proof with constants](thin-annulus.md) uses only the norm bound
+on a determinant and the finiteness of such an intersection.
+
+A separate comparison bounds the gap to the next distinct threshold.
 For the index in (6) consider the nonzero algebraic integer
 $N_j D_k-N_k D_j$ in $K^+$. At the given embedding it equals
 $$
-D_j D_k(f_j+f_k)(f_j-f_k)\le 2B(64B^4)^2(R-f_k).
+D_j D_k(f_j+f_k)(f_j-f_k)\le 2B(64B^4)^2(f_j-f_k).
 $$
 At each of the other $m-1$ embeddings its modulus is
 $O_{n,\alpha}(l^{10+6\alpha})$ by (5) and (6). The absolute field norm
 is at least one. Taking $B=29$ and
-$\alpha=\varepsilon/(6(m-1))$ proves (2).
+$\alpha=\varepsilon/(6(m-1))$ proves
+$$
+R-f_k>f_j-f_k\ge c_{n,\varepsilon}(k+2)^{-10(m-1)-\varepsilon}
+$$
+for every $\varepsilon>0$ and some $c_{n,\varepsilon}>0$. Here $j$ can
+be the first index with $f_j>f_k$.
 
 There is a further comparison if $R$ is algebraic. Write
 $E=K^+(R^2)$ and $e=[E:\mathbb Q]$. Choose a positive integer $t$
