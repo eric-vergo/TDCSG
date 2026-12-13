@@ -155,6 +155,7 @@ public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.SegmentAttainment
+public import TDCSG.CriticalRadius.SevenBoundaryBranches
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenChordCopy
 public import TDCSG.CriticalRadius.SevenClosePair

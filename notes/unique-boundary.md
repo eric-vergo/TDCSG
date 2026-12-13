@@ -56,3 +56,19 @@ Under the width hypotheses above, the translation obstruction leaves at most one
 center over all limiting rays through a given state. If two histories between the
 same endpoints differ, one visits that center and the other is strictly active at
 every step. [Lean proofs](../TDCSG/CriticalRadius/RejoinCount.lean)
+
+## Boundary branches at order seven
+
+At order seven each point on a critical circle with infinite physical orbit has
+at most two rotations about that center in the opposite closed disk. This bound
+holds without assuming transcendence. Such a rotation must have inward radial
+projection greater than $1.02$. A smaller projection puts the point within
+$0.083$ of a circle crossing, where the [finite-orbit certificate](../TDCSG/CriticalRadius/SevenTipOrbit.lean)
+applies. Thus two qualifying unit factors $u,v$ must have $|u+v|>1.25$.
+Among distinct seventh roots only cyclic neighbors meet that inequality.
+Three distinct roots cannot all be neighbors of one another.
+
+The same bound applies to switches from a limiting boundary state. Under the
+width hypotheses, a full orbit with a strict split has exactly two boundary
+points with infinite strict orbits, and these strict orbits are disjoint.
+[Lean proofs](../TDCSG/CriticalRadius/SevenBoundaryBranches.lean)
