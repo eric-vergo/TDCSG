@@ -98,6 +98,7 @@ public import TDCSG.CriticalRadius.LineMotion
 public import TDCSG.CriticalRadius.LineReturnMotion
 public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
+public import TDCSG.CriticalRadius.LinearRadicals
 public import TDCSG.CriticalRadius.LocalCopy
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
@@ -107,6 +108,7 @@ public import TDCSG.CriticalRadius.OrbitRankGrowth
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTensor
 public import TDCSG.CriticalRadius.OrbitTransport
+public import TDCSG.CriticalRadius.PairWidths
 public import TDCSG.CriticalRadius.ParallelGerm
 public import TDCSG.CriticalRadius.ParallelSlices
 public import TDCSG.CriticalRadius.PlaneReturnMotion
@@ -150,6 +152,8 @@ public import TDCSG.CriticalRadius.SevenLocalCopy
 public import TDCSG.CriticalRadius.SevenMissingDirection
 public import TDCSG.CriticalRadius.SevenOffsetBounds
 public import TDCSG.CriticalRadius.SevenThreeCosets
+public import TDCSG.CriticalRadius.SevenTip
+public import TDCSG.CriticalRadius.SevenTipOrbit
 public import TDCSG.CriticalRadius.SevenTwoCosetThreshold
 public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper
@@ -159,6 +163,7 @@ public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SliceChord
 public import TDCSG.CriticalRadius.SliceOrders
 public import TDCSG.CriticalRadius.SliceRelation
+public import TDCSG.CriticalRadius.SliceWidthField
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk
@@ -216,6 +221,7 @@ public import TDCSG.Family.NestedLift
 public import TDCSG.Family.OddFrameHeight
 public import TDCSG.Family.OrbitBall
 public import TDCSG.Family.OrbitBallExamples
+public import TDCSG.Family.PairContacts
 public import TDCSG.Family.PlaneReturnIsolation
 public import TDCSG.Family.RealDerivation
 public import TDCSG.Family.ReflectionChord
@@ -290,6 +296,7 @@ public import TDCSG.ForMathlib.LagDisplacements
 public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
 public import TDCSG.ForMathlib.OddRadicalVelocity
+public import TDCSG.ForMathlib.PairRadicals
 public import TDCSG.ForMathlib.PermutationWires
 public import TDCSG.ForMathlib.PositiveRadicals
 public import TDCSG.ForMathlib.RadicalVelocity
