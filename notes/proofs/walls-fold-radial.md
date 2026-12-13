@@ -1,5 +1,7 @@
 # A radial encoding of distinct disk orbits
 
+Authors: Eric Vergo, OpenAI GPT-6.2 Sol
+
 For a pair of symbols `b, c : Fin 5`, set `σ(b,c) = (5b + c + 1)/50`, using the integer representatives of the symbols. Keep the five weight-two bulk addresses of the three-register code. At each address, place the pair at the real displacement `σ(b,c)` from the bulk centre. All 125 bulk points are distinct. Folding the addressed points sends each of the five copies of `(b,c)` to `-1 + σ(b,c)`. The 25 folded points belong to the left disk at every `r ≥ 1/2`.
 
 ## Distinct actual orbits

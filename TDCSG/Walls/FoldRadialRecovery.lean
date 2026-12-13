@@ -30,8 +30,7 @@ namespace TDCSG.Five.FoldCode.Radial
 
 noncomputable section
 
-open scoped Classical
-
+open Classical in
 /-- Extend the code amplitudes by zero outside the 125 addressed bulk points. -/
 def physicalState (x : Symbol → ℂ) : ℂ → ℂ := Function.extend point (state x) 0
 
