@@ -1,0 +1,127 @@
+# Exterior disk rotations and decagonal patterns of discontinuity circles
+
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with a decagonal model set. At positive rational scales the left limit is repetitive exactly at the nonintegers.
+
+## 1. Rerouting an unrestricted motion
+
+Take centres $-1,1$ in the complex plane and radius $r$. A letter turns about its centre by $2\pi/n$ or its negative, acting as the identity when the distance to the centre is at most $r$. Read words in temporal order. The *unrestricted* action uses each rotation everywhere, and its group $G_n$ consists of affine isometries. Call a test *active* when the distance is strictly greater than $r$. The mobile set is
+
+$$
+M_r=\{x:|x+1|>r\text{ or }|x-1|>r\}.
+$$
+
+Each physical turn is a bijection with the reverse turn as inverse. The intersection of the two closed disks is fixed pointwise.
+
+**Exterior rerouting theorem.** Let $n\ge3$ and $r\in\mathbb R$. If $x$ and $g(x)$ both lie in $M_r$ for $g\in G_n$, there is a word with unrestricted action $g$ whose every test activates at $x$. It follows that the physical orbit of a mobile $x$ is $G_nx\cap M_r$. At order two the endpoint classification can fail at every positive radius, even though escape by indefinitely repeating an active translation is possible. [Orbit theorem](proofs/walls-orbit.md) · [Escape and half-turn example](proofs/walls-escape.md)
+
+To see why the conclusion retains the entire affine map, write $g(z)=sz+b$ and $y=g(x)$. First obtain translation words at $x,y$ that activate on every forward repeat, with nonzero displacements $d,e$. Choose a word translation $c$ transverse to $d$ with $sc$ transverse to $e$. Conjugating $d$ by a turn gives $\zeta d$, where $\zeta=e^{2\pi i/n}$. Either $c=\zeta d$ works or $c=\zeta d+d$ works. The active detour lemma realizes translations by $Kc$ at $x$ and $Ksc$ at $y$ for all sufficiently large integers $K$. A fixed unrestricted word for $g$ is active outside the finite union of its pulled test disks, so it works at $x+Kc$ for large $K$. Follow that middle leg by the reverse of the detour at $y$. The unrestricted composite is $g$ because $g(z+Kc)=g(z)+Ksc$. Conversely, deleting idle letters at one input gives an unrestricted word with its physical endpoint. [Active translation detours](proofs/walls-detour.md) · [Rerouting in Lean](../TDCSG/Walls/Orbit.lean)
+
+At orders $3,4,6$ the mobile orbits have finite intersection with every bounded disk. At every other order $n\ge3$ they are dense in $M_r$. The square and triangular lattices give the finite bounds in the first case. In the dense case, the proof uses an auxiliary interior radius large enough for interior density. The original exterior radius is unrestricted. At fivefold order the mobile orbit is the intersection with $M_r$ of the five cosets $\zeta^j(x+1)-1+2(\zeta-\zeta^2)\mathbb Z[\zeta]$ for $0\le j<5$. Some cosets can coincide. [Density and fivefold formula](proofs/walls-orbit.md)
+
+The motivating interior model turns points in the closed disk and fixes the exterior. There the fivefold group becomes infinite at $r=\sqrt{3+\varphi}$, and density for seeds in the disks starts at $r=2\sqrt{4-\sqrt5}$. For the exterior model, changing $r$ changes the mobile set, with $r=1$ the first contact of the two closed disks. The same rerouting and mobile-orbit density theorems apply on both sides of that contact and at contact itself. [Hearn et al., Two-Disk Compound Symmetry Groups](https://arxiv.org/abs/2302.12950) · [Interior critical and dense regimes](../README.md#when-every-orbit-becomes-dense)
+
+## 2. Which circles carry jumps?
+
+A test circle in starting coordinates has centre equal to the inverse image of the letter's centre under the prefix used up to the test. For a literal word, branch histories are lists of active and idle answers. On a given history, retain just the active letters and use their prefixes to pull the tests back. The history cell is the intersection of the strict exterior conditions for the active tests and closed disk conditions for the idle tests.
+
+**Branch criterion.** The completed word is continuous at $x$ exactly when the affine formula of every history whose cell closure contains $x$ takes $x$ to the actual output. One takes the closure of the entire cell after intersecting the tests. This handles coincident and simultaneous contacts. Equivalently, continuity at $x$ holds exactly when the word preserves distances from $x$ for all sufficiently close inputs. [Branch proof](proofs/walls-branches.md) · [Lean criterion](../TDCSG/Walls/Branch.lean)
+
+On a connected arc of a positive-radius test circle away from all other possible circles, there are at most two incident histories. The boundary uses the inner history, and the other side uses the outer history. If the two affine formulas differ, they can agree at at most one point of the arc. For each fixed word and order there is a finite set of candidate exceptional radii, obtained from distances of possible affine coincidences to possible pulled centres. Off that set, continuity at any point is equivalent to agreement with one affine formula on a neighbourhood. Another criterion applies to $k$ identical consecutive letters with a strictly active prefix and a suffix active at the unrestricted output of the block. At equality in the block's test, the completed word jumps if $r>0$ and $n$ does not divide $k$. A full multiple of $n$ gives the identity block. [Arc and block proofs](proofs/walls-branches.md) · [Exceptional radii in Lean](../TDCSG/Walls/BranchExceptions.lean)
+
+![For the word ab at radius two, the second circle changes centre across the first test](figures/walls/01-word.svg)
+
+**Union of jumps.** For $n\ge3$ and $r>0$, let $C_n=G_n\{-1,1\}$. The set where at least one physical word is discontinuous is
+
+$$
+\overline{M_r}\cap\bigcup_{c\in C_n}\{x:|x-c|=r\}.
+$$
+
+For necessity, follow the word to its first discontinuous prefix. Its last test is at equality, and the active letters before the test give an unrestricted formula at the contact. For sufficiency at mobile $x$, choose the desired circle through $x$ and send its centre to one of the original centres by an unrestricted motion. A further turn about that centre can make the new endpoint mobile while keeping the centre in place. Reroute the composite with an active word. Its tests stay active on a neighbourhood, where appending the chosen letter produces jumps exactly on the intended circle. At a nonmobile point on the boundary of the lens, a single turn gives a jump on an initial circle. For instance $x=0$ at $r=1$ is fixed by every word and is a discontinuity of a single turn. The locus is empty at $r=0$ and locally a finite union of clipped circles at the crystallographic orders. [Locus and isolated tests](proofs/walls-locus.md) · [Orbit review and examples](proofs/referee-report-walls-orbit.md)
+
+The positive-radius locus is null for planar area and meagre. For noncrystallographic orders the regular and discontinuous points are both dense in the mobile set. The regular mobile set is zero-dimensional. Two open disks of the original radius with unrestricted centres, chosen almost tangent at the target, have an arbitrarily small intersection containing it. Their traces on the regular set are clopen and form a basis. [Regular points and the disk basis](proofs/walls-regular.md)
+
+The words form an invertible family of planar piecewise isometries. Partition into histories and interaction with discontinuities also occur in studies of piecewise rotations such as Goetz's two-half-plane map. The branch and orbit assertions above concern this two-generator family with circular boundaries and a specified convention at equality. [Goetz, Dynamics of a piecewise rotation](https://www.aimsciences.org/article/doi/10.3934/dcds.1998.4.593)
+
+## 3. Prefix records and observable circles
+
+A new radial record among the centres of unrestricted prefix tests has an exposed arc on which the corresponding physical prefix jumps. If the record rises by $\delta$, one can take an open arc of length $2\min(\delta,r)$ strictly outside the previous radial bound plus $r$. Successive centres are at most two apart. Thus at order at least two and $r>0$, a word whose farthest centre has norm $H$ certifies disjoint arcs on distinct circles of total length at least $2\min(1,r/2)(H-1)$. The same argument works with directional records and parallel strips. These are jumps of the physical prefixes ending at their tests. An excursion followed by its inverse preserves the completed action while adding arbitrarily many exposed prefix circles. [Arc growth](proofs/walls-growth.md) · [Literal records and cancellation](proofs/walls-record.md) · [First wall review](proofs/referee-report-walls-first.md)
+
+At order five the pulled tests can trace any finite walk in the fivefold edge directions, including finite walks from a Penrose rhombus tiling, up to the choice of initial vertex and the specified scale and orientation. This is a statement about programmed directions. The pentagrid construction of Penrose tilings specifies the actual edge adjacency and tiling structure. [Fivefold edge walks](proofs/walls-record.md) · [de Bruijn, Algebraic theory of Penrose's non-periodic tilings](https://research.tue.nl/p/en/research-outputs/algebraic-theory-of-penroses-non-periodic-tilings-of-the-plane-i)
+
+For a criterion in terms of completed words, count one switch when adjacent letters test opposite disks. The first disk is free, and reversing the turn direction on the same disk costs zero. Call a radius-$r$ circle *observable* at a given budget if some word within that budget is discontinuous at infinitely many points of the circle.
+
+**Observable centres.** At order five, for every $r>0$ and every integer $m\ge0$, the centres observable with at most $2m$ switches are exactly
+
+$$
+\{\pm(-1+2P(a)):a\in A_4,\ L(a)\le2m\},
+\qquad
+A_4=\{a\in\mathbb Z^5:\textstyle\sum_j a_j=0\},\quad
+P(a)=\sum_{j=0}^4 a_j\zeta^j,\quad L(a)=\sum_j|a_j|,
+$$
+
+where $\zeta=e^{2\pi i/5}$. The two families are disjoint. This bound permits both first disks, both turn directions and every feasible physical history. [Observable-circle proof](proofs/walls-intrinsic.md) · [Lean classification](../TDCSG/Walls/Intrinsic.lean)
+
+The upper bound follows because each word has finitely many possible test circles and every discontinuity lies on one of them. Infinitely many points on the observed circle force equality with such a circle. Along the corresponding history, each switch of disks gives a signed unit increment to the label. If the first and target test disks differ, changing the reference centre to normalize the label costs at most one extra unit. On $A_4$ the length $L(a)$ is even, so the bound $2m+1$ reduces to $2m$.
+
+For the lower bound, every pair of successive left and right forward runs can add a prescribed difference $e_i-e_j$ to the label of the next left test, with each run of length at most five. Decomposing $a$ into such differences takes $L(a)/2$ pairs. To make the last test observable, choose a supporting direction and order the increments so every earlier centre scores strictly below the terminal centre. The point at distance $r$ in that direction from the last centre is strictly beyond all previous test disks. The strict inequalities persist on a relatively open arc, where the completed word jumps. This construction gives the same word for every positive radius, and exchanging the disks by $z\mapsto-z$ gives the opposite family. [Run budgets and ordering](proofs/walls-path.md) · [Supporting normals](proofs/walls-normal.md) · [Visible terminal tests](proofs/walls-visible.md)
+
+## 4. Successive golden minima in the left family
+
+Write $P^*(a)=\sum_j a_j\zeta^{2j}$ for the internal projection and $\varphi=(1+\sqrt5)/2$, $\tau=\varphi-1$. The maps $P,P^*$ are the two complex embeddings used for the physical and internal planes. The operator $(Ta)_j=a_{j+1}+a_{j-1}$ on cyclic indices is invertible on $A_4$, with $T^{-1}=I+T$. It gives
+
+$$
+P(Ta)=\tau P(a),\qquad P^*(Ta)=-\varphi P^*(a),\qquad
+5\sum_j a_j^2=2\bigl(|P(a)|^2+|P^*(a)|^2\bigr).
+$$
+
+Let $F_0=0,F_1=1$ be the Fibonacci sequence. At budgets $F_{k+2}\le m<F_{k+3}$, the closest left centres distinct from $-1$ have displacement $2|1-\zeta|\tau^k$. The ten minimizing labels are exactly $\pm T^k(e_i-e_{i+1})$. These labels have length $2F_{k+2}$. [Golden projection bound](proofs/walls-golden.md) · [Exact switch minimum](proofs/walls-switch.md)
+
+The exclusion argument illustrates why both projections matter. Put $b=T^{-(k+1)}a$ for a competitor. Its physical norm is at most $|1-\zeta^2|$ and its internal norm is at most $5/2$, using $|P^*(a)|\le L(a)$ and $2F_{k+3}\le (5/2)\varphi^{k+1}$. Parseval gives $\sum b_j^2<4$. This is a positive even integer, so $b$ is a root $e_i-e_j$. A side of the pentagon gives the next, unaffordable level $k+1$. A diagonal gives level $k$, since applying $T$ to a diagonal gives a signed side.
+
+![The ten nearest left centres at each of eight Fibonacci thresholds](figures/walls/02-budget.svg)
+
+## 5. The decagon and exact bounded patches
+
+For integers $p\ge0$ and $q>0$ put $m_k=\lfloor pF_{k+2}/q\rfloor$. Use the left family at budget $2m_k$, translate $-1$ to zero and divide displacements by $2\tau^k$. The resulting set $S_k$ eventually agrees on each fixed closed bounded disk with
+
+$$
+S_{p/q}=\{P(a): a\in A_4,\ P^*(a)\in W_{p/q}\},
+\qquad
+W_{p/q}=\bigcap_{j=0}^4
+\{v:q|\operatorname{Re}(v\zeta^{-j})|\le p\varphi\sqrt5/2\}.
+$$
+
+For $p>0$ this is a closed regular decagon, and for $p=0$ the set is the singleton at zero. The stabilization is exact, including at the boundary of the observation disk and at internal label projections on the window boundary. The threshold on a fixed disk works for every positive radius. [Exact patches](proofs/walls-window.md) · [Decagon and boundary](proofs/walls-decagon.md) · [Visibility at every scale](proofs/walls-visible.md)
+
+Indeed $P(a)\in S_k$ means $qL(T^ka)\le2pF_{k+2}$ because $L$ is even. For $k\ge1$, the formula $T^ka=(-1)^k(F_{k-1}a-F_kTa)$ turns this into
+
+$$
+q\sum_j |t a_j-(Ta)_j|\le2p(2+t),
+\qquad t=F_{k-1}/F_k.
+$$
+
+Use the 32 sign choices to write the test as a conjunction of affine inequalities in $t$ with integer coefficients. At the irrational limit $\tau$, any equality forces both coefficients to vanish, so that inequality holds throughout the sequence. Every strict sign eventually persists. For a bounded physical patch, the internal norms of all accepted labels have a common bound, by $|P^*(T^ka)|\le L(T^ka)$ and Fibonacci growth. Parseval leaves only finitely many candidate labels. Their individual thresholds give a common threshold. The limiting sum of absolute values is $(4\varphi/\sqrt5)\max_j|\operatorname{Re}(P^*(a)\zeta^{-j})|$, giving the five strips.
+
+![The scale-three-halves physical patch, its internal decagon and finite budget discrepancies](figures/walls/03-window.svg)
+
+**Finite computation.** At scale $3/2$ the closed observation disk of radius eight contains 351 limiting points. Stage three already matches, stage four adds 30 points, and all stages from five onwards match. The entire tail in this disk is certified by checking a Fibonacci-ratio bracket, with exact comparisons in $\mathbb Z[\varphi]$. [Generator and four plates](figures/walls/README.md) · [Plate review](proofs/referee-report-walls-plates.md)
+
+## 6. Arithmetic of patch repetition
+
+For positive rational $p/q$, the left limit is aperiodic and Delone, meaning it is uniformly discrete and has bounded gaps. It is Meyer as well, meaning its difference set is uniformly discrete. Repetitivity here requires that every bounded closed disk pattern return by translation with bounded gaps. A return must preserve all occupied and empty positions in that disk. [Model-set proof](proofs/walls-model.md) · [Lean theorem](../TDCSG/Walls/ModelSet.lean)
+
+**Arithmetic criterion.** The left limit is repetitive if and only if $q$ does not divide $p$. At equality in the window test, half the sum of the absolute residuals $\tau a_j-(Ta)_j$ is an element $u+v\varphi$ of $\mathbb Z[\varphi]$. Equality therefore forces $qu=qv=p$. Conversely, at scale $h\in\mathbb Z_{>0}$ the internal projections of $h(e_i-e_{i+1})$ lie on vertices. Their five oriented physical offsets occur together at exactly one translation, zero. For each strip normal two of those vertices give opposite constraints on any return shift. All the internal components of the shift must vanish, so its label is zero. Thus an entire patch containing those points has a single occurrence. [Boundary criterion and the unique occurrence](proofs/walls-decagon.md)
+
+At nonintegral rational scale there are no internal boundary hits. Only finitely many labels need testing in a fixed disk and a bounded internal window. All membership decisions in the patch persist under sufficiently small internal translations. The eligible physical shifts have bounded gaps, by a rounding argument followed by taking a preimage under a suitable power of $T$, which reduces internal errors while rescaling the bound on physical errors. Bounded internal norms of differences and the golden projection bound give uniform separation. A period would have all its multiples in the pattern with bounded internal projection, forcing zero internal projection and hence zero period. [Exact returns, separation and periods](proofs/walls-model.md)
+
+![The five oriented offsets occur once at unit scale and 61 times in the displayed range at scale three halves](figures/walls/04-returns.svg)
+
+The construction uses the cut-and-project scheme $(P,P^*)(A_4)$, a full rank lattice in the product of the two planes. The lattice assertion follows from Parseval and the two projections on the real zero-sum subspace. Injectivity in the physical plane follows from the fifth cyclotomic polynomial, and density in the internal plane follows by rescaling two independent projected roots with powers of $T^{-1}$. A polygonal window is regular in the measure-theoretic sense of having boundary of zero area, including here at integer scales. Avoidance of projected labels on the boundary is the stronger nonsingularity condition relevant to patch returns. General model-set results give the context for Meyer separation and nonsingular repetition. The divisibility test and explicit obstruction at every integral scale come from the switch window proved here. [Moody, Model sets: a survey](https://arxiv.org/abs/math/0002020) · [Baake, Lenz and Moody, Characterization of model sets by dynamical systems](https://arxiv.org/abs/math/0511648)
+
+The cyclotomic plane and decagonal window also appear in projection models for the Tübingen triangle tiling. In that construction the centred decagon gives a singular model set, and almost every displacement of the window gives a nonsingular one. Window placement, scale, orientation and treatment of the boundary matter in identifying a specific set. Rhombic Penrose tilings have their own window and adjacency data. Our construction gives unadorned point sets from a specified normalization of a single family of circle centres. Determining all limits and repetition properties for the **uncolored union** of the two observable families under the same magnifications is a separate question. [Baake et al., Discrete tomography of planar model sets, §3.2.1(d)](https://arxiv.org/pdf/math/0609393#page=12) · [Mazáč, Patch frequencies in rhombic Penrose tilings](https://journals.iucr.org/a/issues/2023/05/00/nv5007/index.html)
+
+## 7. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md)

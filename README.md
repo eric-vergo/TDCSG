@@ -49,6 +49,8 @@ positive exponent for which some centered power returns unchanged.
 
 [Disk orbits, quasicrystals and quantum records](notes/physics.md) · [Illustrated experiments](notes/figures/physics/README.md)
 
+[Exterior disk rotations and decagonal switch limits](notes/walls.md)
+
 ## Reproduce the independent check
 
 The challenge states one theorem using Mathlib alone: it defines the two generators, the group they generate and the radical $\sqrt{3+(1+\sqrt5)/2}$, and asserts

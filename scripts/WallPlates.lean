@@ -234,7 +234,7 @@ def signedRoots : Array Label :=
 def nearestPlate : String := Id.run do
   let v : View := ⟨312, 374, 175⟩
   let mut left := dot (v.x,v.y) 3 "#ffffff"
-  let colors := #[cyan, "#9fc4ff", gold, pink, "#c9b9ff", "#9dd6a6", "#e2ed91", "#ffffff"]
+  let colors := #[cyan, "#9fc4ff", gold, pink, "#c9b9ff", "#9dd6a6", "#e2ed91", "#82bdcf"]
   let mut right := label 656 133 "m counts complete run pairs. There are 2m switches." slate "small" ++
     label 658 183 "k" slate "eyebrow" ++ label 722 183 "FIRST m" slate "eyebrow" ++
     label 843 183 "LAST m" slate "eyebrow" ++ label 982 183 "DISTANCE / 2d" slate "eyebrow"
@@ -242,11 +242,13 @@ def nearestPlate : String := Id.run do
     let factor := ((List.range k).foldl (fun s _ ↦ s*tau) 1)
     let vk : View := {v with scale := v.scale*factor}
     let d := (3 - (1+tau)).sqrt
-    left := left ++ ring (v.x,v.y) (vk.scale*d) "#395469" ++
-      dots signedRoots vk (if k < 4 then 5 else 3) colors[k]!
+    let ringRadius := vk.scale*d
+    let markerRadius := min (if k < 4 then 5 else 3) (0.18*ringRadius)
+    left := left ++ ring (v.x,v.y) ringRadius "#395469" ++
+      dots signedRoots vk markerRadius colors[k]!
     let y := 216 + k.toFloat * 47
     right := right ++ line (656,y+14) (1156,y+14) "#e2e9ed" ++
-      dot (666,y-5) 4 (if k == 7 then slate else colors[k]!) ++
+      dot (666,y-5) 4 colors[k]! ++
       label 684 y (toString k) ink "mono" ++
       label 724 y (toString (fib (k+2))) ink "mono" ++
       label 846 y (toString (fib (k+3)-1)) ink "mono" ++

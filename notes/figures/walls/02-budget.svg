@@ -77,27 +77,27 @@
 <circle cx="301.096468" cy="389.007425" r="3.000000" fill="#9dd6a6"/>
 <circle cx="322.903532" cy="358.992575" r="3.000000" fill="#9dd6a6"/>
 <circle cx="312.000000" cy="374.000000" r="11.464652" fill="none" stroke="#395469" stroke-width="1.000000"/>
-<circle cx="318.738754" cy="383.275099" r="3.000000" fill="#e2ed91"/>
-<circle cx="305.261246" cy="364.724901" r="3.000000" fill="#e2ed91"/>
-<circle cx="322.903532" cy="370.457228" r="3.000000" fill="#e2ed91"/>
-<circle cx="301.096468" cy="377.542772" r="3.000000" fill="#e2ed91"/>
-<circle cx="312.000000" cy="362.535348" r="3.000000" fill="#e2ed91"/>
-<circle cx="312.000000" cy="385.464652" r="3.000000" fill="#e2ed91"/>
-<circle cx="301.096468" cy="370.457228" r="3.000000" fill="#e2ed91"/>
-<circle cx="322.903532" cy="377.542772" r="3.000000" fill="#e2ed91"/>
-<circle cx="305.261246" cy="383.275099" r="3.000000" fill="#e2ed91"/>
-<circle cx="318.738754" cy="364.724901" r="3.000000" fill="#e2ed91"/>
+<circle cx="318.738754" cy="383.275099" r="2.063637" fill="#e2ed91"/>
+<circle cx="305.261246" cy="364.724901" r="2.063637" fill="#e2ed91"/>
+<circle cx="322.903532" cy="370.457228" r="2.063637" fill="#e2ed91"/>
+<circle cx="301.096468" cy="377.542772" r="2.063637" fill="#e2ed91"/>
+<circle cx="312.000000" cy="362.535348" r="2.063637" fill="#e2ed91"/>
+<circle cx="312.000000" cy="385.464652" r="2.063637" fill="#e2ed91"/>
+<circle cx="301.096468" cy="370.457228" r="2.063637" fill="#e2ed91"/>
+<circle cx="322.903532" cy="377.542772" r="2.063637" fill="#e2ed91"/>
+<circle cx="305.261246" cy="383.275099" r="2.063637" fill="#e2ed91"/>
+<circle cx="318.738754" cy="364.724901" r="2.063637" fill="#e2ed91"/>
 <circle cx="312.000000" cy="374.000000" r="7.085545" fill="none" stroke="#395469" stroke-width="1.000000"/>
-<circle cx="316.164779" cy="379.732326" r="3.000000" fill="#ffffff"/>
-<circle cx="307.835221" cy="368.267674" r="3.000000" fill="#ffffff"/>
-<circle cx="318.738754" cy="371.810446" r="3.000000" fill="#ffffff"/>
-<circle cx="305.261246" cy="376.189554" r="3.000000" fill="#ffffff"/>
-<circle cx="312.000000" cy="366.914455" r="3.000000" fill="#ffffff"/>
-<circle cx="312.000000" cy="381.085545" r="3.000000" fill="#ffffff"/>
-<circle cx="305.261246" cy="371.810446" r="3.000000" fill="#ffffff"/>
-<circle cx="318.738754" cy="376.189554" r="3.000000" fill="#ffffff"/>
-<circle cx="307.835221" cy="379.732326" r="3.000000" fill="#ffffff"/>
-<circle cx="316.164779" cy="368.267674" r="3.000000" fill="#ffffff"/>
+<circle cx="316.164779" cy="379.732326" r="1.275398" fill="#82bdcf"/>
+<circle cx="307.835221" cy="368.267674" r="1.275398" fill="#82bdcf"/>
+<circle cx="318.738754" cy="371.810446" r="1.275398" fill="#82bdcf"/>
+<circle cx="305.261246" cy="376.189554" r="1.275398" fill="#82bdcf"/>
+<circle cx="312.000000" cy="366.914455" r="1.275398" fill="#82bdcf"/>
+<circle cx="312.000000" cy="381.085545" r="1.275398" fill="#82bdcf"/>
+<circle cx="305.261246" cy="371.810446" r="1.275398" fill="#82bdcf"/>
+<circle cx="318.738754" cy="376.189554" r="1.275398" fill="#82bdcf"/>
+<circle cx="307.835221" cy="379.732326" r="1.275398" fill="#82bdcf"/>
+<circle cx="316.164779" cy="368.267674" r="1.275398" fill="#82bdcf"/>
 <text x="42.000000" y="628.000000" class="small" fill="#b6c6d6">All eight rings share the original displacement scale.</text>
 <text x="656.000000" y="133.000000" class="small" fill="#52697c">m counts complete run pairs. There are 2m switches.</text>
 <text x="658.000000" y="183.000000" class="eyebrow" fill="#52697c">k</text>
@@ -147,7 +147,7 @@
 <text x="846.000000" y="498.000000" class="mono" fill="#19334a">33</text>
 <text x="985.000000" y="498.000000" class="mono" fill="#19334a">τ^6</text>
 <line x1="656.000000" y1="559.000000" x2="1156.000000" y2="559.000000" stroke="#e2e9ed" stroke-width="1.000000" />
-<circle cx="666.000000" cy="540.000000" r="4.000000" fill="#52697c"/>
+<circle cx="666.000000" cy="540.000000" r="4.000000" fill="#82bdcf"/>
 <text x="684.000000" y="545.000000" class="mono" fill="#19334a">7</text>
 <text x="724.000000" y="545.000000" class="mono" fill="#19334a">34</text>
 <text x="846.000000" y="545.000000" class="mono" fill="#19334a">54</text>
