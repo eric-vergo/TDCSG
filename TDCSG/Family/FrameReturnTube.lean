@@ -6,7 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.Family.FrameReturn
-import TDCSG.CriticalRadius.HeightField
+import TDCSG.CriticalRadius.AffineHeight
 import TDCSG.CriticalRadius.LineDichotomy
 import TDCSG.CriticalRadius.SmallFrameRank
 import TDCSG.Family.RepeatWord
@@ -20,8 +20,8 @@ import TDCSG.Family.ShiftWord
 Consider points approximable from a seed at every larger radius. Independent small shifts
 at every larger radius give a tube about all these points, with one fixed linear factor
 per point. Otherwise finitely many lines cover them. For an infinite critical seed,
-the height normal to the direction of the small shifts is algebraic exactly when the
-critical radius is algebraic.
+a height normal to their common direction that is affine in the radius with algebraic
+coefficients forces algebraicity of the radius.
 -/
 
 @[expose] public section
@@ -54,18 +54,65 @@ theorem isAlgebraic_criticalRadius_iff_isAlgebraic_frame_height
   refine ⟨hVa, he.trans ⟨fun h ↦ ?_, hca.sub⟩⟩
   simpa only [sub_sub_cancel] using hca.sub h
 
+/-- When short shifts share a direction, it suffices that the height of the seed in
+that direction is affine in the critical radius with real algebraic coefficients. -/
+theorem isAlgebraic_criticalRadius_of_affine_frame_height
+    (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite)
+    (hV : ‖V‖ = 1) (hδ : 0 < δ)
+    (hdir : ∀ v : ℂ, FrameShift n (criticalRadius n) x v → ‖v‖ < δ → (v / V).im = 0)
+    {A : ℝ} (hA : IsAlgebraic ℚ A) (hh : IsAlgebraic ℚ ((x / V).im - A * criticalRadius n)) :
+    IsAlgebraic ℚ (criticalRadius n) := by
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+  obtain ⟨a, c, hzero, ha, hc, hactive, hstep, -⟩ :=
+    exists_infinite_switch_walk_of_infinite_orbit hn hx
+  have hfin := finite_switch_heights hδ hdir hc hactive
+    (reachableFrame_of_normalized_switch_walk hn hzero hc hactive hstep)
+  have hVa := isAlgebraic_direction_of_parallel_slices hn hV ha hc hstep hfin
+  have hca : IsAlgebraic ℚ (c 0 / V).im := by
+    rw [div_eq_mul_inv]
+    exact isAlgebraic_im ((isAlgebraic_of_mem_centers (hc 0)).mul hVa.inv)
+  apply isAlgebraic_criticalRadius_of_affine_slice_height hn hV ha hc hactive hstep hfin 0 hA.neg
+  rw [hzero, sub_div, sub_im, neg_mul, sub_neg_eq_add, sub_add]
+  exact hca.sub hh
+
+/-- At an infinite seed affine in the critical radius, failure of independent small shifts
+forces the critical radius to be algebraic. -/
+theorem isAlgebraic_criticalRadius_of_affine_seed_of_not_hasSmallFrameBasis
+    (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite)
+    {a : ℂ} (ha : IsAlgebraic ℚ a) (hb : IsAlgebraic ℚ (x - (criticalRadius n : ℂ) * a))
+    (h : ¬ HasSmallFrameBasis n (criticalRadius n) x) : IsAlgebraic ℚ (criticalRadius n) := by
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+  obtain ⟨V, δ, hV, hδ, hdir⟩ := exists_direction_of_not_hasSmallFrameBasis hn hx h
+  have hVa := (isAlgebraic_criticalRadius_iff_isAlgebraic_frame_height hx hV hδ hdir).1
+  have hA : IsAlgebraic ℚ (a / V).im := by
+    rw [div_eq_mul_inv]
+    exact isAlgebraic_im (ha.mul hVa.inv)
+  apply isAlgebraic_criticalRadius_of_affine_frame_height hx hV hδ hdir hA
+  have he := isAlgebraic_im (hb.mul hVa.inv)
+  rwa [sub_mul, mul_assoc, sub_im, mul_im (criticalRadius n : ℂ), ofReal_re, ofReal_im,
+    zero_mul, add_zero, ← div_eq_mul_inv, ← div_eq_mul_inv, mul_comm (criticalRadius n)] at he
+
+/-- An algebraic position relative to a disk center, in units of the critical radius,
+suffices in the collinear case. On the boundary this position is the radial direction. -/
+theorem isAlgebraic_criticalRadius_of_algebraic_radial_position
+    (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite)
+    {c : ℂ} (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (ha : IsAlgebraic ℚ ((x - c) / (criticalRadius n : ℂ)))
+    (h : ¬ HasSmallFrameBasis n (criticalRadius n) x) : IsAlgebraic ℚ (criticalRadius n) := by
+  have hR : 0 < criticalRadius n := zero_lt_one.trans_le
+    (one_le_of_mem_infiniteRadii (infinite_GG_of_infinite_orbit hx))
+  refine isAlgebraic_criticalRadius_of_affine_seed_of_not_hasSmallFrameBasis hx ha ?_ h
+  rw [mul_div_cancel₀ _ (ofReal_ne_zero.mpr hR.ne'), sub_sub_cancel]
+  exact isAlgebraic_of_mem_centers hc
+
 /-- At an algebraic seed, failure of independent small shifts on an infinite critical
 orbit forces the critical radius to be algebraic. -/
 theorem isAlgebraic_criticalRadius_of_not_hasSmallFrameBasis
     (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite)
     (ha : IsAlgebraic ℚ x) (hb : ¬ HasSmallFrameBasis n (criticalRadius n) x) :
-    IsAlgebraic ℚ (criticalRadius n) := by
-  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
-  obtain ⟨V, δ, hV, hδ, hdir⟩ := exists_direction_of_not_hasSmallFrameBasis hn hx hb
-  obtain ⟨hVa, he⟩ := isAlgebraic_criticalRadius_iff_isAlgebraic_frame_height hx hV hδ hdir
-  apply he.mpr
-  rw [div_eq_mul_inv]
-  exact isAlgebraic_im (ha.mul hVa.inv)
+    IsAlgebraic ℚ (criticalRadius n) :=
+  isAlgebraic_criticalRadius_of_affine_seed_of_not_hasSmallFrameBasis hx (a := 0)
+    isAlgebraic_zero (by simpa using ha) hb
 
 /-- A limit point reached at every larger radius inherits infinitude at the original
 radius, even if it is not known to belong to the original orbit closure. -/
@@ -88,20 +135,31 @@ theorem HasSmallFrameBasis.of_mem_closure_orbit (hy : HasSmallFrameBasis n R y)
   obtain ⟨_, ⟨⟨α, b⟩, hf, rfl⟩, hd⟩ := Metric.mem_closure_iff.mp hmem _ (sub_pos.mpr hRs)
   exact hy.prepend hn (ReachableFrame.mono hf hRs.le) ((dist_comm _ _).trans_le hd.le)
 
+/-- At a transcendental critical radius, suppose the orbit approximates a point affine in
+the radius at every larger radius. Then the seed has independent shifts at all larger radii. -/
+theorem hasSmallFrameBasis_of_affine_mem_closure_orbit
+    (hr : ¬ IsAlgebraic ℚ (criticalRadius n))
+    (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite)
+    {a : ℂ} (ha : IsAlgebraic ℚ a) (hb : IsAlgebraic ℚ (y - (criticalRadius n : ℂ) * a))
+    (hy : ∀ r > criticalRadius n, y ∈ closure (orbit n n r r x))
+    (hs : criticalRadius n < s) : HasSmallFrameBasis n s x := by
+  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
+  have hy' := infinite_orbit_of_forall_gt_mem_closure_orbit hx hy
+  have hbase : HasSmallFrameBasis n (criticalRadius n) y :=
+    Classical.byContradiction fun h ↦
+      hr (isAlgebraic_criticalRadius_of_affine_seed_of_not_hasSmallFrameBasis hy' ha hb h)
+  obtain ⟨r, hRr, hrs⟩ := exists_between hs
+  exact (hbase.mono hRr.le).of_mem_closure_orbit hn (hy r hRr) hrs
+
 /-- At a transcendental critical radius, an algebraic point approximable at every
 larger radius gives independent small shifts at the seed at every larger radius. -/
 theorem hasSmallFrameBasis_of_isAlgebraic_mem_closure_orbit
     (hr : ¬ IsAlgebraic ℚ (criticalRadius n))
     (hx : (orbit n n (criticalRadius n) (criticalRadius n) x).Infinite)
     (ha : IsAlgebraic ℚ y) (hy : ∀ r > criticalRadius n, y ∈ closure (orbit n n r r x))
-    (hs : criticalRadius n < s) : HasSmallFrameBasis n s x := by
-  have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hx⟩
-  have hy' := infinite_orbit_of_forall_gt_mem_closure_orbit hx hy
-  have hb : HasSmallFrameBasis n (criticalRadius n) y :=
-    Classical.byContradiction fun h ↦
-      hr (isAlgebraic_criticalRadius_of_not_hasSmallFrameBasis hy' ha h)
-  obtain ⟨r, hr, hrs⟩ := exists_between hs
-  exact (hb.mono hr.le).of_mem_closure_orbit hn (hy r hr) hrs
+    (hs : criticalRadius n < s) : HasSmallFrameBasis n s x :=
+  hasSmallFrameBasis_of_affine_mem_closure_orbit hr hx (a := 0) isAlgebraic_zero
+    (by simpa using ha) hy hs
 
 /-- One fixed linear factor suffices to approximate the given point at all larger radii. -/
 theorem exists_factor_of_forall_gt_mem_closure_orbit (hn : n ≠ 0)

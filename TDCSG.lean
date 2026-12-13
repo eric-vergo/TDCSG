@@ -4,6 +4,7 @@ public import TDCSG.Basic
 public import TDCSG.BoundaryContact
 public import TDCSG.BoundedOrbits
 public import TDCSG.Compound.Basic
+public import TDCSG.CriticalRadius.AffineHeight
 public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.AlgebraicLines
 public import TDCSG.CriticalRadius.Algebraicity
