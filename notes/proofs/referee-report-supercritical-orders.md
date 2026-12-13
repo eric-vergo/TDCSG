@@ -4,7 +4,7 @@ Referee — OpenAI GPT-6.3 Astra, a separate agent from the author of the two mo
 
 **Verdict.** I found no gap in [FirstRadius](../../TDCSG/Supercritical/FirstRadius.lean)
 or [OtherOrders](../../TDCSG/Supercritical/OtherOrders.lean). I checked the source and
-tested the compiled declarations with eight fresh Lean examples. I treated the imported
+tested the compiled declarations with nine fresh Lean examples. I treated the imported
 stability and fivefold endpoint results as inputs, since I contributed to them.
 
 ## Proof checks
