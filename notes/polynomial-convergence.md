@@ -318,7 +318,12 @@ other point of the plane.
 At $r=R$ every infinite-orbit seed admits this estimate for all $k$.
 Since $f_k\to R$, a finite set of tests locates the seed to any
 prescribed precision. The set can depend on the precision.
-Passing all positive tests forces equality. For
+Passing all positive tests forces equality. At each such order
+[uncountably many infinite-orbit seeds](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+avoid both boundary circles throughout their orbits. No fixed finite
+set of answers determines any of these seeds exactly, since
+[finite isolation requires a boundary hit](../TDCSG/Family/SpinIntegral.lean).
+For
 [algebraicity via finite isolation](../TDCSG/Family/IsolatedOrbits.lean)
 it would suffice to find even one critical infinite-orbit seed
 determined exactly by a fixed finite set of test answers.
