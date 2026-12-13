@@ -2,7 +2,11 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 
-Written proof outside Lean.
+The equivalence of orbit limits, chains and invariant pieces below is a
+written proof. Lean checks the implication from chains to orbit limits
+under the independent shifts hypothesis, the lines and tubes theorem,
+and the fivefold example. [Spin returns and chords](spin-chords.md)
+tracks the rotation factor around a chain.
 
 Fix a matching order $n>0$. Write $O_s(x)$ for the orbit of $x$ at
 radius $s$ and $X_s$ for the set of seeds with infinite orbit. At any
@@ -96,6 +100,11 @@ follow every $(s-R)$-chain from $x$ inside $F$. In this case
 $$
  C_{s-R}(x)\subseteq X_R\cap\overline{O_s(x)}.
 $$
+In Lean, [`FrameChain.mem_closure_frameEndpoints_le`](../TDCSG/Family/FrameChain.lean)
+also keeps the product of the linear factors fixed. A jump has factor
+$1$, and the one-letter word for each active turn has that turn's factor.
+Forgetting the product gives the inclusion above.
+
 This proves that condition 2 implies condition 1 under the independent
 shifts hypothesis. It applies in particular whenever $X_R$ contains no
 nondegenerate straight segment, by
@@ -235,12 +244,15 @@ since no relatively clopen set can split a connected set.
 
 ## Lines and tubes
 
-**Corollary.** At an attained critical radius, each $x\in X_R$ satisfies
-at least one of the following conclusions. The two may overlap.
+**Theorem (Lean).** At any radius $R$, each $x\in X_R$ satisfies at
+least one of the following conclusions. The two may overlap.
 
 1. Finitely many affine lines cover $D_R(x)$.
 2. For every $t>R$ and every $y\in D_R(x)$,
-   $B(y,t-R)\subseteq\overline{O_t(x)}$.
+   $\overline{B}(y,t-R)\subseteq\overline{O_t(x)}$.
+
+The [lines and tubes theorem](../TDCSG/Family/FrameReturnTube.lean)
+is `coveredByLines_or_closedBall_subset_closure_orbit`.
 
 If independent small shifts fail at $x$ at some $s>R$, all sufficiently
 short shifts at this radius lie on a line $L$ through zero. Cover the
@@ -252,16 +264,25 @@ short frame shift, so that group lies on a translate of $\alpha L$.
 The resulting finite union is closed and covers $D_R(x)$.
 
 Otherwise $x$ has independent small shifts at every $s>R$. For
-$y\in D_R(x)$ we also have $x\in D_R(y)$. Given $R<u<s$, take a
-reachable frame from $y$ at $u$ with endpoint within $s-u$ of $x$ and
-linear factor $\beta$. Prepending it to the
-[words witnessing](../TDCSG/Family/FrameSet.lean) shifts at $x$ at $u$
-gives shifts at $y$ at $s$ by perturbation. Each shift $h$ becomes
-$\beta^{-1}h$, since the two translation coefficients still differ by
-$\alpha h$ while their common linear factor changes from $\alpha$ to
-$\alpha\beta$. Thus $y$ has independent small shifts at every $s>R$.
-For $R<s<t$ the tube argument at $y\in\overline{O_t(x)}$ now gives
-$B(y,t-s)\subseteq\overline{O_t(x)}$. Let $s\downarrow R$.
+$y\in D_R(x)$, one linear factor $\alpha$ suffices to approximate $y$
+from $x$ at every $s>R$. Indeed the sets of eligible factors are
+nonempty, nested as the radius decreases, and drawn from a fixed finite
+set. Write $E_t(x,\alpha)$ for the endpoints of active words of factor
+$\alpha$ at $x$ and radius $t$. In fact
+$$
+ \overline{B}(y,t-R)\subseteq\overline{E_t(x,\alpha)}
+ \qquad(t>R)
+$$
+by `exists_factor_closedBall_subset_closure_frameEndpoints`.
+
+To see this, take $|z-y|<t-R$ and choose $s>R$ with $|z-y|<t-s$.
+Find a word of factor $\alpha$ at radius $s$ sending $x$ to $p$ with
+$|z-p|<t-s$. Its affine map sends $u=x+(z-p)/\alpha$ to $z$.
+The tube theorem at $x$ puts $u$ in the closure of translation endpoints
+from $x$ at $t$. Since $|u-x|<t-s$, the chosen word is valid at all
+sufficiently close approximations to $u$ at radius $t$. Appending it
+gives endpoints of factor $\alpha$ converging to $z$. Taking the closure
+of the open ball proves the claim.
 
 A sufficient condition for conclusion 2 is that at each $u>R$ reachable
 frames from $x$ with **nonreal linear factor** have endpoints arbitrarily
@@ -271,9 +292,14 @@ $R$. Both $h$ and $\beta^{-1}h$ are then shifts at $s$ and are independent
 because $\beta\notin\mathbb R$. In the
 [spin lift](../TDCSG/Family/SpinReturn.lean) the tested factor $\beta$
 is the **square** of the spin phase. A nonreal phase alone can have real
-square, as for the phase $i$.
+square, as for the phase $i$. The [shift argument](../TDCSG/Family/FrameReturn.lean)
+is `hasSmallFrameBasis_of_forall_gt_hasNonrealFrameReturns`.
 
 ## Fivefold exact and approximate returns
+
+The [frame statements](../TDCSG/Family/FiveFrameReturn.lean) and
+[spin conclusions](../TDCSG/Family/SpinReturnFive.lean) are proved in
+Lean. The calculation below spells out the geometry.
 
 Take $\varphi=(1+\sqrt5)/2$, $\zeta=e^{2\pi i/5}$, $E=\zeta-\zeta^2$,
 $x=-E$ and $R=r_c(5)=\sqrt{3+\varphi}$. Here $|x-1|=R$. An
@@ -292,8 +318,9 @@ $$
 $$
 On $tE$ for $-1\le t<1$, the [three chord words](../TDCSG/CriticalRadius/Five/Chord.lean)
 act by [translations](../TDCSG/Family/SplitChordExamples.lean) realizing
-$t\mapsto t+2/\varphi\pmod 2$. This irrational rotation gives dense
-endpoints on $[-E,E]$ from either starting point. Thus frames from $x$
+$t\mapsto t+2/\varphi\pmod 2$. This irrational rotation gives
+[dense endpoints](../TDCSG/Family/FiveChordDensity.lean) on $[-E,E]$
+from either starting point. Thus frames from $x$
 with factor $1$ and those with factor $\zeta$ each have dense endpoints
 there. In particular both phases $\pm e^{\pi i/5}$ occur in returns
 arbitrarily close to $x$ at $R$, since prepending the five-turn loop
@@ -307,3 +334,8 @@ return error $e<\min(r-R,\varepsilon)/5$. Its first four positive powers
 are valid at $r$ since the error after $j$ copies is at most $je$ by
 isometry. They give factors $\zeta,\ldots,\zeta^4$. The translation
 family supplies factor $1$, and the loop supplies both signs for each.
+
+The [approximate return theorem](../TDCSG/Family/ApproximateSpinReturn.lean)
+proves the power argument for arbitrary orders. At $R$ itself the
+argument above supplies four approximate phases, $\pm1$ and
+$\pm e^{\pi i/5}$. The classification of all ten phases is for $r>R$.

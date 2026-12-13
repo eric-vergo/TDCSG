@@ -183,12 +183,20 @@ public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
+public import TDCSG.Family.ApproximateSpinReturn
+public import TDCSG.Family.ChainChord
 public import TDCSG.Family.CollisionIsolation
 public import TDCSG.Family.DenseIsolation
 public import TDCSG.Family.FaceDescent
 public import TDCSG.Family.FiniteIsolatedRadii
 public import TDCSG.Family.FiniteTests
+public import TDCSG.Family.FiveChordDensity
+public import TDCSG.Family.FiveFrameReturn
+public import TDCSG.Family.FrameChain
 public import TDCSG.Family.FrameEndpoints
+public import TDCSG.Family.FrameLineChord
+public import TDCSG.Family.FrameReturn
+public import TDCSG.Family.FrameReturnTube
 public import TDCSG.Family.FrameSet
 public import TDCSG.Family.Hopf
 public import TDCSG.Family.InfiniteIsolation
@@ -202,6 +210,7 @@ public import TDCSG.Family.OrbitBall
 public import TDCSG.Family.OrbitBallExamples
 public import TDCSG.Family.PlaneReturnIsolation
 public import TDCSG.Family.RealDerivation
+public import TDCSG.Family.ReflectionChord
 public import TDCSG.Family.RepeatCenter
 public import TDCSG.Family.RepeatWord
 public import TDCSG.Family.Return
@@ -226,6 +235,8 @@ public import TDCSG.Family.SpinLift
 public import TDCSG.Family.SpinMatrix
 public import TDCSG.Family.SpinPath
 public import TDCSG.Family.SpinReturn
+public import TDCSG.Family.SpinReturnChord
+public import TDCSG.Family.SpinReturnFive
 public import TDCSG.Family.SpinSplitting
 public import TDCSG.Family.SplitChord
 public import TDCSG.Family.SplitChordAlgebraicity
