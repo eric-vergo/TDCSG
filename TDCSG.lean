@@ -197,6 +197,8 @@ public import TDCSG.Family.IsolationContacts
 public import TDCSG.Family.IsolationSpectrum
 public import TDCSG.Family.NestedBound
 public import TDCSG.Family.NestedLift
+public import TDCSG.Family.OrbitBall
+public import TDCSG.Family.OrbitBallExamples
 public import TDCSG.Family.PlaneReturnIsolation
 public import TDCSG.Family.RealDerivation
 public import TDCSG.Family.RepeatCenter
@@ -228,6 +230,7 @@ public import TDCSG.Family.SplitChordTwelve
 public import TDCSG.Family.SplitCube
 public import TDCSG.Family.SplitCubeChord
 public import TDCSG.Family.SplitCubeLimit
+public import TDCSG.Family.SplitCubeMesh
 public import TDCSG.Family.SplitCubeOrbit
 public import TDCSG.Family.SplitCubeScale
 public import TDCSG.Family.SplitCubeSegment
