@@ -4,6 +4,9 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 module
 
+public import TDCSG.Walls.BlockCapacity
+public import TDCSG.Walls.BlockCount
+public import TDCSG.Walls.BlockMidpoint
 public import TDCSG.Walls.Branch
 public import TDCSG.Walls.BranchArc
 public import TDCSG.Walls.BranchExceptions

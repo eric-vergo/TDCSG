@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. With one known erasure and a common disk word on the survivors, the maximum logical dimension for even $N\ge4$ binary registers drops from $2^{N-2}$ to $2^{N-2}-1$ at the necklace radius. A parity decoder attains both bounds. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed one-site edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball. The same strict threshold permits a Borel encoding of the whole plane with bounded turns on vertex edges and a different disk orbit for each nearest-vertex displacement. Its image has zero area. Above the threshold an affine pair in the disk intersection recovers the displacement with a uniform error bound. With two distinct sites in the disk union the bounded-edge threshold includes equality. At equality a common word of at most 24 letters moves a grid edge and 288 suffice for a Penrose edge. A Borel plane encoding retains the displacement under independent disk words and excludes exchange of the two roles.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. With free placement, one known erasure and a common disk word on the survivors, the maximum logical dimension for even $N\ge4$ binary registers drops from $2^{N-2}$ to $2^{N-2}-1$ at the necklace radius. A parity decoder attains both bounds. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed one-site edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball. The same strict threshold permits a Borel encoding of the whole plane with bounded turns on vertex edges and a different disk orbit for each nearest-vertex displacement. Its image has zero area. Above the threshold an affine pair in the disk intersection recovers the displacement with a uniform error bound. With two distinct sites in the disk union the bounded-edge threshold includes equality. At equality a common word of at most 24 letters moves a grid edge and 288 suffice for a Penrose edge. A Borel plane encoding retains the displacement under independent disk words and excludes exchange of the two roles. Distinct sites with equal stabilizers have at most linearly many ordered images in the word budget. Consequently a binary alphabet transported along the grid or either Penrose graph has maximum logical dimension $2^{N-2}-1$ for even $N\ge4$ throughout the feasible range, including the critical radius.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -1311,6 +1311,119 @@ image gives no finite measurement tolerance. Section 23 supplies a
 separate error estimate above $R$ for its affine encoding.
 [Plane encoding guide](proofs/walls-paired-plane-fold.md)
 
-## 27. Verification
+## 27. Moving a binary alphabet
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md)
+At the critical radius $R$, four registers can encode four logical states
+if the alphabet is free to stay put. Require instead that its two sites
+travel together along the edges of the grid or a Penrose graph. The
+maximum falls to three, even if we choose the amplitudes separately at
+each vertex.
+
+**Joint threshold.** Use the interior action and the error model of
+Section 24. Assign distinct sites in $D_r$ to the two symbols at each
+vertex, injectively as an ordered pair, with a uniform bound on the
+length of a common word per edge. For even $N\ge4$ registers, such an
+assignment supporting logical dimension $K$ exists exactly when
+$$
+ r\ge R,\qquad K\le 2^{N-2}-1.
+$$
+This holds on $\mathbb N^2$ and on either one-sided Penrose graph.
+The dimension bound holds at **every vertex** of every such assignment.
+Conversely, Section 25 supplies the transport and the nonconstant
+complement pairs of Section 24 give one amplitude matrix for the whole
+graph. Keep any $K$ of its columns. Relative to free placement the
+loss is exactly one dimension for $R\le r<S$. At and above $S$ the
+maxima agree. The equations test the logical state at a given vertex.
+They impose no recovery of that vertex after an unknown word.
+[Joint theorem](../TDCSG/Walls/BlockCapacity.lean)
+
+### How far can a block travel?
+
+The stabilizer of a site consists of the disk permutations fixing it.
+In a block $\{p,q\}$ the stabilizers coincide. Indeed a permutation
+fixing $p$ makes the image meet the original set, so must preserve the
+set and fix $q$ as well. The same argument starts at $q$.
+
+**Growth bound.** For any distinct $p,q$ with equal stabilizers, at most
+$A(M+1)$ ordered images of $(p,q)$ are reachable by common words of
+length at most $M$. The constant $A$ may depend on $p,q,r$.
+[Linear growth](../TDCSG/Walls/BlockGrowth.lean)
+
+Conjugating by a prefix shows that every letter moves both current sites
+or fixes both. Delete the letters fixing both. The remaining rotations
+act on the pair as a single unrestricted motion. In particular the
+displacement takes at most five values $\zeta^j(q-p)$. Fix one such
+value $v$ and compare two images $(x,x+v)$ and $(x+\delta,x+\delta+v)$.
+[Five orientations](../TDCSG/Walls/BlockOrbit.lean)
+
+Suppose $\delta=tv+e$ with $0<t<1/2$ and
+$4(|r|+1)|e|<t|v|^2$. When $r<|v|$ require also
+$|\delta|<|v|-r$. If the first pair moves under one letter, work
+relative to its centre. Both endpoints are in the closed disk, so
+$$
+ |x+tv|^2\le r^2-t(1-t)|v|^2.
+$$
+Since $r+|x+tv|\le 2(|r|+1)$, the distance to the boundary exceeds $|e|$. Hence $x+\delta$
+is strictly inside. If fixed it must be the centre, and its distinct
+fixed partner must be outside. This gives $r<|v|\le r+|\delta|$,
+contradicting the extra condition. Reversing both segments and
+interchanging the pairs handles the opposite discrepancy. The hypotheses
+survive joint rotation. Every word therefore acts on these four points
+by one rigid motion. [Cone argument](../TDCSG/Walls/BlockCone.lean)
+
+Take a word $g$ carrying the first pair to the second. Applying $g^m$
+to both shows that the segments at steps $m,m+1$ have equal displacement.
+This displacement is always $v$, so the common rotation factor of $g^m$
+on the two original segments is one. Consecutive first endpoints then
+differ by $\delta$. Boundedness of the orbit forces $\delta=0$.
+
+### Counting in one real coordinate
+
+For $|\delta|<|v|/2$ and subject to the same extra condition when $r<|v|$,
+the preceding exclusion gives
+$$
+ |\delta|\le (|v|+4(|r|+1))\,|\operatorname{Im}(\delta/v)|.
+$$
+Otherwise choose the direction of comparison making
+$t=\operatorname{Re}(\delta/v)\ge0$. The triangle inequality gives
+$4(|r|+1)|\operatorname{Im}(\delta/v)|<t|v|$, putting $\delta$ in
+the excluded cone. [Projection estimate](../TDCSG/Walls/BlockProjection.lean)
+
+Each first endpoint has the form $\zeta^d p+P(a)$ with
+$|P^*(a)|\le |1-\zeta^2|M$ for a word of length at most $M$. At fixed phase $d$ the golden
+minimum of Section 4 separates distinct endpoints by at least
+$|1-\zeta|/(50(M+1))$. Cover the bounded orbit by finitely many small
+balls where the projection estimate applies. In each ball and phase
+the coordinates $\operatorname{Im}(x/v)$ lie in a bounded interval
+and are separated by a constant times $1/(M+1)$. Counting along that
+interval and summing over balls, phases and orientations gives the
+growth bound. [Counting proof](proofs/walls-block-count.md)
+
+From any grid vertex an $L$ by $L$ square supplies $L^2$ different
+ordered images within $2LB$ letters for edge budget $B$. This contradicts
+linear growth for large $L$. Each Penrose vertex connects to the
+sampled grid of Section 25, so conjugation gives the same obstruction.
+Thus the two-site set at every vertex has two images meeting in exactly
+one site. Section 24 now gives the upper dimension bound.
+[Transport proof](../TDCSG/Walls/BlockTransport.lean)
+
+### The midpoint at equality
+
+A pair with equal stabilizers and infinite ordered orbit must satisfy
+$$
+ r^2\ge R^2+|q-p|^2/4.
+$$
+Indeed whenever both sites move, the parallelogram identity puts their
+midpoint in the concentric disk of radius $\sqrt{r^2-|q-p|^2/4}$.
+Omitting common fixed steps therefore realizes every resulting midpoint
+at this smaller radius. For each midpoint there are at most five possible
+ordered pairs. An infinite orbit forces an infinite midpoint orbit and
+hence a reduced radius at least $R$. At equality $r=R$ every such
+distinct pair has finite orbit. The linear estimate above applies even
+when this argument leaves finiteness open.
+[Midpoint theorem](../TDCSG/Walls/BlockMidpoint.lean) ·
+[Proof guide](proofs/walls-block.md)
+
+## 28. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md)

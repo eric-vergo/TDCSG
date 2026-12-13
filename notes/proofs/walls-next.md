@@ -318,51 +318,32 @@ and the branch dimension bound separately for each phase group.
 
 ## 18. Can a moving binary alphabet retain the full erasure dimension?
 
-Suppose an injective assignment of ordered pairs of distinct sites to
-the square quadrant uses bounded words on edges, each word acting on
-both sites. At $r=R=\sqrt{3+\varphi}$ no pair can be a block. Indeed
-all pairs are translates of the initial one by connectedness. For a
-block, equality of first sites forces equality of unordered pairs and
-hence of ordered pairs. The first projection would then give a forbidden
-injective [one-site grid](walls-portals.md). Thus every such moving
-alphabet has a singleton intersection. Conditional on such a grid,
-[the binary classification](walls-erasure-bound.md) gives dimension
-three on four registers, compared with four for free static placement
-at $R<S$. This protects the logical state at a given pair. Recovering
-the grid address from an unknown word is a separate issue.
+**Settled for even $N\ge4$.** On the grid and either Penrose side, an
+injective assignment of ordered pairs with bounded common edge words
+exists from $R$ onward. The maximum dimension after one known erasure
+and a collective unknown disk word is $2^{N-2}-1$ at every vertex.
+A single choice of amplitudes attains it throughout. Compared with
+free placement this costs one dimension precisely for $R\le r<S$.
+[Joint threshold](../walls.md#27-moving-a-binary-alphabet) ·
+[Independent review](referee-report-walls-block.md)
 
-**A route to a linear bound at every radius.** A block has equal
-stabilizers. In the orbit of a pair with equal stabilizers each generator
-genuinely moves both endpoints or neither. Their displacement takes
-only the five values $\zeta^j v$ where $v=q-p\ne0$. For a fixed displacement
-$v$ try to exclude two first coordinates separated by a sufficiently small
-nonzero $\delta=t v+e$, with $0<t<1/2$ and $|e|<t|v|^2/(4r)$ for $r>0$.
-Exchange the points being compared to handle the opposite direction.
+For a pair of distinct sites with equal stabilizers, the number of
+ordered images within $M$ letters is at most linear in $M$. This rules
+out a grid of such pairs. At $R$ their orbit is finite by the
+[midpoint bound](../../TDCSG/Walls/BlockMidpoint.lean).
 
-Up to a first discrepancy in motion, both pairs follow the same rotations
-and idle steps. Rotate the differences accordingly. Relative to the test
-centre let $x,x+v$ be the genuinely moving pair. After exchanging endpoints
-if needed, the nearer idle endpoint is $x+t v+e$. Convexity gives
-$$
- |x+t v|^2\le r^2-t(1-t)|v|^2 .
-$$
-The stated error bound puts the idle endpoint strictly inside, so it
-must be the centre. Its distinct idle partner then gives $|v|>r$,
-impossible if $|\delta|<|v|-r$ since the corresponding moving partner
-is inside the disk. If there is no discrepancy, a word between the two
-pairs preserves the displacement, so its common affine action is a
-translation by $\delta$. Repeating the word should give an unbounded
-arithmetic progression, impossible in the disk union.
+**Open.** Can two distinct sites with equal stabilizers have an infinite ordered
+orbit for $R<r<S$? A candidate in the disk union must have separation
+at most $2\sqrt{r^2-R^2}$. At $r\ge S$ the directed separation theorem
+of Section 24 rules out such pairs in the union.
 
-Make the resulting local lower bound on perpendicular projection uniform
-within each of the five directions. In a ball of word radius $m$ fix also
-the accumulated rotation on the first coordinate. Distinct translations
-then differ by a nonzero cyclotomic integer with second embedding of size
-$O(m)$, so their physical separation is at least $c/m$ by the algebraic
-norm. A finite cover by small patches and packing on the projected lines
-would give $O(m)$ points. This would exclude both Penrose and grid transport
-by block alphabets even below $S$. The argument beyond the projection at
-$R$ is a proposed proof to check.
+**Three sites.** The [three-point conjecture](walls-block.md#further-question-about-three-points)
+asks whether any three distinct sites with the same stabilizer have
+finite ordered orbit at every radius. The proposed argument compares
+the first failed turns in forward and inverse repetitions of a short
+translation. It remains to justify both comparisons with a common
+choice of coordinates and control possible fixed centres. The pair
+growth theorem alone leaves an infinite orbit of linear growth possible.
 
 ## 19. How much information can infinitely many site labels carry?
 
