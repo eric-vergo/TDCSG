@@ -173,23 +173,51 @@ theorem exists_eventually_restrictedOrbit_subset_affine {n : ℕ} {r : ℝ} {K :
   obtain ⟨T, hT, hTalg, hq⟩ := exists_eventually_restrictedOrbit_subset_algebraic_affine hn hK hp
   exact ⟨T, hT, fun t ht ↦ (hTalg t ht).2.2, hq⟩
 
+/-- A finite restricted orbit in a closed set gives a local bound on restricted orbit sizes. -/
+theorem exists_eventually_encard_restrictedOrbit_le_of_finite {n : ℕ} {r : ℝ} {K : Set ℂ} {p : ℂ}
+    (hn : n ≠ 0) (hK : IsClosed K) (hp : (restrictedOrbit n r K p).Finite) :
+    ∃ M : ℕ, ∀ᶠ x in 𝓝 p, (restrictedOrbit n r K x).encard ≤ M := by
+  obtain ⟨T, hT, -, hq⟩ := exists_eventually_restrictedOrbit_subset_affine hn hK hp
+  refine ⟨T.ncard, ?_⟩
+  filter_upwards [hq] with q hq
+  let f (t : ℂ × ℂ) := t.1 + t.2 * q
+  have hsub : restrictedOrbit n r K q ⊆ f '' T := by
+    intro x hx
+    obtain ⟨t, ht, he⟩ := hq x hx
+    exact ⟨t, ht, he.symm⟩
+  exact (encard_le_encard hsub).trans ((encard_image_le f T).trans hT.cast_ncard_eq.ge)
+
 /-- If a restricted orbit in a closed set is finite, nearby restricted orbits are finite. -/
 theorem isClosed_setOf_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K : Set ℂ}
     (hn : n ≠ 0) (hK : IsClosed K) : IsClosed {p : ℂ | (restrictedOrbit n r K p).Infinite} := by
   rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
   intro p hp
-  obtain ⟨T, hT, -, hq⟩ := exists_eventually_restrictedOrbit_subset_affine hn hK (not_infinite.1 hp)
-  filter_upwards [hq] with q hq
-  apply not_infinite.2 ((hT.image fun t ↦ t.1 + t.2 * q).subset ?_)
-  intro x hx
-  obtain ⟨t, ht, he⟩ := hq x hx
-  exact ⟨t, ht, he.symm⟩
+  obtain ⟨M, hM⟩ := exists_eventually_encard_restrictedOrbit_le_of_finite hn hK (not_infinite.1 hp)
+  exact hM.mono fun _ hq ↦ not_infinite.2 (finite_of_encard_le_coe hq)
+
+/-- If each restricted orbit in a compact set is finite, their sizes are uniformly bounded. -/
+theorem exists_encard_restrictedOrbit_le_of_forall_finite {n : ℕ} {r : ℝ} {S : Set ℂ}
+    (hn : n ≠ 0) (hS : IsCompact S) (h : ∀ x : ℂ, (restrictedOrbit n r S x).Finite) :
+    ∃ M : ℕ, ∀ x : ℂ, (restrictedOrbit n r S x).encard ≤ M := by
+  choose M hM using fun p ↦ exists_eventually_encard_restrictedOrbit_le_of_finite hn hS.isClosed
+    (h p)
+  obtain ⟨t, -, ht⟩ := hS.elim_nhds_subcover
+    (fun p ↦ {x : ℂ | (restrictedOrbit n r S x).encard ≤ M p}) (fun p _ ↦ hM p)
+  refine ⟨t.sup M, fun x ↦ ?_⟩
+  by_cases hx : x ∈ S
+  · obtain ⟨p, hp, hpx⟩ := mem_iUnion₂.1 (ht hx)
+    exact hpx.trans (by exact_mod_cast Finset.le_sup (f := M) hp)
+  · have he : restrictedOrbit n r S x = ∅ :=
+      eq_empty_iff_forall_notMem.2 fun _ hy ↦ hx (RestrictedReach.seed_mem hy)
+    simp [he]
 
 private theorem finite_rotation_images {n : ℕ} {S : Set ℂ} (hS : S.Finite) :
     (⋃ c ∈ ({leftCenter, rightCenter} : Set ℂ), rotation n c '' S).Finite :=
   ((finite_singleton rightCenter).insert leftCenter).biUnion fun c _ ↦ hS.image (rotation n c)
 
-private theorem infinite_restrictedOrbit_iInter {ι : Type*} [Nonempty ι] {n : ℕ} {r : ℝ}
+/-- An infinite restricted orbit at a fixed seed persists in the intersection of a nonempty
+downward directed family of closed restrictions. -/
+theorem infinite_restrictedOrbit_iInter {ι : Type*} [Nonempty ι] {n : ℕ} {r : ℝ}
     {K : ι → Set ℂ} (hdir : Directed (· ⊇ ·) K) (hK : ∀ i, IsClosed (K i)) {p : ℂ}
     (hp : ∀ i, (restrictedOrbit n r (K i) p).Infinite) :
     (restrictedOrbit n r (⋂ i, K i) p).Infinite := by
@@ -215,11 +243,16 @@ private theorem infinite_restrictedOrbit_iInter {ι : Type*} [Nonempty ι] {n : 
         ⟨mem_iUnion₂.2 ⟨c, hc, mem_image_of_mem _ ih⟩, h⟩ hxK
     exact RestrictedReach.step ih hc hxc hL
 
-private theorem exists_minimal_compact_restrictedOrbit_of_infinite {n : ℕ} {r : ℝ} {S : Set ℂ}
-    (hn : n ≠ 0) (hS : IsCompact S) (h : ∃ p : ℂ, (restrictedOrbit n r S p).Infinite) :
-    ∃ K : Set ℂ, IsCompact K ∧ K ⊆ S ∧ (∃ p : ℂ, (restrictedOrbit n r K p).Infinite) ∧
-      ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite := by
-  let F := {K : Set ℂ | IsCompact K ∧ K ⊆ S ∧ ∃ p : ℂ, (restrictedOrbit n r K p).Infinite}
+/-- Minimize a compact set supporting an infinite restricted orbit while retaining a property
+preserved by intersections of nonempty descending chains. -/
+theorem exists_minimal_compact_restrictedOrbit_of_infinite {n : ℕ} {r : ℝ} {S : Set ℂ}
+    {P : Set ℂ → Prop} (hn : n ≠ 0) (hS : IsCompact S) (hPS : P S)
+    (hP : ∀ A : Set (Set ℂ), A.Nonempty → IsChain (· ⊇ ·) A →
+      (∀ L ∈ A, P L) → P (⋂ i : A, i.val))
+    (h : ∃ p : ℂ, (restrictedOrbit n r S p).Infinite) :
+    ∃ K : Set ℂ, IsCompact K ∧ K ⊆ S ∧ P K ∧ (∃ p : ℂ, (restrictedOrbit n r K p).Infinite) ∧
+      ∀ L : Set ℂ, IsCompact L → L ⊂ K → P L → ∀ p : ℂ, (restrictedOrbit n r L p).Finite := by
+  let F := {K : Set ℂ | IsCompact K ∧ K ⊆ S ∧ P K ∧ ∃ p : ℂ, (restrictedOrbit n r K p).Infinite}
   have hlb (A : Set (Set ℂ)) (hAF : A ⊆ F) (hchain : IsChain (· ⊇ ·) A)
       (hA : A.Nonempty) : ∃ L ∈ F, ∀ K ∈ A, L ⊆ K := by
     let : Nonempty A := hA.to_subtype
@@ -229,7 +262,8 @@ private theorem exists_minimal_compact_restrictedOrbit_of_infinite {n : ℕ} {r 
     have hd : Directed (· ⊇ ·) K := hchain.directedOn.directed_val
     have hsub : (⋂ i, K i) ⊆ S := (iInter_subset _ (Classical.arbitrary A)).trans
       (hk (Classical.arbitrary A)).2.1
-    refine ⟨⋂ i, K i, ⟨hS.of_isClosed_subset (isClosed_iInter hc) hsub, hsub, ?_⟩,
+    have hPK := hP A hA hchain (fun _ hi ↦ (hAF hi).2.2.1)
+    refine ⟨⋂ i, K i, ⟨hS.of_isClosed_subset (isClosed_iInter hc) hsub, hsub, hPK, ?_⟩,
       fun L hL ↦ iInter_subset K ⟨L, hL⟩⟩
     let B (i : A) := {p : ℂ | (restrictedOrbit n r (K i) p).Infinite}
     have hBc (i : A) : IsClosed (B i) := isClosed_setOf_infinite_restrictedOrbit hn (hc i)
@@ -238,17 +272,18 @@ private theorem exists_minimal_compact_restrictedOrbit_of_infinite {n : ℕ} {r 
       obtain ⟨k, hki, hkj⟩ := hd i j
       exact ⟨k, fun _ hp ↦ hp.mono fun _ hx ↦ RestrictedReach.mono hx hki,
         fun _ hp ↦ hp.mono fun _ hx ↦ RestrictedReach.mono hx hkj⟩
-    have hBn (i : A) : (B i).Nonempty := (hk i).2.2
+    have hBn (i : A) : (B i).Nonempty := (hk i).2.2.2
     have hBcomp (i : A) : IsCompact (B i) := (hk i).1.of_isClosed_subset (hBc i)
       fun _ hp ↦ RestrictedReach.seed_mem hp.nonempty.choose_spec
     obtain ⟨p, hp⟩ :=
       IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed B hBd hBn hBcomp hBc
     exact ⟨p, infinite_restrictedOrbit_iInter hd hc (mem_iInter.1 hp)⟩
   obtain ⟨K, _, hK⟩ :=
-    zorn_superset_nonempty F (fun A hAF hc ↦ hlb A hAF hc.symm) S ⟨hS, Subset.rfl, h⟩
-  refine ⟨K, hK.prop.1, hK.prop.2.1, hK.prop.2.2, fun L hL hLK p ↦ ?_⟩
+    zorn_superset_nonempty F (fun A hAF hc ↦ hlb A hAF hc.symm) S ⟨hS, Subset.rfl, hPS, h⟩
+  obtain ⟨hcomp, hsub, hPK, hInf⟩ := hK.prop
+  refine ⟨K, hcomp, hsub, hPK, hInf, fun L hL hLK hPL p ↦ ?_⟩
   by_contra hp
-  exact hLK.not_ge (hK.le_of_le ⟨hL, hLK.subset.trans hK.prop.2.1, p, hp⟩ hLK.subset)
+  exact hLK.not_ge (hK.le_of_le ⟨hL, hLK.subset.trans hsub, hPL, p, hp⟩ hLK.subset)
 
 /-- In a minimal compact set supporting an infinite restricted orbit, that orbit visits each
 nonempty relatively open set infinitely often. -/
@@ -314,16 +349,26 @@ theorem exists_minimal_compact_restrictedOrbit_subset {n : ℕ} (hn : n ≠ 0) {
     ∃ K : Set ℂ, IsCompact K ∧ K.Nonempty ∧ K ⊆ S ∧
       (∀ p ∈ K, (restrictedOrbit n r K p).Infinite) ∧
       ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite := by
-  obtain ⟨K, hK, hKS, ⟨q, hq⟩, hmin⟩ :=
-    exists_minimal_compact_restrictedOrbit_of_infinite hn hS h
-  refine ⟨K, hK, ⟨q, RestrictedReach.seed_mem hq.nonempty.choose_spec⟩, hKS, ?_, hmin⟩
+  obtain ⟨K, hK, hKS, -, ⟨q, hq⟩, hmin⟩ :=
+    exists_minimal_compact_restrictedOrbit_of_infinite (P := fun _ ↦ True) hn hS trivial
+      (fun _ _ _ _ ↦ trivial) h
+  refine ⟨K, hK, ⟨q, RestrictedReach.seed_mem hq.nonempty.choose_spec⟩, hKS, ?_, fun L hL hLK ↦
+    hmin L hL hLK trivial⟩
   let B := {p : ℂ | (restrictedOrbit n r K p).Infinite}
   have hBK : B ⊆ K := fun _ hp ↦ RestrictedReach.seed_mem hp.nonempty.choose_spec
   have hB : IsCompact B :=
     hK.of_isClosed_subset (isClosed_setOf_infinite_restrictedOrbit hn hK.isClosed) hBK
   rcases Set.eq_or_ssubset_of_subset hBK with heq | hlt
   · exact fun x hx ↦ show x ∈ B from heq.symm ▸ hx
-  · exact (infinite_restrictedOrbit_setOf_infinite hq (hmin B hB hlt q)).elim
+  · exact (infinite_restrictedOrbit_setOf_infinite hq (hmin B hB hlt trivial q)).elim
+
+/-- A seed outside both disks has a singleton orbit. -/
+theorem setOf_infinite_orbit_subset_diskUnion (n : ℕ) (r : ℝ) :
+    {x : ℂ | (orbit n n r r x).Infinite} ⊆ diskUnion r r := by
+  intro p hp
+  by_contra hpD
+  exact hp ((finite_singleton p).subset fun y ⟨g, hg, hy⟩ ↦
+    mem_singleton_iff.2 (hy ▸ apply_eq_of_notMem_diskUnion hg hpD))
 
 /-- An infinite group admits a minimal compact set in the two disks with every restricted
 orbit infinite. -/
@@ -333,10 +378,7 @@ theorem exists_minimal_compact_restrictedOrbit {n : ℕ} {r : ℝ} (h : Infinite
       ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite := by
   have hn : n ≠ 0 := order_ne_zero_of_nonempty ⟨r, h⟩
   obtain ⟨p, hp⟩ := infinite_GG_iff_exists_infinite_orbit.1 h
-  have hpD : p ∈ diskUnion r r := by
-    by_contra hpD
-    exact hp ((finite_singleton p).subset fun y ⟨g, hg, hy⟩ ↦
-      mem_singleton_iff.2 (hy ▸ apply_eq_of_notMem_diskUnion hg hpD))
+  have hpD := setOf_infinite_orbit_subset_diskUnion n r hp
   have hD : IsCompact (diskUnion r r) := (isCompact_closedBall _ _).union (isCompact_closedBall _ _)
   exact exists_minimal_compact_restrictedOrbit_subset hn hD
     ⟨p, (restrictedOrbit_diskUnion_eq_orbit hn hpD).symm ▸ hp⟩

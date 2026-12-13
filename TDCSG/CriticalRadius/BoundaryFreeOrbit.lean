@@ -57,7 +57,9 @@ private theorem dense_preimage_compl_of_finite_restrictedOrbit_inter {n : ℕ} {
   obtain ⟨y, hy, hyT⟩ := (hhit.sdiff hfin).nonempty
   exact ⟨⟨y, RestrictedReach.mem hy.1⟩, hy.2, fun h ↦ hyT ⟨hy.1, h⟩⟩
 
-private theorem exists_mem_avoiding_circles {n : ℕ} {r : ℝ} {K S : Set ℂ}
+/-- A minimal compact restriction supporting an infinite orbit contains seeds outside
+any countable set and off all circles of radius `r` with algebraic centers. -/
+theorem exists_mem_avoiding_circles {n : ℕ} {r : ℝ} {K S : Set ℂ}
     (hK : IsCompact K) (hKne : K.Nonempty)
     (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
     (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ q : ℂ, (restrictedOrbit n r L q).Finite)
@@ -93,6 +95,27 @@ private theorem exists_mem_avoiding_circles {n : ℕ} {r : ℝ} {K S : Set ℂ}
   exact ⟨p, p.2, fun h ↦ (mem_iInter.1 hp (.inr ⟨p, h⟩)) rfl,
     fun a ha ↦ mem_iInter.1 hp (.inl ⟨a, ha⟩)⟩
 
+/-- Avoiding all circles of radius `r` with algebraic centers rules out a boundary hit. -/
+theorem disjoint_diskBoundary_of_avoiding_circles {n : ℕ} {r : ℝ} {p : ℂ}
+    (hn : n ≠ 0) (hp : ∀ a : ℂ, IsAlgebraic ℚ a → p ∉ sphere a r) :
+    Disjoint (orbit n n r r p) (diskBoundary r) := by
+  refine disjoint_left.2 fun y hy hyB ↦ ?_
+  obtain ⟨a, ha, hya⟩ := mem_diskBoundary_iff.1 hyB
+  obtain ⟨d, hd, hdp⟩ :=
+    exists_pullback_of_mem_orbit_sphere hn (isAlgebraic_of_mem_centers ha) hy hya
+  exact hp d hd hdp
+
+/-- A compact set supporting an infinite restricted orbit contains seeds outside any countable
+set whose full orbits are infinite and disjoint from both boundary circles. -/
+theorem exists_boundary_free_of_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K S : Set ℂ}
+    (hn : n ≠ 0) (hK : IsCompact K) (h : ∃ p : ℂ, (restrictedOrbit n r K p).Infinite)
+    (hS : S.Countable) :
+    ∃ p ∈ K, p ∉ S ∧ Disjoint (orbit n n r r p) (diskBoundary r) ∧ (orbit n n r r p).Infinite := by
+  obtain ⟨L, hL, hne, hLK, hinf, hmin⟩ := exists_minimal_compact_restrictedOrbit_subset hn hK h
+  obtain ⟨p, hp, hpS, hpA⟩ := exists_mem_avoiding_circles hL hne hinf hmin hS
+  exact ⟨p, hLK hp, hpS, disjoint_diskBoundary_of_avoiding_circles hn hpA,
+    (hinf p hp).mono (restrictedOrbit_subset_orbit n r L p)⟩
+
 /-- An infinite group has uncountably many seeds whose full orbit is infinite and disjoint
 from both boundary circles. -/
 theorem uncountable_infinite_orbit_disjoint_diskBoundary {n : ℕ} {r : ℝ}
@@ -103,12 +126,8 @@ theorem uncountable_infinite_orbit_disjoint_diskBoundary {n : ℕ} {r : ℝ}
   have hn : n ≠ 0 := order_ne_zero_of_nonempty ⟨r, h⟩
   obtain ⟨K, hK, hKne, _, hinf, hmin⟩ := exists_minimal_compact_restrictedOrbit h
   obtain ⟨p, hp, hpS, hpA⟩ := exists_mem_avoiding_circles hK hKne hinf hmin hS
-  refine hpS ⟨(hinf p hp).mono (restrictedOrbit_subset_orbit n r K p), ?_⟩
-  refine disjoint_left.2 fun y hy hyB ↦ ?_
-  obtain ⟨a, ha, hya⟩ := mem_diskBoundary_iff.1 hyB
-  obtain ⟨d, hd, hdp⟩ :=
-    exists_pullback_of_mem_orbit_sphere hn (isAlgebraic_of_mem_centers ha) hy hya
-  exact hpA d hd hdp
+  exact hpS ⟨(hinf p hp).mono (restrictedOrbit_subset_orbit n r K p),
+    disjoint_diskBoundary_of_avoiding_circles hn hpA⟩
 
 /-- When an orbit avoids the two boundary circles, all its moves are strict. -/
 theorem strictOrbit_eq_orbit_of_disjoint_diskBoundary {n : ℕ} {r : ℝ} {p : ℂ}
