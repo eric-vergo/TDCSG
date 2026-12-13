@@ -14,7 +14,8 @@ import Mathlib.Order.Filter.Finite
 # An affine relation among recurrent slice widths
 
 Every infinite critical switch walk on finitely many parallel slices has a rational
-affine combination of its positive recurrent half-widths that is algebraic.
+affine combination of positive half-widths that is algebraic. The heights in the
+combination are approached arbitrarily close to the boundary on every tail.
 -/
 
 public section
@@ -27,6 +28,16 @@ namespace TDCSG.CriticalRadius
 /-- The signed heights visited at arbitrarily late indices of a parallel slice walk. -/
 @[expose] def recurrentSliceHeights (p V : ℂ) (a : ℕ → ℂ) : Set ℝ :=
   {y | ∃ᶠ i in atTop, ((a i - p) / V).im = y}
+
+/-- The signed heights with positions arbitrarily close to the boundary on every tail. -/
+@[expose] def boundarySliceHeights (r : ℝ) (p V : ℂ) (a : ℕ → ℂ) : Set ℝ :=
+  {y | ∀ ε > 0, ∃ᶠ i in atTop, ((a i - p) / V).im = y ∧ r - ε < dist p (a i)}
+
+/-- A height approached arbitrarily close to the boundary is recurrent. -/
+theorem boundarySliceHeights_subset_recurrentSliceHeights {r : ℝ} {p V : ℂ} {a : ℕ → ℂ} :
+    boundarySliceHeights r p V a ⊆ recurrentSliceHeights p V a := by
+  intro y hy
+  exact (hy 1 zero_lt_one).mono fun _ hi ↦ hi.1
 
 /-- A unit direction giving finitely many projected heights for an infinite switch
 walk is itself algebraic. -/
@@ -116,19 +127,27 @@ private theorem exists_slice_velocity_of_no_affine_combination {ι : Type*} [Fin
     rw [map_sub, hD₀] at hdiff
     exact (sub_eq_zero.mp hdiff).symm
 
-private theorem exists_tail_mem_recurrentSliceHeights {p V : ℂ} {a : ℕ → ℂ}
-    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
-    ∃ N : ℕ, ∀ i ≥ N, ((a i - p) / V).im ∈ recurrentSliceHeights p V a := by
+private theorem exists_uniform_slack_tail {p V : ℂ} {a : ℕ → ℂ}
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) (r : ℝ) :
+    ∃ δ > 0, ∃ N : ℕ, ∀ i ≥ N, ((a i - p) / V).im ∉ boundarySliceHeights r p V a →
+      dist p (a i) ≤ r - δ := by
+  classical
   let y (i : ℕ) := ((a i - p) / V).im
-  refine eventually_atTop.mp ?_
-  have heach : ∀ z ∈ range y, ∀ᶠ i in atTop, z ∉ recurrentSliceHeights p V a → y i ≠ z := by
-    intro z _
-    by_cases hz : z ∈ recurrentSliceHeights p V a
-    · exact Eventually.of_forall fun i h ↦ (h hz).elim
-    · exact (not_frequently.mp hz).mono fun _ hi _ ↦ hi
-  refine (hf.eventually_all.mpr heach).mono fun i hi ↦ ?_
-  by_contra hn
-  exact hi (y i) (mem_range_self i) hn rfl
+  have hslack (z : ℝ) : ∃ ε > 0, ∀ᶠ i in atTop,
+      z ∉ boundarySliceHeights r p V a → y i = z → dist p (a i) ≤ r - ε := by
+    by_cases hz : z ∈ boundarySliceHeights r p V a
+    · exact ⟨1, zero_lt_one, Eventually.of_forall fun i h ↦ (h hz).elim⟩
+    · change ¬ ∀ ε > 0, ∃ᶠ i in atTop, y i = z ∧ r - ε < dist p (a i) at hz
+      push Not at hz
+      obtain ⟨ε, hε, hev⟩ := hz
+      exact ⟨ε, hε, hev.mono fun _ hi _ ↦ hi⟩
+  choose ε hε hev using hslack
+  obtain ⟨z, _, hzmin⟩ := Finset.exists_min_image hf.toFinset ε
+    ⟨y 0, hf.mem_toFinset.mpr (mem_range_self 0)⟩
+  obtain ⟨N, hN⟩ := eventually_atTop.mp (hf.eventually_all.mpr fun z _ ↦ hev z)
+  refine ⟨ε z, hε z, N, fun i hi hn ↦ ?_⟩
+  exact (hN i hi (y i) (mem_range_self i) hn rfl).trans
+    (sub_le_sub_left (hzmin _ (hf.mem_toFinset.mpr (mem_range_self i))) _)
 
 private theorem infinite_range_of_injective_switch_states {a c : ℕ → ℂ}
     (hinj : Function.Injective fun i ↦ (a i, c i))
@@ -148,10 +167,9 @@ private theorem slice_height_sq_lt {p V z : ℂ} (hV : ‖V‖ = 1) {r : ℝ}
   rw [Complex.sq_norm, normSq_apply] at hs
   nlinarith only [hs, sq_nonneg ((z - p) / V).re]
 
-/-- At the critical radius, the positive half-widths at finitely many recurrent heights
-of an infinite parallel slice walk admit a signed rational affine combination that is
-algebraic over the rationals. -/
-theorem exists_isAlgebraic_affine_slice_width_of_parallel_slices {n : ℕ} (hn : n ≠ 0)
+/-- At the critical radius, some rational affine combination of positive half-widths at
+heights approached arbitrarily close to the boundary is algebraic. -/
+theorem exists_isAlgebraic_affine_boundary_slice_width_of_parallel_slices {n : ℕ} (hn : n ≠ 0)
     {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
@@ -159,13 +177,13 @@ theorem exists_isAlgebraic_affine_slice_width_of_parallel_slices {n : ℕ} (hn :
       exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
     (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
     ∃ (S : Finset ℝ) (q : ℝ → ℚ),
-      (∀ y ∈ S, y ∈ recurrentSliceHeights p V a ∧ y ^ 2 < criticalRadius n ^ 2) ∧
+      (∀ y ∈ S, y ∈ boundarySliceHeights (criticalRadius n) p V a ∧ y ^ 2 < criticalRadius n ^ 2) ∧
       ∑ y ∈ S, q y = 1 ∧
       IsAlgebraic ℚ (∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2)) := by
   classical
   let r := criticalRadius n
   have hVa := isAlgebraic_direction_of_parallel_slices hn hV hinf hcenter hstep hf
-  obtain ⟨N, hN⟩ := exists_tail_mem_recurrentSliceHeights hf
+  obtain ⟨δ, hδ, N, hN⟩ := exists_uniform_slack_tail hf r
   let a' (i : ℕ) := a (N + i)
   let c' (i : ℕ) := c (N + i)
   have hinf' : (range a').Infinite := by
@@ -199,38 +217,118 @@ theorem exists_isAlgebraic_affine_slice_width_of_parallel_slices {n : ℕ} (hn :
     rintro _ ⟨i, rfl⟩
     obtain ⟨j, -, hj, -⟩ := hb (M + i)
     exact ⟨j, congrArg (fun z ↦ ((z - p) / V).im) hj⟩)
-  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, -, hcent, hlo, hhi, halg, hswitch,
-      u, hu, -⟩ := exists_slice_interval_system hn hV heinf hfcenter
-        (fun i ↦ (heactive i).le) (fun i ↦ hstep' (M + i)) hef
-  let T := {y | y ∈ recurrentSliceHeights p V a ∧ y ^ 2 < r ^ 2}
-  have hT : T.Finite := hf.subset (fun y hy ↦ hy.1.exists)
-  have hheight' (i : ι) : height i ∈ T := by
-    obtain ⟨j, hj⟩ := hheight i
-    obtain ⟨k, hk, heq, -⟩ := hb (M + j)
-    rw [hj]
-    refine ⟨?_, slice_height_sq_lt hV (heactive j)⟩
-    change ((b (M + j) - p) / V).im ∈ recurrentSliceHeights p V a
+  let y (i : ℕ) := ((e i - p) / V).im
+  have hesmall (i : ℕ) (hi : y i ∉ boundarySliceHeights r p V a) : dist p (e i) ≤ r - δ := by
+    obtain ⟨j, hj, heq, -⟩ := hb (M + i)
+    change dist p (b (M + i)) ≤ r - δ
     rw [← heq]
-    exact hN k hk
+    exact hN j hj (by simpa only [heq] using hi)
+  have heheight (i : ℕ) : y i ^ 2 < r ^ 2 := slice_height_sq_lt hV (heactive i)
+  let T := {y | y ∈ boundarySliceHeights r p V a ∧ y ^ 2 < r ^ 2}
+  have hT : T.Finite := hf.subset fun _ hy ↦ (boundarySliceHeights_subset_recurrentSliceHeights
+    hy.1).exists
+  have hTne : T.Nonempty := by
+    by_contra h
+    have hsmall (i : ℕ) : dist p (e i) ≤ r - δ :=
+      hesmall i fun hi ↦ h ⟨y i, hi, heheight i⟩
+    have hinfSmall := (infinite_GG_iff_exists_infinite_switch_walk hn).2
+      ⟨p, e, f, heinf, hfcenter, hsmall, fun i ↦ hstep' (M + i)⟩
+    exact (sub_lt_self r hδ).not_ge (criticalRadius_le hinfSmall)
+  obtain ⟨z₀, hz₀⟩ := hTne
   let S := hT.toFinset
-  have hS (i : ι) : height i ∈ S := hT.mem_toFinset.mpr (hheight' i)
-  let : Nonempty (↥S) := ⟨⟨height u.1, hS u.1⟩⟩
+  let z₁ : S := ⟨z₀, hT.mem_toFinset.mpr hz₀⟩
+  let : Nonempty (↥S) := ⟨z₁⟩
   by_contra H
-  let width (y : S) : ℝ := √(r ^ 2 - (y : ℝ) ^ 2)
-  have hno (q : S → ℚ) (hq : ∑ y, q y = 1) :
-      ¬ IsAlgebraic ℚ (∑ y, q y • width y) := by
+  let b (z : ℝ) : ℝ := √(r ^ 2 - z ^ 2)
+  have hno (q : S → ℚ) (hq : ∑ z, q z = 1) :
+      ¬ IsAlgebraic ℚ (∑ z : S, q z • b z) := by
     intro hcomb
     let q' : ℝ → ℚ := Function.extend Subtype.val q 0
-    have hq' (y : S) : q' y = q y := Subtype.val_injective.extend_apply _ _ _
+    have hq' (z : S) : q' z = q z := Subtype.val_injective.extend_apply _ _ _
     apply H
-    refine ⟨S, q', fun y hy ↦ hT.mem_toFinset.mp hy, ?_, ?_⟩
-    · rwa [← Finset.sum_coe_sort, Finset.sum_congr rfl (fun y _ ↦ hq' y)]
+    refine ⟨S, q', fun z hz ↦ hT.mem_toFinset.mp hz, ?_, ?_⟩
+    · rwa [← Finset.sum_coe_sort, Finset.sum_congr rfl (fun z _ ↦ hq' z)]
     · rw [← Finset.sum_coe_sort]
-      simpa only [hq', Rat.smul_def, width] using hcomb
-  obtain ⟨D, hD₀, hD⟩ := exists_slice_velocity_of_no_affine_combination width hno
+      simpa only [hq', Rat.smul_def, b] using hcomb
+  obtain ⟨D, hD₀, hD⟩ := exists_slice_velocity_of_no_affine_combination (fun z : S ↦ b z) hno
+  -- The noncontact slices have unused room. Give their narrower bounds the velocity
+  -- of a boundary half-width by choosing rational translates of that half-width.
+  have hchoose (z : ℝ) : ∃ w, z ∈ range y →
+      w ≤ b z ∧ D w = -1 ∧ ∀ i, y i = z → |((e i - p) / V).re| ≤ w := by
+    by_cases hz : z ∈ range y
+    · obtain ⟨j, hj⟩ := hz
+      by_cases hzb : z ∈ boundarySliceHeights r p V a
+      · have hzT : z ∈ T := ⟨hzb, hj ▸ heheight j⟩
+        refine ⟨b z, fun _ ↦ ⟨le_rfl, hD ⟨z, hT.mem_toFinset.mpr hzT⟩, fun i hi ↦ ?_⟩⟩
+        exact hi ▸ abs_re_div_le_slice_halfWidth hV (heactive i).le
+      · have hsmall (i : ℕ) (hi : y i = z) : dist p (e i) ≤ r - δ :=
+          hesmall i (hi.symm ▸ hzb)
+        have hr' : 0 ≤ r - δ := dist_nonneg.trans (hsmall j hj)
+        have hs : (r - δ) ^ 2 < r ^ 2 :=
+          (sq_lt_sq₀ hr' (dist_nonneg.trans (hactive 0))).2 (sub_lt_self r hδ)
+        have hzs : z ^ 2 ≤ (r - δ) ^ 2 := by
+          rw [← hj]
+          exact (le_add_of_nonneg_left (sq_nonneg _)).trans
+            (sq_re_add_sq_im_div_le_of_dist_le hV (hsmall j hj))
+        let b' := √((r - δ) ^ 2 - z ^ 2)
+        have hlt : b' < b z := Real.sqrt_lt_sqrt (sub_nonneg.mpr hzs) (sub_lt_sub_right hs _)
+        obtain ⟨q, hq₀, hq₁⟩ := exists_rat_btwn (sub_lt_sub_right hlt (b z₀))
+        refine ⟨b z₀ + (q : ℝ), fun _ ↦ ⟨by linarith only [hq₁], ?_, fun i hi ↦ ?_⟩⟩
+        · rw [map_add, hD z₁, hD₀ _ (isAlgebraic_ratCast ℚ q), add_zero]
+        · have hw : |((e i - p) / V).re| ≤ b' := by
+            change |((e i - p) / V).re| ≤ √((r - δ) ^ 2 - z ^ 2)
+            rw [← hi]
+            exact abs_re_div_le_slice_halfWidth hV (hsmall i hi)
+          exact hw.trans (by linarith only [hq₀])
+    · exact ⟨0, fun h ↦ (hz h).elim⟩
+  choose width hwidth using hchoose
+  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, -, hcent, hlo, hhi, halg, hswitch,
+      u, hu, -⟩ := exists_slice_interval_system_of_le_width hn hV heinf hfcenter
+        (fun i ↦ (heactive i).le) (fun i ↦ hstep' (M + i)) hef width
+        (fun i ↦ (hwidth (y i) (mem_range_self i)).2.2 i rfl)
+  have hheight' (i : ι) : height i ∈ range y := by
+    obtain ⟨j, hj⟩ := hheight i
+    exact ⟨j, hj.symm⟩
+  have hlt (i : ι) : height i ^ 2 < r ^ 2 := by
+    obtain ⟨j, hj⟩ := hheight i
+    exact hj.symm ▸ heheight j
   exact (lt_irrefl _) (G.criticalRadius_lt_of_slice_velocity hD₀ (halg hVa)
-    (dist_nonneg.trans (hactive 0)) hV height center (fun i ↦ (hheight' i).2)
-    hcent hlo hhi (fun i ↦ hD ⟨height i, hS i⟩) hswitch ⟨u, hu⟩)
+    (dist_nonneg.trans (hactive 0)) hV height center width hlt hcent
+    (fun i ↦ (hwidth (height i) (hheight' i)).1) hlo hhi
+    (fun i ↦ (hwidth (height i) (hheight' i)).2.1) hswitch ⟨u, hu⟩)
+
+/-- At the critical radius, the positive half-widths at finitely many recurrent heights
+of an infinite parallel slice walk admit a signed rational affine combination that is
+algebraic over the rationals. -/
+theorem exists_isAlgebraic_affine_slice_width_of_parallel_slices {n : ℕ} (hn : n ≠ 0)
+    {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
+    ∃ (S : Finset ℝ) (q : ℝ → ℚ),
+      (∀ y ∈ S, y ∈ recurrentSliceHeights p V a ∧ y ^ 2 < criticalRadius n ^ 2) ∧
+      ∑ y ∈ S, q y = 1 ∧
+      IsAlgebraic ℚ (∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2)) := by
+  obtain ⟨S, q, hS, hq, hcomb⟩ :=
+    exists_isAlgebraic_affine_boundary_slice_width_of_parallel_slices hn hV hinf
+      hcenter hactive hstep hf
+  exact ⟨S, q, fun y hy ↦ ⟨boundarySliceHeights_subset_recurrentSliceHeights (hS y hy).1,
+    (hS y hy).2⟩, hq, hcomb⟩
+
+/-- The positive half-widths of a critical switch ray at heights approached arbitrarily
+close to the boundary have an algebraic rational affine combination. -/
+theorem IsSwitchRay.exists_isAlgebraic_affine_boundary_slice_width {n : ℕ} (hn : n ≠ 0)
+    {p V : ℂ} {a c : ℕ → ℂ} (h : IsSwitchRay n (criticalRadius n) p a c)
+    (hV : ‖V‖ = 1) (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
+    ∃ (S : Finset ℝ) (q : ℝ → ℚ),
+      (∀ y ∈ S, y ∈ boundarySliceHeights (criticalRadius n) p V a ∧ y ^ 2 < criticalRadius n ^ 2) ∧
+      ∑ y ∈ S, q y = 1 ∧
+      IsAlgebraic ℚ (∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2)) := by
+  exact exists_isAlgebraic_affine_boundary_slice_width_of_parallel_slices hn hV
+    (infinite_range_of_injective_switch_states h.injective h.center)
+    h.center h.active h.step hf
 
 /-- The positive recurrent half-widths of a critical switch ray have an algebraic
 rational affine combination whenever the ray visits finitely many parallel slices. -/
