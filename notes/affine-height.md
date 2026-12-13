@@ -10,11 +10,13 @@ $A,B\in K$, then $R$ is algebraic**. This is
 [the affine height theorem](../TDCSG/CriticalRadius/AffineHeight.lean)
 in Lean.
 
-The [odd-degree theorem](#odd-degree-over-the-radius) below allows
-any odd degree over the field of rational functions in $R$ with
-coefficients in $K$. That argument and the
-[last argument using signed coefficients](#rational-functions-with-signed-coefficients)
-are written proofs outside Lean.
+The [odd-degree theorem in Lean](../TDCSG/CriticalRadius/OddHeight.lean)
+allows any odd degree over the field of rational functions in $R$ with
+coefficients in $K$. Its change of radius also gives an argument from
+the positive width relation. The
+[degree bound](height-degree.md) and the
+[argument using signed coefficients](#rational-functions-with-signed-coefficients)
+are written proofs.
 
 ## The affine height theorem in Lean
 
@@ -129,15 +131,16 @@ This is the required affine frame height at $R$.
 
 ## Odd degree over the radius
 
-**Written theorem.** If one height $Y$ has odd degree over $K(R)$,
-then $R$ is algebraic. In particular this holds if $Y\in K(R)$.
+If one height $Y$ has odd degree over $K(R)$, then $R$ is algebraic.
+In particular this holds if $Y\in K(R)$.
+Both statements are formalized in [OddHeight](../TDCSG/CriticalRadius/OddHeight.lean).
 By the [height field theorem](../TDCSG/CriticalRadius/HeightField.lean),
 $Y$ is algebraic over $K(R)$, and all heights differ by elements of
 $K$, so the degree is finite and independent of the chosen height.
 
 ### The positive relation
 
-The input for this proof is a relation with **nonnegative** integer
+A written proof uses a relation with **nonnegative** integer
 coefficients $n_i$, at least one positive, on strictly positive
 half-widths
 $$
@@ -181,38 +184,39 @@ with $y=Y$.
 
 ### Taking a real image of the height
 
-Suppose $R$ is transcendental. Choose a transcendental real number
-$0<t<C/\sum_i n_i$. The isomorphism $K(R)\to K(t)$ fixing $K$ and
+Suppose $R$ is transcendental, and choose a positive transcendental
+real number $t$. The isomorphism $K(R)\to K(t)$ fixing $K$ and
 sending $R$ to $t$ takes the minimal polynomial of $Y$ to an irreducible
 polynomial of odd degree. It has a real root $Y_t$, so the isomorphism
 extends to a real embedding of $K(R,Y)$ sending $Y$ to $Y_t$. Extend
 further to a complex embedding $\sigma$ of the field obtained by
 adjoining the finitely many widths. Then
 $$
- \sigma(w_i)^2=t^2-(Y_t+h_i)^2 .
+ \sigma(w_i)^2=t^2-(Y_t+h_i)^2.
 $$
 If the right side is negative, the image is purely imaginary.
-Otherwise its real part is at most $t$, regardless of the sign chosen
-by the embedding. As $\sigma$ fixes $C$, taking real parts gives
+Otherwise the absolute value of its real part is at most $t$.
+
+In Lean, first handle a singleton slice. Its signed height is $R$ or
+$-R$, and either is covered by the affine height theorem. With all
+widths positive, choose $t<\min_i w_i$. The rational-linear map
+$D=\operatorname{Re}\sigma-\mathrm{id}$ annihilates the algebraic shifts
+and has $D(w_i)<0$ for every slice. Extend it to all real numbers by
+linearity on a complementary rational subspace. The
+[inward persistence theorem](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
+gives an infinite component after a positive uniform erosion of the
+windows. Those windows fit in a smaller disk, contradicting criticality.
+[Radical velocities](../TDCSG/ForMathlib/OddRadicalVelocity.lean)
+
+For the written proof with the positive relation, choose
+$t<C/\sum_i n_i$. Since $\sigma$ fixes $C$, taking real parts gives
 $$
  C=\sum_i n_i\operatorname{Re}\sigma(w_i)\le t\sum_i n_i<C.
 $$
-This proves the theorem. In fact, the
-[nonzero signed relation](inward-velocities.md#positive-width-relation)
-alone suffices. If $\sum_i q_iw_i=C\in K$ with $C\ne0$, take
-$0<t<|C|/\sum_i|q_i|$. Since
-$|\operatorname{Re}\sigma(w_i)|\le t$, this yields
+The [nonzero signed relation](inward-velocities.md#positive-width-relation)
+also suffices. If $\sum_i q_iw_i=C\in K$ with $C\ne0$, take
+$0<t<|C|/\sum_i|q_i|$. The same bound yields
 $|C|\le t\sum_i|q_i|<|C|$.
-
-**A possible Lean route.** Choose instead $0<t<\min_i w_i$ and use
-$D=\operatorname{Re}\sigma-\mathrm{id}$. This rational-linear map
-annihilates the algebraic shifts and satisfies $D(w_i)<0$ for every
-active width. It extends by linearity to all of $\mathbb R$ after a
-choice of a complementary rational subspace. The
-[current Lean persistence theorem](../TDCSG/CriticalRadius/ParallelSlices.lean)
-uses $D(w_i)=-1$ at every label. Allowing unequal strictly inward
-velocities as in [the written proof](inward-velocities.md) would give
-a direct contradiction without formalizing the endpoint multiplicities.
 
 ## Rational functions with signed coefficients
 

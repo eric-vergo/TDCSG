@@ -359,29 +359,21 @@ theorem exists_segment_subset_closure_orbit_of_parallel_slices {n : ℕ} {r : �
   rw [heval, ← show eval v = c 0 + (p - a 0) from hv₀]
   exact hline (hIcc hx)
 
-/-- If every slice of an infinite interval component can move inward at unit speed by a
-rational-linear velocity, the switch equations give an infinite orbit at a smaller radius. -/
-theorem IntervalSystem.criticalRadius_lt_of_slice_velocity {ι κ : Type*} [Finite ι] [Finite κ]
-    (G : IntervalSystem ι κ) {D : ℝ →ₗ[ℚ] ℝ}
-    (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0) (halg : ∀ e, IsAlgebraic ℚ (G.shift e))
-    {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
+/-- An infinite component in the positively eroded slice windows gives an infinite orbit
+at a smaller radius. -/
+theorem IntervalSystem.criticalRadius_lt_of_eroded_slices {ι κ : Type*} [Finite ι]
+    (G : IntervalSystem ι κ) {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
     (hV : ‖V‖ = 1) (height : ι → ℝ) (center : ι → ℂ) (width : ℝ → ℝ)
     (hlt : ∀ i, height i ^ 2 < r ^ 2) (hcent : ∀ i, center i ∈ CosetWalk.DiskCenter)
     (hwidth : ∀ i, width (height i) ≤ √(r ^ 2 - height i ^ 2))
     (hlo : G.lo = fun i ↦ -width (height i)) (hhi : G.hi = fun i ↦ width (height i))
-    (hD : ∀ i, D (width (height i)) = -1)
     (hswitch : ∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
       (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
         center (G.dst e) - center (G.src e))
-    (hinf : ∃ u, (G.comp (G.edges 0) u).Infinite) : criticalRadius n < r := by
+    {t : ℝ} (ht : 0 < t) {u : ι × ℝ} (hcomp : (G.comp (G.edges t) u).Infinite) :
+    criticalRadius n < r := by
   have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
-  obtain ⟨u₀, hu₀⟩ := hinf
-  let : Nonempty ι := ⟨u₀.1⟩
-  have hvel : G.Velocity D := by
-    refine ⟨hD₀, fun i ↦ ?_, fun i ↦ ?_⟩
-    · rw [hlo, map_neg, hD i, neg_neg]
-    · rw [hhi, hD i]
-  obtain ⟨t, ht, u, hcomp⟩ := G.exists_pos_infinite_component hvel halg ⟨u₀, hu₀⟩
+  let : Nonempty ι := ⟨u.1⟩
   -- At positive time the windows fit in one strictly smaller disk.
   obtain ⟨s, hs, hnorm⟩ := exists_lt_radius_of_shrunken_slices height hr ht hlt
   let geom := sliceGeometry V height
@@ -404,6 +396,29 @@ theorem IntervalSystem.criticalRadius_lt_of_slice_velocity {ι κ : Type*} [Fini
     simpa only [eval, IntervalSystem.left, IntervalSystem.right, zero_sub, sub_eq_add_neg, zero_add]
       using CosetWalk.switch_eval_mem_orbit (p := 0) (hcent (G.src e)) (hcent (G.dst e))
         (hsmall _ hw.1) (hsmall _ hw.2) (hk z)
+
+/-- If every slice of an infinite interval component can move inward at unit speed by a
+rational-linear velocity, the switch equations give an infinite orbit at a smaller radius. -/
+theorem IntervalSystem.criticalRadius_lt_of_slice_velocity {ι κ : Type*} [Finite ι] [Finite κ]
+    (G : IntervalSystem ι κ) {D : ℝ →ₗ[ℚ] ℝ}
+    (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0) (halg : ∀ e, IsAlgebraic ℚ (G.shift e))
+    {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
+    (hV : ‖V‖ = 1) (height : ι → ℝ) (center : ι → ℂ) (width : ℝ → ℝ)
+    (hlt : ∀ i, height i ^ 2 < r ^ 2) (hcent : ∀ i, center i ∈ CosetWalk.DiskCenter)
+    (hwidth : ∀ i, width (height i) ≤ √(r ^ 2 - height i ^ 2))
+    (hlo : G.lo = fun i ↦ -width (height i)) (hhi : G.hi = fun i ↦ width (height i))
+    (hD : ∀ i, D (width (height i)) = -1)
+    (hswitch : ∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
+      (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
+        center (G.dst e) - center (G.src e))
+    (hinf : ∃ u, (G.comp (G.edges 0) u).Infinite) : criticalRadius n < r := by
+  have hvel : G.Velocity D := by
+    refine ⟨hD₀, fun i ↦ ?_, fun i ↦ ?_⟩
+    · rw [hlo, map_neg, hD i, neg_neg]
+    · rw [hhi, hD i]
+  obtain ⟨t, ht, u, hcomp⟩ := G.exists_pos_infinite_component hvel halg hinf
+  exact G.criticalRadius_lt_of_eroded_slices hr hV height center width hlt hcent hwidth hlo hhi
+    hswitch ht hcomp
 
 /-- An infinite switch walk at the critical radius on finitely many parallel slices with
 algebraic unit direction forces algebraicity over any field `K` containing the real
