@@ -430,8 +430,9 @@ the sum of the sizes of the components of $(i,0)$ over the fixed
 nodes. No size can increase. At every positive update $(i,0)$
 loses the old leaf $(j,c)$, since the new maximum at $j$ is
 strictly smaller. Thus the sum strictly decreases. The inward
-system has all components finite by (4) and the subcritical
-containment, proving the assertion about $L$.
+system has all components finite by subcritical containment and
+preservation of infinitude through the finite sequence of
+reductions, proving the assertion about $L$.
 
 ## The forest after duplicate removal
 
