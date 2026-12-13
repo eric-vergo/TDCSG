@@ -23,7 +23,9 @@ namespace TDCSG.Family
 
 open CriticalRadius
 
-private theorem exists_nearby_away_from_common_contacts {x z : ℂ} (hne : z ≠ x)
+/-- A seed can be moved an arbitrarily small distance outside every disk that contains a
+given distinct point and has the seed on its boundary. -/
+theorem exists_nearby_away_from_common_contacts {x z : ℂ} (hne : z ≠ x)
     {r ε : ℝ} (hε : 0 < ε) :
     ∃ w ∈ ball x ε, ∀ c : ℂ, dist x c = r → dist z c ≤ r → r < dist w c := by
   let t := ε / (‖x - z‖ + 1)

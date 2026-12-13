@@ -83,7 +83,9 @@ private theorem globalWord_snoc (n : ℕ) (w : List Letter) (l : Letter) (z : �
   | nil => rfl
   | cons k w ih => exact ih (k.glob n z)
 
-private theorem wordValid_snoc_self_iff {n : ℕ} {s : ℝ} {w : List Letter} {l : Letter} {z : ℂ} :
+/-- A word with a final letter is valid at a seed when its prefix is valid and the prefix
+sends the seed into the final letter's disk. -/
+theorem wordValid_snoc_self_iff {n : ℕ} {s : ℝ} {w : List Letter} {l : Letter} {z : ℂ} :
     WordValid n s (w ++ [l]) z z ↔
       WordValid n s w z z ∧ globalWord n w z ∈ closedBall l.center s := by
   induction w generalizing z with
