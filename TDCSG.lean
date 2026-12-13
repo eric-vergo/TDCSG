@@ -145,6 +145,7 @@ public import TDCSG.CriticalRadius.ShortHeightTile
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SliceChord
 public import TDCSG.CriticalRadius.SliceOrders
+public import TDCSG.CriticalRadius.SliceRelation
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk

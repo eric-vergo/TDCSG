@@ -76,7 +76,8 @@ private theorem IsSwitchRay.infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} {a c : 
     fun i _ ↦ ⟨h.center i, h.eval_mem_orbit i⟩
   exact infinite_univ (hf.subset hu)
 
-private theorem IsSwitchRay.exists_strict_tail {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+/-- An injective switch ray makes only finitely many boundary contacts. -/
+theorem IsSwitchRay.exists_strict_tail {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (h : IsSwitchRay n r p a c) : ∃ j : ℕ, ∀ i ≥ j, dist p (a i) < r := by
   let O := orbit n n r r (c 0 + (p - a 0))
   let C : Set ℂ := {leftCenter, rightCenter}

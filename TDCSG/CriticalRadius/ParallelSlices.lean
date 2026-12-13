@@ -113,6 +113,34 @@ theorem sliceGeometry_dist_zero_le {ι : Type*} {V : ℂ} {height : ι → ℝ} 
   rw [← dist_zero_right, dist_linePoint_sq, zero_re, zero_im, sub_zero, sub_zero]
   linarith only [hx']
 
+/-- A switch displacement between the matching disk centres is algebraic. -/
+theorem isAlgebraic_switch_displacement {n : ℕ} (hn : n ≠ 0) {a b c d : ℂ}
+    (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ)) {k : ℕ}
+    (h : exp (-(2 * π * I / n)) ^ k * (b - a) = d - c) : IsAlgebraic ℚ (b - a) := by
+  let q := exp (-(2 * π * I / n))
+  have hq : IsAlgebraic ℚ q := isAlgebraic_of_pow_eq_one hn (exp_rotationAngle_pow_self hn)
+  have hq₀ : q ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
+  have heq : b - a = (d - c) / q ^ k := (eq_div_iff hq₀).2 ((mul_comm _ _).trans h)
+  rw [heq, div_eq_mul_inv]
+  exact ((isAlgebraic_of_mem_centers hd).sub (isAlgebraic_of_mem_centers hc)).mul (hq.pow k).inv
+
+/-- The displacement between any two positions of a switch walk is algebraic. -/
+theorem isAlgebraic_switch_displacement_between {n : ℕ} (hn : n ≠ 0) {a c : ℕ → ℂ}
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (i j : ℕ) : IsAlgebraic ℚ (a i - a j) := by
+  have hbase (l : ℕ) : IsAlgebraic ℚ (a l - a 0) := by
+    induction l with
+    | zero => simpa only [sub_self] using (isAlgebraic_zero : IsAlgebraic ℚ (0 : ℂ))
+    | succ l ih =>
+      obtain ⟨k, hk⟩ := hstep l
+      have hδ := isAlgebraic_switch_displacement hn (hcenter l) (hcenter (l + 1)) hk
+      simpa only [sub_add_sub_cancel] using hδ.add ih
+  convert (hbase i).sub (hbase j) using 1
+  ring
+
 /-- A parallel slice walk gives an interval system with an infinite component. For each edge
 type one rotation exponent gives its switch equation at every longitudinal coordinate. -/
 theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
@@ -185,14 +213,7 @@ theorem exists_slice_interval_system {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : �
   -- The longitudinal shifts are projections of algebraic physical displacements.
   have hδ (i : ℕ) : IsAlgebraic ℚ (δ i) := by
     obtain ⟨k, hk⟩ := hstep i
-    let q := exp (-(2 * π * I / n))
-    have hq : IsAlgebraic ℚ q := isAlgebraic_of_pow_eq_one hn (exp_rotationAngle_pow_self hn)
-    have hq₀ : q ^ k ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
-    have heq : δ i = (c (i + 1) - c i) / q ^ k :=
-      (eq_div_iff hq₀).2 ((mul_comm _ _).trans hk)
-    rw [heq, div_eq_mul_inv]
-    exact ((isAlgebraic_of_mem_centers (hcenter (i + 1))).sub
-      (isAlgebraic_of_mem_centers (hcenter i))).mul (hq.pow k).inv
+    exact isAlgebraic_switch_displacement hn (hcenter i) (hcenter (i + 1)) hk
   have halg (hVa : IsAlgebraic ℚ V) (e : κ) : IsAlgebraic ℚ (G.shift e) := by
     obtain ⟨_, i, rfl⟩ := e
     change IsAlgebraic ℚ (δ i / V).re
@@ -302,6 +323,51 @@ theorem exists_segment_subset_closure_orbit_of_parallel_slices {n : ℕ} {r : �
   rw [heval, ← show eval v = c 0 + (p - a 0) from hv₀]
   exact hline (hIcc hx)
 
+/-- If every slice of an infinite interval component can move inward at unit speed by a
+rational-linear velocity, the switch equations give an infinite orbit at a smaller radius. -/
+theorem IntervalSystem.criticalRadius_lt_of_slice_velocity {ι κ : Type*} [Finite ι] [Finite κ]
+    (G : IntervalSystem ι κ) {D : ℝ →ₗ[ℚ] ℝ}
+    (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0) (halg : ∀ e, IsAlgebraic ℚ (G.shift e))
+    {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
+    (hV : ‖V‖ = 1) (height : ι → ℝ) (center : ι → ℂ)
+    (hlt : ∀ i, height i ^ 2 < r ^ 2) (hcent : ∀ i, center i ∈ CosetWalk.DiskCenter)
+    (hlo : G.lo = fun i ↦ -√(r ^ 2 - height i ^ 2))
+    (hhi : G.hi = fun i ↦ √(r ^ 2 - height i ^ 2))
+    (hD : ∀ i, D (√(r ^ 2 - height i ^ 2)) = -1)
+    (hswitch : ∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
+      (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
+        center (G.dst e) - center (G.src e))
+    (hinf : ∃ u, (G.comp (G.edges 0) u).Infinite) : criticalRadius n < r := by
+  have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
+  obtain ⟨u₀, hu₀⟩ := hinf
+  let : Nonempty ι := ⟨u₀.1⟩
+  have hvel : G.Velocity D := by
+    refine ⟨hD₀, fun i ↦ ?_, fun i ↦ ?_⟩
+    · rw [hlo, map_neg, hD i, neg_neg]
+    · rw [hhi, hD i]
+  obtain ⟨t, ht, u, hcomp⟩ := G.exists_pos_infinite_component hvel halg ⟨u₀, hu₀⟩
+  -- At positive time the windows fit in one strictly smaller disk.
+  obtain ⟨s, hs, hnorm⟩ := exists_lt_radius_of_shrunken_slices height hr ht hlt
+  let geom := sliceGeometry V height
+  have hsmall (w : ι × ℝ) (hw : G.Active t w) : dist 0 (geom w) ≤ s := by
+    rw [dist_zero_left, show geom w = V * linePoint w.2 (height w.1) from rfl,
+      norm_mul, hV, one_mul]
+    apply hnorm
+    rw [IntervalSystem.Active, hlo, hhi] at hw
+    exact abs_le.mpr ⟨by linarith only [hw.1], hw.2⟩
+  let eval (w : ι × ℝ) := center w.1 - geom w
+  refine (criticalRadius_le
+    (infinite_GG_of_infinite_slice_component G hcomp eval ?_ ?_)).trans_lt hs
+  · intro i x y h
+    have he : center i - V * linePoint x (height i) = center i - V * linePoint y (height i) := h
+    simpa only [linePoint_re] using
+      congrArg Complex.re (mul_left_cancel₀ hV₀ (sub_right_inj.mp he))
+  · rintro ⟨e, z⟩ hw
+    obtain ⟨k, hk⟩ := hswitch e
+    simpa only [eval, IntervalSystem.left, IntervalSystem.right, zero_sub, sub_eq_add_neg, zero_add]
+      using CosetWalk.switch_eval_mem_orbit (p := 0) (hcent (G.src e)) (hcent (G.dst e))
+        (hsmall _ hw.1) (hsmall _ hw.2) (hk z)
+
 /-- An infinite switch walk at the critical radius on finitely many parallel slices with
 algebraic unit direction forces algebraicity over any field `K` containing the real
 algebraic numbers and the squared slice heights. -/
@@ -319,11 +385,9 @@ theorem isAlgebraic_criticalRadius_over_of_parallel_slices (K : IntermediateFiel
   have hr₀ : 0 ≤ criticalRadius n := dist_nonneg.trans (hactive 0)
   have hr₂ : Transcendental K (criticalRadius n ^ 2) :=
     fun h ↦ hr (IsAlgebraic.of_pow (n := 2) (by decide) h)
-  have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
   obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, halg, hswitch,
       u, hu, -⟩ :=
     exists_slice_interval_system hn hV hinf hcenter hactive hstep hf
-  let : Nonempty ι := ⟨u.1⟩
   have hsq' (i : ι) : height i ^ 2 ∈ K := by
     obtain ⟨j, hj⟩ := hheight i
     rw [hj]
@@ -335,32 +399,9 @@ theorem isAlgebraic_criticalRadius_over_of_parallel_slices (K : IntermediateFiel
   obtain ⟨D, hD₀, hD⟩ := exists_radical_velocity_over K hr₂
     (finite_range fun i ↦ height i ^ 2)
     (fun _ ⟨i, hi⟩ ↦ hi ▸ hsq' i) (fun _ ⟨i, hi⟩ ↦ hi ▸ hlt i)
-  have hvel : G.Velocity D := by
-    refine ⟨fun z hz ↦ hD₀ z (hK z hz), ?_, fun i ↦ ?_⟩
-    · intro i
-      rw [hlo, map_neg, hD _ (mem_range_self i), neg_neg]
-    · rw [hhi, hD _ (mem_range_self i)]
-  obtain ⟨t, ht, u, hcomp⟩ := G.exists_pos_infinite_component hvel (halg hVa) ⟨u, hu⟩
-  -- At positive time the windows fit in one strictly smaller disk.
-  obtain ⟨s, hs, hnorm⟩ := exists_lt_radius_of_shrunken_slices height hr₀ ht hlt
-  let geom := sliceGeometry V height
-  have hsmall (w : ι × ℝ) (hw : G.Active t w) : dist 0 (geom w) ≤ s := by
-    rw [dist_zero_left, show geom w = V * linePoint w.2 (height w.1) from rfl,
-      norm_mul, hV, one_mul]
-    apply hnorm
-    rw [IntervalSystem.Active, hlo, hhi] at hw
-    exact abs_le.mpr ⟨by linarith only [hw.1], hw.2⟩
-  let eval (w : ι × ℝ) := center w.1 - geom w
-  refine hs.not_ge (criticalRadius_le (infinite_GG_of_infinite_slice_component G hcomp eval ?_ ?_))
-  · intro i x y h
-    have he : center i - V * linePoint x (height i) = center i - V * linePoint y (height i) := h
-    simpa only [linePoint_re] using
-      congrArg Complex.re (mul_left_cancel₀ hV₀ (sub_right_inj.mp he))
-  · rintro ⟨e, z⟩ hw
-    obtain ⟨k, hk⟩ := hswitch e
-    simpa only [eval, IntervalSystem.left, IntervalSystem.right, zero_sub, sub_eq_add_neg, zero_add]
-      using CosetWalk.switch_eval_mem_orbit (p := 0) (hcent (G.src e)) (hcent (G.dst e))
-        (hsmall _ hw.1) (hsmall _ hw.2) (hk z)
+  exact (lt_irrefl _) (G.criticalRadius_lt_of_slice_velocity (fun z hz ↦ hD₀ z (hK z hz))
+    (halg hVa) hr₀ hV height center hlt hcent hlo hhi (fun i ↦ hD _ (mem_range_self i))
+    hswitch ⟨u, hu⟩)
 
 /-- An infinite switch walk at the critical radius on finitely many parallel slices with
 algebraic unit direction and algebraic signed heights forces the critical radius to be
