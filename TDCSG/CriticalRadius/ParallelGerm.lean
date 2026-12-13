@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 -/
 module
 
-public import TDCSG.CriticalRadius.IntervalGerm
+public import TDCSG.CriticalRadius.IntervalGermReturns
 public import TDCSG.CriticalRadius.ParallelSlices
 import TDCSG.CriticalRadius.ReturnGerm
 import TDCSG.Family.RepeatWord
@@ -14,8 +14,9 @@ import TDCSG.Family.ShiftWord
 # One-sided returns in parallel slice systems
 
 One-sided paths in a parallel slice system lift to words valid on the corresponding germ of
-the phase line. At a transcendental critical radius at least one infinite germ in a dense
-slice interval has no strictly increasing return to a given interior interval.
+the phase line. At a transcendental critical radius, a dense slice interval of a component
+whose vertices avoid the endpoints has an infinite germ with bounded additive values. Its
+slice closures agree with the original component on every label.
 -/
 
 @[expose] public section
@@ -197,10 +198,12 @@ theorem exists_infinite_germ_with_no_increasing_return_of_parallel_system
     · rw [show x + s + (z - x₀) = z + s + δ by rw [← heq]; ring]
       exact ⟨add_le_add_left hs.1.le _, add_le_add_left hs.2.le _⟩
 
-/-- An infinite parallel slice walk at a transcendental critical radius yields an interval
-of phases with an infinite germ having no increasing return for each prescribed interior
-return interval and additive function. -/
-theorem exists_parallel_system_with_no_increasing_return_germ
+/-- An infinite parallel slice walk at a transcendental critical radius yields an infinite
+component avoiding the window endpoints. The one-sided germs on an open interval of its slice
+closure share all its slice closures. For each additive function and interior return interval,
+one of these germs has bounded additive values and visits the return interval infinitely often,
+with additive values there at most the initial value. -/
+theorem exists_parallel_system_with_bounded_germ
     {n : ℕ} (hn : n ≠ 0) (hr : ¬ IsAlgebraic ℚ (criticalRadius n)) {p V : ℂ}
     (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ CosetWalk.DiskCenter) (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
@@ -217,19 +220,36 @@ theorem exists_parallel_system_with_no_increasing_return_germ
       (∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
         (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
           center (G.dst e) - center (G.src e)) ∧
-      ∃ (u : ι × ℝ) (i : ι) (A B : ℝ), A < B ∧ (G.comp (G.edges 0) u).Infinite ∧
+      ∃ (u v : ι × ℝ) (i : ι) (A B : ℝ), A < B ∧ (G.comp (G.edges 0) u).Infinite ∧
         center u.1 - sliceGeometry V height u = c 0 + (p - a 0) ∧
-        Ioo A B ⊆ closure (G.componentSlice 0 u i) ∧
+        (G.comp (G.edges 0) v).Infinite ∧
+        (∀ w ∈ G.comp (G.edges 0) v, G.lo w.1 < w.2 ∧ w.2 < G.hi w.1) ∧
+        Ioo A B ⊆ closure (G.componentSlice 0 v i) ∧
+        (∀ x ∈ Ioo A B, ∀ positive : Bool, ∀ j,
+          closure (G.componentSliceOf (G.germEdges positive 0) (i, x) j) =
+            closure (G.componentSlice 0 v j)) ∧
         ∀ (h : ℝ →+ ℝ) {l r : ℝ}, A < l → l < r → r < B →
           ∃ x ∈ Ioo A B, ∃ positive : Bool,
             (G.comp (G.germEdges positive 0) (i, x)).Infinite ∧
-            ∀ z ∈ Ioo l r, (i, z) ∈ G.comp (G.germEdges positive 0) (i, x) → h z ≤ h x := by
+            (G.componentSliceOf (G.germEdges positive 0) (i, x) i ∩ Ioo l r).Infinite ∧
+            (∀ z ∈ Ioo l r, (i, z) ∈ G.comp (G.germEdges positive 0) (i, x) → h z ≤ h x) ∧
+            ∃ M, ∀ w ∈ G.comp (G.germEdges positive 0) (i, x), h w.2 ≤ M := by
   obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, hshift, hswitch,
     u, hu, hinit⟩ := exists_slice_interval_system hn hV hinf hcenter hactive hstep hf
-  obtain ⟨i, A, B, hAB, hsub⟩ := G.exists_Ioo_subset_closure_component_slice hu
+  obtain ⟨v, hv, hstrict⟩ := G.exists_infinite_component_strict hu
+  obtain ⟨i, A, B, hAB, hsub⟩ := G.exists_Ioo_subset_closure_component_slice hv
+  have hcl (x : ℝ) (hx : x ∈ Ioo A B) (positive : Bool) (j : ι) :=
+    G.closure_germ_component_slice_eq hv hstrict hsub hx positive j
   refine ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, hshift hVa, hswitch,
-    u, i, A, B, hAB, hu, hinit, hsub, fun h _ _ hAl hlr hrB ↦ ?_⟩
-  exact exists_infinite_germ_with_no_increasing_return_of_parallel_system hn hr
-    (dist_nonneg.trans (hactive 0)) hV hVa G hle hcent hlo hhi hswitch hu hsub hAl hlr hrB h
+    u, v, i, A, B, hAB, hu, hinit, hv, ?_, hsub, hcl, fun h _ _ hAl hlr hrB ↦ ?_⟩
+  · simpa only [add_zero, sub_zero] using hstrict
+  · obtain ⟨x, hx, positive, hginf, hupper⟩ :=
+      exists_infinite_germ_with_no_increasing_return_of_parallel_system hn hr
+        (dist_nonneg.trans (hactive 0)) hV hVa G hle hcent hlo hhi hswitch hv hsub hAl hlr hrB h
+    have hpatch := Ioo_subset_Ioo hAl.le hrB.le
+    exact ⟨x, hx, positive, hginf,
+      G.germ_component_slice_infinite_inter hv hstrict hsub hx hlr hpatch positive, hupper,
+      G.exists_upper_bound_of_germ_return_patch hv hstrict (hcl x hx positive) hlr
+        (hpatch.trans hsub) h hupper⟩
 
 end TDCSG.CriticalRadius
