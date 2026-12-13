@@ -25,7 +25,9 @@ open scoped Real
 
 namespace TDCSG.Family
 
-private theorem midpoint_mem_smaller_closedBall {x y c : ℂ} {r : ℝ}
+/-- The midpoint of two points in a closed disk lies in the concentric closed disk with
+squared radius reduced by one quarter of their squared distance. -/
+theorem midpoint_mem_smaller_closedBall {x y c : ℂ} {r : ℝ}
     (hx : x ∈ closedBall c r) (hy : y ∈ closedBall c r) :
     (x + y) / 2 ∈ closedBall c √(r ^ 2 - dist x y ^ 2 / 4) := by
   have hx' : ‖x - c‖ ≤ r := by simpa only [mem_closedBall, dist_eq_norm] using hx

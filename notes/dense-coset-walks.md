@@ -6,16 +6,18 @@ Lean proves that a dense coset walk exists at some radius exactly for matching
 orders $n=7,9,11$ and $n\ge13$. At all these orders, two distinct cosets suffice
 at physical radius $13$. At order seven, the exact threshold for at most two
 cosets is $2\sqrt 2$. The close-pair construction gives a finite dense coset
-cover at radius $1.623576492$, where every such cover requires at least three
-distinct cosets. At any radius admitting such a
-walk, one physical orbit closure contains an open ball, and every point in that
-closure has an infinite orbit. A witness at the exact critical radius would
-also give algebraicity. Existence at that endpoint remains open at the orders
-admitting dense coset walks.
+cover at radius $1.623576492$, where every such cover requires at least four
+distinct cosets. At any radius admitting such a walk, one physical orbit
+closure contains an open ball, and every point in that closure has an
+infinite orbit. At the critical radius, a dense coset walk would make
+that radius the minimum admitting a finitely isolated point in an
+infinite orbit, and hence algebraic. Existence at that endpoint remains
+open at the orders admitting dense coset walks.
 [Lean classification](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
 [Order-seven transfer](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
 [Exact order-seven two-coset threshold](seven-two-cosets.md) ·
-[Orbit closure theorem](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
+[Orbit closure theorem](../TDCSG/CriticalRadius/DenseCosetInterior.lean) ·
+[Critical finite isolation](../TDCSG/Family/DenseIsolation.lean)
 
 ## The cover and its order classification
 
@@ -194,10 +196,16 @@ persistence would force three contacts on one circle of radius $r_c(n)$.
 The contact centres have pairwise differences in $2\mathbb Z[q]$ because
 their paths start at a common source of the underlying graph. Taking a
 contact as the origin gives a circumcentre in $K=\mathbb Q(q)$ and
-$r_c(n)^2\in K$, hence $r_c(n)$ is algebraic. Excluding interior for all
+$r_c(n)^2\in K$, hence $r_c(n)$ is algebraic. Strip persistence also
+yields finitely many reachable boundary contacts that isolate a phase with
+unbounded reach.
+The corresponding physical point is finitely isolated and has an infinite
+orbit, so $r_c(n)$ is the minimum of $J_n$. Excluding interior for all
 critical orbit closures would exclude dense coset walks there.
 [Critical endpoint in Lean](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
-[Strip contacts and degree](strip-persistence.md#three-critical-contacts-for-a-dense-subgroup)
+[Strip contacts and degree](strip-persistence.md#three-critical-contacts-for-a-dense-subgroup) ·
+[Finite isolation from a dense walk](../TDCSG/Family/DenseIsolation.lean) ·
+[Isolation radii and the definition of $J_n$](isolation-radii.md)
 
 ## The exact order-seven two-coset threshold
 
@@ -210,16 +218,25 @@ radius of the resulting lattice lens.
 [Proof and lattice construction](seven-two-cosets.md) ·
 [Lean threshold theorem](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean)
 
-## At least three cosets at or below the longest order-seven chord
+## Four cosets up to radius 1.7
 
-Write $\zeta=\exp(2\pi i/7)$. At every physical radius
-$r\le |1-\zeta^3|=2\sin(3\pi/7)$, an infinite-range switch walk visits at
-least three distinct cosets of each dense subgroup with a proper integer
-height. This applies at $r_c(7)$, at the certified radius $1.623576492$,
-and at the original candidate radius. The latter two radii admit finite
-dense coset covers by the close-pair construction.
-[Lean obstruction and specializations](../TDCSG/CriticalRadius/SevenTwoCosets.lean) ·
+At physical radii $r\le1.7$, an infinite-range alternating switch walk
+covered by finitely many cosets of a dense subgroup with a proper integer
+height uses all seven directions. Every finite cover of an infinite-range
+switch walk in this radius range has at least four translates. This applies
+at $r_c(7)$, at the certified close-pair radius $1.623576492$, and at the
+original candidate radius. The close-pair construction supplies finite
+dense coset covers at the latter two radii.
+[Directions and the rank argument](seven-two-cosets.md#four-translates-and-all-seven-directions) ·
+[Lean four-coset theorem](../TDCSG/CriticalRadius/SevenThreeCosets.lean) ·
 [Finite covers at both certified radii](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+
+## The projection obstruction for two cosets
+
+Write $\zeta=\exp(2\pi i/7)$. A separate projection argument rules out
+a two-coset cover at every physical radius
+$r\le |1-\zeta^3|=2\sin(3\pi/7)$.
+[Lean projection obstruction](../TDCSG/CriticalRadius/SevenTwoCosets.lean)
 
 Suppose the walk is covered by $b_0+H$ and $b_1+H$. Extract an injective
 ray on its visited pairs $(a_i,c_i)$. Its evaluations $c_i+p-a_i$ belong to

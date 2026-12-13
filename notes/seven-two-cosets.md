@@ -34,6 +34,26 @@ The reduction in Section 1 and the final equivalence are
 `TDCSG.Seven.exists_two_coset_walk_iff` in
 [SevenTwoCosetThreshold.lean](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean).
 
+## Four translates and all seven directions
+
+At every radius $r\le1.7$, an infinite-range alternating switch walk in a
+finite cover of the above kind uses all seven switch directions. Projection
+onto the axis of a missing direction leaves three step sizes up to sign.
+Alternation and the radius bound make the projected range finite, contrary
+to the interior of the closure supplied by the dense cover.
+[All seven directions](../TDCSG/CriticalRadius/SevenMissingDirection.lean) · [Interior from a dense cover](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
+
+At $r\le1.7$, every finite cover of an infinite-range switch walk by such
+a subgroup needs at least four translates. An injective alternating ray
+from the walk gives six rationally independent switch displacements. The proper height gives the covering subgroup rank at most
+three, and three coset representatives could add at most two independent
+differences. The resulting rank bound of five is too small. This applies
+at $r_c(7)$ and at the certified close-pair radius $1.623576492$, where
+a finite cover exists. Whether a finite dense cover with proper height
+exists at the critical radius remains open. Such a cover would make that
+radius the least element of $J_7$.
+[Four-translate lower bound](../TDCSG/CriticalRadius/SevenThreeCosets.lean) · [Certified close-pair cover](../TDCSG/CriticalRadius/SevenChordCopy.lean) · [Isolation radii](isolation-radii.md)
+
 ## 1. Reduce to four directions
 
 Apply

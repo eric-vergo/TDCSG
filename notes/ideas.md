@@ -578,20 +578,18 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    [Frame shifts](../TDCSG/CriticalRadius/FrameTile.lean) ·
    [Regularity scale, §8](proofs/regularity-scale.md)
 
-2. **Order-seven walks with a forbidden direction.** Lean gives $2\sqrt 2$
-   as the exact threshold for walks covered by at most two cosets of a
-   dense subgroup with a proper integer height. Try bounding the
-   infinite-range switch walks that omit a specified direction, allowing
-   more than two cosets.
-   [Exact two-coset threshold](seven-two-cosets.md)
+2. **Order-seven walks with a forbidden direction.** An infinite-range
+   alternating switch walk in a finite dense coset cover with a proper
+   integer height uses all seven directions through physical radius $1.7$.
+   Can this bound be extended to larger radii?
+   [Direction obstruction and the exact two-coset threshold](seven-two-cosets.md)
 
-3. **Active critical contacts from strip persistence.** Try strengthening
-   the three strip contacts to contacts all reachable in a single infinite
-   orbit at $r_c$. Restrict contact avoidance to vertices reachable along
-   paths active at the unperturbed phase $x$. Require it only for sources
-   that persist on a neighborhood of $x$ to arbitrarily high targets.
-   Check that the descent proof still works with these hypotheses and
-   that its failure gives three contacts together in the infinite
-   orbit of one persistent source.
-   [Strip source and persistence arguments](strip-persistence.md#persistence-under-phase-perturbations) ·
-   [Lean strip argument](../TDCSG/CriticalRadius/Strip.lean)
+3. **Critical contacts beyond strip persistence.** A dense coset walk
+   at the critical radius yields finitely many reachable contacts that
+   isolate a point in an infinite orbit. The written switch-tree argument
+   has the same conclusion under an interior condition on recurrent
+   position sets. Which recurrent families at unresolved orders meet
+   this condition?
+   [Lean strip isolation](../TDCSG/Family/StripIsolation.lean) ·
+   [Critical dense coset walks](../TDCSG/Family/DenseIsolation.lean) ·
+   [Written switch-tree argument](critical-tree-words.md)

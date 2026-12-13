@@ -42,6 +42,21 @@ finite condition can prove algebraicity and why the threshold descriptions
 above leave the general algebraicity question open.
 [Pairwise separation](../TDCSG/Family/Separation.lean) · [Finite isolation and algebraicity](../TDCSG/Family/FiniteTests.lean)
 
+An infinite-range switch walk at the critical radius forces that radius
+to be the minimum of $J_n$ if finitely many translates of a dense subgroup
+with a proper integer height cover its pulled-back centres. Strip persistence gives a
+source with unbounded reach and finitely many reachable boundary contacts
+that determine its phase. The paths to those contacts supply the positive
+disk tests that isolate the corresponding physical point in its infinite
+orbit. Whether such a walk exists at the critical radius remains open
+at the orders admitting dense coset walks.
+[Reachable isolating contacts](../TDCSG/Family/StripIsolation.lean) · [Critical dense coset walks](../TDCSG/Family/DenseIsolation.lean) · [Order classification and obstructions](dense-coset-walks.md)
+
+A separate written proof outside Lean gives the same minimum when the
+positions on one layer of a minimal recurrent family of limits of strict
+switch tree paths have planar interior.
+[Critical switch trees](critical-tree-words.md)
+
 ## From a word to an isolated point
 
 Follow a word with all its turns active. Before each turn, the preceding
@@ -60,7 +75,7 @@ unique seed. The tests along the prefixes of the word isolate it.
 When the group is finite, only finitely many affine frames are reachable
 across all seeds. For a fixed seed, the orbit is finite and hence separated
 by a positive gap from every closed gate it misses. A nearby seed can only
-reach frames already reachable from that seed. Compactness of the two
+reach frames already reachable from the fixed seed. Compactness of the two
 disks makes finitely many such neighbourhoods suffice, and outside the
 disks only the identity frame occurs. Pulling both physical centres back
 by every frame gives a finite set of test centres that works throughout

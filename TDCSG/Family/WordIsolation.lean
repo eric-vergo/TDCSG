@@ -40,19 +40,6 @@ private theorem wordValid_iff_wordRadius_le {n : ℕ} {r : ℝ} (hr : 0 ≤ r)
   | nil => simp [WordValid, wordRadius, hr]
   | cons l w ih => simp [WordValid, wordRadius, mem_closedBall, max_le_iff, ← ih]
 
-private theorem midpoint_mem_closedBall {x y c : ℂ} {r : ℝ}
-    (hx : x ∈ closedBall c r) (hy : y ∈ closedBall c r) :
-    (x + y) / 2 ∈ closedBall c √(r ^ 2 - dist x y ^ 2 / 4) := by
-  have hx' : ‖x - c‖ ≤ r := by simpa only [mem_closedBall, dist_eq_norm] using hx
-  have hy' : ‖y - c‖ ≤ r := by simpa only [mem_closedBall, dist_eq_norm] using hy
-  have hpara := parallelogram_law_with_norm ℝ (x - c) (y - c)
-  rw [show x - c - (y - c) = x - y by ring] at hpara
-  rw [mem_closedBall, dist_eq_norm, dist_eq_norm,
-    show (x + y) / 2 - c = (x - c + (y - c)) / 2 by ring, norm_div, Complex.norm_two]
-  apply Real.le_sqrt_of_sq_le
-  rw [div_pow]
-  linarith [pow_le_pow_left₀ (norm_nonneg _) hx' 2, pow_le_pow_left₀ (norm_nonneg _) hy' 2]
-
 /-- A word valid at two seeds is valid at their midpoint with the squared radius reduced
 by one quarter of the squared distance between the seeds. -/
 theorem wordValid_midpoint {n : ℕ} {r : ℝ} {w : List Letter} {x y : ℂ}
@@ -61,7 +48,7 @@ theorem wordValid_midpoint {n : ℕ} {r : ℝ} {w : List Letter} {x y : ℂ}
   induction w generalizing x y with
   | nil => trivial
   | cons l w ih =>
-    have hm := midpoint_mem_closedBall hx.1 hy.1
+    have hm := midpoint_mem_smaller_closedBall hx.1 hy.1
     have hdist : dist (l.glob n x) (l.glob n y) = dist x y := by
       rw [dist_eq_norm, dist_eq_norm,
         show l.glob n x - l.glob n y = l.factor n * (x - y) by simp only [Letter.glob]; ring,
