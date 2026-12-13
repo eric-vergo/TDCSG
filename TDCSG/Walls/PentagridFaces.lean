@@ -178,18 +178,24 @@ private theorem common_pair {u x x' : ℂ} (hne : x ≠ x') {a : Label} {i : Fin
     · exact ⟨a, ha, ha', rfl⟩
     · exact ⟨_, hb, hb', by rw [map_add, proj_basis]; exact (Set.mem_singleton_iff.mp h).symm⟩
 
-/-- Distinct dual cells meet only in the empty set, a vertex or a full unit segment. -/
-theorem dualCell_inter_cases {u x x' : ℂ} (hne : x ≠ x') :
-    dualCell u x ∩ dualCell u x' = ∅ ∨ (∃ y, dualCell u x ∩ dualCell u x' = {y}) ∨
-      ∃ (y : ℂ) (i : Fin 5), dualCell u x ∩ dualCell u x' = segment ℝ y (y + dir i) := by
+/-- Distinct dual cells meet in a face whose endpoints are incident labels. -/
+theorem dualCell_inter_cases_of_subset {u x x' : ℂ} (hne : x ≠ x') {S : Set ℂ}
+    (hs : ∀ a, GridClosed u x a → proj a ∈ S) :
+    dualCell u x ∩ dualCell u x' = ∅ ∨ (∃ y ∈ S, dualCell u x ∩ dualCell u x' = {y}) ∨
+      ∃ (y : ℂ) (i : Fin 5), y ∈ S ∧ y + dir i ∈ S ∧
+        dualCell u x ∩ dualCell u x' = segment ℝ y (y + dir i) := by
   by_cases h : ∃ a, GridClosed u x a ∧ GridClosed u x' a
   · obtain ⟨a, ha, ha'⟩ := h
     by_cases h : ∃ b, a ≠ b ∧ GridClosed u x b ∧ GridClosed u x' b
     · obtain ⟨b, hne', hb, hb'⟩ := h
       obtain ⟨i, h | h⟩ := common_labels_adjacent hne hne' ha ha' hb hb'
-      · subst b; exact Or.inr (Or.inr ⟨_, i, common_pair hne ha ha' hb hb'⟩)
-      · subst a; exact Or.inr (Or.inr ⟨_, i, common_pair hne hb hb' ha ha'⟩)
-    · refine Or.inr (Or.inl ⟨proj a, ?_⟩)
+      · subst b
+        exact Or.inr (Or.inr ⟨_, i, hs _ ha, by simpa using hs _ hb,
+          common_pair hne ha ha' hb hb'⟩)
+      · subst a
+        exact Or.inr (Or.inr ⟨_, i, hs _ hb, by simpa using hs _ ha,
+          common_pair hne hb hb' ha ha'⟩)
+    · refine Or.inr (Or.inl ⟨proj a, hs _ ha, ?_⟩)
       rw [dualCell_inter, ← convexHull_singleton (𝕜 := ℝ) (proj a)]
       congr 1
       ext z
@@ -204,6 +210,13 @@ theorem dualCell_inter_cases {u x x' : ℂ} (hne : x ≠ x') :
       rintro _ ⟨a, ha, ha', -⟩
       exact h ⟨a, ha, ha'⟩
     rw [dualCell_inter, he, convexHull_empty]
+
+/-- Distinct dual cells meet only in the empty set, a vertex or a full unit segment. -/
+theorem dualCell_inter_cases {u x x' : ℂ} (hne : x ≠ x') :
+    dualCell u x ∩ dualCell u x' = ∅ ∨ (∃ y, dualCell u x ∩ dualCell u x' = {y}) ∨
+      ∃ (y : ℂ) (i : Fin 5), dualCell u x ∩ dualCell u x' = segment ℝ y (y + dir i) := by
+  simpa using dualCell_inter_cases_of_subset (u := u) (S := Set.univ) hne
+    (fun _ _ ↦ Set.mem_univ _)
 
 end TDCSG.Five.Label
 

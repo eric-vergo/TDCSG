@@ -33,7 +33,8 @@ structure RhombTiling (S : Set ℂ) : Prop where
     S ∩ gridRhomb z i j = rhombVertices z i j
   disjoint : ∀ T ∈ rhombTiles S, ∀ U ∈ rhombTiles S, T ≠ U → Disjoint (interior T) U
   faces : ∀ T ∈ rhombTiles S, ∀ U ∈ rhombTiles S, T ≠ U →
-    T ∩ U = ∅ ∨ (∃ y, T ∩ U = {y}) ∨ ∃ (y : ℂ) (i : Fin 5), T ∩ U = segment ℝ y (y + dir i)
+    T ∩ U = ∅ ∨ (∃ y ∈ S, T ∩ U = {y}) ∨
+      ∃ (y : ℂ) (i : Fin 5), y ∈ S ∧ y + dir i ∈ S ∧ T ∩ U = segment ℝ y (y + dir i)
   finite : ∀ R : ℝ, {T ∈ rhombTiles S | (T ∩ closedBall 0 R).Nonempty}.Finite
 
 /-- Every point of S is a corner of a detected tile. -/
@@ -104,7 +105,8 @@ private theorem finite_detected {S : Set ℂ} (hs : ∀ R : ℝ, (S ∩ closedBa
     Set.mem_univ _⟩, rfl⟩
 
 /-- For a generic displacement the corner test yields a locally finite tiling. -/
-theorem GenericShift.rhombTiling {u : ℂ} (hu : GenericShift u) : RhombTiling (penroseWindow u) := by
+theorem GenericShift.rhombTiling {u : ℂ} (hu : GenericShift u) :
+    RhombTiling (penroseWindow u) := by
   refine ⟨?_, fun _ _ _ hij hz ↦ hu.inter_gridRhomb hij hz, ?_, ?_,
     finite_detected hu.finite_penroseWindow⟩
   · intro y
@@ -120,7 +122,8 @@ theorem GenericShift.rhombTiling {u : ℂ} (hu : GenericShift u) : RhombTiling (
     obtain ⟨x, -, hx⟩ := hu.exists_crossing_of_vertices hij hz
     obtain ⟨y, -, hy⟩ := hu.exists_crossing_of_vertices hmn hw
     rw [← hx, ← hy] at hne ⊢
-    exact dualCell_inter_cases (fun he ↦ hne (congrArg (dualCell u) he))
+    exact dualCell_inter_cases_of_subset (fun he ↦ hne (congrArg (dualCell u) he))
+      (fun _ h ↦ hu.proj_mem_penroseWindow h)
 
 /-- Matching on a ball enlarged by four determines every closed tile
 that intersects the original ball. -/
@@ -155,7 +158,8 @@ private theorem meets_ball (T : Set ℂ) (y : ℂ) (hy : y ∈ T) :
 
 private theorem two_tiles (k : ℕ) {T U : Set ℂ} (ht : T ∈ rhombTiles (penroseSide k))
     (hu : U ∈ rhombTiles (penroseSide k)) :
-    ∃ u : ℂ, GenericShift u ∧ T ∈ rhombTiles (penroseWindow u) ∧ U ∈ rhombTiles (penroseWindow u) := by
+    ∃ u : ℂ, GenericShift u ∧ T ∈ rhombTiles (penroseWindow u) ∧
+      U ∈ rhombTiles (penroseWindow u) ∧ (∀ z ∈ T, z ∈ penroseWindow u → z ∈ penroseSide k) := by
   have h {V : Set ℂ} (hv : V ∈ rhombTiles (penroseSide k)) : V.Nonempty := by
     obtain ⟨z, i, j, -, -, rfl⟩ := hv
     exact ⟨z, subset_convexHull ℝ (rhombVertices z i j) (by simp [rhombVertices])⟩
@@ -166,7 +170,9 @@ private theorem two_tiles (k : ℕ) {T U : Set ℂ} (ht : T ∈ rhombTiles (penr
   have ht' : (T ∩ closedBall 0 R).Nonempty := ⟨x, hx, by simp [mem_closedBall, R]⟩
   have hu' : (U ∩ closedBall 0 R).Nonempty := ⟨y, hy, by simp [mem_closedBall, R]⟩
   have he' := Set.ext_iff.mp (rhombTiles_meeting_eq he)
-  exact ⟨u, hg, ((he' T).mp ⟨ht, ht'⟩).1, ((he' U).mp ⟨hu, hu'⟩).1⟩
+  refine ⟨u, hg, ((he' T).mp ⟨ht, ht'⟩).1, ((he' U).mp ⟨hu, hu'⟩).1, ?_⟩
+  obtain ⟨_, _, _, -, -, rfl⟩ := ht
+  exact fun z hz hp ↦ ((Set.ext_iff.mp he z).mpr ⟨hp, gridRhomb_subset_of_meets ht' hz⟩).1
 
 /-- The two one-sided limits each tile the plane by the four-corner rule. -/
 theorem penroseSide_rhombTiling (k : ℕ) : RhombTiling (penroseSide k) := by
@@ -190,11 +196,17 @@ theorem penroseSide_rhombTiling (k : ℕ) : RhombTiling (penroseSide k) := by
     exact hu.inter_gridRhomb hij fun y hy ↦
       ((Set.ext_iff.mp he y).mp ⟨hz hy, hb (subset_convexHull ℝ _ hy)⟩).1
   · intro T ht U hu hne
-    obtain ⟨u, hg, ht', hu'⟩ := two_tiles k ht hu
+    obtain ⟨u, hg, ht', hu', -⟩ := two_tiles k ht hu
     exact hg.rhombTiling.disjoint T ht' U hu' hne
   · intro T ht U hu hne
-    obtain ⟨u, hg, ht', hu'⟩ := two_tiles k ht hu
-    exact hg.rhombTiling.faces T ht' U hu' hne
+    obtain ⟨u, hg, ht', hu', hs⟩ := two_tiles k ht hu
+    rcases hg.rhombTiling.faces T ht' U hu' hne with h | ⟨y, hy, h⟩ | ⟨y, i, hy, hi, h⟩
+    · exact .inl h
+    · have hm : y ∈ T ∩ U := by rw [h]; exact Set.mem_singleton y
+      exact .inr (.inl ⟨y, hs y hm.1 hy, h⟩)
+    · have hm : y ∈ T ∩ U := by rw [h]; exact left_mem_segment _ _ _
+      have hm' : y + dir i ∈ T ∩ U := by rw [h]; exact right_mem_segment _ _ _
+      exact .inr (.inr ⟨y, i, hs _ hm.1 hy, hs _ hm'.1 hi, h⟩)
   · intro R
     obtain ⟨u, hu, he⟩ := exists_generic_penroseSide k (R + 4)
     rw [rhombTiles_meeting_eq he]

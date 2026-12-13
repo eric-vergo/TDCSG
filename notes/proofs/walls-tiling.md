@@ -11,8 +11,9 @@ limits recovered from [four consecutive observations](walls-observer-penrose.md)
 The selected tiles cover the plane. Their vertices are exactly $S$, and
 each closed tile contains just its four vertices from $S$. The interior
 of any tile is disjoint from every other closed tile. Two distinct tiles
-meet in the empty set, a point or a full unit segment in a fifth-root
-direction. Every bounded ball meets only finitely many tiles.
+have empty intersection, share a vertex or share a full unit segment
+in a fifth-root direction. Both segment endpoints belong to $S$, so
+they are corners of both tiles. Every bounded ball meets only finitely many tiles.
 
 ## Generic displacements
 
