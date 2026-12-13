@@ -94,4 +94,6 @@ would reach a point of smaller norm, so $y\le2st$. Finally
 $|p|\le x+y\le3s/5+2st\le3s/4$.
 
 This is a geometric entry theorem. Deducing universal infinitude on the
-overlap also needs an infinite-orbit result for the small central disk.
+overlap uses an infinite-orbit result for the small central disk.
+The [exact threshold proof](supercritical-sharp-overlap.md) supplies
+it by transferring the infinite orbit of zero at the four-block bound.

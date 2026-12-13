@@ -75,5 +75,7 @@ gives $U\le 1+110/n<2$ and $T=2$.
 | $111$ | $U-F>3/12321$ and $U\le221/111<2=T$. |
 | $1400$ | $U-F>3/1960000$ and the [quadratic upper bound](../../TDCSG/Supercritical/QuadraticOverlap.lean#L57) gives $U\le1+1/98$. |
 
-These results do not identify the smallest order with a gap, or imply that
-$U=N$. The estimates for $F$ use equal orders.
+The estimates for $F$ use equal orders. The
+[exact overlap theorem](supercritical-sharp-overlap.md) gives $U=N$
+for $n\ge629$. Determining the exact overlap radius at smaller
+orders requires separate arguments.

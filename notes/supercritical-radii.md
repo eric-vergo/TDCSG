@@ -298,6 +298,55 @@ and every closed-overlap seed has infinite orbit.
 [Two-turn entry](proofs/supercritical-quadratic.md#reaching-the-thin-rectangle) ·
 [Local density](proofs/supercritical-quadratic-local.md)
 
+## Exact overlap threshold at large equal orders
+
+For equal orders $n$, let $F_n$ and $U_n$ be the first and overlap radii.
+They satisfy $F_n+3/n^2<U_n$ for $n\ge110$. For $n\ge111$ the strict
+ordering is $1<F_n<U_n<2=T_n$. At $n\ge629$, the overlap radius is
+algebraic and equals the polygon contact radius
+
+$$
+N_n=\sqrt{\sec^2(\pi/n)+16\sin^2(\pi/n)}.
+$$
+
+Every seed in the closed overlap has infinite orbit exactly for $r\ge N_n$,
+including at contact. The cutoff 629 suffices for the proof.
+[Finite-order gap](proofs/supercritical-equal-gap.md) ·
+[Exact threshold](proofs/supercritical-sharp-overlap.md)
+
+Below $N_n$, the two polygons through the lens corners give a finite
+orbit through a point of the overlap whenever $r>\sec(\pi/n)$. Attainment
+of $U_n$ and the lower bound $F_n>\sec(\pi/n)$ give $U_n\ge N_n$.
+For the reverse inequality, suppose a finite orbit meets the overlap
+at $N_n$. Include the orbits of its reflected seeds and choose an overlap
+point of least norm with nonnegative coordinates. One turn bounds its
+imaginary coordinate by $\tan(\pi/n)$, and a pair of turns bounds its
+real coordinate. Following two pairs in one order and reversing them
+in the other gives an exact vertical step. The common endpoint satisfies
+the disk test with equality at the upper lens corner. Minimality forces the
+chosen point within $3b^2/4$ of zero, where $b=2\sin(\pi/n)$.
+[Descent at contact](proofs/supercritical-sharp-overlap-geometry.md)
+
+With $u=\exp(-2\pi i/n)$, the four-block construction gives an infinite
+orbit starting at zero for $r_0=|2-u|+272|1-u|^4$. For $b\le1/100$,
+the contact radius is at least $r_0+3b^2/4$. Transport from zero to the
+minimum makes its orbit infinite, contradicting finiteness at contact.
+Persistence gives all larger radii.
+[Infinite orbit from zero](../TDCSG/CriticalRadius/UniformUpperBound.lean) ·
+[Exact overlap theorem](../TDCSG/Supercritical/SharpOverlap.lean)
+
+The branching bound and four-block margin give
+$n^2(F_n-1)\to4\pi^2$. Substitution of the exact overlap radius gives
+
+$$
+n^2(U_n-1)\to\frac{17\pi^2}{2},\qquad
+n^2(U_n-F_n)\to\frac{9\pi^2}{2},\qquad
+\frac{U_n-1}{F_n-1}\to\frac{17}{8}.
+$$
+
+[Equal-order limits](../TDCSG/Supercritical/SharpOverlapLimits.lean) ·
+[Independent review](proofs/referee-report-supercritical-equal.md)
+
 ## The common closure of the infinite orbits
 
 The **active core** is the union of the rotated copies of the closed
@@ -366,12 +415,12 @@ gives the distinct values $R$ and $S$ above.
 1. For the remaining admissible orders, does one orbit become dense at $T$
    itself? Does every orbit? Both questions are settled for $(5,5)$ and
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
-2. What are the exact values of $U$? For $k\ge111$ we have $U<2$, and
-   if either order is at most six then $U=T\ge2$. The threshold criterion
-   leaves the mixed pairs with $7\le k\le110$ to be determined wherever
-   the available bounds allow both cases.
+2. What are the exact values of $U$ for the remaining pairs? For equal
+   orders $n\ge629$ the polygon formula gives $U$. For $k\ge111$ we have
+   $U<2$, and if either order is at most six then $U=T\ge2$. Which other
+   small equal or mixed orders have $U<2$?
 3. What are the leading inverse-square constants for $F-1$ and $U-1$
-   as the orders grow, and how do they depend on the ratio of the orders?
+   at mixed orders, and how do they depend on the ratio of the orders?
 4. Does every infinite orbit have closure equal to the active core at
    $U$ itself and throughout the range from $U$ to the sufficient density
    bound? For particular orders, the first further contact of the rotation
@@ -398,6 +447,9 @@ the endpoint of the sufficient overlap range.
 The [scale and overlap referee report](proofs/referee-report-supercritical-scale.md)
 records the integrated downstream checks and independent kernel replay for the
 inverse-square bounds, active core and exact overlap criterion.
+The [equal-order referee report](proofs/referee-report-supercritical-equal.md)
+records the public checks and kernel replay for the polygon contact endpoint,
+its algebraicity and the equal-order limits.
 The checks concern the local Lean library.
 The published blueprint and the comparator challenge track their own revisions
 and statements.

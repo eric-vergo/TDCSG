@@ -14,6 +14,8 @@ public import TDCSG.Supercritical.Density
 public import TDCSG.Supercritical.Descent
 public import TDCSG.Supercritical.DescentAngle
 public import TDCSG.Supercritical.Domains
+public import TDCSG.Supercritical.EqualGap
+public import TDCSG.Supercritical.EqualGapLimits
 public import TDCSG.Supercritical.Equality
 public import TDCSG.Supercritical.Existence
 public import TDCSG.Supercritical.Family
@@ -42,6 +44,9 @@ public import TDCSG.Supercritical.QuadraticEntry
 public import TDCSG.Supercritical.QuadraticLocal
 public import TDCSG.Supercritical.QuadraticLower
 public import TDCSG.Supercritical.QuadraticOverlap
+public import TDCSG.Supercritical.SharpOverlap
+public import TDCSG.Supercritical.SharpOverlapGeometry
+public import TDCSG.Supercritical.SharpOverlapLimits
 public import TDCSG.Supercritical.Stability
 public import TDCSG.Supercritical.Thresholds
 public import TDCSG.Supercritical.TranslationContraction

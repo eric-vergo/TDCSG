@@ -15,8 +15,9 @@ n^2(N_n-1)\longrightarrow \frac{17\pi^2}{2},
 $$
 
 The lower limit means that for each constant $c<17/8$, all sufficiently large
-equal orders satisfy $U_n-1>c(F_n-1)$. This lower bound alone leaves open both equality
-in this lower bound and convergence of the ratio.
+equal orders satisfy $U_n-1>c(F_n-1)$. The
+[exact overlap threshold](supercritical-sharp-overlap.md) gives
+$U_n=N_n$ for $n\ge629$ and upgrades the lower limit to convergence to $17/8$.
 
 ## The two limits
 
@@ -44,22 +45,20 @@ bound on the ratio with $U_n$. The bounds
 $F_n>1+2/n^2$ and $U_n\le1+20000/n^2$ give $10000$ for $n\ge110$.
 See the [lower-limit proof](../../TDCSG/Supercritical/EqualGapLimits.lean#L117).
 
-## A criterion for equality
+## The route to equality
 
-The lower bound gives the exact ratio limit whenever $U_n=N_n$ for all
-sufficiently large orders. One way to establish that identity is to examine a
-hypothetical finite orbit meeting the overlap at $N_n$. Choose a point of
+The lower bound gives the exact ratio limit once $U_n=N_n$ for all
+sufficiently large orders. The [geometric descent](supercritical-sharp-overlap-geometry.md)
+examines a hypothetical finite orbit meeting the overlap at $N_n$. Choose a point of
 least norm in its intersection with the overlap and use the symmetries to put
 it in the first quadrant. Write $b=2\sin(\pi/n)$, $s=b^2$, and
 $u=e^{-2\pi i/n}$. The two pairs of turns
 $Q(z)=u^2 z-su$ and $P(z)=\overline{Q(\bar z)}$ give, in opposite orders,
 translations by $-2s\bar u$ and $-2su$. The difference is exactly vertical.
-If the paths are legal, minimality bounds the imaginary part.
+The closed-disk path checks make the step legal and minimality bounds the imaginary part.
 The crucial disk test has equality at the upper corner
 $i\tan(\pi/n)$, so the closed-disk convention matters.
 
-Once the norm of this minimum is bounded by $3s/4$, it suffices to transfer
-the infinite orbit of zero from the four-block construction to the minimum,
-using the extra radius available at $N_n$. This step needs an infinite orbit
-at the specified seed zero. The numerical upper bound on $F_n$ alone does
-not specify the seed.
+The minimum has norm at most $3s/4$. The [exact threshold proof](supercritical-sharp-overlap.md#excluding-finite-orbits-at-contact)
+uses the infinite orbit of zero from the four-block construction and the
+extra radius available at $N_n$ to transfer infinitude to this minimum.

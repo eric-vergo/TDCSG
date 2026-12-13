@@ -6,7 +6,7 @@ At every equal order $n\ge629$, every point of the closed overlap has an
 infinite orbit exactly when
 
 $$
-r\ge U_n=\sqrt{\sec^2(\pi/n)+16\sin^2(\pi/n)}.
+r\ge U_n=N_n=\sqrt{\sec^2(\pi/n)+16\sin^2(\pi/n)}.
 $$
 
 This is the first additional contact of the two regular polygons through
@@ -19,7 +19,7 @@ the full interval in `allInfinite_overlap_iff_necklaceRadius_le`. The cutoff
 
 The [two-polygon orbit](../../TDCSG/Supercritical/Necklace.lean) gives the
 [lower bound](../../TDCSG/Supercritical/EqualGap.lean). To prove the reverse
-inequality, set $r=U_n$, $b=2\sin(\pi/n)$ and $s=b^2$.
+inequality, set $r=N_n$, $b=2\sin(\pi/n)$ and $s=b^2$.
 The estimate $\pi<3.1416$ gives $b<2\pi/n\le1/100$.
 
 Suppose a finite orbit meets the overlap. Take its union with the orbits
@@ -41,11 +41,11 @@ r_0=|2-u|+272|1-u|^4=\sqrt{1+2s}+272s^2.
 $$
 
 For $0\le s\le1/10000$ we have
-$\sqrt{1+2s}\le1+s$ and $1+9s/5\le\sqrt{1+4s}\le U_n$.
+$\sqrt{1+2s}\le1+s$ and $1+9s/5\le\sqrt{1+4s}\le N_n$.
 Consequently
 
 $$
-r_0+|x|\le1+s+272s^2+3s/4\le1+9s/5\le U_n.
+r_0+|x|\le1+s+272s^2+3s/4\le1+9s/5\le N_n.
 $$
 
 [Moving the seed by its distance from zero](../../TDCSG/CriticalRadius/SeedThreshold.lean)
