@@ -26,6 +26,19 @@ Write `v = m_A f + k_A L` and `d = m_D f + k_D L` with integer coefficients. If 
 
 ## Subdivided faces
 
-Allow finitely many closed subintervals to cover each translation domain, with a fixed word for that shift on each piece. The published order-five and order-ten charts already give such a cover with two pieces for `+f` and one for `+(L−f)`, using the inverse wrap chart.
+A split chord starts at `p` and has positively collinear displacements `u` and `v` with irrational ratio `v/u`. A finite cover by words translating by `u` serves the segment from `p` to `p+v`. A second cover by words translating by `v` serves the segment from `p` to `p+u`. The width is `‖u‖ + ‖v‖`. [Definitions](../TDCSG/Family/WordCover.lean)
 
-For a sequence of these covers with a positive width bound and a uniform bound on the number of pieces, at least one piece on the longer domain has length bounded away from zero. The [wide-word bounds](../TDCSG/Family/WideWord.lean) would then keep the smaller shift away from zero. Take subsequences on which the endpoints converge and use finite word libraries for pieces with positive limiting length. Discard the collapsed pieces after checking that the surviving closed pieces still cover both domains. Each shift would then be fixed along a subsequence by a word on a surviving piece, preserving the irrational ratio and giving an algebraic chart scale and shift lengths. Such a cover would fit [`IntervalWalk.isAlgebraic_criticalRadius_of_covered`](../TDCSG/CriticalRadius/IntervalOrbit.lean). The limit argument for subdivided faces remains to be formalized.
+With a fixed positive width bound and a fixed word bound per cover, split chords arbitrarily close above the critical radius give a split chord at the critical radius. The finite word library for separated seeds supplies fixed displacements. After the seed converges, the word-cover limit theorem preserves the cover size by fixing one word at a time. The critical split chord then gives a covered interval walk and proves that the critical radius is algebraic. [Word-cover limit](../TDCSG/Family/WordCoverLimit.lean) · [Split-chord limit](../TDCSG/Family/SplitChordLimit.lean) · [Algebraicity criterion](../TDCSG/Family/SplitChordAlgebraicity.lean)
+
+Lean checks the following compositions of the published charts. At orders 5 and 10 the two forward charts cover translation by `2φ − 2`, and the inverse wrap chart covers the other translation. At orders 8 and 12, chart numbers refer to the one-based rows of the corresponding chart family. The words in each composition are listed in application order.
+
+| Order | Ratio `v/u` | Words in the two covers | Certificate |
+|---|---|---|---|
+| 5 | `φ − 1` | Two forward charts, one inverse wrap chart | [Order 5 and 10](../TDCSG/Family/SplitChordExamples.lean) |
+| 8 | `√2` | Three compositions `25⁻¹ 3⁻¹`, `23⁻¹ 1⁻¹`, `8 2⁻¹` for one shift and two `5 8⁻¹`, `6 8` for the other, at radius `√(10 − 5√2)` | [Order 8](../TDCSG/Family/SplitChordEight.lean) |
+| 10 | `φ + 1` | Two forward charts, one inverse wrap chart | [Order 5 and 10](../TDCSG/Family/SplitChordExamples.lean) |
+| 12 | `(3 + √3)/2` | Four charts `2`, `5`, `8`, `11` for one shift and chart `4` for the other, at radius `√(40 − 22√3)` | [Order 12](../TDCSG/Family/SplitChordTwelve.lean) |
+
+These constructions give a fixed positive width at each quartic order at every radius at or above its critical radius, with a common bound of four words per cover. At the sextic orders `7`, `9`, `14`, and `18`, a transcendental critical radius would imply an exact threshold for algebraic chords. They would exist precisely at strictly larger radii. Every larger radius would also admit a positive-width split chord with one word per cover, but for every fixed word bound the available widths would tend to zero at the threshold. [Quartic orders](../TDCSG/Family/SplitChordOrders.lean) · [Sextic orders](../TDCSG/CriticalRadius/SexticChord.lean)
+
+A fixed positive width alone still gives a segment of infinite orbits of at least that length at the critical radius, even when the number of words grows. The open step for the general algebraicity criterion is to obtain both a positive width bound and a finite word bound arbitrarily close above the critical radius at every order with infinite groups. [Infinite-orbit segment limit](../TDCSG/Family/SplitChordSegment.lean)
