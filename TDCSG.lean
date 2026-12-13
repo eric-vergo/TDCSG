@@ -9,6 +9,7 @@ public import TDCSG.CriticalRadius.AlgebraicContacts
 public import TDCSG.CriticalRadius.AlgebraicLines
 public import TDCSG.CriticalRadius.Algebraicity
 public import TDCSG.CriticalRadius.AnnulusSize
+public import TDCSG.CriticalRadius.AsymmetricSlices
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
@@ -35,6 +36,8 @@ public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DirectionRank
 public import TDCSG.CriticalRadius.Eight
 public import TDCSG.CriticalRadius.EnclosingDisk
+public import TDCSG.CriticalRadius.EndpointBalance
+public import TDCSG.CriticalRadius.EndpointOffsets
 public import TDCSG.CriticalRadius.EvenOrderBarriers
 public import TDCSG.CriticalRadius.FamilyCosetCover
 public import TDCSG.CriticalRadius.FirstReturn
@@ -103,6 +106,7 @@ public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LinearRadicals
 public import TDCSG.CriticalRadius.LocalCopy
+public import TDCSG.CriticalRadius.MandatoryDetours
 public import TDCSG.CriticalRadius.MandatoryHeights
 public import TDCSG.CriticalRadius.MandatorySigns
 public import TDCSG.CriticalRadius.Nonempty
@@ -178,7 +182,11 @@ public import TDCSG.CriticalRadius.SmallDifferenceWalk
 public import TDCSG.CriticalRadius.SmallFrameRank
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
+public import TDCSG.CriticalRadius.SplitChord
 public import TDCSG.CriticalRadius.SplitContacts
+public import TDCSG.CriticalRadius.SplitCosets
+public import TDCSG.CriticalRadius.SplitDetours
+public import TDCSG.CriticalRadius.SplitEndpointBalance
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.SplitTriangle
 public import TDCSG.CriticalRadius.Statements
