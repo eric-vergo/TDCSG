@@ -195,3 +195,11 @@ a proof that the closed critical component excludes the target label.
    is whether smooth invariant solutions of a prescribed elliptic
    equation exist throughout the low-radius range. For the positive
    Laplace eigenvalue problem see [the cone-point regularity question](proofs/analytic-radius.md).
+
+## 4. Measuring finite orbit samples
+
+The [tensor test](continuation-tensors.md) assigns a shared binary index
+to each observed orbit. At the fivefold upper endpoint the resulting
+perimeter bound separates strict and closed transport. A next question
+is how much of the rotation data survives when phase variables are
+retained in the tensor.
