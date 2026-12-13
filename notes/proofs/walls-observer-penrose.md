@@ -9,7 +9,7 @@ points $z$ such that $z-\zeta^i\in S$ in all five unit directions.
 The recovered point set is
 
 $$
-Y(A_k)\ \cup\ \tau Y(A_{k+1})\ \cup\ (-\tau)Y(A_k)\
+Y(A_k)\ \cup\ \tau Y(A_{k+1})\ \cup\ (-\tau)Y(A_k)
 \cup\ (-1)Y(A_{k+1}),\qquad \tau=\varphi-1.
 $$
 

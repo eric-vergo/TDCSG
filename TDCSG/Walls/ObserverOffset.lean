@@ -47,8 +47,8 @@ private theorem subset_budget {a : Label} (hw : weight a = 0) (m : ℕ) :
     let s := Finset.univ.filter (fun j ↦ 0 ≤ a j)
     have he : ∑ i, |a i| = 2 * ∑ i ∈ s, a i := by
       unfold s
-      rw [← show (∑ i, |a i|) + ∑ i, a i = ∑ i, |a i| by rw [hw, add_zero], ← Finset.sum_add_distrib,
-        Finset.sum_filter, Finset.mul_sum]
+      rw [← show (∑ i, |a i|) + ∑ i, a i = ∑ i, |a i| by rw [hw, add_zero],
+        ← Finset.sum_add_distrib, Finset.sum_filter, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _
       split_ifs with hi

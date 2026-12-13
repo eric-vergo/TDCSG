@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -175,6 +175,68 @@ normalized plane at rational scale. The results leave open the
 corresponding classifications at irrational scales and along odd
 switch budgets.
 
-## 8. Verification
+## 8. Which observers see repeating patches?
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md)
+At stage $k$ an observer at $c$ subtracts $c$ from the observable
+centers and divides by $2\tau^k$. The budget remains
+$2\lfloor pF_{k+2}/q\rfloor$. For $p,q>0$, a single positive stage
+shift repeats every bounded patch eventually exactly when
+$c\in\mathbb Q(\zeta)$. The threshold may depend on the observation
+disk and works for independently chosen positive physical radii.
+The proof supplies an even period and leaves the least period open.
+[Observer period theorem](proofs/walls-observer-period.md)
+
+A point repeating at two distinct stages already forces $c$ into the
+field. A uniform bounded-hit radius on every bounded family of
+observers makes this criterion apply to eventual patch repetition.
+In the field, clearing a denominator reduces the lift of a point to
+a lattice congruence and a length inequality. The congruence is
+eventually periodic on a finite residue space. On each parity each
+signed length inequality has an eventually fixed decision. When the
+limiting Fibonacci coefficient vanishes, the fixed observer offset
+decides the boundary case. [Bounded hits and field arithmetic](proofs/walls-observer.md)
+
+## 9. Penrose patches from four observations
+
+At $c=9$ and unit scale, write $W_k$ for the full uncolored
+observation at stage $k$. Set $A_j=W_j\cap W_{j+2}$. In every
+bounded patch, $A_j$ eventually retains just the left window with
+an alternating boundary decision. The right residue classes at
+the two stages are disjoint. On a fixed disk the retained points
+agree with a closed decagon test after adding a sufficiently small
+$(-1)^j\varepsilon$ to the internal projection.
+[Two-stage intersection](proofs/walls-offset.md) · [One-sided boundary rule](proofs/walls-offset-shift.md)
+
+Let $Y(S)=\{z:z-\zeta^i\in S\text{ for every }i\}$. The five
+neighbor tests intersect five translated decagons in a pentagon.
+The two intersections from four consecutive observations give
+
+$$
+Y(A_k)\cup\tau Y(A_{k+1})\cup(-\tau)Y(A_k)\cup(-1)Y(A_{k+1}).
+$$
+
+On any fixed disk this expression eventually equals the patch of
+the four-window Penrose model with internal test shifted by
+$(-1)^k\varepsilon$, for every sufficiently small $\varepsilon>0$
+and every positive physical radius. The four pentagons on weight
+classes $1,2,3,4$ modulo five are $K,-\varphi K,\varphi K,-K$,
+where $K$ is the convex hull of the fifth roots of unity.
+[Neighbor extraction](proofs/walls-pentagon-star.md) · [Four windows](proofs/walls-penrose-window.md) · [Four-stage theorem](proofs/walls-observer-penrose.md)
+
+For each disk one can choose a single reciprocal integer
+$\varepsilon$ that realizes all sufficiently late patches, with parity
+choosing its sign. At both shifts there are no label projections on
+any supporting line of the four windows, so strict inequalities give
+the same acceptance tests. [Nonsingular shifts](proofs/walls-penrose-generic.md)
+
+Bob Hearn's talk motivates the question of which point patterns
+the disk experiment selects. The construction here specifies an
+observer, budget, normalization and point selection rule. A comparison
+with the photographed overlay would require calibration of its scale,
+orientation and placement. A proof of the rhombic tiling from the
+recovered points is a separate geometric problem.
+[Motivation](physics.md) · [Research questions](proofs/walls-next.md)
+
+## 10. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md)

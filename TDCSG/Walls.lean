@@ -29,6 +29,13 @@ public import TDCSG.Walls.ModelDensity
 public import TDCSG.Walls.ModelSet
 public import TDCSG.Walls.Normal
 public import TDCSG.Walls.NormalActive
+public import TDCSG.Walls.Observer
+public import TDCSG.Walls.ObserverGeneric
+public import TDCSG.Walls.ObserverOffset
+public import TDCSG.Walls.ObserverParity
+public import TDCSG.Walls.ObserverPenrose
+public import TDCSG.Walls.ObserverPeriod
+public import TDCSG.Walls.OffsetShift
 public import TDCSG.Walls.Orbit
 public import TDCSG.Walls.OrbitDensity
 public import TDCSG.Walls.OrbitFive
@@ -38,6 +45,10 @@ public import TDCSG.Walls.PathExposeRuns
 public import TDCSG.Walls.PathMinimum
 public import TDCSG.Walls.PathPattern
 public import TDCSG.Walls.PathSort
+public import TDCSG.Walls.PenroseGeneric
+public import TDCSG.Walls.PenroseWindow
+public import TDCSG.Walls.PentagonHull
+public import TDCSG.Walls.PentagonStar
 public import TDCSG.Walls.Record
 public import TDCSG.Walls.RecordObstruction
 public import TDCSG.Walls.RecordRay

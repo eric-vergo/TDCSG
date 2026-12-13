@@ -47,8 +47,14 @@ private theorem dir_values (i : Fin 5) :
   · simp
   · right; left; change 2 * (dir 1).re = _; rw [show dir 1 = zeta by simp [dir], re_zeta]; ring
   · right; right; change 2 * (dir 2).re = _; rw [show dir 2 = zeta ^ 2 by rfl, re_zeta_sq]; ring
-  · right; right; change 2 * (dir 3).re = _; rw [show dir 3 = zeta ^ 3 by rfl, re_zeta_pow_three]; ring
-  · right; left; change 2 * (dir 4).re = _; rw [show dir 4 = zeta ^ 4 by rfl, re_zeta_pow_four]; ring
+  · right; right
+    change 2 * (dir 3).re = _
+    rw [show dir 3 = zeta ^ 3 by rfl, re_zeta_pow_three]
+    ring
+  · right; left
+    change 2 * (dir 4).re = _
+    rw [show dir 4 = zeta ^ 4 by rfl, re_zeta_pow_four]
+    ring
 
 private theorem dir_integral (i : Fin 5) :
     ∃ m n : ℤ, 2 * (dir i).re = m + n * φ := by

@@ -104,7 +104,8 @@ private theorem clear_polynomial (f : Polynomial ℚ) :
     change proj b = 5 * Five.zeta ^ (4 * n % 5) at he
     rw [zeta_pow_mod, pow_mul] at he
     have hd := a.den_pos
-    refine ⟨5 * a.den, by positivity, dvd_mul_right _ _, a.num • b, by rw [map_zsmul, hb, smul_zero], ?_⟩
+    refine ⟨5 * a.den, by positivity, dvd_mul_right _ _, a.num • b,
+      by rw [map_zsmul, hb, smul_zero], ?_⟩
     rw [Polynomial.aeval_monomial, factor_five, map_zsmul, he, zsmul_eq_mul,
       Nat.cast_mul, Nat.cast_ofNat, show algebraMap ℚ ℂ a = (a : ℂ) by simp, Rat.cast_def]
     have h : (a.den : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'

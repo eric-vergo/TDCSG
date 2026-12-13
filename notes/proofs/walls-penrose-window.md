@@ -14,8 +14,11 @@ to the weight classes $1,2,3,4$ modulo five. We use the representatives
 $1,2,-2,-1$. Adding the all-ones label takes weights $-2,-1$ to $3,4$ while
 preserving both projections. In each plane the projected coordinates of the
 all-ones label sum the five fifth roots of unity. Our internal test $I(a)+u$
-corresponds to translating the window by $-u$.
-[R. V. Moody, *Model Sets: A Survey*, §7](https://sophia.repo.nii.ac.jp/record/2026231/files/2000020527_46.pdf#page=85) ·
+corresponds to translating the window by $-u$. Moody uses $\zeta\mapsto\zeta^3$
+for the internal projection, which is the complex conjugate of our
+$\zeta\mapsto\zeta^2$. All four pentagons are invariant under conjugation,
+so the corresponding shift of Moody’s window is $-\overline{u}$.
+[R. V. Moody, *Model Sets: A Survey*, p. 84](https://sophia.repo.nii.ac.jp/record/2026231/files/2000020527_46.pdf#page=85) ·
 [J. Mazáč, *Patch frequencies in rhombic Penrose tilings*, Fig. 5](https://journals.iucr.org/a/issues/2023/05/00/nv5007/)
 
 The adjacent-shift operator $T$ multiplies physical projections by $\tau$

@@ -98,7 +98,8 @@ private theorem eventually_signed_offset (p q h : ℕ) (hh : Even h) (b : Label)
     {a : Label} (hw : weight a = 0) (s : Fin 5 → Bool) :
     ∀ᶠ k : ℕ in atTop,
       (q : ℤ) * signedSum s (goldenStep^[k + 1] a + b) ≤ ↑(2 * p * Nat.fib (k + 1 + 2)) ↔
-      (q : ℤ) * signedSum s (goldenStep^[k + h + 1] a + b) ≤ ↑(2 * p * Nat.fib (k + h + 1 + 2)) := by
+      (q : ℤ) * signedSum s (goldenStep^[k + h + 1] a + b) ≤
+        ↑(2 * p * Nat.fib (k + h + 1 + 2)) := by
   let u (e : ℤ) := (q : ℤ) * e * signedSum s a - 2 * p
   let v (e : ℤ) := -(q : ℤ) * e * signedSum s (goldenStep a) - 4 * p
   let w := (q : ℤ) * signedSum s b

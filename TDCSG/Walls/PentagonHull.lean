@@ -47,9 +47,19 @@ private theorem triangle_mem {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a 
     (i j : Fin 5) : a • dir i + b • dir j ∈ convexHull ℝ (Set.range dir) := by
   have h := (convex_convexHull ℝ (Set.range dir)).sum_mem
     (t := Finset.univ) (w := ![a, b, 1 - (a + b)]) (z := ![dir i, dir j, 0])
-    (by intro k _; fin_cases k; exact ha; exact hb; exact sub_nonneg.mpr hab)
+    (by
+      intro k _
+      fin_cases k
+      · exact ha
+      · exact hb
+      · exact sub_nonneg.mpr hab)
     (by rw [Fin.sum_univ_three]; simp)
-    (by intro k _; fin_cases k; exact vertex_mem i; exact vertex_mem j; exact zero_mem_pentagon)
+    (by
+      intro k _
+      fin_cases k
+      · exact vertex_mem i
+      · exact vertex_mem j
+      · exact zero_mem_pentagon)
   simpa [Fin.sum_univ_three] using h
 
 private noncomputable def coord (z : ℂ) (i : Fin 5) := (z * conj (dir i)).re
