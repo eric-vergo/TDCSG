@@ -131,7 +131,8 @@ theorem exists_nonzero_frameShift_norm_lt {n : ℕ} {r : ℝ} {p : ℂ}
 /-- Twice the determinant of two complex vectors in the standard real coordinates. -/
 noncomputable def determinant (v w : ℂ) : ℝ := 2 * (v.re * w.im - v.im * w.re)
 
-private theorem isIntegral_determinant {v w : ℂ} (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) :
+/-- The doubled determinant of two complex algebraic integers is an algebraic integer. -/
+theorem isIntegral_determinant {v w : ℂ} (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) :
     IsIntegral ℤ (determinant v w) := by
   have he : (determinant v w : ℂ) = I * (v * conj w - conj v * w) := by
     apply Complex.ext <;> simp [determinant, mul_re, mul_im]
@@ -337,16 +338,17 @@ theorem exists_integral_displacement_bound {v w : ℂ}
   exact hdne (by simpa only [hda, hdb, zero_smul, add_zero] using hrep)
 
 private theorem exists_small_displacement {n : ℕ} {r : ℝ} {p v w : ℂ}
-    (hn : n ≠ 0) (hp : (orbit n n r r p).Infinite)
+    (hn : n ≠ 0) {J : AddSubgroup ℂ}
+    (hsmall : ∀ ε > 0, ∃ v ∈ J, FrameShift n r p v ∧ v ≠ 0 ∧ ‖v‖ < ε)
     (hv : IsIntegral ℤ v) (hw : IsIntegral ℤ w) (hdet : determinant v w ≠ 0)
     {ε : ℝ} (hε : 0 < ε) :
-    ∃ (d : ℂ) (a b : ℝ), FrameShift n r p d ∧ ‖d‖ < ε ∧ |a| < 1 ∧ |b| < 1 ∧
+    ∃ (d : ℂ) (a b : ℝ), d ∈ J ∧ FrameShift n r p d ∧ ‖d‖ < ε ∧ |a| < 1 ∧ |b| < 1 ∧
       d = a • v + b • w ∧ (determinant v d = 0 → b = 0) ∧
       ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w := by
   obtain ⟨δ, hδ, hbound⟩ := exists_integral_displacement_bound hv hw hdet
-  obtain ⟨d, hd, hdne, hdlt⟩ := exists_nonzero_frameShift_norm_lt hn hp (lt_min hδ hε)
+  obtain ⟨d, hdJ, hd, hdne, hdlt⟩ := hsmall _ (lt_min hδ hε)
   obtain ⟨a, b, hab⟩ := hbound d (hd.isIntegral hn) hdne (hdlt.trans_le (min_le_left _ _))
-  exact ⟨d, a, b, hd, hdlt.trans_le (min_le_right _ _), hab⟩
+  exact ⟨d, a, b, hdJ, hd, hdlt.trans_le (min_le_right _ _), hab⟩
 
 private theorem FrameShift.exists_abs_smul {n : ℕ} {r : ℝ} {p v : ℂ}
     (hv : FrameShift n r p v) (a : ℝ) :
@@ -381,6 +383,45 @@ private theorem exists_frameTile_of_abs_coords {n : ℕ} {r : ℝ} {p v w d : �
     rw [hj]
     exact H.zsmul_mem hwH j
 
+/-- Arbitrarily short nonzero frame shifts in a prescribed subgroup give arbitrarily short
+tiles in that subgroup. Their three shifts also share a subgroup with a proper height. -/
+theorem exists_frameTile_of_small_frameShift_mem {n : ℕ} {r : ℝ} {p : ℂ} {J : AddSubgroup ℂ}
+    (hn : n ≠ 0) (hsmall : ∀ ε > 0, ∃ v ∈ J, FrameShift n r p v ∧ v ≠ 0 ∧ ‖v‖ < ε)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ v w d : ℂ, FrameTile n r p v w d ∧ ‖v‖ < ε ∧ ‖w‖ < ε ∧ v ∈ J ∧ w ∈ J ∧ d ∈ J ∧
+      ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),
+        (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
+        v ∈ H ∧ w ∈ H ∧ d ∈ H := by
+  obtain ⟨v, hvJ, hv, hvne, hvlt⟩ := hsmall _ hε
+  by_cases h : ∃ w ∈ J, FrameShift n r p w ∧ ‖w‖ < ε ∧ determinant v w ≠ 0
+  · obtain ⟨w, hwJ, hw, hwlt, hdet⟩ := h
+    obtain ⟨d, a, b, hdJ, hd, _, ha, hb, he, _, hne⟩ :=
+      exists_small_displacement hn hsmall (hv.isIntegral hn) (hw.isIntegral hn) hdet hε
+    obtain ⟨H, height, hproper, hvH, hwH, hdH⟩ := exists_addSubgroup_with_proper_height hdet hne
+    obtain ⟨v', w', ht, hv', hw', hv'H, hw'H⟩ :=
+      exists_frameTile_of_abs_coords (H := J ⊓ H) hv hw hd hvlt hwlt ha hb he hne
+        ⟨hvJ, hvH⟩ ⟨hwJ, hwH⟩
+    exact ⟨v', w', d, ht, hv', hw', hv'H.1, hw'H.1, hdJ, H, height, hproper,
+      hv'H.2, hw'H.2, hdH⟩
+  · -- Every sufficiently small shift is collinear with `v`. Use `I * v` to compute
+    -- coordinates, then replace this auxiliary side by zero.
+    have hw : IsIntegral ℤ (I * v) := isIntegral_I.mul (hv.isIntegral hn)
+    have hdet : determinant v (I * v) ≠ 0 := by
+      rw [determinant_I_mul]
+      exact mul_ne_zero (by norm_num) (fun h ↦ hvne (normSq_eq_zero.1 h))
+    obtain ⟨d, a, b, hdJ, hd, hdlt, ha, _, he, hb, hne⟩ :=
+      exists_small_displacement hn hsmall (hv.isIntegral hn) hw hdet hε
+    have hb' : b = 0 := hb (not_ne_iff.1 (fun hdet' ↦ h ⟨d, hdJ, hd, hdlt, hdet'⟩))
+    obtain ⟨H, height, hproper, hvH, _, hdH⟩ := exists_addSubgroup_with_proper_height hdet hne
+    obtain ⟨v', w', ht, hv', hw', hv'H, hw'H⟩ :=
+      exists_frameTile_of_abs_coords (H := J ⊓ H) hv (FrameShift.zero n r p) hd
+        hvlt (by simpa using hε) ha (by norm_num : |(0 : ℝ)| < 1)
+        (by simpa only [hb', zero_smul, add_zero] using he)
+        (fun k hk i j ↦ by simpa only [zsmul_zero, zero_zsmul, add_zero] using hne k hk i 0)
+        ⟨hvJ, hvH⟩ (J ⊓ H).zero_mem
+    exact ⟨v', w', d, ht, hv', hw', hv'H.1, hw'H.1, hdJ, H, height, hproper,
+      hv'H.2, hw'H.2, hdH⟩
+
 /-- An infinite orbit admits arbitrarily short frame tiles whose shifts belong to a subgroup
 with finitely many elements of bounded norm and bounded integer height. -/
 theorem exists_frameTile_with_proper_height_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ}
@@ -389,32 +430,12 @@ theorem exists_frameTile_with_proper_height_of_infinite_orbit {n : ℕ} {r : ℝ
       ∃ (H : AddSubgroup ℂ) (h : H →+ ℤ),
         (∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) ∧
         v ∈ H ∧ w ∈ H ∧ d ∈ H := by
-  obtain ⟨v, hv, hvne, hvlt⟩ := exists_nonzero_frameShift_norm_lt hn hp hε
-  by_cases h : ∃ w : ℂ, FrameShift n r p w ∧ ‖w‖ < ε ∧ determinant v w ≠ 0
-  · obtain ⟨w, hw, hwlt, hdet⟩ := h
-    obtain ⟨d, a, b, hd, _, ha, hb, he, _, hne⟩ :=
-      exists_small_displacement hn hp (hv.isIntegral hn) (hw.isIntegral hn) hdet hε
-    obtain ⟨H, height, hproper, hvH, hwH, hdH⟩ := exists_addSubgroup_with_proper_height hdet hne
-    obtain ⟨v', w', ht, hv', hw', hv'H, hw'H⟩ :=
-      exists_frameTile_of_abs_coords hv hw hd hvlt hwlt ha hb he hne hvH hwH
-    exact ⟨v', w', d, ht, hv', hw', H, height, hproper, hv'H, hw'H, hdH⟩
-  · -- Every sufficiently small shift is collinear with `v`. Use `I * v` to compute
-    -- coordinates, then replace this auxiliary side by zero.
-    have hw : IsIntegral ℤ (I * v) := isIntegral_I.mul (hv.isIntegral hn)
-    have hdet : determinant v (I * v) ≠ 0 := by
-      rw [determinant_I_mul]
-      exact mul_ne_zero (by norm_num) (fun h ↦ hvne (normSq_eq_zero.1 h))
-    obtain ⟨d, a, b, hd, hdlt, ha, _, he, hb, hne⟩ :=
-      exists_small_displacement hn hp (hv.isIntegral hn) hw hdet hε
-    have hb' : b = 0 := hb (not_ne_iff.1 (fun hdet' ↦ h ⟨d, hd, hdlt, hdet'⟩))
-    obtain ⟨H, height, hproper, hvH, _, hdH⟩ := exists_addSubgroup_with_proper_height hdet hne
-    obtain ⟨v', w', ht, hv', hw', hv'H, hw'H⟩ :=
-      exists_frameTile_of_abs_coords hv (FrameShift.zero n r p) hd
-        hvlt (by simpa using hε) ha (by norm_num : |(0 : ℝ)| < 1)
-        (by simpa only [hb', zero_smul, add_zero] using he)
-        (fun k hk i j ↦ by simpa only [zsmul_zero, zero_zsmul, add_zero] using hne k hk i 0)
-        hvH H.zero_mem
-    exact ⟨v', w', d, ht, hv', hw', H, height, hproper, hv'H, hw'H, hdH⟩
+  have hsmall : ∀ δ > 0, ∃ v ∈ (⊤ : AddSubgroup ℂ), FrameShift n r p v ∧ v ≠ 0 ∧ ‖v‖ < δ := by
+    intro δ hδ
+    obtain ⟨v, hv⟩ := exists_nonzero_frameShift_norm_lt hn hp hδ
+    exact ⟨v, AddSubgroup.mem_top _, hv⟩
+  obtain ⟨v, w, d, ht, hv, hw, -, -, -, hH⟩ := exists_frameTile_of_small_frameShift_mem hn hsmall hε
+  exact ⟨v, w, d, ht, hv, hw, hH⟩
 
 /-- An infinite orbit admits a frame tile with arbitrarily short sides. -/
 theorem exists_frameTile_of_infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
