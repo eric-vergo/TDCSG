@@ -309,7 +309,7 @@ plane. [Same-input obstruction and sharp threshold](../../proofs/walls-fold-over
 
 ![A one-sided Penrose rhomb patch and its magnified image inside the disks show the same four numbered vertices in a matching walk](11-star-image.svg)
 
-Each physical point $P(a)$ in the patch has a four-layer integer label
+Each of the 106 physical points $P(a)$ in the patch has an integer label
 $a$ of weight $1,2,3$ or $4$. The right panel shows the same finite set
 at the exact internal coordinates $I(a)=\sum_j a_j\zeta^{2j}$, with
 colors carrying the weights. These coordinates are obtained from the
@@ -338,13 +338,13 @@ crossing away from the portals has an endpoint of degree one. Avoiding
 the forbidden outputs $F$ confines walks to the strip outputs $A$ and
 the seed. The two cuts, crossings and grid on the plate are schematic.
 
-In the proof the first leg along row zero has time to reach one of the
-first $n$ columns before any prefix can reach a cut. If an edge word
-has length at most $b$ and at most $J$ grid vertices share an image,
-mark those vertices from which a word of length at most $b$ can reach
-$F$. Fewer than $n$ marks leave an intact column among the first $n$
-and at least $N-n$ intact rows of an $N\times N$ grid. The remaining
-legs along the intact column and rows avoid $F$ at every prefix. Thus
+If an edge word has length at most $b$ and at most $J$ grid vertices
+share an image, mark each vertex from which a word of length at most
+$b$ can reach $F$. Fewer than $n$ marks leave an intact column among
+the first $n$ and at least $N-n$ intact rows of an $N\times N$ grid.
+The first leg along row zero reaches that column before a word prefix
+can reach a portal. The remaining legs along the intact column and
+rows avoid $F$ at every prefix. Thus
 $N(N-n)$ grid vertices land in $A\cup\{\text{seed}\}$, which can hold
 at most $J(|A|+1)<N(N-n)$. The uniform counting estimates choose the
 sizes to make both inequalities hold. Sampling the Penrose graph by
@@ -356,10 +356,10 @@ patches, for any fixed word budget and multiplicity bound.
 
 ![Two exact common-word itineraries at the critical radius and a quadrant formed by advancing the two sites independently](13-paired-tracks.svg)
 
-Write $S(t)=1+\zeta^2(tE-1)$ for the rotated sheet, and
+Write $H_2(t)=1+\zeta^2(tE-1)$ for the rotated sheet, and
 $c=3-2\varphi$, $L=4-2\varphi$ for the start and width of its return
-window. The cyan site starts at $S(c)$, while the gold site starts at
-$-S(0)$. The first word $W_{31}$ has 18 letters and advances the cyan
+window. The cyan site starts at $H_2(c)$, while the gold site starts at
+$-H_2(0)$. The first word $W_{31}$ has 18 letters and advances the cyan
 parameter by $4\varphi-6$. The next word $W_{323}$ has 24 letters and
 changes it by $6\varphi-10$. Both words return the gold site to its
 start. Every arc is a turn about one of the two marked centers, and
@@ -402,21 +402,19 @@ erased. In each lost-bit branch, $U$ is the image of the erased bit under
 the common physical permutation, and $V$ is the image of the other bit.
 In the displayed example, the singleton at position 2, 3 or 4 determines
 the logical basis label. The ordered syndrome $(U,V)$ can be discarded
-after coherent decoding, preserving all logical outer products. Both lost-bit branches give the same
-equality classes within the tuple. The generator checks these classes for all
-four erasure positions and both lost bits.
+after coherent decoding, preserving all logical outer products. Both
+lost-bit branches give the same equality classes within the tuple. The
+generator checks these classes for all four erasure positions and both
+lost bits.
 
 The constant pair $0000,1111$ adds one dimension when the two input sites
 form a block, meaning every two images of the alphabet are equal or
-disjoint. Otherwise overlapping translates of the alphabet give a
-test of rank at most one on constant survivor tuples. The sharp upper bound then
-drops from four to three even for arbitrary complex encoding columns.
+disjoint. Two distinct intersecting images of the alphabet give a test
+of rank at most one on constant survivor tuples. The sharp upper bound
+in this case is three even for arbitrary complex encoding columns.
 Optimizing the alphabet inside the closed disk union realizes four
-below $S=2\sqrt{4-\sqrt5}$ and three at and above $S$. A residual
-carried by distinct orbit labels supplies classical information in the
-prospective combined construction, with a coherent qutrit at each
-fixed residual.
-[Recovery and classical residual labels](../../proofs/walls-erasure-code.md) · [Sharp dimension proof](../../proofs/walls-erasure-bound.md)
+below $S=2\sqrt{4-\sqrt5}$ and three at and above $S$.
+[Coherent recovery](../../proofs/walls-erasure-code.md) · [Sharp dimension theorem](../../../TDCSG/Walls/ErasureBoundSharp.lean)
 
 ## Reproduce and inspect
 

@@ -106,7 +106,7 @@ Use the 32 sign choices to write the test as a conjunction of affine inequalitie
 
 ![The scale-three-halves physical patch, its internal decagon and finite budget discrepancies](figures/walls/03-window.svg)
 
-**Finite computation.** At scale $3/2$ the closed observation disk of radius eight contains 351 limiting points. Stage three already matches, stage four adds 30 points, and all stages from five onwards match. The entire tail in this disk is certified by checking a Fibonacci-ratio bracket, with exact comparisons in $\mathbb Z[\varphi]$. [Generator and five plates](figures/walls/README.md) · [Plate review](proofs/referee-report-walls-plates.md)
+**Finite computation.** At scale $3/2$ the closed observation disk of radius eight contains 351 limiting points. Stage three already matches, stage four adds 30 points, and all stages from five onwards match. The entire tail in this disk is certified by checking a Fibonacci-ratio bracket, with exact comparisons in $\mathbb Z[\varphi]$. [Generator and fifteen plates](figures/walls/README.md) · [Plate review](proofs/referee-report-walls-plates.md)
 
 ## 6. Arithmetic of patch repetition
 
@@ -788,6 +788,8 @@ separation therefore also give linear bounds in shortest-path distance.
 The constants are for a fixed encoding and test radius.
 [Metric bounds](../TDCSG/Walls/StarCodeMetric.lean)
 
+![The same 106 vertices in physical and magnified disk coordinates, with word-length bounds from 4,414 to 5,545 for the highlighted positive basis edge](figures/walls/11-star-image.svg)
+
 ## 21. Bounded turns on arbitrary vertex assignments
 
 Continue with the **interior** rotations of order five. The distance between
@@ -934,6 +936,8 @@ avoids $F$. The route uses at most $M$ letters. Thus at least $N(N-n)$
 vertices map into $A\cup\{z\}$, contradicting the last inequality.
 [Routing proof](proofs/walls-portals.md#an-intact-column-reaches-too-many-intact-rows)
 
+![Schematic critical cuts with sparse portals, beside the route from row zero through an intact grid column to all intact rows](figures/walls/12-portal-obstruction.svg)
+
 ## 22. Encoding the plane at one disk site
 
 Fix either one-sided Penrose set $V$. Choose a nearest vertex $p(x)$ for each
@@ -1048,6 +1052,8 @@ all sufficiently small common displacements. Depth 16 and $\sigma=1/100$
 work at $r=11/5$.
 [Pair construction](proofs/walls-plane-pair.md)
 
+![Three points and their nearest Penrose vertices, with the residual recovered as a one-site orbit label or from a two-site difference](figures/walls/14-plane-residual.svg)
+
 Measurement errors $e_+,e_-$ of size at most $\varepsilon$ change the
 decoded residual by $(e_+-e_-)/(2\sigma)$, of size at most
 $\varepsilon/\sigma$. This estimate needs no address decision. There is
@@ -1161,6 +1167,8 @@ works for every allowed pair of conditional words at that position.
 [Decoder guide](proofs/walls-erasure-code.md) ·
 [Recovery identities](../TDCSG/Walls/ErasureCodeRecovery.lean)
 
+![The three qutrit complement pairs and the extra block pair, beside the ordered survivor equality classes and the sharp free-placement dimensions](figures/walls/15-erasure-qutrit.svg)
+
 The full four-register basis also occurs in
 [Grassl, Beth and Pellizzari's erasure code](https://arxiv.org/abs/quant-ph/9610042).
 [Migdał and Banaszek](https://arxiv.org/abs/1107.3786) study loss of one
@@ -1227,6 +1235,8 @@ $j$ is known. Exchanging the two centres conjugates the action by
 negation and yields the other control. The two sites are distinct since
 one can move while the other returns to its starting point.
 [Track control](../TDCSG/Walls/PairedChordTrack.lean)
+
+![Exact advancing and returning turn paths and masks at the critical radius, beside the phase return and independent quadrant moves](figures/walls/13-paired-tracks.svg)
 
 ### From the grid to the Penrose graph and back
 
