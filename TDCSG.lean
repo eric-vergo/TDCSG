@@ -121,6 +121,7 @@ public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.ReturnGerm
+public import TDCSG.CriticalRadius.SegmentAttainment
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenChordCopy
 public import TDCSG.CriticalRadius.SevenClosePair
@@ -184,6 +185,7 @@ public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
 public import TDCSG.Family.CollisionIsolation
 public import TDCSG.Family.DenseIsolation
+public import TDCSG.Family.FaceDescent
 public import TDCSG.Family.FiniteIsolatedRadii
 public import TDCSG.Family.FiniteTests
 public import TDCSG.Family.FrameSet
@@ -196,6 +198,7 @@ public import TDCSG.Family.IsolationSpectrum
 public import TDCSG.Family.NestedBound
 public import TDCSG.Family.NestedLift
 public import TDCSG.Family.PlaneReturnIsolation
+public import TDCSG.Family.RealDerivation
 public import TDCSG.Family.RepeatCenter
 public import TDCSG.Family.RepeatWord
 public import TDCSG.Family.Return
@@ -222,6 +225,13 @@ public import TDCSG.Family.SplitChordLimit
 public import TDCSG.Family.SplitChordOrders
 public import TDCSG.Family.SplitChordSegment
 public import TDCSG.Family.SplitChordTwelve
+public import TDCSG.Family.SplitCube
+public import TDCSG.Family.SplitCubeChord
+public import TDCSG.Family.SplitCubeLimit
+public import TDCSG.Family.SplitCubeOrbit
+public import TDCSG.Family.SplitCubeScale
+public import TDCSG.Family.SplitCubeSegment
+public import TDCSG.Family.SplitCubeThreshold
 public import TDCSG.Family.StrictInterior
 public import TDCSG.Family.StripIsolation
 public import TDCSG.Family.TileWord
