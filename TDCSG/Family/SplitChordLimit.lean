@@ -21,59 +21,6 @@ open Metric Set
 
 namespace TDCSG.Family
 
-private theorem exists_valid_wide_word_of_hasWordCover_segment {n M : ℕ} {r η : ℝ}
-    {p v d : ℂ} (hη : η ≤ ‖v‖) (h : HasWordCover n r M (segment ℝ p (p + v)) d) :
-    ∃ (w : List Letter) (x y : ℂ), η / ((M : ℝ) + 1) ≤ dist x y ∧
-      (∀ z, globalWord n w z = z + d) ∧ WordValid n r w x x ∧ WordValid n r w y y := by
-  classical
-  obtain ⟨W, hW, hcover⟩ := h
-  let x (i : Fin (M + 1)) := p + ((i.val : ℝ) / ((M : ℝ) + 1)) • v
-  have hden : 0 < (M : ℝ) + 1 := by positivity
-  have hx (i : Fin (M + 1)) : x i ∈ segment ℝ p (p + v) := by
-    rw [segment_eq_image' ℝ p (p + v)]
-    refine ⟨(i.val : ℝ) / ((M : ℝ) + 1), ⟨by positivity, ?_⟩, ?_⟩
-    · apply (div_le_one hden).2
-      exact_mod_cast i.isLt.le
-    · simp only [add_sub_cancel_left, x]
-  choose w hw hglob hvalid using fun i ↦ hcover (x i) (hx i)
-  obtain ⟨i, _, j, _, hij, he⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
-    (s := (Finset.univ : Finset (Fin (M + 1)))) (t := W)
-    (by simpa only [Finset.card_univ, Fintype.card_fin, Nat.lt_succ_iff] using hW)
-    (f := w) (fun i _ ↦ hw i)
-  have hsep {i j : Fin (M + 1)} (hij : i < j) :
-      ‖v‖ / ((M : ℝ) + 1) ≤ dist (x i) (x j) := by
-    have hstep : (1 : ℝ) ≤ (j.val : ℝ) - (i.val : ℝ) := by
-      apply le_sub_iff_add_le.2
-      rw [add_comm (1 : ℝ)]
-      exact_mod_cast (show i.val + 1 ≤ j.val from hij)
-    have hsub : 0 ≤ (j.val : ℝ) - (i.val : ℝ) := zero_le_one.trans hstep
-    rw [dist_comm]
-    simp only [dist_eq_norm, x, add_sub_add_left_eq_sub, ← sub_smul, norm_smul, ← sub_div,
-      Real.norm_of_nonneg (div_nonneg hsub hden.le)]
-    calc
-      ‖v‖ / ((M : ℝ) + 1) = (1 / ((M : ℝ) + 1)) * ‖v‖ := by ring
-      _ ≤ ((j.val : ℝ) - (i.val : ℝ)) / ((M : ℝ) + 1) * ‖v‖ :=
-        mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hstep hden.le) (norm_nonneg _)
-  have hdist : ‖v‖ / ((M : ℝ) + 1) ≤ dist (x i) (x j) := by
-    rcases lt_or_gt_of_ne hij with hlt | hgt
-    · exact hsep hlt
-    · rw [dist_comm]
-      exact hsep hgt
-  exact ⟨w i, x i, x j, (div_le_div_of_nonneg_right hη hden.le).trans hdist,
-    hglob i, hvalid i, he.symm ▸ hvalid j⟩
-
-private theorem exists_finite_displacements_of_hasWordCover_segment {n M : ℕ}
-    (hn : (infiniteRadii n).Nonempty) {η : ℝ} (hη : 0 < η) :
-    ∃ s > criticalRadius n, ∃ D : Finset ℂ, ∀ {r : ℝ}, r ≤ s → ∀ {p v d : ℂ}, η ≤ ‖v‖ →
-      HasWordCover n r M (segment ℝ p (p + v)) d → d ∈ D := by
-  classical
-  obtain ⟨s, hs, W, hW⟩ := exists_finite_words_of_dist_le_of_criticalRadius hn
-    (div_pos hη (by positivity : 0 < (M : ℝ) + 1))
-  refine ⟨s, hs, W.image (fun w ↦ globalWord n w 0), fun {r} hr {p v d} hv h ↦ ?_⟩
-  obtain ⟨w, x, y, hxy, hglob, hx, hy⟩ := exists_valid_wide_word_of_hasWordCover_segment hv h
-  obtain ⟨w', hw', he, _⟩ := hW hr hxy hx hy
-  exact Finset.mem_image.2 ⟨w', hw', by rw [he, hglob, zero_add]⟩
-
 private theorem exists_finite_displacements_of_hasSplitChord {n M : ℕ}
     (hn : (infiniteRadii n).Nonempty) {ε : ℝ} (hε : 0 < ε) :
     ∃ s > criticalRadius n, ∃ D : Finset ℂ, ∀ {r : ℝ}, r ≤ s →
@@ -104,17 +51,6 @@ private theorem exists_finite_displacements_of_hasSplitChord {n M : ℕ}
   rcases hwide with hlarge | hlarge
   · exact hpair hu hlarge hU hV
   · exact (hpair hv hlarge hV hU).symm
-
-private theorem mem_diskUnion_of_hasWordCover {n M : ℕ} {r : ℝ} {S : Set ℂ} {p d : ℂ}
-    (h : HasWordCover n r M S d) (hp : p ∈ S) (hd : d ≠ 0) : p ∈ diskUnion r r := by
-  obtain ⟨_, _, hcover⟩ := h
-  obtain ⟨w, _, hglob, hw⟩ := hcover p hp
-  cases w with
-  | nil => exact (hd (by simpa only [globalWord, zero_add] using (hglob 0).symm)).elim
-  | cons l w =>
-    have hm : p ∈ closedBall l.center r := hw.1
-    cases l
-    exacts [.inl hm, .inl hm, .inr hm, .inr hm]
 
 private theorem hasWordCover_segment_move {n M : ℕ} {r r' : ℝ} {p q v d : ℂ}
     (h : HasWordCover n r M (segment ℝ q (q + v)) d) (hr : r + dist p q ≤ r') :
@@ -152,7 +88,7 @@ theorem hasSplitChord_criticalRadius_of_forall_gt {n M : ℕ}
     apply closure_minimal _ hK.isClosed
     rintro ⟨r, p⟩ ⟨hr, hu, _, _, hU, _⟩
     refine ⟨⟨hr.1.le, hr.2⟩, ?_⟩
-    exact mem_diskUnion_of_hasWordCover (hU.mono hr.2) (left_mem_segment ℝ p (p + v)) hu
+    exact (hU.mono hr.2).mem_diskUnion (left_mem_segment ℝ p (p + v)) hu
   have hC : IsClosed C := D.finite_toSet.isClosed_biUnion fun u _ ↦
     D.finite_toSet.isClosed_biUnion fun v _ ↦ ((hcompact u v).image continuous_fst).isClosed
   have hsub : Ioc R s ⊆ C := by
