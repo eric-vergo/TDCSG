@@ -146,6 +146,7 @@ public import TDCSG.ForMathlib.BoundedSteps
 public import TDCSG.ForMathlib.DifferenceFibers
 public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.HeightProjection
+public import TDCSG.ForMathlib.LagDisplacements
 public import TDCSG.ForMathlib.LinearApproximation
 public import TDCSG.ForMathlib.MovingIntervals
 public import TDCSG.ForMathlib.PermutationWires
