@@ -86,11 +86,35 @@ itself. First follow the path to $uf+b$, then apply the affine map to
 a lifted path from $f$ to any return germ. Injectivity and finiteness
 make this a permutation. Consequently the average $c$ of the marked
 values of all return germs is fixed by every such map, counting each
-germ once even when values coincide. Take $n$ to be the order of the
-full permutation group of the return set. Iterating the affine map $n$
-times gives $f=c+u^n(f-c)$ as germs. Thus $u^n=1$ unless $f$ is the
-constant center, in which case all these maps already fix it. Conversely
-the power test confines all returns to at most $n$ rotations of $f$.
+germ once even when values coincide. Write $m$ for the number of distinct return germs.
+If any is identically $c$, continuation back along the reverse path
+and uniqueness force $f$ itself to be identically $c$. Otherwise,
+take a common nearby point $z$ where none of the finitely many return
+germs $g$ takes the value $c$. Such points exist by isolation of zeros,
+including when all the marked values coincide. Take $z$ close enough
+for the permutation identities to hold for every representative. Then
+
+$$
+  0\ne\prod_g (g(z)-c)=\prod_g (ug(z)+b-c)
+     =u^m\prod_g(g(z)-c).
+$$
+
+Thus $u^m=1$ and $n=m$ works. Conversely the power test confines all
+returns to at most $n$ rotations of $f$.
+
+### Sharp order and full orbit
+
+* `FiniteAffine.least` gives the minimum positive exponent $m$, allowing
+  the center to vary.
+* `PowerReturns.card` gives the same minimum at any working center.
+  Indeed rotations about it already fix that center, so the same
+  product proof applies. The $m$ return germs therefore fill the
+  entire orbit under $m$ rotations by counting (`PowerReturns.orbit`).
+* `FiniteAffine.exponent_iff` says exactly the positive multiples of $m$
+  work. Raising the power proves sufficiency. For necessity, equal
+  $n$th and $m$th centered powers imply equal powers at the remainder
+  of $n$ modulo $m$, by cancellation at nonzero values and directly
+  at zeros. A positive remainder would contradict minimality.
 
 The center obtained by averaging need not be a generating disk center.
 The strict realization theorem requires the extra geometric hypotheses
