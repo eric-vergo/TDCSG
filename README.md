@@ -252,16 +252,19 @@ and checksum.
 The certificates behind the "best certified" column are not stored in this repository or attached
 to a release of it: only the small certificates listed in
 [`notes/certificates.md`](notes/certificates.md) §6 are in [`certificates/`](certificates/). To
-check one of these entries, regenerate its certificate (the generators are deterministic, so the
-file must have the recorded SHA-256), then run the checker on it. With `FILE` a path of your
-choice:
+check one of these entries, regenerate its certificate, compare its SHA-256 with the one below,
+then run the checker on it. The generators are deterministic: `lake test` regenerates every
+certificate in `certificates/` and requires it byte for byte, and the notes record the SHA-256 of
+each file below as it came out of a regeneration. `FILE` and `MOVED` are paths of your choice;
+`MOVED` is the file that `validity-interval` writes, the same arcs at the largest radius
+m/2¹⁰⁰ below ρ₁ ([`notes/relative-certificates.md`](notes/relative-certificates.md) §8).
 
 | entry | regenerate | SHA-256 of `FILE` (bytes) | check |
 |---|---|---|---|
 | n = 8, δ = 547/25000 | `tdcsg-orbit certify-relative -n 8 --r2 closed-547/25000 --window 0 --symmetric --out FILE` | `4a7c18de0d857da0adcf24a6fca2690eaa177666bad67bf5bb264c1787894b6a` (size not recorded) | `tdcsg-orbit check-relative-certificate FILE --threads 4` |
 | n = 8, δ = 1/36 (ordinary) | `tdcsg-orbit certify -n 8 --r2 closed-1/36 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `7d21caacb2399a8dab246c4f7888526a31497015165ccda43efe44300e523352` (323 722 644) | `tdcsg-orbit check-certificate FILE` |
-| n = 10, δ = 1/47 | `tdcsg-orbit certify -n 10 --r2 closed-1/47 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `cbc0cceb3aab719424a7266df8cb7989fb95c43fc33b3eeabf29110c5b8cd0cc` (196 650 832) | `tdcsg-orbit check-certificate FILE`; for ρ₁, `tdcsg-orbit validity-interval FILE --no-check --threads 4 --out MOVED`, then `tdcsg-orbit check-certificate MOVED` |
-| n = 12, δ = 1/180 | `tdcsg-orbit certify -n 12 --r2 closed-1/180 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `014d04ac8d566244bb13b2f6fbe1187dfac29efcf3e78adab47ca831e209617f` (323 794 654) | as for n = 10 |
+| n = 10, δ = 1/47 | `tdcsg-orbit certify -n 10 --r2 closed-1/47 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `cbc0cceb3aab719424a7266df8cb7989fb95c43fc33b3eeabf29110c5b8cd0cc` (196 650 832) | `tdcsg-orbit check-certificate FILE`; for ρ₁, `tdcsg-orbit validity-interval FILE --no-check --threads 4 --out MOVED` (SHA-256 of `MOVED`: `a4cb12fae4fd8d3e61d372476a01f948599a8dbe2686b3e6ab7c8cbe01162e29`), then `tdcsg-orbit check-certificate MOVED` |
+| n = 12, δ = 1/180 | `tdcsg-orbit certify -n 12 --r2 closed-1/180 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `014d04ac8d566244bb13b2f6fbe1187dfac29efcf3e78adab47ca831e209617f` (323 794 654) | as for n = 10 (SHA-256 of `MOVED`: `84ac764d04bf76ef66e01b43421e8a4d7a06b8414974a0f032c6c5574f8da5d6`) |
 
 The resources each run used are recorded with it in the notes.
 

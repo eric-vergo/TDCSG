@@ -386,8 +386,8 @@ certificates; then `tdcsg-orbit validity-interval FILE --no-check --threads 4 --
 
 | n | `δ₀` | adjacent pairs, disk events | least event | `r_c² − ρ₁` | same arcs at `m/2¹⁰⁰` just below `ρ₁` | time (interval, re-check) |
 |---|---|---|---|---|---|---|
-| 12 | `1/180 = 0.0055556` | 14 148 366, 629 542 | triple point on the circle about `(−323, 376, −8, −182)` | 0.0055543 | **VALID** (SHA-256 `84ac764d…f8da5d6`) | 994 s, 2 787 s |
-| 10 | `1/47 = 0.0212766` | 8 775 676, 226 286 | triple point on the circle about `(73, −16, −90, 102)` | 0.0212735 | **VALID** (SHA-256 `a4cb12fa…01162e29`) | 605 s, 1 994 s |
+| 12 | `1/180 = 0.0055556` | 14 148 366, 629 542 | triple point on the circle about `(−323, 376, −8, −182)` | 0.0055543 | **VALID** (SHA-256 `84ac764d04bf76ef66e01b43421e8a4d7a06b8414974a0f032c6c5574f8da5d6`) | 994 s, 2 787 s |
+| 10 | `1/47 = 0.0212766` | 8 775 676, 226 286 | triple point on the circle about `(73, −16, −90, 102)` | 0.0212735 | **VALID** (SHA-256 `a4cb12fae4fd8d3e61d372476a01f948599a8dbe2686b3e6ab7c8cbe01162e29`) | 605 s, 1 994 s |
 | 8, 5 | `1/36`, `1/55` | not run (stopped when the session's runs ended) | | | | |
 
 The extensions are real but tiny (the relative gain in `δ` is 2·10⁻⁴ and 1.4·10⁻⁴): the deepest
