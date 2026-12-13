@@ -162,7 +162,11 @@ private theorem common_pair {u x x' : ℂ} (hne : x ≠ x') {a : Label} {i : Fin
     have h₂ := strip_bound hb hx i
     simp only [Pi.add_apply, basis_apply, ite_true] at h₂
     rcases (show b i = a i ∨ b i = a i + 1 by omega) with h | h
-    · have : b = a := by funext j; by_cases hj : j = i; exact hj ▸ h; exact he j hj
+    · have : b = a := by
+        funext j
+        by_cases hj : j = i
+        · exact hj ▸ h
+        · exact he j hj
       simp [this]
     · have : b = a + basis i := by
         funext j
