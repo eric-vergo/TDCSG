@@ -72,7 +72,8 @@ private theorem small_multiple (d : ℕ) (hτ : Irrational τ) :
 /-- The packed coordinate of the next state is reached with a uniformly bounded
 positive number of forward moves. The bound and speed work for every gluing. -/
 theorem pack_rotation (d : ℕ) (hτ : Irrational τ) :
-    ∃ (L s : ℝ) (B : ℕ), L ∈ Ioo 0 (1 / (d + 1 : ℝ)) ∧ Irrational s ∧ s ∈ Ioo 0 1 ∧
+    ∃ (L s : ℝ) (B : ℕ), L ∈ Ioo 0 (1 / (d + 1 : ℝ)) ∧
+      Irrational s ∧ s ∈ Ioo 0 1 ∧
       ∀ (O : Origami d) (p : State d), ∃ b ∈ Icc 1 B,
         Int.fract (pack L p + b * τ) = pack L (O.step s p) := by
   obtain ⟨k, hk, hL⟩ := small_multiple d hτ
@@ -102,7 +103,8 @@ theorem pack_rotation (d : ℕ) (hτ : Irrational τ) :
   let m : ℤ := N + q.1.val - p.1.val - f
   have hm : 0 < m := by unfold m; omega
   have hm' : m ≤ N + d := by unfold m; omega
-  refine ⟨m.toNat * k, ⟨Nat.mul_pos (by omega) hk, Nat.mul_le_mul_right _ (Int.toNat_le_toNat hm')⟩,
+  refine ⟨m.toNat * k,
+    ⟨Nat.mul_pos (by omega) hk, Nat.mul_le_mul_right _ (Int.toNat_le_toNat hm')⟩,
     ?_⟩
   have he : pack L p + (m : ℝ) * L = pack L q + 1 := by
     have hq : q.2.val = p.2.val + s - f := rfl
