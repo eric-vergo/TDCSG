@@ -415,3 +415,4 @@ public import TDCSG.Group
 public import TDCSG.Monotonicity
 public import TDCSG.SmallRadii
 public import TDCSG.Statements
+public import TDCSG.Supercritical
