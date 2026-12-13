@@ -40,3 +40,50 @@ limit function. This is a continuous path of germs with the required ends.
 There are infinitely many accuracy levels, and each bound ranges over a
 disk or an intersection. The equivalence gives no finite decision procedure
 and places no computability requirement on the coefficients or the path.
+
+## When do loop changes come from rotations?
+
+[PolynomialHolonomy.lean](../../TDCSG/Continuation/PolynomialHolonomy.lean)
+proves `Cyclic.power_eq_iff`. For any $n>0$, two analytic germs $f,g$
+above the same point satisfy
+
+$$
+  (g-c)^n=(f-c)^n
+  \quad\Longleftrightarrow\quad
+  g=c+\zeta_n^k(f-c)\quad\text{for some }0\le k<n,
+$$
+
+where $\zeta_n$ is the clockwise primitive root of unity. At each nearby
+point some exponent works, including at zeros of $f-c$. There are
+finitely many exponents, so one works arbitrarily close to the base
+point in the punctured neighborhood. The identity theorem gives equality
+of germs. By `turn_unique` two distinct exponents can work only when
+$f$ is identically $c$. A zero at the marked point alone does not break
+uniqueness. For a generating disk centered at $c$ with the initial
+value inside, `strict_of_power_eq` realizes this **postcomposition**
+of the germ by a strict disk word.
+
+The theorem `Cyclic.finiteAffine_iff_powerReturns` also characterizes
+when some $n,c$ work simultaneously. Take the set of all germs reached
+from $f$ by continuation back to the same point, over all loops that
+admit such a lift. The following conditions are equivalent.
+
+1. This set is finite and each member has the form $uf+b$ with $u\ne0$.
+2. For some $n>0$ and $c$, the germ $(f-c)^n$ returns unchanged along
+   every such lift.
+
+For the forward direction any such affine map sends the return set to
+itself. First follow the path to $uf+b$, then apply the affine map to
+a lifted path from $f$ to any return germ. Injectivity and finiteness
+make this a permutation. Consequently the average $c$ of the marked
+values of all return germs is fixed by every such map, counting each
+germ once even when values coincide. Take $n$ to be the order of the
+full permutation group of the return set. Iterating the affine map $n$
+times gives $f=c+u^n(f-c)$ as germs. Thus $u^n=1$ unless $f$ is the
+constant center, in which case all these maps already fix it. Conversely
+the power test confines all returns to at most $n$ rotations of $f$.
+
+The center obtained by averaging need not be a generating disk center.
+The strict realization theorem requires the extra geometric hypotheses
+above. The test concerns loops along which $f$ itself continues, without
+claiming that every lift of its power lifts through the power map.
