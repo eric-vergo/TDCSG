@@ -214,6 +214,8 @@ public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
+public import TDCSG.CriticalRadius.SyncCosets
+public import TDCSG.CriticalRadius.SyncGenerators
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.ThinAnnulus
 public import TDCSG.CriticalRadius.ThreeReflections
