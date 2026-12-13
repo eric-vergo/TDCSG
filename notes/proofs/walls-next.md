@@ -49,50 +49,23 @@ selection that gives a rhomb tiling, ask which edge markings realize
 the usual Penrose matching rules.
 [Penrose observations](../walls.md#9-penrose-patches-from-four-observations)
 
-## 4. What radius guarantees exposure along simple walks?
+## 4. Which jumps persist through other activation histories?
 
-Conjecture that the sharp universal radius is $2\tau\approx1.236$ for
-simple walks in the two middle layers, with physical centers scaled
-by $2$ and $\tau=\varphi-1$. For a weight-two center, try the outward
-normals $-\zeta^i$ between consecutive possible incident directions.
-At weight three, reverse the normals. A previous center can occlude a
-contact only if its unscaled distance from the current center is at most $r$.
-For $r<2\tau$ and a generic shift the internal distance is less than
-$2\varphi$. Parseval then gives $\sum_j d_j^2<5$ for the label
-difference $d$ of weight $0$ or $\pm1$. Classify these differences.
-The candidate short displacements are unit edges and the short roots
-within a layer.
-
-A shorter classification may use $e=d+Td-w\mathbf1$ with $w$ the
-weight of $d$ in $\{0,1\}$, so $e$ has weight $-2w$. The bounds
-$|P(e)|<2$ and $|I(e)|\le2$ give $\sum_j e_j^2<4$ by Parseval.
-For $d\ne0$ this sum must be two by parity. Thus $e=e_i-e_j$ at
-$w=0$ or $e=-e_i-e_j$ at $w=1$. Use strict pentagon component
-bounds to exclude adjacent indices at $w=0$ and nonadjacent indices
-at $w=1$.
-
-Five unit neighbors cover the center's contact circle at
-$r=2\tau$ because every radial direction makes angle at most
-$36^\circ$ with a neighbor. For a candidate sharpness example,
-take a weight-two vertex $p$ with $I(p)+u$ close to zero. Starting
-at $q_0$, visit $q_i=p+e_i$ in order using the links
-$$
-q_i\to p+e_i-e_j\to p+e_i-e_j+e_{i+1}
-\to p-e_j+e_{i+1}\to q_{i+1},\qquad j=i+3\bmod5,\quad 0\le i<4.
-$$
-End with $q_4\to p$. Check that the 18 sites are distinct and
-lie in the middle windows. The proposed intermediate internal
-displacement norms are $2\sin(36^\circ)$ and $\tau^2$.
-This would cover the last contact circle on the all-active branch.
-Analyze other histories and cancellation in completed words separately.
-[Prefix tests](walls-record.md)
+The universal all-active terminal-contact threshold for simple
+middle-level walks is $2/\varphi$ with centers scaled by two.
+One 17-switch word has discontinuity arcs on all 18 ring circles
+below the threshold. At or above it the ordered ring tests block
+the all-active terminal contact. Use the branch criterion to
+classify which histories still give terminal-circle jumps, including
+coincident circles and cancellations. For arbitrary walks, determine
+when the initial block can be chosen to give a surviving jump.
+[Sharp walk and scope](walls-deep-program.md) ·
+[Persistence](walls-deep-persistent.md) · [Branch criterion](walls-branches.md)
 
 ## 5. What changes beyond the current switch model?
 
 Find the exact observability cost at odd budgets, where the reference
 center change in the upper bound no longer drops out by evenness.
-Track whether an exposed jump survives to the final output when more
-letters are appended, using the adjacent affine formulas. For mixed
-orders and other fields, first compute the weight and residue data and
+For mixed orders and other fields, first compute the weight and residue data and
 the dimensions of the internal projections, then seek the corresponding
 length tests and observation windows.

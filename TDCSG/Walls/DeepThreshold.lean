@@ -56,7 +56,7 @@ theorem deep_walk_exposure_iff {r : ℝ} (hr : 0 < r) :
       rw [norm_sub_rev, show 2 * proj b - z = 2 * (proj b - proj a) - r * deepGap a by
         unfold z
         ring]
-      exact deep_clearance hu hx hy ha hb' hne hr hr' 
+      exact deep_clearance hu hx hy ha hb' hne hr hr'
 
 end TDCSG.Five.Label
 

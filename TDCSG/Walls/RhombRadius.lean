@@ -111,9 +111,20 @@ private theorem triangle_cover {S : Set ℂ} {z u v : ℂ} (hz : z ∈ S) (h₁ 
   have h₂' : z + v ∈ T := ⟨h₂, by simpa [mem_closedBall, dist_eq_norm] using hn (v - c) hv'⟩
   have h := (convex_convexHull ℝ T).sum_mem
     (t := Finset.univ) (w := ![1 - (a + b), a, b]) (z := ![z, z + u, z + v])
-    (by intro i _; fin_cases i; exact sub_nonneg.mpr hab; exact ha; exact hb)
+    (by
+      intro i _
+      fin_cases i
+      · exact sub_nonneg.mpr hab
+      · exact ha
+      · exact hb)
     (by rw [Fin.sum_univ_three]; simp; ring)
-    (by intro i _; apply subset_convexHull; fin_cases i; exact hz'; exact h₁'; exact h₂')
+    (by
+      intro i _
+      apply subset_convexHull
+      fin_cases i
+      · exact hz'
+      · exact h₁'
+      · exact h₂')
   rw [Fin.sum_univ_three] at h
   change (1 - (a + b)) • z + a • (z + u) + b • (z + v) ∈ convexHull ℝ T at h
   rw [show (1 - (a + b)) • z + a • (z + u) + b • (z + v) = z + a • u + b • v by
@@ -130,7 +141,8 @@ private theorem acute_cover {S : Set ℂ} {z u v : ℂ} (hz : z ∈ S) (h₁ : z
     rw [sub_smul, sub_smul, one_smul, one_smul, smul_neg, smul_neg]; abel]
   exact triangle_cover h₃ (by rwa [show z + u + v + -u = z + v by abel])
     (by rwa [show z + u + v + -v = z + u by abel]) (by simpa) (by simpa)
-    (by simpa only [map_neg, neg_mul_neg] using hd) (sub_nonneg.mpr ha.2) (sub_nonneg.mpr hb.2) (by linarith)
+    (by simpa only [map_neg, neg_mul_neg] using hd) (sub_nonneg.mpr ha.2)
+    (sub_nonneg.mpr hb.2) (by linarith)
 
 private theorem dir_dot (i j : Fin 5) :
     (φ - 1) / 2 ≤ (dir i * conj (dir j)).re ∨ (φ - 1) / 2 ≤ -(dir i * conj (dir j)).re := by

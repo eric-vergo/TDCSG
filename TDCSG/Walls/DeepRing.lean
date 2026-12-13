@@ -147,8 +147,7 @@ private theorem inball_scaled_pentagon {w : ℂ} {c : ℝ} (hc : |c| = φ)
     (hw : ‖w‖ ≤ φ ^ 2 / 2) : w ∈ (c : ℂ) • convexHull ℝ (Set.range dir) := by
   have hc' : (c : ℂ) ≠ 0 := by
     intro h
-    have h' := congrArg Complex.re h
-    simp at h'
+    have h' : c = 0 := congrArg Complex.re h
     rw [h', abs_zero] at hc
     exact Real.goldenRatio_pos.ne' hc.symm
   refine Set.mem_smul_set.mpr ⟨w / c, mem_pentagon_iff.mpr fun i ↦ ?_,
@@ -209,7 +208,8 @@ theorem deepRing_deepChain {u : ℂ} (hu : ‖u‖ ≤ 1 / 100) :
   refine ⟨B, ?_⟩
   have h (a : Label) (ha : a ∈ deepRing) : InGridBall u B a ∧ Deep a := by
     obtain ⟨hd, hs⟩ := deepRing_middle hu ha
-    exact ⟨⟨(exists_gridClosed_iff u a).mpr hs, Finset.le_sup' (fun a ↦ ‖proj a‖) (List.mem_toFinset.mpr ha)⟩, hd⟩
+    exact ⟨⟨(exists_gridClosed_iff u a).mpr hs,
+      Finset.le_sup' (fun a ↦ ‖proj a‖) (List.mem_toFinset.mpr ha)⟩, hd⟩
   exact deepRing_chain.imp_of_mem_imp fun a b ha hb he ↦
     ⟨⟨(h a ha).1, (h b hb).1, he⟩, (h a ha).2, (h b hb).2⟩
 

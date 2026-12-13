@@ -89,7 +89,8 @@ theorem deep_side_walk_exposure_iff (k : ℕ) {r : ℝ} (hr : 0 < r) :
       obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hq
       exact ⟨deepRing_penroseSide k ha, a, deepRing_deep ha, rfl⟩
     obtain ⟨z, hz, ht⟩ := h (deepRing.dropLast.map proj) (proj deepRingCenter)
-      (by rw [he]; exact hm) (by rw [he]; exact ring_unit_chain) (by rw [he]; exact deepRing_nodup_proj)
+      (by rw [he]; exact hm) (by rw [he]; exact ring_unit_chain)
+      (by rw [he]; exact deepRing_nodup_proj)
     obtain ⟨b, hb, hh⟩ := deepRing_covered hr' hz
     exact (ht _ (List.mem_map.mpr ⟨b, hb, rfl⟩)).not_ge hh
   · intro hr' l p h _ hn

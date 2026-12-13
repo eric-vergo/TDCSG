@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -268,6 +268,68 @@ rule. Comparing it with the photographed overlay would require
 calibrating the scale, orientation and placement and identifying the
 observation rule. [Motivation](physics.md) · [Research questions](proofs/walls-next.md)
 
-## 10. Verification
+## 10. Covering radius and exposed walks
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md)
+Write $s$ for the rhomb edge length. Every point of a recovered
+one-sided tiling is within $s/\varphi$ of a vertex, and some point is
+exactly that far from the nearest vertex. The short diagonal splits a
+unit rhomb into two congruent triangles. If $d$ is the dot product
+of the unit edges at an acute corner, the circumradius is
+$1/\sqrt{2+2d}$. The larger value belongs to the thick rhomb, where
+$d=(\varphi-1)/2$. Its circumcenter has three vertices at that
+distance. The edge-to-edge geometry excludes a closer vertex of
+another tile. Both one-sided tilings contain a thick rhomb, as does
+every generic shift. The recovered point sets are also Delone and
+Meyer and contain no infinite arithmetic progression with nonzero step.
+[Covering upper bound](proofs/walls-rhomb-radius.md) ·
+[Sharp hole](proofs/walls-rhomb-hole.md) ·
+[Separation and aperiodicity](proofs/walls-penrose-periods.md) ·
+[Penrose rhomb geometry](https://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/)
+
+Keep only the vertices of weights two and three. Their covering
+radius is $s$. At each crossing both intermediate corners belong
+to these levels and cover the entire rhomb with disks of radius $s$.
+An explicit hole has five neighbors at distance $s$ and none closer.
+At generic shifts, two such vertices inside the unit-scale radius-$B$
+disk can be joined by unit edges within radius $B+12$, using only the
+middle levels. The proof replaces every two-edge visit to an outer
+level by a walk of at most four edges.
+[Middle-level covering](proofs/walls-deep-cover.md) ·
+[Bounded walks](proofs/walls-deep-detour.md)
+
+For the disk model the ordered test centers have edge length two in
+source coordinates. The factor of two is the separation of the
+original disk centers. The full vertex set then has covering radius
+$2/\varphi$. The fivefold interior TDCSG group at this numerical radius
+is finite, since $2/\varphi<\sqrt{3+\varphi}$. This compares the
+covering geometry to the interior model’s critical radius.
+[Scale and finiteness](proofs/walls-rhomb-hole.md)
+
+In either one-sided tiling at scale two,
+every middle-level site has a contact strictly outside all other
+middle-level disks exactly for $0<r<2/\varphi$. At least one site
+has such a contact exactly for $0<r<2$. The first bound also gives
+the sharp universal threshold for the final contact of every
+simple middle-level walk. A walk of 18 sites visits all five
+unit neighbors of its final site. Their disks cover the final
+contact circle at equality and at every larger radius.
+[Exposure thresholds](proofs/walls-deep-cover.md) ·
+[Sharp walk](proofs/walls-deep-ring.md)
+
+![A simple 18-site walk, a clear terminal contact below the threshold, and terminal-circle coverage at equality](figures/walls/07-deep-ring.svg)
+
+Every simple middle-level walk at a generic shift compiles into a
+finite exterior word with one switch per edge. Below $2/\varphi$,
+the final contact and each noninitial contact give an open arc of
+discontinuities of the same completed word. For the 18-site walk,
+a single word with 17 switches gives arcs on all 18 circles
+throughout this strict range. At and above the threshold the
+obstruction applies to final contact reached through a strictly
+active prefix with those ordered ring tests. Other activation
+histories can move the test centers.
+[Word construction](proofs/walls-deep-program.md) ·
+[Persistence through the suffix](proofs/walls-deep-persistent.md)
+
+## 11. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md)
