@@ -174,11 +174,9 @@ belong to a rhomb with corners beyond the disk.
 The white panel enlarges the radius-two boundary effect. Each parity
 gives 16 vertices, and ten are shared. The four unshifted closed windows
 accept 30 vertices, including eight in neither parity patch. The faint
-rhombs use even vertices. These calculations check point recovery and
-rhomb interiors on the displayed disk. The [motivation and open
-questions](../../walls.md#9-penrose-patches-from-four-observations)
-distinguish this experiment from a calibration of a photographed
-pattern or a global tiling proof.
+rhombs use even vertices. The exact comparison checks this particular
+disk. The tiling theorem explains when the same four-corner rule
+recovers all tiles of a one-sided limit. [Tiling theorem](../../proofs/walls-tiling.md)
 
 **Independent window comparison.** The generator recovers vertices
 starting at each of stages 12 through 15. It enumerates both finite

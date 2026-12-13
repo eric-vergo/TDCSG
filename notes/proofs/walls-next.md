@@ -1,6 +1,6 @@
 # Questions after recovering the Penrose windows
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Bob Hearn’s talk motivates the question of which geometric patterns a disk
 experiment selects. The four-stage construction gives a specified observation
@@ -38,17 +38,56 @@ locations. This count would measure the resolution of observation
 histories. Word complexity and arithmetic-clock return times would
 require their own definitions and estimates.
 
-## 3. Can the recovered points carry a proved rhombic tiling?
+## 3. What happens at singular shifts and with matching rules?
 
-Identify the four acceptance pentagons as projections of unit-cube slices.
-Relate the projected labels to the cells of a dual pentagrid. Try proving
-coverage by minimizing a coercive convex piecewise linear function whose
-slopes are ceiling labels, then prove that cells intersect only in their
-common faces. Test every singular closed-window configuration where
-multiple cells could compete for the same area. Compare with the
-nonsingular shifts of the observation theorem. [Penrose windows](walls-penrose-window.md)
+The generic construction identifies the four-window model with the
+pentagrid and the one-sided observations select patches of its rhombs.
+At zero shift the closed windows admit extra vertices.
+Classify the choices at multiple grid crossings and determine which
+tile patches occur in limits of nonsingular displacements. For each
+selection that gives a rhomb tiling, ask which edge markings realize
+the usual Penrose matching rules.
+[Penrose observations](../walls.md#9-penrose-patches-from-four-observations)
 
-## 4. What changes beyond the current switch model?
+## 4. What radius guarantees exposure along simple walks?
+
+Conjecture that the sharp universal radius is $2\tau\approx1.236$ for
+simple walks in the two middle layers, with physical centers scaled
+by $2$ and $\tau=\varphi-1$. For a weight-two center, try the outward
+normals $-\zeta^i$ between consecutive possible incident directions.
+At weight three, reverse the normals. A previous center can occlude a
+contact only if its unscaled distance from the current center is at most $r$.
+For $r<2\tau$ and a generic shift the internal distance is less than
+$2\varphi$. Parseval then gives $\sum_j d_j^2<5$ for the label
+difference $d$ of weight $0$ or $\pm1$. Classify these differences.
+The candidate short displacements are unit edges and the short roots
+within a layer.
+
+A shorter classification may use $e=d+Td-w\mathbf1$ with $w$ the
+weight of $d$ in $\{0,1\}$, so $e$ has weight $-2w$. The bounds
+$|P(e)|<2$ and $|I(e)|\le2$ give $\sum_j e_j^2<4$ by Parseval.
+For $d\ne0$ this sum must be two by parity. Thus $e=e_i-e_j$ at
+$w=0$ or $e=-e_i-e_j$ at $w=1$. Use strict pentagon component
+bounds to exclude adjacent indices at $w=0$ and nonadjacent indices
+at $w=1$.
+
+Five unit neighbors cover the center's contact circle at
+$r=2\tau$ because every radial direction makes angle at most
+$36^\circ$ with a neighbor. For a candidate sharpness example,
+take a weight-two vertex $p$ with $I(p)+u$ close to zero. Starting
+at $q_0$, visit $q_i=p+e_i$ in order using the links
+$$
+q_i\to p+e_i-e_j\to p+e_i-e_j+e_{i+1}
+\to p-e_j+e_{i+1}\to q_{i+1},\qquad j=i+3\bmod5,\quad 0\le i<4.
+$$
+End with $q_4\to p$. Check that the 18 sites are distinct and
+lie in the middle windows. The proposed intermediate internal
+displacement norms are $2\sin(36^\circ)$ and $\tau^2$.
+This would cover the last contact circle on the all-active branch.
+Analyze other histories and cancellation in completed words separately.
+[Prefix tests](walls-record.md)
+
+## 5. What changes beyond the current switch model?
 
 Find the exact observability cost at odd budgets, where the reference
 center change in the upper bound no longer drops out by evenness.

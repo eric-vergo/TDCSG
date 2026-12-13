@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -229,14 +229,45 @@ choosing its sign. At both shifts there are no label projections on
 any supporting line of the four windows, so strict inequalities give
 the same acceptance tests. [Nonsingular shifts](proofs/walls-penrose-generic.md)
 
+![Rhombs recovered at observer 9 and the two parity choices at the patch boundary](figures/walls/06-penrose.svg)
+
+Observations 12–15 give 246 vertices in the closed radius-eight
+disk. Joining every four points of the form
+$v,v+\zeta^i,v+\zeta^j,v+\zeta^i+\zeta^j$ for $i\ne j$ gives
+65 thin and 125 thick rhombs wholly in the disk. At radius two
+the two parities give 16 vertices each, with ten in common. The
+unshifted closed windows give 30, of which eight occur in neither
+parity. [Exact plate computation](figures/walls/README.md#6-rhombs-from-four-observations)
+
+The four pentagons are the internal projections of the slices of
+the unit five-dimensional cube at coordinate sums $1,2,3,4$.
+For a nonsingular shift, the accepted labels are exactly the labels
+of the open cells of an associated pentagrid. At each crossing,
+two coordinates can each take two consecutive integer values,
+giving the four corners of one unit rhomb. A convex potential
+whose active slopes are the projected labels proves that the
+dual rhombs cover the plane. [Cube slices](proofs/walls-penrose-slice.md) ·
+[Pentagrid](proofs/walls-pentagrid.md) · [Coverage](proofs/walls-potential.md)
+
+The converse also holds. Four accepted vertices of a candidate rhomb
+give four open grid cells around a single crossing, so the four-corner
+test recovers exactly the crossing rhombs. Distinct tiles meet along a
+whole edge, at a common vertex, or have empty intersection. Tiles
+meeting a disk of radius $R\ge0$ have all corners in the disk of radius
+$R+4$. Agreement on this larger disk therefore transfers the tiling
+to either one-sided limit and recovers its tiles meeting the smaller
+disk from four sufficiently late observations. The proof gives the
+unmarked rhombs and leaves their edge markings for the Penrose matching
+rules open. [Four-corner test](proofs/walls-corners.md) ·
+[Shared faces](proofs/walls-pentagrid-faces.md) · [Tiling](proofs/walls-tiling.md)
+
 Bob Hearn's talk motivates the question of which point patterns
-the disk experiment selects. The construction here specifies an
-observer, budget, normalization and point selection rule. A comparison
-with the photographed overlay would require calibration of its scale,
-orientation and placement. A proof of the rhombic tiling from the
-recovered points is a separate geometric problem.
-[Motivation](physics.md) · [Research questions](proofs/walls-next.md)
+the disk experiment selects. The construction here specifies the
+exterior model, observer, budget, normalization and point selection
+rule. Comparing it with the photographed overlay would require
+calibrating the scale, orientation and placement and identifying the
+observation rule. [Motivation](physics.md) · [Research questions](proofs/walls-next.md)
 
 ## 10. Verification
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md)
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md)
