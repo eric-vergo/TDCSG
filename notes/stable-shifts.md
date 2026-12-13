@@ -193,6 +193,22 @@ then gives a fixed subgroup for all larger radii.
 [Lean dense-triple proof](../TDCSG/CriticalRadius/DenseTriple.lean) ·
 [Density and proper height](../TDCSG/CriticalRadius/DenseGenerators.lean)
 
+There is also a converse for a specified seed. Any covered ray at
+$(s,p)$ with a dense subgroup and a proper height gives independent
+arbitrarily short shifts at $(s,p)$. Otherwise a sufficiently short
+tile in the subgroup would have collinear sides. The displacement
+would be an irrational real multiple of a nonzero side, which a dense
+subgroup with a proper integer height cannot contain. This direction
+works at any order.
+
+Consequently, for $n\ge3$ and $4\nmid\varphi(n)$, a seed has
+independent arbitrarily short shifts at every $s>r$ exactly when
+it has infinite orbit at $r$ and one dense subgroup with proper height
+supports rays from that seed at every $s>r$ from every physical centre
+active at $s$.
+[Dense triples and fixed rays](../TDCSG/CriticalRadius/DenseTripleWalk.lean) ·
+[Irrational multiples in dense subgroups](../TDCSG/CriticalRadius/DenseHeight.lean)
+
 ## Primitive spin returns
 
 Let $p$ have infinite orbit at $r$. If reachable frames with a fixed
@@ -218,9 +234,8 @@ For $\varphi(n)>4$, one explicit choice is the integer span of
 $2(1-q),2(1-q^{-1}),2(1-q^3)$. It is dense and has a proper integer
 height. Its generators depend only on $n$.
 Orders admitting a dense coset walk somewhere are exactly
-$7,9,11$ and $n\ge13$. The independent-small-shifts and primitive
-return criteria have additional hypotheses at the seed where the
-cover is sought.
+$7,9,11$ and $n\ge13$. The criteria using independent shifts or
+primitive returns each impose a condition on the chosen seed.
 [Transfer and explicit subgroup](../TDCSG/CriticalRadius/SpinCosetWalk.lean) ·
 [Lean primitive return theorem](../TDCSG/Family/SpinShiftSpace.lean) ·
 [Spin phases and frame factors](../TDCSG/Family/ApproximateSpinReturn.lean) ·
