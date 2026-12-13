@@ -76,3 +76,10 @@ address alone remains correctable at and above $S$ by the
 [original placement](walls-fold-code.md), whose charts are valid for
 $r\ge 1/2$. Recovering the logical state uses the surviving quantum matrix,
 including its coherences.
+
+## Further question
+
+Can folding correct both errors at or above $S$ if each logical basis state
+remains a superposition of several surviving points after conditioning on
+a fixed address? The joint equations would then compare sums of amplitudes
+at coincident sites. The one-site obstruction leaves room for cancellation.

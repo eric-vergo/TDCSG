@@ -58,3 +58,10 @@ the escape of this image.
 The argument uses continuity of the unrestricted rotations only.
 Disk permutations may be discontinuous at the boundaries. A first
 trajectory eventually equal to its limit requires a separate argument.
+
+## Further question
+
+For general admissible equal orders $n,n$ and $r>\operatorname{superRadius}(n,n)$,
+can the same finite-test argument use `strict_of_supercritical_endpoints`
+with no exceptional seeds? One step to check is whether the unrestricted
+group has a dense family of pure translations for each such order.
