@@ -77,49 +77,49 @@ private theorem sum_on_shape [Fintype ι] {t : ℝ} (i : ι) (x : ℝ) {B : Fins
   · intro v _
     simpa only [neg_neg] using move_neg_move (-x) v
 
-variable [LinearOrder κ]
+variable (r : κ × ℝ → κ × ℝ → Prop)
 
 open scoped Classical in
 /-- The amount sent by `(i, x)` to `(j, x + d)`. -/
 private noncomputable def send (t : ℝ) (i j : ι) (d x : ℝ) : ℝ :=
   if (j, d) ∈ G.shape t (i, x) then
-    G.tally t (i, x) / ((G.comp (G.edges t) (i, x)).ncard : ℝ)
+    G.tallyWith r t (i, x) / ((G.comp (G.edges t) (i, x)).ncard : ℝ)
   else 0
 
-variable [Fintype ι] [Finite κ]
+variable [Fintype ι] [Finite κ] [IsStrictTotalOrder (κ × ℝ) r]
 
-/-- If all components are finite and the tally is determined by finite interval tests, its
-integral equals that of the reciprocal component weight. -/
-theorem integral_tally_eq_integral_weight (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) {t : ℝ}
+/-- For any strict total order of the occurrences, if the tally is determined by finite
+interval tests and all components are finite, its integral equals the integral of the weight. -/
+theorem integral_tallyWith_eq_integral_weight (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) {t : ℝ}
     (hfin : ∀ v, (G.comp (G.edges t) v).Finite)
     (htest : ∀ i, ∃ S : Set (ℝ × ℝ), S.Finite ∧
       ∀ x y, (∀ p ∈ S, x ∈ Icc p.1 p.2 ↔ y ∈ Icc p.1 p.2) →
-        G.tally t (i, x) = G.tally t (i, y)) :
-    (∑ i, ∫ x : ℝ, G.tally t (i, x)) = ∑ i, ∫ x : ℝ, G.weight t (i, x) := by
+        G.tallyWith r t (i, x) = G.tallyWith r t (i, y)) :
+    (∑ i, ∫ x : ℝ, G.tallyWith r t (i, x)) = ∑ i, ∫ x : ℝ, G.weight t (i, x) := by
   classical
   obtain ⟨B, hneg, hB, hshape⟩ := G.exists_finite_shape_tests ha hfin
-  have hsend (i j : ι) (d : ℝ) : Integrable (G.send t i j d) := by
+  have hsend (i j : ι) (d : ℝ) : Integrable (G.send r t i j d) := by
     obtain ⟨S, hS, hSread⟩ := htest i
     obtain ⟨T, hT, hTread⟩ := hshape i
     refine integrable_of_interval_tests (l := G.lo i + t) (u := G.hi i - t)
       (hS.union hT) (fun x hx ↦ ?_) (fun x y htests ↦ ?_)
     · have h : ¬ G.Active t (i, x) := hx
-      simp [send, tally, h]
+      simp [send, tallyWith, h]
     · have htally := hSread x y fun p hp ↦ htests p (Or.inl hp)
       have hshape' := hTread x y fun p hp ↦ htests p (Or.inr hp)
       simp only [send, htally, hshape', G.ncard_comp_eq_of_shape_eq hshape']
-  have hout (i : ι) (x : ℝ) : (∑ j, ∑ d ∈ B, G.send t i j d x) = G.tally t (i, x) := by
+  have hout (i : ι) (x : ℝ) : (∑ j, ∑ d ∈ B, G.send r t i j d x) = G.tallyWith r t (i, x) := by
     simp only [send]
     rw [G.sum_on_shape i x (hB i x) (hfin _) (fun _ ↦
-      G.tally t (i, x) / ((G.comp (G.edges t) (i, x)).ncard : ℝ))]
+      G.tallyWith r t (i, x) / ((G.comp (G.edges t) (i, x)).ncard : ℝ))]
     have hcard : ((G.comp (G.edges t) (i, x)).ncard : ℝ) ≠ 0 :=
       Nat.cast_ne_zero.mpr (ncard_ne_zero_of_mem mem_comp_self (hfin _))
     rw [Finset.sum_const, nsmul_eq_mul, ← ncard_eq_toFinset_card _ (hfin _),
       mul_div_cancel₀ _ hcard]
-  have hin (i : ι) (x : ℝ) : (∑ j, ∑ d ∈ B, G.send t j i (-d) (x + d)) = G.weight t (i, x) := by
+  have hin (i : ι) (x : ℝ) : (∑ j, ∑ d ∈ B, G.send r t j i (-d) (x + d)) = G.weight t (i, x) := by
     let c : ℝ := (G.comp (G.edges t) (i, x)).ncard
     calc
-      _ = ∑ j, ∑ d ∈ B, if (j, d) ∈ G.shape t (i, x) then G.tally t (move x (j, d)) / c
+      _ = ∑ j, ∑ d ∈ B, if (j, d) ∈ G.shape t (i, x) then G.tallyWith r t (move x (j, d)) / c
           else 0 := by
         refine Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun d _ ↦ ?_
         have hmove : move x (j, d) = (j, x + d) := Prod.ext rfl (add_comm d x)
@@ -131,21 +131,21 @@ theorem integral_tally_eq_integral_weight (ha : ∀ e, IsAlgebraic ℚ (G.shift 
         split_ifs with hp
         · rw [hmove, comp_eq_of_mem (hmove ▸ (G.mem_shape_iff.mp hp))]
         · rfl
-      _ = ∑ v ∈ (hfin (i, x)).toFinset, G.tally t v / c :=
-        G.sum_on_shape i x (hB i x) (hfin (i, x)) (fun v ↦ G.tally t v / c)
+      _ = ∑ v ∈ (hfin (i, x)).toFinset, G.tallyWith r t v / c :=
+        G.sum_on_shape i x (hB i x) (hfin (i, x)) (fun v ↦ G.tallyWith r t v / c)
       _ = _ := by
-        rw [← Finset.sum_div, G.sum_tally (hfin (i, x))]
+        rw [← Finset.sum_div, G.sum_tallyWith r (hfin (i, x))]
         by_cases h : G.Active t (i, x) <;> simp [weight, h, c]
   have integrate_sum (f : ι → ℝ → ℝ → ℝ) (hf : ∀ j d, Integrable (f j d)) :
       (∫ x : ℝ, ∑ j, ∑ d ∈ B, f j d x) = ∑ j, ∑ d ∈ B, ∫ x : ℝ, f j d x := by
     rw [integral_finsetSum _ (fun j _ ↦ integrable_finsetSum B fun d _ ↦ hf j d)]
     exact Finset.sum_congr rfl fun j _ ↦ integral_finsetSum B fun d _ ↦ hf j d
   calc
-    _ = ∑ i, ∑ j, ∑ d ∈ B, ∫ x : ℝ, G.send t i j d x := by
+    _ = ∑ i, ∑ j, ∑ d ∈ B, ∫ x : ℝ, G.send r t i j d x := by
       refine Finset.sum_congr rfl fun i _ ↦ ?_
       simp_rw [← hout i]
-      exact integrate_sum (G.send t i) (hsend i)
-    _ = ∑ i, ∑ j, ∑ d ∈ B, ∫ x : ℝ, G.send t j i (-d) (x + d) := by
+      exact integrate_sum (G.send r t i) (hsend i)
+    _ = ∑ i, ∑ j, ∑ d ∈ B, ∫ x : ℝ, G.send r t j i (-d) (x + d) := by
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
       simp_rw [integral_add_right_eq_self]
@@ -155,7 +155,18 @@ theorem integral_tally_eq_integral_weight (ha : ∀ e, IsAlgebraic ℚ (G.shift 
       refine Finset.sum_congr rfl fun i _ ↦ ?_
       simp_rw [← hin i]
       symm
-      refine integrate_sum (fun j d x ↦ G.send t j i (-d) (x + d)) (fun j d ↦ ?_)
+      refine integrate_sum (fun j d x ↦ G.send r t j i (-d) (x + d)) (fun j d ↦ ?_)
       exact (measurePreserving_add_right volume d).integrable_comp_of_integrable (hsend j i (-d))
+
+/-- If all components are finite and the tally is determined by finite interval tests, its
+integral equals that of the reciprocal component weight. -/
+theorem integral_tally_eq_integral_weight [LinearOrder κ]
+    (ha : ∀ e, IsAlgebraic ℚ (G.shift e)) {t : ℝ}
+    (hfin : ∀ v, (G.comp (G.edges t) v).Finite)
+    (htest : ∀ i, ∃ S : Set (ℝ × ℝ), S.Finite ∧
+      ∀ x y, (∀ p ∈ S, x ∈ Icc p.1 p.2 ↔ y ∈ Icc p.1 p.2) →
+        G.tally t (i, x) = G.tally t (i, y)) :
+    (∑ i, ∫ x : ℝ, G.tally t (i, x)) = ∑ i, ∫ x : ℝ, G.weight t (i, x) := by
+  exact G.integral_tallyWith_eq_integral_weight G.prior ha hfin htest
 
 end TDCSG.CriticalRadius.IntervalSystem

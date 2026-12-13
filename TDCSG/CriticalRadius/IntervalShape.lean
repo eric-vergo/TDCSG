@@ -48,15 +48,15 @@ theorem mem_shape_iff {t : ℝ} {u v : ι × ℝ} :
   exact finite_image_iff (move_injective _).injOn
 
 /-- Equal shapes have the same component cardinality. -/
-theorem ncard_comp_eq_of_shape_eq {t s : ℝ} {u v : ι × ℝ}
-    (h : G.shape t u = G.shape s v) :
-    (G.comp (G.edges t) u).ncard = (G.comp (G.edges s) v).ncard := by
-  rw [← G.ncard_shape t u, ← G.ncard_shape s v, h]
+theorem ncard_comp_eq_of_shape_eq {H : IntervalSystem ι κ} {t s : ℝ} {u v : ι × ℝ}
+    (h : G.shape t u = H.shape s v) :
+    (G.comp (G.edges t) u).ncard = (H.comp (H.edges s) v).ncard := by
+  rw [← G.ncard_shape t u, ← H.ncard_shape s v, h]
 
 /-- Equal shapes have the same finiteness and size tests. -/
-theorem small_iff_of_shape_eq {t s : ℝ} {u v : ι × ℝ} {M : ℕ}
-    (h : G.shape t u = G.shape s v) : G.Small t u M ↔ G.Small s v M := by
-  simp only [Small, ← G.finite_shape_iff, ← G.ncard_shape, h]
+theorem small_iff_of_shape_eq {H : IntervalSystem ι κ} {t s : ℝ} {u v : ι × ℝ} {M : ℕ}
+    (h : G.shape t u = H.shape s v) : G.Small t u M ↔ H.Small s v M := by
+  simp only [Small, ← finite_shape_iff, ← ncard_shape, h]
 
 private theorem shape_eq_comp_edgesOn (t : ℝ) (i : ι) (x : ℝ) :
     G.shape t (i, x) = G.comp (G.edgesOn {v | G.Active t (move x v)}) (i, 0) := by
@@ -159,40 +159,42 @@ private theorem step_edgesOn_congr {A B : Set (ι × ℝ)} {u v : ι × ℝ}
   · intro h
     exact h.to_edgesOn (hu.2 h.mem_of_edgesOn.1) (hv.2 h.mem_of_edgesOn.2)
 
-/-- A finite set of algebraic offsets contains every shape of size at most `M` rooted at label
-`i`. Agreement of activity on these offsets preserves such a shape. -/
-theorem exists_finite_shape_test [Finite κ] (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
-    (i : ι) (M : ℕ) :
+/-- Finite activity tests work uniformly over families of windows with the same translations.
+The parameter `r t` gives an optional uniform erosion of the windows at `t`. -/
+theorem exists_finite_shape_test_windows [Finite κ] (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
+    (i : ι) (M : ℕ) (l u : ℝ → ι → ℝ) (r : ℝ → ℝ) :
+    let H (t : ℝ) := { G with lo := l t, hi := u t }
     ∃ F : Set (ι × ℝ), F.Finite ∧ (i, 0) ∈ F ∧ (∀ p ∈ F, IsAlgebraic ℚ p.2) ∧
-      (∀ t x, G.Small t (i, x) M → G.shape t (i, x) ⊆ F) ∧
-      ∀ t x s y, (∀ p ∈ F, G.Active t (move x p) ↔ G.Active s (move y p)) →
-        G.Small t (i, x) M → G.shape t (i, x) = G.shape s (i, y) := by
-  let u : ι × ℝ := (i, 0)
-  let F := G.stepBall univ u (M + 1)
-  let A (t x : ℝ) := {p : ι × ℝ | G.Active t (move x p)}
-  have hsmall {t x : ℝ} (h : G.Small t (i, x) M) :
-      G.comp (G.edgesOn (A t x)) u ⊆ G.stepBall univ u M := by
-    have hshape : G.shape t (i, x) = G.comp (G.edgesOn (A t x)) u :=
-      G.shape_eq_comp_edgesOn t i x
-    have hfin : (G.shape t (i, x)).Finite := G.finite_shape_iff.2 h.1
-    have hcard : (G.shape t (i, x)).ncard ≤ M := by simpa only [ncard_shape] using h.2
+      (∀ t x, (H t).Small (r t) (i, x) M → (H t).shape (r t) (i, x) ⊆ F) ∧
+      ∀ t x s y, (∀ p ∈ F, (H t).Active (r t) (move x p) ↔ (H s).Active (r s) (move y p)) →
+        (H t).Small (r t) (i, x) M → (H t).shape (r t) (i, x) = (H s).shape (r s) (i, y) := by
+  intro H
+  let root : ι × ℝ := (i, 0)
+  let F := G.stepBall univ root (M + 1)
+  let A (t x : ℝ) := {p : ι × ℝ | (H t).Active (r t) (move x p)}
+  have hsmall {t x : ℝ} (h : (H t).Small (r t) (i, x) M) :
+      G.comp (G.edgesOn (A t x)) root ⊆ G.stepBall univ root M := by
+    have hshape : (H t).shape (r t) (i, x) = G.comp (G.edgesOn (A t x)) root :=
+      (H t).shape_eq_comp_edgesOn (r t) i x
+    have hfin : ((H t).shape (r t) (i, x)).Finite := (H t).finite_shape_iff.2 h.1
+    have hcard : ((H t).shape (r t) (i, x)).ncard ≤ M := by simpa only [ncard_shape] using h.2
     rw [hshape] at hfin hcard
     exact (G.comp_subset_stepBall_of_ncard_le hfin hcard).trans
-      (G.stepBall_mono_edges (subset_univ _) u M)
-  have hsub (t x : ℝ) (h : G.Small t (i, x) M) : G.comp (G.edgesOn (A t x)) u ⊆ F :=
-    (hsmall h).trans (G.stepBall_subset_succ univ u M)
-  refine ⟨F, G.finite_stepBall univ u _, G.mem_stepBall_self univ u _, ?_, ?_, ?_⟩
+      (G.stepBall_mono_edges (subset_univ _) root M)
+  have hsub (t x : ℝ) (h : (H t).Small (r t) (i, x) M) : G.comp (G.edgesOn (A t x)) root ⊆ F :=
+    (hsmall h).trans (G.stepBall_subset_succ univ root M)
+  refine ⟨F, G.finite_stepBall univ root _, G.mem_stepBall_self univ root _, ?_, ?_, ?_⟩
   · intro p hp
-    have hr : G.Reach univ u p := G.stepBall_subset_comp univ u _ hp
-    simpa only [u, sub_zero] using hr.isAlgebraic_sub ha
+    have hr : G.Reach univ root p := G.stepBall_subset_comp univ root _ hp
+    simpa only [root, sub_zero] using hr.isAlgebraic_sub ha
   · intro t x h
-    rw [G.shape_eq_comp_edgesOn t i x]
+    rw [(H t).shape_eq_comp_edgesOn (r t) i x]
     exact hsub t x h
   · intro t x s y hactive h
-    rw [G.shape_eq_comp_edgesOn t i x, G.shape_eq_comp_edgesOn s i y]
+    rw [(H t).shape_eq_comp_edgesOn (r t) i x, (H s).shape_eq_comp_edgesOn (r s) i y]
     refine Subset.antisymm ?_ ?_
     · intro v hv
-      change G.Reach (G.edgesOn (A t x)) u v at hv
+      change G.Reach (G.edgesOn (A t x)) root v at hv
       induction hv with
       | refl => exact mem_comp_self
       | tail hr hs ih =>
@@ -204,5 +206,15 @@ theorem exists_finite_shape_test [Finite κ] (ha : ∀ e, IsAlgebraic ℚ (G.shi
       have hwF : w ∈ F := G.mem_stepBall_succ (hsmall h hv) (hs.mono (subset_univ _))
       exact ReflTransGen.tail hv ((G.step_edgesOn_congr (hactive _ (hsub t x h hv))
         (hactive _ hwF)).2 hs)
+
+/-- A finite set of algebraic offsets contains every shape of size at most `M` rooted at label
+`i`. Agreement of activity on these offsets preserves such a shape. -/
+theorem exists_finite_shape_test [Finite κ] (ha : ∀ e, IsAlgebraic ℚ (G.shift e))
+    (i : ι) (M : ℕ) :
+    ∃ F : Set (ι × ℝ), F.Finite ∧ (i, 0) ∈ F ∧ (∀ p ∈ F, IsAlgebraic ℚ p.2) ∧
+      (∀ t x, G.Small t (i, x) M → G.shape t (i, x) ⊆ F) ∧
+      ∀ t x s y, (∀ p ∈ F, G.Active t (move x p) ↔ G.Active s (move y p)) →
+        G.Small t (i, x) M → G.shape t (i, x) = G.shape s (i, y) := by
+  exact G.exists_finite_shape_test_windows ha i M (fun _ ↦ G.lo) (fun _ ↦ G.hi) id
 
 end TDCSG.CriticalRadius.IntervalSystem
