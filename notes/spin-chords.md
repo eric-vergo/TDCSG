@@ -142,6 +142,61 @@ must divide $12$. This proves the stated consequence for $n\ge7$ except
 $12$, formalized as
 `hasAlgebraicChord_and_hasSplitChord_of_isPreconnected_turn`.
 
+## Persistent phases at the critical radius
+
+Let $R=r_c(n)$ and $x,y\in X_R$. The
+[fixed-factor theorem](../TDCSG/CriticalRadius/ChainEquivalence.lean)
+says that $y\in\overline{E_t(x,\alpha)}$ for every $t>R$ exactly when
+arbitrarily fine chains of factor $\alpha$ join $x$ to $y$ at $R$.
+
+[Approximating each turn](../TDCSG/CriticalRadius/OrbitChain.lean)
+preserves its factor. For the converse, pair each seed with an $n$th
+root of unity. A frame multiplies this coordinate by its factor, and
+jumps leave it fixed. For $S>R$ the
+[lifted quotient](../TDCSG/CriticalRadius/FrameQuotient.lean) identifies
+$(x,a)$ and $(y,b)$ when $y\in\overline{E_t(x,b/a)}$ for every $t>S$.
+Each [unlabelled class](segment-chains.md#separating-the-classes)
+yields at most $n$ lifted classes. The quotient is again countable,
+compact and Hausdorff. Distinct classes of $(x,1)$ and $(y,\alpha)$
+would admit a clopen separator, preventing all sufficiently fine
+chains of factor $\alpha$.
+
+Call a spin phase $s$ **persistent** at $x$ if it gives an approximate
+spin return at every $t>R$. Taking $y=x$ and $\alpha=s^2$ proves the
+[spin criterion](../TDCSG/Family/ApproximateSpinReturn.lean). The phase
+is persistent exactly when closed chains at $x$ of factor $s^2$ exist
+for every positive jump bound.
+
+**[Global label theorem](../TDCSG/Family/SpinLabel.lean).** For any natural
+$k$, the following are equivalent.
+
+1. At every $x\in X_R$, each persistent phase $s$ satisfies $(s^2)^k=1$.
+2. There is one $\delta>0$ and a labelling of $X_R$ by $n$th roots of
+   unity such that $f(y)=\alpha^k f(x)$ along every chain of factor
+   $\alpha$ with jumps below $\delta$.
+
+For each factor $\alpha$ with $\alpha^k\ne1$, apply the spin criterion
+to a square root of $\alpha$. The first condition
+rules out closed chains of that factor at each seed for some positive
+jump bound. The same bound works on a neighborhood of the seed, since
+a nearby closed chain could be reached and left by two jumps. Compactness
+and the finite number of factors give a common bound. Apply the label
+theorem at that bound. Conversely, a closed chain preserves its initial
+label, so the spin criterion gives the first condition.
+
+The [half-turn case](../TDCSG/Family/SpinHeight.lean) also controls the
+critical radius. Suppose $x\in X_R$ and $x\in\overline{E_t(x,-1)}$ for
+some $t\ge R$. If all sufficiently short frame shifts at $x$ at radius
+$t$ lie in $\mathbb R V$ for an algebraic unit vector $V$, nearby half-turn
+endpoints have the same transverse height as $x$. A half-turn
+$z\mapsto -z+b$ returning $x$ close enough to itself gives
+$2\operatorname{Im}(x/V)=\operatorname{Im}(b/V)$.
+Since $b$ is algebraic, the
+[height criterion](../TDCSG/Family/FrameReturnTube.lean)
+makes $R$ algebraic. Together with the nonreal case this shows that a persistent
+phase $s$ with $s^2\ne1$ forces algebraicity or gives independent small
+shifts at $x$ at every larger radius.
+
 ## Reflections
 
 For $\sigma=1$ or $-1$, let $z=\sigma\bar x$ be the reflection of $x$
