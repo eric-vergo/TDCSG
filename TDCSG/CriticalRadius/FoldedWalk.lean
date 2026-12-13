@@ -250,7 +250,8 @@ private theorem map_mem_orbit {n : ℕ} {r : ℝ} (hn : n ≠ 0) (σ : ℂ → �
     rw [hB]
     exact apply_mem_orbit hgB hy
 
-private theorem neg_mem_orbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
+/-- Negation exchanges the two equal disks and transports their orbits. -/
+theorem neg_mem_orbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
     (hx : x ∈ orbit n n r r p) : -x ∈ orbit n n r r (-p) := by
   refine map_mem_orbit hn Neg.neg (permB_mem_GG n n r r) (permA_mem_GG n n r r) ?_ ?_ hx
   · have hcenter : -leftCenter = rightCenter := by simp [leftCenter, rightCenter]
@@ -258,7 +259,8 @@ private theorem neg_mem_orbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
   · have hcenter : -rightCenter = leftCenter := by simp [leftCenter, rightCenter]
     simpa only [hcenter, permA, permB] using neg_diskPerm n r rightCenter
 
-private theorem conj_mem_orbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
+/-- Conjugation reverses the two turns and transports their orbits. -/
+theorem conj_mem_orbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
     (hx : x ∈ orbit n n r r p) : conj x ∈ orbit n n r r (conj p) := by
   refine map_mem_orbit hn conj (inv_mem (permA_mem_GG n n r r))
     (inv_mem (permB_mem_GG n n r r)) (conj_diskPerm n r ?_) (conj_diskPerm n r ?_) hx
@@ -277,7 +279,8 @@ theorem neg_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
     · exact Or.inr (Or.inr (Or.inr rfl))
     · exact Or.inr (Or.inr (Or.inl (neg_neg _)))
 
-private theorem conj_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
+/-- Conjugation preserves the symmetrized orbit. -/
+theorem conj_mem_symmetrizedOrbit {n : ℕ} {r : ℝ} {p x : ℂ} (hn : n ≠ 0)
     (hx : x ∈ symmetrizedOrbit n r p) : conj x ∈ symmetrizedOrbit n r p := by
   obtain ⟨q, hq, hx⟩ := mem_iUnion₂.1 hx
   refine mem_iUnion₂.2 ⟨conj q, ?_, conj_mem_orbit hn hx⟩
