@@ -31,7 +31,8 @@ theorem one_lt_of_inner_lt (hn : 5 ≤ n) (hr : (Real.cos (π / n))⁻¹ < r) : 
   rw [dist_eq_norm] at h
   apply lt_of_le_of_lt _ h
   simpa only [necklacePoint, leftCenter, sub_re, neg_re, mul_re, ofReal_im, I_re,
-    mul_zero, zero_mul, sub_zero, neg_zero, one_re, zero_sub, neg_neg] using Complex.re_le_norm (-necklacePoint n - L)
+    mul_zero, zero_mul, sub_zero, neg_zero, one_re, zero_sub, neg_neg] using
+    Complex.re_le_norm (-necklacePoint n - L)
 
 theorem Periods.forward (h : Periods n r P) (hn : n ≠ 0) {s : ℂ} (hs : P s) (k : ℕ) :
     P (Letter.factor n .a ^ k * s) := by

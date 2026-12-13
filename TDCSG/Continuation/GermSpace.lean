@@ -69,10 +69,12 @@ private theorem left_image_outside (hr : 1 < r) :
   let z := rotation 5 leftCenter (r : ℂ)
   have hd : dist z leftCenter = r + 1 := by
     rw [show z = _ from rfl, dist_rotation, dist_eq_norm, leftCenter, sub_neg_eq_add,
-      ← Complex.ofReal_one, ← Complex.ofReal_add, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
+      ← Complex.ofReal_one, ← Complex.ofReal_add, Complex.norm_real,
+      Real.norm_of_nonneg (by linarith)]
   have hu : (Letter.factor 5 .a).re ≤ 1 / 2 := by
     change (Complex.exp _).re ≤ _
-    rw [Nat.cast_ofNat, Five.exp_rotationAngle_five, ← Five.conj_zeta, Complex.conj_re, Five.re_zeta]
+    rw [Nat.cast_ofNat, Five.exp_rotationAngle_five, ← Five.conj_zeta, Complex.conj_re,
+      Five.re_zeta]
     linarith [Real.goldenRatio_lt_two]
   have hz : z.re ≤ -1 + (1 / 2) * (r + 1) := by
     change (leftCenter + Letter.factor 5 .a * ((r : ℂ) - leftCenter)).re ≤ _

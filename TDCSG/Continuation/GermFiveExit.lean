@@ -43,7 +43,8 @@ theorem fiveContact_mem_closure :
 theorem five_not_complete : ¬Complete 5 S := by
   intro h
   have he := h.closure_inter_subset (a.glob 5)
-    ⟨fiveContact_mem_closure, fiveNecklace_subset_openUnion fiveContact_mem, five_exit_mem_openUnion⟩
+    ⟨fiveContact_mem_closure, fiveNecklace_subset_openUnion fiveContact_mem,
+      five_exit_mem_openUnion⟩
   have ht := (radius_lt_iff (by linarith [two_lt_necklaceRadius_five] : 0 < S)).mpr he
   exact five_exit_radius.2.2.not_lt ht
 

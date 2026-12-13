@@ -92,7 +92,8 @@ theorem Periods.small (h : Periods n r P) (hn : n = 5 ∨ 7 ≤ n)
     rw [← ha]
     change (Letter.factor n .a)⁻¹ * (leftCenter + Letter.factor n .a *
       (necklacePoint n - leftCenter) - leftCenter) = _
-    rw [add_sub_cancel_left, inv_mul_cancel_left₀ (show Letter.factor n .a ≠ 0 from Complex.exp_ne_zero _)]
+    rw [add_sub_cancel_left,
+      inv_mul_cancel_left₀ (show Letter.factor n .a ≠ 0 from Complex.exp_ne_zero _)]
   have he : d + t = u ^ 2 * d := by
     have h₁ : (u + 1) * d = 2 := by
       rw [add_mul, had, one_mul]

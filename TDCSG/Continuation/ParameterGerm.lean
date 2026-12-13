@@ -95,7 +95,8 @@ theorem branch_continuation (t : ℝ) :
     exact he
   filter_upwards [(hu.continuousAt.add (branch_analytic u).continuousAt).eventually_ne hu',
     eventually_ne_nhds (center_ne u)] with z hz hnz
-  exact (eq_or_eq_neg_of_sq_eq_sq _ _ ((branch_sq t hnz).trans (branch_sq u hnz).symm)).resolve_right
+  exact (eq_or_eq_neg_of_sq_eq_sq _ _
+    ((branch_sq t hnz).trans (branch_sq u hnz).symm)).resolve_right
     (fun e ↦ hz (eq_neg_iff_add_eq_zero.mp e))
 
 /-- The same physical parameter supports two different final germs. -/
