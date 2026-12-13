@@ -1,0 +1,120 @@
+# Cut tensors on finite orbit windows
+
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
+
+## The tensor and its cut
+
+Fix an order $n$, an equal radius $r$, and one seed $p$. A window is a
+finite set $S$ of distinct points of the orbit of $p$ under the two disk
+rotations. Let $f=\mathrm{permA}(n,r)$ be the actual left generator. At
+each point of $S$ use the four basis vectors labelled by a pair of bits
+(incoming, outgoing). The coefficient of a basis assignment is one if the
+outgoing bit at each $z$ equals the incoming bit at $f(z)$, and zero
+otherwise. Take both bits at every point outside $S$ to be zero. Thus an
+edge with one endpoint outside $S$ forces the bit at its sole endpoint in
+$S$ to zero. The window need not be invariant under either generator.
+
+For a cut, group the point indices on its two sides into the row and column
+indices of a complex matrix. The Lean construction `orbitCutTensor` uses
+the cut $\operatorname{Re}z\le -1$ versus $-1<\operatorname{Re}z$.
+The two ports at a point are separate. A point can receive one bit and
+send another, and distinct directed edges have independent bits even when
+they share a point. Permutation injectivity ensures that every incoming
+port has exactly one matching outgoing port.
+[Permutation wires](../TDCSG/ForMathlib/PermutationWires.lean) ·
+[Orbit windows](../TDCSG/CriticalRadius/OrbitTensor.lean)
+
+## The rank criterion in Lean
+
+For any $k$ distinct left-to-right $f$-edges, take any window containing
+all their endpoints. Keep the outgoing port at each chosen source and the
+incoming port at its target, with all other ports fixed at zero. These
+coordinate projections act at individual points. Their products on the
+two sides give the matrix indexed by two assignments of the $k$ chosen
+bits, with entry one exactly when the assignments agree. This is the
+$2^k$-dimensional identity. A complex linear map on each side can only
+decrease the matrix rank, so the full cut matrix has rank at least $2^k$.
+
+An infinite orbit has infinitely many distinct left-to-right sources, by
+the orbit crossing theorem. For each $k$ one can use the finite window
+consisting of the chosen sources and their targets. Conversely, an orbit
+with $m$ points has at most $4^m$ column labels in every window, which
+bounds the ranks of the flattenings and of every two-sided linear
+restriction. Thus the following are equivalent for every $n,r,p$.
+
+1. The orbit of $p$ is infinite.
+2. Its finite windows have unbounded cut ranks over $\mathbb C$.
+3. For every $k$, one finite window gives the $2^k$-dimensional
+   identity by the specified products of pointwise projections for $k$
+   distinct left-to-right sources.
+4. The same identities can be obtained by arbitrary two-sided complex
+   linear restrictions, with the window and restrictions allowed to
+   depend on $k$.
+
+The group is infinite exactly when there exists a single seed $p$ for
+which these conditions hold. The seed is chosen before any rank bound,
+so the windows always come from one orbit. If the set of infinite-group
+radii at order $n$ is nonempty, such a seed exists exactly when
+$r\ge r_c(n)$, including at $r=r_c(n)$.
+[Orbit crossing theorem](../TDCSG/CriticalRadius/OrbitCrossings.lean) ·
+[Rank and critical-radius theorems](../TDCSG/CriticalRadius/OrbitTensor.lean)
+
+## Connections with Arithmetic tensor geometry
+
+Each edge with both endpoints in $S$ contributes a shared binary
+index, and all boundary ports in $S$ give fixed coordinates. Omitting
+the fixed coordinates leaves a product of shared indices grouped by
+point. The same tensor is the indicator tensor of a finite abelian code.
+The local groups are $(\mathbb Z/2\mathbb Z)^2$, and the code is the
+subgroup of assignments satisfying the linear equality and zero
+constraints. A loop keeps one binary index at a single point. From the
+paper's shared-index rank formula, the rank across any cut is $2^c$,
+where $c$ counts the edges wholly in $S$ that cross the cut in either
+direction. For nonempty $S$ placed at its points in the plane, the
+paper's Gaussian cut formula gives a common spectral value equal to the
+sum of lengths of the directed edges wholly in $S$. Each crossing
+contributes one to the base-two log rank. The expected interval length of
+thresholds separating two placed points is their distance times
+$\sqrt{2/\pi}$, which cancels the normalizing factor in the formula.
+[Shared-index rank formula](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L432-L455) ·
+[Gaussian cut formula for abelian codes](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7046)
+
+The paper also gives a conditional bound with two errors. Write the
+window tensor as $Y=Z+G+E$, where the entries of $Z$ belong to
+$2^{-b}\mathbb Z$, the entries of $G$ belong to $2^q\mathbb Z$, and
+$\lVert E\rVert_F\le\epsilon\lVert Y\rVert_F$ in Frobenius norm. Assume
+integers $b\ge0$ and $q\ge1$ and $0\le\epsilon<1$. At a nontrivial
+cut let $\rho$ be the rank of the flattening of $Y$. The paper
+bounds the rank of the flattening of $Z$ below by
+
+```math
+\rho(1-\epsilon^2)
+  \frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.
+```
+
+One can first delete the labels violating the fixed boundary bits.
+This keeps the norm of $Y$, can only reduce the error norm, and
+preserves the two entrywise lattice conditions. When the displayed
+factor multiplying $\rho$ is positive and uniform across windows,
+the bound transfers unbounded cut ranks to the corresponding
+flattenings of $Z$. This is an application of the preprint's theorem.
+The Lean results here concern the exact complex tensors and exact
+linear restrictions.
+[Rank under a norm error and a divisible error](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L476)
+
+## Further questions
+
+- Measure the growth of the ranks for windows consisting of the points
+  reached by words of length at most $m$. The present theorem asserts
+  unbounded rank over finite windows and supplies no growth rate in word
+  length. Quantitative growth would require lower bounds on how many
+  crossing edge endpoints appear in the same word ball.
+- Formalize the rank formula for both crossing directions and its
+  relation to the total edge length. The geometric crossing theorem
+  already supplies, at each order, a uniform positive lower bound on
+  the lengths of infinitely many edges in every infinite orbit.
+- Investigate whether there are natural approximations of these orbit
+  tensors satisfying the preprint's two error hypotheses uniformly in
+  the window. A connection to algebraicity would additionally require
+  finite arithmetic control over when a single orbit can have unbounded
+  ranks.
