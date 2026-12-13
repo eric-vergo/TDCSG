@@ -63,6 +63,41 @@ private theorem subset_strictReachableFrames_of_active {q : ℂ}
     exact mem_iUnion₂.2 ⟨max s (dist (u * p + b) c), max_lt hs hlt,
       (hf.mono (le_max_left _ _)).step hc (mem_closedBall.2 (le_max_right _ _))⟩
 
+/-- Near a seed with finite strict orbit, every infinite full orbit starts in a disk
+with algebraic center whose boundary passes through the seed. -/
+theorem exists_pos_algebraic_contact_of_finite_strictOrbit (hn : n ≠ 0)
+    (hp : (strictOrbit n r p).Finite) :
+    ∃ ε > (0 : ℝ), ∀ y : ℂ, dist y p < ε → (orbit n n r r y).Infinite →
+      ∃ c : ℂ, IsAlgebraic ℚ c ∧ dist p c = r ∧ dist y c ≤ r := by
+  obtain ⟨ε, hε, hgap⟩ := exists_radius_add_le_dist_of_finite (r := r) hp
+  refine ⟨ε, hε, fun y hy hinf ↦ ?_⟩
+  by_contra h
+  have hsub : reachableFrames n r y ⊆ strictReachableFrames n r p := by
+    apply subset_strictReachableFrames_of_active
+    intro f hf c hc hyc
+    obtain ⟨s, hs, hframe⟩ := mem_iUnion₂.mp hf
+    have hf' : ReachableFrame n s p f := hframe
+    have hu := hf'.pow_fst_eq_one hn
+    have he (x : ℂ) := dist_affine_eq_dist_pullback (b := f.2) (p := x) (c := c)
+      (norm_eq_one_of_pow_eq_one hu hn)
+    refine mem_ball.mpr (lt_of_not_ge fun hle ↦ ?_)
+    rcases hle.eq_or_lt with hpc | hpc
+    · refine h ⟨(c - f.2) / f.1, ?_, (he p).symm.trans hpc.symm,
+        (he y).symm.trans_le (mem_closedBall.mp hyc)⟩
+      rw [div_eq_mul_inv]
+      exact ((isAlgebraic_of_mem_centers hc).sub (hf'.isAlgebraic_snd hn)).mul
+        (isAlgebraic_of_pow_eq_one hn hu).inv
+    · have htri := dist_triangle p y ((c - f.2) / f.1)
+      rw [← he p, ← he y, dist_comm p y] at htri
+      linarith only [htri, hy, mem_closedBall.mp hyc,
+        hgap _ ⟨s, hs, hf'.eval_mem_orbit⟩ _ hc hpc]
+  have hfin : (reachableFrames n r y).Finite := by
+    apply finite_of_encard_le_coe (k := n * (strictOrbit n r p).ncard)
+    rw [Nat.cast_mul, hp.cast_ncard_eq]
+    exact (encard_le_encard hsub).trans (encard_strictReachableFrames_le hn)
+  rw [← image_reachableFrames_eq_orbit hn] at hinf
+  exact hinf (hfin.image _)
+
 /-- Every neighborhood of a seed that has a finite strict orbit and is not finitely isolated
 contains an open ball on which the full orbit size is at most the order times the strict orbit
 size of the original seed. -/

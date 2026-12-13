@@ -82,15 +82,16 @@ private theorem sq_dist_mem_adjoin_of_frame_heights {A B b : ℂ} {Y : ℝ}
   exact F.add_mem (F.pow_mem (F.sub_mem hre (hmem (isAlgebraic_re hca))) 2)
     (F.pow_mem (F.sub_mem him (hmem (isAlgebraic_im hca))) 2)
 
-private theorem exists_switch_ray_of_sq_mem_adjoin_frame_height
+/-- A common direction of the short shifts gives a normalized switch ray with
+finitely many heights. Its initial height differs from the negative seed height
+by an algebraic number. -/
+theorem exists_switch_ray_of_frame_direction
     (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
     (hV : ‖V‖ = 1) (hδ : 0 < δ)
-    (hdir : ∀ v : ℂ, FrameShift n (criticalRadius n) p v → ‖v‖ < δ → (v / V).im = 0)
-    (hsq : criticalRadius n ^ 2 ∈ K⟮(p / V).im⟯) :
+    (hdir : ∀ v : ℂ, FrameShift n (criticalRadius n) p v → ‖v‖ < δ → (v / V).im = 0) :
     ∃ a c : ℕ → ℂ, a 0 = c 0 ∧ IsSwitchRay n (criticalRadius n) p a c ∧
       (range fun i ↦ ((a i - p) / V).im).Finite ∧
-      IsAlgebraic ℚ (((a 0 - p) / V).im - -(p / V).im) ∧
-      criticalRadius n ^ 2 ∈ K⟮((a 0 - p) / V).im⟯ := by
+      IsAlgebraic ℚ (((a 0 - p) / V).im - -(p / V).im) := by
   classical
   have hn := order_ne_zero_of_nonempty ⟨_, infinite_GG_of_infinite_orbit hp⟩
   obtain ⟨u, v, hzero, hinf, hv, hu, hstep, -⟩ :=
@@ -105,15 +106,28 @@ private theorem exists_switch_ray_of_sq_mem_adjoin_frame_height
   have hc : IsAlgebraic ℚ (a 0 / V).im := by
     rw [h₀, div_eq_mul_inv]
     exact isAlgebraic_im ((isAlgebraic_of_mem_centers (h.center 0)).mul hVa.inv)
-  refine ⟨a, c, h₀, h.toIsSwitchRay, hf, ?_, ?_⟩
-  · rwa [sub_div, sub_im, sub_neg_eq_add, sub_add_cancel]
-  · let F := K⟮((a 0 - p) / V).im⟯
-    have hle : K⟮(p / V).im⟯ ≤ F := by
-      apply adjoin_simple_le_iff.mpr
-      have hm : (a 0 / V).im ∈ F := F.algebraMap_mem ⟨_, mem_algebraicClosure_iff.mpr hc⟩
-      have hh := F.sub_mem hm (mem_adjoin_simple_self K ((a 0 - p) / V).im)
-      rwa [sub_div, sub_im, sub_sub_cancel] at hh
-    exact hle hsq
+  refine ⟨a, c, h₀, h.toIsSwitchRay, hf, ?_⟩
+  rwa [sub_div, sub_im, sub_neg_eq_add, sub_add_cancel]
+
+private theorem exists_switch_ray_of_sq_mem_adjoin_frame_height
+    (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
+    (hV : ‖V‖ = 1) (hδ : 0 < δ)
+    (hdir : ∀ v : ℂ, FrameShift n (criticalRadius n) p v → ‖v‖ < δ → (v / V).im = 0)
+    (hsq : criticalRadius n ^ 2 ∈ K⟮(p / V).im⟯) :
+    ∃ a c : ℕ → ℂ, a 0 = c 0 ∧ IsSwitchRay n (criticalRadius n) p a c ∧
+      (range fun i ↦ ((a i - p) / V).im).Finite ∧
+      IsAlgebraic ℚ (((a 0 - p) / V).im - -(p / V).im) ∧
+      criticalRadius n ^ 2 ∈ K⟮((a 0 - p) / V).im⟯ := by
+  obtain ⟨a, c, h₀, h, hf, hY⟩ := exists_switch_ray_of_frame_direction hp hV hδ hdir
+  refine ⟨a, c, h₀, h, hf, hY, ?_⟩
+  let F := K⟮((a 0 - p) / V).im⟯
+  have hle : K⟮(p / V).im⟯ ≤ F := by
+    apply adjoin_simple_le_iff.mpr
+    have hm : ((a 0 - p) / V).im - -(p / V).im ∈ F :=
+      F.algebraMap_mem ⟨_, mem_algebraicClosure_iff.mpr hY⟩
+    simpa only [sub_neg_eq_add, add_sub_cancel_left] using
+      F.sub_mem hm (mem_adjoin_simple_self K ((a 0 - p) / V).im)
+  exact hle hsq
 
 variable (hp : (orbit n n (criticalRadius n) (criticalRadius n) p).Infinite)
   (hbase : ¬ HasSmallFrameBasis n (criticalRadius n) p)
