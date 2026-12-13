@@ -146,7 +146,8 @@ theorem exists_infinite_germ_with_no_increasing_return_of_parallel_system
   have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
   have hnorm (w : ι × ℝ) (hw : G.Active 0 w) : dist 0 (sliceGeometry V height w) ≤
       criticalRadius n := by
-    rw [IntervalSystem.Active, hlo, hhi, add_zero, sub_zero] at hw
+    change G.lo w.1 + 0 ≤ w.2 ∧ w.2 ≤ G.hi w.1 - 0 at hw
+    rw [hlo, hhi, add_zero, sub_zero] at hw
     exact sliceGeometry_dist_zero_le hV hr₀ (hle w.1) (abs_le.mpr hw)
   by_contra! hfail
   let q := center i / (-V)
@@ -202,7 +203,8 @@ theorem exists_infinite_germ_with_no_increasing_return_of_parallel_system
 component avoiding the window endpoints. The one-sided germs on an open interval of its slice
 closure share all its slice closures. For each additive function and interior return interval,
 one of these germs has bounded additive values and visits the return interval infinitely often,
-with additive values there at most the initial value. -/
+with additive values there at most the initial value. After adding a fixed constant for each
+label, a germ with the same slice closures attains a global maximum at its root. -/
 theorem exists_parallel_system_with_bounded_germ
     {n : ℕ} (hn : n ≠ 0) (hr : ¬ IsAlgebraic ℚ (criticalRadius n)) {p V : ℂ}
     (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
@@ -233,7 +235,13 @@ theorem exists_parallel_system_with_bounded_germ
             (G.comp (G.germEdges positive 0) (i, x)).Infinite ∧
             (G.componentSliceOf (G.germEdges positive 0) (i, x) i ∩ Ioo l r).Infinite ∧
             (∀ z ∈ Ioo l r, (i, z) ∈ G.comp (G.germEdges positive 0) (i, x) → h z ≤ h x) ∧
-            ∃ M, ∀ w ∈ G.comp (G.germEdges positive 0) (i, x), h w.2 ≤ M := by
+            ∃ M, (∀ w ∈ G.comp (G.germEdges positive 0) (i, x), h w.2 ≤ M) ∧
+              ∀ offset : ι → ℝ, ∃ w : ι × ℝ, ∃ direction : Bool,
+                (G.comp (G.germEdges direction 0) w).Infinite ∧
+                (∀ j, closure (G.componentSliceOf (G.germEdges direction 0) w j) =
+                  closure (G.componentSlice 0 v j)) ∧
+                ∀ z ∈ G.comp (G.germEdges direction 0) w,
+                  h z.2 + offset z.1 ≤ h w.2 + offset w.1 := by
   obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, hle, hcent, hlo, hhi, hshift, hswitch,
     u, hu, hinit⟩ := exists_slice_interval_system hn hV hinf hcenter hactive hstep hf
   obtain ⟨v, hv, hstrict⟩ := G.exists_infinite_component_strict hu
@@ -247,9 +255,15 @@ theorem exists_parallel_system_with_bounded_germ
       exists_infinite_germ_with_no_increasing_return_of_parallel_system hn hr
         (dist_nonneg.trans (hactive 0)) hV hVa G hle hcent hlo hhi hswitch hv hsub hAl hlr hrB h
     have hpatch := Ioo_subset_Ioo hAl.le hrB.le
-    exact ⟨x, hx, positive, hginf,
+    obtain ⟨M, hM⟩ := G.exists_upper_bound_of_germ_return_patch hv hstrict (hcl x hx positive)
+      hlr (hpatch.trans hsub) h hupper
+    refine ⟨x, hx, positive, hginf,
       G.germ_component_slice_infinite_inter hv hstrict hsub hx hlr hpatch positive, hupper,
-      G.exists_upper_bound_of_germ_return_patch hv hstrict (hcl x hx positive) hlr
-        (hpatch.trans hsub) h hupper⟩
+      M, hM, fun offset ↦ ?_⟩
+    obtain ⟨N, hN⟩ := (finite_range offset).bddAbove
+    refine G.exists_maximizing_germ_of_bddAbove hv hstrict hginf (hcl x hx positive) h offset
+      ⟨M + N, ?_⟩
+    rintro _ ⟨w, hw, rfl⟩
+    exact add_le_add (hM w hw) (hN (mem_range_self w.1))
 
 end TDCSG.CriticalRadius

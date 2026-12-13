@@ -64,6 +64,36 @@ evaluation of a switch walk has a finite word alphabet because each switch
 uses one exponent modulo $n$ and two disk labels.
 [Single-walk and switch-walk theorems](../TDCSG/CriticalRadius/PositiveWalk.lean)
 
+## One-sided germs
+
+A one-sided germ retains the moves that remain available under all sufficiently
+small shifts from one direction. In a parallel slice system its windows are
+half-open, with the endpoint in the direction of travel excluded. A finite
+germ path gives one physical word valid for all sufficiently small shifts on
+that side. A positive return to a common interior interval on each side of
+every starting phase forces critical-radius algebraicity. The two sides may
+use different words. More generally it suffices to cover a dense set with
+finitely many choices in each punctured neighborhood. Closed disk tests and
+compactness give a finite return cover on a smaller interval.
+[Germ paths](../TDCSG/CriticalRadius/IntervalGerm.lean) ·
+[Positive return criterion](../TDCSG/CriticalRadius/ReturnGerm.lean)
+
+Suppose an infinite switch walk at a transcendental critical radius lies on
+finitely many parallel slices with algebraic direction. Its interval system
+has an infinite component whose vertices avoid window endpoints. On an open
+interval in one slice closure, both germs at every phase have the same slice
+closures as that component on every label. For each additive height and each
+strictly interior open return interval, some germ visits the return interval
+infinitely often with heights at most its starting height. Finitely many
+displacements return every vertex of this germ to the interval, which bounds
+the height on the whole germ. A limit of phases with heights approaching the
+supremum gives a germ with the same slice closures whose root maximizes the
+height across the component, even with a separate additive constant for each
+label. This maximizing root may belong to a different germ. The conclusion
+is conditional on the parallel slice walk and transcendence assumptions.
+[Uniform returns and maximizing germs](../TDCSG/CriticalRadius/IntervalGermReturns.lean) ·
+[Parallel slice theorem](../TDCSG/CriticalRadius/ParallelGerm.lean)
+
 ## Disks, isolation, and spin phases
 
 In the plane, suppose finitely many active translating words return

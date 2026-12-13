@@ -5,7 +5,9 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.CriticalRadius.IntervalGerm
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Sequences
 
 /-!
 # Uniform returns in one-sided interval components
@@ -183,5 +185,112 @@ theorem exists_upper_bound_of_germ_return_patch [Finite ι] [Finite κ] {t : ℝ
   have hb := hupper (w.2 + d) hwd (Reach.trans hw hreach)
   rw [map_add] at hb
   exact (le_sub_iff_add_le.mpr hb).trans (hN ⟨d, hd, rfl⟩)
+
+/-- A bounded additive value on an infinite germ with the same slice closures as a component
+avoiding all endpoints attains a maximum at the root of a germ with those same closures. The
+value can include a constant depending on the label. -/
+theorem exists_maximizing_germ_of_bddAbove [Finite ι] [Finite κ] {t : ℝ} {u v : ι × ℝ}
+    {positive : Bool} (hinf : (G.comp (G.edges t) u).Infinite)
+    (hstrict : ∀ w ∈ G.comp (G.edges t) u, G.lo w.1 + t < w.2 ∧ w.2 < G.hi w.1 - t)
+    (hvinf : (G.comp (G.germEdges positive t) v).Infinite)
+    (hcl : ∀ j, closure (G.componentSliceOf (G.germEdges positive t) v j) =
+      closure (G.componentSlice t u j)) (h : ℝ →+ ℝ) (c : ι → ℝ)
+    (hbound : BddAbove ((fun w : ι × ℝ ↦ h w.2 + c w.1) '' G.comp (G.germEdges positive t) v)) :
+    ∃ w : ι × ℝ, ∃ direction : Bool,
+      (G.comp (G.germEdges direction t) w).Infinite ∧
+      (∀ j, closure (G.componentSliceOf (G.germEdges direction t) w j) =
+        closure (G.componentSlice t u j)) ∧
+      ∀ z ∈ G.comp (G.germEdges direction t) w, h z.2 + c z.1 ≤ h w.2 + c w.1 := by
+  classical
+  let E := G.germEdges positive t
+  let C := G.comp E v
+  let f (w : ι × ℝ) := h w.2 + c w.1
+  let M := sSup (f '' C)
+  have hle (w : ι × ℝ) (hw : w ∈ C) : f w ≤ M := le_csSup hbound (mem_image_of_mem f hw)
+  by_cases hmax : ∃ w ∈ C, f w = M
+  · obtain ⟨w, hw, hM⟩ := hmax
+    have heq : G.comp E w = C := comp_eq_of_mem hw
+    refine ⟨w, positive, heq.symm ▸ hvinf, fun j ↦ ?_, fun z hz ↦ ?_⟩
+    · have hs : G.componentSliceOf E w j = G.componentSliceOf E v j := by
+        ext y
+        exact iff_of_eq (congrArg ((j, y) ∈ ·) heq)
+      rw [hs, hcl j]
+    · exact (hle z (heq ▸ hz)).trans_eq hM.symm
+  have hsample (n : ℕ) : ∃ w ∈ C, M - 1 / ((n : ℝ) + 1) < f w := by
+    have hne : (f '' C).Nonempty := ⟨f v, mem_image_of_mem f mem_comp_self⟩
+    obtain ⟨a, ⟨w, hw, rfl⟩, ha⟩ := exists_lt_of_lt_csSup hne
+      (sub_lt_self M (by positivity : 0 < 1 / ((n : ℝ) + 1)))
+    exact ⟨w, hw, ha⟩
+  choose w hw hval using hsample
+  have hvalLim : Tendsto (fun n ↦ f (w n)) atTop (𝓝 M) := by
+    have hlim : Tendsto (fun n : ℕ ↦ M - 1 / ((n : ℝ) + 1)) atTop (𝓝 M) := by
+      simpa only [sub_zero] using
+        tendsto_const_nhds.sub (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlim tendsto_const_nhds
+      (fun n ↦ (hval n).le) (fun n ↦ hle (w n) (hw n))
+  obtain ⟨j, hj⟩ : ∃ j, ∃ᶠ n : ℕ in atTop, (w n).1 = j := by
+    by_contra! hfail
+    obtain ⟨n, hn⟩ := (eventually_all.2 hfail).exists
+    exact hn (w n).1 rfl
+  obtain ⟨α, hα, hlabel⟩ := exists_seq_forall_of_frequently hj
+  have hloc (n : ℕ) : (w (α n)).2 ∈ Icc (G.lo j + t) (G.hi j - t) := by
+    have heq : w (α n) = (j, (w (α n)).2) := Prod.ext (hlabel n) rfl
+    have hmem : (w (α n)).2 ∈ G.componentSliceOf E v j := heq ▸ hw (α n)
+    have hclosed : closure (G.componentSlice t u j) ⊆ Icc (G.lo j + t) (G.hi j - t) :=
+      closure_minimal (fun y hy ↦ ⟨(hstrict (j, y) hy).1.le, (hstrict (j, y) hy).2.le⟩)
+        isClosed_Icc
+    exact hclosed ((hcl j) ▸ subset_closure hmem)
+  obtain ⟨y, _, β, hβ, hy⟩ := IsCompact.tendsto_subseq isCompact_Icc hloc
+  let k (n : ℕ) := α (β n)
+  let s (n : ℕ) := (w (k n)).2 - y
+  have hlim : Tendsto (fun n ↦ f (w (k n))) atTop (𝓝 M) :=
+    hvalLim.comp (hα.comp hβ.tendsto_atTop)
+  have hs : Tendsto s atTop (𝓝 0) := by
+    simpa only [s, k, Function.comp_apply, sub_self] using hy.sub (tendsto_const_nhds (x := y))
+  have hroot (n : ℕ) (hn : s n = 0) : w (k n) = (j, y) :=
+    Prod.ext (hlabel (β n)) (sub_eq_zero.mp hn)
+  have hnz : ∀ᶠ n in atTop, s n ≠ 0 := by
+    by_cases hyC : (j, y) ∈ C
+    · have hylt := (hle (j, y) hyC).lt_of_ne fun he ↦ hmax ⟨(j, y), hyC, he⟩
+      exact (hlim.eventually (eventually_gt_nhds hylt)).mono fun n hn hzero ↦
+        hn.ne' (congrArg f (hroot n hzero))
+    · exact Eventually.of_forall fun n hn ↦ hyC (hroot n hn ▸ hw (k n))
+  obtain ⟨direction, hsign⟩ : ∃ direction : Bool, ∃ᶠ n in atTop,
+      s n ∈ (if direction then Ioi 0 else Iio 0) := by
+    by_cases hpos : ∃ᶠ n in atTop, 0 < s n
+    · exact ⟨true, hpos⟩
+    · exact ⟨false, ((not_frequently.mp hpos).and hnz).frequently.mono fun _ hn ↦
+        (le_of_not_gt hn.1).lt_of_ne hn.2⟩
+  obtain ⟨γ, hγ, hside⟩ := exists_seq_forall_of_frequently hsign
+  let σ (n : ℕ) := s (γ n)
+  have hσ₀ : Tendsto σ atTop (𝓝 0) := hs.comp hγ
+  have hσ : Tendsto σ atTop (germFilter direction) := by
+    cases direction
+    · exact tendsto_inf.2 ⟨hσ₀, tendsto_principal.2 (Eventually.of_forall hside)⟩
+    · exact tendsto_inf.2 ⟨hσ₀, tendsto_principal.2 (Eventually.of_forall hside)⟩
+  have heval (n : ℕ) : move (σ n) (j, y) = w (k (γ n)) := by
+    refine Prod.ext (hlabel (β (γ n))).symm ?_
+    change y + ((w (k (γ n))).2 - y) = (w (k (γ n))).2
+    ring
+  have hfC : ∃ᶠ s in germFilter direction, y + s ∈ G.componentSliceOf E v j :=
+    hσ.frequently (Frequently.of_forall fun n ↦ show move (σ n) (j, y) ∈ C from
+      (heval n).symm ▸ hw (k (γ n)))
+  have hf : ∃ᶠ s in germFilter direction, move s (j, y) ∈ G.comp (G.edges t) u :=
+    frequently_mem_translate_of_subset_closure ((hcl j) ▸ subset_closure) hfC
+  refine ⟨(j, y), direction, G.germ_comp_infinite_of_frequently_move_mem_component hinf hf,
+    G.closure_germ_component_slice_eq_of_frequently_move_mem_component hinf hstrict hf,
+    fun z hz ↦ ?_⟩
+  have hpath : G.Reach (G.germEdges direction t) (j, y) z := hz
+  have hgain : ∀ᶠ n in atTop, f (w (k (γ n))) + (f z - f (j, y)) ≤ M := by
+    filter_upwards [hσ.eventually (hpath.eventually_move_between_germs positive)] with n hn
+    have hreach : G.Reach E (w (k (γ n))) (move (σ n) z) := heval n ▸ hn
+    have hm := hle (move (σ n) z) (Reach.trans (hw (k (γ n))) hreach)
+    rw [← heval n]
+    simp only [f, move, map_add] at hm ⊢
+    linarith only [hm]
+  have hlimit := (hlim.comp hγ).add_const (f z - f (j, y))
+  have hfinal := le_of_tendsto hlimit hgain
+  change f z ≤ f (j, y)
+  linarith only [hfinal]
 
 end TDCSG.CriticalRadius.IntervalSystem

@@ -45,6 +45,7 @@ public import TDCSG.CriticalRadius.FoldedPotential
 public import TDCSG.CriticalRadius.FoldedWalk
 public import TDCSG.CriticalRadius.Five.Levels
 public import TDCSG.CriticalRadius.FrameCollision
+public import TDCSG.CriticalRadius.FrameShiftRank
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
 public import TDCSG.CriticalRadius.FrameTileConverse
@@ -57,6 +58,8 @@ public import TDCSG.CriticalRadius.IntervalClosure
 public import TDCSG.CriticalRadius.IntervalCutoff
 public import TDCSG.CriticalRadius.IntervalExamples
 public import TDCSG.CriticalRadius.IntervalForest
+public import TDCSG.CriticalRadius.IntervalGerm
+public import TDCSG.CriticalRadius.IntervalGermReturns
 public import TDCSG.CriticalRadius.IntervalLimit
 public import TDCSG.CriticalRadius.IntervalOrbit
 public import TDCSG.CriticalRadius.IntervalPersistence
@@ -90,6 +93,7 @@ public import TDCSG.CriticalRadius.OrbitRankGrowth
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.OrbitTensor
 public import TDCSG.CriticalRadius.OrbitTransport
+public import TDCSG.CriticalRadius.ParallelGerm
 public import TDCSG.CriticalRadius.ParallelSlices
 public import TDCSG.CriticalRadius.PlaneReturnMotion
 public import TDCSG.CriticalRadius.PlaneReturns
@@ -107,6 +111,7 @@ public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
+public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenChordCopy
 public import TDCSG.CriticalRadius.SevenClosePair
@@ -145,6 +150,7 @@ public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.Statements
 public import TDCSG.CriticalRadius.StrictOrbit
 public import TDCSG.CriticalRadius.StrictSplit
+public import TDCSG.CriticalRadius.StrictThreshold
 public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SwitchPrefix
