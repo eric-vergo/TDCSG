@@ -22,7 +22,8 @@ open TDCSG.CriticalRadius
 
 namespace TDCSG.Family
 
-private def inverseLetter : Letter → Letter
+/-- The letter describing the inverse of a disk turn. -/
+def inverseLetter : Letter → Letter
   | .a => .aInv
   | .aInv => .a
   | .b => .bInv
@@ -38,7 +39,8 @@ private theorem inverseLetter_glob (n : ℕ) (l : Letter) (z : ℂ) :
   simp only [Letter.glob, inverseLetter_center, add_sub_cancel_left, ← mul_assoc, hfactor, one_mul,
     add_sub_cancel]
 
-private theorem globalWord_append (n : ℕ) (w v : List Letter) (z : ℂ) :
+/-- Appending words applies the global action of the first and then the second. -/
+theorem globalWord_append (n : ℕ) (w v : List Letter) (z : ℂ) :
     globalWord n (w ++ v) z = globalWord n v (globalWord n w z) := by
   induction w generalizing z with
   | nil => rfl
@@ -53,7 +55,8 @@ private theorem wordValid_append_self_iff {n : ℕ} {r : ℝ} {w v : List Letter
     simp only [List.cons_append, WordValid, globalWord, ih]
     tauto
 
-private theorem globalWord_reverse_inverse (n : ℕ) (w : List Letter) (z : ℂ) :
+/-- Reversing the order and inverting every letter undoes the global word. -/
+theorem globalWord_reverse_inverse (n : ℕ) (w : List Letter) (z : ℂ) :
     globalWord n (w.reverse.map inverseLetter) (globalWord n w z) = z := by
   induction w generalizing z with
   | nil => rfl
@@ -63,7 +66,8 @@ private theorem globalWord_reverse_inverse (n : ℕ) (w : List Letter) (z : ℂ)
       (globalWord n (w.reverse.map inverseLetter) (globalWord n w (l.glob n z))) = z
     rw [ih, inverseLetter_glob]
 
-private theorem wordValid_reverse_inverse {n : ℕ} {r : ℝ} {w : List Letter} {z : ℂ}
+/-- An active word can be reversed at its endpoint without changing the radius. -/
+theorem wordValid_reverse_inverse {n : ℕ} {r : ℝ} {w : List Letter} {z : ℂ}
     (hw : WordValid n r w z z) :
     WordValid n r (w.reverse.map inverseLetter) (globalWord n w z) (globalWord n w z) := by
   induction w generalizing z with
