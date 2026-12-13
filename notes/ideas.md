@@ -621,6 +621,20 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    certified upper bound $1.623576492$?
    [Exact traces and coset bounds](seven-two-cosets.md)
 
+   **Proposed extension to four parallel lines.** At order seven and
+   radius at most $1.6236$, translate the first switch centre to zero.
+   All subsequent centres lie in $K=\mathbb Q(q)$ for a primitive seventh
+   root $q$. For a real line $U$ through zero, $H=K\cap U$ has rational
+   dimension at most three since $H\cap qH=\{0\}$ and $[K:\mathbb Q]=6$.
+   Each occupied parallel line gives one coset of $H$. Try to formalize
+   the four-line exclusion by replacing the proper height hypothesis
+   in the indicator argument with this dimension bound. Six independent
+   direction displacements would force three independent representative
+   differences modulo $H$, which should give the same seven indicator
+   traces for the finite certificate.
+   [Indicator construction](../TDCSG/CriticalRadius/SevenCosetIndicators.lean) ·
+   [Four-coset exclusion](../TDCSG/CriticalRadius/SevenFourCosets.lean)
+
 3. **Critical contacts beyond strip persistence.** A dense coset walk
    at the critical radius yields finitely many reachable contacts that
    isolate a point in an infinite orbit. The written switch-tree argument
