@@ -166,12 +166,23 @@ This gives $R_\tau$ on the half-open chart and completes Theorem 1.
 **Relation to split chords.** The earlier
 [split-chord criterion](../TDCSG/Family/WordCover.lean) supplies finite
 word covers translating $[p,p+v]$ by $u$ and $[p,p+u]$ by $v$, where
-$u\ne0$ and $v=cu$ for irrational $c>0$. As a written consequence,
-on $p+[0,1)(u+v)$ use the first cover before $p+v$ and reverse the
-second on its translated image from $p+v$ onward. Reversal is legal
-because each turn preserves distance to its centre. This gives the
-rotation $1/(1+c)$, hence the same packing argument. The
-[quartic split chords](../TDCSG/Family/SplitChordOrders.lean) were
+$u\ne0$ and $v=cu$ for irrational $c>0$. On $p+[0,1)(u+v)$ use the
+first cover before $p+v$ and reverse the second on its translated image
+from $p+v$ onward. Reversal is legal because each turn preserves
+distance to its centre. This gives the rotation $1/(1+c)$, hence the
+same packing argument.
+
+Conversely, **at any order a finite legal realization of an irrational
+rotation on an affine chord at the critical radius forces that radius
+to be algebraic**. For $Q(x)=p+xD$ with $D\ne0$, take $u=\tau D$ and
+$v=(1-\tau)D$. Reverse the wrapping words to obtain the second cover.
+At any point of either closed branch, some word works on a sequence
+of distinct phases approaching it, by finiteness. The disk tests are
+closed, and agreement at two points determines a complex affine map. This gives
+the split chord and the [algebraicity corollary](../TDCSG/Suspension/Split.lean)
+`AffineReturn.isAlgebraic_criticalRadius`.
+
+The [quartic split chords](../TDCSG/Family/SplitChordOrders.lean) were
 used to establish algebraicity. The proof of Theorem 1 uses explicit
 charts, so it also retains the chosen coordinates and words. A general
 [algebraic slice walk](interval-slices.md) only has to visit infinitely
