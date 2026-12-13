@@ -48,17 +48,14 @@ theorem exists_valuationSubring_of_transcendental (hs : Transcendental K s) :
   exact ⟨V, fun b ↦ by simpa only [aeval_C] using hV (C b),
     (V.mem_nonunits_iff_or.mp hsV).resolve_left hs.ne_zero⟩
 
-/-- Over a transcendental common product, choose a valuation subring containing the
-base field and a sign at each index so that the selected factors vanish in the residue
-field. Their inverses lie outside the valuation subring. -/
-theorem exists_circle_place (hs : Transcendental K s)
+/-- For any valuation subring excluding the inverse of the common product, choose
+a sign at each index so that the corresponding factor has inverse outside the subring. -/
+theorem exists_circle_signs {V : ValuationSubring L} (hsV : s⁻¹ ∉ V)
     (hw : ∀ i, (w i - algebraMap K L j * (y + algebraMap K L (a i))) *
       (w i + algebraMap K L j * (y + algebraMap K L (a i))) = s) :
-    ∃ (V : ValuationSubring L) (e : ι → K), (∀ i, e i = j ∨ e i = -j) ∧
-      (∀ b : K, algebraMap K L b ∈ V) ∧ s⁻¹ ∉ V ∧
+    ∃ e : ι → K, (∀ i, e i = j ∨ e i = -j) ∧
       ∀ i, w i - algebraMap K L (e i) * (y + algebraMap K L (a i)) ∈ V ∧
         (w i - algebraMap K L (e i) * (y + algebraMap K L (a i)))⁻¹ ∉ V := by
-  obtain ⟨V, hV, hsV⟩ := exists_valuationSubring_of_transcendental hs
   have h (i : ι) : ∃ t : K, (t = j ∨ t = -j) ∧
       (w i - algebraMap K L t * (y + algebraMap K L (a i)))⁻¹ ∉ V := by
     by_cases hi : (w i - algebraMap K L j * (y + algebraMap K L (a i)))⁻¹ ∈ V
@@ -70,7 +67,21 @@ theorem exists_circle_place (hs : Transcendental K s)
       exact mul_mem hi hi'
     · exact ⟨j, Or.inl rfl, hi⟩
   choose e he hd using h
-  exact ⟨V, e, he, hV, hsV, fun i ↦ ⟨(V.mem_or_inv_mem _).resolve_right (hd i), hd i⟩⟩
+  exact ⟨e, he, fun i ↦ ⟨(V.mem_or_inv_mem _).resolve_right (hd i), hd i⟩⟩
+
+/-- Over a transcendental common product, choose a valuation subring containing the
+base field and a sign at each index so that the selected factors vanish in the residue
+field. Their inverses lie outside the valuation subring. -/
+theorem exists_circle_place (hs : Transcendental K s)
+    (hw : ∀ i, (w i - algebraMap K L j * (y + algebraMap K L (a i))) *
+      (w i + algebraMap K L j * (y + algebraMap K L (a i))) = s) :
+    ∃ (V : ValuationSubring L) (e : ι → K), (∀ i, e i = j ∨ e i = -j) ∧
+      (∀ b : K, algebraMap K L b ∈ V) ∧ s⁻¹ ∉ V ∧
+      ∀ i, w i - algebraMap K L (e i) * (y + algebraMap K L (a i)) ∈ V ∧
+        (w i - algebraMap K L (e i) * (y + algebraMap K L (a i)))⁻¹ ∉ V := by
+  obtain ⟨V, hV, hsV⟩ := exists_valuationSubring_of_transcendental hs
+  obtain ⟨e, he, hd⟩ := exists_circle_signs hsV hw
+  exact ⟨V, e, he, hV, hsV, hd⟩
 
 variable {V : ValuationSubring L} {e : ι → K}
 
