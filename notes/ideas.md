@@ -648,9 +648,23 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    displacement changes by at most twice the distance between the seeds,
    and the endpoint changes by one of finitely many rotations of their
    difference. This gives a route to uniform spin restrictions and
-   finite line covers for individual nearby seeds. If every minimal set
-   is rigid, can compactness of a set of seeds covered by these neighborhoods
-   give a common larger radius?
+   finite line covers for individual nearby seeds.
+
+   A stronger goal is a continuous function constant along nearby orbits.
+   On each segment, the label $f$ and the height
+   $g(x)=\operatorname{Im}(x/(f(x)V))$ are constant. Distinct pairs of
+   values occur on disjoint compact sets. For $y$ sufficiently close to $K$,
+   extend $f$ and $g$ by their value at a nearby point of $K$ and put
+   $H(y)=\operatorname{Im}(y/(f(y)V))-g(y)$. This function is continuous
+   and affine wherever the extended values of $f$ and $g$ are fixed.
+   Use the extended segments and frame transfer to show that every frame
+   at some $s>R$ starting sufficiently near $K$ preserves $H$ and
+   multiplies $f$ by its frame factor. The points reachable by strict
+   words at $s$ from this smaller neighborhood would then form an open
+   set preserved by full moves at each $t<s$. Each level set of $H$ there
+   would lie on finitely many lines because $f$ and $g$ take finitely many
+   values. If every minimal set is rigid, can compactness give a common
+   larger radius on a set of seeds covered by these neighborhoods?
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
