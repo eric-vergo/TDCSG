@@ -11,7 +11,9 @@ reached by finite words in the two moves and their inverses.
 $r\ge 2\sqrt{4-\sqrt5}$.** This is also the first radius where every orbit is infinite,
 and the first where even one orbit is dense. A single infinite orbit appears earlier.
 [The classification in Lean](../TDCSG/Supercritical/FiveEndpoint.lean#L40)
-includes all endpoints.
+includes all endpoints. At order seven, the two density thresholds and the overlap
+and union infinitude thresholds also coincide at an exact polygon-contact radius.
+[Order seven](#the-order-seven-endpoint)
 
 ## Four questions, three choices of seed
 
@@ -95,6 +97,74 @@ union of the two radius-two disks the **core**, and let $K=\{z:|z|\le 1/2\}$.
    gives the whole core, and descent gives the entire union.
    See [transfer from a reachable region](../TDCSG/Supercritical/CoreTransfer.lean#L37)
    and [density at contact](../TDCSG/Supercritical/FiveEndpoint.lean#L28).
+
+## The order-seven endpoint
+
+With two turns of order seven, universal infinitude and both density
+properties hold on all three seed domains exactly when
+
+$$
+r\ge N_7=\sqrt{\sec^2(\pi/7)+16\sin^2(\pi/7)}.
+$$
+
+The overlap and union thresholds are both algebraic and equal to $N_7$.
+At equality every closed-union orbit is dense. The first infinite-orbit
+radius $F_7$ satisfies $F_7\le1.623576155885<2<N_7$. Its exact value and
+algebraicity remain open.
+[Order-seven classification](../TDCSG/Supercritical/SevenExact.lean) ·
+[Proof guide](proofs/supercritical-seven-exact.md)
+
+1. **Reach a triangle.** Choose a point whose squared distance to the left
+   center is within one unit of the infimum over the symmetrized orbit in
+   the left disk. A nearest power turns it toward the positive real axis
+   without changing that distance. If its real part exceeded $1/4$, negation
+   would reduce the squared distance to the left center by more than one.
+   Conjugation and, where necessary, one more turn then give a representative
+   in the triangle with vertices $0$, $1$ and $q=i\tan(\pi/7)$. The argument
+   uses an infimum, so it applies to infinite orbits.
+   [Sector reduction](../TDCSG/Supercritical/SevenTriangle.lean)
+2. **Reach the central disk.** Write $P=3/4$, $M=(1+q)/2$ and
+   $L=(1+3q)/4$. In the table $a,b$ are the left and right clockwise
+   turns, and words are read from left to right.
+
+   | Triangle | Word |
+   | --- | --- |
+   | $0,P,M$ | $baba^{-1}b^{-1}a^{-1}$ |
+   | $1,M,P$ | $babba$ |
+   | $M,L,0$ | $bab$ |
+   | $L,0,q$ | $a^{-1}b^{-1}a^{-1}a^{-1}b^{-1}a^{-1}$ |
+
+   Exact arithmetic in the seventh roots of unity verifies the words at
+   the vertices. The disk constraints interpolate with the seed and the
+   radius, so they hold on all four triangles. Apart from $q$ the vertex
+   checks work at radius two. At $q$ the second turn of its word tests
+   exactly at radius $N_7$. Every seed reaches $|z|\le43/100$ at contact.
+   [Four-triangle certificate](proofs/supercritical-seven-cover.md)
+3. **Fill the central disk.** The shifted-pair certificate realizes a
+   scaled copy of a slightly larger model inside the system at
+   $a_0=1.623576155885$. The scale has modulus less than one. Repeated
+   scaling sends a seed with orbit closure of nonempty interior toward
+   zero, and closedness of the set of infinite-orbit seeds gives infinitude
+   at zero. With extra radius, two independent families of arbitrarily
+   small translations also transfer to zero. The resulting local density
+   covers $|z|\le43/100$, since $a_0+43/100<N_7$.
+   [Scaled model and local density](../TDCSG/Supercritical/SevenOrigin.lean)
+4. **Get the exact endpoint.** The overlap contains a finite polygon orbit
+   below contact whenever $r>\sec(\pi/7)$. Through that secant all orbits
+   are finite. At $N_7$, the shared central region gives density throughout
+   the union. A dense set of targets admits paths without rim contacts,
+   so those paths can be reversed on the orbit closure. Persistence
+   gives density at every larger radius.
+   [Endpoint and transfer](../TDCSG/Supercritical/SevenExact.lean)
+
+At $N_7$, strict interior turns leave the twelve vertices of the two
+heptagons in a single finite orbit. All twelve belong to the open union,
+and every other seed there has strict orbit closure equal to the closed
+union. A seed outside the open union is fixed under strict turns. The
+closed-disk orbit is dense even at each of the twelve vertices and at
+seeds on the boundary of the union.
+[Strict endpoint classification](../TDCSG/Continuation/Seven.lean) ·
+[Independent review](proofs/referee-report-supercritical-seven.md)
 
 ## Different orders
 
@@ -413,15 +483,17 @@ gives the distinct values $R$ and $S$ above.
 ## Open questions
 
 1. For the remaining admissible orders, does one orbit become dense at $T$
-   itself? Does every orbit? Both questions are settled for $(5,5)$ and
+   itself? Does every orbit? Both questions are settled for $(5,5)$, $(7,7)$ and
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
-2. What are the exact values of $U$ for the remaining pairs? For equal
-   orders $n\ge629$ the polygon formula gives $U$. For $k\ge111$ we have
+2. What are the exact values of $U$ for the remaining pairs? The polygon
+   formula gives $U$ at order seven and at equal orders $n\ge629$. For
+   $k\ge111$ we have
    $U<2$, and if either order is at most six then $U=T\ge2$. Which other
    small equal or mixed orders have $U<2$?
 3. What are the leading inverse-square constants for $F-1$ and $U-1$
    at mixed orders, and how do they depend on the ratio of the orders?
-4. Does every infinite orbit have closure equal to the active core at
+4. What is the exact first radius $F_7$, and is it algebraic?
+5. Does every infinite orbit have closure equal to the active core at
    $U$ itself and throughout the range from $U$ to the sufficient density
    bound? For particular orders, the first further contact of the rotation
    polygons gives a candidate radius to test by looking for paths to a
@@ -450,6 +522,9 @@ inverse-square bounds, active core and exact overlap criterion.
 The [equal-order referee report](proofs/referee-report-supercritical-equal.md)
 records the public checks and kernel replay for the polygon contact endpoint,
 its algebraicity and the equal-order limits.
+The [order-seven referee report](proofs/referee-report-supercritical-seven.md)
+records integration, vertex certificates, downstream examples and kernel
+replay for the closed and strict classifications.
 The checks concern the local Lean library.
 The published blueprint and the comparator challenge track their own revisions
 and statements.

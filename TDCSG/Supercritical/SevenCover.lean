@@ -224,6 +224,7 @@ open SevenCover Letter
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1000000 in
+-- Kernel reduction checks the twelve cyclotomic vertex certificates in this proof.
 /-- Every seed in the triangle reaches the central ball. Only the upper corner can
 require the full necklace radius. -/
 theorem seven_cover_radius {p : ℂ}

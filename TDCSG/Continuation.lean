@@ -69,6 +69,7 @@ public import TDCSG.Continuation.RadiusLow
 public import TDCSG.Continuation.RadiusPatch
 public import TDCSG.Continuation.RadiusShort
 public import TDCSG.Continuation.RadiusSwitch
+public import TDCSG.Continuation.Seven
 public import TDCSG.Continuation.Tangent
 public import TDCSG.Continuation.TangentPath
 public import TDCSG.Continuation.TangentReflections
