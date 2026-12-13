@@ -1,0 +1,35 @@
+# Analytic continuation, disk motions and holonomy
+
+Eric Vergo and OpenAI GPT-6.3 Astra
+
+When does analytic continuation of a germ along a path admit an algebraic
+realization? The answer must specify which changes of centre are allowed,
+which germ is transported and whether agreement is required all along the
+path or only after returning to its starting point.
+
+## Research plan
+
+1. Compare strict disk words, their analytic hull and Taylor recentering.
+   State the implications for entire affine motions on their overlap with
+   the disk union. Test necessity of fullness by paths in components, and
+   seek an explicit fivefold exit. For arbitrary holomorphic functions,
+   compare analytic lifts along a path and its affine image. Look for
+   obstructions to matching a prescribed final germ even at a reachable
+   point.
+2. Compare loop actions on whole germs, including multivalued inverse
+   branches. Identify the hypotheses under which analytic holonomy
+   (the change of branch around a loop) comes from algebraic transport.
+   Investigate descent through a cyclic quotient and separate equality of
+   values from equality of germs.
+3. Extend the [tensor test](continuation-tensors.md) to phases, derive
+   the finite sample cut formula and check the fivefold perimeter tests.
+   Pursue self-contained Lean proofs of the external spectral weight,
+   the two-error bound and Gaussian cut theorems, including the full sum
+   rule. Identify every dependence on an external result and every gap.
+4. State compact Lean targets before proving them. Check examples and
+   boundary cases, test the integrated result locally, replay the proofs
+   in the kernel and obtain independent review of the actual artifacts.
+   Distinguish formal proofs, written arguments and open questions.
+
+Work stays on the local branch `codex/holonomy`. Use up to three
+explicitly selected GPT-6.3 Astra agents at once, including reviewers.
