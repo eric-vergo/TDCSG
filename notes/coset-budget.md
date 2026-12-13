@@ -121,6 +121,50 @@ the original $H$ may still be necessary. This finite list alone gives no
 algorithm for deciding which covers admit an infinite walk at a given radius.
 [Finite candidates in Lean](../TDCSG/CriticalRadius/CosetBudgetCandidates.lean)
 
+The same candidate list works when $P$ requires density. Suppose $H$
+is dense and has a proper height. If its subgroup $J$ covers a bounded
+infinite set with finitely many cosets and is nondense, the line-cover
+construction refines those cosets to a subgroup on one line inside $J$.
+Some bounded part of that subgroup must be infinite. Inside $H$, any
+subgroup with such a bounded infinite part has two noncollinear vectors
+of height zero. This contradicts the line constraint, so $J$ is dense.
+[Density of candidate subgroups](../TDCSG/CriticalRadius/DenseCosetBudgetCandidates.lean) ·
+[Proper heights on dense subgroups](../TDCSG/CriticalRadius/DenseHeight.lean)
+
+## Scaling a prescribed subgroup
+
+Write $kH=\{kz:z\in H\}$ for a positive integer $k$. Any walk lying in
+finitely many cosets of $H$ lies in finitely many cosets of $kH$, at the
+same radius. Indeed, its image in $\mathbb C/kH$ has finitely many step
+displacements. Two centres that are equal modulo $H$ differ in
+$\mathbb C/kH$ by an element of finite order. The image of the walk
+modulo these finite-order elements is therefore finite. A sequence
+with finitely many step displacements lies in a finitely generated
+subgroup, whose torsion subgroup is finite. It follows that the image
+of the walk in $\mathbb C/kH$ is finite as well.
+
+If $H$ has a proper height, every fixed budget $M$ fails for all
+sufficiently large $k$, uniformly in the radius. A walk covered by at
+most $M$ cosets of $kH$ would force some nonzero $d\in D_M\cap kH$.
+Writing $d=kz$ bounds both the magnitude and the height of $z$ by those
+of $d$. Properness leaves finitely many choices for $z$, and each nonzero
+$z$ determines at most one $k$ for that $d$.
+[Finite coverability and uniform exclusion](../TDCSG/CriticalRadius/CosetBudgetScaling.lean)
+
+If $H\le 2\mathbb Z[q]$ and $n\ge 3$, the budget gives an explicit
+obstruction. Among the first $2M+1$ distinct states of an injective
+walk, two have both the same representative and the same physical
+centre. Their pulled-back centres differ by $2kx$ for a nonzero
+$x\in\mathbb Z[q]$. The disk bound gives $|x|\le r/k$, and each
+complex embedding has $|\sigma(x)|\le 2M/k$ because the two states
+are at most $2M$ switches apart. In the absolute norm, the given
+embedding and its complex conjugate both contribute $|x|$. Taking a
+square root gives, with $m=\varphi(n)/2$,
+$$
+k\le 2M,\qquad k^m\le r(2M)^{m-1}.
+$$
+[Cyclotomic scaling bounds](../TDCSG/CriticalRadius/CosetBudgetCyclotomicScaling.lean)
+
 ## Persistence within the prescribed cover
 
 Choose a cover witnessing $u_M(P)=r$. Then $r=\min W(A,H)$ for this same
