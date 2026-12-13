@@ -325,6 +325,142 @@ the two assigned ends for each $v$ and $A_u e B_v$ joins the
 assignments across $e$. Consequently the initial number of short
 paths is at least $3m$ by the finite graph circulation dimensions.
 
+## Directed paths between splits
+
+Write $Q(\varepsilon)$ for the finite quotient at
+$x-\varepsilon\mathbf1$, so that $Q(\varepsilon)=Q$ in the
+construction above. Here $Q(\delta)$ will always mean another
+finite quotient, distinct from the graph of occurrences $Q_t$
+used in thickening. Use sufficiently small positive parameters
+outside the rational span specified for $\varepsilon$. Nodes are
+identified by their marks.
+
+From each split follow each outgoing edge, continuing at merges
+on their unique outgoing edge until the next split. These paths
+give a directed graph on the splits with two outgoing arrows each.
+A path from split $i$ to split $k$ has length
+$$
+                    x_k-x_i+\alpha
+$$
+with $\alpha$ algebraic by lifting. For fixed $\varepsilon$ these
+formulas and the graph persist under small perturbations of $x$.
+In particular varying just the left endpoints preserves these
+lengths.
+
+To justify termination at a split, there is no directed circuit of
+merges only for sufficiently small $\varepsilon$. Before bivalent
+vertices are suppressed, put on each open edge the number of copies
+in its finite class. At a merge the outgoing number is the sum of
+the incoming numbers plus one, by inserting the cut endpoint.
+At a bivalent vertex the change in either direction has magnitude
+at most $M+1$, since deleting the cut endpoint leaves one large
+piece and at most one small piece. The number of cut vertices
+is bounded by the original number of endpoints $N$. Every large
+class has size greater than $N(M+1)$ for all sufficiently small
+$\varepsilon$, by the size gap for any fixed upper cutoff in
+[the finite-shape argument](boundary-branches.md#the-coefficient-of-one-endpoint).
+Thus on a simple directed circuit containing merges but no splits
+even one merge would force a greater increase in the number of
+copies than all the possible decreases. This is impossible.
+A bivalent circle has already been excluded. Reversing the
+argument excludes a circuit of splits only.
+
+### Projection under expansion
+
+For $0<\delta<\varepsilon$, let $t=\varepsilon-\delta$. Map
+$Q(\varepsilon)$ to $Q(\delta)$ by using the translated copy at
+$\lambda=t$ in the thickening argument. The map is well defined
+on classes. Each directed path maps to a directed path of the
+same length. Indeed subdivide into pieces carried by single
+label intervals. After translation each piece still moves along
+its label by increasing coordinate and projects to such a path,
+with a further finite subdivision at the new cut classes. These
+maps compose since the translations add. A split goes to the
+split with the same mark, as the corresponding original right
+endpoint moves by $t$.
+
+The two outgoing germs at each split remain distinct under this
+projection. At the split's cut class the two large pieces after
+removing the endpoint each contain one of its two neighbors.
+The translated pieces persist after removing the corresponding
+new endpoint. They must be in different pieces there, since
+there are still two pieces and only two neighbors. Therefore
+the two outward germs map to different outward germs.
+
+Here and below paths are parametrized by length, and a suffix is
+a final segment with this parametrization. If two directed paths
+end at the same point, their projections have a common suffix of
+length at least
+$$
+                \min(2t,\text{length of each path}).
+$$
+In fact the point at distance $r\le2t$ back from the end in
+either image is the image of the common endpoint under the
+copy at $\lambda=t-r$. This follows by moving forward along
+the last $r$ of the old path and decreasing $\lambda$ by the
+same distance, as in thickening. Applying this to the prefixes
+before an already common suffix of length $d$ gives a common
+suffix of length at least $d+2t$, capped by the shorter full
+length.
+
+### Two steps of shortening
+
+At a split $k$ with at least two incoming arrows, the last edge
+into $k$ starts at a merge $v$. Otherwise the unique incoming edge
+from a split would be the only arrow. Let $d$ be that final edge
+length. All incoming arrows share it. Each of the two incoming
+edges $e:u\to v$ is preceded by $A_u$ of (3), so $A_u e$ has
+length less than $2\varepsilon$. It starts at a split and has
+no intermediate split by shortestness of $A_u$. Appending the
+last edge gives two distinct incoming arrows to $k$ of lengths
+less than $d+2\varepsilon$.
+
+In what follows we track only the chosen arrows from
+$Q(\varepsilon)$ and their shortened versions. Their projections
+may pass intermediate splits in $Q(\delta)$, so we still call
+them arrows of the tracked graph even in that case.
+
+Consequently, after projection to all sufficiently small
+$Q(\delta)$, the shortest incoming arrow $P:s\to k$ is a suffix
+of every incoming arrow, and the second shortest $T$ is a suffix
+of every incoming arrow other than $P$. There are no ties for
+these two choices. Equal lengths from distinct splits would give
+an algebraic difference of their positions. Equal lengths from
+the same split in this range would give identical projected paths
+despite distinct outgoing germs.
+
+Keep $P$ and shorten every other incoming arrow at $k$ by
+removing the suffix $P$, making its target $s$. This gives
+positive lengths by ordinary subtraction. It is realized by
+directed paths on the smaller quotient, and the two outgoing
+germs at each source remain distinct. The same operation can
+now be made at **any** node with at least two incoming arrows,
+after further projection if necessary.
+
+Indeed the shortened arrows at $s$ all have the suffix $T'$
+obtained from $T$ by removing $P$. Consider also any old arrow
+$D$ still ending at $s$, including $P$ itself if $s=k$. Append
+$P$ to $D$ before projecting. This path ends at $k$ and shares
+the final edge of length $d$ with $T$. Project far enough that
+$d+2t$ exceeds the length of $T$. Then either the projection
+of $DP$ is a suffix of that of $T$ or conversely. Removing $P$
+makes $D$ and $T'$ comparable by the suffix relation. Thus at
+$s$ every incoming arrow is comparable to $T'$. A shortest one
+is a suffix of them all, since two suffixes of a single path
+are ordered by length. It is unique by the same position and
+germ arguments. Other nodes with two or more incoming arrows
+retain the first suffix property. This proves the second step.
+
+These statements have a counterpart with the two sides exchanged,
+reversing the orientation and using the $-t$ copy. For iteration,
+a sufficient condition before a step on $Q(\eta)$ is that all
+the incoming paths at the chosen node share a final segment of
+length $d$, their second shortest path $T$ has length less than
+$d+2\eta$, and the first suffix property holds elsewhere after
+projection. Indeed $DP$ still shares that final segment with
+$T$, so the same proof applies. The proof does not
+give that bound for arbitrarily iterated shortening.
+
 ## Components of the short-path graph
 
 Each component of the thickening at $t=\varepsilon$ meets $B$,
