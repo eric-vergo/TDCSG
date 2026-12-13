@@ -97,3 +97,29 @@ give internal density at every integral weight. Both middle pentagons
 have inradius $\varphi^2/2>5/4$, so small enough displacements in either
 one-sided limit retain every weight-two start in the lens and its
 weight-three endpoint.
+
+## How far apart are the codes in disk turns?
+
+The [metric proof](../../TDCSG/Walls/StarCodeMetric.lean) gives a single
+constant $B$ at a fixed deflation and shared test radius. At every larger
+radius, the minimum actual word length $m$ between codes of two vertices
+$x,y$ on the same side satisfies
+
+$$
+2\varphi^n\|x-y\|\le m\le B\lceil\|x-y\|\rceil.
+$$
+
+The [lower bound](walls-star-lower.md) applies even to words with idle
+letters. For the upper bound, first consider pairs within distance three.
+Their lift differences have weights between $-3$ and $3$, physical norm
+at most three and internal norm at most six. The bounded window theorem
+gives finitely many such differences. Choose a common translation word
+for each and let $B$ bound their lengths.
+
+If the distance is greater than three, move two units along the segment
+toward the target and choose a vertex within one unit of that point,
+using the [covering theorem](../../TDCSG/Walls/RhombHole.lean). The
+chosen vertex is at most three units from the source and reduces the
+distance remaining by at least one. Induction gives the stated upper
+bound. The same concatenated word works throughout the offset ball.
+The metric comparison concerns the encoded subset of the orbit.
