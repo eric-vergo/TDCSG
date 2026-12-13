@@ -20,7 +20,6 @@ logical matrix coefficients at every plane point.
 @[expose] public section
 
 open Set TDCSG.CriticalRadius
-open scoped Classical
 
 namespace TDCSG.Five.Label
 
@@ -29,6 +28,7 @@ def hybridSurvivor {n K : ℕ} (tail : Fin K → Fin n → Bool) (i : Fin (n + 2
     (p : ℂ × ℂ) (g : Equiv.Perm ℂ) (b : Bool) (j : Fin K) : Fin (n + 1) → ℂ :=
   erasureRead (erasureSyndrome p.1 p.2 g b) (erasureNormalizedWord i (tail j))
 
+open Classical in
 /-- A Borel classical readout and one family of syndrome trace entries, indexed by the
 classical residual event. The equations hold for all plane points with the same decoder. -/
 structure HybridErasureDecoder {n K : ℕ} (k : ℕ) (r : ℝ) (F : ℂ → ℂ × ℂ)
@@ -163,6 +163,7 @@ theorem cross_residual {n K k : ℕ} {r : ℝ} {F : ℂ → ℂ × ℂ}
     exact hxy (congrArg Prod.fst hd)
   simp only [decoder.recover_basis, hs, false_and, and_false, ite_false]
 
+open Classical in
 /-- Applying the same decoder to a finite classical mixture selects precisely the blocks
 whose residual lies in the requested event and preserves their logical entries. -/
 theorem recover_finiteMixture {n K k : ℕ} {r : ℝ} {F : ℂ → ℂ × ℂ}

@@ -372,24 +372,22 @@ reference system and for extra collective disk errors separately.
 
 ## 20. Can one decoder return a classical residual and a quantum state?
 
-Use a [paired plane encoding](walls-paired-plane-fold.md) for the
-alphabet of the [nonconstant complement code](walls-erasure-code.md).
-Fix the known erased position and allow a common disk word on the
-survivors, possibly depending on the erased bit. Both labels survive.
-A coherent change of basis should split off the logical label and
-the syndrome, the two observed sites in odd-then-even multiplicity
-order. This order may reverse the original alphabet.
+**Settled for the nonconstant complement code.** Fix the known erased
+position and use a synchronized paired plane encoding for the binary
+alphabet. One Borel readout returns the displacement from the selected
+Penrose vertex and the erased bit on each surviving basis tuple. An
+unknown collective disk word on the survivors may depend on the erased
+bit. A single syndrome trace recovers every logical matrix unit on each
+residual event, also for finite classical mixtures. Bounded Penrose-edge
+transport is available exactly at and above $R$. The four-register example
+recovers all nine qutrit matrix units.
+[Joint recovery](../walls.md#28-joint-recovery-of-the-residual-and-logical-state) ·
+[Decoder guide](walls-hybrid.md) ·
+[Independent review](referee-report-walls-hybrid.md)
 
-Enumerate pairs of inverse words and both orientations. Take the first
-choice carrying the syndrome into the Borel image of the plane encoding.
-Existence follows by undoing the actual word and ordering. The first
-successful test is Borel by countability. Apply the inverse chart and
-take the residual. Check that swap exclusion forces the orientation
-and that independent orbit separation makes the residual independent
-of which successful test was used. The address can change.
-
-Record the residual classically and trace out the noisy syndrome.
-Prove recovery on all logical outer products at each fixed input
-point, then extend to classical mixtures. This question assumes exact
-site readout with unbounded precision. It asks for no preservation
-of superpositions across different residuals.
+The pair decoder handles independent unknown disk words on the two
+syndrome sites and reversal of their order. The logical theorem uses a
+collective word on the registers. Exact labels and membership in the
+Borel fold image enter the readout. The address is ambiguous under a
+common error word, and the trace discards terms between distinct
+residuals and, at a shared residual, between different syndromes.

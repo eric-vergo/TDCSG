@@ -59,6 +59,8 @@ public import TDCSG.Walls.GoldenModesGap
 public import TDCSG.Walls.GoldenStep
 public import TDCSG.Walls.Growth
 public import TDCSG.Walls.HalfTurn
+public import TDCSG.Walls.HybridErasure
+public import TDCSG.Walls.HybridPairDecoder
 public import TDCSG.Walls.Intrinsic
 public import TDCSG.Walls.IntrinsicCost
 public import TDCSG.Walls.JointGeometry
