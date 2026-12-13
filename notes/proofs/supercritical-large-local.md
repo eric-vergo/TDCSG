@@ -12,8 +12,8 @@ $$
 has an orbit whose closure contains $B$. In particular its orbit is infinite.
 The orders can differ and need no common factor.
 The Lean statements are
-[`mem_closure_orbit_of_large_orders`](../../TDCSG/Supercritical/LargeLocal.lean#L322)
-and [`infinite_orbit_of_large_orders_of_lt`](../../TDCSG/Supercritical/LargeLocal.lean#L368).
+[`mem_closure_orbit_of_large_orders`](../../TDCSG/Supercritical/LargeLocal.lean#L359)
+and [`infinite_orbit_of_large_orders_of_lt`](../../TDCSG/Supercritical/LargeLocal.lean#L397).
 These conclusions concern the central ball. Extending density to the whole union
 requires an additional argument taking seeds into that ball.
 
@@ -62,7 +62,7 @@ If $t+\alpha\ge1$, apply $-v$ once more. Every intermediate point
 lies within $2|w|$ of $x$. The first subtraction leaves coefficient
 $t-1\in[-1,0)$, the second move adds one step length, and after the third
 the coefficient is less than two. Thus the four available translations
-[implement addition of $\alpha$ modulo one](../../TDCSG/Supercritical/LargeLocal.lean#L227).
+[implement addition of $\alpha$ modulo one](../../TDCSG/Supercritical/LargeLocal.lean#L228).
 
 Starting from $t=0$, the resulting parameters are dense in $[0,1)$.
 Closedness of $S$ gives the whole segment, and replacing $w$ by $-w$ gives

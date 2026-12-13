@@ -212,12 +212,13 @@ private theorem dense_fractional_steps {S : Set ℝ} {α : ℝ}
   exact hx' (he'.symm ▸ hk k)
 
 /-- On an open disk where a translation preserves orbits it also preserves their closures. -/
-private theorem shift_closure {v x : ℂ} {D : ℝ}
-    (hs : ∀ {y : ℂ}, ‖y‖ < D → y + v ∈ orbit m n r r y)
-    (hx : x ∈ closure (orbit m n r r p)) (hx' : ‖x‖ < D) :
+private theorem shift_closure {c v x : ℂ} {D : ℝ}
+    (hs : ∀ {y : ℂ}, ‖y - c‖ < D → y + v ∈ orbit m n r r y)
+    (hx : x ∈ closure (orbit m n r r p)) (hx' : ‖x - c‖ < D) :
     x + v ∈ closure (orbit m n r r p) := by
   have h := (mem_closure_iff_frequently.mp hx).and_eventually
-    ((isOpen_lt continuous_norm (continuous_const (y := D))).mem_nhds hx')
+    ((isOpen_lt (continuous_id.sub (continuous_const (y := c))).norm
+      (continuous_const (y := D))).mem_nhds hx')
   refine mem_closure_iff_frequently.mpr ?_
   apply ((continuous_id.add (continuous_const (y := v))).tendsto x).frequently
   exact h.mono fun y hy ↦ (CriticalRadius.orbit_eq_of_mem hy.1).subset (hs hy.2)
@@ -318,6 +319,42 @@ private theorem interior_of_steps {S : Set ℂ} {x u w : ℂ} {α D : ℝ}
     · exact positive_segment hS hu hi hα he hs hy hb j hj ⟨ht', (abs_lt.mp ht).2⟩
   exact ⟨by simpa using h 0 (by decide), h 1 le_rfl⟩
 
+/-- Four consecutive rotations of a nonzero translation, available with both signs on
+a disk, give orbit closure interior two step lengths inside that disk. -/
+theorem mem_interior_closure_orbit_of_four_steps (hm : 7 ≤ m) {w x c : ℂ} {D : ℝ}
+    (hw : w ≠ 0) (hs : ∀ k : ℕ, k ≤ 3 → ∀ y : ℂ, ‖y - c‖ < D →
+      y + exp (-(2 * π * I / m)) ^ k * w ∈ orbit m n r r y ∧
+      y - exp (-(2 * π * I / m)) ^ k * w ∈ orbit m n r r y)
+    (hx : x ∈ closure (orbit m n r r p)) (hx' : ‖x - c‖ + 2 * ‖w‖ < D) :
+    x ∈ interior (closure (orbit m n r r p)) := by
+  obtain ⟨α, hi, hα, he⟩ := turn_trace hm
+  have hu : (unitTurn m).im ≠ 0 := by
+    rw [unitTurn, show -(2 * π * I / m) = ((-(2 * π / m) : ℝ) : ℂ) * I by push_cast; ring,
+      exp_ofReal_mul_I_im, Real.sin_neg]
+    have hm' : (2 : ℝ) < m := by exact_mod_cast (show 2 < m by omega)
+    exact neg_ne_zero.mpr (Real.sin_pos_of_pos_of_lt_pi (by positivity)
+      ((div_lt_iff₀ (by linarith : (0 : ℝ) < m)).mpr (by nlinarith [Real.pi_pos]))).ne'
+  let S := (fun z : ℂ ↦ z + c) ⁻¹' closure (orbit m n r r p)
+  have hS : IsClosed S := isClosed_closure.preimage (by fun_prop)
+  have moves : ∀ k : ℕ, k ≤ 3 → ∀ y ∈ S, ‖y‖ < D →
+      y + unitTurn m ^ k * w ∈ S ∧ y - unitTurn m ^ k * w ∈ S := by
+    intro k hk y hy hy'
+    have hmem : y + c ∈ closure (orbit m n r r p) := hy
+    have hyc : ‖y + c - c‖ < D := by simpa
+    have h₁ := shift_closure (v := unitTurn m ^ k * w)
+      (fun hz ↦ (hs k hk _ hz).1) hmem hyc
+    have h₂ := shift_closure (v := -(unitTurn m ^ k * w))
+      (fun hz ↦ by rw [← sub_eq_add_neg]; exact (hs k hk _ hz).2) hmem hyc
+    unfold S
+    simp only [mem_preimage, add_right_comm y _ c, sub_eq_add_neg]
+    exact ⟨h₁, h₂⟩
+  have hxi := interior_of_steps hS (norm_exp_rotationAngle _) hu hw hi hα he moves
+    (x := x - c) (by simpa [S]) hx'
+  have hc : Continuous (fun z : ℂ ↦ z - c) := by fun_prop
+  apply mem_interior_iff_mem_nhds.mpr
+  filter_upwards [(hc.tendsto x) (mem_interior_iff_mem_nhds.mp hxi)] with y hy
+  simpa [S] using hy
+
 /-- Every seed in the central open ball approximates the entire ball. -/
 theorem mem_closure_orbit_of_large_orders (hm : 7 ≤ m) (hn : 7 ≤ n)
     (hp : ‖p‖ + 1 + 100 / (min m n : ℕ) < r) (hq : ‖q‖ + 1 + 100 / (min m n : ℕ) < r) :
@@ -329,25 +366,17 @@ theorem mem_closure_orbit_of_large_orders (hm : 7 ≤ m) (hn : 7 ≤ n)
   let S := closure (orbit m n r r p)
   have hL : 0 < L := by unfold L; exact_mod_cast (show 0 < min m n by omega)
   obtain ⟨w, hw, hw', hs⟩ := four_steps hm hn
-  obtain ⟨α, hi, hα, he⟩ := turn_trace hm
-  have hu : (unitTurn m).im ≠ 0 := by
-    rw [unitTurn, show -(2 * π * I / m) = ((-(2 * π / m) : ℝ) : ℂ) * I by push_cast; ring,
-      exp_ofReal_mul_I_im, Real.sin_neg]
-    have hm' : (2 : ℝ) < m := by exact_mod_cast (show 2 < m by omega)
-    exact neg_ne_zero.mpr (Real.sin_pos_of_pos_of_lt_pi (by positivity)
-      ((div_lt_iff₀ (by linarith : (0 : ℝ) < m)).mpr (by nlinarith [Real.pi_pos]))).ne'
-  have moves : ∀ k : ℕ, k ≤ 3 → ∀ y ∈ S, ‖y‖ < D →
-      y + unitTurn m ^ k * w ∈ S ∧ y - unitTurn m ^ k * w ∈ S := by
-    intro k hk y hy hy'
-    have ht {z : ℂ} (hz : ‖z‖ < D) := hs k hk (x := z) (r := r)
-      (by change ‖z‖ + 1 + 10 * d ≤ r; unfold D at hz; linarith)
-    rw [sub_eq_add_neg]
-    exact ⟨shift_closure (fun hz ↦ (ht hz).1) hy hy',
-      shift_closure (fun hz ↦ by rw [← sub_eq_add_neg]; exact (ht hz).2) hy hy'⟩
+  have moves (k : ℕ) (hk : k ≤ 3) (y : ℂ) (hy : ‖y - 0‖ < D) :=
+    hs k hk (x := y) (r := r) (by
+      change ‖y‖ + 1 + 10 * d ≤ r
+      rw [sub_zero] at hy
+      unfold D at hy
+      linarith)
   have hloc : ∀ x ∈ S ∩ B, x ∈ interior S := by
     rintro x ⟨hx, hx'⟩
     rw [mem_ball, dist_zero_right] at hx'
-    refine interior_of_steps isClosed_closure (norm_exp_rotationAngle _) hu hw hi hα he moves hx ?_
+    refine mem_interior_closure_orbit_of_four_steps hm hw moves hx ?_
+    rw [sub_zero]
     change ‖w‖ ≤ 2 * d at hw'
     unfold D d
     unfold d at hw'
