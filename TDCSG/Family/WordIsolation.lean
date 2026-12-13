@@ -58,7 +58,9 @@ theorem wordValid_midpoint {n : ℕ} {r : ℝ} {w : List Letter} {x y : ℂ}
       ring
     exact ⟨hm, hm, by simpa only [hdist, ← hmid] using ih hx.2.2 hy.2.2⟩
 
-private theorem exists_wordTests (n : ℕ) (r : ℝ) (w : List Letter) (g : GG n n r r) :
+/-- A word is valid at the image of a point under a group element exactly when finitely
+many disk tests at the point are positive. -/
+theorem exists_wordTests (n : ℕ) (r : ℝ) (w : List Letter) (g : GG n n r r) :
     ∃ T : Finset (GG n n r r × ({leftCenter, rightCenter} : Set ℂ)), ∀ q : ℂ,
       WordValid n r w ((g : Perm ℂ) q) ((g : Perm ℂ) q) ↔
         ∀ t ∈ T, t ∈ diskTestSignature n r q := by
