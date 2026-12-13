@@ -5,8 +5,13 @@ Eric Vergo and OpenAI GPT-6.3 Astra
 **Abstract.** Every analytic continuation along a path belongs to a
 canonical isomorphism of complex algebras. We characterize its graph by
 uniform inequalities on polynomials over $\mathbb Q(i)$ on finitely many
-disks, at all precisions. We then ask when the change of branch around a
-loop can be realized by rotations of the values. If the returning germs
+disks at all precisions, with the prescribed germs as endpoint limits.
+For a family of loops containing the constant loop and closed under
+concatenation and reversal, a germ lifting on every loop has finite
+orbit exactly when it satisfies a nonzero polynomial over the fixed
+germs. The least degree equals the orbit size.
+We then ask when the change of branch around a loop can be realized
+by rotations of the values. If the returning germs
 are finite in number and all are invertible affine transforms of the
 initial germ, a single centered power returns unchanged. Its least positive
 exponent equals the number of distinct returning germs. For two disk
@@ -14,7 +19,7 @@ rotations we determine exactly when a motion can be continued along every
 eligible path by legal words. A fivefold boundary contact shows why
 analytic continuation alone cannot guarantee such a word.
 
-## 1. Four meanings of algebraic continuation
+## 1. Five meanings of algebraic continuation
 
 Can one always continue a function algebraically whenever one can
 continue it analytically? Consider a square root near $1$. On one turn
@@ -29,6 +34,7 @@ one is given and which operation one wants to reproduce.
 | Desired operation | Answer |
 |---|---|
 | Continue all polynomial identities among germs lifting along one path | Always, with the coefficients continued as well |
+| Detect a finite orbit on a common domain of continuation | Exactly by a nonzero polynomial relation over the fixed germs |
 | Recognize the initial and final germs by matching polynomial approximations | Exactly equivalent to continuation, with infinitely many accuracy tests |
 | Obtain all returning branches by a finite group of affine changes of value | Exactly when a positive centered power returns unchanged |
 | Transport an arbitrary germ by a disk motion on its input | Can fail even between points joined by a legal motion |
@@ -99,6 +105,42 @@ along a path through zero. The product with the coordinate would have
 to equal one at zero. Thus an arbitrary loop need not give an automorphism
 of the entire algebra of germs at its base.
 
+### 2.1. A polynomial for a finite orbit
+
+Fix a family $\Gamma$ of loops at $x$ containing the constant loop and
+closed under reversal and concatenation. For example, take all loops
+in a chosen region containing $x$. Set
+
+$$
+ A=\bigcap_{\gamma\in\Gamma} A_\gamma,\qquad
+ B=\{b\in A:T_\gamma b=b\text{ for all }\gamma\in\Gamma\}.
+$$
+
+By Theorem 1, each $T_\gamma$ maps $A$ onto itself. Indeed, to continue
+$T_\gamma a$ along $\delta$, use the lift of $a$ along $\gamma*\delta$.
+Reversal gives the inverse. In particular $B$ contains the coordinate
+and all other entire germs.
+
+**Theorem 1a.** For $a\in A$, the orbit $O=\{T_\gamma a:\gamma\in\Gamma\}$
+is finite exactly when $p(a)=0$ for a nonzero $p\in B[X]$. In that case
+the monic polynomial
+
+$$
+ M_a(X)=\prod_{b\in O}(X-b)
+$$
+
+belongs to $B[X]$ and generates all the relations. Its degree $|O|$ is
+the least possible even among nonmonic relations.
+
+*Proof.* If $O$ is finite, each loop permutes its elements and so fixes
+the coefficients of $M_a$. The constant loop supplies the root $a$.
+Conversely, every relation over $B$ vanishes on $O$ by transport.
+Analytic germs form an integral domain by isolated zeros, so a nonzero
+polynomial of degree $d$ has at most $d$ distinct roots. Each linear factor
+can be divided out in turn because the other roots remain roots.
+Division by the monic $M_a$ already works over $B$, where the remainder
+must therefore vanish. See the [Lean proof and precise statements](proofs/holonomy-finite.md).
+
 ## 3. A polynomial criterion with no lift in its hypotheses
 
 **Theorem 2.** Fix $\gamma$ and endpoint germs $a,b$. There is a lift from
@@ -151,7 +193,10 @@ $\mathbb C(z)$ on the germ.
 
 For a germ $f$ at $x$, let $\mathcal R(f)$ be the set of germs obtained
 by continuing $f$ around *any* loop based at $x$ that admits a lift from
-$f$. The constant loop includes $f$. We call these changes of branch
+$f$. Here admissibility is tested separately for each loop from $f$.
+Unlike §2.1, we impose no closure assumption on those loops. A second
+loop that lifts from $f$ might fail to lift from the first return.
+The constant loop includes $f$. We call these changes of branch
 the holonomy of $f$. Count distinct germs even when their values at
 $x$ coincide. Say $P(n,c)$ holds for $n>0$ if
 

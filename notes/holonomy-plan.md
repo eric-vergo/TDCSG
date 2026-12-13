@@ -45,8 +45,12 @@ explicitly selected GPT-6.3 Astra agents at once, including reviewers.
    tests for special classes of functions remain a research question.
 2. [Holonomy](holonomy.md) gives the exact least exponent for finite
    affine returns, realizes every branch of a cyclic inverse by output
-   rotation and treats observables on that disk. Gluing two inverse
-   charts with their full domains remains a separate problem.
+   rotation and treats observables on that disk.
+   On the common domain of a loop family containing the constant loop
+   and closed under reversal and concatenation, [finite orbits](proofs/holonomy-finite.md)
+   correspond exactly to integral dependence over the fixed germs.
+   Gluing two inverse charts with their full domains remains a
+   separate problem.
 3. The [tensor proofs](continuation-tensors.md) cover shared labels,
    phases, abelian code ranks, planar Gaussian integration and the
    fivefold perimeter formulas. The two-error rank estimate gives
