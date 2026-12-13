@@ -1,4 +1,4 @@
-# A supporting normal for a small displacement
+# Supporting normals for fivefold displacements
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
@@ -31,6 +31,32 @@ Thus two coefficients of opposite sign have scores of the same strict sign.
 Choose $u=\pm\mathrm iP$ to make these two scores negative. Then
 $\nu=u+tP$ preserves both strict inequalities for all sufficiently small
 $t>0$, and $f(P)=t|P|^2>0$.
+
+## Arbitrary displacements
+
+For every nonzero weight-zero label,
+[exists_terminal_normal](../../TDCSG/Walls/Normal.lean) gives
+$$
+f(P)>0,\qquad f(d_i)<f(P),\qquad f(d_j)<0
+\quad\text{for some } a_i>0>a_j.
+$$
+The preceding transverse argument still works if each coefficient sign has
+at least one direction with $s_j\ne0$.
+
+Suppose instead that all positive coefficients have vanishing transverse
+score. Only one index $i$ can do this. We have $a_i\ge2$, since $a_i=1$
+would force $a=e_i-e_j$ with $d_j$ parallel to $d_i$, which is impossible.
+In the projection bound above the inequality is strict, since there is a
+negative coefficient and all the other real components are strictly below
+$1/2$. Thus $P=\lambda d_i$ with $\lambda>a_i/2\ge1$.
+Every score positive on $P$ now satisfies $0<f(d_i)<f(P)$.
+Pick a negative coefficient and tilt the perpendicular normal as before to
+make its direction score strictly negative.
+
+If instead all negative coefficients have vanishing transverse score, apply
+the same argument to $-a$. The sole negative direction then scores negatively
+for every score positive on $P$. Tilt to make a positive direction score
+negatively as well.
 
 ## From strict exposure to a jump
 
