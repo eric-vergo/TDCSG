@@ -25,7 +25,9 @@ namespace TDCSG.Family
 
 variable {n : ℕ} {R r η : ℝ} {x α p q : ℂ}
 
-private theorem exists_short_forward_difference {E : Set ℂ}
+/-- A dense subset of a nondegenerate segment has arbitrarily short, positively oriented
+differences along the segment. -/
+theorem exists_short_forward_difference {E : Set ℂ}
     (hpq : p ≠ q) (hd : segment ℝ p q ⊆ closure (E ∩ segment ℝ p q))
     (hK : IsCompact (segment ℝ p q)) (hη : 0 < η) :
     ∃ b ∈ E, ∃ c ∈ E, ‖c - b‖ < η ∧ ∃ t : ℝ, 0 < t ∧ c - b = t • (q - p) := by

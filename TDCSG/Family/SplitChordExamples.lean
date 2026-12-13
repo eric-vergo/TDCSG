@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.Family.WordCover
-import TDCSG.CriticalRadius.Five
+public import TDCSG.CriticalRadius.Five
 import TDCSG.CriticalRadius.IntervalExamples
 import TDCSG.CriticalRadius.Statements
 import TDCSG.Family.ShiftWord
@@ -58,20 +58,18 @@ private theorem checked_word {M : Model} {n : ℕ} (hM : M.IsSound n) (hn : n �
     exact mem_image_of_mem _ ht
   · simpa only [sub_zero, Complex.real_smul, mul_comm (embed V)] using htrans
 
-private theorem hasSplitChord_of_three_words {n : ℕ} {r : ℝ} {V : ℂ} (hV : V ≠ 0)
-    {p t a b ρ : ℝ} (ha : 0 < a) (hb : 0 < b) (hρ : 0 < ρ) (hirr : Irrational ρ)
-    (hratio : b = ρ * a) {A B C : List Letter}
+private theorem wordCovers_of_three_words {n : ℕ} {r : ℝ} {V : ℂ}
+    {p t a b : ℝ} (ha : 0 < a) (hb : 0 < b) {A B C : List Letter}
     (hA : (∀ x ∈ Icc p t, WordValid n r A (x • V) (x • V)) ∧
       (∀ z, globalWord n A z = z + a • V))
     (hB : (∀ x ∈ Icc t (p + b), WordValid n r B (x • V) (x • V)) ∧
       (∀ z, globalWord n B z = z + a • V))
     (hC : (∀ x ∈ Icc (p + b) (p + a + b), WordValid n r C (x • V) (x • V)) ∧
       (∀ z, globalWord n C z = z + (-b) • V)) :
-    ∃ ε > 0, HasSplitChord n r 2 ε := by
+    HasWordCover n r 2 (segment ℝ (p • V) (p • V + b • V)) (a • V) ∧
+      HasWordCover n r 2 (segment ℝ (p • V) (p • V + a • V)) (b • V) := by
   classical
-  have hu : a • V ≠ 0 := smul_ne_zero ha.ne' hV
-  refine ⟨‖a • V‖ + ‖b • V‖, add_pos_of_pos_of_nonneg (norm_pos_iff.2 hu) (norm_nonneg _),
-    p • V, a • V, b • V, hu, ⟨ρ, hρ, hirr, by rw [← mul_smul, hratio]⟩, le_rfl, ?_, ?_⟩
+  constructor
   · rw [← add_smul, ← smul_image_Icc V (by linarith)]
     refine ⟨{A, B}, Finset.card_le_two, ?_⟩
     rintro _ ⟨x, hx, rfl⟩
@@ -88,9 +86,20 @@ private theorem hasSplitChord_of_three_words {n : ℕ} {r : ℝ} {V : ℂ} (hV :
         exact ⟨add_le_add_left hx.1 _, add_le_add_left hx.2 _⟩))
       rwa [hC.2, ← add_smul, add_neg_cancel_right] at h
 
-/-- The fivefold critical chord gives a split chord of positive width with at most two
-words per cover. -/
-theorem exists_hasSplitChord_five : ∃ ε > 0, HasSplitChord 5 (criticalRadius 5) 2 ε := by
+private theorem hasSplitChord_of_wordCovers {n : ℕ} {r : ℝ} {p u v : ℂ} {ρ : ℝ}
+    (hu : u ≠ 0) (hρ : 0 < ρ) (hirr : Irrational ρ) (hratio : v = ρ • u)
+    (hc : HasWordCover n r 2 (segment ℝ p (p + v)) u ∧
+      HasWordCover n r 2 (segment ℝ p (p + u)) v) :
+    ∃ ε > 0, HasSplitChord n r 2 ε :=
+  ⟨‖u‖ + ‖v‖, add_pos_of_pos_of_nonneg (norm_pos_iff.2 hu) (norm_nonneg _),
+    p, u, v, hu, ⟨ρ, hρ, hirr, hratio⟩, le_rfl, hc⟩
+
+/-- The two translation covers on the fivefold chord, based at its negative endpoint. -/
+theorem five_chord_wordCovers :
+    let u := (2 * φ - 2) • embed pointE
+    let v := (φ - 1) • u
+    HasWordCover 5 (criticalRadius 5) 2 (segment ℝ (-embed pointE) (-embed pointE + v)) u ∧
+      HasWordCover 5 (criticalRadius 5) 2 (segment ℝ (-embed pointE) (-embed pointE + u)) v := by
   have hr : √(pentagon.α + pentagon.β * φ) ≤ criticalRadius 5 := by
     rw [criticalRadius_five]
     simp [pentagon]
@@ -103,15 +112,23 @@ theorem exists_hasSplitChord_five : ∃ ε > 0, HasSplitChord 5 (criticalRadius 
   have h₃ := checked_word pentagon_isSound (by decide) hr Five.embed_pointE_ne_zero
     (w := Five.word₃) (p₀ := 3) (q₀ := -2) (p₁ := 1) (q₁ := 0) (dp := -4) (dq := 2)
     (by push_cast; linarith only [Real.one_lt_goldenRatio]) (by decide)
-  refine hasSplitChord_of_three_words Five.embed_pointE_ne_zero
-    (p := -1) (t := 1 - φ) (a := 2 * φ - 2) (b := 4 - 2 * φ) (ρ := φ - 1)
+  dsimp only
+  rw [← mul_smul, show (φ - 1) * (2 * φ - 2) = 4 - 2 * φ by
+    linear_combination 2 * Real.goldenRatio_sq]
+  refine (neg_one_smul ℝ (embed pointE)) ▸ wordCovers_of_three_words
+    (V := embed pointE) (p := -1) (t := 1 - φ) (a := 2 * φ - 2) (b := 4 - 2 * φ)
     (by linarith only [Real.one_lt_goldenRatio]) (by linarith only [Real.goldenRatio_lt_two])
-    (sub_pos.2 Real.one_lt_goldenRatio) (by simpa using Real.goldenRatio_irrational.sub_ratCast 1)
-    (by linear_combination -2 * Real.goldenRatio_sq) (A := Five.word₁) (B := Five.word₂)
-    (C := Five.word₃) ?_ ?_ ?_
+    (A := Five.word₁) (B := Five.word₂) (C := Five.word₃) ?_ ?_ ?_
   · convert h₁ using 2 <;> push_cast <;> ring_nf
   · convert h₂ using 2 <;> push_cast <;> ring_nf
   · convert h₃ using 2 <;> push_cast <;> ring_nf
+
+/-- The fivefold critical chord gives a split chord of positive width with at most two
+words per cover. -/
+theorem exists_hasSplitChord_five : ∃ ε > 0, HasSplitChord 5 (criticalRadius 5) 2 ε := by
+  refine hasSplitChord_of_wordCovers (ρ := φ - 1) ?_ (sub_pos.2 Real.one_lt_goldenRatio)
+    (by simpa using Real.goldenRatio_irrational.sub_ratCast 1) rfl five_chord_wordCovers
+  exact smul_ne_zero (by linarith only [Real.one_lt_goldenRatio]) Five.embed_pointE_ne_zero
 
 /-- The tenfold critical chord gives a split chord of positive width with at most two
 words per cover. -/
@@ -127,12 +144,14 @@ theorem exists_hasSplitChord_ten : ∃ ε > 0, HasSplitChord 10 (criticalRadius 
   have h₃ := checked_word Ten.model_isSound (by decide) hr Ten.embed_dirU_ne_zero
     (w := Ten.word₃) (p₀ := 1) (q₀ := 0) (p₁ := -1) (q₁ := 2) (dp := 0) (dq := -2)
     (by push_cast; linarith only [Real.one_lt_goldenRatio]) (by decide)
-  refine hasSplitChord_of_three_words Ten.embed_dirU_ne_zero
-    (p := 1 - 2 * φ) (t := 1 - φ) (a := 2 * φ - 2) (b := 2 * φ) (ρ := φ + 1)
-    (by linarith only [Real.one_lt_goldenRatio]) (by positivity) (by positivity)
-    (by simpa using Real.goldenRatio_irrational.add_ratCast 1)
-    (by linear_combination -2 * Real.goldenRatio_sq) (A := Ten.word₁) (B := Ten.word₂)
-    (C := Ten.word₃) ?_ ?_ ?_
+  have ha : 0 < 2 * φ - 2 := by linarith only [Real.one_lt_goldenRatio]
+  refine hasSplitChord_of_wordCovers (ρ := φ + 1)
+    (smul_ne_zero ha.ne' Ten.embed_dirU_ne_zero) (by positivity)
+    (by simpa using Real.goldenRatio_irrational.add_ratCast 1) ?_
+    (wordCovers_of_three_words (p := 1 - 2 * φ) (t := 1 - φ) (b := 2 * φ)
+      ha (by positivity) (A := Ten.word₁) (B := Ten.word₂) (C := Ten.word₃) ?_ ?_ ?_)
+  · rw [← mul_smul, show (φ + 1) * (2 * φ - 2) = 2 * φ by
+      linear_combination 2 * Real.goldenRatio_sq]
   · convert h₁ using 2 <;> push_cast <;> ring_nf
   · convert h₂ using 2 <;> push_cast <;> ring_nf
   · convert h₃ using 2 <;> push_cast <;> ring_nf
