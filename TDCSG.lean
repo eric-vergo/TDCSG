@@ -44,7 +44,12 @@ public import TDCSG.CriticalRadius.DenseCosetInterior
 public import TDCSG.CriticalRadius.DenseCosetOrders
 public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
+public import TDCSG.CriticalRadius.DirectionAtlas
+public import TDCSG.CriticalRadius.DirectionClass
+public import TDCSG.CriticalRadius.DirectionCover
+public import TDCSG.CriticalRadius.DirectionOverlap
 public import TDCSG.CriticalRadius.DirectionRank
+public import TDCSG.CriticalRadius.DirectionSegments
 public import TDCSG.CriticalRadius.DisjointLimits
 public import TDCSG.CriticalRadius.DiskSigns
 public import TDCSG.CriticalRadius.DiskStability
