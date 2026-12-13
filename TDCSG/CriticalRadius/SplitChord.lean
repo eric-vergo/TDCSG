@@ -260,4 +260,28 @@ theorem IsNormalizedWidthSupport.transcendental_sub_mul_split_of_three_le_card
   rw [← huy]
   exact F.add_mem (F.pow_mem hu 2) (F.pow_mem (hm hy) 2)
 
+/-- For a support of at least three heights, distinct split offsets give disjoint
+physical orbits, regardless of the choices of disk centres. -/
+theorem IsNormalizedWidthSupport.disjoint_orbits_split_of_three_le_card
+    (hcard : 3 ≤ S.card) {x w : ℂ} (hx : x ∈ raySplitContacts n (criticalRadius n) p a c)
+    (hw : w ∈ raySplitContacts n (criticalRadius n) p a c) (hne : x ≠ w)
+    {d e : ℂ} (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (he : e ∈ ({leftCenter, rightCenter} : Set ℂ)) :
+    Disjoint (orbit n n (criticalRadius n) (criticalRadius n) (d + x))
+      (orbit n n (criticalRadius n) (criticalRadius n) (e + w)) := by
+  rw [Set.disjoint_left]
+  intro z hz hz'
+  have hm : e + w ∈ orbit n n (criticalRadius n) (criticalRadius n) (d + x) := by
+    rw [← orbit_eq_of_mem hz, orbit_eq_of_mem hz']
+    exact mem_orbit_self _ _ _ _ _
+  rw [← image_reachableFrames_eq_orbit hn] at hm
+  obtain ⟨f, hframe, heq⟩ := hm
+  have hα := isAlgebraic_of_pow_eq_one hn (ReachableFrame.pow_fst_eq_one hframe hn)
+  apply IsNormalizedWidthSupport.transcendental_sub_mul_split_of_three_le_card
+    hn h hV hf hs htr j hY hcard hx hw hne hα
+  have hd' := hα.mul (isAlgebraic_of_mem_centers hd)
+  convert (hd'.add (ReachableFrame.isAlgebraic_snd hframe hn)).sub (isAlgebraic_of_mem_centers he)
+    using 1
+  linear_combination -heq
+
 end TDCSG.CriticalRadius
