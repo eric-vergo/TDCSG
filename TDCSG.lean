@@ -84,6 +84,7 @@ public import TDCSG.CriticalRadius.FrameCollision
 public import TDCSG.CriticalRadius.FrameFrontier
 public import TDCSG.CriticalRadius.FrameGap
 public import TDCSG.CriticalRadius.FrameQuotient
+public import TDCSG.CriticalRadius.FrameScales
 public import TDCSG.CriticalRadius.FrameShiftRank
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile

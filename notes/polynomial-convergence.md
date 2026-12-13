@@ -107,6 +107,39 @@ meets every bounded set in finitely many points. In this version the
 two frames give equal evaluations when the seeds differ by $d$.
 This lets the same bounded steps argument run directly in the orbit.
 
+## Successive scales for one seed
+
+Fix a seed $x$. At margin $\delta>0$ call a frame shift at $R-\delta$
+short if $8|d|<\delta$. The [Lean scale theorem](../TDCSG/CriticalRadius/FrameScales.lean)
+gives arbitrarily small margins where all short shifts are collinear and
+each nonzero one has a nonparallel short shift at margin $\delta/2$.
+Indeed, if a nonempty basis of short shifts spanned the shifts at half
+the margin at every small scale, the rank argument above would give
+rational coordinates at each halving. This would yield arbitrarily small
+nonzero algebraic integers in the rational span of a fixed pair of
+nonparallel algebraic integers, contradicting the
+[integral displacement bound](../TDCSG/CriticalRadius/FrameTileConverse.lean).
+
+**Packing consequence, proved here outside Lean.** Suppose $x$ has an
+infinite critical orbit and lacks arbitrarily short independent shifts
+at $R$. Then at arbitrarily small $\delta$ the only short shift is zero.
+The [finite line cover](../TDCSG/Family/FrameReturnTube.lean) puts the
+critical orbit on $L$ lines inside the disk $|z|\le R+1$. For a fixed
+multiplier $u$ the evaluations of distinct reachable frames at $R-\delta$
+differ by $ud$ for a nonzero frame shift $d$. Since $|u|=1$, their
+spacing on each line is at least $\delta/8$ at these margins. With $n$
+possible multipliers, the frame count $N_x(R-\delta)$ satisfies
+$$
+|\operatorname{orbit}_{R-\delta}(x)|\le N_x(R-\delta)
+\le nL\left(1+\frac{16(R+1)}{\delta}\right).
+$$
+In particular $\liminf_{\delta\downarrow0}\delta N_x(R-\delta)<\infty$.
+The sequence of margins may depend on $x$. A question for the global
+thresholds is whether this spacing persists over a common sequence
+for seeds attaining the largest frame counts. For one fixed seed, a
+lower bound forcing $\delta N_x(R-\delta)\to\infty$ would already force
+independent shifts at $R$.
+
 ## Short generators
 
 The differences in $D$ might be realized by very long paths. A quotient
