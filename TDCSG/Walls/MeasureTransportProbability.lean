@@ -15,7 +15,7 @@ import TDCSG.Walls.FoldStable
 For `r > 0`, write `D = closedUnion r` and `P = diskProbability r` for normalized area on `D`.
 
 * `P` is invariant at every positive radius.
-* `(∃! μ : Measure ℂ, IsProbabilityMeasure μ ∧ DiskInvariant r μ ∧ μ Dᶜ = 0) ↔ necklaceRadius 5 ≤ r`.
+* `(∃! μ, IsProbabilityMeasure μ ∧ DiskInvariant r μ ∧ μ Dᶜ = 0) ↔ necklaceRadius 5 ≤ r`.
 * `ErgodicSMul (GG 5 5 r r) ℂ P ↔ necklaceRadius 5 ≤ r`.
 * Below the threshold, an open interval indexes pairwise distinct invariant probabilities
   carried by `D`, all absolutely continuous with respect to planar area.
