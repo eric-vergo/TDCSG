@@ -84,16 +84,16 @@ theorem detour_reach_of_reachableFrame {n : ℕ} {p : ℂ} {s : ℝ} {a : ℕ �
   simp only [pow_zero, one_mul]
   linear_combination -heq
 
-/-- An injective switch ray cannot spend arbitrarily many consecutive steps in a
-subcritical disk. Each such block evaluates into a single finite orbit. -/
-theorem IsSwitchRay.exists_bounded_gap_dist_gt {n : ℕ} {r s : ℝ} {p : ℂ} {a c : ℕ → ℂ}
-    (h : IsSwitchRay n r p a c) (hs : s < criticalRadius n) :
-    ∃ B : ℕ, ∀ j, ∃ k ≤ B, s < dist p (a (j + k)) := by
+/-- For a fixed subcritical radius the bound on a consecutive block in the smaller disk
+is uniform over all switch rays and phases. -/
+theorem exists_uniform_bounded_gap_dist_gt {n : ℕ} {s : ℝ} (hs : s < criticalRadius n) :
+    ∃ B : ℕ, ∀ {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}, IsSwitchRay n r p a c →
+      ∀ j, ∃ k ≤ B, s < dist p (a (j + k)) := by
   let : Finite (GG n n s s) := finite_GG_of_lt_criticalRadius hs
   let C : Set ℂ := {leftCenter, rightCenter}
   have hC : C.Finite := (finite_singleton rightCenter).insert leftCenter
   let B := C.ncard * Nat.card (GG n n s s)
-  refine ⟨B, fun j ↦ ?_⟩
+  refine ⟨B, fun {r p a c} h j ↦ ?_⟩
   by_contra! hsmall
   let E (i : ℕ) := c i + (p - a i)
   let O := orbit n n s s (E j)
@@ -117,6 +117,14 @@ theorem IsSwitchRay.exists_bounded_gap_dist_gt {n : ℕ} {r s : ℝ} {p : ℂ} {
     ncard_le_ncard_of_injOn _ (fun k hk ↦ ⟨h.center _, heval k hk⟩) hinj.injOn (hC.prod hO)
   rw [ncard_Iic_nat, ncard_prod] at hle
   exact (Nat.not_succ_le_self B) (hle.trans (Nat.mul_le_mul_left _ hcard))
+
+/-- An injective switch ray cannot spend arbitrarily many consecutive steps in a
+subcritical disk. Each such block evaluates into a single finite orbit. -/
+theorem IsSwitchRay.exists_bounded_gap_dist_gt {n : ℕ} {r s : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    (h : IsSwitchRay n r p a c) (hs : s < criticalRadius n) :
+    ∃ B : ℕ, ∀ j, ∃ k ≤ B, s < dist p (a (j + k)) := by
+  obtain ⟨B, hB⟩ := exists_uniform_bounded_gap_dist_gt hs
+  exact ⟨B, hB h⟩
 
 /-- Finite heights outside one subcritical disk already imply finite heights on the
 entire ray, since the displacements at each bounded lag form a finite set. -/

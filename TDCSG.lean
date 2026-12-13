@@ -137,6 +137,7 @@ public import TDCSG.CriticalRadius.QuarticReturns
 public import TDCSG.CriticalRadius.RadiusDegree
 public import TDCSG.CriticalRadius.RadiusField
 public import TDCSG.CriticalRadius.RationalPotential
+public import TDCSG.CriticalRadius.RayItinerary
 public import TDCSG.CriticalRadius.RaySplit
 public import TDCSG.CriticalRadius.RecurrentRay
 public import TDCSG.CriticalRadius.Renormalization
