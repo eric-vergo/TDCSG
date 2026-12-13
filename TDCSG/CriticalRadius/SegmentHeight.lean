@@ -10,7 +10,7 @@ import TDCSG.Family.FrameReturnTube
 import TDCSG.Family.SegmentLine
 
 /-!
-# Transverse height near a rigid minimal set
+# Transverse height near a finite union of labelled segments
 
 Both the frame label and the height of its line are constant on each segment.
 Extend this pair of labels to a neighborhood. Thicken an invariant segment collar
@@ -27,26 +27,25 @@ namespace TDCSG.CriticalRadius
 
 variable {n : ℕ} {r δ ε : ℝ} {K : Set ℂ} {p V : ℂ} {f : ℂ → ℂ}
 
-private theorem finite_uniform_of_segments (hK : IsMinimalStrictSet n r K)
-    (hline : CoveredByLines K) (c : ℂ → ℂ × ℝ)
-    (hc : ∀ a b, segment ℝ a b ⊆ K → c a = c b) :
+private theorem finite_uniform_of_segments {T : Finset (ℂ × ℂ)}
+    (hT : K = ⋃ e ∈ T, segment ℝ e.1 e.2) (c : ℂ → ℂ × ℝ)
+    (he : ∀ e ∈ T, ∀ x ∈ segment ℝ e.1 e.2, c e.1 = c x) :
     (c '' K).Finite ∧ ∃ η > 0, ∀ x ∈ K, ∀ y ∈ K, dist x y < η → c x = c y := by
   classical
-  obtain ⟨T, hT⟩ := hK.exists_segmentUnion_of_coveredByLines hline
-  have he (e : ℂ × ℂ) (he : e ∈ T) (x : ℂ) (hx : x ∈ segment ℝ e.1 e.2) :
-      c e.1 = c x := by
-    have hs : segment ℝ e.1 e.2 ⊆ K := fun _ h ↦ hT.symm.subset (mem_iUnion₂.mpr ⟨e, he, h⟩)
-    exact hc _ _ (((convex_segment e.1 e.2).segment_subset (left_mem_segment ℝ _ _) hx).trans hs)
+  have hcompact (e : ℂ × ℂ) : IsCompact (segment ℝ e.1 e.2) := by
+    rw [segment_eq_image']
+    exact isCompact_Icc.image (by fun_prop)
+  have hK : IsCompact K := by
+    rw [hT]
+    exact T.finite_toSet.isCompact_biUnion fun e _ ↦ hcompact e
   constructor
   · refine (T.finite_toSet.image fun e ↦ c e.1).subset ?_
     rintro _ ⟨x, hx, rfl⟩
     obtain ⟨e, het, hxe⟩ := mem_iUnion₂.mp (hT.subset hx)
     exact ⟨e, het, he e het x hxe⟩
   let W (l : ℂ × ℝ) := (⋃ e ∈ T.filter (fun e ↦ c e.1 ≠ l), segment ℝ e.1 e.2)ᶜ
-  have hopen (l : ℂ × ℝ) : IsOpen (W l) := by
-    refine (isClosed_biUnion_finset fun e _ ↦ IsCompact.isClosed ?_).isOpen_compl
-    rw [segment_eq_image']
-    exact isCompact_Icc.image (by fun_prop)
+  have hopen (l : ℂ × ℝ) : IsOpen (W l) :=
+    (isClosed_biUnion_finset fun e _ ↦ (hcompact e).isClosed).isOpen_compl
   have hcover : K ⊆ ⋃ l, W l := by
     intro x _
     refine mem_iUnion.mpr ⟨c x, fun h ↦ ?_⟩
@@ -56,26 +55,35 @@ private theorem finite_uniform_of_segments (hK : IsMinimalStrictSet n r K)
   have hlabel {x : ℂ} {l : ℂ × ℝ} (hx : x ∈ K) (hw : x ∈ W l) : c x = l := by
     obtain ⟨e, het, hxe⟩ := mem_iUnion₂.mp (hT.subset hx)
     rw [← he e het x hxe]
-    exact by_contra fun h ↦ hw (mem_iUnion₂.mpr ⟨e, Finset.mem_filter.mpr ⟨het, h⟩, hxe⟩)
-  obtain ⟨η, hη, hball⟩ := lebesgue_number_lemma_of_metric hK.compact hopen hcover
+    by_contra h
+    exact hw (mem_iUnion₂.mpr ⟨e, Finset.mem_filter.mpr ⟨het, h⟩, hxe⟩)
+  obtain ⟨η, hη, hball⟩ := lebesgue_number_lemma_of_metric hK hopen hcover
   refine ⟨η, hη, fun x hx y hy hxy ↦ ?_⟩
   obtain ⟨l, hl⟩ := hball y hy
   exact (hlabel hx (hl hxy)).trans (hlabel hy (hl (mem_ball_self hη))).symm
 
-private theorem IsSegmentFrameLabel.exists_near_labels (hF : IsSegmentFrameLabel n r K p f)
-    (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K) (hδ : 0 < δ)
-    (hdir : ∀ v : ℂ, FrameShift n r p v → ‖v‖ < δ → (v / V).im = 0) :
+private theorem IsLabelledSegmentUnion.exists_near_labels (hF : IsLabelledSegmentUnion n r K f V) :
     ∃ ρ > 0, ∃ (F : ℂ → ℂ) (G : ℂ → ℝ),
       ((fun y ↦ (F y, G y)) '' thickening ρ K).Finite ∧
-      (∀ y ∈ thickening ρ K, ∀ z ∈ thickening ρ K, dist y z < ρ → F y = F z ∧ G y = G z) ∧
+      (∀ y ∈ thickening ρ K, ∀ z ∈ thickening ρ K,
+        dist y z < ρ → F y = F z ∧ G y = G z) ∧
       (∀ y ∈ thickening ρ K, F y ^ n = 1) ∧
       ∀ x ∈ K, ∀ y, dist y x < ρ → F y = f x ∧ G y = (x / (f x * V)).im := by
   let c (x : ℂ) := (f x, (x / (f x * V)).im)
-  have hc (a b : ℂ) (hab : segment ℝ a b ⊆ K) : c a = c b := by
-    have him := hF.im_div_eq_zero_of_segment hK.order_ne_zero hδ hdir hab
+  obtain ⟨T, hT, hpar⟩ := hF.pieces
+  have hc (e : ℂ × ℂ) (he : e ∈ T) (x : ℂ) (hx : x ∈ segment ℝ e.1 e.2) : c e.1 = c x := by
+    have hs : segment ℝ e.1 e.2 ⊆ K :=
+      fun _ h ↦ hT.symm.subset (mem_iUnion₂.mpr ⟨e, he, h⟩)
+    have hl := hF.eq_of_segment (((convex_segment e.1 e.2).segment_subset
+      (left_mem_segment ℝ _ _) hx).trans hs)
+    have him : ((x - e.1) / (f e.1 * V)).im = 0 := by
+      rw [segment_eq_image'] at hx
+      obtain ⟨t, -, rfl⟩ := hx
+      rw [add_sub_cancel_left, real_smul, mul_div_assoc, mul_im, hpar e he, ofReal_im]
+      ring
     rw [sub_div, sub_im, sub_eq_zero] at him
-    simp only [c, ← hF.eq_of_segment hab, him]
-  obtain ⟨hfin, η, hη, hnear⟩ := finite_uniform_of_segments hK hline c hc
+    simp only [c, ← hl, him]
+  obtain ⟨hfin, η, hη, hnear⟩ := finite_uniform_of_segments hT c hc
   let ρ := η / 3
   have hρ : 0 < ρ := by positivity
   have hbase : ∀ y ∈ thickening ρ K, ∃ x ∈ K, dist y x < ρ :=
@@ -111,14 +119,12 @@ private theorem exists_transferred_endpoint {s : ℝ} {y z w α : ℂ} (hn : n �
 
 /-- At a slightly larger radius a thin open neighborhood of the labelled segments
 carries the same frame labels and a conserved transverse displacement. -/
-theorem IsSegmentFrameLabel.exists_segmentChart (hF : IsSegmentFrameLabel n r K p f)
-    (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K)
-    (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) (hδ : 0 < δ)
-    (hdir : ∀ v : ℂ, FrameShift n r p v → ‖v‖ < δ → (v / V).im = 0) (hε : 0 < ε) :
+theorem IsLabelledSegmentUnion.exists_segmentChart (hF : IsLabelledSegmentUnion n r K f V)
+    (hn : n ≠ 0) (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) (hε : 0 < ε) :
     ∃ s > r, ∃ U F G, K ⊆ U ∧ U ⊆ thickening ε K ∧
       IsSegmentChart n s U F G V ∧ ∀ x ∈ K, segmentHeight F G V x = 0 := by
-  obtain ⟨ρ, hρ, F, G, hfin, hunif, hpow, hlabel⟩ := hF.exists_near_labels hK hline hδ hdir
-  obtain ⟨b₀, hb₀, hcollar⟩ := hF.exists_pos_transport_segmentCollar hK hline hV hδ hdir
+  obtain ⟨ρ, hρ, F, G, hfin, hunif, hpow, hlabel⟩ := hF.exists_near_labels
+  obtain ⟨b₀, hb₀, hcollar⟩ := hF.exists_pos_transport_segmentCollar hn hV
   obtain ⟨b, hb, hsmall⟩ := exists_between (lt_min hb₀ (half_pos (lt_min hε hρ)))
   obtain ⟨hb', hb''⟩ := lt_min_iff.mp hsmall
   obtain ⟨t, hrt, hit⟩ := hcollar b ⟨hb, hb'⟩
@@ -126,13 +132,11 @@ theorem IsSegmentFrameLabel.exists_segmentChart (hF : IsSegmentFrameLabel n r K 
   let d := min b (t - s)
   have hd : 0 < d := lt_min hb (sub_pos.mpr hst)
   let U := thickening d (segmentCollar K f V b)
-  have hn := hK.order_ne_zero
   have hlocal (x : ℂ) (hx : x ∈ K) (u : ℝ) (hu : |u| ≤ b) (y : ℂ)
       (hy : dist y (x + u • (f x * V)) < d) :
       dist y x < min ε ρ ∧ F y = f x ∧
         segmentHeight F G V y = ((y - (x + u • (f x * V))) / (f x * V)).im := by
-    have hunit : ‖f x * V‖ = 1 := by
-      rw [norm_mul, norm_eq_one_of_pow_eq_one (hF.pow x hx) hn, hV, one_mul]
+    have hunit := hF.norm_direction hn hV hx
     have hdist : dist y x < min ε ρ := by
       apply (dist_triangle y (x + u • (f x * V)) x).trans_lt
       rw [dist_eq_norm (x + _), add_sub_cancel_left, norm_smul, hunit, mul_one, Real.norm_eq_abs]
@@ -161,7 +165,8 @@ theorem IsSegmentFrameLabel.exists_segmentChart (hF : IsSegmentFrameLabel n r K 
     have hzv := hdist.trans_lt hyw
     obtain ⟨-, hfy, hgy⟩ := hlocal x hx u hu y hyw
     obtain ⟨-, hfz, hgz⟩ := hlocal x' hx' u' hu' z hzv
-    refine ⟨mem_thickening_iff.mpr ⟨_, ⟨x', hx', u', hu', rfl⟩, hzv⟩, by rw [hfz, hf', hfy], ?_⟩
+    refine ⟨mem_thickening_iff.mpr ⟨_, ⟨x', hx', u', hu', rfl⟩, hzv⟩,
+      by rw [hfz, hf', hfy], ?_⟩
     have hα := norm_eq_one_of_pow_eq_one (pow_eq_one_of_mem_closure_frameEndpoints hn
       (subset_closure hz)) hn
     rw [hgz, hgy, heq, hf', mul_assoc,
@@ -169,6 +174,17 @@ theorem IsSegmentFrameLabel.exists_segmentChart (hF : IsSegmentFrameLabel n r K 
   · intro x hx
     obtain ⟨hfx, hgx⟩ := hlabel x hx x (by simpa using hρ)
     rw [segmentHeight, hfx, hgx, sub_self]
+
+/-- A frame label on a minimal strict set covered by lines extends to a chart
+in any algebraic unit direction shared by the short shifts of the seed. -/
+theorem IsSegmentFrameLabel.exists_segmentChart (hF : IsSegmentFrameLabel n r K p f)
+    (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K)
+    (hV : ‖V‖ = 1) (hVa : IsAlgebraic ℚ V) (hδ : 0 < δ)
+    (hdir : ∀ v : ℂ, FrameShift n r p v → ‖v‖ < δ → (v / V).im = 0) (hε : 0 < ε) :
+    ∃ s > r, ∃ U F G, K ⊆ U ∧ U ⊆ thickening ε K ∧
+      IsSegmentChart n s U F G V ∧ ∀ x ∈ K, segmentHeight F G V x = 0 :=
+  (hF.isLabelledSegmentUnion hK hline hδ hdir).exists_segmentChart
+    hK.order_ne_zero hV hVa hε
 
 /-- A rigid minimal strict set has arbitrarily small open neighborhoods carrying
 a transverse height which vanishes on the set and is conserved at a radius

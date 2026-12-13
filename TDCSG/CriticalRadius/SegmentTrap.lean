@@ -29,16 +29,22 @@ namespace TDCSG.CriticalRadius
 noncomputable def segmentCollar (K : Set ℂ) (f : ℂ → ℂ) (V : ℂ) (ε : ℝ) : Set ℂ :=
   {y | ∃ x ∈ K, ∃ u : ℝ, |u| ≤ ε ∧ y = x + u • (f x * V)}
 
+/-- A finite union of closed segments with transported root labels. On each
+piece the labelled direction is parallel to the segment. Degenerate pieces
+allow points which lie on no nontrivial segment. -/
+structure IsLabelledSegmentUnion (n : ℕ) (r : ℝ) (K : Set ℂ) (f : ℂ → ℂ) (V : ℂ) : Prop where
+  pieces : ∃ T : Finset (ℂ × ℂ), K = (⋃ e ∈ T, segment ℝ e.1 e.2) ∧
+    ∀ e ∈ T, ((e.2 - e.1) / (f e.1 * V)).im = 0
+  uniform : ∃ ε > 0, ∀ x ∈ K, ∀ y ∈ K, dist x y < ε → f x = f y
+  pow : ∀ x ∈ K, f x ^ n = 1
+  transport : ∀ z ∈ K, ∀ β y, y ∈ frameEndpoints n r z β → y ∈ K ∧ f y = β * f z
+
 variable {n : ℕ} {r δ : ℝ} {K : Set ℂ} {p V a b : ℂ} {f : ℂ → ℂ}
 
-namespace IsSegmentFrameLabel
-
-variable (hF : IsSegmentFrameLabel n r K p f)
-include hF
-
-/-- Each segment carries one label, including its endpoints. -/
-theorem eq_of_segment (hab : segment ℝ a b ⊆ K) : f a = f b := by
-  obtain ⟨η, hη, hnear⟩ := hF.uniform
+private theorem eq_of_uniform_of_segment
+    (hunif : ∃ ε > 0, ∀ x ∈ K, ∀ y ∈ K, dist x y < ε → f x = f y)
+    (hab : segment ℝ a b ⊆ K) : f a = f b := by
+  obtain ⟨η, hη, hnear⟩ := hunif
   refine (convex_segment (𝕜 := ℝ) a b).isPreconnected.induction₂ (fun x y ↦ f x = f y) ?_
     (fun _ _ _ _ _ _ h h' ↦ h.trans h') (fun _ _ _ _ h ↦ h.symm)
     (left_mem_segment ℝ a b) (right_mem_segment ℝ a b)
@@ -46,6 +52,15 @@ theorem eq_of_segment (hab : segment ℝ a b ⊆ K) : f a = f b := by
   filter_upwards [eventually_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (ball_mem_nhds x hη)]
     with y hy hyx
   exact (hnear y (hab hy) x (hab hx) hyx).symm
+
+namespace IsSegmentFrameLabel
+
+variable (hF : IsSegmentFrameLabel n r K p f)
+include hF
+
+/-- Each segment carries one label, including its endpoints. -/
+theorem eq_of_segment (hab : segment ℝ a b ⊆ K) : f a = f b :=
+  eq_of_uniform_of_segment hF.uniform hab
 
 private theorem norm_direction (hn : n ≠ 0) (hV : ‖V‖ = 1) (ha : a ∈ K) :
     ‖f a * V‖ = 1 := by
@@ -69,6 +84,15 @@ variable (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K)
     (hV : ‖V‖ = 1) (hδ : 0 < δ)
     (hdir : ∀ v : ℂ, FrameShift n r p v → ‖v‖ < δ → (v / V).im = 0)
 
+include hK hline hδ hdir in
+/-- A frame-labelled minimal set covered by lines splits into labelled segments
+in any common direction of the short shifts at its seed. -/
+theorem isLabelledSegmentUnion : IsLabelledSegmentUnion n r K f V := by
+  obtain ⟨T, hT⟩ := hK.exists_segmentUnion_of_coveredByLines hline
+  refine ⟨⟨T, hT, fun e he ↦ ?_⟩, hF.uniform, hF.pow, hF.transport⟩
+  exact hF.im_div_eq_zero_of_segment hK.order_ne_zero hδ hdir
+    (fun _ h ↦ hT.symm.subset (mem_iUnion₂.mpr ⟨e, he, h⟩))
+
 include hK hline hV hδ hdir
 
 /-- The extensions lie in a fixed finite family of lines for all widths. -/
@@ -91,13 +115,32 @@ theorem coveredByLines_segmentCollar (ε : ℝ) : CoveredByLines (segmentCollar 
   rw [show u * (f e.1 * V) = x - e.1 from div_mul_cancel₀ _ hd]
   abel
 
+end IsSegmentFrameLabel
+
+namespace IsLabelledSegmentUnion
+
+variable (hF : IsLabelledSegmentUnion n r K f V)
+include hF
+
+/-- The label is constant even across the joins of a segment in the union. -/
+theorem eq_of_segment (hab : segment ℝ a b ⊆ K) : f a = f b :=
+  eq_of_uniform_of_segment hF.uniform hab
+
+/-- The labelled directions are unit vectors. -/
+theorem norm_direction (hn : n ≠ 0) (hV : ‖V‖ = 1) (ha : a ∈ K) :
+    ‖f a * V‖ = 1 := by
+  rw [norm_mul, norm_eq_one_of_pow_eq_one (hF.pow _ ha) hn, hV, one_mul]
+
+variable (hn : n ≠ 0) (hV : ‖V‖ = 1)
+include hn hV
+
 private theorem eventually_segment_disks :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ᶠ s in 𝓝[>] r,
       ∀ x ∈ K, ∀ t : ℝ, |t| ≤ ε → ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ),
         dist (x + t • (f x * V)) c ≤ s →
         ∃ z ∈ K, f z = f x ∧ dist z c ≤ r ∧
           ∃ u : ℝ, |u| ≤ ε ∧ x + t • (f x * V) = z + u • (f z * V) := by
-  obtain ⟨T, hT⟩ := hK.exists_segmentUnion_of_coveredByLines hline
+  obtain ⟨T, hT, hpar⟩ := hF.pieces
   have hs (e : ℂ × ℂ) (he : e ∈ T) : segment ℝ e.1 e.2 ⊆ K :=
     fun _ h ↦ hT.symm.subset (mem_iUnion₂.mpr ⟨e, he, h⟩)
   let C : Set ℂ := {leftCenter, rightCenter}
@@ -108,10 +151,10 @@ private theorem eventually_segment_disks :
       ∃ z ∈ segment ℝ e.1 e.2, dist z c ≤ r ∧ ∃ u : ℝ, |u| ≤ ε ∧ x + t • d e = z + u • d e := by
     simp_rw [eventually_all_finset, eventually_all_finite hC]
     intro e he c _
-    have hd : d e ≠ 0 := norm_ne_zero_iff.mp ((hF.norm_direction hK.order_ne_zero hV
+    have hd : d e ≠ 0 := norm_ne_zero_iff.mp ((hF.norm_direction hn hV
       (hs e he (left_mem_segment ℝ _ _))).trans_ne one_ne_zero)
     obtain ⟨ε₀, hε₀, h⟩ := exists_pos_segment_contact_of_le (R := r) (c := c) hd
-      (hF.im_div_eq_zero_of_segment hK.order_ne_zero hδ hdir (hs e he))
+      (hpar e he)
     filter_upwards [Ioo_mem_nhdsGT hε₀] with ε hε
     obtain ⟨s, hrs, hit⟩ := h ε hε
     filter_upwards [Ioo_mem_nhdsGT hrs] with s' hs' x hx t ht hle
@@ -133,12 +176,11 @@ theorem exists_pos_transport_segmentCollar :
       ∀ α y, y ∈ frameEndpoints n s (x + t • (f x * V)) α →
         ∃ z ∈ K, f z = α * f x ∧ ∃ u : ℝ, |u| ≤ ε ∧ y = z + u • (f z * V) := by
   obtain ⟨ε₀, hε₀, h⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
-    (hF.eventually_segment_disks hK hline hV hδ hdir)
+    (hF.eventually_segment_disks hn hV)
   refine ⟨ε₀, hε₀, fun ε hε ↦ ?_⟩
   obtain ⟨s, hs, hit⟩ := (eventually_mem_nhdsWithin.and (h hε)).exists
   refine ⟨s, hs, fun x hx t ht ↦ ?_⟩
   let w := x + t • (f x * V)
-  have hn := hK.order_ne_zero
   have hframe {g : ℂ × ℂ} (hg : ReachableFrame n s w g) :
       ∃ z ∈ K, f z = g.1 * f x ∧ ∃ u : ℝ, |u| ≤ ε ∧
         g.1 * w + g.2 = z + u • (f z * V) := by
@@ -168,6 +210,26 @@ theorem exists_pos_transport_segmentCollar :
         linear_combination q * hw
   intro α y hy
   simpa only [w, add_sub_cancel] using hframe ((mem_frameEndpoints_iff_reachableFrame hn).mp hy)
+
+end IsLabelledSegmentUnion
+
+namespace IsSegmentFrameLabel
+
+variable (hF : IsSegmentFrameLabel n r K p f)
+    (hK : IsMinimalStrictSet n r K) (hline : CoveredByLines K)
+    (hV : ‖V‖ = 1) (hδ : 0 < δ)
+    (hdir : ∀ v : ℂ, FrameShift n r p v → ‖v‖ < δ → (v / V).im = 0)
+
+include hF hK hline hV hδ hdir
+
+/-- Frames at a slightly larger radius preserve the extension and transport the
+label of its base point by their linear part. -/
+theorem exists_pos_transport_segmentCollar :
+    ∃ ε₀ > (0 : ℝ), ∀ ε ∈ Ioo 0 ε₀, ∃ s > r, ∀ x ∈ K, ∀ t : ℝ, |t| ≤ ε →
+      ∀ α y, y ∈ frameEndpoints n s (x + t • (f x * V)) α →
+        ∃ z ∈ K, f z = α * f x ∧ ∃ u : ℝ, |u| ≤ ε ∧ y = z + u • (f z * V) :=
+  (hF.isLabelledSegmentUnion hK hline hδ hdir).exists_pos_transport_segmentCollar
+    hK.order_ne_zero hV
 
 /-- Every sufficiently small extension along the labelled directions is invariant
 under the full action at some larger radius, and still covered by finitely many lines. -/
