@@ -105,19 +105,17 @@ private theorem finite_separation_aux (K : Submodule ℚ V) (P : V → Prop)
     have hgx : g x = 0 := hg hx
     simp [LinearMap.mem_ker, hfx, hgx]
 
-/-- If no nonnegative rational combination of half-widths has positive algebraic value,
-a common velocity moves every symmetric interval inward. -/
-theorem exists_negative_of_no_nonneg_combination [Fintype ι] (b : ι → ℝ)
-    (hb : ∀ i, 0 < b i)
-    (h : ∀ q : ι → ℚ, (∀ i, 0 ≤ q i) → 0 < ∑ i, q i • b i →
-      ¬ IsAlgebraic ℚ (∑ i, q i • b i)) :
-    ∃ D : ℝ →ₗ[ℚ] ℝ, (∀ x, IsAlgebraic ℚ x → D x = 0) ∧ ∀ i, D (b i) < 0 := by
+/-- If a rational subspace contains no positive nonnegative rational combination of a finite
+family of positive reals, a linear map vanishing on that subspace is negative on the family. -/
+theorem exists_negative_of_no_nonneg_combination_mem_submodule [Fintype ι]
+    (K : Submodule ℚ ℝ) (b : ι → ℝ) (hb : ∀ i, 0 < b i)
+    (h : ∀ q : ι → ℚ, (∀ i, 0 ≤ q i) → 0 < ∑ i, q i • b i → (∑ i, q i • b i) ∉ K) :
+    ∃ D : ℝ →ₗ[ℚ] ℝ, (∀ x ∈ K, D x = 0) ∧ ∀ i, D (b i) < 0 := by
   classical
-  let K := (algebraicClosure ℚ ℝ).toSubalgebra.toSubmodule
   let P (x : ℝ) := 0 < x ∧ ∃ q : ι → ℚ, (∀ i, 0 ≤ q i) ∧ (∑ i, q i • b i) = x
   have hK (x : ℝ) (hx : P x) : x ∉ K := by
     obtain ⟨hpos, q, hq, rfl⟩ := hx
-    exact fun ha ↦ h q hq hpos (mem_algebraicClosure_iff.mp ha)
+    exact h q hq hpos
   have hP (x y : ℝ) (hx : P x) (hy : P y) (a c : ℚ) (ha : 0 < a) (hc : 0 < c) :
       P (a • x + c • y) := by
     obtain ⟨hx, q, hq, rfl⟩ := hx
@@ -139,11 +137,23 @@ theorem exists_negative_of_no_nonneg_combination [Fintype ι] (b : ι → ℝ)
   obtain ⟨g, hg, hpos⟩ := finite_separation_aux K P hK hP hB.toFinset _ hB hp hspan
   refine ⟨-((Algebra.linearMap ℚ ℝ).comp g), ?_, ?_⟩
   · intro x hx
-    have hz : g x = 0 := hg (mem_algebraicClosure_iff.mpr hx)
+    have hz : g x = 0 := hg hx
     simp [hz]
   · intro i
     have hgi : 0 < g (b i) := hpos _ (mem_range_self i)
     simpa using neg_neg_of_pos (show (0 : ℝ) < (g (b i) : ℝ) by exact_mod_cast hgi)
+
+/-- If no nonnegative rational combination of half-widths has positive algebraic value,
+a common velocity moves every symmetric interval inward. -/
+theorem exists_negative_of_no_nonneg_combination [Fintype ι] (b : ι → ℝ)
+    (hb : ∀ i, 0 < b i)
+    (h : ∀ q : ι → ℚ, (∀ i, 0 ≤ q i) → 0 < ∑ i, q i • b i →
+      ¬ IsAlgebraic ℚ (∑ i, q i • b i)) :
+    ∃ D : ℝ →ₗ[ℚ] ℝ, (∀ x, IsAlgebraic ℚ x → D x = 0) ∧ ∀ i, D (b i) < 0 := by
+  let K := (algebraicClosure ℚ ℝ).toSubalgebra.toSubmodule
+  obtain ⟨D, hD, hneg⟩ := exists_negative_of_no_nonneg_combination_mem_submodule K b hb
+    fun q hq hpos hmem ↦ h q hq hpos (mem_algebraicClosure_iff.mp hmem)
+  exact ⟨D, fun x hx ↦ hD x (mem_algebraicClosure_iff.mpr hx), hneg⟩
 
 /-- When no rational-linear map vanishing on algebraic numbers makes all positive
 half-widths move inward, a convex combination has positive algebraic value. -/
