@@ -223,6 +223,109 @@ so closedness supplies the remaining targets. Larger radii follow from
 monotonicity on the union.
 [Independent review](proofs/referee-report-supercritical-large.md)
 
+## The overlap threshold is attained and persists
+
+For every admissible pair, each seed in the closed overlap has infinite
+orbit exactly when $r\ge U$. This includes seeds on either rim and seeds
+that enter the overlap as the radius grows. The union threshold is
+$T=\max(2,U)$. In particular $U=T$ if either order is at most six.
+[Threshold and comparison theorems](../TDCSG/Supercritical/OverlapMono.lean)
+
+The main step is persistence below radius two. Suppose every seed has
+infinite orbit in the overlap at $1<s<2$. The point between the centers
+at distance $s$ from the left center gives a necessary angular bound.
+If $s\cos(2\pi/m)<1$, the two single-turn cycles through that point can
+switch disks only at the original point. Their union then gives a finite
+orbit. Reversing left and right gives the same condition for order $n$.
+This also gives $U\ge\sec(2\pi/k)$ for $k\ge7$.
+[Axial obstruction](../TDCSG/Supercritical/OverlapAxial.lean) ·
+[Overlap proof guide](proofs/supercritical-overlap-mono.md)
+
+The angular bound guarantees that a nearest rotation power can take a
+point on the old rim into the old overlap. Its angular error is at most
+half a step. At radius $r\ge s$, a seed close to
+the left center can be moved at most $r-s$ into the old overlap by
+projecting toward the right center. For the remaining seeds, project
+onto the old left rim and rotate the projected point into the old
+overlap. Applying the same rotation to the original seed is legal at
+$r$ and preserves their distance, which is at most $r-s$. Every orbit
+path from the point in the old overlap can then be replayed from the
+nearby point at radius $r$. The offset has only finitely many possible
+orientations, because each path's linear part is a root of unity of
+order dividing $\operatorname{lcm}(m,n)$. A finite new orbit would
+therefore give only finitely many possible old endpoints. When the old
+radius is at least two, persistence follows from the union theorem.
+[Geometric reduction](../TDCSG/Supercritical/OverlapMono.lean) ·
+[Replay with the full radius margin](../TDCSG/Supercritical/OverlapReplay.lean)
+
+## The thresholds approach tangency at an inverse-square rate
+
+For $k\ge110$ the bounds are uniform in the two orders.
+
+$$
+1+\frac{2}{k^2}\le \sec(\pi/k)<F\le U
+\le \sqrt{1+\frac{40000}{k^2}}\le 1+\frac{20000}{k^2},
+\qquad U\ge\sec(2\pi/k).
+$$
+
+Thus both $F-1$ and $U-1$ have order $k^{-2}$ even if one order grows much
+faster than the other. At or below $\sec(\pi/k)$, a nonidentity power of
+the turn of order $k$ can return to the overlap only at a lens corner.
+Every orbit that meets the overlap is then contained in finitely many
+rotation cycles, including at equality. Attainment of $F$ makes the
+lower bound on it strict.
+[Explicit estimates and asymptotics](../TDCSG/Supercritical/QuadraticBounds.lean) ·
+[Closed-lens proof](proofs/supercritical-quadratic.md#why-the-lower-endpoint-is-strict)
+
+For the upper bound write $H=r^2-1$. At $1<r\le2$ with
+$H\ge40000/k^2$, two turns take each overlap seed into the closed rectangle
+
+$$
+Q=\{z:|\operatorname{Re}z|\le H/8,\quad
+       |\operatorname{Im}z|\le\sqrt H/8\}.
+$$
+
+The squared distances to the two centers sum to $2(|z|^2+1)$. This
+identity keeps the first turn's error in the squared distance to the
+opposite center of order $H$, making the second turn legal. Within a
+neighborhood of $Q$, a turn changes the real coordinate by at most a
+constant times $H$ and the norm by at most a constant times $\sqrt H$.
+These estimates
+keep the paths implementing the four translations inside both disks.
+Every seed in $Q$ approximates all of $Q$, including the corners. At
+$(m,n)=(200,201)$ and $r=\sqrt 2$, the quadratic bound holds with equality
+and every closed-overlap seed has infinite orbit.
+[Two-turn entry](proofs/supercritical-quadratic.md#reaching-the-thin-rectangle) ·
+[Local density](proofs/supercritical-quadratic-local.md)
+
+## The common closure of the infinite orbits
+
+The **active core** is the union of the rotated copies of the closed
+overlap obtained by taking powers about either center separately. It is
+compact and invariant. A seed belongs to it exactly when its orbit meets
+the overlap. Outside the core a seed in a disk traces its single rotation
+cycle, and a seed outside both disks is fixed. For an admissible pair at
+$r\ge U$, membership in the active core is equivalent to infinitude.
+[Active core and its orbit formulas](../TDCSG/Supercritical/ActiveCore.lean) ·
+[Infinitude on the core](../TDCSG/Supercritical/ActiveCoreDensity.lean)
+
+When $k\ge110$ and
+
+$$
+r\ge\min\left(1+\frac{110}{k},\sqrt{1+\frac{40000}{k^2}}\right),
+$$
+
+every orbit from the active core has closure equal to the whole core.
+The proof uses the central ball or rectangle as a common reachable
+region. A dense set of overlap targets avoids all rim contacts along
+its orbit, so those targets can reach the region at a slightly smaller
+radius. Their paths reverse on the orbit closure. Continuity of the
+full-plane rotations then recovers all the rotated copies of the
+closed overlap. From radius two the active core is the entire closed
+union. Both sufficient bounds include equality.
+[Active core proof guide](proofs/supercritical-active-core.md) ·
+[Independent review](proofs/referee-report-supercritical-scale.md)
+
 ## Rescaling, spin parameters and the universal representation
 
 For distinct physical centers $a,b$ at distance $d$, normalize a physical radius
@@ -263,15 +366,17 @@ gives the distinct values $R$ and $S$ above.
 1. For the remaining admissible orders, does one orbit become dense at $T$
    itself? Does every orbit? Both questions are settled for $(5,5)$ and
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
-2. Which admissible pairs have $U<2$, and at which radii below two does
-   every overlap seed have infinite orbit? For $k\ge111$ the range
-   $1+110/k\le r<2$ works. The overlap condition
-   [attains its own infimum](../TDCSG/Supercritical/Domains.lean#L278).
-   The exact value of $U$, the radii between $U$ and the sufficient bound,
-   and the remaining pairs are open here.
-3. For which other orders is the first extra contact of the two regular polygons
-   the exact threshold? A natural test is to seek a finite triangle cover reaching
-   a region of known density.
+2. What are the exact values of $U$? For $k\ge111$ we have $U<2$, and
+   if either order is at most six then $U=T\ge2$. The threshold criterion
+   leaves the mixed pairs with $7\le k\le110$ to be determined wherever
+   the available bounds allow both cases.
+3. What are the leading inverse-square constants for $F-1$ and $U-1$
+   as the orders grow, and how do they depend on the ratio of the orders?
+4. Does every infinite orbit have closure equal to the active core at
+   $U$ itself and throughout the range from $U$ to the sufficient density
+   bound? For particular orders, the first further contact of the rotation
+   polygons gives a candidate radius to test by looking for paths to a
+   region of known density.
 
 ## Local verification
 
@@ -290,6 +395,9 @@ records additional checks, including empty and tangent overlaps.
 The [large-order referee report](proofs/referee-report-supercritical-large.md)
 records verification through `import TDCSG`, including radius two and
 the endpoint of the sufficient overlap range.
+The [scale and overlap referee report](proofs/referee-report-supercritical-scale.md)
+records the integrated downstream checks and independent kernel replay for the
+inverse-square bounds, active core and exact overlap criterion.
 The checks concern the local Lean library.
 The published blueprint and the comparator challenge track their own revisions
 and statements.

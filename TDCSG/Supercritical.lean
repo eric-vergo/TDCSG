@@ -1,9 +1,11 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 module
 
+public import TDCSG.Supercritical.ActiveCore
+public import TDCSG.Supercritical.ActiveCoreDensity
 public import TDCSG.Supercritical.Basic
 public import TDCSG.Supercritical.ChordGeometry
 public import TDCSG.Supercritical.ContractionAngle
@@ -26,11 +28,20 @@ public import TDCSG.Supercritical.FiveTriangle
 public import TDCSG.Supercritical.FrontierChords
 public import TDCSG.Supercritical.FrontierDirection
 public import TDCSG.Supercritical.LargeOverlap
+public import TDCSG.Supercritical.LargeOverlapGeometry
 public import TDCSG.Supercritical.LocalShifts
 public import TDCSG.Supercritical.Midpoints
 public import TDCSG.Supercritical.Necklace
 public import TDCSG.Supercritical.Obstructions
 public import TDCSG.Supercritical.OtherOrders
+public import TDCSG.Supercritical.OverlapAxial
+public import TDCSG.Supercritical.OverlapMono
+public import TDCSG.Supercritical.OverlapReplay
+public import TDCSG.Supercritical.QuadraticBounds
+public import TDCSG.Supercritical.QuadraticEntry
+public import TDCSG.Supercritical.QuadraticLocal
+public import TDCSG.Supercritical.QuadraticLower
+public import TDCSG.Supercritical.QuadraticOverlap
 public import TDCSG.Supercritical.Stability
 public import TDCSG.Supercritical.Thresholds
 public import TDCSG.Supercritical.TranslationContraction

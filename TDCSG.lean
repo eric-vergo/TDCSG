@@ -174,6 +174,7 @@ public import TDCSG.CriticalRadius.QuarticLines
 public import TDCSG.CriticalRadius.QuarticReturns
 public import TDCSG.CriticalRadius.RadiusDegree
 public import TDCSG.CriticalRadius.RadiusField
+public import TDCSG.CriticalRadius.RadiusLens
 public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.RayFork
 public import TDCSG.CriticalRadius.RayItinerary
