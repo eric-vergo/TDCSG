@@ -130,8 +130,14 @@ use the free vector space on the five phase labels, with independent
 formal basis vectors $e_a$. A selected arrow of slope $\zeta^k$ imposes
 $a_y-a_x=-k$. Consistent equations give an affine coset of a finite
 abelian code. The [Gaussian cut formula](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6481-L6525)
-computes its spectral value by averaging integrated binary logarithms
-of matrix ranks over Gaussian directions and threshold cuts. Here a
+gives the spectral value
+
+$$
+ \frac{\sqrt{2\pi}}{2}\,\mathbb E_{g\sim N(0,I_2)}
+ \int_{\mathbb R}\log_2 r(\{x:g\cdot x>t\})\,dt,
+$$
+
+where $r(U)$ is the matrix rank across the cut $U,F\setminus U$. Here a
 particular solution merely relabels the bases, leaving one common
 five-valued index per connected component. A [primitive corner loop](../TDCSG/Continuation/Holonomy.lean)
 makes the equations inconsistent, giving the zero tensor. A richer
