@@ -131,7 +131,8 @@ def usage : String :=
   "  tdcsg-orbit info -n N\n" ++
   "  tdcsg-orbit --selftest\n" ++
   "SPEC: touch | closed | r1 | fund, optionally followed by +q or -q; re:b0,b1,...;\n" ++
-  "      pow:c0,c1,...; or a rational q (7, -3/4, 1.0362, 2.5e-7)\n" ++
+  "      pow:c0,c1,...; or a rational q (7, 3/4, 1.0362, 2.5e-7; exponent at most 1000)\n" ++
+  "      a squared radius (--r2, --lo, --hi, --from, --upto, --rc) and --r must be >= 0\n" ++
   "P:    0 | a0 | b0 | zeta:k | pow:c0,c1,...   (orbit and thresholds: --scale M for P / M)\n"
 
 /-- Set up the ring for `-n`. -/
@@ -228,13 +229,13 @@ def cmdThresholds (a : Args) : IO Unit := do
   if scale == 0 then throw <| IO.userError "--scale must be positive"
   let lines := (a.get? "--format").getD "text" == "lines"
   let upto ← match a.get? "--upto" with
-    | some s => some <$> orThrow (parseReal F s)
+    | some s => some <$> orThrow (parseRadiusSqSpec F s)
     | none => pure none
   let start2 ← match a.get? "--from" with
-    | some s => some <$> orThrow (parseReal F s)
+    | some s => some <$> orThrow (parseRadiusSqSpec F s)
     | none => pure none
   let rc ← match a.get? "--rc" with
-    | some s => some <$> orThrow (parseReal F s)
+    | some s => some <$> orThrow (parseRadiusSqSpec F s)
     | none => pure none
   let unit ← match a.get? "--unit" with
     | some s => some <$> orThrow (parseReal F s)
@@ -300,15 +301,15 @@ def cmdThresholds (a : Args) : IO Unit := do
     IO.println s!"initial orbit size {res.initialSize}; {res.thresholds.size} thresholds; stopped: {res.stopReason}; {fmtFloat secs 4} s"
     IO.println s!"decisions: {res.stats.filter} by float filter, {res.stats.exact} exact, {res.stats.boundary} on a boundary circle"
 
-/-- Parse an optional real-element option. -/
-def optReal (F : CycField) (a : Args) (k : String) : IO (Option RadiusSq) :=
+/-- Parse an optional squared-radius option (`parseRadiusSqSpec`). -/
+def optRadiusSq (F : CycField) (a : Args) (k : String) : IO (Option RadiusSq) :=
   match a.get? k with
-  | some s => some <$> orThrow (parseReal F s)
+  | some s => some <$> orThrow (parseRadiusSqSpec F s)
   | none => pure none
 
-/-- A required real-element option. -/
-def reqReal (F : CycField) (a : Args) (k : String) : IO RadiusSq := do
-  match ← optReal F a k with
+/-- A required squared-radius option (`parseRadiusSqSpec`). -/
+def reqRadiusSq (F : CycField) (a : Args) (k : String) : IO RadiusSq := do
+  match ← optRadiusSq F a k with
   | some x => pure x
   | none => throw <| IO.userError s!"missing {k}"
 
@@ -431,8 +432,8 @@ def cmdGroup (a : Args) : IO Unit := do
 /-- The `events` command: merged thresholds of the lens family. -/
 def cmdEvents (a : Args) : IO Unit := do
   let F ← getField a
-  let lo ← reqReal F a "--lo"
-  let upto ← reqReal F a "--upto"
+  let lo ← reqRadiusSq F a "--lo"
+  let upto ← reqRadiusSq F a "--upto"
   let B ← a.nat "--lens-B" 1
   let cap ← a.nat "--cap" 100000
   let fam ← lensFamily F B upto
@@ -452,8 +453,8 @@ def cmdEvents (a : Args) : IO Unit := do
 rational squared radius in each interval between consecutive thresholds. -/
 def cmdGap (a : Args) : IO Unit := do
   let F ← getField a
-  let lo ← reqReal F a "--lo"
-  let hi ← reqReal F a "--hi"
+  let lo ← reqRadiusSq F a "--lo"
+  let hi ← reqRadiusSq F a "--hi"
   let B ← a.nat "--lens-B" 1
   let cap ← a.nat "--cap" 100000
   let maxI ← a.nat "--max-intervals" 1000000
@@ -572,8 +573,8 @@ vertex. -/
 def cmdArrangement (a : Args) : IO Unit := do
   let F ← getField a
   let r2 ← orThrow (parseRadiusSq F (a.get? "--r2") (a.get? "--r"))
-  let lo ← reqReal F a "--lo"
-  let hi ← reqReal F a "--hi"
+  let lo ← reqRadiusSq F a "--lo"
+  let hi ← reqRadiusSq F a "--hi"
   let samples ← groupSamples F a hi
   let germs ← germsOf F r2 samples (← a.nat "--orbit-cap" 200000)
   let cands ← eventCandidates F germs lo hi
@@ -606,8 +607,8 @@ candidate event from the centres of its germs, and recompute the group at a rati
 interval as a consistency check. -/
 def cmdWalk (a : Args) : IO Unit := do
   let F ← getField a
-  let lo ← reqReal F a "--lo"
-  let hi ← reqReal F a "--hi"
+  let lo ← reqRadiusSq F a "--lo"
+  let hi ← reqRadiusSq F a "--hi"
   let maxSteps ← a.nat "--max-steps" 1000
   let eps : Rat := (parseRat ((a.get? "--eps").getD "1e-9")).getD (1 / 10 ^ 9)
   let δq := (parseRat ((a.get? "--fix-delta").getD "1e-11")).getD (1 / 10 ^ 11)
@@ -660,10 +661,7 @@ def cmdCertify (a : Args) : IO UInt32 := do
       maxSeconds := ← a.nat "--max-seconds" 0, progress := ← a.nat "--progress" 0 }
   let r2s := showReal F r2
   let r2v := F.realToSci r2.num r2.den 17
-  let specS := if spec.isEmpty then "" else s!" ({spec})"
-  let comment := #[s!"n = {F.n}, r² = {r2s} ≈ {r2v}{specS}",
-    "arcs run counterclockwise; symbol (e, ±) on the circle about c is the intersection point",
-    "c + (d/2)(1 ± i h), d = e - c, h = sqrt(4 r²/|d|² - 1); coefficients in 1, ζ, …, ζ^(φ(n)-1)"]
+  let comment := certificateComment F r2 spec
   IO.println s!"certify: n = {F.n}, r² = {r2s} ≈ {r2v}"
   let o ← certify F r2 opts comment
   let res := o.result
@@ -793,11 +791,7 @@ def cmdCertifyRelative (a : Args) : IO UInt32 := do
       maxSeconds := ← a.nat "--max-seconds" 0, progress := ← a.nat "--progress" 0 }
   let r2s := showReal F r2
   let r2v := F.realToSci r2.num r2.den 17
-  let specS := if spec.isEmpty then "" else s!" ({spec})"
-  let comment := #[s!"relative certificate: n = {F.n}, r² = {r2s} ≈ {r2v}{specS}, \
-      window shape {elemToString w}",
-    "arcs run counterclockwise; symbol (e, ±) on the circle about c is the intersection point",
-    "c + (d/2)(1 ± i h), d = e - c, h = sqrt(4 r²/|d|² - 1); coefficients in 1, ζ, …, ζ^(φ(n)-1)"]
+  let comment := relativeCertificateComment F r2 spec (elemToString w)
   IO.println s!"certify-relative: n = {F.n}, r² = {r2s} ≈ {r2v}, window {elemToString w}"
   let sym := a.flags.contains "--symmetric"
   let o ← certifyRelative F r2 w opts comment sym ((a.get? "--out").map (⟨·⟩))
