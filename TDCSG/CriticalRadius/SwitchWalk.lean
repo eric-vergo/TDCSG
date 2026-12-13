@@ -80,6 +80,17 @@ theorem SwitchWalk.exists_injective_walk {α : Type*} {R : α → α → Prop} {
 
 open CosetWalk (DiskCenter switch_eval_mem_orbit)
 
+/-- An active pair of pulled-back and physical disk centres within the given coset cover. -/
+def SwitchWalk.CosetVertex (p : ℂ) (r : ℝ) (A : Finset ℂ) (H : AddSubgroup ℂ)
+    (v : ℂ × ℂ) : Prop :=
+  dist p v.1 ≤ r ∧ v.2 ∈ DiskCenter ∧ ∃ b ∈ A, v.1 - b ∈ H
+
+/-- The switch relation on active pairs within the given coset cover. -/
+def SwitchWalk.cosetAdj (n : ℕ) (p : ℂ) (r : ℝ) (A : Finset ℂ) (H : AddSubgroup ℂ)
+    (v w : ℂ × ℂ) : Prop :=
+  CosetVertex p r A H v ∧ CosetVertex p r A H w ∧
+    ∃ k : ℕ, Letter.factor n .a ^ k * (w.1 - v.1) = w.2 - v.2
+
 private abbrev SwitchVertex (p : ℂ) (r : ℝ) :=
   {a : ℂ // dist p a ≤ r} × DiskCenter
 

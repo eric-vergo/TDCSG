@@ -23,18 +23,10 @@ open scoped Real
 namespace TDCSG.CriticalRadius
 
 open CosetWalk (DiskCenter)
-
-private def CosetSwitchVertex (p : ℂ) (r : ℝ) (A : Finset ℂ) (H : AddSubgroup ℂ)
-    (v : ℂ × ℂ) : Prop :=
-  dist p v.1 ≤ r ∧ v.2 ∈ DiskCenter ∧ ∃ b ∈ A, v.1 - b ∈ H
-
-private def cosetSwitchAdj (n : ℕ) (p : ℂ) (r : ℝ) (A : Finset ℂ) (H : AddSubgroup ℂ)
-    (v w : ℂ × ℂ) : Prop :=
-  CosetSwitchVertex p r A H v ∧ CosetSwitchVertex p r A H w ∧
-    ∃ k : ℕ, Letter.factor n .a ^ k * (w.1 - v.1) = w.2 - v.2
+open SwitchWalk (CosetVertex cosetAdj)
 
 private instance {n : ℕ} {p : ℂ} {r : ℝ} {A : Finset ℂ} {H : AddSubgroup ℂ} :
-    Std.Symm (cosetSwitchAdj n p r A H) where
+    Std.Symm (cosetAdj n p r A H) where
   symm v w := by
     rintro ⟨hv, hw, k, hk⟩
     refine ⟨hw, hv, k, ?_⟩
@@ -42,7 +34,7 @@ private instance {n : ℕ} {p : ℂ} {r : ℝ} {A : Finset ℂ} {H : AddSubgroup
 
 private theorem cosetSwitchVertex_sub {p a c x : ℂ} {s r : ℝ} {A : Finset ℂ}
     {H : AddSubgroup ℂ} (hA : a ∈ A) (ha : dist p a ≤ s) (hc : c ∈ DiskCenter)
-    (hx : x ∈ H) (hxnorm : ‖x‖ ≤ r - s) : CosetSwitchVertex p r A H (a - x, c) := by
+    (hx : x ∈ H) (hxnorm : ‖x‖ ≤ r - s) : CosetVertex p r A H (a - x, c) := by
   refine ⟨?_, hc, a, hA, ?_⟩
   · have hdist : dist a (a - x) = ‖x‖ := by rw [dist_eq_norm, sub_sub_cancel]
     calc
@@ -59,7 +51,7 @@ private theorem exists_coset_switch_path_of_reachableFrame {n : ℕ} {p : ℂ} {
     ∃ (a c : ℂ) (k : ℕ) (A : Finset ℂ), a ∈ A ∧ c ∈ DiskCenter ∧ dist p a ≤ s ∧
       Letter.factor n .a ^ k = f.1 ∧ c - f.1 * a = f.2 ∧
       ∀ ⦃B : Finset ℂ⦄, A ⊆ B → ∀ ⦃x : ℂ⦄, x ∈ H → ‖x‖ ≤ r - s →
-        ReflTransGen (cosetSwitchAdj n p r B H) (↑c₀ - x, ↑c₀) (a - x, c) := by
+        ReflTransGen (cosetAdj n p r B H) (↑c₀ - x, ↑c₀) (a - x, c) := by
   classical
   let q := Letter.factor n .a
   induction hf with
@@ -99,7 +91,7 @@ private theorem exists_coset_switch_path_of_frameShift {n : ℕ} {p δ : ℂ} {s
     (hδ : FrameShift n s p δ) (hδH : δ ∈ H) :
     ∃ A : Finset ℂ, ∀ ⦃B : Finset ℂ⦄, A ⊆ B → ∀ ⦃x : ℂ⦄, x ∈ H →
       ‖x‖ ≤ r - s → ‖x + δ‖ ≤ r - s →
-      ReflTransGen (cosetSwitchAdj n p r B H) (↑c₀ - x, ↑c₀) (↑c₀ - (x + δ), ↑c₀) := by
+      ReflTransGen (cosetAdj n p r B H) (↑c₀ - x, ↑c₀) (↑c₀ - (x + δ), ↑c₀) := by
   classical
   obtain ⟨u, b, h₁, h₂⟩ := hδ
   obtain ⟨a₁, c₁, k₁, A₁, hA₁, hc₁, ha₁, hk₁, hb₁, hp₁⟩ :=
@@ -144,7 +136,7 @@ theorem exists_infinite_switch_walk_with_finite_coset_cover_of_criticalRadius_lt
     (H.neg_mem hwH)
   obtain ⟨Ad, hpathd⟩ := exists_coset_switch_path_of_frameShift (r := r) hc₀ ht.shift_d hdH
   let A := Av ∪ Aw ∪ Ad
-  let S := cosetSwitchAdj n p r A H
+  let S := cosetAdj n p r A H
   let start (x : ℂ) : ℂ × ℂ := (↑c₀ - x, ↑c₀)
   let P : Set ℂ := {x | x ∈ H ∧ ReflTransGen S (start 0) (start x)}
   have hP : P.Infinite := by

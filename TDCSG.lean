@@ -129,6 +129,7 @@ public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.Ten
 public import TDCSG.CriticalRadius.ThreeReflections
+public import TDCSG.CriticalRadius.TransverseCompression
 public import TDCSG.CriticalRadius.TransverseContacts
 public import TDCSG.CriticalRadius.TransverseCosets
 public import TDCSG.CriticalRadius.TransverseLineStrip
