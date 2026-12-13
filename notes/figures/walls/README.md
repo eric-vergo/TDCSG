@@ -155,17 +155,17 @@ with its own budget. [Cycle review](../../proofs/referee-report-walls-cycle.md)
 ![Recovered unit rhombs at observer 9 beside the points selected by the even, odd and closed boundary rules](06-penrose.svg)
 
 At observer $9$, normalize every observable center $x$ at stage $k$
-to $(x-9)/(2	au^k)$ and use $2F_{k+2}$ switches. Let $W_k$ be the full
-uncolored observation and $A_k=W_kcap W_{k+2}$. For either $A_k$
-or $A_{k+1}$, keep each center $z$ with all five points $z-zeta^i$
+to $(x-9)/(2\tau^k)$ and use $2F_{k+2}$ switches. Let $W_k$ be the full
+uncolored observation and $A_k=W_k\cap W_{k+2}$. For either $A_k$
+or $A_{k+1}$, keep each center $z$ with all five points $z-\zeta^i$
 in the intersection. Writing this operation as $Y$, take the union
-$Y(A_k)cup	au Y(A_{k+1})cup(-	au)Y(A_k)cup(-1)Y(A_{k+1})$.
+$Y(A_k)\cup\tau Y(A_{k+1})\cup(-\tau)Y(A_k)\cup(-1)Y(A_{k+1})$.
 The [Penrose recovery theorem](../../proofs/walls-observer-penrose.md)
 identifies the bounded patches for all sufficiently late stages.
 
 The dark panel uses observations 12–15 and shows the 246 recovered
 vertices in the closed radius-eight disk. Draw a unit rhomb when all
-four corners $v,v+zeta^i,v+zeta^j,v+zeta^i+zeta^j$ are present.
+four corners $v,v+\zeta^i,v+\zeta^j,v+\zeta^i+\zeta^j$ are present.
 There are 65 thin rhombs with acute angle 36° and 125 thick rhombs
 with acute angle 72°. Exact separation tests check that their interiors
 are disjoint in this patch. Near the observation boundary, a vertex can
@@ -182,9 +182,9 @@ pattern or a global tiling proof.
 
 **Independent window comparison.** The generator recovers vertices
 starting at each of stages 12 through 15. It enumerates both finite
-observation families in radius 14, sufficient since $8arphi+1<14$.
+observation families in radius 14, sufficient since $8\varphi+1<14$.
 For a normalized point $P(b)/5$, the two length tests use
-$T^kb+5Omega$ and $T^kb+4Omega$, with the respective congruences
+$T^kb+5\Omega$ and $T^kb+4\Omega$, with the respective congruences
 ensuring that all coordinates are divisible by five. The length bound
 gives $|P^*(b)|/5\le2\varphi+5\varphi^{-k}<4$. The residue classes
 allow $b=5a+h\Omega$ with $|h|\le2$, so it is enough to enumerate
@@ -192,7 +192,7 @@ $|P(a)|\le16$ and $|P^*(a)|\le6$. It intersects the actual uncolored
 observations before applying the five-neighbor test.
 
 Separately, it tests the supporting lines of the windows
-$K,-arphi K,arphi K,-K$ on weights $1,2,-2,-1$, where $K$ is the
+$K,-\varphi K,\varphi K,-K$ on weights $1,2,-2,-1$, where $K$ is the
 convex hull of the fifth roots. The internal test adds $1/101$ for even
 starts and $-1/101$ for odd starts. Both signs give nonsingular windows.
 At radius eight, the two enumerations agree in all four comparisons.
