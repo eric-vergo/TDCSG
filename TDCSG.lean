@@ -192,12 +192,16 @@ public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.SeedNeighborhood
 public import TDCSG.CriticalRadius.SeedThreshold
 public import TDCSG.CriticalRadius.SegmentAction
+public import TDCSG.CriticalRadius.SegmentAtlas
 public import TDCSG.CriticalRadius.SegmentAttainment
 public import TDCSG.CriticalRadius.SegmentBranch
+public import TDCSG.CriticalRadius.SegmentChart
 public import TDCSG.CriticalRadius.SegmentClip
 public import TDCSG.CriticalRadius.SegmentCollar
 public import TDCSG.CriticalRadius.SegmentEntry
 public import TDCSG.CriticalRadius.SegmentFrameLabel
+public import TDCSG.CriticalRadius.SegmentHeight
+public import TDCSG.CriticalRadius.SegmentLevels
 public import TDCSG.CriticalRadius.SegmentRigidity
 public import TDCSG.CriticalRadius.SegmentSeed
 public import TDCSG.CriticalRadius.SegmentTrap

@@ -638,33 +638,16 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    linear relation in the transcendental $h$, so first $k$ and then
    the contact separation $|c-d|$ should be common to all bends.
 
-   **Uniform trapping near a rigid minimal set.** The
-   [segment invariance theorem](segment-invariance.md) gives full invariance,
-   a common supercritical line cover and uniform spin return restrictions
-   from points of a rigid set $K$. Three or more supported heights force this
-   case at a transcendental critical radius. Extend these bounds to seeds
-   near $K$ by [transferring each frame](../TDCSG/Family/FrameReturn.lean)
-   to a nearby point of $K$ at a slightly larger radius. The return
-   displacement changes by at most twice the distance between the seeds,
-   and the endpoint changes by one of finitely many rotations of their
-   difference. This gives a route to uniform spin restrictions and
-   finite line covers for individual nearby seeds.
-
-   A stronger goal is a continuous function constant along nearby orbits.
-   On each segment, the label $f$ and the height
-   $g(x)=\operatorname{Im}(x/(f(x)V))$ are constant. Distinct pairs of
-   values occur on disjoint compact sets. For $y$ sufficiently close to $K$,
-   extend $f$ and $g$ by their value at a nearby point of $K$ and put
-   $H(y)=\operatorname{Im}(y/(f(y)V))-g(y)$. This function is continuous
-   and affine wherever the extended values of $f$ and $g$ are fixed.
-   Use the extended segments and frame transfer to show that every frame
-   at some $s>R$ starting sufficiently near $K$ preserves $H$ and
-   multiplies $f$ by its frame factor. The points reachable by strict
-   words at $s$ from this smaller neighborhood would then form an open
-   set preserved by full moves at each $t<s$. Each level set of $H$ there
-   would lie on finitely many lines because $f$ and $g$ take finitely many
-   values. If every minimal set is rigid, can compactness give a common
-   larger radius on a set of seeds covered by these neighborhoods?
+   **Uniform trapping near a rigid minimal set.** Each rigid minimal
+   set has an [open invariant neighborhood](segment-invariance.md#open-invariant-neighborhoods)
+   at a larger radius. It carries a continuous transverse displacement
+   preserved by the moves, and each level lies on finitely many lines.
+   If every critical minimal strict set is rigid, compactness gives
+   a [finite family of charts at one larger radius](segment-invariance.md#a-common-radius-for-all-infinite-seeds)
+   covering every seed with an infinite orbit there. This gives uniform
+   line-count and spin return bounds. Can the chart structure force an
+   algebraic point, or a point of odd degree in a larger orbit closure?
+   Can the boundary-pair case admit the same global trapping?
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
