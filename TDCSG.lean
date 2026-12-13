@@ -117,8 +117,13 @@ public import TDCSG.CriticalRadius.LocalEscape
 public import TDCSG.CriticalRadius.MandatoryDetours
 public import TDCSG.CriticalRadius.MandatoryHeights
 public import TDCSG.CriticalRadius.MandatorySigns
+public import TDCSG.CriticalRadius.MinimalAvoidance
 public import TDCSG.CriticalRadius.MinimalBoundary
 public import TDCSG.CriticalRadius.MinimalInterior
+public import TDCSG.CriticalRadius.MinimalInteriorIsolation
+public import TDCSG.CriticalRadius.MinimalInteriorWords
+public import TDCSG.CriticalRadius.MinimalLargeOrbits
+public import TDCSG.CriticalRadius.MinimalMoving
 public import TDCSG.CriticalRadius.MinimalRay
 public import TDCSG.CriticalRadius.MinimalStrict
 public import TDCSG.CriticalRadius.Nonempty
