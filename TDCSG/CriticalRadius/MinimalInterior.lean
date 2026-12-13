@@ -141,18 +141,23 @@ theorem finite_orbit_inter_finite_strictOrbit (hn : n ≠ 0) (hp : (orbit n n r 
     have hyfin : (strictOrbit n r y).Finite := (strictOrbit_eq_of_mem hxy) ▸ hxfin
     exact mem_iUnion₂.2 ⟨y, ⟨hy, hyfin⟩, hxy⟩
 
+/-- From each of its points, a minimal strict set permits a path to an infinite strict orbit. -/
+theorem IsMinimalStrictSet.exists_infinite_strictOrbit_mem_restrictedOrbit
+    (hK : IsMinimalStrictSet n r K) (hp : p ∈ K) :
+    ∃ x ∈ restrictedOrbit n r K p, (strictOrbit n r x).Infinite := by
+  by_contra! hfinite
+  apply hK.infinite_restrictedOrbit hp
+  exact (finite_orbit_inter_finite_strictOrbit hK.order_ne_zero (hK.infinite p hp)).subset
+    fun x hx ↦ ⟨restrictedOrbit_subset_orbit n r K p hx, hfinite x hx⟩
+
 /-- Every point of a minimal strict set with nonempty interior can reach the interior by full
 moves. -/
 theorem IsMinimalStrictSet.exists_mem_interior_of_mem
     (hK : IsMinimalStrictSet n r K) (hInt : (interior K).Nonempty) (hp : p ∈ K) :
     (orbit n n r r p ∩ interior K).Nonempty := by
-  by_contra h
-  apply hK.infinite_restrictedOrbit hp
-  refine (finite_orbit_inter_finite_strictOrbit hK.order_ne_zero (hK.infinite p hp)).subset ?_
-  intro x hx
-  have hxO := restrictedOrbit_subset_orbit n r K p hx
-  refine ⟨hxO, not_infinite.1 fun hinf ↦ h ⟨x, hxO, ?_⟩⟩
-  exact hK.mem_interior_of_infinite_strictOrbit hInt (RestrictedReach.mem hx) hinf
+  obtain ⟨x, hx, hinf⟩ := hK.exists_infinite_strictOrbit_mem_restrictedOrbit hp
+  exact ⟨x, restrictedOrbit_subset_orbit n r K p hx,
+    hK.mem_interior_of_infinite_strictOrbit hInt (RestrictedReach.mem hx) hinf⟩
 
 /-- At a transcendental radius, a minimal strict set with nonempty interior is invariant under
 full moves. -/
