@@ -93,7 +93,9 @@ and west $k$ steps realizes the same global vertical translation for every
 $k$. At the origin its cost tends to one. A word of cost at most one
 preserves the second coordinate, so both the map and endpoint infima
 are missed. This example concerns the general system of isometries.
-It leaves open whether a disk motion can miss its infimum.
+The [disk tangency examples](continuation-tangency.md) give missed
+infima with an infinite-order rotation or with reflections. The case
+of two finite-order disk rotations remains open.
 
 ## The two ranges of fullness
 
@@ -160,7 +162,10 @@ Thus for represented $g≠\mathrm{id}$ the strict domain is exactly
 $Ω_r\cap g^{-1}Ω_r$ and the closed domain exactly $K_r\cap g^{-1}K_r$.
 At the [fivefold threshold](continuation-five.md) the closed conclusion
 still holds. The strict construction there applies when both endpoints
-avoid the exceptional eight points. An independent large-radius argument
+avoid the exceptional eight points. When both lie in that set,
+[inserting a primitive loop](continuation-exact.md) gives the prescribed
+slope. Exactly one endpoint in the set rules out strict realization.
+An independent large-radius argument
 in [AttainmentUpper](../../TDCSG/Continuation/AttainmentUpper.lean)
 uses integral combinations of the basic translation vectors and proves
 the closed conclusion for $n≥4$, $r≥8n+21$, without admissibility.

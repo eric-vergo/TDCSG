@@ -106,8 +106,10 @@ completeness condition coincide. Neither an identity of invariant functions
 nor a common value at one point supplies a legal intervening word.
 For n = 5 the analytic threshold √5 − 1, first infinite threshold
 √(3 + φ), and universal closed density threshold 2√(4 − √5)
-illustrate the distinction. The analytic result is cited from the project's
-proof note. This review does not recheck all the hypotheses of that proof.
+illustrate the distinction. The [Lean rigidity theorem](../TDCSG/Continuation/AnalyticRigidity.lean)
+proves constancy above the secant bound for real analytic invariants,
+including harmonic and holomorphic functions. The converse uses the
+written quotient construction in the analytic-radius note.
 
 ## The quantitative analogue
 
@@ -131,6 +133,7 @@ radii. Their [supplement](https://archive.bridgesmathart.org/2023/bridges2023_Su
 provides additional background. Their radius for infinitude of the group
 is distinct from the infimum for a prescribed motion at a prescribed seed.
 The fivefold contact separates even the two endpoint conventions for a
-single turn. The next useful comparison is to classify the radii at which
-the strict pseudogroup satisfies the uniform extension property, first
-on the open union and then on smaller invariant regions.
+single turn. The [classification](algebraic-continuation.md)
+determines the full range of uniform extension on the open union at
+equal orders five and at least seven. Smaller invariant regions and
+mixed orders remain [research directions](continuation-directions.md).

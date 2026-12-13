@@ -25,6 +25,18 @@ and the [exact Lean statement](TDCSG/Supercritical/FiveEndpoint.lean#L40).
 These results are verified in this checkout. The published blueprint covers the first
 critical radius. The independent challenge below tests group finiteness.
 
+## When a prescribed motion extends
+
+Fix a product of rotations and vary its starting point, keeping both endpoints
+in the open disks. Can you keep executing the same motion by changing the word
+of strictly interior turns? For equal orders $n=5$ or $n\ge7$, every motion
+extends throughout each connected overlap it meets exactly when
+$r\le\sec(\pi/n)$ or $r>T$, where $T$ is the first positive radius at which
+every orbit in the closed disks is infinite. At the fivefold upper endpoint,
+eight points account for every missing motion with interior endpoints.
+
+[Read the paper](notes/algebraic-continuation.md) · [Inspect the classification](TDCSG/Continuation/FullClassification.lean) · [Explore the open questions](notes/continuation-directions.md)
+
 ## Reproduce the independent check
 
 The challenge states one theorem using Mathlib alone: it defines the two generators, the group they generate and the radical $\sqrt{3+(1+\sqrt5)/2}$, and asserts
