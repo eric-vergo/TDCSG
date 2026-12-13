@@ -52,11 +52,14 @@ singleton window and every $y\in S$ satisfies $m(y)\ge3$. For a graph realized b
 switch lines at the matching critical radius, the stronger bound is
 $m(y)\ge4$. Thus an accumulation point of $S$ must have $m(y)\ge5$ in that case.
 
-For the least radius at each offset, the last two sections give local
-minimum tests. Without endpoint ties, a transcendental minimum forces the
-integer to take at least two different smaller values arbitrarily close
-on one side. The assertions concern a fixed finite graph. They do not
-assert that $S$ is finite or that $R$ is algebraic.
+For the least radius at each offset, a transcendental local minimum
+forces a strict increase and repeated changes in the cycle rank on one
+side, even with endpoint ties. Without ties the multiplicity $m$ also
+takes at least two different smaller values arbitrarily close on that
+side. In the case $m=P+2$ of the final section, the minimum is approached
+by algebraic offsets with algebraic threshold radii. The assertions
+concern a fixed finite graph. They do not assert that $S$ is finite or
+that $R$ is algebraic.
 
 ## Moving endpoints and two component cutoffs
 
@@ -631,3 +634,178 @@ image had constant multiplicity on a short interval, the single
 branch equation through the minimum would persist on the arc. The
 uniqueness of radius in this equation again contradicts local minimality.
 Thus different integers occur arbitrarily near the minimum on that side.
+
+## The cycle rank must change on the descending side
+
+Let $z$ be a local minimum of $f$ with $R=f(z)$ transcendental. Write
+$x_u$ for the outward coordinates at $(f(u),u)$ and $c_u=c(x_u)$.
+Call a side **descending** if it is covered arbitrarily close to $z$
+by an arc $(R-t,u(t))$ as in the local minimum test, preserving each
+fixed semialgebraic predicate over the real algebraic numbers true at
+the minimum on a sufficiently short terminal portion. More precisely, for each sufficiently
+small $t_0>0$ the image of $0<t<t_0$ in the offset coordinate must contain
+an adjacent open interval on that side. At least one side is descending
+by the arc argument. The radius that decreases here is the one on the
+auxiliary arc, while the actual threshold stays at least $R$.
+
+**Theorem.** On every descending side, for all sufficiently close $u$
+we have $c_u>c_z$. Moreover $c_u$ is not constant on any adjacent open
+interval. Neither conclusion requires absence of endpoint ties or
+absence of medium components.
+
+Take a cutoff $M$ at $x_z$ and use it throughout a small neighborhood.
+For each nearby $u$ there are generic finite systems tending to $x_u$ of
+rank exactly $c_u$. First erode by a sufficiently small positive amount.
+The resulting graph has rank $c_u$ by inclusion and persistence, and
+fits in a smaller radius at $u$. Perturb generically by less than the
+erosion, keeping the witnesses and strict containment in a smaller
+radius. In these systems, sufficiently close to $x_u$,
+$$
+                  F_M+B_{x_u}=H_M.
+$$
+Indeed the discarded measure equals $B_{x_u}$ there. Consequently
+$F_M(x_u)+B_{x_u}(x_u)=H_M(x_u)\ge0$. This uses the old cutoff $M$
+even if it no longer bounds all finite components at $x_u$.
+
+Suppose first that $c_u=c_z$ along a sequence tending to $z$ on the
+descending side. Near these $x_u$, on the generic finite systems just
+chosen, $D=B_{x_z}$ as well. Thus we can use a single function
+$B=B_{x_z}$ with finitely many affine pieces. Suppose instead that
+$c_u$ is constant on an entire adjacent open interval. The
+[fixed module argument above](#one-formula-for-the-cycles) again gives
+a single function $B$ with finitely many affine pieces, equal to
+$B_{x_u}$ locally at every point of that interval. This part of the
+argument uses only the constancy of $c_u$. We do not need the further
+conclusion about absence of walls. Take a sequence in this interval
+approaching $z$.
+
+In either case, after passing to subsequences we obtain one affine
+formula $T$ for $F_M+B$, realized at generic finite systems arbitrarily
+close to each selected $x_u$, with
+$$
+                T(x_u)=H_M(x_u)\ge0,\qquad T(x_z)=0.
+$$
+The last equality follows by continuity of $H_M$. On the generic
+neighborhoods used to select the formula, $F_M+B=H_M$ since the
+cycle rank is locally constant there. By (2) and (5), $T$ has
+nonpositive coefficients with at least one strictly negative. Its
+constant is algebraic. Thus $T$ is strictly decreasing in radius
+when evaluated on the disk windows at a fixed nearby offset.
+The decreasing-radius arc preserves its zero at $x_z$. For each
+sufficiently close selected $u$, some $t>0$ on that arc has $u(t)=u$
+and $T$ zero at the windows for $(R-t,u)$. Since $f(u)\ge R$, this
+contradicts $T(x_u)\ge0$. The rank cannot drop below $c_z$ locally by
+persistence, proving the theorem.
+
+## Algebraic offsets at a change of one in cycle rank
+
+**Theorem.** Let $a$ be any offset with no singleton windows at
+$(f(a),a)$. Suppose $c_u=c_a+1$ on an adjacent open interval. Then
+both $a$ and $f(a)$ are algebraic, and for some left endpoint $i$ and
+right endpoint $j$,
+$$
+             b_i(f(a),a)+b_j(f(a),a)\in
+                     \overline{\mathbb Q}\cap\mathbb R . \tag{7}
+$$
+This requires neither local minimality nor any restriction on ties or
+multiplicities. The labels in (7) can agree.
+
+Shorten the interval so that the list of positive labels is unchanged.
+Use the single determinant function $B^+$ given by the constant rank
+on this interval, and use $B^-=B_{x_a}$ and a cutoff $M'$ at $x_a$.
+Choose offsets $u$ in the interval tending to $a$. For each $u$ choose
+generic finite approximations of $x_u$ of rank $c_a+1$ as above. On
+these approximations $B^+=D$ locally, while $B^-$ uses a fixed positive
+erosion of rank $c_a$. Consequently
+$$
+                 B^+-B^-=H_{M'}-A_{x_a}
+$$
+on the approximations and by continuity at $x_u$ and $x_a$. At $x_a$
+both $H_{M'}$ and $A_{x_a}$ vanish.
+
+The coordinate derivatives of $B^+-B^-$ on the approximations are
+nonnegative integers by (2) and the erosion comparison. The derivative in
+direction $\mathbf1$ is two by the rank difference. Horizontal translation
+invariance makes the sums on each side equal. Hence one left and one
+right coefficient are one and the rest vanish. The negative coefficients
+of $A_{x_a}$ include this pair plus at least one further mark on each
+side, by (2) and (5) at cutoff $M'$. The functions $B^+-B^-$ and $A_{x_a}$
+each have a fixed finite list of affine formulas. First pass to
+subsequences of approximations at each $u$, then to a subsequence of
+offsets, so that the same two formulas hold at the selected $x_u$ by
+continuity. They hold at $x_a$ as well, where both vanish. This proves
+(7).
+
+Let $\gamma$ be the sum in (7) and write $b_i(u)=b_i(f(u),u)$ for
+this argument. At the selected thresholds the extra width satisfies
+$$
+    (B^+-B^-)(x_u)=b_i(u)+b_j(u)-\gamma>0 .
+$$
+Indeed for each fixed $u$ choose $\delta>0$ such that $c_a+1$
+independent cycles survive erosion of $x_u$ by $2\delta$. On sufficiently
+close approximations, erosion by $\delta$ preserves that rank. Thus
+every positive discarded width exceeds $2\delta$ by the erosion rule.
+Since $B^-$ counts only $c_a$ of these widths, the difference is at
+least $2\delta$ at $x_u$ by continuity.
+
+Suppose $f(a)$ is transcendental. Then $a$ is transcendental too, since
+the sum in (7) increases strictly with radius at fixed offset and is
+semialgebraic over the real algebraic numbers for algebraic offset.
+Group together labels with the same $h_i$. By the
+[square-class argument](interval-closed-cycles.md#when-two-endpoint-coordinates-differ-by-an-algebraic-number),
+an algebraic width or an algebraic sum of two distinct widths makes the
+other widths independent modulo the span of the selected ones and the
+algebraic numbers. This part of that argument uses just the radical
+identities and transcendence of the offset.
+
+Consequently the selected affine formula of $A_{x_a}$, which gives a
+positive relation at $x_a$, can use only the heights of $i,j$. If
+$h_i\ne h_j$ its total multiplicities on these two heights must be equal.
+Otherwise the relation and (7) make both widths algebraic, and subtraction
+of their squares makes $a$ algebraic. Write $m'$ for the sum on each
+side in the selected formula, so $m'\ge2$. When $h_i=h_j$ the one
+height has total multiplicity $2m'$. In either case, on the selected
+symmetric disk windows we obtain
+$$
+               A_{x_a}(x_u)=-m'(b_i(u)+b_j(u)-\gamma).
+$$
+But then
+$$
+   H_{M'}(x_u)= A_{x_a}(x_u)+(B^+-B^-)(x_u)
+              =-(m'-1)(b_i(u)+b_j(u)-\gamma)<0 ,
+$$
+an impossibility. Hence $f(a)$ is algebraic. Now (7) makes $a$
+algebraic by strict concavity of the sum at fixed radius and
+semialgebraicity over the real algebraic numbers.
+
+### Application when $m(z)=P+2$
+
+Return to a local minimum $z$ with $f(z)$ transcendental. Assume no
+two distinct indexed endpoint positions at $x_z$ differ by a real
+algebraic number, and take $P$ from the diagram at $x_z$. Its finite
+tests are stable, so (5) gives $h_M\ge P$ throughout the nearby generic
+finite systems for a cutoff $M$ at $x_z$. The function $A_{x_z}$ has
+one affine formula there. Applying $m(z)=h_M+k-c_z$ along the generic
+finite approximations of each $x_u$ gives
+$$
+                         c_u-c_z\le m(z)-P .
+$$
+Thus if $m(z)=P+2$, the only possibilities on a short descending side
+are $1$ and $2$ for the excess $c_u-c_z$, and both occur arbitrarily
+close to $z$. The excess is lower semicontinuous by persistence. Hence
+the value $2$ occurs on open intervals whose endpoints of value $1$
+accumulate at $z$. Every such endpoint $a$ and its threshold $f(a)$
+are algebraic by the theorem.
+
+The pair in (7) can in this case be taken among marks of the original
+formula at $x_z$. Indeed the erosion for $B^-$ at $x_a$ can be smaller
+than that for $B_{x_z}$. Thus on the generic finite approximations in
+the proof, each coordinate derivative satisfies
+$$
+   0\le\partial(B^+-B^-)
+     \le\partial(D-B_{x_z})
+     =\partial H_M-\partial A_{x_z}\le-\partial A_{x_z}.
+$$
+The argument allows these interval endpoints to accumulate with
+changing algebraic constants in (7). It does not imply algebraicity
+of their limit.
