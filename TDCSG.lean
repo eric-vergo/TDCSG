@@ -44,8 +44,12 @@ public import TDCSG.CriticalRadius.CyclotomicSize
 public import TDCSG.CriticalRadius.DenseCosetCopy
 public import TDCSG.CriticalRadius.DenseCosetInterior
 public import TDCSG.CriticalRadius.DenseCosetOrders
+public import TDCSG.CriticalRadius.DenseCosetRay
+public import TDCSG.CriticalRadius.DenseCriticalAlternative
 public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
+public import TDCSG.CriticalRadius.DenseTriple
+public import TDCSG.CriticalRadius.DenseTripleWalk
 public import TDCSG.CriticalRadius.DirectionAtlas
 public import TDCSG.CriticalRadius.DirectionClass
 public import TDCSG.CriticalRadius.DirectionComponents
@@ -74,6 +78,7 @@ public import TDCSG.CriticalRadius.Five.Cyclotomic
 public import TDCSG.CriticalRadius.Five.Labels
 public import TDCSG.CriticalRadius.Five.Lens
 public import TDCSG.CriticalRadius.Five.LensTip
+public import TDCSG.CriticalRadius.FixedCosetWalk
 public import TDCSG.CriticalRadius.FoldedChordCopy
 public import TDCSG.CriticalRadius.FoldedPotential
 public import TDCSG.CriticalRadius.FoldedWalk
@@ -264,6 +269,7 @@ public import TDCSG.CriticalRadius.SmallFrameRank
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
 public import TDCSG.CriticalRadius.SparseLabels
+public import TDCSG.CriticalRadius.SpinCosetWalk
 public import TDCSG.CriticalRadius.SplitChord
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitCosets
@@ -271,6 +277,7 @@ public import TDCSG.CriticalRadius.SplitDetours
 public import TDCSG.CriticalRadius.SplitEndpointBalance
 public import TDCSG.CriticalRadius.SplitExamples
 public import TDCSG.CriticalRadius.SplitTriangle
+public import TDCSG.CriticalRadius.StableShifts
 public import TDCSG.CriticalRadius.Statements
 public import TDCSG.CriticalRadius.StrictClassBoundary
 public import TDCSG.CriticalRadius.StrictOrbit
@@ -309,9 +316,12 @@ public import TDCSG.CriticalRadius.TransverseWalk
 public import TDCSG.CriticalRadius.TripodBranches
 public import TDCSG.CriticalRadius.TripodLimit
 public import TDCSG.CriticalRadius.Twelve
+public import TDCSG.CriticalRadius.UniformCosetWalk
 public import TDCSG.CriticalRadius.UniformSync
 public import TDCSG.CriticalRadius.UniformUpperBound
 public import TDCSG.CriticalRadius.UniqueBoundary
+public import TDCSG.CriticalRadius.UniversalCosetSeeds
+public import TDCSG.CriticalRadius.UniversalCosetWalk
 public import TDCSG.CriticalRadius.WidthContacts
 public import TDCSG.CriticalRadius.WidthDerivative
 public import TDCSG.CriticalRadius.WidthIndependence
@@ -384,6 +394,7 @@ public import TDCSG.Family.SpinPath
 public import TDCSG.Family.SpinReturn
 public import TDCSG.Family.SpinReturnChord
 public import TDCSG.Family.SpinReturnFive
+public import TDCSG.Family.SpinShiftSpace
 public import TDCSG.Family.SpinSplitting
 public import TDCSG.Family.SplitChord
 public import TDCSG.Family.SplitChordAlgebraicity
