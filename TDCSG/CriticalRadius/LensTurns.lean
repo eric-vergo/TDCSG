@@ -30,10 +30,10 @@ private theorem dist_polar_sub_one_sq (ρ t : ℝ) :
   simp [mul_re, exp_ofReal_mul_I_re]
   ring
 
-private theorem mem_lens_polar_of_abs_le {ρ r a t : ℝ} (hρ : 0 ≤ ρ)
-    (ha : (ρ : ℂ) * exp ((a : ℂ) * I) - 1 ∈ leftDisk r ∩ rightDisk r)
+private theorem mem_lens_polar_of_abs_le {ρ r R a t : ℝ} (hρ : 0 ≤ ρ)
+    (ha : (ρ : ℂ) * exp ((a : ℂ) * I) - 1 ∈ leftDisk r ∩ rightDisk R)
     (haπ : |a| ≤ π) (ht : |t| ≤ |a|) :
-    (ρ : ℂ) * exp ((t : ℂ) * I) - 1 ∈ leftDisk r ∩ rightDisk r := by
+    (ρ : ℂ) * exp ((t : ℂ) * I) - 1 ∈ leftDisk r ∩ rightDisk R := by
   have hcos : Real.cos a ≤ Real.cos t := by
     rw [← Real.cos_abs a, ← Real.cos_abs t]
     exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) haπ ht
@@ -42,12 +42,12 @@ private theorem mem_lens_polar_of_abs_le {ρ r a t : ℝ} (hρ : 0 ≤ ρ)
     rw [leftCenter, dist_eq_norm, sub_neg_eq_add, sub_add_cancel, norm_mul,
       norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hρ]
   change dist _ leftCenter ≤ r at hl
-  change dist _ rightCenter ≤ r at hr
+  change dist _ rightCenter ≤ R at hr
   have hr₀ := dist_nonneg.trans hr
   constructor
   · change dist _ leftCenter ≤ r
     rwa [hdist t, ← hdist a]
-  · change dist _ (1 : ℂ) ≤ r
+  · change dist _ (1 : ℂ) ≤ R
     apply (pow_le_pow_iff_left₀ dist_nonneg hr₀ two_ne_zero).1
     rw [dist_polar_sub_one_sq]
     have hs := pow_le_pow_left₀ dist_nonneg hr 2
@@ -70,13 +70,13 @@ private theorem mem_of_between_int {P : ℤ → Prop} (m : ℤ) (h0 : P 0)
     have hmj : m < -(j : ℤ) := by omega
     exact hneg (-j) hmj hcast (ih (mem_uIcc_of_ge hmj.le hcast))
 
-private theorem left_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r : ℝ}
-    {S : Set ℂ} (hS : S ⊆ leftDisk r ∩ rightDisk r)
-    (hnext : ∀ z ∈ S, rotation n leftCenter z ∈ leftDisk r ∩ rightDisk r →
+private theorem left_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r R : ℝ}
+    {S : Set ℂ} (hS : S ⊆ leftDisk r ∩ rightDisk R)
+    (hnext : ∀ z ∈ S, rotation n leftCenter z ∈ leftDisk r ∩ rightDisk R →
       rotation n leftCenter z ∈ S)
-    (hprev : ∀ z ∈ S, ∀ w ∈ leftDisk r ∩ rightDisk r, rotation n leftCenter w = z → w ∈ S)
+    (hprev : ∀ z ∈ S, ∀ w ∈ leftDisk r ∩ rightDisk R, rotation n leftCenter w = z → w ∈ S)
     {z : ℂ} (hz : z ∈ S) (k : ℕ)
-    (hk : (rotation n leftCenter)^[k] z ∈ leftDisk r ∩ rightDisk r) :
+    (hk : (rotation n leftCenter)^[k] z ∈ leftDisk r ∩ rightDisk R) :
     (rotation n leftCenter)^[k] z ∈ S := by
   set w := z + 1
   set w' := (rotation n leftCenter)^[k] z + 1
@@ -133,7 +133,7 @@ private theorem left_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r : �
         (‖w‖ : ℂ) * exp (↑(angle j) * I) *
           (exp (↑θ * I) * exp (-(↑θ * I))) by ring, ← exp_add, add_neg_cancel, exp_zero, mul_one]
     ring
-  have hmem (j : ℤ) (hj : j ∈ uIcc 0 m) : point j ∈ leftDisk r ∩ rightDisk r := by
+  have hmem (j : ℤ) (hj : j ∈ uIcc 0 m) : point j ∈ leftDisk r ∩ rightDisk R := by
     have hmono : Monotone angle := fun a b hab ↦
       add_le_add_right
         (mul_le_mul_of_nonneg_right (show (a : ℝ) ≤ (b : ℝ) by exact_mod_cast hab) hθpos.le) _
@@ -163,8 +163,8 @@ private theorem left_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r : �
     rw [heq]
     exact hmem _ (mem_uIcc_of_ge (by omega) (by omega))
 
-private theorem neg_mem_lens_iff {z : ℂ} {r : ℝ} :
-    -z ∈ leftDisk r ∩ rightDisk r ↔ z ∈ leftDisk r ∩ rightDisk r := by
+private theorem neg_mem_lens_iff {z : ℂ} {r R : ℝ} :
+    -z ∈ leftDisk r ∩ rightDisk R ↔ z ∈ leftDisk R ∩ rightDisk r := by
   simp only [mem_inter_iff, leftDisk, rightDisk, leftCenter, rightCenter, mem_closedBall,
     dist_eq_norm]
   rw [show -z - (-1 : ℂ) = -(z - 1) by ring, show -z - 1 = -(z - (-1 : ℂ)) by ring,
@@ -175,13 +175,13 @@ private theorem rotation_left_neg (n : ℕ) (z : ℂ) :
   simp only [rotation, leftCenter, rightCenter]
   ring
 
-private theorem right_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r : ℝ}
-    {S : Set ℂ} (hS : S ⊆ leftDisk r ∩ rightDisk r)
-    (hnext : ∀ z ∈ S, rotation n rightCenter z ∈ leftDisk r ∩ rightDisk r →
+private theorem right_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r R : ℝ}
+    {S : Set ℂ} (hS : S ⊆ leftDisk r ∩ rightDisk R)
+    (hnext : ∀ z ∈ S, rotation n rightCenter z ∈ leftDisk r ∩ rightDisk R →
       rotation n rightCenter z ∈ S)
-    (hprev : ∀ z ∈ S, ∀ w ∈ leftDisk r ∩ rightDisk r, rotation n rightCenter w = z → w ∈ S)
+    (hprev : ∀ z ∈ S, ∀ w ∈ leftDisk r ∩ rightDisk R, rotation n rightCenter w = z → w ∈ S)
     {z : ℂ} (hz : z ∈ S) (k : ℕ)
-    (hk : (rotation n rightCenter)^[k] z ∈ leftDisk r ∩ rightDisk r) :
+    (hk : (rotation n rightCenter)^[k] z ∈ leftDisk r ∩ rightDisk R) :
     (rotation n rightCenter)^[k] z ∈ S := by
   let T : Set ℂ := {w | -w ∈ S}
   have hiter (k : ℕ) :
@@ -192,23 +192,37 @@ private theorem right_iterate_mem_of_step_closed {n : ℕ} (hn : n ≠ 0) {r : �
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, rotation_left_neg]
   have hrot (w : ℂ) : -(rotation n leftCenter w) = rotation n rightCenter (-w) := by
     simpa using congrArg Neg.neg (rotation_left_neg n (-w))
-  have hT : T ⊆ leftDisk r ∩ rightDisk r := fun w hw ↦ neg_mem_lens_iff.1 (hS hw)
-  have hnextT (w) (hw : w ∈ T) (h : rotation n leftCenter w ∈ leftDisk r ∩ rightDisk r) :
+  have hT : T ⊆ leftDisk R ∩ rightDisk r := fun w hw ↦ neg_mem_lens_iff.1 (hS hw)
+  have hnextT (w) (hw : w ∈ T) (h : rotation n leftCenter w ∈ leftDisk R ∩ rightDisk r) :
       rotation n leftCenter w ∈ T := by
     change -(rotation n leftCenter w) ∈ S
     rw [hrot]
     exact hnext (-w) hw (hrot w ▸ neg_mem_lens_iff.2 h)
-  have hprevT (w) (hw : w ∈ T) (v) (hv : v ∈ leftDisk r ∩ rightDisk r)
+  have hprevT (w) (hw : w ∈ T) (v) (hv : v ∈ leftDisk R ∩ rightDisk r)
       (he : rotation n leftCenter v = w) : v ∈ T :=
     hprev (-w) hw (-v) (neg_mem_lens_iff.2 hv)
       ((hrot v).symm.trans (congrArg Neg.neg he))
   have hnegz : -z ∈ T := by simpa [T] using hz
-  have hnegk : (rotation n leftCenter)^[k] (-z) ∈ leftDisk r ∩ rightDisk r := by
+  have hnegk : (rotation n leftCenter)^[k] (-z) ∈ leftDisk R ∩ rightDisk r := by
     rw [hiter]
     exact neg_mem_lens_iff.2 hk
   have h := left_iterate_mem_of_step_closed hn hT hnextT hprevT hnegz k hnegk
   rw [hiter] at h
   simpa [T] using h
+
+/-- A subset of the intersection of two disks closed under consecutive forward and backward
+turns about a centre contains every point of those rotation cycles in the intersection. -/
+theorem iterate_rotation_mem_of_lens_steps_of_radii {n : ℕ} (hn : n ≠ 0) {r R : ℝ}
+    {c : ℂ} (hc : c = leftCenter ∨ c = rightCenter)
+    {S : Set ℂ} (hS : S ⊆ leftDisk r ∩ rightDisk R)
+    (hnext : ∀ z ∈ S, rotation n c z ∈ leftDisk r ∩ rightDisk R → rotation n c z ∈ S)
+    (hprev : ∀ z ∈ S, ∀ w ∈ leftDisk r ∩ rightDisk R, rotation n c w = z → w ∈ S)
+    {z : ℂ} (hz : z ∈ S) (k : ℕ)
+    (hk : (rotation n c)^[k] z ∈ leftDisk r ∩ rightDisk R) :
+    (rotation n c)^[k] z ∈ S := by
+  rcases hc with rfl | rfl
+  · exact left_iterate_mem_of_step_closed hn hS hnext hprev hz k hk
+  · exact right_iterate_mem_of_step_closed hn hS hnext hprev hz k hk
 
 /-- A subset of the lens closed under consecutive forward and backward turns about a centre
 contains every point of those generator cycles that lies in the lens. -/
@@ -219,10 +233,8 @@ theorem iterate_rotation_mem_of_lens_steps {n : ℕ} (hn : n ≠ 0) {r : ℝ}
     (hprev : ∀ z ∈ S, ∀ w ∈ leftDisk r ∩ rightDisk r, rotation n c w = z → w ∈ S)
     {z : ℂ} (hz : z ∈ S) (k : ℕ)
     (hk : (rotation n c)^[k] z ∈ leftDisk r ∩ rightDisk r) :
-    (rotation n c)^[k] z ∈ S := by
-  rcases hc with rfl | rfl
-  · exact left_iterate_mem_of_step_closed hn hS hnext hprev hz k hk
-  · exact right_iterate_mem_of_step_closed hn hS hnext hprev hz k hk
+    (rotation n c)^[k] z ∈ S :=
+  iterate_rotation_mem_of_lens_steps_of_radii hn hc hS hnext hprev hz k hk
 
 end TDCSG
 
