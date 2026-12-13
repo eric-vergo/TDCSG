@@ -123,6 +123,7 @@ public import TDCSG.CriticalRadius.OrbitTensor
 public import TDCSG.CriticalRadius.OrbitTransport
 public import TDCSG.CriticalRadius.PairWidths
 public import TDCSG.CriticalRadius.ParallelGerm
+public import TDCSG.CriticalRadius.ParallelRejoin
 public import TDCSG.CriticalRadius.ParallelSlices
 public import TDCSG.CriticalRadius.PlaneReturnMotion
 public import TDCSG.CriticalRadius.PlaneReturns
