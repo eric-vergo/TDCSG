@@ -105,7 +105,9 @@ public import TDCSG.CriticalRadius.SevenChordCopy
 public import TDCSG.CriticalRadius.SevenClosePair
 public import TDCSG.CriticalRadius.SevenConsequences
 public import TDCSG.CriticalRadius.SevenContacts
+public import TDCSG.CriticalRadius.SevenDirectionCertificate
 public import TDCSG.CriticalRadius.SevenDirectionGeometry
+public import TDCSG.CriticalRadius.SevenDirectionSearch
 public import TDCSG.CriticalRadius.SevenDirections
 public import TDCSG.CriticalRadius.SevenLatticeConnection
 public import TDCSG.CriticalRadius.SevenLatticeHeight

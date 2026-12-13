@@ -36,23 +36,43 @@ The reduction in Section 1 and the final equivalence are
 
 ## Four translates and all seven directions
 
-At every radius $r\le1.7$, an infinite-range alternating switch walk in a
-finite cover of the above kind uses all seven switch directions. Projection
-onto the axis of a missing direction leaves three step sizes up to sign.
-Alternation and the radius bound make the projected range finite, contrary
-to the interior of the closure supplied by the dense cover.
-[All seven directions](../TDCSG/CriticalRadius/SevenMissingDirection.lean) · [Interior from a dense cover](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
+At $r \le 1.6236$, the first 45 steps of every injective alternating
+order-seven switch path use all seven directions. An infinite-range
+alternating walk contains an injective path formed from edges of that walk,
+so it also uses all seven directions.
+[Finite paths and infinite walks](../TDCSG/CriticalRadius/SevenDirectionSearch.lean)
 
-At $r\le1.7$, every finite cover of an infinite-range switch walk by such
-a subgroup needs at least four translates. An injective alternating ray
-from the walk gives six rationally independent switch displacements. The proper height gives the covering subgroup rank at most
-three, and three coset representatives could add at most two independent
-differences. The resulting rank bound of five is too small. This applies
-at $r_c(7)$ and at the certified close-pair radius $1.623576492$, where
-a finite cover exists. Whether a finite dense cover with proper height
-exists at the critical radius remains open. Such a cover would make that
-radius the least element of $J_7$.
-[Four-translate lower bound](../TDCSG/CriticalRadius/SevenThreeCosets.lean) · [Certified close-pair cover](../TDCSG/CriticalRadius/SevenChordCopy.lean) · [Isolation radii](isolation-radii.md)
+For the finite certificate, rotate the omitted direction to $1$, then record
+the offsets in integer coordinates for the six remaining roots. The physical
+steps are twice the signed roots, so two normalized offsets must be at most
+$r$ apart. The exact pruning trace checks all six choices of the first step.
+It rejects a branch only when a vertex repeats or an integer lower bound
+certifies squared distance at least $2.6361$, above $(1.6236)^2$.
+[Pruning trace](../TDCSG/CriticalRadius/SevenDirectionCertificate.lean) ·
+[Squared-distance bounds](../TDCSG/CriticalRadius/SevenOffsetBounds.lean)
+
+A finite cover of an infinite-range switch walk at $r \le 1.6236$ by cosets
+of any subgroup with a proper integer height needs at least four
+representatives. An injective alternating path supplies six rationally
+independent displacements. Proper height bounds the subgroup rank by three.
+Three representatives can contribute at most two independent differences,
+which would bound the combined rank by five. This covers $r_c(7)$ and the
+certified close-pair radius $1.623576492$, where a finite dense cover exists.
+Whether a finite dense cover with proper height exists at the critical
+radius remains open. Its existence would make that radius the least element
+of $J_7$.
+[Four-translate lower bound](../TDCSG/CriticalRadius/SevenThreeCosets.lean) ·
+[Certified close-pair cover](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Isolation radii](isolation-radii.md)
+
+For dense subgroups with a proper integer height, the four-translate lower
+bound extends through $r = 1.7$. If a direction were missing, projection onto
+its axis would leave three step sizes up to sign. Alternation and the
+radius bound force the projected range to be finite. A finite dense coset
+cover gives the walk closure nonempty interior, which is incompatible with
+a finite projection.
+[Missing-direction obstruction under density](../TDCSG/CriticalRadius/SevenMissingDirection.lean) ·
+[Interior from a dense cover](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
 
 ## 1. Reduce to four directions
 

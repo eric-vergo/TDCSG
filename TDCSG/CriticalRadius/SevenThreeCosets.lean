@@ -7,15 +7,17 @@ module
 public import TDCSG.CriticalRadius.SevenMissingDirection
 public import TDCSG.CriticalRadius.SplitExamples
 import TDCSG.CriticalRadius.SevenChordCopy
+import TDCSG.CriticalRadius.SevenDirectionSearch
 import TDCSG.CriticalRadius.SevenDirections
 import TDCSG.CriticalRadius.SevenLocalCopy
 
 /-!
 # The order-seven obstruction to a three-coset cover
 
-At radii at most `1.7`, an infinite-range switch walk in finitely many dense proper-height
-cosets uses all seven directions. Three coset representatives would account for these
-directions with at most two extra generators, contradicting rational independence.
+An infinite-range switch walk uses all seven directions at radii at most `1.6236`, or at
+radii at most `1.7` under a finite dense coset cover with a proper integer height. Three
+coset representatives would account for these directions with at most two extra generators,
+contradicting rational independence.
 -/
 
 @[expose] public section
@@ -104,17 +106,15 @@ theorem four_le_card_dense_coset_cover_of_all_directions {a c : ℕ → ℂ} {k 
   simp only [Fintype.card_fin] at hbound
   omega
 
-/-- At radii at most `1.7`, a finite cover of an infinite-range order-seven switch walk by
-translates of a dense subgroup with a proper integer height needs at least four representatives. -/
-theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {A : Finset ℂ}
-    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    (hr : r ≤ 1.7) (hinf : (range a).Infinite)
-    (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+private theorem exists_alternating_switch_walk_in_range {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
-    4 ≤ A.card := by
+    ∃ (x y : ℕ → ℂ) (k : ℕ → Fin 7), (range x).Infinite ∧ (range x ⊆ range a) ∧
+      (∀ i, y i ∈ ({leftCenter, rightCenter} : Set ℂ)) ∧ (∀ i, y (i + 1) ≠ y i) ∧
+      (∀ i, dist p (x i) ≤ r) ∧
+      (∀ i, x (i + 1) - x i = (y (i + 1) - y i) * ζ ^ (k i : ℕ)) := by
   classical
   obtain ⟨x, y, hxyinj, hsub, hxy⟩ :=
     exists_injective_switch_walk_in_range (n := 7) (by decide) hinf hcenter hactive hstep
@@ -124,7 +124,6 @@ theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {
   choose j hj using hdata
   have hy (i : ℕ) : y i ∈ ({leftCenter, rightCenter} : Set ℂ) := (hj i).2 ▸ hcenter (j i)
   have hx (i : ℕ) : dist p (x i) ≤ r := (hj i).1 ▸ hactive (j i)
-  have hxcoset (i : ℕ) : ∃ b ∈ A, x i - b ∈ H := (hj i).1 ▸ hcoset (j i)
   have hxinf : (range x).Infinite := by
     intro hfin
     refine infinite_range_of_injective hxyinj
@@ -142,10 +141,44 @@ theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {
     intro he
     have hxe : x (i + 1) = x i := by simpa [he, sub_eq_zero] using hdir i
     exact Nat.succ_ne_self i (hxyinj (Prod.ext hxe he))
+  exact ⟨x, y, k, hxinf, by rintro _ ⟨i, rfl⟩; exact ⟨j i, (hj i).1⟩, hy, hswitch, hx, hdir⟩
+
+/-- At radii at most `1.7`, a finite cover of an infinite-range order-seven switch walk by
+translates of a dense subgroup with a proper integer height needs at least four representatives. -/
+theorem four_le_card_dense_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ} {A : Finset ℂ}
+    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hr : r ≤ 1.7) (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    4 ≤ A.card := by
+  obtain ⟨x, y, k, hxinf, hsub, hy, hswitch, hx, hdir⟩ :=
+    exists_alternating_switch_walk_in_range hinf hcenter hactive hstep
+  have hxcoset (i : ℕ) : ∃ b ∈ A, x i - b ∈ H := by
+    obtain ⟨j, hj⟩ := hsub (mem_range_self i)
+    exact hj ▸ hcoset j
   have hrange := range_eq_univ_of_dense_coset_switch_walk hr h hdense hproper hxinf hxcoset hy
     hswitch hx hdir
   exact four_le_card_dense_coset_cover_of_all_directions h hproper hxcoset hy hswitch hdir
     (range_eq_univ.1 hrange)
+
+private theorem four_le_encard_of_card_coset_covers {a : ℕ → ℂ} {H : AddSubgroup ℂ}
+    (hcard : ∀ A : Finset ℂ, (∀ i, ∃ b ∈ A, a i - b ∈ H) → 4 ≤ A.card) :
+    4 ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
+  classical
+  let Q := range fun i ↦ (a i : ℂ ⧸ H)
+  change 4 ≤ Q.encard
+  by_cases hQ : Q.Finite
+  · choose b hb using fun q : ℂ ⧸ H ↦ QuotientAddGroup.mk_surjective q
+    let A := hQ.toFinset.image b
+    have hcoset (i : ℕ) : ∃ z ∈ A, a i - z ∈ H :=
+      ⟨b (a i : ℂ ⧸ H), Finset.mem_image.2 ⟨_, hQ.mem_toFinset.2 (mem_range_self i), rfl⟩,
+        QuotientAddGroup.eq_iff_sub_mem.1 (hb (a i : ℂ ⧸ H)).symm⟩
+    rw [hQ.encard_eq_coe_toFinset_card]
+    exact_mod_cast (hcard A hcoset).trans Finset.card_image_le
+  · simp [Infinite.encard_eq hQ]
 
 /-- At radii at most `1.7`, an infinite-range order-seven switch walk visits at least four
 cosets of every dense subgroup with a proper integer height. -/
@@ -157,20 +190,41 @@ theorem four_le_encard_switch_cosets {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
     4 ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
-  classical
-  let Q := range fun i ↦ (a i : ℂ ⧸ H)
-  change 4 ≤ Q.encard
-  by_cases hQ : Q.Finite
-  · choose b hb using fun q : ℂ ⧸ H ↦ QuotientAddGroup.mk_surjective q
-    let A := hQ.toFinset.image b
-    have hcoset (i : ℕ) : ∃ z ∈ A, a i - z ∈ H :=
-      ⟨b (a i : ℂ ⧸ H), Finset.mem_image.2 ⟨_, hQ.mem_toFinset.2 (mem_range_self i), rfl⟩,
-        QuotientAddGroup.eq_iff_sub_mem.1 (hb (a i : ℂ ⧸ H)).symm⟩
-    have hcard :=
-      four_le_card_dense_coset_cover h hdense hproper hr hinf hcoset hcenter hactive hstep
-    rw [hQ.encard_eq_coe_toFinset_card]
-    exact_mod_cast hcard.trans Finset.card_image_le
-  · simp [Infinite.encard_eq hQ]
+  exact four_le_encard_of_card_coset_covers fun A hcoset ↦
+    four_le_card_dense_coset_cover h hdense hproper hr hinf hcoset hcenter hactive hstep
+
+/-- At radius at most `1.6236`, a finite cover of an infinite-range order-seven switch walk
+by cosets of a subgroup with a proper integer height needs at least four representatives. -/
+theorem four_le_card_switch_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hr : r ≤ 1.6236) (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    4 ≤ A.card := by
+  obtain ⟨x, y, k, hxinf, hsub, hy, hswitch, hx, hdir⟩ :=
+    exists_alternating_switch_walk_in_range hinf hcenter hactive hstep
+  have hxcoset (i : ℕ) : ∃ b ∈ A, x i - b ∈ H := by
+    obtain ⟨j, hj⟩ := hsub (mem_range_self i)
+    exact hj ▸ hcoset j
+  have hrange := range_eq_univ_of_infinite_alternating_switch_walk hr hxinf hy hswitch hx hdir
+  exact four_le_card_dense_coset_cover_of_all_directions h hproper hxcoset hy hswitch hdir
+    (range_eq_univ.1 hrange)
+
+/-- At radius at most `1.6236`, an infinite-range order-seven switch walk visits at least
+four cosets of every subgroup with a proper integer height. -/
+theorem four_le_encard_switch_cosets_of_radius_le {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hr : r ≤ 1.6236) (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    4 ≤ (range fun i ↦ (a i : ℂ ⧸ H)).encard := by
+  exact four_le_encard_of_card_coset_covers fun A hcoset ↦
+    four_le_card_switch_coset_cover h hproper hr hinf hcoset hcenter hactive hstep
 
 /-- At the order-seven critical radius, an infinite-range switch walk visits at least four
 cosets of every dense subgroup with a proper integer height. -/
