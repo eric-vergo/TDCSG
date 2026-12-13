@@ -89,7 +89,8 @@ private theorem wordCube_iff_valid_cubePaths {n : ℕ} {r : ℝ} {p v w d : ℂ}
     (hspan : ∃ a b : ℝ, a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ d = a • v + b • w)
     (hne : ∀ k : ℕ, 0 < k → ∀ i j : ℤ, k • d ≠ i • v + j • w) :
     WordCube n r p v w d A B D ↔ ∀ W ∈ cubePaths A B D, WordValid n r W p p := by
-  simp only [cubePaths, List.forall_mem_cons, wordValid_append_iff, hA, hB, hD]
+  delta cubePaths
+  simp only [List.forall_mem_cons, wordValid_append_iff, hA, hB, hD]
   constructor
   · rintro ⟨⟨_, ha₀, ha₁, ha₂, ha₃⟩, ⟨_, hb₀, hb₁, hb₂, hb₃⟩, ⟨_, hd₀, hd₁, hd₂, hd₃⟩, _, _⟩
     simp only [add_right_comm] at *
