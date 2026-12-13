@@ -17,7 +17,7 @@ import TDCSG.Family.SegmentLine
 At a transcendental critical radius, membership of the squared radius in the
 field of a seed height gives a pair of boundary heights with algebraic sum of
 half-widths. Outside this field, a uniform frame label gives full invariance
-and arbitrarily thin supercritical trapping neighborhoods.
+and arbitrarily thin trapping sets at larger radii.
 -/
 
 @[expose] public section

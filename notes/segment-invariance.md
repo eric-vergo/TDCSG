@@ -85,3 +85,19 @@ label along the corresponding critical moves. If the extension is small
 enough, uniform local constancy forces the returning word's frame factor
 to be $1$. The spin phase squares to that factor, so only $1$ and $-1$ can
 occur as approximate return phases.
+
+## An infinite seed outside a given minimal set
+
+The [seed theorem](../TDCSG/CriticalRadius/SegmentSeed.lean) starts
+with any infinite critical orbit whose short frame shifts share a
+direction. Its closure contains a minimal strict set. If the squared
+radius belongs to the seed height field at a transcendental radius,
+the boundary pair occurs on a normalized ray from the original seed.
+
+Outside the height field, apply the frame label and trapping to the
+minimal set using the original seed as the reference for the label.
+A point of the minimal set is a limit of orbit points of the seed.
+Reversing those paths at every larger radius shows that the seed lies
+in the intersection of the larger orbit closures from that point.
+The intersection is the minimal set itself. The seed therefore belongs
+to it, and its entire critical orbit closure is that rigid minimal set.

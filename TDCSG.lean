@@ -191,9 +191,16 @@ public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.SeedNeighborhood
 public import TDCSG.CriticalRadius.SeedThreshold
+public import TDCSG.CriticalRadius.SegmentAction
 public import TDCSG.CriticalRadius.SegmentAttainment
 public import TDCSG.CriticalRadius.SegmentBranch
 public import TDCSG.CriticalRadius.SegmentClip
+public import TDCSG.CriticalRadius.SegmentCollar
+public import TDCSG.CriticalRadius.SegmentEntry
+public import TDCSG.CriticalRadius.SegmentFrameLabel
+public import TDCSG.CriticalRadius.SegmentRigidity
+public import TDCSG.CriticalRadius.SegmentSeed
+public import TDCSG.CriticalRadius.SegmentTrap
 public import TDCSG.CriticalRadius.SevenBoundaryBranches
 public import TDCSG.CriticalRadius.SevenBox
 public import TDCSG.CriticalRadius.SevenChordCopy
@@ -290,6 +297,7 @@ public import TDCSG.Family.ApproximateSpinReturn
 public import TDCSG.Family.ChainChord
 public import TDCSG.Family.CollisionIsolation
 public import TDCSG.Family.CommonSpinDegree
+public import TDCSG.Family.ContactField
 public import TDCSG.Family.DenseIsolation
 public import TDCSG.Family.FaceDescent
 public import TDCSG.Family.FiniteIsolatedRadii
