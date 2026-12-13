@@ -267,11 +267,14 @@ centers of normalized switch walks and for pairwise differences
 of pulled-back centers of any switch walk at that radius.
 [Frame translation theorem](../TDCSG/CriticalRadius/AtlasFrames.lean)
 
-There is also a fixed finite set of algebraic unit directions and
-a fixed finite set of algebraic transverse height differences
-for all infinite switch walks below the atlas radius. Each walk
-has a direction from that set in which the differences of every
-pair of its vertex heights lie in the common height set.
+For each fixed radius $t$ strictly below the atlas radius, there
+is a finite set of algebraic unit directions and a finite set of
+algebraic transverse height differences for all switch walks with
+infinitely many distinct pulled-back centers at $t$ or any smaller
+radius. Each walk has a direction from the direction set in which
+the height differences between every pair of its vertices lie in
+the common height set. This bound leaves the heights relative to
+the walk's phase undetermined.
 [Uniform switch heights](../TDCSG/CriticalRadius/AtlasSlices.lean)
 
 The reduction leaves the universal algebraicity goal open.
