@@ -186,6 +186,87 @@ word lies in the projection kernel, has phase square $-1$ at the left
 centre and gives finite isolation there.
 [The pure lift at radius two](../TDCSG/Family/SpinException.lean) · [The affine-frame action](../TDCSG/Family/SpinKernel.lean)
 
+## The first nonsign phase at orders five and higher
+
+For every $n\ge5$, the first positive radius admitting a lift that fixes the
+plane and has a phase other than $\pm1$ is
+$$
+\alpha=r_A(n)=\frac{2}{|1+q|}=\sec(\pi/n),\qquad q=e^{-2\pi i/n}.
+$$
+Write $A,B$ for the planar left and right turns and $\widehat A,\widehat B$
+for their canonical lifts. An active forward turn has moving-frame phase
+$s=e^{-\pi i/n}$, and an active inverse turn has phase $s^{-1}$.
+
+For $0<r\le\alpha$, suppose $z$ and $A^kz$ lie in both closed disks with
+$k\not\equiv0\pmod n$. Write $x=z+1$ and $\rho=|x|\le r$. The right-disk
+tests $|x-2|,|q^kx-2|\le r$ each bound the real part of the corresponding
+left-centred displacement below by $(4+\rho^2-r^2)/4$. Adding gives
+$$
+4+\rho^2-r^2\le 2\operatorname{Re}((1+q^k)x)
+\le 2|1+q^k|\rho\le 2|1+q|\rho=4\rho/\alpha\le4\rho/r.
+$$
+The difference between the leftmost and rightmost expressions is
+$(r-\rho)(4/r-r-\rho)$. Since $\alpha^2<2$, the second factor is positive.
+Thus equality holds throughout, $r=\rho=\alpha$, and $\operatorname{Re}x=1$.
+The only possible points are $p,-p$, where $p=(q-1)/(q+1)$ is purely
+imaginary and $|p+1|=|p-1|=\alpha$. The same conclusion holds for right
+rotations by symmetry. Both points are active for both turns, with
+$Bp=-p$ and $A(-p)=p$.
+[Geometry of the necklace radius](proofs/analytic-radius.md#1-setting-and-notation)
+
+Below $\alpha$, each nontrivial rotation cycle meets the other disk in at
+most one point. A planar orbit comprising two intersecting cycles therefore
+has one shared point. Label each cycle by $\mathbb Z/n$ from that point,
+with each forward turn increasing the label by one. On a single cycle
+choose any point as label zero. Every returning word has signed active-turn
+count divisible by $n$, hence phase $\pm1$. At either disk centre, a small
+neighbourhood inside its disk and outside the other follows the same active
+turns as the centre. A word fixing the plane must have a count divisible by
+$n$ on that neighbourhood as well. Outside the disks all phases are $1$.
+
+At $\alpha$, the exceptional orbit $O$ comprises two $n$-cycles meeting in
+$p,-p$ in opposite orders. All other orbits are single cycles, fixed points,
+or pairs of cycles meeting at one point. Put $F=AB$, applying $B$ first. On
+two cycles meeting at one point, $F$ traverses the points of the right
+cycle and then the left, making one $(2n-1)$-cycle. On $O$, it fixes $p$
+and traverses the remaining $2n-3$ points in one cycle. Thus for
+$m=(2n-1)(2n-3)$, $F^m$ fixes the plane on all orbits meeting both disks.
+On the other orbits it is a power of the sole active generator, or the
+identity.
+
+Let $\widehat F=\widehat A\widehat B$. At $p$, every pair in $\widehat F^m$
+has two active turns, giving phase $q^m=q^3$. One circuit of $O\setminus\{p\}$
+has $n-1$ active right turns and $n-1$ active left turns. Each generator
+acts on $n$ points of $O$, and the fixed pair at $p$ accounts for one turn of
+each. The $2n-1$ circuits in $\widehat F^m$ thus give phase
+$q^{(n-1)(2n-1)}=q$ at all points of $O\setminus\{p\}$. On a pair of cycles
+with one shared point, each circuit has $2n$ active turns, so the phase of
+$\widehat F^m$ is constant there.
+
+The commutator $\widehat F^m\widehat A\widehat F^{-m}\widehat A^{-1}$ fixes
+the whole plane. Its phase on $O$ is the phase of $\widehat F^m$ at $z$
+divided by that at $A^{-1}z$. It is $q^2$ at $p$, $q^{-2}$ at $Ap$, and
+$1$ elsewhere. It has phase $1$ on the other orbits since the phase of
+$\widehat F^m$ is constant on the intersecting cycles and the lifts
+commute on each single-disk orbit. The phase $q^2$ differs from $\pm1$
+for $n\ge5$.
+
+Conjugating by powers of $\widehat A$ moves the two phases around adjacent
+pairs of the left cycle. Conjugating by powers of $\widehat B$ keeps $Ap$
+fixed and moves the $q^2$ phase around the right cycle. These pairs connect
+$O$. Multiplying the corresponding pure lifts and their inverses gives
+$q^2$ and $q^{-2}$ on any prescribed ordered pair in $O$ and phase $1$
+elsewhere. In particular, every assignment of powers of $q^2$ on $O$
+whose exponents sum to zero modulo $n/\gcd(n,2)$ occurs with identity
+phase off $O$.
+
+This phase calculation is a written proof. The orbit bound $2n-1$ at
+$\alpha$ gives a finite planar group by the bounded-orbit criterion.
+When some radius has an infinite planar group, attainment gives
+$\alpha<r_c(n)$.
+[Bounded-orbit criterion](../TDCSG/Monotonicity.lean) ·
+[Attainment](../TDCSG/CriticalRadius/Attainment.lean)
+
 ## Transfer for nested disks
 
 Let $n\ge2$, $q=e^{-2\pi i/n}$, $m=\operatorname{lcm}(n,2)$, and let $r,R$
@@ -222,6 +303,6 @@ golden ratio.
 
 1. At the remaining orders with an attained critical radius, do finitely
    many signs isolate a point in an infinite orbit?
-2. At radii admitting finitely isolated points, which such points carry a
-   phase with square different from one in a lift fixing the plane?
+2. Which other finitely isolated points carry a phase with square
+   different from one in a lift fixing the plane?
 3. Is there a universal faithful lift over all angles?
