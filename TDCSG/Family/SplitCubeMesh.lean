@@ -99,6 +99,42 @@ theorem HasWordCover.cubeFace_mesh (h : HasWordCover n s M (cubeFace p v w) d)
   rw [add_sub_cancel] at hval
   exact hval.mono (by dsimp only [c]; linarith only [hdist])
 
+/-- A row of cell centers along one edge suffices if the radius margin also covers
+the short transverse edge. -/
+theorem HasWordCover.cubeFace_thin_mesh (h : HasWordCover n s M (cubeFace p v w) d)
+    (hk : 0 < k) (hgap : ‖v‖ / (2 * k) + ‖w‖ ≤ r - s) :
+    HasWordCover n r k (cubeFace p v w) d := by
+  classical
+  obtain ⟨W, _, hcov⟩ := h
+  let c (i : Fin k) := p + cellMidpoint i • v
+  have hc (i : Fin k) : c i ∈ cubeFace p v w :=
+    ⟨_, 0, cellMidpoint_mem i, by simp, by simp [c]⟩
+  choose A hA hglob hvalid using fun i ↦ hcov (c i) (hc i)
+  refine ⟨Finset.univ.image A, Finset.card_image_le.trans (by simp), ?_⟩
+  rintro x ⟨a, b, ha, hb, hx⟩
+  obtain ⟨i, u, hu, hi⟩ := exists_cell hk ha
+  refine ⟨A i, Finset.mem_image_of_mem _ (Finset.mem_univ _), hglob i, ?_⟩
+  have h₁ : ‖(a - cellMidpoint i) • v‖ ≤ ‖v‖ / (2 * k) := by
+    have hpos : 0 < (2 * k : ℝ) := by positivity
+    have habs : |(2 * k : ℝ) * (a - cellMidpoint i)| ≤ 1 := by
+      rw [hi]
+      exact abs_le.2 ⟨by linarith [hu.1], by linarith [hu.2]⟩
+    rw [abs_mul, abs_of_pos hpos] at habs
+    rw [norm_smul, Real.norm_eq_abs, le_div_iff₀ hpos, mul_comm _ (2 * k : ℝ), ← mul_assoc]
+    exact mul_le_of_le_one_left (norm_nonneg _) habs
+  have h₂ : ‖b • w‖ ≤ ‖w‖ := by
+    rw [norm_smul, Real.norm_of_nonneg hb.1]
+    exact mul_le_of_le_one_left (norm_nonneg _) hb.2
+  have hdist : ‖x - c i‖ ≤ r - s := by
+    rw [show x - c i = (a - cellMidpoint i) • v + b • w by
+      dsimp only [c]
+      rw [hx, sub_smul]
+      abel]
+    exact (norm_add_le _ _).trans ((add_le_add h₁ h₂).trans hgap)
+  have hval := wordValid_add (v := x - c i) (hvalid i)
+  rw [add_sub_cancel] at hval
+  exact hval.mono (by linarith only [hdist])
+
 /-- After increasing the radius, a split cube can be covered by a bounded number of
 words on each face, keeping the seed and three displacements unchanged. -/
 theorem SplitCube.mesh (h : SplitCube n s M p v w d)
