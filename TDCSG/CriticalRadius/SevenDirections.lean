@@ -14,32 +14,39 @@ import Mathlib.RingTheory.PowerBasis
 /-!
 # Order-seven directions in a subgroup with a proper integer height
 
-Adjoining one generator to such a complex subgroup can account for at most four of
-the seven directions. The height and the coefficient of the extra generator give
-two integer coordinates in a discrete subgroup of a four-dimensional real space.
+A complex subgroup with a proper integer height and a finite family of extra generators
+lifts to a discrete subgroup of a real space. The height and the generator coefficients
+supply integer coordinates. With one extra generator, this gives at most four of the
+seven directions.
 -/
 
 @[expose] public section
 
 open Polynomial Set
+open scoped BigOperators
 
 namespace TDCSG.CriticalRadius
 
-private theorem card_le_four_of_proper_height {ι : Type*} [Fintype ι]
+/-- A complex additive subgroup with a proper integer height, together with a finite family
+of extra generators, has at most three plus the number of extra generators independent
+integer directions. -/
+theorem card_le_three_add_card_of_proper_height {ι J : Type*} [Fintype ι] [Fintype J]
     {H : AddSubgroup ℂ} (h : H →+ ℤ)
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    (u : ℂ) (a : ι → H) (m : ι → ℤ)
-    (hind : LinearIndependent ℤ (fun i ↦ (a i : ℂ) + m i • u)) : Fintype.card ι ≤ 4 := by
-  let E := ℂ × ℝ × ℝ
-  let F : H × ℤ →+ E :=
-    { toFun := fun x ↦ ((x.1 : ℂ) + x.2 • u, (h x.1 : ℝ), (x.2 : ℝ))
-      map_zero' := by simp [E]
-      map_add' := fun x y ↦ by simp [E, add_mul, add_add_add_comm] }
+    (u : J → ℂ) (a : ι → H) (m : ι → J → ℤ)
+    (hind : LinearIndependent ℤ (fun i ↦ (a i : ℂ) + ∑ j, m i j • u j)) :
+    Fintype.card ι ≤ 3 + Fintype.card J := by
+  let E := ℂ × ℝ × (J → ℝ)
+  let F : H × (J → ℤ) →+ E :=
+    { toFun := fun x ↦ ((x.1 : ℂ) + ∑ j, x.2 j • u j, (h x.1 : ℝ), fun j ↦ (x.2 j : ℝ))
+      map_zero' := by ext <;> simp [E]
+      map_add' := fun x y ↦ by
+        ext <;> simp [E, add_mul, Finset.sum_add_distrib, add_add_add_comm] }
   let b (i : ι) := F (a i, m i)
   let L := Submodule.span ℤ (range b)
   have hL : L ≤ F.range.toIntSubmodule :=
     Submodule.span_le.2 (range_subset_iff.2 fun i ↦ ⟨(a i, m i), rfl⟩)
-  -- Inside the unit ball both integer coordinates vanish, leaving a finite set of lifts.
+  -- In the unit ball the integer coordinates vanish, leaving finitely many lifts.
   let T : Set E := (fun z : H ↦ F (z, 0)) '' {z : H | |h z| ≤ 0 ∧ ‖(z : ℂ)‖ ≤ 1}
   have hT : T.Finite := (hproper 0 1).image _
   have hdiscrete : DiscreteTopology L := by
@@ -52,9 +59,12 @@ private theorem card_le_four_of_proper_height {ι : Type*} [Fintype ι]
       obtain ⟨⟨z, k⟩, hx⟩ := hL x.property
       change F (z, k) = (x : E) at hx
       have hxnorm : ‖F (z, k)‖ < 1 := by rwa [hx, ← mem_ball_zero_iff]
-      have hkabs : |(k : ℝ)| < 1 :=
-        ((norm_snd_le (F (z, k)).2).trans (norm_snd_le _)).trans_lt hxnorm
-      have hk : k = 0 := Int.abs_lt_one_iff.1 (by exact_mod_cast hkabs)
+      have hk : k = 0 := by
+        funext j
+        have hkabs : |(k j : ℝ)| < 1 :=
+          ((norm_le_pi_norm (F (z, k)).2.2 j).trans
+            ((norm_snd_le (F (z, k)).2).trans (norm_snd_le _))).trans_lt hxnorm
+        exact Int.abs_lt_one_iff.1 (by exact_mod_cast hkabs)
       subst k
       have hzabs : |(h z : ℝ)| < 1 :=
         ((norm_fst_le (F (z, 0)).2).trans (norm_snd_le _)).trans_lt hxnorm
@@ -67,12 +77,35 @@ private theorem card_le_four_of_proper_height {ι : Type*} [Fintype ι]
       rw [mem_singleton_iff.mp hx]
       simp
   have hb : LinearIndependent ℤ b :=
-    LinearIndependent.of_comp (LinearMap.fst ℤ ℂ (ℝ × ℝ)) hind
+    LinearIndependent.of_comp (LinearMap.fst ℤ ℂ (ℝ × (J → ℝ))) hind
   calc
     Fintype.card ι = (range b).finrank ℤ := (finrank_span_eq_card hb).symm
     _ = (range b).finrank ℝ := (Real.finrank_eq_int_finrank_of_discrete hdiscrete).symm
     _ ≤ Module.finrank ℝ E := (Submodule.span ℝ (range b)).finrank_le
-    _ = 4 := by norm_num [E, Module.finrank_prod, Complex.finrank_real_complex]
+    _ = 3 + Fintype.card J := by
+      simp [E, Module.finrank_prod, Complex.finrank_real_complex, ← add_assoc]
+
+/-- The first six powers of the primitive seventh root are rationally independent. -/
+theorem linearIndependent_seven_zeta_pow :
+    LinearIndependent ℚ (fun i : Fin 6 ↦ FoldedWalk.zeta 7 ^ (i : ℕ)) := by
+  let ζ := FoldedWalk.zeta 7
+  have hprime : Nat.Prime 7 := by decide
+  have hζ : IsPrimitiveRoot ζ 7 := by
+    simpa only [ζ, FoldedWalk.zeta_eq_exp] using Complex.isPrimitiveRoot_exp 7 hprime.ne_zero
+  have hdeg : (minpoly ℚ ζ).natDegree = 6 := by
+    rw [← cyclotomic_eq_minpoly_rat hζ hprime.pos, natDegree_cyclotomic, Nat.totient_prime hprime]
+  change LinearIndependent ℚ (fun i : Fin 6 ↦ ζ ^ (i : ℕ))
+  rw [← hdeg]
+  exact linearIndependent_pow ζ
+
+private theorem card_le_four_of_proper_height {ι : Type*} [Fintype ι]
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (u : ℂ) (a : ι → H) (m : ι → ℤ)
+    (hind : LinearIndependent ℤ (fun i ↦ (a i : ℂ) + m i • u)) : Fintype.card ι ≤ 4 := by
+  have hcard := card_le_three_add_card_of_proper_height (J := Unit) h hproper
+    (fun _ ↦ u) a (fun i _ ↦ m i) (by simpa using hind)
+  simpa using hcard
 
 private theorem linearIndependent_five_seven_directions {f : Fin 5 → Fin 7}
     (hf : Function.Injective f) :
@@ -81,11 +114,8 @@ private theorem linearIndependent_five_seven_directions {f : Fin 5 → Fin 7}
   have hprime : Nat.Prime 7 := by decide
   have hζ : IsPrimitiveRoot ζ 7 := by
     simpa only [ζ, FoldedWalk.zeta_eq_exp] using Complex.isPrimitiveRoot_exp 7 hprime.ne_zero
-  have hdeg : (minpoly ℚ ζ).natDegree = 6 := by
-    rw [← cyclotomic_eq_minpoly_rat hζ hprime.pos, natDegree_cyclotomic, Nat.totient_prime hprime]
-  have hbase : LinearIndependent ℚ (fun i : Fin 6 ↦ ζ ^ (i : ℕ)) := by
-    rw [← hdeg]
-    exact linearIndependent_pow ζ
+  have hbase : LinearIndependent ℚ (fun i : Fin 6 ↦ ζ ^ (i : ℕ)) :=
+    linearIndependent_seven_zeta_pow
   -- Rotate the selected exponents so the missing exponent becomes the last one.
   obtain ⟨k, hk⟩ : ∃ k : Fin 7, ∀ i, f i ≠ k := by
     by_contra! hsurj
