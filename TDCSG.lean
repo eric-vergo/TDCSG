@@ -53,6 +53,7 @@ public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
 public import TDCSG.CriticalRadius.FrameTileConverse
 public import TDCSG.CriticalRadius.HeightDrift
+public import TDCSG.CriticalRadius.HeightField
 public import TDCSG.CriticalRadius.HomotheticContacts
 public import TDCSG.CriticalRadius.HomotheticWalk
 public import TDCSG.CriticalRadius.IntervalAnchors
