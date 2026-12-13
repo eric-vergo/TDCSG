@@ -45,7 +45,8 @@ private theorem realAffineLine_eq_of_ne_zero (l : ℂ × ℂ) (hl : l.2 ≠ 0) :
     change l.1 + (w.re : ℂ) * l.2 = z
     rw [hw, show w = (z - l.1) / l.2 from rfl, div_mul_cancel₀ _ hl, add_sub_cancel]
 
-private theorem isClosed_realAffineLine (l : ℂ × ℂ) : IsClosed (realAffineLine l) := by
+/-- A real affine line is closed, including the case of zero direction. -/
+theorem isClosed_realAffineLine (l : ℂ × ℂ) : IsClosed (realAffineLine l) := by
   by_cases hl : l.2 = 0
   · simp [realAffineLine, hl]
   · rw [realAffineLine_eq_of_ne_zero l hl]
@@ -88,7 +89,9 @@ private theorem exists_open_patch_of_nonempty_interior_preimage {K S : Set ℂ}
     have hpint : (⟨p, hp.1⟩ : K) ∈ interior (Subtype.val ⁻¹' S) := hUeq ▸ hp'
     exact show (⟨p, hp.1⟩ : K) ∈ Subtype.val ⁻¹' S from interior_subset hpint
 
-private theorem exists_open_patch_of_countable_closed_cover {ι : Type*} {T : Set ι}
+/-- A countable closed cover of a nonempty compact set contains a nonempty relatively
+open patch in one of its members. -/
+theorem exists_open_patch_of_countable_closed_cover {ι : Type*} {T : Set ι}
     {F : ι → Set ℂ} {K : Set ℂ} (hK : IsCompact K) (hne : K.Nonempty)
     (hT : T.Countable) (hF : ∀ i ∈ T, IsClosed (F i)) (hcover : K ⊆ ⋃ i ∈ T, F i) :
     ∃ i ∈ T, ∃ U, IsOpen U ∧ (K ∩ U).Nonempty ∧ K ∩ U ⊆ F i := by
@@ -216,10 +219,11 @@ theorem exists_critical_parallel_slice_walk_of_infinite_restrictedOrbit
 
 private theorem exists_finite_affine_cover_of_compact {n : ℕ} (hn : n ≠ 0) {r : ℝ}
     {K : Set ℂ} (hK : IsCompact K) (hfin : ∀ p ∈ K, (restrictedOrbit n r K p).Finite) :
-    ∃ T : Set (ℂ × ℂ), T.Finite ∧ (∀ t ∈ T, t.2 ≠ 0) ∧
+    ∃ T : Set (ℂ × ℂ), T.Finite ∧
+      (∀ t ∈ T, IsAlgebraic ℚ t.1 ∧ IsAlgebraic ℚ t.2 ∧ t.2 ≠ 0) ∧
       ∀ p ∈ K, ∀ y ∈ restrictedOrbit n r K p, ∃ t ∈ T, y = t.1 + t.2 * p := by
   classical
-  have hlocal (p : K) := exists_eventually_restrictedOrbit_subset_affine hn hK.isClosed
+  have hlocal (p : K) := exists_eventually_restrictedOrbit_subset_algebraic_affine hn hK.isClosed
     (hfin p p.2)
   choose T hT hT₀ hTp using hlocal
   obtain ⟨F, hF⟩ := hK.elim_nhds_subcover'
@@ -251,6 +255,62 @@ private theorem exists_first_exit_or_mem {n : ℕ} {r : ℝ} {K U : Set ℂ} {p 
       · exact .inr (.inl ⟨c, hc, x, h, hb, hU⟩)
       · exact .inr (.inr (.step h hc ha ⟨hb, hU⟩))
 
+private theorem exists_line_cover_extension_of_open_patch {n : ℕ} (hn : n ≠ 0) {r : ℝ}
+    {K U : Set ℂ} (hK : IsCompact K) (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) (A : Finset (ℂ × ℂ))
+    (hA : ∀ p ∈ K ∩ U, ∃ l ∈ A, ∃ t : ℝ, p = l.1 + (t : ℂ) * l.2) :
+    ∃ B : Finset (ℂ × ℂ), (∀ p ∈ K, ∃ l ∈ B, ∃ t : ℝ, p = l.1 + (t : ℂ) * l.2) ∧
+      ((∀ l ∈ A, IsAlgebraic ℚ l.1 ∧ IsAlgebraic ℚ l.2) →
+        ∀ l ∈ B, IsAlgebraic ℚ l.1 ∧ IsAlgebraic ℚ l.2) := by
+  classical
+  let L := K \ U
+  have hL : IsCompact L := hK.inter_right hU.isClosed_compl
+  have hLK : L ⊂ K := ssubset_of_subset_not_subset sdiff_subset
+    fun h ↦ (h hne.choose_spec.1).2 hne.choose_spec.2
+  obtain ⟨F, hF, hFalg, hOrbit⟩ :=
+    exists_finite_affine_cover_of_compact hn hL (fun p _ ↦ hmin L hL hLK p)
+  let C : Finset ℂ := {leftCenter, rightCenter}
+  let u := exp (-(2 * π * I / n))
+  let pullback (v : (ℂ × ℂ) × (ℂ × ℂ) × ℂ) : ℂ × ℂ :=
+    ((v.1.1 - rotation n v.2.2 v.2.1.1) / (u * v.2.1.2), v.1.2 / (u * v.2.1.2))
+  let T := (A.product (hF.toFinset.product C)).image pullback
+  refine ⟨A ∪ T, ?_, ?_⟩
+  · intro p hp
+    obtain ⟨x, hx, hxU⟩ := (infinite_restrictedOrbit_inter_of_isOpen hK hmin
+      (hinf p hp) hU hne).nonempty
+    rcases exists_first_exit_or_mem (U := U) hx with hpU | h | h
+    · obtain ⟨l, hl, t, ht⟩ := hA p ⟨hp, hpU⟩
+      exact ⟨l, Finset.mem_union_left _ hl, t, ht⟩
+    · obtain ⟨c, hc, y, hy, hyU⟩ := h
+      obtain ⟨l, hl, t, ht⟩ := hA (rotation n c y) hyU
+      obtain ⟨f, hf, he⟩ := hOrbit p (RestrictedReach.seed_mem hy) y hy
+      have hc' : c ∈ C := by simpa [C] using hc
+      refine ⟨pullback (l, f, c), Finset.mem_union_right _
+        (Finset.mem_image_of_mem _ (Finset.mem_product.mpr
+          ⟨hl, Finset.mem_product.mpr ⟨hF.mem_toFinset.mpr hf, hc'⟩⟩)), t, ?_⟩
+      have hne' : u * f.2 ≠ 0 := mul_ne_zero (exp_ne_zero _) (hFalg f hf).2.2
+      have hcoord : p = (rotation n c y - rotation n c f.1) / (u * f.2) := by
+        apply (eq_div_iff hne').mpr
+        rw [he]
+        dsimp [rotation, u]
+        ring
+      rw [hcoord, ht, add_sub_right_comm, add_div, mul_div_assoc]
+    · exact ((RestrictedReach.mem h).2 hxU).elim
+  · intro hAalg q hq
+    rcases Finset.mem_union.mp hq with hqA | hqT
+    · exact hAalg q hqA
+    · obtain ⟨⟨l, f, c⟩, hlfc, rfl⟩ := Finset.mem_image.mp hqT
+      obtain ⟨hl, hfc⟩ := Finset.mem_product.mp hlfc
+      obtain ⟨hf, hc⟩ := Finset.mem_product.mp hfc
+      have hfl := hFalg f (hF.mem_toFinset.mp hf)
+      have hcl := isAlgebraic_of_mem_centers (by simpa [C] using hc)
+      have hu : IsAlgebraic ℚ u := isAlgebraic_of_pow_eq_one hn (exp_rotationAngle_pow_self hn)
+      have hr : IsAlgebraic ℚ (rotation n c f.1) := hcl.add (hu.mul (hfl.1.sub hcl))
+      have hd : IsAlgebraic ℚ (u * f.2) := hu.mul hfl.2.1
+      simp only [pullback, div_eq_mul_inv]
+      exact ⟨((hAalg l hl).1.sub hr).mul hd.inv, (hAalg l hl).2.mul hd.inv⟩
+
 /-- A finite line cover of a nonempty relatively open patch of a minimal compact
 restriction gives a finite line cover of the whole restriction. -/
 theorem coveredByLines_of_covered_open_patch {n : ℕ} (hn : n ≠ 0) {r : ℝ} {K U : Set ℂ}
@@ -258,40 +318,55 @@ theorem coveredByLines_of_covered_open_patch {n : ℕ} (hn : n ≠ 0) {r : ℝ} 
     (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
     (hU : IsOpen U) (hne : (K ∩ U).Nonempty)
     (hline : CoveredByLines (K ∩ U)) : CoveredByLines K := by
-  classical
-  let L := K \ U
-  have hL : IsCompact L := hK.inter_right hU.isClosed_compl
-  have hLK : L ⊂ K := ssubset_of_subset_not_subset sdiff_subset
-    fun h ↦ (h hne.choose_spec.1).2 hne.choose_spec.2
-  obtain ⟨F, hF, hF₀, hOrbit⟩ :=
-    exists_finite_affine_cover_of_compact hn hL (fun p _ ↦ hmin L hL hLK p)
   obtain ⟨A, hA⟩ := hline
-  let C : Finset ℂ := {leftCenter, rightCenter}
-  let u := exp (-(2 * π * I / n))
-  let pullback (v : (ℂ × ℂ) × (ℂ × ℂ) × ℂ) : ℂ × ℂ :=
-    ((v.1.1 - rotation n v.2.2 v.2.1.1) / (u * v.2.1.2), v.1.2 / (u * v.2.1.2))
-  let T := (A.product (hF.toFinset.product C)).image pullback
-  refine ⟨A ∪ T, fun p hp ↦ ?_⟩
-  obtain ⟨x, hx, hxU⟩ := (infinite_restrictedOrbit_inter_of_isOpen hK hmin
-    (hinf p hp) hU hne).nonempty
-  rcases exists_first_exit_or_mem (U := U) hx with hpU | h | h
-  · obtain ⟨l, hl, t, ht⟩ := hA p ⟨hp, hpU⟩
-    exact ⟨l, Finset.mem_union_left _ hl, t, ht⟩
-  · obtain ⟨c, hc, y, hy, hyU⟩ := h
-    obtain ⟨l, hl, t, ht⟩ := hA (rotation n c y) hyU
-    obtain ⟨f, hf, he⟩ := hOrbit p (RestrictedReach.seed_mem hy) y hy
-    have hc' : c ∈ C := by simpa [C] using hc
-    refine ⟨pullback (l, f, c), Finset.mem_union_right _
-      (Finset.mem_image_of_mem _ (Finset.mem_product.mpr
-        ⟨hl, Finset.mem_product.mpr ⟨hF.mem_toFinset.mpr hf, hc'⟩⟩)), t, ?_⟩
-    have hne' : u * f.2 ≠ 0 := mul_ne_zero (exp_ne_zero _) (hF₀ f hf)
-    have hcoord : p = (rotation n c y - rotation n c f.1) / (u * f.2) := by
-      apply (eq_div_iff hne').mpr
-      rw [he]
-      dsimp [rotation, u]
-      ring
-    rw [hcoord, ht, add_sub_right_comm, add_div, mul_div_assoc]
-  · exact ((RestrictedReach.mem h).2 hxU).elim
+  obtain ⟨B, hB, -⟩ := exists_line_cover_extension_of_open_patch hn hK hinf hmin hU hne A hA
+  exact ⟨B, hB⟩
+
+/-- An algebraic line cover of a nonempty relatively open patch of a minimal compact
+restriction gives an algebraic line cover of the whole restriction. -/
+theorem coveredByAlgebraicLines_of_covered_open_patch {n : ℕ} (hn : n ≠ 0) {r : ℝ} {K U : Set ℂ}
+    (hK : IsCompact K) (hinf : ∀ p ∈ K, (restrictedOrbit n r K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty)
+    (hline : CoveredByAlgebraicLines (K ∩ U)) : CoveredByAlgebraicLines K := by
+  obtain ⟨A, hAalg, hA⟩ := hline
+  obtain ⟨B, hB, hBalg⟩ := exists_line_cover_extension_of_open_patch hn hK hinf hmin hU hne A hA
+  exact ⟨B, hBalg hAalg, hB⟩
+
+/-- A nonempty relatively open patch on one algebraic line forces the critical radius
+of a minimal compact restriction to be algebraic. -/
+theorem isAlgebraic_criticalRadius_of_algebraic_line_patch {n : ℕ} (hn : n ≠ 0) {K U : Set ℂ}
+    (hK : IsCompact K) (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
+      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) {l : ℂ × ℂ}
+    (hanchor : IsAlgebraic ℚ l.1) (hdir : IsAlgebraic ℚ l.2)
+    (hline : K ∩ U ⊆ realAffineLine l) : IsAlgebraic ℚ (criticalRadius n) := by
+  have hL : CoveredByAlgebraicLines (K ∩ U) := by
+    refine ⟨{l}, ?_, fun p hp ↦ ?_⟩
+    · intro q hq
+      obtain rfl := Finset.mem_singleton.mp hq
+      exact ⟨hanchor, hdir⟩
+    · obtain ⟨t, ht⟩ := hline hp
+      exact ⟨l, Finset.mem_singleton_self _, t, ht.symm⟩
+  exact isAlgebraic_criticalRadius_of_infinite_restrictedOrbit_algebraic_lines hn
+    (coveredByAlgebraicLines_of_covered_open_patch hn hK hinf hmin hU hne hL)
+    (hinf _ hne.choose_spec.1)
+
+/-- At a transcendental critical radius, any algebraic line has empty interior relative
+to a minimal compact restriction. -/
+theorem interior_preimage_realAffineLine_eq_empty_of_transcendental_criticalRadius
+    {n : ℕ} (hn : n ≠ 0) (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K : Set ℂ}
+    (hK : IsCompact K) (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
+      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite)
+    {l : ℂ × ℂ} (hanchor : IsAlgebraic ℚ l.1) (hdir : IsAlgebraic ℚ l.2) :
+    interior ((Subtype.val : K → ℂ) ⁻¹' realAffineLine l) = ∅ := by
+  by_contra h
+  obtain ⟨U, hU, hne, hline⟩ :=
+    exists_open_patch_of_nonempty_interior_preimage (nonempty_iff_ne_empty.mpr h)
+  exact hR (isAlgebraic_criticalRadius_of_algebraic_line_patch hn hK hinf hmin hU hne
+    hanchor hdir hline)
 
 /-- If a nonempty relatively open patch of a minimal compact restriction lies on
 one line, the whole restriction lies on finitely many lines. -/

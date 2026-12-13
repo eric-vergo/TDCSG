@@ -86,10 +86,12 @@ theorem restrictedOrbit_diskUnion_eq_orbit {n : ℕ} {r : ℝ} {p : ℂ}
     (mem_preserving_of_mapsTo hn (iterate_genB_self hn r) (hmaps (by simp)))
 
 /-- Near a point with a finite restricted orbit in a closed set, every reachable
-point is the evaluation of one of finitely many invertible affine maps. -/
-theorem exists_eventually_restrictedOrbit_subset_affine {n : ℕ} {r : ℝ} {K : Set ℂ} {p : ℂ}
+point is the evaluation of one of finitely many invertible algebraic affine maps. -/
+theorem exists_eventually_restrictedOrbit_subset_algebraic_affine
+    {n : ℕ} {r : ℝ} {K : Set ℂ} {p : ℂ}
     (hn : n ≠ 0) (hK : IsClosed K) (hp : (restrictedOrbit n r K p).Finite) :
-    ∃ T : Set (ℂ × ℂ), T.Finite ∧ (∀ t ∈ T, t.2 ≠ 0) ∧
+    ∃ T : Set (ℂ × ℂ), T.Finite ∧
+      (∀ t ∈ T, IsAlgebraic ℚ t.1 ∧ IsAlgebraic ℚ t.2 ∧ t.2 ≠ 0) ∧
       ∀ᶠ q in 𝓝 p, ∀ y ∈ restrictedOrbit n r K q, ∃ t ∈ T, y = t.1 + t.2 * q := by
   classical
   by_cases hpK : p ∉ K
@@ -119,27 +121,41 @@ theorem exists_eventually_restrictedOrbit_subset_affine {n : ℕ} {r : ℝ} {K :
       have hq : ∀ᶠ q in 𝓝 p, f q z ∉ A c :=
         ((hA c).isOpen_compl.preimage hcont).mem_nhds hm
       exact hq.mono fun _ hq h ↦ (hq h).elim
+  let S := {z ∈ R ×ˢ V | IsAlgebraic ℚ (z.1 - z.2 * p)}
+  have hS : S.Finite := hRV.subset fun _ hz ↦ hz.1
   let g (z : ℂ × ℂ) : ℂ × ℂ := (z.1 - z.2 * p, z.2)
-  refine ⟨g '' (R ×ˢ V), hRV.image g, ?_, ?_⟩
+  refine ⟨g '' S, hS.image g, ?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
-    exact ne_zero_of_mem_nthRootsFinset one_ne_zero hz.2
+    have hv : z.2 ∈ nthRootsFinset n (1 : ℂ) := hz.1.2
+    exact ⟨hz.2, isAlgebraic_of_pow_eq_one hn ((mem_nthRootsFinset
+      (Nat.pos_of_ne_zero hn) _).mp hv), ne_zero_of_mem_nthRootsFinset one_ne_zero hv⟩
   filter_upwards [hguard] with q hq
-  have hsub (x : ℂ) (hx : x ∈ restrictedOrbit n r K q) : x ∈ f q '' (R ×ˢ V) := by
+  have hsub (x : ℂ) (hx : x ∈ restrictedOrbit n r K q) : x ∈ f q '' S := by
     change RestrictedReach n r K q x at hx
     have hn' := Nat.pos_of_ne_zero hn
     have hu : u ∈ nthRootsFinset n (1 : ℂ) :=
       (mem_nthRootsFinset hn' _).2 (exp_rotationAngle_pow_self hn)
+    have hualg : IsAlgebraic ℚ u := isAlgebraic_of_pow_eq_one hn (exp_rotationAngle_pow_self hn)
     induction hx with
     | self =>
-      exact ⟨(p, 1), ⟨RestrictedReach.self hpK', one_mem_nthRootsFinset hn'⟩, by simp [f]⟩
+      have halg : IsAlgebraic ℚ (p - 1 * p) := by
+        simpa only [one_mul, sub_self] using (isAlgebraic_zero : IsAlgebraic ℚ (0 : ℂ))
+      exact ⟨(p, 1), ⟨⟨RestrictedReach.self hpK', one_mem_nthRootsFinset hn'⟩, halg⟩,
+        by simp [f]⟩
     | @step x c _ hc hxc hxK ih =>
       obtain ⟨⟨y, v⟩, hyv, rfl⟩ := ih
-      have hy : y ∈ A c := hq (y, v) hyv c hc ⟨hxc, hxK⟩
-      have hv : v ∈ nthRootsFinset n (1 : ℂ) := hyv.2
+      have hy : y ∈ A c := hq (y, v) hyv.1 c hc ⟨hxc, hxK⟩
+      have hv : v ∈ nthRootsFinset n (1 : ℂ) := hyv.1.2
       have huv : u * v ∈ V := by
         change u * v ∈ nthRootsFinset n (1 : ℂ)
         simpa only [one_mul] using mul_mem_nthRootsFinset hu hv
-      refine ⟨(rotation n c y, u * v), ⟨RestrictedReach.step hyv.1 hc hy.1 hy.2, huv⟩, ?_⟩
+      have hcalg := isAlgebraic_of_mem_centers hc
+      have hb : IsAlgebraic ℚ (rotation n c y - (u * v) * p) := by
+        rw [show rotation n c y - (u * v) * p = c + u * ((y - v * p) - c) by
+          dsimp [rotation, u, Letter.factor]
+          ring]
+        exact hcalg.add (hualg.mul (hyv.2.sub hcalg))
+      refine ⟨(rotation n c y, u * v), ⟨⟨RestrictedReach.step hyv.1.1 hc hy.1 hy.2, huv⟩, hb⟩, ?_⟩
       dsimp [f, rotation, u, Letter.factor]
       ring
   intro x hx
@@ -147,6 +163,15 @@ theorem exists_eventually_restrictedOrbit_subset_affine {n : ℕ} {r : ℝ} {K :
   refine ⟨g z, mem_image_of_mem _ hz, ?_⟩
   dsimp [g, f]
   ring
+
+/-- Near a point with a finite restricted orbit in a closed set, every reachable
+point is the evaluation of one of finitely many invertible affine maps. -/
+theorem exists_eventually_restrictedOrbit_subset_affine {n : ℕ} {r : ℝ} {K : Set ℂ} {p : ℂ}
+    (hn : n ≠ 0) (hK : IsClosed K) (hp : (restrictedOrbit n r K p).Finite) :
+    ∃ T : Set (ℂ × ℂ), T.Finite ∧ (∀ t ∈ T, t.2 ≠ 0) ∧
+      ∀ᶠ q in 𝓝 p, ∀ y ∈ restrictedOrbit n r K q, ∃ t ∈ T, y = t.1 + t.2 * q := by
+  obtain ⟨T, hT, hTalg, hq⟩ := exists_eventually_restrictedOrbit_subset_algebraic_affine hn hK hp
+  exact ⟨T, hT, fun t ht ↦ (hTalg t ht).2.2, hq⟩
 
 /-- If a restricted orbit in a closed set is finite, nearby restricted orbits are finite. -/
 theorem isClosed_setOf_infinite_restrictedOrbit {n : ℕ} {r : ℝ} {K : Set ℂ}
@@ -282,6 +307,24 @@ private theorem infinite_restrictedOrbit_setOf_infinite {n : ℕ} {r : ℝ} {K :
     · obtain ⟨q, hq, hqx⟩ := mem_iUnion₂.1 hExit
       exact .inr (mem_iUnion₂.2 ⟨q, hq, RestrictedReach.step hqx hc hxc hxK⟩)
 
+/-- Every compact restriction supporting an infinite orbit contains a minimal compact
+restriction in which every restricted orbit is infinite. -/
+theorem exists_minimal_compact_restrictedOrbit_subset {n : ℕ} (hn : n ≠ 0) {r : ℝ}
+    {S : Set ℂ} (hS : IsCompact S) (h : ∃ p : ℂ, (restrictedOrbit n r S p).Infinite) :
+    ∃ K : Set ℂ, IsCompact K ∧ K.Nonempty ∧ K ⊆ S ∧
+      (∀ p ∈ K, (restrictedOrbit n r K p).Infinite) ∧
+      ∀ L : Set ℂ, IsCompact L → L ⊂ K → ∀ p : ℂ, (restrictedOrbit n r L p).Finite := by
+  obtain ⟨K, hK, hKS, ⟨q, hq⟩, hmin⟩ :=
+    exists_minimal_compact_restrictedOrbit_of_infinite hn hS h
+  refine ⟨K, hK, ⟨q, RestrictedReach.seed_mem hq.nonempty.choose_spec⟩, hKS, ?_, hmin⟩
+  let B := {p : ℂ | (restrictedOrbit n r K p).Infinite}
+  have hBK : B ⊆ K := fun _ hp ↦ RestrictedReach.seed_mem hp.nonempty.choose_spec
+  have hB : IsCompact B :=
+    hK.of_isClosed_subset (isClosed_setOf_infinite_restrictedOrbit hn hK.isClosed) hBK
+  rcases Set.eq_or_ssubset_of_subset hBK with heq | hlt
+  · exact fun x hx ↦ show x ∈ B from heq.symm ▸ hx
+  · exact (infinite_restrictedOrbit_setOf_infinite hq (hmin B hB hlt q)).elim
+
 /-- An infinite group admits a minimal compact set in the two disks with every restricted
 orbit infinite. -/
 theorem exists_minimal_compact_restrictedOrbit {n : ℕ} {r : ℝ} (h : Infinite (GG n n r r)) :
@@ -295,16 +338,8 @@ theorem exists_minimal_compact_restrictedOrbit {n : ℕ} {r : ℝ} (h : Infinite
     exact hp ((finite_singleton p).subset fun y ⟨g, hg, hy⟩ ↦
       mem_singleton_iff.2 (hy ▸ apply_eq_of_notMem_diskUnion hg hpD))
   have hD : IsCompact (diskUnion r r) := (isCompact_closedBall _ _).union (isCompact_closedBall _ _)
-  obtain ⟨K, hK, hKD, ⟨q, hq⟩, hmin⟩ := exists_minimal_compact_restrictedOrbit_of_infinite hn hD
+  exact exists_minimal_compact_restrictedOrbit_subset hn hD
     ⟨p, (restrictedOrbit_diskUnion_eq_orbit hn hpD).symm ▸ hp⟩
-  refine ⟨K, hK, ⟨q, RestrictedReach.seed_mem hq.nonempty.choose_spec⟩, hKD, ?_, hmin⟩
-  let B := {p : ℂ | (restrictedOrbit n r K p).Infinite}
-  have hBK : B ⊆ K := fun _ hp ↦ RestrictedReach.seed_mem hp.nonempty.choose_spec
-  have hB : IsCompact B :=
-    hK.of_isClosed_subset (isClosed_setOf_infinite_restrictedOrbit hn hK.isClosed) hBK
-  rcases Set.eq_or_ssubset_of_subset hBK with heq | hlt
-  · exact fun x hx ↦ show x ∈ B from heq.symm ▸ hx
-  · exact (infinite_restrictedOrbit_setOf_infinite hq (hmin B hB hlt q)).elim
 
 end TDCSG.CriticalRadius
 
