@@ -187,3 +187,23 @@ between offsets and the edge bound for a fixed offset. This encoding
 would allow a discontinuous coordinate change. The continuous
 translated charts of Section 11 of [the article](../walls.md#11-folding-the-plane-into-the-two-disks)
 can overlap and give a different geometric problem.
+
+## 12. Does the ergodic action weakly mix?
+
+For $r\ge S$, normalized area is the unique invariant probability on
+the disk union, and the action has no spectral gap. To test weak mixing,
+start with a finite-dimensional invariant space of square-integrable
+functions. On each open patch, take the smallest linear subspace
+containing almost all values of the vector of basis functions. Use a
+strict word to transport the subspace from a patch of minimal dimension,
+then use a countable cover to compare these subspaces almost everywhere.
+Check the argument at $r=S$, where eight open seeds have finite strict
+orbits. [Proposed argument](walls-measure-transport.md#next-question--weak-mixing)
+
+Separately, bound the shortest word taking $0$ within $\varepsilon$ of
+$1/4$ for $r\ge S$. The Fibonacci modes suggest a lower bound proportional
+to $1/\varepsilon$ by telescoping the defect of a mode with an odd Fibonacci
+number and a wavelength comparable to $\varepsilon$. Compare with
+algebraic separation of unrestricted endpoints and seek a matching upper
+bound using translations that can be executed locally.
+[Wave estimate](walls-golden-modes.md#further-question-on-word-length)

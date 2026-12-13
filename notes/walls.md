@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -594,6 +594,84 @@ existence of a budget as a function of the tolerance.
 [Strict separator](proofs/walls-uniform-separation.md) ·
 [Uniform access and finite tests](proofs/walls-uniform-access.md)
 
-## 17. Verification
+## 17. Unique invariant probability and ergodicity
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md)
+For the interior fivefold action at $r>0$, write $D_r$ for the closed
+disk union, $\lambda$ for planar area and $P_r$ for normalized area on
+$D_r$. Each disk turn preserves area by rotating one Borel piece and
+fixing its complement. The closed union is invariant, so $P_r$ is
+invariant. It is the unique invariant Borel probability carried by
+$D_r$ exactly when $r\ge S=2\sqrt{4-\sqrt5}$. The action of the full
+group on $(D_r,P_r)$ is ergodic in the same range. This means that
+every Borel set invariant up to area zero under each word has
+probability zero or one. [Probability and ergodicity](proofs/walls-measure-transport.md)
+
+At $r\ge S$, the interior endpoint theorem realizes every unrestricted
+word translation between two points in $D_r$. To translate a Borel set
+with both endpoints in $D_r$, partition it according to the first word
+in a countable enumeration realizing the translation at each point.
+Each piece preserves mass, and the translated pieces are disjoint.
+The resulting dense family of translations extends to every local
+translation inside the open union by regularity of finite Borel
+measures. Integrating the equality for translated intersections gives
+a common ratio of mass to area on Borel subsets of the open union.
+A finite cover by translated boundary
+patches then gives zero boundary mass. Thus every finite invariant
+measure $\mu$ carried by $D_r$ satisfies
+
+$$
+\mu=\frac{\mu(\mathbb C)}{\lambda(D_r)}\,\lambda|_{D_r}.
+$$
+
+Conditioning $P_r$ on any positive-measure invariant set preserves
+invariance, so uniqueness gives ergodicity. For $0<r<S$, strict
+sublevel sets of the stable readout from Section 13 have intermediate
+probabilities and yield an interval of distinct invariant probabilities
+by conditioning. Each is absolutely continuous with respect to area.
+The condition of being carried by $D_r$ matters because every exterior
+point is fixed. [Local area uniqueness and the boundary](proofs/walls-local-haar.md)
+
+## 18. Almost invariant waves and the spectral gap
+
+For every $r>0$ and every constant $C$, there is a continuous complex
+function $f$ with mean zero on $D_r$ such that
+
+$$
+\int_{D_r}|f|^2\,d\lambda >
+C \int_{D_r}\left(|f(Az)-f(z)|^2+|f(Bz)-f(z)|^2\right)\,d\lambda(z),
+$$
+
+where $A,B$ are the interior fivefold turns. At $r\ge S$, ergodicity
+makes the constants the only invariant $L^2$ functions. The failure
+of this Poincaré inequality in that range means the group action
+has no spectral gap on $L^2(D_r,P_r)$.
+
+Take $F_n$ to be the $n$th Fibonacci number, put $k_n=2F_n$, and write
+$\psi=1-\varphi$. The mode
+
+$$
+W_n(z)=\sum_{j=0}^4 e^{2\pi i\operatorname{Re}(k_n\zeta^j z)}
+$$
+
+is invariant under rotation about zero, which permutes the five terms.
+The identity $F_{n+1}-\varphi F_n=\psi^n$ places every phase at each
+disk centre within $|\psi|^n$ of an integer number of turns. Conjugating
+the origin rotation by the centre translations gives a bound of
+$20\pi|\psi|^n$ for each generator defect, uniformly over all plane
+points and radii. Off its disk the generator acts as the identity.
+
+On $D_r$ the Riemann–Lebesgue lemma makes the integral of $W_n$ tend to
+zero. Of the 25 terms in $|W_n|^2$, the five diagonal terms integrate
+to $5\lambda(D_r)$ and all other integrals tend to zero. Subtracting
+the area mean gives continuous functions of integral zero whose squared
+norms still approach $5\lambda(D_r)>0$. The squared generator defects
+have integrals tending to zero. The construction controls both generators
+and hence any fixed finite family of words by summing the uniform bound
+along each word. Weak mixing remains open in the formal development.
+[Mode construction and proof](proofs/walls-golden-modes.md) ·
+[High-frequency integrals](proofs/walls-wave-integrals.md) ·
+[Weak mixing question](proofs/walls-measure-transport.md#next-question--weak-mixing)
+
+## 19. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md)

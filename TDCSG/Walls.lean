@@ -47,6 +47,9 @@ public import TDCSG.Walls.Folding
 public import TDCSG.Walls.FoldingLoss
 public import TDCSG.Walls.FoldingOrbit
 public import TDCSG.Walls.Golden
+public import TDCSG.Walls.GoldenModes
+public import TDCSG.Walls.GoldenModesEnergy
+public import TDCSG.Walls.GoldenModesGap
 public import TDCSG.Walls.GoldenStep
 public import TDCSG.Walls.Growth
 public import TDCSG.Walls.HalfTurn
@@ -54,8 +57,13 @@ public import TDCSG.Walls.Intrinsic
 public import TDCSG.Walls.IntrinsicCost
 public import TDCSG.Walls.JointGeometry
 public import TDCSG.Walls.JointNoise
+public import TDCSG.Walls.LocalHaar
+public import TDCSG.Walls.LocalHaarBoundary
+public import TDCSG.Walls.LocalHaarFive
 public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
+public import TDCSG.Walls.MeasureTransport
+public import TDCSG.Walls.MeasureTransportProbability
 public import TDCSG.Walls.ModelDensity
 public import TDCSG.Walls.ModelSet
 public import TDCSG.Walls.Normal
@@ -94,6 +102,7 @@ public import TDCSG.Walls.PentagridRhomb
 public import TDCSG.Walls.PentagridTiling
 public import TDCSG.Walls.PentagridWalk
 public import TDCSG.Walls.PentagridWindow
+public import TDCSG.Walls.PlaneWave
 public import TDCSG.Walls.Record
 public import TDCSG.Walls.RecordObstruction
 public import TDCSG.Walls.RecordRay
@@ -110,6 +119,7 @@ public import TDCSG.Walls.UniformAccess
 public import TDCSG.Walls.UniformAccessSeparation
 public import TDCSG.Walls.UniformSeparation
 public import TDCSG.Walls.Visible
+public import TDCSG.Walls.WaveIntegrals
 public import TDCSG.Walls.WindowGauge
 public import TDCSG.Walls.WindowLimit
 public import TDCSG.Walls.WindowPattern
