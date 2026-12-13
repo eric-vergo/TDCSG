@@ -25,12 +25,17 @@ positive widths at heights in $Y+K$ has the same support and the same
 coefficients after division by its value. Apply the theorem to the
 union of the lists, extending each coefficient vector by zeros.
 
-This is a written proof outside Lean. It uses the
+[Linear independence and proportionality in Lean](../TDCSG/CriticalRadius/WidthIndependence.lean)
+
+The proof uses the
 [valuation argument for circle equations](height-degree.md#a-single-valuation-for-all-the-slice-fields)
 and a [derivation of the real field](../TDCSG/Family/RealDerivation.lean).
 The key step turns a linear dependence among widths into a constant
 product of unit complex numbers. Differentiating both identities gives
 two independent equations in the reciprocal widths.
+[Circle products](../TDCSG/CriticalRadius/WidthProduct.lean) ·
+[Derivatives](../TDCSG/CriticalRadius/WidthDerivative.lean) ·
+[Reciprocal widths](../TDCSG/ForMathlib/InverseWidths.lean)
 
 ## Signs at the zeros of the radius
 
@@ -192,7 +197,9 @@ of an infinite parallel slice walk gives (1), after grouping equal
 heights. Every other such relation using the same coset $Y+K$ is
 proportional to it, including relations from different walks or from
 subsets recurrent on a tail. In particular every such boundary list
-must contain the entire support of (1).
+must contain the entire support of (1). Dividing the rational coefficients by
+their sum makes the resulting weights unique on that support.
+[Mandatory boundary heights in Lean](../TDCSG/CriticalRadius/MandatoryHeights.lean)
 
 Under the [boundary branch hypotheses](boundary-branches.md#result),
 the marked relation has total multiplicity at least eight and each
