@@ -13,6 +13,18 @@ Below the threshold, track which disk centers become active as a point moves. Ea
 
 R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. Lean proves all four equalities. The critical radii for orders 8, 10 and 12 are √(10−5√2), √(4−φ) and √(40−22√3), respectively. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
 
+## When every orbit becomes dense
+
+For the fivefold turns, every orbit starting in the disks is dense in their union exactly when
+$r \ge 2\sqrt{4-\sqrt5}$. This is also the first radius at which every orbit is infinite
+and the first at which even one orbit is dense. For $\sqrt{3+\varphi} \le r < 2\sqrt{4-\sqrt5}$,
+the infinite orbit of zero coexists with a whole open ball of seeds with finite orbits.
+
+The [proof guide](notes/supercritical-radii.md) covers the three seed domains, mixed orders
+and the [exact Lean statement](TDCSG/Supercritical/FiveEndpoint.lean#L40).
+These results are verified in this checkout. The published blueprint covers the first
+critical radius. The independent challenge below tests group finiteness.
+
 ## Reproduce the independent check
 
 The challenge states one theorem using Mathlib alone: it defines the two generators, the group they generate and the radical $\sqrt{3+(1+\sqrt5)/2}$, and asserts
