@@ -23,7 +23,8 @@ open Set Metric TDCSG.CriticalRadius
 
 namespace TDCSG.Five.Label
 
-private theorem finite_penrose_patch (k : ℕ) (c : ℂ) (D : ℝ) :
+/-- Each one-sided vertex set meets every bounded disk in finitely many points. -/
+theorem finite_penrose_patch (k : ℕ) (c : ℂ) (D : ℝ) :
     (penroseSide k ∩ closedBall c D).Finite := by
   obtain ⟨u, hu, he⟩ := exists_generic_penroseSide k (D + ‖c‖)
   refine (hu.finite_penroseWindow (D + ‖c‖)).subset ?_
