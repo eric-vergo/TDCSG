@@ -38,3 +38,21 @@ about the original center are attainable by iterating its disk move.
 Can a ray with the stated hypotheses exist? The proof restricts exact boundary
 contacts. It leaves open the possibility of distinct limiting contacts approached
 through strictly interior moves.
+
+## Counting paths that rejoin
+
+For two fixed labelled states, a history is the full list of states between them
+in a limit of arbitrarily late shifts of the ray. For a preferred switch ray,
+[the comparison of limiting blocks](../TDCSG/CriticalRadius/RayRejoin.lean)
+shows that the set of boundary centers visited determines this list.
+
+The possible boundary centers are finite even at an algebraic radius. Subtracting
+the starting center puts them among cyclotomic integers on a fixed circle. If
+there are three distinct such points, both the initial offset and the squared
+radius belong to the rotation field. A transcendental radius therefore allows at
+most two possible boundary centers, hence at most four histories.
+
+Under the width hypotheses above, the translation obstruction leaves at most one
+center over all limiting rays through a given state. If two histories between the
+same endpoints differ, one visits that center and the other is strictly active at
+every step. [Lean proofs](../TDCSG/CriticalRadius/RejoinCount.lean)

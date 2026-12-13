@@ -145,6 +145,7 @@ public import TDCSG.CriticalRadius.RayOrbitClosure
 public import TDCSG.CriticalRadius.RayRejoin
 public import TDCSG.CriticalRadius.RaySplit
 public import TDCSG.CriticalRadius.RecurrentRay
+public import TDCSG.CriticalRadius.RejoinCount
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines
