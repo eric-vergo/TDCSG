@@ -138,11 +138,21 @@ points are separated by projecting to the plane. At the same point,
 choose a disk on which both representatives are analytic. If their sheets
 meet anywhere on the disk, the identity theorem makes them agree
 throughout the disk, including at the original point. This proves Hausdorff
-separation. For a Riemann surface in the usual connected, second-countable
-sense, restrict to a connected second-countable open family. The entire
-space is not second countable because the constant germs give uncountably
-many disjoint open sheets. The Lean results give the topological charts
-and separation. They do not install a complex manifold instance.
+separation. The [complex charts](../../TDCSG/Continuation/AnalyticSurface.lean)
+give Lean instances of `ChartedSpace ℂ` and `IsManifold 𝓘(ℂ, ℂ) ω`. Every
+connected open family is a Riemann surface, including each connected
+component. The full space is not separable because distinct constant
+functions give uncountably many disjoint nonempty open sheets.
+
+[Second countability](../../TDCSG/Continuation/AnalyticCountable.lean)
+on a connected family follows by taking sections over a countable basis
+of connected open sets in the plane. Sections over the same basic set
+that meet anywhere agree everywhere. A fixed sheet meets only countably
+many sheets over that basic set, since their intersections pull back to
+disjoint nonempty open subsets of a separable plane domain. Thus only
+countably many sheets can be reached by finite chains of intersections
+starting from a given sheet. Their union is both open and closed in the
+family and therefore covers it.
 
 The [covering criterion](../../TDCSG/Continuation/AnalyticCover.lean)
 requires a common connected open neighborhood at each base point such
@@ -153,6 +163,14 @@ each element of the central fiber therefore enumerates every fiber without
 repetition, and the resulting open sections give a trivialization. On a
 simply connected open domain a covering gives a unique continuous section
 through each chosen element.
+
+[Evaluating a section](../../TDCSG/Continuation/AnalyticSection.lean) at
+each base point gives a holomorphic function. In a chart, continuity
+forces the section locally to consist of germs of the chart representative.
+In particular the full projection is not a covering of the plane. Otherwise
+a global section through the germ of $1/z$ at one would give an entire
+function $f$ with $zf(z)=1$ near one. By the identity theorem the same
+equation would hold at zero.
 
 Uniqueness alone needs no covering assumption. Any two continuous lifts
 of a path with a common initial element agree, since their equality locus
