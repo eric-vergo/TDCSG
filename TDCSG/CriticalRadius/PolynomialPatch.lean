@@ -7,18 +7,21 @@ module
 public import TDCSG.CriticalRadius.LineDichotomy
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.Algebra.MonoidAlgebra.Cardinal
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Polynomial zero sets in minimal compact restricted orbits
 
 If a nonzero real polynomial vanishes on a nonempty open patch of a minimal compact
-restriction, the restriction is covered by finitely many lines.
+restriction, the restriction is covered by finitely many lines. A rational polynomial
+zero set containing such a patch forces algebraicity of the critical radius.
 -/
 
 public section
@@ -309,5 +312,258 @@ theorem dense_algebraicIndependent_over_criticalRadius {n : ℕ} (hn : n ≠ 0)
     ((IntermediateField.cardinalMk_adjoin_le ℚ _).trans (sup_le
       (sup_le Cardinal.mk_le_aleph0 Cardinal.mk_le_aleph0) le_rfl))
   exact dense_algebraicIndependent_planarCoordinates hn hK hinf hmin hline F
+
+
+private noncomputable def restrictPolynomialToLine (P : MvPolynomial (Fin 2) ℝ)
+    (l : ℂ × ℂ) : Polynomial ℝ :=
+  aeval (fun i ↦ Polynomial.C (planarCoordinates l.1 i) +
+    Polynomial.C (planarCoordinates l.2 i) * Polynomial.X) P
+
+private theorem eval_restrictPolynomialToLine (P : MvPolynomial (Fin 2) ℝ) (l : ℂ × ℂ)
+    (t : ℝ) :
+    (restrictPolynomialToLine P l).eval t = eval (planarCoordinates (l.1 + (t : ℂ) * l.2)) P := by
+  change Polynomial.aeval t (restrictPolynomialToLine P l) = _
+  rw [restrictPolynomialToLine, comp_aeval_apply, planarCoordinates_add]
+  have h (i : Fin 2) : Polynomial.aeval t
+      (Polynomial.C (planarCoordinates l.1 i) +
+        Polynomial.C (planarCoordinates l.2 i) * Polynomial.X) =
+      (planarCoordinates l.1 + planarCoordinates ((t : ℂ) * l.2)) i := by
+    rw [Pi.add_apply, planarCoordinates_real_mul]
+    simp only [map_add, map_mul, Polynomial.aeval_C, Polynomial.aeval_X,
+      Algebra.algebraMap_self, RingHom.id_apply]
+    rw [mul_comm]
+  simp only [h, aeval_eq_eval]
+
+private theorem eval_eq_zero_on_realAffineLine {P : MvPolynomial (Fin 2) ℝ}
+    {l : ℂ × ℂ} {S : Set ℂ} (hS : S.Infinite) (hline : S ⊆ realAffineLine l)
+    (hzero : ∀ z ∈ S, eval (planarCoordinates z) P = 0) :
+    ∀ z ∈ realAffineLine l, eval (planarCoordinates z) P = 0 := by
+  let T : Set ℝ := {t | l.1 + (t : ℂ) * l.2 ∈ S}
+  have hT : T.Infinite := by
+    intro ht
+    refine hS ((ht.image fun t : ℝ ↦ l.1 + (t : ℂ) * l.2).subset ?_)
+    intro z hz
+    obtain ⟨t, rfl⟩ := hline hz
+    exact ⟨t, hz, rfl⟩
+  have hroot : restrictPolynomialToLine P l = 0 := by
+    apply Polynomial.eq_zero_of_infinite_isRoot
+    exact hT.mono fun t ht ↦ (eval_restrictPolynomialToLine P l t).trans (hzero _ ht)
+  rintro z ⟨t, rfl⟩
+  rw [← eval_restrictPolynomialToLine, hroot, Polynomial.eval_zero]
+
+private def coordinatesInOrder {R : Type*} (i : Fin 2) (x y : R) (j : Fin 2) : R :=
+  if j = i then x else y
+
+private theorem coordinatesInOrder_apply {R : Type*} (i : Fin 2) (x : Fin 2 → R) :
+    coordinatesInOrder i (x i) (x i.rev) = x := by
+  funext j
+  fin_cases i <;> fin_cases j <;> simp [coordinatesInOrder, Fin.rev]
+
+private noncomputable def specializeCoordinate (P : MvPolynomial (Fin 2) ℚ)
+    (i : Fin 2) (q : ℚ) : Polynomial ℚ :=
+  aeval (coordinatesInOrder i (Polynomial.C q) Polynomial.X) P
+
+private theorem aeval_specializeCoordinate (P : MvPolynomial (Fin 2) ℚ)
+    (i : Fin 2) (q : ℚ) (y : ℝ) :
+    Polynomial.aeval y (specializeCoordinate P i q) = aeval (coordinatesInOrder i (q : ℝ) y) P := by
+  rw [specializeCoordinate, comp_aeval_apply]
+  apply congrArg (fun x : Fin 2 → ℝ ↦ aeval x P)
+  funext j
+  by_cases hij : j = i <;> simp [coordinatesInOrder, hij]
+
+private theorem infinite_nonzero_specializeCoordinate {P : MvPolynomial (Fin 2) ℚ} (hP : P ≠ 0)
+    (i : Fin 2) : {q : ℚ | specializeCoordinate P i q ≠ 0}.Infinite := by
+  let S : Set ℚ := {q : ℚ | specializeCoordinate P i q ≠ 0}
+  intro hfin
+  have hbad : Sᶜ.Infinite := hfin.infinite_compl
+  let T : Set ℝ := (fun q : ℚ ↦ (q : ℝ)) '' Sᶜ
+  have hT : T.Infinite := hbad.image Rat.cast_injective.injOn
+  let B (j : Fin 2) : Set ℝ := if j = i then T else univ
+  have hB (j : Fin 2) : (B j).Infinite := by
+    by_cases hji : j = i <;> simp [B, hji, hT, infinite_univ]
+  apply hP
+  apply (map_injective (algebraMap ℚ ℝ) (algebraMap ℚ ℝ).injective)
+  rw [map_zero]
+  refine MvPolynomial.funext_set B hB fun x hx ↦ ?_
+  have hxi : x i ∈ T := by simpa [B] using hx i (mem_univ i)
+  obtain ⟨q, hq, hqx⟩ := hxi
+  have hq₀ : specializeCoordinate P i q = 0 := not_ne_iff.mp hq
+  rw [map_zero, ← eval₂_eq_eval_map, ← aeval_def, ← coordinatesInOrder_apply i x, ← hqx,
+    ← aeval_specializeCoordinate, hq₀, map_zero]
+
+private theorem isAlgebraic_of_planarCoordinates {z : ℂ}
+    (h : ∀ j, IsAlgebraic ℚ (planarCoordinates z j)) : IsAlgebraic ℚ z := by
+  have hr : IsAlgebraic ℚ (z.re : ℂ) :=
+    (isAlgebraic_algebraMap_iff (R := ℚ) ofReal_injective).mpr (h 0)
+  have hi : IsAlgebraic ℚ (z.im : ℂ) :=
+    (isAlgebraic_algebraMap_iff (R := ℚ) ofReal_injective).mpr (h 1)
+  have hI : IsAlgebraic ℚ I := IsAlgebraic.of_pow (n := 2) (by decide) (I_sq ▸ isAlgebraic_one.neg)
+  rw [← re_add_im z]
+  exact hr.add (hi.mul hI)
+
+private theorem exists_algebraic_line_of_rational_polynomial {P : MvPolynomial (Fin 2) ℚ}
+    (hP : P ≠ 0) {l : ℂ × ℂ} (hl : l.2 ≠ 0)
+    (hzero : ∀ z ∈ realAffineLine l, aeval (planarCoordinates z) P = 0) :
+    ∃ a v : ℂ, IsAlgebraic ℚ a ∧ IsAlgebraic ℚ v ∧
+      realAffineLine l ⊆ realAffineLine (a, v) := by
+  obtain ⟨i, hi⟩ : ∃ i, planarCoordinates l.2 i ≠ 0 := by
+    by_contra! h
+    exact hl (Complex.ext (h 0) (h 1))
+  let s (q : ℚ) : ℝ := ((q : ℝ) - planarCoordinates l.1 i) / planarCoordinates l.2 i
+  let z (q : ℚ) : ℂ := l.1 + ((s q : ℝ) : ℂ) * l.2
+  have hz (q : ℚ) : planarCoordinates (z q) i = (q : ℝ) := by
+    dsimp only [z, s]
+    rw [planarCoordinates_add, Pi.add_apply, planarCoordinates_real_mul, div_mul_cancel₀ _ hi,
+      add_sub_cancel]
+  let T : Set ℚ := {q | specializeCoordinate P i q ≠ 0}
+  have hT : T.Infinite := infinite_nonzero_specializeCoordinate hP i
+  have halg (q : ℚ) (hq : q ∈ T) : IsAlgebraic ℚ (z q) := by
+    have hz₀ := hzero (z q) (mem_range_self (s q))
+    have hroot :
+        Polynomial.aeval (planarCoordinates (z q) i.rev) (specializeCoordinate P i q) = 0 := by
+      rw [aeval_specializeCoordinate, ← hz q, coordinatesInOrder_apply]
+      exact hz₀
+    have hcoord : IsAlgebraic ℚ (planarCoordinates (z q) i.rev) := ⟨_, hq, hroot⟩
+    apply isAlgebraic_of_planarCoordinates
+    intro j
+    have hij : j = i ∨ j = i.rev := by
+      fin_cases i <;> fin_cases j <;> decide
+    rcases hij with rfl | rfl
+    · rw [hz]
+      exact isAlgebraic_ratCast ℚ q
+    · exact hcoord
+  obtain ⟨q, hq⟩ := hT.nonempty
+  obtain ⟨u, hu, huneq⟩ := (hT.sdiff (finite_singleton q)).nonempty
+  have hsu : s u - s q ≠ 0 := by
+    intro h
+    have hzu : z u = z q := by simp only [z, sub_eq_zero.mp h]
+    have hcast := congrArg (fun x ↦ planarCoordinates x i) hzu
+    rw [hz u, hz q] at hcast
+    exact huneq (mem_singleton_iff.mpr (Rat.cast_injective hcast))
+  refine ⟨z q, z u - z q, halg q hq, (halg u hu).sub (halg q hq), ?_⟩
+  rintro x ⟨t, rfl⟩
+  refine ⟨(t - s q) / (s u - s q), ?_⟩
+  change z q + (((t - s q) / (s u - s q) : ℝ) : ℂ) * (z u - z q) =
+    l.1 + (t : ℂ) * l.2
+  have hdiff : z u - z q = ((s u - s q : ℝ) : ℂ) * l.2 := by
+    dsimp only [z]
+    push_cast
+    ring
+  rw [hdiff, ← mul_assoc, ← ofReal_mul, div_mul_cancel₀ _ hsu]
+  dsimp only [z]
+  push_cast
+  ring
+
+/-- A nonzero rational polynomial cannot vanish on a relatively open patch of a
+minimal compact critical restriction at a transcendental radius. -/
+theorem not_polynomial_open_patch_of_transcendental_criticalRadius {n : ℕ} (hn : n ≠ 0)
+    (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K U : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
+      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite)
+    (hU : IsOpen U) (hne : (K ∩ U).Nonempty) {P : MvPolynomial (Fin 2) ℚ}
+    (hP : P ≠ 0) : ¬ ∀ z ∈ K ∩ U, aeval (planarCoordinates z) P = 0 := by
+  intro hzero
+  let Q := map (algebraMap ℚ ℝ) P
+  have hQ : Q ≠ 0 := fun h ↦
+    hP (map_injective _ (algebraMap ℚ ℝ).injective (h.trans (map_zero _).symm))
+  have hQzero (z : ℂ) (hz : z ∈ K ∩ U) : eval (planarCoordinates z) Q = 0 :=
+    (eval₂_eq_eval_map _ _ _).symm.trans (hzero z hz)
+  obtain ⟨T, hT⟩ := coveredByLines_of_polynomial_open_patch hn hK hinf hmin hU hne hQ hQzero
+  let : Nonempty (K ∩ U : Set ℂ) := hne.to_subtype
+  let : BaireSpace (K ∩ U : Set ℂ) :=
+    (hK.isClosed.isGδ.inter hU.isGδ).baireSpace_of_t2Space_locallyCompactSpace
+  let F (l : ℂ × ℂ) : Set (K ∩ U : Set ℂ) := Subtype.val ⁻¹' realAffineLine l
+  have hF (l : ℂ × ℂ) : IsClosed (F l) :=
+    (isClosed_realAffineLine l).preimage continuous_subtype_val
+  have hcover : (⋃ l ∈ (T : Set (ℂ × ℂ)), F l) = univ := by
+    apply eq_univ_iff_forall.mpr
+    intro z
+    obtain ⟨l, hl, t, ht⟩ := hT z z.2.1
+    exact mem_iUnion₂.mpr ⟨l, hl, t, ht.symm⟩
+  obtain ⟨l, -, z, hz⟩ : ∃ l ∈ T, (interior (F l)).Nonempty := by
+    by_contra! h
+    have he := interior_biUnion_of_isClosed (fun l _ ↦ hF l) T.finite_toSet.countable
+      (fun l hl ↦ (hF l).isNowhereDense_iff.mpr (h l hl))
+    rw [hcover, interior_univ] at he
+    exact univ_nonempty.ne_empty he
+  obtain ⟨V, hV, hVeq⟩ := isOpen_induced_iff.mp (isOpen_interior (s := F l))
+  have hzV : (z : ℂ) ∈ V := show z ∈ Subtype.val ⁻¹' V from hVeq.symm ▸ hz
+  have hW : IsOpen (U ∩ V) := hU.inter hV
+  have hWne : (K ∩ (U ∩ V)).Nonempty := ⟨z, z.2.1, z.2.2, hzV⟩
+  have hline : K ∩ (U ∩ V) ⊆ realAffineLine l := by
+    intro x hx
+    let y : (K ∩ U : Set ℂ) := ⟨x, hx.1, hx.2.1⟩
+    have hy : y ∈ Subtype.val ⁻¹' V := hx.2.2
+    have hy' : y ∈ interior (F l) := hVeq ▸ hy
+    exact (interior_subset hy' : y ∈ F l)
+  have hinfinite : (K ∩ (U ∩ V)).Infinite := by
+    refine (infinite_restrictedOrbit_inter_of_isOpen hK hmin (hinf z z.2.1) hW hWne).mono ?_
+    intro x (hx : x ∈ restrictedOrbit n (criticalRadius n) K z ∩ (U ∩ V))
+    exact ⟨RestrictedReach.mem hx.1, hx.2⟩
+  have hl : l.2 ≠ 0 := by
+    intro hl
+    apply hinfinite
+    apply (finite_singleton l.1).subset
+    intro x hx
+    obtain ⟨t, rfl⟩ := hline hx
+    simp [hl]
+  have hQline := eval_eq_zero_on_realAffineLine hinfinite hline
+    (fun x hx ↦ hQzero x ⟨hx.1, hx.2.1⟩)
+  obtain ⟨a, v, ha, hv, hav⟩ := exists_algebraic_line_of_rational_polynomial hP hl
+    (fun x hx ↦ (eval₂_eq_eval_map _ _ _).trans (hQline x hx))
+  exact hR (isAlgebraic_criticalRadius_of_algebraic_line_patch hn hK hinf hmin hW hWne
+    ha hv (hline.trans hav))
+
+/-- In a minimal compact critical restriction at a transcendental radius, the seeds
+with algebraically independent coordinates over the real algebraic numbers are dense. -/
+theorem dense_algebraicIndependent_of_transcendental_criticalRadius {n : ℕ} (hn : n ≠ 0)
+    (hR : ¬ IsAlgebraic ℚ (criticalRadius n)) {K : Set ℂ} (hK : IsCompact K)
+    (hinf : ∀ p ∈ K, (restrictedOrbit n (criticalRadius n) K p).Infinite)
+    (hmin : ∀ L : Set ℂ, IsCompact L → L ⊂ K →
+      ∀ p : ℂ, (restrictedOrbit n (criticalRadius n) L p).Finite) :
+    Dense {z : K |
+      AlgebraicIndependent (↥(algebraicClosure ℚ ℝ)) (planarCoordinates z)} := by
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  let T := {P : MvPolynomial (Fin 2) ℚ | P ≠ 0}
+  let Z (P : MvPolynomial (Fin 2) ℚ) : Set K := {z | aeval (planarCoordinates z) P = 0}
+  have hclosed (P : MvPolynomial (Fin 2) ℚ) : IsClosed (Z P) := by
+    have hc : Continuous (fun z : K ↦ eval (planarCoordinates z) (map (algebraMap ℚ ℝ) P)) :=
+      (continuous_eval _).comp (continuous_planarCoordinates.comp continuous_subtype_val)
+    simpa only [Z, aeval_def, eval₂_eq_eval_map] using isClosed_eq hc continuous_const
+  have hinter (P : MvPolynomial (Fin 2) ℚ) (hP : P ∈ T) : interior (Z P) = ∅ := by
+    by_contra h
+    obtain ⟨z, hz⟩ := nonempty_iff_ne_empty.mpr h
+    obtain ⟨U, hU, hUeq⟩ := isOpen_induced_iff.mp (isOpen_interior (s := Z P))
+    have hzU : (z : ℂ) ∈ U := show z ∈ Subtype.val ⁻¹' U from hUeq.symm ▸ hz
+    refine not_polynomial_open_patch_of_transcendental_criticalRadius hn hR hK hinf hmin hU
+      ⟨z, z.2, hzU⟩ hP ?_
+    intro x hx
+    have hxU : (⟨x, hx.1⟩ : K) ∈ Subtype.val ⁻¹' U := hx.2
+    exact interior_subset (hUeq ▸ hxU)
+  have hd : Dense (⋂ P ∈ T, (Z P)ᶜ) := dense_biInter_of_isOpen
+    (fun P _ ↦ (hclosed P).isOpen_compl) (Set.to_countable T)
+    (fun P hP ↦ interior_eq_empty_iff_dense_compl.mp (hinter P hP))
+  refine hd.mono fun x hx ↦ ?_
+  have h : AlgebraicIndependent ℚ (planarCoordinates x) := by
+    refine algebraicIndependent_iff.mpr fun P hP ↦ ?_
+    by_contra hp
+    exact (mem_iInter₂.mp hx P hp) hP
+  exact h.algebraicClosure
+
+/-- A compact set supporting an infinite critical restricted orbit whose points
+all have algebraically dependent real and imaginary coordinates forces algebraicity
+of the critical radius. -/
+theorem isAlgebraic_criticalRadius_of_compact_algebraic_dependence {n : ℕ} (hn : n ≠ 0)
+    {S : Set ℂ} (hS : IsCompact S) (hinf : ∃ p, (restrictedOrbit n (criticalRadius n) S p).Infinite)
+    (hdep : ∀ z ∈ S, ¬ AlgebraicIndependent ℚ (planarCoordinates z)) :
+    IsAlgebraic ℚ (criticalRadius n) := by
+  by_contra hR
+  obtain ⟨K, hK, hKne, hKS, hKinf, hKmin⟩ :=
+    exists_minimal_compact_restrictedOrbit_subset hn hS hinf
+  let : Nonempty K := hKne.to_subtype
+  obtain ⟨z, hz⟩ :=
+    (dense_algebraicIndependent_of_transcendental_criticalRadius hn hR hK hKinf hKmin).nonempty
+  exact hdep z (hKS z.2) (hz.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℝ)).injective)
 
 end TDCSG.CriticalRadius
