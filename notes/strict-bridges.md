@@ -59,6 +59,21 @@ frames in the orbit of a given seed. Here the contact is on a two-sided
 limit of the chosen path, with the split witnessed by its two tails
 unless the isolation conclusion holds.
 
+Lean proves that for $R\notin J_n$ a given critical switch ray has a
+compact set $E$ of split-contact offsets. For each direction $v$, some
+$z\in E$ satisfies $|z+t v|\ge R$ for every $t\ge0$. Each offset is
+approached on every tail and its limiting physical evaluation has two
+disjoint infinite strict orbits rooted at boundary points in its full
+orbit. In the written bridge theorem, the two tails of a single
+recentered walk witness the split. Lean also proves
+that the ray has either antipodal split offsets or three distinct split
+offsets enclosing zero with strictly positive barycentric weights.
+When the ray visits finitely many parallel lines, the split-contact set
+is finite, and an antipodal pair or a set of at most two split offsets
+forces $R$ to be algebraic.
+[Compact ray split contacts](../TDCSG/CriticalRadius/RaySplit.lean) ·
+[Split triangles](../TDCSG/CriticalRadius/SplitTriangle.lean)
+
 ## Why a maximizing cut works
 
 Every switch component at $s<R$ is finite. Its evaluations lie in one
