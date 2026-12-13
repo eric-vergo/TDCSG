@@ -94,7 +94,7 @@ theorem IsRecurrentSwitchRay.bounded_gap_state (hr : IsRecurrentSwitchRay b d)
 
 /-- One open neighbourhood enforces all the relative positions and labels in the block.
 Each coordinate excludes the finite set of other possible values on the original ray. -/
-private theorem IsSwitchRay.exists_block_neighbourhood (hn : n ≠ 0)
+theorem IsSwitchRay.exists_block_neighbourhood (hn : n ≠ 0)
     (h : IsSwitchRay n r p a c) (x : ℕ → ℂ × ℂ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ U, IsOpen U ∧ x ∈ U ∧ ∀ j, switchRayShift a c j ∈ U →
       ∃ v : ℂ, ‖v‖ < ε ∧ ∀ k ≤ m, a (j + k) = (x k).1 + v ∧ c (j + k) = (x k).2 := by
@@ -131,6 +131,17 @@ private theorem continuous_shift (j : ℕ) : Continuous (shift j) :=
 private theorem shift_switchRayShift (i j : ℕ) :
     shift i (switchRayShift a c j) = switchRayShift a c (j + i) := by
   ext k <;> simp [shift, switchRayShift, Nat.add_assoc]
+
+/-- A late-shift limit of a late-shift limit is a limit of the original ray. -/
+theorem IsSwitchRayLimit.trans (h₁ : IsSwitchRayLimit a c b d)
+    {e f : ℕ → ℂ} (h₂ : IsSwitchRayLimit b d e f) : IsSwitchRayLimit a c e f := by
+  intro N
+  refine closure_minimal ?_ isClosed_closure (h₂ 0)
+  rintro _ ⟨i, -, rfl⟩
+  have hi : MapsTo (shift i) (switchRayShift a c '' Ici N) (switchRayShift a c '' Ici N) := by
+    rintro _ ⟨j, hj, rfl⟩
+    exact ⟨j + i, hj.trans (Nat.le_add_right _ _), (shift_switchRayShift i j).symm⟩
+  exact hi.closure (continuous_shift i) (h₁ N)
 
 /-- Each finite block of a limit ray occurs arbitrarily late in the original ray, up to an
 arbitrarily small translation of the pulled-back centres. All physical labels agree exactly. -/
