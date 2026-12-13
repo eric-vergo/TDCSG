@@ -80,14 +80,20 @@ theorem MatrixRestriction.blocks (h : MatrixRestriction A B) (k : MatrixRestrict
   obtain ⟨P, Q, rfl⟩ := k
   exact ⟨fromBlocks L 0 0 P, fromBlocks R 0 0 Q, by simp [fromBlocks_multiply]⟩
 
-theorem rank_product (A : Matrix X Y K) (B : Matrix Z W K) :
+omit [Fintype X] [Fintype Z] in
+theorem rank_product [Finite X] [Finite Z] (A : Matrix X Y K) (B : Matrix Z W K) :
     (A ⊗ₖ B).rank = A.rank * B.rank := by
+  let := Fintype.ofFinite X
+  let := Fintype.ofFinite Z
   obtain ⟨a,b⟩ := matrix_normalization A
   obtain ⟨c,d⟩ := matrix_normalization B
   simpa [one_kronecker_one] using le_antisymm (a.product c).rank_le (b.product d).rank_le
 
-theorem rank_blocks (A : Matrix X Y K) (B : Matrix Z W K) :
+omit [Fintype X] [Fintype Z] in
+theorem rank_blocks [Finite X] [Finite Z] (A : Matrix X Y K) (B : Matrix Z W K) :
     (fromBlocks A 0 0 B).rank = A.rank + B.rank := by
+  let := Fintype.ofFinite X
+  let := Fintype.ofFinite Z
   obtain ⟨a,b⟩ := matrix_normalization A
   obtain ⟨c,d⟩ := matrix_normalization B
   simpa [fromBlocks_one] using le_antisymm (a.blocks c).rank_le (b.blocks d).rank_le

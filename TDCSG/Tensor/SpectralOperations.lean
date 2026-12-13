@@ -22,11 +22,12 @@ noncomputable section
 variable {K X Y Z W : Type*} [Field K]
 
 /-- A submatrix which contains all nonzero entries retains full rank. -/
-theorem rank_supported [Fintype X] [Fintype Y] [Fintype W] (A : Matrix Z W K)
+theorem rank_supported [Finite X] [Fintype Y] [Fintype W] (A : Matrix Z W K)
     {r : X → Z} {c : Y → W} (hr : Injective r) (hc : Injective c)
     (hs : ∀ x y, A x y ≠ 0 → x ∈ Set.range r ∧ y ∈ Set.range c) :
     A.rank = (A.submatrix r c).rank := by
   classical
+  let := Fintype.ofFinite X
   let L : Matrix Z X K := of fun z x ↦ if r x = z then 1 else 0
   let R : Matrix Y W K := of fun y w ↦ if c y = w then 1 else 0
   refine le_antisymm (MatrixRestriction.rank_le ⟨L, R, ?_⟩) (rank_submatrix_le ..)
