@@ -48,6 +48,7 @@ public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DirectionAtlas
 public import TDCSG.CriticalRadius.DirectionClass
+public import TDCSG.CriticalRadius.DirectionComponents
 public import TDCSG.CriticalRadius.DirectionCover
 public import TDCSG.CriticalRadius.DirectionLength
 public import TDCSG.CriticalRadius.DirectionLimits
@@ -279,6 +280,7 @@ public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge
+public import TDCSG.CriticalRadius.SwitchComponent
 public import TDCSG.CriticalRadius.SwitchDisk
 public import TDCSG.CriticalRadius.SwitchDiskChains
 public import TDCSG.CriticalRadius.SwitchDiskReduction

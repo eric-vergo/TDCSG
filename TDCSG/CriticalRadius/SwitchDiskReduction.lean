@@ -6,7 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.AtlasSlices
 public import TDCSG.CriticalRadius.DirectionAtlas
-public import TDCSG.CriticalRadius.SwitchDisk
+public import TDCSG.CriticalRadius.SwitchComponent
 public import TDCSG.CriticalRadius.SwitchPredicates
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import Mathlib.Order.Interval.Set.Infinite
@@ -81,25 +81,62 @@ theorem HasDiskDenseSwitchWalk.hasInfiniteSwitchHeights (h : HasDiskDenseSwitchW
   rintro _ ⟨θ, -, rfl⟩
   exact ⟨hsub (circleMap_mem_closedBall c hpos.le θ), circleMap_mem_sphere c hpos.le θ⟩
 
+/-- The same walk visits infinitely many lines after enlarging the disks. -/
+theorem HasInfiniteSwitchHeights.mono (h : HasInfiniteSwitchHeights n t p) (ht : t ≤ s) :
+    HasInfiniteSwitchHeights n s p := by
+  obtain ⟨a, c, hzero, hc, ha, hstep, hheight⟩ := h
+  exact ⟨a, c, hzero, hc, fun i ↦ (ha i).trans ht, hstep, hheight⟩
+
+/-- A normalized walk visiting infinitely many parallel lines in every direction
+gives an infinite physical orbit at its seed. -/
+theorem HasInfiniteSwitchHeights.infinite_orbit (h : HasInfiniteSwitchHeights n t p)
+    (hn : n ≠ 0) : (orbit n n t t p).Infinite := by
+  obtain ⟨a, c, hzero, hc, ha, hstep, hheight⟩ := h
+  have hframes := reachableFrame_of_normalized_switch_walk hn hzero hc ha hstep
+  have hi := infinite_range_of_infinite_heights (hheight 1 norm_one)
+  intro hfin
+  let eval (i : ℕ) := 1 * p + (c i - a i)
+  refine hi ((((finite_singleton rightCenter).insert leftCenter).prod hfin).image
+    (fun z : ℂ × ℂ ↦ p + z.1 - z.2) |>.subset ?_)
+  rintro _ ⟨i, rfl⟩
+  refine ⟨(c i, eval i), ⟨hc i, (hframes i).eval_mem_orbit⟩, ?_⟩
+  dsimp only [eval]
+  ring
+
 /-- A normalized walk visiting infinitely many parallel lines in every direction
 forces independent arbitrarily short shifts at the same seed and radius. -/
 theorem HasInfiniteSwitchHeights.hasSmallFrameBasis (h : HasInfiniteSwitchHeights n t p)
     (hn : n ≠ 0) : HasSmallFrameBasis n t p := by
+  have hinf := h.infinite_orbit hn
   obtain ⟨a, c, hzero, hc, ha, hstep, hheight⟩ := h
-  have hframes := reachableFrame_of_normalized_switch_walk hn hzero hc ha hstep
-  have hi := infinite_range_of_infinite_heights (hheight 1 norm_one)
-  have hinf : (orbit n n t t p).Infinite := by
-    intro hfin
-    let eval (i : ℕ) := 1 * p + (c i - a i)
-    refine hi ((((finite_singleton rightCenter).insert leftCenter).prod hfin).image
-      (fun z : ℂ × ℂ ↦ p + z.1 - z.2) |>.subset ?_)
-    rintro _ ⟨i, rfl⟩
-    refine ⟨(c i, eval i), ⟨hc i, (hframes i).eval_mem_orbit⟩, ?_⟩
-    dsimp only [eval]
-    ring
   by_contra hb
   obtain ⟨V, δ, hV, hδ, hdir⟩ := exists_direction_of_not_hasSmallFrameBasis hn hinf hb
-  exact hheight V hV (finite_switch_heights hδ hdir hc ha hframes)
+  exact hheight V hV (finite_switch_heights hδ hdir hc ha
+    (reachableFrame_of_normalized_switch_walk hn hzero hc ha hstep))
+
+private theorem exists_active_center_of_hasSmallFrameBasis (h : HasSmallFrameBasis n t p) :
+    ∃ c : DiskCenter, dist p c ≤ t := by
+  by_contra! hc
+  have hidentity {f : ℂ × ℂ} (hf : ReachableFrame n t p f) : f = (1, 0) := by
+    induction hf with
+    | one => rfl
+    | @step u b d _ hd hmem ih =>
+      obtain ⟨hu, hb⟩ := Prod.mk.inj ih
+      have hpd : p ∈ closedBall d t := by simpa only [hu, hb, one_mul, add_zero] using hmem
+      exact (not_lt_of_ge (mem_closedBall.mp hpd) (hc ⟨d, hd⟩)).elim
+  obtain ⟨u, v, ⟨a, b, hf, hg⟩, _, _, hdet⟩ := h 1 zero_lt_one
+  obtain ⟨rfl, rfl⟩ := Prod.mk.inj (hidentity hf)
+  have hu : u = 0 := by
+    simpa only [Prod.snd, one_mul, zero_add] using congrArg Prod.snd (hidentity hg)
+  exact hdet (by simp [hu, determinant])
+
+/-- At a fixed seed and closed radius, arbitrarily short independent shifts
+are equivalent to a normalized walk with infinitely many heights in every direction. -/
+theorem hasInfiniteSwitchHeights_iff_hasSmallFrameBasis (hn : n ≠ 0) :
+    HasInfiniteSwitchHeights n t p ↔ HasSmallFrameBasis n t p := by
+  refine ⟨fun h ↦ h.hasSmallFrameBasis hn, fun h ↦ ?_⟩
+  obtain ⟨c, hc⟩ := exists_active_center_of_hasSmallFrameBasis h
+  exact hasInfiniteSwitchHeights_of_hasSmallFrameBasis hn c.2 hc h
 
 /-- The finite directions and height differences from an atlas apply to all
 infinite-range walks at or below any radius strictly below the atlas radius. -/
@@ -181,6 +218,20 @@ theorem exists_diskDenseSwitchWalk_iff_not_exists_gt_hasUniformSwitchHeights
     by_contra hbase
     exact h (exists_gt_hasUniformSwitchHeights_of_forall_not_hasSmallFrameBasis htr
       fun p hp hb ↦ hbase ⟨p, hp, hb⟩)
+
+/-- At a transcendental critical radius, an infinite-height walk at the critical
+radius exists exactly when uniform algebraic switch heights fail at every larger radius. -/
+theorem exists_critical_hasInfiniteSwitchHeights_iff_not_exists_gt_hasUniformSwitchHeights
+    (htr : Transcendental ℚ R) :
+    (∃ p : ℂ, HasInfiniteSwitchHeights n R p) ↔ ¬ ∃ t > R, HasUniformSwitchHeights n t := by
+  constructor
+  · rintro ⟨p, hp⟩ ⟨t, ht, h⟩
+    exact h.not_hasInfiniteSwitchHeights (hp.mono ht.le)
+  · intro h
+    have hw := (exists_diskDenseSwitchWalk_iff_not_exists_gt_hasUniformSwitchHeights htr).mpr h
+    obtain ⟨p, hp, hb⟩ := (exists_diskDenseSwitchWalk_iff_exists_hasSmallFrameBasis htr).mp hw
+    have hn := order_ne_zero_of_nonempty ⟨R, infinite_GG_of_infinite_orbit hp⟩
+    exact ⟨p, (hasInfiniteSwitchHeights_iff_hasSmallFrameBasis hn).mpr hb⟩
 
 /-- The critical radius is algebraic, one infinite critical seed and one active centre
 give disk-dense walks at every larger radius, or finite algebraic sets of directions

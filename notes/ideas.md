@@ -697,6 +697,15 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    tiles to keep all walks within finitely many cosets of the same
    subgroup.
 
+   **Conserved measures on a critical interval forest.** A written
+   argument shows that a finite conserved signed measure on the edge
+   occurrences is determined by its total signed mass on each edge
+   type, when the closed occurrence graph is a forest and every
+   positive erosion has uniformly finite components. Formalize the
+   continuous flow argument and check which critical interval
+   systems meet these hypotheses.
+   [Continuous flows on interval forests](interval-flow.md)
+
    **Polynomial zero sets on minimal strict sets.** Try to extend the
    [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
    from minimal compact restrictions to minimal strict sets. The

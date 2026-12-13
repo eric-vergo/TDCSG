@@ -38,14 +38,14 @@ private theorem forall_gt_hasSmallFrameBasis_of_orbitClosure_chain (hn : n ≠ 0
       (closure_mono (orbit_mono n n hu.le hu.le (f 0)) (hstep 0 (Nat.zero_lt_succ k))) hus
 
 /-- At an infinite seed of a transcendental critical radius, a chain of at most
-nine critical orbit-closure steps to independent small shifts, independent small
+five critical orbit-closure steps to independent small shifts, independent small
 shifts at every larger radius, disk-dense walks from a fixed active centre, and
 walks with infinitely many transverse heights at every larger radius are equivalent. -/
 theorem short_chain_hasSmallFrameBasis_tfae (htr : Transcendental ℚ R)
     (hp : (orbit n n R R p).Infinite) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hpc : dist p c ≤ R) :
     List.TFAE [
-      ∃ k ≤ 9, ∃ f : ℕ → ℂ, f 0 = p ∧
+      ∃ k ≤ 5, ∃ f : ℕ → ℂ, f 0 = p ∧
         (∀ i < k, f (i + 1) ∈ closure (orbit n n R R (f i))) ∧ HasSmallFrameBasis n R (f k),
       ∀ s > R, HasSmallFrameBasis n s p,
       ∀ s > R, HasDiskDenseSwitchWalk n R s p c,

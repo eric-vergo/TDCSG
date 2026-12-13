@@ -29,7 +29,7 @@ to give the conclusion in every tail. The walk allows repeated
 vertices and stationary steps.
 [Lean construction](../TDCSG/CriticalRadius/SwitchDisk.lean)
 
-## A local converse
+## Exact-radius equivalence
 
 For any nonzero order and radius $t$, take a normalized switch walk
 from $p$ that visits infinitely many parallel lines in every direction.
@@ -41,6 +41,20 @@ direction $V$. Two close centres with the same physical label give a
 short shift by their difference, so their projected heights
 $\operatorname{Im}((a_i-p)/V)$ coincide. Finitely many small balls
 and the two labels would give finitely many heights, a contradiction.
+
+Conversely, independent arbitrarily short shifts at a seed already
+give such a walk at the same closed radius $t$. Choose any physical
+centre active at the seed. The full switch component from that centre
+is countable and one walk visits every vertex of it in every tail.
+Every reachable frame has some active last label, so unfolding at $t$
+gives a vertex in this component. Each displacement of two frames
+with the same multiplier has transverse height given by a difference
+of two vertex heights and corrections from the finitely many labels
+and multipliers. Finitely many heights on this component would therefore
+give finitely many shift heights. Independent arbitrarily short shifts
+exclude this, since in any direction their sufficiently short
+projections cannot all be zero.
+[Lean closed-radius walk](../TDCSG/CriticalRadius/SwitchComponent.lean)
 
 A walk whose centre closure contains a disk of positive radius visits
 infinitely many parallel lines in every direction. Any finite cover
@@ -69,7 +83,10 @@ fixed seed would have finitely many heights in its direction $V\in D$,
 contradicting the circle argument. Thus existence of one fixed infinite
 critical seed and centre with a disk-dense walk at every larger radius
 is equivalent to existence of an infinite critical seed with independent
-arbitrarily short shifts at $R$.
+arbitrarily short shifts at $R$. Equivalently, there is a normalized
+walk at the critical radius itself with infinitely many heights in
+every direction. This exact-radius walk recurs at every visited vertex
+and can visit every vertex in its switch component in every tail.
 [Lean atlas](../TDCSG/CriticalRadius/DirectionAtlas.lean) ·
 [Common heights](../TDCSG/CriticalRadius/AtlasSlices.lean) ·
 [Lean reduction](../TDCSG/CriticalRadius/SwitchDiskReduction.lean)
@@ -79,7 +96,7 @@ arbitrarily short shifts at $R$.
 Under transcendence, fix an infinite critical seed $p$ and any physical
 centre $c$ active at $R$. The following are equivalent.
 
-1. At most nine steps from $p$ reach a seed with independent arbitrarily
+1. At most five steps from $p$ reach a seed with independent arbitrarily
    short shifts at $R$. A step from $x$ may go to any point of the closure
    of the critical orbit of $x$.
 2. The seed $p$ has independent arbitrarily short shifts at every $s>R$.
@@ -91,6 +108,13 @@ centre $c$ active at $R$. The following are equivalent.
 
 A finite chain transfers the last seed's shifts back to $p$ by allocating
 a positive part of the radius increment to each step. The bounded chain
-theorem gives the converse under transcendence.
+theorem gives the converse under transcendence. Before the final
+step, the intermediate seeds lie in a single direction class. A
+minimal strict set in that class approaches one of four common
+contact points from the interior of its associated disk. Two such
+sets approaching the same contact coincide. A shortest chain can
+therefore have at most four intermediate steps through distinct
+minimal strict sets.
+[Four minimal strict sets](../TDCSG/CriticalRadius/DirectionComponents.lean) ·
 [Bounded chains](../TDCSG/CriticalRadius/DirectionLength.lean) ·
 [Lean switch-walk equivalences](../TDCSG/CriticalRadius/SwitchDiskChains.lean)
