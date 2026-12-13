@@ -53,3 +53,16 @@ on at least one initial test circle. That single letter already gives a jump.
 At such a point there is no nonempty active prefix, so the only centres
 realizable after an active prefix are the two initial ones. This distinction
 is recorded in `active_pull_iff`.
+
+## Crystallographic orders
+
+For orders three, four and six, every bounded disk contains only finitely
+many unrestricted centres. To apply the exterior orbit bound, use the
+auxiliary radius $-1$. Every point is then mobile and every turn is
+unrestricted. Apply the bound to the orbits of both generator centres.
+
+A circle of radius $r$ meeting the open disk of radius $R$ about zero has
+centre of norm at most $r+R$. Consequently the family of circles is locally
+finite, so its union is closed. Intersecting with the complement of the
+open lens preserves closedness. This is proved in
+[LocusClosed.lean](../../TDCSG/Walls/LocusClosed.lean).
