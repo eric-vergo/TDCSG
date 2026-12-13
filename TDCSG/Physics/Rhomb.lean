@@ -181,6 +181,20 @@ local notation "b" => Letter.b
 local notation "A" => Letter.aInv
 local notation "B" => Letter.bInv
 
+private def unmatchedRows : List Row := [
+  ((4, 5), [B, A, B, A, A],
+    [b, a, b, a, a],
+    [b, a, b, A, B, A, B, A, B, A, b, A, A]),
+  ((5, 8), [b, a, b, a, a],
+    [b, a, b, A, B, A, B, A, B, A, B],
+    [b, a, b, A, B, A, B, a]),
+  ((8, 1), [b, a, b, A, B, A, B, A, B, A, B],
+    [B, A, B, a, b, a, b, a, b, a, b],
+    [b, a, b, A, B, A, B, A, B, A, A, B, A, b, b]),
+  ((1, 4), [B, A, B, a, b, a, b, a, b, a, b],
+    [B, A, B, A, A],
+    [B, A, B, a, b, a, b, A])]
+
 private def fourRows : List Row := [
   ((0, 2), [a, b, a, b, b],
     [A, B, A, B, A],
@@ -336,6 +350,19 @@ def matchesFan (h : ℤ) (rays : List ℕ) : Bool :=
   let ds := (sectors rays).map fun p => gap p.1 p.2
   ds.sum == 10 && ds.any (fun d => d == 1 || d == 4) && ds.any (fun d => d == 2 || d == 3) &&
     ((sectors rays).zip (rays.rotate 2)).all fun ⟨(i, j), l⟩ => seam h i j l
+
+/-- The rays 4, 5, 8, 1 give a physical patch but fail local matching at every index. -/
+theorem unmatched_patch {r : ℝ} (hr : √(79 - 46 * φ) ≤ r) :
+    Patch r 1 0 (sectors [4, 5, 8, 1]) ∧ ∀ h, matchesFan h [4, 5, 8, 1] = false := by
+  constructor
+  · rw [← show embed ⟨0, 0, 0, 0⟩ = 0 by simp [embed]]
+    exact patch_of_verify (k := 1) hr [] unmatchedRows (by decide) (by decide)
+  · intro h
+    by_cases hh : 1 ≤ h ∧ h ≤ 4
+    · obtain ⟨hl, hu⟩ := hh
+      interval_cases h <;> decide
+    · have hbad : inRange h = false := by simp [inRange, hh]
+      simp [matchesFan, sectors, List.rotate, seam, hbad]
 
 /-- A finite locally matched fan of both rhomb shapes whose vertices are in the physical orbit. -/
 def Fan (r : ℝ) (k : ℕ) (c : ℂ) (h : ℤ) (rays : List ℕ) : Prop :=
