@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.FrameTile
+public import Mathlib.GroupTheory.Torsion
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 
 /-!
@@ -88,7 +89,9 @@ theorem reachableFrame_of_normalized_switch_walk {n : ℕ} (hn : n ≠ 0)
   | zero => rw [hzero, sub_self]; exact .one
   | succ i ih => exact ih.switch hn (hc i) (hc (i + 1)) (hactive i) (hactive (i + 1)) (hstep i)
 
-private theorem infinite_range_mod_torsion_of_finite_steps {A : Type*} [AddCommGroup A]
+/-- A sequence with infinitely many terms and finitely many successive differences still
+has infinite range in the quotient by torsion. -/
+theorem infinite_range_mod_torsion_of_finite_steps {A : Type*} [AddCommGroup A]
     {z : ℕ → A} (hinf : (range z).Infinite) (hstep : (range fun i ↦ z (i + 1) - z i).Finite) :
     (range fun i ↦ (z i : A ⧸ AddCommGroup.torsion A)).Infinite := by
   let D := insert (z 0) (range fun i ↦ z (i + 1) - z i)
