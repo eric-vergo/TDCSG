@@ -110,6 +110,7 @@ public import TDCSG.CriticalRadius.QuarticCosets
 public import TDCSG.CriticalRadius.QuarticLines
 public import TDCSG.CriticalRadius.QuarticReturns
 public import TDCSG.CriticalRadius.RationalPotential
+public import TDCSG.CriticalRadius.RaySplit
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines
