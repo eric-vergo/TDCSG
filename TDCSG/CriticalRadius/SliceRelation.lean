@@ -121,34 +121,17 @@ private theorem infinite_range_of_injective_switch_states {a c : ℕ → ℂ}
   rintro _ ⟨i, rfl⟩
   exact ⟨mem_range_self i, hcenter i⟩
 
-private theorem slice_height_sq_lt {p V z : ℂ} (hV : ‖V‖ = 1) {r : ℝ}
-    (hz : dist p z < r) : ((z - p) / V).im ^ 2 < r ^ 2 := by
-  have hn : ‖(z - p) / V‖ < r := by
-    rw [norm_div, hV, div_one, ← dist_eq_norm, dist_comm]
-    exact hz
-  have hs := (sq_lt_sq₀ (norm_nonneg _) ((norm_nonneg _).trans hn.le)).2 hn
-  rw [Complex.sq_norm, normSq_apply] at hs
-  nlinarith only [hs, sq_nonneg ((z - p) / V).re]
-
-/-- A weakly inward deformation of all positive boundary widths fixes a boundary slice
-on the nonnegative side of each transverse direction. Otherwise a common small transverse
-shift would place the surviving component inside a strictly smaller disk. -/
-theorem exists_boundary_slice_of_weakInward {n : ℕ} (hn : n ≠ 0)
-    {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+/-- Every tail of an infinite switch walk contains the states of a ray strictly inside
+the disk. -/
+theorem exists_strict_switch_ray_in_tail {n : ℕ} (hn : n ≠ 0) {r : ℝ}
+    {p : ℂ} {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
-    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ,
       exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
-    (hf : (range fun i ↦ ((a i - p) / V).im).Finite)
-    (D : ℝ →ₗ[ℚ] ℝ) (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0)
-    (hD : ∀ y ∈ boundarySliceHeights (criticalRadius n) p V a, y ^ 2 < criticalRadius n ^ 2 →
-      D (√(criticalRadius n ^ 2 - y ^ 2)) ≤ 0) (σ : ℝ) :
-    ∃ y ∈ boundarySliceHeights (criticalRadius n) p V a, y ^ 2 < criticalRadius n ^ 2 ∧
-      D (√(criticalRadius n ^ 2 - y ^ 2)) = 0 ∧ 0 ≤ σ * y := by
-  by_contra! hsign
-  let r := criticalRadius n
-  have hVa := isAlgebraic_direction_of_parallel_slices hn hV hinf hcenter hstep hf
-  obtain ⟨δ, hδ, N, hN⟩ := exists_uniform_slack_tail hf r
+    (N : ℕ) :
+    ∃ e f : ℕ → ℂ, IsSwitchRay n r p e f ∧ (range e).Infinite ∧
+      (∀ i, dist p (e i) < r) ∧ ∀ i, ∃ j ≥ N, a j = e i ∧ c j = f i := by
   let a' (i : ℕ) := a (N + i)
   let c' (i : ℕ) := c (N + i)
   have hinf' : (range a').Infinite := by
@@ -178,14 +161,47 @@ theorem exists_boundary_slice_of_weakInward {n : ℕ} (hn : n ≠ 0)
     infinite_range_of_injective_switch_states
       (fun _ _ h ↦ Nat.add_left_cancel (hinj h)) hfcenter
   have heactive (i : ℕ) : dist p (e i) < r := hM _ (Nat.le_add_right _ _)
+  exact ⟨e, f, ⟨fun _ _ h ↦ Nat.add_left_cancel (hinj h), hfcenter,
+    fun i ↦ (heactive i).le, fun i ↦ hstep' (M + i)⟩, heinf, heactive, fun i ↦ hb (M + i)⟩
+
+/-- A point strictly inside a disk lies on a slice of positive half-width. -/
+theorem slice_height_sq_lt {p V z : ℂ} (hV : ‖V‖ = 1) {r : ℝ}
+    (hz : dist p z < r) : ((z - p) / V).im ^ 2 < r ^ 2 := by
+  have hn : ‖(z - p) / V‖ < r := by
+    rw [norm_div, hV, div_one, ← dist_eq_norm, dist_comm]
+    exact hz
+  have hs := (sq_lt_sq₀ (norm_nonneg _) ((norm_nonneg _).trans hn.le)).2 hn
+  rw [Complex.sq_norm, normSq_apply] at hs
+  nlinarith only [hs, sq_nonneg ((z - p) / V).re]
+
+/-- A weakly inward deformation of all positive boundary widths fixes a boundary slice
+on the nonnegative side of each transverse direction. Otherwise a common small transverse
+shift would place the surviving component inside a strictly smaller disk. -/
+theorem exists_boundary_slice_of_weakInward {n : ℕ} (hn : n ≠ 0)
+    {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite)
+    (D : ℝ →ₗ[ℚ] ℝ) (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0)
+    (hD : ∀ y ∈ boundarySliceHeights (criticalRadius n) p V a, y ^ 2 < criticalRadius n ^ 2 →
+      D (√(criticalRadius n ^ 2 - y ^ 2)) ≤ 0) (σ : ℝ) :
+    ∃ y ∈ boundarySliceHeights (criticalRadius n) p V a, y ^ 2 < criticalRadius n ^ 2 ∧
+      D (√(criticalRadius n ^ 2 - y ^ 2)) = 0 ∧ 0 ≤ σ * y := by
+  by_contra! hsign
+  let r := criticalRadius n
+  have hVa := isAlgebraic_direction_of_parallel_slices hn hV hinf hcenter hstep hf
+  obtain ⟨δ, hδ, N, hN⟩ := exists_uniform_slack_tail hf r
+  obtain ⟨e, f, hray, heinf, heactive, hb⟩ :=
+    exists_strict_switch_ray_in_tail hn hinf hcenter hactive hstep N
   have hef : (range fun i ↦ ((e i - p) / V).im).Finite := hf.subset (by
     rintro _ ⟨i, rfl⟩
-    obtain ⟨j, -, hj, -⟩ := hb (M + i)
+    obtain ⟨j, -, hj, -⟩ := hb i
     exact ⟨j, congrArg (fun z ↦ ((z - p) / V).im) hj⟩)
   let y (i : ℕ) := ((e i - p) / V).im
   have hesmall (i : ℕ) (hi : y i ∉ boundarySliceHeights r p V a) : dist p (e i) ≤ r - δ := by
-    obtain ⟨j, hj, heq, -⟩ := hb (M + i)
-    change dist p (b (M + i)) ≤ r - δ
+    obtain ⟨j, hj, heq, -⟩ := hb i
     rw [← heq]
     exact hN j hj (by simpa only [heq] using hi)
   have heheight (i : ℕ) : y i ^ 2 < r ^ 2 := slice_height_sq_lt hV (heactive i)
@@ -220,8 +236,8 @@ theorem exists_boundary_slice_of_weakInward {n : ℕ} (hn : n ≠ 0)
     · exact ⟨0, fun h ↦ (hz h).elim⟩
   choose width hwidth using hchoose
   obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, -, hcent, hlo, hhi, halg, hswitch,
-      u, hu, -⟩ := exists_slice_interval_system_of_le_width hn hV heinf hfcenter
-        (fun i ↦ (heactive i).le) (fun i ↦ hstep' (M + i)) hef width
+      u, hu, -⟩ := exists_slice_interval_system_of_le_width hn hV heinf hray.center
+        hray.active hray.step hef width
         (fun i ↦ (hwidth (y i) (mem_range_self i)).2.2.2 i rfl)
   have hheight' (i : ι) : height i ∈ range y := by
     obtain ⟨j, hj⟩ := hheight i

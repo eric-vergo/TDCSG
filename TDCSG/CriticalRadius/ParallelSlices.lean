@@ -156,20 +156,20 @@ theorem abs_re_div_le_slice_halfWidth {p V z : ℂ} (hV : ‖V‖ = 1) {r : ℝ}
 
 /-- A parallel slice walk with prescribed longitudinal bounds gives an infinite interval
 component, with a switch equation valid at every longitudinal coordinate. -/
-theorem exists_slice_interval_system_of_le_width {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
+theorem exists_slice_interval_system_of_bounds {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
     (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ r)
     (hstep : ∀ i, ∃ k : ℕ,
       exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
-    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) (width : ℝ → ℝ)
-    (hwidth : ∀ i, |((a i - p) / V).re| ≤ width ((a i - p) / V).im) :
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) (lo hi : ℝ → ℝ)
+    (hb : ∀ i, ((a i - p) / V).re ∈ Icc (lo ((a i - p) / V).im) (hi ((a i - p) / V).im)) :
     ∃ (ι κ : Type) (_ : Finite ι) (_ : Finite κ) (G : IntervalSystem ι κ)
       (height : ι → ℝ) (center : ι → ℂ),
       (∀ i, ∃ j, height i = ((a j - p) / V).im) ∧
       (∀ i, height i ^ 2 ≤ r ^ 2) ∧ (∀ i, center i ∈ CosetWalk.DiskCenter) ∧
-      G.lo = (fun i ↦ -width (height i)) ∧
-      G.hi = (fun i ↦ width (height i)) ∧
+      G.lo = (fun i ↦ lo (height i)) ∧
+      G.hi = (fun i ↦ hi (height i)) ∧
       (IsAlgebraic ℚ V → ∀ e, IsAlgebraic ℚ (G.shift e)) ∧
       (∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
         (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
@@ -212,10 +212,9 @@ theorem exists_slice_interval_system_of_le_width {n : ℕ} {r : ℝ} (hn : n ≠
   have hle (i : ι) : height i ^ 2 ≤ r ^ 2 := by
     obtain ⟨_, j, rfl⟩ := i
     exact (le_add_of_nonneg_left (sq_nonneg (x j))).trans (hchart j)
-  let b (i : ι) := width (height i)
   let G : IntervalSystem ι κ :=
-    { lo := fun i ↦ -b i
-      hi := b
+    { lo := fun i ↦ lo (height i)
+      hi := fun i ↦ hi (height i)
       src := fun e ↦ e.1.1
       dst := fun e ↦ e.1.2.1
       shift := fun e ↦ (e.1.2.2 / V).re }
@@ -235,9 +234,8 @@ theorem exists_slice_interval_system_of_le_width {n : ℕ} {r : ℝ} (hn : n ≠
     ring
   let v (i : ℕ) : ι × ℝ := (label i, x i)
   have hv (i : ℕ) : G.Active 0 (v i) := by
-    change -b (label i) + 0 ≤ x i ∧ x i ≤ b (label i) - 0
-    rw [add_zero, sub_zero, ← abs_le]
-    exact hwidth i
+    rw [IntervalSystem.Active, add_zero, sub_zero]
+    exact hb i
   have hvstep (i : ℕ) : G.Step (G.edges 0) (v i) (v (i + 1)) := by
     let e : κ × ℝ := (⟨edge i, mem_range_self i⟩, x i)
     have he : G.right e = v (i + 1) := by
@@ -282,6 +280,31 @@ theorem exists_slice_interval_system_of_le_width {n : ℕ} {r : ℝ} (hn : n ≠
   · change c 0 - V * linePoint (x 0) (y 0) = c 0 + (p - a 0)
     rw [hcoord 0]
     abel
+
+/-- A parallel slice walk with symmetric longitudinal bounds gives an infinite interval
+component, with a switch equation valid at every longitudinal coordinate. -/
+theorem exists_slice_interval_system_of_le_width {n : ℕ} {r : ℝ} (hn : n ≠ 0) {p V : ℂ}
+    (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) (width : ℝ → ℝ)
+    (hwidth : ∀ i, |((a i - p) / V).re| ≤ width ((a i - p) / V).im) :
+    ∃ (ι κ : Type) (_ : Finite ι) (_ : Finite κ) (G : IntervalSystem ι κ)
+      (height : ι → ℝ) (center : ι → ℂ),
+      (∀ i, ∃ j, height i = ((a j - p) / V).im) ∧
+      (∀ i, height i ^ 2 ≤ r ^ 2) ∧ (∀ i, center i ∈ CosetWalk.DiskCenter) ∧
+      G.lo = (fun i ↦ -width (height i)) ∧
+      G.hi = (fun i ↦ width (height i)) ∧
+      (IsAlgebraic ℚ V → ∀ e, IsAlgebraic ℚ (G.shift e)) ∧
+      (∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
+        (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
+          center (G.dst e) - center (G.src e)) ∧
+      ∃ u, (G.comp (G.edges 0) u).Infinite ∧
+        center u.1 - sliceGeometry V height u = c 0 + (p - a 0) := by
+  exact exists_slice_interval_system_of_bounds hn hV hinf hcenter hactive hstep hf
+    (fun z ↦ -width z) width (fun i ↦ abs_le.mp (hwidth i))
 
 /-- A parallel slice walk gives an interval system with an infinite component. For each edge
 type one rotation exponent gives its switch equation at every longitudinal coordinate. -/
@@ -355,7 +378,7 @@ theorem exists_segment_subset_closure_orbit_of_parallel_slices {n : ℕ} {r : �
 
 /-- An infinite slice component with all its windows inside a smaller disk gives an
 infinite physical orbit there. -/
-private theorem IntervalSystem.criticalRadius_lt_of_small_slices {ι κ : Type*} [Finite ι]
+theorem IntervalSystem.criticalRadius_lt_of_small_slices {ι κ : Type*} [Finite ι]
     (G : IntervalSystem ι κ) {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
     (hV : ‖V‖ = 1) (height : ι → ℝ) (center : ι → ℂ) (w : ι → ℝ)
     (hcent : ∀ i, center i ∈ CosetWalk.DiskCenter)
