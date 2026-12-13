@@ -12,8 +12,8 @@ import Mathlib.Topology.Order.Compact
 /-!
 # Closures of interval components
 
-A finite labelled translation graph on closed intervals has finitely many possible gap
-lengths in the closure of any one infinite component.
+A finite labelled translation graph on intervals has finitely many possible gap lengths in
+the closure of any one infinite component. Each window may include either endpoint.
 -/
 
 @[expose] public section
@@ -25,9 +25,20 @@ namespace TDCSG.CriticalRadius.IntervalSystem
 
 variable {ι κ : Type*} (G : IntervalSystem ι κ)
 
-/-- The coordinates of a component on a specified label. -/
+/-- The coordinates on a specified label of a component formed by the edge set `E`. -/
+def componentSliceOf (E : Set (κ × ℝ)) (u : ι × ℝ) (i : ι) : Set ℝ :=
+  {x | (i, x) ∈ G.comp E u}
+
+/-- The coordinates on a specified label of a closed-window component. -/
 def componentSlice (t : ℝ) (u : ι × ℝ) (i : ι) : Set ℝ :=
   {x | (i, x) ∈ G.comp (G.edges t) u}
+
+/-- Each label's window contains its interior and lies in its closed interval. -/
+structure HasWindowBounds (t : ℝ) (S : Set (ι × ℝ)) : Prop where
+  /-- Every point strictly between the window endpoints belongs to the vertex set. -/
+  mem_of_lt : ∀ ⦃v : ι × ℝ⦄, G.lo v.1 + t < v.2 → v.2 < G.hi v.1 - t → v ∈ S
+  /-- The vertex set lies in the closed windows. -/
+  active_of_mem : ∀ ⦃v : ι × ℝ⦄, v ∈ S → G.Active t v
 
 private def windowEndpoints (t : ℝ) : Set (ι × ℝ) :=
   range (fun i ↦ (i, G.lo i + t)) ∪ range (fun i ↦ (i, G.hi i - t))
@@ -55,27 +66,40 @@ private theorem mem_testEndpoints_of_neighbor {t : ℝ} {v w : ι × ℝ}
     v ∈ G.testEndpoints t :=
   Or.inr (mem_iUnion₂.2 ⟨w, hw, h.symm⟩)
 
-private theorem eventually_active_move_iff {t : ℝ} {v : ι × ℝ}
-    (hv : v ∉ G.windowEndpoints t) :
-    ∀ᶠ s : ℝ in 𝓝 0, G.Active t (move s v) ↔ G.Active t v := by
+private theorem mem_iff_active_of_not_mem_windowEndpoints {t : ℝ} {S : Set (ι × ℝ)}
+    (hS : G.HasWindowBounds t S) {v : ι × ℝ} (hv : v ∉ G.windowEndpoints t) :
+    v ∈ S ↔ G.Active t v := by
+  refine ⟨fun h ↦ hS.active_of_mem h, fun h ↦
+    hS.mem_of_lt (lt_of_le_of_ne h.1 ?_) (lt_of_le_of_ne h.2 ?_)⟩
+  · exact fun heq ↦ hv (G.mem_windowEndpoints_iff.2 (Or.inl heq.symm))
+  · exact fun heq ↦ hv (G.mem_windowEndpoints_iff.2 (Or.inr heq))
+
+private theorem eventually_mem_move_iff {t : ℝ} {S : Set (ι × ℝ)}
+    (hS : G.HasWindowBounds t S) {v : ι × ℝ} (hv : v ∉ G.windowEndpoints t) :
+    ∀ᶠ s : ℝ in 𝓝 0, move s v ∈ S ↔ v ∈ S := by
   have hlo : v.2 ≠ G.lo v.1 + t := fun h ↦ hv ((G.mem_windowEndpoints_iff).2 (Or.inl h))
   have hhi : v.2 ≠ G.hi v.1 - t := fun h ↦ hv ((G.mem_windowEndpoints_iff).2 (Or.inr h))
   have hc : ContinuousAt (fun s : ℝ ↦ v.2 + s) 0 := continuousAt_const.add continuousAt_id
   have hm : Tendsto (fun s : ℝ ↦ v.2 + s) (𝓝 0) (𝓝 v.2) := by
     simpa only [ContinuousAt, add_zero] using hc
-  have hlo' : ∀ᶠ s : ℝ in 𝓝 0, G.lo v.1 + t ≤ v.2 + s ↔ G.lo v.1 + t ≤ v.2 := by
-    rcases lt_or_gt_of_ne hlo with h | h
-    · exact (hm.eventually (eventually_lt_nhds h)).mono fun _ hs ↦ iff_of_false hs.not_ge h.not_ge
-    · exact (hm.eventually (eventually_gt_nhds h)).mono fun _ hs ↦ iff_of_true hs.le h.le
-  have hhi' : ∀ᶠ s : ℝ in 𝓝 0, v.2 + s ≤ G.hi v.1 - t ↔ v.2 ≤ G.hi v.1 - t := by
-    rcases lt_or_gt_of_ne hhi with h | h
-    · exact (hm.eventually (eventually_lt_nhds h)).mono fun _ hs ↦ iff_of_true hs.le h.le
-    · exact (hm.eventually (eventually_gt_nhds h)).mono fun _ hs ↦ iff_of_false hs.not_ge h.not_ge
-  exact (hlo'.and hhi').mono fun _ h ↦ and_congr h.1 h.2
+  by_cases h : v ∈ S
+  · have hlo' := lt_of_le_of_ne (hS.active_of_mem h).1 hlo.symm
+    have hhi' := lt_of_le_of_ne (hS.active_of_mem h).2 hhi
+    filter_upwards [hm.eventually (eventually_gt_nhds hlo'),
+      hm.eventually (eventually_lt_nhds hhi')] with s hs₁ hs₂
+    exact iff_of_true (hS.mem_of_lt hs₁ hs₂) h
+  · rcases lt_or_gt_of_ne hlo with hlo' | hlo'
+    · exact (hm.eventually (eventually_lt_nhds hlo')).mono fun _ hs ↦
+        iff_of_false (fun ha ↦ hs.not_ge (hS.active_of_mem ha).1) h
+    · have hhi' : G.hi v.1 - t < v.2 :=
+        lt_of_le_of_ne (le_of_not_gt fun hh ↦ h (hS.mem_of_lt hlo' hh)) hhi.symm
+      exact (hm.eventually (eventually_gt_nhds hhi')).mono fun _ hs ↦
+        iff_of_false (fun ha ↦ hs.not_ge (hS.active_of_mem ha).2) h
 
-private theorem exists_move_mem_component {t : ℝ} {u v : ι × ℝ} {P : ℝ → Prop}
-    (hv : v.2 ∈ closure (G.componentSlice t u v.1)) (hP : ∀ᶠ s : ℝ in 𝓝 0, P s) :
-    ∃ s : ℝ, P s ∧ move s v ∈ G.comp (G.edges t) u := by
+/-- If a vertex belongs to a slice closure, a nearby translation belongs to the component. -/
+theorem exists_move_mem_component_of_mem_closure {E : Set (κ × ℝ)} {u v : ι × ℝ} {P : ℝ → Prop}
+    (hv : v.2 ∈ closure (G.componentSliceOf E u v.1)) (hP : ∀ᶠ s : ℝ in 𝓝 0, P s) :
+    ∃ s : ℝ, P s ∧ move s v ∈ G.comp E u := by
   obtain ⟨ε, hε, hnear⟩ := Metric.eventually_nhds_iff_ball.1 hP
   obtain ⟨x, hx, hdist⟩ := Metric.mem_closure_iff.1 hv ε hε
   have hmove : move (x - v.2) v = (v.1, x) := Prod.ext rfl (by simp [move])
@@ -83,32 +107,32 @@ private theorem exists_move_mem_component {t : ℝ} {u v : ι × ℝ} {P : ℝ �
   simpa only [mem_ball, Real.dist_eq, sub_zero] using
     (show dist x v.2 < ε from (dist_comm v.2 x).symm ▸ hdist)
 
-private theorem closure_step {t : ℝ} {u v w : ι × ℝ}
-    (hv : v.2 ∈ closure (G.componentSlice t u v.1))
-    (hstep : G.Step univ v w)
-    (hvact : G.Active t v) (hwact : G.Active t w)
+private theorem closure_step {t : ℝ} {S : Set (ι × ℝ)} (hS : G.HasWindowBounds t S)
+    {u v w : ι × ℝ} (hv : v.2 ∈ closure (G.componentSliceOf (G.edgesOn S) u v.1))
+    (hstep : G.Step univ v w) (hvact : G.Active t v) (hwact : G.Active t w)
     (hvEnd : v ∉ G.windowEndpoints t) (hwEnd : w ∉ G.windowEndpoints t) :
-    w.2 ∈ closure (G.componentSlice t u w.1) := by
+    w.2 ∈ closure (G.componentSliceOf (G.edgesOn S) u w.1) := by
   refine Metric.mem_closure_iff.2 fun ε hε ↦ ?_
   have hball : ∀ᶠ s : ℝ in 𝓝 0, s ∈ ball 0 ε := isOpen_ball.mem_nhds (mem_ball_self hε)
-  have hnear : ∀ᶠ s : ℝ in 𝓝 0, s ∈ ball 0 ε ∧
-      G.Active t (move s v) ∧ G.Active t (move s w) := by
-    filter_upwards [hball, G.eventually_active_move_iff hvEnd, G.eventually_active_move_iff hwEnd]
+  have hnear : ∀ᶠ s : ℝ in 𝓝 0, s ∈ ball 0 ε ∧ move s v ∈ S ∧ move s w ∈ S := by
+    filter_upwards [hball, G.eventually_mem_move_iff hS hvEnd, G.eventually_mem_move_iff hS hwEnd]
       with s hs hva hwa
-    exact ⟨hs, hva.2 hvact, hwa.2 hwact⟩
-  obtain ⟨s, ⟨hs, hva, hwa⟩, hcomp⟩ := G.exists_move_mem_component hv hnear
-  have hstep' : G.Step (G.edges t) (move s v) (move s w) :=
+    exact ⟨hs, hva.2 ((G.mem_iff_active_of_not_mem_windowEndpoints hS hvEnd).2 hvact),
+      hwa.2 ((G.mem_iff_active_of_not_mem_windowEndpoints hS hwEnd).2 hwact)⟩
+  obtain ⟨s, ⟨hs, hva, hwa⟩, hcomp⟩ := G.exists_move_mem_component_of_mem_closure hv hnear
+  have hstep' : G.Step (G.edgesOn S) (move s v) (move s w) :=
     (hstep.move fun _ _ ↦ mem_univ _).to_edgesOn hva hwa
   refine ⟨w.2 + s, Reach.trans hcomp (reach_of_step hstep'), ?_⟩
   simpa only [mem_ball, Real.dist_eq, sub_zero, show w.2 - (w.2 + s) = -s by ring, abs_neg] using hs
 
-private theorem not_finite_component_of_avoiding_testEndpoints [Finite κ] {t : ℝ} {u v : ι × ℝ}
-    (hinf : (G.comp (G.edges t) u).Infinite)
-    (hv : v.2 ∈ closure (G.componentSlice t u v.1))
-    (havoid : ∀ w ∈ G.comp (G.edges t) v, w ∉ G.testEndpoints t) :
-    (G.comp (G.edges t) v).Infinite := by
+private theorem not_finite_component_of_avoiding_testEndpoints [Finite κ] {t : ℝ}
+    {S : Set (ι × ℝ)} (hS : G.HasWindowBounds t S) {u v : ι × ℝ}
+    (hinf : (G.comp (G.edgesOn S) u).Infinite)
+    (hv : v.2 ∈ closure (G.componentSliceOf (G.edgesOn S) u v.1))
+    (havoid : ∀ w ∈ G.comp (G.edgesOn S) v, w ∉ G.testEndpoints t) :
+    (G.comp (G.edgesOn S) v).Infinite := by
   intro hfin
-  let C := G.comp (G.edges t) v
+  let C := G.comp (G.edgesOn S) v
   let N := C ∪ ⋃ w ∈ C, {z | G.Step univ w z}
   have hN : N.Finite := hfin.union (hfin.biUnion fun _ _ ↦ finite_neighbors)
   have hNend (w : ι × ℝ) (hw : w ∈ N) : w ∉ G.windowEndpoints t := by
@@ -117,10 +141,10 @@ private theorem not_finite_component_of_avoiding_testEndpoints [Finite κ] {t : 
     · exact havoid w hw (Or.inl hwEnd)
     · obtain ⟨q, hq, hstep⟩ := mem_iUnion₂.1 hw
       exact havoid q hq (G.mem_testEndpoints_of_neighbor hwEnd hstep)
-  have hnear : ∀ᶠ s : ℝ in 𝓝 0, ∀ w ∈ N, G.Active t (move s w) ↔ G.Active t w :=
-    hN.eventually_all.2 fun w hw ↦ G.eventually_active_move_iff (hNend w hw)
-  obtain ⟨s, hs, hsv⟩ := G.exists_move_mem_component hv hnear
-  have hsub : G.comp (G.edges t) (move s v) ⊆ move s '' C := by
+  have hnear : ∀ᶠ s : ℝ in 𝓝 0, ∀ w ∈ N, move s w ∈ S ↔ w ∈ S :=
+    hN.eventually_all.2 fun w hw ↦ G.eventually_mem_move_iff hS (hNend w hw)
+  obtain ⟨s, hs, hsv⟩ := G.exists_move_mem_component_of_mem_closure hv hnear
+  have hsub : G.comp (G.edgesOn S) (move s v) ⊆ move s '' C := by
     refine comp_subset_of_step ⟨v, mem_comp_self, rfl⟩ ?_
     rintro a b ⟨w, hw, rfl⟩ hab
     let z := move (-s) b
@@ -135,17 +159,22 @@ private theorem not_finite_component_of_avoiding_testEndpoints [Finite κ] {t : 
   rw [comp_eq_of_mem hsv] at hfin'
   exact hinf hfin'
 
-private theorem closure_componentSlice_subset_window {t : ℝ} {u : ι × ℝ}
-    (hinf : (G.comp (G.edges t) u).Infinite) (i : ι) :
-    closure (G.componentSlice t u i) ⊆ Icc (G.lo i + t) (G.hi i - t) := by
-  have hu : G.Active t u := by
+/-- An infinite component formed by edges on `S` has every vertex in `S`, including its root. -/
+theorem comp_subset_vertex_set_of_infinite {S : Set (ι × ℝ)} {u : ι × ℝ}
+    (hinf : (G.comp (G.edgesOn S) u).Infinite) : G.comp (G.edgesOn S) u ⊆ S := by
+  have hu : u ∈ S := by
     by_contra hu
     apply hinf ((finite_singleton u).subset (comp_subset_of_step (mem_singleton u) ?_))
     intro v w hv hstep
     obtain rfl := mem_singleton_iff.1 hv
     exact (hu hstep.mem_of_edgesOn.1).elim
+  exact comp_subset_of_step hu (fun _ _ _ hstep ↦ hstep.mem_of_edgesOn.2)
+
+private theorem closure_componentSlice_subset_window {t : ℝ} {S : Set (ι × ℝ)}
+    (hS : G.HasWindowBounds t S) {u : ι × ℝ} (hinf : (G.comp (G.edgesOn S) u).Infinite) (i : ι) :
+    closure (G.componentSliceOf (G.edgesOn S) u i) ⊆ Icc (G.lo i + t) (G.hi i - t) := by
   refine closure_minimal (fun x hx ↦ ?_) isClosed_Icc
-  exact comp_subset_of_step hu (fun _ _ _ hstep ↦ hstep.mem_of_edgesOn.2) hx
+  exact hS.active_of_mem (G.comp_subset_vertex_set_of_infinite hinf hx)
 
 private structure IsGap (K : Set ℝ) (a b : ℝ) : Prop where
   lt : a < b
@@ -167,28 +196,29 @@ private theorem active_move_of_avoiding_windowEndpoints {t d : ℝ} {v : ι × �
     exact Or.inr (by dsimp [move, q]; ring)
   exact (havoid q hq) hend
 
-private theorem gap_of_step_of_avoiding_testEndpoints {t d : ℝ} {u v w : ι × ℝ}
-    (hgap : IsGap (closure (G.componentSlice t u v.1)) v.2 (v.2 + d))
-    (hstep : G.Step (G.edges t) v w)
+private theorem gap_of_step_of_avoiding_testEndpoints {t d : ℝ} {S : Set (ι × ℝ)}
+    (hS : G.HasWindowBounds t S) {u v w : ι × ℝ}
+    (hgap : IsGap (closure (G.componentSliceOf (G.edgesOn S) u v.1)) v.2 (v.2 + d))
+    (hstep : G.Step (G.edgesOn S) v w)
     (havoid : ∀ x ∈ Icc v.2 (v.2 + d), (v.1, x) ∉ G.testEndpoints t) :
-    IsGap (closure (G.componentSlice t u w.1)) w.2 (w.2 + d) := by
+    IsGap (closure (G.componentSliceOf (G.edgesOn S) u w.1)) w.2 (w.2 + d) := by
   have hd : 0 < d := by linarith only [hgap.lt]
   have hstep' := hstep.mono (subset_univ _)
   have havoidV (s : ℝ) (hs : s ∈ Icc 0 d) : move s v ∉ G.testEndpoints t :=
     havoid _ ⟨le_add_of_nonneg_right hs.1, add_le_add_right hs.2 _⟩
   have hstepMove (s : ℝ) : G.Step univ (move s v) (move s w) :=
     hstep'.move fun _ _ ↦ mem_univ _
-  have hV := G.active_move_of_avoiding_windowEndpoints hstep.mem_of_edgesOn.1
+  have hV := G.active_move_of_avoiding_windowEndpoints (hS.active_of_mem hstep.mem_of_edgesOn.1)
     (fun s hs he ↦ havoidV s hs (Or.inl he))
-  have hW := G.active_move_of_avoiding_windowEndpoints hstep.mem_of_edgesOn.2
+  have hW := G.active_move_of_avoiding_windowEndpoints (hS.active_of_mem hstep.mem_of_edgesOn.2)
     (fun s hs he ↦ havoidV s hs (G.mem_testEndpoints_of_neighbor he (hstepMove s)))
   have hmove (s : ℝ) (hs : s ∈ Icc 0 d) :
-      v.2 + s ∈ closure (G.componentSlice t u v.1) ↔
-        w.2 + s ∈ closure (G.componentSlice t u w.1) := by
+      v.2 + s ∈ closure (G.componentSliceOf (G.edgesOn S) u v.1) ↔
+        w.2 + s ∈ closure (G.componentSliceOf (G.edgesOn S) u w.1) := by
     obtain ⟨hv, hvEnd⟩ := hV s hs
     obtain ⟨hw, hwEnd⟩ := hW s hs
-    exact ⟨fun h ↦ G.closure_step h (hstepMove s) hv hw hvEnd hwEnd,
-      fun h ↦ G.closure_step h (hstepMove s).symm hw hv hwEnd hvEnd⟩
+    exact ⟨fun h ↦ G.closure_step hS h (hstepMove s) hv hw hvEnd hwEnd,
+      fun h ↦ G.closure_step hS h (hstepMove s).symm hw hv hwEnd hvEnd⟩
   refine ⟨lt_add_of_pos_right _ hd, ?_, (hmove d (right_mem_Icc.2 hd.le)).1 hgap.right_mem, ?_⟩
   · simpa only [add_zero] using
       (hmove 0 (left_mem_Icc.2 hd.le)).1 (by simpa only [add_zero] using hgap.left_mem)
@@ -212,13 +242,15 @@ private theorem finite_of_dist_ge {S : Set ℝ} (hS : TotallyBounded S) {d : ℝ
   obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (hcover hx)
   exact mem_iUnion₂.2 ⟨y, hy, hx, hxy⟩
 
-private theorem finite_gap_starts [Finite ι] {t d : ℝ} {u : ι × ℝ}
-    (hinf : (G.comp (G.edges t) u).Infinite) (hd : 0 < d) :
-    {v : ι × ℝ | IsGap (closure (G.componentSlice t u v.1)) v.2 (v.2 + d)}.Finite := by
-  let A (i : ι) := {x : ℝ | IsGap (closure (G.componentSlice t u i)) x (x + d)}
+private theorem finite_gap_starts [Finite ι] {t d : ℝ} {S : Set (ι × ℝ)}
+    (hS : G.HasWindowBounds t S) {u : ι × ℝ}
+    (hinf : (G.comp (G.edgesOn S) u).Infinite) (hd : 0 < d) :
+    {v : ι × ℝ | IsGap (closure (G.componentSliceOf (G.edgesOn S) u v.1)) v.2
+      (v.2 + d)}.Finite := by
+  let A (i : ι) := {x : ℝ | IsGap (closure (G.componentSliceOf (G.edgesOn S) u i)) x (x + d)}
   have hA (i : ι) : (A i).Finite := by
     have htot : TotallyBounded (A i) := isCompact_Icc.totallyBounded.subset fun _ hx ↦
-      G.closure_componentSlice_subset_window hinf i hx.left_mem
+      G.closure_componentSlice_subset_window hS hinf i hx.left_mem
     apply finite_of_dist_ge htot hd
     intro x hx y hy hne
     rcases lt_or_gt_of_ne hne with hxy | hyx
@@ -257,55 +289,57 @@ private theorem finite_gaps_containing (K : Set ℝ) (x : ℝ) :
   exact (hEq.finite.union hLt.finite).subset fun _ hq ↦
     (lt_or_eq_of_le hq.2.1).elim (fun h ↦ Or.inr ⟨hq, h⟩) (fun h ↦ Or.inl ⟨hq, h⟩)
 
-private def markedGapWidths (t : ℝ) (u : ι × ℝ) : Set ℝ :=
+private def markedGapWidths (t : ℝ) (E : Set (κ × ℝ)) (u : ι × ℝ) : Set ℝ :=
   ⋃ v ∈ G.testEndpoints t, (fun q : ℝ × ℝ ↦ q.2 - q.1) ''
-    {q : ℝ × ℝ | IsGap (closure (G.componentSlice t u v.1)) q.1 q.2 ∧ v.2 ∈ Icc q.1 q.2}
+    {q : ℝ × ℝ | IsGap (closure (G.componentSliceOf E u v.1)) q.1 q.2 ∧ v.2 ∈ Icc q.1 q.2}
 
-private theorem finite_markedGapWidths [Finite ι] [Finite κ] (t : ℝ) (u : ι × ℝ) :
-    (G.markedGapWidths t u).Finite :=
+private theorem finite_markedGapWidths [Finite ι] [Finite κ] (t : ℝ) (E : Set (κ × ℝ))
+    (u : ι × ℝ) : (G.markedGapWidths t E u).Finite :=
   (G.finite_testEndpoints t).biUnion fun v _ ↦ (finite_gaps_containing _ v.2).image _
 
-private theorem markedGapWidth_pos {t d : ℝ} {u : ι × ℝ}
-    (hd : d ∈ G.markedGapWidths t u) : 0 < d := by
+private theorem markedGapWidth_pos {t d : ℝ} {E : Set (κ × ℝ)} {u : ι × ℝ}
+    (hd : d ∈ G.markedGapWidths t E u) : 0 < d := by
   obtain ⟨_, _, q, hq, rfl⟩ := mem_iUnion₂.1 hd
   exact sub_pos.2 hq.1.lt
 
-private theorem gap_width_mem_markedGapWidths [Finite ι] [Finite κ] {t d : ℝ} {u v : ι × ℝ}
-    (hinf : (G.comp (G.edges t) u).Infinite)
-    (hgap : IsGap (closure (G.componentSlice t u v.1)) v.2 (v.2 + d)) :
-    d ∈ G.markedGapWidths t u := by
+private theorem gap_width_mem_markedGapWidths [Finite ι] [Finite κ] {t d : ℝ}
+    {S : Set (ι × ℝ)} (hS : G.HasWindowBounds t S) {u v : ι × ℝ}
+    (hinf : (G.comp (G.edgesOn S) u).Infinite)
+    (hgap : IsGap (closure (G.componentSliceOf (G.edgesOn S) u v.1)) v.2 (v.2 + d)) :
+    d ∈ G.markedGapWidths t (G.edgesOn S) u := by
   by_contra hnot
   have hd : 0 < d := by linarith only [hgap.lt]
   have havoid (w : ι × ℝ)
-      (hw : IsGap (closure (G.componentSlice t u w.1)) w.2 (w.2 + d)) :
+      (hw : IsGap (closure (G.componentSliceOf (G.edgesOn S) u w.1)) w.2 (w.2 + d)) :
       ∀ x ∈ Icc w.2 (w.2 + d), (w.1, x) ∉ G.testEndpoints t := by
     intro x hx hmark
     exact hnot (mem_iUnion₂.2 ⟨(w.1, x), hmark, (w.2, w.2 + d), ⟨hw, hx⟩, by simp⟩)
-  let S := {w : ι × ℝ | IsGap (closure (G.componentSlice t u w.1)) w.2 (w.2 + d)}
+  let A := {w : ι × ℝ | IsGap (closure (G.componentSliceOf (G.edgesOn S) u w.1)) w.2 (w.2 + d)}
   -- Without a marked translate, the entire component consists of starts of gaps of width `d`.
-  have hsub : G.comp (G.edges t) v ⊆ S :=
+  have hsub : G.comp (G.edgesOn S) v ⊆ A :=
     comp_subset_of_step hgap fun w _ hw hs ↦
-      G.gap_of_step_of_avoiding_testEndpoints hw hs (havoid w hw)
-  have hfinite := (G.finite_gap_starts hinf hd).subset hsub
-  refine (G.not_finite_component_of_avoiding_testEndpoints hinf hgap.left_mem ?_) hfinite
+      G.gap_of_step_of_avoiding_testEndpoints hS hw hs (havoid w hw)
+  have hfinite := (G.finite_gap_starts hS hinf hd).subset hsub
+  refine (G.not_finite_component_of_avoiding_testEndpoints hS hinf hgap.left_mem ?_) hfinite
   intro w hw
   exact havoid w (hsub hw) w.2 (left_mem_Icc.2 (hsub hw).lt.le)
 
-private theorem finite_gap_pairs [Finite ι] [Finite κ] {t : ℝ} {u : ι × ℝ}
-    (hinf : (G.comp (G.edges t) u).Infinite) (i : ι) :
-    {q : ℝ × ℝ | IsGap (closure (G.componentSlice t u i)) q.1 q.2}.Finite := by
-  let S (d : ℝ) := {w : ι × ℝ | IsGap (closure (G.componentSlice t u w.1)) w.2 (w.2 + d)}
-  let T (d : ℝ) := (fun w : ι × ℝ ↦ (w.2, w.2 + d)) '' S d
-  have hfin (d : ℝ) (hd : d ∈ G.markedGapWidths t u) : (T d).Finite :=
-    (G.finite_gap_starts hinf (G.markedGapWidth_pos hd)).image _
-  refine ((G.finite_markedGapWidths t u).biUnion hfin).subset ?_
+private theorem finite_gap_pairs [Finite ι] [Finite κ] {t : ℝ} {S : Set (ι × ℝ)}
+    (hS : G.HasWindowBounds t S) {u : ι × ℝ} (hinf : (G.comp (G.edgesOn S) u).Infinite) (i : ι) :
+    {q : ℝ × ℝ | IsGap (closure (G.componentSliceOf (G.edgesOn S) u i)) q.1 q.2}.Finite := by
+  let A (d : ℝ) := {w : ι × ℝ | IsGap (closure (G.componentSliceOf (G.edgesOn S) u w.1)) w.2
+    (w.2 + d)}
+  let T (d : ℝ) := (fun w : ι × ℝ ↦ (w.2, w.2 + d)) '' A d
+  have hfin (d : ℝ) (hd : d ∈ G.markedGapWidths t (G.edgesOn S) u) : (T d).Finite :=
+    (G.finite_gap_starts hS hinf (G.markedGapWidth_pos hd)).image _
+  refine ((G.finite_markedGapWidths t (G.edgesOn S) u).biUnion hfin).subset ?_
   intro q hq
   let d := q.2 - q.1
   have heq : q.1 + d = q.2 := by simp [d]
-  have hstart : (i, q.1) ∈ S d := by
-    change IsGap (closure (G.componentSlice t u i)) q.1 (q.1 + d)
+  have hstart : (i, q.1) ∈ A d := by
+    change IsGap (closure (G.componentSliceOf (G.edgesOn S) u i)) q.1 (q.1 + d)
     rwa [heq]
-  exact mem_iUnion₂.2 ⟨d, G.gap_width_mem_markedGapWidths hinf hstart,
+  exact mem_iUnion₂.2 ⟨d, G.gap_width_mem_markedGapWidths hS hinf hstart,
     (i, q.1), hstart, Prod.ext rfl heq⟩
 
 private theorem exists_gap_of_not_mem_between {K : Set ℝ} (hK : IsCompact K) {a x b : ℝ}
@@ -371,25 +405,30 @@ private theorem exists_finset_Icc_eq_of_finite_gaps {K : Set ℝ} (hK : IsCompac
     obtain ⟨q, hq, hx⟩ := mem_iUnion₂.1 hx
     exact (hP.mem_toFinset.1 hq).2 hx
 
-/-- The closure on each label of an infinite component is a finite union of closed intervals.
-Singletons are included as intervals of length zero. -/
-theorem exists_finset_Icc_eq_closure_component_slice [Finite ι] [Finite κ] {t : ℝ} {u : ι × ℝ}
-    (hinf : (G.comp (G.edges t) u).Infinite) (i : ι) :
-    ∃ I : Finset (ℝ × ℝ), closure (G.componentSlice t u i) = ⋃ q ∈ I, Icc q.1 q.2 := by
-  have hK : IsCompact (closure (G.componentSlice t u i)) := isCompact_Icc.of_isClosed_subset
-    isClosed_closure (G.closure_componentSlice_subset_window hinf i)
-  exact exists_finset_Icc_eq_of_finite_gaps hK (G.finite_gap_pairs hinf i)
+/-- The closure on each label of an infinite component is a finite union of closed intervals,
+including possible singletons. Each vertex window may include either endpoint. -/
+theorem exists_finset_Icc_eq_closure_component_slice_of [Finite ι] [Finite κ]
+    {t : ℝ} {S : Set (ι × ℝ)} (hS : G.HasWindowBounds t S) {u : ι × ℝ}
+    (hinf : (G.comp (G.edgesOn S) u).Infinite) (i : ι) :
+    ∃ I : Finset (ℝ × ℝ),
+      closure (G.componentSliceOf (G.edgesOn S) u i) = ⋃ q ∈ I, Icc q.1 q.2 := by
+  have hK : IsCompact (closure (G.componentSliceOf (G.edgesOn S) u i)) :=
+    isCompact_Icc.of_isClosed_subset isClosed_closure
+      (G.closure_componentSlice_subset_window hS hinf i)
+  exact exists_finset_Icc_eq_of_finite_gaps hK (G.finite_gap_pairs hS hinf i)
 
-/-- The closure on some label of a single infinite component contains an open interval. -/
-theorem exists_Ioo_subset_closure_component_slice [Finite ι] [Finite κ]
-    {t : ℝ} {u : ι × ℝ} (hinf : (G.comp (G.edges t) u).Infinite) :
-    ∃ i : ι, ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ closure (G.componentSlice t u i) := by
-  obtain ⟨i, hi⟩ : ∃ i, (G.componentSlice t u i).Infinite := by
+/-- The closure on some label of a single infinite component contains an open interval,
+regardless of which window endpoints are included. -/
+theorem exists_Ioo_subset_closure_component_slice_of [Finite ι] [Finite κ]
+    {t : ℝ} {S : Set (ι × ℝ)} (hS : G.HasWindowBounds t S) {u : ι × ℝ}
+    (hinf : (G.comp (G.edgesOn S) u).Infinite) :
+    ∃ i : ι, ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ closure (G.componentSliceOf (G.edgesOn S) u i) := by
+  obtain ⟨i, hi⟩ : ∃ i, (G.componentSliceOf (G.edgesOn S) u i).Infinite := by
     by_contra! h
     apply hinf ((finite_iUnion fun i ↦ (h i).image (Prod.mk i)).subset ?_)
     intro v hv
     exact mem_iUnion_of_mem v.1 ⟨v.2, hv, rfl⟩
-  obtain ⟨I, hI⟩ := G.exists_finset_Icc_eq_closure_component_slice hinf i
+  obtain ⟨I, hI⟩ := G.exists_finset_Icc_eq_closure_component_slice_of hS hinf i
   by_cases h : ∃ q ∈ I, q.1 < q.2
   · obtain ⟨q, hq, hlt⟩ := h
     refine ⟨i, q.1, q.2, hlt, fun x hx ↦ ?_⟩
@@ -399,6 +438,22 @@ theorem exists_Ioo_subset_closure_component_slice [Finite ι] [Finite κ]
       refine (finite_singleton q.1).subset fun x hx ↦ mem_singleton_iff.2 ?_
       exact le_antisymm (hx.2.trans (le_of_not_gt fun hlt ↦ h ⟨q, hq, hlt⟩)) hx.1
     exact (hi ((hI.symm ▸ hfin).subset subset_closure)).elim
+
+/-- The closure on each label of an infinite closed-window component is a finite union of
+closed intervals, including possible singletons. -/
+theorem exists_finset_Icc_eq_closure_component_slice [Finite ι] [Finite κ] {t : ℝ} {u : ι × ℝ}
+    (hinf : (G.comp (G.edges t) u).Infinite) (i : ι) :
+    ∃ I : Finset (ℝ × ℝ), closure (G.componentSlice t u i) = ⋃ q ∈ I, Icc q.1 q.2 :=
+  G.exists_finset_Icc_eq_closure_component_slice_of (t := t) (S := {v | G.Active t v})
+    ⟨fun _ hlo hhi ↦ ⟨hlo.le, hhi.le⟩, fun _ hv ↦ hv⟩ hinf i
+
+/-- The closure on some label of a single infinite closed-window component contains an open
+interval. -/
+theorem exists_Ioo_subset_closure_component_slice [Finite ι] [Finite κ]
+    {t : ℝ} {u : ι × ℝ} (hinf : (G.comp (G.edges t) u).Infinite) :
+    ∃ i : ι, ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ closure (G.componentSlice t u i) :=
+  G.exists_Ioo_subset_closure_component_slice_of (t := t) (S := {v | G.Active t v})
+    ⟨fun _ hlo hhi ↦ ⟨hlo.le, hhi.le⟩, fun _ hv ↦ hv⟩ hinf
 
 end TDCSG.CriticalRadius.IntervalSystem
 
