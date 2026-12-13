@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball. The same strict threshold permits a Borel encoding of the whole plane with bounded turns on vertex edges and a different disk orbit for each nearest-vertex displacement. Its image has zero area. A second encoding uses two sites in the disk intersection and recovers the displacement with a uniform error bound.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -934,6 +934,129 @@ avoids $F$. The route uses at most $M$ letters. Thus at least $N(N-n)$
 vertices map into $A\cup\{z\}$, contradicting the last inequality.
 [Routing proof](proofs/walls-portals.md#an-intact-column-reaches-too-many-intact-rows)
 
-## 22. Verification
+## 22. Encoding the plane at one disk site
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md)
+Fix either one-sided Penrose set $V$. Choose a nearest vertex $p(x)$ for each
+$x\in\mathbb C$ and write $u(x)=x-p(x)$. These coordinates can be chosen
+Borel measurably. Only finitely many vertices lie within the covering radius
+$\tau$, and at least one does. In a fixed enumeration of $V$ choose the first
+minimizer. Each candidate's test is a countable intersection of closed
+distance comparisons. This resolves ties everywhere. We have $|u(x)|\le\tau$
+and $u(x)=0$ exactly on $V$.
+[Nearest vertices](../TDCSG/Walls/PlaneFoldAddress.lean)
+
+**One-site threshold.** There is a Borel injection $F$ of the plane into
+the union of the two closed disks, with Borel inverse on its image, satisfying
+all three conditions below exactly when $r>R$.
+
+1. The image has zero area.
+2. The encoded points $F(x),F(y)$ belong to the same disk orbit exactly
+   when $u(x)=u(y)$.
+3. A common finite turn budget suffices for all vertex edges $F(p)\to F(q)$.
+
+At and below $R$, injectivity and the third condition alone contradict
+Section 21. Above $R$ the construction works first on the entire product
+$V\times\mathbb C$, including representations that the selector never uses.
+[One-site theorem](proofs/walls-plane-fold.md)
+
+### A separate orbit for each displacement
+
+Use the words of Section 19 at test radius $s<r$ and tolerance $\rho>0$.
+Choose a Borel embedding $\eta$ of $\mathbb C$ into the closed ball of
+radius $\rho$ about $c=-E$ such that
+$$
+  w(\eta(u))=\eta(v)\quad\Longrightarrow\quad u=v,\quad w=\mathrm{id}
+$$
+for every unrestricted affine word, with equality to the identity as a map.
+To do so take a short line segment through $c$ parallel to no nonzero
+projected label. This excludes nonzero translations. Every other
+nonidentity linear part rotates the line to a different direction since
+the only real fifth root of unity is one. Delete the possible preimage
+of the intersection for each such word. There are countably many words.
+The remaining uncountable Borel set is Borel isomorphic to the plane.
+This choice separates points in distinct orbits without requiring a
+representative of every orbit.
+[Transversal and area](proofs/walls-transversal.md)
+
+For every sufficiently large $n$ take
+$$
+  H(p,u)=C_n(p)+\eta(u)-c,\qquad F(x)=H(p(x),u(x)).
+$$
+At every operating radius at least $s$, the chart value $H(p,u)$ is in
+the orbit of $\eta(u)$. If a disk word takes one seed to another, delete
+the inactive turns along this trajectory. The remaining unrestricted word
+forces the displacements to agree. At common displacement $C_n$ separates
+the vertices. Thus $H$ is injective, and each value has an infinite orbit,
+placing it inside the disk union. Countability of $V$ makes $H$ Borel.
+Both $H$ and its selected restriction have Borel inverses on their images.
+For $F$ recover the pair and add its coordinates.
+
+Different vertices give disjoint translates of the same measurable seed
+range inside a bounded region. Infinitely many translates force the common
+area to vanish. Their countable union and hence the selected image have
+zero area. In particular the selected image has empty interior.
+
+### Which motions survive selection?
+
+At fixed depth a single word for each signed direction $d$ carries
+$H(p,u)$ to $H(p+d,u)$ for every occurrence of that edge and every
+$u\in\mathbb C$. More generally a single word per vertex pair works at all
+displacements. The unrestricted stabilizer condition on $\eta(u)$ gives
+the lower bound from Section 20. The shortest disk word length $m$ from
+$F(x)$ to $F(y)$ for $u(x)=u(y)$ satisfies
+$$
+  2\varphi^n|x-y|\le m\le B\lceil |x-y|\rceil .
+$$
+Indeed $x-y=p(x)-p(y)$. The constant $B$ works for both sides, all
+displacements and all radii at least $s$ and can depend on the depth.
+
+A formal chart value $H(p,u)$ agrees with $F(p+u)$ exactly when $p+u$
+selects $p$, including on ties. If $|u|$ is less than half a positive
+vertex separation bound, this holds for every vertex at once. Thus the
+selected image contains entire translated copies of the graph, each in a
+different orbit. For an arbitrary $x$ the signed step $x\to x+d$ works
+on the selected image exactly when its residual stays fixed. In fact
+**every nonzero translation fails somewhere**, even allowing a different
+word at each point. Preserving all residuals would preserve their zero set
+in both directions, contradicting aperiodicity of $V$.
+[Full charts](../TDCSG/Walls/PlaneFoldChart.lean) ·
+[Selection](../TDCSG/Walls/PlaneFold.lean) ·
+[Limits](../TDCSG/Walls/PlaneFoldLimits.lean)
+
+## 23. Two synchronized disk sites
+
+An ordered pair gives a geometric way to store the displacement. With
+$p=p(x)$, $u=u(x)$ and a fixed $\sigma>0$, take
+$$
+ (z_+,z_-)=(C_n(p)+\sigma u,\ C_n(p)-\sigma u).
+$$
+Its mean recovers $C_n(p)$ and hence the vertex. The difference divided
+by $2\sigma$ recovers $u$. The encoding has a Borel inverse on its image
+and depends affinely on the displacement at fixed vertex.
+
+Above $R$ choose $0<\sigma\le\rho$ small enough that, for all sufficiently
+large $n$,
+$$
+  3|2E\tau^n|+\sigma\le r-R .
+$$
+Both sites lie in the **intersection** of the closed disks, since $-E$
+lies within $R$ of both centres and $|u|\le\tau<1$. The same word for
+a signed edge works simultaneously on the two sites by using offsets
+$\sigma u$ and $-\sigma u$ in Section 19. This works on all formal
+charts with $|u|\le1$, and in particular on the selected copies for
+all sufficiently small common displacements. Depth 16 and $\sigma=1/100$
+work at $r=11/5$.
+[Pair construction](proofs/walls-plane-pair.md)
+
+Measurement errors $e_+,e_-$ of size at most $\varepsilon$ change the
+decoded residual by $(e_+-e_-)/(2\sigma)$, of size at most
+$\varepsilon/\sigma$. This estimate needs no address decision. There is
+no positive uniform tolerance for recovering the exact vertex. At vertices
+both sites equal the same mean, and the infinitely many distinct means in
+a bounded disk come arbitrarily close together. The two-site result gives
+a construction above $R$. Section 21's obstruction concerns a single site.
+[Pair limits](../TDCSG/Walls/PlaneFoldLimits.lean)
+
+## 24. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md)

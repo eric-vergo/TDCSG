@@ -1,11 +1,16 @@
 # A Borel transversal for the fivefold affine words
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 For every $\rho>0$ and $c\in\mathbb C$, there is a Borel embedding
 $\eta\colon\mathbb C\to\mathbb C$ with $|\eta(u)-c|\le\rho$ for all $u$.
 If an unrestricted fivefold word $w$ sends $\eta(u)$ to $\eta(v)$, then
 $u=v$ and $w$ acts as the identity on all of $\mathbb C$.
+
+The image meets each unrestricted orbit at most once. Some orbits may
+have no representative in the image. The conclusion concerns the affine
+map represented by a word and allows nonempty words representing the
+identity. In the disk action a letter can also be idle at a point.
 
 ## The exceptional parameters on a line
 
@@ -13,8 +18,10 @@ Each unrestricted word is $z\mapsto dz+a$ for a fifth root of unity $d$
 and an $a$ in the projection of the integer label group. This gives only
 countably many possible affine maps. Choose a real slope $m$ outside the
 countable set $\{\operatorname{Im}(a)/\operatorname{Re}(a)\}$ of projected
-label slopes. Then a line of direction $v=1+im$ cannot carry a point to
-another of its points by a nonzero translation from that group. For a
+label slopes for nonvertical displacements. A nonzero vertical translation
+cannot connect two points of a line of finite slope. Thus no nonzero
+translation in that group joins two points of the line of direction
+$v=1+im$. For a
 rotation with $d\ne 1$, an intersection with the line $c+tv$ requires
 
 $$

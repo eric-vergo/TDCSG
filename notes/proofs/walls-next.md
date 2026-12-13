@@ -205,26 +205,33 @@ algebraic separation of unrestricted endpoints and seek a matching upper
 bound using translations that can be executed locally.
 [Wave estimate](walls-golden-modes.md#further-question-on-word-length)
 
-## 13. Can a Borel residual tag encode the full plane with uniform edge words?
+## 13. How much regularity can a one-site encoding have?
 
-Choose charts for the whole plane by a Borel selector and let $u$ be the
-residual offset in a chart. For each offset, try a code of the form
-$C_n(P(a))+\eta(u)$, where $C_n$ is the deflated internal encoding and
-$\eta$ has image inside its tolerance ball. Seek a Borel injection
-$\eta$ whose images label distinct disk orbits, so the point can be
-recovered from the code and vertices with a fixed residual can share the
-same words across each signed direction.
+The [Borel one-site theorem](walls-plane-fold.md) supplies an orbit label
+for each nearest-vertex displacement, with uniform edge words exactly
+above $R$. The [two-site encoding](walls-plane-pair.md) has an affine
+displacement coordinate and a uniform error bound on its recovery.
+Both versions use the same Borel choice at ties. The one-site embedding
+has null image by the disjoint translates argument.
 
-Choose a line whose direction is parallel to no nonzero displacement in
-$2(\zeta-\zeta^2)\mathbb Z[\zeta]$. Nontrivial rotational affine
-parts carry this line to lines in different directions, each having at
-most one point of intersection. Remove those countably many intersections
-from a short segment and check that a Borel injection from the residual
-domain into the remaining set can be chosen with Borel inverse on its
-image. Verify the selector, uniqueness on overlaps and the edge claims
-for the resulting map of the whole plane.
-[Uniform offset words](walls-star-code.md#a-fixed-disk-word-for-every-occurrence-of-a-direction) ·
-[Original translated charts](../walls.md#11-folding-the-plane-into-the-two-disks)
+Can the area conclusion be proved for every Borel injection into the
+disk union that separates distinct residuals into different orbits when
+$r\ge S$? On the saturation of the image, choose the first word in an
+enumeration taking a point into the image. Decode its residual by the
+Borel inverse. Orbit separation makes this Borel function invariant.
+Positive area would give a conull saturation by ergodicity, on which the
+residual is constant almost everywhere. But each fixed residual occurs
+at only countably many original points and each disk orbit is countable.
+Check the measurability of the saturation and the passage to a single
+almost sure value via a countable base.
+[Invariant probability](walls-measure-transport.md)
+
+For the explicit [line construction](walls-transversal.md), formalize
+failure of continuity on every open displacement disk. On a circle in
+the disk compare the line coordinates at antipodal points. A continuous
+difference would change sign on a semicircle and vanish somewhere,
+contradicting injectivity. Can one give a similar obstruction for other
+orbit labels without assuming their image lies on a line?
 
 ## 14. Does disk validity force extra turns for a deflated unit step?
 
@@ -241,3 +248,58 @@ exceeds it by $F_{14}=377$. Determine whether disk validity forces any
 of that gap, and whether a shorter valid word can work on the full
 allowed ball of starting points.
 [Explicit word](referee-report-walls-star.md#independent-examples)
+
+## 15. Can one common word move two registers independently at equality?
+
+If registers have independent controls, a pair of sites carries a square
+grid already at $r=R$. The infinite orbit of zero is locally finite as a
+word graph. The tree of shortest paths starting there has an infinite ray
+by finite branching. Put the $i$th and $j$th sites of this ray in separate
+registers at $(i,j)$. Each edge uses one letter on one register. Below
+$R$ the product of the two finite orbits cannot contain the quadrant.
+
+Require instead that every letter act on both registers. Search the
+product of two [critical chord](../../TDCSG/CriticalRadius/Five/Chord.lean)
+tracks. Choose small intervals $U$ and $-U$, allowing different rotated
+copies of the chord. Split each interval according to the branches of
+its first return. On each resulting rectangle, seek a short word inducing
+the return on the first track and the identity on the second. Also
+require the reverse roles. Check the test inequalities on the intervals,
+including endpoints, and verify that the two return sequences are
+infinite and injective. Independent controls alone give no such words.
+
+## 16. Is the deflated cloud coarsely dense in its own orbit?
+
+For fixed $r\ge S$ and a working depth $n$, is there a uniform number
+of turns from each point of the orbit of $-E$ to some $C_n(p)$ on a fixed
+Penrose side? Try [uniform access](walls-uniform-access.md) into the
+open region with strict moves, accounting for exceptional strict orbits
+at $S$. Correct the rotational factor of the arriving affine word before
+comparing its translation to the deflated module. In physical coordinates
+choose a nearby vertex by the covering bound. Check whether the remaining
+differences are bounded in both projections, hence finite after fixing
+the label ambiguity. Each such difference would still need a bounded
+actual word on the required starting region.
+
+## 17. Which spin phases survive one known erasure?
+
+For a fivefold [spin lift](physics-spin.md), the phase in one spin
+component squares to the linear factor of the word after deleting idle
+letters along the trajectory. On a nonresonant orbit choose a base site.
+All unrestricted words from it to any given site have the same linear
+factor, since their quotients fix the base site. Choose a square root
+of this factor at each site. Rephasing input and output by these roots
+should leave only signs. After a known erasure and conditioning on
+the erased binary symbol, fixed parity fixes the parity of both surviving
+symbol counts. Collective signs then give just one scalar on the branch.
+At resonant sites test the remaining tenth roots of unity.
+
+Distinguish these conditional word errors from allowing arbitrary
+collective permutations and arbitrary collective site phases in $U(1)$.
+For even block length $N$, use the weight decomposition on each branch
+to seek an upper bound of $\max_k\binom{N-1}{k}$ on the logical
+dimension. The candidate attaining it pairs balanced binary strings
+with their complements, giving $\binom{N}{N/2}/2$ basis vectors.
+For phases of even order $d$, try weights congruent to $N/2$ modulo
+$d$, excluding constant strings. Check the conditional error equations
+and the branch dimension bound separately for each phase group.

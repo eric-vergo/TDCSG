@@ -1,6 +1,6 @@
 # A two-site encoding of the plane
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 For each radius above the fivefold critical radius, all sufficiently deep
 golden deflations give a lossless encoding in an ordered pair of disk sites.
@@ -46,3 +46,11 @@ is no uniform positive separation of the address means, since infinitely
 many distinct means lie in a bounded region. Thus there is no uniform
 measurement tolerance for exact decoding of the vertex across the whole
 plane. [Lean proof](../../TDCSG/Walls/PlanePair.lean)
+
+At a vertex both coordinates equal the mean. In the product metric
+(the maximum of the two site distances), for every $\varepsilon>0$
+two distinct vertices have encoded distance below $\varepsilon$.
+Indeed, any sequence of distinct vertices gives bounded means and
+therefore has a subsequence of converging means. One observation
+can be exact for one of these vertices and within tolerance for another.
+[Precision limit](../../TDCSG/Walls/PlaneFoldLimits.lean)

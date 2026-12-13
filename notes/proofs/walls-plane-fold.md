@@ -93,3 +93,9 @@ point agrees with that move exactly when it keeps the same displacement.
 The construction gives Borel recovery without any continuity or numerical
 stability guarantee. Its image has empty interior, since every nonempty
 open set has positive area.
+
+In fact, for **each** nonzero translation $t$, some $x$ has $F(x+t)$
+outside the orbit of $F(x)$. Otherwise $u(x+t)=u(x)$ for all $x$. The
+zero set of $u$ is the vertex set, so this would make $t$ a period.
+This argument still rules out a choice of word depending on $x$.
+[Motion limit](../../TDCSG/Walls/PlaneFoldLimits.lean)

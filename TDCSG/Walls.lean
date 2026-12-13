@@ -102,6 +102,7 @@ public import TDCSG.Walls.PentagridRhomb
 public import TDCSG.Walls.PentagridTiling
 public import TDCSG.Walls.PentagridWalk
 public import TDCSG.Walls.PentagridWindow
+public import TDCSG.Walls.PlaneFoldLimits
 public import TDCSG.Walls.PlaneWave
 public import TDCSG.Walls.PortalBudgets
 public import TDCSG.Walls.PortalPenrose
@@ -128,6 +129,7 @@ public import TDCSG.Walls.StarWalk
 public import TDCSG.Walls.StarWalkThreshold
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
+public import TDCSG.Walls.Transversal
 public import TDCSG.Walls.Transverse
 public import TDCSG.Walls.UniformAccess
 public import TDCSG.Walls.UniformAccessSeparation
