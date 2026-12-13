@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img">
+<title>Ten nearest tests, again — The Fibonacci thresholds</title>
+<style>.title{font:34px Georgia,serif}.section{font:27px Georgia,serif}.note{font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.small{font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.mono{font:14px ui-monospace,monospace}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:2px}</style>
+<rect x="0.000000" y="0.000000" width="1200.000000" height="680.000000" fill="#eef1f3"/>
+<rect x="12.000000" y="12.000000" width="600.000000" height="656.000000" fill="#101c2c"/>
+<rect x="624.000000" y="12.000000" width="564.000000" height="656.000000" fill="#fff"/>
+<text x="42.000000" y="53.000000" class="eyebrow" fill="#85e8e1">FIVEFOLD WALLS  /  02</text>
+<text x="42.000000" y="96.000000" class="title" fill="#f5f9ff">Ten nearest tests, again</text>
+<text x="42.000000" y="125.000000" class="small" fill="#b6c6d6">Nested regular decagons about the starting left center</text>
+<text x="656.000000" y="53.000000" class="eyebrow" fill="#067e78">GEOMETRY</text>
+<text x="656.000000" y="96.000000" class="section" fill="#19334a">The Fibonacci thresholds</text>
+<circle cx="312.000000" cy="374.000000" r="3.000000" fill="#ffffff"/>
+<circle cx="312.000000" cy="374.000000" r="205.724838" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="432.922026" cy="540.434890" r="5.000000" fill="#85e8e1"/>
+<circle cx="191.077974" cy="207.565110" r="5.000000" fill="#85e8e1"/>
+<circle cx="507.655948" cy="310.427529" r="5.000000" fill="#85e8e1"/>
+<circle cx="116.344052" cy="437.572471" r="5.000000" fill="#85e8e1"/>
+<circle cx="312.000000" cy="168.275162" r="5.000000" fill="#85e8e1"/>
+<circle cx="312.000000" cy="579.724838" r="5.000000" fill="#85e8e1"/>
+<circle cx="116.344052" cy="310.427529" r="5.000000" fill="#85e8e1"/>
+<circle cx="507.655948" cy="437.572471" r="5.000000" fill="#85e8e1"/>
+<circle cx="191.077974" cy="540.434890" r="5.000000" fill="#85e8e1"/>
+<circle cx="432.922026" cy="207.565110" r="5.000000" fill="#85e8e1"/>
+<circle cx="312.000000" cy="374.000000" r="127.144942" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="386.733922" cy="476.862419" r="5.000000" fill="#9fc4ff"/>
+<circle cx="237.266078" cy="271.137581" r="5.000000" fill="#9fc4ff"/>
+<circle cx="432.922026" cy="334.710052" r="5.000000" fill="#9fc4ff"/>
+<circle cx="191.077974" cy="413.289948" r="5.000000" fill="#9fc4ff"/>
+<circle cx="312.000000" cy="246.855058" r="5.000000" fill="#9fc4ff"/>
+<circle cx="312.000000" cy="501.144942" r="5.000000" fill="#9fc4ff"/>
+<circle cx="191.077974" cy="334.710052" r="5.000000" fill="#9fc4ff"/>
+<circle cx="432.922026" cy="413.289948" r="5.000000" fill="#9fc4ff"/>
+<circle cx="237.266078" cy="476.862419" r="5.000000" fill="#9fc4ff"/>
+<circle cx="386.733922" cy="271.137581" r="5.000000" fill="#9fc4ff"/>
+<circle cx="312.000000" cy="374.000000" r="78.579896" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="358.188104" cy="437.572471" r="5.000000" fill="#ffc875"/>
+<circle cx="265.811896" cy="310.427529" r="5.000000" fill="#ffc875"/>
+<circle cx="386.733922" cy="349.717477" r="5.000000" fill="#ffc875"/>
+<circle cx="237.266078" cy="398.282523" r="5.000000" fill="#ffc875"/>
+<circle cx="312.000000" cy="295.420104" r="5.000000" fill="#ffc875"/>
+<circle cx="312.000000" cy="452.579896" r="5.000000" fill="#ffc875"/>
+<circle cx="237.266078" cy="349.717477" r="5.000000" fill="#ffc875"/>
+<circle cx="386.733922" cy="398.282523" r="5.000000" fill="#ffc875"/>
+<circle cx="265.811896" cy="437.572471" r="5.000000" fill="#ffc875"/>
+<circle cx="358.188104" cy="310.427529" r="5.000000" fill="#ffc875"/>
+<circle cx="312.000000" cy="374.000000" r="48.565046" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="340.545818" cy="413.289948" r="5.000000" fill="#fa9aaf"/>
+<circle cx="283.454182" cy="334.710052" r="5.000000" fill="#fa9aaf"/>
+<circle cx="358.188104" cy="358.992575" r="5.000000" fill="#fa9aaf"/>
+<circle cx="265.811896" cy="389.007425" r="5.000000" fill="#fa9aaf"/>
+<circle cx="312.000000" cy="325.434954" r="5.000000" fill="#fa9aaf"/>
+<circle cx="312.000000" cy="422.565046" r="5.000000" fill="#fa9aaf"/>
+<circle cx="265.811896" cy="358.992575" r="5.000000" fill="#fa9aaf"/>
+<circle cx="358.188104" cy="389.007425" r="5.000000" fill="#fa9aaf"/>
+<circle cx="283.454182" cy="413.289948" r="5.000000" fill="#fa9aaf"/>
+<circle cx="340.545818" cy="334.710052" r="5.000000" fill="#fa9aaf"/>
+<circle cx="312.000000" cy="374.000000" r="30.014849" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="329.642286" cy="398.282523" r="3.000000" fill="#c9b9ff"/>
+<circle cx="294.357714" cy="349.717477" r="3.000000" fill="#c9b9ff"/>
+<circle cx="340.545818" cy="364.724901" r="3.000000" fill="#c9b9ff"/>
+<circle cx="283.454182" cy="383.275099" r="3.000000" fill="#c9b9ff"/>
+<circle cx="312.000000" cy="343.985151" r="3.000000" fill="#c9b9ff"/>
+<circle cx="312.000000" cy="404.014849" r="3.000000" fill="#c9b9ff"/>
+<circle cx="283.454182" cy="364.724901" r="3.000000" fill="#c9b9ff"/>
+<circle cx="340.545818" cy="383.275099" r="3.000000" fill="#c9b9ff"/>
+<circle cx="294.357714" cy="398.282523" r="3.000000" fill="#c9b9ff"/>
+<circle cx="329.642286" cy="349.717477" r="3.000000" fill="#c9b9ff"/>
+<circle cx="312.000000" cy="374.000000" r="18.550197" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="322.903532" cy="389.007425" r="3.000000" fill="#9dd6a6"/>
+<circle cx="301.096468" cy="358.992575" r="3.000000" fill="#9dd6a6"/>
+<circle cx="329.642286" cy="368.267674" r="3.000000" fill="#9dd6a6"/>
+<circle cx="294.357714" cy="379.732326" r="3.000000" fill="#9dd6a6"/>
+<circle cx="312.000000" cy="355.449803" r="3.000000" fill="#9dd6a6"/>
+<circle cx="312.000000" cy="392.550197" r="3.000000" fill="#9dd6a6"/>
+<circle cx="294.357714" cy="368.267674" r="3.000000" fill="#9dd6a6"/>
+<circle cx="329.642286" cy="379.732326" r="3.000000" fill="#9dd6a6"/>
+<circle cx="301.096468" cy="389.007425" r="3.000000" fill="#9dd6a6"/>
+<circle cx="322.903532" cy="358.992575" r="3.000000" fill="#9dd6a6"/>
+<circle cx="312.000000" cy="374.000000" r="11.464652" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="318.738754" cy="383.275099" r="3.000000" fill="#e2ed91"/>
+<circle cx="305.261246" cy="364.724901" r="3.000000" fill="#e2ed91"/>
+<circle cx="322.903532" cy="370.457228" r="3.000000" fill="#e2ed91"/>
+<circle cx="301.096468" cy="377.542772" r="3.000000" fill="#e2ed91"/>
+<circle cx="312.000000" cy="362.535348" r="3.000000" fill="#e2ed91"/>
+<circle cx="312.000000" cy="385.464652" r="3.000000" fill="#e2ed91"/>
+<circle cx="301.096468" cy="370.457228" r="3.000000" fill="#e2ed91"/>
+<circle cx="322.903532" cy="377.542772" r="3.000000" fill="#e2ed91"/>
+<circle cx="305.261246" cy="383.275099" r="3.000000" fill="#e2ed91"/>
+<circle cx="318.738754" cy="364.724901" r="3.000000" fill="#e2ed91"/>
+<circle cx="312.000000" cy="374.000000" r="7.085545" fill="none" stroke="#395469" stroke-width="1.000000"/>
+<circle cx="316.164779" cy="379.732326" r="3.000000" fill="#ffffff"/>
+<circle cx="307.835221" cy="368.267674" r="3.000000" fill="#ffffff"/>
+<circle cx="318.738754" cy="371.810446" r="3.000000" fill="#ffffff"/>
+<circle cx="305.261246" cy="376.189554" r="3.000000" fill="#ffffff"/>
+<circle cx="312.000000" cy="366.914455" r="3.000000" fill="#ffffff"/>
+<circle cx="312.000000" cy="381.085545" r="3.000000" fill="#ffffff"/>
+<circle cx="305.261246" cy="371.810446" r="3.000000" fill="#ffffff"/>
+<circle cx="318.738754" cy="376.189554" r="3.000000" fill="#ffffff"/>
+<circle cx="307.835221" cy="379.732326" r="3.000000" fill="#ffffff"/>
+<circle cx="316.164779" cy="368.267674" r="3.000000" fill="#ffffff"/>
+<text x="42.000000" y="628.000000" class="small" fill="#b6c6d6">All eight rings share the original displacement scale.</text>
+<text x="656.000000" y="133.000000" class="small" fill="#52697c">m counts complete run pairs. There are 2m switches.</text>
+<text x="658.000000" y="183.000000" class="eyebrow" fill="#52697c">k</text>
+<text x="722.000000" y="183.000000" class="eyebrow" fill="#52697c">FIRST m</text>
+<text x="843.000000" y="183.000000" class="eyebrow" fill="#52697c">LAST m</text>
+<text x="982.000000" y="183.000000" class="eyebrow" fill="#52697c">DISTANCE / 2d</text>
+<line x1="656.000000" y1="230.000000" x2="1156.000000" y2="230.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="211.000000" r="4.000000" fill="#85e8e1"/>
+<text x="684.000000" y="216.000000" class="mono" fill="#19334a">0</text>
+<text x="724.000000" y="216.000000" class="mono" fill="#19334a">1</text>
+<text x="846.000000" y="216.000000" class="mono" fill="#19334a">1</text>
+<text x="985.000000" y="216.000000" class="mono" fill="#19334a">1</text>
+<line x1="656.000000" y1="277.000000" x2="1156.000000" y2="277.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="258.000000" r="4.000000" fill="#9fc4ff"/>
+<text x="684.000000" y="263.000000" class="mono" fill="#19334a">1</text>
+<text x="724.000000" y="263.000000" class="mono" fill="#19334a">2</text>
+<text x="846.000000" y="263.000000" class="mono" fill="#19334a">2</text>
+<text x="985.000000" y="263.000000" class="mono" fill="#19334a">τ^1</text>
+<line x1="656.000000" y1="324.000000" x2="1156.000000" y2="324.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="305.000000" r="4.000000" fill="#ffc875"/>
+<text x="684.000000" y="310.000000" class="mono" fill="#19334a">2</text>
+<text x="724.000000" y="310.000000" class="mono" fill="#19334a">3</text>
+<text x="846.000000" y="310.000000" class="mono" fill="#19334a">4</text>
+<text x="985.000000" y="310.000000" class="mono" fill="#19334a">τ^2</text>
+<line x1="656.000000" y1="371.000000" x2="1156.000000" y2="371.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="352.000000" r="4.000000" fill="#fa9aaf"/>
+<text x="684.000000" y="357.000000" class="mono" fill="#19334a">3</text>
+<text x="724.000000" y="357.000000" class="mono" fill="#19334a">5</text>
+<text x="846.000000" y="357.000000" class="mono" fill="#19334a">7</text>
+<text x="985.000000" y="357.000000" class="mono" fill="#19334a">τ^3</text>
+<line x1="656.000000" y1="418.000000" x2="1156.000000" y2="418.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="399.000000" r="4.000000" fill="#c9b9ff"/>
+<text x="684.000000" y="404.000000" class="mono" fill="#19334a">4</text>
+<text x="724.000000" y="404.000000" class="mono" fill="#19334a">8</text>
+<text x="846.000000" y="404.000000" class="mono" fill="#19334a">12</text>
+<text x="985.000000" y="404.000000" class="mono" fill="#19334a">τ^4</text>
+<line x1="656.000000" y1="465.000000" x2="1156.000000" y2="465.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="446.000000" r="4.000000" fill="#9dd6a6"/>
+<text x="684.000000" y="451.000000" class="mono" fill="#19334a">5</text>
+<text x="724.000000" y="451.000000" class="mono" fill="#19334a">13</text>
+<text x="846.000000" y="451.000000" class="mono" fill="#19334a">20</text>
+<text x="985.000000" y="451.000000" class="mono" fill="#19334a">τ^5</text>
+<line x1="656.000000" y1="512.000000" x2="1156.000000" y2="512.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="493.000000" r="4.000000" fill="#e2ed91"/>
+<text x="684.000000" y="498.000000" class="mono" fill="#19334a">6</text>
+<text x="724.000000" y="498.000000" class="mono" fill="#19334a">21</text>
+<text x="846.000000" y="498.000000" class="mono" fill="#19334a">33</text>
+<text x="985.000000" y="498.000000" class="mono" fill="#19334a">τ^6</text>
+<line x1="656.000000" y1="559.000000" x2="1156.000000" y2="559.000000" stroke="#e2e9ed" stroke-width="1.000000" />
+<circle cx="666.000000" cy="540.000000" r="4.000000" fill="#52697c"/>
+<text x="684.000000" y="545.000000" class="mono" fill="#19334a">7</text>
+<text x="724.000000" y="545.000000" class="mono" fill="#19334a">34</text>
+<text x="846.000000" y="545.000000" class="mono" fill="#19334a">54</text>
+<text x="985.000000" y="545.000000" class="mono" fill="#19334a">τ^7</text>
+<text x="656.000000" y="628.000000" class="small" fill="#52697c">d = |1 − ζ|. Each threshold multiplies the minimum by τ.</text>
+</svg>

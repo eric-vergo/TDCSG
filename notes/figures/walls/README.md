@@ -1,0 +1,129 @@
+# Fivefold walls in four paired plates
+
+Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
+
+An exterior turn rotates points outside its closed disk and fixes points
+in the disk. A literal word can expose part of a transported circle, and
+a switch budget gives a finite set of possible test centers. The plates
+follow these two questions from one short word to the decagonal acceptance
+window of the rescaled center patterns.
+
+The SVGs open offline. The generator compares distances, budgets and
+window memberships exactly. Rendering uses approximate coordinates.
+
+## 1. A literal word cuts the plane
+
+![The jump circles of the word ab at radius 2, with the inactive branches dashed](01-word.svg)
+
+The generators `a` and `b` turn clockwise by 72° about −1 and +1. Read
+`ab` left to right. Set $\zeta=e^{2\pi i/5}$ and write $A,B$ for the
+corresponding unrestricted rotations. The first circle is white. Within
+the first disk, the next test still has center $+1$. Outside the first
+disk it has pulled center $A^{-1}(1)=-1+2\zeta$. The gold and turquoise
+arcs mark the second test on the two branches. Dashed parts are masked by
+the first test.
+
+Distinguish the first-letter limits on its circle by comparing
+$z,Bz$ with $Az,BAz$. The pairs with the same second-letter action differ
+because $Az\ne z$ and $B$ is injective. The equality $Bz=Az$ fails because
+$A$ and $B$ have the same slope and different translations. The other
+mixed equality, $BAz=z$, forces $|z+1|=2/|1+\zeta|=2/\varphi$, strictly
+below the radius 2. Thus the first circle contributes throughout, including
+intersections. The [jump locus theorem](../../proofs/walls-locus.md)
+concerns the union over all exterior words.
+
+## 2. Ten nearest tests, again
+
+![Eight concentric rings of ten nearest wall centers at Fibonacci thresholds](02-budget.svg)
+
+A complete pair of runs is $a^ub^v$ with $u,v\ge1$. After at most $m$ such
+pairs, a word appends a left test. Its center lies at $-1+2P(a)$ for an
+integer label $a=(a_0,\dots,a_4)$ with $\sum_j a_j=0$ and
+$\sum_j |a_j|\le2m$. Here $P(a)=\sum_j a_j\zeta^j$. The
+[run budget proof](../../proofs/walls-path.md) realizes every such label
+using literal words.
+
+With $\tau=\varphi-1$ and $F_0=0,F_1=1$, the interval
+$F_{k+2}\le m<F_{k+3}$ has ten nearest centers distinct from −1. Their
+physical displacements are $\pm2\tau^k\zeta^j(1-\zeta)$, for $0\le j<5$.
+Every displayed ring uses the same scale. The generator checks both
+endpoints of each displayed budget interval after rescaling. The
+[minimum theorem](../../proofs/walls-switch.md) gives the exact answer
+for every budget.
+
+## 3. Magnification reveals the limit
+
+![The physical patch at scale three halves, its internal decagon and finite budget discrepancies](03-window.svg)
+
+Translate −1 to zero and divide physical displacements by $2\tau^k$.
+The budget is $m_k=\lfloor 3F_{k+2}/2\rfloor$ complete pairs. The left
+disk compares the limiting patch of 351 points with stage $k=1$, which
+adds 80 extra points. At $k=3$ the finite patch equals the limit, and at
+$k=4$ it has 30 extra points. From $k=5$ onward the patches agree.
+A single equality can precede stabilization.
+
+On the right, each tested label appears at $P^*(a)=\sum_j a_j\zeta^{2j}$.
+The gray disk bounds the candidates examined. The turquoise decagon
+accepts the points satisfying the five strips
+$|\operatorname{Re}(P^*(a)\zeta^{-j})|\le 3(2+\varphi)/4$.
+There are no label projections on its boundary.
+
+The generator certifies the entire tail at this radius. For $k\ge1$ set
+$t=F_{k-1}/F_k$ and $(Ta)_j=a_{j+1}+a_{j-1}$, with indices modulo five.
+The finite test is $2\sum_j|t a_j-(Ta)_j|\le6(2+t)$. The recurrence
+$t\mapsto 1/(1+t)$ preserves $[3/5,5/8]$, the bracket formed by stages
+5 and 6. Each limiting member passes at both ends, so it passes throughout
+by convexity. For each limiting nonmember, the residual signs at $t=\tau$
+give one linear inequality that fails at both ends, hence throughout.
+See the [patch stabilization proof](../../proofs/walls-window.md) and
+the [decagon proof](../../proofs/walls-decagon.md).
+
+## 4. An origin that cannot repeat
+
+![The only oriented five-root motif at unit scale and 61 instances at scale three halves](04-returns.svg)
+
+Both fields show the limiting center pattern in $|z|\le12$. The colored
+spokes mark the five oriented offsets $P(e_j-e_{j+1})$ at all occurrence
+centers in $|z|\le10$. At unit scale there is one occurrence, at zero.
+At scale $3/2$ there are 61. Any occurrence center lifts to a label by
+subtracting one root from one vertex. Since the five root offsets sum
+to zero, its internal projection is the average of the five accepted
+internal projections, so the convex decagon also accepts the center.
+
+The unit-scale patch includes boundary labels. Opposite strip bounds
+from the five root vertices force every component of the internal
+translation to vanish. At scale $3/2$ the shown repeats certify the five
+offsets only. The [model set theorem](../../proofs/walls-model.md) proves
+the stronger statement that every complete bounded patch, including
+its empty positions, returns with bounded gaps at nonintegral rational
+scale. At integral scale the analogous motif, scaled by that integer,
+occurs only at zero.
+
+## Reproduce and inspect
+
+Use the pinned Lean toolchain from the repository root. The
+[generator](../../../scripts/WallPlates.lean) imports only `Std`.
+
+```sh
+lean --run scripts/WallPlates.lean
+git diff --exit-code -- 'notes/figures/walls/*.svg'
+```
+
+The generator enumerates labels with $|P|\le12$ and $|P^*|\le5$.
+Parseval gives $5\sum_j a_j^2=2(|P|^2+|P^*|^2)$, which bounds each
+integer coordinate by 8. The triangle inequality
+$|P^*(T^ka)|\le\sum_j|(T^ka)_j|$ and
+$F_{k+2}\le\varphi^{k+1}$ imply $|P^*(a)|\le3\varphi<5$ for
+the finite scale-$3/2$ patch. The limiting patches satisfy the same
+bound by eventual membership. For the minimum checks at
+$m<F_{k+3}$, the bound $2F_{k+3}\le(5/2)\varphi^{k+1}$
+gives $|P^*(a)|<(5/2)\varphi<5$. Thus the search includes every
+relevant competitor. For comparisons in $\mathbb Z[\varphi]$, the
+program reduces the sign test to $u+v\sqrt5$ with integer $u,v$, and
+squares only when the signs oppose.
+
+The run reports 2,551 candidate labels. Compare the patch counts and
+tail behavior in plate 3, and the 50 versus zero boundary hits and one
+versus 61 motif occurrences in plate 4. The clean diff checks
+regeneration on the same toolchain and platform. The linked proofs
+establish the global results.
