@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
@@ -27,7 +27,7 @@ namespace TDCSG.Supercritical
 variable {m n : ℕ} {r s : ℝ} {x : ℂ}
 
 private def transports (m n : ℕ) (r s : ℝ) (x q u : ℂ) : Prop :=
-  ∀ y ∈ ball x (s - r), q + u * (y - x) ∈ orbit m n s s y
+  ∀ y ∈ closedBall x (s - r), q + u * (y - x) ∈ orbit m n s s y
 
 private theorem transport_orbit (hm : 0 < m) (hn : 0 < n) (r s : ℝ) (x : ℂ) :
     orbit m n r r x ⊆ {q | ∃ u ∈ nthRootsFinset (m.lcm n) (1 : ℂ),
@@ -56,7 +56,8 @@ private theorem transport_orbit (hm : 0 < m) (hn : 0 < n) (r s : ℝ) (x : ℂ) 
         rw [dist_eq_norm, add_sub_cancel_left, norm_mul, hu', one_mul, dist_eq_norm]
       have hmem : q + u * (y - x) ∈ closedBall c s := by
         rw [mem_closedBall]
-        linarith [dist_triangle (q + u * (y - x)) q c, mem_closedBall.mp hq, mem_ball.mp hy]
+        linarith [dist_triangle (q + u * (y - x)) q c, mem_closedBall.mp hq,
+          mem_closedBall.mp hy]
       have ha := apply_mem_orbit hg (ht y hy)
       rw [diskPerm_apply, diskRotation_of_mem hmem] at ha
       convert ha using 1
@@ -69,6 +70,15 @@ private theorem transport_orbit (hm : 0 < m) (hn : 0 < n) (r s : ℝ) (x : ℂ) 
     simpa using mem_orbit_self m n s s y
   · exact hpres hm (Nat.dvd_lcm_left _ _) (permA_mem_GG m n s s)
   · exact hpres hn (Nat.dvd_lcm_right _ _) (permB_mem_GG m n s s)
+
+/-- An orbit path transports perturbations up to and including the radius increase.
+Its linear part is a root of unity of order dividing the least common multiple. -/
+theorem exists_orbit_transport_of_mem (hm : 0 < m) (hn : 0 < n)
+    {q : ℂ} (hq : q ∈ orbit m n r r x) :
+    ∃ u : ℂ, u ^ (m.lcm n) = 1 ∧
+      ∀ y ∈ closedBall x (s - r), q + u * (y - x) ∈ orbit m n s s y := by
+  obtain ⟨u, hu, ht⟩ := transport_orbit hm hn r s x hq
+  exact ⟨u, (mem_nthRootsFinset (Nat.lcm_pos hm hn) _).mp hu, ht⟩
 
 private theorem close_pair (hm : 0 < m) (hn : 0 < n) (hx : x ∈ closedUnion r)
     (hinf : (orbit m n r r x).Infinite) (s : ℝ) {ε : ℝ} (hε : 0 < ε) :
@@ -115,8 +125,8 @@ theorem localShifts_of_infinite (hm : 0 < m) (hn : 0 < n) (hrs : r < s)
   refine ⟨v, div_ne_zero (sub_ne_zero.mpr hab) hu₀, hv.trans_lt (lt_min_iff.mp hdab).1, ?_⟩
   intro y hy
   have hy' := mem_ball.mp hy
-  have hya := ha y (mem_ball.mpr (by linarith))
-  have hyb := hb (y + v) (mem_ball.mpr (by
+  have hya := ha y (mem_closedBall.mpr (by linarith))
+  have hyb := hb (y + v) (mem_closedBall.mpr (by
     have he : dist (y + v) y = ‖v‖ := by rw [dist_eq_norm, add_sub_cancel_left]
     linarith [(lt_min_iff.mp hdab).2, dist_triangle (y + v) y x]))
   have he : b + u * (y + v - x) = a + u * (y - x) := by
