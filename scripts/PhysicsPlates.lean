@@ -659,6 +659,103 @@ def seamPlate : IO Unit := do
     "Erasing both sites hides the endpoint choice."
     "The ceiling record enters as a limit from below at phase 1."
 
+/-- In coordinates centered on the common vertex, the first perimeter
+corner corresponds to the original left generator. -/
+def exteriorCenters : IO (Array Z) := do
+  let unitStep := fun j ↦ (List.range j).foldl (fun x _ ↦ ccw x) (unit + unit)
+  let tip := fun j ↦ unitStep j - unitStep (j+1)
+  let a := tip 0
+  let b := tip 1
+  let c := tip 2
+  let d := tip 3
+  let rim := [a+b, b, b+c, c, c+d, d, d+a, a]
+  let bridges := [b + unitStep 0, unitStep 1, c + unitStep 1, unitStep 2,
+    d + unitStep 2, d + unitStep 0, a + unitStep 3, unitStep 0]
+  let expected := (rim.zip bridges).flatMap (fun (p,q) ↦ [p,q]) ++ [zero]
+  let runs := [(1,4),(2,1),(4,4),(2,1),(4,4),(3,1),(3,4),(3,4)]
+  let letters := runs.flatMap fun (u,v) ↦ List.replicate u 'a' ++ List.replicate v 'b'
+  let origin := -unit - (a+b)
+  let actual := (tests (String.ofList (letters ++ ['a']))).map (· - origin)
+  let lengths := runs.flatMap (fun (u,v) ↦ [u,v]) ++ [1]
+  let full := (expected.zip lengths).flatMap fun (z,n) ↦ List.replicate n z
+  requireTest (actual.toList == full && expected.eraseDups.length == 17) "exterior tests"
+  IO.println s!"Exterior walk: {actual.size} turns, 17 distinct transported centers."
+  return expected.toArray
+
+def dilate (n : Int) (z : Z) : Z := ⟨n*z.a, n*z.b, n*z.c, n*z.d⟩
+
+/-- A cell with side vectors 1/n and ζ/n is either outside the target disk by
+the triangle inequality, inside one earlier open disk by convexity, or subdivided.
+Coordinates here are multiplied by n. -/
+def coverCell (obstacles : Array Z) (n i j : Int) : Nat → IO Nat
+  | 0 => throw (IO.userError s!"unresolved exterior cell ({i},{j})/{n}")
+  | depth+1 => do
+    let v : Z := ⟨i,j,0,0⟩
+    if !fits v (3*n^2 + 10*n + 4, n^2) then return 0
+    let corners := [v, v+unit, v+ccw unit, v+unit+ccw unit]
+    if obstacles.any (fun p ↦ corners.all fun z ↦
+        let d := z - dilate n p
+        fits d (3*n^2, n^2) && sq d != (3*n^2, n^2)) then return 1
+    let mut count := 0
+    for u in [2*i,2*i+1] do
+      for w in [2*j,2*j+1] do
+        count := count + (← coverCell obstacles (2*n) u w depth)
+    return count
+
+def checkCover (cs : Array Z) : IO Unit := do
+  for k in [15,16] do
+    let obstacles := (cs.extract 0 15).map (· - cs[k]!)
+    let mut count := 0
+    for i in [:6] do
+      for j in [:6] do
+        count := count + (← coverCell obstacles 1 (Int.ofNat i - 3) (Int.ofNat j - 3) 12)
+    IO.println s!"Disk {k+1}: {count} cells strictly inside earlier disks."
+
+def exteriorPlate : IO Unit := do
+  let cs ← exteriorCenters
+  checkCover cs
+  let v : View := ⟨340,390,58.5⟩
+  let t : View := ⟨1044,385,39⟩
+  let mut left := ""
+  for i in [0,4,8,12] do
+    let c := v.atZ zero
+    let a := v.atZ cs[(i+14)%16]!
+    let b := v.atZ cs[i]!
+    let d := v.atZ cs[i+2]!
+    let color := if i == 12 then gold else cyan
+    left := left ++ s!"<path d='M{xy c}L{xy a}L{xy b}L{xy d}Z' fill='{color}' " ++
+      "fill-opacity='0.16' stroke='#618294' stroke-width='1.5'/>\n"
+  for i in [:8] do
+    let a := v.atZ cs[2*i]!
+    let b := v.atZ cs[2*i+1]!
+    let d := v.atZ cs[2*i+2]!
+    left := left ++ line a d (if i == 7 then coral else cyan) 3.3 ++
+      s!"<path d='M{xy a}L{xy b}L{xy d}' stroke='{gold}' stroke-dasharray='6 5' " ++
+      "stroke-width='1.9' fill='none'/>\n"
+  let mut right := ""
+  for z in cs, i in [:17] do
+    let a := v.atZ z
+    let color := if i ≥ 15 then coral else if i%2 == 0 then cyan else gold
+    left := left ++ dot a 15 color navy 2 ++
+      label a.x (a.y+6) (toString (i+1)) navy 17 true "middle"
+    if i < 15 then
+      right := right ++ dot (t.atZ z) (t.zoom * rad critical) "#d1eee9"
+  for z in cs, i in [:17] do
+    let a := t.atZ z
+    if i < 15 then
+      right := right ++ dot a (t.zoom * rad critical) "none" "#8cbfb9" 1 ++ dot a 4 teal
+    else
+      right := right ++ dot a (t.zoom * rad critical) "none" clay 3
+  for i in [15,16] do
+    let a := t.atZ cs[i]!
+    right := right ++ dot a 15 clay "#fff" ++
+      label a.x (a.y+6) (toString (i+1)) "#fff" 17 true "middle"
+  save "09-exterior" "Exterior tests on fan A" "Two hidden disks"
+    left right "Follow the solid edges from 1 to 15, then to 17."
+    "Dashed paths visit the intermediate tests in gold and red."
+    "All 15 earlier open disks together cover both red disks."
+    "At r = √(3 + φ), even the two red circles are strictly covered."
+
 end Plates
 
 open Plates
@@ -677,3 +774,4 @@ def main : IO Unit := do
   codePlate
   sevenPlate
   seamPlate
+  exteriorPlate

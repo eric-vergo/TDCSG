@@ -1,0 +1,121 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 740' width='1400' height='740' font-family='Helvetica,Arial,sans-serif' role='img'>
+<title>Exterior tests on fan A · Two hidden disks</title><desc>Follow the solid edges from 1 to 15, then to 17. Dashed paths visit the intermediate tests in gold and red. All 15 earlier open disks together cover both red disks. At r = √(3 + φ), even the two red circles are strictly covered.</desc>
+<!-- Apache 2.0 · Eric Vergo and OpenAI GPT-6.3 Astra -->
+<rect x='0.0' y='0.0' width='1400.0' height='740.0' fill='#fff'/>
+<rect x='0.0' y='0.0' width='700.0' height='740.0' fill='#091c30'/>
+<text x='44.0' y='54.0' fill='#74e2dc' font-size='17' font-weight='700' text-anchor='start'>DISK ORBITS     /     09</text>
+<text x='44.0' y='102.0' fill='#fff' font-size='35' font-weight='700' text-anchor='start'>Exterior tests on fan A</text>
+<text x='746.0' y='54.0' fill='#006d6a' font-size='17' font-weight='700' text-anchor='start'>PROOF DIAGRAM</text>
+<text x='746.0' y='102.0' fill='#142940' font-size='35' font-weight='700' text-anchor='start'>Two hidden disks</text>
+<path d='M340.0,390.0L420.8,501.3L551.7,458.8L470.8,347.5Z' fill='#74e2dc' fill-opacity='0.16' stroke='#618294' stroke-width='1.5'/>
+<path d='M340.0,390.0L470.8,347.5L470.8,210.0L340.0,252.5Z' fill='#74e2dc' fill-opacity='0.16' stroke='#618294' stroke-width='1.5'/>
+<path d='M340.0,390.0L340.0,252.5L209.2,210.0L209.2,347.5Z' fill='#74e2dc' fill-opacity='0.16' stroke='#618294' stroke-width='1.5'/>
+<path d='M340.0,390.0L209.2,347.5L290.0,458.8L420.8,501.3Z' fill='#ffcd70' fill-opacity='0.16' stroke='#618294' stroke-width='1.5'/>
+<path d='M551.7,458.8L470.8,347.5' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M551.7,458.8L587.8,347.5L470.8,347.5' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M470.8,347.5L470.8,210.0' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M470.8,347.5L376.2,278.7L470.8,210.0' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M470.8,210.0L340.0,252.5' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M470.8,210.0L376.2,141.2L340.0,252.5' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M340.0,252.5L209.2,210.0' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M340.0,252.5L245.3,321.2L209.2,210.0' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M209.2,210.0L209.2,347.5' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M209.2,210.0L114.5,278.7L209.2,347.5' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M209.2,347.5L290.0,458.8' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M209.2,347.5L326.2,347.5L290.0,458.8' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M290.0,458.8L420.8,501.3' fill='none' stroke='#74e2dc' stroke-width='3.3'/>
+<path d='M290.0,458.8L326.2,570.0L420.8,501.3' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<path d='M420.8,501.3L340.0,390.0' fill='none' stroke='#ff947e' stroke-width='3.3'/>
+<path d='M420.8,501.3L457.0,390.0L340.0,390.0' stroke='#ffcd70' stroke-dasharray='6 5' stroke-width='1.9' fill='none'/>
+<circle cx='551.7' cy='458.8' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='551.7' y='464.8' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>1</text>
+<circle cx='587.8' cy='347.5' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='587.8' y='353.5' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>2</text>
+<circle cx='470.8' cy='347.5' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='470.8' y='353.5' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>3</text>
+<circle cx='376.2' cy='278.7' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='376.2' y='284.7' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>4</text>
+<circle cx='470.8' cy='210.0' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='470.8' y='216.0' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>5</text>
+<circle cx='376.2' cy='141.2' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='376.2' y='147.2' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>6</text>
+<circle cx='340.0' cy='252.5' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='340.0' y='258.5' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>7</text>
+<circle cx='245.3' cy='321.2' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='245.3' y='327.2' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>8</text>
+<circle cx='209.2' cy='210.0' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='209.2' y='216.0' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>9</text>
+<circle cx='114.5' cy='278.7' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='114.5' y='284.7' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>10</text>
+<circle cx='209.2' cy='347.5' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='209.2' y='353.5' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>11</text>
+<circle cx='326.2' cy='347.5' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='326.2' y='353.5' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>12</text>
+<circle cx='290.0' cy='458.8' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='290.0' y='464.8' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>13</text>
+<circle cx='326.2' cy='570.0' r='15.0' fill='#ffcd70' stroke='#091c30' stroke-width='2.0'/>
+<text x='326.2' y='576.0' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>14</text>
+<circle cx='420.8' cy='501.3' r='15.0' fill='#74e2dc' stroke='#091c30' stroke-width='2.0'/>
+<text x='420.8' y='507.3' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>15</text>
+<circle cx='457.0' cy='390.0' r='15.0' fill='#ff947e' stroke='#091c30' stroke-width='2.0'/>
+<text x='457.0' y='396.0' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>16</text>
+<circle cx='340.0' cy='390.0' r='15.0' fill='#ff947e' stroke='#091c30' stroke-width='2.0'/>
+<text x='340.0' y='396.0' fill='#091c30' font-size='17' font-weight='700' text-anchor='middle'>17</text>
+<circle cx='1185.1' cy='430.8' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1209.2' cy='356.7' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1131.2' cy='356.7' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1068.1' cy='310.8' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1131.2' cy='265.0' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1068.1' cy='219.1' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1044.0' cy='293.3' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='980.9' cy='339.2' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='956.8' cy='265.0' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='893.7' cy='310.8' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='956.8' cy='356.7' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1034.8' cy='356.7' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1010.7' cy='430.8' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1034.8' cy='505.0' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1097.9' cy='459.2' r='83.8' fill='#d1eee9' stroke='none' stroke-width='1.5'/>
+<circle cx='1185.1' cy='430.8' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1185.1' cy='430.8' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1209.2' cy='356.7' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1209.2' cy='356.7' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1131.2' cy='356.7' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1131.2' cy='356.7' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1068.1' cy='310.8' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1068.1' cy='310.8' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1131.2' cy='265.0' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1131.2' cy='265.0' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1068.1' cy='219.1' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1068.1' cy='219.1' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1044.0' cy='293.3' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1044.0' cy='293.3' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='980.9' cy='339.2' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='980.9' cy='339.2' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='956.8' cy='265.0' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='956.8' cy='265.0' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='893.7' cy='310.8' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='893.7' cy='310.8' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='956.8' cy='356.7' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='956.8' cy='356.7' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1034.8' cy='356.7' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1034.8' cy='356.7' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1010.7' cy='430.8' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1010.7' cy='430.8' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1034.8' cy='505.0' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1034.8' cy='505.0' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1097.9' cy='459.2' r='83.8' fill='none' stroke='#8cbfb9' stroke-width='1.0'/>
+<circle cx='1097.9' cy='459.2' r='4.0' fill='#006d6a' stroke='none' stroke-width='1.5'/>
+<circle cx='1122.0' cy='385.0' r='83.8' fill='none' stroke='#ae3d28' stroke-width='3.0'/>
+<circle cx='1044.0' cy='385.0' r='83.8' fill='none' stroke='#ae3d28' stroke-width='3.0'/>
+<circle cx='1122.0' cy='385.0' r='15.0' fill='#ae3d28' stroke='#fff' stroke-width='1.5'/>
+<text x='1122.0' y='391.0' fill='#fff' font-size='17' font-weight='700' text-anchor='middle'>16</text>
+<circle cx='1044.0' cy='385.0' r='15.0' fill='#ae3d28' stroke='#fff' stroke-width='1.5'/>
+<text x='1044.0' y='391.0' fill='#fff' font-size='17' font-weight='700' text-anchor='middle'>17</text>
+<path d='M44.0,620.0L656.0,620.0' fill='none' stroke='#365366' stroke-width='1.5'/>
+<path d='M746.0,620.0L1354.0,620.0' fill='none' stroke='#cfdbdf' stroke-width='1.5'/>
+<text x='44.0' y='662.0' fill='#ffcd70' font-size='21' font-weight='700' text-anchor='start'>Follow the solid edges from 1 to 15, then to 17.</text>
+<text x='44.0' y='698.0' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>Dashed paths visit the intermediate tests in gold and red.</text>
+<text x='746.0' y='662.0' fill='#142940' font-size='21' font-weight='700' text-anchor='start'>All 15 earlier open disks together cover both red disks.</text>
+<text x='746.0' y='698.0' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>At r = √(3 + φ), even the two red circles are strictly covered.</text>
+</svg>

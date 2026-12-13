@@ -1,4 +1,4 @@
-# Disk orbits in eight paired plates
+# Disk orbits in nine paired plates
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -150,11 +150,52 @@ Within the original half-open family every finite deletion still
 determines the phase. This [classical uniqueness result](../../proofs/physics-fibonacci.md)
 has different hypotheses from the quantum decoder in plate 6.
 
+## 9. A final edge with two hidden disks
+
+![Fan A traversed from corner 1 through 15 to the common vertex 17, beside the earlier disks covering the last two](09-exterior.svg)
+
+Switch to the [exterior rule](../../proofs/physics-exterior.md). A letter
+rotates only outside its closed disk. The colored points are the tests
+transported back to the starting plane, with the common vertex placed at
+zero. Plate 2 uses a different scale and orientation. The odd numbers
+trace seven perimeter edges and one inward edge of fan A. Each pair of
+successive odd numbers has an intervening even test along the dashed path.
+
+The [46-letter replay](../../proofs/physics-hidden.md) uses 17 runs.
+All 17 centers are distinct. After test 15 the word adds `bbbba`,
+testing 16 at $2$ and 17 at $0$ in the displayed coordinates. Neither
+new disk reaches the region where every previous letter rotates. Other
+branches can behave differently. On an unbounded walk, strict records in
+distance from the midpoint of the two generators expose new circles.
+
+**Independent finite check at $R=\sqrt{3+\varphi}$.** The script pulls
+back every letter and compares the full sequence with the fan coordinates,
+including repeated tests within each run. For each final disk it then
+works relative to that disk's center, in the basis $1,\zeta$. Each
+coordinate has absolute value at most $R/\sin(72°)<3$ by projecting
+perpendicular to the other basis vector. Start with the coefficient
+square $[-3,3]^2$ split into unit cells.
+
+A cell of side $1/n$ in this basis lies within $2/n$ of its first
+corner. Discard it if that corner's squared distance from the target
+center exceeds $R^2+10/n+4/n^2$, since $2R<5$. Accept the cell if
+all four corners lie strictly inside a single earlier disk. Convexity
+then covers the entire cell. Otherwise quarter it and repeat. The run
+accepts 36 cells for disk 16 and 33 for disk 17, with none unresolved.
+
+The check extends geometrically to larger radii. Move any point of the
+larger closed disk radially inward to the closed disk of radius $R$,
+leaving points already inside fixed. This moves it by at most $r-R$.
+The nearer point is strictly within $R$ of some earlier center, so the
+original point is strictly within $r$ of that same center.
+The [formal proof](../../../TDCSG/Physics/HiddenExterior.lean) uses
+angular bounds and covers every $r\ge R$.
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
 [generator](../../../scripts/PhysicsPlates.lean) imports only `Std` and
-writes the thirteen SVGs here. It reads the rhomb witness table and the
+writes the fourteen SVGs here. It reads the rhomb witness table and the
 order-seven certificate directly, so keep their relative paths intact.
 
 ```sh
