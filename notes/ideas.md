@@ -621,19 +621,20 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    certified upper bound $1.623576492$?
    [Exact traces and coset bounds](seven-two-cosets.md)
 
-   **Proposed extension to four parallel lines.** At order seven and
-   radius at most $1.6236$, translate the first switch centre to zero.
-   All subsequent centres lie in $K=\mathbb Q(q)$ for a primitive seventh
-   root $q$. For a real line $U$ through zero, $H=K\cap U$ has rational
-   dimension at most three since $H\cap qH=\{0\}$ and $[K:\mathbb Q]=6$.
-   Each occupied parallel line gives one coset of $H$. Try to formalize
-   the four-line exclusion by replacing the proper height hypothesis
-   in the indicator argument with this dimension bound. Six independent
-   direction displacements would force three independent representative
-   differences modulo $H$, which should give the same seven indicator
-   traces for the finite certificate.
-   [Indicator construction](../TDCSG/CriticalRadius/SevenCosetIndicators.lean) ·
-   [Four-coset exclusion](../TDCSG/CriticalRadius/SevenFourCosets.lean)
+   **Parallel line covers.** At order seven and radius at most $1.6236$,
+   including the critical radius, an infinite-range switch walk visits at
+   least five lines in every direction. For a direction $V\ne 0$ and a
+   primitive seventh root $q$, the two projections $\operatorname{Im}(z/V)$
+   and $\operatorname{Im}(qz/V)$ are jointly injective. If two vectors
+   generated a common nonzero integer multiple of all seven projected
+   direction displacements, then six rationally independent vectors
+   would lie in a product of two spaces of dimension at most two.
+   The resulting direction rank bound gives
+   the seven indicators used by the four-coset certificate. For a finite
+   cover by arbitrary lines, a tail of an injective subwalk uses parallel
+   lines from the cover, so the cover contains five distinct parallel lines.
+   [Five-line bound](../TDCSG/CriticalRadius/SevenLines.lean) ·
+   [Indicator construction](../TDCSG/CriticalRadius/SevenCosetIndicators.lean)
 
 3. **Critical contacts beyond strip persistence.** A dense coset walk
    at the critical radius yields finitely many reachable contacts that

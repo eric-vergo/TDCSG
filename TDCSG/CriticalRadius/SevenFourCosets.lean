@@ -13,7 +13,7 @@ import TDCSG.CriticalRadius.SevenIndicatorCertificate
 /-!
 # The order-seven obstruction to a four-coset cover
 
-At radius at most `1.6236`, a four-coset cover with proper integer height would
+At radius at most `1.6236`, a four-coset cover satisfying the direction rank bound would
 supply seven distinct indicators along an injective alternating switch walk.
 The finite indicator certificate excludes such a path.
 -/
@@ -142,11 +142,10 @@ private theorem no_alternating_switch_walk_with_indicators {r : ℝ} (hr : r ≤
     u hu₀ (fun b i _ ↦ huval b i) (fun b i _ ↦ by
       simpa only [s', d, add_sub_cancel_right] using hustep b i)
 
-/-- At radius at most `1.6236`, a finite cover of an infinite-range order-seven switch walk
-by cosets of a subgroup with a proper integer height needs at least five representatives. -/
-theorem five_le_card_switch_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
-    {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+/-- At radius at most `1.6236`, a finite coset cover of an infinite-range order-seven switch
+walk needs at least five representatives when the subgroup satisfies the direction rank bound. -/
+theorem five_le_card_switch_coset_cover_of_direction_rank {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (hrank : HasSevenDirectionRank H)
     (hr : r ≤ 1.6236) (hinf : (range a).Infinite)
     (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
@@ -216,9 +215,23 @@ theorem five_le_card_switch_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     exact hj ▸ hcoset j
   have hcard : A.card ≤ 4 := by omega
   obtain ⟨s, u, hsinj, hsne, hsval, hsbalance, hu₀, huval, hustep⟩ :=
-    exists_coset_indicator_traces_of_all_directions h hproper hcard hcoset' hflip hstep' hall
+    exists_coset_indicator_traces_of_direction_rank hrank hcard hcoset' hflip hstep' hall
   exact no_alternating_switch_walk_with_indicators hr hposInj hpositive hflip hactive' hstep'
     hsinj hsne (fun b j ↦ by rcases hsval b j with h | h | h <;> omega) hsbalance hu₀ huval hustep
+
+/-- At radius at most `1.6236`, a finite cover of an infinite-range order-seven switch walk
+by cosets of a subgroup with a proper integer height needs at least five representatives. -/
+theorem five_le_card_switch_coset_cover {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hr : r ≤ 1.6236) (hinf : (range a).Infinite)
+    (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ r)
+    (hstep : ∀ i, ∃ k : ℕ, exp (-(2 * π * I / 7)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i) :
+    5 ≤ A.card :=
+  five_le_card_switch_coset_cover_of_direction_rank
+    (hasSevenDirectionRank_of_proper_height h hproper) hr hinf hcoset hcenter hactive hstep
 
 /-- At radius at most `1.6236`, an infinite-range order-seven switch walk visits at least
 five cosets of every subgroup with a proper integer height. -/

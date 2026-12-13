@@ -32,9 +32,8 @@ open CriticalRadius
 
 local notation "ζ" => FoldedWalk.zeta 7
 
-private theorem eq_zero_of_direction_coordinates {J : Type*} [Fintype J] {H : AddSubgroup ℂ}
-    (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+private theorem eq_zero_of_direction_coordinates {J : Type} [Fintype J] {H : AddSubgroup ℂ}
+    (hrank : HasSevenDirectionRank H)
     (hcard : Fintype.card J ≤ 3) (x : J → ℂ) (e : Fin 7 → J → ℤ)
     (he : ∀ d : Fin 7, 2 * ζ ^ (d : ℕ) - Fintype.linearCombination ℤ x (e d) ∈ H)
     {v : J → ℤ} (hv : Fintype.linearCombination ℤ x v ∈ H) : v = 0 := by
@@ -45,43 +44,31 @@ private theorem eq_zero_of_direction_coordinates {J : Type*} [Fintype J] {H : Ad
     exact hzero (funext hz)
   obtain ⟨j, hj⟩ := hex
   let T := ↥((Finset.univ : Finset J).erase j)
-  let E (d : Fin 6) : J → ℤ := v j • e d.castSucc - e d.castSucc j • v
+  let E (d : Fin 7) : J → ℤ := v j • e d - e d j • v
   let u (t : T) : ℂ := x t
-  let m (d : Fin 6) (t : T) : ℤ := E d t
-  have hEzero (d : Fin 6) : E d j = 0 := by
+  let m (d : Fin 7) (t : T) : ℤ := E d t
+  have hEzero (d : Fin 7) : E d j = 0 := by
     simp [E, zsmul_eq_mul, mul_comm]
-  have hEsum (d : Fin 6) : Fintype.linearCombination ℤ x (E d) = ∑ t, m d t • u t := by
+  have hEsum (d : Fin 7) : Fintype.linearCombination ℤ x (E d) = ∑ t, m d t • u t := by
     rw [Fintype.linearCombination_apply]
     calc
       ∑ l : J, E d l • x l = ∑ l ∈ (Finset.univ : Finset J).erase j, E d l • x l := by
         rw [← Finset.sum_erase_add _ _ (Finset.mem_univ j), hEzero, zero_smul, add_zero]
       _ = ∑ t, m d t • u t :=
         (Finset.sum_coe_sort ((Finset.univ : Finset J).erase j) (fun l ↦ E d l • x l)).symm
-  have hmem (d : Fin 6) : v j • (2 * ζ ^ (d : ℕ)) - ∑ t, m d t • u t ∈ H := by
+  have hmem (d : Fin 7) : v j • (2 * ζ ^ (d : ℕ)) - ∑ t, m d t • u t ∈ H := by
     rw [← hEsum]
     dsimp only [E]
     rw [map_sub, map_smul, map_smul]
-    have hd := H.zsmul_mem (he d.castSucc) (v j)
-    rw [Fin.val_castSucc, smul_sub] at hd
-    have hrel := H.zsmul_mem hv (e d.castSucc j)
+    have hd := H.zsmul_mem (he d) (v j)
+    rw [smul_sub] at hd
+    have hrel := H.zsmul_mem hv (e d j)
     convert H.add_mem hd hrel using 1
     abel
-  let z (d : Fin 6) : H := ⟨v j • (2 * ζ ^ (d : ℕ)) - ∑ t, m d t • u t, hmem d⟩
-  have hscaled : LinearIndependent ℚ (fun d : Fin 6 ↦ v j • (2 * ζ ^ (d : ℕ))) := by
-    have hne : (v j : ℂ) * 2 ≠ 0 := mul_ne_zero (Int.cast_ne_zero.2 hj) (two_ne_zero' ℂ)
-    have hli :=
-      linearIndependent_seven_zeta_pow.map_injOn (LinearMap.mulLeft ℚ ((v j : ℂ) * 2))
-        (mul_right_injective₀ hne).injOn
-    change LinearIndependent ℚ (fun d : Fin 6 ↦ ((v j : ℂ) * 2) * ζ ^ (d : ℕ)) at hli
-    simpa only [zsmul_eq_mul, mul_assoc] using hli
-  have hind : LinearIndependent ℤ (fun d ↦ (z d : ℂ) + ∑ t, m d t • u t) :=
-    by simpa [z] using hscaled.restrict_scalars' ℤ
-  have hbound := card_le_three_add_card_of_proper_height h hproper u z m hind
   have hT : Fintype.card T ≤ 2 := by
     rw [Fintype.card_coe, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ]
     omega
-  simp only [Fintype.card_fin] at hbound
-  omega
+  exact hrank hT u hj m hmem
 
 private theorem sum_direction_displacements : ∑ d : Fin 7, (2 * ζ ^ (d : ℕ)) = 0 := by
   have hζ : IsPrimitiveRoot ζ 7 := by
@@ -108,13 +95,12 @@ private theorem sumSubset_coordinate {J : Type*} {M : Type*} (f : J → M)
       simp [hne]
   · exact Finset.sum_eq_zero fun j hj ↦ ite_eq_right fun h ↦ hb ⟨j, hj, h⟩
 
-/-- From a cover by at most four proper-height cosets of a walk using all seven directions,
+/-- From a cover by at most four cosets of a walk using all seven directions,
 the nonempty subsets of representatives other than the initial one give seven distinct
 nonzero direction functions. Each sums to zero over the directions, and its alternating
-increments have partial sums in `{0, 1}`. -/
-theorem exists_coset_indicator_traces_of_all_directions {a : ℕ → ℂ} {k : ℕ → Fin 7}
-    {positive : ℕ → Bool} {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
-    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+increments have partial sums in `{0, 1}` when the subgroup satisfies the direction rank bound. -/
+theorem exists_coset_indicator_traces_of_direction_rank {a : ℕ → ℂ} {k : ℕ → Fin 7}
+    {positive : ℕ → Bool} {A : Finset ℂ} {H : AddSubgroup ℂ} (hrank : HasSevenDirectionRank H)
     (hA : A.card ≤ 4) (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
     (hpositive : ∀ i, positive (i + 1) = !(positive i))
     (hstep : ∀ i, a (i + 1) - a i = (if positive i then (2 : ℂ) else -2) * ζ ^ (k i : ℕ))
@@ -137,7 +123,7 @@ theorem exists_coset_indicator_traces_of_all_directions {a : ℕ → ℂ} {k : �
   have hdir (i : ℕ) : a (i + 1) - a i = (c (i + 1) - c i) * ζ ^ (k i : ℕ) := by
     rw [hstep]
     cases hp : positive i <;> norm_num [c, hpositive i, hp, leftCenter, rightCenter]
-  have hBcard := four_le_card_dense_coset_cover_of_all_directions h hproper hBcover hc
+  have hBcard := four_le_card_coset_cover_of_all_directions hrank hBcover hc
     hswitch hdir hsurj
   have hBA : B = A := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (hA.trans hBcard)
   have hAcard : A.card = 4 := le_antisymm hA (hBA ▸ hBcard)
@@ -149,19 +135,8 @@ theorem exists_coset_indicator_traces_of_all_directions {a : ℕ → ℂ} {k : �
     rw [Fintype.card_coe, Finset.card_erase_of_mem (hb 0), hAcard]
   let U (j : J) : ℂ := (j : ℂ) - b 0
   let mark (i : ℕ) (j : J) : ℤ := if (j : ℂ) = b i then 1 else 0
-  have hmark (i : ℕ) : Fintype.linearCombination ℤ U (mark i) = b i - b 0 := by
-    rw [Fintype.linearCombination_apply]
-    change ∑ j : J, (if (j : ℂ) = b i then (1 : ℤ) else 0) • ((j : ℂ) - b 0) = _
-    by_cases hi : b i = b 0
-    · rw [hi, sub_self]
-      exact Finset.sum_eq_zero fun j _ ↦ by simp [(Finset.mem_erase.1 j.2).1]
-    · let j₀ : J := ⟨b i, Finset.mem_erase.2 ⟨hi, hb i⟩⟩
-      rw [Finset.sum_eq_single j₀]
-      · simp [j₀]
-      · intro j _ hj
-        have hne : (j : ℂ) ≠ b i := fun he ↦ hj (Subtype.ext he)
-        simp [hne]
-      · simp
+  have hmark (i : ℕ) : Fintype.linearCombination ℤ U (mark i) = b i - b 0 :=
+    linearCombination_indicator_rep_difference (hb i) (b 0)
   let f (i : ℕ) : J → ℤ :=
     if positive i then mark (i + 1) - mark i else mark i - mark (i + 1)
   have hf (i : ℕ) : 2 * ζ ^ (k i : ℕ) - Fintype.linearCombination ℤ U (f i) ∈ H := by
@@ -181,7 +156,7 @@ theorem exists_coset_indicator_traces_of_all_directions {a : ℕ → ℂ} {k : �
   have he (d : Fin 7) : 2 * ζ ^ (d : ℕ) - Fintype.linearCombination ℤ U (e d) ∈ H := by
     simpa only [e, hoccurrence d] using hf (occurrence d)
   have hrel {v : J → ℤ} (hv : Fintype.linearCombination ℤ U v ∈ H) : v = 0 :=
-    eq_zero_of_direction_coordinates h hproper hJ.le U e he hv
+    eq_zero_of_direction_coordinates hrank hJ.le U e he hv
   have hcoords (i : ℕ) : e (k i) = f i := by
     apply sub_eq_zero.mp (hrel ?_)
     rw [map_sub]
@@ -260,6 +235,22 @@ theorem exists_coset_indicator_traces_of_all_directions {a : ℕ → ℂ} {k : �
   · intro q
     change ∑ d : Fin 7, sumSubset (enum q).1 (e d) = 0
     rw [← map_sum, hsum, map_zero]
+
+/-- A four-coset cover by a proper-height subgroup yields seven distinct indicator traces. -/
+theorem exists_coset_indicator_traces_of_all_directions {a : ℕ → ℂ} {k : ℕ → Fin 7}
+    {positive : ℕ → Bool} {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hA : A.card ≤ 4) (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+    (hpositive : ∀ i, positive (i + 1) = !(positive i))
+    (hstep : ∀ i, a (i + 1) - a i = (if positive i then (2 : ℂ) else -2) * ζ ^ (k i : ℕ))
+    (hsurj : Function.Surjective k) :
+    ∃ t : Fin 7 → Fin 7 → ℤ, ∃ u : Fin 7 → ℕ → ℤ,
+      Function.Injective t ∧ (∀ b, t b ≠ 0) ∧
+      (∀ b d, t b d = -1 ∨ t b d = 0 ∨ t b d = 1) ∧ (∀ b, ∑ d, t b d = 0) ∧
+      (∀ b, u b 0 = 0) ∧ (∀ b i, u b i = 0 ∨ u b i = 1) ∧
+      ∀ b i, u b (i + 1) = u b i + (if positive i then t b (k i) else -t b (k i)) :=
+  exists_coset_indicator_traces_of_direction_rank (hasSevenDirectionRank_of_proper_height h hproper)
+    hA hcoset hpositive hstep hsurj
 
 end TDCSG.Seven
 

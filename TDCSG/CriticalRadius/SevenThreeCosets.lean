@@ -6,7 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.SevenMissingDirection
 public import TDCSG.CriticalRadius.SplitExamples
-import TDCSG.CriticalRadius.DirectionRank
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TDCSG.CriticalRadius.SevenChordCopy
 import TDCSG.CriticalRadius.SevenDirectionSearch
 import TDCSG.CriticalRadius.SevenDirections
@@ -24,7 +24,7 @@ contradicting rational independence.
 @[expose] public section
 
 open Complex Metric Set
-open scoped Real
+open scoped BigOperators Real
 
 namespace TDCSG.Seven
 
@@ -32,12 +32,94 @@ open CriticalRadius
 
 local notation "ζ" => FoldedWalk.zeta 7
 
+/-- Modulo `H`, two vectors cannot span a nonzero integer multiple of every order-seven
+switch displacement. -/
+def HasSevenDirectionRank (H : AddSubgroup ℂ) : Prop :=
+  ∀ {J : Type} [Fintype J], Fintype.card J ≤ 2 → ∀ (x : J → ℂ) {m : ℤ}, m ≠ 0 →
+    ∀ e : Fin 7 → J → ℤ, ¬ ∀ d : Fin 7,
+      m • (2 * ζ ^ (d : ℕ)) - ∑ j, e d j • x j ∈ H
+
+/-- The first six directions remain rationally independent after a common nonzero integer
+scaling of the switch displacement. -/
+theorem linearIndependent_seven_direction_multiples {m : ℤ} (hm : m ≠ 0) :
+    LinearIndependent ℚ (fun d : Fin 6 ↦ m • (2 * ζ ^ (d : ℕ))) := by
+  have hne : (m : ℂ) * 2 ≠ 0 := mul_ne_zero (Int.cast_ne_zero.2 hm) (two_ne_zero' ℂ)
+  have hli :=
+    linearIndependent_seven_zeta_pow.map_injOn (LinearMap.mulLeft ℚ ((m : ℂ) * 2))
+      (mul_right_injective₀ hne).injOn
+  change LinearIndependent ℚ (fun d : Fin 6 ↦ ((m : ℂ) * 2) * ζ ^ (d : ℕ)) at hli
+  simpa only [zsmul_eq_mul, mul_assoc] using hli
+
+/-- A proper integer height bounds the subgroup's contribution to the direction rank. -/
+theorem hasSevenDirectionRank_of_proper_height {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
+    HasSevenDirectionRank H := by
+  intro J _ hJ x m hm e he
+  let z (d : Fin 6) : H :=
+    ⟨m • (2 * ζ ^ (d : ℕ)) - ∑ j, e d.castSucc j • x j, he d.castSucc⟩
+  have hind : LinearIndependent ℤ (fun d ↦ (z d : ℂ) + ∑ j, e d.castSucc j • x j) :=
+    by simpa [z] using (linearIndependent_seven_direction_multiples hm).restrict_scalars' ℤ
+  have hbound := card_le_three_add_card_of_proper_height h hproper x z
+    (fun d ↦ e d.castSucc) hind
+  simp only [Fintype.card_fin] at hbound
+  omega
+
+/-- The indicator of a representative evaluates to its difference from the base representative. -/
+theorem linearCombination_indicator_rep_difference {A : Finset ℂ} {b : ℂ} (hb : b ∈ A) (b₀ : ℂ) :
+    Fintype.linearCombination ℤ (fun j : ↥(A.erase b₀) ↦ (j : ℂ) - b₀)
+      (fun j ↦ if (j : ℂ) = b then 1 else 0) = b - b₀ := by
+  classical
+  rw [Fintype.linearCombination_apply]
+  by_cases h : b = b₀
+  · simp [h, fun j : ↥(A.erase b₀) ↦ (Finset.mem_erase.1 j.2).1]
+  · let j₀ : ↥(A.erase b₀) := ⟨b, Finset.mem_erase.2 ⟨h, hb⟩⟩
+    rw [Fintype.sum_eq_single j₀]
+    · simp [j₀]
+    · intro j hj
+      have hne : (j : ℂ) ≠ b := fun he ↦ hj (Subtype.ext he)
+      simp [hne]
+
 private theorem center_difference {x y : ℂ}
     (hx : x ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hy : y ∈ ({leftCenter, rightCenter} : Set ℂ)) (hne : y ≠ x) : y - x = 2 ∨ y - x = -2 := by
   simp only [mem_insert_iff, mem_singleton_iff] at hx hy
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;>
     first | contradiction | norm_num [leftCenter, rightCenter]
+
+/-- An alternating switch walk using all seven directions requires at least four cosets
+when the covering subgroup satisfies the direction rank bound. -/
+theorem four_le_card_coset_cover_of_all_directions {a c : ℕ → ℂ} {k : ℕ → Fin 7}
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (hrank : HasSevenDirectionRank H)
+    (hcoset : ∀ i, ∃ b ∈ A, a i - b ∈ H)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hswitch : ∀ i, c (i + 1) ≠ c i)
+    (hdir : ∀ i, a (i + 1) - a i = (c (i + 1) - c i) * ζ ^ (k i : ℕ))
+    (hsurj : Function.Surjective k) : 4 ≤ A.card := by
+  classical
+  by_contra! hA
+  choose i hi using hsurj
+  have hdiff (j : Fin 7) : ∃ x y : ℕ, a x - a y = 2 * ζ ^ (j : ℕ) := by
+    have h := hdir (i j)
+    rw [hi j] at h
+    rcases center_difference (hcenter (i j)) (hcenter (i j + 1)) (hswitch (i j)) with hs | hs
+    · rw [hs] at h
+      exact ⟨i j + 1, i j, h⟩
+    · rw [hs] at h
+      exact ⟨i j, i j + 1, by linear_combination -h⟩
+  choose b hb hoffset using hcoset
+  choose x y hxy using hdiff
+  let J := ↥(A.erase (b 0))
+  let u (j : J) := (j : ℂ) - b 0
+  let mark (i : ℕ) (j : J) : ℤ := if (j : ℂ) = b i then 1 else 0
+  have hmark (i : ℕ) : Fintype.linearCombination ℤ u (mark i) = b i - b 0 :=
+    linearCombination_indicator_rep_difference (hb i) (b 0)
+  have hJ : Fintype.card J ≤ 2 := by
+    rw [Fintype.card_coe, Finset.card_erase_of_mem (hb 0)]
+    omega
+  refine hrank hJ u (m := 1) one_ne_zero (fun d ↦ mark (x d) - mark (y d)) (fun d ↦ ?_)
+  rw [one_zsmul, ← Fintype.linearCombination_apply, map_sub, hmark, hmark, ← hxy]
+  convert H.sub_mem (hoffset (x d)) (hoffset (y d)) using 1
+  abel
 
 /-- An alternating order-seven switch walk that uses all seven directions requires at least
 four coset representatives for any covering subgroup with a proper integer height. -/
@@ -48,23 +130,9 @@ theorem four_le_card_dense_coset_cover_of_all_directions {a c : ℕ → ℂ} {k 
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hswitch : ∀ i, c (i + 1) ≠ c i)
     (hdir : ∀ i, a (i + 1) - a i = (c (i + 1) - c i) * ζ ^ (k i : ℕ))
-    (hsurj : Function.Surjective k) : 4 ≤ A.card := by
-  choose i hi using fun j : Fin 6 ↦ hsurj j.castSucc
-  have hdiff (j : Fin 6) : ∃ x y : ℕ, a x - a y = 2 * ζ ^ (j : ℕ) := by
-    have h := hdir (i j)
-    rw [hi j, Fin.val_castSucc] at h
-    rcases center_difference (hcenter (i j)) (hcenter (i j + 1)) (hswitch (i j)) with hs | hs
-    · rw [hs] at h
-      exact ⟨i j + 1, i j, h⟩
-    · rw [hs] at h
-      exact ⟨i j, i j + 1, by linear_combination -h⟩
-  have hscaled : LinearIndependent ℚ (fun j : Fin 6 ↦ 2 * ζ ^ (j : ℕ)) :=
-    linearIndependent_seven_zeta_pow.map_injOn (LinearMap.mulLeft ℚ 2)
-      (mul_right_injective₀ (two_ne_zero' ℂ)).injOn
-  have hbound := card_le_card_add_two_of_independent_differences h hproper hcoset
-    (hscaled.restrict_scalars' ℤ) hdiff
-  simp only [Fintype.card_fin] at hbound
-  omega
+    (hsurj : Function.Surjective k) : 4 ≤ A.card :=
+  four_le_card_coset_cover_of_all_directions (hasSevenDirectionRank_of_proper_height h hproper)
+    hcoset hcenter hswitch hdir hsurj
 
 /-- An infinite-range order-seven switch walk admits an injective alternating walk with root
 directions and with all spatial positions in the range of the original walk. -/

@@ -103,11 +103,12 @@ private theorem exists_repeated_value_on_tail {α : Type*} (f : ℕ → α)
 /-- When a step repeats with the same line labels, displacement, and source center,
 the difference between the two source points is a nonzero real multiple of both
 line directions. Far enough along the walk, every step has such a repetition. -/
-private theorem exists_parallel_tail {p : ℂ} {a c : ℕ → ℂ} {l : ℕ → ℂ × ℂ} {t : ℕ → ℝ}
+theorem exists_parallel_tail {p : ℂ} {a c : ℕ → ℂ} {l : ℕ → ℂ × ℂ} {t : ℕ → ℝ}
     (hpos : ∀ i, a i - p = (l i).1 + (t i : ℂ) * (l i).2)
     (hinj : Function.Injective (fun i ↦ (a i, c i))) (hl : (range l).Finite)
     (hc : (range c).Finite) (hδ : (range fun i ↦ a (i + 1) - a i).Finite) :
-    ∃ N, (l N).2 ≠ 0 ∧ ∀ i, ∃ s : ℝ, (l (N + i)).2 = (s : ℂ) * (l N).2 := by
+    ∃ N, (l N).2 ≠ 0 ∧ ∀ i, (l (N + i)).2 ≠ 0 ∧
+      ∃ s : ℝ, (l (N + i)).2 = (s : ℂ) * (l N).2 := by
   let δ (i : ℕ) := a (i + 1) - a i
   let color (i : ℕ) := (l i, l (i + 1), δ i, c i)
   have hcolor : (range color).Finite := by
@@ -143,6 +144,7 @@ private theorem exists_parallel_tail {p : ℂ} {a c : ℕ → ℂ} {l : ℕ → 
     exact (eq_div_iff (ofReal_ne_zero.mpr ht)).2 ((mul_comm _ _).trans hmul.symm)
   refine ⟨N, (hparallel N le_rfl).1, ?_⟩
   intro i
+  refine ⟨(hparallel _ (Nat.le_add_right N i)).1, ?_⟩
   induction i with
   | zero => exact ⟨1, by simp⟩
   | succ i ih =>
@@ -198,7 +200,7 @@ theorem hasAlgebraicSliceWalk_of_algebraic_lines {n : ℕ} {r : ℝ} (hn : n ≠
     dsimp only [V]
     rw [mul_comm, div_mul_cancel₀ _ (ofReal_ne_zero.mpr hnorm)]
   have hheight (i : ℕ) : ((a' (N + i) - p) / V).im = ((l (N + i)).1 / V).im := by
-    obtain ⟨s, hs⟩ := hparallel i
+    obtain ⟨s, hs⟩ := (hparallel i).2
     have hs' : (l (N + i)).2 = (s : ℂ) * ((‖v‖ : ℂ) * V) :=
       hs.trans (congrArg (fun z : ℂ ↦ (s : ℂ) * z) hscale)
     have hscaled : (t (N + i) : ℂ) * (l (N + i)).2 / V =
