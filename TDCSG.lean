@@ -218,6 +218,11 @@ public import TDCSG.Family.StripIsolation
 public import TDCSG.Family.TileWord
 public import TDCSG.Family.Universal
 public import TDCSG.Family.UniversalLinear
+public import TDCSG.Family.WideWord
+public import TDCSG.Family.WordCube
+public import TDCSG.Family.WordCubeLimit
+public import TDCSG.Family.WordCubeOrbit
+public import TDCSG.Family.WordCubeThreshold
 public import TDCSG.Family.WordIsolation
 public import TDCSG.Finiteness
 public import TDCSG.ForMathlib.BoundedLifts
