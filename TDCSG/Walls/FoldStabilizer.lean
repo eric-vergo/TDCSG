@@ -14,9 +14,10 @@ import TDCSG.CriticalRadius.IntervalOrbit
 /-!
 # Point stabilizers determine the point at the necklace radius and above
 
-Equality of stabilizers synchronizes every genuine motion. The one ambiguity
-is a rotation at its own centre. Dense access to a punctured neighbourhood
-of that centre resolves it.
+Even one-way inclusion of stabilizers forces equality of the points.
+A rotation at its own centre preserves the distance to the other point.
+Dense access to a punctured neighbourhood of that centre then bounds
+the distance by the disk radius.
 -/
 
 @[expose] public section
@@ -27,30 +28,34 @@ namespace TDCSG.Five
 
 variable {r : ℝ} {p q : ℂ}
 
+/-- Every motion of `p` forces motion of `q`, equivalently the stabilizer
+of `q` is contained in that of `p`. -/
 private def Sync (r : ℝ) (p q : ℂ) : Prop :=
-  ∀ g : GG 5 5 r r, g.val p = p ↔ g.val q = q
+  ∀ g : GG 5 5 r r, g.val q = q → g.val p = p
 
 private theorem Sync.step (h : Sync r p q) (l : Letter) :
     Sync r (l.perm 5 r p) (l.perm 5 r q) := by
   let s : GG 5 5 r r := ⟨l.perm 5 r, l.perm_mem_GG 5 r⟩
   intro g
   have hh := h (s⁻¹ * g * s)
-  change (s.val⁻¹ (g.val (s.val p)) = p ↔ s.val⁻¹ (g.val (s.val q)) = q) at hh
+  change (s.val⁻¹ (g.val (s.val q)) = q → s.val⁻¹ (g.val (s.val p)) = p) at hh
   rw [Perm.inv_eq_iff_eq, Perm.inv_eq_iff_eq] at hh
   exact hh
+
+private theorem idle_of_notMem {l : Letter} (hq : q ∉ closedBall l.center r) :
+    l.perm 5 r q = q := by
+  have hfix : diskPerm 5 l.center r q = q := diskRotation_of_notMem hq
+  cases l
+  · exact hfix
+  · exact Perm.inv_eq_iff_eq.mpr hfix.symm
+  · exact hfix
+  · exact Perm.inv_eq_iff_eq.mpr hfix.symm
 
 private theorem Sync.inside (h : Sync r p q) {l : Letter}
     (hp : p ∈ closedBall l.center r) (hne : p ≠ l.center) :
     q ∈ closedBall l.center r := by
   by_contra hq
-  have hf : l.perm 5 r q = q := by
-    have hfix : diskPerm 5 l.center r q = q := diskRotation_of_notMem hq
-    cases l
-    · exact hfix
-    · exact Perm.inv_eq_iff_eq.mpr hfix.symm
-    · exact hfix
-    · exact Perm.inv_eq_iff_eq.mpr hfix.symm
-  have he : l.perm 5 r p = p := (h ⟨_, l.perm_mem_GG 5 r⟩).mpr hf
+  have he : l.perm 5 r p = p := h ⟨_, l.perm_mem_GG 5 r⟩ (idle_of_notMem hq)
   rw [Letter.perm_apply_of_mem hp, Letter.glob] at he
   apply mul_ne_zero (sub_ne_zero.mpr (Exterior.factor_ne_one (by decide : 1 < 5) l))
     (sub_ne_zero.mpr hne)
@@ -60,8 +65,10 @@ private theorem Sync.dist_step (h : Sync r p q) {l : Letter}
     (hp : p ∈ closedBall l.center r) : dist (l.perm 5 r p) (l.perm 5 r q) = dist p q := by
   by_cases he : p = l.center
   · have hf : l.perm 5 r p = p := by rw [Letter.perm_apply_of_mem hp, he]; simp [Letter.glob]
-    have hg : l.perm 5 r q = q := (h ⟨_, l.perm_mem_GG 5 r⟩).mp hf
-    rw [hf, hg]
+    rw [hf, he]
+    by_cases hq : q ∈ closedBall l.center r
+    · rw [Letter.perm_apply_of_mem hq, dist_comm, Letter.dist_glob, dist_comm]
+    · rw [idle_of_notMem hq]
   rw [Letter.perm_apply_of_mem hp, Letter.perm_apply_of_mem (h.inside hp he),
     Letter.glob, Letter.glob, dist_eq_norm, add_sub_add_left_eq_sub, ← mul_sub,
     norm_mul, Letter.norm_factor, one_mul, sub_sub_sub_cancel_right, dist_eq_norm]
@@ -158,10 +165,10 @@ private theorem Sync.translate (h : Sync r p q) (hr : necklaceRadius 5 ≤ r)
   change z + (q - p) ∈ closedUnion r
   rwa [show z + (q - p) = q + (z - p) by ring]
 
-/-- On the entire closed union, the set of group elements fixing a point
-determines it uniquely, including at the exact necklace threshold. -/
-theorem stabilizer_injective (hr : necklaceRadius 5 ≤ r) (hp : p ∈ closedUnion r)
-    (hq : q ∈ closedUnion r) (h : ∀ g : GG 5 5 r r, g.val p = p ↔ g.val q = q) :
+/-- Two comparable point stabilizers in the closed union must come from
+the same point, even at the exact necklace threshold. -/
+theorem eq_of_stabilizer_inclusion (hr : necklaceRadius 5 ≤ r) (hp : p ∈ closedUnion r)
+    (hq : q ∈ closedUnion r) (h : ∀ g : GG 5 5 r r, g.val q = q → g.val p = p) :
     p = q := by
   have hc : IsCompact (closedUnion r) :=
     (isCompact_closedBall leftCenter r).union (isCompact_closedBall rightCenter r)
@@ -175,6 +182,20 @@ theorem stabilizer_injective (hr : necklaceRadius 5 ≤ r) (hp : p ∈ closedUni
     Complex.ofReal_re, Complex.normSq_eq_norm_sq] at hb
   exact (sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg (q - p)] :
     ‖q - p‖ = 0))).symm
+
+/-- On the entire closed union, the set of group elements fixing a point
+determines it uniquely, including at the exact necklace threshold. -/
+theorem stabilizer_injective (hr : necklaceRadius 5 ≤ r) (hp : p ∈ closedUnion r)
+    (hq : q ∈ closedUnion r) (h : ∀ g : GG 5 5 r r, g.val p = p ↔ g.val q = q) :
+    p = q :=
+  eq_of_stabilizer_inclusion hr hp hq fun g ↦ (h g).mpr
+
+/-- One can prescribe which of two distinct sites stays fixed. -/
+theorem exists_fix_move (hr : necklaceRadius 5 ≤ r) (hp : p ∈ closedUnion r)
+    (hq : q ∈ closedUnion r) (hne : p ≠ q) :
+    ∃ g : GG 5 5 r r, g.val p = p ∧ g.val q ≠ q := by
+  by_contra! hh
+  exact hne (eq_of_stabilizer_inclusion hr hq hp hh).symm
 
 end TDCSG.Five
 
