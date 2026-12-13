@@ -279,3 +279,24 @@ physical centre active at $r$ work simultaneously for all admissible
 subgroups. The conclusion allows the coset count to grow as $s$
 decreases to $r$.
 [Lean universal seed theorem](../TDCSG/CriticalRadius/UniversalCosetSeeds.lean)
+
+## Dense walks above the critical radius
+
+Suppose $R=r_c(n)$ is transcendental and $4\nmid\varphi(n)$. Order
+seven meets the degree condition since $\varphi(7)=6$. Dense coset
+walks exist at every $s>R$ exactly when some infinite critical seed
+has arbitrarily short independent frame shifts at $R$. Equivalently,
+no $t>R$ admits a common finite set of algebraic directions and
+transverse height differences covering all infinite-range switch
+walks up to $t$. The implication from independent shifts to walks
+holds without the transcendence assumption. In the other direction
+the fixed seed and subgroup give independent shifts at all larger
+radii, and the disk-dense walk criterion gives an infinite seed with
+independent shifts at $R$. These two seeds may differ.
+
+At any order, if every infinite critical orbit lies in finitely many
+parallel lines, dense coset walks at every larger radius force $R$ to
+be algebraic. The direction and the number of lines may vary with
+the orbit.
+[Lean critical alternatives](../TDCSG/CriticalRadius/DenseCriticalAlternative.lean) ·
+[Disk-dense walk criterion](../TDCSG/CriticalRadius/SwitchDiskReduction.lean)
