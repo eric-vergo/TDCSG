@@ -321,6 +321,7 @@ public import TDCSG.Family.ReflectionChord
 public import TDCSG.Family.RepeatCenter
 public import TDCSG.Family.RepeatWord
 public import TDCSG.Family.Return
+public import TDCSG.Family.SegmentContacts
 public import TDCSG.Family.SegmentCover
 public import TDCSG.Family.SegmentCoverPlane
 public import TDCSG.Family.SegmentCoverScale
