@@ -125,16 +125,21 @@ a normalized ray anywhere at $t$, one candidate $p$ has infinite orbit
 at $r$ and supports $H$-covered rays at every $s>r$ from every physical
 centre active at $s$.
 
-To prove this, consider the compact disk containing every possible seed
-for a ray at radius at most $r+1$. At each point $p$ of this disk,
-choose $\delta_p>0$ so that $W(s,p)$ is constant for
-$r<s\le r+2\delta_p$. A ray at a seed within $\delta_p$ of $p$
-and a radius at most $r+\delta_p$ works at $p$ at radius
-$r+2\delta_p$. The fixed-subgroup criterion then brings its actual
-subgroup to every radius above $r$ at the seed $p$. The existence of
-those rays implies an infinite orbit at $r$. A finite subcover of the
-seed disk by the balls of radii $\delta_p$ selects the candidate seeds.
-Choose $t\le r+1$ within all their margins $\delta_p$.
+A stronger inclusion of stable spaces gives this finite list. Cover the
+closed disk of radius $|r|+2$, which contains every seed with an infinite
+orbit at a radius at most $r+1$. Near a point $p$ with finite orbit at
+$r$, nearby orbits stay finite under a small increase of radius. At
+each remaining point $p$ choose $\delta_p>0$ so that $W(s,p)$ is
+constant for $r<s\le r+2\delta_p$. If $\|q-p\|<\delta_p$ and
+$t\le r+\delta_p$, transport by the identity frame gives
+$$
+W(t,q)\subseteq W(r+2\delta_p,p)=W_+(r,p).
+$$
+Take a finite subcover by these neighbourhoods and choose $t>r$ with
+$t\le r+1$ within all their margins. The centres of the chosen
+neighbourhoods with infinite orbit at $r$ form the list. The inclusion
+transfers a nondiscrete triple in $H$ to one of those seeds. The
+fixed-subgroup criterion now gives the desired rays.
 
 This gives a gap above $r$ in the set of infimum radii for ray
 existence over all subgroups $H$ that support a ray somewhere.
@@ -146,6 +151,7 @@ allows a separate finite coset budget at each radius. Critical
 membership in the bounded coset threshold requires an actual cover
 at $r_c(n)$, or equivalently a uniform coset budget along radii
 decreasing to $r_c(n)$.
+[Lean finite seed list and uniform choices](../TDCSG/CriticalRadius/UniformCosetWalk.lean) ·
 [Bounded coset threshold](coset-threshold.md)
 
 ## Dense triples from independent small shifts
