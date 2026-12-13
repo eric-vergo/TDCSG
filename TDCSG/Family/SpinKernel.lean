@@ -235,6 +235,16 @@ theorem spinLiftPhase_pow {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
     spinLiftPhase G z ^ (2 * n) = 1 := by
   exact (spinLift_form hn hr hG).pow_eq_one z
 
+/-- Above a fixed point of the planar permutation, taking a power of the lift raises
+its phase to that power. -/
+theorem spinLiftPhase_pow_of_fixed {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
+    {G : Perm ℂ × Perm SpinBundle} (hG : G ∈ spinLiftGroup n r) {z : ℂ}
+    (hz : G.1 z = z) (k : ℕ) : spinLiftPhase (G ^ k) z = spinLiftPhase G z ^ k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    simp only [pow_succ, spinLiftPhase_mul hn hr ((spinLiftGroup n r).pow_mem hG k) hG, hz, ih]
+
 /-- In affine-frame coordinates, a lifted permutation transports the base point and multiplies
 the two fibre coordinates by the phase and its conjugate. -/
 theorem spinLift_apply_affineFrame {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
@@ -243,6 +253,13 @@ theorem spinLift_apply_affineFrame {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < 
       (G.1 z, affineFrame (G.1 z) *ᵥ
         (diagonal ![spinLiftPhase G z, conj (spinLiftPhase G z)] *ᵥ v)) := by
   exact (spinLift_form hn hr hG).apply_frame z v
+
+/-- The first frame vector is carried to the first frame vector scaled by the phase. -/
+theorem spinLift_apply_first_frame_vec {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
+    {G : Perm ℂ × Perm SpinBundle} (hG : G ∈ spinLiftGroup n r) (z : ℂ) :
+    G.2 (z, ![1, 0]) = (G.1 z, ![spinLiftPhase G z, 0]) := by
+  simpa only [affineFrame_mulVec_first, phaseDiagonal_mulVec_first] using
+    spinLift_apply_affineFrame hn hr hG z ![1, 0]
 
 /-- Finitely many disk tests determine the fibre phase and the planar affine formula at a seed. -/
 theorem exists_diskTests_spinLiftPhase {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)

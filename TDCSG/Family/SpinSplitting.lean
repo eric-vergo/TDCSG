@@ -55,14 +55,6 @@ private theorem spinLiftPhase_generator_pow {n : ℕ} (hn : n ≠ 0) {r : ℝ} (
   rw [spinLiftPhase, hpow, spinBundlePerm_pow_apply, spinMatrix, spinPhaseMatrix_pow]
   simp [spinPhaseMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
-private theorem spinLiftPhase_pow_of_fixed {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
-    {G : Perm ℂ × Perm SpinBundle} (hG : G ∈ spinLiftGroup n r) {z : ℂ}
-    (hz : G.1 z = z) (k : ℕ) : spinLiftPhase (G ^ k) z = spinLiftPhase G z ^ k := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    simp only [pow_succ, spinLiftPhase_mul hn hr ((spinLiftGroup n r).pow_mem hG k) hG, hz, ih]
-
 private theorem spinLiftPhase_signPerm_of_mem {S : Set ℂ} {z : ℂ} (hz : z ∈ S) :
     spinLiftPhase ((1 : Perm ℂ), signPerm S) z = -1 := by
   classical
