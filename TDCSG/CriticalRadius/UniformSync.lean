@@ -125,7 +125,7 @@ theorem IsSwitchRay.exists_bounded_sync_lag (hn : n ≠ 0) (h : IsSwitchRay n r 
   exact ⟨w, by omega, by omega, hwc, hwa.trans hgap⟩
 
 /-- Even without alignment at an exact target, a matching endpoint occurs within `M` steps. -/
-private theorem UniformRaySyncAt.advance_near (hs : UniformRaySyncAt a c ε M N)
+theorem UniformRaySyncAt.advance_near (hs : UniformRaySyncAt a c ε M N)
     {i j t : ℕ} {z : ℂ} (hi : N ≤ i) (hj : N ≤ j) (hc : c i = c j)
     (ha : a j - a i = z) (hz : ‖z‖ < ε) (ht : i ≤ t) {L : ℕ} (hL : t ≤ i + L) :
     ∃ u ∈ Icc t (t + M), ∃ w, j ≤ w ∧ w ≤ j + L * M ∧ c u = c w ∧ a w - a u = z := by

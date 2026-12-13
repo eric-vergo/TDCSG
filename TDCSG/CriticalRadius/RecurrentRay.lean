@@ -167,6 +167,20 @@ theorem IsRecurrentSwitchRay.bounded_gap_block (hr : IsRecurrentSwitchRay a c) (
   obtain ⟨l, hl, hj⟩ := hB j
   exact ⟨l, hl, hblock _ hj⟩
 
+/-- On a recurrent ray every tail has the same closure of centres with the initial label. -/
+theorem IsSwitchRay.label_closure_subset_tail (hn : n ≠ 0) (h : IsSwitchRay n r p a c)
+    (hr : IsRecurrentSwitchRay a c) (j : ℕ) :
+    closure (a '' {i | c i = c 0}) ⊆ closure (a '' {i | j ≤ i ∧ c i = c 0}) := by
+  refine closure_minimal ?_ isClosed_closure
+  rintro _ ⟨i, hi, rfl⟩
+  refine Metric.mem_closure_iff.mpr fun ε hε ↦ ?_
+  obtain ⟨_, hB⟩ := hr.bounded_gap_block hn h i 0 hε
+  obtain ⟨l, _, v, hv, hl⟩ := hB j
+  obtain ⟨ha, hc⟩ := hl 0 le_rfl
+  refine ⟨a (j + l), ⟨j + l, ⟨Nat.le_add_right _ _, hc.trans hi⟩, rfl⟩, ?_⟩
+  rw [show a (j + l) = a i + v from ha, dist_comm, add_comm, dist_add_self_left]
+  exact hv
+
 /-- A limit of late shifts is again an injective switch ray, at the original phase. -/
 theorem IsSwitchRayLimit.isSwitchRay (hl : IsSwitchRayLimit a c b d) (hn : n ≠ 0)
     (h : IsSwitchRay n r p a c) : IsSwitchRay n r p b d := by
