@@ -1,0 +1,63 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 740' width='1400' height='740' font-family='Helvetica,Arial,sans-serif' role='img'>
+<title>Six tests in one plane · A boundary inside the disks</title><desc>Gold and coral mark the last two tests. The white seed lies on both circles at the critical radius. The shaded region passes all six tests. Both final tests are tight at p. The first four are strict.</desc>
+<!-- Apache 2.0 · Eric Vergo and OpenAI GPT-6.3 Astra -->
+<rect x='0.0' y='0.0' width='1400.0' height='740.0' fill='#fff'/>
+<rect x='0.0' y='0.0' width='700.0' height='740.0' fill='#091c30'/>
+<text x='44.0' y='54.0' fill='#74e2dc' font-size='17' font-weight='700' text-anchor='start'>DISK ORBITS     /     04</text>
+<text x='44.0' y='102.0' fill='#fff' font-size='35' font-weight='700' text-anchor='start'>Six tests in one plane</text>
+<text x='746.0' y='54.0' fill='#006d6a' font-size='17' font-weight='700' text-anchor='start'>PROOF DIAGRAM</text>
+<text x='746.0' y='102.0' fill='#142940' font-size='35' font-weight='700' text-anchor='start'>A boundary inside the disks</text>
+<circle cx='433.0' cy='354.0' r='124.6' fill='none' stroke='#578798' stroke-width='2.0'/>
+<circle cx='433.0' cy='354.0' r='4.0' fill='#578798' stroke='none' stroke-width='1.5'/>
+<circle cx='397.2' cy='464.3' r='124.6' fill='none' stroke='#578798' stroke-width='2.0'/>
+<circle cx='397.2' cy='464.3' r='4.0' fill='#578798' stroke='none' stroke-width='1.5'/>
+<circle cx='303.3' cy='396.1' r='124.6' fill='none' stroke='#578798' stroke-width='2.0'/>
+<circle cx='303.3' cy='396.1' r='4.0' fill='#578798' stroke='none' stroke-width='1.5'/>
+<circle cx='397.2' cy='328.0' r='124.6' fill='none' stroke='#578798' stroke-width='2.0'/>
+<circle cx='397.2' cy='328.0' r='4.0' fill='#578798' stroke='none' stroke-width='1.5'/>
+<circle cx='303.3' cy='259.8' r='124.6' fill='none' stroke='#ffcd70' stroke-width='2.0'/>
+<circle cx='303.3' cy='259.8' r='4.0' fill='#ffcd70' stroke='none' stroke-width='1.5'/>
+<circle cx='267.5' cy='370.1' r='124.6' fill='none' stroke='#ff947e' stroke-width='2.0'/>
+<circle cx='267.5' cy='370.1' r='4.0' fill='#ff947e' stroke='none' stroke-width='1.5'/>
+<circle cx='390.3' cy='349.0' r='6.0' fill='#fff' stroke='#091c30' stroke-width='1.5'/>
+<text x='49.0' y='169.0' fill='#d8eff5' font-size='25' font-weight='700' text-anchor='start'>babABA</text>
+<clipPath id='window'><rect x='746.0' y='126.0' width='608.0' height='411.0' fill='black'/>
+</clipPath><g clip-path='url(#window)'><rect x='746.0' y='126.0' width='608.0' height='411.0' fill='#f4f8f9'/>
+<clipPath id='disk5'><circle cx='921.3' cy='398.6' r='283.7' fill='black' stroke='none' stroke-width='1.5'/>
+</clipPath><g clip-path='url(#disk5)'><clipPath id='disk4'><circle cx='1002.8' cy='147.6' r='283.7' fill='black' stroke='none' stroke-width='1.5'/>
+</clipPath><g clip-path='url(#disk4)'><clipPath id='disk3'><circle cx='1216.4' cy='302.7' r='283.7' fill='black' stroke='none' stroke-width='1.5'/>
+</clipPath><g clip-path='url(#disk3)'><clipPath id='disk2'><circle cx='1002.8' cy='457.9' r='283.7' fill='black' stroke='none' stroke-width='1.5'/>
+</clipPath><g clip-path='url(#disk2)'><clipPath id='disk1'><circle cx='1216.4' cy='613.1' r='283.7' fill='black' stroke='none' stroke-width='1.5'/>
+</clipPath><g clip-path='url(#disk1)'><clipPath id='disk0'><circle cx='1298.0' cy='362.0' r='283.7' fill='black' stroke='none' stroke-width='1.5'/>
+</clipPath><g clip-path='url(#disk0)'><rect x='0.0' y='0.0' width='1400.0' height='740.0' fill='#c5f1e9'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<circle cx='1298.0' cy='362.0' r='283.7' fill='none' stroke='#9bafb9' stroke-width='1.5'/>
+<circle cx='1216.4' cy='613.1' r='283.7' fill='none' stroke='#9bafb9' stroke-width='1.5'/>
+<circle cx='1002.8' cy='457.9' r='283.7' fill='none' stroke='#9bafb9' stroke-width='1.5'/>
+<circle cx='1216.4' cy='302.7' r='283.7' fill='none' stroke='#9bafb9' stroke-width='1.5'/>
+<circle cx='1002.8' cy='147.6' r='283.7' fill='none' stroke='#bf7602' stroke-width='3.0'/>
+<circle cx='1002.8' cy='147.6' r='5.0' fill='#142940' stroke='none' stroke-width='1.5'/>
+<path d='M1002.8,147.6L1200.8,350.7' fill='none' stroke='#142940' stroke-width='1.8'/>
+<text x='990.8' y='154.6' fill='#142940' font-size='21' font-weight='700' text-anchor='end'>C5</text>
+<circle cx='921.3' cy='398.6' r='283.7' fill='none' stroke='#ae3d28' stroke-width='3.0'/>
+<circle cx='921.3' cy='398.6' r='5.0' fill='#142940' stroke='none' stroke-width='1.5'/>
+<path d='M921.3,398.6L1200.8,350.7' fill='none' stroke='#142940' stroke-width='1.8'/>
+<text x='909.3' y='405.6' fill='#142940' font-size='21' font-weight='700' text-anchor='end'>C6</text>
+<circle cx='1200.8' cy='350.7' r='6.0' fill='#091c30' stroke='none' stroke-width='1.5'/>
+<text x='1211.8' y='343.7' fill='#142940' font-size='24' font-weight='700' text-anchor='start'>p</text>
+<rect x='763.0' y='481.0' width='102.0' height='36.0' fill='#c5f1e9'/>
+<text x='789.0' y='506.0' fill='#006d6a' font-size='20' font-weight='700' text-anchor='start'>valid</text>
+</g>
+<text x='746.0' y='581.0' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>Cᵢ = inverse of the first i − 1 moves applied to center i</text>
+<path d='M44.0,620.0L656.0,620.0' fill='none' stroke='#365366' stroke-width='1.5'/>
+<path d='M746.0,620.0L1354.0,620.0' fill='none' stroke='#cfdbdf' stroke-width='1.5'/>
+<text x='44.0' y='662.0' fill='#ffcd70' font-size='21' font-weight='700' text-anchor='start'>Gold and coral mark the last two tests.</text>
+<text x='44.0' y='698.0' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>The white seed lies on both circles at the critical radius.</text>
+<text x='746.0' y='662.0' fill='#142940' font-size='21' font-weight='700' text-anchor='start'>The shaded region passes all six tests.</text>
+<text x='746.0' y='698.0' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>Both final tests are tight at p. The first four are strict.</text>
+</svg>

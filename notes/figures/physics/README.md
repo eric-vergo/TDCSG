@@ -1,0 +1,169 @@
+# Disk orbits in eight paired plates
+
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
+
+Which features of a fivefold pattern follow from the disk moves? Start
+with the same 1,561 points in plates 1–3. They admit both a locally
+matched fan and a fan with an unavoidable mismatch. The boundary, spin
+and memory plates then track what extra information the words carry.
+
+The dark fields show computed points, paths or records. The white panels
+explain the tests. **Rendering is approximate.** The generator checks
+discrete examples with integers. Those computations are separate from the
+linked theorems. The SVG files open directly offline.
+
+## 1. A finite view of the threshold
+
+![Four radii and three word lengths beside the zero orbit at depth 32](01-radius.svg)
+
+Lowercase `a` and `b` turn clockwise by 72° about −1 and +1 respectively.
+Uppercase reverses the turn. Start at zero, read left to right and test
+the closed disk of the next letter before moving. Breadth-first search
+keeps each endpoint once. A skipped inactive letter would only repeat
+an endpoint. All counts include zero.
+
+Write $\varphi=(1+\sqrt5)/2$. At both $r_*=\sqrt{79-46\varphi}$
+and $R=\sqrt{3+\varphi}$ the first 48 layers contain 3,181 points
+in total. The [critical-radius proof](../../proofs/critical-radius-n5.md)
+distinguishes them. The orbit at $r_*$ is finite and the orbit at $R$
+is infinite. The [local and global orbit classifications](../../proofs/physics-cloud.md)
+describe a separate distinction above the transition.
+
+## 2. Four scales in one orbit
+
+![Fan A in place beside all six matched fans at equal printed scale](02-fans.svg)
+
+Open the individual overlays for [A](02-fans.svg), [B](02-fan-B.svg),
+[C](02-fan-C.svg), [D](02-fan-D.svg), [E](02-fan-E.svg) and
+[F](02-fan-F.svg). The left panels share coordinates and scale.
+The right panels preserve orientation but magnify the smaller fans.
+Compare A and B. Their centers coincide and they use the same first
+two tiles. They fill the remaining sectors differently and overlap.
+
+Let $\zeta=e^{2\pi i/5}$ and $E=\zeta-\zeta^2$. The four entries
+of a point are its coefficients in $1,\zeta,\zeta^2,\zeta^3$.
+A ray endpoint is $c+v_i$ with $v_i=2E\varphi^{-k}(-\zeta^3)^i$.
+An outer vertex is $c+v_i+v_j$. The [witness table](../../proofs/physics-rhombs.md)
+gives all six center words and 20 pairs of radial and outer words.
+[Rhomb.lean](../../../TDCSG/Physics/Rhomb.lean) proves `orbit_fans`.
+The drawn edges represent tile sides. Each vertex has a path from zero,
+which can leave the tile.
+
+## 3. Reachable vertices with incompatible arrows
+
+![Fan X at zero and the two possible red seam failures](03-control.svg)
+
+Keep $r_*$, $k=1$ and $c=0$. The rays $4,5,8,1$ give angles
+$36°,108°,108°,108°$. An even step increases the index by one and an
+odd step decreases it by one, so only 2 and 3 can be central indices.
+With 2 the red edge on ray 4 has one acute and one obtuse angle at zero.
+With 3 the same obstruction moves to ray 5. This fails the local
+matching test of [`unmatched_patch`](../../../TDCSG/Physics/Rhomb.lean)
+despite every vertex lying in the same orbit as fan A.
+
+### Control words
+
+| Rays | Radial word | Radial tuple | Outer word | Outer tuple |
+|---|---|---|---|---|
+| 4,5 | `BABAA` | (−4,−2,0,−4) | `babABABABAbAA` | (−6,0,−2,−2) |
+| 5,8 | `babaa` | (−2,2,−2,2) | `babABABa` | (−6,2,−6,0) |
+| 8,1 | `babABABABAB` | (−4,0,−4,−2) | `babABABABAABAbb` | (−8,0,−6,−6) |
+| 1,4 | `BABabababab` | (−4,0,−2,−4) | `BABababA` | (−8,−2,−2,−8) |
+
+For a displacement $(a,b,c,d)$ put $u=ab+bc+cd$ and $v=ac+ad+bd$.
+Its squared length is $a^2+b^2+c^2+d^2-u+(u-v)\varphi$.
+The search compares this with $r_*^2$ by the sign of an integer
+combination of $1$ and $\sqrt5$, squaring only after separating signs.
+
+## 4. A transported boundary
+
+![Six pulled-back circles and a close view of their intersection at p](04-pullback.svg)
+
+The word `babABA` inverts the third chord branch `abaBAB`. It takes
+$p=(2\varphi-3)E$ to $E$ at radius $R$. For a prefix $z\mapsto uz+b$,
+the next test at center $c$ becomes a test at $(c-b)/u$ in the starting
+plane. The squared distances from $p$ to the six centers in order are
+
+$$41-25\varphi,\quad25-13\varphi,\quad11-5\varphi,\quad
+5-3\varphi,\quad3+\varphi,\quad3+\varphi.$$
+
+Thus two transported tests meet at equality even though $p$ is inside
+both original disks. The green region has positive area. For the general
+boundary formula and the extra work required to isolate one point, see
+[returning words](../../proofs/physics-boundary.md).
+
+## 5. The sign of a lifted return
+
+![Five planar turns compared with a half turn of spin phase and three branch signs](05-spin.svg)
+
+The pentagon joins successive samples of the word `aaaaa` from zero.
+The gold semicircle uses its own phase coordinates. A full clockwise
+turn contributes a factor of −1 in the continuously lifted frame.
+The table concerns the three prescribed chord words, whose signs
+multiply along the path. Choosing different lifts can change them.
+See [spin transport](../../proofs/physics-spin.md) for the gauge and
+measurement qualifications.
+
+## 6. What a lost interval reveals
+
+![Two cyclic registers and a seven-site erasure compared with an eight-site leak](06-records.svg)
+
+The two [return records](../../proofs/physics-fibonacci.md) come from
+successive differences of $\lfloor x+k/\varphi\rfloor$.
+Cyclic shifts permute memory registers. Some shifts start with two zeros
+and cannot be fresh disk records. Each column is superposed coherently.
+For the longer code each bit is repeated $m$ times and the period is
+doubled. The highlighted interval starts at the final site of block zero.
+Extending it one site gives the distinguishing outcome
+$0\,1^m0^m\,1$, shown for $m=3$.
+
+The generator counts all cyclic windows for $1\le m\le12$, including
+multiplicities, and checks that all shifted periods are distinct.
+A surviving full period therefore identifies the row. Equal local
+counts alone would miss that condition. The [quantum recovery proof](../../proofs/physics-code.md)
+handles arbitrary positive $m$ and arbitrary logical amplitudes.
+
+## 7. The order-seven comparison
+
+![Two shifted folded walks and the containment of a small disk of offsets](07-seven.svg)
+
+Each field plots shifted grid points, including step zero. The two
+walks are shown separately because their projections nearly coincide.
+The generator decodes both streams from [SevenClosePair.lean](../../../TDCSG/CriticalRadius/SevenClosePair.lean)
+and checks every squared distance on the $2^{-62}$ grid before grouping
+points by display pixel. The peaks occur at steps 19,402 and 19,403.
+The right panel enlarges $|c-b|$ to show the inclusion. Here $R$ denotes
+the model radius, $s$ the folded bound and $r$ the smaller physical
+radius. The [error estimates and upper bound](../../proofs/physics-seven.md)
+account for grid rounding. The exact critical radius remains open.
+
+## 8. When two deleted bits matter
+
+![The half-open chord and a comparison of signed floor and ceiling records](08-seam.svg)
+
+Start at $-E$ and parametrize by $(2x-1)E$ with $0\le x<1$.
+The background uses words of at most 32 letters. The highlighted returns
+use the prescribed paths, which can be longer. The signed floor record
+at zero differs from the limiting ceiling record only at sites −1 and 0.
+Deleting both makes those two sequences indistinguishable in the closure.
+Within the original half-open family every finite deletion still
+determines the phase. This [classical uniqueness result](../../proofs/physics-fibonacci.md)
+has different hypotheses from the quantum decoder in plate 6.
+
+## Reproduce and inspect
+
+From the repository root, use the pinned Lean toolchain. The
+[generator](../../../scripts/PhysicsPlates.lean) imports only `Std` and
+writes the thirteen SVGs here. It reads the rhomb witness table and the
+order-seven certificate directly, so keep their relative paths intact.
+
+```sh
+lean --run scripts/PhysicsPlates.lean
+git diff --exit-code -- 'notes/figures/physics/*.svg'
+```
+
+Check the recorded central indices $1,1,2,2,1,4$ and the empty list for X.
+Compare the two middle rows of plate 1, the last two tight contacts in
+plate 4 and the two peak indices in plate 7 with the run. A clean diff
+checks regeneration on the same toolchain and platform. Neither the
+image nor a clean diff substitutes for the individual Lean proofs.
