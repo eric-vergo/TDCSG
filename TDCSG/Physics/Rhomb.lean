@@ -10,8 +10,8 @@ public import TDCSG.CriticalRadius.Five.Labels
 /-!
 # Fivefold orbit vertices and the centre graph
 
-For every radius at least `√(79 - 46φ) < √(3 + φ)`, certify patches of both rhomb shapes with all vertices
-in the physical orbit of zero. The side vectors are `2 (φ - 1)^k E exp(i π j / 5)`.
+For every radius at least `√(79 - 46φ) < √(3 + φ)`, certify patches of both rhomb shapes with all
+vertices in the physical orbit of zero. The side vectors are `2 (φ - 1)^k E exp(i π j / 5)`.
 The certificates check each intermediate disk membership. Separately, in the two-layer graph of
 pulled-back centres, every closed walk of four edges repeats opposite vertices.
 -/

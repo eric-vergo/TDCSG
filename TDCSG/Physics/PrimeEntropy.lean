@@ -20,7 +20,6 @@ The Bell amplitude is invariant under each simultaneous physical translation.
 noncomputable section
 
 open Matrix TDCSG.PermutationWires
-open scoped Classical
 
 namespace TDCSG.Five.PrimeModes
 

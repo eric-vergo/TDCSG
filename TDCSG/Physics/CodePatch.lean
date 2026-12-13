@@ -95,8 +95,10 @@ def unpack (f : R → ℂ) (p : L × I) : ℂ :=
 
 variable [Fintype R]
 
+omit [DecidableEq R] in
 theorem unpack_isometry {f g : R → ℂ} (hf : P.Supported f) :
     overlap (h.unpack a f) (h.unpack a g) = overlap f g := by
+  classical
   let F := fun r => conj (f r) * g r
   calc
     _ = ∑ p, F (P.kept p) :=

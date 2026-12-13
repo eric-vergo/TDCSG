@@ -19,7 +19,6 @@ only to the squared norm of the state.
 -/
 
 open Matrix
-open scoped Classical
 
 noncomputable section
 
@@ -82,6 +81,7 @@ private theorem encode_read (hAB : Disjoint A B) (u : Configuration A)
         simp [portsAt, hx, h] at e
         simp [encode, configurationOfBits, writeBits, bitsBySource, hx, h, k, e.symm]
 
+open Classical in
 private theorem count_rows (hAB : Disjoint A B) (s : CutAddress f A B) :
     ∑ u : Configuration A, (if localValid f B u ∧ s = rowAddress f u then (1 : ℂ) else 0) =
       2 ^ (crossingSources f A A).card := by
@@ -96,6 +96,7 @@ private theorem count_rows (hAB : Disjoint A B) (s : CutAddress f A B) :
   obtain ⟨hv, hs⟩ := (Finset.mem_filter.mp hu).2
   rw [hs, encode_read hAB u hv]
 
+open Classical in
 private def basisCols (f : Equiv.Perm X) (A B : Finset X) :
     Matrix (Configuration A) (CutAddress f A B) ℂ :=
   Matrix.of fun u s ↦ if localValid f B u ∧ s = rowAddress f u then 1 else 0
@@ -103,6 +104,7 @@ private def basisCols (f : Equiv.Perm X) (A B : Finset X) :
 private theorem gram_cols (hAB : Disjoint A B) :
     (basisCols f A B)ᴴ * basisCols f A B =
       (2 ^ (crossingSources f A A).card : ℂ) • (1 : Matrix (CutAddress f A B) _ ℂ) := by
+  classical
   ext s t
   rw [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply]
   by_cases h : s = t
@@ -115,6 +117,7 @@ private theorem gram_cols (hAB : Disjoint A B) :
     · simp [basisCols, show t ≠ rowAddress f u from fun he ↦ h (hs.trans he.symm)]
     · simp [basisCols, hs]
 
+open Classical in
 private def basisRows (f : Equiv.Perm X) (A B : Finset X) :
     Matrix (CutAddress f A B) (Configuration B) ℂ :=
   Matrix.of fun s v ↦ if localValid f A v ∧ s = colAddress f v then 1 else 0
@@ -122,12 +125,13 @@ private def basisRows (f : Equiv.Perm X) (A B : Finset X) :
 private theorem gram_rows (hAB : Disjoint A B) :
     basisRows f A B * (basisRows f A B)ᴴ =
       (2 ^ (crossingSources f B B).card : ℂ) • (1 : Matrix (CutAddress f A B) _ ℂ) := by
+  classical
   ext s t
   have e := congrArg (fun M : Matrix (CutAddress f B A) _ ℂ ↦ M s.swap t.swap)
     (gram_cols (f := f) hAB.symm)
-  simp [Matrix.mul_apply, basisCols, basisRows, Matrix.one_apply, colAddress,
-    ← Prod.swap_eq_iff_eq_swap, apply_ite star] at e ⊢
-  exact e
+  simpa [Matrix.mul_apply, basisCols, basisRows, Matrix.one_apply, colAddress,
+    ← Prod.swap_eq_iff_eq_swap, apply_ite star] using e
+
 
 @[expose] public section
 

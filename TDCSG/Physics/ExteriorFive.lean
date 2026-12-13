@@ -38,7 +38,7 @@ theorem edge_difference (k : ℕ) :
   · exact ⟨3*k+1, 3*k, by rw [h, pow_succ]; ring⟩
 
 theorem program_five {p : ℕ → ℂ} (hp : p 0 = -1)
-    (h : ∀ k, ∃ d, p (k+1) = p k + edge d) : ∃ W, Programs 5 p W := by
+    (h : ∀ k, ∃ d, p (k + 1) = p k + edge d) : ∃ W, Programs 5 p W := by
   apply program (by decide) hp
   intro k
   obtain ⟨d, hd⟩ := h k
@@ -48,7 +48,7 @@ theorem program_five {p : ℕ → ℂ} (hp : p 0 = -1)
 /-- Applies in particular to any unbounded edge walk in a Penrose rhomb tiling
 placed at this scale and orientation, starting at the left centre. -/
 theorem five_cuts {r : ℝ} (hr : 0 < r) {p : ℕ → ℂ} (hp : p 0 = -1)
-    (h : ∀ k, ∃ d, p (k+1) = p k + edge d) (hu : ∀ B : ℝ, ∃ k, B < ‖p k‖) :
+    (h : ∀ k, ∃ d, p (k + 1) = p k + edge d) (hu : ∀ B : ℝ, ∃ k, B < ‖p k‖) :
     ∃ W, Programs 5 p W ∧ (Cuts 5 r W).Infinite := by
   obtain ⟨W, hw⟩ := program_five hp h
   exact ⟨W, hw, unbounded_cuts (by decide) hr hw hu⟩

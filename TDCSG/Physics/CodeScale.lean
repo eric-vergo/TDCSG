@@ -90,7 +90,8 @@ theorem Burst.unique [NeZero m] {S : Finset (Wire m)} {j t} (h : Burst S j t) :
   have hp (k : Fin m) : (b, q + carry r k) = (c, v + carry s k) :=
     six_necklace.separated (all_blocks h he k)
   have h0 := hp 0
-  simp [carry, not_le.mpr r.isLt, not_le.mpr s.isLt] at h0
+  simp only [Prod.mk.injEq, carry, Fin.val_zero, add_zero, ite_false,
+    not_le.mpr r.isLt, not_le.mpr s.isLt] at h0
   obtain ⟨rfl, rfl⟩ := h0
   have hrs : r = s := carry_injective (funext fun k =>
     add_left_cancel (congrArg Prod.snd (hp k)))

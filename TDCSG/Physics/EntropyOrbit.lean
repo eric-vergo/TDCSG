@@ -19,7 +19,6 @@ can give two bits even for a two-point window.
 @[expose] public section
 
 open TDCSG.PermutationWires
-open scoped Classical
 
 namespace TDCSG.CriticalRadius
 
@@ -84,6 +83,7 @@ namespace TDCSG.PermutationWires
 
 variable {X : Type*}
 
+open Classical in
 /-- Use membership in D after transport by g as the point label for the cut. -/
 noncomputable def transportedEntropy (f g : Equiv.Perm X) (s : Finset X) (D : Set X) : ℝ :=
   renyiTwo (tensor f (s.filter fun x ↦ g x ∈ D) (s.filter fun x ↦ g x ∉ D))
@@ -92,6 +92,7 @@ noncomputable def transportedEntropy (f g : Equiv.Perm X) (s : Finset X) (D : Se
 theorem transportedEntropy_eq (f g : Equiv.Perm X) (s : Finset X) (D : Set X) :
     transportedEntropy f g s D =
       transportedEntropy (g * f * g⁻¹) 1 (s.map g.toEmbedding) D := by
+  classical
   unfold transportedEntropy
   rw [Finset.filter_map, Finset.filter_map]
   symm
@@ -104,6 +105,7 @@ theorem transportedEntropy_eq (f g : Equiv.Perm X) (s : Finset X) (D : Set X) :
 theorem transportedEntropy_eq_zero (f g : Equiv.Perm X) (s : Finset X) (D : Set X)
     (h : ∀ x, g (f x) ∈ D ↔ g x ∈ D) :
     transportedEntropy f g s D = 0 := by
+  classical
   unfold transportedEntropy
   rw [renyiTwo_eq_sum _ (by simp [Finset.disjoint_left]; grind)]
   refine Finset.sum_eq_zero fun i hi ↦ Finset.sum_eq_zero fun j hj ↦ ?_
@@ -135,6 +137,7 @@ Right-disk membership separates them and counts the two opposite wires. -/
 theorem opposite_disk_two_bits :
     (↑({0, -2} : Finset ℂ) ⊆ orbit 2 2 1 1 0) ∧
       transportedEntropy (permA 2 1) 1 {0, -2} (rightDisk 1) = 2 := by
+  classical
   have h₁ : permA 2 1 0 = -2 := by
     rw [half_turn _ (by norm_num [leftDisk, Metric.mem_closedBall, leftCenter, dist_eq_norm]),
       sub_zero]
@@ -147,7 +150,7 @@ theorem opposite_disk_two_bits :
     norm_num [rightDisk, Metric.mem_closedBall, rightCenter, dist_eq_norm]
   constructor
   · intro x hx
-    simp at hx
+    simp only [Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl | rfl
     · exact mem_orbit_self ..
     · rw [← h₁]

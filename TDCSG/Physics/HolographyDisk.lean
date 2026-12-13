@@ -25,7 +25,6 @@ import TDCSG.Family.WordIsolation
 noncomputable section
 
 open TDCSG.Family TDCSG.CriticalRadius Metric
-open scoped Classical
 
 namespace TDCSG.Physics.Holography
 
@@ -34,6 +33,7 @@ abbrev Probe (n : ℕ) (r : ℝ) := GG n n r r × ({leftCenter, rightCenter} : S
 
 variable {n : ℕ} {r : ℝ}
 
+open Classical in
 /-- True records a negative spin sign. -/
 def reading (t : Probe n r) (z : ℂ) : Bool := decide (t ∈ diskTestSignature n r z)
 
@@ -87,13 +87,15 @@ theorem separating_bank {X : Type*} [Fintype X] (p : X ↪ ℂ)
     ∃ T : Finset (Probe n (criticalRadius n)), T.card ≤ Fintype.card X ^ 2 ∧
       Diagonal (bank T ∘ p) ∧
       (atlas (bank T ∘ p) (fun _ ↦ ())).rank = Fintype.card X := by
+  classical
   have h (a : X × X) : ∃ t : Probe n (criticalRadius n),
       reading t (p a.1) = reading t (p a.2) → a.1 = a.2 := by
     by_cases he : a.1 = a.2
     · exact ⟨(1, ⟨leftCenter, by simp⟩), fun _ ↦ he⟩
     obtain ⟨g, hg, c, hc, hx, hy⟩ := exists_separating_disk_test (hp a.1) (p.injective.ne he)
     refine ⟨(⟨g, hg⟩, ⟨c, hc⟩), ?_⟩
-    simp only [reading, diskTestSignature, Set.mem_ofPred_eq, hx, hy, decide_true, decide_false]; simp
+    simp only [reading, diskTestSignature, Set.mem_ofPred_eq, hx, hy, decide_true, decide_false]
+    simp
   choose t ht using h
   let T := Finset.univ.image t
   have hi : Function.Injective (bank T ∘ p) := by

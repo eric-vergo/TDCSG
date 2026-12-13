@@ -1,0 +1,43 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+-/
+module
+
+public import TDCSG.Physics.ApproxPatch
+public import TDCSG.Physics.ApproxScale
+public import TDCSG.Physics.Boundary
+public import TDCSG.Physics.BoundaryExact
+public import TDCSG.Physics.Cloud
+public import TDCSG.Physics.CloudGlobal
+public import TDCSG.Physics.Code
+public import TDCSG.Physics.CodeBasic
+public import TDCSG.Physics.CodeLimit
+public import TDCSG.Physics.CodePatch
+public import TDCSG.Physics.CodeScale
+public import TDCSG.Physics.Entropy
+public import TDCSG.Physics.EntropyGeometry
+public import TDCSG.Physics.EntropyOrbit
+public import TDCSG.Physics.Exterior
+public import TDCSG.Physics.ExteriorCuts
+public import TDCSG.Physics.ExteriorFive
+public import TDCSG.Physics.ExteriorInfinity
+public import TDCSG.Physics.ExteriorProgram
+public import TDCSG.Physics.Fibonacci
+public import TDCSG.Physics.FibonacciErasure
+public import TDCSG.Physics.Hidden
+public import TDCSG.Physics.HiddenBridge
+public import TDCSG.Physics.HiddenExterior
+public import TDCSG.Physics.HiddenWalk
+public import TDCSG.Physics.Holography
+public import TDCSG.Physics.HolographyCut
+public import TDCSG.Physics.HolographyDisk
+public import TDCSG.Physics.Lattice
+public import TDCSG.Physics.PrimeEntropy
+public import TDCSG.Physics.PrimeModes
+public import TDCSG.Physics.Rhomb
+public import TDCSG.Physics.Seven
+public import TDCSG.Physics.SpectralClock
+public import TDCSG.Physics.SpectralSpin
+public import TDCSG.Physics.SpinHolonomy
+public import TDCSG.Physics.SpinTransport

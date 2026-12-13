@@ -22,12 +22,12 @@ public import TDCSG.Tensor.Cut
 noncomputable section
 
 open TDCSG.Tensor
-open scoped Classical
 
 namespace TDCSG.Physics.Holography
 
 variable {X R E F : Type*} {D : F → Type*}
 
+open Classical in
 /-- Incidence matrix of pairs of readings. -/
 def incidence (A : X → R) (B : X → E) : Matrix R E ℂ :=
   Matrix.of fun a b ↦ if ∃ x, A x = a ∧ B x = b then 1 else 0
@@ -52,6 +52,7 @@ theorem rank_incidence [DecidableEq R] [Fintype X] [Fintype E] (A : X → R) {B 
   · have h := (incidence A B).rank_submatrix_le (fun a : S ↦ a.val) (fun a : S ↦ B (x a))
     rwa [he, Matrix.rank_one, Fintype.card_coe] at h
 
+open Classical in
 /-- Equal amplitudes on the image of the full register assignment. -/
 def placed (f : X → ∀ i, D i) (a : ∀ i, D i) : ℂ :=
   if ∃ x, f x = a then 1 else 0
@@ -82,11 +83,13 @@ theorem flatten_placed (f : X → ∀ i, D i) (U : Set F) :
 
 variable [Fintype F] [∀ i, Fintype (D i)]
 
+open Classical in
 theorem rank_placed [Fintype X] (f : X → ∀ i, D i) (U : Set F)
     (h : Function.Injective (restrict f Uᶜ)) :
     (flatten (placed f) U).rank = (Finset.univ.image (restrict f U)).card := by
   rw [flatten_placed, rank_incidence _ h]
 
+open Classical in
 /-- The two logical symbols disagree at this register. -/
 def differs (f : Bool → ∀ i, D i) (i : F) : Bool := decide (f false i ≠ f true i)
 
@@ -111,6 +114,7 @@ private theorem card_bool_image [DecidableEq R] (g : Bool → R) :
       cases i <;> cases j <;> first | rfl | exact (hn hij).elim | exact (hn hij.symm).elim
     simp [show (Finset.univ : Finset Bool) = {false, true} by decide, he]
 
+open Classical in
 theorem logRank_placed (f : Bool → ∀ i, D i) (hf : Function.Injective f) (U : Set F) :
     logRank (placed f) U = if Split (differs f) U true then 1 else 0 := by
   have hs : Split (differs f) U true ↔

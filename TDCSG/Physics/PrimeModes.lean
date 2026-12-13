@@ -68,7 +68,8 @@ theorem eval_iff (a : ZMod p) :
       simpa [h, ZMod.pow_card, sub_eq_zero] using he.symm
     · rintro rfl
       rw [cyclotomic_prime, eval_finsetSum]
-      simp
+      simp only [eval_pow, eval_X, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+        Nat.cast_ofNat, mul_one]
       exact_mod_cast (ZMod.natCast_eq_zero_iff 5 5).mpr dvd_rfl
   · rename_i h
     have : NeZero (5 : ZMod p) := ⟨by

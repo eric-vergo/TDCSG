@@ -172,7 +172,8 @@ private theorem spectrum_of_basis {A : Space →L[ℂ] Space} {z : ℂ} {k : ℤ
   rw [ContinuousLinearMap.spectrum_eq]
   exact (Module.End.hasEigenvalue_of_hasEigenvector (f := A.toLinearMap) (μ := z)
     (x := fourierBasis k)
-    ⟨Module.End.mem_eigenspace_iff.mpr h, (fourierBasis (T := 1)).orthonormal.ne_zero k⟩).mem_spectrum
+    ⟨Module.End.mem_eigenspace_iff.mpr h,
+      (fourierBasis (T := 1)).orthonormal.ne_zero k⟩).mem_spectrum
 
 theorem spin_spectrum : spectrum ℂ spin = Metric.sphere 0 1 := by
   apply Subset.antisymm (spectrum.subset_circle_of_unitary spin_unitary)

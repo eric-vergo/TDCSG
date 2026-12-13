@@ -78,7 +78,8 @@ theorem wide_unique [NeZero m] (j : Fin 12) (t : Fin m) (a : ℕ) :
     simp only [table, word, hul] at hh
     simpa only [shift, add_assoc, add_comm l] using hh
   have h0 := hp 0
-  simp [carry, not_le.mpr r.isLt, not_le.mpr s.isLt] at h0
+  simp only [Prod.mk.injEq, carry, Fin.val_zero, add_zero, ite_false,
+    not_le.mpr r.isLt, not_le.mpr s.isLt] at h0
   obtain ⟨rfl, rfl⟩ := h0
   have step : ∀ x y : Fin m, x < y → carry x ≠ carry y := by
     intro x y hxy e

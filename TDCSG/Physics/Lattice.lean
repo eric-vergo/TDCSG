@@ -157,8 +157,13 @@ theorem finite_seven (hw : IsPrimitiveRoot ω 7) (R B : ℝ) :
   have h₄ := mode_reflect hw a (show 3 + 4 = 7 from rfl)
   have h₅ := mode_reflect hw a (show 2 + 5 = 7 from rfl)
   have h₆ := mode_reflect hw a (show 1 + 6 = 7 from rfl)
-  fin_cases i <;> simp [v, h₄, h₅, h₆] <;>
-    first | exact Or.inl h₁ | exact Or.inr h₂ | exact Or.inr h₃
+  fin_cases i
+  · exact le_max_of_le_left h₁
+  · exact le_max_of_le_right h₂
+  · exact le_max_of_le_right h₃
+  · exact ((congrArg norm h₄).trans (Complex.norm_conj _)).le.trans (le_max_of_le_right h₃)
+  · exact ((congrArg norm h₅).trans (Complex.norm_conj _)).le.trans (le_max_of_le_right h₂)
+  · exact ((congrArg norm h₆).trans (Complex.norm_conj _)).le.trans (le_max_of_le_left h₁)
 
 /-- For orders eight and twelve, one additional complex plane suffices for the four
 power-basis coefficients. The internal exponents are three and five, respectively. -/
@@ -174,7 +179,11 @@ theorem finite_eight_twelve [NeZero n] (hw : IsPrimitiveRoot ω n) {k : ℕ}
   rintro a ⟨h₁, h₂⟩ i
   have h₃ := mode_reflect hw a (show k + (n - k) = n by omega)
   have h₄ := mode_reflect hw a (show 1 + (n - 1) = n by omega)
-  fin_cases i <;> simp [v, h₃, h₄] <;> first | exact Or.inl h₁ | exact Or.inr h₂
+  fin_cases i
+  · exact le_max_of_le_left h₁
+  · exact le_max_of_le_right h₂
+  · exact ((congrArg norm h₃).trans (Complex.norm_conj _)).le.trans (le_max_of_le_right h₂)
+  · exact ((congrArg norm h₄).trans (Complex.norm_conj _)).le.trans (le_max_of_le_left h₁)
 
 end Lattice
 

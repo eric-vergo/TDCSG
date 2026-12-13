@@ -132,7 +132,7 @@ def Programs (n : ℕ) (p : ℕ → ℂ) (W : ℕ → List Letter) : Prop :=
 
 /-- One coherent sequence of finite words programs the whole path. -/
 theorem program (hn : 0 < n) {p : ℕ → ℂ} (hp : p 0 = -1)
-    (h : ∀ k, ∃ i j : ℕ, p (k+1) = p k + 2 * (zeta n ^ i - zeta n ^ j)) :
+    (h : ∀ k, ∃ i j : ℕ, p (k + 1) = p k + 2 * (zeta n ^ i - zeta n ^ j)) :
     ∃ W, Programs n p W := by
   choose i j he using h
   choose u v huv using fun (k : ℕ) (w : List Letter) ↦ macrostep hn w (i k) (j k)
