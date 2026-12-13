@@ -130,21 +130,22 @@ private theorem slice_height_sq_lt {p V z : ℂ} (hV : ‖V‖ = 1) {r : ℝ}
   rw [Complex.sq_norm, normSq_apply] at hs
   nlinarith only [hs, sq_nonneg ((z - p) / V).re]
 
-/-- At the critical radius, a rational convex combination of positive half-widths at
-heights approached arbitrarily close to the boundary has positive algebraic value. -/
-theorem exists_pos_isAlgebraic_convex_boundary_slice_width_of_parallel_slices {n : ℕ} (hn : n ≠ 0)
+/-- A weakly inward deformation of all positive boundary widths fixes a boundary slice
+on the nonnegative side of each transverse direction. Otherwise a common small transverse
+shift would place the surviving component inside a strictly smaller disk. -/
+theorem exists_boundary_slice_of_weakInward {n : ℕ} (hn : n ≠ 0)
     {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
     (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
     (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
     (hstep : ∀ i, ∃ k : ℕ,
       exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
-    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
-    ∃ (S : Finset ℝ) (q : ℝ → ℚ),
-      (∀ y ∈ S, y ∈ boundarySliceHeights (criticalRadius n) p V a ∧ y ^ 2 < criticalRadius n ^ 2) ∧
-      (∀ y, 0 ≤ q y) ∧ ∑ y ∈ S, q y = 1 ∧
-      0 < ∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2) ∧
-      IsAlgebraic ℚ (∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2)) := by
-  classical
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite)
+    (D : ℝ →ₗ[ℚ] ℝ) (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0)
+    (hD : ∀ y ∈ boundarySliceHeights (criticalRadius n) p V a, y ^ 2 < criticalRadius n ^ 2 →
+      D (√(criticalRadius n ^ 2 - y ^ 2)) ≤ 0) (σ : ℝ) :
+    ∃ y ∈ boundarySliceHeights (criticalRadius n) p V a, y ^ 2 < criticalRadius n ^ 2 ∧
+      D (√(criticalRadius n ^ 2 - y ^ 2)) = 0 ∧ 0 ≤ σ * y := by
+  by_contra! hsign
   let r := criticalRadius n
   have hVa := isAlgebraic_direction_of_parallel_slices hn hV hinf hcenter hstep hf
   obtain ⟨δ, hδ, N, hN⟩ := exists_uniform_slack_tail hf r
@@ -188,76 +189,88 @@ theorem exists_pos_isAlgebraic_convex_boundary_slice_width_of_parallel_slices {n
     rw [← heq]
     exact hN j hj (by simpa only [heq] using hi)
   have heheight (i : ℕ) : y i ^ 2 < r ^ 2 := slice_height_sq_lt hV (heactive i)
+  let b (z : ℝ) := √(r ^ 2 - z ^ 2)
+  -- Noncontact slices have room for strictly narrower rational bounds, which stay fixed.
+  have hchoose (z : ℝ) : ∃ w, z ∈ range y →
+      w ≤ b z ∧ D w ≤ 0 ∧ (w = b z → z ∈ boundarySliceHeights r p V a) ∧
+        ∀ i, y i = z → |((e i - p) / V).re| ≤ w := by
+    by_cases hz : z ∈ range y
+    · obtain ⟨j, hj⟩ := hz
+      by_cases hzb : z ∈ boundarySliceHeights r p V a
+      · refine ⟨b z, fun _ ↦ ⟨le_rfl, hD z hzb (hj ▸ heheight j), fun _ ↦ hzb, fun i hi ↦ ?_⟩⟩
+        exact hi ▸ abs_re_div_le_slice_halfWidth hV (heactive i).le
+      · have hsmall (i : ℕ) (hi : y i = z) : dist p (e i) ≤ r - δ :=
+          hesmall i (hi.symm ▸ hzb)
+        have hr' : 0 ≤ r - δ := dist_nonneg.trans (hsmall j hj)
+        have hs : (r - δ) ^ 2 < r ^ 2 :=
+          (sq_lt_sq₀ hr' (dist_nonneg.trans (hactive 0))).2 (sub_lt_self r hδ)
+        have hzs : z ^ 2 ≤ (r - δ) ^ 2 := by
+          rw [← hj]
+          exact (le_add_of_nonneg_left (sq_nonneg _)).trans
+            (sq_re_add_sq_im_div_le_of_dist_le hV (hsmall j hj))
+        let b' := √((r - δ) ^ 2 - z ^ 2)
+        have hlt : b' < b z := Real.sqrt_lt_sqrt (sub_nonneg.mpr hzs) (sub_lt_sub_right hs _)
+        obtain ⟨q, hq₀, hq₁⟩ := exists_rat_btwn hlt
+        refine ⟨q, fun _ ↦ ⟨hq₁.le, (hD₀ _ (isAlgebraic_ratCast ℚ q)).le,
+          fun he ↦ (hq₁.ne he).elim, fun i hi ↦ ?_⟩⟩
+        refine le_trans ?_ hq₀.le
+        change |((e i - p) / V).re| ≤ √((r - δ) ^ 2 - z ^ 2)
+        rw [← hi]
+        exact abs_re_div_le_slice_halfWidth hV (hsmall i hi)
+    · exact ⟨0, fun h ↦ (hz h).elim⟩
+  choose width hwidth using hchoose
+  obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, -, hcent, hlo, hhi, halg, hswitch,
+      u, hu, -⟩ := exists_slice_interval_system_of_le_width hn hV heinf hfcenter
+        (fun i ↦ (heactive i).le) (fun i ↦ hstep' (M + i)) hef width
+        (fun i ↦ (hwidth (y i) (mem_range_self i)).2.2.2 i rfl)
+  have hheight' (i : ι) : height i ∈ range y := by
+    obtain ⟨j, hj⟩ := hheight i
+    exact ⟨j, hj.symm⟩
+  have hlt (i : ι) : height i ^ 2 < r ^ 2 := by
+    obtain ⟨j, hj⟩ := hheight i
+    exact hj.symm ▸ heheight j
+  have hin : G.WeakInward D := by
+    refine ⟨hD₀, fun i ↦ ?_, fun i ↦ ?_⟩
+    · rw [hlo, map_neg]
+      exact neg_nonneg.mpr (hwidth (height i) (hheight' i)).2.1
+    · rw [hhi]
+      exact (hwidth (height i) (hheight' i)).2.1
+  refine (lt_irrefl _) (G.criticalRadius_lt_of_weakInward_slices hin (halg hVa)
+    (dist_nonneg.trans (hactive 0)) hV height center width hlt hcent
+    (fun i ↦ (hwidth (height i) (hheight' i)).1) hlo hhi hswitch (σ := σ) ?_ ⟨u, hu⟩)
+  intro i hi heq
+  exact hsign (height i) ((hwidth (height i) (hheight' i)).2.2.1 heq) (hlt i) (heq ▸ hi)
+
+/-- At the critical radius, a rational convex combination of positive half-widths at
+heights approached arbitrarily close to the boundary has positive algebraic value. -/
+theorem exists_pos_isAlgebraic_convex_boundary_slice_width_of_parallel_slices {n : ℕ} (hn : n ≠ 0)
+    {p V : ℂ} (hV : ‖V‖ = 1) {a c : ℕ → ℂ} (hinf : (range a).Infinite)
+    (hcenter : ∀ i, c i ∈ ({leftCenter, rightCenter} : Set ℂ))
+    (hactive : ∀ i, dist p (a i) ≤ criticalRadius n)
+    (hstep : ∀ i, ∃ k : ℕ,
+      exp (-(2 * π * I / n)) ^ k * (a (i + 1) - a i) = c (i + 1) - c i)
+    (hf : (range fun i ↦ ((a i - p) / V).im).Finite) :
+    ∃ (S : Finset ℝ) (q : ℝ → ℚ),
+      (∀ y ∈ S, y ∈ boundarySliceHeights (criticalRadius n) p V a ∧ y ^ 2 < criticalRadius n ^ 2) ∧
+      (∀ y, 0 ≤ q y) ∧ ∑ y ∈ S, q y = 1 ∧
+      0 < ∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2) ∧
+      IsAlgebraic ℚ (∑ y ∈ S, (q y : ℝ) * √(criticalRadius n ^ 2 - y ^ 2)) := by
+  classical
+  let r := criticalRadius n
   let T := {y | y ∈ boundarySliceHeights r p V a ∧ y ^ 2 < r ^ 2}
   have hT : T.Finite := hf.subset fun _ hy ↦ (boundarySliceHeights_subset_recurrentSliceHeights
     hy.1).exists
-  have hTne : T.Nonempty := by
-    by_contra h
-    have hsmall (i : ℕ) : dist p (e i) ≤ r - δ :=
-      hesmall i fun hi ↦ h ⟨y i, hi, heheight i⟩
-    have hinfSmall := (infinite_GG_iff_exists_infinite_switch_walk hn).2
-      ⟨p, e, f, heinf, hfcenter, hsmall, fun i ↦ hstep' (M + i)⟩
-    exact (sub_lt_self r hδ).not_ge (criticalRadius_le hinfSmall)
-  obtain ⟨z₀, hz₀⟩ := hTne
   let S := hT.toFinset
-  let z₁ : S := ⟨z₀, hT.mem_toFinset.mpr hz₀⟩
   let b (z : ℝ) := √(r ^ 2 - z ^ 2)
   have hbpos (z : S) : 0 < b z :=
     Real.sqrt_pos.mpr (sub_pos.mpr (hT.mem_toFinset.mp z.property).2)
   have hno (D : ℝ →ₗ[ℚ] ℝ) (hD₀ : ∀ x, IsAlgebraic ℚ x → D x = 0)
       (hD : ∀ z : S, D (b z) < 0) : False := by
-    -- The noncontact slices have unused room. Give their narrower bounds the velocity
-    -- of a boundary half-width by choosing rational translates of that half-width.
-    have hchoose (z : ℝ) : ∃ w, z ∈ range y →
-        w ≤ b z ∧ D w < 0 ∧ ∀ i, y i = z → |((e i - p) / V).re| ≤ w := by
-      by_cases hz : z ∈ range y
-      · obtain ⟨j, hj⟩ := hz
-        by_cases hzb : z ∈ boundarySliceHeights r p V a
-        · have hzT : z ∈ T := ⟨hzb, hj ▸ heheight j⟩
-          refine ⟨b z, fun _ ↦ ⟨le_rfl, hD ⟨z, hT.mem_toFinset.mpr hzT⟩, fun i hi ↦ ?_⟩⟩
-          exact hi ▸ abs_re_div_le_slice_halfWidth hV (heactive i).le
-        · have hsmall (i : ℕ) (hi : y i = z) : dist p (e i) ≤ r - δ :=
-            hesmall i (hi.symm ▸ hzb)
-          have hr' : 0 ≤ r - δ := dist_nonneg.trans (hsmall j hj)
-          have hs : (r - δ) ^ 2 < r ^ 2 :=
-            (sq_lt_sq₀ hr' (dist_nonneg.trans (hactive 0))).2 (sub_lt_self r hδ)
-          have hzs : z ^ 2 ≤ (r - δ) ^ 2 := by
-            rw [← hj]
-            exact (le_add_of_nonneg_left (sq_nonneg _)).trans
-              (sq_re_add_sq_im_div_le_of_dist_le hV (hsmall j hj))
-          let b' := √((r - δ) ^ 2 - z ^ 2)
-          have hlt : b' < b z := Real.sqrt_lt_sqrt (sub_nonneg.mpr hzs) (sub_lt_sub_right hs _)
-          obtain ⟨q, hq₀, hq₁⟩ := exists_rat_btwn (sub_lt_sub_right hlt (b z₀))
-          refine ⟨b z₀ + (q : ℝ), fun _ ↦ ⟨by linarith only [hq₁], ?_, fun i hi ↦ ?_⟩⟩
-          · rw [map_add, hD₀ _ (isAlgebraic_ratCast ℚ q), add_zero]
-            exact hD z₁
-          · have hw : |((e i - p) / V).re| ≤ b' := by
-              change |((e i - p) / V).re| ≤ √((r - δ) ^ 2 - z ^ 2)
-              rw [← hi]
-              exact abs_re_div_le_slice_halfWidth hV (hsmall i hi)
-            exact hw.trans (by linarith only [hq₀])
-      · exact ⟨0, fun h ↦ (hz h).elim⟩
-    choose width hwidth using hchoose
-    obtain ⟨ι, κ, hι, hκ, G, height, center, hheight, -, hcent, hlo, hhi, halg, hswitch,
-        u, hu, -⟩ := exists_slice_interval_system_of_le_width hn hV heinf hfcenter
-          (fun i ↦ (heactive i).le) (fun i ↦ hstep' (M + i)) hef width
-          (fun i ↦ (hwidth (y i) (mem_range_self i)).2.2 i rfl)
-    have hheight' (i : ι) : height i ∈ range y := by
-      obtain ⟨j, hj⟩ := hheight i
-      exact ⟨j, hj.symm⟩
-    have hlt (i : ι) : height i ^ 2 < r ^ 2 := by
-      obtain ⟨j, hj⟩ := hheight i
-      exact hj.symm ▸ heheight j
-    have hin : G.Inward D := by
-      refine ⟨hD₀, fun i ↦ ?_, fun i ↦ ?_⟩
-      · rw [hlo, map_neg]
-        exact neg_pos.mpr (hwidth (height i) (hheight' i)).2.1
-      · rw [hhi]
-        exact (hwidth (height i) (hheight' i)).2.1
-    obtain ⟨t, ht, v, hv⟩ := G.exists_pos_infinite_component_of_inward hin (halg hVa) ⟨u, hu⟩
-    exact (lt_irrefl _) (G.criticalRadius_lt_of_eroded_slices (dist_nonneg.trans (hactive 0))
-      hV height center width hlt hcent (fun i ↦ (hwidth (height i) (hheight' i)).1)
-      hlo hhi hswitch ht hv)
+    have hneg (z : ℝ) (hz : z ∈ T) : D (b z) < 0 :=
+      hD ⟨z, hT.mem_toFinset.mpr hz⟩
+    obtain ⟨z, hz, hlt, heq, -⟩ := exists_boundary_slice_of_weakInward hn hV hinf
+      hcenter hactive hstep hf D hD₀ (fun z hz hlt ↦ (hneg z ⟨hz, hlt⟩).le) 0
+    exact (hneg z ⟨hz, hlt⟩).ne heq
   obtain ⟨q, hq, hsum, hval, halg⟩ :=
     IntervalSystem.exists_pos_isAlgebraic_convex_combination_of_no_inward_velocity
       (fun z : S ↦ b z) hbpos hno

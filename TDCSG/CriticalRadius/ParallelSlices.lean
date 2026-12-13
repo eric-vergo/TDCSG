@@ -6,6 +6,7 @@ module
 
 public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.IntervalClosure
+public import TDCSG.CriticalRadius.IntervalInwardPersistence
 public import TDCSG.CriticalRadius.LineContacts
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.ForMathlib.RadicalVelocity
@@ -35,30 +36,23 @@ namespace TDCSG.CriticalRadius
 open Complex Equiv IntermediateField Relation Set
 open scoped Real
 
-/-- Moving the endpoints inward by positive `t` places all active slices in a smaller disk. -/
-private theorem exists_lt_radius_of_shrunken_slices {ι : Type*} [Finite ι] [Nonempty ι]
-    (y : ι → ℝ) {r t : ℝ} (hr : 0 ≤ r) (ht : 0 < t) (hy : ∀ i, y i ^ 2 < r ^ 2) :
-    ∃ s < r, ∀ i x, |x| ≤ √(r ^ 2 - y i ^ 2) - t → ‖linePoint x (y i)‖ ≤ s := by
+/-- Finitely many windows whose closed endpoints lie strictly inside a disk fit in a
+smaller disk. Negative half-widths give empty windows. -/
+private theorem exists_lt_radius_of_small_slices {ι : Type*} [Finite ι] [Nonempty ι]
+    (y w : ι → ℝ) {r : ℝ} (hr : 0 ≤ r)
+    (hsmall : ∀ i, (max 0 (w i)) ^ 2 + y i ^ 2 < r ^ 2) :
+    ∃ s < r, ∀ i x, |x| ≤ w i → ‖linePoint x (y i)‖ ≤ s := by
   classical
   let := Fintype.ofFinite ι
-  let b (i : ι) := √(r ^ 2 - y i ^ 2)
-  let w (i : ι) := max 0 (b i - t)
-  let radius (i : ι) := √(w i ^ 2 + y i ^ 2)
-  have hw (i : ι) : 0 ≤ w i := le_max_left _ _
-  have hb (i : ι) : 0 < b i := Real.sqrt_pos.2 (sub_pos.2 (hy i))
-  have hsq (i : ι) : b i ^ 2 = r ^ 2 - y i ^ 2 := Real.sq_sqrt (sub_nonneg.2 (hy i).le)
+  let radius (i : ι) := √((max 0 (w i)) ^ 2 + y i ^ 2)
   have hradius (i : ι) : 0 ≤ radius i := Real.sqrt_nonneg _
-  have hradius_sq (i : ι) : radius i ^ 2 = w i ^ 2 + y i ^ 2 :=
+  have hradius_sq (i : ι) : radius i ^ 2 = (max 0 (w i)) ^ 2 + y i ^ 2 :=
     Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))
   obtain ⟨j, _, hj⟩ := Finset.exists_max_image (Finset.univ : Finset ι) radius Finset.univ_nonempty
   refine ⟨radius j, ?_, fun i x hx ↦ ?_⟩
-  · have hlt := (sq_lt_sq₀ (hw j) (hb j).le).2
-      (max_lt (hb j) (sub_lt_self _ ht) : w j < b j)
-    apply (sq_lt_sq₀ (hradius j) hr).1
-    rw [hradius_sq]
-    linarith [hsq j]
+  · exact (sq_lt_sq₀ (hradius j) hr).mp ((hradius_sq j).trans_lt (hsmall j))
   · refine le_trans ?_ (hj i (Finset.mem_univ _))
-    have hx' := (sq_le_sq₀ (abs_nonneg x) (hw i)).2 (hx.trans (le_max_right _ _))
+    have hx' := (sq_le_sq₀ (abs_nonneg x) (le_max_left 0 (w i))).2 (hx.trans (le_max_right _ _))
     rw [sq_abs] at hx'
     apply (sq_le_sq₀ (norm_nonneg _) (hradius i)).1
     rw [← dist_zero_right, dist_linePoint_sq, zero_re, zero_im, sub_zero, sub_zero, hradius_sq]
@@ -359,6 +353,39 @@ theorem exists_segment_subset_closure_orbit_of_parallel_slices {n : ℕ} {r : �
   rw [heval, ← show eval v = c 0 + (p - a 0) from hv₀]
   exact hline (hIcc hx)
 
+/-- An infinite slice component with all its windows inside a smaller disk gives an
+infinite physical orbit there. -/
+private theorem IntervalSystem.criticalRadius_lt_of_small_slices {ι κ : Type*} [Finite ι]
+    (G : IntervalSystem ι κ) {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
+    (hV : ‖V‖ = 1) (height : ι → ℝ) (center : ι → ℂ) (w : ι → ℝ)
+    (hcent : ∀ i, center i ∈ CosetWalk.DiskCenter)
+    (hsmall : ∀ i, (max 0 (w i)) ^ 2 + height i ^ 2 < r ^ 2)
+    (hswitch : ∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
+      (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
+        center (G.dst e) - center (G.src e))
+    {t : ℝ} (hbound : ∀ v, G.Active t v → |v.2| ≤ w v.1)
+    {u : ι × ℝ} (hcomp : (G.comp (G.edges t) u).Infinite) : criticalRadius n < r := by
+  have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
+  let : Nonempty ι := ⟨u.1⟩
+  obtain ⟨s, hs, hnorm⟩ := exists_lt_radius_of_small_slices height w hr hsmall
+  let geom := sliceGeometry V height
+  have hdist (v : ι × ℝ) (hv : G.Active t v) : dist 0 (geom v) ≤ s := by
+    rw [dist_zero_left, show geom v = V * linePoint v.2 (height v.1) from rfl,
+      norm_mul, hV, one_mul]
+    exact hnorm _ _ (hbound v hv)
+  let eval (v : ι × ℝ) := center v.1 - geom v
+  refine (criticalRadius_le
+    (infinite_GG_of_infinite_slice_component G hcomp eval ?_ ?_)).trans_lt hs
+  · intro i x y h
+    have he : center i - V * linePoint x (height i) = center i - V * linePoint y (height i) := h
+    simpa only [linePoint_re] using
+      congrArg Complex.re (mul_left_cancel₀ hV₀ (sub_right_inj.mp he))
+  · rintro ⟨e, z⟩ hw
+    obtain ⟨k, hk⟩ := hswitch e
+    simpa only [eval, IntervalSystem.left, IntervalSystem.right, zero_sub, sub_eq_add_neg, zero_add]
+      using CosetWalk.switch_eval_mem_orbit (p := 0) (hcent (G.src e)) (hcent (G.dst e))
+        (hdist _ hw.1) (hdist _ hw.2) (hk z)
+
 /-- An infinite component in the positively eroded slice windows gives an infinite orbit
 at a smaller radius. -/
 theorem IntervalSystem.criticalRadius_lt_of_eroded_slices {ι κ : Type*} [Finite ι]
@@ -372,30 +399,82 @@ theorem IntervalSystem.criticalRadius_lt_of_eroded_slices {ι κ : Type*} [Finit
         center (G.dst e) - center (G.src e))
     {t : ℝ} (ht : 0 < t) {u : ι × ℝ} (hcomp : (G.comp (G.edges t) u).Infinite) :
     criticalRadius n < r := by
-  have hV₀ : V ≠ 0 := norm_ne_zero_iff.mp (hV.trans_ne one_ne_zero)
-  let : Nonempty ι := ⟨u.1⟩
-  -- At positive time the windows fit in one strictly smaller disk.
-  obtain ⟨s, hs, hnorm⟩ := exists_lt_radius_of_shrunken_slices height hr ht hlt
-  let geom := sliceGeometry V height
-  have hsmall (w : ι × ℝ) (hw : G.Active t w) : dist 0 (geom w) ≤ s := by
-    rw [dist_zero_left, show geom w = V * linePoint w.2 (height w.1) from rfl,
-      norm_mul, hV, one_mul]
-    apply hnorm
-    rw [IntervalSystem.Active, hlo, hhi] at hw
-    exact (abs_le.mpr ⟨by linarith only [hw.1], hw.2⟩).trans
-      (sub_le_sub_right (hwidth w.1) _)
-  let eval (w : ι × ℝ) := center w.1 - geom w
-  refine (criticalRadius_le
-    (infinite_GG_of_infinite_slice_component G hcomp eval ?_ ?_)).trans_lt hs
-  · intro i x y h
-    have he : center i - V * linePoint x (height i) = center i - V * linePoint y (height i) := h
-    simpa only [linePoint_re] using
-      congrArg Complex.re (mul_left_cancel₀ hV₀ (sub_right_inj.mp he))
-  · rintro ⟨e, z⟩ hw
+  refine G.criticalRadius_lt_of_small_slices hr hV height center
+    (fun i ↦ √(r ^ 2 - height i ^ 2) - t) hcent ?_ hswitch ?_ hcomp
+  · intro i
+    have hb := Real.sqrt_pos.mpr (sub_pos.mpr (hlt i))
+    have hsq := (sq_lt_sq₀ (le_max_left 0 _) hb.le).mpr (max_lt hb (sub_lt_self _ ht))
+    rw [Real.sq_sqrt (sub_nonneg.mpr (hlt i).le)] at hsq
+    exact lt_sub_iff_add_lt.mp hsq
+  · intro v hv
+    rw [IntervalSystem.Active, hlo, hhi] at hv
+    exact (abs_le.mpr ⟨by linarith only [hv.1], hv.2⟩).trans
+      (sub_le_sub_right (hwidth v.1) _)
+
+open Filter Topology in
+/-- A small transverse shift moves a window strictly inside the disk if it already has
+slack, or if the shift points inward at a saturated endpoint. -/
+private theorem eventually_shifted_slice_lt {w y r σ : ℝ} (hy : y ^ 2 < r ^ 2)
+    (hw : w ≤ √(r ^ 2 - y ^ 2)) (hsign : w = √(r ^ 2 - y ^ 2) → σ * y < 0) :
+    ∀ᶠ δ in 𝓝[>] (0 : ℝ), (max 0 w) ^ 2 + (y + δ * σ) ^ 2 < r ^ 2 := by
+  have hb := Real.sqrt_pos.mpr (sub_pos.mpr hy)
+  rcases hw.lt_or_eq with hlt | heq
+  · have hs := (sq_lt_sq₀ (le_max_left 0 w) hb.le).mpr (max_lt hb hlt)
+    rw [Real.sq_sqrt (sub_nonneg.mpr hy.le)] at hs
+    have hc : ContinuousAt (fun δ ↦ (max 0 w) ^ 2 + (y + δ * σ) ^ 2) (0 : ℝ) := by fun_prop
+    exact (hc.eventually_lt continuousAt_const
+      (by simpa using lt_sub_iff_add_lt.mp hs)).filter_mono nhdsWithin_le_nhds
+  · have hc : ContinuousAt (fun δ ↦ 2 * (σ * y) + δ * σ ^ 2) (0 : ℝ) := by fun_prop
+    have hneg : ∀ᶠ δ in 𝓝 (0 : ℝ), 2 * (σ * y) + δ * σ ^ 2 < 0 :=
+      hc.eventually_lt continuousAt_const
+        (by simpa using mul_neg_of_pos_of_neg zero_lt_two (hsign heq))
+    filter_upwards [hneg.filter_mono nhdsWithin_le_nhds, eventually_mem_nhdsWithin] with δ hδ hpos
+    rw [heq, max_eq_right hb.le, Real.sq_sqrt (sub_nonneg.mpr hy.le)]
+    linear_combination mul_neg_of_pos_of_neg (show 0 < δ from hpos) hδ
+
+open Filter Topology in
+/-- Weakly inward motion suffices if a single transverse shift points inward on every
+stationary slice whose endpoints already reach the circle. -/
+theorem IntervalSystem.criticalRadius_lt_of_weakInward_slices {ι κ : Type*} [Finite ι] [Finite κ]
+    (G : IntervalSystem ι κ) {D : ℝ →ₗ[ℚ] ℝ} (hD : G.WeakInward D)
+    (halg : ∀ e, IsAlgebraic ℚ (G.shift e))
+    {n : ℕ} {r : ℝ} (hr : 0 ≤ r) {V : ℂ}
+    (hV : ‖V‖ = 1) (height : ι → ℝ) (center : ι → ℂ) (width : ℝ → ℝ)
+    (hlt : ∀ i, height i ^ 2 < r ^ 2) (hcent : ∀ i, center i ∈ CosetWalk.DiskCenter)
+    (hwidth : ∀ i, width (height i) ≤ √(r ^ 2 - height i ^ 2))
+    (hlo : G.lo = fun i ↦ -width (height i)) (hhi : G.hi = fun i ↦ width (height i))
+    (hswitch : ∀ e, ∃ k : ℕ, ∀ z : ℝ, exp (-(2 * π * I / n)) ^ k *
+      (sliceGeometry V height (G.right (e, z)) - sliceGeometry V height (G.left (e, z))) =
+        center (G.dst e) - center (G.src e))
+    {σ : ℝ} (hsign : ∀ i, D (width (height i)) = 0 → width (height i) = √(r ^ 2 - height i ^ 2) →
+      σ * height i < 0)
+    (hinf : ∃ u, (G.comp (G.edges 0) u).Infinite) : criticalRadius n < r := by
+  obtain ⟨t, ht, u, hu⟩ := G.exists_pos_infinite_component_of_weakInward hD halg hinf
+  let w (i : ι) := width (height i) + t * D (width (height i))
+  have hsmall : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ i, (max 0 (w i)) ^ 2 + (height i + δ * σ) ^ 2 < r ^ 2 := by
+    refine eventually_all.mpr fun i ↦ ?_
+    have hle : w i ≤ width (height i) := add_le_of_nonpos_right
+      (mul_nonpos_of_nonneg_of_nonpos ht.le (by simpa only [hhi] using hD.hi i))
+    refine eventually_shifted_slice_lt (hlt i) (hle.trans (hwidth i)) fun heq ↦ ?_
+    have he : w i = width (height i) := hle.antisymm (heq ▸ hwidth i)
+    exact hsign i ((mul_eq_zero.mp (add_eq_left.mp he)).resolve_left ht.ne') (he.symm.trans heq)
+  obtain ⟨δ, hδ⟩ := hsmall.exists
+  let y (i : ι) := height i + δ * σ
+  refine (G.deform D t).criticalRadius_lt_of_small_slices hr hV y center w hcent hδ ?_ ?_ hu
+  · -- The same shift on both sides of a switch cancels.
+    have hgeom (v : ι × ℝ) :
+        sliceGeometry V y v = sliceGeometry V height v + V * (δ * σ : ℝ) * I := by
+      simp only [sliceGeometry, y, linePoint, ofReal_add]
+      ring
+    intro e
     obtain ⟨k, hk⟩ := hswitch e
-    simpa only [eval, IntervalSystem.left, IntervalSystem.right, zero_sub, sub_eq_add_neg, zero_add]
-      using CosetWalk.switch_eval_mem_orbit (p := 0) (hcent (G.src e)) (hcent (G.dst e))
-        (hsmall _ hw.1) (hsmall _ hw.2) (hk z)
+    refine ⟨k, fun x ↦ ?_⟩
+    rw [hgeom, hgeom, add_sub_add_right_eq_sub]
+    exact hk x
+  · intro v hv
+    simp only [IntervalSystem.Active, IntervalSystem.deform, hlo, hhi, map_neg, mul_neg,
+      ← neg_add, add_zero, sub_zero] at hv
+    exact abs_le.mpr hv
 
 /-- If every slice of an infinite interval component can move inward at unit speed by a
 rational-linear velocity, the switch equations give an infinite orbit at a smaller radius. -/
