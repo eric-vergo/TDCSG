@@ -219,5 +219,81 @@ reachable endpoints within distance $|v|+|w|+|d|$ of $x$. The
 Its centres lie in finitely many cosets of $H$, which
 [forces algebraicity](../TDCSG/CriticalRadius/LineWalk.lean).
 
+## Three disjoint arms in the limits of a preferred ray
+
+If the critical radius is transcendental, the [limits of every
+preferred critical ray contain a tripod](../TDCSG/CriticalRadius/PreferredTripod.lean).
+There is a two-sided path $x$ and a ray $y$ with $x_0=y_0$ such that
+$x_t\ne y_k$ for every $t\in\mathbb Z$ and every $k>0$. Here the
+vertices are labelled states. Every forward tail of $x$ and the ray
+$y$ itself are limits of arbitrarily late shifts. This conclusion also
+holds inside the limit set of any late-shift limit of the preferred
+ray. As with preferred comparison, the allowed centres can be the
+whole plane or finitely many parallel lines.
+
+### A long shared prefix and a last meeting
+
+Work on a recurrent limit. Fix a block length $L$. Two blocks match
+if their labels agree and their centres differ by one translation at
+all positions from $0$ through $L$. Suppose there is a bound $M$ such
+that every pair matching by a sufficiently small translation can advance
+by between $1$ and $M$ steps on each side to another matching pair with
+the same translation. The two advances can differ. For one fixed $L$, this
+[bounded synchronization forces algebraicity](../TDCSG/CriticalRadius/BlockSync.lean).
+
+Indeed, start with a pair matching through step $L+M+1$. Advance
+until the first path reaches or passes a given visit to a regular patch.
+The patch comparison supplies a partner for that visit on the second
+path. Continue until the first path crosses the start of
+a later copy of the original longer pair. Recurrence bounds the wait for
+this copy, and the overshoot is at most $M$. At that position the
+longer match specifies the partner on the second path by injectivity.
+This bounds the lag at the patch visit for the chosen translation.
+Applying this to three small translations gives the coset argument above.
+
+Under transcendence, for each $N$ take a matching pair at distance
+less than $1/(N+1)$ with no such advances bounded by $N$. A simultaneous
+limit gives two rays agreeing through step $L$. Recurrence makes both
+limits of arbitrarily late shifts. They have no common block of $L$
+steps starting at positive indices on the two rays, even at different
+indices. Such a block would lift to bounded advances on the approximating
+pairs because displacements and labels on each fixed window eventually
+agree exactly with their limits.
+
+Only finitely many labelled states can be common to these rays. Each
+ray has [finitely many centres on the boundary](../TDCSG/CriticalRadius/SyncPatch.lean),
+and each centre carries at most two labels. Infinitely many meetings
+would give two meetings in the same order beyond all boundary visits
+and more than $L$ steps apart on both rays. Preferred comparison would
+identify the intervening blocks, giving the forbidden common block.
+
+Take the last meeting **along the second ray**. Its index is at least
+$L$ on each ray by their shared prefix and injectivity. The second ray
+after this meeting misses the entire first ray. As $L$ grows, move
+the origins to these meetings and [pass to a simultaneous
+limit](../TDCSG/CriticalRadius/TripodLimit.lean). The first path gains an
+infinite past. At fixed signed lags, only finitely many relative
+positions and labels are possible, so the disjointness persists.
+
+### Three dense arms
+
+[Reversing the past](../TDCSG/CriticalRadius/TripodBranches.lean) now
+gives three switch rays from the same root with pairwise disjoint
+positive tails. At prime-power orders the positive tails are disjoint
+even after forgetting the labels. For order seven the root lies in the
+open active disk, since a boundary state admits at most two neighbours.
+
+On a recurrent limit, **each of the three arms has the same closure
+of labelled states as that limit**, even after deleting any finite
+prefix. The [forward tails](../TDCSG/CriticalRadius/RayOrbitClosure.lean)
+inherit visits with bounded gaps. To treat the
+[reversed past](../TDCSG/CriticalRadius/PreferredTripod.lean), shrink
+any neighbourhood of a state in the closure to an open set whose
+closure stays inside the neighbourhood. Every window of some fixed
+length visits this smaller set on the recurrent ray. Visiting its
+closure in that window is a finite union of closed conditions, so it
+persists on every forward tail of $x$. End the window as far into the
+past as desired.
+
 The argument leaves open whether a transcendental critical radius can
 occur. It gives no uniform synchronization bound for a general ray.

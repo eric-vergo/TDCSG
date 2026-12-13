@@ -13,6 +13,7 @@ public import TDCSG.CriticalRadius.AsymmetricSlices
 public import TDCSG.CriticalRadius.Attainment
 public import TDCSG.CriticalRadius.BallCover
 public import TDCSG.CriticalRadius.Basic
+public import TDCSG.CriticalRadius.BlockSync
 public import TDCSG.CriticalRadius.BoundaryFreeOrbit
 public import TDCSG.CriticalRadius.BoundedCosets
 public import TDCSG.CriticalRadius.BoundedTransverseWalk
@@ -131,6 +132,7 @@ public import TDCSG.CriticalRadius.PositiveReturns
 public import TDCSG.CriticalRadius.PositiveWalk
 public import TDCSG.CriticalRadius.PreferredLimits
 public import TDCSG.CriticalRadius.PreferredSwitch
+public import TDCSG.CriticalRadius.PreferredTripod
 public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
@@ -234,6 +236,8 @@ public import TDCSG.CriticalRadius.TransverseCosets
 public import TDCSG.CriticalRadius.TransverseLineStrip
 public import TDCSG.CriticalRadius.TransverseReduction
 public import TDCSG.CriticalRadius.TransverseWalk
+public import TDCSG.CriticalRadius.TripodBranches
+public import TDCSG.CriticalRadius.TripodLimit
 public import TDCSG.CriticalRadius.Twelve
 public import TDCSG.CriticalRadius.UniformSync
 public import TDCSG.CriticalRadius.UniformUpperBound

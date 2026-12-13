@@ -138,16 +138,49 @@ theorem IsPreferredSwitchRay.exists_last_rejoin
   have : i = j := he'.injective ((hcommon i hi.le).symm.trans hij)
   omega
 
+/-- Every tail of a late-shift limit of a recurrent ray has the same closure of
+labelled centres as the recurrent ray. -/
+theorem IsSwitchRayLimit.closure_labelled_centres_tail_eq (hl : IsSwitchRayLimit a c b d)
+    (hr : IsRecurrentSwitchRay a c) (m : ℕ) :
+    closure ((fun i ↦ (b i, d i)) '' Ici m) = closure (range fun i ↦ (a i, c i)) := by
+  let g (z : ℂ × ℂ) := (-z.1, z.2)
+  have hg : Continuous g := continuous_fst.neg.prodMk continuous_snd
+  have heq := congrArg (fun K ↦ closure (g '' K)) (hl.closure_states_tail_eq hr 0 m)
+  simpa only [closure_image_closure hg, image_image, ← range_comp', g, zero_sub, neg_neg] using heq
+
 /-- A late-shift limit of a recurrent ray has the same closure of labelled centres. -/
 theorem IsSwitchRayLimit.closure_labelled_centres_eq (hl : IsSwitchRayLimit a c b d)
     (hr : IsRecurrentSwitchRay a c) :
     closure (range fun i ↦ (b i, d i)) = closure (range fun i ↦ (a i, c i)) := by
-  let g (z : ℂ × ℂ) := (-z.1, z.2)
-  have hg : Continuous g := continuous_fst.neg.prodMk continuous_snd
-  have hstates := hl.closure_states_tail_eq hr 0 0
-  rw [Ici_zero_eq_univ, image_univ] at hstates
-  have heq := congrArg (fun K ↦ closure (g '' K)) hstates
-  simpa only [closure_image_closure hg, ← range_comp', g, zero_sub, neg_neg] using heq
+  simpa only [Ici_zero_eq_univ, image_univ] using hl.closure_labelled_centres_tail_eq hr 0
+
+/-- The past ending at any index of a two-sided limiting path has the full
+labelled state closure of the recurrent ray. -/
+theorem IsRecurrentSwitchRay.closure_past_eq (hr : IsRecurrentSwitchRay a c)
+    {x : ℤ → ℂ × ℂ}
+    (hx : ∀ j : ℤ, IsSwitchRayLimit a c (fun i ↦ (x (j + i)).1) (fun i ↦ (x (j + i)).2))
+    (m : ℤ) :
+    closure (range fun i : ℕ ↦ x (m - i)) = closure (range fun i ↦ (a i, c i)) := by
+  refine Subset.antisymm (closure_minimal (range_subset_iff.mpr fun i ↦ ?_) isClosed_closure) ?_
+  · rw [← (hx (m - i)).closure_labelled_centres_eq hr]
+    exact subset_closure ⟨0, by simp⟩
+  intro z hz
+  refine mem_closure_iff.mpr fun U hU hzU ↦ ?_
+  obtain ⟨W, hW, hzW, hWU⟩ := normal_exists_closure_subset isClosed_singleton hU
+    (singleton_subset_iff.mpr hzU)
+  obtain ⟨B, hB⟩ := hr.bounded_gap_of_continuous continuous_id hW hz (hzW (mem_singleton z))
+  -- The window of B + 1 states ending at m contains a visit to the closure of W.
+  let F (k : ℕ) := (fun v : ℕ → ℂ × ℂ ↦ v k) ⁻¹' closure W
+  have hclosed : IsClosed (⋃ k ∈ Iic B, F k) :=
+    (finite_Iic B).isClosed_biUnion fun k _ ↦ isClosed_closure.preimage (continuous_apply k)
+  have hmem : (fun i : ℕ ↦ x (m - B + i)) ∈ ⋃ k ∈ Iic B, F k := by
+    refine closure_minimal ?_ hclosed (hx (m - B) 0)
+    rintro _ ⟨j, -, rfl⟩
+    obtain ⟨k, hk, hvisit⟩ := hB j
+    exact mem_iUnion₂.mpr ⟨k, hk, subset_closure hvisit⟩
+  obtain ⟨k, hk, hvisit⟩ := mem_iUnion₂.mp hmem
+  have hk' : k ≤ B := hk
+  exact ⟨_, hWU hvisit, B - k, congrArg x (by omega)⟩
 
 /-- A tripod in the limit set of a limit also belongs to the original limit set. -/
 theorem HasSwitchTripod.of_limit (hl : IsSwitchRayLimit a c b d)
