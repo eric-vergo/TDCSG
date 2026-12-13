@@ -106,9 +106,11 @@ public import TDCSG.CriticalRadius.LineStrip
 public import TDCSG.CriticalRadius.LineWalk
 public import TDCSG.CriticalRadius.LinearRadicals
 public import TDCSG.CriticalRadius.LocalCopy
+public import TDCSG.CriticalRadius.LocalEscape
 public import TDCSG.CriticalRadius.MandatoryDetours
 public import TDCSG.CriticalRadius.MandatoryHeights
 public import TDCSG.CriticalRadius.MandatorySigns
+public import TDCSG.CriticalRadius.MinimalBoundary
 public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
 public import TDCSG.CriticalRadius.OrbitCrossings
@@ -136,6 +138,7 @@ public import TDCSG.CriticalRadius.RadiusDegree
 public import TDCSG.CriticalRadius.RadiusField
 public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.RaySplit
+public import TDCSG.CriticalRadius.RecurrentRay
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedCosets
 public import TDCSG.CriticalRadius.RestrictedLines

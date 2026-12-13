@@ -70,51 +70,55 @@ in that closure and on an original line. Hence it is a split contact of
 the original ray. The [balanced split endpoint theorem](../TDCSG/CriticalRadius/SplitEndpointBalance.lean)
 uses this separation on the mandatory heights.
 
-**Further deduction on paper.** First use
-[pruning](../TDCSG/CriticalRadius/PrunedSlices.lean) to obtain a ray whose
-boundary heights are exactly the normalized support $S$. Among such rays
-in the same height class at the same phase and direction, minimize the
-number of boundary accumulation offsets. The detour just described keeps
-the height class since its initial centre is original. Its boundary heights
-are contained in $S$ and [mandatory heights](../TDCSG/CriticalRadius/MandatoryHeights.lean)
-give the converse. Minimality now forces every boundary accumulation offset
-of the minimizing ray to be one of its split contacts.
+## Recurrent rays with exact boundary heights
 
-Every neighbourhood of each of these offsets is visited with bounded
-gaps on the minimizing ray. Otherwise choose blocks avoiding that open
-neighbourhood whose lengths and starting indices both tend to infinity.
-Pass to a convergent subsequence of their initial centres in the closed
-disk. On each fixed prefix stabilize the labels and step displacements
-by a diagonal subsequence. There are finitely many possibilities since
-$n>0$. The resulting one-sided limit is a ray at phase $p$. Closed disk
-membership and the switch equations pass to the limit. If a pair of
-states coincided, the fixed displacements between their indices would
-sum to zero with matching labels in the approximating blocks too,
-contradicting injectivity.
+First use [pruning](../TDCSG/CriticalRadius/PrunedSlices.lean) to obtain a ray
+whose boundary heights are exactly the normalized support $S$. Among such
+rays in the same height class, phase and direction, minimize the number of
+boundary accumulation offsets.
 
-Every limit height belongs to the finite original set. Every limit
-offset lies in the closure of each original tail, since the starting
-indices tend to infinity. Thus all boundary accumulation offsets of
-the limit were present before, and the avoided open neighbourhood
-excludes at least one of them. Mandatory heights again force the boundary
-heights to be exactly $S$, contradicting minimality.
+The detour can approach the boundary only at accumulation offsets of the
+original ray. Its near-boundary centres are original, and it visits the
+finitely many centres of any fixed original prefix only finitely often.
+We can therefore separate the original split contacts from the other
+boundary accumulation offsets by an open neighbourhood. The detour
+keeps the height class because its initial centre is original. Its
+boundary heights are contained in $S$, and the
+[mandatory height theorem](../TDCSG/CriticalRadius/MandatoryHeights.lean)
+gives the reverse inclusion. Minimality forces all the original boundary
+accumulation offsets to be split contacts.
 
-Consequently every boundary accumulation offset of this one minimizing
-ray escapes every finite family of cosets with proper integer heights.
-A cover of the visits to any one neighbourhood would extend to the whole
-ray by the finitely many displacements across the bounded gaps. Singleton
-cosets again allow deletion of any finite prefix.
+A limit of arbitrarily late shifts of a ray remains an injective ray at
+the same phase. In each fixed block there are only finitely many choices
+of relative displacements and labels. This preserves the switch equations
+and prevents two distinct states from merging in the limit. Compactness
+gives a minimal closed set of shifted sequences. On a ray from this set,
+every open neighbourhood of a sequence in its shift closure is visited
+with bounded gaps. This also gives bounded gaps for neighbourhoods of
+individual offsets and labelled states.
+[Lean proof of uniform recurrence](../TDCSG/CriticalRadius/RecurrentRay.lean)
 
-**Open question.** Can the recurrent interior heights outside $S$ also
-be eliminated? Narrowing each unsupported slice keeps it away from the
-circle, but an interior visit may still be needed to connect two others.
-One could try retaining strict bounds at every absent endpoint during
-further narrowing and tracking which connections survive.
+Each height of a shift limit is a height of the minimizing ray, and each
+of its boundary offsets belongs to the closure of every original tail.
+Mandatory heights and minimality therefore persist in the shift limit,
+so we can take the minimizing ray to be uniformly recurrent. Every
+further limit of late shifts has exactly the same boundary and split
+offsets.
+[Lean proof of `exists_recurrent_split_boundary_ray_of_parallel_slices`](../TDCSG/CriticalRadius/MinimalBoundary.lean)
 
-**Another direction.** Consider a minimal closed shift-invariant set of
-limits of translated tails of the ray, recording offsets and labels.
-Each neighbourhood of a contact on a minimal ray recurs with bounded gaps.
-If the corresponding visits on the original ray had a finite coset cover,
-long original blocks approximating the minimal ray would inherit bounded
-gaps to that cover. A prefix compactness argument might then show that
-every split contact of one minimal ray escapes such covers simultaneously.
+Every labelled state in the closure of a recurrent ray escapes finite
+families of cosets with proper integer heights in each neighbourhood.
+For a fixed family size and neighbourhood, there are arbitrarily late
+blocks of a fixed length with a visit outside the family, even when the
+family is chosen after the block. This applies to every splitting state
+of the recurrent minimizing ray. The proof combines a uniform finite
+block bound with the finite displacements across the gaps between visits.
+[Lean proof of local coset escape](../TDCSG/CriticalRadius/LocalEscape.lean)
+
+## Interior heights
+
+Can a recurrent ray with exact boundary heights $S$ also eliminate every
+interior height outside $S$? Narrowing each unsupported slice keeps it
+away from the circle, but an interior visit may still be needed to connect
+two others. One could try retaining strict bounds at every absent
+endpoint during further narrowing and tracking which connections survive.
