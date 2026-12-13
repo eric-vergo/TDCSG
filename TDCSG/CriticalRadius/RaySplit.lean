@@ -432,13 +432,15 @@ private theorem exists_good_cut_signs {P G : ℕ → Prop} {m k B : ℕ}
 private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d : ℂ}
     {a c : ℕ → ℂ} (h : IsSwitchRay n (criticalRadius n) p a c)
     (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n)
-    {t : ℕ → ℝ} {δ : ℕ → ℂ} {k : ℕ → ℕ} (ht : Tendsto t atTop (𝓝 0))
+    {s : ℕ → ℝ} {δ : ℕ → ℂ} {k : ℕ → ℕ}
+    (hs : Tendsto s atTop (𝓝 (criticalRadius n)))
     (hδ : Tendsto δ atTop (𝓝 0)) (hk : Tendsto k atTop atTop)
     (hlim : Tendsto (fun j ↦ (p - a (k j), c (k j))) atTop (𝓝 (z, d)))
     (hd : d ∈ ({leftCenter, rightCenter} : Set ℂ)) (hz : ‖z‖ = criticalRadius n)
-    (hmax : ∀ j l,
-      cutScore (cutMember n (criticalRadius n - t j ^ 2) (p + δ j) a c) l ≤
-        cutScore (cutMember n (criticalRadius n - t j ^ 2) (p + δ j) a c) (k j)) :
+    {P : ℕ → ℕ → Prop} (hmax : ∀ j l, cutScore (P j) l ≤ cutScore (P j) (k j))
+    (hclosed : ∀ j i l, P j i → dist (p + δ j) (a i) ≤ s j → dist (p + δ j) (a l) ≤ s j →
+      ReachableFrame n (s j) (c i + (p + δ j - a i))
+        (1, (c l + (p + δ j - a l)) - (c i + (p + δ j - a i))) → P j l) :
     HasStrictSplit n (criticalRadius n) (d + z) := by
   classical
   let r := criticalRadius n
@@ -482,14 +484,11 @@ private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d : ℂ}
     exact h.window_orbit b m w hb i hi
   obtain ⟨F⟩ := nonempty_orbitTransport_of_not_hasFrameCollision hn hno
   let Q (j : ℕ) := d + (p - a (k j) + δ j)
-  let s (j : ℕ) := r - t j ^ 2
   let A (j i : ℕ) := p - a (k j) + a (b + m) + δ j - a (b + i)
   have hflim : Tendsto (fun j ↦ p - a (k j)) atTop (𝓝 z) :=
     (continuous_fst.tendsto (z, d)).comp hlim
   have hQ : Tendsto Q atTop (𝓝 x) := by
     simpa [Q, x] using (hflim.add hδ).const_add d
-  have hs : Tendsto s atTop (𝓝 r) := by
-    simpa [s] using (tendsto_const_nhds (x := r)).sub (ht.pow 2)
   have hA (i : ℕ) : Tendsto (A · i) atTop (𝓝 (w - a (b + i))) := by
     simpa [A, w] using (((hflim.add_const (a (b + m))).add hδ).sub_const (a (b + i)))
   have hF (j i : ℕ) (hi : i ≤ 2 * m) : F.toFun (Q j) (E i) = c (b + i) + A j i := by
@@ -498,42 +497,62 @@ private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d : ℂ}
     rw [htr]
     dsimp [E, A, Q, w, x]
     ring
-  have hlocal (i : Fin (2 * m + 1)) : ∀ᶠ j in atTop, E i ∉ T →
-      ‖A j i‖ ≤ s j ∧ c (b + i) + A j i ∈ orbit n n (s j) (s j) (F.toFun (Q j) y) := by
+  let W := Fin (2 * m + 1)
+  have hW (i : W) : (i : ℕ) ≤ 2 * m := Nat.le_of_lt_succ i.isLt
+  have hY (i : W) (hi : E i ∉ T) : E i ∈ strictOrbit n r y := by
+    by_contra hy'
+    exact hi (Or.inl ⟨hOE i (hW i), hy'⟩)
+  have hlocal (i : W) : ∀ᶠ j in atTop, E i ∉ T → ‖A j i‖ ≤ s j := by
     by_cases hiT : E i ∈ T
-    · exact Eventually.of_forall fun _ hEi ↦ (hEi hiT).elim
-    have hi : (i : ℕ) ≤ 2 * m := by have := i.isLt; omega
-    have hiO := hOE i hi
-    have hiY : E i ∈ strictOrbit n r y := by
-      by_contra hy'
-      exact hiT (Or.inl ⟨hiO, hy'⟩)
-    have hiB : E i ∉ diskBoundary r := fun hiB ↦ hiT (Or.inr ⟨hiO, hiB⟩)
+    · exact Eventually.of_forall fun _ hi ↦ (hi hiT).elim
+    have hiB : E i ∉ diskBoundary r := fun hi ↦ hiT (Or.inr ⟨hOE i (hW i), hi⟩)
     have hstrict : ‖w - a (b + i)‖ < r := by
-      have hiClosed := hb i hi
       rw [← dist_eq_norm]
-      exact hiClosed.lt_of_ne fun he ↦ hiB (mem_diskBoundary_iff.2
+      exact (hb i (hW i)).lt_of_ne fun he ↦ hiB (mem_diskBoundary_iff.2
         ⟨c (b + i), h.center (b + i), by
           simpa only [E, mem_sphere, dist_eq_norm, add_sub_cancel_left] using he⟩)
-    obtain ⟨ε, hε, htransport⟩ := F.eventually_mem_orbit hy.1 hiY
-    have hball := hQ.eventually (ball_mem_nhds x hε)
-    have hradius : ∀ᶠ j in atTop, r - ε < s j :=
-      tendsto_const_nhds.eventually_lt hs (by linarith)
-    filter_upwards [(hA i).norm.eventually_lt hs hstrict, hball, hradius] with j hact hball' hr'
-    exact fun _ ↦ ⟨hact.le, hF j i hi ▸ htransport _ hball' _ hr'.le⟩
-  obtain ⟨j, ⟨hj, heq⟩, hlocal'⟩ := (hfreq.and_eventually (eventually_all.2 hlocal)).exists
-  let P := cutMember n (s j) (p + δ j) a c
+    exact ((hA i).norm.eventually_lt hs hstrict).mono fun _ hi _ ↦ hi.le
+  have hconnect (i l : W) : ∀ᶠ j in atTop, E i ∉ T → E l ∉ T →
+      ReachableFrame n (s j) (c (b + i) + A j i)
+        (1, (c (b + l) + A j l) - (c (b + i) + A j i)) := by
+    by_cases hgood : E i ∉ T ∧ E l ∉ T
+    · have hstrict : E l ∈ strictOrbit n r (E i) :=
+        (strictOrbit_eq_of_mem (hY i hgood.1)).symm ▸ hY l hgood.2
+      obtain ⟨⟨u, e⟩, hf, ε, hε, hreach⟩ :=
+        F.eventually_reachableFrame (hOE i (hW i)) hstrict
+      have hshift (q : ℂ) (v : W) : F.toFun q (E v) = E v + (q - x) :=
+        h.window_transport b m w hb hEm.symm F q v (hW v)
+      have heval (q : ℂ) : E l + (q - x) = u * (E i + (q - x)) + e := by
+        simpa only [hshift] using hf q
+      have he₀ := heval x
+      have he₁ := heval (x + 1)
+      have hu : u = 1 := by linear_combination he₀ - he₁
+      have hball := hQ.eventually (ball_mem_nhds x hε)
+      have hradius : ∀ᶠ j in atTop, r - ε < s j :=
+        tendsto_const_nhds.eventually_lt hs (by linarith)
+      filter_upwards [hball, hradius] with j hj hrj
+      intro _ _
+      have heval' := heval (Q j)
+      rw [hu, one_mul] at heval'
+      have he : e = (c (b + l) + A j l) - (c (b + i) + A j i) := by
+        rw [← hF j i (hW i), ← hF j l (hW l), hshift, hshift]
+        linear_combination -heval'
+      simpa only [hF j i (hW i), hu, he] using hreach (Q j) hj (s j) hrj.le
+    · exact Eventually.of_forall fun _ hi hl ↦ (hgood ⟨hi, hl⟩).elim
+  have hlocal' := eventually_all.2 hlocal
+  have hconnect' := eventually_all.2 fun i ↦ eventually_all.2 (hconnect i)
+  obtain ⟨j, ⟨hj, heq⟩, hlocal', hconnect'⟩ := (hfreq.and_eventually
+    (hlocal'.and hconnect')).exists
   let G (i : ℕ) := i ∈ Finset.Ico (k j - m) (k j + m) ∧ E (i - (k j - m)) ∉ T
-  have hG (i : ℕ) (hi : G i) : dist (p + δ j) (a i) ≤ s j ∧
-      c i + (p + δ j - a i) ∈ orbit n n (s j) (s j) (F.toFun (Q j) y) := by
+  have hG (i : ℕ) (hi : G i) : ∃ v : W, E v ∉ T ∧ dist (p + δ j) (a i) ≤ s j ∧
+      c i + (p + δ j - a i) = c (b + v) + A j v := by
     obtain ⟨hi₁, hi₂⟩ := Finset.mem_Ico.1 hi.1
-    have hil : i - (k j - m) ≤ 2 * m := by omega
-    let l : Fin (2 * m + 1) := ⟨i - (k j - m), by omega⟩
-    have hl : k j - m + l = i := by dsimp [l]; omega
-    obtain ⟨hdist, hcol⟩ := heq l hil
-    rw [hl] at hdist hcol
-    have hArg : p + δ j - a i = A j l := by dsimp [A]; linear_combination hdist
-    rw [dist_eq_norm, hArg, hcol]
-    exact hlocal' l hi.2
+    let v : W := ⟨i - (k j - m), by omega⟩
+    have hv : k j - m + v = i := by dsimp [v]; omega
+    obtain ⟨hdist, hcol⟩ := heq v (hW v)
+    rw [hv] at hdist hcol
+    have hArg : p + δ j - a i = A j v := by dsimp [A]; linear_combination hdist
+    exact ⟨v, hi.2, by rw [dist_eq_norm, hArg]; exact hlocal' v hi.2, by rw [hArg, hcol]⟩
   have hcard (S : Finset ℕ) (hS : S ⊆ Finset.Ico (k j - m) (k j + m))
       (hbad : ∀ i ∈ S, ¬ G i) : S.card ≤ 2 * T.ncard := by
     let f (i : ℕ) := i - (k j - m)
@@ -550,11 +569,84 @@ private theorem IsSwitchRay.hasStrictSplit_of_cut_limit {n : ℕ} {p z d : ℂ}
         obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hi
         exact not_not.1 (fun hnT ↦ hbad l hl ⟨hS hl, hnT⟩)
   obtain ⟨⟨i, hiG, hiP⟩, l, hlG, hlP⟩ :=
-    exists_good_cut_signs (P := P) (G := G) (show 2 * (2 * T.ncard) < m by dsimp [m]; omega)
+    exists_good_cut_signs (P := P j) (G := G) (show 2 * (2 * T.ncard) < m by dsimp [m]; omega)
       hj (hmax j) hcard
-  -- Both nonexceptional states can reach the transported strict-orbit seed, so they agree in sign.
-  exact hlP ⟨(hG l hlG).1,
-    ((orbit_eq_of_mem (hG i hiG).2).symm.trans (orbit_eq_of_mem hiP.2)).subset (hG l hlG).2⟩
+  obtain ⟨i', hi', hiAct, hiEval⟩ := hG i hiG
+  obtain ⟨l', hl', hlAct, hlEval⟩ := hG l hlG
+  exact hlP (hclosed j i l hiP hiAct hlAct (by
+    rw [hiEval, hlEval]
+    exact hconnect' i' l' hi' hl'))
+
+/-- Finite cuts closed under reachable translations have a strict split contact outside
+an increasing family of open sets if their exits are asymptotically on the boundary
+and avoid those sets. -/
+theorem IsSwitchRay.exists_raySplitContact_of_finite_cuts_of_monotone
+    {n : ℕ} {p : ℂ} {a c : ℕ → ℂ} (h : IsSwitchRay n (criticalRadius n) p a c)
+    (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n)
+    {s : ℕ → ℝ} (hs : Tendsto s atTop (𝓝 (criticalRadius n)))
+    {P : ℕ → ℕ → Prop} (hfin : ∀ j, {i | P j i}.Finite)
+    (hprefix : ∀ j i, i < j + 1 → P j i)
+    (hclosed : ∀ j i l, P j i → dist p (a i) ≤ s j → dist p (a l) ≤ s j →
+      ReachableFrame n (s j) (c i + (p - a i))
+        (1, (c l + (p - a l)) - (c i + (p - a i))) → P j l)
+    {U : ℕ → Set ℂ} (hU : ∀ j, IsOpen (U j)) (hmono : Monotone U)
+    (hcross : ∀ j k, j + 1 ≤ k → P j (k - 1) → ¬ P j k →
+      s j < dist p (a k) ∧ p - a k ∉ U j) :
+    ∃ z ∈ raySplitContacts n (criticalRadius n) p a c, z ∉ ⋃ j, U j := by
+  let r := criticalRadius n
+  choose k hk hmax hprev hout using fun j ↦ exists_max_cut (hfin j) (Nat.succ_pos j) (hprefix j)
+  have hcross' (j : ℕ) : s j < dist p (a (k j)) ∧ p - a (k j) ∉ U j :=
+    hcross j _ (hk j) (hprev j) (hout j)
+  let C : Set ℂ := {leftCenter, rightCenter}
+  let K := closedBall (0 : ℂ) r ×ˢ C
+  have hC : C.Finite := (finite_singleton rightCenter).insert leftCenter
+  have hK : IsCompact K := (isCompact_closedBall _ _).prod hC.isCompact
+  let u (j : ℕ) := (p - a (k j), c (k j))
+  have hu (j : ℕ) : u j ∈ K :=
+    ⟨by simpa only [u, mem_closedBall, dist_zero_right, ← dist_eq_norm] using h.active (k j),
+      h.center _⟩
+  obtain ⟨⟨z, d⟩, ⟨hz, hd⟩, φ, hφ, hlim⟩ := hK.isSeqCompact hu
+  have hk' : Tendsto k atTop atTop := tendsto_atTop_mono (fun j ↦ (Nat.le_succ j).trans (hk j))
+    tendsto_id
+  have hφ' := hφ.tendsto_atTop
+  have hzl : Tendsto (fun j ↦ p - a (k (φ j))) atTop (𝓝 z) :=
+    (continuous_fst.tendsto (z, d)).comp hlim
+  have hznorm : ‖z‖ = r := le_antisymm (by simpa only [mem_closedBall, dist_zero_right] using hz)
+    (le_of_tendsto_of_tendsto (hs.comp hφ') hzl.norm (Eventually.of_forall fun j ↦ by
+      simpa only [Function.comp_apply, ← dist_eq_norm] using (hcross' (φ j)).1.le))
+  have hsplit := h.hasStrictSplit_of_cut_limit hr (hs.comp hφ') (tendsto_const_nhds (x := (0 : ℂ)))
+    (hk'.comp hφ') hlim hd hznorm (fun j ↦ hmax (φ j)) (fun j i l hi ha hb hf ↦
+      hclosed (φ j) i l hi
+        (by simpa only [add_zero, Function.comp_apply] using ha)
+        (by simpa only [add_zero, Function.comp_apply] using hb)
+        (by simpa only [add_zero, Function.comp_apply] using hf))
+  refine ⟨z, ⟨hznorm, d, fun j ↦ ?_, hsplit⟩, ?_⟩
+  · exact isClosed_closure.mem_of_tendsto hlim (((hk'.comp hφ').eventually_ge_atTop j).mono
+      fun i hi ↦ subset_closure ⟨k (φ i), hi, rfl⟩)
+  · intro hzU
+    obtain ⟨j, hj⟩ := mem_iUnion.mp hzU
+    have hnot : z ∈ (U j)ᶜ := (hU j).isClosed_compl.mem_of_tendsto hzl
+      ((hφ'.eventually_ge_atTop j).mono fun i hi ↦ fun hmem ↦
+        (hcross' (φ i)).2 (hmono hi hmem))
+    exact hnot hj
+
+/-- If the exits of finite cuts closed under reachable translations approach the
+boundary outside an open set, there is a split contact outside that set. -/
+theorem IsSwitchRay.exists_raySplitContact_of_finite_cuts
+    {n : ℕ} {p : ℂ} {a c : ℕ → ℂ} (h : IsSwitchRay n (criticalRadius n) p a c)
+    (hr : criticalRadius n ∉ TDCSG.Family.infiniteIsolationRadii n)
+    {s : ℕ → ℝ} (hs : Tendsto s atTop (𝓝 (criticalRadius n)))
+    {P : ℕ → ℕ → Prop} (hfin : ∀ j, {i | P j i}.Finite)
+    (hprefix : ∀ j i, i < j + 1 → P j i)
+    (hclosed : ∀ j i l, P j i → dist p (a i) ≤ s j → dist p (a l) ≤ s j →
+      ReachableFrame n (s j) (c i + (p - a i))
+        (1, (c l + (p - a l)) - (c i + (p - a i))) → P j l)
+    {U : Set ℂ} (hU : IsOpen U)
+    (hcross : ∀ j k, j + 1 ≤ k → P j (k - 1) → ¬ P j k →
+      s j < dist p (a k) ∧ p - a k ∉ U) :
+    ∃ z ∈ raySplitContacts n (criticalRadius n) p a c, z ∉ U := by
+  simpa only [iUnion_const] using h.exists_raySplitContact_of_finite_cuts_of_monotone
+    hr hs hfin hprefix hclosed (U := fun _ ↦ U) (fun _ ↦ hU) (fun _ _ _ ↦ le_rfl) hcross
 
 /-! ## A compact family of cuts -/
 
@@ -600,9 +692,15 @@ private theorem IsSwitchRay.image_cutLimits_subset {n : ℕ} {p : ℂ} {a c : �
   have hlim : Tendsto (fun j ↦ (p - a (k j), c (k j))) atTop (𝓝 (z, d)) :=
     tendsto_iff_dist_tendsto_zero.2 <|
       squeeze_zero (fun _ ↦ dist_nonneg) hdist tendsto_one_div_add_atTop_nhds_zero_nat
-  refine ⟨hz', d, fun j ↦ ?_, h.hasStrictSplit_of_cut_limit hr ht' hδ' hk' hlim hd hz' hm⟩
-  exact isClosed_closure.mem_of_tendsto hlim ((hk'.eventually_ge_atTop j).mono
-    fun i hi ↦ subset_closure ⟨k i, hi, rfl⟩)
+  have hs : Tendsto (fun j ↦ criticalRadius n - t j ^ 2) atTop (𝓝 (criticalRadius n)) := by
+    simpa using (tendsto_const_nhds (x := criticalRadius n)).sub (ht'.pow 2)
+  refine ⟨hz', d, fun j ↦ ?_, h.hasStrictSplit_of_cut_limit hr hs hδ' hk' hlim hd hz' hm ?_⟩
+  · exact isClosed_closure.mem_of_tendsto hlim ((hk'.eventually_ge_atTop j).mono
+      fun i hi ↦ subset_closure ⟨k i, hi, rfl⟩)
+  · intro j i l hi _ hl hframe
+    have hmem := hframe.eval_mem_orbit
+    simp only [one_mul, add_sub_cancel] at hmem
+    exact ⟨hl, (orbit_eq_of_mem hi.2).subset hmem⟩
 
 private theorem exists_cutLimit_of_strict {n : ℕ} {p : ℂ} {a c : ℕ → ℂ}
     (h : IsSwitchRay n (criticalRadius n) p a c) (ha : ∀ i, dist p (a i) < criticalRadius n)

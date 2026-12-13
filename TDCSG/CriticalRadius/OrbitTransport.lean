@@ -32,9 +32,18 @@ structure OrbitTransport (n : ℕ) (r : ℝ) (p : ℂ) where
   apply_rotation {x c : ℂ} (hx : x ∈ orbit n n r r p)
     (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) (hxc : x ∈ closedBall c r) (q : ℂ) :
     toFun q (rotation n c x) = rotation n c (toFun q x)
-  /-- Each strict move remains available for sufficiently small changes to the seed and radius. -/
-  eventually_mem_orbit {x y : ℂ} (hx : x ∈ orbit n n r r p) (hy : y ∈ strictOrbit n r x) :
-    ∃ δ > 0, ∀ q ∈ ball p δ, ∀ s, r - δ ≤ s → toFun q y ∈ orbit n n s s (toFun q x)
+  /-- A frame connecting two points by strict moves also connects their transports at nearby
+  seeds and radii. -/
+  eventually_reachableFrame {x y : ℂ} (hx : x ∈ orbit n n r r p) (hy : y ∈ strictOrbit n r x) :
+    ∃ f : ℂ × ℂ, (∀ q, toFun q y = f.1 * toFun q x + f.2) ∧
+      ∃ δ > 0, ∀ q ∈ ball p δ, ∀ s, r - δ ≤ s → ReachableFrame n s (toFun q x) f
+
+/-- Each strict move remains available for sufficiently small changes to the seed and radius. -/
+theorem OrbitTransport.eventually_mem_orbit {n : ℕ} {r : ℝ} {p x y : ℂ}
+    (F : OrbitTransport n r p) (hx : x ∈ orbit n n r r p) (hy : y ∈ strictOrbit n r x) :
+    ∃ δ > 0, ∀ q ∈ ball p δ, ∀ s, r - δ ≤ s → F.toFun q y ∈ orbit n n s s (F.toFun q x) := by
+  obtain ⟨f, hf, δ, hδ, hreach⟩ := F.eventually_reachableFrame hx hy
+  exact ⟨δ, hδ, fun q hq s hs ↦ hf q ▸ (hreach q hq s hs).eval_mem_orbit⟩
 
 /-- An orbit with injective frame evaluation admits a transport to nearby seeds and radii. -/
 theorem nonempty_orbitTransport_of_not_hasFrameCollision {n : ℕ} {r : ℝ} {p : ℂ}
@@ -87,23 +96,22 @@ theorem nonempty_orbitTransport_of_not_hasFrameCollision {n : ℕ} {r : ℝ} {p 
     obtain ⟨⟨u, b⟩, hg, heval⟩ := hyt
     obtain ⟨A, _, hsub, hreach⟩ := ReachableFrame.exists_finite_support hg hn
     obtain ⟨hframe, hevalx⟩ := hf x hx
-    refine ⟨(r - t) / 2, by linarith, fun q hq s hs ↦ ?_⟩
-    have hA : (A : Set ℂ) ⊆ closedBall (F q x) s := by
+    refine ⟨(u, b), ?_, (r - t) / 2, by linarith, fun q hq s hs ↦ ?_⟩
+    · intro q
+      have hg' : ReachableFrame n r ((f x).1 * p + (f x).2) (u, b) :=
+        hevalx.symm ▸ hg.mono ht.le
+      have heq : (u * (f x).1) * p + (u * (f x).2 + b) = y := calc
+        _ = u * ((f x).1 * p + (f x).2) + b := by ring
+        _ = y := (congrArg (fun z ↦ u * z + b) hevalx).trans heval
+      rw [happly hyr (hframe.comp hg') heq]
+      dsimp [F]
+      ring
+    · apply hreach
       intro a ha
       have hax := mem_closedBall.1 (hsub ha)
       have htri := dist_triangle a x (F q x)
       rw [dist_comm x (F q x), hdist hx q] at htri
       exact mem_closedBall.2 (by linarith [mem_ball.1 hq])
-    have hg' : ReachableFrame n r ((f x).1 * p + (f x).2) (u, b) := hevalx.symm ▸ hg.mono ht.le
-    have heq : (u * (f x).1) * p + (u * (f x).2 + b) = y := calc
-      _ = u * ((f x).1 * p + (f x).2) + b := by ring
-      _ = y := (congrArg (fun z ↦ u * z + b) hevalx).trans heval
-    have hFy : F q y = u * F q x + b := by
-      rw [happly hyr (hframe.comp hg') heq]
-      dsimp [F]
-      ring
-    rw [hFy]
-    exact (hreach (F q x) s hA).eval_mem_orbit
 
 /-- Any orbit based at a transcendental point admits a transport to nearby seeds and radii. -/
 theorem nonempty_orbitTransport {n : ℕ} {r : ℝ} {p : ℂ} (hn : n ≠ 0)
