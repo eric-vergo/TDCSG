@@ -13,7 +13,7 @@ namespace WallPlates
 structure Gold where
   a : Int
   b : Int
-  deriving BEq
+  deriving BEq, Inhabited
 
 instance : Add Gold := ⟨fun x y ↦ ⟨x.a + y.a, x.b + y.b⟩⟩
 instance : Sub Gold := ⟨fun x y ↦ ⟨x.a - y.a, x.b - y.b⟩⟩
@@ -67,10 +67,10 @@ def accepted (p q : Int) (a : Label) : Bool :=
 
 /-- Enumerate exactly inside the two projection bounds. Parseval gives
 an upper bound on the sum of squared coordinates. -/
-def boundedLabels (physical internal bound : Nat) : Array Label := Id.run do
-  let maxSum := Int.ofNat (2 * (physical^2 + internal^2) / 5)
+def boundedLabels (physical internal bound : Nat) (weight : Int := 0) : Array Label := Id.run do
+  let maxSum := (Int.ofNat (2 * (physical^2 + internal^2)) + weight^2) / 5
   let width := 2 * bound + 1
-  let mut pts := #[zero]
+  let mut pts := if weight == 0 then #[zero] else #[]
   for i in [:width] do
     for j in [:width] do
       for k in [:width] do
@@ -79,7 +79,7 @@ def boundedLabels (physical internal bound : Nat) : Array Label := Id.run do
           let b : Int := Int.ofNat j - Int.ofNat bound
           let c : Int := Int.ofNat k - Int.ofNat bound
           let d : Int := Int.ofNat l - Int.ofNat bound
-          let e := -(a+b+c+d)
+          let e := weight - (a+b+c+d)
           if a^2+b^2+c^2+d^2+e^2 ≤ maxSum && a^2+b^2+c^2+d^2+e^2 > 0 then
             let label := #[a,b,c,d,e]
             if (sq label).le ⟨Int.ofNat (physical^2),0⟩ && (sq label true).le ⟨Int.ofNat (internal^2),0⟩ then
@@ -433,6 +433,193 @@ def checkCycle : IO String := do
     IO.println s!"Full patch k={k}, phase {k%4}: {finite.size} points, {missing} missing, {extra} extra"
   return cyclePlate limits threshold
 
+/-! Finite observations from 9 and independent pentagonal window tests. -/
+
+def add (a b : Label) : Label := (Array.range 5).map fun j ↦ a[j]! + b[j]!
+
+def basis (i : Nat) : Label := zero.set! i 1
+
+def labelWeight (a : Label) : Int := a.foldl (·+·) 0
+
+def normalize (a : Label) : Label :=
+  let correction := (labelWeight a + 2) / 5
+  a.map (· - correction)
+
+def length (a : Label) : Nat := a.foldl (fun sum entry ↦ sum + entry.natAbs) 0
+
+abbrev LabelSet := Std.HashSet Label
+
+structure Observation where
+  coordinates : LabelSet
+  leftCount : Nat
+  rightCount : Nat
+  deriving Inhabited
+
+/-- Every coordinate is represented as P(b)/5. Retain both observable
+families before taking the intersection. -/
+def observeNine (base : Array Label) (k : Nat) : Observation := Id.run do
+  let mut left : LabelSet := {}
+  let mut right : LabelSet := {}
+  for a in base do
+    let h : Int := (#[1,-2,-1,2] : Array Int)[k%4]!
+    let bLeft := scaled 5 a
+    let bRight := add bLeft (scaled h omega)
+    let evolve := fun b ↦ (List.range k).foldl (fun c _ ↦ step c) b
+    let budget := 10 * fib (k+2)
+    if (sq bLeft).le ⟨4900,0⟩ && (sq bLeft true).le ⟨400,0⟩ &&
+        length (add (evolve bLeft) (scaled 5 omega)) ≤ budget then
+      left := left.insert bLeft
+    if (sq bRight).le ⟨4900,0⟩ && (sq bRight true).le ⟨400,0⟩ &&
+        length (add (evolve bRight) (scaled 4 omega)) ≤ budget then
+      right := right.insert bRight
+  return ⟨left.fold (fun all b ↦ all.insert b) right, left.size, right.size⟩
+
+/-- Divide by five after the uncolored intersection certifies divisibility. -/
+def intersection (a b : Observation) : IO LabelSet := do
+  let mut out : LabelSet := {}
+  for z in a.coordinates.toArray do
+    if b.coordinates.contains z then
+      check (z.all (fun c ↦ c % 5 == 0)) "A right-layer point survived intersection"
+      out := out.insert (z.map (· / 5))
+  return out
+
+def neighborCenters (a : LabelSet) : Array Label :=
+  a.toArray.filterMap fun z ↦
+    let c := add z (basis 0)
+    if (Array.range 5).all (fun i ↦ a.contains (diff c (basis i))) then some c else none
+
+def recover (a b : LabelSet) (r : Nat) : Array Label :=
+  let even := neighborCenters a
+  let odd := neighborCenters b
+  let vertices := even ++ odd.map step ++ even.map (fun c ↦ scaled (-1) (step c)) ++ odd.map (scaled (-1))
+  vertices.filter fun a ↦ (sq a).le ⟨Int.ofNat (r^2),0⟩
+
+/-- Twice the real part of ζ^i. -/
+def doubleCos (i : Nat) : Gold :=
+  (#[⟨2,0⟩,⟨-1,1⟩,⟨0,-1⟩,⟨0,-1⟩,⟨-1,1⟩] : Array Gold)[i%5]!
+
+/-- The internal projection plus real shift sign/n is in the pentagon
+for this weight. Each test is a doubled component cleared of its denominator. -/
+def inPenroseWindow (a : Label) (sign n : Int) : Bool :=
+  let w := labelWeight a
+  let scale : Gold := if w.natAbs == 1 then ⟨0,1⟩ else ⟨1,1⟩
+  let orientation : Int := if w == 1 || w == -2 then 1 else -1
+  (Array.range 5).all fun i ↦
+    let value := (Array.range 5).foldl (fun sum j ↦
+      sum + (doubleCos (2*j+5-i)).scale a[j]!) ⟨0,0⟩
+    let shifted := value.scale n + (doubleCos i).scale sign
+    (scale.scale (-n)).le (shifted.scale orientation)
+
+def pentagonPatch (base : Array Label) (sign : Int) : Array Label :=
+  base.filter fun b ↦ inPenroseWindow b sign 101
+
+structure Rhomb where
+  corners : Array Label
+  thin : Bool
+  deriving Inhabited
+
+def rhombs (vertices : Array Label) : Array Rhomb := Id.run do
+  let seen := vertices.foldl (fun (acc : LabelSet) a ↦ acc.insert a) {}
+  let mut result := #[]
+  for a in vertices do
+    for i in [:5] do
+      for j in [i+1:5] do
+        let b := normalize (add a (basis i))
+        let d := normalize (add a (basis j))
+        let c := normalize (add b (basis j))
+        if seen.contains b && seen.contains c && seen.contains d then
+          result := result.push ⟨#[a,b,c,d], j-i == 2 || j-i == 3⟩
+  return result
+
+/-- The signed component perpendicular to ζⁱ, divided by sin(π/5). -/
+def normalComponent (a : Label) (i : Nat) : Gold :=
+  (Array.range 5).foldl (fun sum j ↦
+    let values : Array Gold := #[⟨0,0⟩,⟨0,1⟩,⟨1,0⟩,⟨-1,0⟩,⟨0,-1⟩]
+    sum + (values[(j+5-i)%5]!).scale a[j]!) ⟨0,0⟩
+
+/-- A separating line parallel to one of the five possible edge directions
+proves the interiors disjoint. Touching along sides or vertices is allowed. -/
+def disjointInteriors (a b : Rhomb) : Bool :=
+  (Array.range 5).any fun i ↦
+    let p := a.corners.map (normalComponent · i)
+    let q := b.corners.map (normalComponent · i)
+    (p.all fun x ↦ q.all (fun y ↦ x.le y)) || (q.all fun x ↦ p.all (fun y ↦ x.le y))
+
+def drawRhombs (v : View) (tiles : Array Rhomb) (thin thick stroke : String) :=
+  String.join (tiles.toList.map fun tile ↦
+    let corners := tile.corners.toList.map fun a ↦
+      let xy := v.place (project a)
+      s!"{xy.1},{xy.2}"
+    let fill := if tile.thin then thin else thick
+    s!"<polygon points=\"{String.intercalate " " corners}\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"1.1\"/>\n")
+
+def penrosePlate (large even odd closed : Array Label) (tiles : Array Rhomb) : String := Id.run do
+  let v : View := ⟨309,377,29⟩
+  let shared := even.filter odd.contains
+  let evenOnly := even.filter fun z ↦ !odd.contains z
+  let oddOnly := odd.filter fun z ↦ !even.contains z
+  let closedOnly := closed.filter fun z ↦ !even.contains z && !odd.contains z
+  let thin := "#cf9462"
+  let thick := "#62a5ab"
+  let left := ring (v.x,v.y) (8*v.scale) "#395469" ++ drawRhombs v tiles thin thick dark ++
+    dots large v 1.95 "#f5f9ff" ++
+    badge 42 635 thin s!"{(tiles.filter (·.thin)).size} thin rhombs" pale ++
+    badge 206 635 thick s!"{(tiles.filter (fun tile ↦ !tile.thin)).size} thick rhombs" pale ++
+    badge 392 635 "#f5f9ff" s!"{large.size} vertices" pale
+  let w : View := ⟨902,295,74⟩
+  let right :=
+    label 656 128 "Closed disk of radius 2 · faint rhombs use the even vertices." slate "small" ++
+    ring (w.x,w.y) 148 "#a3b6c5" ++
+    drawRhombs w (rhombs even) "#f9efe5" "#f1f4f4" "#d6e0e4" ++
+    dots shared w 4.8 ink ++ dots evenOnly w 4.8 rust ++ dots oddOnly w 4.8 teal ++
+    String.join (closedOnly.toList.map fun a ↦ ring (w.place (project a)) 5.3 slate 1.5) ++
+    badge 656 476 ink "10 shared" ++ badge 778 476 rust "6 even only" ++ badge 910 476 teal "6 odd only" ++
+    ring (660,499) 4 slate 1.4 ++ label 673 504 "8 extra in the closed windows at zero shift (30 total)" slate "small" ++
+    line (656,534) (1156,534) "#d6e0e4" ++
+    label 656 561 "The two intersections choose opposite boundaries." ink ++
+    label 656 586 "W12 ∩ W14 and W13 ∩ W15 supply the five-neighbor tests." slate "small" ++
+    label 656 609 "Apply scales 1, τ, −τ, −1 to the retained centers and take their union." slate "small"
+  return frame "06" "Rhombs from four observations" "Observer 9 · stages 12–15 · closed disk of radius 8"
+    "A boundary decides the small patch" left right
+
+def checkPenrose : IO String := do
+  let base := boundedLabels 16 6 10
+  let windows := (#[1,2,-2,-1] : Array Int).flatMap (fun w ↦ boundedLabels 8 3 5 w)
+  let positive := pentagonPatch windows 1
+  let negative := pentagonPatch windows (-1)
+  let closed := pentagonPatch windows 0
+  let small := fun points : Array Label ↦ points.filter fun a ↦ (sq a).le ⟨4,0⟩
+  let even := small positive
+  let odd := small negative
+  let raw := small closed
+  check (even.size == 16 && odd.size == 16 && raw.size == 30 &&
+    (even.filter odd.contains).size == 10 && even.all raw.contains && odd.all raw.contains)
+    "Radius-two parity regression failed"
+  check (sameLabels (positive.map (scaled (-1))) negative) "Penrose parity inversion failed"
+  IO.println s!"Radius two: {even.size} even, {odd.size} odd, {(even.filter odd.contains).size} shared, {raw.size} closed"
+  let stages := (Array.range 7).map fun j ↦ observeNine base (12+j)
+  let mut intersections := #[]
+  for j in [:5] do
+    let a := stages[j]!
+    let b := stages[j+2]!
+    let points ← intersection a b
+    intersections := intersections.push points
+    IO.println s!"Observer 9, stage {12+j}: {a.leftCount} left, {a.rightCount} right, {points.size} retained"
+  let mut displayed := #[]
+  for j in [:4] do
+    let recovered := recover intersections[j]! intersections[j+1]! 8
+    let expected := if j % 2 == 0 then positive else negative
+    check (sameLabels recovered expected && expected.all recovered.contains)
+      s!"Penrose comparison failed for start {12+j}"
+    IO.println s!"Observer 9, start {12+j}: {recovered.size} vertices, layers {([1,2,-2,-1] : List Int).map fun w ↦ (recovered.filter (fun a ↦ labelWeight a == w)).size}"
+    if j == 0 then displayed := recovered
+  let tiles := rhombs displayed
+  for i in [:tiles.size] do
+    for j in [i+1:tiles.size] do
+      check (disjointInteriors tiles[i]! tiles[j]!) s!"Rhomb interiors overlap at {i}, {j}"
+  IO.println s!"Rhombs in radius eight: {(tiles.filter (·.thin)).size} thin, {(tiles.filter (fun t ↦ !t.thin)).size} thick"
+  return penrosePlate displayed even odd raw tiles
+
 def main : IO Unit := do
   let pts := boundedLabels 12 5 8
   check (sq (root 0) == ⟨3,-1⟩ && sq (root 0) true == ⟨2,1⟩) "Wrong root lengths"
@@ -471,6 +658,7 @@ def main : IO Unit := do
   writePlate "03-window" (patchPlate localPts limit rows)
   writePlate "04-returns" (repeatPlate unit wider unitReturns widerReturns)
   writePlate "05-cycle" (← checkCycle)
+  writePlate "06-penrose" (← checkPenrose)
 
 end WallPlates
 

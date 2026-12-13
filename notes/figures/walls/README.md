@@ -1,4 +1,4 @@
-# Fivefold walls in five paired plates
+# Fivefold walls in six paired plates
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -6,7 +6,8 @@ An exterior turn rotates points outside its closed disk and fixes points
 in the disk. A literal word can expose part of a transported circle, and
 a switch budget gives a finite set of possible test centers. The plates
 follow these two questions from one short word to the decagonal acceptance
-window and the four-phase limit of the full observable pattern.
+window, the four-phase limit of the full observable pattern, and Penrose
+vertices recovered at a different observer.
 
 The SVGs open offline. The generator compares distances, budgets and
 window memberships exactly. Rendering uses approximate coordinates.
@@ -149,6 +150,56 @@ the limiting residual signs select one linear inequality that fails at
 all four corners. The left layer uses the same ratio test as plate 3
 with its own budget. [Cycle review](../../proofs/referee-report-walls-cycle.md)
 
+## 6. Rhombs from four observations
+
+![Recovered unit rhombs at observer 9 beside the points selected by the even, odd and closed boundary rules](06-penrose.svg)
+
+At observer $9$, normalize every observable center $x$ at stage $k$
+to $(x-9)/(2	au^k)$ and use $2F_{k+2}$ switches. Let $W_k$ be the full
+uncolored observation and $A_k=W_kcap W_{k+2}$. For either $A_k$
+or $A_{k+1}$, keep each center $z$ with all five points $z-zeta^i$
+in the intersection. Writing this operation as $Y$, take the union
+$Y(A_k)cup	au Y(A_{k+1})cup(-	au)Y(A_k)cup(-1)Y(A_{k+1})$.
+The [Penrose recovery theorem](../../proofs/walls-observer-penrose.md)
+identifies the bounded patches for all sufficiently late stages.
+
+The dark panel uses observations 12–15 and shows the 246 recovered
+vertices in the closed radius-eight disk. Draw a unit rhomb when all
+four corners $v,v+zeta^i,v+zeta^j,v+zeta^i+zeta^j$ are present.
+There are 65 thin rhombs with acute angle 36° and 125 thick rhombs
+with acute angle 72°. Exact separation tests check that their interiors
+are disjoint in this patch. Near the observation boundary, a vertex can
+belong to a rhomb with corners beyond the disk.
+
+The white panel enlarges the radius-two boundary effect. Each parity
+gives 16 vertices, and ten are shared. The four unshifted closed windows
+accept 30 vertices, including eight in neither parity patch. The faint
+rhombs use even vertices. These calculations check point recovery and
+rhomb interiors on the displayed disk. The [motivation and open
+questions](../../walls.md#9-penrose-patches-from-four-observations)
+distinguish this experiment from a calibration of a photographed
+pattern or a global tiling proof.
+
+**Independent window comparison.** The generator recovers vertices
+starting at each of stages 12 through 15. It enumerates both finite
+observation families in radius 14, sufficient since $8arphi+1<14$.
+For a normalized point $P(b)/5$, the two length tests use
+$T^kb+5Omega$ and $T^kb+4Omega$, with the respective congruences
+ensuring that all coordinates are divisible by five. The length bound
+gives $|P^*(b)|/5\le2\varphi+5\varphi^{-k}<4$. The residue classes
+allow $b=5a+h\Omega$ with $|h|\le2$, so it is enough to enumerate
+$|P(a)|\le16$ and $|P^*(a)|\le6$. It intersects the actual uncolored
+observations before applying the five-neighbor test.
+
+Separately, it tests the supporting lines of the windows
+$K,-arphi K,arphi K,-K$ on weights $1,2,-2,-1$, where $K$ is the
+convex hull of the fifth roots. The internal test adds $1/101$ for even
+starts and $-1/101$ for odd starts. Both signs give nonsingular windows.
+At radius eight, the two enumerations agree in all four comparisons.
+The layer counts for even starts are $(38,83,90,35)$, and the odd counts
+reverse them. [Four windows](../../proofs/walls-penrose-window.md) ·
+[Nonsingular shifts](../../proofs/walls-penrose-generic.md)
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
@@ -175,6 +226,8 @@ squares only when the signs oppose.
 The run reports 2,551 candidate labels. Compare the patch counts and
 tail behavior in plate 3, and the 50 versus zero boundary hits and one
 versus 61 motif occurrences in plate 4. Plate 5 reports the common
-count, four phase counts and the certified start of the full cycle. The clean diff checks
+count, four phase counts and the certified start of the full cycle.
+Plate 6 reports the vertex and rhomb counts and verifies the small
+boundary regression. The clean diff checks
 regeneration on the same toolchain and platform. The linked proofs
 establish the global results.
