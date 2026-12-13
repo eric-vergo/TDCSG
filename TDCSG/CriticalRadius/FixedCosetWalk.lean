@@ -211,20 +211,20 @@ theorem hasCosetSwitchRay_of_dense_of_mem_stableShiftSpace (hn : n ≠ 0) (hrs :
     (hinf.sdiff (finite_singleton 0)).nonempty
   exact ⟨x, hx, hne, mem_ball_zero_iff.mp hball⟩
 
-/-- A ray at radius `t` supplies rays for the same seed and subgroup at all radii above
-`r` if the stable space at `r` contains the one at `t`. -/
-theorem HasCosetSwitchRay.of_stableShiftSpace_le {t : ℝ} (h : HasCosetSwitchRay n t p c₀ H)
-    (hn : n ≠ 0) (hrs : r < s) (hle : stableShiftSpace n t p ≤ stableShiftSpace n r p)
-    {c : DiskCenter} (hc : dist p (c : ℂ) ≤ s) : HasCosetSwitchRay n s p c H := by
+/-- A ray at one seed supplies rays for the same subgroup at another seed if the latter
+stable space contains the former and the target radius allows a positive margin. -/
+theorem HasCosetSwitchRay.of_stableShiftSpace_le {t : ℝ} {q : ℂ} (h : HasCosetSwitchRay n t p c₀ H)
+    (hn : n ≠ 0) (hrs : r < s) (hle : stableShiftSpace n t p ≤ stableShiftSpace n r q)
+    {c : DiskCenter} (hc : dist q (c : ℂ) ≤ s) : HasCosetSwitchRay n s q c H := by
   obtain ⟨_, _, _, hv, hw, hd, hvH, hwH, hdH, hsmall⟩ := h.exists_mem_stableShiftSpace hn
   exact hasCosetSwitchRay_of_mem_stableShiftSpace hn hrs hc
     (hle hv) (hle hw) (hle hd) hvH hwH hdH hsmall
 
 /-- Stable space inclusion suffices even if no active centre is specified in advance. -/
-theorem HasCosetSwitchRay.exists_of_stableShiftSpace_le {t : ℝ}
+theorem HasCosetSwitchRay.exists_of_stableShiftSpace_le {t : ℝ} {q : ℂ}
     (h : HasCosetSwitchRay n t p c₀ H) (hn : n ≠ 0) (hrs : r < s)
-    (hle : stableShiftSpace n t p ≤ stableShiftSpace n r p) :
-    ∃ c : ℂ, HasCosetSwitchRay n s p c H := by
+    (hle : stableShiftSpace n t p ≤ stableShiftSpace n r q) :
+    ∃ c : ℂ, HasCosetSwitchRay n s q c H := by
   obtain ⟨_, _, _, hv, hw, hd, hvH, hwH, hdH, hsmall⟩ := h.exists_mem_stableShiftSpace hn
   have hshift := exists_small_frameShift_mem_of_mem_stableShiftSpace hn hrs
     (hle hv) (hle hw) (hle hd) hvH hwH hdH hsmall
