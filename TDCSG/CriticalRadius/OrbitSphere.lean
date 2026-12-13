@@ -162,6 +162,19 @@ theorem ReachableFrame.mem_cyclotomicField_snd {n : ℕ} {r : ℝ} {p : ℂ} {f 
       · exact one_mem _
     exact add_mem hc' (mul_mem (factor_mem_cyclotomicField n) (sub_mem ih hc'))
 
+/-- Each shift between reachable frames lies in the rotation field. -/
+theorem FrameShift.mem_cyclotomicField {n : ℕ} {s : ℝ} {p v : ℂ} (hv : FrameShift n s p v)
+    (hn : n ≠ 0) : v ∈ cyclotomicField n := by
+  obtain ⟨u, b, hf, hg⟩ := hv
+  have hu : u ≠ 0 := by
+    have h := hf.pow_fst_eq_one hn
+    exact fun he ↦ by simp [he, hn] at h
+  have huv : u * v ∈ cyclotomicField n := by
+    simpa only [Prod.snd, add_sub_cancel_left] using
+      sub_mem hg.mem_cyclotomicField_snd hf.mem_cyclotomicField_snd
+  simpa only [← mul_assoc, inv_mul_cancel₀ hu, one_mul] using
+    mul_mem (inv_mem hf.mem_cyclotomicField_fst) huv
+
 /-- Every orbit for matching disk parameters meets any circle in finitely many points. -/
 theorem finite_orbit_inter_sphere (n : ℕ) (r : ℝ) (p a : ℂ) (s : ℝ) :
     (orbit n n r r p ∩ sphere a s).Finite := by

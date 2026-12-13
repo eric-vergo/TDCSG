@@ -43,18 +43,6 @@ open TDCSG.Family
 
 namespace TDCSG.CriticalRadius
 
-private theorem frameShift_mem_cyclotomicField {n : ℕ} (hn : n ≠ 0) {s : ℝ}
-    {p v : ℂ} (hv : FrameShift n s p v) : v ∈ cyclotomicField n := by
-  obtain ⟨u, b, hf, hg⟩ := hv
-  have hu : u ≠ 0 := by
-    have h := hf.pow_fst_eq_one hn
-    exact fun he ↦ by simp [he, hn] at h
-  have huv : u * v ∈ cyclotomicField n := by
-    simpa only [Prod.snd, add_sub_cancel_left] using
-      sub_mem hg.mem_cyclotomicField_snd hf.mem_cyclotomicField_snd
-  simpa only [← mul_assoc, inv_mul_cancel₀ hu, one_mul] using
-    mul_mem (inv_mem hf.mem_cyclotomicField_fst) huv
-
 private theorem irrational_of_forall_nsmul_ne_zsmul {α : ℝ} {x : ℂ}
     (hne : ∀ k : ℕ, 0 < k → ∀ j : ℤ, k • (α • x) ≠ j • x) :
     Irrational α := by
@@ -217,10 +205,10 @@ private theorem exists_irrational_smul_mem_of_frameTile {n : ℕ} (hn : n.totien
     simp at hn
   let K := cyclotomicField n
   have hfK (u : L) : (f u : ℂ) ∈ K :=
-    add_mem (add_mem (add_mem (K.zsmul_mem (frameShift_mem_cyclotomicField hn₀ ht.shift_v) _)
-      (K.zsmul_mem (frameShift_mem_cyclotomicField hn₀ ht.shift_w) _))
-      (K.zsmul_mem (frameShift_mem_cyclotomicField hn₀ ht.shift_d) _))
-      (K.zsmul_mem (frameShift_mem_cyclotomicField hn₀ he) _)
+    add_mem (add_mem (add_mem (K.zsmul_mem (ht.shift_v.mem_cyclotomicField hn₀) _)
+      (K.zsmul_mem (ht.shift_w.mem_cyclotomicField hn₀) _))
+      (K.zsmul_mem (ht.shift_d.mem_cyclotomicField hn₀) _))
+      (K.zsmul_mem (he.mem_cyclotomicField hn₀) _)
   let q := Letter.factor n .a
   let α := 2 * q.re
   have hα : Irrational α := irrational_two_mul_re_factor (by simp [hn])

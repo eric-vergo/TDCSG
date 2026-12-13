@@ -48,9 +48,12 @@ private theorem exists_word_of_frameShift {n : ℕ} {s r : ℝ} {p v : ℂ}
     rw [he, add_assoc]
     exact wordValid_reverse_inverse ((wordValid_add hfv).mono (by linarith))
 
-private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d : ℂ}
-    {v : Fin 4 → ℂ} (hv : ∀ i, FrameShift n s p (v i))
-    (hsmall : ∀ i, ‖v i‖ < (r - s) / 16) (hd : d ∈ AddSubgroup.closure (range v))
+/-- An integer combination of short shifts gives a word acting by translation near the seed
+when both the sum of the step lengths and the final displacement fit in a quarter of the
+radius margin. -/
+theorem exists_word_of_mem_frameShift_closure_of_sum_le {ι : Type*} [Fintype ι]
+    {n : ℕ} {s r : ℝ} {p d : ℂ} {v : ι → ℂ} (hv : ∀ i, FrameShift n s p (v i))
+    (hsum : ∑ i, ‖v i‖ ≤ (r - s) / 4) (hd : d ∈ AddSubgroup.closure (range v))
     (hdsmall : ‖d‖ ≤ (r - s) / 4) :
     ∃ w, (∀ z, globalWord n w z = z + d) ∧
       ∀ y : ℂ, ‖y‖ ≤ (r - s) / 4 → WordValid n r w (p + y) (p + y) := by
@@ -71,9 +74,6 @@ private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d
       rw [hw, add_assoc]
       exact hfvalid _ h₁ h₂
   obtain ⟨c, hc⟩ := AddSubgroup.mem_closure_range_iff_of_fintype.1 hd
-  have hsum : ∑ i, ‖v i‖ ≤ (r - s) / 4 := by
-    rw [Fin.sum_univ_four]
-    linarith [hsmall 0, hsmall 1, hsmall 2, hsmall 3]
   refine hc ▸ sum_zsmul_mem_of_bounded_steps v c hzero (fun i z hz hzv ↦ ?_)
   have hbound : ‖∑ j, c j • v j‖ + ∑ j, ‖v j‖ ≤ (r - s) / 2 := by
     rw [← hc]
@@ -81,6 +81,17 @@ private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d
   refine ⟨hstep (hv i) (hz.trans hbound) (hzv.trans hbound), fun h ↦ ?_⟩
   have he : z + v i + -v i = z := add_neg_cancel_right z (v i)
   exact he ▸ hstep (hv i).neg (hzv.trans hbound) (he.symm ▸ hz.trans hbound) h
+
+private theorem exists_word_of_mem_frameShift_closure {n : ℕ} {s r : ℝ} {p d : ℂ}
+    {v : Fin 4 → ℂ} (hv : ∀ i, FrameShift n s p (v i))
+    (hsmall : ∀ i, ‖v i‖ < (r - s) / 16) (hd : d ∈ AddSubgroup.closure (range v))
+    (hdsmall : ‖d‖ ≤ (r - s) / 4) :
+    ∃ w, (∀ z, globalWord n w z = z + d) ∧
+      ∀ y : ℂ, ‖y‖ ≤ (r - s) / 4 → WordValid n r w (p + y) (p + y) := by
+  have hsum : ∑ i, ‖v i‖ ≤ (r - s) / 4 := by
+    rw [Fin.sum_univ_four]
+    linarith [hsmall 0, hsmall 1, hsmall 2, hsmall 3]
+  exact exists_word_of_mem_frameShift_closure_of_sum_le hv hsum hd hdsmall
 
 /-- Algebraic complex numbers approximate every complex number. -/
 theorem exists_algebraic_near (p : ℂ) {ε : ℝ} (hε : 0 < ε) :
