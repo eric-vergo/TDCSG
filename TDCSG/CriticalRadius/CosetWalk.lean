@@ -4,18 +4,20 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.CriticalRadius.CosetWalkRadii
 public import TDCSG.CriticalRadius.OrbitSphere
 public import TDCSG.CriticalRadius.Strip
 public import Mathlib.Topology.Perfect
 import TDCSG.CriticalRadius.StrictOrbit
+import TDCSG.CriticalRadius.StripPaths
 
 /-!
 # Three critical contacts from a normalized walk in finitely many cosets
 
-A normalized switch walk visits pulled-back disk centres within the critical radius of a
-common phase. If infinitely many centres occur in a finite union of cosets of a dense subgroup
-with a proper integer height, there is a circle of the critical radius through three distinct
-points of twice the integral rotation ring. In particular, the critical radius is algebraic.
+Fix a finite union of cosets of a dense subgroup with a proper integer height. At the least
+radius allowing a switch walk with infinitely many distinct centres in this union, three
+distinct points of twice the integral rotation ring lie on a circle of that radius.
+In particular, if such a walk exists at the critical radius, that radius is algebraic.
 -/
 
 @[expose] public section
@@ -437,23 +439,58 @@ theorem exists_three_contacts_of_paths {n : ℕ} (hn : n ≠ 0)
   · rwa [he₁, sub_sub_sub_cancel_right, ← dist_eq_norm]
   · rwa [he₂, sub_sub_sub_cancel_right, ← dist_eq_norm]
 
-private theorem exists_three_contacts_of_unbounded {n : ℕ} (hn : n ≠ 0) (A : Finset ℂ)
-    {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
+/-- Unbounded active reach gives a switch walk in the prescribed cosets. The active
+vertices may be measured in a different phase space, provided they satisfy the disk bound. -/
+theorem mem_cosetWalkRadii_of_reachesUnbounded {n : ℕ} {A : Finset ℂ} {H : AddSubgroup ℂ}
+    {E : Type} [NormedAddCommGroup E] {G : StripGraph (Vertex A H) E} (hAdj : G.Adj = Adj n)
+    {x : E} {s r : ℝ} {u : Vertex A H} (hu : G.ReachesUnbounded x s u)
+    (p : ℂ) (hactive : ∀ v, G.Active x s v → dist p (center v) ≤ r) :
+    r ∈ cosetWalkRadii n A H := by
+  have hrefl : ∀ a, G.Adj a a := by
+    rw [hAdj]
+    exact fun _ ↦ ⟨0, by simp⟩
+  have hsymm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a := by
+    rw [hAdj]
+    rintro a b ⟨k, hk⟩
+    exact ⟨k, by rw [← neg_sub (center b), mul_neg, hk, neg_sub]⟩
+  obtain ⟨v, hinf, hv, hstep⟩ := hu.exists_infinite_walk hrefl hsymm
+  rw [hAdj] at hstep
+  refine ⟨p, fun i ↦ center (v i), fun i ↦ (v i).2.2, ?_,
+    fun i ↦ ⟨(v i).1, (v i).1.2, (v i).2.1, rfl⟩, fun i ↦ (v i).2.2.2,
+    fun i ↦ hactive _ (hv i), hstep⟩
+  -- The centre, the representative and the physical label determine the whole vertex.
+  intro hfin
+  let f (v : Vertex A H) := (center v, v.1, v.2.2)
+  refine hinf (Finite.of_finite_image (f := f) ((hfin.prod finite_univ).subset ?_) ?_)
+  · rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
+    exact ⟨mem_range_self i, mem_univ _⟩
+  · rintro ⟨a, z, c⟩ _ ⟨b, w, d⟩ _ he
+    change ((a : ℂ) + (z : ℂ), a, c) = ((b : ℂ) + (w : ℂ), b, d) at he
+    obtain ⟨heq, hlabels⟩ := Prod.mk.inj he
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj hlabels
+    rw [Subtype.ext (add_left_cancel heq)]
+
+/-- A switch walk with infinitely many distinct centres reaches unbounded heights
+after choosing the sign of a proper height. -/
+theorem exists_reachesUnbounded_of_mem_cosetWalkRadii {n : ℕ} (hn : n ≠ 0)
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ)
     (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
-    {p : ℂ} (v : ℕ → Vertex A H) (hv : ∀ i, dist p (center (v i)) ≤ criticalRadius n)
-    (hstep : ∀ i, Adj n (v i) (v (i + 1)))
-    (hunbounded : ¬ BddAbove (range fun i ↦ h (v i).2.1)) :
-    ∃ p a b : ℂ, a ∈ O[n] ∧ b ∈ O[n] ∧ a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧
-      ‖p‖ = criticalRadius n ∧ ‖p - 2 * a‖ = criticalRadius n ∧
-      ‖p - 2 * b‖ = criticalRadius n := by
-  let G := stripGraph hn A h hproper
-  have havoid : ¬ G.CanAvoidContacts (criticalRadius n) :=
-    G.not_canAvoidContacts_criticalRadius (hasTranslations hn A h hdense hproper) n eval
-      (finite_eval_fiber A H) eval_mem_orbit
-      ⟨p, v 0, reachesUnbounded_of_walk hn A h hproper v hv hstep hunbounded⟩
-  obtain ⟨_, _, _, _, _, hua, hub, huc, hab, hac, hbc, ha, hb, hc⟩ :=
-    G.exists_three_reachable_contacts havoid
-  exact exists_three_contacts_of_paths hn rfl hua hub huc hab hac hbc ha hb hc
+    {r : ℝ} (hr : r ∈ cosetWalkRadii n A H) :
+    ∃ (k : H →+ ℤ) (hk : ∀ (B : ℤ) (R : ℝ), {z : H | |k z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite),
+      ∃ p u, (stripGraph hn A k hk).ReachesUnbounded p r u := by
+  obtain ⟨p, a, c, hinf, hcoset, hcenter, hactive, hstep⟩ := hr
+  choose b hb z hz using hcoset
+  let v (i : ℕ) : Vertex A H := (⟨b i, hb i⟩, z i, ⟨c i, hcenter i⟩)
+  have hv (i : ℕ) : center (v i) = a i := (hz i).symm
+  have hactive' (i : ℕ) : dist p (center (v i)) ≤ r := by rw [hv]; exact hactive i
+  have hstep' (i : ℕ) : Adj n (v i) (v (i + 1)) := by
+    simpa only [Adj, hv] using hstep i
+  have hvinf : (range v).Infinite := by
+    intro hfin
+    exact hinf (by simpa only [← range_comp', hv] using hfin.image center)
+  obtain ⟨k, hk, hhigh⟩ :=
+    exists_height_of_infinite_active_walk hn A h id H.subtype hproper v hvinf hactive'
+  exact ⟨k, hk, p, v 0, reachesUnbounded_of_walk hn A k hk v hactive' hstep' hhigh⟩
 
 /-- A circle through zero and two distinct nonzero doubled rotation ring elements has
 algebraic radius. -/
@@ -473,7 +510,45 @@ theorem isAlgebraic_radius_of_rotation_contacts {n : ℕ} {r : ℝ} {q b d : ℂ
 
 end CosetWalk
 
-open CosetWalk in
+open CosetWalk
+
+/-- A switch walk in a fixed cover with a proper height gives an infinite disk group. -/
+theorem cosetWalkRadii_subset_infiniteRadii {n : ℕ} (hn : n ≠ 0) {A : Finset ℂ}
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite) :
+    cosetWalkRadii n A H ⊆ infiniteRadii n := by
+  intro r hr
+  obtain ⟨_, _, p, _, hu⟩ := exists_reachesUnbounded_of_mem_cosetWalkRadii hn h hproper hr
+  exact hu.infinite_GG n (eval p) (finite_eval_fiber A H p)
+    (fun _ _ ↦ eval_mem_orbit p r)
+
+/-- The critical radius is least for any prescribed cover that supports a walk there. -/
+theorem isLeast_cosetWalkRadii_of_mem_criticalRadius {n : ℕ} (hn : n ≠ 0) {A : Finset ℂ}
+    {H : AddSubgroup ℂ} (h : H →+ ℤ)
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    (hr : criticalRadius n ∈ cosetWalkRadii n A H) :
+    IsLeast (cosetWalkRadii n A H) (criticalRadius n) :=
+  ⟨hr, fun _ hs ↦ criticalRadius_le (cosetWalkRadii_subset_infiniteRadii hn h hproper hs)⟩
+
+/-- At the least radius for a fixed cover by cosets of a dense subgroup with a proper
+height, a circle of that radius contains three distinct doubled rotation ring elements. -/
+theorem exists_three_contacts_of_isLeast_cosetWalkRadii {n : ℕ} (hn : n ≠ 0)
+    {A : Finset ℂ} {H : AddSubgroup ℂ} (h : H →+ ℤ) (hdense : Dense (H : Set ℂ))
+    (hproper : ∀ (B : ℤ) (R : ℝ), {z : H | |h z| ≤ B ∧ ‖(z : ℂ)‖ ≤ R}.Finite)
+    {r : ℝ} (hr : IsLeast (cosetWalkRadii n A H) r) :
+    ∃ p a b : ℂ, a ∈ O[n] ∧ b ∈ O[n] ∧ a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧
+      ‖p‖ = r ∧ ‖p - 2 * a‖ = r ∧ ‖p - 2 * b‖ = r := by
+  obtain ⟨k, hk, hreach⟩ := exists_reachesUnbounded_of_mem_cosetWalkRadii hn h hproper hr.1
+  let G := stripGraph hn A k hk
+  have havoid : ¬ G.CanAvoidContacts r := by
+    intro havoid
+    obtain ⟨s, hs, x, u, hu⟩ :=
+      G.exists_lt_reachesUnbounded (hasTranslations hn A k hdense hk) havoid hreach
+    exact hs.not_ge (hr.2 (mem_cosetWalkRadii_of_reachesUnbounded rfl hu x fun _ hv ↦ hv))
+  obtain ⟨_, _, _, _, _, hua, hub, huc, hab, hac, hbc, ha, hb, hc⟩ :=
+    G.exists_three_reachable_contacts havoid
+  exact exists_three_contacts_of_paths hn rfl hua hub huc hab hac hbc ha hb hc
+
 /-- An infinite normalized switch walk at the critical radius, covered by finitely many
 cosets of a dense subgroup with a proper integer height, forces a circle of that radius
 through three distinct points of twice the integral rotation ring. -/
@@ -489,22 +564,11 @@ theorem exists_three_contacts_criticalRadius_of_coset_walk {n : ℕ} (hn : n ≠
     ∃ p a b : ℂ, a ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ) ∧
       b ∈ Algebra.adjoin ℤ ({Letter.factor n .a} : Set ℂ) ∧
       a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ ‖p‖ = criticalRadius n ∧
-      ‖p - 2 * a‖ = criticalRadius n ∧ ‖p - 2 * b‖ = criticalRadius n := by
-  choose b hb z hz using hcoset
-  let v (i : ℕ) : Vertex A H := (⟨b i, hb i⟩, z i, ⟨c i, hcenter i⟩)
-  have hv (i : ℕ) : center (v i) = a i := (hz i).symm
-  have hactive' (i : ℕ) : dist p (center (v i)) ≤ criticalRadius n := by
-    simpa only [hv] using hactive i
-  have hstep' (i : ℕ) : Adj n (v i) (v (i + 1)) := by
-    simpa only [Adj, hv] using hstep i
-  by_cases hhigh : BddAbove (range fun i ↦ h (z i))
-  · refine exists_three_contacts_of_unbounded hn A (-h) hdense
-      (fun B R ↦ by simpa using hproper B R) v hactive' hstep'
-      (not_bddAbove_neg_height_of_walk h hproper v ?_ hactive' hhigh)
-    simpa only [hv] using hinf
-  · exact exists_three_contacts_of_unbounded hn A h hdense hproper v hactive' hstep' hhigh
+      ‖p - 2 * a‖ = criticalRadius n ∧ ‖p - 2 * b‖ = criticalRadius n :=
+  exists_three_contacts_of_isLeast_cosetWalkRadii hn h hdense hproper
+    (isLeast_cosetWalkRadii_of_mem_criticalRadius hn h hproper
+      (A := A) ⟨p, a, c, hinf, hcoset, hcenter, hactive, hstep⟩)
 
-open CosetWalk in
 /-- An infinite normalized switch walk at the critical radius forces that radius to be
 algebraic when its pulled-back centres lie in finitely many cosets of a dense additive subgroup
 with a proper integer height. -/
