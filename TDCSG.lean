@@ -122,6 +122,8 @@ public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.QuarticCosets
 public import TDCSG.CriticalRadius.QuarticLines
 public import TDCSG.CriticalRadius.QuarticReturns
+public import TDCSG.CriticalRadius.RadiusDegree
+public import TDCSG.CriticalRadius.RadiusField
 public import TDCSG.CriticalRadius.RationalPotential
 public import TDCSG.CriticalRadius.RaySplit
 public import TDCSG.CriticalRadius.Renormalization
@@ -288,6 +290,8 @@ public import TDCSG.Family.WordIsolation
 public import TDCSG.Finiteness
 public import TDCSG.ForMathlib.BoundedLifts
 public import TDCSG.ForMathlib.BoundedSteps
+public import TDCSG.ForMathlib.CirclePlace
+public import TDCSG.ForMathlib.CirclePrime
 public import TDCSG.ForMathlib.DifferenceFibers
 public import TDCSG.ForMathlib.FiniteBoundedSteps
 public import TDCSG.ForMathlib.FiniteWord
@@ -303,6 +307,7 @@ public import TDCSG.ForMathlib.RadicalVelocity
 public import TDCSG.ForMathlib.Recurrence
 public import TDCSG.ForMathlib.SimpleGraph
 public import TDCSG.ForMathlib.SmallSubgroup
+public import TDCSG.ForMathlib.WidthValuation
 public import TDCSG.Group
 public import TDCSG.Monotonicity
 public import TDCSG.SmallRadii
