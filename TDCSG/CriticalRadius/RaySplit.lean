@@ -56,7 +56,8 @@ private theorem injective_center_eval {ι : Type*} {a c : ι → ℂ}
   change c i + (q - a i) = c j + (q - a j) at he
   exact hinj (Prod.ext (by linear_combination hc - he) hc)
 
-private theorem IsSwitchRay.eval_mem_orbit {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+/-- Each evaluation of a switch ray belongs to the orbit of its initial evaluation. -/
+theorem IsSwitchRay.eval_mem_orbit {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (h : IsSwitchRay n r p a c) (i : ℕ) :
     c i + (p - a i) ∈ orbit n n r r (c 0 + (p - a 0)) := by
   induction i with
@@ -67,7 +68,8 @@ private theorem IsSwitchRay.eval_mem_orbit {n : ℕ} {r : ℝ} {p : ℂ} {a c : 
     exact CosetWalk.switch_eval_mem_orbit (h.center i) (h.center (i + 1))
       (h.active i) (h.active (i + 1)) hk
 
-private theorem IsSwitchRay.infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
+/-- The orbit of the initial evaluation of an injective switch ray is infinite. -/
+theorem IsSwitchRay.infinite_orbit {n : ℕ} {r : ℝ} {p : ℂ} {a c : ℕ → ℂ}
     (h : IsSwitchRay n r p a c) : (orbit n n r r (c 0 + (p - a 0))).Infinite := by
   intro hfin
   have hc : ({leftCenter, rightCenter} : Set ℂ).Finite := (finite_singleton _).insert _

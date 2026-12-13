@@ -115,6 +115,24 @@ of the recurrent minimizing ray. The proof combines a uniform finite
 block bound with the finite displacements across the gaps between visits.
 [Lean proof of local coset escape](../TDCSG/CriticalRadius/LocalEscape.lean)
 
+## Physical orbits with a common evaluation closure
+
+Every labelled state in the closure of a recurrent ray starts a limit of
+arbitrarily late shifts. Each tail of that limit has the full original
+state closure because every neighbourhood on the original ray recurs
+with bounded gaps. Evaluating a state adds its offset to its disk centre.
+The limit ray stays in the physical orbit of its initial evaluation, so
+the part of that orbit in the common compact set is dense there.
+
+Each evaluation has an infinite orbit. The compact evaluation set has
+no isolated points because evaluation has finite fibres and arbitrarily
+late states approach every neighbourhood. The set is uncountable, and
+each orbit is countable, so uncountably many distinct orbits meet it.
+With at least three heights in the normalized support, one can also
+choose a splitting state at every split offset whose physical orbit
+is disjoint from the orbits chosen at the other offsets.
+[Lean proofs of common orbit closure and split orbit separation](../TDCSG/CriticalRadius/RayOrbitClosure.lean)
+
 ## Interior heights
 
 Can a recurrent ray with exact boundary heights $S$ also eliminate every
