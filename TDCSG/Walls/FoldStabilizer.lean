@@ -118,7 +118,8 @@ private theorem Sync.valid (h : Sync r p q) (hd : dist p q ≤ r)
     rw [Letter.perm_apply_of_mem hp, Letter.perm_apply_of_mem hq] at hs hb
     exact ⟨hq, hq, ih hs hb ht⟩
 
-private theorem dense_translations (p : ℂ) :
+/-- Unrestricted fivefold words realizing pure translations send any point to a dense set. -/
+theorem dense_translations (p : ℂ) :
     Dense {y | ∃ w, ∀ z, globalWord 5 w z = z + (y - p)} := by
   intro y
   rw [Metric.mem_closure_iff]
