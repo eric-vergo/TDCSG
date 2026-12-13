@@ -132,7 +132,8 @@ noncomputable def erasureComplementCode (n : ℕ) : Fin (2 ^ n - 1) → (Fin (n 
   erasureComplementAmplitude fun k ↦ ((Fintype.equivFinOfCardEq (card_erasureLogical n)).symm k).1
 
 theorem erasureComplementCode_correct {n : ℕ} (hn : Even (n + 2)) {A B : ℂ} (hAB : A ≠ B) :
-    ErasureIsometry (erasureComplementCode n) ∧ ErasureConditionalKL A B (erasureComplementCode n) := by
+    ErasureIsometry (erasureComplementCode n) ∧
+      ErasureConditionalKL A B (erasureComplementCode n) := by
   let e := (Fintype.equivFinOfCardEq (card_erasureLogical n)).symm
   exact ⟨erasureComplementAmplitude_isometry (Subtype.val_injective.comp e.injective),
     erasureComplementAmplitude_conditionalKL hn hAB e.injective⟩
@@ -175,7 +176,8 @@ theorem erasureFullCode_correct {n : ℕ} (hn : Even (n + 2)) {r : ℝ} {A B : �
     (hblock : ¬ ErasureSingleton r A B) :
     ErasureIsometry (erasureFullCode n) ∧ ErasureKL r A B (erasureFullCode n) :=
   ⟨erasureComplementAmplitude_isometry (erasureFullIndex n).injective,
-    erasureComplementAmplitude_kl_of_not_erasureSingleton hn hAB hblock (erasureFullIndex n).injective⟩
+    erasureComplementAmplitude_kl_of_not_erasureSingleton hn hAB hblock
+      (erasureFullIndex n).injective⟩
 
 end TDCSG.Five
 

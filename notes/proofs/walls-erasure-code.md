@@ -1,6 +1,6 @@
 # A binary code for one known erasure and collective relabeling
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 For even $N\ge4$, use one logical basis vector for each nonconstant
 even-weight $N$-bit word up to complementation. Encode the basis vector
@@ -13,7 +13,10 @@ can apply any common permutation of the physical site alphabet, with a
 different permutation allowed for each erased bit. The code satisfies the
 conditional Knill–Laflamme equations for these errors. A single recovery
 map for each erasure position recovers all logical outer products, so it
-also preserves their complex linear combinations.
+also preserves their complex linear combinations. The error permutes basis
+states without introducing site-dependent phases. The
+[dimension bound](walls-erasure-bound.md) applies to arbitrary complex
+encoding columns on the binary strings.
 
 ## Parity and the syndrome
 
@@ -39,7 +42,10 @@ syndrome for a branch is independent of the logical label. The recovery
 identifies the logical label and syndrome on the surviving basis tuples
 and takes the partial trace over the syndrome. Each erased-bit branch
 contributes one half of the original logical outer product. Their sum is
-the original. [Recovery proof](../../TDCSG/Walls/ErasureCodeRecovery.lean)
+the original. The Lean identities concern the span of the admitted tuples.
+The [referee report](referee-report-walls-erasure.md#model-and-recovery)
+explains how to extend recovery to arbitrary inputs.
+[Recovery proof](../../TDCSG/Walls/ErasureCodeRecovery.lean)
 
 ## The constant pair when the two sites form a block
 
@@ -51,12 +57,14 @@ to $2^{N-2}$ under this block condition. [Block variant](../../TDCSG/Walls/Erasu
 
 ## Related error models
 
-Grassl, Beth, and Pellizzari construct four-qubit codes for the quantum
-erasure channel. Migdał and Banaszek treat loss of one particle together
-with collective $\mathrm{SU}(d)$ decoherence. Here the collective error is a
+The four complementary pairs including the constant pair give the
+four-qubit basis of Grassl, Beth and Pellizzari, up to ordering and
+normalization. [Four-qubit erasure code, p. 3](https://arxiv.org/pdf/quant-ph/9610042#page=3)
+
+[Migdał and Banaszek](https://arxiv.org/abs/1107.3786) treat loss of one
+particle together with collective $\mathrm{SU}(d)$ decoherence. Here the collective error is a
 permutation of site labels that may move them outside the original two-site
-alphabet. The ordered surviving register positions retain their order, and
-each basis state is relabeled as a basis state. [Codes for the Quantum Erasure Channel](https://arxiv.org/abs/quant-ph/9610042), [Immunity of information encoded in decoherence-free subspaces to particle loss](https://arxiv.org/abs/1107.3786)
+alphabet. The surviving register positions retain their order.
 
 ## Prospective combination with the plane encoding
 

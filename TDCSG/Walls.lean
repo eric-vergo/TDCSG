@@ -29,6 +29,9 @@ public import TDCSG.Walls.DeepShort
 public import TDCSG.Walls.DeepSideThreshold
 public import TDCSG.Walls.DeepThreshold
 public import TDCSG.Walls.Detour
+public import TDCSG.Walls.ErasureBoundSharp
+public import TDCSG.Walls.ErasureBoundWeight
+public import TDCSG.Walls.ErasureCodeQutrit
 public import TDCSG.Walls.Escape
 public import TDCSG.Walls.FiniteErrors
 public import TDCSG.Walls.FiniteErrorsGeometry

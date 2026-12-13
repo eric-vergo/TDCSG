@@ -110,8 +110,8 @@ length is at most $2L$.
 For $r\ge S$ write $H_q=\{g\in G_r:gq=q\}$ and take distinct $p,q$
 in the closed disk union. **Conjecture.** The orbit $H_q p$ is infinite.
 
-A first goal is $|H_q p|\ge5$. In the
-[stabilizer argument](walls-fold-stabilizer.md) try assuming only that
+The [directed separation theorem](../../TDCSG/Walls/FoldStabilizer.lean)
+gives $|H_q p|\ge2$. For $|H_q p|\ge5$ try assuming only that
 each conjugated disk turn fixing $q$ fixes $p$. Conjugation preserves
 that hypothesis after every common step. If a turn genuinely moves $p$,
 it must move $q$. In the exceptional case where $p$ is the centre, the
@@ -148,8 +148,9 @@ one site per logical basis vector forces the point-code obstruction.
 [Joint correction](walls-joint.md)
 
 Can a different code correct both errors at or above $S$ when logical
-basis states remain superpositions after conditioning on a fixed
-address? Test whether sums of amplitudes at coincident sites can satisfy
+basis states remain superpositions in a single site register after
+conditioning on a fixed address? The [binary code](walls-erasure-code.md)
+uses several surviving registers. Test whether sums of amplitudes at coincident sites can satisfy
 both the within-address and cross-address equations. A general
 superposition obstruction in Section 9 would already apply to a
 nonzero conditional branch as soon as its identity equation makes that
@@ -303,3 +304,76 @@ with their complements, giving $\binom{N}{N/2}/2$ basis vectors.
 For phases of even order $d$, try weights congruent to $N/2$ modulo
 $d$, excluding constant strings. Check the conditional error equations
 and the branch dimension bound separately for each phase group.
+
+## 18. Can a moving binary alphabet retain the full erasure dimension?
+
+Suppose an injective assignment of ordered pairs of distinct sites to
+the square quadrant uses bounded words on edges, each word acting on
+both sites. At $r=R=\sqrt{3+\varphi}$ no pair can be a block. Indeed
+all pairs are translates of the initial one by connectedness. For a
+block, equality of first sites forces equality of unordered pairs and
+hence of ordered pairs. The first projection would then give a forbidden
+injective [one-site grid](walls-portals.md). Thus every such moving
+alphabet has a singleton intersection. Conditional on such a grid,
+[the binary classification](walls-erasure-bound.md) gives dimension
+three on four registers, compared with four for free static placement
+at $R<S$. This protects the logical state at a given pair. Recovering
+the grid address from an unknown word is a separate issue.
+
+**A route to a linear bound at every radius.** A block has equal
+stabilizers. In the orbit of a pair with equal stabilizers each generator
+genuinely moves both endpoints or neither. Their displacement takes
+only the five values $\zeta^j v$ where $v=q-p\ne0$. For a fixed displacement
+$v$ try to exclude two first coordinates separated by a sufficiently small
+nonzero $\delta=t v+e$, with $0<t<1/2$ and $|e|<t|v|^2/(4r)$ for $r>0$.
+Exchange the points being compared to handle the opposite direction.
+
+Up to a first discrepancy in motion, both pairs follow the same rotations
+and idle steps. Rotate the differences accordingly. Relative to the test
+centre let $x,x+v$ be the genuinely moving pair. After exchanging endpoints
+if needed, the nearer idle endpoint is $x+t v+e$. Convexity gives
+$$
+ |x+t v|^2\le r^2-t(1-t)|v|^2 .
+$$
+The stated error bound puts the idle endpoint strictly inside, so it
+must be the centre. Its distinct idle partner then gives $|v|>r$,
+impossible if $|\delta|<|v|-r$ since the corresponding moving partner
+is inside the disk. If there is no discrepancy, a word between the two
+pairs preserves the displacement, so its common affine action is a
+translation by $\delta$. Repeating the word should give an unbounded
+arithmetic progression, impossible in the disk union.
+
+Make the resulting local lower bound on perpendicular projection uniform
+within each of the five directions. In a ball of word radius $m$ fix also
+the accumulated rotation on the first coordinate. Distinct translations
+then differ by a nonzero cyclotomic integer with second embedding of size
+$O(m)$, so their physical separation is at least $c/m$ by the algebraic
+norm. A finite cover by small patches and packing on the projected lines
+would give $O(m)$ points. This would exclude both Penrose and grid transport
+by block alphabets even below $S$. The argument beyond the projection at
+$R$ is a proposed proof to check.
+
+## 19. How much information can infinitely many site labels carry?
+
+For a finite number $N\ge1$ of registers, exact correction of the loss
+of any one register precludes an infinite-dimensional logical subspace
+even with infinite alphabets. Here is a direct argument to formalize for
+the Hilbert space with orthonormal point basis. It only needs the identity
+word. In each register the one-register marginal is the same for every
+unit code vector by the erasure equations. Choose a finite coordinate
+set $F_i$ capturing more than $1-1/(2N)$ of its diagonal mass. The union
+bound gives mass greater than $1/2$ on $F=\prod_i F_i$ for every such
+vector. For $K$ orthonormal code vectors, Bessel's inequality at each
+basis point of $F$ gives $K/2<|F|$. The bound depends on the code.
+
+For an approximate version first specify the error measure. Suppose
+that in each register every marginal is within trace distance
+$\varepsilon$ of a fixed state, using half the trace norm. Choosing
+the finite sets to miss less than $\eta$ of the fixed states leaves
+mass at least $1-N(\varepsilon+\eta)$ in the product. This still excludes
+infinite dimension for $\varepsilon<1/N$. At equality, encode a state
+orthogonal to a vacuum label as the uniform superposition of a single
+excitation carrying that state in each of the $N$ possible positions.
+Each marginal is a mixture of vacuum and the input with input weight
+$1/N$. Check the corresponding sharp bounds for recovery error with a
+reference system and for extra collective disk errors separately.

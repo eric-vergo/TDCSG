@@ -34,7 +34,8 @@ private theorem erasureQutritIndex_injective : Function.Injective erasureQutritI
 /-- The displayed four-site basis corrects a known erasure and arbitrary collective relabeling. -/
 theorem erasureQutrit_correct {A B : ℂ} (hAB : A ≠ B) :
     ErasureIsometry (n := 3) (K := 3) (erasureComplementAmplitude erasureQutritTail) ∧
-      ErasureConditionalKL (n := 3) (K := 3) A B (erasureComplementAmplitude erasureQutritTail) := by
+      ErasureConditionalKL (n := 3) (K := 3) A B
+        (erasureComplementAmplitude erasureQutritTail) := by
   exact ⟨erasureComplementAmplitude_isometry (n := 2) (K := 3) erasureQutritTail_injective,
     erasureComplementAmplitude_conditionalKL (n := 2) (K := 3) (index := erasureQutritIndex)
       ⟨2, rfl⟩ hAB erasureQutritIndex_injective⟩

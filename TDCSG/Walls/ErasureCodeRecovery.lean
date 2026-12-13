@@ -48,7 +48,8 @@ noncomputable def erasureTraceOuter {m K : ℕ} {S : Type*}
     | _, _ => 0
 
 /-- A recovered logical entry. The sum over the erased bit traces out the erased register,
-and the physical permutation may depend on that bit. -/
+and the physical permutation may depend on that bit. The first slot of each outer product
+is conjugate linear, so the input indices `k l` represent the operator `|l⟩⟨k|`. -/
 noncomputable def erasureRecoveredOuter {m K : ℕ} (V : Fin K → (Fin (m + 1) → Bool) → ℂ)
     (i : Fin (m + 1)) (A B : ℂ) (g : Bool → Equiv.Perm ℂ) (recover : ErasureRecovery m K)
     (k l j j' : Fin K) : ℂ :=
@@ -97,7 +98,8 @@ theorem erasureComplementAmplitude_recovers {n K : ℕ} (hn : Even (n + 2)) {A B
     rintro ⟨k, s⟩ ⟨l, t⟩ h
     obtain ⟨hkl, hst⟩ := (erasureRead_normalized_eq_iff hn i s.2 t.2 (index k) (index l)).mp h
     exact Prod.ext (hi hkl) (Subtype.ext hst)
-  obtain ⟨recover, hrecover⟩ := exists_erasureRecovery_of_injective (fun k ↦ (index k).1) i A B S hinj
+  obtain ⟨recover, hrecover⟩ :=
+    exists_erasureRecovery_of_injective (fun k ↦ (index k).1) i A B S hinj
   exact ⟨recover, fun g ↦ hrecover g fun b ↦ erasureSyndrome_distinct hAB (g b) b⟩
 
 /-- If the site pair forms a block, the decoder works for every even complement pair and

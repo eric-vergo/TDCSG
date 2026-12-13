@@ -5,6 +5,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 Fix two distinct physical sites $A,B$. Every register has the same binary
 alphabet. One register is lost and its position is known. On all surviving
 registers the same unknown disk permutation acts, with their order preserved.
+It may depend on the lost bit. The action introduces no site phases.
 The encoding can have arbitrary complex amplitudes on binary strings.
 The dimension $K$ counts orthogonal logical states.
 
@@ -47,7 +48,7 @@ to be scalar. Here $g(x)$ applies $g$ to the physical site at each position
 of $x$. The erased bit is unknown, so cross terms $b\ne d$ are required.
 These equations are separate for each known erased position.
 
-## Why one erased position costs two dimensions per logical state
+## Why some position requires two survivor dimensions per logical state
 
 Take both errors to be the identity. At each position the two branch
 vectors have the same Gram matrix for every logical column. Branches

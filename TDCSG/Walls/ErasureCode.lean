@@ -63,24 +63,29 @@ theorem erasureComplementAmplitude_isometry {n K : ℕ} {tail : Fin K → Fin n 
     (hinj : Function.Injective tail) : ErasureIsometry (erasureComplementAmplitude tail) := by
   intro k l
   calc
-    _ = conj erasureCoefficient * erasureComplementAmplitude tail l (erasureRepresentative (tail k)) +
+    _ = conj erasureCoefficient *
+          erasureComplementAmplitude tail l (erasureRepresentative (tail k)) +
         conj erasureCoefficient * erasureComplementAmplitude tail l
           (binaryComplement (erasureRepresentative (tail k))) := by
-      simp only [erasureComplementAmplitude_eq_add tail k, map_add, conj_ite_erasureCoefficient, add_mul,
+      simp only [erasureComplementAmplitude_eq_add tail k, map_add, conj_ite_erasureCoefficient,
+        add_mul,
         ite_mul, zero_mul, sum_add_distrib, sum_ite_eq', mem_univ, ite_true]
     _ = _ := by
       by_cases h : k = l
       · subst l
-        simp only [erasureComplementAmplitude, true_or, or_true, ite_true, conj_erasureCoefficient_mul]
+        simp only [erasureComplementAmplitude, true_or, or_true, ite_true,
+          conj_erasureCoefficient_mul]
         norm_num
       · have hre : erasureRepresentative (tail k) ≠ erasureRepresentative (tail l) :=
           (erasureRepresentative_injective n).ne (hinj.ne h)
         have hco : binaryComplement (erasureRepresentative (tail k)) ≠
             binaryComplement (erasureRepresentative (tail l)) := by
           intro he
-          exact hre (by simpa only [binaryComplement_binaryComplement] using congrArg binaryComplement he)
+          exact hre (by
+            simpa only [binaryComplement_binaryComplement] using congrArg binaryComplement he)
         simp only [erasureComplementAmplitude, hre, representative_ne_complement,
-          Ne.symm (representative_ne_complement _ _), hco, h, or_false, ite_false, mul_zero, add_zero]
+          Ne.symm (representative_ne_complement _ _), hco, h, or_false, ite_false, mul_zero,
+          add_zero]
 
 /-- Exactly one codeword has the specified erased bit. -/
 theorem erasureSlice_complementAmplitude {n K : ℕ} (tail : Fin K → Fin n → Bool)

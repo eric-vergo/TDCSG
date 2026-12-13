@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
-**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball. The same strict threshold permits a Borel encoding of the whole plane with bounded turns on vertex edges and a different disk orbit for each nearest-vertex displacement. Its image has zero area. A second encoding uses two sites in the disk intersection and recovers the displacement with a uniform error bound.
+**Abstract.** A turn about either of two centres fixes its closed disk and rotates the strict exterior. For equal rotation orders above two, every unrestricted motion between mobile endpoints can be executed by a word whose turns all activate. We characterize the discontinuities of completed words and the union of these loci. At order five, the centres of circles observable by words with at most $2m$ disk switches come from two copies of the $A_4$ lattice with an exact length bound. In the left family the minimum displacement changes at Fibonacci budgets. Rescaling by successive golden contractions gives exact agreement on every bounded window with one of four uncolored phases, determined by the stage modulo four. At every positive rational scale a single bounded disk distinguishes all four. Each phase is aperiodic, Delone and Meyer. The four phases have simultaneous patch returns with bounded gaps at nonintegral rational scales. At integral scales each phase has a patch with only the zero return. Eventual repetition at a fixed observer occurs exactly in the fifth cyclotomic field. At observer $9$, intersections and five-neighbor tests on four consecutive observations recover bounded patches of a one-sided Penrose point set. The four-corner test recovers its rhombic tiles. The vertices have sharp covering radius $1/\varphi$ for unit edges. The two middle levels give exact disk exposure thresholds and finite words with persistent discontinuities. Their translated charts cover the plane from radius two. Agreement in disk orbit on every overlap then starts at the necklace radius, where stable orbit readout and correction of unknown disk words on point codes both cease. With one known erasure and a common disk word on the survivors, the maximum logical dimension for even $N\ge4$ binary registers drops from $2^{N-2}$ to $2^{N-2}-1$ at the necklace radius. A parity decoder attains both bounds. At that radius normalized area becomes the unique invariant probability on the disk union and the action becomes ergodic. Explicit Fibonacci waves rule out a spectral gap throughout the ergodic range. Shortest Penrose walks have an exact integer-coordinate length. The two one-sided Penrose graphs and the square grid on $\mathbb N^2$ admit injective maps into a disk orbit with uniformly bounded turns per edge exactly above the fivefold critical radius $\sqrt{3+\varphi}$. The constructed maps preserve graph distances up to constant factors in the disk word metric. At and below the threshold, any fixed edge budget forces arbitrarily high multiplicity in every sufficiently large square or Penrose ball. The same strict threshold permits a Borel encoding of the whole plane with bounded turns on vertex edges and a different disk orbit for each nearest-vertex displacement. Its image has zero area. A second encoding uses two sites in the disk intersection and recovers the displacement with a uniform error bound.
 
 ## 1. Rerouting an unrestricted motion
 
@@ -490,7 +490,7 @@ at one offset forces agreement throughout the segment. At $r\ge S$
 equal stabilizers force equal points on $D_r$, excluding every such
 code of dimension at least two. The obstruction concerns one point
 per logical basis vector. Codes whose basis vectors are themselves
-superpositions remain a separate question.
+superpositions in a single register remain a separate question.
 [Common syndrome](proofs/walls-fold-syndrome.md) ·
 [Stabilizers](proofs/walls-fold-stabilizer.md) ·
 [Further questions](proofs/walls-next.md)
@@ -523,7 +523,7 @@ point-code obstruction of Section 13, even when the surviving sites
 can be placed anywhere in $D_r$. The obstruction also applies to
 any code with a nonzero conditional branch that sends each logical
 basis state to a scalar multiple of one point state. More general
-conditional superpositions remain open.
+conditional superpositions in one surviving register remain open.
 [Joint equations and physical decoding](proofs/walls-joint.md)
 
 ## 15. Codes for finite families of errors
@@ -1057,6 +1057,117 @@ a bounded disk come arbitrarily close together. The two-site result gives
 a construction above $R$. Section 21's obstruction concerns a single site.
 [Pair limits](../TDCSG/Walls/PlaneFoldLimits.lean)
 
-## 24. Verification
+## 24. One erased register and a common disk word
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md)
+A binary register has orthogonal basis states at two distinct sites $A,B$.
+Use the same two sites in each of $N$ ordered registers. Any one register
+can be lost. Its position $i$ is known to the decoder and its value is
+unavailable. On the survivors a common unknown interior disk word permutes
+the site labels. It may send both sites outside the input alphabet. We
+allow its choice to depend on the lost bit. Each basis tuple is sent to
+a basis tuple with coefficient one. There are no extra site phases, spin
+rotations or permutations of the register positions.
+
+**Sharp logical dimension.** Let $N\ge4$ be even. Call the pair a *block*
+if any two images of $\{A,B\}$ under disk words are equal or disjoint.
+For a fixed alphabet the maximum dimension is $2^{N-2}$ for a block and
+$2^{N-2}-1$ otherwise. Allowing free placement of the two sites in the
+closed disk union $D_r$ gives
+
+| Registers | $0\le r<S$ | $r\ge S$ |
+| --- | ---: | ---: |
+| $4$ | $4$ | $3$ |
+| $6$ | $16$ | $15$ |
+| even $N\ge4$ | $2^{N-2}$ | $2^{N-2}-1$ |
+
+Here $S=2\sqrt{4-\sqrt5}$ is the necklace radius. Each smaller dimension
+is obtained by deleting logical basis vectors. These dimensions count
+orthogonal states, so three means one qutrit. The upper bounds allow
+arbitrary complex superpositions of all $2^N$ binary strings. Sections
+13 and 14 leave open the corresponding superposition questions when the
+surviving physical system is a **single** site register.
+[Dimension theorem](../TDCSG/Walls/ErasureBoundSharp.lean)
+
+### What the erasure tests
+
+Write $V_k$ for the orthonormal encoding columns. Fix $i$ and let
+$u_{b,k}(x)$ be the amplitude at the word formed by inserting bit $b$
+at $i$ in the surviving bit string $x$. Write $gx$ for the ordered tuple
+obtained by applying $g$ to the sites specified by $x$. The branch map
+is $E_{b,g}|k\rangle=\sum_x u_{b,k}(x)|gx\rangle$. The conditional
+Knill–Laflamme equations are
+
+$$
+ \sum_{x,y}\overline{u_{b,k}(x)}u_{d,l}(y)\,\mathbf1_{gx=hy}
+ =c_{b,g,d,h}\,\mathbf1_{k=l}.
+$$
+
+The scalar may also depend on $i$. We test all pairs of lost bits and
+words, including $b\ne d$. Positions are tested separately since the
+decoder knows $i$. [Error model](../TDCSG/Walls/ErasureCodeBasic.lean)
+
+For $K\ge2$ logical columns, some position has $2K$ independent branch
+vectors $u_{b,k}$. Indeed at identity errors the branch spaces for
+different $k$ are orthogonal and their two-by-two Gram matrices agree.
+A dependence at a position gives the same nontrivial relation between
+the two branches for every $k$. If every position had such a relation,
+one could set all bits in turn to their determining values, making every
+row of the encoding matrix proportional to a single row. This contradicts
+orthonormality. Counting survivor coordinates now gives $2K\le2^{N-1}$.
+
+If the pair fails the block test, two images meet at exactly one site.
+Only one pair of constant survivor tuples can match, say $p^{N-1}$ on one side
+and $q^{N-1}$ on the other. The bits $p,q$ can differ. For fixed $b,d$
+the overlap is then an outer product, of rank at most one. A scalar matrix
+of this rank vanishes when $K\ge2$. Varying $b,d$ shows that at least
+one of the two tuples is missing from all branches at this position.
+At the independent position this gives $2K\le2^{N-1}-1$, costing a whole
+logical dimension. [Rank and collision arguments](proofs/walls-erasure-bound.md)
+
+Below $S$ the segment in Section 13 supplies a block pair when $r>0$.
+At zero the two centres suffice. At and above $S$ the stabilizer result
+is directional. For any two distinct sites in $D_r$ we can fix either
+one and move the other. For $K\ge2$, comparing each of these permutations
+with the identity excludes **both** constant survivor tuples. Every word carrying
+nonzero amplitude must therefore have at least two copies of each symbol.
+For four registers this forces weight two.
+[Directed separation](../TDCSG/Walls/FoldStabilizer.lean) ·
+[Support theorem](../TDCSG/Walls/ErasureBoundWeight.lean)
+
+### Decoding without learning the logical state
+
+Pair each even-weight word $w$ with its bitwise complement $\bar w$ and
+use the normalized sum $(|w\rangle+|\bar w\rangle)/\sqrt2$. Choose $w$
+with first bit zero. Its last $N-2$ bits are free and its second bit fixes
+the parity. Use every pair for a block alphabet. Otherwise omit the
+constant pair. For four registers the remaining representatives are
+$0011,0101,0110$. This qutrit works even for an arbitrary common
+permutation of the plane. [Four-register code](../TDCSG/Walls/ErasureCodeQutrit.lean)
+
+In branch $b$, one word of each pair contributes. Order the two physical
+output labels by placing the image of $b$ first. This ordered pair is
+the syndrome. The first label occurs an odd number of times and the
+second an even number of times. Both occur for every nonconstant pair.
+In the block case a single surviving label determines the whole unordered
+pair, even when the second label occurs zero times. Read the first label
+as zero, insert zero at $i$, and complement if necessary to restore the
+representative with first bit zero.
+
+Perform this relabeling coherently on the basis tuples. Each branch
+becomes the logical state tensored with its syndrome, scaled by
+$1/\sqrt2$. Tracing out the syndrome and summing the two branches restores
+every logical outer product, including off-diagonal ones. The same decoder
+works for every allowed pair of conditional words at that position.
+[Decoder guide](proofs/walls-erasure-code.md) ·
+[Recovery identities](../TDCSG/Walls/ErasureCodeRecovery.lean)
+
+The full four-register basis also occurs in
+[Grassl, Beth and Pellizzari's erasure code](https://arxiv.org/abs/quant-ph/9610042).
+[Migdał and Banaszek](https://arxiv.org/abs/1107.3786) study loss of one
+particle under collective $\mathrm{SU}(d)$ noise. Here the extra error
+relabels sites, and the condition for retaining the constant pair is
+the intersection pattern of the two-site images.
+
+## 25. Verification
+
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md)
