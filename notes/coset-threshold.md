@@ -30,10 +30,21 @@ has rational degree at most twice the degree of the rotation field.
 [Compression proof](transverse-compression.md) ·
 [Lean characterization and degree bound](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
 
-The same radii admit an infinite-range switch walk with one uniform bound
-on the number of centre displacements at each lag. At nonzero order it
-suffices to require a uniform bound on a set of lags of positive upper
-density. The criterion also holds for the physical evaluation points.
+Keeping the number $M$ of cosets fixed gives a stronger statement.
+The [least radius for that budget](coset-budget.md), whenever a walk
+exists, is attained and has rational degree at most $2\varphi(n)$.
+This holds even with an arbitrary restriction on the subgroup. If
+the subgroup must be dense, the squared minimum belongs to the
+rotation field and the degree bound improves to $\varphi(n)$.
+For unrestricted subgroups with a proper height, the minima converge
+down to $r_c(n)$ as $M$ increases. Membership in `boundedCosetRadii n`
+at $r_c(n)$ is equivalent to reaching the limit at a finite budget.
+
+A radius belongs to `boundedCosetRadii n` exactly when it admits an
+infinite-range switch walk with a uniform bound on the number of centre
+displacements at each lag. At nonzero order it suffices to require such
+a bound on a set of lags of positive upper density. The criterion also
+holds for the physical evaluation points.
 [Lag displacement criterion and proof](lag-walks.md)
 
 ## Why the cover survives passage to an infinite walk

@@ -697,18 +697,33 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    between nearby seeds force invariance under a rotation of rational
    degree greater than four?
 
-   **A bounded coset budget approaching the threshold.** A uniform
-   budget $M$ for covers at radii decreasing to $r_c(n)$ gives a
-   critical cover by [prefix compactness](coset-threshold.md#why-the-cover-survives-passage-to-an-infinite-walk).
-   The displacement alphabet is finite, and with $M$ coset labels there
-   are only finitely many transition patterns. The fixed subgroup
-   theorem allows the coset budget to grow toward the threshold. Can
-   the transition patterns give a bound on that growth or identify a
-   pattern that persists down to the threshold? Try adapting
-   [strip persistence](strip-persistence.md) while retaining the same
-   coset cover and allowed transitions. This could relate the least
-   radius for a given budget to the contact geometry of a single
-   labelled graph.
+   **A rate for the coset budget.** The [least radii for fixed
+   budgets](coset-budget.md) are algebraic of uniformly bounded degree.
+   How many cosets suffice at $R+\delta$, where $R=r_c(n)$? The proposed
+   bound $O_n(\delta^{-p})$ with $p=2\varphi(n)-4$ is outside Lean.
+
+   Take the first $L$ states of an injective critical ray, with $L$
+   just above a sufficiently large constant times $\delta^{-p}$. Use
+   cells of diameter below $\delta/3$ with the physical centre included
+   in the label. Apply the [short period construction](polynomial-convergence.md#short-generators)
+   to this connected prefix. If the differences of states within each
+   cell, taken together, have equal rational rank and real span dimension,
+   the [counting bound](polynomial-convergence.md#counting-states) should
+   contradict the choice of $L$. Check the count for a finite path
+   without assuming it is a whole component.
+
+   Otherwise choose a real basis $v,w$ from the actual differences,
+   padding with zero in dimension one. Choose a further difference $d$
+   of infinite order modulo their integer span. The coefficient of $d$
+   is a proper height on the generated subgroup, since its kernel is
+   discrete. By [bounded steps](../TDCSG/ForMathlib/BoundedSteps.lean)
+   there are infinitely many reachable translations of norm below
+   $\delta$ using signed steps $v,w,d$ within that bound. Consecutive
+   translated copies of the prefix meet at the pair of states realizing
+   the step. The copies fit at $R+\delta$ and use only the original
+   $L$ representatives modulo this subgroup. This route allows the
+   subgroup to depend on $\delta$. Can one obtain a rate with a single
+   subgroup fixed across all margins?
 
    **Conserved measures on a critical interval forest.** A written
    argument shows that a finite conserved signed measure on the edge
