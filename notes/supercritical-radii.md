@@ -1,6 +1,6 @@
 # When every two-disk orbit becomes dense
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra
 
 Place the centers at $-1$ and $1$ in the complex plane. A move rotates one **closed**
 disk clockwise, fixing points outside it. The left and right turns are $2\pi/m$ and
@@ -164,6 +164,65 @@ diameter stays outside the other disk. This [obstructs universal infinitude](../
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
 
+## Large orders separate the overlap from the union
+
+Let $k=\min(m,n)$ and let $U$ be the infimum of positive radii at which
+every seed in the closed overlap has infinite orbit. If $k\ge110$, the
+closed union has every orbit infinite exactly for $r\ge2$, so $T=2$.
+At every positive radius and in each of the three seed domains, having
+one dense orbit and having every orbit dense are both equivalent to
+$r\ge2$. Density concerns the full closed union in all three cases.
+[Exact radius-two endpoint](../TDCSG/Supercritical/LargeOverlap.lean)
+
+For the same orders every overlap seed has infinite orbit whenever
+$r\ge1+110/k$, including equality. Thus
+
+$$
+1<F\le U\le 1+\frac{110}{k}\le 2=T.
+$$
+
+For $k\ge111$ the last inequality is strict. For example, at
+$(m,n)=(220,221)$ and $r=3/2$ every overlap seed has infinite orbit,
+each disk center is fixed, and no orbit is dense in the full union.
+For any fixed $r>1$, every overlap seed has infinite orbit once both
+orders are sufficiently large. Both $F$ and $U$ tend to one as the two
+orders independently tend to infinity. The bound $1+110/k$ is
+sufficient.
+[Threshold and limits](../TDCSG/Supercritical/LargeOverlap.lean) ·
+[Overlap proof guide](proofs/supercritical-large-overlap.md)
+
+**Local density.** For $m,n\ge7$, the orbit closure of any seed in the
+open ball $|z|+1+100/k<r$ contains that ball. The two orders of applying
+the left and right turn give endpoints differing by
+$w=2(1-u)(1-v)$, where $u=\exp(-2\pi i/m)$ and
+$v=\exp(-2\pi i/n)$. Two paths from a common input, reversing the
+first path before following the second, realize the translation.
+Following both paths by up to three left turns also gives translations
+by $u^jw$ for $0\le j\le3$. These steps and their negatives implement
+addition of $2\cos(2\pi/m)-1$ modulo one along two independent segment
+directions. The increment is irrational. The short segments fill a
+neighborhood of each point in the orbit closure inside the ball.
+Connectedness gives the whole ball.
+[Local density proof guide](proofs/supercritical-large-local.md)
+
+**Reaching the ball and reversing the path.** For $1+7/k\le r\le2$,
+take an overlap seed and a center at distance $a\ge1$ from it. The
+circle of radius $a$ about that center meets the unit circle about
+the other center. A nearest power approaches an intersection point
+within $a\pi/k$. Another nearest power about the other center reaches
+distance at most $3\pi/k<10/k$ from zero. This fits the local density
+margin even at $r=1+110/k$.
+
+At $r=2$ every orbit from the closed union reaches the overlap, so it
+reaches the central ball. To approximate a target in the open union
+other than a center, first turn it into the open overlap. The approach
+to the central ball then works at some radius strictly below two.
+Consequently the path from the target reverses on the radius-two orbit
+closure. The open union minus the centers is dense in the closed union,
+so closedness supplies the remaining targets. Larger radii follow from
+monotonicity on the union.
+[Independent review](proofs/referee-report-supercritical-large.md)
+
 ## Rescaling, spin parameters and the universal representation
 
 For distinct physical centers $a,b$ at distance $d$, normalize a physical radius
@@ -201,13 +260,15 @@ gives the distinct values $R$ and $S$ above.
 
 ## Open questions
 
-1. For general admissible orders, does one orbit become dense at $T$ itself?
-   Does every orbit? The proof using an extra margin leaves both questions open
-   in general. The fivefold argument settles both at its endpoint.
-2. For $1<r<2$, can every overlap seed have infinite orbit for some other
-   admissible pair? The centers need not lie in the overlap. The overlap condition
-   [attains its own infimum](../TDCSG/Supercritical/Domains.lean#L278), but
-   the comparison with $T$ below two needs a separate argument.
+1. For the remaining admissible orders, does one orbit become dense at $T$
+   itself? Does every orbit? Both questions are settled for $(5,5)$ and
+   for $\min(m,n)\ge110$. The general proof gives density above $T$.
+2. Which admissible pairs have $U<2$, and at which radii below two does
+   every overlap seed have infinite orbit? For $k\ge111$ the range
+   $1+110/k\le r<2$ works. The overlap condition
+   [attains its own infimum](../TDCSG/Supercritical/Domains.lean#L278).
+   The exact value of $U$, the radii between $U$ and the sufficient bound,
+   and the remaining pairs are open here.
 3. For which other orders is the first extra contact of the two regular polygons
    the exact threshold? A natural test is to seek a finite triangle cover reaching
    a region of known density.
@@ -226,6 +287,9 @@ Lean's `#print axioms` for `five_properties_iff`, `allDense_necklaceRadius_five`
 `five_cyclicSpan_thresholds` reported only `propext`,
 `Classical.choice` and `Quot.sound`. The [mixed-order referee report](proofs/referee-report-supercritical-orders.md)
 records additional checks, including empty and tangent overlaps.
+The [large-order referee report](proofs/referee-report-supercritical-large.md)
+records verification through `import TDCSG`, including radius two and
+the endpoint of the sufficient overlap range.
 The checks concern the local Lean library.
 The published blueprint and the comparator challenge track their own revisions
 and statements.

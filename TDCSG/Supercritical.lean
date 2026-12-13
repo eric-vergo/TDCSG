@@ -25,6 +25,7 @@ public import TDCSG.Supercritical.FiveExact
 public import TDCSG.Supercritical.FiveTriangle
 public import TDCSG.Supercritical.FrontierChords
 public import TDCSG.Supercritical.FrontierDirection
+public import TDCSG.Supercritical.LargeOverlap
 public import TDCSG.Supercritical.LocalShifts
 public import TDCSG.Supercritical.Midpoints
 public import TDCSG.Supercritical.Necklace
