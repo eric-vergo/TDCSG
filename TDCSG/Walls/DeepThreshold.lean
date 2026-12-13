@@ -17,24 +17,6 @@ open scoped goldenRatio
 
 namespace TDCSG.Five.Label
 
-private theorem deep_chain_sites {u : ℂ} {B : ℝ} {l : List Label} {a b : Label}
-    (h : (a :: b :: l).IsChain (DeepNeighbor u B)) :
-    ∀ c ∈ a :: b :: l, (∃ x, GridClosed u x c) ∧ Deep c := by
-  induction l generalizing a b with
-  | nil =>
-      obtain ⟨he, -⟩ := List.isChain_cons_cons.mp h
-      intro c hc
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
-      rcases hc with rfl | rfl
-      · exact ⟨he.1.1.1, he.2.1⟩
-      · exact ⟨he.1.2.1.1, he.2.2⟩
-  | cons d l ih =>
-      obtain ⟨he, ht⟩ := List.isChain_cons_cons.mp h
-      intro c hc
-      rcases List.mem_cons.mp hc with rfl | hc
-      · exact ⟨he.1.1.1, he.2.1⟩
-      · exact ih ht c hc
-
 /-- Every simple middle-level walk has a terminal contact strictly outside
 all prior disks precisely below twice the inverse golden ratio. -/
 theorem deep_walk_exposure_iff {r : ℝ} (hr : 0 < r) :

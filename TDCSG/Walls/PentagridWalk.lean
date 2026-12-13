@@ -35,6 +35,25 @@ def Deep (a : Label) : Prop := weight a = 2 ∨ weight a = 3
 def DeepNeighbor (u : ℂ) (B : ℝ) (a b : Label) : Prop :=
   GridNeighbor u B a b ∧ Deep a ∧ Deep b
 
+/-- All vertices on a nontrivial middle-level walk have incident grid cells. -/
+theorem deep_chain_sites {u : ℂ} {B : ℝ} {l : List Label} {a b : Label}
+    (h : (a :: b :: l).IsChain (DeepNeighbor u B)) :
+    ∀ c ∈ a :: b :: l, (∃ x, GridClosed u x c) ∧ Deep c := by
+  induction l generalizing a b with
+  | nil =>
+      obtain ⟨he, -⟩ := List.isChain_cons_cons.mp h
+      intro c hc
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
+      rcases hc with rfl | rfl
+      · exact ⟨he.1.1.1, he.2.1⟩
+      · exact ⟨he.1.2.1.1, he.2.2⟩
+  | cons d l ih =>
+      obtain ⟨he, ht⟩ := List.isChain_cons_cons.mp h
+      intro c hc
+      rcases List.mem_cons.mp hc with rfl | hc
+      · exact ⟨he.1.1.1, he.2.1⟩
+      · exact ih ht c hc
+
 private theorem incident_walk {u x : ℂ} {r : Label → Label → Prop}
     (hedge : ∀ a b : Label, GridClosed u x a → GridClosed u x b →
       (∃ i, b = a + basis i ∨ a = b + basis i) → r a b)
