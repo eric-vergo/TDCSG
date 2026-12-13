@@ -19,6 +19,7 @@ public import TDCSG.CriticalRadius.CenteredPotential
 public import TDCSG.CriticalRadius.ChordCopy
 public import TDCSG.CriticalRadius.ChordReach
 public import TDCSG.CriticalRadius.CommonSourceShifts
+public import TDCSG.CriticalRadius.CosetChord
 public import TDCSG.CriticalRadius.CosetThreshold
 public import TDCSG.CriticalRadius.CosetWalk
 public import TDCSG.CriticalRadius.CyclotomicModel
@@ -46,6 +47,7 @@ public import TDCSG.CriticalRadius.FoldedChordCopy
 public import TDCSG.CriticalRadius.FoldedPotential
 public import TDCSG.CriticalRadius.FoldedWalk
 public import TDCSG.CriticalRadius.Five.Levels
+public import TDCSG.CriticalRadius.FrameChord
 public import TDCSG.CriticalRadius.FrameCollision
 public import TDCSG.CriticalRadius.FrameGap
 public import TDCSG.CriticalRadius.FrameShiftRank
@@ -144,6 +146,7 @@ public import TDCSG.CriticalRadius.SevenThreeCosets
 public import TDCSG.CriticalRadius.SevenTwoCosetThreshold
 public import TDCSG.CriticalRadius.SevenTwoCosets
 public import TDCSG.CriticalRadius.SevenUpper
+public import TDCSG.CriticalRadius.SexticChord
 public import TDCSG.CriticalRadius.ShortHeightTile
 public import TDCSG.CriticalRadius.SignedSwitch
 public import TDCSG.CriticalRadius.SliceChord
@@ -152,6 +155,7 @@ public import TDCSG.CriticalRadius.SliceRelation
 public import TDCSG.CriticalRadius.SmallDifferencePrefix
 public import TDCSG.CriticalRadius.SmallDifferenceThreshold
 public import TDCSG.CriticalRadius.SmallDifferenceWalk
+public import TDCSG.CriticalRadius.SmallFrameRank
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
 public import TDCSG.CriticalRadius.SplitContacts
@@ -219,6 +223,7 @@ public import TDCSG.Finiteness
 public import TDCSG.ForMathlib.BoundedLifts
 public import TDCSG.ForMathlib.BoundedSteps
 public import TDCSG.ForMathlib.DifferenceFibers
+public import TDCSG.ForMathlib.FiniteBoundedSteps
 public import TDCSG.ForMathlib.FiniteWord
 public import TDCSG.ForMathlib.HeightProjection
 public import TDCSG.ForMathlib.LagDisplacements
