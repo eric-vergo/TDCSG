@@ -82,7 +82,8 @@ theorem infinite_GG_of_covered (hV : V ≠ 0) (hw : HasInfiniteComponent S w)
       rw [orbit_eq_of_mem hmove]
       exact mem_orbit_self _ _ _ _ _
 
-private theorem isAlgebraic_norm (hV : IsAlgebraic ℚ V) : IsAlgebraic ℚ ‖V‖ := by
+/-- The norm of an algebraic complex chart scale is algebraic. -/
+theorem isAlgebraic_norm (hV : IsAlgebraic ℚ V) : IsAlgebraic ℚ ‖V‖ := by
   apply IsAlgebraic.of_pow (n := 2) (by decide)
   apply (isAlgebraic_algebraMap_iff (R := ℚ) Complex.ofReal_injective).mp
   change IsAlgebraic ℚ (((‖V‖ ^ 2 : ℝ) : ℂ))
@@ -160,7 +161,9 @@ private theorem globalWord_translation_of_endpoints {a b : ℝ}
     linear_combination hu
   exact ⟨hshift ▸ hc, fun z ↦ by rw [hglob, one_mul, hshift]⟩
 
-private theorem exists_word_support (hn : n ≠ 0) (word : List Letter) :
+/-- Validity of a word is equivalent to testing its two endpoints against a finite set of
+algebraic centres. -/
+theorem exists_word_support (hn : n ≠ 0) (word : List Letter) :
     ∃ F : Finset ℂ, (∀ z ∈ F, IsAlgebraic ℚ z) ∧
       ∀ (s : ℝ) (p q : ℂ), WordValid n s word p q ↔
         (∀ z ∈ F, dist p z ≤ s) ∧ (∀ z ∈ F, dist q z ≤ s) := by
@@ -213,9 +216,28 @@ private theorem exists_chart_word_support {a : ℝ} (hn : n ≠ 0) (hV : V ≠ 0
     simp only [Valid, hE, Finset.forall_mem_image, hdist,
       mul_le_mul_iff_left₀ (norm_pos_iff.mpr hV)]
 
-private theorem applyWord_eq_globalWord_of_valid {p : ℂ}
+/-- A word valid at a point acts there as the composite of its global rotations. -/
+theorem applyWord_eq_globalWord_of_valid {p : ℂ}
     (hvalid : WordValid n r word p p) : applyWord n r word p = globalWord n word p := by
   simpa using applyWord_segment hvalid (s := 0) (by simp)
+
+/-- A translating word gives a fixed set of algebraic tests in the chart. The tests are
+equivalent to validity of the word and suffice to realize its translation in the orbit. -/
+theorem exists_realizes_word_support (hn : n ≠ 0) (hV : V ≠ 0) (hValg : IsAlgebraic ℚ V)
+    (hglob : ∀ z, globalWord n word z = z + V * (d : ℂ)) :
+    ∃ F : Finset ℂ, (∀ z ∈ F, IsAlgebraic ℚ z) ∧ Realizes n V d F ∧
+      ∀ s y x, Valid F s y x ↔
+        WordValid n (s * ‖V‖) word (V * linePoint x y) (V * linePoint x y) := by
+  obtain ⟨F, hFalg, hF⟩ := exists_chart_word_support (word := word) (a := 0) hn hV hValg
+    (by simpa only [Complex.ofReal_zero] using (isAlgebraic_zero : IsAlgebraic ℚ (0 : ℂ)))
+  have hvalid (s y x : ℝ) : Valid F s y x ↔
+      WordValid n (s * ‖V‖) word (V * linePoint x y) (V * linePoint x y) := by
+    simpa only [add_zero, and_self] using hF s y x x
+  refine ⟨F, hFalg, ?_, hvalid⟩
+  intro s y x hx
+  rw [linePoint_add_real, mul_add, ← hglob,
+    ← applyWord_eq_globalWord_of_valid ((hvalid s y x).mp hx)]
+  exact applyWord_mem_orbit word (mem_orbit_self _ _ _ _ _)
 
 /-- A word that is valid at both endpoints and translates them by `d` supplies a chain
 covering the segment between them. -/
