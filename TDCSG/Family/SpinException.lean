@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.Family.SpinKernel
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # An order-two lift with a nonsign phase
@@ -16,7 +17,7 @@ tracking the cyclic action of the half-turns and the disk tests along the cycles
 
 @[expose] public section
 
-open Complex Equiv Metric Set
+open Complex Equiv Matrix Metric Set
 
 namespace TDCSG.Family
 
@@ -252,15 +253,21 @@ private theorem phase_product_three : spinLiftPhase P (3 : ℂ) = -1 := by
     halfTurn_phase_of_mem (by simp) (mem_closedBall_self (by norm_num) : leftCenter ∈ L),
     halfTurn_phase_of_mem (by simp) three_mem_right, ← pow_two, neg_sq, I_sq]
 
-private theorem phase_pow_of_fixed {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
+private theorem firstFrame_pow_apply_iff_dvd {n : ℕ} (hn : n ≠ 0) {r : ℝ} (hr : 0 < r)
     {G : Perm ℂ × Perm SpinBundle} (hG : G ∈ spinLiftGroup n r)
-    {z : ℂ} (hz : G.1 z = z) (k : ℕ) :
-    spinLiftPhase (G ^ k) z = spinLiftPhase G z ^ k := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ, spinLiftPhase_mul hn hr ((spinLiftGroup n r).pow_mem hG k) hG, hz, ih,
-      pow_succ]
+    {z : ℂ} (hz : G.1 z = z) {d : ℕ} (hphase : IsPrimitiveRoot (spinLiftPhase G z) d)
+    (k : ℕ) : (G ^ k).2 (z, ![1, 0]) = (z, ![1, 0]) ↔ d ∣ k := by
+  have hbase : (G ^ k).1 z = z := by
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [pow_succ, Prod.fst_mul, Perm.mul_apply, hz, ih]
+  rw [spinLift_apply_first_frame_vec hn hr ((spinLiftGroup n r).pow_mem hG k), hbase,
+    spinLiftPhase_pow_of_fixed hn hr hG hz]
+  constructor
+  · intro h
+    exact (hphase.pow_eq_one_iff_dvd k).mp (congrArg (fun v : SpinBundle ↦ v.2 0) h)
+  · intro h
+    rw [(hphase.pow_eq_one_iff_dvd k).mpr h]
 
 /-- At order and radius two, six pairs of half-turns fix every base point. -/
 theorem spinLiftGenerator_two_mul_pow_six_fst : (P ^ 6).1 = 1 := by
@@ -268,17 +275,47 @@ theorem spinLiftGenerator_two_mul_pow_six_fst : (P ^ 6).1 = 1 := by
   rw [map_pow]
   exact Perm.ext product_pow_six_apply
 
+private theorem product_sq_fst_left : (P ^ 2).1 leftCenter = leftCenter := by
+  rw [pow_two, Prod.fst_mul, Perm.mul_apply, product_leftCenter, product_three]
+
+/-- Two pairs of half-turns return the left centre and give it phase `I`. -/
+theorem spinLiftGenerator_two_mul_sq_phase_left : spinLiftPhase (P ^ 2) leftCenter = I := by
+  rw [pow_two, spinLiftPhase_mul (by decide) (by norm_num) mem_P mem_P, product_leftCenter,
+    phase_product_three, phase_product_leftCenter, neg_one_mul, neg_neg]
+
+/-- The first frame vector at the left centre returns after a multiple of four repeats of the
+two-pair loop. -/
+theorem spinLiftGenerator_two_mul_sq_apply_first_left_pow_iff (k : ℕ) :
+    ((P ^ 2) ^ k).2 (leftCenter, ![1, 0]) = (leftCenter, ![1, 0]) ↔ 4 ∣ k := by
+  refine firstFrame_pow_apply_iff_dvd (by decide) (by norm_num)
+    ((spinLiftGroup 2 2).pow_mem mem_P 2) product_sq_fst_left ?_ k
+  rw [spinLiftGenerator_two_mul_sq_phase_left]
+  exact isPrimitiveRoot_I
+
 /-- The pure lift given by six pairs of half-turns has phase `-I` at the left centre. -/
 theorem spinLiftGenerator_two_mul_pow_six_phase_left :
     spinLiftPhase (P ^ 6) leftCenter = -I := by
-  have hfix : (P ^ 2).1 leftCenter = leftCenter := by
-    rw [pow_two, Prod.fst_mul, Perm.mul_apply, product_leftCenter, product_three]
-  have hphase : spinLiftPhase (P ^ 2) leftCenter = I := by
-    rw [pow_two, spinLiftPhase_mul (by decide) (by norm_num) mem_P mem_P, product_leftCenter,
-      phase_product_three, phase_product_leftCenter, neg_one_mul, neg_neg]
   rw [show (6 : ℕ) = 2 * 3 by decide, pow_mul,
-    phase_pow_of_fixed (by decide) (by norm_num) ((spinLiftGroup 2 2).pow_mem mem_P 2) hfix,
-    hphase, show (3 : ℕ) = 2 + 1 by decide, pow_succ, I_sq, neg_one_mul]
+    spinLiftPhase_pow_of_fixed (by decide) (by norm_num) ((spinLiftGroup 2 2).pow_mem mem_P 2)
+      product_sq_fst_left, spinLiftGenerator_two_mul_sq_phase_left,
+    show (3 : ℕ) = 2 + 1 by decide, pow_succ, I_sq, neg_one_mul]
+
+/-- The pure lift multiplies the first frame vector at the left centre by `-I`. -/
+theorem spinLiftGenerator_two_mul_pow_six_apply_first_left :
+    (P ^ 6).2 (leftCenter, ![1, 0]) = (leftCenter, ![-I, 0]) := by
+  rw [spinLift_apply_first_frame_vec (by decide) (by norm_num)
+    ((spinLiftGroup 2 2).pow_mem mem_P 6), spinLiftGenerator_two_mul_pow_six_fst,
+    Perm.one_apply, spinLiftGenerator_two_mul_pow_six_phase_left]
+
+/-- The first frame vector at the left centre returns after a multiple of four repeats of the
+six-pair lift. -/
+theorem spinLiftGenerator_two_mul_pow_six_apply_first_left_pow_iff (k : ℕ) :
+    ((P ^ 6) ^ k).2 (leftCenter, ![1, 0]) = (leftCenter, ![1, 0]) ↔ 4 ∣ k := by
+  refine firstFrame_pow_apply_iff_dvd (by decide) (by norm_num)
+    ((spinLiftGroup 2 2).pow_mem mem_P 6) ?_ ?_ k
+  · rw [spinLiftGenerator_two_mul_pow_six_fst, Perm.one_apply]
+  · rw [spinLiftGenerator_two_mul_pow_six_phase_left]
+    exact isPrimitiveRoot_neg_I
 
 private theorem mem_pure_product_pow_six : ((1 : Perm ℂ), (P ^ 6).2) ∈ spinLiftGroup 2 2 := by
   rw [← spinLiftGenerator_two_mul_pow_six_fst]

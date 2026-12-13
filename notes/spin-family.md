@@ -131,6 +131,61 @@ $r_c(5)$ have identical Hopf coordinates and give a trivial, a finite
 quarter-turn, and an infinite group respectively.
 [Hopf invariance and finiteness examples](../TDCSG/Family/Hopf.lean)
 
+## Kernel phases and splitting by parity
+
+For $n>0$ and $r>0$, a lifted word with planar action $g$ sends
+$(z,U(z)v)$ to
+$$
+\bigl(gz,\,U(gz)\operatorname{diag}(s(z),\overline{s(z)})v\bigr),
+\qquad s(z)^{2n}=1.
+$$
+For each $z$, finitely many disk tests determine this phase and the affine
+formula $g(y)=g(z)+s(z)^2(y-z)$ at every $y$ with the same answers. If the
+word fixes the plane and $s(z)^2\ne1$, the formula forces $y=z$. These
+tests therefore isolate $z$, which forces the radius to be algebraic.
+When no point is finitely isolated, every element in the kernel of
+the projection acts by fibrewise signs. This holds at every
+transcendental radius.
+[Phases and the kernel](../TDCSG/Family/SpinKernel.lean) · [Finite isolation radii](isolation-radii.md)
+
+The projection splits if there is a group homomorphism choosing one
+lift of each planar group element with that element as its base
+action. When no point is finitely isolated, the projection splits
+exactly for odd $n$. At odd order, taking the $(n+1)$-st power of each
+canonical generator gives lifts of the same planar generators with
+phases that are $n$-th roots of unity. The lifts with these phases
+surject onto the planar group. A pure sign lift with phases that are
+$n$-th roots of unity is the identity at odd order, which makes this
+choice of lift unique. At even order, the obstruction uses only
+non-isolation of the left centre. Every lift of the left generator
+has $n$-th power $-I$ on its fibre there, whereas the planar
+generator has $n$-th power $I$. Thus at a transcendental positive
+radius the splitting criterion is exactly odd order.
+[Parity of splitting](../TDCSG/Family/SpinSplitting.lean)
+
+## A closed half-turn loop
+
+At order two and radius two, let $A$ and $B$ be the canonical left and
+right half-turn lifts, with $B$ applied first in $AB$. Starting at the
+left centre, two pairs trace the real planar loop
+$$
+-1\xrightarrow{B}3\xrightarrow{A}3\xrightarrow{B}-1\xrightarrow{A}-1.
+$$
+Only the turn about the left centre at $3$ is inactive. In particular,
+the last turn contributes phase $-i$ even though it fixes its centre.
+The three active turns give phase $i$ to the first frame vector
+$e_1=(1,0)$ after the two pairs. That vector returns after a positive
+number of repeats precisely when the number is a multiple of four.
+[The two-pair loop and vector return](../TDCSG/Family/SpinException.lean)
+
+Six pairs fix the entire plane. At $-1$ they traverse the two-pair loop
+three times, so they take the first frame vector to $-i e_1$. Their
+action on arbitrary frame coordinates is $(v_1,v_2)\mapsto(-iv_1,iv_2)$.
+The first frame vector again requires four repeats to return. This
+word lies in the projection kernel, has phase square $-1$ at the left
+centre and gives finite isolation there.
+[The pure lift at radius two](../TDCSG/Family/SpinException.lean) · [The affine-frame action](../TDCSG/Family/SpinKernel.lean)
+
 ## Transfer for nested disks
 
 Let $n\ge2$, $q=e^{-2\pi i/n}$, $m=\operatorname{lcm}(n,2)$, and let $r,R$
@@ -165,8 +220,8 @@ golden ratio.
 
 ## Open questions
 
-1. At each attained critical radius, do finitely many signs isolate some
-   point?
-2. Can the kernel of the lift contain other phases localized at exceptional
-   points?
+1. At the remaining orders with an attained critical radius, do finitely
+   many signs isolate a point in an infinite orbit?
+2. At radii admitting finitely isolated points, which such points carry a
+   phase with square different from one in a lift fixing the plane?
 3. Is there a universal faithful lift over all angles?
