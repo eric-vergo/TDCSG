@@ -594,6 +594,37 @@ They give no hyperbolic geometry, boundary correlation law or gravitational
 dual. The continuum version of exact identification still faces the
 algebraicity obstruction in §2.
 
+### 5.1. Complementary reconstruction of observables
+
+For jointly injective finite readouts, identify the logical basis with the
+occupied pairs of labels. Strong reconstruction means that a local operator
+and its adjoint each act within the code and realize the corresponding
+logical matrix. On the first bank, one full matrix acts for each class of
+used labels with identical neighbour sets. The same matrix acts at every
+common neighbour. Its logical commutant has one independent matrix on the
+common neighbours of each class. The two banks give mutual commutants
+exactly when any three occupied corners force the fourth. Their common
+observables are the diagonal functions constant on connected components
+of the support.
+[Rectangle proof](proofs/physics-rectangle.md#the-algebras-and-their-commutants) ·
+[Independent review](proofs/referee-report-rectangle-doublet.md)
+
+The three detector inputs above have a missing corner. The left detector
+matrix unit $|0\rangle\langle1|$ compresses to a logical matrix unit from
+the middle input to the right input. Before compression it also sends the
+left input to the missing pair $(0,0)$. This gives a strict separation
+between matching code expectations and strong reconstruction. The two
+adjacent pairs and the endpoint pair each satisfy the rectangle criterion.
+[Detector tests](proofs/physics-rectangle.md#detectors-cuts-and-compression)
+
+Shared-index and earlier-core Taylor records have a complete rectangle
+for each assignment of the indices split by the cut. The assignments
+label the common center. The ordinary entropy calculation for the
+uniform record gives weights proportional to rectangle areas. Equal
+areas are an extra condition for flat nonzero Schmidt weights.
+[Shared and Taylor cuts](proofs/physics-rectangle.md#shared-indices-and-taylor-records) ·
+[Entropy calculation](proofs/physics-rectangle.md#entropy-of-the-record-cut)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension

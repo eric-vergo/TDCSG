@@ -35,6 +35,8 @@ public import TDCSG.Physics.HolographyDisk
 public import TDCSG.Physics.Lattice
 public import TDCSG.Physics.PrimeEntropy
 public import TDCSG.Physics.PrimeModes
+public import TDCSG.Physics.Rectangle
+public import TDCSG.Physics.RectangleApplications
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.Seven
 public import TDCSG.Physics.SpectralClock

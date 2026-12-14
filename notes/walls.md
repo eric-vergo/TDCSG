@@ -1902,6 +1902,32 @@ exactly the two signs.
 [Spin phase classification](proofs/walls-spin-sites.md#prescribing-a-phase) ·
 [Independent review](proofs/referee-report-walls-spin-kl.md)
 
+### 33.1. Both moving-frame polarizations
+
+At order ten and $r\ge U_{10}$, remove the six exceptional closed
+orbits from the active core. Every remaining core site supports an
+exact qubit on its two moving-frame coordinates. For every code with at
+least two orthonormal columns, those same six orbits have zero amplitude
+even when the rest of the square-summable support lies anywhere in the
+plane. Any occupied site in the core bounds the logical dimension by two.
+The core equals the closed union from $r=2$. The classification includes
+both threshold equalities and uses closed disk tests throughout.
+[Doublet proof](proofs/walls-spin-doublet.md) ·
+[Independent review](proofs/referee-report-rectangle-doublet.md)
+
+At a regular starting site the endpoint determines the affine slope
+$s^2$. Multiplying the lower output component by this slope returns the
+spinor up to the common phase $s$. A single phase convention gives this
+rule on the regular core, with relative discontinuity at every site even
+when restricted to one orbit. The written arguments give Borel phase
+choices on individual orbits and exclude Lebesgue measurability on any
+measurable positive-area part of the regular core. With only a classical
+pixel label and an output spinor, unbounded words force optimal
+worst-case pure-state fidelity $1/2$ when a pixel contains a relatively
+open patch of the core.
+[Decoder and regularity](proofs/walls-spin-doublet.md#the-decoder) ·
+[Measurability and pixel calculation](proofs/walls-spin-doublet.md#written-consequences-and-next-test)
+
 ## 34. Phase-free errors on one register
 
 For equal orders $n=5$ or $n\ge7$, let $T$ be the universal infinitude
