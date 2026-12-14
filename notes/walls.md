@@ -490,10 +490,10 @@ at one offset forces agreement throughout the segment. At $r\ge S$
 equal stabilizers force equal points on $D_r$, excluding every such
 code of dimension at least two. The obstruction concerns one point
 per logical basis vector. Codes whose basis vectors are themselves
-superpositions in a single register remain a separate question.
+superpositions in a single register obey a finite-support bound.
 [Common syndrome](proofs/walls-fold-syndrome.md) ·
 [Stabilizers](proofs/walls-fold-stabilizer.md) ·
-[Further questions](proofs/walls-next.md)
+[Finite-support bound](#finite-support-for-superposed-codewords)
 
 ## 14. Erasing an address and applying an unknown disk word
 
@@ -1631,6 +1631,34 @@ alphabet with at least two symbols and one active site.
 [Cycling and code theorems](../TDCSG/Walls/PhaseSeparationTen.lean) ·
 [Proof guide](proofs/walls-phase-ten.md) ·
 [Independent review](proofs/referee-report-walls-golden-isotropy.md)
+
+### Finite support for superposed codewords
+
+Take a single register with the sites as an orthonormal basis. The error
+is any phase-free disk permutation and all positions are retained.
+Encode $d\ge2$ logical symbols by orthonormal superpositions of $k$
+listed sites. If the stabilizer of each listed site moves every other
+listed site to at least $n>1$ distinct images, exact correction requires
+$$
+k(k-1)>n d(d-1).
+$$
+The stabilizer images may lie outside the list. An exact finite average
+of the compressed permutation matrices singles out the fixed site.
+Each other finite stabilizer orbit contributes a block of weight equal
+to the inverse of its full size. Infinite stabilizer orbits give zero
+columns. The trace bounds the total contribution of these blocks. At
+equality the code would contain the indicator of every complement of a
+singleton, which forces the code to contain all $k$ site states.
+[Support theorem](../TDCSG/Walls/Suborbit.lean) ·
+[Proof guide](proofs/walls-suborbit.md) ·
+[Independent review](proofs/referee-report-walls-suborbit.md)
+
+For a qubit this gives at least four sites at the fivefold endpoint,
+five at the sevenfold endpoint and six at tenfold radius two, in each
+case throughout the closed union and for every larger radius. At ten
+the same six-site bound starts at $U_{10}$ when all sites are active.
+Existence at these sizes and the case of infinite support remain open.
+[Open questions](proofs/walls-next.md#9-can-superposed-codewords-evade-the-point-obstruction)
 
 ## 31. Sharp fidelity for one known erasure in infinite dimension
 

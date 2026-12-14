@@ -158,6 +158,10 @@ public import TDCSG.Walls.StarLower
 public import TDCSG.Walls.StarLowerAffine
 public import TDCSG.Walls.StarWalk
 public import TDCSG.Walls.StarWalkThreshold
+public import TDCSG.Walls.Suborbit
+public import TDCSG.Walls.SuborbitAverage
+public import TDCSG.Walls.SuborbitBasic
+public import TDCSG.Walls.SuborbitTrace
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
 public import TDCSG.Walls.SyndromeBall

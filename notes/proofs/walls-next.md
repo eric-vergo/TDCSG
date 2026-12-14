@@ -115,8 +115,11 @@ fixing $q$. At equal admissible orders above the union threshold the
 same argument gives $|H_q p|\ge n$, and it reaches the order-seven
 endpoint as well. At ten it gives ten sites for $r\ge U_{10}$ with an
 active $p$ and any $q\ne p$, including the whole closed union at two.
-Test whether finitely many points can form an invariant set for all
-such conjugates. [Conjugated turns](walls-phase-ten.md)
+Test whether a second conjugated turn fixing $q$ can send a point of
+the first cycle outside it. If it can, the connected orbit under the
+two turns is larger than the first cycle. To prove infinitude, apply
+an escape test to every candidate finite orbit.
+[Conjugated turns](walls-phase-ten.md)
 
 ## 9. Can superposed codewords evade the point obstruction?
 
@@ -127,28 +130,41 @@ agree. The question here concerns codes whose logical states can be
 superpositions of site states.
 [Point code theorem](../walls.md#29-three-sites-with-equal-stabilizers)
 
-The conjugated-turn theorem gives a finite lower bound on stabilizer
-suborbit sizes, which supplies input for averaging permutations on a
-finite support. Such an estimate constrains support size relative to code
-dimension. Exact obstruction for arbitrary square-summable logical
-states remains a separate question. [Suborbit bound](walls-phase-ten.md#one-register-and-the-remaining-question)
+For finite support, the exact stabilizer average and its trace give
+$k(k-1)>n d(d-1)$ when $k$ sites support $d\ge2$ orthonormal columns and
+each off-site stabilizer orbit has at least $n>1$ images. The strict
+bound requires at least six sites for a qubit at order ten from radius
+two in the closed union. The same bound holds from $U_{10}$ for a list
+of active sites. The existence of such a code and the obstruction for
+arbitrary square-summable logical states remain open for the disk action.
+[Support bound](walls-suborbit.md) · [Independent review](referee-report-walls-suborbit.md)
 
-For a code with finite support $F$ choose $q\in F$ with nonzero
-projection onto the code. If the conjecture in Section 8 holds, each
-condition $gp=t$ for $p\in F\setminus\{q\}$, $t\in F$ excludes at most
-one coset of an infinite-index subgroup of $H_q$. Prove or apply the
-finite coset covering lemma to obtain a single $g\in H_q$ avoiding all
-these conditions. On $F$, the compressed permutation then equals the
-rank-one projector onto $q$. Its compression to the code is nonzero
-of rank one, contradicting the scalar Knill–Laflamme equation in
-dimension at least two.
+**Consequence of the conjecture.** Suppose the off-site suborbits are
+all infinite on the allowed invariant site set. Pick a site $q$ with
+nonzero projection onto the code. On each finite set $F$ containing
+$q$, the exact stabilizer average compresses to the rank-one projector
+$E_q$ onto that site. In this case a single permutation suffices by the
+finite coset covering argument. Its code compression is scalar if the
+code obeys Knill–Laflamme.
 
-For arbitrary square-summable superpositions, approximate a finite
-orthonormal family by finite supports containing $q$. Estimate the
-compression error uniformly over all permutations using preservation
-of norm. This would extend the obstruction beyond finite support.
-Check each step for the point basis with counting measure before
-considering a different Hilbert space.
+For dimension at least two choose a pair of orthonormal logical states
+whose span has nonzero projection of $e_q$. Let $C$ be the isometry with
+these two columns and $C_F$ their truncation to $F$. Then
+$\|C-C_F\|\to0$, since both columns are square-summable. For any finite
+convex average $A$ of the permutation operators, $\|A\|\le1$ and
+$$
+\|C^*AC-C_F^*AC_F\|\le 2\|C-C_F\|.
+$$
+Use on each $F$ the average giving $C_F^*AC_F=C^*E_qC$. The scalar
+matrices are closed in operator norm, so $C^*E_qC$ would be scalar.
+It has rank one and is nonzero, which rules out the code. This is a
+written conditional argument on the point basis with counting measure.
+[Exact finite average](walls-suborbit-average.md)
+
+Without infinitude, test whether the compatible averages at larger
+supports still force a nonscalar compression. For approximate
+correction, quantify the distance from scalars in terms of support
+tails and finite word budgets.
 
 ## 10. Can one correct address erasure and an unknown word together?
 
