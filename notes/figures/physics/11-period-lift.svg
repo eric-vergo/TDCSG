@@ -1,0 +1,110 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 740' width='1400' height='740' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Repeating a readout and enlarging the code</title>
+<desc id='desc'>Two fivefold loops add one modulo six. A period-three marker gives two repeated orthogonal rows. Allowing all six inputs doubles the two sector dimensions from two and one to four and two. Decode residues one and five as bit zero, two and four as bit one. On code inputs, the discarded row records only the unit.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol -->
+<rect x='0' y='0' width='1400' height='740' rx='0' fill='#fff'/>
+<rect x='0' y='0' width='700' height='740' rx='0' fill='#091c30'/>
+<text x='44' y='54' fill='#74e2dc' font-size='17' font-weight='700' text-anchor='start'>DISK ORBITS     /     11</text>
+<text x='44' y='102' fill='#fff' font-size='35' font-weight='700' text-anchor='start'>One readout, two periods</text>
+<g transform='translate(270 234) scale(1 1)' fill='#74e2dc'>
+<circle r='80' fill-opacity='.06' stroke='#74e2dc' stroke-width='2'/>
+<path d='M80 0L25 -76L-65 -47L-65 47L25 76Z' fill='none' stroke='#74e2dc' stroke-opacity='.55' stroke-dasharray='4 4'/>
+<path d='M9 -86L-8 -80L9 -74Z'/>
+<circle cx='25' cy='-76' r='5'/><circle cx='-65' cy='-47' r='5'/>
+<circle cx='25' cy='76' r='5'/><circle cx='-65' cy='47' r='5'/>
+</g>
+<g transform='translate(430 234) scale(-1 -1)' fill='#ffcd70'>
+<circle r='80' fill-opacity='.06' stroke='#ffcd70' stroke-width='2'/>
+<path d='M80 0L25 -76L-65 -47L-65 47L25 76Z' fill='none' stroke='#ffcd70' stroke-opacity='.55' stroke-dasharray='4 4'/>
+<path d='M9 -86L-8 -80L9 -74Z'/>
+<circle cx='25' cy='-76' r='5'/><circle cx='-65' cy='-47' r='5'/>
+<circle cx='25' cy='76' r='5'/><circle cx='-65' cy='47' r='5'/>
+</g>
+<text x='270' y='244' fill='#74e2dc' font-size='30' font-weight='700' text-anchor='middle'>+2</text>
+<text x='430' y='244' fill='#ffcd70' font-size='30' font-weight='700' text-anchor='middle'>+5</text>
+<circle cx='350' cy='234' r='6' fill='#fff'/>
+<text x='119' y='226' fill='#74e2dc' font-size='20' font-weight='700' text-anchor='middle'>Left loop</text>
+<text x='119' y='254' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>5 turns</text>
+<text x='581' y='226' fill='#ffcd70' font-size='20' font-weight='700' text-anchor='middle'>Right loop</text>
+<text x='581' y='254' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>5 turns</text>
+<text x='350' y='359' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>Together they add 1 modulo 6. Read 1 at residues 1 and 4.</text>
+<path d='M44 390L656 390' stroke='#365366' stroke-width='2'/>
+<text x='44' y='432' fill='#d8eff5' font-size='19' font-weight='700' text-anchor='start'>Residue</text>
+<path d='M379 405L379 585' stroke='#55718a' stroke-width='2'/>
+<text x='169' y='432' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>0</text>
+<text x='44' y='486' fill='#74e2dc' font-size='24' font-weight='700' text-anchor='start'>u = 1</text>
+<rect x='135' y='452' width='68' height='52' rx='6' fill='#173651'/>
+<text x='169' y='486' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<text x='44' y='555' fill='#ffcd70' font-size='24' font-weight='700' text-anchor='start'>u = 5</text>
+<rect x='135' y='521' width='68' height='52' rx='6' fill='#173651'/>
+<text x='169' y='555' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<text x='249' y='432' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>1</text>
+<rect x='215' y='452' width='68' height='52' rx='6' fill='#74e2dc'/>
+<text x='249' y='486' fill='#091c30' font-size='25' font-weight='700' text-anchor='middle'>1</text>
+<rect x='215' y='521' width='68' height='52' rx='6' fill='#173651'/>
+<text x='249' y='555' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<text x='329' y='432' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>2</text>
+<rect x='295' y='452' width='68' height='52' rx='6' fill='#173651'/>
+<text x='329' y='486' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<rect x='295' y='521' width='68' height='52' rx='6' fill='#ffcd70'/>
+<text x='329' y='555' fill='#091c30' font-size='25' font-weight='700' text-anchor='middle'>1</text>
+<text x='429' y='432' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>3</text>
+<rect x='395' y='452' width='68' height='52' rx='6' fill='#173651'/>
+<text x='429' y='486' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<rect x='395' y='521' width='68' height='52' rx='6' fill='#173651'/>
+<text x='429' y='555' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<text x='509' y='432' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>4</text>
+<rect x='475' y='452' width='68' height='52' rx='6' fill='#74e2dc'/>
+<text x='509' y='486' fill='#091c30' font-size='25' font-weight='700' text-anchor='middle'>1</text>
+<rect x='475' y='521' width='68' height='52' rx='6' fill='#173651'/>
+<text x='509' y='555' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<text x='589' y='432' fill='#d8eff5' font-size='20' font-weight='400' text-anchor='middle'>5</text>
+<rect x='555' y='452' width='68' height='52' rx='6' fill='#173651'/>
+<text x='589' y='486' fill='#98b3c6' font-size='25' font-weight='700' text-anchor='middle'>0</text>
+<rect x='555' y='521' width='68' height='52' rx='6' fill='#ffcd70'/>
+<text x='589' y='555' fill='#091c30' font-size='25' font-weight='700' text-anchor='middle'>1</text>
+<path d='M44 620L656 620' stroke='#365366' stroke-width='2'/>
+<text x='44' y='662' fill='#ffcd70' font-size='21' font-weight='700' text-anchor='start'>Each row repeats its first three entries.</text>
+<text x='44' y='698' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>The rows are orthogonal. Both Schmidt weights stay at 1/2.</text>
+<text x='746' y='54' fill='#006d6a' font-size='17' font-weight='700' text-anchor='start'>PROOF DIAGRAM</text>
+<text x='746' y='102' fill='#142940' font-size='35' font-weight='700' text-anchor='start'>Where the qubit fits</text>
+<text x='746' y='164' fill='#455e71' font-size='19' font-weight='700' text-anchor='start'>Residue space</text>
+<text x='1067' y='164' fill='#455e71' font-size='19' font-weight='700' text-anchor='middle'>Even under −1</text>
+<text x='1265' y='164' fill='#455e71' font-size='19' font-weight='700' text-anchor='middle'>Odd under −1</text>
+<text x='746' y='219' fill='#142940' font-size='20' font-weight='400' text-anchor='start'>Period 3 repeated</text>
+<rect x='1032' y='197' width='32' height='30' rx='4' fill='#006d6a'/>
+<rect x='1070' y='197' width='32' height='30' rx='4' fill='#006d6a'/>
+<rect x='1249' y='197' width='32' height='30' rx='4' fill='#006d6a'/>
+<text x='746' y='278' fill='#142940' font-size='20' font-weight='400' text-anchor='start'>All of period 6</text>
+<rect x='994' y='256' width='32' height='30' rx='4' fill='#006d6a'/>
+<rect x='1032' y='256' width='32' height='30' rx='4' fill='#006d6a'/>
+<rect x='1070' y='256' width='32' height='30' rx='4' fill='#ae3d28'/>
+<rect x='1108' y='256' width='32' height='30' rx='4' fill='#ae3d28'/>
+<rect x='1230' y='256' width='32' height='30' rx='4' fill='#006d6a'/>
+<rect x='1268' y='256' width='32' height='30' rx='4' fill='#ae3d28'/>
+<text x='746' y='325' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>Each square is one dimension.</text>
+<text x='1037' y='325' fill='#ae3d28' font-size='17' font-weight='700' text-anchor='start'>Two odd directions enable the qubit.</text>
+<path d='M746 352L1354 352' stroke='#cfdbdf' stroke-width='2'/>
+<text x='746' y='393' fill='#142940' font-size='22' font-weight='700' text-anchor='start'>Keep the bit</text>
+<text x='1025' y='393' fill='#006d6a' font-size='23' font-weight='700' text-anchor='middle'>0</text>
+<text x='1130' y='393' fill='#ae3d28' font-size='23' font-weight='700' text-anchor='middle'>1</text>
+<text x='1280' y='393' fill='#455e71' font-size='19' font-weight='700' text-anchor='middle'>Discard</text>
+<text x='746' y='451' fill='#142940' font-size='21' font-weight='400' text-anchor='start'>Unit 1</text>
+<path d='M843 443L937 443' stroke='#455e71' stroke-width='2'/>
+<path d='M934 437L944 443L934 449Z' fill='#455e71'/>
+<rect x='965' y='417' width='225' height='52' rx='8' fill='#edf4f5'/>
+<text x='1280' y='450' fill='#455e71' font-size='20' font-weight='400' text-anchor='middle'>row 0</text>
+<text x='1025' y='452' fill='#006d6a' font-size='27' font-weight='700' text-anchor='middle'>1</text>
+<text x='1130' y='452' fill='#ae3d28' font-size='27' font-weight='700' text-anchor='middle'>2</text>
+<text x='746' y='519' fill='#142940' font-size='21' font-weight='400' text-anchor='start'>Unit 5</text>
+<path d='M843 511L937 511' stroke='#455e71' stroke-width='2'/>
+<path d='M934 505L944 511L934 517Z' fill='#455e71'/>
+<rect x='965' y='485' width='225' height='52' rx='8' fill='#edf4f5'/>
+<text x='1280' y='518' fill='#455e71' font-size='20' font-weight='400' text-anchor='middle'>row 1</text>
+<text x='1025' y='520' fill='#006d6a' font-size='27' font-weight='700' text-anchor='middle'>5</text>
+<text x='1130' y='520' fill='#ae3d28' font-size='27' font-weight='700' text-anchor='middle'>4</text>
+<text x='1050' y='585' fill='#142940' font-size='21' font-weight='400' text-anchor='middle'>Both bits in a branch leave the same row label.</text>
+<path d='M746 620L1354 620' stroke='#cfdbdf' stroke-width='2'/>
+<text x='746' y='662' fill='#142940' font-size='21' font-weight='700' text-anchor='start'>Relabel the residue into a bit and a row coherently.</text>
+<text x='746' y='698' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>Erasing the unit and discarding the row preserves coherence.</text>
+</svg>

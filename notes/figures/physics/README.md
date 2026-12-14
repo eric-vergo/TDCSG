@@ -1,6 +1,6 @@
-# Disk orbits in ten paired plates
+# Disk orbits in eleven paired plates
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
 Which features of a fivefold pattern follow from the disk moves? Start
 with the same 1,561 points in plates 1–3. They admit both a locally
@@ -205,6 +205,21 @@ The [loop proof](../../proofs/holonomy-loop-growth.md) verifies
 legality and the power and clock laws. The [determinant guide](../../proofs/physics-orbit-determinants.md)
 explains the separate role of the relative spin and the finite factors.
 
+## 11. A repeated readout and a larger code
+
+![Two fivefold histories, two repeated rows and the active branches of a qubit decoder](11-period-lift.svg)
+
+One five-turn loop around each centre gives the chosen total
+phase increment one modulo six. Repeating a period-three marker
+preserves the two Schmidt weights and every recovery test on the
+repeated subspace.
+Allowing all six amplitudes makes the odd sector two-dimensional,
+so one coherent decoder can recover a full-rank qubit. With equal
+weights any such qubit has an input whose squared distance from
+the repeated subspace is at least $1/2$.
+[Proof and exact experiment](../../proofs/physics-period-lift.md) ·
+[Independent review](../../proofs/referee-report-period-lift.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -231,4 +246,11 @@ ternary, with the respective weight cutoffs 256 and 81.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/OrbitDeterminants.lean
+```
+
+Plate 11 has its own generator. Use the command below to check the
+stored SVG byte for byte. Omit `--check` to regenerate the plate.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/PeriodLift.lean --check
 ```

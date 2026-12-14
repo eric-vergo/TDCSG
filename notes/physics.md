@@ -1007,6 +1007,27 @@ gives capacity two when $q\equiv2\pmod4$ and one otherwise.
 [Phase code and capacity](proofs/physics-phase-code.md) ·
 [Independent review](proofs/referee-report-phase-code-projections.md)
 
+### 7.7. Does a longer period buy a qubit?
+
+Five inverse turns about each centre return zero and give the identity
+affine map. With chosen increments $2,5$ modulo six, their concatenation
+adds one to a separate history register. Reading residues $1,4$ in
+that register gives the same sequence as reading residue $1$ modulo
+three. Literal repetition preserves the scalar series, the Schmidt
+weights and the erasure tests for every lifted input.
+
+![Repeated period-three rows alongside the six-residue decoder](figures/physics/11-period-lift.svg)
+
+The repeated input space has one odd direction under $n\mapsto-n$,
+which limits correctable full-rank codes to dimension one. Allowing
+all six amplitudes gives two odd directions and makes the decoder
+above possible. At equal Schmidt weights every correctable qubit
+has an input whose squared norm outside the repeated subspace
+is at least $1/2$. The code using markers $1,2$ attains that
+squared distance for every normalized input.
+[Period lift and distance proof](proofs/physics-period-lift.md) ·
+[Independent review](proofs/referee-report-period-lift.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
