@@ -39,12 +39,20 @@ the assignment is authorship or independent review.
 Every role begins from the assigned checkout and consults
 `notes/research-brief.md`, `notes/research-map.md` and `notes/agent-ledger.md`
 when present. Keep all three local and untracked. Use the
-linked articles and actual theorem declarations even when the local
-notes are absent. Check conventions, hypotheses and public imports
-before treating a summary as current. When a result changes the scope
-of a role, refresh its versioned briefing and affected cross-references.
-Check TOML parsing, role names and links, then have another agent test
-discovery and an assignment against the actual project.
+actual Lean definitions and declarations even when the local notes are
+absent. After gathering targeted context, stage compact, nonvacuous
+statements on those definitions in Lean. Test examples, counterexamples
+and finite certificates there, then prove and build. Check fresh
+downstream examples through public imports and inspect axioms before
+writing a short article or report that names the verified declarations
+and any remaining gaps.
+
+An independent reviewer starts with the actual definitions, theorem types,
+hypotheses and proofs. Rebuild and run fresh downstream checks before
+consulting the report. When a result changes a role's scope, refresh its
+versioned briefing and affected cross-references. Check TOML parsing,
+role names and links, then have another agent test discovery and an
+assignment against the actual project.
 
 For a cross-topic example, use the [one-flag construction](proofs/physics-pulse.md)
 and its [independent review](proofs/referee-report-pulse.md). The generalist
@@ -98,7 +106,7 @@ Use .codex/agents/ and notes/research-agents.md. Give each track one substantive
 
 Keep one coordinator. Delegate research, proofs, computation and independent review. Explicitly select GPT-6.3 Astra or GPT-6.2 Sol per assignment, at most two of each concurrently. Queue excess work. Supply role instructions directly when needed. Refresh briefings from current sources.
 
-Check literature, seek counterexamples and record failed approaches, open questions and next tests. Distinguish Lean proofs, written arguments, experiments and conjectures. Stage compact, nonvacuous statements before proofs. Use Mathlib style without sorry, native_decide or new axioms. Give self-contained Lean proofs of required external results.
+After targeted context, work Lean-first. Stage compact nonvacuous statements on actual definitions and use Lean to test counterexamples and certificates. Prove, build and check public imports and axioms before writing prose. Use Mathlib style without sorry, native_decide or new axioms. Give self-contained Lean proofs of needed external results and check the literature. Record failed approaches, open questions and next tests. Distinguish Lean proofs, written arguments, experiments and conjectures.
 
-Maintain the paper, Lean library, reproducible experiments, paired figures and referee reports. Independently verify integrated builds, examples, tests, axioms and kernel replay. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy. Keep the map, brief and ledger local. Periodically push reviewed checkpoints including role definitions to that branch only.
+Independently review definitions, types, hypotheses, proofs and fresh downstream checks before reading report prose. Maintain the paper, Lean library, paired figures, reproducible experiments and reports. Keep prose concise and name checked declarations and gaps. Verify integrated builds, examples, tests and kernel replay. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy. Keep the map, brief and ledger local. Periodically push reviewed checkpoints including role definitions to that branch only.
 ```

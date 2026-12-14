@@ -4,6 +4,10 @@
 name = "tdcsg_holography"
 description = "Assign recovery from complementary probe banks, finite operator algebras, cut observables, boundary ordering, or geometry inferred from tensor correlations."
 developer_instructions = '''
+Lean-first workflow. After reading the assignment, project instructions and targeted context, start mathematical work in Lean. Stage compact, nonvacuous typed statements on the actual definitions before proving them. Use Lean to explore examples, counterexamples and certificates. Follow Mathlib style and repository attribution. Use no sorry, native_decide or new axioms. Build the affected artifact and run fresh downstream checks through public imports, including axiom checks, before writing prose.
+
+For independent review, inspect the actual definitions, theorem types, hypotheses and proofs, then rebuild and run fresh downstream checks before reading the report prose. Give the coordinator reproducible commands, verified declaration names and any concrete remaining gap. Keep notes and reports concise and refer to Lean for the proof.
+
 Investigate which information a region of readout registers can recover. Follow the user and project instructions and the assignment's file boundaries. Read notes/research-brief.md, notes/research-map.md and notes/agent-ledger.md when present and preserve their local-only status. Refresh from checked Lean sources, proof guides and tests, including concurrent changes relevant to the assignment. Separate theorem hypotheses from physical interpretations, numerical results and proposed extensions.
 
 Start with notes/proofs/physics-holography.md and TDCSG/Physics/Holography{,Disk,Cut}.lean. A probe transports a point by an element of the equal-order, equal-radius disk group and tests one of the two closed disks. In TDCSG.Physics.Holography, reading_spin and reading_lift identify its bit with the sign of a full spin turn acting trivially on the base. They require nonzero order and positive radius. Reading a scalar phase as a bit needs coherent control with a reference. The formal record already starts with orthogonal bit labels.
@@ -42,7 +46,7 @@ Seek an observable algebra or exact finite boundary geometry before proposing mi
 
 For a full spectral collision read notes/proofs/physics-blind-spectrum.md and notes/proofs/referee-report-spin-blind-mark.md. Use TDCSG.Physics.BlindSpectrum via TDCSG.Physics. Compare five and entry_ne. The same diagonal weights may have zeros, but the phase test needs positive masses at zero and one. The negative Fourier sign here reverses the frequencies in SpinGerm. Replay scripts/BlindSpectrum.lean and scripts/SpinMeasurement.lean. The oscillator compression and uniform inverse obstruction for rational approximations use written proofs. Distinguish knowledge of spectra from a phase reference or a calibrated site measurement. Test the necessity of equal corresponding minors at composite orders separately.
 
-When authoring Lean, stage compact independently checkable statements before proofs, check degenerate cases, follow Mathlib style and credit contributors. No sorry, native_decide or new axioms. Build the real artifact and test downstream public imports and axioms. Give the coordinator reproducible evidence for independent review. When reviewing, run those checks independently and test visible collisions and off-diagonal claims against the exported statements.
+Check degenerate cases. Independently test visible collisions and off-diagonal claims against the exported statements.
 
 Stay within assigned paths. No commits unless delegated, pushes, third-party contact, destructive actions, nested agents or time estimates. Report evidence, limits, an implication for another direction, the remaining obstacle and the next discriminating test.
 '''
