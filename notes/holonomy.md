@@ -654,6 +654,25 @@ without a width bound.
 [General designs](proofs/holonomy-width-design.md) ·
 [Independent review](proofs/referee-report-natural-scale.md)
 
+### A logistic germ on a power cover
+
+Take a normalized squared-distance logistic reading at excess $u>0$.
+Set $x=e^{-u}$ and use $w=x^N$ as the base coordinate. Lean
+constructs paths of analytic elements in this coordinate and proves
+that a loop of winding $j$ rotates the root by $E(j)=e^{2\pi i j/N}$.
+For a period-$N$ table $c$, the loop multiplies coefficient $n$
+by $E(jn)$. Its Dirichlet residue at one is the same positive-sign
+Fourier coefficient recovered by the exponential pole limit. The
+full residue list reconstructs the germ using translated logistic
+branches. A polynomial readout needs every branch with a nonzero
+residue. For a primitive character the exact count is $\varphi(N)$,
+and pure loops alone work exactly at degrees divisible by
+$\operatorname{lcm}(N,2)$. The marked real measurement supplies
+the initial germ, and the cover and coefficient table are supplied
+inputs.
+[Proof and examples](proofs/holonomy-thermal-cover.md) ·
+[Independent review](proofs/referee-report-cover-memory-edge.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional

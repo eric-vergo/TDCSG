@@ -694,6 +694,27 @@ use just one or two sites would instead give the upper bound 404 there.
 [Signed projection and capacity](proofs/physics-square-census.md) ·
 [Independent review](proofs/referee-report-census-correlation.md)
 
+### 4.4. Preserving a message while reading three loop counts
+
+At conductor $N=5^{e+2}$, write $m=4\cdot5^e$. Use one period
+of coefficients with the counting norm. The input is supported on
+the units, and its Fourier transform is also supported on the units.
+In the five-mode decomposition of each unit fibre this condition
+removes the constant mode. The turn multiplies coefficient $a$
+by $e^{2\pi i a/N}$. One detector identifies zero, one or two turns
+and recovers the same coherent message under each label.
+
+Lean gives the exact dimension $3m/2-1$ when all output is
+accessible, and $m$ when the detector projects to primitive
+output. At conductor 25 these are five and four. Any gain requires
+some one-turn leakage. An optimal code can keep every two-turn
+output primitive. Written proofs cover partial coherent access to
+the constant mode and the exact capacity with at most three
+coordinate directions. The model assumes access to coefficient
+amplitudes and an implemented loop.
+[Proof and examples](proofs/physics-primitive-readout.md) ·
+[Independent review](proofs/referee-report-cover-memory-edge.md)
+
 ## 5. Which boundary registers recover a subspace?
 
 In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees

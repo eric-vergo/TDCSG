@@ -126,6 +126,24 @@ conditional limit for finite words with growing deadlines.
 [Lean statements](../TDCSG/Smoothing/RandomExtremes.lean) ·
 [Independent review](proofs/referee-report-random-extremes.md)
 
+### Recovering the faster center from exact prefixes
+
+With distinct inverse widths, the sequence of unordered prefix pictures
+with known horizons almost surely determines both centers, both rates,
+the relative sign and the weighted amplitude ratio. Near the largest
+level in each prefix, a full sampled turn is available before the
+deadline. Its squared-radius envelope has a narrow signed disturbance
+from the faster center. First angular moments remove the center
+offset, and the largest absolute residual recovers the sign and ray.
+The radial decoder tolerates point errors $o(A/r)$, where $A$ is
+the leading squared-radius amplitude and $r$ the outer radius.
+The matching ambiguity at scale $A/(2r)$ applies to outer contours.
+The stochastic and geometric arguments are written proofs. Lean checks
+the finite moment estimates, and the replay tests the decoder on
+finite logistic words.
+[Proof and replay](proofs/smoothing-edge-recovery.md) ·
+[Independent review](proofs/referee-report-cover-memory-edge.md)
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common

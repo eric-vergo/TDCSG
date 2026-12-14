@@ -103,6 +103,7 @@ public import TDCSG.Continuation.TangentPath
 public import TDCSG.Continuation.TangentReflections
 public import TDCSG.Continuation.TangentTurns
 public import TDCSG.Continuation.TangentWords
+public import TDCSG.Continuation.ThermalCover
 public import TDCSG.Continuation.WordAtlas
 public import TDCSG.Continuation.WordAtlasBasic
 public import TDCSG.Continuation.WordAtlasExamples
