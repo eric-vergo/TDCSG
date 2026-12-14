@@ -2,9 +2,10 @@
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../LICENSE)
 
-The ten project roles in `.codex/agents/` carry mathematical context across
-sessions. File names follow the pattern `tdcsg_generalist.toml`. Every role
-can author work or independently review another author’s result.
+The eleven project roles in `.codex/agents/` cover ten specialist directions
+and cross-topic generalist work. File names follow the pattern
+`tdcsg_generalist.toml`. Every role can author work or independently review
+another author’s result.
 The coordinator chooses the model for each assignment and owns
 the research cycle, integration and publication.
 
@@ -12,16 +13,17 @@ the research cycle, integration and publication.
 
 | Project role | Assignments and starting points |
 | --- | --- |
-| [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | Synthesis, [radii](supercritical-radii.md), [continuation](algebraic-continuation.md), germs, [holonomy](holonomy.md), case studies in [algebraic continuation](proofs/holonomy-residue.md) and [suspension clocks](suspension.md) |
+| [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | Synthesis, [radii](supercritical-radii.md), [disk-word continuation costs](algebraic-continuation.md), [affine and parameter holonomy](holonomy.md), and [suspension clocks](suspension.md) |
 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | [Penrose selection](proofs/walls-observer-penrose.md), Fibonacci budgets, window ties, other orders and exterior walls |
 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | [Boundary tests](proofs/physics-boundary.md), graph transport, plane folding and address costs |
-| [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, reformulating [analytic continuation as algebraic continuation](proofs/holonomy-residue.md), geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md) and cut measurements |
+| [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md), [finite Taylor records](proofs/tensor-taylor.md) and cut measurements |
 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | [Quantum error correction](walls.md), stationary and moving alphabets, erasures and recovery |
 | [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) | [Regional observables](proofs/physics-holography.md), reconstructible subspaces and information shared across regions |
 | [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Spin transport](proofs/physics-spin.md), entanglement, renormalization and critical behavior |
 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | [Arithmetic spectra](proofs/physics-spectral.md), clocks and Hilbert–Pólya tests |
 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Smoothly varying rotations, singular limits and comparison with [sharp disk tests](supercritical-radii.md) |
 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Algebraicity of thresholds, finite isolation, [order-seven bounds](proofs/seven-frontier.md) and parameter dependence |
+| [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Direction 10, analytic continuation along arbitrary complex paths, [scalar residues and jets](proofs/holonomy-residue.md), [word atlases](proofs/holonomy-word-atlas.md), intrinsic chart rings, finite tests and branch detection |
 
 ## Start and refresh
 
@@ -50,7 +52,7 @@ Give each direction one specialist research assignment per cycle.
 Among directions still due a turn, start with the fewest research
 launches in the ledger and use direction number for ties. Independent
 reviews and generalist work do not consume specialist turns. After all
-nine turns, synthesize across topics before starting the next cycle.
+ten turns, synthesize across topics before starting the next cycle.
 
 ## Example handoff
 
@@ -71,31 +73,26 @@ The model policy below is specific to this project’s research campaign,
 and all role files leave the choice of model open.
 
 ```text
-/goal Continue TDCSG research through regular passes over all nine topics.
-Study Penrose and quasicrystal selection, boundary reconstruction and folding,
-tensor geometry, quantum correction, holography, spin and critical behavior,
-arithmetic spectra, smooth rotations and singular limits, and algebraicity.
-Under direction 3 reformulate analytic continuation as algebraic continuation
-using scalar residues and jet tests. Connect the topics to radii, continuation
-and germs, analytic and parameter
-holonomy, and suspension return and letter clocks. Use the roles in
-.codex/agents/ and notes/research-agents.md. Keep one coordinator. Choose
-each task's model explicitly, with at most two GPT-6.3 Astra and two
-GPT-6.2 Sol agents concurrently, subject to tighter runtime limits.
-Queue further work. Every role consults notes/research-brief.md,
-notes/research-map.md and notes/agent-ledger.md when present. Keep them local
-and untracked. The coordinator counts each assignment once at launch under
-its primary role. Give each direction one specialist research turn per
-cycle, then synthesize across topics. Refresh claims from the checkout.
-Record one incoming idea, outgoing implication, obstacle and next test per
-topic. Revisit affected questions after discoveries. Seek proofs and
-counterexamples, separating experiments,
-written arguments and verified results. Make experiments reproducible.
-Stage compact nonvacuous Lean statements before proofs. Use Mathlib style
-and no sorry, native_decide or new axioms. Verify builds, public examples,
-axioms and kernel replay. Give self-contained Lean proofs of required external results.
-Keep the paper and paired figures aligned with the proofs. Require independent
-review of real artifacts and record review reports. Follow user and project
-instructions. Make regular branch checkpoints. Only the coordinator may
-push reviewed work, only to codex/holonomy.
+/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Build on the TDCSG library, notes/research-map.md and notes/research-brief.md. Follow AGENTS.md.
+
+Pursue ten independent, connected tracks.
+
+1. Quasicrystals. Test Hearn’s Penrose observation, Fibonacci dynamics, substitutions, cut-and-project sets, exterior rotations and moving walls.
+2. Boundary reconstruction. Relate arcs, transported tests, orbit cuts, covering radii and lossless encodings of the plane.
+3. Tensor geometry. Recover intrinsic and disk geometry from correlations. Develop arithmetic tensor geometry and invariants.
+4. Quantum information. Construct quantum and hybrid codes. Prove recovery and capacity bounds under motion, erasure, approximation and noise.
+5. Holography. Study observable algebras, complementary recovery, nonorthogonal detectors and emergence of bulk geometry.
+6. Spin and dynamics. Study spin transport, fermions, entanglement, renormalization, mixing and phase transitions.
+7. Spectra. Test entropy, arithmetic spectra, clocks, spectral statistics and Hilbert–Pólya proposals.
+8. Smooth rotations. Compare sigmoid, Fourier and other regularizations. Study invariant measures, escape, boundary layers, symbolic dynamics, entropy and singular limits.
+9. Algebraicity. Determine whether all critical radii are algebraic across equal and mixed orders, including seven. Favor general proofs, effective bounds and transcendence tests over isolated exact values.
+10. Analytic continuation. Develop algebraic continuation independently within and beyond TDCSGs. Study residues, jets, germ spaces, monodromy, holonomy and parameter loops. Recover geometry from rings. Test universal disk-word atlases, fixed algebra maps, finite certificates and branch distinguishability. Separate exact equivalence, computability and numerical stability.
+
+Use .codex/agents/ and notes/research-agents.md. Give each track one substantive specialist assignment per cycle, including tdcsg_tensors for 3 and tdcsg_continuation for 10. Log each launch once in notes/agent-ledger.md. Among unserved tracks choose the fewest lifetime research runs first, then track number. Reviews and generalist work do not consume turns. After all ten, run cross-track synthesis with tdcsg_generalist. Repeat continuously. Revisit all tracks after major discoveries.
+
+Keep one coordinator. Delegate research, proofs, computation and independent review. Explicitly select GPT-6.3 Astra or GPT-6.2 Sol per assignment, at most two of each concurrently. Queue excess work. Supply role instructions directly when needed. Refresh briefings from current sources.
+
+Check literature, seek counterexamples and record failed approaches, open questions and next tests. Distinguish Lean proofs, written arguments, experiments and conjectures. Stage compact, nonvacuous statements before proofs. Use Mathlib style without sorry, native_decide or new axioms. Give self-contained Lean proofs of required external results.
+
+Maintain the paper, Lean library, reproducible experiments, paired figures and referee reports. Independently verify integrated builds, examples, tests, axioms and kernel replay. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy. Keep the map, brief and ledger local. Periodically push reviewed checkpoints including role definitions to that branch only.
 ```
