@@ -554,6 +554,16 @@ and the nonvanishing of the zeta factor via the separate import
 `TDCSG.Physics.PhaseCompression`.
 [Public examples and review](proofs/referee-report-spin-compression.md)
 
+For the finite marked tangent returns, Lean identifies the centered
+even counting germ with a rational function of the squared Cayley
+variable. The four-bin quarter cut expands to the modulo-eight
+character at the origin of that variable. Two opposite primitive
+shifts recover any supplied periodic table with zero at residue zero.
+The coefficients then give the ordinary Dirichlet germ with the exact
+path test above.
+[Return resolvent](proofs/holonomy-return-resolvent.md) ·
+[Independent review](proofs/referee-report-resolvent-selector.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional

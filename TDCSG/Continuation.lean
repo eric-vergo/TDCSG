@@ -82,6 +82,10 @@ public import TDCSG.Continuation.ResidueChart
 public import TDCSG.Continuation.ResidueExamples
 public import TDCSG.Continuation.ResidueHolonomy
 public import TDCSG.Continuation.ResidueJets
+public import TDCSG.Continuation.ReturnResolvent
+public import TDCSG.Continuation.ReturnResolventGreen
+public import TDCSG.Continuation.ReturnResolventSeries
+public import TDCSG.Continuation.ReturnResolventShifts
 public import TDCSG.Continuation.Seven
 public import TDCSG.Continuation.Tangent
 public import TDCSG.Continuation.TangentPath

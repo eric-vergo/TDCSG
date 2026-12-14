@@ -1,6 +1,6 @@
 # Simultaneous selectors with an adjoint test
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Take the matched code $u_j\otimes e_j$ from the
 [positive measurement problem](physics-simplex-detector.md). The $m=k+1\ge3$
@@ -8,7 +8,10 @@ left vectors are unit vectors with common real overlap $-1/k\le r\le1$.
 The right labels are orthonormal. Require $\sum_i F_i=I$ and test both
 $F_i$ and its ambient adjoint against the same sector selector.
 The error is the **squared operator norm** on all coherent inputs,
-including the part leaving the code.
+including the part leaving the code. For three labels with complex
+overlaps of equal magnitude, the [cyclic selector problem](physics-cyclic-selector.md)
+tracks the phase of their product and gives the corresponding
+positivity criterion.
 
 In `TDCSG.Physics.Holography.SimplexDetector.Adjoint`,
 [`optimal` and `optimal_tested`](../../TDCSG/Physics/SimplexAdjointAttain.lean)

@@ -810,6 +810,19 @@ give zero error throughout the interior.
 [Proof and examples](proofs/physics-simplex-adjoint.md) ·
 [Independent review](proofs/referee-report-branch-detector.md)
 
+### 5.5. Triangle phase from a simultaneous selector
+
+Three labels with equal absolute overlaps have a triangle product
+invariant under individual rephasing. The optimum of the two action
+tests determines the cosine of its phase for magnitudes up to
+one half. Two disjoint ranges above one half have a fold in the
+phase dependence. Lean checks the Fourier columns, the reduced
+optimization and strict ordering through one half. The global fold
+classification and the full comparison with positive effects have
+written proofs.
+[Cyclic selectors](proofs/physics-cyclic-selector.md) ·
+[Independent review](proofs/referee-report-resolvent-selector.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1235,14 +1248,20 @@ marked returns and a radial comparison in the gap between winding bins.
 At eight bins, adding the lower side on either the edge from one to eight
 or the edge from two to seven changes the signed quarter count by the same
 amount at every period. The second unsigned totals distinguish the two.
-With the original edges, two evaluations of each rational cut function
-separate a pair of residue coefficients for Dirichlet series using even
-physical returns. In the profile experiment the gate tests the first
-site and the weight is read at the second. The full and gated lists recover all
+With the original edges, Lean verifies the rational formula for
+the actual even record series and two shifted evaluations that
+separate the pair of residue coefficients. At four bins the
+unshifted quarter cut already gives the normalized modulo-eight
+character after the change of variable and expansion at zero.
+[Finite resolvent and path test](proofs/holonomy-return-resolvent.md) ·
+[Independent review](proofs/referee-report-resolvent-selector.md)
+
+In the profile experiment the gate tests the first site and the weight
+is read at the second. The full and gated lists recover all
 $M$ weights exactly when the gate width $b$ satisfies $2b-M\le 2$.
 In the continuum the corresponding aperture is at most one half.
-These extensions have written proofs, with exact finite checks for
-the transfer matrices.
+The coding, edge perturbation and fixed-gate criteria here have
+written proofs, with exact finite checks for the transfer matrices.
 [Marked returns](proofs/physics-marked-returns.md) ·
 [Plate 13](figures/physics/README.md#13-which-edge-changed) ·
 [Independent review](proofs/referee-report-marked-returns.md)

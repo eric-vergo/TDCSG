@@ -1,6 +1,6 @@
 # What a marked disk return can distinguish
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Allow one more side of a trajectory on either of two edges. At eight
 winding bins, the **signed quarter counts agree for every period**.
@@ -156,6 +156,11 @@ the first $M$ positive moments and the constant. Even if only the degree
 bounds are known, two candidates agreeing through $2M$ positive moments
 agree identically by cross multiplication. The following operations
 are on those exact rational functions.
+The [finite resolvent proof](holonomy-return-resolvent.md) verifies
+the rational identity in Lean, connects it to the even counting
+germ, and implements the fixed pair of primitive shifts. The
+geometric coding, angular estimates, and Mellin integral here have
+written proofs.
 
 For $1\le a<M/2$, $X=e^{-x}$, $x>0$, and an odd integer $u$, put
 $\xi=e^{i\pi/M}$ and $\alpha=u\pi a/M$. Provided both divisors are

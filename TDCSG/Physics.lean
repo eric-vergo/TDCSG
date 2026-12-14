@@ -17,6 +17,7 @@ public import TDCSG.Physics.CodeBasic
 public import TDCSG.Physics.CodeLimit
 public import TDCSG.Physics.CodePatch
 public import TDCSG.Physics.CodeScale
+public import TDCSG.Physics.CyclicSelectorPhase
 public import TDCSG.Physics.DyadicReturnSeries
 public import TDCSG.Physics.Entropy
 public import TDCSG.Physics.EntropyGeometry
