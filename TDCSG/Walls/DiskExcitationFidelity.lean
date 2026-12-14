@@ -16,7 +16,7 @@ tuple of disk permutations, using one decoder independent of that tuple.
 
 @[expose] public noncomputable section
 
-open scoped lp InnerProductSpace Classical
+open scoped lp InnerProductSpace
 open TDCSG.Supercritical TDCSG.InfiniteErasure.SingleExcitation
 
 namespace TDCSG.InfiniteErasure.DiskExcitation
@@ -30,9 +30,11 @@ def liftTag (i : Fin N) : SingleExcitation.Tag N → Tag N
   | .inr x => .inr (physical P x)
 
 theorem liftTag_injective (i : Fin N) : Function.Injective (liftTag P g i) := by
-  rintro (k | x) (l | y) h <;> simp [liftTag] at h ⊢
-  exact h
-  exact physical_injective P h
+  rintro (k | x) (l | y) h
+  · exact congrArg Sum.inl (congrArg Prod.fst (Sum.inl.inj h))
+  · cases h
+  · cases h
+  · exact congrArg Sum.inr (physical_injective P (Sum.inr.inj h))
 
 /-- The common environment vector for successful recovery. -/
 def success (i : Fin N) : Ancilla N :=

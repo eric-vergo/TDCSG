@@ -1639,11 +1639,73 @@ finite reference tested in Lean, including fidelity zero at $N=1$.
 [Single-excitation encoder and decoder](../TDCSG/Walls/SingleExcitation.lean) ·
 [Independent review](proofs/referee-report-walls-infinite-erasure.md)
 
+## 32. A single excitation under independent disk words
+
+Use the interior action with admissible orders $m,n$ and a common
+radius $r>0$. The orders can differ. Let $T$ be the first radius at
+which every orbit in the closed union is infinite. A set $A$ of
+point labels has a **common syndrome** if for any two disk words
+$g,h$ and any $x,y,z\in A$,
+
+$$
+g(x)=h(y)\quad\Longleftrightarrow\quad x=y\ \text{and}\ g(z)=h(z).
+$$
+
+This is equivalent to the Knill–Laflamme equations for every finite
+error family on the same labels. Within the open union there exists
+an open ball with a common syndrome exactly when $r<T$. The same
+criterion holds for a measurable set of positive planar area within
+the closed union.
+[Syndrome set theorem](../TDCSG/Walls/SyndromeBall.lean) ·
+[Proof guide](proofs/walls-syndrome-ball.md)
+
+Below $T$, choose a finite-orbit point in the open union. Nearby
+points also have finite orbits. Choose one whose whole orbit misses
+the two boundary circles, using countability of the group and area
+preservation. Finiteness supplies a ball on which every word acts by
+an affine isometry. Two distinct points in this ball distinguish
+affine isometries that agree at its centre. Shrink around the second
+point so that distinct images of its centre give disjoint image
+balls. The resulting ball has the common-syndrome property. Conversely,
+an infinite orbit of one point of a positive-area code would give
+infinitely many disjoint images of the entire set with the same
+positive area inside the bounded union.
+
+Place the vacuum and the countably many logical symbols of the
+single-excitation code inside such a ball. A fixed unknown disk word
+may act independently on each register. Each received site determines
+its original symbol and the image of the vacuum under that register's
+word. After one known erasure, a surviving excitation therefore has a
+unique logical label, position and vector of surviving vacuum images.
+The decoder outputs that logical label and retains the other two
+values in its environment. Every other survivor tuple produces the
+failure flag with the tuple retained in a separate environment label.
+The assignment is injective on the full survivor basis, so it extends
+linearly to an isometry. The erased site itself remains inaccessible.
+[Disk placement and decoder](../TDCSG/Walls/DiskExcitation.lean)
+
+For any $N\ge1$, choose this encoder and the decoder for each known
+erasure position before the words are given. For every tuple of words,
+every erasure position and every finite reference of Section 31, the
+entanglement fidelity is exactly $1-1/N$. The $N-1$ surviving excitation
+positions share an environment vector independent of the logical
+symbol, while loss of the excitation gives failure. At $N=1$ the
+survivor tuple is empty and fidelity is zero. The upper bound follows
+from the identity tuple of words in the erasure-only model. The proof
+uses exact complex basis labels. The positive-area obstruction concerns
+the whole label set. The actual encoding uses countably many points,
+and sparse placements require separate analysis in regimes outside
+[the stabilizer separation theorem](#30-prescribed-rotations-and-point-stabilizers).
+[Fidelity theorem](../TDCSG/Walls/DiskExcitationFidelity.lean) ·
+[Decoder guide](proofs/walls-disk-excitation.md) ·
+[Independent review](proofs/referee-report-walls-disk-excitation.md)
+
 <a id="28-verification"></a>
 <a id="29-verification"></a>
 <a id="30-verification"></a>
 <a id="31-verification"></a>
+<a id="32-verification"></a>
 
-## 32. Verification
+## 33. Verification
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md)
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md)

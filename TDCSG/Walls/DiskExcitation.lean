@@ -17,7 +17,7 @@ surviving symbol and stores the images of the vacuum in the ancillary label.
 
 @[expose] public noncomputable section
 
-open scoped lp InnerProductSpace Classical
+open scoped lp InnerProductSpace
 open TDCSG.Supercritical TDCSG.InfiniteErasure.SingleExcitation
 
 namespace TDCSG.InfiniteErasure.DiskExcitation
@@ -30,7 +30,6 @@ structure Placement (m n : ℕ) (r : ℝ) where
   site : Label ↪ ℂ
   collision : ∀ (g h : GG m n r r) (a b : Label),
     g.val (site a) = h.val (site b) ↔ a = b ∧ g.val (site none) = h.val (site none)
-
 
 /-- Any injective placement into a syndrome set has the required collision rule. -/
 def ofSyndromeSet (hs : SyndromeSet m n r A) (s : Label ↪ ℂ) (h : ∀ a, s a ∈ A) :
@@ -52,10 +51,11 @@ theorem exists_placement (h : Admissible m n) (hr : 0 < r) (ht : r < superRadius
 
 section Encoding
 
-variable {I J : Type*} [DecidableEq I] [DecidableEq J]
+variable {I J : Type*} [DecidableEq J]
 
 theorem ket_orthonormal (f : I → J) (hf : Function.Injective f) :
     Orthonormal ℂ (fun i ↦ ket (f i)) := by
+  classical
   rw [orthonormal_iff_ite]
   intro i j
   simp only [inner_ket, hf.eq_iff]
@@ -64,6 +64,7 @@ theorem ket_orthonormal (f : I → J) (hf : Function.Injective f) :
 def relabel (f : I → J) (hf : Function.Injective f) : ℓ²(I, ℂ) →ₗᵢ[ℂ] ℓ²(J, ℂ) :=
   (ket_orthonormal f hf).orthogonalFamily.linearIsometry
 
+variable [DecidableEq I] in
 theorem relabel_ket (f : I → J) (hf : Function.Injective f) (i : I) :
     relabel f hf (ket i) = ket (f i) := by
   rw [relabel, ket, OrthogonalFamily.linearIsometry_apply_single,
@@ -153,6 +154,7 @@ theorem unique_readout {i : Fin N} {y : Survivors i ℂ} {e f : Explanation m n 
     exact Prod.ext (Subtype.ext hk) (Option.some.inj h)
   · contradiction
 
+open Classical in
 /-- Classify a survivor tuple without knowing which words were applied. -/
 def readout (i : Fin N) (y : Survivors i ℂ) : Option ℕ × Tag N :=
   if h : ∃ e, explains P i y e then

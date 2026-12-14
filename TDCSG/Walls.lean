@@ -32,6 +32,8 @@ public import TDCSG.Walls.DeepShort
 public import TDCSG.Walls.DeepSideThreshold
 public import TDCSG.Walls.DeepThreshold
 public import TDCSG.Walls.Detour
+public import TDCSG.Walls.DiskExcitation
+public import TDCSG.Walls.DiskExcitationFidelity
 public import TDCSG.Walls.ErasureBoundSharp
 public import TDCSG.Walls.ErasureBoundWeight
 public import TDCSG.Walls.ErasureCodeQutrit
@@ -146,6 +148,7 @@ public import TDCSG.Walls.StarWalk
 public import TDCSG.Walls.StarWalkThreshold
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
+public import TDCSG.Walls.SyndromeBall
 public import TDCSG.Walls.Transversal
 public import TDCSG.Walls.Transverse
 public import TDCSG.Walls.Triple
