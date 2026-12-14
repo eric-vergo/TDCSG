@@ -12,6 +12,7 @@ public import TDCSG.Walls.BranchArc
 public import TDCSG.Walls.BranchExceptions
 public import TDCSG.Walls.BranchRigidity
 public import TDCSG.Walls.BranchSingle
+public import TDCSG.Walls.ChordObserverOrbit
 public import TDCSG.Walls.CollectivePhase
 public import TDCSG.Walls.Coset
 public import TDCSG.Walls.CycleGeometry

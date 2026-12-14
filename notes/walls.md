@@ -2269,6 +2269,25 @@ with an independent enumeration. The theorem has no kernel proof here.
 [Replay](../scripts/ChordGrid.lean) ·
 [Independent review](proofs/referee-report-chord-grid.md)
 
+### Short tests at five and seven
+
+For centred sites of root mean square radius one, let $D$ be the
+squared distance on a uniform ordered pair and set
+$f_j=\mathbb E T_j(1-D/2)$ with $T_j$ the Chebyshev polynomial.
+At five, $f_2=0$ characterises regularity. At seven, use
+$f_2=f_3=0$. These Lean tests allow repeated input sites.
+The folded character weights also give sharp consecutive tests
+starting at coefficient one. At five, agreement of the sum of the
+first three coefficients suffices. At seven, the first two
+complex coefficients suffice. Written counterexamples to shorter
+prefixes use actual mixed clockwise paths in the closed interior
+model at radii $3.77$ and $2.87$ respectively. At seven the example
+has a squared chord above four, where the polynomial definition
+matters. For one active exterior letter at five the two nonzero
+chords instead give the two signs of the quadratic character.
+[Finite tests and paths](proofs/walls-chord-observer.md) ·
+[Independent review](proofs/referee-report-capacity-observer.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>

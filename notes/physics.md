@@ -694,6 +694,21 @@ use just one or two sites would instead give the upper bound 404 there.
 [Signed projection and capacity](proofs/physics-square-census.md) ·
 [Independent review](proofs/referee-report-census-correlation.md)
 
+The sequence of optimal projective dimensions $C_k$ also determines
+two natural boundaries. For $\sum_{k\ge0} C_k z^k$ the simple pole
+at $1/6$ has residue $-1/368640$. Subtracting the geometric term
+leaves a series with natural circle $|z|=1/\sqrt{20}$. For
+$\sum_{k\ge9} C_k^{-s}$ the corresponding boundary is
+$\Re s=\log(\sqrt{20}/6)/\log 6$. The simple poles to its right
+are $2\pi i j/\log6$ for integers $j$. Lean proves that neither
+boundary permits a meromorphic continuation at any point. Two
+triangles of character sums give a noncancelling correction to
+the leading dimension $6^k/61440$. The extensions to intermediate
+phase subgroups and the rational ordinary series for planar readout
+have written proofs.
+[Capacity series](proofs/physics-square-boundary.md) ·
+[Independent review](proofs/referee-report-capacity-observer.md)
+
 ### 4.4. Preserving a message while reading three loop counts
 
 At conductor $N=5^{e+2}$, write $m=4\cdot5^e$. Use one period
