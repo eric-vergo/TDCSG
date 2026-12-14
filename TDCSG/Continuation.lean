@@ -67,6 +67,7 @@ public import TDCSG.Continuation.JetObstruction
 public import TDCSG.Continuation.JetObstructionBasic
 public import TDCSG.Continuation.JetObstructionExamples
 public import TDCSG.Continuation.LoopGrowth
+public import TDCSG.Continuation.MultiplicativeSpectrumChord
 public import TDCSG.Continuation.NaturalBoundary
 public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.Parameter
@@ -104,6 +105,7 @@ public import TDCSG.Continuation.TangentReflections
 public import TDCSG.Continuation.TangentTurns
 public import TDCSG.Continuation.TangentWords
 public import TDCSG.Continuation.ThermalCover
+public import TDCSG.Continuation.ThermalTensor
 public import TDCSG.Continuation.WordAtlas
 public import TDCSG.Continuation.WordAtlasBasic
 public import TDCSG.Continuation.WordAtlasExamples

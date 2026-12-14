@@ -183,6 +183,7 @@ public import TDCSG.Walls.SpinKL
 public import TDCSG.Walls.SpinKLAnnulus
 public import TDCSG.Walls.SpinKLBasic
 public import TDCSG.Walls.SpinKLSign
+public import TDCSG.Walls.SpinOdds
 public import TDCSG.Walls.SpinPropagation
 public import TDCSG.Walls.SpinPropagationDetector
 public import TDCSG.Walls.SpinPropagationTransfer

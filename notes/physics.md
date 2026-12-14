@@ -1114,6 +1114,22 @@ the cloud alone loses that order.
 [Passage and spin](proofs/smoothing-random-extremes.md) ·
 [Independent review](proofs/referee-report-random-extremes.md)
 
+### 6.7. Exterior odds and a marked chord
+
+A separate radial logistic sensor and a marked lift give the odds
+coordinate $y=x e^{i\theta/2}$ on one strict exterior. A positive
+mathematical turn uses the library's inverse-direction letter. At
+order $N$ it winds the base $y^{2N}$ once. After $N$ steps the site
+returns and the lift changes sheet. At five, four Fermi branches
+at indices $1,3,7,9$ synthesize the quadratic-character germ. The
+same germ at the original odds comes from the squared chords
+of the marked orbit. The normalized two-sheet trace gives the negative
+of the chord readout at squared odds. Lean checks transport, synthesis
+and trace. A written principal-axis argument rules out a conformal
+transition between these odds coordinates for distinct centers.
+[Exterior lift and chord observer](proofs/walls-spin-odds.md) ·
+[Independent review](proofs/referee-report-thermal-spin-spectrum.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1552,6 +1568,21 @@ The physical counts concern real detuning. The spectral application
 of the finite Lean jet test is a written argument.
 [Detuned kernel and continuation](proofs/holonomy-jet-obstruction.md) ·
 [Independent review](proofs/referee-report-jet-record.md)
+
+### 7.10. Complete multiplication and polygon geometry
+
+At prime order $p\ge5$ a fixed even nonprincipal character supplies
+weights for all normalized pair distances. The regular polygon gives
+that character as its Taylor sequence. Conversely, measured normalization
+$a(1)=1$ and complete multiplication detect the regular polygon.
+Testing positive factors through $2p(p-1)$ suffices, with readings
+at their products. Lean proves the finite test, the forced least period
+$p$ and the grid restriction for every visible distance. The written
+argument counts all pairs and proves geometric regularity. It also gives
+an observer with modified off-grid weights for composite orders and a
+shorter test when the target character is known.
+[Chord weights and proof](proofs/holonomy-multiplicative-spectrum.md) ·
+[Independent review](proofs/referee-report-thermal-spin-spectrum.md)
 
 ## 8. What to verify
 

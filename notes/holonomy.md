@@ -673,6 +673,36 @@ inputs.
 [Proof and examples](proofs/holonomy-thermal-cover.md) ·
 [Independent review](proofs/referee-report-cover-memory-edge.md)
 
+### Parallel logistic readings of an alternating kernel
+
+For even block length $m$, let $p$ have degree below $m$, constant
+coefficient zero, nonnegative real coefficients and a positive coefficient
+of $x$. With two positive real inverse widths, the exact total degree for
+$p(x)/(1+x^m)$ is $m$ using plain probes and $m/2+1$ with a slow probe
+along a quarter-turned complex ray. The only optimal sorted inverse widths are
+$1,m$ in the normalized coordinate. Access to the reverse ray is a
+measurement hypothesis. At the canonical widths the complex-table
+criterion tests the coefficients of $pD^d$ between $d\deg D$ and $m$
+for budget $d+1$. Here $D$ is the slow denominator, with one or two
+linear factors. Lean checks both this criterion and the width rigidity.
+[Proof and physical calibration](proofs/holonomy-thermal-tensor.md) ·
+[Independent review](proofs/referee-report-thermal-spin-spectrum.md)
+
+A literal one-center exterior word also lifts the normalized reading
+to a spin coordinate. Its $2N$th power gives the base used for one
+loop per letter. At five, the four required branch slots synthesize
+the initial quadratic-character kernel. A marked squared-chord
+observer gives the same kernel, and tracing the two sheets gives its
+negative at squared odds.
+[Exterior lift and trace](proofs/walls-spin-odds.md) ·
+[Physical chart](physics.md#67-exterior-odds-and-a-marked-chord)
+
+The chord observer at odd prime order gives an odd-period character
+on the regular polygon. That period is incompatible with a normalized
+alternating thermal block. The chord test checks complete multiplication
+using a finite table of factors and their products.
+[Polygon multiplication test](proofs/holonomy-multiplicative-spectrum.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional
