@@ -1046,6 +1046,42 @@ and an example where the missing starting slope costs one extra turn.
 [Boundary rule and covering proof](proofs/walls-zoom-boundary.md) ·
 [Independent review](proofs/referee-report-zoom-qubit.md)
 
+### Holding the observer fixed
+
+At $r^2=3+\varphi+1/100$ start at zero and keep the magnification
+$q=\varphi^6x/(1-\zeta)$ fixed. Train a table on the 191 sites in $|q|\le8$
+through signed depth 67. It reads 69 fixed offsets within distance
+one, with a coincidence bit on each occupied offset from stage 17 of
+the exterior observer at 9. For the prescribed placement $q=-1+2y$
+with internal shift 1, the marked table classifies all training rows
+correctly. Expanding the radius to 12 at the same depth gives two errors
+on recognized inputs. At depth 84 in that larger disk, 751 of 773 rows
+have inputs absent from the training table. Only 26 of the 143
+prescribed vertices are present. Missing vertices supply no row to
+classify.
+
+For a separate loss test on the same sites, freeze 1,391 offsets
+within distance five. Each of the reflected disks of radius $\tau$
+about $\pm\varphi^2\zeta^2$ erases 22. Nine training rows have the same
+pair of erased words. At depth 84, five still have that pair and the
+other four give four different pairs. All 1,546 surviving marked
+words at this depth are distinct, and none occur in the training
+dictionary.
+
+In the growing zoom $T=\varphi^{6j}$ at $r\ge200$, take the placement
+$x=-2\sqrt5\,y$ of index five with doubled source apothem $20\sqrt5$ and
+shift $u=i/(2\operatorname{Im}\zeta)$. Only direction zero has target
+ties. Lean verifies the trace conditions and the integer depth cut.
+The written schedule places each fixed source boundary point in the
+limit with one extra turn beyond $\lfloor4\varphi\sqrt5\,T\rfloor$,
+except for the two exceptional corners which need two. With zero,
+one or two extra turns, opposite relative side interiors supply either
+tie decision. A visible registered phase supplies the residue.
+[Transfer test and boundary proof](proofs/walls-golden-transfer.md) ·
+[Independent review](proofs/referee-report-golden-transfer.md)
+
+![The depth-84 crop, fixed observer and parallel boundary budgets](figures/walls/18-golden-transfer.svg)
+
 ### Two depth scales near the first radius
 
 Set $r=R+\epsilon$ with $\epsilon>0$ small. If

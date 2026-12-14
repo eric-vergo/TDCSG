@@ -1,4 +1,4 @@
-# Walls and disk words in seventeen paired plates
+# Walls and disk words in eighteen paired plates
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -13,7 +13,9 @@ coordinates and disk orbits retain. Plates 11–15 follow Penrose edges
 into the disks, explain the obstruction at the critical radius, and
 compare synchronized motion, classical residuals and one-register erasure.
 Plate 16 follows the changes between the two Penrose limits. Plate 17 shows
-the four symbols of one logistic disk word.
+the four symbols of one logistic disk word. Plate 18 compares a frozen
+fivefold observer with later photographs and shows the depth cut at a
+parallel boundary.
 
 The SVGs open offline. The wall generator compares distances, budgets and
 window memberships exactly. Smooth orbit examples and rendering use
@@ -451,10 +453,29 @@ forward-invariant set gives entropy at least $\log 4$ per full word.
 
 [Independent review of plates 16 and 17](../../proofs/referee-report-cycle-plates.md)
 
+## 18. A frozen observer and the first parallel boundary
+
+![Orbit at depth 84, missing prescribed vertices, fixed ports and the effect of padding the boundary depth](18-golden-transfer.svg)
+
+The inner ring shows the radius-eight training disk. The outer ring
+contains the 773 sites at depth 84 in the radius-twelve test disk.
+Of 143 prescribed Penrose vertices, 26 have arrived and 117 are absent.
+The table fails to recognize 751 of the 773 photographed rows. On a
+separate set of 1,391 ports, the two reflected losses erase 22 each.
+All 1,546 surviving marked words are absent from the frozen dictionary.
+
+The lower table uses a separate growing zoom at $r\ge200$.
+It counts turns added to $\lfloor4\varphi\sqrt5\,T\rfloor$ at
+$T=\varphi^{6j}$. At index five, with doubled apothem $20\sqrt5$,
+the sign of the conjugate contribution puts relative side interiors
+one turn over budget. Two corners need a further turn.
+[Experiment and argument](../../proofs/walls-golden-transfer.md) ·
+[Independent review](../../proofs/referee-report-golden-transfer.md)
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
-[generator](../../../scripts/WallPlates.lean) imports only `Std`.
+[generator for plates 1–17](../../../scripts/WallPlates.lean) imports only `Std`.
 
 ```sh
 lake env lean --run scripts/WallPlates.lean
@@ -489,3 +510,14 @@ checks the zero-shift selections and the populated line counts. Plate 17
 replays the four examples and reports periodic data for two widths.
 The clean diff checks regeneration on the same toolchain and platform.
 The linked proofs establish the global results.
+
+For plate 18 the [generator](../../../scripts/GoldenTransferPlate.lean)
+uses the public finite apparatus. Run the [census](../../../scripts/GoldenTransfer.lean)
+to reproduce the route and classification counts. Omit `--check` on
+the final command to write the plate.
+
+```sh
+lake build TDCSG.Walls.GoldenTransfer TDCSG.Walls.GoldenTransferData
+lake env lean --run scripts/GoldenTransfer.lean
+lake env lean --run scripts/GoldenTransferPlate.lean --check
+```
