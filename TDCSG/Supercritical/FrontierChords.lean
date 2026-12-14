@@ -59,6 +59,56 @@ private theorem parallel_to_patch (hF : interior F = ∅) (hu : u ≠ 0)
     exact coord z ▸ hpatch _ ⟨hz, hz'⟩ _ hza
   exact (hF ▸ hmem : y ∈ (∅ : Set ℂ)).elim
 
+/-- Local parallel segments through all nearby points of a set. -/
+@[expose] def HasLinePatch (F : Set ℂ) (x : ℂ) : Prop :=
+  ∃ u : ℂ, u ≠ 0 ∧ ∃ δ > (0 : ℝ), ∀ y ∈ F ∩ ball x δ,
+    ∀ t : ℝ, |t| < δ → y + t • u ∈ F
+
+theorem HasLinePatch.parallel (h : HasLinePatch F x) (hempty : interior F = ∅)
+    {w : ℂ} (hv : v ≠ 0) (hv' : ∀ᶠ t : ℝ in 𝓝 0, x + t • v ∈ F)
+    (hw' : ∀ᶠ t : ℝ in 𝓝 0, x + t • w ∈ F) : ∃ a : ℝ, w = a • v := by
+  obtain ⟨u, hu, d, hd, hpatch⟩ := h
+  obtain ⟨a, rfl⟩ := parallel_to_patch hempty hu hpatch (mem_ball_self hd) hv'
+  obtain ⟨b, rfl⟩ := parallel_to_patch hempty hu hpatch (mem_ball_self hd) hw'
+  have ha : a ≠ 0 := by rintro rfl; simp at hv
+  exact ⟨b / a, by rw [smul_smul, div_mul_cancel₀ _ ha]⟩
+
+/-- Continue a segment along any connected set of parameters carrying local
+line patches, including endpoints of the chosen parameter interval. -/
+theorem extend_local_line {J : Set ℝ} (hclosed : IsClosed F) (hempty : interior F = ∅)
+    (hconn : IsPreconnected J) (hj : 0 ∈ J) (hl : ∀ᶠ t : ℝ in 𝓝 0, x + t • v ∈ F)
+    (hdir : ∀ t ∈ J, HasLinePatch F (x + t • v)) :
+    J ⊆ interior ((fun t : ℝ ↦ x + t • v) ⁻¹' F) := by
+  let f (t : ℝ) := x + t • v
+  have hf : Continuous f := by unfold f; fun_prop
+  apply hconn.subset_of_closure_inter_subset isOpen_interior
+    ⟨0, hj, mem_interior_iff_mem_nhds.mpr hl⟩
+  rintro t ⟨ht, htc⟩
+  have htF : f t ∈ F := closure_minimal interior_subset (hclosed.preimage hf) ht
+  obtain ⟨w, hw, e, he, hline⟩ := hdir t htc
+  obtain ⟨q, hq, hq'⟩ := ((mem_closure_iff_frequently.mp ht).and_eventually
+    (hf.tendsto t |>.eventually (ball_mem_nhds (f t) he))).exists
+  have hqline : ∀ᶠ a : ℝ in 𝓝 0, f q + a • v ∈ F := by
+    have hq₀ : Tendsto (fun a : ℝ ↦ q + a) (𝓝 0) (𝓝 q) := by
+      have hcont : Continuous (fun a : ℝ ↦ q + a) := by fun_prop
+      simpa using hcont.tendsto 0
+    filter_upwards [hq₀ (mem_interior_iff_mem_nhds.mp hq)] with a ha
+    change f (q + a) ∈ F at ha
+    simpa only [f, add_smul, add_assoc] using ha
+  obtain ⟨b, hb⟩ := parallel_to_patch hempty hw hline hq' hqline
+  have hbt : Tendsto (fun a : ℝ ↦ (a - t) * b) (𝓝 t) (𝓝 0) := by
+    have ht' : Continuous (fun a : ℝ ↦ (a - t) * b) := by fun_prop
+    simpa using ht'.tendsto t
+  apply mem_interior_iff_mem_nhds.mpr
+  filter_upwards [hbt (ball_mem_nhds 0 he)] with a ha
+  have heq : f a = f t + ((a - t) * b) • w := by
+    rw [mul_smul, ← hb, sub_smul]
+    unfold f
+    abel
+  change f a ∈ F
+  rw [heq]
+  exact hline _ ⟨htF, mem_ball_self he⟩ _ (by simpa [mem_ball] using ha)
+
 variable {m n : ℕ} {r : ℝ}
 
 /-- Through a frontier point inside the open union there is at most one line direction. -/
@@ -69,13 +119,9 @@ theorem frontier_parallel (h : Admissible m n) (hr : 2 ≤ r) (hrs : r < s)
       (∀ᶠ t : ℝ in 𝓝 0, x + t • w ∈ frontier (closure (orbit m n s s p))) →
       ∃ a : ℝ, w = a • v := by
   rintro x ⟨-, hx⟩ v w hv - hv' hw'
-  obtain ⟨u, hu, d, hd, hpatch⟩ := frontier_direction h hr hrs hall p hx
-  obtain ⟨a, rfl⟩ := parallel_to_patch (interior_frontier isClosed_closure) hu hpatch
-    (mem_ball_self hd) hv'
-  obtain ⟨b, rfl⟩ := parallel_to_patch (interior_frontier isClosed_closure) hu hpatch
-    (mem_ball_self hd) hw'
-  have ha : a ≠ 0 := by rintro rfl; simp at hv
-  exact ⟨b / a, by rw [smul_smul, div_mul_cancel₀ _ ha]⟩
+  have hline : HasLinePatch (frontier (closure (orbit m n s s p))) x :=
+    frontier_direction h hr hrs hall p hx
+  exact hline.parallel (interior_frontier isClosed_closure) hv hv' hw'
 
 /-- A local segment continues to the ends of the chord in either disk. -/
 theorem frontier_chord (h : Admissible m n) (hr : 2 ≤ r) (hrs : r < s)
@@ -101,34 +147,10 @@ theorem frontier_chord (h : Admissible m n) (hr : 2 ≤ r) (hrs : r < s)
     apply mem_interior_iff_mem_nhds.mpr
     filter_upwards [ball_mem_nhds (0 : ℝ) hd] with t ht
     exact hpatch x ⟨hx, mem_ball_self hd⟩ t (by simpa [mem_ball] using ht)
-  suffices hsub : f ⁻¹' ball c s ⊆ U from
-    fun _ ht ↦ (interior_subset (s := f ⁻¹' F)) (hsub ht)
-  apply hconn.subset_of_closure_inter_subset isOpen_interior
-    ⟨0, show f 0 ∈ ball c s by simpa [f], h₀⟩
-  rintro t ⟨ht, htc⟩
-  have htF : f t ∈ F := closure_minimal interior_subset (isClosed_frontier.preimage hf) ht
-  obtain ⟨w, hw, e, he, hline⟩ := frontier_direction h hr hrs hall p (hc' htc)
-  obtain ⟨q, hq, hq'⟩ := ((mem_closure_iff_frequently.mp ht).and_eventually
-    (hf.tendsto t |>.eventually (ball_mem_nhds (f t) he))).exists
-  have hqline : ∀ᶠ a : ℝ in 𝓝 0, f q + a • v ∈ F := by
-    have hq₀ : Tendsto (fun a : ℝ ↦ q + a) (𝓝 0) (𝓝 q) := by
-      have hcont : Continuous (fun a : ℝ ↦ q + a) := by fun_prop
-      simpa using hcont.tendsto 0
-    filter_upwards [hq₀ (mem_interior_iff_mem_nhds.mp hq)] with a ha
-    change f (q + a) ∈ F at ha
-    simpa only [f, add_smul, add_assoc] using ha
-  obtain ⟨b, hb⟩ := parallel_to_patch (interior_frontier isClosed_closure) hw hline hq' hqline
-  have hbt : Tendsto (fun a : ℝ ↦ (a - t) * b) (𝓝 t) (𝓝 0) := by
-    have ht' : Continuous (fun a : ℝ ↦ (a - t) * b) := by fun_prop
-    simpa using ht'.tendsto t
-  apply mem_interior_iff_mem_nhds.mpr
-  filter_upwards [hbt (ball_mem_nhds 0 he)] with a ha
-  have heq : f a = f t + ((a - t) * b) • w := by
-    rw [mul_smul, ← hb, sub_smul]
-    unfold f
-    abel
-  change f a ∈ F
-  rw [heq]
-  exact hline _ ⟨htF, mem_ball_self he⟩ _ (by simpa [mem_ball] using ha)
+  have hdir (t : ℝ) (ht : t ∈ f ⁻¹' ball c s) : HasLinePatch F (f t) :=
+    frontier_direction h hr hrs hall p (hc' ht)
+  have he := extend_local_line isClosed_frontier (interior_frontier isClosed_closure) hconn
+    (show 0 ∈ f ⁻¹' ball c s by simpa [f]) (mem_interior_iff_mem_nhds.mp h₀) hdir
+  exact fun _ ht ↦ (interior_subset (s := f ⁻¹' F)) (he ht)
 
 end TDCSG.Supercritical

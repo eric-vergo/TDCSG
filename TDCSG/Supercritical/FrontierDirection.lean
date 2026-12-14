@@ -86,12 +86,12 @@ private theorem segment_mem (hS : IsClosed S) (hy : y ∈ S) (hyx : dist y x < d
   simp only [mul_smul, smul_inv_smul₀ (hp i).ne']
   exact step_mem hy hyx (hstep i) _ ((hup i).trans_lt ht')
 
-/-- A common direction of local segments through all nearby points of the frontier. -/
-theorem frontier_direction {m n : ℕ} {r s : ℝ} (h : Admissible m n) (hr : 2 ≤ r) (hrs : r < s)
-    (hall : AllInfinite m n r (closedUnion r)) (p : ℂ) (hx : x ∈ openUnion s) :
-    ∃ v : ℂ, v ≠ 0 ∧ ∃ δ > (0 : ℝ), ∀ y ∈ frontier (closure (orbit m n s s p)) ∩ ball x δ,
-      ∀ t : ℝ, |t| < δ → y + t • v ∈ frontier (closure (orbit m n s s p)) := by
-  obtain ⟨d, hd, hsmall⟩ := localShifts_of_allInfinite h hr hrs hall hx
+/-- Arbitrarily short shifts preserving a set on a fixed ball give parallel
+local segments through all nearby points of the frontier of its closure. -/
+theorem frontier_direction_of_shifts (hsmall : ∀ ε > (0 : ℝ), ∃ w : ℂ, w ≠ 0 ∧ ‖w‖ < ε ∧
+    ∀ z ∈ ball x d, z ∈ S ↔ z + w ∈ S) (hd : 0 < d) :
+    ∃ v : ℂ, v ≠ 0 ∧ ∃ δ > (0 : ℝ), ∀ y ∈ frontier (closure S) ∩ ball x δ,
+      ∀ t : ℝ, |t| < δ → y + t • v ∈ frontier (closure S) := by
   let δ := d / 3
   have hδ : 0 < δ := by unfold δ; positivity
   choose w hne hnorm hmove using fun i : ℕ ↦
@@ -106,20 +106,9 @@ theorem frontier_direction {m n : ℕ} {r s : ℝ} (h : Admissible m n) (hr : 2 
   obtain ⟨v, hv, φ, hφ, hlim⟩ := (isCompact_sphere _ _).tendsto_subseq hunit
   rw [mem_sphere, dist_zero_right] at hv
   refine ⟨v, norm_ne_zero_iff.mp (hv.trans_ne one_ne_zero), δ, hδ, ?_⟩
-  let S := orbit m n s s p
   have hiff (i : ℕ) (z : ℂ) (hz : z ∈ ball x d) :
-      z ∈ frontier (closure S) ↔ z + w i ∈ frontier (closure S) := by
-    apply frontier_shift_iff _ hz
-    intro q hq
-    unfold S
-    have he := CriticalRadius.orbit_eq_of_mem (hmove i q hq)
-    constructor
-    · intro hq'
-      rw [← CriticalRadius.orbit_eq_of_mem hq']
-      exact hmove i q hq
-    · intro hq'
-      rw [← CriticalRadius.orbit_eq_of_mem hq', he]
-      exact mem_orbit_self _ _ _ _ _
+      z ∈ frontier (closure S) ↔ z + w i ∈ frontier (closure S) :=
+    frontier_shift_iff (hmove i) hz
   rintro y ⟨hy, hyx⟩ t ht
   obtain ⟨ht₁, ht₂⟩ := abs_lt.mp ht
   rcases le_total 0 t with ht₀ | ht₀
@@ -143,5 +132,24 @@ theorem frontier_direction {m n : ℕ} {r s : ℝ} (h : Admissible m n) (hr : 2 
       exact hzero.comp hφ.tendsto_atTop
     · simp only [norm_neg, smul_neg]
       exact hlim.neg
+
+/-- A common direction of local segments through all nearby points of the frontier. -/
+theorem frontier_direction {m n : ℕ} {r s : ℝ} (h : Admissible m n) (hr : 2 ≤ r) (hrs : r < s)
+    (hall : AllInfinite m n r (closedUnion r)) (p : ℂ) (hx : x ∈ openUnion s) :
+    ∃ v : ℂ, v ≠ 0 ∧ ∃ δ > (0 : ℝ), ∀ y ∈ frontier (closure (orbit m n s s p)) ∩ ball x δ,
+      ∀ t : ℝ, |t| < δ → y + t • v ∈ frontier (closure (orbit m n s s p)) := by
+  obtain ⟨d, hd, hsmall⟩ := localShifts_of_allInfinite h hr hrs hall hx
+  refine frontier_direction_of_shifts ?_ hd
+  intro ε hε
+  obtain ⟨w, hw, he, hmove⟩ := hsmall ε hε
+  refine ⟨w, hw, he, fun z hz ↦ ?_⟩
+  have heq := CriticalRadius.orbit_eq_of_mem (hmove z hz)
+  constructor
+  · intro hz'
+    rw [← CriticalRadius.orbit_eq_of_mem hz']
+    exact hmove z hz
+  · intro hz'
+    rw [← CriticalRadius.orbit_eq_of_mem hz', heq]
+    exact mem_orbit_self _ _ _ _ _
 
 end TDCSG.Supercritical
