@@ -1304,6 +1304,29 @@ the cuts.
 [Arithmetic clocks](proofs/physics-return-clock.md) ·
 [Independent review](proofs/referee-report-clock-multiset.md)
 
+The centered unsigned counts also determine the distribution
+of the time a fair walk takes to reach either endpoint of
+$[0,2M]$ from $2a$.
+At four bins and cut one the first two counts $6$ and $148$ are
+half the mean time and half the raw second moment. Lean proves
+the transform for every period and its composition under grid
+refinement. The Brownian exit law and its Fourier symmetry for
+four primitive character tables have written proofs. A positive
+eight-bin mixture has the same symmetry and its Mellin transform
+has a zero off the critical line. At the same two cuts a different mixture
+with weights $1$ and $12$ illustrates a change under refinement.
+Its exit time fails infinite divisibility under addition at eight
+bins. Every integral refinement by a factor of at least two
+gives an infinitely divisible law. The
+[time threshold test](proofs/holonomy-exit-walk.md#7-what-a-time-threshold-preserves)
+also gives two erased registers with the same optimal recovery
+probability and different memory requirements.
+[Refinement proof](proofs/holonomy-exit-refinement.md) ·
+[First exits](proofs/holonomy-exit-walk.md) ·
+[Plate 14](figures/physics/README.md#14-a-first-exit-from-four-bins) ·
+[Independent review](proofs/referee-report-exit-walk.md) ·
+[Eight-bin control](proofs/holonomy-exit-zero.md)
+
 In the profile experiment the gate tests the first site and the weight
 is read at the second. The full and gated lists recover all
 $M$ weights exactly when the gate width $b$ satisfies $2b-M\le 2$.
@@ -1355,10 +1378,13 @@ of the finite Lean jet test is a written argument.
    the separate signed and unsigned traces. In
    [plate 13](figures/physics/README.md#13-which-edge-changed),
    compare the two edge changes, the calibrated quarter counts and the
-   ranks of the gated profile measurements.
+   ranks of the gated profile measurements. In
+   [plate 14](figures/physics/README.md#14-a-first-exit-from-four-bins),
+   compare the first-hit counts with the two moments, remembering
+   to weight paths by their length-dependent probabilities.
 
-For the formal development run `lake build TDCSG.Physics` from the
-repository root. See the review reports on
+For the formal development run `lake build TDCSG.Physics TDCSG.Continuation`
+from the repository root. See the review reports on
 [geometry](proofs/referee-report-physics-geometry.md),
 [information](proofs/referee-report-physics-information.md) and
 [kernel checks](proofs/referee-report-physics-kernel.md) for their

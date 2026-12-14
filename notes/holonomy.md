@@ -573,6 +573,23 @@ along every path from its convergence half-plane. The change from
 ordinary powers to Dirichlet series is an additional operation.
 [Independent review](proofs/referee-report-clock-multiset.md)
 
+The rational reading is also a generating function of first
+exits of a fair walk between two barriers. Lean proves the
+identity and the transform of centered counts at every positive
+even length.
+In the continuous limit a weighted symmetry under inversion of
+the exit time yields the functional equation for four primitive
+characters. This step has a written proof independent of the
+Dirichlet functional equation. The positive mixture at modulus
+sixteen has the symmetry too. Its coefficients fail coprime
+multiplicativity, and a written argument with exact integer
+checks locates a zero off the critical line.
+[Exit laws](proofs/holonomy-exit-walk.md) ·
+[Divisibility under refinement](proofs/holonomy-exit-refinement.md) ·
+[Review](proofs/referee-report-exit-walk.md) ·
+[Zero certificate](proofs/holonomy-exit-zero.md) ·
+[Certificate review](proofs/referee-report-exit-zero.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional

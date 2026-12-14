@@ -40,6 +40,9 @@ public import TDCSG.Continuation.BridgeTransport
 public import TDCSG.Continuation.CommonTranslations
 public import TDCSG.Continuation.Cost
 public import TDCSG.Continuation.CostExample
+public import TDCSG.Continuation.ExitWalk
+public import TDCSG.Continuation.ExitWalkMoments
+public import TDCSG.Continuation.ExitWalkRefinement
 public import TDCSG.Continuation.Experiments
 public import TDCSG.Continuation.FiniteHolonomy
 public import TDCSG.Continuation.Five

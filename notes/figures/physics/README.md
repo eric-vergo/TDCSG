@@ -1,4 +1,4 @@
-# Disk orbits in thirteen paired plates
+# Disk orbits in fourteen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -261,6 +261,24 @@ bin one. The joint ranks use both unrestricted counts and counts
 with a gate of the indicated width on the preceding bin.
 [Proof and exact experiment](../../proofs/physics-marked-returns.md)
 
+## 14. A first exit from four bins
+
+![The first-hit walk beside its marked counts and reciprocal clocks](14-exit-walk.svg)
+
+Start a fair walk at two on the interval from zero to eight.
+Count only paths that touch an endpoint for the first time on
+the final step. At lengths two, four and six the counts are
+one, two and six. Each word of length $t$ weighs $2^{-t}$.
+Summing over all lengths gives mean time $12$ and second
+moment $296$. Half of each is the centered four-bin quarter
+count at the corresponding physical period.
+
+The walk gives another way to read the selected disk records.
+The reciprocal clocks use a continuous exit time. Their Fourier
+symmetry alone allows zeros off the critical line.
+[Proof and experiment](../../proofs/holonomy-exit-walk.md) ·
+[Eight-bin control](../../proofs/holonomy-exit-zero.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -312,4 +330,16 @@ compares the stored SVG. Omit `--check` to regenerate it.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/MarkedReturns.lean --check
+```
+
+For plate 14 the [walk script](../../../scripts/ExitWalk.lean)
+checks marked counts and hitting times, refinement, one-bit
+measurements, the eight-bin divisibility test, sine tables and
+the stored SVG. Omit `--check` to regenerate it. The separate
+[zero script](../../../scripts/ExitClockZero.lean) checks the
+finite arithmetic used in the eight-bin zero certificate.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitWalk.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitClockZero.lean --check
 ```
