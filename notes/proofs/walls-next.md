@@ -343,15 +343,22 @@ the erased binary symbol, fixed parity fixes the parity of both surviving
 symbol counts. Collective signs then give just one scalar on the branch.
 At resonant sites test the remaining tenth roots of unity.
 
-Distinguish these conditional word errors from allowing arbitrary
-collective permutations and arbitrary collective site phases in $U(1)$.
-For even block length $N$, use the weight decomposition on each branch
-to seek an upper bound of $\max_k\binom{N-1}{k}$ on the logical
-dimension. The candidate attaining it pairs balanced binary strings
-with their complements, giving $\binom{N}{N/2}/2$ basis vectors.
-For phases of even order $d$, try weights congruent to $N/2$ modulo
-$d$, excluding constant strings. Check the conditional error equations
-and the branch dimension bound separately for each phase group.
+For arbitrary collective permutations and arbitrary collective site
+phases in $U(1)$, the exact dimension for $N=2t\ge4$ is
+$\binom{2t-1}{t}$. The scalar Gram equations hold on each survivor
+weight, even across different lost bits. Balanced complement pairs
+attain the bound. Ordering the two surviving labels by their counts
+$t-1,t$ gives a coherent decoder for all logical matrix entries.
+[Collective phase theorem](walls-collective-phase.md) ·
+[Independent review](referee-report-entropy-phase.md)
+
+For actual spin lifts, compute the relative phases realized by the
+common words that return both sites in order, then test the
+permutations and phases available jointly for a swapped pair. A
+finite subgroup separates weight residues. In each phase group,
+check which complement pairs in a fixed residue keep both labels
+present after every loss, then compare the occupied residue bound
+with the dimension of the resulting code.
 
 ## 18. Can a moving binary alphabet retain the full erasure dimension?
 

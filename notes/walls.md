@@ -1239,6 +1239,29 @@ particle under collective $\mathrm{SU}(d)$ noise. Here the extra error
 relabels sites, and the condition for retaining the constant pair is
 the intersection pattern of the two-site images.
 
+### One known erasure with arbitrary collective site phases
+
+For $N=2t\ge4$ ordered binary registers at any distinct sites, allow
+one common permutation and a unit phase for each input site, applied
+identically on every survivor. The largest logical dimension under
+the conditional scalar compression equations is
+$\binom{2t-1}{t}=\tfrac12\binom{2t}{t}$. This gives three logical
+states at four registers and ten at six. Varying the relative phase
+at fixed output sites isolates each survivor weight of an arbitrary
+complex encoding. An occupied weight gives the upper bound.
+
+Pair each balanced binary word with its complement to attain the
+bound. After conditioning on the erased bit, each logical column
+has the same phase and the two label counts $t-1,t$. The counts
+order the syndrome, so one coherent decoder per flagged position
+recovers every logical matrix entry, including the off-diagonal
+ones, for all distinct input sites. The code also works for
+collective errors induced by spin lifts on one moving-frame line.
+Sharp capacity for those lifts depends on their jointly available
+permutations and relative phases.
+[Channel and proof](proofs/walls-collective-phase.md) ·
+[Independent review](proofs/referee-report-entropy-phase.md)
+
 ## 25. A common word on two critical chords
 
 **Two-site threshold.** The quadrant $\mathbb N^2$ and either one-sided

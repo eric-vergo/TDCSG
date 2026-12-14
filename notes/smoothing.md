@@ -101,6 +101,25 @@ on $[0,1]$ also gives dense forward orbits for both cubic turns.
 [Lean profiles](../TDCSG/Smoothing/SeparationProfiles.lean) ·
 [Independent review](proofs/referee-report-taylor-separation.md)
 
+## Positive entropy from one fixed word
+
+With centres $0,1$ and common radius one, choose a common order $n>0$,
+a common sign and a squared-radius logistic width $0<h\le 1/100$.
+Apply $2n$ of the turns about zero followed by $2n$ about one. The
+closed sharp word fixes the whole plane, including both rims. The
+smoothed word has a compact forward-invariant set with a continuous
+factor onto the one-sided full shift on four symbols, giving entropy
+at least $\log 4$ per full word of $4n$ letters.
+
+On that set both squared radii differ from one by at most $h\log 7$.
+The word tends to the identity at each fixed seed as $h\to0^+$.
+For every such width there is a varying seed on $[1,21/20]$ whose
+displacement is at least two. The factor gives all forward
+itineraries. Periodic lifts and uniqueness of their seeds remain
+open here.
+[Crossings and narrow-width limit](proofs/smoothing-horseshoe.md) ·
+[Independent review](proofs/referee-report-entropy-phase.md)
+
 ## The hard-disk limit
 
 For the squared-radius logistic profile, the activation at the disk rim
