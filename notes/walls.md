@@ -737,6 +737,32 @@ along each word. These almost invariant waves coexist with weak mixing.
 [Mode construction and proof](proofs/walls-golden-modes.md) ·
 [High-frequency integrals](proofs/walls-wave-integrals.md)
 
+### How closely can short words average a signal?
+
+Consider the full area $L^2$ space, allowing a finite-dimensional detector
+at each point. Compose and add disk pullbacks and bounded measurable
+detector fields, then take operator norm limits. Every resulting operator
+$T$ satisfies $\|T+K\|\ge\|T\|$ for every compact $K$. Indeed multiplication
+by $W_n$ asymptotically commutes with $T$, takes each vector weakly to
+zero and multiplies its norm in the limit by $\sqrt5$. Lean proves this
+fivefold bound at every radius. A nonzero finite-rank orthogonal projector
+has distance exactly $1/2$ from the algebra. Its distance to each contraction
+in the algebra fixing its range pointwise is one.
+
+For scalar signals and $r\ge S$, a different error measure gives convergence.
+Charge the maximum length $L$ of a word transferring values between points.
+The best error in approximating the area mean on
+$\|f\|_\infty+\operatorname{Lip}(f)\le1$ has order $1/L$ in every
+$L^p(P_r)$, $1\le p\le\infty$. A positive part of $\Re W_n$ cannot reach
+a negative patch at the chosen depth. For the matching upper bound,
+finite routes lead into a translation patch where two irrational rotations
+supply grids for averaging. These projections converge strongly while
+their operator norm distance from averaging stays one. Below $S$ a
+positive error persists at every depth. The rates and the general
+finite-rotation argument are written proofs.
+[Spatial propagation](proofs/walls-spin-propagation.md) ·
+[Independent review](proofs/referee-report-spin-compression.md)
+
 ### How many turns approach a quarter?
 
 Let $m_r(\varepsilon)$ be the least length of a signed word in the interior

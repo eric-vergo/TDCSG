@@ -179,6 +179,10 @@ public import TDCSG.Walls.SpinKL
 public import TDCSG.Walls.SpinKLAnnulus
 public import TDCSG.Walls.SpinKLBasic
 public import TDCSG.Walls.SpinKLSign
+public import TDCSG.Walls.SpinPropagation
+public import TDCSG.Walls.SpinPropagationDetector
+public import TDCSG.Walls.SpinPropagationTransfer
+public import TDCSG.Walls.SpinPropagationWaves
 public import TDCSG.Walls.SpinReference
 public import TDCSG.Walls.SpinReferenceAverage
 public import TDCSG.Walls.SpinReferenceBasic

@@ -545,6 +545,15 @@ the periodic readouts in the signed orbit determinant argument. The
 construction and exact examples.
 [Path theorem](../TDCSG/Continuation/PeriodicSeriesPath.lean)
 
+The [modulus-twelve state](proofs/physics-phase-compression.md) gives
+a readout of mean $5/18$. Its series germ therefore lifts exactly along
+paths avoiding one. It has an extra real zero strictly between $1/2$
+and one. Paths may cross that zero. The written derivative test shows
+that the first Taylor coefficient there is nonzero. Lean checks existence
+and the nonvanishing of the zeta factor via the separate import
+`TDCSG.Physics.PhaseCompression`.
+[Public examples and review](proofs/referee-report-spin-compression.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional

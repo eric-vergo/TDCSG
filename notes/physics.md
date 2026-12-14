@@ -872,6 +872,22 @@ and radius. A thermodynamic phase transition for one fixed local model
 would require further structure. The lift in §6.1 supplies no
 anticommutation relations by itself.
 
+### 6.3. How close can spatial spin gates get to a projector?
+
+On the full fivefold area register, allow disk pullbacks and essentially
+bounded measurable detector fields, including the moving-frame spin gates.
+Take sums, products, adjoints and limits in operator norm. No nonzero
+compact operator belongs to this algebra. Lean proves that the optimal
+operator norm error for any nonzero finite-rank orthogonal projector is
+$1/2$. For contractions fixing the code pointwise the error is one.
+This rules out a compact resolvent in the algebra on the full nonzero
+space. A change of observation matters here. For Lipschitz signals the
+area mean admits a written approximation bound of order $1/L$ from the
+fivefold necklace radius onward, where $L$ counts the maximum number of
+letters in any transfer.
+[Spatial proof](proofs/walls-spin-propagation.md) ·
+[Independent review](proofs/referee-report-spin-compression.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1069,6 +1085,32 @@ squared distance for every normalized input.
 [Period lift and distance proof](proofs/physics-period-lift.md) ·
 [Independent review](proofs/referee-report-period-lift.md)
 
+### 7.8. Can the preparation itself read out an extra zero?
+
+Let $P_n e_j=e_{nj}$ on residues modulo twelve. At additive orders
+$1,2,3,4,6,12$ give $v$ the amplitudes $0,-1,-1,0,1,1$. Its squared
+norm is nine. Using this same vector on both sides gives
+$a(n)=\langle v,P_n v\rangle/9$. Every unit fixes $v$, and the unit
+table of $a$ has rank one. Across the modulus-four and modulus-three
+coordinates $v$ has rank two. Off one the continued series satisfies
+
+$$
+9 F_a(s)=\zeta(s)\left(9-5\,2^{-s}-10\,3^{-s}-8\,4^{-s}
+                         +2\,6^{-s}+12\,12^{-s}\right).
+$$
+
+The finite factor changes sign between $1/2$ and one. Zeta has no
+real zero in that open interval. The finite state checks are in
+`import TDCSG`. The product and extra real zero use the separate
+`import TDCSG.Physics.PhaseCompression`. Written proofs show that twelve
+is the smallest modulus for such an extra zero in $\Re s>1/2$ within
+a single unit-character space. They also identify the rightmost
+polynomial zero, construct nonreal zeros approaching its real part and
+give sharp bounds using sums of angles over primes. The state is specified
+on a finite register. Its preparation by disk motion remains open.
+[Compression proof](proofs/physics-phase-compression.md) ·
+[Independent review](proofs/referee-report-spin-compression.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
@@ -1081,8 +1123,8 @@ squared distance for every normalized input.
    needed to turn log rank into entropy.
 3. **Scope.** The pentagrid extensions, full closed-record erasure
    classification, unequal Fibonacci blocks, optimum over unrestricted
-   channels, fermionic Hamiltonian and zeta comparisons are written
-   arguments here or in the linked notes. External papers supply
+   channels, fermionic Hamiltonian, spectral comparisons with zeta and
+   prime-sum boundaries are written arguments here or in the linked notes. External papers supply
    comparisons and stated inputs. The
    [research questions](physics-directions.md) identify the remaining
    obstacles, especially at order seven.
