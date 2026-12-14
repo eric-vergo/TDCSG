@@ -32,6 +32,9 @@ public import TDCSG.Walls.DeepRing
 public import TDCSG.Walls.DeepShort
 public import TDCSG.Walls.DeepSideThreshold
 public import TDCSG.Walls.DeepThreshold
+public import TDCSG.Walls.DepthCount
+public import TDCSG.Walls.DepthRounding
+public import TDCSG.Walls.DepthWindow
 public import TDCSG.Walls.Detour
 public import TDCSG.Walls.DiskExcitation
 public import TDCSG.Walls.DiskExcitationFidelity

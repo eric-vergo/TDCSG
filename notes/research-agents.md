@@ -14,7 +14,7 @@ the research cycle, integration and publication.
 | Project role | Assignments and starting points |
 | --- | --- |
 | [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | Synthesis, [radii](supercritical-radii.md), [disk-word continuation costs](algebraic-continuation.md), [affine and parameter holonomy](holonomy.md), and [suspension clocks](suspension.md) |
-| [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | [Penrose selection](proofs/walls-observer-penrose.md), Fibonacci budgets, window ties, other orders and exterior walls |
+| [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | [Penrose selection](proofs/walls-observer-penrose.md), [interior word depth and limiting bodies](proofs/walls-depth-window.md), Fibonacci switch budgets, window ties, other orders and exterior walls |
 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | [Boundary tests](proofs/physics-boundary.md), graph transport, plane folding, [tenfold spin readout](proofs/walls-ten-fold.md) and address costs |
 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md), [finite Taylor records](proofs/tensor-taylor.md) and [calibrated strip recovery](proofs/tensor-strip-recovery.md) |
 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | [Quantum error correction](walls.md), stationary and moving alphabets, erasures and [phase-register capacity](proofs/physics-phase-code.md) |

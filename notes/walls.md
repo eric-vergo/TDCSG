@@ -863,6 +863,30 @@ The constants are for a fixed encoding and test radius.
 
 ![The same 106 vertices in physical and magnified disk coordinates, with word-length bounds from 4,414 to 5,545 for the highlighted positive basis edge](figures/walls/11-star-image.svg)
 
+### Every endpoint at a given word depth
+
+For the interior fivefold orbit of zero, let $D_N(r)$ consist of all
+distinct endpoints of at most $N$ signed closed turns. Write
+$R=\sqrt{3+\varphi}$ and $x^\star$ for the conjugate under
+$\zeta\mapsto\zeta^2$. At every radius,
+$|x^\star|\le |1-\zeta^2|N$ for $x\in D_N(r)$ and distinct sites in
+$D_N(r)$ are separated by at least $|1-\zeta|/(2N)$. In each fixed
+central patch $|x|\le\rho<r-R$ of positive radius, the minimum depth
+is also bounded above by $C(\lceil|x^\star|\rceil+1)$, uniformly over
+the five affine classes. Its short words pass every test at one
+common smaller radius. For large $N$, translation endpoints cover
+the patch to accuracy $O(1/N)$, and $\Theta(N^2)$ distinct endpoints
+lie inside the patch.
+[Depth, coverage and count](proofs/walls-depth-window.md) ·
+[Independent review](proofs/referee-report-depth-window.md)
+
+A written argument gives the normalized internal sets a common
+limiting convex body with decagonal symmetries at every radius of
+left continuity, including every radius from the fivefold all-orbits
+threshold. Every compact subset of its interior eventually fills in
+each affine class. The exact boundary rule and the shape of the
+body remain open. [Limiting convex body](proofs/walls-depth-window.md#the-limiting-convex-body)
+
 ## 21. Bounded turns on arbitrary vertex assignments
 
 Continue with the **interior** rotations of order five. The distance between
