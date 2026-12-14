@@ -12,7 +12,7 @@ import TDCSG.CriticalRadius.SevenUpper
 # Integer bounds for folded switches at order seven
 
 A state is the signed seed plus an exact integer combination of the seven
-directions. Only rejection uses rounded directions. A uniform error bound
+directions. Only disk estimates use rounded directions. A uniform bound
 covers the seed enclosure and all seven signed coefficients.
 -/
 
@@ -45,7 +45,7 @@ theorem coord_sq (a b : ℤ) : ‖coord a b‖ ^ 2 = (a : ℝ) ^ 2 + (b : ℝ) ^
   rw [Complex.sq_norm, normSq_apply]
   simp [coord, pow_two]
 
-private theorem coord_sub (a b c d : ℤ) : coord a b - coord c d = coord (a - c) (b - d) := by
+theorem coord_sub (a b c d : ℤ) : coord a b - coord c d = coord (a - c) (b - d) := by
   simp only [coord, Int.cast_sub]
   ring
 
@@ -117,7 +117,7 @@ def digit (v : Vertex) : ℕ → ℕ
   | 5 => v.f
   | _ => v.g
 
-/-- Evaluate the encoded affine function of the true boundary seed. -/
+/-- Evaluate the encoded affine function of the true seed. -/
 noncomputable def eval (v : Vertex) (z : ℂ) : ℂ :=
   (if v.neg then -z else z) + ∑ k : Fin 7, ((v.digit k : ℂ) - 32) * ζ ^ (k : ℕ)
 
@@ -143,7 +143,8 @@ private theorem coord_eq (v : Vertex) (x y : ℕ) :
 private theorem digit_lt (q : ℕ) (i : Fin 7) : (decode q).digit i < 64 := by
   fin_cases i <;> exact Nat.mod_lt _ (by decide)
 
-private theorem eval_error (q : ℕ) {z : ℂ} {x y δ : ℕ}
+/-- Scaled error of one affine row, accounting for the seed and its seven coefficients. -/
+theorem eval_error (q : ℕ) {z : ℂ} {x y δ : ℕ}
     (hz : ‖(scale : ℂ) * z - coord x y‖ ≤ δ) :
     ‖(scale : ℂ) * (decode q).eval z - coord ((decode q).X x) ((decode q).Y y)‖ ≤
       (δ : ℝ) + 896 := by

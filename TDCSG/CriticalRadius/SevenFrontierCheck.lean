@@ -87,8 +87,8 @@ private theorem enclosure {r lo hi x y dx dy δ : ℕ}
   rw [Complex.sq_norm]
   simpa [normSq_apply, coord, a, b, pow_two] using hab
 
-/-- Each row occupies 128 bits, with seven 12-bit destinations above bit 43. -/
-def read (t i : ℕ) : ℕ := t >>> (128 * i)
+/-- Each row occupies 144 bits, with seven 14-bit destinations above bit 43. -/
+def read (t i : ℕ) : ℕ := (t >>> (144 * i)) &&& ((1 <<< 144) - 1)
 
 /-- Verify one row, including all the successor references or rejections. -/
 def checkOne (t n x y radius i : ℕ) : Bool :=
@@ -97,7 +97,7 @@ def checkOne (t n x y radius i : ℕ) : Bool :=
   let a := v.X x
   let b := v.Y y
   [0, 1, 2, 3, 4, 5, 6].all fun k ↦
-    let target := (row >>> (44 + 12 * k)) % 4096
+    let target := (row >>> (44 + 14 * k)) % 16384
     if target == 0 then decide ((radius : ℤ) ^ 2 < (a - (dir k).1) ^ 2 + (b - (dir k).2) ^ 2)
     else (target ≤ n) && v.follows (decode (read t (target - 1))) k
 
@@ -148,31 +148,69 @@ private theorem checked_step {t n x y δ r i k : ℕ}
     rw [Bool.and_eq_true, decide_eq_true_eq] at h'
     exact ⟨_, by omega, Vertex.eval_follows hk h'.2 z⟩
 
-/-- The low digits of row zero encode the unaltered seed. -/
-def starts (t : ℕ) : Bool :=
-  let v := decode (read t 0)
-  !v.neg && (v.a == 32) && (v.b == 32) && (v.c == 32) && (v.d == 32) &&
-    (v.e == 32) && (v.f == 32) && (v.g == 32)
+/-- A verified switch table with its scaled centre and allowed displacement. -/
+structure Table (r : ℕ) where
+  x : ℕ
+  y : ℕ
+  δ : ℕ
+  n : ℕ
+  t : ℕ
+  ok : Verified t n x y (r + δ + 1000) 0 n
 
-private theorem eval_first {t : ℕ} (h : starts t = true) (z : ℂ) :
-    (decode (read t 0)).eval z = z := by
-  unfold starts at h
-  generalize decode (read t 0) = v at *
-  simp only [Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨hs, ha⟩, hb⟩, hc⟩, hd⟩, he⟩, hf⟩, hg⟩ := h
-  simp [Vertex.eval, Fin.sum_univ_succ, Vertex.digit, hs, ha, hb, hc, hd, he, hf, hg]
+variable {r : ℕ}
 
-/-- Soundness of the integer certificate for a closed interval of seed ordinates. -/
-theorem covered_of_verified (r lo hi x y dx dy δ n t : ℕ)
-    (hbox : encloses r lo hi x y dx dy δ = true) (hn : 0 < n) (ht : starts t = true)
-    (h : Verified t n x y (r + δ + 1000) 0 n) : Covered r lo hi := by
+/-- A disk around `(x,y)` fits inside the image of the table's disk under row `i`.
+Allow 896 units for the approximate coordinates of the image centre. -/
+def Table.receives (T : Table r) (i x y δ : ℕ) : Bool :=
+  let v := decode (read T.t i)
+  let d := (T.δ : ℤ) - δ - 896
+  decide (i < T.n ∧ 0 ≤ d ∧ ((x : ℤ) - v.X T.x) ^ 2 + ((y : ℤ) - v.Y T.y) ^ 2 ≤ d ^ 2)
+
+private theorem invert (v : Vertex) (a z : ℂ) :
+    ∃ w, v.eval w = z ∧ ‖w - a‖ = ‖z - v.eval a‖ := by
+  refine ⟨a + (if v.neg then -(z - v.eval a) else z - v.eval a), ?_, ?_⟩
+  · cases h : v.neg <;> simp only [Vertex.eval, h, Bool.false_eq_true, ↓reduceIte] <;> ring
+  · rw [add_sub_cancel_left]
+    split <;> simp only [norm_neg]
+
+/-- Any row, including a noninitial row, can trap all seeds of a sufficiently small arc.
+Pull each seed back through the row's isometry and evaluate the full table there. -/
+theorem Table.cover (T : Table r) (lo hi x y dx dy δ i : ℕ)
+    (hbox : encloses r lo hi x y dx dy δ = true)
+    (hrow : T.receives i x y δ = true) : Covered r lo hi := by
   intro z hz hx hlo hhi
   have he := enclosure hbox hz hx hlo hhi
-  let f (i : Fin n) := (decode (read t i)).eval z
-  refine ⟨Set.range f, Set.finite_range _, ⟨⟨0, hn⟩, eval_first ht z⟩, ?_⟩
-  rintro _ ⟨i, rfl⟩ k hk hs
+  obtain ⟨hi, hd, hs⟩ := of_decide_eq_true hrow
+  let v := decode (read T.t i)
+  let b := coord (v.X T.x) (v.Y T.y)
+  let d := (T.δ : ℤ) - δ - 896
+  have hd' : 0 ≤ (d : ℝ) := by
+    have hd₀ : 0 ≤ d := hd
+    exact_mod_cast hd₀
+  have hb : ‖coord x y - b‖ ≤ (d : ℝ) := by
+    apply le_of_sq_le_sq _ hd'
+    unfold b
+    rw [coord_sub, coord_sq]
+    simpa only [Int.cast_add, Int.cast_pow] using (Int.cast_le.mpr hs : (↑_ : ℝ) ≤ ↑_)
+  let a := coord T.x T.y / (scale : ℂ)
+  have ha : (scale : ℂ) * a = coord T.x T.y := by
+    exact mul_div_cancel₀ _ (by norm_num [scale])
+  have hv : ‖(scale : ℂ) * v.eval a - b‖ ≤ (0 : ℕ) + (896 : ℝ) :=
+    Vertex.eval_error _ (by rw [ha]; simp)
+  obtain ⟨w, hw, hw'⟩ := invert v a z
+  have hδ : ‖(scale : ℂ) * w - coord T.x T.y‖ ≤ T.δ := by
+    rw [← ha, ← mul_sub, norm_mul, hw', ← norm_mul, mul_sub]
+    apply (norm_sub_le_norm_sub_add_norm_sub _ b _).trans
+    rw [norm_sub_rev b]
+    have he' := (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans (add_le_add he hb)
+    unfold d at he'
+    push_cast at he' hv
+    linarith
+  let f (j : Fin T.n) := (decode (read T.t j)).eval w
+  refine ⟨Set.range f, Set.finite_range _, ⟨⟨i, hi⟩, hw⟩, ?_⟩
+  rintro _ ⟨j, rfl⟩ k hk hs
   have hstep := (mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg scale)).trans_eq hz
-  obtain ⟨j, hj, h'⟩ := checked_step (h i (Nat.zero_le _) i.isLt) he hk hstep
-  exact ⟨⟨j, hj⟩, h'⟩
+  obtain ⟨l, hl, h'⟩ := checked_step (T.ok j (Nat.zero_le _) j.isLt) hδ hk hstep
+  exact ⟨⟨l, hl⟩, h'⟩
 
 end TDCSG.Seven.Frontier
