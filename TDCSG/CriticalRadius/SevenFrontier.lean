@@ -25,11 +25,9 @@ namespace TDCSG.Seven
 
 open Frontier
 
-section
-
-set_option maxRecDepth 4096
-set_option maxHeartbeats 2000000 -- Each arc checks seven switches per row by kernel reduction.
-
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band0 : Covered 8075000 0 1722304 :=
   Covered.join
     (Covered.join
@@ -45,6 +43,9 @@ private theorem band0 : Covered 8075000 0 1722304 :=
         (frontierArc 8075000 1376103 1591662))
       (frontierArc 8075000 1591662 1722304))
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band1 : Covered 8075000 1722304 1808807 :=
   Covered.join
     (Covered.join
@@ -54,34 +55,61 @@ private theorem band1 : Covered 8075000 1722304 1808807 :=
       (frontierArc 8075000 1797014 1805489)
       (frontierArc 8075000 1805489 1808807))
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band2 : Covered 8075000 1808807 1883403 :=
   frontierArc 8075000 1808807 1883403
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band3 : Covered 8075000 1883403 1924797 :=
   frontierArc 8075000 1883403 1924797
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band4 : Covered 8075000 1924797 1978406 :=
   frontierArc 8075000 1924797 1978406
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band5 : Covered 8075000 1978406 2007456 :=
   frontierArc 8075000 1978406 2007456
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band6 : Covered 8075000 2007456 2068565 :=
   frontierArc 8075000 2007456 2068565
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band7 : Covered 8075000 2068565 2115520 :=
   Covered.join
     (frontierArc 8075000 2068565 2088935)
     (frontierArc 8075000 2088935 2115520)
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band8 : Covered 8075000 2115520 2190149 :=
   frontierArc 8075000 2115520 2190149
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band9 : Covered 8075000 2190149 2216404 :=
   Covered.join
     (frontierArc 8075000 2190149 2207372)
     (frontierArc 8075000 2207372 2216404)
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band10 : Covered 8075000 2216404 2715374 :=
   Covered.join
     (Covered.join
@@ -91,27 +119,43 @@ private theorem band10 : Covered 8075000 2216404 2715374 :=
       (frontierArc 8075000 2313869 2522025)
       (frontierArc 8075000 2522025 2715374))
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band11 : Covered 8075000 2715374 2743957 :=
   frontierArc 8075000 2715374 2743957
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band12 : Covered 8075000 2743957 2786175 :=
   frontierArc 8075000 2743957 2786175
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band13 : Covered 8075000 2786175 3106746 :=
   Covered.join
     (frontierArc 8075000 2786175 2891187)
     (frontierArc 8075000 2891187 3106746)
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band14 : Covered 8075000 3106746 3161325 :=
   frontierArc 8075000 3106746 3161325
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band15 : Covered 8075000 3161325 3206246 :=
   frontierArc 8075000 3161325 3206246
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+-- Kernel reduction checks seven switches per row for each arc.
 private theorem band16 : Covered 8075000 3206246 3520700 :=
   frontierArc 8075000 3206246 3520700
-
-end
 
 private theorem sector : Covered 8075000 0 3520700 :=
   Covered.join
@@ -160,7 +204,7 @@ theorem sector_traps :
     rw [hz] at he
     norm_num [scale]
     nlinarith
-  have hs := sector z h₁ (by linarith) (by simp; positivity) h₂
+  have hs := sector z h₁ (by linarith) (by simp only [CharP.cast_eq_zero]; positivity) h₂
   rw [hz] at hs
   exact hs
 

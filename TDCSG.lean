@@ -208,6 +208,7 @@ public import TDCSG.CriticalRadius.SevenDirectionGeometry
 public import TDCSG.CriticalRadius.SevenDirectionSearch
 public import TDCSG.CriticalRadius.SevenDirections
 public import TDCSG.CriticalRadius.SevenFourCosets
+public import TDCSG.CriticalRadius.SevenFrontier
 public import TDCSG.CriticalRadius.SevenIndicatorBits
 public import TDCSG.CriticalRadius.SevenIndicatorCertificate
 public import TDCSG.CriticalRadius.SevenLatticeConnection

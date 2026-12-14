@@ -109,8 +109,12 @@ $$
 
 The overlap and union thresholds are both algebraic and equal to $N_7$.
 At equality every closed-union orbit is dense. The first infinite-orbit
-radius $F_7$ satisfies $F_7\le1.623576155885<2<N_7$. Its exact value and
-algebraicity remain open.
+radius $F_7$ satisfies $1.615<F_7\le1.623576155885<2<N_7$.
+The lower bound traps every legal switch from a circular boundary sector
+at $r=1.615$ using 32 closed subarcs with kernel-checked integer
+certificates. The upper bound comes from the shifted-pair construction.
+The exact value and algebraicity of $F_7$ remain open.
+[Frontier certificate and bound](proofs/seven-frontier.md) ·
 [Order-seven classification](../TDCSG/Supercritical/SevenExact.lean) ·
 [Proof guide](proofs/supercritical-seven-exact.md)
 
@@ -238,6 +242,23 @@ If either generator is a half-turn, a pair near opposite ends of its vertical
 diameter stays outside the other disk. This [obstructs universal infinitude](../TDCSG/Supercritical/Obstructions.lean#L175)
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
+
+## Further overlap obstructions at orders ten and twelve
+
+Let $N_n=\sqrt{\sec^2(\pi/n)+16\sin^2(\pi/n)}$ be the necklace radius
+at equal order $n$, and $U_n=U(n,n)$ the universal overlap threshold.
+Three regular polygons in each disk give the lower bounds
+
+$$
+N_{10}<\sqrt{34-14\sqrt5}\le U_{10},\qquad
+N_{12}<\sqrt{44-24\sqrt3}\le U_{12}.
+$$
+
+At each order an axial seed in the overlap has a finite orbit from $N_n$
+up to the displayed radical, with that upper endpoint excluded. At the
+radical an additional switch reaches the opposite disk rim. The bounds
+show that the necklace radius can precede universal infinitude in the
+overlap. [Polygon trap proof and exact engine examples](proofs/supercritical-polygon-trap.md)
 
 ## Large orders separate the overlap from the union
 
@@ -493,7 +514,8 @@ gives the distinct values $R$ and $S$ above.
    itself? Does every orbit? Both questions are settled for $(5,5)$, $(7,7)$ and
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
 2. What are the exact values of $U$ for the remaining pairs? The polygon
-   formula gives $U$ at order seven and at equal orders $n\ge629$. For
+   formula gives $U$ at order seven and at equal orders $n\ge629$. The
+   three-polygon traps give stronger lower bounds at ten and twelve. For
    $k\ge111$ we have
    $U<2$, and if either order is at most six then $U=T\ge2$. Which other
    small equal or mixed orders have $U<2$?
@@ -532,6 +554,9 @@ its algebraicity and the equal-order limits.
 The [order-seven referee report](proofs/referee-report-supercritical-seven.md)
 records integration, vertex certificates, downstream examples and kernel
 replay for the closed and strict classifications.
+The [frontier and polygon trap referee report](proofs/referee-report-supercritical-frontier.md)
+records the public checks, certificate reconstruction, exact engine runs
+and kernel replay for the new lower bounds.
 The [plate review](proofs/referee-report-walls-phase.md#radius-plate-checks)
 records the byte-identical reproduction and independent checks of all
 three radius figures.

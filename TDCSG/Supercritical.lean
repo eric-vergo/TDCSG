@@ -39,6 +39,7 @@ public import TDCSG.Supercritical.OtherOrders
 public import TDCSG.Supercritical.OverlapAxial
 public import TDCSG.Supercritical.OverlapMono
 public import TDCSG.Supercritical.OverlapReplay
+public import TDCSG.Supercritical.PolygonTrap
 public import TDCSG.Supercritical.QuadraticBounds
 public import TDCSG.Supercritical.QuadraticEntry
 public import TDCSG.Supercritical.QuadraticLocal
