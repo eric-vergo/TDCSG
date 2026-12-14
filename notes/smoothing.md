@@ -76,6 +76,27 @@ puts it on both lines from the target to the centers, hence at the target
 itself. Closedness fills the real axis as well.
 [Accumulation and propagation](proofs/smoothing-density.md)
 
+## Common invariant measures
+
+Under the same hypotheses, a locally finite Borel measure preserved by
+both twists is a finite nonnegative scalar multiple of planar area.
+Every positive multiple has infinite total mass, so the only finite
+common invariant measure is zero. The theorem applies to mixed logistic
+and cubic logistic turns with independent parameters.
+
+Invariance first excludes atoms. On a circle about either center, all
+but countably many points have an irrational turn about the other
+center and can visit the circle only finitely often. Recurrence in a
+bounded invariant ball makes that circle null. Measurably selecting
+forward powers and taking limits on compactly supported tests gives
+all rotations about both centers. Their compositions give every
+translation, and additive Haar uniqueness gives the classification.
+Each Borel measurable radial twist preserves area, including profiles
+with jumps. Common area ergodicity is a written consequence.
+[Invariant-measure proof](proofs/smoothing-invariant.md) ·
+[Lean classification](../TDCSG/Smoothing/Invariant.lean) ·
+[Independent review](proofs/referee-report-smoothing-invariant.md)
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common
