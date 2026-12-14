@@ -1,0 +1,170 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 804' width='1400' height='804' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Which edge changed?</title>
+<desc id='desc'>Adding a side on edge one to eight or two to seven gives equal signed quarter counts. The unsigned second totals separate them. Four and eight bins give the same calibrated moments but different sensitivity to errors in the anchored scan.</desc>
+<!-- Apache 2.0 · Eric Vergo and OpenAI GPT-6.3 Astra -->
+<rect width='1400' height='804' fill='#fff'/><rect width='700' height='804' fill='#091c30'/>
+<text x='44' y='54' font-size='17' fill='#74e2dc' text-anchor='start' font-weight='700'>DISK ORBITS     /     13</text>
+<text x='44' y='102' font-size='35' fill='#fff' text-anchor='start' font-weight='700'>Which edge changed?</text>
+<text x='44' y='143' font-size='19' fill='#d8eff5' text-anchor='start' font-weight='400'>Signed transitions at eight bins. Each dot is one side.</text>
+<text x='344' y='188' font-size='17' fill='#74e2dc' text-anchor='middle' font-weight='700'>NEXT BIN</text>
+<text x='78' y='256' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>1</text>
+<text x='162' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>1</text>
+<circle cx='152' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='204' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='224' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='256' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='276' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='308' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='328' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='360' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='380' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='412' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='432' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='464' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='484' cy='249' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='526' cy='249' r='8' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='526' cy='249' r='19' fill='none' stroke='#ffcd70' stroke-width='3'/>
+<text x='558' y='256' font-size='20' fill='#ffcd70' text-anchor='start' font-weight='700'>A</text>
+<text x='78' y='308' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>2</text>
+<text x='214' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>2</text>
+<circle cx='152' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='204' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='224' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='256' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='276' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='308' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='328' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='360' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='380' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='412' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='432' cy='301' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='474' cy='301' r='8' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='474' cy='301' r='19' fill='none' stroke='#ffcd70' stroke-width='3'/>
+<text x='506' y='308' font-size='20' fill='#ffcd70' text-anchor='start' font-weight='700'>B</text>
+<text x='78' y='360' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>3</text>
+<text x='266' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>3</text>
+<circle cx='152' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='204' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='224' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='256' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='276' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='308' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='328' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='360' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='380' cy='353' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='422' cy='353' r='8' fill='#ff9581' stroke='none' stroke-width='1'/>
+<text x='78' y='412' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>4</text>
+<text x='318' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>4</text>
+<circle cx='152' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='204' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='224' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='256' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='276' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='308' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='328' cy='405' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='370' cy='405' r='8' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<text x='78' y='464' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>5</text>
+<text x='370' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>5</text>
+<circle cx='152' cy='457' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='457' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='204' cy='457' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='224' cy='457' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='256' cy='457' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='276' cy='457' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='318' cy='457' r='8' fill='#ff9581' stroke='none' stroke-width='1'/>
+<text x='78' y='516' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>6</text>
+<text x='422' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>6</text>
+<circle cx='152' cy='509' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='509' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='204' cy='509' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='224' cy='509' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<circle cx='266' cy='509' r='8' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<text x='78' y='568' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>7</text>
+<text x='474' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>7</text>
+<circle cx='152' cy='561' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='172' cy='561' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<circle cx='214' cy='561' r='8' fill='#ff9581' stroke='none' stroke-width='1'/>
+<text x='78' y='620' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>8</text>
+<text x='526' y='221' font-size='20' fill='#d8eff5' text-anchor='middle' font-weight='400'>8</text>
+<circle cx='162' cy='613' r='8' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<path d='M54 327H594' stroke='#ffcd70' stroke-width='2' fill='none'/>
+<text x='638' y='334' font-size='18' fill='#ffcd70' text-anchor='middle' font-weight='700'>¼</text>
+<text x='464' y='427' font-size='18' fill='#ffcd70' text-anchor='start' font-weight='700'>ADD ONE SIDE</text>
+<text x='464' y='457' font-size='20' fill='#fff' text-anchor='start' font-weight='400'>A or B</text>
+<text x='409' y='510' font-size='18' fill='#74e2dc' text-anchor='start' font-weight='700'>SIGNED QUARTER</text>
+<text x='409' y='540' font-size='20' fill='#fff' text-anchor='start' font-weight='400'>Same at all periods</text>
+<text x='343' y='591' font-size='18' fill='#74e2dc' text-anchor='start' font-weight='700'>UNSIGNED TOTAL CHANGE</text>
+<text x='343' y='621' font-size='20' fill='#fff' text-anchor='start' font-weight='400'>Period 2,   A   +118</text>
+<text x='520' y='621' font-size='20' fill='#fff' text-anchor='start' font-weight='400'>B   +310</text>
+<circle cx='52' cy='682' r='7' fill='#ff9581' stroke='none' stroke-width='1'/>
+<text x='70' y='689' font-size='19' fill='#d8eff5' text-anchor='start' font-weight='400'>Negative</text>
+<circle cx='203' cy='682' r='7' fill='#74e2dc' stroke='none' stroke-width='1'/>
+<text x='221' y='689' font-size='19' fill='#d8eff5' text-anchor='start' font-weight='400'>Positive</text>
+<text x='363' y='689' font-size='19' fill='#ffcd70' text-anchor='start' font-weight='400'>Line after two source bins</text>
+<path d='M44 720H656' stroke='#36566e' stroke-width='1' fill='none'/>
+<text x='44' y='761' font-size='20' fill='#d8eff5' text-anchor='start' font-weight='400'>A second cut after source bin 1 separates A and B.</text>
+<text x='744' y='54' font-size='17' fill='#007568' text-anchor='start' font-weight='700'>UNSIGNED RETURNS     /     QUARTER CUT</text>
+<text x='744' y='102' font-size='35' fill='#102b40' text-anchor='start' font-weight='700'>One angle at two scales</text>
+<text x='744' y='143' font-size='19' fill='#102b40' text-anchor='start' font-weight='400'>The two mixing phases at the quarter cut differ by a right angle.</text>
+<circle cx='856' cy='283' r='92' fill='none' stroke='#9cb5c4' stroke-width='2'/>
+<path d='M752 283H963M856 179V387' stroke='#b9cbd4' stroke-width='1' fill='none'/>
+<path d='M921 218L856 283L921 348' stroke='#007568' stroke-width='3' fill='none'/>
+<path d='M869 270L882 283L869 296' stroke='#007568' stroke-width='2' fill='none'/>
+<circle cx='921' cy='218' r='6' fill='#007568' stroke='none' stroke-width='1'/>
+<circle cx='921' cy='348' r='6' fill='#007568' stroke='none' stroke-width='1'/>
+<text x='937' y='211' font-size='18' fill='#007568' text-anchor='start' font-weight='700'>+π/4</text>
+<text x='937' y='364' font-size='18' fill='#007568' text-anchor='start' font-weight='700'>−π/4</text>
+<text x='1014' y='211' font-size='18' fill='#007568' text-anchor='start' font-weight='700'>CALIBRATED MOMENTS</text>
+<text x='1014' y='248' font-size='23' fill='#102b40' text-anchor='start' font-weight='700'>C₂ = 3/32</text>
+<text x='1162' y='248' font-size='23' fill='#102b40' text-anchor='start' font-weight='700'>C₄ = 19/512</text>
+<text x='1014' y='295' font-size='19' fill='#102b40' text-anchor='start' font-weight='400'>Odd residues</text>
+<text x='1014' y='326' font-size='19' fill='#102b40' text-anchor='start' font-weight='400'>Sign of χ₋₈</text>
+<text x='1014' y='367' font-size='21' fill='#a03f25' text-anchor='start' font-weight='700'>L(3, χ₋₈) = 3π³ / (64√2)</text>
+<path d='M744 410H1356' stroke='#b9cbd4' stroke-width='1' fill='none'/>
+<text x='744' y='451' font-size='18' fill='#007568' text-anchor='start' font-weight='700'>RAW MOMENTS AND RECOVERY ERROR</text>
+<text x='1168' y='295' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>1</text>
+<text x='1168' y='326' font-size='21' fill='#102b40' text-anchor='middle' font-weight='700'>+</text>
+<text x='1211' y='295' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>3</text>
+<text x='1211' y='326' font-size='21' fill='#102b40' text-anchor='middle' font-weight='700'>+</text>
+<text x='1254' y='295' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>5</text>
+<text x='1254' y='326' font-size='21' fill='#102b40' text-anchor='middle' font-weight='700'>−</text>
+<text x='1297' y='295' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>7</text>
+<text x='1297' y='326' font-size='21' fill='#102b40' text-anchor='middle' font-weight='700'>−</text>
+<text x='779' y='491' font-size='19' fill='#102b40' text-anchor='middle' font-weight='700'>Bins</text>
+<text x='897' y='491' font-size='19' fill='#102b40' text-anchor='middle' font-weight='700'>Δ₂</text>
+<text x='1006' y='491' font-size='19' fill='#102b40' text-anchor='middle' font-weight='700'>Δ₄</text>
+<text x='1210' y='491' font-size='19' fill='#102b40' text-anchor='middle' font-weight='700'>Anchor amplification</text>
+<text x='779' y='531' font-size='22' fill='#102b40' text-anchor='middle' font-weight='400'>4</text>
+<text x='897' y='531' font-size='22' fill='#102b40' text-anchor='middle' font-weight='400'>6</text>
+<text x='1006' y='531' font-size='22' fill='#102b40' text-anchor='middle' font-weight='400'>148</text>
+<text x='1210' y='531' font-size='22' fill='#a03f25' text-anchor='middle' font-weight='700'>127 ×</text>
+<text x='779' y='568' font-size='22' fill='#102b40' text-anchor='middle' font-weight='400'>8</text>
+<text x='897' y='568' font-size='22' fill='#102b40' text-anchor='middle' font-weight='400'>24</text>
+<text x='1006' y='568' font-size='22' fill='#102b40' text-anchor='middle' font-weight='400'>2416</text>
+<text x='1210' y='568' font-size='22' fill='#a03f25' text-anchor='middle' font-weight='700'>32767 ×</text>
+<path d='M744 598H1356' stroke='#b9cbd4' stroke-width='1' fill='none'/>
+<text x='744' y='638' font-size='18' fill='#007568' text-anchor='start' font-weight='700'>PROFILE RECOVERY WITH TWO LISTS AT EIGHT BINS</text>
+<text x='744' y='685' font-size='19' fill='#102b40' text-anchor='start' font-weight='400'>Gate width</text>
+<text x='744' y='728' font-size='19' fill='#102b40' text-anchor='start' font-weight='400'>Joint rank</text>
+<text x='922' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>1</text>
+<text x='922' y='728' font-size='23' fill='#007568' text-anchor='middle' font-weight='700'>8</text>
+<text x='979' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>2</text>
+<text x='979' y='728' font-size='23' fill='#007568' text-anchor='middle' font-weight='700'>8</text>
+<text x='1036' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>3</text>
+<text x='1036' y='728' font-size='23' fill='#007568' text-anchor='middle' font-weight='700'>8</text>
+<text x='1093' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>4</text>
+<text x='1093' y='728' font-size='23' fill='#007568' text-anchor='middle' font-weight='700'>8</text>
+<text x='1150' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>5</text>
+<text x='1150' y='728' font-size='23' fill='#007568' text-anchor='middle' font-weight='700'>8</text>
+<text x='1207' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>6</text>
+<text x='1207' y='728' font-size='23' fill='#a03f25' text-anchor='middle' font-weight='700'>7</text>
+<text x='1264' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>7</text>
+<text x='1264' y='728' font-size='23' fill='#a03f25' text-anchor='middle' font-weight='700'>6</text>
+<text x='1321' y='685' font-size='19' fill='#102b40' text-anchor='middle' font-weight='400'>8</text>
+<text x='1321' y='728' font-size='23' fill='#a03f25' text-anchor='middle' font-weight='700'>5</text>
+<text x='744' y='772' font-size='18' fill='#102b40' text-anchor='start' font-weight='400'>Widths 1 through 5 recover all eight weights with exact data.</text>
+</svg>

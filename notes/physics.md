@@ -1232,6 +1232,21 @@ marked returns and a radial comparison in the gap between winding bins.
 [Centered return proof](proofs/physics-dyadic-return.md) ·
 [Independent review](proofs/referee-report-dyadic-spin.md)
 
+At eight bins, adding the lower side on either the edge from one to eight
+or the edge from two to seven changes the signed quarter count by the same
+amount at every period. The second unsigned totals distinguish the two.
+With the original edges, two evaluations of each rational cut function
+separate a pair of residue coefficients for Dirichlet series using even
+physical returns. In the profile experiment the gate tests the first
+site and the weight is read at the second. The full and gated lists recover all
+$M$ weights exactly when the gate width $b$ satisfies $2b-M\le 2$.
+In the continuum the corresponding aperture is at most one half.
+These extensions have written proofs, with exact finite checks for
+the transfer matrices.
+[Marked returns](proofs/physics-marked-returns.md) ·
+[Plate 13](figures/physics/README.md#13-which-edge-changed) ·
+[Independent review](proofs/referee-report-marked-returns.md)
+
 Real detuning by moving both squared-radius parameters to $1/4-ah$
 changes the limiting cut. A change of variables puts it on the same
 triangle with an exponential weight. Complex continuation of the
@@ -1262,7 +1277,10 @@ of the finite Lean jet test is a written argument.
 4. **Tangency.** Run the standalone Lean experiment in the
    [plate 12 instructions](figures/physics/README.md#12-the-winding-triangle-at-tangency).
    Check the two highlighted returns, the 21 lattice pairs and
-   the separate signed and unsigned traces.
+   the separate signed and unsigned traces. In
+   [plate 13](figures/physics/README.md#13-which-edge-changed),
+   compare the two edge changes, the calibrated quarter counts and the
+   ranks of the gated profile measurements.
 
 For the formal development run `lake build TDCSG.Physics` from the
 repository root. See the review reports on

@@ -1,4 +1,4 @@
-# Disk orbits in twelve paired plates
+# Disk orbits in thirteen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -240,6 +240,27 @@ in the auxiliary coordinates. The highlighted pair exchanges labels
 explain why the limiting triangle has alternating eigenvalue signs
 and why a shortest-turn lift gives a different sign.
 
+## 13. Which edge changed?
+
+![An eight-bin signed triangle beside the quarter angle and recovery bounds](13-marked-returns.svg)
+
+The rows give the source bin and the columns give the next bin.
+Keep just the upper source side along the descending boundary of
+the triangle. Allowing one extra side at A or B gives identical
+signed totals and identical signed counts above the gold line at
+every physical period. The unsigned second totals increase by
+118 and 310 respectively. One more signed cut after row one
+distinguishes them.
+
+The white panel uses the original boundary rule. At four and eight
+bins the quarter cut gives the same first two calibrated coefficients
+and hence the same Dirichlet values. The two phases label the
+first monomial of the residue pair. The error factors apply to
+recovering an arbitrary bin profile from raw counts anchored at
+bin one. The joint ranks use both unrestricted counts and counts
+with a gate of the indicated width on the preceding bin.
+[Proof and exact experiment](../../proofs/physics-marked-returns.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -282,4 +303,13 @@ Omit `--check` to regenerate the plate.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TangentSpectrum.lean --check
+```
+
+For plate 13 the [script](../../../scripts/MarkedReturns.lean)
+compares the quarter cuts through degree 12, checks the angle
+choices, changed edges, gate ranks and raw inverse errors, and
+compares the stored SVG. Omit `--check` to regenerate it.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/MarkedReturns.lean --check
 ```
