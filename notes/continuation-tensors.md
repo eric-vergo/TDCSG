@@ -274,6 +274,16 @@ can fail the simultaneous rank test at zero error.
 [Laminar cuts](proofs/tensor-laminar.md) ·
 [Independent review](proofs/referee-report-radial-laminar.md)
 
+On a laminar family, the exact rank result holds over every field.
+Lean also allows unbounded integer multiples of $2^q$ as error in
+characteristic zero. With both errors present, the additional cost in
+the sum of rank ratios is at most $4^b\epsilon^2\|Y\|_F^2/r_Y(U)$
+for any available cut $U$. If $U$ splits every used label, a written
+sampling argument gives the asymptotic tree price bound for $b_n=o(n)$
+with vanishing relative error and subexponentially many terms.
+[Arithmetic rank bounds](proofs/tensor-laminar-field.md) ·
+[Independent review](proofs/referee-report-gates-fields.md)
+
 The full planar conclusion with both errors remains external. A dominating
 profile may cost more than every summand.
 [Corollary 1.2 of the preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L261-L270)

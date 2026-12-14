@@ -139,6 +139,12 @@ or three-site placements and, by written uncrossing, for a single target
 support or noncrossing support hulls in strictly convex position.
 [Laminar cuts and crossing control](tensor-laminar.md)
 
+The [arithmetic laminar estimate](tensor-laminar-field.md) gives
+simultaneous ranks over any field in the exact case and in
+characteristic zero with divisible error. With both errors, the
+written sampling argument covers a cut splitting all used labels
+and $b=o(n)$ at power $n$.
+
 The broader spectral statements are in
 [*Arithmetic tensor geometry*, §§1–2 and the appendix on abelian codes](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).
 Their ordinary spectral systems satisfy a direct sum law. Identifying a

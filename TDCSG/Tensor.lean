@@ -18,6 +18,7 @@ public import TDCSG.Tensor.HexagonWidth
 public import TDCSG.Tensor.Laminar
 public import TDCSG.Tensor.LaminarCrossing
 public import TDCSG.Tensor.LaminarExamples
+public import TDCSG.Tensor.LaminarFieldExamples
 public import TDCSG.Tensor.MinorEnergy
 public import TDCSG.Tensor.MinorExistence
 public import TDCSG.Tensor.MinorGrid

@@ -206,3 +206,6 @@ relative norm error make the loss per copy tend to zero. This argument
 does not handle a separate large grid error. The projections need not
 preserve divisibility. Compare the [two-error single-cut proof](tensor-robust.md)
 and the [common-profile theorem](tensor-cuts.md#uniform-cut-profile).
+The [arithmetic laminar argument](tensor-laminar-field.md) instead
+eliminates columns using a valuation. It handles divisible errors
+and gives a separate estimate when both errors occur.

@@ -1266,6 +1266,14 @@ written proofs, with exact finite checks for the transfer matrices.
 [Plate 13](figures/physics/README.md#13-which-edge-changed) ·
 [Independent review](proofs/referee-report-marked-returns.md)
 
+For the two lists, Lean proves that $P$ common periods must satisfy
+$P\ge\max(\lceil M/2\rceil,b)$. With four bins and two periods,
+width two gives sharp error amplification $125/18$ for independent
+bounded errors on the four raw counts. Exact tests give $181/5$ at
+width one. The best width can change when more periods are observed.
+[Gate recovery](proofs/physics-gate-recovery.md) ·
+[Independent review](proofs/referee-report-gates-fields.md)
+
 Real detuning by moving both squared-radius parameters to $1/4-ah$
 changes the limiting cut. A change of variables puts it on the same
 triangle with an exponential weight. Complex continuation of the

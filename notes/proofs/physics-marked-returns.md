@@ -471,7 +471,9 @@ eight raises the amplification from $127$ to $32767$. In particular
 the same quarter moments after calibration coexist with very different
 errors for reconstructing an arbitrary profile. The norm concerns the
 single anchored inverse. With the full list available as well, the best
-achievable error needs a separate optimization. Normalizing by period
+achievable error follows from a [two-list optimization](physics-gate-recovery.md).
+At four bins using two periods, width two costs $125/18$ and width
+one costs $181/5$ in the same units. Normalizing by period
 or sampling random returns also changes the noise model.
 
 ## What transfers to other boundary problems?
@@ -492,7 +494,7 @@ The same distinctions suggest concrete tests across the disk models.
 | Direction | Result and next test |
 |---|---|
 | 1. [Fivefold zooms](walls-zoom-scale.md) | For seed zero at radius $R+\epsilon$ above the first threshold, Lean gives finite-depth freezing and a tangent exit. The written construction places the first global change at depth of order $\epsilon^{-1/2}$, with oscillating scaled depth, and the first nonzero point in the shrinking central patch at order $\epsilon^{-1}$. Fix a spatial crop and extraction rule before comparing prescribed Penrose patches with competing selections. |
-| 2. [Radial scans](physics-radial-scan.md) | Lean proves exact anchored recovery when two is invertible. The aperture and error arguments above concern real data. Compare the best error from two lists at widths one and half the grid, holding the periods fixed. |
+| 2. [Radial scans](physics-radial-scan.md) | Lean proves exact anchored recovery when two is invertible. The aperture and error arguments above concern real data. The [width comparison](physics-gate-recovery.md#exact-finite-checks) depends on the number of periods. Test the optimum as the grid grows. |
 | 3. [Tensor geometry](tensor-laminar.md) | Lean gives one summand with simultaneous rank bounds for nested or disjoint cuts of a shared target, and a crossing obstruction even at zero error. Prefixes here are nested, but our rank is the dimension of a linear measurement. Test the tensor theorem on the amplitude array of closed paths with nested sets of **sites**. |
 | 4. [Quantum recovery](physics-record-radius.md) | In the commuting record model the optimal worst squared entanglement fidelity is the best common squared fidelity to the lost states. The channel argument is written. Lean proves the center criterion and two-use trine bounds, $1/2$ for repetition and $1/4$ for all nine letters. Test coherent side erasure with a specified preparation, beyond classical recovery of a label. |
 | 5. [Overlapping records](physics-record-holonomy.md) | Pairwise decoder rotations can be incompatible. Lean proves a positive loss from the pairwise prediction $109/135$ in a three-letter model. After passing to nonorthogonal readings, compare three bins jointly before inferring a decoder from two-bin tests. |

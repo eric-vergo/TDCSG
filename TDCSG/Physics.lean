@@ -29,6 +29,7 @@ public import TDCSG.Physics.ExteriorInfinity
 public import TDCSG.Physics.ExteriorProgram
 public import TDCSG.Physics.Fibonacci
 public import TDCSG.Physics.FibonacciErasure
+public import TDCSG.Physics.GateRecoveryFour
 public import TDCSG.Physics.Hidden
 public import TDCSG.Physics.HiddenBridge
 public import TDCSG.Physics.HiddenExterior
