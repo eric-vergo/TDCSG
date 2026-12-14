@@ -573,6 +573,19 @@ along every path from its convergence half-plane. The change from
 ordinary powers to Dirichlet series is an additional operation.
 [Independent review](proofs/referee-report-clock-multiset.md)
 
+Within the family of single interior cuts, five distinct positive
+exponents suffice. In Lean, agreement on those readings forces
+equal offsets, equal gains, equal reflected fractions $d/M$ and
+equal bases $w^{2d}$, where $d=\min(a,M-a)$ and $0<w<1$.
+One gain must be nonzero and either sign works. Two calibrated
+readings at $p,2p$ suffice. Written proofs show that any four
+fixed positive exponents can confuse a third cut with a quarter
+cut. For rational fractions, three exact readings and a fourth
+exponent chosen from them suffice. This choice can require
+exact real queries and has no continuous rule in the stated window.
+[Five readings](proofs/holonomy-finite-clock.md) ·
+[Independent review](proofs/referee-report-finite-loop.md)
+
 The rational reading is also a generating function of first
 exits of a fair walk between two barriers. Lean proves the
 identity and the transform of centered counts at every positive

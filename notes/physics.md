@@ -845,6 +845,27 @@ written proofs.
 [Cyclic selectors](proofs/physics-cyclic-selector.md) ·
 [Independent review](proofs/referee-report-resolvent-selector.md)
 
+### 5.6. A controlled loop from two positive measurements
+
+Let $B=\prod_j\langle x_j,x_{j+1}\rangle$ for a cycle of unit
+vectors. A controlled cyclic permutation of the tensor factors,
+with relative phase $\alpha$, measures the quadrature
+$x=\Re(\alpha B)$ through interference. Split the preparation
+equally between this experiment and a reference. With three
+matched letters and the specified tags, Lean proves that the
+least squared selector error on the whole coherent code is
+$(3+x)^2/144$, including at the singular endpoint $x=1$.
+At phases $1,-i$, errors of at most $\varepsilon_0,\varepsilon_1$
+in the two optima give absolute complex error at most
+$36\sqrt{\varepsilon_0^2+\varepsilon_1^2}$. This assumes
+access to those optima. The number of samples needed to certify
+them experimentally remains open. A written reconstruction of
+the Gram matrix uses pair magnitudes and cycles through a
+spanning forest. Noise stability there requires a lower bound
+on nonzero magnitudes.
+[Controlled loops](proofs/physics-loop-selector.md) ·
+[Independent review](proofs/referee-report-finite-loop.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1303,6 +1324,17 @@ The observer supplies the analytic clock assumption and chooses
 the cuts.
 [Arithmetic clocks](proofs/physics-return-clock.md) ·
 [Independent review](proofs/referee-report-clock-multiset.md)
+
+For one interior cut and an unknown offset and nonzero gain, Lean
+proves that any five distinct positive exponents determine the
+reflected cut fraction and normalized base. They decide whether
+an integral subdivision gives completely multiplicative
+coefficients after normalization. The sharp obstruction at four
+fixed exponents and the four-reading adaptive rule for rational
+fractions have written proofs. Both concern exact readings of
+the continued inverse.
+[Finite clock](proofs/holonomy-finite-clock.md) ·
+[Independent review](proofs/referee-report-finite-loop.md)
 
 The centered unsigned counts also determine the distribution
 of the time a fair walk takes to reach either endpoint of

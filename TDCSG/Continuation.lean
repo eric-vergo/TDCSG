@@ -44,6 +44,7 @@ public import TDCSG.Continuation.ExitWalk
 public import TDCSG.Continuation.ExitWalkMoments
 public import TDCSG.Continuation.ExitWalkRefinement
 public import TDCSG.Continuation.Experiments
+public import TDCSG.Continuation.FiniteClockArithmetic
 public import TDCSG.Continuation.FiniteHolonomy
 public import TDCSG.Continuation.Five
 public import TDCSG.Continuation.FiveExact
