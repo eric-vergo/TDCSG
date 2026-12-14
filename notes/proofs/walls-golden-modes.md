@@ -66,16 +66,16 @@ checks measurability across each disk boundary. By expanding the centred
 square, $\|f_n\|_2^2$ tends to $5V>0$. For any proposed $C$, all
 sufficiently large $n$ therefore give the strict inequality above.
 
-## Further question on word length
+## The cost of approaching a quarter
 
-At and above the necklace radius, how many turns does it take to move
-$0$ within $\varepsilon$ of $1/4$? The waves suggest a lower bound
-of order $1/\varepsilon$. Indeed $F_n(0)=5$, while for odd $b_n$ the
-$j=0$ term at $1/4$ equals $-1$, so $\operatorname{Re}F_n(1/4)\le3$.
-The sum has Lipschitz constant at most $20\pi b_n$. Taking an odd $b_n$
-comparable to $1/\varepsilon$ with $20\pi b_n\varepsilon\le1$ leaves a
-change of at least one. Telescoping the defect along the word would then
-require at least $(20\pi|\psi|^n)^{-1}$ moves. Can algebraic norm estimates
-give the same bound, and can rounding with finitely many local translations
-give a matching upper bound? These word-length estimates remain outside
-the formal result above.
+For odd $b_n$, the real-axis term equals $-1$ at $1/4$. The other
+four terms each have real part at most one, whereas $F_n(0)=5$.
+Choosing $n=3k+1$ at the appropriate scale and summing defects over
+signed words gives a lower bound of order $1/\varepsilon$.
+
+The [word-length theorem](walls-golden-cost.md) also gives an independent
+lower bound from an odd algebraic norm and a matching upper bound from
+four exact translations. For $0<\varepsilon\le1/4$ and
+$r\ge\sqrt{24-11\varphi}$, the shortest length $m$ taking zero to
+distance strictly less than $\varepsilon$ from $1/4$ satisfies
+$1/36\le\varepsilon m\le44\sqrt5$. This includes the necklace radius.
