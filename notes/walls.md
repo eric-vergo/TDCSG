@@ -261,6 +261,21 @@ unmarked rhombs and leaves their edge markings for the Penrose matching
 rules open. [Four-corner test](proofs/walls-corners.md) ·
 [Shared faces](proofs/walls-pentagrid-faces.md) · [Tiling](proofs/walls-tiling.md)
 
+The odd limit contains the vertex $1$ and the even limit omits it.
+The doubled real components of the physical and internal label projections
+are conjugate quadratic integers in the corresponding directions. A vertex
+can change its acceptance only at a tight internal window test. Conjugating
+that test places the vertex on one of twenty fixed physical lines. A closed
+disk of radius $R$ contains at most $40(\lfloor 2R/\delta\rfloor+1)$ differing
+vertices for a fixed $\delta>0$ independent of its centre. For every $R\ge0$,
+a disk of radius $R$ far enough along the positive real ray has identical
+vertices and identical unmarked rhombs meeting it in the two limits.
+The test at $1$ reads parity from sufficiently late observations at any
+positive physical radius. If one unweighted vertex comb has a ball
+autocorrelation, a pair-counting argument gives the same limit for the
+other. Diffraction existence and marked patches remain open here.
+[Defect lines and local readout](proofs/walls-penrose-defect.md)
+
 Bob Hearn's talk motivates the question of which point patterns
 the disk experiment selects. The construction here specifies the
 exterior model, observer, budget, normalization and point selection
@@ -1035,6 +1050,18 @@ Different vertices give disjoint translates of the same measurable seed
 range inside a bounded region. Infinitely many translates force the common
 area to vanish. Their countable union and hence the selected image have
 zero area. In particular the selected image has empty interior.
+
+The area conclusion also holds for any Borel embedding that separates
+distinct displacements into distinct orbits and uses only infinite closed
+disk orbits. The address may be any countably valued measurable map, and
+the orders and radii may be unequal. On each address fibre the image meets
+each orbit at most once. Its saturation has area equal to the integral of
+the number of distinct orbit points over that fibre image. The union of the
+two disks has finite area and contains the saturation, so each fibre image
+is null. For order five at and above $S=2\sqrt{4-\sqrt5}$ every point of the
+closed union has infinite orbit, making the conclusion independent of the
+choice of embedding. One-way displacement recovery suffices, including at
+ties. [Orbit counting and area](proofs/walls-transversal-area.md)
 
 ### Which motions survive selection?
 
@@ -1902,4 +1929,4 @@ for $2\le r<40$ at ten and near $T$ in the other admissible equal orders.
 
 ## 35. Verification
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Fivefold approximation cost review](proofs/referee-report-walls-golden-cost.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md) · [One-register spin and return phases review](proofs/referee-report-walls-spin-kl.md)
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Fivefold approximation cost review](proofs/referee-report-walls-golden-cost.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md) · [One-register spin and return phases review](proofs/referee-report-walls-spin-kl.md) · [Penrose defect and orbit area review](proofs/referee-report-walls-defect-area.md)

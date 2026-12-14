@@ -246,24 +246,30 @@ displacement coordinate and a uniform error bound on its recovery.
 Both versions use the same Borel choice at ties. The one-site embedding
 has null image by the disjoint translates argument.
 
-Can the area conclusion be proved for every Borel injection into the
-disk union that separates distinct residuals into different orbits when
-$r\ge S$? On the saturation of the image, choose the first word in an
-enumeration taking a point into the image. Decode its residual by the
-Borel inverse. Orbit separation makes this Borel function invariant.
-Positive area would give a conull saturation by ergodicity, on which the
-residual is constant almost everywhere. But each fixed residual occurs
-at only countably many original points and each disk orbit is countable.
-Check the measurability of the saturation and the passage to a single
-almost sure value via a countable base.
-[Invariant probability](walls-measure-transport.md)
+Every Borel embedding into the closed disk union separating distinct
+residuals into different orbits has null image for fivefold $r\ge S$,
+including equality. More generally the result holds for mixed orders
+and radii when every encoded point has infinite orbit. A measurable
+countably valued address makes each image fibre a partial transversal.
+Assign each point of its saturation to the first translate covering it.
+Pulling those disjoint pieces back gives a measurable count of distinct
+images, even for varying stabilizers. [Orbit area](walls-transversal-area.md)
+
+Below $S$, can an embedding use the finite-orbit region to have positive
+area while realizing bounded vertex-edge words and putting equal residuals
+in a common orbit? For each residual, compare the size of its input fibre
+with the size of its assigned orbit. The nearest-vertex rule gives infinite
+fibres for all displacements of sufficiently small norm. At ties the
+global enumeration can affect which translated vertex cells contribute
+to a fibre. [Nearest addresses](../../TDCSG/Walls/PlaneFoldAddress.lean)
 
 For the explicit [line construction](walls-transversal.md), formalize
 failure of continuity on every open displacement disk. On a circle in
 the disk compare the line coordinates at antipodal points. A continuous
 difference would change sign on a semicircle and vanish somewhere,
-contradicting injectivity. Can one give a similar obstruction for other
-orbit labels without assuming their image lies on a line?
+contradicting injectivity. For a general null-image embedding, formalize
+the corresponding planar obstruction on any open patch where the map is
+continuous and injective.
 
 ## 14. Does disk validity force extra turns for a deflated unit step?
 
