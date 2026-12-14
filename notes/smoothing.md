@@ -97,6 +97,35 @@ with jumps. Common area ergodicity is a written consequence.
 [Lean classification](../TDCSG/Smoothing/Invariant.lean) ·
 [Independent review](proofs/referee-report-smoothing-invariant.md)
 
+## Random forward words
+
+Choose the generators independently at each step with fixed positive
+probabilities. For squared-radius logistic twists with orders at least
+two, write $\alpha\le\beta$ for the two inverse widths. Allow either
+sign at each center when the rates differ and require matching signs
+when they agree. From any fixed seed the path almost surely visits
+every nonempty open set infinitely often. Its first passage to a high
+potential level, divided by the corresponding clock, tends in law to
+a mean-one exponential. The centered and scaled maximum level has a
+Gumbel limit.
+
+Let $R_n=\sqrt{\log n/(2\beta)}$. With unequal rates, the positions
+through step $n$ fill a disk of radius $R_n+1$ about the slower center.
+With equal rates they fill the $R_n$-neighborhood of the center segment.
+The Hausdorff error tends to zero almost surely in the original units
+with center separation one. After dividing positions by $R_n$, the
+empirical distribution converges in probability to uniform disk area.
+On almost every path its subsequential limits include every mixture
+of uniform area and uniform rim measure, and only those mixtures.
+
+These limit laws have written proofs under more general exponential
+tail hypotheses. Lean proves the discounted stopping identity and a
+conditional limit for finite words with growing deadlines.
+[Exterior estimates](proofs/smoothing-random-twist.md) ·
+[First passage and occupation](proofs/smoothing-random-extremes.md) ·
+[Lean statements](../TDCSG/Smoothing/RandomExtremes.lean) ·
+[Independent review](proofs/referee-report-random-extremes.md)
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common

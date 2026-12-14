@@ -1077,6 +1077,22 @@ products miss one diagonal direction.
 [Triangle memory](proofs/physics-triangle-memory.md) ·
 [Independent review](proofs/referee-report-triangle-clock.md)
 
+### 6.6. Spin on a distant random turn
+
+For the [random smooth twists](smoothing.md#random-forward-words),
+follow the path from its first hit of a high integer potential level
+until the first net polar turn about center zero. Label the slower center
+zero when the rates differ and orient the plane so its exterior turns
+are positive. Almost surely, for all sufficiently high integer levels,
+the path completes the turn in a thin band. The endpoint distance tends
+to zero and the accumulated half-angle phase tends to $-1$. The other
+center changes the polar angle by a slightly different amount from its
+letter angle. The total discrepancy on this stopped turn tends to zero.
+This written result concerns ordered positions. The limiting shape of
+the cloud alone loses that order.
+[Passage and spin](proofs/smoothing-random-extremes.md) ·
+[Independent review](proofs/referee-report-random-extremes.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1548,8 +1564,14 @@ of the finite Lean jet test is a written argument.
    follow the two marked paths through the signed letters and compare
    their endpoint phases. Run the exact search to check how fixing one
    orientation per center changes the shortest lengths.
+6. **Random passage.** In [plate 16](figures/physics/README.md#16-first-passage-for-random-twists)
+   compare the path with the dashed contour. The table counts words
+   whose first crossing takes longer than the numerical drift integral.
+   Compare that integral with the two asymptotic approximations printed
+   by the script before using a high-level formula at a finite level.
 
-For the formal development run `lake build TDCSG.Physics TDCSG.Continuation`
+For the formal development run
+`lake build TDCSG.Physics TDCSG.Continuation TDCSG.Smoothing`
 from the repository root. See the review reports on
 [geometry](proofs/referee-report-physics-geometry.md),
 [information](proofs/referee-report-physics-information.md) and

@@ -1,4 +1,4 @@
-# Disk orbits in fifteen paired plates
+# Disk orbits in sixteen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -9,7 +9,8 @@ and memory plates then track what extra information the words carry.
 
 The dark fields show computed points, paths or records. The white panels
 explain the tests. **Rendering is approximate.** The generator checks
-discrete examples with integers. Those computations are separate from the
+discrete examples with integers. Plate 16 uses floating-point twists
+and pseudorandom letters. The computations are separate from the
 linked theorems. The SVG files open directly offline.
 
 ## 1. A finite view of the threshold
@@ -293,6 +294,26 @@ an irrational half-angle turn.
 [Signed words and code tests](../../proofs/smoothing-square-lift.md) ·
 [Independent review](../../proofs/referee-report-square-lift.md)
 
+## 16. First passage for random twists
+
+![A random orbit beside the discounted first-hit argument and passage counts](16-random-twist.svg)
+
+The left panel shows every 29th position of a single 39,611-letter
+word, starting at $(0.41,0.36)$. The turns are positive, of logistic
+orders three and four about centers zero and one. The dashed curve
+is the level $u=7$. A crossing can fall between plotted points.
+The script checks every step and the starting position.
+
+For each level the table gives the fraction of 256 words taking
+longer than the finite drift integral to reach it. The equal-rate
+sample has 105 such words at level seven. The second system changes
+the decay rate at center one from $1/2$ to $3/4$ and has 89.
+The limiting exponential law uses a high-level clock. At these
+test levels the leading approximation to that clock can differ
+substantially from the finite integral.
+[Passage, shape and occupation](../../proofs/smoothing-random-extremes.md) ·
+[Independent review](../../proofs/referee-report-random-extremes.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -366,4 +387,19 @@ both signs. Omit `--check` to regenerate the SVG.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/SquareLift.lean --check
+```
+
+For plate 16 the [script](../../../scripts/RandomExtremes.lean)
+checks the contour brackets, quadrature refinement, ordering of
+first crossings and exact SVG text. Use the pinned Lean toolchain.
+The native build below keeps sine and cosine separate and avoids
+combining products with sums. Small differences in math libraries or
+rounding can change an entire path with the same letter sequence.
+Omit `--check` to write the SVG.
+
+```sh
+d=$(mktemp -d .lake/random-plate.XXXXXXXX)
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lean -c "$d/plate.c" scripts/RandomExtremes.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 leanc -O3 -ffp-contract=off -fno-builtin-sin -fno-builtin-cos "$d/plate.c" -o "$d/plate"
+caffeinate -i "$d/plate" --check
 ```
