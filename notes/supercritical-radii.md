@@ -109,10 +109,11 @@ $$
 
 The overlap and union thresholds are both algebraic and equal to $N_7$.
 At equality every closed-union orbit is dense. The first infinite-orbit
-radius $F_7$ satisfies $1.615<F_7\le1.623576155885<2<N_7$.
+radius $F_7$ satisfies $1.621<F_7\le1.623576155885<2<N_7$.
 The lower bound traps every legal switch from a circular boundary sector
-at $r=1.615$ using 32 closed subarcs with kernel-checked integer
-certificates. The upper bound comes from the shifted-pair construction.
+at $r=1.621$ using 61 closed subarcs with kernel-checked integer
+certificates. For 35 subarcs, the certificate reuses a verified switch
+table by pulling seeds back through one of its affine rows. The upper bound comes from the shifted-pair construction.
 The exact value and algebraicity of $F_7$ remain open.
 [Frontier certificate and bound](proofs/seven-frontier.md) ·
 [Order-seven classification](../TDCSG/Supercritical/SevenExact.lean) ·
@@ -243,22 +244,46 @@ diameter stays outside the other disk. This [obstructs universal infinitude](../
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
 
-## Further overlap obstructions at orders ten and twelve
+## The overlap endpoints at orders eight and twelve
 
-Let $N_n=\sqrt{\sec^2(\pi/n)+16\sin^2(\pi/n)}$ be the necklace radius
-at equal order $n$, and $U_n=U(n,n)$ the universal overlap threshold.
-Three regular polygons in each disk give the lower bounds
+Write $U_n=U(n,n)$ for the universal infinitude threshold on the closed
+overlap at equal order $n$. At eight and twelve these thresholds are
+exact, algebraic, and attained.
 
 $$
-N_{10}<\sqrt{34-14\sqrt5}\le U_{10},\qquad
-N_{12}<\sqrt{44-24\sqrt3}\le U_{12}.
+U_8=N_8=\sqrt{12-6\sqrt2},\qquad
+U_{12}=\sqrt{44-24\sqrt3}.
 $$
 
-At each order an axial seed in the overlap has a finite orbit from $N_n$
-up to the displayed radical, with that upper endpoint excluded. At the
-radical an additional switch reaches the opposite disk rim. The bounds
-show that the necklace radius can precede universal infinitude in the
-overlap. [Polygon trap proof and exact engine examples](proofs/supercritical-polygon-trap.md)
+In either case $U_n<2$, so $T=2$ by the general union threshold formula.
+Every orbit of the closed union is infinite at radius two. The general
+density theorem applies at every larger radius.
+
+The upper proofs reduce any hypothetical finite overlap orbit to a
+first-quadrant point of minimum norm among its overlap points, allowing
+the two disk symmetries. A counterclockwise right turn would reduce
+the norm and stay in the overlap if it reduced the real coordinate.
+This bounds the imaginary coordinate of the minimum and reduces the
+problem to a sector. A word routes each part of the sector to a
+neighborhood of a seed already known to have infinite orbit at smaller
+radius. The extra radius transports infinitude to the routed seed.
+
+- At eight, the irrational suspension return supplies a whole chord of
+  infinite seeds. Three closed strips route to two rectangles around
+  the reflected chord segments. The necklace obstruction supplies the
+  matching lower bound. [Three-strip proof guide](proofs/supercritical-eight-cover.md)
+- At twelve, ten closed triangles route to balls of radius $179/1000$
+  around symmetry images of the known infinite seed. The first escape
+  radius of the three-polygon trap supplies the matching lower bound. [Ten-triangle proof guide](proofs/supercritical-twelve-cover.md)
+
+The finite polygon configurations at orders ten and twelve extend past
+necklace contact. They give
+$N_{10}<\sqrt{34-14\sqrt5}\le U_{10}$ and
+$N_{12}<\sqrt{44-24\sqrt3}=U_{12}$.
+The trap proof applies up to the radical with that endpoint excluded.
+At the radical an additional switch reaches the opposite disk rim.
+The exact overlap threshold at order ten remains open.
+[Polygon traps and exact engine examples](proofs/supercritical-polygon-trap.md)
 
 ## Large orders separate the overlap from the union
 
@@ -514,11 +539,11 @@ gives the distinct values $R$ and $S$ above.
    itself? Does every orbit? Both questions are settled for $(5,5)$, $(7,7)$ and
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
 2. What are the exact values of $U$ for the remaining pairs? The polygon
-   formula gives $U$ at order seven and at equal orders $n\ge629$. The
-   three-polygon traps give stronger lower bounds at ten and twelve. For
-   $k\ge111$ we have
-   $U<2$, and if either order is at most six then $U=T\ge2$. Which other
-   small equal or mixed orders have $U<2$?
+   formula gives $U$ at orders seven and eight and at equal orders
+   $n\ge629$. At twelve the exact value comes from the first new
+   three-polygon contact. Does the analogous contact give $U$ at ten?
+   For $k\ge111$ we have $U<2$, and if either order is at most six then
+   $U=T\ge2$. Which other small equal or mixed orders have $U<2$?
 3. What are the leading inverse-square constants for $F-1$ and $U-1$
    at mixed orders, and how do they depend on the ratio of the orders?
 4. What is the exact first radius $F_7$, and is it algebraic?
@@ -555,8 +580,11 @@ The [order-seven referee report](proofs/referee-report-supercritical-seven.md)
 records integration, vertex certificates, downstream examples and kernel
 replay for the closed and strict classifications.
 The [frontier and polygon trap referee report](proofs/referee-report-supercritical-frontier.md)
-records the public checks, certificate reconstruction, exact engine runs
-and kernel replay for the new lower bounds.
+records the public checks and exact engine runs for the polygon traps
+and the earlier order-seven certificate. The
+[small-order referee report](proofs/referee-report-supercritical-small-orders.md)
+covers the stronger order-seven frontier and the exact endpoints at
+eight and twelve.
 The [plate review](proofs/referee-report-walls-phase.md#radius-plate-checks)
 records the byte-identical reproduction and independent checks of all
 three radius figures.

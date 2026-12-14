@@ -14,6 +14,9 @@ public import TDCSG.Supercritical.Density
 public import TDCSG.Supercritical.Descent
 public import TDCSG.Supercritical.DescentAngle
 public import TDCSG.Supercritical.Domains
+public import TDCSG.Supercritical.EightCoverChord
+public import TDCSG.Supercritical.EightCoverExact
+public import TDCSG.Supercritical.EightCoverWords
 public import TDCSG.Supercritical.EqualGap
 public import TDCSG.Supercritical.EqualGapLimits
 public import TDCSG.Supercritical.Equality
@@ -39,6 +42,7 @@ public import TDCSG.Supercritical.OtherOrders
 public import TDCSG.Supercritical.OverlapAxial
 public import TDCSG.Supercritical.OverlapMono
 public import TDCSG.Supercritical.OverlapReplay
+public import TDCSG.Supercritical.OverlapSector
 public import TDCSG.Supercritical.PolygonTrap
 public import TDCSG.Supercritical.QuadraticBounds
 public import TDCSG.Supercritical.QuadraticEntry
@@ -58,4 +62,7 @@ public import TDCSG.Supercritical.Thresholds
 public import TDCSG.Supercritical.TranslationContraction
 public import TDCSG.Supercritical.TranslationDensity
 public import TDCSG.Supercritical.Translations
+public import TDCSG.Supercritical.TwelveCover
+public import TDCSG.Supercritical.TwelveCoverArithmetic
+public import TDCSG.Supercritical.TwelveCoverExact
 public import TDCSG.Supercritical.Universal
