@@ -586,6 +586,29 @@ for odd functions forces the bound without boundary values.
 [Written equality and higher-dimensional cases](proofs/tensor-annulus-gram.md) ·
 [Independent review](proofs/referee-report-scan-annulus.md)
 
+## 11. When a finite set of returns rules out a differential equation
+
+A polynomial differential relation of total degree at most $d$ and
+involving derivatives through order $n-1$ can be ruled out by $d$
+blocks of jumps. For each block the $n$-component jet vectors must
+span near the base on a punctured disk. For every choice of one or
+zero jumps per block, a loop must realize the combined jet change
+and return the coefficients. Lean proves the interpolation and the
+transport through `TDCSG.Continuation`. Its square-root example
+shows that this test can succeed when the marked values coincide.
+
+For the detuned tangent kernel, a written argument computes the
+finite permutations and balanced logarithm windings of the frequency
+branches. Independent choices on disjoint sheets supply the jet blocks.
+At a fixed nonintegral exponent all periodic residue-class sums are
+differentially algebraically independent in the detuning parameter.
+At a nonzero integral exponent and even period, one matched sum
+satisfies a linear differential equation and the remaining rank is
+one less than the period. At poles in the exponent use the constant
+Laurent coefficient as a germ in the detuning.
+[Proof guide](proofs/holonomy-jet-obstruction.md) ·
+[Independent review](proofs/referee-report-jet-record.md)
+
 ## Questions left by the proofs
 
 1. Can the path criteria be made effective for a specified class

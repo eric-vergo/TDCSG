@@ -45,6 +45,8 @@ public import TDCSG.Physics.PrimeModes
 public import TDCSG.Physics.QubitRecovery
 public import TDCSG.Physics.Rectangle
 public import TDCSG.Physics.RectangleApplications
+public import TDCSG.Physics.RecordHolonomy
+public import TDCSG.Physics.RecordHolonomyThree
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.Seven
 public import TDCSG.Physics.SimplexAdjoint

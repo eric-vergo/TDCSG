@@ -58,6 +58,9 @@ public import TDCSG.Continuation.GermSpace
 public import TDCSG.Continuation.GermTaylor
 public import TDCSG.Continuation.Holonomy
 public import TDCSG.Continuation.HolonomyExtension
+public import TDCSG.Continuation.JetObstruction
+public import TDCSG.Continuation.JetObstructionBasic
+public import TDCSG.Continuation.JetObstructionExamples
 public import TDCSG.Continuation.LoopGrowth
 public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.Parameter

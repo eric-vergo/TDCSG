@@ -755,6 +755,18 @@ gives the exact cost for one endpoint projector. The least possible
 maximum of the operator and adjoint errors, in operator norm on the
 code including leakage, is $|\langle p,q\rangle|/2$ for a left realization.
 
+If instead the erased states overlap and the visible labels are
+orthogonal across letters and sectors, the overlaps enter recovery
+through a cross block for each pair of letters. For two sectors and
+two letters, Lean gives the sharp operator optimum using a rotation
+of the correct-output columns. In a three-letter example the rotations
+along two routes disagree and force a uniform gap below the sum of
+pairwise optima. The channel interpretation and the sharper simultaneous
+optimum obtained by choosing a common reference state for the erased
+records are written proofs.
+[Recovery with overlapping erased records](proofs/physics-record-holonomy.md) ·
+[Independent review](proofs/referee-report-jet-record.md)
+
 ### 5.3. One positive measurement for all sectors
 
 Take $m=k+1\ge3$ matched products $u_i\otimes e_i$ with orthonormal
@@ -1177,6 +1189,16 @@ limit uses elementary estimates, while its extension to all
 isolated fixed points uses an external uniform finiteness theorem.
 [Proof and Lean experiment](proofs/physics-tangent-spectrum.md) ·
 [Independent review](proofs/referee-report-tangent-spectrum.md)
+
+Real detuning by moving both squared-radius parameters to $1/4-ah$
+changes the limiting cut. A change of variables puts it on the same
+triangle with an exponential weight. Complex continuation of the
+limiting frequencies in $a$ gives permutations and logarithm windings
+that test polynomial differential relations of the periodic readouts.
+The physical counts concern real detuning. The spectral application
+of the finite Lean jet test is a written argument.
+[Detuned kernel and continuation](proofs/holonomy-jet-obstruction.md) ·
+[Independent review](proofs/referee-report-jet-record.md)
 
 ## 8. What to verify
 
