@@ -66,6 +66,7 @@ public import TDCSG.Continuation.JetObstruction
 public import TDCSG.Continuation.JetObstructionBasic
 public import TDCSG.Continuation.JetObstructionExamples
 public import TDCSG.Continuation.LoopGrowth
+public import TDCSG.Continuation.NaturalBoundary
 public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.Parameter
 public import TDCSG.Continuation.ParameterDisks
@@ -94,6 +95,7 @@ public import TDCSG.Continuation.ReturnResolvent
 public import TDCSG.Continuation.ReturnResolventGreen
 public import TDCSG.Continuation.ReturnResolventSeries
 public import TDCSG.Continuation.ReturnResolventShifts
+public import TDCSG.Continuation.ScaleRecoveryStability
 public import TDCSG.Continuation.Seven
 public import TDCSG.Continuation.Tangent
 public import TDCSG.Continuation.TangentPath

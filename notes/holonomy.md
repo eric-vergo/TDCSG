@@ -618,6 +618,29 @@ support from reciprocity.
 [Exact checks](../scripts/ReciprocalGrid.lean) ·
 [Independent review](proofs/referee-report-power-grid.md)
 
+A positive dyadic law on interior cuts has a completed Mellin
+transform with a natural line at any real abscissa $a\ge0$.
+Lean proves the obstruction and the exact path domain for the
+endpoint moment. A written integral decomposition supplies the
+hypotheses for the completed transform. Finite positive laws
+can preserve any finite list of integrable linear readings of
+the dyadic law.
+[Natural boundary](proofs/holonomy-natural-boundary.md)
+
+For an unknown positive width, two harmonic readings at a
+midpoint or three at another single interior cut identify
+the width and folded law. Lean proves these tests against
+arbitrary probability laws on the closed interval.
+For a general finite interior target of reflected support
+size $m$, a written proof gives the sharp count $m+1$
+at any distinct positive frequencies, even with deterministic
+adaptation. It also gives sharp local error exponents, the
+interval of feasible widths, and an exact reciprocity test
+without a width bound.
+[Single-cut recovery](proofs/holonomy-scale-recovery.md) ·
+[General designs](proofs/holonomy-width-design.md) ·
+[Independent review](proofs/referee-report-natural-scale.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional
