@@ -33,6 +33,7 @@ public import TDCSG.Physics.FibonacciErasure
 public import TDCSG.Physics.FlagBudgetReadout
 public import TDCSG.Physics.FlagBudgetSharp
 public import TDCSG.Physics.GateRecoveryFour
+public import TDCSG.Physics.HeatRecord
 public import TDCSG.Physics.Hidden
 public import TDCSG.Physics.HiddenBridge
 public import TDCSG.Physics.HiddenExterior

@@ -1,4 +1,4 @@
-# Disk orbits in sixteen paired plates
+# Disk orbits in seventeen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -9,7 +9,7 @@ and memory plates then track what extra information the words carry.
 
 The dark fields show computed points, paths or records. The white panels
 explain the tests. **Rendering is approximate.** The generator checks
-discrete examples with integers. Plate 16 uses floating-point twists
+discrete examples with integers. Plates 16 and 17 use floating-point turns
 and pseudorandom letters. The computations are separate from the
 linked theorems. The SVG files open directly offline.
 
@@ -314,6 +314,25 @@ substantially from the finite integral.
 [Passage, shape and occupation](../../proofs/smoothing-random-extremes.md) ·
 [Independent review](../../proofs/referee-report-random-extremes.md)
 
+## 17. Two selections on one walk
+
+![A pentagon in a fivefold orbit beside two six-site records with the same distances](17-heat-records.svg)
+
+The left panel starts at $0.35+0.8i$ with four clockwise left turns
+at radius $2.7$. The gold marks show the starting point and four
+successors. Each blue or teal dot follows an active turn among the
+next 3,200 letter choices. There are 2,196 such turns.
+
+The right panel uses a separate fivefold walk at radius $22$. Here
+$A,B$ label the left and right centers and **both turns are clockwise**.
+Start at tick zero. Each block $ABBBB$ advances one tick. Each row
+selects six ticks. The fifteen distances agree even though neither
+translation nor reflection matches the rows. A cyclic trace keeps
+track of which edges meet. At the unique positive inverse width where
+the third traces agree, the fourth trace is smaller for row A.
+[Proof and experiment](../../proofs/physics-heat-records.md) ·
+[Independent review](../../proofs/referee-report-heat-records.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -402,4 +421,15 @@ d=$(mktemp -d .lake/random-plate.XXXXXXXX)
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lean -c "$d/plate.c" scripts/RandomExtremes.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 leanc -O3 -ffp-contract=off -fno-builtin-sin -fno-builtin-cos "$d/plate.c" -o "$d/plate"
 caffeinate -i "$d/plate" --check
+```
+
+For plate 17 the [script](../../../scripts/HeatRecords.lean) checks
+the integer cycle counts, crossing bracket, fourth-trace interval,
+vacuum test and all 576 oriented shifts of the order-24 example.
+It also replays the two walks numerically and compares the SVG
+byte for byte.
+Omit `--check` to regenerate it.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HeatRecords.lean --check
 ```

@@ -1599,6 +1599,32 @@ shorter test when the target character is known.
 [Chord weights and proof](proofs/holonomy-multiplicative-spectrum.md) ·
 [Independent review](proofs/referee-report-thermal-spin-spectrum.md)
 
+### 7.11. What can a Gaussian probe recover?
+
+Center $N$ visits and divide by their positive root mean square radius.
+At inverse width $t>0$ average $e^{-t|z_i-z_j|^2}$ over all $N^2$
+ordered pairs, including the diagonal. This equals both the calibrated
+mean of the logistic odds and the purity of a coherent-state mixture.
+The samples at $jt$ for $1\le j<\binom N2$ recover all squared
+distances with multiplicity and hence every distance-weighted sequence
+in §7.10. Normalization supplies the missing product of exponential
+roots. Lean proves this inverse even when sites coincide.
+
+Pair data alone can still lose the shape. For orders $m,n\ge3$ with
+least common multiple five or at least seven, take any common radius
+above the first infinite-orbit threshold. Along one strictly active
+forward walk, two noncongruent selections of six visits have the same
+readings at every width. Their third traces coincide at exactly one
+positive inverse width. Their fourth traces differ there. With the
+origin fixed at each centroid, the probability of measuring zero
+photons separates these two preparations at every positive intensity.
+Lean proves the progression, cyclic sum tests and strict ordering
+of the two vacuum probabilities. The coherent-state
+interpretation and the distinction between exact recovery and
+continuous recovery on a dense orbit have written proofs.
+[Gaussian records and cyclic traces](proofs/physics-heat-records.md) ·
+[Independent review](proofs/referee-report-heat-records.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
@@ -1636,6 +1662,11 @@ shorter test when the target character is known.
    whose first crossing takes longer than the numerical drift integral.
    Compare that integral with the two asymptotic approximations printed
    by the script before using a high-level formula at a finite level.
+7. **Selected visits.** In [plate 17](figures/physics/README.md#17-two-selections-on-one-walk)
+   compare the fifteen distances in the two rows. Run the experiment
+   to locate the crossing of the third traces and check the sign of
+   the fourth-trace difference there. Compare the probabilities of
+   zero photons at intensity one.
 
 For the formal development run
 `lake build TDCSG.Physics TDCSG.Continuation TDCSG.Smoothing`
