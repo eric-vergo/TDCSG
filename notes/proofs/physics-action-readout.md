@@ -25,15 +25,22 @@ proves the group and quotient counts for the planar and projective labels,
 the two general sector bounds, the planar threshold, a six-dimensional
 planar code at four, the parallel impossibility at eight for projective
 readout and the **unconditional upper bound of 52** at nine.
-Its matching construction has one numerical premise, that every odd
-frequency has at least 6300 free strings. Section 5 proves that count
-on paper. The other table entries use the written counts below. The
-adaptive claims and optimal success at eight are written arguments with
-a finite rank calculation. The [readout experiment](../../scripts/ActionReadout.lean)
+The [square census](physics-square-census.md) proves that every odd
+frequency has at least 6300 free strings. Its theorem
+[projective_nine](../../TDCSG/Physics/SquareCensus.lean) supplies this
+premise to `projective_optimum`, proving **attainment of 52**. Section 5
+also gives a direct count. The census gives an exact formula for every
+allowed erased subgroup at every length. The numerical planar and
+sign-quotient specializations beyond the cited Lean results use the
+written counts below. The adaptive claims and optimal success at eight
+are written arguments with a finite rank calculation. The [readout experiment](../../scripts/ActionReadout.lean)
 and [collective ranks](../../scripts/CollectiveRanks.lean) give independent
 finite counts. Running an experiment supplies no Lean proof of its output.
 The [referee report](referee-report-sparse-readout.md) records the checks
 through `TDCSG.Physics` and `TDCSG` and the empty-kernel replay.
+The [census review](referee-report-census-correlation.md) checks the
+sharp formula and gives a written classification of all four allowed
+resolutions, including the quotient with 1920 labels.
 
 ## 1. Which actions?
 
@@ -150,7 +157,10 @@ $$
 $$
 Missing sectors enter as zeros. Maximize over the restrictions to
 obtain the overall optimum. The [two Lean bounds](../../TDCSG/Physics/ActionReadoutBounds.lean)
-use exactly this $m$.
+use exactly this $m$. The [signed projection](physics-square-census.md#a-signed-converse-for-every-erased-subgroup)
+sharpens the upper bound to the lower one for every such restriction.
+The contribution of a string with fewer than three letters vanishes
+in the signed sums, even for arbitrary encoding columns.
 
 **Upper bound.** Take the $m$ distinct planar lifts fixing the restriction
 and all $b$ columns. Apply the unnormalized $\chi$-projector over $D$ to
@@ -430,7 +440,7 @@ the changing stabilizer and the disappearing short strings.
 
 ## Checks and next question
 
-    lake build TDCSG.Physics.ActionReadout
+    lake build TDCSG.Physics.SquareCensus
     lake env lean --run scripts/ActionReadout.lean
     lake env lean --run scripts/CollectiveRanks.lean
 
@@ -440,7 +450,9 @@ remaining slots. It checks total mass, extension multiplicities, missing
 sectors, both sign-quotient bounds through nine and the six bottleneck
 sectors. The second script enumerates weak compositions independently
 and checks the pair-action Gram rank. The proof of the 6300 lower count
-above uses neither experiment.
+above uses neither experiment. Use
+`lake env lean scripts/SquareCensus.lean` to check the unconditional
+capacity results.
 
 A next test is to erase one physical register while requiring a quotient
 label. At a fixed lost position the erased letter can carry which-string

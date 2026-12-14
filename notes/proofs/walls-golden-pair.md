@@ -35,7 +35,10 @@ and the two-site test. See
 [inflation and noise](../../TDCSG/Walls/GoldenPairInflation.lean).
 The namespace is `TDCSG.Five.GoldenPair`. Coordinate conversion,
 reflections, the larger seed region below, the choice of diagonal at
-each depth and the frequency calculations are written arguments.
+each depth and the limiting frequency calculations are written arguments.
+The [correlation guide](walls-golden-correlation.md) links the Lean proofs
+of the finite character factors, strict overlap and crop injection,
+and gives a written derivation of the full diffraction measure.
 
 A complete crop uses every vertex of a generic [four-window
 model](walls-penrose-window.md) or either [one-sided

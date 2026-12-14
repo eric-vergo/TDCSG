@@ -199,6 +199,16 @@ best $m$ such tilings miss a fraction of order $1/m$. These results
 use a written argument in the infinite local limit.
 [Zoom and complete tilings](proofs/walls-zoom-boundary.md)
 
+For the full zoom from zero the unweighted diffraction measure
+distinguishes the set from every similarity of a generic or one-sided
+Penrose model. This holds at each left-continuity radius of the depth
+body above $R$, on the even subsequence preserving the five classes.
+The written argument uses a positive pair frequency with a missing
+$\varphi^4$ multiple. Lean checks the finite residue calculation, the
+window coefficient witness and the Penrose crop injection.
+[Pair frequencies and diffraction](proofs/walls-golden-correlation.md) ·
+[Independent review](proofs/referee-report-census-correlation.md)
+
 ### 1.3. A word read from time
 
 There is also a canonical one-dimensional structure. On the half-open
@@ -659,6 +669,31 @@ A maximal matching run $v$ inflates to $h(v)1$. Only four original runs
 between the seeds can contribute at these lengths. Counting the windows
 inside them gives the formula.
 
+### 4.3. Preserving a message while identifying a common motion
+
+Take distinguishable registers on the six sites of the adjacent squares
+in §6.4. One unknown signed word acts on every register. No ancillary
+system bypasses this action. Let $D$ be the group of word actions fixing
+the sites. The output reports the motion modulo a subgroup $B$ of $D$
+that contains the common scalars and is invariant under every planar
+permutation of the action. Each basis string $x$ has a character $\chi_x$,
+the phase it acquires under elements of $D$.
+
+Lean gives the exact logical dimension for every length $k$. Choose a
+length-$k$ string $x$ and let $m_x$ count the planar permutations fixing
+the restriction of $\chi_x$ to $B$. For each character $\chi$ on $D$
+agreeing with that restriction, let $q_*(\chi)$ count strings of length
+$k$ with character $\chi$ and at least three distinct sites. The answer is
+$$
+ \max_x\ \min_{\chi|_B=\chi_x|_B}
+ \left\lfloor q_*(\chi)/m_x\right\rfloor .
+$$
+For full projective readout, nine slots protect 52 logical dimensions,
+enough for five qubits. Ten slots protect 402. Including strings that
+use just one or two sites would instead give the upper bound 404 there.
+[Signed projection and capacity](proofs/physics-square-census.md) ·
+[Independent review](proofs/referee-report-census-correlation.md)
+
 ## 5. Which boundary registers recover a subspace?
 
 In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees
@@ -883,6 +918,21 @@ bound above. These readings require coherent control of the specified
 lifts and access to the optimum values.
 [Literal-word selectors](proofs/walls-spin-selector.md) ·
 [Independent review](proofs/referee-report-gate-spin.md)
+
+### 5.7. A joint decoder for the square motion
+
+If the decoder reads the permutation on six sites, three parallel
+slots suffice. Reading all 61440 actions up to common phase first
+becomes possible at nine slots. The same decoder can also recover
+a quantum message of dimension 52. The key test averages over
+planar lifts with their permutation signs and divides by the phase
+on a reference string. This removes the contribution of strings
+using fewer than three sites. The exact dimension formula in §4
+also applies when the output omits a subgroup of phases. Every
+physical slot still reaches the decoder.
+[Joint readout](proofs/physics-action-readout.md) ·
+[Square census](proofs/physics-square-census.md) ·
+[Independent review](proofs/referee-report-census-correlation.md)
 
 ## 6. Lifted returns, fermions and the transition
 

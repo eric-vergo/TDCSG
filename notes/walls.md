@@ -271,10 +271,11 @@ vertices for a fixed $\delta>0$ independent of its centre. For every $R\ge0$,
 a disk of radius $R$ far enough along the positive real ray has identical
 vertices and identical unmarked rhombs meeting it in the two limits.
 The test at $1$ reads parity from sufficiently late observations at any
-positive physical radius. If one unweighted vertex comb has a ball
-autocorrelation, a pair-counting argument gives the same limit for the
-other. Diffraction existence and marked patches remain open here.
-[Defect lines and local readout](proofs/walls-penrose-defect.md)
+positive physical radius. The two unweighted vertex sets have the same
+ball autocorrelation and diffraction by a written window count and Fourier
+argument. Arrow markings require a separate test.
+[Defect lines and local readout](proofs/walls-penrose-defect.md) ·
+[Unweighted correlations](proofs/walls-golden-correlation.md)
 
 Bob Hearn's observation concerns a single **interior** orbit just above
 the first critical radius. With zero as a test seed, every bounded
@@ -970,6 +971,17 @@ tilings is of order $1/m$.
 
 [Limiting convex body](proofs/walls-depth-window.md#the-limiting-convex-body) ·
 [Exact decagon and Penrose density](proofs/walls-depth-decagon.md)
+
+At these left-continuity radii the full zoom from zero differs in
+unweighted autocorrelation and diffraction from every similarity of
+either one-sided or any generic Penrose model. On the even subsequence
+preserving the classes, some displacements occur with positive frequency
+while their $\varphi^4$ multiples are absent. In a Penrose set the
+frequency of the multiple is at least $\varphi^{-8}$ times the original
+frequency. Lean proves the window coefficient and finite crop tests.
+The limits and the diffraction formula have written proofs.
+[Pair frequencies and diffraction](proofs/walls-golden-correlation.md) ·
+[Independent review](proofs/referee-report-census-correlation.md)
 
 At $r\ge200$ a written proof also settles singular scales on the
 even golden subsequence preserving the five classes. For budget

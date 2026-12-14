@@ -74,5 +74,6 @@ public import TDCSG.Physics.SpectralSpin
 public import TDCSG.Physics.SpinHolonomy
 public import TDCSG.Physics.SpinMultisetExamples
 public import TDCSG.Physics.SpinTransport
+public import TDCSG.Physics.SquareCensus
 public import TDCSG.Physics.SquareGate
 public import TDCSG.Physics.TriangleMemory

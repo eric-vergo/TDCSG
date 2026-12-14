@@ -1,6 +1,6 @@
 # Where the two Penrose limits disagree
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 At observer $9$, the four consecutive observations recover the unit-edge
 Penrose vertex sets $S_0$ and $S_1$ at even and odd stages, respectively.
@@ -77,6 +77,7 @@ supported test function involves only pairs at bounded separation.
 Uniform discreteness bounds the number of partners for each changed
 vertex, so the difference is $O(R)/R^2$ and tends to zero. Thus if
 either ball autocorrelation exists, the other has the same limit
-and the same diffraction. This argument is for unweighted point sets
-and leaves diffraction existence and weighted arrow decorations open.
-It also leaves fidelity under any specific erasure distribution open.
+and the same diffraction. For both unweighted point sets the
+[window count and Fourier argument](walls-golden-correlation.md)
+prove existence of these measures. Weighted arrow decorations and
+fidelity under a specified erasure distribution remain separate questions.
