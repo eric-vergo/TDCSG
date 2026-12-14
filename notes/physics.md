@@ -21,7 +21,9 @@ We contrast this recovery problem with the entanglement of permutation
 wires, where a spatial cut detects the onset of infinite orbits even
 in a model with a constant energy gap. Finally we test the lifted
 return and its arithmetic against spectral requirements for the zeta
-zeros. Each test isolates a specific obstruction.
+zeros. At smooth tangency, periodic disk trajectories produce a
+triangle kernel with eigenvalues proportional to reciprocal odd
+integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
 [Questions and proposed tests](physics-directions.md) ·
@@ -1141,6 +1143,41 @@ on a finite register. Its preparation by disk motion remains open.
 [Compression proof](proofs/physics-phase-compression.md) ·
 [Independent review](proofs/referee-report-spin-compression.md)
 
+### 7.9. What does tangency contribute to the spectrum?
+
+Take centres zero and one, radius $1/2$ and a logistic activation of
+width $h$ in squared radius. Make one block of $qN$ letters about each
+centre, where a letter turns through the activation divided by $q$ in
+revolutions. The first block followed by $z\mapsto1-z$ defines an
+auxiliary step $T$. The physical two-block word is $T^2$.
+
+On a compact subsystem for $N\ge3$ and $0<h\le1/(4096N^3)$,
+each step carries a winding label $1\le j_i\le N-2$ and a side
+label. The circle-intersection test allows exactly the consecutive
+windings with $j_i+j_{i+1}\le N-1$. Each choice of sides is
+possible. At $N=8$ there are 84 marked fixed points of the
+two-block word in this subsystem.
+
+![Computed fixed points beside the winding triangle and its limiting spectrum](figures/physics/12-tangent-spectrum.svg)
+
+For fixed $p$, the number of distinct records of fixed points of $T^p$,
+divided by $(2N)^p$, tends to the volume of
+the cyclic triangle constraints. This holds jointly as $N\to\infty$
+and $h\to0^+$. For $p\ge2$ this volume is the $p$th spectral moment
+of the operator $Kf(x)=\int_0^{1-x}f(y)\,dy$, with eigenvalues
+$2(-1)^j/(\pi(2j+1))$ for $j\ge0$. The physical word gives the even
+moments. Comparing the lift of each powered block with the
+shortest-turn lift inserts the separate sign $(-1)^{j_i}$.
+On the selected subsystem the signed transfer has spectral radius
+asymptotic to $2\sqrt{N/\log N}$ per auxiliary step, compared with
+$4N/\pi$ for the unsigned transfer.
+
+The general coding and limits have written proofs. The record
+limit uses elementary estimates, while its extension to all
+isolated fixed points uses an external uniform finiteness theorem.
+[Proof and Lean experiment](proofs/physics-tangent-spectrum.md) ·
+[Independent review](proofs/referee-report-tangent-spectrum.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
@@ -1154,10 +1191,14 @@ on a finite register. Its preparation by disk motion remains open.
 3. **Scope.** The pentagrid extensions, full closed-record erasure
    classification, unequal Fibonacci blocks, optimum over unrestricted
    channels, fermionic Hamiltonian, spectral comparisons with zeta and
-   prime-sum boundaries are written arguments here or in the linked notes. External papers supply
-   comparisons and stated inputs. The
+   prime-sum boundaries are written arguments here or in the linked
+   notes. External papers supply comparisons and stated inputs. The
    [research questions](physics-directions.md) identify the remaining
    obstacles, especially at order seven.
+4. **Tangency.** Run the standalone Lean experiment in the
+   [plate 12 instructions](figures/physics/README.md#12-the-winding-triangle-at-tangency).
+   Check the two highlighted returns, the 21 lattice pairs and
+   the separate signed and unsigned traces.
 
 For the formal development run `lake build TDCSG.Physics` from the
 repository root. See the review reports on

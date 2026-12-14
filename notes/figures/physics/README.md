@@ -1,4 +1,4 @@
-# Disk orbits in eleven paired plates
+# Disk orbits in twelve paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -220,6 +220,26 @@ the repeated subspace is at least $1/2$.
 [Proof and exact experiment](../../proofs/physics-period-lift.md) ·
 [Independent review](../../proofs/referee-report-period-lift.md)
 
+## 12. The winding triangle at tangency
+
+![Magnified returns at tangency and the triangle giving reciprocal odd eigenvalues](12-tangent-spectrum.svg)
+
+Use centres zero and one, radius $1/2$, logistic width $h=2^{-21}$
+in squared radius and $N=8$. The curves show the levels $j/8$ of
+the two logistic profiles for $1\le j\le6$. Coordinates near $1/2$
+are magnified differently along the two axes. The points are computed
+from the cyclic angle equations. Their winding labels give nearby
+levels, so they need not lie exactly on the drawn intersections.
+
+A left block followed by exchange of centres is one auxiliary step.
+Two steps give the physical word. Each ordered pair in the triangle
+has four choices of side labels, giving 84 marked returns on the
+selected subsystem. The dark panel shows the 42 with equal sides
+in the auxiliary coordinates. The highlighted pair exchanges labels
+1 and 4. The [proof and experiment](../../proofs/physics-tangent-spectrum.md)
+explain why the limiting triangle has alternating eigenvalue signs
+and why a shortest-turn lift gives a different sign.
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -253,4 +273,13 @@ stored SVG byte for byte. Omit `--check` to regenerate the plate.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/PeriodLift.lean --check
+```
+
+For plate 12 the [script](../../../scripts/TangentSpectrum.lean)
+checks 288 exact volume brackets, 144 signed traces, 80 leading
+coefficients, 88 numerical cycle replays and the stored SVG.
+Omit `--check` to regenerate the plate.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TangentSpectrum.lean --check
 ```

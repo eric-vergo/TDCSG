@@ -186,6 +186,33 @@ concerns the strip survivor.
 [Two-sided coding and strip count](proofs/smoothing-rim.md) ·
 [Independent review](proofs/referee-report-rim-depth.md)
 
+## Periodic records at tangency
+
+With centres $0,1$ and common radius $1/2$, use the logistic
+activation $x_h(r)=1/(1+\exp((r^2-1/4)/h))$. A powered block at
+zero turns through $Nx_h(r)$ revolutions. Follow it by $z\mapsto1-z$
+to define $T$. The actual word applies the blocks about zero and
+one in order and equals $T^2$.
+
+For $N\ge3$ and $0<h\le1/(4096N^3)$ there is a compact invariant
+set conjugate to a two-sided shift. The consecutive winding labels
+lie in $1,\ldots,N-2$ and sum to at most $N-1$. Each site also has
+an independent upper or lower side label. Two circles give the site
+from its side and its adjacent activations. Iterating the angle
+equations contracts in the activation variables, giving a unique
+orbit for each code and isolated periodic points for periodic codes.
+
+For a fixed number $p$ of auxiliary steps, normalize the number of
+distinct periodic records by $(2N)^p$. In the joint limit
+$N\to\infty$, $h\to0^+$ the count tends to the volume cut out by
+$x_i+x_{i+1}<1$ on the cyclic unit cube. The record limit has a
+self-contained written proof. Counting all isolated points uses
+an additional uniform finiteness theorem. The finite integer
+checks and numerical replays run in standalone Lean.
+[Proof and experiment](proofs/physics-tangent-spectrum.md) ·
+[Plate 12](figures/physics/README.md#12-the-winding-triangle-at-tangency) ·
+[Independent review](proofs/referee-report-tangent-spectrum.md)
+
 ## The hard-disk limit
 
 For the squared-radius logistic profile, the activation at the disk rim

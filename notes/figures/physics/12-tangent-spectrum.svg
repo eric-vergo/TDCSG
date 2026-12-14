@@ -1,0 +1,133 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 740' width='1400' height='740' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>The winding triangle at tangency</title>
+<desc id='desc'>Magnified fixed points of two smooth disk blocks cluster near the contact. The two highlighted points exchange labels one and four. Twenty-one winding pairs, each with four choices of sides, fit below the diagonal. The limiting kernel integrates up to one minus x. Its eigenvalues alternate in sign and decay like reciprocal odd integers.</desc>
+<!-- Apache 2.0 · Eric Vergo and OpenAI GPT-6.3 Astra -->
+<rect width='1400' height='740' fill='#fff'/><rect width='700' height='740' fill='#091c30'/>
+<text x='44' y='54' fill='#74e2dc' font-size='17' font-weight='700' text-anchor='start'>DISK ORBITS     /     12</text>
+<text x='44' y='102' fill='#fff' font-size='35' font-weight='700' text-anchor='start'>A close look at tangency</text>
+<path d='M44 138L75 138' stroke='#74e2dc' stroke-width='2'/>
+<text x='86' y='145' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>Left disk</text>
+<path d='M208 138L239 138' stroke='#ffcd70' stroke-width='2'/>
+<text x='250' y='145' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>Right disk</text>
+<text x='474' y='145' fill='#d8eff5' font-size='19' font-weight='700' text-anchor='start'>N = 8</text>
+<text x='568' y='145' fill='#d8eff5' font-size='19' font-weight='700' text-anchor='start'>h = 2⁻²¹</text>
+<clipPath id='window'><rect x='44' y='165' width='612' height='400'/></clipPath>
+<g clip-path='url(#window)'>
+<rect x='44' y='165' width='612' height='400' fill='#0f2941'/>
+<path d='M44 365H656M350 165V565' stroke='#638197' stroke-dasharray='4 5'/>
+<path d='M288 565L300 561L312 557L324 553L335 549L346 545L357 541L368 537L378 533L388 529L398 525L408 521L417 517L426 513L435 509L444 505L452 501L460 497L468 493L476 489L483 485L491 481L498 477L504 473L511 469L517 465L523 461L529 457L534 453L539 449L544 445L549 441L554 437L558 433L562 429L566 425L569 421L573 417L576 413L578 409L581 405L583 401L585 397L587 393L589 389L590 385L591 381L592 377L593 373L593 369L593 365L593 361L593 357L592 353L591 349L590 345L589 341L587 337L585 333L583 329L581 325L578 321L576 317L573 313L569 309L566 305L562 301L558 297L554 293L549 289L544 285L539 281L534 277L529 273L523 269L517 265L511 261L504 257L498 253L491 249L483 245L476 241L468 237L460 233L452 229L444 225L435 221L426 217L417 213L408 209L398 205L388 201L378 197L368 193L357 189L346 185L335 181L324 177L312 173L300 169L288 165' fill='none' stroke='#74e2dc' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M412 565L400 561L388 557L376 553L365 549L354 545L343 541L332 537L322 533L312 529L302 525L292 521L283 517L274 513L265 509L256 505L248 501L240 497L232 493L224 489L217 485L209 481L202 477L196 473L189 469L183 465L177 461L171 457L166 453L161 449L156 445L151 441L146 437L142 433L138 429L134 425L131 421L127 417L124 413L122 409L119 405L117 401L115 397L113 393L111 389L110 385L109 381L108 377L107 373L107 369L107 365L107 361L107 357L108 353L109 349L110 345L111 341L113 337L115 333L117 329L119 325L122 321L124 317L127 313L131 309L134 305L138 301L142 297L146 293L151 289L156 285L161 281L166 277L171 273L177 269L183 265L189 261L196 257L202 253L209 249L217 245L224 241L232 237L240 233L248 229L256 225L265 221L274 217L283 213L292 209L302 205L312 201L322 197L332 193L343 189L354 185L365 181L376 177L388 173L400 169L412 165' fill='none' stroke='#ffcd70' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M182 565L194 561L206 557L218 553L229 549L240 545L251 541L262 537L272 533L282 529L292 525L302 521L311 517L320 513L329 509L338 505L346 501L354 497L362 493L370 489L377 485L385 481L392 477L398 473L405 469L411 465L417 461L423 457L428 453L433 449L438 445L443 441L448 437L452 433L456 429L460 425L463 421L467 417L470 413L473 409L475 405L477 401L480 397L481 393L483 389L484 385L485 381L486 377L487 373L487 369L487 365L487 361L487 357L486 353L485 349L484 345L483 341L481 337L480 333L477 329L475 325L473 321L470 317L467 313L463 309L460 305L456 301L452 297L448 293L443 289L438 285L433 281L428 277L423 273L417 269L411 265L405 261L398 257L392 253L385 249L377 245L370 241L362 237L354 233L346 229L338 225L329 221L320 217L311 213L302 209L292 205L282 201L272 197L262 193L251 189L240 185L229 181L218 177L206 173L194 169L182 165' fill='none' stroke='#74e2dc' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M518 565L506 561L494 557L482 553L471 549L460 545L449 541L438 537L428 533L418 529L408 525L398 521L389 517L380 513L371 509L362 505L354 501L346 497L338 493L330 489L323 485L315 481L308 477L302 473L295 469L289 465L283 461L277 457L272 453L267 449L262 445L257 441L252 437L248 433L244 429L240 425L237 421L233 417L230 413L227 409L225 405L223 401L220 397L219 393L217 389L216 385L215 381L214 377L213 373L213 369L213 365L213 361L213 357L214 353L215 349L216 345L217 341L219 337L220 333L223 329L225 325L227 321L230 317L233 313L237 309L240 305L244 301L248 297L252 293L257 289L262 285L267 281L272 277L277 273L283 269L289 265L295 261L302 257L308 253L315 249L323 245L330 241L338 237L346 233L354 229L362 225L371 221L380 217L389 213L398 209L408 205L418 201L428 197L438 193L449 189L460 185L471 181L482 177L494 173L506 169L518 165' fill='none' stroke='#ffcd70' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M109 565L121 561L133 557L144 553L156 549L167 545L178 541L188 537L199 533L209 529L219 525L228 521L238 517L247 513L256 509L264 505L273 501L281 497L289 493L297 489L304 485L311 481L318 477L325 473L331 469L338 465L344 461L349 457L355 453L360 449L365 445L370 441L374 437L379 433L383 429L386 425L390 421L393 417L396 413L399 409L402 405L404 401L406 397L408 393L409 389L411 385L412 381L413 377L413 373L414 369L414 365L414 361L413 357L413 353L412 349L411 345L409 341L408 337L406 333L404 329L402 325L399 321L396 317L393 313L390 309L386 305L383 301L379 297L374 293L370 289L365 285L360 281L355 277L349 273L344 269L338 265L331 261L325 257L318 253L311 249L304 245L297 241L289 237L281 233L273 229L264 225L256 221L247 217L238 213L228 209L219 205L209 201L199 197L188 193L178 189L167 185L156 181L144 177L133 173L121 169L109 165' fill='none' stroke='#74e2dc' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M591 565L579 561L567 557L556 553L544 549L533 545L522 541L512 537L501 533L491 529L481 525L472 521L462 517L453 513L444 509L436 505L427 501L419 497L411 493L403 489L396 485L389 481L382 477L375 473L369 469L362 465L356 461L351 457L345 453L340 449L335 445L330 441L326 437L321 433L317 429L314 425L310 421L307 417L304 413L301 409L298 405L296 401L294 397L292 393L291 389L289 385L288 381L287 377L287 373L286 369L286 365L286 361L287 357L287 353L288 349L289 345L291 341L292 337L294 333L296 329L298 325L301 321L304 317L307 313L310 309L314 305L317 301L321 297L326 293L330 289L335 285L340 281L345 277L351 273L356 269L362 265L369 261L375 257L382 253L389 249L396 245L403 241L411 237L419 233L427 229L436 225L444 221L453 217L462 213L472 209L481 205L491 201L501 197L512 193L522 189L533 185L544 181L556 177L567 173L579 169L591 165' fill='none' stroke='#ffcd70' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M45 565L57 561L69 557L80 553L92 549L103 545L114 541L124 537L135 533L145 529L155 525L164 521L174 517L183 513L192 509L200 505L209 501L217 497L225 493L233 489L240 485L247 481L254 477L261 473L267 469L274 465L280 461L285 457L291 453L296 449L301 445L306 441L310 437L315 433L319 429L323 425L326 421L329 417L332 413L335 409L338 405L340 401L342 397L344 393L346 389L347 385L348 381L349 377L350 373L350 369L350 365L350 361L350 357L349 353L348 349L347 345L346 341L344 337L342 333L340 329L338 325L335 321L332 317L329 313L326 309L323 305L319 301L315 297L310 293L306 289L301 285L296 281L291 277L285 273L280 269L274 265L267 261L261 257L254 253L247 249L240 245L233 241L225 237L217 233L209 229L200 225L192 221L183 217L174 213L164 209L155 205L145 201L135 197L124 193L114 189L103 185L92 181L80 177L69 173L57 169L45 165' fill='none' stroke='#74e2dc' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M655 565L643 561L631 557L620 553L608 549L597 545L586 541L576 537L565 533L555 529L545 525L536 521L526 517L517 513L508 509L500 505L491 501L483 497L475 493L467 489L460 485L453 481L446 477L439 473L433 469L426 465L420 461L415 457L409 453L404 449L399 445L394 441L390 437L385 433L381 429L377 425L374 421L371 417L368 413L365 409L362 405L360 401L358 397L356 393L354 389L353 385L352 381L351 377L350 373L350 369L350 365L350 361L350 357L351 353L352 349L353 345L354 341L356 337L358 333L360 329L362 325L365 321L368 317L371 313L374 309L377 305L381 301L385 297L390 293L394 289L399 285L404 281L409 277L415 273L420 269L426 265L433 261L439 257L446 253L453 249L460 245L467 241L475 237L483 233L491 229L500 225L508 221L517 217L526 213L536 209L545 205L555 201L565 197L576 193L586 189L597 185L608 181L620 177L631 173L643 169L655 165' fill='none' stroke='#ffcd70' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M-19 565L-7 561L5 557L16 553L28 549L39 545L50 541L60 537L71 533L81 529L91 525L100 521L110 517L119 513L128 509L137 505L145 501L153 497L161 493L169 489L176 485L183 481L190 477L197 473L204 469L210 465L216 461L222 457L227 453L232 449L237 445L242 441L247 437L251 433L255 429L259 425L262 421L266 417L269 413L271 409L274 405L276 401L278 397L280 393L282 389L283 385L284 381L285 377L286 373L286 369L286 365L286 361L286 357L285 353L284 349L283 345L282 341L280 337L278 333L276 329L274 325L271 321L269 317L266 313L262 309L259 305L255 301L251 297L247 293L242 289L237 285L232 281L227 277L222 273L216 269L210 265L204 261L197 257L190 253L183 249L176 245L169 241L161 237L153 233L145 229L137 225L128 221L119 217L110 213L100 209L91 205L81 201L71 197L60 193L50 189L39 185L28 181L16 177L5 173L-7 169L-19 165' fill='none' stroke='#74e2dc' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M719 565L707 561L695 557L684 553L672 549L661 545L650 541L640 537L629 533L619 529L609 525L600 521L590 517L581 513L572 509L563 505L555 501L547 497L539 493L531 489L524 485L517 481L510 477L503 473L496 469L490 465L484 461L478 457L473 453L468 449L463 445L458 441L453 437L449 433L445 429L441 425L438 421L434 417L431 413L429 409L426 405L424 401L422 397L420 393L418 389L417 385L416 381L415 377L414 373L414 369L414 365L414 361L414 357L415 353L416 349L417 345L418 341L420 337L422 333L424 329L426 325L429 321L431 317L434 313L438 309L441 305L445 301L449 297L453 293L458 289L463 285L468 281L473 277L478 273L484 269L490 265L496 261L503 257L510 253L517 249L524 245L531 241L539 237L547 233L555 229L563 225L572 221L581 217L590 213L600 209L609 205L619 201L629 197L640 193L650 189L661 185L672 181L684 177L695 173L707 169L719 165' fill='none' stroke='#ffcd70' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M-93 565L-80 561L-69 557L-57 553L-46 549L-35 545L-24 541L-13 537L-3 533L7 529L17 525L27 521L36 517L46 513L54 509L63 505L72 501L80 497L88 493L95 489L103 485L110 481L117 477L124 473L130 469L136 465L142 461L148 457L154 453L159 449L164 445L169 441L173 437L177 433L181 429L185 425L189 421L192 417L195 413L198 409L200 405L203 401L205 397L207 393L208 389L210 385L211 381L212 377L212 373L213 369L213 365L213 361L212 357L212 353L211 349L210 345L208 341L207 337L205 333L203 329L200 325L198 321L195 317L192 313L189 309L185 305L181 301L177 297L173 293L169 289L164 285L159 281L154 277L148 273L142 269L136 265L130 261L124 257L117 253L110 249L103 245L95 241L88 237L80 233L72 229L63 225L54 221L46 217L36 213L27 209L17 205L7 201L-3 197L-13 193L-24 189L-35 185L-46 181L-57 177L-69 173L-80 169L-93 165' fill='none' stroke='#74e2dc' stroke-opacity='.48' stroke-width='1.6'/>
+<path d='M793 565L780 561L769 557L757 553L746 549L735 545L724 541L713 537L703 533L693 529L683 525L673 521L664 517L654 513L646 509L637 505L628 501L620 497L612 493L605 489L597 485L590 481L583 477L576 473L570 469L564 465L558 461L552 457L546 453L541 449L536 445L531 441L527 437L523 433L519 429L515 425L511 421L508 417L505 413L502 409L500 405L497 401L495 397L493 393L492 389L490 385L489 381L488 377L488 373L487 369L487 365L487 361L488 357L488 353L489 349L490 345L492 341L493 337L495 333L497 329L500 325L502 321L505 317L508 313L511 309L515 305L519 301L523 297L527 293L531 289L536 285L541 281L546 277L552 273L558 269L564 265L570 261L576 257L583 253L590 249L597 245L605 241L612 237L620 233L628 229L637 225L646 221L654 217L664 213L673 209L683 205L693 201L703 197L713 193L724 189L735 185L746 181L757 177L769 173L780 169L793 165' fill='none' stroke='#ffcd70' stroke-opacity='.48' stroke-width='1.6'/>
+<circle cx='350' cy='186' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='350' cy='544' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='403' cy='207' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='403' cy='523' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='440' cy='223' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='440' cy='507' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='472' cy='239' r='11' fill='#ce5039' stroke='#fff' stroke-width='2'/>
+<circle cx='472' cy='239' r='4' fill='#fff' stroke='#ce5039' stroke-width='2'/>
+<circle cx='472' cy='491' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='504' cy='257' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='504' cy='473' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='540' cy='282' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='540' cy='448' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='297' cy='207' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='297' cy='523' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='350' cy='231' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='350' cy='499' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='387' cy='250' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='387' cy='480' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='419' cy='270' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='419' cy='460' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='451' cy='296' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='451' cy='434' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='260' cy='223' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='260' cy='507' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='313' cy='250' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='313' cy='480' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='350' cy='274' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='350' cy='456' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='382' cy='300' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='382' cy='430' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='228' cy='239' r='11' fill='#ce5039' stroke='#fff' stroke-width='2'/>
+<circle cx='228' cy='239' r='4' fill='#fff' stroke='#ce5039' stroke-width='2'/>
+<circle cx='228' cy='491' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='281' cy='270' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='281' cy='460' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='318' cy='300' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='318' cy='430' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='196' cy='257' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='196' cy='473' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='249' cy='296' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='249' cy='434' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='160' cy='282' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+<circle cx='160' cy='448' r='5' fill='#fff' stroke='#091c30' stroke-width='2'/>
+</g>
+<text x='44' y='598' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>Zoom from 1/2 by 1/h horizontally and 1/√h vertically.</text>
+<path d='M44 620L656 620' stroke='#365366' stroke-width='2'/>
+<text x='44' y='662' fill='#ffcd70' font-size='21' font-weight='700' text-anchor='start'>42 returns with matching side labels</text>
+<text x='44' y='698' fill='#d8eff5' font-size='19' font-weight='400' text-anchor='start'>The marked pair swaps winding labels 1 and 4 at each step.</text>
+<text x='746' y='54' fill='#006d6a' font-size='17' font-weight='700' text-anchor='start'>PROOF DIAGRAM</text>
+<text x='746' y='102' fill='#142940' font-size='34' font-weight='700' text-anchor='start'>From a triangle to odd integers</text>
+<g transform='rotate(-90 750 302)'><text x='750' y='302' fill='#455e71' font-size='18' font-weight='700' text-anchor='middle'>Previous winding / N</text>
+</g><path d='M783 174H1039V430H783Z' fill='#eff3f6'/>
+<path d='M783 174L1039 430H783Z' fill='#c8ebe6'/>
+<path d='M815 174V430M783 398H1039' stroke='#fff'/>
+<path d='M847 174V430M783 366H1039' stroke='#fff'/>
+<path d='M879 174V430M783 334H1039' stroke='#fff'/>
+<path d='M911 174V430M783 302H1039' stroke='#fff'/>
+<path d='M943 174V430M783 270H1039' stroke='#fff'/>
+<path d='M975 174V430M783 238H1039' stroke='#fff'/>
+<path d='M1007 174V430M783 206H1039' stroke='#fff'/>
+<path d='M783 174L1039 430' stroke='#006d6a' stroke-width='2'/>
+<path d='M783 174L783 430' stroke='#455e71' stroke-width='2'/>
+<path d='M783 430L1039 430' stroke='#455e71' stroke-width='2'/>
+<text x='769' y='181' fill='#455e71' font-size='18' font-weight='400' text-anchor='middle'>1</text>
+<text x='768' y='449' fill='#455e71' font-size='18' font-weight='400' text-anchor='middle'>0</text>
+<text x='1039' y='455' fill='#455e71' font-size='18' font-weight='400' text-anchor='middle'>1</text>
+<text x='911' y='475' fill='#455e71' font-size='18' font-weight='700' text-anchor='middle'>Current winding / N</text>
+<circle cx='815' cy='398' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='815' cy='366' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='815' cy='334' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='815' cy='302' r='9' fill='#ae3d28' stroke='#fff' stroke-width='2'/>
+<circle cx='815' cy='270' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='815' cy='238' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='847' cy='398' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='847' cy='366' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='847' cy='334' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='847' cy='302' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='847' cy='270' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='879' cy='398' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='879' cy='366' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='879' cy='334' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='879' cy='302' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='911' cy='398' r='9' fill='#ae3d28' stroke='#fff' stroke-width='2'/>
+<circle cx='911' cy='366' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='911' cy='334' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='943' cy='398' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='943' cy='366' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<circle cx='975' cy='398' r='6' fill='#006d6a' stroke='#fff' stroke-width='2'/>
+<text x='1075' y='192' fill='#006d6a' font-size='22' font-weight='700' text-anchor='start'>Allowed pairs</text>
+<text x='1075' y='229' fill='#142940' font-size='20' font-weight='400' text-anchor='start'>a, b ≥ 1  ·  a + b ≤ 7</text>
+<text x='1075' y='269' fill='#142940' font-size='20' font-weight='400' text-anchor='start'>21 pairs × 4 side lists</text>
+<text x='1075' y='300' fill='#142940' font-size='21' font-weight='700' text-anchor='start'>84 marked returns</text>
+<path d='M1075 325L1354 325' stroke='#cfdbdf' stroke-width='2'/>
+<text x='1075' y='363' fill='#006d6a' font-size='22' font-weight='700' text-anchor='start'>Limiting test</text>
+<text x='1075' y='399' fill='#142940' font-size='25' font-weight='700' text-anchor='start'>x + y &lt; 1</text>
+<text x='1075' y='437' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>Integrate from 0 to 1 − x.</text>
+<path d='M746 505L1354 505' stroke='#cfdbdf' stroke-width='2'/>
+<text x='746' y='546' fill='#455e71' font-size='20' font-weight='700' text-anchor='start'>Eigenvalues of the triangle kernel</text>
+<text x='746' y='592' fill='#006d6a' font-size='28' font-weight='700' text-anchor='start'>(2 / π) × (1,  −1/3,  1/5,  −1/7,  …)</text>
+<path d='M746 620L1354 620' stroke='#cfdbdf' stroke-width='2'/>
+<text x='746' y='662' fill='#142940' font-size='21' font-weight='700' text-anchor='start'>Even powers sum over odd integers without signs.</text>
+<text x='746' y='698' fill='#455e71' font-size='19' font-weight='400' text-anchor='start'>Odd powers alternate. Only even powers use full disk words.</text>
+</svg>
