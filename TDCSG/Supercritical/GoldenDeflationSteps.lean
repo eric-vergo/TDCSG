@@ -62,12 +62,13 @@ private theorem all_active (hR : 2 * φ ≤ R) (hx : ‖x‖ ≤ R) : Active 0 R
   · nlinarith [norm_nonneg x]
   · nlinarith
 
-private def StepInvariant (R t : ℝ) (P : ℂ → Prop) : Prop :=
+/-- A predicate preserved by legal steps of length `t` in all ten directions. -/
+@[expose] def StepInvariant (R t : ℝ) (P : ℂ → Prop) : Prop :=
   ∀ (u : ℂ) (j : ℕ), ‖u‖ ≤ R → ‖u + (t : ℂ) * η ^ j‖ ≤ R →
     P u → P (u + (t : ℂ) * η ^ j)
 
 /-- Change units by φ, promote long steps to short steps, then iterate in the larger ball. -/
-private theorem deflate (h : Transport) (hR : 2 * √(4 - √5) ≤ R)
+theorem deflate (h : Transport) (hR : 2 * √(4 - √5) ≤ R)
     (hP : StepInvariant R 2 P) (n : ℕ) : StepInvariant R (2 * φ⁻¹ ^ n) P := by
   induction n generalizing R P with
   | zero => simpa using hP

@@ -81,10 +81,11 @@ private theorem cycle_propagate (hR : 2 * √(4 - √5) ≤ R)
   exact hw
 
 /-- The extension is determined on each isolated vertex by its cycle of neighbours. -/
-private def Extend (R : ℝ) (P : ℂ → Prop) (u : ℂ) : Prop :=
+@[expose] def Extend (R : ℝ) (P : ℂ → Prop) (u : ℂ) : Prop :=
   (Active 0 R u ∧ P u) ∨ (¬ Active 0 R u ∧ ∀ i : ℕ, P (u + 2 * η ^ i))
 
-private theorem extend_short (h : Transport) (hR : 2 * √(4 - √5) ≤ R)
+/-- The extension of a long-edge invariant crosses every legal short edge. -/
+theorem extend_short (h : Transport) (hR : 2 * √(4 - √5) ≤ R)
     (hP : ∀ (u : ℂ) (j : ℕ), u ∈ closedBall 0 R → u + step j ∈ closedBall 0 R →
       P u → P (u + step j))
     (u : ℂ) (i : ℕ) (hu : ‖u‖ ≤ R) (hv : ‖u + 2 * η ^ i‖ ≤ R) (hu' : Extend R P u) :
