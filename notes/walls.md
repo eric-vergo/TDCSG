@@ -1063,6 +1063,15 @@ closed union has infinite orbit, making the conclusion independent of the
 choice of embedding. One-way displacement recovery suffices, including at
 ties. [Orbit counting and area](proofs/walls-transversal-area.md)
 
+Neither the selected fold nor its seed map is continuous on any nonempty
+open patch, even within a single address cell. The local obstruction
+applies to any injection whose patch image has zero outer measure.
+A continuous injection on a positive-radius closed disk sends its open
+disk over the open ball about the centre image extending to the nearest
+rim image. This radius is positive and sharp. The same obstruction
+applies to the general infinite-orbit encodings above.
+[Local continuity and the sharp radius](proofs/walls-fold-continuity.md)
+
 ### Which motions survive selection?
 
 At fixed depth a single word for each signed direction $d$ carries
@@ -1919,14 +1928,21 @@ At a regular starting site the endpoint determines the affine slope
 $s^2$. Multiplying the lower output component by this slope returns the
 spinor up to the common phase $s$. A single phase convention gives this
 rule on the regular core, with relative discontinuity at every site even
-when restricted to one orbit. The written arguments give Borel phase
-choices on individual orbits and exclude Lebesgue measurability on any
-measurable positive-area part of the regular core. With only a classical
-pixel label and an output spinor, unbounded words force optimal
-worst-case pure-state fidelity $1/2$ when a pixel contains a relatively
-open patch of the core.
+when restricted to one orbit. A choice on one countable orbit is Borel
+on that orbit. Every positive-area completed-measurable core patch
+contains a full tenfold cycle of actual lifts. This excludes even
+almost-everywhere measurability of a gauge on such patches and gives
+full relative outer measure for each color of a root-valued gauge.
+
+With a classical pixel label and the observed spin projector, unbounded
+words force optimal worst-case pure-state fidelity $1/2$ from a known
+active seed whenever a pixel contains a nonempty relatively open core
+patch. For countable measurable pixel records the same bound holds for
+almost every active seed, including when its pixel has empty relative
+interior.
 [Decoder and regularity](proofs/walls-spin-doublet.md#the-decoder) ·
-[Measurability and pixel calculation](proofs/walls-spin-doublet.md#written-consequences-and-next-test)
+[Area and pixel fidelity](proofs/walls-spin-resolution.md) ·
+[Independent review](proofs/referee-report-fold-resolution.md)
 
 ## 34. Phase-free errors on one register
 

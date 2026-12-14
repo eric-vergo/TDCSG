@@ -1,6 +1,6 @@
 # Exact recovery of both moving-frame polarizations
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 At order ten, let $r\ge U_{10}$ and let $K_r$ be the closed active core,
 the union of the rotated closed lenses. Remove the
@@ -102,9 +102,20 @@ order of **strict** return slopes requires membership in an earlier
 core at some $U_{10}\le t<r$. No strict density assertion at $U_{10}$
 is needed.
 
-## Written consequences and next test
+## Area and pixel resolution
 
-The following arguments are outside the Lean results above.
+[Spin resolution](walls-spin-resolution.md) formalizes and strengthens
+the two arguments below. Every positive-area completed-measurable patch
+of the core contains a full cycle of ten lifted slopes. A gauge is
+never almost-everywhere measurable on such a patch of its domain.
+Every color of a root-valued gauge has full relative outer measure.
+The pixel theorem receives a classical label and the observed spin
+projector. It gives the sharp bound for each fixed active seed when a
+pixel contains a relatively open core patch, and for almost every
+active seed with a countable measurable label map. See the
+[independent checks](referee-report-fold-resolution.md).
+
+The following alternate arguments use an antipodal pair.
 
 * **Measurability.** Any gauge on a single orbit is Borel there by
   countability. On any measurable positive-area subset of $R_r$ the
@@ -122,7 +133,7 @@ The following arguments are outside the Lean results above.
   From a fixed regular seed there are outputs inside that pixel with
   slopes $1$ and $-1$. The respective inputs $(1,1)/\sqrt2$ and
   $(1,-1)/\sqrt2$ give identical output rays and the same pixel.
-  For any trace-preserving decoder the two fidelities, defined as
+  For any decoder returning a density matrix the two fidelities, defined as
   overlaps with the input projectors, sum to one. Thus the best
   worst-case fidelity for pure qubits is exactly $1/2$, attained by
   returning the maximally mixed state. This assumes unbounded words

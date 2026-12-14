@@ -48,6 +48,8 @@ public import TDCSG.Walls.FoldCode
 public import TDCSG.Walls.FoldCodeGeometry
 public import TDCSG.Walls.FoldCodeOrbit
 public import TDCSG.Walls.FoldCodeThreshold
+public import TDCSG.Walls.FoldContinuity
+public import TDCSG.Walls.FoldContinuityDisk
 public import TDCSG.Walls.FoldKnillLaflamme
 public import TDCSG.Walls.FoldOverlap
 public import TDCSG.Walls.FoldRadial
@@ -170,6 +172,8 @@ public import TDCSG.Walls.SpinKL
 public import TDCSG.Walls.SpinKLAnnulus
 public import TDCSG.Walls.SpinKLBasic
 public import TDCSG.Walls.SpinKLSign
+public import TDCSG.Walls.SpinResolution
+public import TDCSG.Walls.SpinResolutionPixel
 public import TDCSG.Walls.SpinSites
 public import TDCSG.Walls.SpinSitesReturn
 public import TDCSG.Walls.StarCode
