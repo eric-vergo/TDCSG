@@ -970,6 +970,29 @@ physical slot still reaches the decoder.
 [Square census](proofs/physics-square-census.md) ·
 [Independent review](proofs/referee-report-census-correlation.md)
 
+### 5.8. Coherent grouping after a known erasure
+
+Encode each letter as a superposition over a disjoint set of finite
+occupation rows. At a known erased set, suppose the surviving strings
+still identify the rows. For each letter and lost string, group the
+retained slice coherently into one vector. The resulting logical
+matrix entry is multiplied by the inner product of the square roots
+of the two erased histograms. The grouping maximizes the reference
+fidelity for every probability vector on the logical letters. A
+separate rank bound applies to arbitrary mixed encoders with range in
+the finite source. Erased strings occurring in only one source row
+give a converse weighted by their probability.
+
+At two possible loss locations in a three-bit example, each location
+allows exact recovery from its surviving bits. Packing the survivors
+in order and discarding the location makes the two logical basis
+states identical at the output. An address carried by the surviving
+sites supplies the location in that hardware model. Spatial rate
+claims require separate estimates on the occupation source and the
+retained injection.
+[Erasure channel and decoder](proofs/physics-zoom-decoder.md) ·
+[Independent review](proofs/referee-report-rational-zoom.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension

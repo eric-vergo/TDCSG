@@ -86,3 +86,5 @@ public import TDCSG.Physics.SquareBoundary
 public import TDCSG.Physics.SquareCensus
 public import TDCSG.Physics.SquareGate
 public import TDCSG.Physics.TriangleMemory
+public import TDCSG.Physics.ZoomDecoderConverse
+public import TDCSG.Physics.ZoomDecoderLocation

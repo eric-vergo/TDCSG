@@ -489,6 +489,16 @@ give the Dirichlet functional equation in the open strip by ordinary
 partial sums. Its [entire form](proofs/holonomy-cotangent-spectrum.md)
 uses a separate comparison with Mathlib's continuation.
 
+One exact rational value of an ordinary character series in $0<q<1$
+recovers the coefficient row across arbitrary positive moduli. The
+proof uses a common period, divisibility in algebraic integers and a
+separate reflection argument at a half. Collisions occur at irrational
+real values even within a fixed modulus. This identifies the row from
+the ordinary weights $q^n$. Analytic continuation of its Dirichlet
+series uses the periodic-series and Mellin arguments above.
+[The rational test](holonomy.md#one-rational-value-identifies-a-character-row) ·
+[Lean theorem](../TDCSG/Continuation/RationalRow.lean)
+
 ## 8. When a disk infimum is missed
 
 Here allow arbitrary angles and centers $0,1$. Use the rotations

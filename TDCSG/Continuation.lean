@@ -42,6 +42,7 @@ public import TDCSG.Continuation.CommonTranslations
 public import TDCSG.Continuation.Cost
 public import TDCSG.Continuation.CostExample
 public import TDCSG.Continuation.CotangentSpectrumEquation
+public import TDCSG.Continuation.DigitNormMixed
 public import TDCSG.Continuation.ExitWalk
 public import TDCSG.Continuation.ExitWalkMoments
 public import TDCSG.Continuation.ExitWalkRefinement
@@ -85,6 +86,7 @@ public import TDCSG.Continuation.RadiusLow
 public import TDCSG.Continuation.RadiusPatch
 public import TDCSG.Continuation.RadiusShort
 public import TDCSG.Continuation.RadiusSwitch
+public import TDCSG.Continuation.RationalRowCollision
 public import TDCSG.Continuation.ReciprocalGrid
 public import TDCSG.Continuation.ReciprocalGridArithmetic
 public import TDCSG.Continuation.ReciprocalGridNoise

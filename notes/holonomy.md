@@ -735,6 +735,28 @@ variable are analytic parameters.
 [Lean equations](../TDCSG/Continuation/CotangentSpectrumEquation.lean) ·
 [Independent review](proofs/referee-report-prime-clock-spectrum.md)
 
+### One rational value identifies a character row
+
+The ordinary generating value $\sum_{n\ge1}\chi(n)q^n$ at one exact
+rational $0<q<1$ determines all the coefficients, even when the
+modulus is unknown. A common period reduces the comparison to a
+finite polynomial. A reduced denominator of at least three separates
+all periodic rows of zeros and roots of unity. At $q=1/2$, the proof
+uses character reflection and the identity $\chi(4)=\chi(2)^2$.
+Opposite parities would force a scaled forward prefix of modulus at
+least $3/4$ and a tail of modulus strictly below $1/2$.
+
+At irrational real settings, two distinct rows of moduli three and
+eight can collide. This can also happen between two characters of
+modulus 24. The rational test concerns the variable $q$ of an ordinary
+generating series. The Dirichlet series uses the different weights
+$n^{-s}$, and the preceding Mellin comparison uses the whole lower
+imaginary ray. The exact test gives no uniform separation as moduli
+grow.
+[Digit proof](proofs/holonomy-digit-norm.md) ·
+[Character rows and collisions](proofs/holonomy-rational-row.md) ·
+[Independent review](proofs/referee-report-rational-zoom.md)
+
 ### Parallel logistic readings of an alternating kernel
 
 For even block length $m$, let $p$ have degree below $m$, constant
