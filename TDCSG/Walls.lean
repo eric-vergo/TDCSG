@@ -58,6 +58,11 @@ public import TDCSG.Walls.Folding
 public import TDCSG.Walls.FoldingLoss
 public import TDCSG.Walls.FoldingOrbit
 public import TDCSG.Walls.Golden
+public import TDCSG.Walls.GoldenCost
+public import TDCSG.Walls.GoldenCostLower
+public import TDCSG.Walls.GoldenCostNorm
+public import TDCSG.Walls.GoldenCostSeed
+public import TDCSG.Walls.GoldenCostUpper
 public import TDCSG.Walls.GoldenModes
 public import TDCSG.Walls.GoldenModesEnergy
 public import TDCSG.Walls.GoldenModesGap
