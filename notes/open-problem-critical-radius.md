@@ -10,9 +10,11 @@ thresholds. The open questions concern that structure and the algebraicity of th
 critical radii.
 [Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Projected barriers](coordinate-barriers.md) · [Lean equalities for orders 8, 10 and 12](../TDCSG/CriticalRadius/Statements.lean)
 
-For order seven, Lean proves $r_c(7)\le 1.623576492$, strictly below the
-algebraic candidate from the origin-orbit sweep. The proof uses two close
-folded endpoints to transfer an algebraic chord and a dense coset walk.
+For order seven, Lean proves $1.621<r_c(7)\le 1.623576155885$,
+strictly below the algebraic candidate from the origin-orbit sweep.
+The [lower bound](proofs/seven-frontier.md) uses a finite arc cover.
+The [upper bound](../TDCSG/Physics/Seven.lean) uses two shifted folded
+endpoints to transfer an algebraic chord and a dense coset walk.
 The chord gives a walk on finitely many algebraic parallel lines. The
 dense coset walk gives an orbit closure containing an open ball of
 infinite-orbit seeds. Both the exact critical radius and its algebraicity
@@ -20,6 +22,19 @@ remain open. Either kind of walk at the exact critical radius would
 imply algebraicity.
 [Close-pair proof](seven-close-pair.md) · [Algebraic slice walks](interval-slices.md) ·
 [Dense coset walks](dense-coset-walks.md)
+
+Another sufficient test at seven allows the directions to change
+at each length. Write the pulled-back centers relative to the first
+in the six integer coordinates of $2,2\zeta,\ldots,2\zeta^5$.
+Suppose arbitrarily long switch paths with closed disk tests, injective in center
+and disk label, exist at radii tending down to $r_c(7)$. If their
+coordinates lie in a bounded number of tubes of uniformly bounded
+width around affine lines, the radius is algebraic of degree at most
+twelve. Lean proves the implication for projected diameters. The
+conversion from tubes to these bounds is geometric, and the existence
+of such witnesses at seven remains open.
+[Direction charts](../TDCSG/CriticalRadius/PlanarRankSeven.lean) ·
+[Proof](proofs/critical-planar-rank.md#varying-tubes-at-the-first-minimum)
 
 At every equal order admitting an infinite group, the critical radius
 is the supremum of finite frame thresholds, each of which is strictly
@@ -76,6 +91,26 @@ is proportional to $L^{-2}$ at fixed radii, with $L$ a positive word-length
 bound. Algebraicity of the limiting radius remains open in general.
 [Mixed finite thresholds and projection gaps](proofs/critical-projection-height.md) ·
 [Independent review](proofs/referee-report-phase-code-projections.md)
+
+### The gap to the overlap threshold
+
+Write $F$ for the first infinite-orbit radius and $U$ for universal
+infinitude on the nonempty closed overlap. If $\varphi(N)=4$, every
+admissible pair has $F<U$. Seven mixed pairs up to reflection use
+finite word certificates and finite-orbit obstructions. Lean checks
+the thirteen-site trap for $(3,4)$. The interpretation of the
+integer tests and the remaining mixed obstructions are written.
+
+Suppose $U^2$ lies outside the real cyclotomic field. In a minimal
+lift of maximizing seeds to rotation sheets, a strict gap excludes
+a patch of interior. Unless the normalized sites lie on finitely
+many parallel lines, sums of return increments around cycles in
+the sheet graph have rational rank at least four. For
+$\varphi(N)=4$ they therefore span the whole cyclotomic field.
+Lean checks the rank argument from recurrence and return hypotheses.
+The passage from disk motion to those hypotheses is written.
+[Planar rank and mixed gaps](proofs/critical-planar-rank.md) ·
+[Independent review](proofs/referee-report-crossover-rank.md)
 
 ## 3. Exact critical radii
 

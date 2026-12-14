@@ -18,6 +18,8 @@ public import TDCSG.Smoothing.SeparationProfiles
 public import TDCSG.Smoothing.SquareLift
 public import TDCSG.Smoothing.TangentRecords
 public import TDCSG.Smoothing.Tuples
+public import TDCSG.Smoothing.TwistCrossover
+public import TDCSG.Smoothing.TwistCrossoverKernel
 
 /-! # Dynamics of radial twists
 

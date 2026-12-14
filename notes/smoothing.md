@@ -126,6 +126,33 @@ conditional limit for finite words with growing deadlines.
 [Lean statements](../TDCSG/Smoothing/RandomExtremes.lean) ·
 [Independent review](proofs/referee-report-random-extremes.md)
 
+### When the two rates approach each other
+
+Keep the system fixed during each run but allow its parameters to
+vary between runs. For matching exterior signs, the fraction of
+the total weighted potential contributed by the faster center gives
+a single integral for the radial variance on every high level.
+For compact families of positive squared-radius logistic or cubic
+logistic turns, keep both weights away from zero and the starting
+points in a fixed compact set. At level $b$ the mean passage time
+divided by the integral clock differs from one by $O(1/b)$. The
+Laplace transform on that clock differs from the mean-one exponential
+transform by the same order at each fixed positive argument.
+
+Let the clock at $b_n$ equal $n$, with rates $\alpha\le\beta$ in
+squared distance. Set $\tau_n=\min(1,(1-\alpha/\beta)\sqrt{b_n}/2)$.
+In probability the cloud approaches the union of disks of radii
+$R_n+\tau_n$ at the slower center and $R_n$ at the faster center
+in Hausdorff distance. At a bounded signed gap between the squared
+radii at inner tangency, a narrow peak in directional support can
+still reveal the faster center from a known slow origin. Opposite
+signs can invalidate the potential coordinate as the rates approach
+each other. Lean checks the change of variables under the contour
+derivative hypotheses, geometric error bounds and a Gaussian limit
+for the integral kernel. The moving-family laws are written proofs.
+[Proof and numerical comparisons](proofs/smoothing-twist-crossover.md) ·
+[Independent review](proofs/referee-report-crossover-rank.md)
+
 ### Recovering the faster center from exact prefixes
 
 With distinct inverse widths, the sequence of unordered prefix pictures

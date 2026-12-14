@@ -177,6 +177,9 @@ public import TDCSG.CriticalRadius.PairWidths
 public import TDCSG.CriticalRadius.ParallelGerm
 public import TDCSG.CriticalRadius.ParallelRejoin
 public import TDCSG.CriticalRadius.ParallelSlices
+public import TDCSG.CriticalRadius.PlanarRankCosets
+public import TDCSG.CriticalRadius.PlanarRankSeven
+public import TDCSG.CriticalRadius.PlanarRankTrap
 public import TDCSG.CriticalRadius.PlaneReturnMotion
 public import TDCSG.CriticalRadius.PlaneReturns
 public import TDCSG.CriticalRadius.PositiveReturns
