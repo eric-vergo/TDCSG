@@ -26,7 +26,8 @@ $\rho=\sqrt{20}$ and $b=\rho/6$.
    continues meromorphically to $\Re s>\log b/\log 6$. The poles there
    are simple at $s_j=2\pi i j/\log 6$ for every integer $j$, with
    residues $61440^{s_j}/\log 6$. The left line is a natural boundary
-   for meromorphic continuation. Nine is the first length with positive dimension, with $C_9=52$.
+   for meromorphic continuation. The first positive dimension is
+   $C_9=52$.
 
 The namespace is `TDCSG.Physics.ActionReadout.Square.Census.Boundary`.
 The statements compare germs on the inside of each boundary with

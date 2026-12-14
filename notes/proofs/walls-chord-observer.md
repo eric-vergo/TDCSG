@@ -20,8 +20,8 @@ $a(n)=\mathbb E[w(D)T_n(1-D/2)]$.
    $f_2=f_3=0$ characterizes the regular heptagon. The canonical
    continued value corresponds to the finite readings $f_2$ and
    $-\omega f_2-\omega^2 f_3$, respectively.
-3. For the folded fivefold weight $D(3-D)$, the positive coefficients
-   satisfy $1+a(1)+a(2)+a(3)=\mathbb E[D(D^2-5D+5)^2]/2+2 f_2\ge0$,
+3. For the folded fivefold weight $D(3-D)$, the coefficients at
+   positive indices satisfy $1+a(1)+a(2)+a(3)=\mathbb E[D(D^2-5D+5)^2]/2+2 f_2\ge0$,
    with equality exactly on the regular pentagon.
 4. For the folded sevenfold weight $2(T_1+\omega T_2+\omega^2 T_3)$,
    where $\omega$ is a primitive cube root, the first two coefficients
@@ -82,10 +82,17 @@ For $0\le D\le4$ the Poisson expansion gives
 $(P_x(D)-1)/2=\sum_{n\ge1}T_n(1-D/2)x^n$. If all contributing
 pairs satisfy this bound, absolute convergence permits termwise
 Mellin integration for $\Re s>1$, giving $\sum_{n\ge1}a(n)n^{-s}$
-after division by $\Gamma(s)$. For $D>4$ the Taylor coefficients
-can grow exponentially. The rational kernel still defines the
-integral and the finite coefficients still refer to its expansion
-at $x=0$. A convergent Dirichlet series is then a separate question.
+after division by $\Gamma(s)$.
+
+If a contributing squared distance exceeds four, take the largest
+such $D$ and write $D/2-1=\cosh h$ with $h>0$. Its mode is
+$(-1)^n\cosh(nh)$. All pairs at that distance have the same
+nonzero weight and every smaller distance contributes at a strictly
+lower growth rate. Thus $a(n)n^{-s}$ fails to tend to zero for
+every $s$. Both displayed weights are nonzero for $D>4$. At seven,
+vanishing would require $T_1=T_2=T_3$, whereas $T_1<0<T_2$.
+The rational kernel still defines the integral and the finite
+coefficients refer to its expansion at $x=0$.
 Neither the Mellin argument nor the stability estimates are Lean results.
 
 ## Exact first-coefficient counterexamples

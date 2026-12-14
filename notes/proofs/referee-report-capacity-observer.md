@@ -207,7 +207,11 @@ The raw squared RMS intervals before doubling lie inside
 $(1.67147,1.67150)$ and $(1.01422,1.01425)$. All ten or 21 raw
 pairs are distinct-site pairs with positive lengths. The extreme
 squared-length ratios exceed eight and twenty. Only the second
-path requires a normalized squared distance above four.
+path requires a normalized squared distance above four. At its largest
+distance, $T_n(1-D/2)=(-1)^n\cosh(nh)$ with $\cosh h=D/2-1>1$.
+All copies have the same nonzero weight, so this term dominates
+every smaller distance. The associated ordinary Dirichlet series
+diverges everywhere despite the well-defined Mellin integral.
 The examples prove sharpness for consecutive prefixes starting
 at one. They leave the minimum feasible radii open.
 
