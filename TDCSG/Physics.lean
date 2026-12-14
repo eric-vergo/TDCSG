@@ -33,6 +33,8 @@ public import TDCSG.Physics.Holography
 public import TDCSG.Physics.HolographyCut
 public import TDCSG.Physics.HolographyDisk
 public import TDCSG.Physics.Lattice
+public import TDCSG.Physics.Oblique
+public import TDCSG.Physics.ObliqueApplications
 public import TDCSG.Physics.PrimeEntropy
 public import TDCSG.Physics.PrimeModes
 public import TDCSG.Physics.Rectangle

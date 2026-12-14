@@ -5,7 +5,9 @@ Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol
 **Abstract.** Every analytic continuation along a path belongs to a
 canonical isomorphism of complex algebras. We characterize its graph by
 scalar residues of elements in commutative complex algebras on finitely
-many disks. With analytic endpoint representatives, an equivalent test
+many disks. One algebra of functions on the closed unit disk suffices
+for every path. Positive words in two fixed tenfold disk turns change
+the local coordinates. With analytic endpoint representatives, an equivalent test
 matches jets to every order at one point per required overlap and at the
 endpoints. Uniform inequalities on polynomials over $\mathbb Q(i)$ give
 another criterion at all precisions.
@@ -182,6 +184,46 @@ fixed algebra of a loop family as in §2.1, some finite depth separates
 its finite set of returns. Computing a bound from a supplied polynomial
 relation with repeated factors remains open here. See the [residue and
 jet proofs](proofs/holonomy-residue.md) and [independent review](proofs/referee-report-holonomy-residue.md).
+
+### One algebra and two disk turns
+
+**Theorem 2b.** Choose once and for all the algebra of restrictions
+to the closed unit disk of functions analytic near that disk. Fix
+the two clockwise tenfold disk turns about $-1,1$ at radius $2$.
+For each path choose a positive integer $N$ with $|\gamma(t)/N|<1/2$
+throughout. For each lift, the following test succeeds at **every
+sufficiently small** positive $\delta$. A successful test for any such
+$N$ and any $0<\delta\le1/8$ implies a lift.
+
+Cover time by finitely many relatively open sets $U_i$. Each carries
+one algebra element $a_i$ and a positive word $W_i$ valid at zero
+at radius $7/4$, with unrestricted action $u\mapsto u+c_i$.
+Put $u_i(z)=z/N-c_i$. Require $|u_i(\gamma(t))|<\delta$ on $U_i$
+and read $\chi_{u_i(z)/\delta}(a_i)$ on the disk $|u_i(z)|<\delta$.
+Every patch active at an endpoint must give the prescribed germ.
+If two time sets meet, compare readings on the entire open intersection,
+using $W_j^{-1}W_i$ on the physical displacement $u_i(z)$ before
+dividing by $\delta$ for the second reading.
+
+Why do these words suffice? Translation centres are dense in the
+half-unit ball. A uniform margin for the original representatives
+comes from compactness of the graph of $t\mapsto\gamma(t)/N$.
+Choose centres within $\delta/2$ of the scaled path, so the new closed
+disks fit inside the old charts for small $\delta$. Every prefix of
+a word preserves distances in its unrestricted action. Consequently
+on the closed lens $|u_i(z)|,|u_j(z)|\le\delta$ the actual turns carry
+$u_i(z)$ to $u_j(z)$ with all letter tests at most $15/8<2$.
+Each inverse letter expands into nine forward turns.
+
+On a loop the time cover connects the endpoint patches by a chain
+of simultaneous overlaps. Closing this chain to the starting frame
+gives the identity permutation on the whole plane. Strict legality
+holds on each transition's own lens. The last and first readings
+can still disagree there. For $(z-1)\sqrt z$ based at one both visits
+give zero, yet the derivatives are opposite. The words change frames
+while the patch elements retain the branch.
+[Word atlas proof](proofs/holonomy-word-atlas.md) ·
+[Independent review](proofs/referee-report-atlas-oblique.md)
 
 ### Rational polynomial approximations
 
@@ -468,9 +510,10 @@ cannot supply the spectral direct sum law.
 
 ## Questions left by the proofs
 
-1. Can either path criterion be made effective for a specified class
+1. Can the path criteria be made effective for a specified class
    of paths and input functions? For residue charts, a differential
    equation may determine all overlap jets from finitely many values.
+   For the word atlas, bound word length as $\delta$ shrinks.
    For polynomial approximations, seek certified convergence bounds.
 2. Which inverse surfaces arise by gluing the two cyclic quotient charts
    along their lens? Theorem 4 determines the action for one chart.

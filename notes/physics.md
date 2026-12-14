@@ -12,6 +12,9 @@ precision, and exact finite localization forces algebraicity. On a
 critical chord the order of six returns distinguishes two paths with
 identical total transport. Their records give a quantum memory with an
 exactly computable loss of coherence beyond its erasure threshold.
+For independent detector vectors, complementary recovery requires
+complete rectangles of occupied pairs and orthogonal spans between
+different rectangles on each bank.
 We contrast this recovery problem with the entanglement of permutation
 wires, where a spatial cut detects the onset of infinite orbits even
 in a model with a constant energy gap. Finally we test the lifted
@@ -624,6 +627,39 @@ uniform record gives weights proportional to rectangle areas. Equal
 areas are an extra condition for flat nonzero Schmidt weights.
 [Shared and Taylor cuts](proofs/physics-rectangle.md#shared-indices-and-taylor-records) ·
 [Entropy calculation](proofs/physics-rectangle.md#entropy-of-the-record-cut)
+
+### 5.2. What if the detectors overlap?
+
+Let each bank have a finite, linearly independent family of vectors
+in a finite-dimensional complex Hilbert space. The code is the span
+of $u_a\otimes v_b$ on occupied pairs $(a,b)$. The products form a
+basis. Preparing these particular vectors isometrically from orthonormal
+inputs would also require the products to be orthonormal. In their
+coordinates, with Gram matrix $G$, a physical operator and its adjoint
+restrict to matrices $O,P$ satisfying $GP=O^*G$.
+
+**Theorem.** The two local algebras are mutual commutants exactly
+when the support satisfies the rectangle criterion of §5.1 and distinct
+rectangles have orthogonal local spans on **each** bank. Within a
+rectangle independence suffices.
+
+Indeed the diagonal test of a first label commutes with every right
+action. Its left realization must commute with each orthogonal
+projection onto the span of the first labels in a column, since the
+operator and its adjoint preserve that span. If the label is absent
+from a column the test kills that column, so the tested vector must
+be orthogonal to it. On both sides these conditions reduce the algebras
+to those of §5.1. [Proof and tests](proofs/physics-oblique.md) ·
+[Independent review](proofs/referee-report-atlas-oblique.md)
+
+The three disk inputs still fail for every independent choice of
+readouts. Even on just the two endpoints, let the right vectors be
+orthonormal and the left vectors be unit vectors $p,q$. The products
+are orthogonal, yet any nonzero left overlap breaks complementary
+recovery. A [written bound](proofs/physics-oblique.md#a-sharp-two-edge-error-bound-written-proof)
+gives the exact cost for one endpoint projector. The least possible
+maximum of the operator and adjoint errors, in operator norm on the
+code including leakage, is $|\langle p,q\rangle|/2$ for a left realization.
 
 ## 6. Lifted returns, fermions and the transition
 

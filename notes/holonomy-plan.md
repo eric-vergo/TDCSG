@@ -16,15 +16,16 @@ path or only after returning to its starting point.
    compare analytic lifts along a path and its affine image. Look for
    obstructions to matching a prescribed final germ even at a reachable
    point.
+   Reformulate analytic continuation as algebraic continuation using
+   scalar residue charts and comparisons of jets. Determine when finite
+   readings suffice for a prescribed class of functions or returns.
+   Bound the lengths of the words changing coordinates between patches.
 2. Compare loop actions on whole germs, including multivalued inverse
    branches. Identify the hypotheses under which analytic holonomy
    (the change of branch around a loop) comes from algebraic transport.
    Investigate descent through a cyclic quotient and separate equality of
    values from equality of germs.
-3. Reformulate analytic continuation as algebraic continuation using
-   scalar residue charts and comparisons of jets. Determine when finite
-   readings suffice for a prescribed class of functions or returns.
-   Extend the [tensor test](continuation-tensors.md) to phases, derive
+3. Extend the [tensor test](continuation-tensors.md) to phases, derive
    the finite sample cut formula and check the fivefold perimeter tests.
    Pursue self-contained Lean proofs of the external spectral weight,
    the two-error bound and Gaussian cut theorems, including the full sum
@@ -34,8 +35,9 @@ path or only after returning to its starting point.
    in the kernel and obtain independent review of the actual artifacts.
    Distinguish formal proofs, written arguments and open questions.
 
-Work stays on the local branch `codex/holonomy`. Use up to three
-explicitly selected GPT-6.3 Astra agents at once, including reviewers.
+Work stays on the local branch `codex/holonomy`. Use the
+[project role guide](research-agents.md#portable-goal) for assignments,
+model selection and concurrency limits.
 
 ## Mathematical status
 
@@ -47,8 +49,14 @@ explicitly selected GPT-6.3 Astra agents at once, including reviewers.
    every lift with infinitely many precision conditions. [Scalar residues
    and jets](proofs/holonomy-residue.md) characterize the same graph using
    finitely many algebraic charts, including for nonpolynomial functions.
-   Effective finite tests for special classes remain a research question.
-   [Independent review](proofs/referee-report-holonomy-residue.md)
+   [Residue review](proofs/referee-report-holonomy-residue.md).
+   The [word atlas](proofs/holonomy-word-atlas.md) uses one closed-disk
+   algebra for all paths and two fixed tenfold turns to change coordinates.
+   One integer scales the path before the endpoint germs are chosen.
+   Each lift admits all sufficiently small common patch radii.
+   A loop of frames acts trivially on the plane even when the germ changes.
+   Effective finite tests and bounds on word length remain open.
+   [Word atlas review](proofs/referee-report-atlas-oblique.md)
 2. [Holonomy](holonomy.md) gives the exact least exponent for finite
    affine returns, realizes every branch of a cyclic inverse by output
    rotation and treats observables on that disk.
