@@ -1201,6 +1201,27 @@ and the sharp raw-count error amplification $2\cdot4^{M-1}-1$.
 [Radial scan](proofs/physics-radial-scan.md) ·
 [Independent review](proofs/referee-report-radial-laminar.md)
 
+On that one-side selection the shortest-turn signed transfer has
+spectral radius one at every size. Lean gives the exact signed powers
+and the marked counts. At even size $M$, every physical period has
+signed count $M$. The written perturbation proof shows a transition
+at $|\eta|$ of order $1/M$ when each saturation edge receives the
+same extra weight $\eta$. Comparing spin lifts uses a reference path
+for each block or a coherent reference for their product.
+[Signed saturation edges](proofs/physics-signed-edge.md)
+
+In the unsigned system mark a cut after bin $B$ and subtract the
+fraction $B/M$ of the total count. Lean proves that doubling the grid
+and copying the centered weight substitutes $2z/(1-z^2)$ into the
+counting series. Substitution by its formal inverse recovers the
+coarse series. The written continuum calibration turns even moments
+of the quarter cut into special values of $L(s,\chi_{-8})$ at positive
+odd integers $s\ge3$. The auxiliary odd half-returns give the positive
+even values of $L(s,\chi_8)$. The finite measurements use exact selected
+marked returns and a radial comparison in the gap between winding bins.
+[Centered return proof](proofs/physics-dyadic-return.md) ·
+[Independent review](proofs/referee-report-dyadic-spin.md)
+
 Real detuning by moving both squared-radius parameters to $1/4-ah$
 changes the limiting cut. A change of variables puts it on the same
 triangle with an exponential weight. Complex continuation of the

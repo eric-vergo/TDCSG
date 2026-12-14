@@ -17,6 +17,7 @@ public import TDCSG.Physics.CodeBasic
 public import TDCSG.Physics.CodeLimit
 public import TDCSG.Physics.CodePatch
 public import TDCSG.Physics.CodeScale
+public import TDCSG.Physics.DyadicReturnSeries
 public import TDCSG.Physics.Entropy
 public import TDCSG.Physics.EntropyGeometry
 public import TDCSG.Physics.EntropyOrbit
@@ -50,6 +51,7 @@ public import TDCSG.Physics.RecordHolonomy
 public import TDCSG.Physics.RecordHolonomyThree
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.Seven
+public import TDCSG.Physics.SignedEdge
 public import TDCSG.Physics.SimplexAdjoint
 public import TDCSG.Physics.SimplexAdjointThree
 public import TDCSG.Physics.SimplexDetectorThree
