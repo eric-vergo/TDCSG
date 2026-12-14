@@ -276,12 +276,15 @@ autocorrelation, a pair-counting argument gives the same limit for the
 other. Diffraction existence and marked patches remain open here.
 [Defect lines and local readout](proofs/walls-penrose-defect.md)
 
-Bob Hearn's talk motivates the question of which point patterns
-the disk experiment selects. The construction here specifies the
-exterior model, observer, budget, normalization and point selection
-rule. Comparing it with the photographed overlay would require
-calibrating the scale, orientation and placement and identifying the
-observation rule. [Motivation](physics.md) · [Research questions](proofs/walls-next.md)
+Bob Hearn's observation concerns a single **interior** orbit just above
+the first critical radius. With zero as a test seed, every bounded
+crop of either tiling here occurs in that orbit after sufficient
+golden contraction, with strict words for its edges. The exterior
+observer supplies the selection rule in this section. Identifying
+the seed, scale, orientation and selection rule of the original
+overlay remains open.
+[Interior orbit](proofs/physics-single-seed.md) ·
+[Research questions](proofs/walls-next.md)
 
 ## 10. Covering radius and exposed walks
 
@@ -1943,6 +1946,39 @@ interior.
 [Decoder and regularity](proofs/walls-spin-doublet.md#the-decoder) ·
 [Area and pixel fidelity](proofs/walls-spin-resolution.md) ·
 [Independent review](proofs/referee-report-fold-resolution.md)
+
+### 33.2. A quantum reference at one pixel
+
+At order ten and $r\ge U_{10}$, fix a known active seed.
+Send an unencoded qubit and $m$ reference spins
+through the same unknown lift. The reference is independent of the
+qubit and may be internally entangled. The decoder receives the
+classical pixel label and one copy of the joint state. No register
+is lost. Its optimal guaranteed pure-state fidelity is
+$$
+F_m=\begin{cases}
+(1+\cos(\pi/(m+2)))/2 & 0\le m\le8,\\
+1 & m\ge9.
+\end{cases}
+$$
+One pixel containing a nonempty relatively open core patch suffices
+for every active seed. With countably many measurable labels and
+measurable singletons, the formula holds almost everywhere on the
+core. The lifts realizing all ten slopes in one pixel can have
+different endpoints.
+
+Group a pure reference by the number of zeros modulo ten in the
+moving frame. Let $a_j$ be the norm in class $j$. Discarding the
+joint charge while keeping the data bit preserves populations and
+multiplies both coherences by $\sum_j a_j a_{j+1}$, with cyclic
+indices. Two equatorial inputs averaged over ten lifts prove
+optimality. Finite mixtures cannot exceed the optimized guarantee
+even with the preparation label revealed. Nine spins allow equal norms in all ten classes and restore
+the identity on every matrix unit. Lean checks the charge model with
+isometric decoders and discarded finite environments. The reduction
+from the full tensor product is a written argument.
+[Charge model and proof](proofs/walls-spin-reference.md) ·
+[Independent review](proofs/referee-report-seed-reference.md)
 
 ## 34. Phase-free errors on one register
 

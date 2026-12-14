@@ -41,6 +41,9 @@ public import TDCSG.Physics.Rectangle
 public import TDCSG.Physics.RectangleApplications
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.Seven
+public import TDCSG.Physics.SingleSeed
+public import TDCSG.Physics.SingleSeedPenrose
+public import TDCSG.Physics.SingleSeedRhomb
 public import TDCSG.Physics.SpectralClock
 public import TDCSG.Physics.SpectralRoofApplications
 public import TDCSG.Physics.SpectralSpin

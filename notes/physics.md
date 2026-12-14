@@ -4,9 +4,11 @@ Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICE
 
 **Abstract.** A single fivefold orbit contains locally matched Penrose
 rhombs at four scales while the group is still finite. At the critical
-radius the orbit escapes every bounded internal window. Above it, one
-orbit contains every finite cyclotomic pattern after sufficiently many
-golden contractions. To recover more information we keep the ordered
+radius the orbit escapes every bounded internal window. Above it, the
+orbit of zero contains all corners of any bounded crop of either
+one-sided Penrose tiling after enough golden contractions. Halving
+these edge vectors rules out even one complete rhomb in the orbit of
+zero at any radius. To recover more information we keep the ordered
 disk tests. They localize any infinite-orbit critical seed to arbitrary
 precision, and exact finite localization forces algebraicity. On a
 critical chord the order of six returns distinguishes two paths with
@@ -33,9 +35,9 @@ suggests fitting Penrose tiles to a disk orbit. The
 lists *From Twisty-Puzzle Fractals to Penrose Tiles*. Hearn, Kretschmer,
 Rokicki, Streeter and Vergo also mention quasicrystals beyond criticality
 in the [Bridges paper, p. 36](https://archive.bridgesmathart.org/2023/bridges2023-29.pdf#page=8).
-We take the visual observation as motivation. We have no calibrated
-coordinates for the overlay or verified transcript of the spoken claim.
-Below we give independent, reproducible placements.
+The observation concerns the interior orbit of one point just above
+the first critical radius. The seed and calibrated overlay are unknown.
+We use zero as a test seed and specify the placement independently.
 
 Put centers at $-1,1$. A forward letter $a,b$ rotates its closed disk
 clockwise by $2\pi/n$ and fixes its exterior. Capitals denote inverses.
@@ -150,6 +152,32 @@ for all sufficiently large $k$ at any fixed $r>R$. Normalizing a connected
 Penrose patch at a vertex puts its edge vectors in $O$. The same argument
 works for incompatible patches. Increased reachability makes the arrow
 test more important.
+
+**The orbit of zero.** The local equality above also holds with $p=0$
+for every $r>R$. The five classes in $A(0)$ are disjoint. To transfer
+the result from $-E$, use translations along the critical chord taking
+zero arbitrarily close to $-E$. Conjugating by such a translation
+costs arbitrarily little extra radius. On every smaller closed ball
+about zero one common test radius $s<r$ works for all displacements
+in $M$, with a word per displacement valid wherever both endpoints
+lie in the ball.
+
+Take either [one-sided Penrose tiling](proofs/walls-tiling.md) and
+all unit rhombs meeting the closed ball of radius $L$ about zero.
+Multiply the coordinates by $2E\alpha^k$. For all sufficiently large
+$k$, the orbit of zero contains all four corners of every such tile,
+including tiles crossing the rim. At each of these scales a single
+word for each directed side works throughout the crop. The argument
+uses the bound $L+4$ on the original corners. The same construction
+works on all bounded subsets of $O$, so legality alone leaves the tile
+selection open.
+
+At **any** radius a rhomb in the
+orbit of zero with edge vectors $d$ and $\pm\zeta^j d$, $1\le j\le4$,
+has both vectors in $M$. In particular the ten vectors
+$\pm\zeta^i E\alpha^k$ cannot serve as edges for $k\ge0$.
+[Orbit and scale proof](proofs/physics-single-seed.md) ·
+[Independent review](proofs/referee-report-seed-reference.md)
 
 ### 1.3. A word read from time
 
