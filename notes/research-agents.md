@@ -19,7 +19,7 @@ the research cycle, integration and publication.
 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md), [finite Taylor records](proofs/tensor-taylor.md) and [calibrated strip recovery](proofs/tensor-strip-recovery.md) |
 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | [Quantum error correction](walls.md), stationary and moving alphabets, erasures and recovery |
 | [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) | [Regional observables](proofs/physics-holography.md), reconstructible subspaces and [positive simultaneous detectors](proofs/physics-simplex-detector.md) |
-| [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Spin transport](proofs/physics-spin.md), entanglement, renormalization and critical behavior |
+| [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Spin transport](proofs/physics-spin.md), entanglement, renormalization, [fivefold weak mixing](proofs/walls-weak-mixing.md) and critical behavior |
 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | [Arithmetic spectra](proofs/physics-spectral.md), clocks and Hilbert–Pólya tests |
 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Smoothly varying rotations, [rim coding and periodic lifts](proofs/smoothing-rim.md), singular limits and comparison with [sharp disk tests](supercritical-radii.md) |
 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Algebraicity of thresholds, [finite frame heights](proofs/critical-depth-height.md), finite isolation, [order-seven bounds](proofs/seven-frontier.md) and parameter dependence |

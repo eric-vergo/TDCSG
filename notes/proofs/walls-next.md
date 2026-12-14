@@ -218,17 +218,21 @@ The count of all short permutations may be very wasteful. Try counting
 possible preimages of one forbidden point by their frame labels instead.
 [Cut budgets](walls-portal-count.md) · [Critical square obstruction](walls-portals.md)
 
-## 12. Does the ergodic action weakly mix?
+## 12. Can escaping words fix almost every point eventually?
 
-For $r\ge S$, normalized area is the unique invariant probability on
-the disk union, and the action has no spectral gap. To test weak mixing,
-start with a finite-dimensional invariant space of square-integrable
-functions. On each open patch, take the smallest linear subspace
-containing almost all values of the vector of basis functions. Use a
-strict word to transport the subspace from a patch of minimal dimension,
-then use a countable cover to compare these subspaces almost everywhere.
-Check the argument at $r=S$, where eight open seeds have finite strict
-orbits. [Proposed argument](walls-measure-transport.md#next-question--weak-mixing)
+For $r\ge S$, the fivefold group action on normalized area is
+[weakly mixing](walls-weak-mixing.md) and has
+[no spectral gap](walls-golden-modes.md). This includes $r=S$, where
+the eight exceptional strict seeds form a null set.
+
+Look for a sequence of distinct disk group elements whose moved sets
+have positive, summable probabilities. Almost every point would then
+be fixed by all but finitely many elements of the sequence. In
+particular the correlations of a nonzero mean-zero bounded function
+with its own pullbacks would return to its squared norm along this
+sequence. Can one prove this throughout the weak mixing range?
+A long word alone does not certify escape from finite subsets of the
+group. Test for distinct actions on positive-area patches.
 
 The fivefold quarter-target problem has reciprocal bounds. For
 $0<\varepsilon\le 1/4$ and $r\ge\sqrt{24-11\varphi}$, the shortest signed

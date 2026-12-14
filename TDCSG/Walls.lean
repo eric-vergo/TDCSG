@@ -210,6 +210,8 @@ public import TDCSG.Walls.UniformAccessSeparation
 public import TDCSG.Walls.UniformSeparation
 public import TDCSG.Walls.Visible
 public import TDCSG.Walls.WaveIntegrals
+public import TDCSG.Walls.WeakMixing
+public import TDCSG.Walls.WeakMixingSpan
 public import TDCSG.Walls.WindowGauge
 public import TDCSG.Walls.WindowLimit
 public import TDCSG.Walls.WindowPattern
