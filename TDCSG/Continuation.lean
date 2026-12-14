@@ -56,6 +56,7 @@ public import TDCSG.Continuation.GermSpace
 public import TDCSG.Continuation.GermTaylor
 public import TDCSG.Continuation.Holonomy
 public import TDCSG.Continuation.HolonomyExtension
+public import TDCSG.Continuation.LoopGrowth
 public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.Parameter
 public import TDCSG.Continuation.ParameterDisks

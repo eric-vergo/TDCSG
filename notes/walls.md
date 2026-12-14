@@ -1973,8 +1973,9 @@ joint charge while keeping the data bit preserves populations and
 multiplies both coherences by $\sum_j a_j a_{j+1}$, with cyclic
 indices. Two equatorial inputs averaged over ten lifts prove
 optimality. Finite mixtures cannot exceed the optimized guarantee
-even with the preparation label revealed. Nine spins allow equal norms in all ten classes and restore
-the identity on every matrix unit. Lean checks the charge model with
+even with the preparation label revealed. Nine spins allow equal norms
+in all ten classes and restore the identity on every matrix unit.
+Lean checks the charge model with
 isometric decoders and discarded finite environments. The reduction
 from the full tensor product is a written argument.
 [Charge model and proof](proofs/walls-spin-reference.md) ·

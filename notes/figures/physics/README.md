@@ -1,4 +1,4 @@
-# Disk orbits in nine paired plates
+# Disk orbits in ten paired plates
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -191,11 +191,25 @@ original point is strictly within $r$ of that same center.
 The [formal proof](../../../TDCSG/Physics/HiddenExterior.lean) uses
 angular bounds and covers every $r\ge R$.
 
+## 10. Two closed loops and the seventh power
+
+![Two counterclockwise fivefold loops, their seventh powers and the action on primitive fifth roots](10-orbit-determinants.svg)
+
+The circles meet at the common start at zero. Five inverse turns
+trace either loop. After a marker of exponent three, the binary
+digit one and the ternary digit zero both make exponent seven.
+The distinguished history has 35 letters in binary, and 70 in
+ternary because its initial reading is the concatenation of both
+loops. On fifth roots exponent seven multiplies residues by two.
+The [loop proof](../../proofs/holonomy-loop-growth.md) verifies
+legality and the power and clock laws. The [determinant guide](../../proofs/physics-orbit-determinants.md)
+explains the separate role of the relative spin and the finite factors.
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
 [generator](../../../scripts/PhysicsPlates.lean) imports only `Std` and
-writes the fourteen SVGs here. It reads the rhomb witness table and the
+writes the fourteen SVGs for plates 1–9, including the fan overlays. It reads the rhomb witness table and the
 order-seven certificate directly, so keep their relative paths intact.
 
 ```sh
@@ -208,3 +222,13 @@ Compare the two middle rows of plate 1, the last two tight contacts in
 plate 4 and the two peak indices in plate 7 with the run. A clean diff
 checks regeneration on the same toolchain and platform. Neither the
 image nor a clean diff substitutes for the individual Lean proofs.
+
+Plate 10 is a standalone diagram. Reproduce the data it illustrates
+with the separate exact experiment, which writes no SVG files. The
+expected results are 22,224 pointed paths and 3,504 primitive cycles
+in binary, and 16,004 pointed paths and 3,556 primitive cycles in
+ternary, with the respective weight cutoffs 256 and 81.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/OrbitDeterminants.lean
+```

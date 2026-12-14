@@ -508,6 +508,25 @@ shared tensor. The unrestricted spectral bound for different wire
 products is an external result. The integrated cut rank by itself
 cannot supply the spectral direct sum law.
 
+## 8. Two closed disk loops and a clock from history growth
+
+At order five the left and right full counterclockwise turns from
+zero are strict at each $r>1$. Each has five inverse letters and
+returns the point and its affine frame. Their paths wind about
+different punctures and assign independent circle multipliers to the
+normalized germ $(1+z)^\alpha(1-z)^\beta$. Specifying the arc
+interpolation supplies this winding interpretation.
+
+A separate choice of substitutions on these histories makes one
+marked block replace its distinguished history by its literal $n$th
+power. Both the length ratio and the power on the phase are then $n$.
+The binary and ternary block systems each enumerate $n\ge2$ exactly
+once. A root exponent is multiplied by $n$ modulo its order. On
+$w^q=z$, ordinary continuation along a loop translates every exponent
+by its winding modulo $q$. The [formal word and clock results](proofs/holonomy-loop-growth.md)
+and [written continuation of the signed series](proofs/physics-orbit-determinants.md#4-continuing-the-regularized-series)
+use these as distinct operations.
+
 ## Questions left by the proofs
 
 1. Can the path criteria be made effective for a specified class

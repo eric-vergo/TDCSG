@@ -910,6 +910,30 @@ trace formula. [Sutherland's verification page](https://math.mit.edu/~drew/erh/)
 concerns separate formal challenge statements. No such development
 is imported here. These tests establish no conclusion about RH.
 
+### 7.4. Two signed orbit determinants
+
+The positive logistic rim supplies the binary strip paths and the
+ternary full-layer paths. Their signs compare each traversed rotation
+lift to the shortest lift of the same planar rotation. A chosen
+substitution converts the labels into two sharp fivefold loop
+histories. One marked block stretches the distinguished history by
+$n$ and raises its phase to the $n$th power. The exact stretch gives
+clock time $\log n$ and the finite torsion action gives a character
+reading. The legal words, integer enumeration, letter stretch and
+power law are [Lean theorems](proofs/holonomy-loop-growth.md).
+
+For base $b=2$ or $3$ the written signed primitive product per side
+is $(1-b^{1-s})L(s,\chi)\det(I-b^{-s}P_b)/(1-b^{-s})$, where $P_b$
+maps each residue basis vector to its $b$-multiple modulo the
+character modulus. The full product squares this expression. In the
+full layer opposite signs cancel in the pointed trace before passing
+to primitive cycles. Dividing away the known elementary factors
+recovers the same continued scalar series from both bases. A signed
+modulus-three readout gives an off-line zero, and the operator kernel
+test depends on the sequence norm. The [written proof and controls](proofs/physics-orbit-determinants.md)
+and [exact finite experiment](../scripts/OrbitDeterminants.lean)
+address different parts of that construction.
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
