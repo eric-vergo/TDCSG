@@ -989,6 +989,24 @@ $1/2<\Re s<1$ follows from an external theorem of Saias and Weingartner.
 [Independent review](proofs/referee-report-phase-sectors.md) ·
 [External zero theorem](https://arxiv.org/pdf/0807.0783)
 
+### 7.6. What survives erasing the unit control?
+
+Keep only the residue register of the phase preparation above. At modulus six
+a qubit encoded at residues $1,2$ can be recovered exactly. The two possible
+unit branches use the pairs $(1,2)$ and $(5,4)$. A decoder maps each pair
+to the same two logical outputs with a common syndrome for that branch.
+It preserves the off-diagonal matrix units and coherence with an arbitrary
+untouched reference. Every nonzero input has two squared Schmidt weights
+equal to $1/2$.
+
+At modulus $q>0$, a character of conductor $f$ supplies a sector of
+dimension $\tau(q/f)$, with $\tau$ the number of positive divisors.
+For prescribed squared Schmidt weights the smallest dimension among the
+positive-weight sectors sets the exact code capacity. Requiring full rank
+gives capacity two when $q\equiv2\pmod4$ and one otherwise.
+[Phase code and capacity](proofs/physics-phase-code.md) ·
+[Independent review](proofs/referee-report-phase-code-projections.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)

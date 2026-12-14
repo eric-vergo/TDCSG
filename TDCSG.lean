@@ -168,6 +168,8 @@ public import TDCSG.CriticalRadius.PreferredTripod
 public import TDCSG.CriticalRadius.PrefixThresholdEquivalence
 public import TDCSG.CriticalRadius.PrimePotential
 public import TDCSG.CriticalRadius.ProjectedBarriers
+public import TDCSG.CriticalRadius.ProjectionHeight
+public import TDCSG.CriticalRadius.ProjectionHeightExamples
 public import TDCSG.CriticalRadius.PrunedSlices
 public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.QuarticCosets

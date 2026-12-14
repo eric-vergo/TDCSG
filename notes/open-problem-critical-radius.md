@@ -59,6 +59,24 @@ Along any word, the composite of the rotations actually applied to a point is a 
 
 Computed evidence: for $n=5$ the internal hull of orbits at $r^2=r_c^2-\delta$ is a round disk of radius $\approx6.49/\delta$, filled only in a fractal part. The full-plane group $\Gamma=\langle A,B\rangle\subset\mu_n\ltimes\mathbb Z[\zeta]$ is non-discrete exactly when $n\notin\{2,3,4,6\}$, and it then contains arbitrarily small translations (refereed proof). $GG_n(r)$ is its cut-down to two disks: $GG_n(r)z\subseteq\Gamma z\cap(D_L\cup D_R)$. The units $\varphi^{3}$ ($n=5,10$), $1+\sqrt2$, $2+\sqrt3$ contract one coordinate and expand the other, and govern the observed self-similarity.
 
+### Finite witnesses for mixed orders
+
+For orders $m,n\ge3$ with $N=\operatorname{lcm}(m,n)$ equal to five or
+at least seven, use one common closed radius. The least radius $R_k$
+at which a seed reaches $k+2$ distinct affine frames is attained.
+Each $R_k^2$ belongs to the $N$th cyclotomic field. The sequence is
+nondecreasing and converges to the first infinite-orbit radius. A minimum witness needs at most
+$k+1$ disk tests. Distinct frames can agree at the seed, so these
+thresholds count affine maps.
+
+The same conjugate bounds give a calibrated real projection that
+separates the test centers and bounded-length physical word endpoints.
+For $N=5$ or $10$ the certified gap for distinct endpoints from zero
+is proportional to $L^{-2}$ at fixed radii, with $L$ a positive word-length
+bound. Algebraicity of the limiting radius remains open in general.
+[Mixed finite thresholds and projection gaps](proofs/critical-projection-height.md) ·
+[Independent review](proofs/referee-report-phase-code-projections.md)
+
 ## 3. Exact critical radii
 
 Write $r_c(n)$ for the closed form:
