@@ -9,6 +9,7 @@ public import TDCSG.Physics.AnnulusGram
 public import TDCSG.Physics.AnnulusGramEnergy
 public import TDCSG.Physics.ApproxPatch
 public import TDCSG.Physics.ApproxScale
+public import TDCSG.Physics.BlindSpectrum
 public import TDCSG.Physics.Boundary
 public import TDCSG.Physics.BoundaryExact
 public import TDCSG.Physics.Cloud

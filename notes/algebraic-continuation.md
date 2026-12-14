@@ -471,6 +471,16 @@ See [the covering lemmas](../TDCSG/Continuation/AnalyticCover.lean),
 [analytic sections](../TDCSG/Continuation/AnalyticSection.lean) and
 [the germ proofs](proofs/continuation-germs.md).
 
+A finite observation can sometimes decide liftability along an entire
+path. For the [signed interpolation](proofs/holonomy-spin-germ.md),
+an integer sample of a centred detector gives the residue at one of
+a corresponding periodic Dirichlet series, up to a known nonzero
+factor. Its germ from $\Re s>1$ lifts exactly when the sample vanishes
+or the path misses one throughout. The interpolation parameter and
+the Dirichlet variable play different roles.
+[Formula and conventions](holonomy.md#one-integer-sample-and-passage-through-one) ·
+[Independent review](proofs/referee-report-spin-blind-mark.md)
+
 ## 8. When a disk infimum is missed
 
 Here allow arbitrary angles and centers $0,1$. Use the rotations

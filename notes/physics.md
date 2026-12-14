@@ -1625,6 +1625,29 @@ continuous recovery on a dense orbit have written proofs.
 [Gaussian records and cyclic traces](proofs/physics-heat-records.md) ·
 [Independent review](proofs/referee-report-heat-records.md)
 
+### 7.12. Two pentagon laws with the same spectra
+
+On a regular pentagon prepare label $j$ with probability
+$p_j=1/5+\tan(\pi j/5)/50$, or double each label to obtain
+$q_j=p_{3j}$. These positive algebraic laws are inequivalent
+under rotations and reflections. Every coherent intensity gives
+the same spectrum for the two mixtures with origin at the
+circumcentre. In fact Lean proves equality of the characteristic
+polynomials for every common nonnegative diagonal of mode masses.
+The optical interpretation and the failure of uniform inversion
+even on rational approximations use written arguments.
+
+The phase-sensitive entry between modes one and zero separates
+the laws whenever both modes have positive mass. At the sites,
+the radial histogram around label zero misses the distinction.
+A [calibrated disk test](proofs/walls-marked-mean.md) at label one
+separates them at every $R>1$. The first law also belongs to
+the [signed interpolation](proofs/holonomy-spin-germ.md) at
+$t=-5/2$ and gain $1/10$. The opposite time gives its reflection.
+[Pentagon proof](proofs/physics-blind-spectrum.md) ·
+[Joint Lean check](../scripts/SpinMeasurement.lean) ·
+[Independent review](proofs/referee-report-spin-blind-mark.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)

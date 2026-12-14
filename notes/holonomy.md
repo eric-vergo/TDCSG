@@ -673,6 +673,33 @@ inputs.
 [Proof and examples](proofs/holonomy-thermal-cover.md) ·
 [Independent review](proofs/referee-report-cover-memory-edge.md)
 
+### One integer sample and passage through one
+
+Take a period-$N$ table $a$ with mean zero and a real gain
+$\epsilon\ne0$. Start from the uniform law plus $\epsilon$ times
+the centred point mass at zero. At each step move the deviation
+one site clockwise, from $j$ to $j-1$, and negate it. Pair the
+result with $a$ without complex conjugation. At integer $n$ this
+reads $W_a(n)=\epsilon(-1)^n a(-n)$. In the notation of the power
+cover set $d(k)=N^{-1}\sum_j a(j)E(-jk)$. The periodic Dirichlet
+series with coefficient $E(-nm)d(m)$ at $m\ge1$ has residue
+$$
+ \frac{a(-n)}{N}=\frac{W_a(n)}{N\epsilon(-1)^n}.
+$$
+Hence its path criterion in §9 uses just this one sample.
+
+The chosen entire interpolation gives the thermal kernel of $d$
+after clearing one geometric period. For a primitive character
+of conductor $N>1$, $d$ is the inverse character times $d(1)$.
+Lean proves this identification and the finite cotangent identity.
+The partial fractions and Mellin integration have a written proof.
+The [second disk](proofs/walls-marked-mean.md) can read an individual
+mass using calibrated tests on a strict orbit. Fractional times
+specify the input law.
+[Proof](proofs/holonomy-spin-germ.md) ·
+[Quartic sign test](../scripts/SpinGerm.lean) ·
+[Independent review](proofs/referee-report-spin-blind-mark.md)
+
 ### Parallel logistic readings of an alternating kernel
 
 For even block length $m$, let $p$ have degree below $m$, constant

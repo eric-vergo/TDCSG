@@ -99,6 +99,7 @@ public import TDCSG.Continuation.ReturnResolventSeries
 public import TDCSG.Continuation.ReturnResolventShifts
 public import TDCSG.Continuation.ScaleRecoveryStability
 public import TDCSG.Continuation.Seven
+public import TDCSG.Continuation.SpinGermCotangent
 public import TDCSG.Continuation.Tangent
 public import TDCSG.Continuation.TangentPath
 public import TDCSG.Continuation.TangentReflections

@@ -2288,6 +2288,28 @@ chords instead give the two signs of the quadratic character.
 [Finite tests and paths](proofs/walls-chord-observer.md) ·
 [Independent review](proofs/referee-report-capacity-observer.md)
 
+### A marked probability on a strict circle
+
+In the interior model choose order $N\ge3$ and common radius $R>1$.
+Calibrate a strict left orbit so that a right-disk flag accepts the
+first $k$ clockwise sites, $1\le k\le N/2$. Above two, use the outside
+of the right disk. On the same draw, read the flag before and after
+$k-1$ left turns. Only site zero passes both tests. Away from two a
+single test suffices. At two, $k=\lfloor N/2\rfloor$ always works,
+and a singleton works at five.
+
+For the [signed law](proofs/holonomy-spin-germ.md) at half time with
+gain $1/(2N)$, placing label $j$ at clockwise coordinate $1-aj$
+makes this probability distinguish all units $a$ modulo $N$ with
+gap at least $N^{-3}$. This needs weighted preparation and a known
+phase. For arbitrary laws, the full list of translated single-flag
+probabilities recovers all masses exactly when $k$ and $N$ are
+coprime. Six is the only order at radius two without a suitable
+width. The sharp inverse error bound and a separate single-flag
+experiment for the special law have written proofs.
+[Placement, flags and inversion](proofs/walls-marked-mean.md) ·
+[Independent review](proofs/referee-report-spin-blind-mark.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>
