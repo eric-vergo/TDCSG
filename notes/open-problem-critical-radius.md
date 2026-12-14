@@ -36,6 +36,24 @@ of such witnesses at seven remains open.
 [Direction charts](../TDCSG/CriticalRadius/PlanarRankSeven.lean) ·
 [Proof](proofs/critical-planar-rank.md#varying-tubes-at-the-first-minimum)
 
+At prime-power orders $p^{k+1}$, a scalar $P(\zeta)$ replaces a switch
+block $s\to t$ by one from $u\to v$ exactly when
+$P(1)(t-s)\equiv v-u\pmod p$, for disk labels zero and one. This
+arithmetic test allows unrestricted intermediate positions. At seven,
+a five-copy replacement of even blocks gives an infinite orbit with
+an algebraic radius budget. Every sufficiently high block boundary
+of that fixed word approaches the same offset at the same label.
+Below the longest chord at most three directions can meet this
+boundary, whereas the first switches of the substituted letters
+already use all seven. The same nested endpoints escape every fixed
+budget of tubes in the six coefficient coordinates. Other switch
+codings remain eligible for both a near-threshold substitution
+search and the tube criterion above. A scalar coding attaining $F_7$
+with multiplier in the real cubic would put $F_7^2$ in that cubic
+by the written minimum-disk argument.
+[Switch substitutions](proofs/critical-switch-substitution.md) ·
+[Independent review](proofs/referee-report-cap-substitution.md)
+
 At every equal order admitting an infinite group, the critical radius
 is the supremum of finite frame thresholds, each of which is strictly
 smaller. A witness for $k+2$ distinct affine frames needs at most $k+1$

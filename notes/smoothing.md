@@ -171,6 +171,28 @@ finite logistic words.
 [Proof and replay](proofs/smoothing-edge-recovery.md) ·
 [Independent review](proofs/referee-report-cover-memory-edge.md)
 
+### Vanishing caps and opposite signs
+
+When the rates approach each other and the faster potential contributes
+a vanishing fraction $E$ on the forward ray at the outer level, the
+support still has a Gaussian perturbation with angular width of order
+$R^{-1/2}$ and amplitude $E/(2\gamma R)$. The slow origin can be found
+from the first harmonic of evenly spaced support readings. The
+completed-turn argument gives the limit in probability for matching
+signs under the uniform passage hypotheses. For opposing signs the
+trough conclusion assumes tightness of the largest physical squared
+radius about $R^2$. A zero circle of the signed potential can make a
+positive logarithmic level test register a passage at step zero.
+
+For exact opposing exponentials, the forward support changes from one
+axis point to two reflected points at a different gap from the radial
+fold. The respective scaled thresholds tend to $2-\log 2$ and $1$.
+Lean proves the full Cartesian support criterion with equality and the
+finite frame error estimate. The radial-fold limit, quartic contact
+under exact tuning and stochastic sampling use written proofs.
+[Proof and replay](proofs/smoothing-signed-cap.md) ·
+[Independent review](proofs/referee-report-cap-substitution.md)
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common

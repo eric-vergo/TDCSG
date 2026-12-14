@@ -286,6 +286,9 @@ public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge
 public import TDCSG.CriticalRadius.SwitchPrefix
+public import TDCSG.CriticalRadius.SwitchSubstitutionBoundary
+public import TDCSG.CriticalRadius.SwitchSubstitutionSeven
+public import TDCSG.CriticalRadius.SwitchSubstitutionTubes
 public import TDCSG.CriticalRadius.SwitchWalk
 public import TDCSG.CriticalRadius.SyncCosets
 public import TDCSG.CriticalRadius.SyncGenerators
