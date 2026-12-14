@@ -1145,6 +1145,31 @@ transition between these odds coordinates for distinct centers.
 [Exterior lift and chord observer](proofs/walls-spin-odds.md) ·
 [Independent review](proofs/referee-report-thermal-spin-spectrum.md)
 
+### 6.8. How large a clock prepares the signed law?
+
+On a noncentral active clockwise orbit of odd order $N=2M+1\ge3$, choose a
+square root of each radial direction. With the first root fixed at
+one, exactly one choice puts a minus sign on every edge. This works
+even on the closed rim. The sign acts on a centred deviation.
+Evolving its nonconstant modes at the shortest angular frequencies
+and restoring the uniform law gives the probabilities
+$$
+ p_j(t)=\frac{1+\epsilon\sum_{k=1}^{N-1}
+ e^{-2\pi i jk/N}e^{i\pi(1-2k/N)t}}{N}.
+$$
+At $0<2M|\epsilon|\le1$ a fixed Hamiltonian, a pure input and a
+fixed positive measurement prepare this law for **every real time**
+within dimension $d$ exactly when $4M\le d^2$. Requiring the
+measurement to transform under a cyclic symmetry commuting with
+the Hamiltonian gives the same threshold. Mixed inputs obey the
+same lower bound. One outcome at $N+d^2$ consecutive ticks already
+forces it. The clock is additional apparatus. A disk step supplies
+the integer shift and sign.
+
+[Clock proof and fivefold returns](proofs/physics-spin-clock.md) ·
+[Lean theorem](../TDCSG/Physics/SpinClock.lean) ·
+[Independent review](proofs/referee-report-prime-clock-spectrum.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1647,6 +1672,30 @@ $t=-5/2$ and gain $1/10$. The opposite time gives its reflection.
 [Pentagon proof](proofs/physics-blind-spectrum.md) ·
 [Joint Lean check](../scripts/SpinMeasurement.lean) ·
 [Independent review](proofs/referee-report-spin-blind-mark.md)
+
+### 7.13. How much of a prime polygon can a single eigenvalue reveal?
+
+For a law on an odd prime polygon write $F_k=\sum_j w_j e^{-2\pi i jk/p}$.
+In its matrix $H_{ij}=F_{i-j}$ split the mode labels into two sets of
+size at least two. At $p\ge5$, some cross block has rank one exactly
+when the nonzero bands form a geometric progression in some unit
+order. Lean proves this criterion and the resulting spectral equality
+under common diagonal weights. Such cuts account for the pentagon
+ambiguity in §7.12.
+
+For arbitrary real probabilities, use intensities equal to the square
+roots of $2p-1$ distinct rational primes other than $p$. Suppose the
+two laws have a common nonzero eigenvalue at each reading, possibly
+a different one each time. A written argument using
+Lindemann–Weierstrass recovers the entire family of principal minors.
+They identify the law up to translation and reflection, with the
+additional unit relabelings of the exceptional progressions. The
+test needs exact data. For a planar competitor the bounds and
+hypotheses change.
+
+[Classification and sampling](proofs/physics-prime-tensor.md) ·
+[Exact finite cases](../scripts/PrimeTensor.lean) ·
+[Independent review](proofs/referee-report-prime-clock-spectrum.md)
 
 ## 8. What to verify
 

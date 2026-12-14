@@ -692,13 +692,48 @@ The chosen entire interpolation gives the thermal kernel of $d$
 after clearing one geometric period. For a primitive character
 of conductor $N>1$, $d$ is the inverse character times $d(1)$.
 Lean proves this identification and the finite cotangent identity.
-The partial fractions and Mellin integration have a written proof.
+The [paired expansion](proofs/holonomy-cotangent-spectrum.md) below
+gives its Mellin transform.
 The [second disk](proofs/walls-marked-mean.md) can read an individual
 mass using calibrated tests on a strict orbit. Fractional times
 specify the input law.
 [Proof](proofs/holonomy-spin-germ.md) ·
 [Quartic sign test](../scripts/SpinGerm.lean) ·
 [Independent review](proofs/referee-report-spin-blind-mark.md)
+
+### Two expansions of one character reading
+
+Supply a primitive character $\chi$ of conductor $N>1$ as the detector.
+At time $-iu$ for $u>0$ and nonzero gain, divide the reading by $2\epsilon\sinh(\pi u)$.
+The result is
+$$
+ S(u)=d(1)\sum_{n\ge1}\chi^{-1}(n)e^{-2\pi nu/N},\qquad
+ d(1)=N^{-1}\sum_j\chi(j)e^{-2\pi i j/N}.
+$$
+The same function is a sum with denominator $\pi(n^2+u^2)$
+and numerator $u\chi(n)$ for even characters or $-in\chi(n)$
+for odd characters. In the odd case take positive indices in order
+after pairing $n$ and $-n$. The series is conditionally convergent.
+
+With $0<\Re s<1$, integration against $u^{s-1}\,du$ gives
+$$
+ d(1)(N/(2\pi))^s\Gamma(s)L(s,\chi^{-1})
+ =
+ \begin{cases}
+ L(1-s,\chi)/(2\cos(\pi s/2)) & \chi(-1)=1,\\
+ -iL(1-s,\chi)/(2\sin(\pi s/2)) & \chi(-1)=-1.
+ \end{cases}
+$$
+Lean first proves the identity for ordinary Dirichlet partial-sum
+limits. Comparison with Mathlib's continuation then gives an entire
+identity after clearing the trigonometric denominator and multiplying
+by reciprocal gamma. The [odd clock](physics.md#68-how-large-a-clock-prepares-the-signed-law)
+prepares real-time probabilities. Imaginary time and the Mellin
+variable are analytic parameters.
+
+[Proof and bounds](proofs/holonomy-cotangent-spectrum.md) ·
+[Lean equations](../TDCSG/Continuation/CotangentSpectrumEquation.lean) ·
+[Independent review](proofs/referee-report-prime-clock-spectrum.md)
 
 ### Parallel logistic readings of an alternating kernel
 

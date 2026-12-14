@@ -481,6 +481,14 @@ the Dirichlet variable play different roles.
 [Formula and conventions](holonomy.md#one-integer-sample-and-passage-through-one) ·
 [Independent review](proofs/referee-report-spin-blind-mark.md)
 
+For an odd active disk orbit the [signed transport](proofs/physics-spin-clock.md)
+realizes the integer rule in a chosen spin frame. With a supplied
+primitive character of conductor above one, evaluate the interpolation
+on the lower imaginary ray. The [two expansions of that reading](holonomy.md#two-expansions-of-one-character-reading)
+give the Dirichlet functional equation in the open strip by ordinary
+partial sums. Its [entire form](proofs/holonomy-cotangent-spectrum.md)
+uses a separate comparison with Mathlib's continuation.
+
 ## 8. When a disk infimum is missed
 
 Here allow arbitrary angles and centers $0,1$. Use the rotations
