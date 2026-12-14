@@ -40,11 +40,15 @@ single spatial scale on the compact survivor distinguishes the
 four symbols. The proof gives $4^m$ points with disjoint dynamical
 balls for every length $m$, including $m=0$. This yields a lower
 bound of $\log 4$ per full word of $4n$ letters. Surjectivity is onto
-all one-sided sequences and gives a continuous factor. Injectivity,
-periodic lifts, hyperbolicity and exact entropy remain open for
-this subsystem. The proof uses an itinerary count for the full word
-and constructs no entropy assertion for a single letter.
-[Separated sets and entropy](../../TDCSG/Smoothing/Horseshoe.lean)
+all one-sided sequences and gives a continuous factor. Each twist
+is injective. The factor must identify distinct points, since two
+sequences that differ only in their first symbol have the same
+shifted sequence. A conjugacy to this shift is therefore impossible.
+Period-preserving lifts, hyperbolicity and exact entropy remain open
+for this subsystem. The time in the entropy bound is iteration of
+the complete word.
+[Separated sets and entropy](../../TDCSG/Smoothing/Horseshoe.lean) ·
+[Twist injectivity](../../TDCSG/Smoothing/Basic.lean)
 
 At a fixed seed the first block displacement is $o(h)$. At its rim
 the block is exactly the identity, with limiting whole turns also
@@ -136,9 +140,10 @@ warnings in the order-eight and order-twelve radius modules.
 passed 4,654 orbit-engine checks. PILean checked 16 animations with
 zero engine errors and no label gaps below three pixels.
 
-Twenty-one fresh examples using `import TDCSG` checked the actual
+Twenty-two fresh examples using `import TDCSG` checked the actual
 sharp and logistic words, the factor and entropy at width $1/100$,
-a prescribed itinerary at order seven, the separated sets,
+a prescribed itinerary at order seven, noninjectivity of the factor,
+the separated sets,
 localization, the two signs, the centre on the first rim, the
 order-one limit, the large displacement, and the fixed letter
 clock obstruction. The phase examples checked dimensions three
@@ -211,6 +216,27 @@ example {h : ℝ} (hh : 0 < h) (hsmall : h ≤ 1 / 100) :
         (TDCSG.diskRotation 5 1 1) t‖ := by
   rw [sharp_id (by decide)]
   exact large_displacement (by decide) (by norm_num) hh hsmall
+
+example {n : ℕ} {s h : ℝ} {K : Set ℂ} {π : ℂ → ℕ → Letter}
+    (hm : MapsTo (word s n h) K K) (hs : SurjOn π K univ)
+    (hp : Function.Semiconj π (word s n h) (fun w k ↦ w (k + 1))) :
+    ¬ InjOn π K := by
+  let w₀ : ℕ → Letter := fun _ ↦ (false, false)
+  let w₁ : ℕ → Letter := fun
+    | 0 => (true, false)
+    | _ + 1 => (false, false)
+  obtain ⟨x, hx, h₀⟩ := hs (mem_univ w₀)
+  obtain ⟨y, hy, h₁⟩ := hs (mem_univ w₁)
+  have hi : Function.Injective (word s n h) := by
+    unfold word twoBlocks
+    exact ((TDCSG.Smoothing.twist_injective 1 _).iterate _).comp
+      ((TDCSG.Smoothing.twist_injective 0 _).iterate _)
+  intro hj
+  have he : π (word s n h x) = π (word s n h y) := by
+    rw [hp x, hp y, h₀, h₁]
+  have hxy := hi (hj (hm hx) (hm hy) he)
+  have hb := congrArg (fun w : ℕ → Letter ↦ (w 0).1) (h₀.symm.trans (hxy ▸ h₁))
+  exact Bool.false_ne_true hb
 
 open TDCSG.Five TDCSG.Five.CollectivePhase
 

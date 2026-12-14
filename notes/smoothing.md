@@ -115,8 +115,10 @@ On that set both squared radii differ from one by at most $h\log 7$.
 The word tends to the identity at each fixed seed as $h\to0^+$.
 For every such width there is a varying seed on $[1,21/20]$ whose
 displacement is at least two. The factor gives all forward
-itineraries. Periodic lifts and uniqueness of their seeds remain
-open here.
+itineraries. Each twist is injective, while the one-sided shift
+identifies sequences differing only in their first symbol. The
+factor must identify distinct seeds. Period-preserving lifts
+remain open here.
 [Crossings and narrow-width limit](proofs/smoothing-horseshoe.md) ·
 [Independent review](proofs/referee-report-entropy-phase.md)
 
