@@ -118,13 +118,19 @@ $$
 
 The overlap and union thresholds are both algebraic and equal to $N_7$.
 At equality every closed-union orbit is dense. The first infinite-orbit
-radius $F_7$ satisfies $1.621<F_7\le1.623576155885<2<N_7$.
+radius $F_7$ satisfies $1.621<F_7\le1.6235761558844<2<N_7$.
 The lower bound traps every legal switch from a circular boundary sector
 at $r=1.621$ using 61 closed subarcs with kernel-checked integer
 certificates. For 35 subarcs, the certificate reuses a verified switch
-table by pulling seeds back through one of its affine rows. The upper bound comes from the shifted-pair construction.
+table by pulling seeds back through one of its affine rows.
+At the upper bound, [zero has an infinite orbit](../TDCSG/CriticalRadius/RestrictedCycleSeven.lean).
+An odd palindrome replaces each folded switch. Its endpoints shrink
+toward the folded image of zero while all intermediate tests fit the
+same disk. The local density argument below uses a slightly larger radius.
 The exact value and algebraicity of $F_7$ remain open.
-[Frontier certificate and bound](proofs/seven-frontier.md) ·
+[Frontier certificate](proofs/seven-frontier.md) ·
+[Palindromic replacements](proofs/critical-restricted-cycle.md) ·
+[Independent review](proofs/referee-report-restricted-cycle.md) ·
 [Order-seven classification](../TDCSG/Supercritical/SevenExact.lean) ·
 [Proof guide](proofs/supercritical-seven-exact.md)
 

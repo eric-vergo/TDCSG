@@ -213,6 +213,8 @@ public import TDCSG.CriticalRadius.RecurrentRay
 public import TDCSG.CriticalRadius.RejoinCount
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedCosets
+public import TDCSG.CriticalRadius.RestrictedCycleSeven
+public import TDCSG.CriticalRadius.RestrictedCycleTranscript
 public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.ReturnGerm

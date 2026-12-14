@@ -10,11 +10,19 @@ thresholds. The open questions concern that structure and the algebraicity of th
 critical radii.
 [Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Projected barriers](coordinate-barriers.md) · [Lean equalities for orders 8, 10 and 12](../TDCSG/CriticalRadius/Statements.lean)
 
-For order seven, Lean proves $1.621<r_c(7)\le 1.623576155885$,
+For order seven, Lean proves $1.621<r_c(7)\le 1.6235761558844$,
 strictly below the algebraic candidate from the origin-orbit sweep.
 The [lower bound](proofs/seven-frontier.md) uses a finite arc cover.
-The [upper bound](../TDCSG/Physics/Seven.lean) uses two shifted folded
-endpoints to transfer an algebraic chord and a dense coset walk.
+At the [upper endpoint](proofs/critical-restricted-cycle.md), a bridge
+between two rotated copies of one point gives an infinite orbit from
+zero. The seven odd palindromes share one boundary direction and use
+all seven directions inside. Two rounds scale even displacements by a
+positive element of the real cubic field. The written argument gives
+an algebraic enclosing radius for this walk. Its optimality is open.
+[Independent review](proofs/referee-report-restricted-cycle.md)
+
+At $1.623576155885$ the [shifted pair](../TDCSG/Physics/Seven.lean)
+also transfers an algebraic chord and a dense coset walk.
 The chord gives a walk on finitely many algebraic parallel lines. The
 dense coset walk gives an orbit closure containing an open ball of
 infinite-orbit seeds. Both the exact critical radius and its algebraicity
@@ -109,6 +117,16 @@ is proportional to $L^{-2}$ at fixed radii, with $L$ a positive word-length
 bound. Algebraicity of the limiting radius remains open in general.
 [Mixed finite thresholds and projection gaps](proofs/critical-projection-height.md) ·
 [Independent review](proofs/referee-report-phase-code-projections.md)
+
+A [sufficient test for algebraicity](proofs/critical-restricted-cycle.md#mixed-orders-and-independent-registrations)
+compares finite sets of pulled-back tests to a fixed compact model.
+For every $k$ and every positive tolerance require $k+2$ distinct
+frames supported by tests that match the convex hull of the model
+within tolerance. Each subset of at most three tests can use a
+different plane isometry. This forces the model's enclosing radius
+to be at least the first radius $F$. If it fits at $F$ and satisfies
+the [discounted cover condition](proofs/critical-restricted-cycle.md#discounted-sums-with-several-successors)
+over $\mathbb Q(\zeta_N)$, Lean puts its center and $F^2$ in that field.
 
 ### The gap to the overlap threshold
 
