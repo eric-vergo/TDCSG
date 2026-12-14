@@ -121,10 +121,12 @@ subball of that open set, so the interior survives for $H_qp$.
 Whenever the closure of the orbit of $p$ has interior at equal order
 $n>1$, a conjugated turn in $H_q$ gives at least $n$ images of $p$ for
 any distinct $q$ in the plane. This includes the fivefold and sevenfold
-closed density endpoints and radius two at equal orders $n\ge110$.
-At ten there are ten images from $U_{10}$ whenever $p$ is active, in
-particular throughout the closed union at two.
-[Cone proof](walls-pair-cone.md) · [Tenfold conjugated turns](walls-phase-ten.md)
+closed density endpoints and radius two at equal orders with $U<2$
+or $n\ge110$. At eight and twelve it also applies from active sites
+for $r>U$. At ten there are ten images from $U_{10}$ whenever $p$ is
+active.
+[Cone proof](walls-pair-cone.md) · [Annulus separation](walls-spin-kl-annulus.md) ·
+[Tenfold conjugated turns](walls-phase-ten.md)
 
 Can the tenfold bound be lowered to two? A test is to replace the
 common shift by a legal path leaving enough room for the final midpoint
@@ -148,8 +150,9 @@ $k(k-1)>n d(d-1)$ when $k$ sites support $d\ge2$ orthonormal columns and
 each off-site stabilizer orbit has at least $n>1$ images. The strict
 bound requires at least six sites for a qubit at order ten from radius
 two in the closed union. The same bound holds from $U_{10}$ for a list
-of active sites.
-[Support bound](walls-suborbit.md) · [Independent review](referee-report-walls-suborbit.md)
+of active sites. For an active list above $U$, the corresponding minimum
+is five sites at eight and six at twelve.
+[Support bound](walls-suborbit.md) · [Annulus review](referee-report-supercritical-annulus.md)
 
 For arbitrary square-summable columns, the infinite-suborbit hypothesis
 forces exact scalar compression of each site projection. A single net

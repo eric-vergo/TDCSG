@@ -6,6 +6,15 @@ module
 
 public import TDCSG.Supercritical.ActiveCore
 public import TDCSG.Supercritical.ActiveCoreDensity
+public import TDCSG.Supercritical.AnnulusAngles
+public import TDCSG.Supercritical.AnnulusBounds
+public import TDCSG.Supercritical.AnnulusChord
+public import TDCSG.Supercritical.AnnulusDensity
+public import TDCSG.Supercritical.AnnulusFrontier
+public import TDCSG.Supercritical.AnnulusGeometry
+public import TDCSG.Supercritical.AnnulusStrict
+public import TDCSG.Supercritical.AnnulusTransfer
+public import TDCSG.Supercritical.AnnulusTurn
 public import TDCSG.Supercritical.Basic
 public import TDCSG.Supercritical.ChordGeometry
 public import TDCSG.Supercritical.ContractionAngle

@@ -159,6 +159,7 @@ public import TDCSG.Walls.RhombRadius
 public import TDCSG.Walls.RhombStar
 public import TDCSG.Walls.SingleExcitation
 public import TDCSG.Walls.SpinKL
+public import TDCSG.Walls.SpinKLAnnulus
 public import TDCSG.Walls.SpinKLBasic
 public import TDCSG.Walls.SpinKLSign
 public import TDCSG.Walls.SpinSites

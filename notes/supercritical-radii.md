@@ -18,6 +18,10 @@ At order ten every active orbit is dense in the active core from the
 overlap threshold onward, and every union orbit is dense from radius two
 onward, including both endpoints.
 [Order ten](#the-order-ten-density-endpoints)
+For every admissible pair with overlap threshold $U<2$, closed-union
+density starts at two, including equality. This covers orders eight
+and twelve and also unequal orders.
+[The radius-two endpoint](#density-from-the-two-annuli)
 
 ## Four questions, three choices of seed
 
@@ -260,12 +264,11 @@ for universal infinitude on the closed overlap at equal order $n$.
 | 12 | $\sqrt{40-22\sqrt3}$ | $\sqrt{44-24\sqrt3}$ |
 
 Each row satisfies $F_n<U_n<2$. Universal infinitude on the closed
-union begins at $T_n=2$, and every union orbit is dense at every
-larger radius. The two density infima also equal two. At order ten
-density holds at two itself. This endpoint remains open at eight and
-twelve. All five thresholds
-in each row are algebraic over $\mathbb Q$.
-[Small-order threshold theorems](../TDCSG/Supercritical/SmallOrderAlgebraicity.lean)
+union, existence of a dense orbit there and density of every union orbit
+all begin at $T_n=2$, including equality. All five thresholds in each
+row are algebraic over $\mathbb Q$.
+[Small-order threshold theorems](../TDCSG/Supercritical/SmallOrderAlgebraicity.lean) ·
+[Attained density](../TDCSG/Supercritical/AnnulusDensity.lean)
 
 The upper proofs reduce any hypothetical finite overlap orbit to a
 first-quadrant point of minimum norm among its overlap points, allowing
@@ -296,6 +299,25 @@ The trap proof applies below each radical. At the radical an additional
 switch reaches the opposite disk rim. The covers prove universal
 infinitude on the closed overlap at each contact radius.
 [Polygon traps and exact engine examples](proofs/supercritical-polygon-trap.md)
+
+## Density from the two annuli
+
+For any admissible pair with $U<2$, every orbit in the closed union is
+dense there at $r=2$. The radii where some orbit is dense and where
+every orbit is dense are both the closed ray $[2,\infty)$. At $r=2$,
+strict interior turns give dense orbits in the full closed union for
+every noncentral seed in the open union. Both centres and every point
+outside the open union have singleton strict orbits.
+
+At orders eight and twelve, every orbit from the active core $K_r$
+has closure $K_r$ for $U<r\le2$. In the same range an infinite strict
+orbit also has closure $K_r$. Above $U$, strict infinitude is equivalent
+to membership in some $K_s$ with $s<r$. The point and line transfer
+bounds include $r=U$ at these orders. The frontier argument uses
+infinitude at a smaller radius to obtain local translations, leaving
+core density at $U$ open.
+[Annulus proof guide](proofs/supercritical-annulus-density.md) ·
+[Independent review](proofs/referee-report-supercritical-annulus.md)
 
 ## The order-ten density endpoints
 
@@ -595,8 +617,9 @@ gives the distinct values $R$ and $S$ above.
 ## Open questions
 
 1. For the remaining admissible orders, does one orbit become dense at $T$
-   itself? Does every orbit? Both questions are settled for $(5,5)$, $(7,7)$, $(10,10)$ and
-   for $\min(m,n)\ge110$. The general proof gives density above $T$.
+   itself? Does every orbit? Both questions are settled for $(5,5)$,
+   $(7,7)$, every pair with $U<2$ and every pair with
+   $\min(m,n)\ge110$. The general proof gives density above $T$.
 2. What are the exact values of $U$ for the remaining pairs? The polygon
    formula gives $U$ at orders seven and eight and at equal orders
    $n\ge629$. At ten and twelve the exact values come from the first
@@ -608,8 +631,10 @@ gives the distinct values $R$ and $S$ above.
 4. What is the exact first radius $F_7$, and is it algebraic?
 5. Does every infinite orbit have closure equal to the active core at
    $U$ itself and throughout the range from $U$ to the sufficient density
-   bound? Order ten has core density for every $r\ge U_{10}$. For other
-   orders, the first further contact of the rotation
+   bound? Order ten has core density for every $r\ge U_{10}$. At
+   eight and twelve core density holds for $U<r\le2$, and density
+   extends to every larger radius. At the remaining radii, the first
+   further contact of the rotation
    polygons gives a candidate radius to test by looking for paths to a
    region of known density.
 

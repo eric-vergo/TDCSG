@@ -115,13 +115,18 @@ the closed union for admissible equal orders strictly above the
 universal infinitude threshold, and at the exact endpoints for five,
 seven and ten. At ten they also apply from $U_{10}$ provided **all**
 listed sites are active. The point-code obstruction only needs one
-active site.
+active site. The [annulus corollaries](../../TDCSG/Walls/SpinKLAnnulus.lean)
+apply throughout the closed union for $r\ge2$ whenever density is
+attained at two. They apply to active supports at eight and twelve
+for $r>U_n$.
 
 | Order | Necessary inequality for $d=2$ | Minimum allowed by this test |
 | --- | --- | --- |
 | 5 | $k(k-1)>10$ | 4 |
 | 7 | $k(k-1)>14$ | 5 |
+| 8 | $k(k-1)>16$ | 5 |
 | 10 | $k(k-1)>20$ | 6 |
+| 12 | $k(k-1)>24$ | 6 |
 
 The table gives necessary bounds on finite support. If every off-site
 suborbit is infinite, the averaging proof gives $M_q=e_qe_q^*$, which

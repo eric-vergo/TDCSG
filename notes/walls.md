@@ -1640,10 +1640,13 @@ centre and sends $q$ strictly outside that disk. If every such disk test
 transferred to $q$, the simultaneous itineraries would have finitely
 many possible displacements. Within any one displacement, replay of a
 small shift would force a bounded set to contain a nonzero translate of
-itself. At order 110 the density theorem supplies this hypothesis at
-radius two for every site in the closed union.
+itself. At admissible equal orders with $U<2$ and at every equal
+order $n\ge110$, the radius-two density theorems give this hypothesis
+throughout the closed union for every $r\ge2$. This includes the
+centres and rims. At eight and twelve the same separation holds
+for $r>U$ whenever $p$ is active, with $q$ anywhere in the plane.
 [Cone proof](proofs/walls-pair-cone.md) ·
-[Radius-two density](../TDCSG/Supercritical/LargeOverlap.lean)
+[Annulus separation](proofs/walls-spin-kl-annulus.md)
 
 ### Finite support for superposed codewords
 
@@ -1668,8 +1671,13 @@ singleton, which forces the code to contain all $k$ site states.
 
 For a qubit this gives at least four sites at the fivefold endpoint,
 five at the sevenfold endpoint and six at tenfold radius two, in each
-case throughout the closed union and for every larger radius. At ten
-the same six-site bound starts at $U_{10}$ when all sites are active.
+case throughout the closed union and for every larger radius. The
+same inequality applies from radius two for all admissible equal
+orders with attained density there. Within the active core, it gives
+at least five sites at eight and six at twelve for $r>U$, and at least
+six at ten from $U_{10}$ including equality.
+[Annulus support bounds](proofs/walls-spin-kl-annulus.md)
+
 At every admissible equal order, infinite suborbits exclude all
 square-summable codes of dimension at least two from the sufficient
 radius in [Section 34](#34-phase-free-errors-on-one-register). At ten
@@ -1812,11 +1820,13 @@ common syndrome and the same answers to all transported closed-disk
 tests, so each fixed lift has the same phase on all labels. Above $T_n$,
 two or more columns are impossible even with arbitrary square-summable
 support in the closed union. The impossibility includes $r=T_n$ at
-orders five, seven and ten. The model has an unrestricted lifted error
-word on one register, with no erasure. It tests scalar compression on
-the first moving-frame line. A two-polarization register and phase-free
-permutation errors are separate models.
+orders five, seven and ten, and at $T_n=2$ whenever closed-union density
+holds at two. The latter covers eight, twelve, every admissible equal
+order with $U_n<2$, and every $n\ge110$. The model tests exact scalar
+compression for unrestricted lifted words on one register on the first
+moving-frame line, with no erasure.
 [Exact spin threshold](proofs/walls-spin-kl.md) ·
+[Annulus spin thresholds](proofs/walls-spin-kl-annulus.md) ·
 [Phase-free support bounds](proofs/walls-suborbit.md)
 
 A transported full turn fixes the plane and supplies a sign for one
@@ -1827,10 +1837,13 @@ site whose signature is unique, orthogonality and equal mass force both
 amplitudes of a logical pair to vanish. At the first-infinite-orbit
 radius every infinite-orbit site has this property. At order ten it
 holds throughout the active core from $U_{10}$ onward, even when
-$r<2$ and codes on other sites still exist. At $T_{10}=2$ the active
-core is the entire closed union, including both centres and the rims.
+$r<2$ and codes on other sites still exist. At eight and twelve, active
+amplitudes vanish for $r>U_n$. These sitewise obstructions hold
+regardless of support elsewhere. At radius two the active core is the
+entire closed union, including both centres and the rims.
 [Signature projections](../TDCSG/Walls/SpinKLSign.lean) ·
-[Transported disk tests](proofs/walls-spin-sites.md)
+[Transported disk tests](proofs/walls-spin-sites.md) ·
+[Annulus review](proofs/referee-report-supercritical-annulus.md)
 
 For a seed in the closed union, either square root of a reachable
 frame slope occurs as a lift phase at the corresponding endpoint.

@@ -83,14 +83,15 @@ a rim of the overlap enters the opposite annulus by a power of the
 turn at that rim and then reaches the open overlap by another power.
 This includes simultaneous rim contacts.
 
-For strict orbits, infinitude is equivalent to membership of the
-seed in some $K_r$ with $r<s$. Otherwise every smaller orbit lies in
+For $s>U$, strict infinitude is equivalent to membership of the seed
+in some $K_r$ with $r<s$. Otherwise every smaller orbit lies in
 the same finite union of the two rotation orbits. Conversely, from
 such $K_r$ one reaches the open overlap at $s$ and has infinite
 orbit already at $\max(r,U)$. At $s=2$ each noncentral open-union
 point has distance $0<d<2$ to some centre. A nearest power makes
-its squared distance to the other centre at most $4-2d+d^2<4$.
-This yields the needed smaller core.
+its squared distance to the other centre at most $4-2d+d^2<4$, using $\cos(\pi/n)\ge1/2$ for the order $n$ of
+the chosen turn. The two distances after turning are both strictly
+less than two. Their maximum yields the needed smaller core.
 
 For $U<2$, the small-order comparison forces both orders to be at
 least seven, so the common bounds at two apply. Here $K_2$ is the

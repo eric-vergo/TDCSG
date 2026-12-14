@@ -10,13 +10,18 @@ radius where all orbits in the union are infinite.
 spin lifts on the first moving-frame line. At $0<r<T_n$, there are
 orthonormal columns satisfying the exact Knill–Laflamme equations for
 any alphabet that embeds into $\mathbb C$. At $r>T_n$ even two columns
-are impossible. The obstruction includes $r=T_n$ for $n=5,7,10$.
+are impossible. The obstruction includes $r=T_n$ for $n=5,7,10$
+and whenever closed-union density is attained at two.
 
 | Order | Exact range with a nontrivial code | Lean theorem |
 | --- | --- | --- |
 | Five | $0<r<2\sqrt{4-\sqrt5}$ | [existsCode_iff_five](../../TDCSG/Walls/SpinKL.lean) |
 | Seven | $0<r<\sqrt{\sec^2(\pi/7)+16\sin^2(\pi/7)}$ | [existsCode_iff_seven](../../TDCSG/Walls/SpinKL.lean) |
+| Eight | $0<r<2$ | [existsCode_iff_eight](../../TDCSG/Walls/SpinKLAnnulus.lean) |
 | Ten | $0<r<2$ | [existsCode_iff_ten](../../TDCSG/Walls/SpinKL.lean) |
+| Twelve | $0<r<2$ | [existsCode_iff_twelve](../../TDCSG/Walls/SpinKLAnnulus.lean) |
+| Admissible with $U_n<2$ | $0<r<2$ | [existsCode_iff_of_overlapSuperRadius_lt_two](../../TDCSG/Walls/SpinKLAnnulus.lean) |
+| $n\ge110$ | $0<r<2$ | [existsCode_iff_of_large_order](../../TDCSG/Walls/SpinKLAnnulus.lean) |
 
 The [general statements](../../TDCSG/Walls/SpinKL.lean) are
 **existsCode_of_lt_superRadius**, **not_existsCode_of_superRadius_lt**
@@ -104,4 +109,6 @@ specific sites even in a code using other sites. At the first
 critical radius every infinite-orbit site has this property. At
 order ten every active site already has it for
 $r\ge U_{10}=\sqrt{34-14\sqrt5}$, including the range below two where
-codes elsewhere still exist.
+codes elsewhere still exist. At eight and twelve every active site
+has zero amplitude for $r>U_n$, regardless of support elsewhere.
+[Annulus consequences](walls-spin-kl-annulus.md)
