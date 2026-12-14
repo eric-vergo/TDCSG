@@ -757,6 +757,38 @@ grow.
 [Character rows and collisions](proofs/holonomy-rational-row.md) ·
 [Independent review](proofs/referee-report-rational-zoom.md)
 
+### What the stride spectrum recovers
+
+The [one-flag experiment](proofs/physics-pulse.md) gives a table
+$P_n$ sending column $x$ to row $nx$ modulo $N$. The
+[period test](walls.md#how-many-ticks-identify-the-order) suffices
+to reconstruct these tables with an external delay reference.
+On functions of the units prescribe $T_u f(x)=f(xu)$. Among complex
+linear actions of the multiplicative monoid extending these translations,
+one uniquely maximizes the rank at every stride simultaneously.
+
+Iterate $P_n$ until the image stops shrinking. Average $T_u$ over the
+units agreeing with $n$ there. If the remaining image has $d$ sites,
+the rank is $\varphi(d)$. At $N=12$, strides two and three each give
+rank two, and their product gives rank one. On each character line
+the maximizing action supplies the inducing primitive character.
+Other extensions can discard additional lines.
+
+For any such extension $B$ and rational $0<q<1$, the unordered
+spectrum of
+$$
+ (1-q^N)^{-1}\sum_{j=1}^N q^j B_j
+$$
+determines $B$ at known $N$ in the prescribed unit labels. The
+[rational test](#one-rational-value-identifies-a-character-row)
+recovers each row. Its restriction to units identifies the line.
+Across distinct orders equal spectra require doubling an odd order,
+which always gives equality for the maximizing actions. The spectrum
+alone cannot register the physical sites.
+[Construction and measurement counts](proofs/holonomy-stable-stride.md) ·
+[Lean entry point](../TDCSG/Continuation/StableStride.lean) ·
+[Independent review](proofs/referee-report-duration-stride.md)
+
 ### Parallel logistic readings of an alternating kernel
 
 For even block length $m$, let $p$ have degree below $m$, constant

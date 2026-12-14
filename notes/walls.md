@@ -2337,6 +2337,33 @@ experiment for the special law have written proofs.
 [Placement, flags and inversion](proofs/walls-marked-mean.md) ·
 [Independent review](proofs/referee-report-spin-blind-mark.md)
 
+### How many ticks identify the order?
+
+Read the right disk before each clockwise left turn. Suppose the orbit
+avoids both rims, lies strictly inside the left disk and gives both
+bits. Its period $n$ is unknown in $3\le n\le K$, with $K\ge6$.
+Allow $t$ arbitrary wrong bits at consecutive, correctly timed ticks.
+For any fixed common radius $R>1$ other than two, the least length
+guaranteeing recovery of $n$ is
+$$
+  2K-2 \quad(t=0),\qquad
+  (2t+1)\,2\lfloor K/2\rfloor \quad(t\ge1).
+$$
+Lean proves this for arbitrary cyclic intervals of ones. A single
+marked site, or its complement above two, realizes the obstructions.
+
+At two, the width ranges from $\lfloor n/3\rfloor$ to $\lceil n/2\rceil$.
+For $K\ge8$ the sharp length is asymptotic to
+$\max(2K\sqrt t,8t)$ as $t\to\infty$ and equals $8t+7$ for $t\ge K^2$.
+These are written results building on the formal shift estimate.
+The entire phased record still needs $(2t+1)K$ bits for $t\ge1$
+at this radius. The period already determines the
+[stride tables](holonomy.md#what-the-stride-spectrum-recovers).
+Repeated hidden deletions can make adjacent orders agree forever.
+[Duration and timing proofs](proofs/walls-pulse-duration.md) ·
+[Lean theorem](../TDCSG/Walls/PulseDuration.lean) ·
+[Independent review](proofs/referee-report-duration-stride.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>

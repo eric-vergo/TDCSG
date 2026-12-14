@@ -499,6 +499,15 @@ series uses the periodic-series and Mellin arguments above.
 [The rational test](holonomy.md#one-rational-value-identifies-a-character-row) ·
 [Lean theorem](../TDCSG/Continuation/RationalRow.lean)
 
+The [stride spectrum](holonomy.md#what-the-stride-spectrum-recovers)
+uses this test on every line at once. Extend the regular unit action
+multiplicatively to all residues. One normalized, rationally weighted
+spectrum determines the extension at known modulus. Maximizing all
+ranks recovers primitive character rows, with exactly the ambiguity
+between an odd modulus and its double when the modulus is unknown.
+[Proof and hypotheses](proofs/holonomy-stable-stride.md) ·
+[Independent review](proofs/referee-report-duration-stride.md)
+
 ## 8. When a disk infimum is missed
 
 Here allow arbitrary angles and centers $0,1$. Use the rotations
