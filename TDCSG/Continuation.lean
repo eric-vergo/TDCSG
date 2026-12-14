@@ -28,6 +28,8 @@ public import TDCSG.Continuation.AttainmentTen
 public import TDCSG.Continuation.AttainmentTransfer
 public import TDCSG.Continuation.AttainmentUpper
 public import TDCSG.Continuation.AttainmentWalk
+public import TDCSG.Continuation.BranchDetector
+public import TDCSG.Continuation.BranchDetectorExamples
 public import TDCSG.Continuation.Bridge
 public import TDCSG.Continuation.BridgeAlgebra
 public import TDCSG.Continuation.BridgeCyclic

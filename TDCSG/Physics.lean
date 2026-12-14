@@ -43,6 +43,8 @@ public import TDCSG.Physics.Rectangle
 public import TDCSG.Physics.RectangleApplications
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.Seven
+public import TDCSG.Physics.SimplexAdjoint
+public import TDCSG.Physics.SimplexAdjointThree
 public import TDCSG.Physics.SimplexDetectorThree
 public import TDCSG.Physics.SingleSeed
 public import TDCSG.Physics.SingleSeedPenrose

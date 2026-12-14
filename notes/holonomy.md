@@ -545,6 +545,26 @@ the periodic readouts in the signed orbit determinant argument. The
 construction and exact examples.
 [Path theorem](../TDCSG/Continuation/PeriodicSeriesPath.lean)
 
+## 10. How well can two branch readings be distinguished?
+
+Suppose one loop carries every coordinate of a finite-dimensional
+holomorphic vector germ $f$ to the corresponding coordinate of $g$.
+For nonzero germs, any constant squared normalized Hermitian overlap on
+a neighbourhood is one. The readings then span the same line wherever
+they are nonzero near the base point. The proof builds an algebraic
+chain from the homogeneous equations transported by the original loop.
+Its Gram matrices would separate infinitely many unit vectors by a
+fixed distance if the fidelity were strictly between zero and one.
+[Proof and scope](proofs/holonomy-branch-detector.md) ·
+[Independent review](proofs/referee-report-branch-detector.md)
+
+A square-root loop changes the sign of the scalar reading and preserves
+its line. Adding a fixed reference coordinate gives distinct lines.
+The squared overlap of $(1,\sqrt z)$ and $(1,-\sqrt z)$ is
+$((1-|z|)/(1+|z|))^2$. They are therefore orthogonal on the unit
+circle, and their fidelity varies in every neighbourhood of $1$.
+[Lean examples](../TDCSG/Continuation/BranchDetectorExamples.lean)
+
 ## Questions left by the proofs
 
 1. Can the path criteria be made effective for a specified class

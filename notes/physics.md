@@ -737,6 +737,24 @@ operators summing to identity achieve $41/144$ when positivity is
 dropped. [Proof and formulas](proofs/physics-simplex-detector.md) ·
 [Independent review](proofs/referee-report-simplex-detector.md)
 
+### 5.4. Testing the selector and its adjoint
+
+On the same matched code, require both each selector and its ambient
+adjoint to pass the action test. Averaging the two maps gives symmetric
+selectors with the same error bound. Throughout $-1/k\le r\le1$, the
+least squared error is
+$$
+\frac{1}{(k+1)^2}
+\left(\frac{k^2r}{\sqrt{k+k(k-1)r}+(k-1)\sqrt{k(1-r)/(k+1)}}\right)^2.
+$$
+At three labels and $r=17/20$ this is
+$289(19-\sqrt{37})/14580$, below the $41/144$ trial error and the
+positive optimum $13/45$. Positivity raises the optimum at every
+interior nonzero overlap. With only the forward test, dual vectors
+give zero error throughout the interior.
+[Proof and examples](proofs/physics-simplex-adjoint.md) ·
+[Independent review](proofs/referee-report-branch-detector.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
