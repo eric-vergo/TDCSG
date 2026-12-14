@@ -88,7 +88,8 @@ for **each** class and every such patch.
    $D_N(r)$. The quantifier is simultaneous over all these sites.
 3. The normalized sets converge in Hausdorff distance to $K_r$.
    This convex body has the symmetries of a regular decagon.
-   The number and shape of its faces remain open.
+   For $r\ge25/8$ it is exactly a regular decagon.
+   [Exact decagon and density](walls-depth-decagon.md)
 
 **Changing patches.** For any smaller positive tolerance, a finite
 menu of translations takes each site of the patch within the tolerance
@@ -251,6 +252,12 @@ $$
 $$
 All bodies lie in the disk of radius $|1-\zeta^2|$. Nesting and these
 inclusions therefore give two-sided Hausdorff continuity.
+
+The body is the regular outer decagon at every $r\ge25/8$, and the
+outer vertices are absent when $r<\sqrt{16-3\sqrt5}$. The same body
+gives the exact leading constant for planar endpoint counts and a
+density bound for a whole Penrose tiling in an unfiltered golden zoom.
+[Decagon and Penrose density](walls-depth-decagon.md)
 
 ## Exact finite test
 

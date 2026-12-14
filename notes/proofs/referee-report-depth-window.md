@@ -104,10 +104,83 @@ a compact set of endpoint pairs. Only segments containing a nearly
 tight test can need replacing. This passes through the threshold
 from below and proves left and right continuity of the bodies for
 all $r\ge S$. These continuity and limiting-body proofs are written
-arguments. The exact body and membership on its boundary remain open.
+arguments. The exact boundary membership remains open.
 [Finiteness on circles](../../TDCSG/CriticalRadius/OrbitSphere.lean) ·
 [Strict endpoint theorem](../../TDCSG/Continuation/AttainmentExact.lean) ·
 [Written proofs](walls-depth-window.md#the-limiting-convex-body)
+
+## Decagon and Penrose density
+
+The large-radius description passes written review. The inverse
+prefix formula agrees with the repository's clockwise forward turns.
+A clockwise letter increases the exponent of the inverse slope.
+The edge increments on the proposed block are $A,A,-D,B,B,-D$
+when the repetition count is one. For repetition count two, each
+two-edge excursion is repeated. Return to slope one makes the final
+forward displacement the negative of the inverse translation part.
+Boundedness of the physical return parameter fixes the average
+repetition count at $\varphi$. Conjugating its increment and dividing
+by the signed letter count gives the outer-vertex velocity.
+[Signed letter definitions](../../TDCSG/CriticalRadius/Basic.lean) ·
+[Word blocks and velocity](walls-depth-decagon.md#a-vertex-with-strict-tests)
+
+I independently recomputed all 32 pulled test centres at the four
+branch endpoints with exact rational interval arithmetic. The four
+squared maxima have certified upper bounds 9.660148445, 9.664181165,
+9.611214892 and 9.115234619, in this order. The upper endpoints are
+largest at letters 5, 5, 6 and 6 in the respective blocks. The Lean
+script proves the root enclosures and checks the rational
+comparisons with kernel reduction. It prints the same four bounds
+as integers scaled by $10^9$. The real part of $\zeta^2$ is
+$-\varphi/2$. A tighter intermediate interval
+$[0.80901699,0.809017]$ for its absolute value justifies the stated
+imaginary-part enclosure. Convexity in the initial $s$ extends the
+estimates from the four branch endpoints. The common margin permits
+a fixed strict translation from zero to a seed near $w$ and the
+reverse word on sufficiently close returns. I ran
+`GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/DepthDecagon.lean`
+on the resulting script. This check concerns the finite inequalities.
+The connection from the interval trace to the disk words, the limiting
+argument and the shape theorems are written proofs.
+[Exact interval script](../../scripts/DepthDecagon.lean)
+
+The outer bound follows from the two signed triples in the
+physical-kernel polytope. They project in the same ten directions,
+with denominators $2+\tau$ and $2+\varphi$. The first triple supplies
+the outer radius $1.624598481\ldots$ and the unique preimage of a
+chosen vertex. In the obstruction proof this uniqueness makes all
+but $o(N)$ letters follow the three designated slope edges with
+their prescribed signs. Two middle crossings in a good run test
+centres separated by $2|kA-1|$. At $k=2$ the squared half-distance is
+$16-3\sqrt5$. Below its square root, at most one round trip on the
+$A$ edge can lie between those crossings. Bounded inverse-prefix
+translations handle the ends of short or interrupted runs. The
+required limiting edge ratio $\varphi$ contradicts this bound.
+The saturation radius is in
+$[\sqrt{16-3\sqrt5},25/8]$. The proof applies to the identified outer
+decagon. The shape of smaller bodies can still vary.
+[Upper bound](walls-depth-decagon.md#an-upper-bound-from-signed-turns) ·
+[Obstruction](walls-depth-decagon.md#a-lower-bound-on-decagon-saturation)
+
+The Penrose comparison takes the local limit first, then planar
+density. For each putative rhomb all four vertices occur jointly
+in a sufficiently late golden-zoom crop, which licenses the
+finite-depth rhomb obstruction. Units preserve the translation
+module, so the whole embedded tiling is in one class. Each Penrose
+layer lies on an index-five subcoset of $dO$ while the full depth
+cloud has five $M$ classes. This accounts for the denominator $25J$
+with $J=[M:dO]$. The sum of the four window areas is $\sqrt5$ times
+the area of their convex hull. Boundary choices in the local
+limit have density zero, by the Jordan collar count. For $J=1$
+the unit angles are multiples of $\pi/5$, and the forced orientation
+agrees with the depth decagon because $E^\star=\zeta^2D^\star$.
+The exact supremum lies in the interval
+$[0.080901699\ldots,0.089442719\ldots]$ in general and reaches its
+upper endpoint for $r\ge25/8$. This conclusion gives a density
+test for complete four-window tilings. It leaves the exact boundary
+readout and finite-crop selection open.
+[Golden zoom and density](walls-depth-decagon.md#golden-zoom-and-a-density-constant) ·
+[Penrose fraction](walls-depth-decagon.md#the-fraction-belonging-to-a-penrose-tiling)
 
 ## Exact computation
 

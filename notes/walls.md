@@ -884,8 +884,12 @@ A written argument gives the normalized internal sets a common
 limiting convex body with decagonal symmetries at every radius of
 left continuity, including every radius from the fivefold all-orbits
 threshold. Every compact subset of its interior eventually fills in
-each affine class. The exact boundary rule and the shape of the
-body remain open. [Limiting convex body](proofs/walls-depth-window.md#the-limiting-convex-body)
+each affine class. For $r\ge25/8$ the body is a regular decagon.
+In this range the supremum fraction of unfiltered golden-zoom
+points belonging to an embedded whole four-window Penrose tiling
+is $1/(5\sqrt5)$. The exact boundary rule remains open.
+[Limiting convex body](proofs/walls-depth-window.md#the-limiting-convex-body) ·
+[Exact decagon and Penrose density](proofs/walls-depth-decagon.md)
 
 ## 21. Bounded turns on arbitrary vertex assignments
 
