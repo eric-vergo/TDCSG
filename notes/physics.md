@@ -831,7 +831,7 @@ and radius. A thermodynamic phase transition for one fixed local model
 would require further structure. The lift in §6.1 supplies no
 anticommutation relations by itself.
 
-## 7. Three tests for a spectral interpretation of primes
+## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
 the nontrivial zeta zeros. Self-adjointness alone says little about
@@ -966,6 +966,28 @@ modulus-three readout gives an off-line zero, and the operator kernel
 test depends on the sequence norm. The [written proof and controls](proofs/physics-orbit-determinants.md)
 and [exact finite experiment](../scripts/OrbitDeterminants.lean)
 address different parts of that construction.
+
+### 7.5. Which phase readings give one Dirichlet L-function?
+
+For a nonzero period-$q$ readout $a$, use the table $A_{u,n}=a(un)$.
+The rows run over units modulo $q$ and the columns run over all residues.
+This is the amplitude table obtained by applying the inverse unit
+permutation controlled by a uniform register and normalizing $a$. It has
+rank one exactly when the periodic Dirichlet series is a finite ordinary
+Dirichlet polynomial times a Dirichlet L-function. Its unit character
+determines a primitive character of conductor $f$, and the polynomial
+coefficients are uniquely supported on the divisors of $q/f$.
+
+In general the rank counts the contributing primitive blocks. Their
+relative squared norms are the eigenvalues of the reduced unit register.
+With $a(1)=1$, taking every residue as a row instead tests complete
+multiplicativity. The readout $1-2[3\mid n]$ has unit rank one and fails
+that stronger test. Its zero at $\log 2/\log 3$ comes from the polynomial
+factor. For rank above one, the zero count in a fixed strip inside
+$1/2<\Re s<1$ follows from an external theorem of Saias and Weingartner.
+[Formal rank and product tests](proofs/physics-phase-sector.md) ·
+[Independent review](proofs/referee-report-phase-sectors.md) ·
+[External zero theorem](https://arxiv.org/pdf/0807.0783)
 
 ## 8. What to verify
 
