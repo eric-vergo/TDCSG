@@ -47,14 +47,24 @@ theorem strict_dense_leftCenter_of_superRadius_lt (hn : Admissible n n)
     (hr : superRadius n n < r) : closedUnion r ⊆ closure (strictOrbit n r leftCenter) :=
   strict_dense_of_superRadius_lt hn hr (.inl (mem_ball_self (by linarith [two_le_superRadius hn])))
 
+/-- Above the threshold a conjugated turn can cycle either site while fixing the other. -/
+theorem exists_conjugate_cycle_of_superRadius_lt (hn : Admissible n n)
+    (hr : superRadius n n < r)
+    (hp : p ∈ closedUnion r) (hq : q ∈ closedUnion r) (hne : p ≠ q) :
+    ∃ g : GG n n r r, IsConjugateTurn g ∧ g.val q = q ∧ g.val p ≠ p ∧
+      Function.Injective (fun i : Fin n ↦ (g ^ i.val).val p) :=
+  exists_conjugate_cycle_of_dense (by linarith [hn.left_le])
+    (by linarith [two_le_superRadius hn]) ((allDense_of_superRadius_lt hn hr).2 p hp)
+    (strict_dense_leftCenter_of_superRadius_lt hn hr) hq hne
+
 /-- Comparable point stabilizers separate all sites in the closed union
 strictly above the supercritical threshold. -/
 theorem eq_of_stabilizer_inclusion_of_superRadius_lt (hn : Admissible n n)
     (hr : superRadius n n < r) (hp : p ∈ closedUnion r) (hq : q ∈ closedUnion r)
-    (h : ∀ g : GG n n r r, g.val q = q → g.val p = p) : p = q :=
-  eq_of_stabilizer_inclusion_of_dense (by linarith [hn.left_le])
-    (by linarith [two_le_superRadius hn]) ((allDense_of_superRadius_lt hn hr).2 p hp)
-    (strict_dense_leftCenter_of_superRadius_lt hn hr) hq h
+    (h : ∀ g : GG n n r r, g.val q = q → g.val p = p) : p = q := by
+  by_contra hne
+  obtain ⟨g, -, hg, hm, -⟩ := exists_conjugate_cycle_of_superRadius_lt hn hr hp hq hne
+  exact hm (h g hg)
 
 private theorem center_notMem_necklace (hn : 5 ≤ n) :
     leftCenter ∉ necklaceLeft n ∪ Neg.neg '' necklaceLeft n := by
@@ -93,19 +103,37 @@ theorem strict_dense_leftCenter_seven (hr : necklaceRadius 7 ≤ r) :
       (seven_exceptional_set.subset ⟨hp, fun he ↦ h he.ge⟩)
   · exact strict_dense_leftCenter_of_superRadius_lt seven_admissible (superRadius_seven.trans_lt hr)
 
+/-- At and above the fivefold endpoint a single conjugated turn gives five images. -/
+theorem exists_conjugate_cycle_five (hr : necklaceRadius 5 ≤ r)
+    (hp : p ∈ closedUnion r) (hq : q ∈ closedUnion r) (hne : p ≠ q) :
+    ∃ g : GG 5 5 r r, IsConjugateTurn g ∧ g.val q = q ∧ g.val p ≠ p ∧
+      Function.Injective (fun i : Fin 5 ↦ (g ^ i.val).val p) :=
+  exists_conjugate_cycle_of_dense (by decide) (by linarith [two_lt_necklaceRadius_five])
+    ((allDense_necklaceRadius_five.mono_radius (by decide) (by decide) (by decide)
+      two_lt_necklaceRadius_five.le hr).2 p hp) (strict_dense_leftCenter_five hr) hq hne
+
 /-- Separation holds also at the exact order-five endpoint. -/
 theorem eq_of_stabilizer_inclusion_five (hr : necklaceRadius 5 ≤ r) (hp : p ∈ closedUnion r)
-    (hq : q ∈ closedUnion r) (h : ∀ g : GG 5 5 r r, g.val q = q → g.val p = p) : p = q :=
-  eq_of_stabilizer_inclusion_of_dense (by decide) (by linarith [two_lt_necklaceRadius_five])
-    ((allDense_necklaceRadius_five.mono_radius (by decide) (by decide) (by decide)
-      two_lt_necklaceRadius_five.le hr).2 p hp) (strict_dense_leftCenter_five hr) hq h
+    (hq : q ∈ closedUnion r) (h : ∀ g : GG 5 5 r r, g.val q = q → g.val p = p) : p = q := by
+  by_contra hne
+  obtain ⟨g, -, hg, hm, -⟩ := exists_conjugate_cycle_five hr hp hq hne
+  exact hm (h g hg)
+
+/-- At and above the sevenfold endpoint a single conjugated turn gives seven images. -/
+theorem exists_conjugate_cycle_seven (hr : necklaceRadius 7 ≤ r)
+    (hp : p ∈ closedUnion r) (hq : q ∈ closedUnion r) (hne : p ≠ q) :
+    ∃ g : GG 7 7 r r, IsConjugateTurn g ∧ g.val q = q ∧ g.val p ≠ p ∧
+      Function.Injective (fun i : Fin 7 ↦ (g ^ i.val).val p) :=
+  exists_conjugate_cycle_of_dense (by decide) (by linarith [two_lt_necklaceRadius_seven])
+    ((allDense_necklaceRadius_seven.mono_radius (by decide) (by decide) (by decide)
+      two_lt_necklaceRadius_seven.le hr).2 p hp) (strict_dense_leftCenter_seven hr) hq hne
 
 /-- Separation holds also at the exact order-seven endpoint. -/
 theorem eq_of_stabilizer_inclusion_seven (hr : necklaceRadius 7 ≤ r) (hp : p ∈ closedUnion r)
-    (hq : q ∈ closedUnion r) (h : ∀ g : GG 7 7 r r, g.val q = q → g.val p = p) : p = q :=
-  eq_of_stabilizer_inclusion_of_dense (by decide) (by linarith [two_lt_necklaceRadius_seven])
-    ((allDense_necklaceRadius_seven.mono_radius (by decide) (by decide) (by decide)
-      two_lt_necklaceRadius_seven.le hr).2 p hp) (strict_dense_leftCenter_seven hr) hq h
+    (hq : q ∈ closedUnion r) (h : ∀ g : GG 7 7 r r, g.val q = q → g.val p = p) : p = q := by
+  by_contra hne
+  obtain ⟨g, -, hg, hm, -⟩ := exists_conjugate_cycle_seven hr hp hq hne
+  exact hm (h g hg)
 
 variable {ι : Type*} [Nontrivial ι] {P : ι → ℂ}
 

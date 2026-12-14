@@ -14,7 +14,9 @@ import TDCSG.CriticalRadius.QuarticCosets
 
 Dense access to a centre with dense strict orbit allows any rotation factor
 to be prescribed without losing density. In particular the active translations
-alone have dense endpoints. Comparable stabilizers then force equality.
+alone have dense endpoints. A single conjugated disk turn can fix one point
+and move the other through a full cycle. A second criterion uses translations
+dense in the overlap, even when neither centre is accessible.
 -/
 
 public section
@@ -96,25 +98,57 @@ theorem dense_translations_of_dense_center (hn : n ≠ 0) (hr : 0 < r)
     closedUnion r ⊆ closure (frameEndpoints n r p 1) :=
   dense_frameEndpoints_of_dense_center hn hr hp hc (one_pow _)
 
+/-- A disk generator transported by a common word. -/
+@[expose] def IsConjugateTurn (g : GG n n r r) : Prop :=
+  ∃ h : GG n n r r, ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ),
+    g.val = h.val⁻¹ * diskPerm n c r * h.val
+
+/-- A point moved by a transported disk turn runs through a full cycle. -/
+theorem IsConjugateTurn.injective_pow {g : GG n n r r} (hg : IsConjugateTurn g)
+    (hn : n ≠ 0) (hp : g.val p ≠ p) :
+    Function.Injective (fun i : Fin n ↦ (g ^ i.val).val p) := by
+  obtain ⟨h, c, -, he⟩ := hg
+  rw [he, Perm.mul_apply, Perm.mul_apply, Ne, Perm.inv_eq_iff_eq] at hp
+  have hm : h.val p ∈ closedBall c r := by
+    by_contra hmem
+    exact hp (diskRotation_of_notMem hmem)
+  have hc : h.val p ≠ c := by
+    intro hc
+    rw [diskPerm_apply, diskRotation_of_mem hm, hc, rotation_self] at hp
+    exact hp rfl
+  have hpow (k : ℕ) : (g ^ k).val = h.val⁻¹ * diskPerm n c r ^ k * h.val := by
+    rw [Subgroup.coe_pow, he]
+    simpa only [inv_inv] using (conj_pow (a := h.val⁻¹) (b := diskPerm n c r) (i := k))
+  intro i j hij
+  simp only [hpow, Perm.mul_apply, Equiv.apply_eq_iff_eq] at hij
+  rw [Perm.coe_pow, Perm.coe_pow, show ⇑(diskPerm n c r) = diskRotation n c r from rfl,
+    iterate_diskRotation_of_mem hm, iterate_diskRotation_of_mem hm,
+    iterate_rotation, iterate_rotation, add_right_inj] at hij
+  exact Fin.ext ((isPrimitiveRoot_factor hn).pow_inj i.isLt j.isLt
+    (mul_right_cancel₀ (sub_ne_zero.mpr hc) hij))
+
 namespace PhaseSeparation
 
-/-- Every element moving the first seed moves the second. -/
+/-- Every conjugate of a generator moving the first seed moves the second. -/
 private def Sync (n : ℕ) (r : ℝ) (p q : ℂ) : Prop :=
-  ∀ g : GG n n r r, g.val q = q → g.val p = p
+  ∀ g : GG n n r r, IsConjugateTurn g → g.val q = q → g.val p = p
 
 variable {c : ℂ}
 
-private theorem perm_mem (n : ℕ) (r : ℝ) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) :
-    diskPerm n c r ∈ GG n n r r := by
-  rcases hc with rfl | rfl
-  · exact permA_mem_GG n n r r
-  · exact permB_mem_GG n n r r
+private theorem cycle_of_not_sync (hn : 1 < n) (h : ¬ Sync n r p q) :
+    ∃ g : GG n n r r, IsConjugateTurn g ∧ g.val q = q ∧ g.val p ≠ p ∧
+      Function.Injective (fun i : Fin n ↦ (g ^ i.val).val p) := by
+  unfold Sync at h
+  push Not at h
+  obtain ⟨g, hg, hq, hp⟩ := h
+  exact ⟨g, hg, hq, hp, hg.injective_pow (by omega) hp⟩
 
 private theorem Sync.step (h : Sync n r p q) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) :
     Sync n r (diskPerm n c r p) (diskPerm n c r q) := by
-  let s : GG n n r r := ⟨_, perm_mem _ _ hc⟩
-  intro g
-  have hh := h (s⁻¹ * g * s)
+  let s : GG n n r r := ⟨_, diskPerm_mem_GG_of_mem_centers hc⟩
+  rintro g ⟨u, d, hd, hg⟩
+  have hh := h (s⁻¹ * g * s) ⟨u * s, d, hd, by
+    simp only [Subgroup.coe_mul, Subgroup.coe_inv, hg, mul_inv_rev, mul_assoc]⟩
   change (s.val⁻¹ (g.val (s.val q)) = q → s.val⁻¹ (g.val (s.val p)) = p) at hh
   rw [Perm.inv_eq_iff_eq, Perm.inv_eq_iff_eq] at hh
   exact hh
@@ -123,7 +157,8 @@ private theorem Sync.inside (h : Sync n r p q) (hn : 1 < n)
     (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) (hp : p ∈ closedBall c r)
     (hne : p ≠ c) : q ∈ closedBall c r := by
   by_contra hq
-  have he : diskPerm n c r p = p := h ⟨_, perm_mem _ _ hc⟩ (diskRotation_of_notMem hq)
+  have he : diskPerm n c r p = p :=
+    h ⟨_, diskPerm_mem_GG_of_mem_centers hc⟩ ⟨1, c, hc, by simp⟩ (diskRotation_of_notMem hq)
   rw [diskPerm_apply, diskRotation_of_mem hp, rotation] at he
   apply mul_ne_zero (sub_ne_zero.mpr ((isPrimitiveRoot_factor (by omega : n ≠ 0)).ne_one hn))
     (sub_ne_zero.mpr hne)
@@ -151,11 +186,12 @@ private theorem eval_step {u b : ℂ} (h : u * p + b ∈ closedBall c r) :
 
 /-- Following active turns preserves the initial distance. A centre turn
 still preserves this distance when the second seed is outside the disk.
-Once the distance is at most the radius, even a centre turn is active at both. -/
+Replaying the full frame only requires a distance bound if a centre is reachable. -/
 private theorem Sync.follow (h : Sync n r p q) (hn : 1 < n) {f : ℂ × ℂ}
     (hf : ReachableFrame n r p f) :
     ∃ z, Sync n r (f.1 * p + f.2) z ∧ dist (f.1 * p + f.2) z = dist p q ∧
-      (dist p q ≤ r → ReachableFrame n r q f ∧ z = f.1 * q + f.2) := by
+      ((∀ c ∈ ({leftCenter, rightCenter} : Set ℂ), c ∈ orbit n n r r p → dist p q ≤ r) →
+        ReachableFrame n r q f ∧ z = f.1 * q + f.2) := by
   induction hf with
   | one =>
     refine ⟨q, by simpa using h, by simp, fun _ ↦ .intro .one (by simp)⟩
@@ -170,7 +206,7 @@ private theorem Sync.follow (h : Sync n r p q) (hn : 1 < n) {f : ℂ × ℂ}
       have hmem : z ∈ closedBall c r := by
         by_cases he : u * p + b = c
         · rw [mem_closedBall, ← he, dist_comm]
-          exact hd.trans_le hle
+          exact hd.trans_le (hle c hc (he ▸ hf.eval_mem_orbit))
         exact hs.inside hn hc hm he
       obtain ⟨hf', rfl⟩ := hz hle
       exact ⟨hf'.step hc hmem, eval_step hmem⟩
@@ -199,16 +235,32 @@ private theorem Sync.bound (h : Sync n r p q) (hn : 1 < n) (hr : 0 < r)
   have hz := mem_closedBall.mp (hs.inside hn (by simp) (mem_closedBall.mpr (by linarith)) hne)
   linarith [dist_triangle_right (f.1 * p + f.2) z leftCenter]
 
+private theorem eq_of_translate {K : Set ℂ} (hu : IsCompact K) (hne : K.Nonempty)
+    (ht : K ⊆ (fun x ↦ x + (q - p)) ⁻¹' K) : p = q := by
+  let f : ℂ → ℝ := fun z ↦ (z * star (q - p)).re
+  have hf : Continuous f := by unfold f; fun_prop
+  obtain ⟨x, hx, hm⟩ := hu.exists_isMaxOn hne hf.continuousOn
+  have hb : f (x + (q - p)) ≤ f x := hm (ht hx)
+  unfold f at hb
+  rw [add_mul, Complex.add_re, Complex.star_def, Complex.mul_conj, Complex.ofReal_re,
+    Complex.normSq_eq_norm_sq] at hb
+  exact (sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg (q - p)] :
+    ‖q - p‖ = 0))).symm
+
 end PhaseSeparation
 
-/-- One-way inclusion of point stabilizers forces equality whenever the first
-orbit is dense and the left centre has dense strict orbit. -/
-theorem eq_of_stabilizer_inclusion_of_dense (hn : 1 < n) (hr : 0 < r)
+open PhaseSeparation
+
+/-- Dense access to a centre with dense strict orbit gives a full cycle of the
+first point under a conjugated generator fixing the second point. -/
+theorem exists_conjugate_cycle_of_dense (hn : 1 < n) (hr : 0 < r)
     (hp : DenseOrbit n n r p) (hc : closedUnion r ⊆ closure (strictOrbit n r leftCenter))
-    (hq : q ∈ closedUnion r) (h : ∀ g : GG n n r r, g.val q = q → g.val p = p) :
-    p = q := by
+    (hq : q ∈ closedUnion r) (hne : p ≠ q) :
+    ∃ g : GG n n r r, IsConjugateTurn g ∧ g.val q = q ∧ g.val p ≠ p ∧
+      Function.Injective (fun i : Fin n ↦ (g ^ i.val).val p) := by
+  apply cycle_of_not_sync hn
+  intro hs
   have hn' : n ≠ 0 := by omega
-  have hs : PhaseSeparation.Sync n r p q := h
   have hd := hs.bound hn hr hp
   have ht : closedUnion r ⊆ (fun x ↦ x + (q - p)) ⁻¹' closedUnion r := by
     refine (dense_translations_of_dense_center hn' hr (hp (.inl (mem_closedBall_self hr.le)))
@@ -216,20 +268,55 @@ theorem eq_of_stabilizer_inclusion_of_dense (hn : 1 < n) (hr : 0 < r)
     intro y hy
     have hf := (mem_frameEndpoints_iff_reachableFrame hn').mp hy
     obtain ⟨_, _, _, hq'⟩ := hs.follow hn hf
-    have hm := closure_orbit_subset_closedUnion hq (subset_closure (hq' hd).1.eval_mem_orbit)
+    have hm := closure_orbit_subset_closedUnion hq
+      (subset_closure (hq' fun _ _ _ ↦ hd).1.eval_mem_orbit)
     change y + (q - p) ∈ closedUnion r
     rwa [show y + (q - p) = 1 * q + (y - 1 * p) by ring]
   have hu : IsCompact (closedUnion r) :=
     (isCompact_closedBall leftCenter r).union (isCompact_closedBall rightCenter r)
-  let f : ℂ → ℝ := fun z ↦ (z * star (q - p)).re
-  have hf : Continuous f := by unfold f; fun_prop
-  obtain ⟨x, hx, hm⟩ := hu.exists_isMaxOn ⟨q, hq⟩ hf.continuousOn
-  have hb : f (x + (q - p)) ≤ f x := hm (ht hx)
-  unfold f at hb
-  rw [add_mul, Complex.add_re, Complex.star_def, Complex.mul_conj, Complex.ofReal_re,
-    Complex.normSq_eq_norm_sq] at hb
-  exact (sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg (q - p)] :
-    ‖q - p‖ = 0))).symm
+  exact hne (eq_of_translate hu ⟨q, hq⟩ ht)
+
+/-- Translations landing densely in the overlap suffice for separation if the
+first orbit is dense or avoids the centres. The second point can be anywhere. -/
+theorem exists_conjugate_cycle_of_overlap (hn : 1 < n) (hr : 1 < r)
+    (hp : DenseOrbit n n r p ∨ ∀ c ∈ ({leftCenter, rightCenter} : Set ℂ), c ∉ orbit n n r r p)
+    (ht : overlap r ⊆ closure (overlap r ∩ frameEndpoints n r p 1)) (hne : p ≠ q) :
+    ∃ g : GG n n r r, IsConjugateTurn g ∧ g.val q = q ∧ g.val p ≠ p ∧
+      Function.Injective (fun i : Fin n ↦ (g ^ i.val).val p) := by
+  apply cycle_of_not_sync hn
+  intro hs
+  have hd (c : ℂ) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) (hm : c ∈ orbit n n r r p) :
+      dist p q ≤ r := hp.elim (hs.bound hn (by linarith)) fun ha ↦ (ha c hc hm).elim
+  have hk : IsCompact (overlap r) := (isCompact_closedBall _ _).inter_right isClosed_closedBall
+  have hz : 0 ∈ overlap r := by
+    simp [overlap, leftDisk, rightDisk, leftCenter, rightCenter, hr.le]
+  apply hne
+  refine eq_of_translate hk ⟨0, hz⟩ (ht.trans (closure_minimal ?_
+    (hk.isClosed.preimage (by fun_prop))))
+  rintro y ⟨hy, hy'⟩
+  have hf := (mem_frameEndpoints_iff_reachableFrame (by omega : n ≠ 0)).mp hy'
+  obtain ⟨z, hs', he, hh⟩ := hs.follow hn hf
+  obtain ⟨-, rfl⟩ := hh hd
+  have ho := hf.eval_mem_orbit
+  simp only [one_mul, add_sub_cancel,
+    show q + (y - p) = y + (q - p) by ring] at hs' he ho
+  have inside (c : ℂ) (hc : c ∈ ({leftCenter, rightCenter} : Set ℂ)) (h : y ∈ closedBall c r) :
+      y + (q - p) ∈ closedBall c r := by
+    by_cases hcy : y = c
+    · rw [mem_closedBall, ← hcy, dist_comm, he]
+      exact hd c hc (hcy ▸ ho)
+    exact hs'.inside hn hc h hcy
+  exact ⟨inside _ (by simp) hy.1, inside _ (by simp) hy.2⟩
+
+/-- One-way inclusion of point stabilizers forces equality whenever the first
+orbit is dense and the left centre has dense strict orbit. -/
+theorem eq_of_stabilizer_inclusion_of_dense (hn : 1 < n) (hr : 0 < r)
+    (hp : DenseOrbit n n r p) (hc : closedUnion r ⊆ closure (strictOrbit n r leftCenter))
+    (hq : q ∈ closedUnion r) (h : ∀ g : GG n n r r, g.val q = q → g.val p = p) :
+    p = q := by
+  by_contra hne
+  obtain ⟨g, -, hg, hm, -⟩ := exists_conjugate_cycle_of_dense hn hr hp hc hq hne
+  exact hm (h g hg)
 
 /-- A single permutation can be required to fix the second site while moving
 the first. -/
