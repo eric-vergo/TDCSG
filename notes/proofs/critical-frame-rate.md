@@ -42,8 +42,9 @@ Import [FrameRate](../../TDCSG/CriticalRadius/FrameRate.lean) for
 in `TDCSG.CriticalRadius.FrameRate`. [FrameRateExamples](../../TDCSG/CriticalRadius/FrameRateExamples.lean)
 identifies the equal-order threshold with the original `frameThreshold`
 at the same index, specializes the bound to seven and checks the mixed
-seed test at orders five and ten. The refinements and algorithms below
-the proof are mathematical arguments only.
+seed test at orders five and ten. Lean also proves the [fixed lens
+reduction and uniform error bounds](critical-fixed-lens.md). The stronger
+exponent and the cost of the algorithms have written proofs.
 
 ## Proof of the count bound
 
@@ -174,7 +175,7 @@ in particular power $1/8$ at seven. The key extra inequality is
 $\rho^{-1}\le2\delta J$ in rank two. Using only the vector
 separation in the line count would lose one power of $L$.
 
-## Fixed seeds and the overlap and union radii on paper
+## Fixed seeds and the overlap and union radii
 
 Let $\ell(p)=\max(|p-1|,|p+1|)$ and $f(p)$ be the least common
 radius giving an infinite orbit at $p$. This is finite by universal
@@ -230,8 +231,11 @@ of the lens has infinite orbit at $U$. For $1\le r<U$ choose a finite
 orbit in the radius-$r$ overlap and minimize $\ell$ on that orbit.
 The minimizing point has $\ell\le r$, belongs to $E$ by replay, and
 has $f>r$. This proves the maximum by compactness without presuming
-$E$ closed. The formula for $T$ is already in Lean. The reduction to
-a fixed lens and its algorithm still need formalization.
+$E$ closed. [FixedLens](../../TDCSG/CriticalRadius/FixedLens.lean)
+proves both extrema. The [three-block test](critical-fixed-lens.md)
+sharpens the entry search to at most $3(\max(m,n)-1)$ letters.
+[FixedLensFrames](../../TDCSG/CriticalRadius/FixedLensFrames.lean)
+gives the same one-sided error for all three finite extrema.
 
 ## Algorithms at fixed orders
 

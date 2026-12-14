@@ -9,8 +9,10 @@ Keeping the sign of the lifted turns changes the growth rate.
 
 ![Magnified disk returns beside the winding triangle and its limiting spectrum](../figures/physics/12-tangent-spectrum.svg)
 
-The finite subsystem, record counts, limits and spin calculation below
-are written proofs. The [Lean experiment](../../scripts/TangentSpectrum.lean)
+Lean proves the [physical lift and periods](smoothing-tangent.md)
+of the boxed itineraries. Compact conjugacy, isolation, the limiting
+counts and the spin calculation below have written proofs.
+The [Lean experiment](../../scripts/TangentSpectrum.lean)
 tests finite instances. Counting **all isolated points** on the plane
 requires an extra uniform finiteness theorem, identified below. There is
 no bound here on the entropy inside fibres of the full-plane recording.

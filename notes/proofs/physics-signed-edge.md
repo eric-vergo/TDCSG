@@ -4,8 +4,9 @@ Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICE
 
 Allowing just one source side on the saturation line forces the
 signed transfer radius to one at every size. [SignedEdge](../../TDCSG/Physics/SignedEdge.lean)
-proves the powers and signed counts on decorated records. The geometric
-interpretation and the perturbation results below are written proofs.
+proves the powers and signed counts on decorated records. Lean gives the
+[physical lifts](smoothing-tangent.md) of the selected positive even records.
+The spin comparison and perturbation results below have written proofs.
 
 ## From records to signs
 

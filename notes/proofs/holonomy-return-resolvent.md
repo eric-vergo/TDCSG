@@ -13,8 +13,9 @@ path from the absolute half-plane.
 ## 1. Which disk records enter?
 
 The [geometric coding](physics-marked-returns.md#one-record-three-measurements)
-is a written argument for a selected family in the saturated tangent
-subsystem. Lean starts with those side-decorated records. With $M=n+1$
+selects a family in the saturated tangent subsystem.
+Lean gives a [unique boxed physical lift](smoothing-tangent.md) for each
+closed side-decorated record of positive even length. With $M=n+1$
 bins numbered from one, their multiplicities are
 $A_{ij}=2[i+j<M+1]+[i+j=M+1]$. The matrix is `RadialScan.edge` with
 indices shifted down by one. A physical period has two half-steps.

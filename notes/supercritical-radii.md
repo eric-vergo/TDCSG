@@ -291,10 +291,14 @@ at $r\le B$ imply an infinite orbit at that seed at $r+3/h$ for
 $h\ge1$. A written proof counts parallel lines within each grid
 cell and improves the exponent to $1/(4e)$ with a different constant.
 At order seven these exponents are $1/16$ and $1/8$, respectively.
-Another written argument recovers $F$ and $U$ as the minimum and
-maximum of the seed threshold on one fixed lens. With
-$T=\max(2,U)$, all three have certified approximation algorithms
-polynomial in reciprocal tolerance at fixed orders.
+Lean recovers $F$ and $U$ as the minimum and maximum of the seed
+threshold on one fixed lens. A three-block test determines the seed set
+used to define its radius. With $B\ge\max(2,U)$ the finite-frame
+errors for $F$, $U$ and $T=\max(2,U)$ are all at most $3/h$ when
+$k+2>D h^{8e}$. The proof of polynomial work in reciprocal tolerance
+at fixed orders is written.
+[Fixed lens](proofs/critical-fixed-lens.md) ·
+[Independent review](proofs/referee-report-tangent-lens.md) ·
 [Frame bound and algorithms](proofs/critical-frame-rate.md) ·
 [Lean modulus](../TDCSG/CriticalRadius/FrameRate.lean) ·
 [Independent review and mixed example](proofs/referee-report-frame-zoom.md)

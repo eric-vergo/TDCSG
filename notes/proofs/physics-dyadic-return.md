@@ -1,6 +1,6 @@
 # Recovering centered tangent returns at two scales
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 A radial cut at the marked site of a periodic trajectory gives a centered
 return count. In the saturated tangent subsystem, doubling the number of
@@ -22,8 +22,9 @@ four bins and $(2,24)$ at eight bins.
 
 Build the finite checks with `lake build TDCSG.Physics.DyadicReturnExamples`.
 
-The disk coding, continuum limit, Fourier and Dirichlet character
-arguments, and tangent calibration below are written proofs. The spectral
+Lean gives the [physical lifts](smoothing-tangent.md) of the selected
+positive even records. The continuum limit, Fourier and Dirichlet
+character arguments and tangent calibration below have written proofs. The spectral
 calculation uses the unit-interval normalization of the
 Calabi–Beukers–Kolk kernel whose spectrum was computed by Elkies.
 The marked radial cut and its finite return interpretation use the

@@ -1,14 +1,15 @@
 # Reconstructing a radial profile from marked tangent returns
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 On the finite tangent subsystem with $M$ winding bins, weight each marked
 return by the profile value at the second site and anchor the first site
 to bin 1. The $M$ even half-step periods $2,4,\ldots,2M$ recover all $M$
 bin weights. [RadialScanRecords](../../TDCSG/Physics/RadialScanRecords.lean)
 proves that the decorated record counts determine the weights over any
-commutative ring in which two is a unit. The coding by actual disk motions,
-determinant, Smith form and stability bound below are written arguments.
+commutative ring in which two is a unit. [TangentRecords](smoothing-tangent.md)
+proves the physical lifts of the selected positive even records in Lean.
+The determinant, Smith form and stability bound below have written proofs.
 
 ## Which disk returns are counted
 

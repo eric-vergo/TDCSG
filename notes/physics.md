@@ -1207,7 +1207,8 @@ On the selected subsystem the signed transfer has spectral radius
 asymptotic to $2\sqrt{N/\log N}$ per auxiliary step, compared with
 $4N/\pi$ for the unsigned transfer.
 
-The general coding and limits have written proofs. The record
+Lean proves the [boxed trajectory and its periods](proofs/smoothing-tangent.md).
+Compact conjugacy and the limits have written proofs. The record
 limit uses elementary estimates, while its extension to all
 isolated fixed points uses an external uniform finiteness theorem.
 [Proof and Lean experiment](proofs/physics-tangent-spectrum.md) ·
@@ -1217,9 +1218,10 @@ Mark the first winding bin before the first block and read a radial
 profile before the second. On the subsystem that keeps only the upper
 source side at the saturation edge, the first $M$ physical periods
 determine every weight on its $M$ bins. Lean proves recovery from the
-decorated records over commutative rings with two invertible. The written
-disk coding identifies those records with selected marked returns. The
-written integer calculation gives Smith factors $1,4,\ldots,4^{M-1}$
+decorated records over commutative rings with two invertible.
+[Each selected record](proofs/referee-report-tangent-lens.md) of positive
+even length has a unique marked physical lift in its boxes.
+The written integer calculation gives Smith factors $1,4,\ldots,4^{M-1}$
 and the sharp raw-count error amplification $2\cdot4^{M-1}-1$.
 [Radial scan](proofs/physics-radial-scan.md) ·
 [Independent review](proofs/referee-report-radial-laminar.md)

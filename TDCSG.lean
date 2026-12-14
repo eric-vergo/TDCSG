@@ -62,6 +62,11 @@ public import TDCSG.CriticalRadius.EvenOrderBarriers
 public import TDCSG.CriticalRadius.FamilyCosetCover
 public import TDCSG.CriticalRadius.FirstReturn
 public import TDCSG.CriticalRadius.FirstReturnWindow
+public import TDCSG.CriticalRadius.FixedLens
+public import TDCSG.CriticalRadius.FixedLensAlgebraicity
+public import TDCSG.CriticalRadius.FixedLensExamples
+public import TDCSG.CriticalRadius.FixedLensFrames
+public import TDCSG.CriticalRadius.FixedLensRim
 public import TDCSG.CriticalRadius.Five
 public import TDCSG.CriticalRadius.Five.Chord
 public import TDCSG.CriticalRadius.Five.Confinement

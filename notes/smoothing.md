@@ -200,7 +200,13 @@ lie in $1,\ldots,N-2$ and sum to at most $N-1$. Each site also has
 an independent upper or lower side label. Two circles give the site
 from its side and its adjacent activations. Iterating the angle
 equations contracts in the activation variables, giving a unique
-orbit for each code and isolated periodic points for periodic codes.
+orbit for each code. Lean proves this lift, equality of the code and
+trajectory periods, and the physical return for each selected closed
+record of positive even length. At saturation the observer keeps only
+the upper source side, which is physically lower at odd half-steps.
+Compact conjugacy and isolation of the periodic points have written proofs.
+[Physical lifts in Lean](proofs/smoothing-tangent.md) ·
+[Independent review](proofs/referee-report-tangent-lens.md)
 
 For a fixed number $p$ of auxiliary steps, normalize the number of
 distinct periodic records by $(2N)^p$. In the joint limit

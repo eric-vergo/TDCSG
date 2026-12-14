@@ -17,8 +17,8 @@ The arguments here are written proofs. Lean proves the underlying
 [signed transfer powers](physics-signed-edge.md) and
 [continuation theorem for periodic series](holonomy-periodic-series.md).
 The [exact experiment](../../scripts/MarkedReturns.lean) checks finite
-examples. The correspondence with geometric trajectories uses the
-[written tangent coding](physics-tangent-spectrum.md#an-exact-subsystem-at-finite-width).
+examples. Lean also gives the [physical lifts](smoothing-tangent.md)
+of the selected positive even records in the unmodified observer.
 
 ## One record, three measurements
 
@@ -159,8 +159,7 @@ are on those exact rational functions.
 The [finite resolvent proof](holonomy-return-resolvent.md) verifies
 the rational identity in Lean, connects it to the even counting
 germ, and implements the fixed pair of primitive shifts. The
-geometric coding, angular estimates, and Mellin integral here have
-written proofs.
+angular estimates and Mellin integral here have written proofs.
 
 For $1\le a<M/2$, $X=e^{-x}$, $x>0$, and an odd integer $u$, put
 $\xi=e^{i\pi/M}$ and $\alpha=u\pi a/M$. Provided both divisors are

@@ -7,8 +7,8 @@ The two lists are $Y_p(M)$ and $Y_p(b)$ for the first $P$ physical
 periods, with $1\le b\le M$. Each raw count has an independent
 additive error in $[-\varepsilon,\varepsilon]$. The unknown profile
 is real and the loss is its maximum absolute coordinate error.
-The counts are sums over selected decorated returns. The geometric
-identification uses the [written tangent coding](physics-tangent-spectrum.md#an-exact-subsystem-at-finite-width).
+The counts are sums over selected decorated returns. The selected records of positive
+even length have [physical lifts in Lean](smoothing-tangent.md).
 See the [independent review](referee-report-gates-fields.md).
 
 ## Periods and the optimal error
