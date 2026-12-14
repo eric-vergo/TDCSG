@@ -2245,6 +2245,30 @@ for $2\le r<40$ at ten and near $T$ in the other admissible equal orders.
 [Tenfold review](proofs/referee-report-walls-pair-infinite.md) ·
 [General review](proofs/referee-report-walls-pair-general.md)
 
+## 35. Recognising a regular polygon from its distances
+
+Take $N\ge3$ distinct sites in the plane. They form a regular $N$-gon
+of circumradius one exactly when their squared distances lie in
+$$
+ \{2-2\cos(2\pi j/N):0\le j\le\lfloor N/2\rfloor\}
+$$
+and average to two over all $N^2$ ordered pairs, including the diagonal.
+The second test fixes the root mean square distance to the centroid.
+For a snapshot at unknown scale, divide lengths by that radius first.
+The unordered distance histogram suffices. The test makes no assumption
+on how often each allowed chord occurs or on how the sites were visited.
+
+At odd orders, doubling the cyclotomic angle sends the mean condition
+to a sum of two nonnegative defects, forcing a common unit circle.
+At even orders a different power gives polynomial relations. Their
+common curves and a dimension bound leave nine orders for an exact
+finite search. The written proof uses an executable Lean computation
+with an independent enumeration. The theorem has no kernel proof here.
+[General argument](proofs/walls-chord-grid.md) ·
+[Finite graphs and character weights](proofs/walls-chord-grid-finite.md) ·
+[Replay](../scripts/ChordGrid.lean) ·
+[Independent review](proofs/referee-report-chord-grid.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>
@@ -2252,7 +2276,8 @@ for $2\le r<40$ at ten and near $T$ in the other admissible equal orders.
 <a id="31-verification"></a>
 <a id="32-verification"></a>
 <a id="34-verification"></a>
+<a id="35-verification"></a>
 
-## 35. Verification
+## 36. Verification
 
 The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Fivefold approximation cost review](proofs/referee-report-walls-golden-cost.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md) · [One-register spin and return phases review](proofs/referee-report-walls-spin-kl.md) · [Penrose defect and orbit area review](proofs/referee-report-walls-defect-area.md)
