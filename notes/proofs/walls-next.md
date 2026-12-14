@@ -105,15 +105,18 @@ $r$ near $S$? The off-diagonal equations concern collisions between
 images of two sites. The diagonal equations concern $h^{-1}g$, whose
 length is at most $2L$.
 
-## 8. Can a stabilizer move every other point infinitely often?
+## 8. How close to the density threshold are stabilizer suborbits infinite?
 
 Write $H_q=\{g\in G_r:gq=q\}$ and take distinct $p,q$ in the closed
-disk union. At order ten, $H_qp$ is infinite for every $r\ge40$.
-The proof first gives a fixed second target $b$ at which the closure of
-first outputs contains an open set. Inverting one common word carrying
-$q$ to $b$ gives the stabilizer result by injectivity.
-[Infinite suborbits](walls-pair-infinite.md) ·
-[Independent review](referee-report-walls-pair-infinite.md)
+disk union. At admissible equal orders, $H_qp$ has interior in its
+closure at $r\ge100(\lceil4(T+10)\rceil+1)$, where $T$ is the
+universal infinitude radius for the closed union. The uniform radius
+$47{,}700$ suffices, and at order ten $r\ge40$ suffices. The proof first
+gives a fixed second target $b$ with first outputs dense in an open set.
+The inverse of a word taking $q$ to $b$ agrees with an isometry on a
+subball of that open set, so the interior survives for $H_qp$.
+[General suborbits](walls-pair-general.md) ·
+[Independent review](referee-report-walls-pair-general.md)
 
 Whenever the closure of the orbit of $p$ has interior at equal order
 $n>1$, a conjugated turn in $H_q$ gives at least $n$ images of $p$ for
@@ -124,11 +127,12 @@ particular throughout the closed union at two.
 [Cone proof](walls-pair-cone.md) · [Tenfold conjugated turns](walls-phase-ten.md)
 
 Can the tenfold bound be lowered to two? A test is to replace the
-common horizontal shift with a legal path that leaves enough room for
-the final midpoint correction. At five, can every stabilizer orbit
-be proved infinite from $S$, including contact? A finite-orbit escape
-test could start with one conjugated turn and ask whether a second
-turn fixing $q$ carries any point of the cycle outside it.
+common shift by a legal path leaving enough room for the final midpoint
+correction. At five, can every stabilizer orbit be proved infinite from
+$S$, including contact? A finite-orbit escape test could start with
+one conjugated turn and ask whether a second turn fixing $q$ carries
+any point of the cycle outside it. Test separately whether infinitude
+at a lower radius still comes with interior in the closure.
 
 ## 9. Can superposed codewords evade the point obstruction?
 
@@ -150,10 +154,14 @@ of active sites.
 For arbitrary square-summable columns, the infinite-suborbit hypothesis
 forces exact scalar compression of each site projection. A single net
 of stabilizer permutations works for all matrix entries. This rules out
-every nontrivial phase-free code on one tenfold register for $r\ge40$.
-For $0<r<2$ a common-syndrome ball gives a continuum alphabet. The range
-$2\le r<40$ remains open for arbitrary superpositions.
-[Exact permutation equations](walls-permutation-kl.md)
+every nontrivial phase-free code on one register at the sufficient radii
+in Section 8, including forty at ten and the uniform $47{,}700$ at
+admissible equal orders. For $0<r<T$ a common-syndrome ball gives a
+continuum alphabet. The range $2\le r<40$ remains open for arbitrary
+superpositions at ten. At the other admissible equal orders, determine
+whether the obstruction starts at $T$ or at a higher radius.
+[Exact permutation equations](walls-permutation-kl.md) ·
+[General obstruction](walls-pair-general.md#consequence-for-one-register-correction)
 
 Without infinitude, test whether the compatible averages at larger
 supports still force a nonscalar compression. For approximate

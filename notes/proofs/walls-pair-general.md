@@ -67,3 +67,4 @@ and require exact correction of every group permutation, without
 extra phases. The theorem `PermutationKL.not_existsCode_of_large_radius`
 uses the explicit general bound above. The threshold for this obstruction
 near $T$ remains a separate question.
+[Independent review and kernel replay](referee-report-walls-pair-general.md)

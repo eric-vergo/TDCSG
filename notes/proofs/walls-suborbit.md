@@ -125,9 +125,11 @@ active site.
 
 The table gives necessary bounds on finite support. If every off-site
 suborbit is infinite, the averaging proof gives $M_q=e_qe_q^*$, which
-excludes every finite support at dimension at least two. At ten this
-applies for $r\ge40$. The corresponding limit of permutations also
-excludes arbitrary square-summable codes in that range. At ten, the
-existence of a superposed code for $2\le r<40$ remains open.
-[Infinite suborbits](walls-pair-infinite.md) ·
+excludes every finite support at dimension at least two. The same
+infinite-suborbit hypothesis also excludes arbitrary square-summable
+codes. For admissible equal orders it holds throughout the closed
+union at $r\ge100(\lceil4(T+10)\rceil+1)$, where $T$ is the universal
+infinitude radius. The tenfold bound is $r\ge40$. At ten the existence
+of a superposed code for $2\le r<40$ remains open.
+[General infinite suborbits](walls-pair-general.md) ·
 [Permutation equations](walls-permutation-kl.md)

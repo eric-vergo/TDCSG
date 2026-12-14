@@ -1670,9 +1670,11 @@ For a qubit this gives at least four sites at the fivefold endpoint,
 five at the sevenfold endpoint and six at tenfold radius two, in each
 case throughout the closed union and for every larger radius. At ten
 the same six-site bound starts at $U_{10}$ when all sites are active.
-At ten the infinite-suborbit result excludes all square-summable
-codes of dimension at least two from radius forty. The existence of
-a superposed code for $2\le r<40$ remains open.
+At every admissible equal order, infinite suborbits exclude all
+square-summable codes of dimension at least two from the sufficient
+radius in [Section 34](#34-phase-free-errors-on-one-register). At ten
+the exclusion starts at forty, and the existence of a superposed code
+for $2\le r<40$ remains open.
 [Permutation equations](proofs/walls-permutation-kl.md)
 
 ## 31. Sharp fidelity for one known erasure in infinite dimension
@@ -1841,17 +1843,24 @@ exactly the two signs.
 
 ## 34. Phase-free errors on one register
 
-At order ten and $r\ge40$, the stabilizer of any site $q$ in the
-closed union moves every other site $p$ there to infinitely many images.
-A common word puts the two sites across one rim. Turning the inner site
-alone and then translating both gives room for an exact correction of
-the second output to a fixed target $b$. A dense coset of midpoint
-parameters then makes the first outputs dense in an open set. Applying
-the inverse of one word taking $q$ to $b$ returns the second output to
-$q$ and preserves the distinct first outputs.
-[Common-word transport](proofs/walls-pair-frame.md) ·
-[Two-site rim placement](proofs/walls-pair-rim.md) ·
-[Infinite suborbits](proofs/walls-pair-infinite.md)
+For equal orders $n=5$ or $n\ge7$, let $T$ be the universal infinitude
+radius of the closed union. Put $k=\lceil4(T+10)\rceil$. If
+$r\ge100(k+1)$, then for every distinct $p,q$ in the closed union the
+closure of the images of $p$ under words fixing $q$ contains an open
+ball. The single radius $47{,}700$ suffices for all those orders, and
+the shorter tenfold construction gives the same conclusion at $r\ge40$.
+
+A common word places the sites across one rim. One fixed word turns
+the inner site and translates both further into the disks, with strict
+clearance on a neighbourhood of midpoint perturbations. A correction
+from supercritical continuation fixes the second output at $b$, while
+the first is dense in an open set. On some subball the inverse of a
+word taking $q$ to $b$ agrees with a plane isometry. This returns the
+second output to $q$ and gives interior in the closure for its
+stabilizer orbit itself.
+[General rim placement](proofs/walls-pair-general-rim.md) ·
+[General suborbits](proofs/walls-pair-general.md) ·
+[Tenfold construction](proofs/walls-pair-infinite.md)
 
 Use one register on $\ell^2(\mathbb C)$ with counting measure, no
 erasure and error $U_g|x\rangle=|gx\rangle$ for every closed disk
@@ -1861,14 +1870,15 @@ stabilizer orbits, one net of permutations fixing $q$ converges in
 matrix entries to projection onto $q$ on the allowed support. Scalar
 compression then forces every logical amplitude at $q$ to vanish as
 soon as the code has at least two orthonormal columns. This excludes
-arbitrary square-summable codes in the closed union at order ten for
-$r\ge40$, including radius forty. For $0<r<2$, a common-syndrome ball
-supports a code for every alphabet embedding into $\mathbb C$, including
-a qubit at radius one. The arbitrary-superposition question remains
-open for $2\le r<40$. At radius two and above the existing point-code
-obstruction rules out two distinct point kets.
+arbitrary square-summable codes on the closed union at the sufficient
+radii above, including equality. For $0<r<T$, a common-syndrome ball
+supports a code for every alphabet embedding into $\mathbb C$. At ten,
+$T=2$, a qubit exists at radius one, and two distinct point kets already
+fail at radius two. The arbitrary-superposition question remains open
+for $2\le r<40$ at ten and near $T$ in the other admissible equal orders.
 [Exact permutation equations](proofs/walls-permutation-kl.md) ·
-[Independent review](proofs/referee-report-walls-pair-infinite.md)
+[Tenfold review](proofs/referee-report-walls-pair-infinite.md) ·
+[General review](proofs/referee-report-walls-pair-general.md)
 
 <a id="33-verification"></a>
 <a id="28-verification"></a>

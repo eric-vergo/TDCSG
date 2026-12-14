@@ -106,6 +106,11 @@ public import TDCSG.Walls.OrbitDensity
 public import TDCSG.Walls.OrbitFive
 public import TDCSG.Walls.PairCone
 public import TDCSG.Walls.PairFrame
+public import TDCSG.Walls.PairGeneralAngles
+public import TDCSG.Walls.PairGeneralFrame
+public import TDCSG.Walls.PairGeneralInfinite
+public import TDCSG.Walls.PairGeneralRim
+public import TDCSG.Walls.PairGeneralShift
 public import TDCSG.Walls.PairInfinite
 public import TDCSG.Walls.PairRim
 public import TDCSG.Walls.PairShift

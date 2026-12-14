@@ -48,10 +48,11 @@ with that fixed second target contains a nonempty open set
 
 Choose one word taking $q$ to $b$ and postcompose all the words by its
 inverse. That permutation preserves distinctness and returns $b$ to
-$q$, giving infinitely many first outputs. The open-set statement
-above concerns the intermediate target $b$. The proof of infinitude
-uses only injectivity of the inverse, since a disk word can be
-discontinuous at a rim.
+$q$, giving infinitely many first outputs. On some subball of the open
+set of first outputs, the inverse agrees with a plane isometry.
+Consequently the closure of $H_qp$ itself has interior, as shown by
+`PairFrame.interior_suborbit_ten`. The same argument returns the second
+site in the [general equal-order construction](walls-pair-general.md).
 
 For phase-free correction the infinite suborbits give scalar compression
 of each site projection, which excludes every nontrivial code with
