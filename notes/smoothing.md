@@ -76,6 +76,31 @@ puts it on both lines from the target to the centers, hence at the target
 itself. Closedness fills the real axis as well.
 [Accumulation and propagation](proofs/smoothing-density.md)
 
+## One forward word for two seeds
+
+Given two distinct seeds and any distance threshold $B$, one common
+forward word puts their images farther than $B$ apart. The proof first
+uses one-point density to send the second image beyond norm $B+1$.
+If all suffixes kept the pair within distance $B$, successive powers
+of either twist would force equality of the two distances to its centre.
+The distinct images would then be conjugates. One further turn about
+zero breaks this relation because its phase has nonzero imaginary part.
+
+On a compact set of possible seeds, for every resolution $\delta>0$ a
+finite collection of words suffices to separate every pair at distance
+at least $\delta$ by more than $B$. For endpoint error at most $E\ge0$,
+use $B=2E$. Run each word from the original seed. Any two seeds consistent
+with every measured endpoint are then less than $\delta$ apart. Word
+lengths and tolerance for errors during the twists remain open.
+
+Both conclusions apply to the signed logistic turns above and to the
+signed cubic logistic turns. The cubic formula multiplies $s/n$ by
+$3x^2-2x^3$, where $x$ is the logistic activation. The strict increase
+on $[0,1]$ also gives dense forward orbits for both cubic turns.
+[Separation and readout proof](proofs/smoothing-separation.md) ·
+[Lean profiles](../TDCSG/Smoothing/SeparationProfiles.lean) ·
+[Independent review](proofs/referee-report-taylor-separation.md)
+
 ## The hard-disk limit
 
 For the squared-radius logistic profile, the activation at the disk rim

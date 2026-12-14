@@ -1,6 +1,6 @@
 # A tensor test for disk continuation
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol
 
 Assign one independent bit to each orbit seen in a
 finite sample. The planar weight of this tensor detects the fivefold exit
@@ -168,6 +168,27 @@ experiment would retain arrow phases as additional variables and
 impose cycle constraints before taking cuts. The placement of those
 variables and the geometric information their cut ranks retain are open
 design questions.
+
+## Return orders from finite Taylor records
+
+For two order-ten disks, sample marks in the earlier cores, the union of
+active cores at thresholds $U_{10}\le s<r$. At each mark and each positive
+degree $j\le D$, the coefficient label is zero or a tenth root of unity.
+Require every strict motion of slope $u$ between marks to multiply the
+degree-$j$ coefficient by $u^{-j}$. Paths may leave the sample. Returns
+restrict the free slots to multiples of the component's return order $h$.
+The marks of that component share $\lfloor D/h\rfloor$ independently
+chosen labels.
+
+Across a cut, each split component contributes $11^{\lfloor D/h\rfloor}$
+to the rank. At $D=10$, two marks in the same strict component have rank
+$11^{10}$, $11^5$, $11^2$ or $11$ for $h=1,2,5,10$ respectively. Marks
+in different components have rank one. An order-ten component has rank-one
+contribution on every cut at $D<10$. The integral of binary log rank weights
+each component's half-perimeter by $\lfloor D/h\rfloor\log_2 11$.
+[Taylor record proof](proofs/tensor-taylor.md) ·
+[Lean rank and decoder](../TDCSG/Tensor/Taylor.lean) ·
+[Independent review](proofs/referee-report-taylor-separation.md)
 
 ## What survives two errors?
 

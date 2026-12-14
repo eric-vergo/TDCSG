@@ -5,5 +5,6 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.Smoothing.Profiles
+public import TDCSG.Smoothing.SeparationProfiles
 
-/-! # Forward orbits of radial twists about two centers -/
+/-! # Forward orbits and common-word separation for radial twists -/
