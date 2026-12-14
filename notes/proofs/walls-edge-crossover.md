@@ -1,6 +1,6 @@
 # The finite radius-two pulse crossover
 
-Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 A single disk flag at physical radius two identifies its unknown order from consecutive ticks despite arbitrary substitutions. The exact duration near the crossover is the larger of two integer expressions. Adjacent orders determine one expression. Orders four and eight determine the other. Column counts and disjoint block comparisons account for a disagreement that covers a whole run.
 
@@ -48,9 +48,9 @@ At $K=3000$, the two integer cutoffs give the following comparisons.
 | $562{,}583$ | $4{,}500{,}667$ | $4{,}500{,}671$ |
 
 The proofs below are written arguments. Lean verifies the separate finite certificate and
-the exact four/eight distance for all lengths and phases. The certificate can evaluate
-the cases outside the written cutoff ranges. Agreement of the two closed expressions
-with the exact duration at all remaining cutoffs $K\ge8$ is still a conjecture.
+the exact four/eight distance for all lengths and phases. The [all-cutoff argument](walls-pulse-cutoff.md)
+combines a Lean reduction, the column proof below and a finite computation
+to establish (1) for every $K\ge8$ and every budget.
 
 Counting majorities in a residue class is a standard closest-periodic-string construction.
 General primitive-word recovery in Hamming distance uses a different class of competitors.
@@ -355,8 +355,6 @@ first branch treats the constrained majority explicitly. Using only one
 shift for gap two can fall short of the needed separation near the crossover.
 The disjoint comparison (2) fills that range.
 
-Next, reduce the explicit cutoffs for the nonadjacent inequalities and their
-small-order boundary cases. The finite certificate resolves individual
-instances in the meantime. For smooth dynamics the next test is to bound the
+For smooth dynamics the next test is to bound the
 same-tick displacement over the full proposed observation length and count the
 clearance indices, including paths close to the cancellation collar.

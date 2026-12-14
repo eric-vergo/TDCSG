@@ -2426,24 +2426,25 @@ Repeated hidden deletions can make adjacent orders agree forever.
 
 ### The finite crossover at radius two
 
-For $K\ge3000$ and $1000t\ge59K^2$, the sharp duration is
-$\max\{A_K(2t)+1,8t+7\}$, with $A_K$ the adjacent-order
-[integer expression](proofs/walls-edge-crossover.md#exact-duration-near-the-crossover).
-For $K\ge77{,}760{,}000$ this holds at every budget. The written
-proof counts minority bits in columns of the longer word. At some
-multiples of three the majority word has too few ones, costing one
-extra discrepancy. For orders two apart, pairing whole blocks
-handles disagreements that hide a full run.
+For **every $K\ge8$ and every budget $t$**, the least identifying length is
+$\max\{A_K(2t)+1,8t+7\}$. The [adjacent-order expression](proofs/walls-edge-crossover.md#exact-duration-near-the-crossover)
+can lose a tick when the majority word has too few ones. Counting a tie
+for the adjacent term, control changes three times at $K=26,30$ and
+every even $K\ge34$, and once otherwise. At $K=26$ the three changes
+come just after budgets 40, 41 and 42.
 
-Lean proves that orders four and eight require exactly $8t+7$
-ticks and gives an exact finite test at every cutoff, even outside
-the proved ranges of the formula. To use it for a smooth replay,
-count ticks where the displacement bound reaches the radial
-clearance together with any substituted bits. Both candidates
-need the same tick labels.
-[Proof and search](proofs/walls-edge-crossover.md) ·
-[Lean certificate](../TDCSG/Walls/EdgeCrossover.lean) ·
-[Independent review](proofs/referee-report-jet-location-duration.md)
+Lean proves the exact four/eight bound and reduces the upper bound
+to adjacent orders and pairs whose larger order is below 96. The
+remaining proof uses column counts and a finite computation. For
+smooth replay count ticks with insufficient radial clearance together
+with substitutions. Both candidates need the same tick labels.
+
+[All cutoffs and switch counts](proofs/walls-pulse-cutoff.md) ·
+[Lean reduction](../TDCSG/Walls/PulseCutoff.lean) ·
+[Finite certificate](../TDCSG/Walls/EdgeCrossover.lean) ·
+[Column argument](proofs/walls-edge-crossover.md) ·
+[Column review](proofs/referee-report-jet-location-duration.md) ·
+[Independent review](proofs/referee-report-pulse-hexagon.md)
 
 <a id="33-verification"></a>
 <a id="28-verification"></a>

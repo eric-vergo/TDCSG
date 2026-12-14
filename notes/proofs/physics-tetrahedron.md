@@ -221,8 +221,11 @@ Thus both counts are $n^{2|V|-r}$, also at rank zero. The chain for
 $k=p$ separates the two. The same lower bound applies to any collection
 of graphs below that edge threshold.
 
-**Next tests.** Find the minimum for $C_9$ versus $C_3^2$, where the
-tetrahedron ties at one. Determine how the gap behaves under an
+For $C_9$ versus $C_3^2$ the tetrahedron ties at one.
+The [hexagon](physics-hexagon-tensor.md) gives a ten-entry separation
+in Lean, with a written proof of minimality.
+
+**Next tests.** Determine how the gap behaves under an
 unknown change of the mixing coefficients between the two tables.
 For the disk implementation compare uniform sampling of powers with
 a coherent register whose power label is retained.

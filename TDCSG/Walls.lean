@@ -170,6 +170,7 @@ public import TDCSG.Walls.PlaneFoldLimits
 public import TDCSG.Walls.PlaneWave
 public import TDCSG.Walls.PortalBudgets
 public import TDCSG.Walls.PortalPenrose
+public import TDCSG.Walls.PulseCutoff
 public import TDCSG.Walls.PulseDuration
 public import TDCSG.Walls.Record
 public import TDCSG.Walls.RecordObstruction

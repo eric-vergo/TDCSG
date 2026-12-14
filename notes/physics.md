@@ -1935,6 +1935,27 @@ The choice of power and the reuse of labels are external operations.
 [Disk realization](../TDCSG/Physics/TetrahedronDisk.lean) ·
 [Independent review](proofs/referee-report-tetrahedron.md)
 
+### 7.16. How many entries detect cube and fifth roots?
+
+Compare the same three buttons on a cyclic group of order $p^2$
+and the direct product of two cyclic groups of order $p$.
+All word traces agree. A hexagon with four extra edges counts the
+solutions of $3t=0$ after normalization. At $p=3$ it gives **3 versus 9**.
+An eight-vertex ladder counts solutions of $5t=0$ and gives
+**5 versus 25** at $p=5$.
+
+With repeated states allowed, the minima are ten and fourteen entries.
+Limiting each state index to three entries raises them to twelve and
+eighteen. Requiring distinct states changes the test. Even disjoint
+edges then suffice at the original minima. Lean proves the two counts,
+the star replacements and a lifting criterion at three. The general
+graph bounds and the distinct-state comparison have written proofs.
+
+[Contractions and minimality](proofs/physics-hexagon-tensor.md) ·
+[Lean hexagon](../TDCSG/Physics/HexagonTensor.lean) ·
+[Lean ladder](../TDCSG/Physics/HexagonTensorFive.lean) ·
+[Independent review](proofs/referee-report-pulse-hexagon.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
