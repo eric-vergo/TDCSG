@@ -1,6 +1,6 @@
 # Routing two-disk research
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../LICENSE)
 
 The ten project roles in `.codex/agents/` carry mathematical context across
 sessions. File names follow the pattern `tdcsg_generalist.toml`. Every role
@@ -12,10 +12,10 @@ the research cycle, integration and publication.
 
 | Project role | Assignments and starting points |
 | --- | --- |
-| [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | Synthesis, [radii](supercritical-radii.md), [continuation](algebraic-continuation.md), germs, [holonomy](holonomy.md) and [suspension clocks](suspension.md) |
+| [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | Synthesis, [radii](supercritical-radii.md), [continuation](algebraic-continuation.md), germs, [holonomy](holonomy.md), case studies in [algebraic continuation](proofs/holonomy-residue.md) and [suspension clocks](suspension.md) |
 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | [Penrose selection](proofs/walls-observer-penrose.md), Fibonacci budgets, window ties, other orders and exterior walls |
 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | [Boundary tests](proofs/physics-boundary.md), graph transport, plane folding and address costs |
-| [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md) and cut measurements |
+| [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, reformulating [analytic continuation as algebraic continuation](proofs/holonomy-residue.md), geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md) and cut measurements |
 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | [Quantum error correction](walls.md), stationary and moving alphabets, erasures and recovery |
 | [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) | [Regional observables](proofs/physics-holography.md), reconstructible subspaces and information shared across regions |
 | [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Spin transport](proofs/physics-spin.md), entanglement, renormalization and critical behavior |
@@ -34,14 +34,23 @@ field as the brief or direct the assignee to read that exact TOML before
 starting. Give the question, allowed paths, expected evidence and whether
 the assignment is authorship or independent review.
 
-Begin from the assigned checkout. Read `notes/research-brief.md` and
-`notes/research-map.md` when present and keep both untracked. Use the
+Every role begins from the assigned checkout and consults
+`notes/research-brief.md`, `notes/research-map.md` and `notes/agent-ledger.md`
+when present. Keep all three local and untracked. Use the
 linked articles and actual theorem declarations even when the local
 notes are absent. Check conventions, hypotheses and public imports
 before treating a summary as current. When a result changes the scope
 of a role, refresh its versioned briefing and affected cross-references.
 Check TOML parsing, role names and links, then have another agent test
 discovery and an assignment against the actual project.
+
+The coordinator counts each assignment once when the agent launches,
+under its primary role. Follow-ups and secondary briefs add no runs.
+Give each direction one specialist research assignment per cycle.
+Among directions still due a turn, start with the fewest research
+launches in the ledger and use direction number for ties. Independent
+reviews and generalist work do not consume specialist turns. After all
+nine turns, synthesize across topics before starting the next cycle.
 
 ## Example handoff
 
@@ -66,16 +75,21 @@ and all role files leave the choice of model open.
 Study Penrose and quasicrystal selection, boundary reconstruction and folding,
 tensor geometry, quantum correction, holography, spin and critical behavior,
 arithmetic spectra, smooth rotations and singular limits, and algebraicity.
-Connect them to radii, continuation and germs, analytic and parameter
+Under direction 3 reformulate analytic continuation as algebraic continuation
+using scalar residues and jet tests. Connect the topics to radii, continuation
+and germs, analytic and parameter
 holonomy, and suspension return and letter clocks. Use the roles in
 .codex/agents/ and notes/research-agents.md. Keep one coordinator. Choose
 each task's model explicitly, with at most two GPT-6.3 Astra and two
 GPT-6.2 Sol agents concurrently, subject to tighter runtime limits.
-Queue further work. Read notes/research-brief.md and notes/research-map.md
-when present and keep both untracked. Refresh claims from the checkout.
+Queue further work. Every role consults notes/research-brief.md,
+notes/research-map.md and notes/agent-ledger.md when present. Keep them local
+and untracked. The coordinator counts each assignment once at launch under
+its primary role. Give each direction one specialist research turn per
+cycle, then synthesize across topics. Refresh claims from the checkout.
 Record one incoming idea, outgoing implication, obstacle and next test per
-topic. Synthesize after each pass and revisit affected questions after
-discoveries. Seek proofs and counterexamples, separating experiments,
+topic. Revisit affected questions after discoveries. Seek proofs and
+counterexamples, separating experiments,
 written arguments and verified results. Make experiments reproducible.
 Stage compact nonvacuous Lean statements before proofs. Use Mathlib style
 and no sorry, native_decide or new axioms. Verify builds, public examples,

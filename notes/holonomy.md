@@ -4,8 +4,11 @@ Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol
 
 **Abstract.** Every analytic continuation along a path belongs to a
 canonical isomorphism of complex algebras. We characterize its graph by
-uniform inequalities on polynomials over $\mathbb Q(i)$ on finitely many
-disks at all precisions, with the prescribed germs as endpoint limits.
+scalar residues of elements in commutative complex algebras on finitely
+many disks. With analytic endpoint representatives, an equivalent test
+matches jets to every order at one point per required overlap and at the
+endpoints. Uniform inequalities on polynomials over $\mathbb Q(i)$ give
+another criterion at all precisions.
 For a family of loops containing the constant loop and closed under
 concatenation and reversal, a germ lifting on every loop has finite
 orbit exactly when it satisfies a nonzero polynomial over the fixed
@@ -19,7 +22,7 @@ rotations we determine exactly when a motion can be continued along every
 eligible path by legal words. A fivefold boundary contact shows why
 analytic continuation alone cannot guarantee such a word.
 
-## 1. Five meanings of algebraic continuation
+## 1. Six meanings of algebraic continuation
 
 Can one always continue a function algebraically whenever one can
 continue it analytically? Consider a square root near $1$. On one turn
@@ -35,6 +38,7 @@ one is given and which operation one wants to reproduce.
 |---|---|
 | Continue all polynomial identities among germs lifting along one path | Always, with the coefficients continued as well |
 | Detect a finite orbit on a common domain of continuation | Exactly by a nonzero polynomial relation over the fixed germs |
+| Recognize the graph of continuation from local algebra data | Exactly by scalar residues or agreement of jets to all orders |
 | Recognize the initial and final germs by matching polynomial approximations | Exactly equivalent to continuation, with infinitely many accuracy tests |
 | Obtain all returning branches by a finite group of affine changes of value | Exactly when a positive centered power returns unchanged |
 | Transport an arbitrary germ by a disk motion on its input | Can fail even between points joined by a legal motion |
@@ -141,7 +145,45 @@ can be divided out in turn because the other roots remain roots.
 Division by the monic $M_a$ already works over $B$, where the remainder
 must therefore vanish. See the [Lean proof and precise statements](proofs/holonomy-finite.md).
 
-## 3. A polynomial criterion with no lift in its hypotheses
+## 3. Path criteria without a lift in their hypotheses
+
+### Scalar residues and jets
+
+On an open disk $D=B(d,r)$, take a commutative complex algebra $A$
+and a coordinate $Z\in A$. For each $c\in D$, require $Z-c$ to be a
+nonunit and $A/(Z-c)A$ to consist of the scalar classes. This makes
+the scalar remainder $\chi_c(b)$ of every $b\in A$ unique. Also require
+the set of $w\in\mathbb C$ with $b-w$ a nonunit to be bounded for every
+$b\in A$. The chart expresses this by requiring a nonzero $u$ such that
+$d+uw\in D$ for every exceptional scalar $w$. Since each $b-\chi_c(b)$
+is a nonunit, every residue function is bounded. Two divisions by $Z-c$ give its
+first-order expansion with a bounded quadratic remainder, proving
+complex differentiability at $c$. An algebra representing functions
+analytic near a closed disk supplies these chart data.
+
+**Theorem 2a.** Fix a path and two endpoint germs. A lift exists
+exactly when finitely many such charts, each with an element, cover the
+path over relatively open time sets. The scalar readings must agree
+throughout each disk intersection whose time sets meet. Every active
+chart at an endpoint must represent its prescribed germ.
+
+For analytic endpoint representatives, the equivalent jet criterion
+uses one point $c$ in each required overlap and one common coefficient
+list of each depth $n$. In both charts the element must reduce to that
+list's polynomial modulo $(Z-c)^n$. At the endpoints use all Taylor
+coefficients of the prescribed representatives. The charts can use
+different algebras. Separate visits to the same point can carry
+different germs, as when a square root of $z$ changes sign around zero.
+The reciprocal $1/z$ fails the criterion on any path through zero from
+a nonzero start.
+
+No fixed depth distinguishes all germs. For a germ integral over the
+fixed algebra of a loop family as in §2.1, some finite depth separates
+its finite set of returns. Computing a bound from a supplied polynomial
+relation with repeated factors remains open here. See the [residue and
+jet proofs](proofs/holonomy-residue.md) and [independent review](proofs/referee-report-holonomy-residue.md).
+
+### Rational polynomial approximations
 
 **Theorem 2.** Fix $\gamma$ and endpoint germs $a,b$. There is a lift from
 $a$ to $b$ exactly when the following data exist.
@@ -426,9 +468,10 @@ cannot supply the spectral direct sum law.
 
 ## Questions left by the proofs
 
-1. Can the polynomial criterion be made effective for a specified
-   class of paths and input functions with certified convergence bounds?
-   The finite cover in Theorem 2 still uses infinite sequences.
+1. Can either path criterion be made effective for a specified class
+   of paths and input functions? For residue charts, a differential
+   equation may determine all overlap jets from finitely many values.
+   For polynomial approximations, seek certified convergence bounds.
 2. Which inverse surfaces arise by gluing the two cyclic quotient charts
    along their lens? Theorem 4 determines the action for one chart.
    Passing through the overlap requires controlling the domains of lifts.

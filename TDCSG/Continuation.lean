@@ -70,6 +70,11 @@ public import TDCSG.Continuation.RadiusLow
 public import TDCSG.Continuation.RadiusPatch
 public import TDCSG.Continuation.RadiusShort
 public import TDCSG.Continuation.RadiusSwitch
+public import TDCSG.Continuation.Residue
+public import TDCSG.Continuation.ResidueChart
+public import TDCSG.Continuation.ResidueExamples
+public import TDCSG.Continuation.ResidueHolonomy
+public import TDCSG.Continuation.ResidueJets
 public import TDCSG.Continuation.Seven
 public import TDCSG.Continuation.Tangent
 public import TDCSG.Continuation.TangentPath
