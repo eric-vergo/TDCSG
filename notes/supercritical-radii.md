@@ -278,6 +278,27 @@ general.
 [Lean estimates](../TDCSG/CriticalRadius/MixedFrameGap.lean) ·
 [Independent review](proofs/referee-report-tuples-mixed-gap.md)
 
+There is also a polynomial **upper** bound. Take
+$L=\operatorname{lcm}(m,n)$, $B\ge\max(2,F)$, $C=L(1+12B)^2$
+and $D=C(4(4C)^2)^{2e}$. For $k+2>D$ Lean proves
+
+$$
+ F-R_k\le4\left(\frac{D}{k+2}\right)^{1/(8e)}.
+$$
+
+The key test works at one seed. More than $D h^{8e}$ active frames
+at $r\le B$ imply an infinite orbit at that seed at $r+3/h$ for
+$h\ge1$. A written proof counts parallel lines within each grid
+cell and improves the exponent to $1/(4e)$ with a different constant.
+At order seven these exponents are $1/16$ and $1/8$, respectively.
+Another written argument recovers $F$ and $U$ as the minimum and
+maximum of the seed threshold on one fixed lens. With
+$T=\max(2,U)$, all three have certified approximation algorithms
+polynomial in reciprocal tolerance at fixed orders.
+[Frame bound and algorithms](proofs/critical-frame-rate.md) ·
+[Lean modulus](../TDCSG/CriticalRadius/FrameRate.lean) ·
+[Independent review and mixed example](proofs/referee-report-frame-zoom.md)
+
 ## The overlap endpoints at orders eight, ten and twelve
 
 Write $F_n=F(n,n)$ for the first infinite-orbit radius and $U_n=U(n,n)$

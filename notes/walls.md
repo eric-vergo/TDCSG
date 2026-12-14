@@ -961,6 +961,27 @@ and an example where the missing starting slope costs one extra turn.
 [Boundary rule and covering proof](proofs/walls-zoom-boundary.md) ·
 [Independent review](proofs/referee-report-zoom-qubit.md)
 
+### Two depth scales near the first radius
+
+Set $r=R+\epsilon$ with $\epsilon>0$ small. If
+$\epsilon(N+1)^2<1/28$, every word from zero of length at most $N$
+has its critical endpoint and gives the same next disk tests.
+Lean also checks a critical path of 36 letters to a tangent line
+and the exit on the next turn at the enlarged radius. A written
+Fibonacci construction gives first changes of itinerary and first
+endpoints outside the critical orbit at depth $\Theta(\epsilon^{-1/2})$.
+The scaled first depths have a nondegenerate interval of limit values.
+
+In the shrinking patch $|x|\le c\epsilon$ for a fixed sufficiently
+small $c>0$, the first nonzero site of each affine class needs
+depth $\Theta(\epsilon^{-1})$. For $N\epsilon$ sufficiently
+large the written bounds give $\Theta(N^2\epsilon^2)$ sites
+per class in that patch. A prescribed Penrose crop fits at a
+comparable scale. How an observer selects such a crop remains open.
+[Two scales and fluctuations](proofs/walls-zoom-scale.md) ·
+[Lean freezing and separation](../TDCSG/Walls/ZoomScale.lean) ·
+[Independent review](proofs/referee-report-frame-zoom.md)
+
 ## 21. Bounded turns on arbitrary vertex assignments
 
 Continue with the **interior** rotations of order five. The distance between

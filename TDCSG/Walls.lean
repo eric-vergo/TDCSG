@@ -227,3 +227,5 @@ public import TDCSG.Walls.WindowGauge
 public import TDCSG.Walls.WindowLimit
 public import TDCSG.Walls.WindowPattern
 public import TDCSG.Walls.ZoomBoundary
+public import TDCSG.Walls.ZoomScale
+public import TDCSG.Walls.ZoomScaleWitness
