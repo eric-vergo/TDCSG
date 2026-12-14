@@ -794,6 +794,32 @@ alone cannot register the physical sites.
 [Lean entry point](../TDCSG/Continuation/StableStride.lean) ·
 [Independent review](proofs/referee-report-duration-stride.md)
 
+### What one calibrated entry misses
+
+At $q=1/2$ two different stochastic extensions at level 2716
+give the same entry from unit 1 to unit 101. At level 3783 the
+same happens from 1 to 2428. The unit labels stay fixed. Each law
+averages over selected coordinates when the stride loses a factor.
+The difference between the entries cancels because two arithmetic
+progressions are shifted by four or three places respectively.
+In the corresponding Dirichlet series each pair has just one
+positive real coincidence after subtracting the common pole, in
+$(740,741)$ or $(1278,1279)$ respectively. A first derivative
+separates the entries there. The proof of this last test is written.
+
+For a character line with first differing coefficient at $p$, Lean
+bounds the distance between readings at rational $0<q\le1/2$ by
+$q^p/16$ from below and $2q^p$ from above. The first difference
+is at a prime dividing the level. The same bounds hold in Euclidean
+operator norm using the first stride at which the operators differ.
+For unordered spectra a written example at $28\ell$ keeps this
+first stride at seven. At $q=1/2$ the smallest possible maximum
+distance between matched readings tends to zero as the prime
+$\ell$ grows.
+[Calibrated entries and matching](proofs/holonomy-entry-collision.md) ·
+[Lean entry point](../TDCSG/Continuation/EntryCollision.lean) ·
+[Independent review](proofs/referee-report-entry-collision.md)
+
 ### The Mellin integral of the stride matrix
 
 Use the same extension $B$ and form

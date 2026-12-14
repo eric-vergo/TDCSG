@@ -509,6 +509,15 @@ between an odd modulus and its double when the modulus is unknown.
 [Proof and hypotheses](proofs/holonomy-stable-stride.md) ·
 [Independent review](proofs/referee-report-duration-stride.md)
 
+One [calibrated entry](holonomy.md#what-one-calibrated-entry-misses)
+can coincide at $q=1/2$ even for probability laws with fixed unit
+labels. The two explicit pairs have distinct spectra. The first
+stride of disagreement controls the Euclidean operator distance,
+while the distance after matching unlabelled spectra can tend to
+zero even with that stride fixed at seven.
+[Examples and bounds](proofs/holonomy-entry-collision.md) ·
+[Independent review](proofs/referee-report-entry-collision.md)
+
 The [matrix integral](holonomy.md#the-mellin-integral-of-the-stride-matrix)
 retains the principal line by subtracting the pole and constant of
 the calibrated cotangent sum before integration. Different extensions
