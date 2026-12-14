@@ -762,6 +762,23 @@ grow.
 [Character rows and collisions](proofs/holonomy-rational-row.md) ·
 [Independent review](proofs/referee-report-rational-zoom.md)
 
+### One real reading identifies a row up to conjugation
+
+For characters of positive, possibly different moduli, the real part
+of the ordinary generating value at rational $0<q<1$ determines the
+whole row up to global conjugation if the reduced denominator is at
+least three or both moduli are even. Integral carries in the common
+period combine with reflection and a few multiplicative identities.
+Products of character values then force the same orientation across
+all indices.
+
+At $q=1/2$ one may instead retain just the odd terms with their original
+weights. This gate recovers the odd row up to conjugation at every
+rational $q$ in the interval. When both moduli are odd, every index has
+an odd representative in the common period, giving full recovery.
+[Proof and exact controls](proofs/holonomy-real-thermal.md) ·
+[Independent review](proofs/referee-report-thermal-loss.md)
+
 ### What the stride spectrum recovers
 
 The [one-flag experiment](proofs/physics-pulse.md) gives a table

@@ -1,4 +1,4 @@
-# Disk orbits in twenty paired plates
+# Disk orbits in twenty-one paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -377,6 +377,18 @@ explains how random powers of signed disk words realize each move.
 The [independent review](../../proofs/referee-report-tetrahedron.md)
 checks the counts and the scope of the six-edge minimum.
 
+## 21. Exact memory after two reflected losses
+
+![The training crop, its two relative loss masks and exact dimensions for seven crops](21-loss-circulation.svg)
+
+The gold centres give nine distinct physical inputs with the same two
+lost words. The table gives the exact logical dimensions for a classical
+choice of route, with or without the route flag. Each announced marker
+is copied to receiver and environment. The two late crops contain
+repeated bare words, some split into different inputs by an announcement.
+[Proof and exact crop data](../../proofs/physics-loss-circulation.md) ·
+[Independent review](../../proofs/referee-report-thermal-loss.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -509,4 +521,15 @@ rectangles and the units in each cell at modulus 510510. Run the
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.TetrahedronDisk
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/Tetrahedron.lean --check
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TetrahedronPlate.lean --check
+```
+
+For plate 21 the [crop script](../../../scripts/LossCirculation.lean)
+checks the weighted deletion order, a maximum-cell witness and the
+packed route images for each crop and announcement. The [plate script](../../../scripts/LossCirculationPlate.lean)
+compares the SVG byte for byte. Omit `--check` to regenerate it.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculationPlate.lean --check
 ```

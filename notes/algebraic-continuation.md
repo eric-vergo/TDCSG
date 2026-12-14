@@ -500,6 +500,14 @@ series uses the periodic-series and Mellin arguments above.
 [The rational test](holonomy.md#one-rational-value-identifies-a-character-row) ·
 [Lean theorem](../TDCSG/Continuation/RationalRow.lean)
 
+The real part of one such value recovers the row up to a single global
+conjugation when the reduced denominator is at least three or both
+positive moduli are even. Retaining only the odd terms gives this
+recovery on odd indices for every rational setting. Two odd moduli
+then give the full rows, since their common period is odd.
+[The real reading](holonomy.md#one-real-reading-identifies-a-row-up-to-conjugation) ·
+[Lean theorem](../TDCSG/Continuation/RealThermal.lean)
+
 The [stride spectrum](holonomy.md#what-the-stride-spectrum-recovers)
 uses this test on every line at once. Extend the regular unit action
 multiplicatively to all residues. One normalized, rationally weighted

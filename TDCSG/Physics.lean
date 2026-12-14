@@ -52,6 +52,10 @@ public import TDCSG.Physics.HolographyDisk
 public import TDCSG.Physics.Lattice
 public import TDCSG.Physics.LoopSelectorCycle
 public import TDCSG.Physics.LoopSelectorTriangle
+public import TDCSG.Physics.LossCirculationChannel
+public import TDCSG.Physics.LossCirculationData
+public import TDCSG.Physics.LossCirculationMatrix
+public import TDCSG.Physics.LossCirculationOrder
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
 public import TDCSG.Physics.PhaseCode

@@ -1076,6 +1076,26 @@ for arbitrary alignments and the error estimates are written.
 [Plate 19](figures/physics/README.md#19-two-reflected-loss-disks) ·
 [Independent review](proofs/referee-report-jet-location-duration.md)
 
+### 5.10. Exact memory on the frozen transfer apparatus
+
+An independent route choice selects one of two reflected losses, each
+of which deletes 22 of the 1,391 ports. A graph joins the two tagged
+erased words of each distinct physical input. The first deleted vertex
+incident to a nonzero encoder row bounds the logical dimension by its
+remaining incident row count.
+In the seven tested crops a largest common erased cell attains the
+bound. The disjoint packed route images allow the receiver to recover
+the classical route flag, even when packed words collide within a route.
+
+A marker copied to both receiver and environment changes the input
+labels in the two late crops. At signed depth 168 and radius 24 the
+bare optimum is 509, and announcing either or both marker strings gives
+172. The rank and channel arguments are in Lean. Exact enumeration
+supplies the finite hypotheses.
+[Proof and crop data](proofs/physics-loss-circulation.md) ·
+[Plate 21](figures/physics/README.md#21-exact-memory-after-two-reflected-losses) ·
+[Independent review](proofs/referee-report-thermal-loss.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1970,6 +1990,10 @@ The choice of power and the reuse of labels are external operations.
     compare the two diagonals in each outlined square. Count the
     rectangles with both diagonals matching, then include the 16
     constant assignments before normalizing.
+11. **Frozen transfer losses.** In [plate 21](figures/physics/README.md#21-exact-memory-after-two-reflected-losses)
+    find the nine gold centres that share two lost words. Compare the
+    bare and announced dimensions, then check the two late crops where
+    a marker distinguishes photographs with the same bare word.
 
 For the formal development run
 `lake build TDCSG.Physics TDCSG.Continuation TDCSG.Smoothing`
