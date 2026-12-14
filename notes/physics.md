@@ -744,9 +744,19 @@ equal-sized blocks give 15 dimensions in six registers after one
 flagged loss, for arbitrary common monomial motion. On an infinite
 orbit the block construction gives at least
 $(m-2e)_+(\log_2m-\log_2\log_2m)-O(m)$ logical bits for the same
-fault budget.
+fault budget. With $1\le b\le m$ available infinite orbits, put
+$L=1+\log_2(m/b)$. The optimal dimension satisfies
+$\log_2K=(m-2e)_+\log_2(m/L)+O(m)$, uniformly in the budgets and
+$b$, under joint finite matching for the converse. The lower bound
+allows arbitrary common monomial motion preserving the orbit of each
+site. The two-cut proof selects a branch where all chosen site labels
+occur in the surviving slots. Lean checks the finite weighted matrix
+bound. The rate and its application to disk words have written proofs
+under the stated matching hypothesis.
 [Collective memory](proofs/physics-collective-memory.md) ·
-[Independent review](proofs/referee-report-memory-registration.md)
+[Memory and registration review](proofs/referee-report-memory-registration.md) ·
+[Orbit budget](proofs/physics-weighted-orbit.md) ·
+[Weighted cut review](proofs/referee-report-weighted-orbit.md)
 
 ## 5. Which boundary registers recover a subspace?
 

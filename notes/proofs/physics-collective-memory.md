@@ -254,9 +254,10 @@ $$
 uniformly for $m\ge2$, using the trivial dimension one if the counting
 bound is weaker. Indeed $\log_2(m'!/q!^k k!)\ge m'\log_2 k-O(m)$
 for this choice, since $k\log_2 k=O(m)$ and the omitted remainder
-costs $O((\log m)^2)$. Thus the leading coefficient from the
-conditional converse also holds on one orbit, with an
-$O(m\log\log m)$ remainder in general.
+costs $O((\log m)^2)$. The [weighted two-cut argument](physics-weighted-orbit.md)
+gives the matching upper bound through additive $O(m)$ logical bits
+under simultaneous matching, uniformly in the loss budget. It also
+covers the dependence on the number of available infinite orbits.
 
 In the no-loss case there is a sharper one-orbit converse under
 simultaneous signed matching. For each site $x$ in the selected orbit choose an unrestricted
@@ -380,8 +381,10 @@ simultaneous matching assertion is a hypothesis of the converse.
 
 The next tests are the exact signed one-loss optimum for mixed
 singleton profiles, finite matching certificates with rim probes,
-the second-order one-orbit rate at growing loss budget, and joint spatial
-patterns at other singular budgets. Repeated spatial losses
+and joint spatial patterns at other singular budgets. The two-cut
+converse through the second term uses the separate
+[weighted inequality](physics-weighted-orbit.md) and assumes joint
+finite matching. Repeated spatial losses
 require testing the union with its exact contacts. Preparation
 needs a visiting word and coherent uncomputation cost for the
 same finite rows used for recovery.
