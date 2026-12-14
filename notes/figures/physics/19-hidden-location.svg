@@ -1,0 +1,148 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 776' width='1400' height='776' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Two reflected fivefold loss disks</title>
+<desc id='desc'>Fivefold crop centres and erased offsets, paired with a comparison of flagged, hidden, and coherent location recovery and phase announcement.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.2 Sol -->
+<defs><marker id='arrow' viewBox='0 0 8 8' refX='7' refY='4' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 0 L 8 4 L 0 8 z' fill='#087c78'/></marker></defs>
+<rect x='0' y='0' width='1400' height='776' rx='0' fill='#fff'/>
+<rect x='0' y='0' width='700' height='776' rx='0' fill='#091c30'/>
+<text x='44' y='54' fill='#65dfd7' font-size='17' font-weight='700' text-anchor='start'>19    /    FIVEFOLD OCCUPATION</text>
+<text x='44' y='103' fill='#ffffff' font-size='34' font-weight='700' text-anchor='start'>Two reflected loss disks</text>
+<text x='44' y='146' fill='#bcd6e4' font-size='19' font-weight='400' text-anchor='start'>The selected disk deletes 17 bits and leaves ordered ports.</text>
+<line x1='117' y1='410' x2='583' y2='410' stroke='#28445a' stroke-width='1.4'/>
+<line x1='350' y1='177' x2='350' y2='643' stroke='#28445a' stroke-width='1.4'/>
+<circle cx='350.000000' cy='410.000000' r='204.000000' fill='none' stroke='#53768d' stroke-width='1.000000'/>
+<circle cx='205.973689' cy='305.358760' r='42.026311' fill='#18374d' stroke='#65dfd7' stroke-width='1.900000'/>
+<circle cx='214.000000' cy='330.061206' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='180.000000' cy='305.358760' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='171.973689' cy='330.061206' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='248.000000' cy='305.358760' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='192.986844' cy='345.328157' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='192.986844' cy='265.389363' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='239.973689' cy='330.061206' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='184.960533' cy='290.091809' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='226.986844' cy='320.625711' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='171.973689' cy='280.656314' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='192.986844' cy='295.923265' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='218.960533' cy='345.328157' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='218.960533' cy='265.389363' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='163.947378' cy='305.358760' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='239.973689' cy='280.656314' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='231.947378' cy='305.358760' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='197.947378' cy='280.656314' r='2.450000' fill='none' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='205.973689' cy='305.358760' r='3.400000' fill='#65dfd7' stroke='none' stroke-width='1.000000'/>
+<circle cx='494.026311' cy='514.641240' r='42.026311' fill='#18374d' stroke='#a9b8fa' stroke-width='1.900000'/>
+<circle cx='502.052622' cy='539.343686' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='468.052622' cy='514.641240' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='460.026311' cy='539.343686' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='536.052622' cy='514.641240' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='481.039467' cy='554.610637' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='481.039467' cy='474.671843' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='507.013156' cy='524.076735' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='528.026311' cy='539.343686' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='473.013156' cy='499.374289' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='515.039467' cy='529.908191' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='460.026311' cy='489.938794' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='507.013156' cy='554.610637' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='507.013156' cy='474.671843' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='452.000000' cy='514.641240' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='528.026311' cy='489.938794' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='520.000000' cy='514.641240' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='486.000000' cy='489.938794' r='2.450000' fill='none' stroke='#a9b8fa' stroke-width='0.850000'/>
+<circle cx='494.026311' cy='514.641240' r='3.400000' fill='#a9b8fa' stroke='none' stroke-width='1.000000'/>
+<circle cx='392.026311' cy='539.343686' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='214.000000' cy='410.000000' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='328.986844' cy='604.015529' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='460.026311' cy='539.343686' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='239.973689' cy='539.343686' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='481.039467' cy='554.610637' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='481.039467' cy='474.671843' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='371.013156' cy='554.610637' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='426.026311' cy='434.702446' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='371.013156' cy='474.671843' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='316.000000' cy='514.641240' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='260.986844' cy='554.610637' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='260.986844' cy='474.671843' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='205.973689' cy='434.702446' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='282.000000' cy='410.000000' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='171.973689' cy='489.938794' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='171.973689' cy='330.061206' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='303.013156' cy='345.328157' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='248.000000' cy='305.358760' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='192.986844' cy='345.328157' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='307.973689' cy='539.343686' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='460.026311' cy='489.938794' r='6.200000' fill='none' stroke='#f4a391' stroke-width='2.300000'/>
+<circle cx='460.026311' cy='330.061206' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='350.000000' cy='410.000000' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='239.973689' cy='489.938794' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='239.973689' cy='330.061206' r='6.200000' fill='none' stroke='#f4a391' stroke-width='2.300000'/>
+<circle cx='392.026311' cy='280.656314' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='507.013156' cy='474.671843' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='452.000000' cy='514.641240' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='396.986844' cy='474.671843' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='528.026311' cy='489.938794' r='6.200000' fill='#ffd283' stroke='#091c30' stroke-width='1.300000'/>
+<circle cx='528.026311' cy='330.061206' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='418.000000' cy='410.000000' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='494.026311' cy='385.297554' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='439.013156' cy='345.328157' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='439.013156' cy='265.389363' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='384.000000' cy='305.358760' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='328.986844' cy='345.328157' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='273.973689' cy='385.297554' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='328.986844' cy='265.389363' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='218.960533' cy='345.328157' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='218.960533' cy='265.389363' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='460.026311' cy='280.656314' r='6.200000' fill='#ffd283' stroke='#091c30' stroke-width='1.300000'/>
+<circle cx='239.973689' cy='280.656314' r='6.200000' fill='#ffd283' stroke='#091c30' stroke-width='1.300000'/>
+<circle cx='371.013156' cy='215.984471' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='486.000000' cy='410.000000' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<circle cx='307.973689' cy='280.656314' r='3.300000' fill='#bcd6e4' stroke='#091c30' stroke-width='0.800000'/>
+<text x='130' y='252' fill='#65dfd7' font-size='21' font-weight='700' text-anchor='start'>U+</text>
+<text x='560' y='569' fill='#a9b8fa' font-size='21' font-weight='700' text-anchor='start'>U−</text>
+<text x='449' y='235' fill='#bcd6e4' font-size='17' font-weight='400' text-anchor='start'>Crop radius 3</text>
+<circle cx='52.000000' cy='675.000000' r='4.000000' fill='#bcd6e4' stroke='none' stroke-width='1.000000'/>
+<text x='67' y='681' fill='#bcd6e4' font-size='17' font-weight='400' text-anchor='start'>45 original centres</text>
+<circle cx='250.000000' cy='675.000000' r='5.900000' fill='none' stroke='#f4a391' stroke-width='2.000000'/>
+<text x='265' y='681' fill='#f4a391' font-size='17' font-weight='400' text-anchor='start'>2 restored centres</text>
+<circle cx='475.000000' cy='675.000000' r='6.000000' fill='#ffd283' stroke='none' stroke-width='1.000000'/>
+<text x='490' y='681' fill='#ffd283' font-size='17' font-weight='400' text-anchor='start'>Common 3-row code</text>
+<circle cx='52.000000' cy='717.000000' r='3.200000' fill='none' stroke='#65dfd7' stroke-width='1.200000'/>
+<text x='67' y='723' fill='#bcd6e4' font-size='17' font-weight='400' text-anchor='start'>Erased hardware offsets, shown in the same q coordinates</text>
+<text x='744' y='54' fill='#087c78' font-size='17' font-weight='700' text-anchor='start'>PROOF DIAGRAM    /    RECOVERY CHANNELS</text>
+<text x='744' y='103' fill='#142c3c' font-size='34' font-weight='700' text-anchor='start'>What the ports preserve</text>
+<text x='744' y='146' fill='#142c3c' font-size='19' font-weight='400' text-anchor='start'>Each occupied packed word identifies its route and row jointly.</text>
+<rect x='744' y='182' width='134' height='86' rx='10' fill='#edf2f7'/>
+<text x='811' y='219' fill='#142c3c' font-size='21' font-weight='700' text-anchor='middle'>Row x</text>
+<text x='811' y='245' fill='#142c3c' font-size='16' font-weight='400' text-anchor='middle'>occupation</text>
+<path d='M 879 208 L 926 208' fill='none' stroke='#087c78' stroke-width='1.8' marker-end='url(#arrow)'/>
+<path d='M 879 243 L 926 243' fill='none' stroke='#087c78' stroke-width='1.8' marker-end='url(#arrow)'/>
+<text x='947' y='214' fill='#087c78' font-size='18' font-weight='700' text-anchor='start'>Route +</text>
+<text x='947' y='249' fill='#455da9' font-size='18' font-weight='700' text-anchor='start'>Route −</text>
+<path d='M 1025 208 L 1063 208' fill='none' stroke='#087c78' stroke-width='1.8' marker-end='url(#arrow)'/>
+<path d='M 1025 243 L 1063 243' fill='none' stroke='#087c78' stroke-width='1.8' marker-end='url(#arrow)'/>
+<rect x='1070' y='182' width='286' height='86' rx='10' fill='#e5f3f2'/>
+<text x='1213' y='218' fill='#087c78' font-size='21' font-weight='700' text-anchor='middle'>Packed word R(s,x)</text>
+<text x='1213' y='245' fill='#142c3c' font-size='16' font-weight='400' text-anchor='middle'>Same receiver ports</text>
+<line x1='744' y1='302' x2='1356' y2='302' stroke='#c7d9df' stroke-width='1.4'/>
+<text x='744' y='335' fill='#142c3c' font-size='17' font-weight='700' text-anchor='start'>Available information</text>
+<text x='1207' y='335' fill='#142c3c' font-size='17' font-weight='700' text-anchor='middle'>Exact dim.</text>
+<text x='1331' y='335' fill='#142c3c' font-size='17' font-weight='700' text-anchor='middle'>Error¹</text>
+<text x='744' y='377' fill='#142c3c' font-size='20' font-weight='700' text-anchor='start'>Hidden or classical route</text>
+<text x='1207' y='377' fill='#087c78' font-size='22' font-weight='700' text-anchor='middle'>3</text>
+<text x='1331' y='377' fill='#142c3c' font-size='22' font-weight='700' text-anchor='middle'>½</text>
+<text x='744' y='404' fill='#142c3c' font-size='17' font-weight='400' text-anchor='start'>The coherent lookup restores the classical route.</text>
+<line x1='744' y1='424' x2='1356' y2='424' stroke='#c7d9df' stroke-width='1.4'/>
+<text x='744' y='458' fill='#142c3c' font-size='20' font-weight='700' text-anchor='start'>Coherent route, lexicographic loss</text>
+<text x='1207' y='458' fill='#087c78' font-size='22' font-weight='700' text-anchor='middle'>3</text>
+<text x='1331' y='458' fill='#142c3c' font-size='22' font-weight='700' text-anchor='middle'>¼</text>
+<text x='744' y='485' fill='#142c3c' font-size='17' font-weight='400' text-anchor='start'>Reflection alignment attains the best exact dimension, six.</text>
+<line x1='744' y1='505' x2='1356' y2='505' stroke='#c7d9df' stroke-width='1.4'/>
+<text x='744' y='539' fill='#142c3c' font-size='20' font-weight='700' text-anchor='start'>Measured phase announcement</text>
+<text x='1207' y='539' fill='#a34a2f' font-size='22' font-weight='700' text-anchor='middle'>1</text>
+<text x='1331' y='539' fill='#142c3c' font-size='22' font-weight='700' text-anchor='middle'>½</text>
+<text x='744' y='566' fill='#142c3c' font-size='17' font-weight='400' text-anchor='start'>A copy in the environment distinguishes every row.</text>
+<line x1='744' y1='586' x2='1356' y2='586' stroke='#c7d9df' stroke-width='1.4'/>
+<text x='744' y='616' fill='#142c3c' font-size='17' font-weight='400' text-anchor='start'>¹ Best half diamond error on the same two-row test.</text>
+<rect x='744' y='652' width='612' height='80' rx='9' fill='#edf2f7'/>
+<text x='766' y='686' fill='#087c78' font-size='21' font-weight='700' text-anchor='start'>Held-out closure</text>
+<text x='766' y='714' fill='#142c3c' font-size='17' font-weight='400' text-anchor='start'>Predicting the two restored sites recovers the same three-row code.</text>
+</svg>

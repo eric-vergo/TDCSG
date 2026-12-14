@@ -40,6 +40,9 @@ public import TDCSG.Physics.HeatRecord
 public import TDCSG.Physics.Hidden
 public import TDCSG.Physics.HiddenBridge
 public import TDCSG.Physics.HiddenExterior
+public import TDCSG.Physics.HiddenLocation
+public import TDCSG.Physics.HiddenLocationBounds
+public import TDCSG.Physics.HiddenLocationCrop
 public import TDCSG.Physics.HiddenWalk
 public import TDCSG.Physics.Holography
 public import TDCSG.Physics.HolographyCut

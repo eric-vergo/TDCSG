@@ -87,6 +87,7 @@ public import TDCSG.Continuation.RadiusPatch
 public import TDCSG.Continuation.RadiusShort
 public import TDCSG.Continuation.RadiusSwitch
 public import TDCSG.Continuation.RationalRowCollision
+public import TDCSG.Continuation.RealJet
 public import TDCSG.Continuation.ReciprocalGrid
 public import TDCSG.Continuation.ReciprocalGridArithmetic
 public import TDCSG.Continuation.ReciprocalGridNoise

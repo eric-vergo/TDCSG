@@ -1,4 +1,4 @@
-# Disk orbits in eighteen paired plates
+# Disk orbits in nineteen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -346,6 +346,22 @@ determinant is $-1$. The sign row includes the singular stride zero.
 [Proof and experiment](../../proofs/physics-pulse.md) ·
 [Independent review](../../proofs/referee-report-pulse.md)
 
+## 19. Two reflected loss disks
+
+![Fivefold row centres and two reflected disks beside the recovery channels](19-hidden-location.svg)
+
+The left panel superposes the row centres and the hardware offsets
+in the same coordinates. Some offset rings coincide with centre
+markers. Each disk deletes 17 offsets. The gold triple has a
+constant lost string on each route, even after restoring the two
+red contacts. With the route held coherently, reversing one erased
+port list lets the triple and its negative share a six-dimensional
+code. The error column uses a separate, fixed pair of rows. On
+that pair, keeping the route coherent in lexicographic order halves
+the optimal half diamond error.
+[Channels and held-out test](../../proofs/physics-hidden-location.md) ·
+[Independent review](../../proofs/referee-report-jet-location-duration.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -454,4 +470,15 @@ Omit `--check` to regenerate it.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/Pulse.lean --check
+```
+
+For plate 19 the [crop script](../../../scripts/HiddenLocation.lean)
+checks both windows, route identification, erased-word counts,
+phase announcements and predictions on the 873 original offsets.
+The [plate script](../../../scripts/HiddenLocationPlate.lean)
+compares the SVG byte for byte. Omit `--check` to regenerate it.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocation.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocationPlate.lean --check
 ```

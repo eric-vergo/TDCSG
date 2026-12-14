@@ -516,6 +516,18 @@ can have identical determinant functions and ranks at all strides.
 [Proof and finite examples](proofs/holonomy-stride-mellin.md) ·
 [Independent review](proofs/referee-report-spin-stride-entry.md)
 
+A finite list of [positive real samples](holonomy.md#positive-real-samples-of-a-dirichlet-entry)
+also identifies an arbitrary periodic Dirichlet entry. For period
+$N$, Lean proves that the derivatives of orders $0$ through $N-1$
+at a single real point above one suffice. At one use the same
+orders after multiplying by $s-1$ and filling in the residue.
+The original germ of nonzero mean still cannot continue through
+one. The written theorem allows the $N$ readings to be spread
+across arbitrary positive real points, taking consecutive derivatives
+at repeated points.
+[Proof and scope](proofs/holonomy-real-jet.md) ·
+[Independent review](proofs/referee-report-jet-location-duration.md)
+
 ## 8. When a disk infimum is missed
 
 Here allow arbitrary angles and centers $0,1$. Use the rotations

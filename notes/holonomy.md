@@ -823,6 +823,44 @@ converses give collisions even with the ranks supplied, first at
 [Lean entry point](../TDCSG/Continuation/StrideMellin.lean) ·
 [Independent review](proofs/referee-report-spin-stride-entry.md)
 
+### Positive real samples of a Dirichlet entry
+
+For a periodic table $a$ write $R_a(s)=(s-1)L_a(s)$ and fill in
+$R_a(1)$ with its mean. Read $R_a$ at positive real points. At a
+repeated point use consecutive derivatives starting at order zero.
+For proposed periods $N,M$ the exact number of complex readings
+needed for arbitrary tables is
+$$
+ D=N+M-\gcd(N,M).
+$$
+Any such list of length $D$ suffices. The two periodic spaces
+intersect in the tables of period $\gcd(N,M)$, giving the lower
+bound by dimension. For the upper bound the written proof takes
+the Mellin transform of $-(t f(t))'$, where
+$f(t)=\sum_{n\ge1}(a_n-b_n)e^{-nt}$. Each nonzero real or
+imaginary part of the differentiated kernel has at most $D-1$
+sign changes. Multiplication by a shifted logarithm removes
+one sign change. Rolle's theorem then counts real zeros with
+multiplicity.
+
+For one period $N$ the Lean proof at a single centre takes $N$
+readings above one or at one and $2N-1$ in the open strip. At one
+the first datum is the residue. For equal means, take $N-1$ readings
+of the entire difference at any positive centre. A known last
+coefficient saves one more when $N\ge2$.
+
+This distinguishes entries even when one rational delay fails.
+Two extensions at level six have the same ratio-five generating
+value $4/21$ at $q=1/2$. Their Dirichlet entries meet exactly once
+above one, between two and three. Lean proves that their first
+derivatives differ there. Existence and uniqueness have a written
+proof. Recovering the full action from an entry uses the prescribed
+unit translations and leaves the possible lift of an odd level to
+its double invisible.
+[Sample theorem and entry reconstruction](proofs/holonomy-real-jet.md) ·
+[Lean entry point](../TDCSG/Continuation/RealJet.lean) ·
+[Independent review](proofs/referee-report-jet-location-duration.md)
+
 ### Parallel logistic readings of an alternating kernel
 
 For even block length $m$, let $p$ have degree below $m$, constant

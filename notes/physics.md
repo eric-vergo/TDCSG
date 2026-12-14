@@ -1021,6 +1021,32 @@ retained injection.
 [Erasure channel and decoder](proofs/physics-zoom-decoder.md) ·
 [Independent review](proofs/referee-report-rational-zoom.md)
 
+### 5.9. Identifying a hidden loss disk from the survivors
+
+In the fivefold [occupation experiment](proofs/physics-collective-memory.md#a-fivefold-photograph-and-known-spatial-loss),
+let a fair independent choice select one of two reflected disks.
+Each deletes 17 bits. Pack the survivors in lexicographic order.
+On the crops of 45 and 47 rows the packed strings identify the
+route and row jointly. A reversible lookup supplies the route flag
+without measuring the input row. Hidden and flagged loss both
+allow exact logical dimension three.
+
+Keeping the route coherent permits interference between routes
+whose erased strings agree. The exact dimension stays three in
+lexicographic order and rises to six if the erased bits of the
+negative route are reversed. This is optimal over relative unitaries
+on the erased register. The proof reduces the unitary to a matching
+and bounds the rank of each combined effect. A registered phase
+copy held coherently by the receiver preserves the optima. Its
+classical announcement identifies the row and leaves dimension one.
+
+Lean proves the channel entries and the rank bound. Exact crop
+calculations supply the finite hypotheses. The optimality argument
+for arbitrary alignments and the error estimates are written.
+[Proof and transfer test](proofs/physics-hidden-location.md) ·
+[Plate 19](figures/physics/README.md#19-two-reflected-loss-disks) ·
+[Independent review](proofs/referee-report-jet-location-duration.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1864,6 +1890,10 @@ stride rank is known.
    and its rising edge. Match column two of the stride-three delay
    table with the stride-one reference, then follow the resulting
    multiplication permutation to obtain its sign.
+9. **Hidden disk.** In [plate 19](figures/physics/README.md#19-two-reflected-loss-disks)
+   locate the three gold centres. Compare the two errors on the
+   fixed qubit with the optimal dimensions over all encoders.
+   Check which restored centres are missing from the dictionary.
 
 For the formal development run
 `lake build TDCSG.Physics TDCSG.Continuation TDCSG.Smoothing`

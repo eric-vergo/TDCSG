@@ -39,6 +39,7 @@ public import TDCSG.Walls.DepthWindow
 public import TDCSG.Walls.Detour
 public import TDCSG.Walls.DiskExcitation
 public import TDCSG.Walls.DiskExcitationFidelity
+public import TDCSG.Walls.EdgeCrossover
 public import TDCSG.Walls.ErasureBoundSharp
 public import TDCSG.Walls.ErasureBoundWeight
 public import TDCSG.Walls.ErasureCodeQutrit

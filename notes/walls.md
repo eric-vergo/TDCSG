@@ -2377,6 +2377,27 @@ Repeated hidden deletions can make adjacent orders agree forever.
 [Lean theorem](../TDCSG/Walls/PulseDuration.lean) ·
 [Independent review](proofs/referee-report-duration-stride.md)
 
+### The finite crossover at radius two
+
+For $K\ge3000$ and $1000t\ge59K^2$, the sharp duration is
+$\max\{A_K(2t)+1,8t+7\}$, with $A_K$ the adjacent-order
+[integer expression](proofs/walls-edge-crossover.md#exact-duration-near-the-crossover).
+For $K\ge77{,}760{,}000$ this holds at every budget. The written
+proof counts minority bits in columns of the longer word. At some
+multiples of three the majority word has too few ones, costing one
+extra discrepancy. For orders two apart, pairing whole blocks
+handles disagreements that hide a full run.
+
+Lean proves that orders four and eight require exactly $8t+7$
+ticks and gives an exact finite test at every cutoff, even outside
+the proved ranges of the formula. To use it for a smooth replay,
+count ticks where the displacement bound reaches the radial
+clearance together with any substituted bits. Both candidates
+need the same tick labels.
+[Proof and search](proofs/walls-edge-crossover.md) ·
+[Lean certificate](../TDCSG/Walls/EdgeCrossover.lean) ·
+[Independent review](proofs/referee-report-jet-location-duration.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>
