@@ -18,10 +18,11 @@ first three positive samples.
 **Scope.** The Lean results cover the equally spaced support test
 and inversion for arbitrary probability measures, the finite sine
 test, positive examples at every size, an explicit noise bound and
-finite arithmetic steps. The Fourier argument, arbitrary frequencies,
-adaptive lower bound, transport estimates and unbounded size reduction
-are written proofs. One implication about complex zeros uses an
-external theorem. The final section gives the exact Lean references.
+the [arithmetic classification at every grid size](holonomy-clock-classification.md).
+The Fourier arguments, arbitrary frequencies, adaptive lower bound
+and transport estimates are written proofs. One implication about
+complex zeros uses an external theorem. The final section gives
+the exact Lean references.
 
 ## 1. From an arbitrary starting law to the grid
 
@@ -468,8 +469,17 @@ adds only trivial coprime cases. The finite Lean tests work at any
 $L,h>0$. Their interpretation as reciprocity uses $L=\pi\sqrt r$
 and the written equivalence in §§1–2. Lean makes no claim here
 about existence of a Brownian model, arbitrary-frequency designs,
-optimality, transport, the unrestricted arithmetic classification
-or zeros of complex functions.
+optimality or transport.
+
+The [clock classification](holonomy-clock-classification.md) in the
+same namespace proves the equivalence of conditions 1, 2, 3 and 5
+in section 5 at every size, using an elementary obstruction in place of
+the Fourier size estimate. It gives the finite test from raw data
+and proves the entire factorization at six bins. The separate
+[comparison import](../../TDCSG/Continuation/ClockClassificationComparison.lean)
+proves nonvanishing on $\Re s\ge1$ for all five rows. The direction
+from 4 to 3 still uses the external theorem.
+[Independent review](referee-report-triangle-clock.md)
 
 From the repository root run
 

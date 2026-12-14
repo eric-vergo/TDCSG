@@ -37,6 +37,7 @@ public import TDCSG.Continuation.BridgeInverse
 public import TDCSG.Continuation.BridgeLift
 public import TDCSG.Continuation.BridgeObservable
 public import TDCSG.Continuation.BridgeTransport
+public import TDCSG.Continuation.ClockClassification
 public import TDCSG.Continuation.CommonTranslations
 public import TDCSG.Continuation.Cost
 public import TDCSG.Continuation.CostExample

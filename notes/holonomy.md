@@ -618,6 +618,19 @@ support from reciprocity.
 [Exact checks](../scripts/ReciprocalGrid.lean) ·
 [Independent review](proofs/referee-report-power-grid.md)
 
+Among the alternating tables satisfying the finite sine criterion,
+multiplication on coprime pairs is equivalent to rank one of the
+matrix $c(un)$ with $u$ a unit and $n$ any residue. Equivalently,
+the Dirichlet series on $\Re s>1$ factors as a finite Dirichlet
+polynomial times one character series. Lean proves these tests at
+all sizes. Four primitive tables and a six-bin law survive. At six
+bins the continuation is $(1+\sqrt3\,3^{-s})L(s,\chi_{-4})$.
+The extra factor has zeros at $1/2+(2j+1)\pi i/\log 3$ for every
+integer $j$. No assertion about the location of the character
+zeros in the critical strip is needed.
+[Arithmetic classification](proofs/holonomy-clock-classification.md) ·
+[Independent review](proofs/referee-report-triangle-clock.md)
+
 A positive dyadic law on interior cuts has a completed Mellin
 transform with a natural line at any real abscissa $a\ge0$.
 Lean proves the obstruction and the exact path domain for the

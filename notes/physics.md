@@ -1011,6 +1011,22 @@ have exact finite replays.
 [Plate 15](figures/physics/README.md#15-four-smooth-orbits-and-a-two-phase-return) ·
 [Independent review](proofs/referee-report-square-lift.md)
 
+### 6.5. A memory on three sites
+
+On the smooth triangle, one positive twist cycles the sites.
+The other fixes all three positions but gives the center an
+irrational spin angle. Apply one common forward word to $k>0$
+distinguishable slots. The largest logical dimension is the largest
+number of strings with specified letter counts, dividing that number
+by three when all counts agree. One can recover the logical state
+and read the cyclic shift at the same time. Lean proves the capacity
+via scalar overlap tests. The sharp word budgets have written proofs.
+At eight slots, for example, testing pairs of words of at most four
+letters decides correction for every word, even though their adjoint
+products miss one diagonal direction.
+[Triangle memory](proofs/physics-triangle-memory.md) ·
+[Independent review](proofs/referee-report-triangle-clock.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1353,8 +1369,9 @@ zero. For positive contracting bases, Lean forces the calibration
 and gives completely multiplicative single-cut coefficients only
 at fractions $1/2,1/4,1/6$ up to reflection. Nonnegative mixtures
 also allow equal weights at $1/10,3/10$ and at $1/12,5/12$.
-Lean verifies the two tables. The general mixture reduction and
-the Fourier bound excluding larger moduli are written proofs.
+Lean classifies the normalized alternating tables at all sizes by
+an elementary product obstruction. The general mixture reduction
+and a separate Fourier proof of the size bound are written.
 The observer supplies the analytic clock assumption and chooses
 the cuts.
 [Arithmetic clocks](proofs/physics-return-clock.md) ·
@@ -1401,11 +1418,14 @@ calibrated positive samples suffice in the worst case. Among the
 reciprocal laws, multiplication of coefficients on coprime arguments
 leaves the four primitive examples and one six-bin law. Its folded
 midpoint weight relative to the first cut is $(\sqrt3-1)/2$.
-Its series is $(1+\sqrt3\,3^{-s})L(s,\chi_{-4})$. Lean checks
-the finite sine and arithmetic calculations. The general size
-bound is written. The converse from zero-freeness to the arithmetic
-classification uses an external zero-count theorem.
-[Independent review](proofs/referee-report-power-grid.md)
+Its series is $(1+\sqrt3\,3^{-s})L(s,\chi_{-4})$. Lean proves
+the classification from the sine equation at every size and the
+entire six-bin factorization. A separate comparison gives nonvanishing
+on $\Re s\ge1$. The converse from zero-freeness on $\Re s>1$ to the
+arithmetic classification uses an external zero-count theorem.
+[Grid review](proofs/referee-report-power-grid.md) ·
+[Five tables](proofs/holonomy-clock-classification.md) ·
+[Arithmetic review](proofs/referee-report-triangle-clock.md)
 
 In the profile experiment the gate tests the first site and the weight
 is read at the second. The full and gated lists recover all

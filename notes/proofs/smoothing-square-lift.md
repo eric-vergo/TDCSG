@@ -65,7 +65,9 @@ The spin angle in revolutions is $Q(2c)/6$, irrational. Repeated
 positive right steps give infinitely many phases while all positions
 stay fixed. This is `center_infinite`. Omitting the spin at a center
 would change this conclusion. At every fixed site in the remaining
-rows $Q=0$.
+rows $Q=0$. On the three-site chart this isolated phase gives a
+[finite correction test](physics-triangle-memory.md) for registers
+subject to a common positive word.
 
 ## 2. A short diagonal return
 

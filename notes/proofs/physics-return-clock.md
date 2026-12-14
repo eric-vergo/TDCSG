@@ -110,8 +110,12 @@ group character. Extending it by zero gives
 multiplicativity on all integers. Translation by $q$ preserves
 coprimality since $q$ is even and switches the halves. The reflection
 $j\mapsto q-j$ preserves lower-half coprimality. Lean proves the sign
-reduction and the bounded rejection step for real tables.
-[Mixture theorems](../../TDCSG/Physics/ReturnClockMixtures.lean)
+reduction and the bounded rejection step for real tables in
+[ReturnClockMixtures](../../TDCSG/Physics/ReturnClockMixtures.lean).
+An [elementary size obstruction](holonomy-clock-classification.md)
+in Lean classifies the normalized tables without a cutoff. It uses
+pairs of lower units whose products land in the upper half.
+[Independent review](referee-report-triangle-clock.md)
 
 For example, at $q=10$ weights $1,2$ on cuts $1,3$ give
 $c(3)^2=4$ and $c(9)=1$ despite the subgroup property. At $q=3$
