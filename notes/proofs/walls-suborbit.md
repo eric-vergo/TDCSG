@@ -123,10 +123,11 @@ active site.
 | 7 | $k(k-1)>14$ | 5 |
 | 10 | $k(k-1)>20$ | 6 |
 
-These bounds leave existence open at the displayed sizes. The theorem
-concerns finite support. If every off-site suborbit were infinite,
-the averaging proof would instead give $M_q=e_qe_q^*$, immediately
-excluding any finite support at dimension at least two. The
-[infinite suborbit problem](walls-next.md#8-can-a-stabilizer-move-every-other-point-infinitely-often)
-and the [infinite support question](walls-next.md#9-can-superposed-codewords-evade-the-point-obstruction)
-remain separate.
+The table gives necessary bounds on finite support. If every off-site
+suborbit is infinite, the averaging proof gives $M_q=e_qe_q^*$, which
+excludes every finite support at dimension at least two. At ten this
+applies for $r\ge40$. The corresponding limit of permutations also
+excludes arbitrary square-summable codes in that range. At ten, the
+existence of a superposed code for $2\le r<40$ remains open.
+[Infinite suborbits](walls-pair-infinite.md) ·
+[Permutation equations](walls-permutation-kl.md)

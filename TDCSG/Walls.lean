@@ -104,6 +104,11 @@ public import TDCSG.Walls.OffsetShift
 public import TDCSG.Walls.Orbit
 public import TDCSG.Walls.OrbitDensity
 public import TDCSG.Walls.OrbitFive
+public import TDCSG.Walls.PairCone
+public import TDCSG.Walls.PairFrame
+public import TDCSG.Walls.PairInfinite
+public import TDCSG.Walls.PairRim
+public import TDCSG.Walls.PairShift
 public import TDCSG.Walls.PairedPlaneFold
 public import TDCSG.Walls.Path
 public import TDCSG.Walls.PathExpose
@@ -129,6 +134,8 @@ public import TDCSG.Walls.PentagridRhomb
 public import TDCSG.Walls.PentagridTiling
 public import TDCSG.Walls.PentagridWalk
 public import TDCSG.Walls.PentagridWindow
+public import TDCSG.Walls.PermutationKL
+public import TDCSG.Walls.PermutationKLDisk
 public import TDCSG.Walls.PhaseSeparation
 public import TDCSG.Walls.PhaseSeparationTen
 public import TDCSG.Walls.PhaseSeparationThreshold

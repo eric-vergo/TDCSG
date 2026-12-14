@@ -1632,6 +1632,19 @@ alphabet with at least two symbols and one active site.
 [Proof guide](proofs/walls-phase-ten.md) ·
 [Independent review](proofs/referee-report-walls-golden-isotropy.md)
 
+**Separation from interior.** At equal order $n>1$, nonempty interior of
+the orbit closure of $p$ suffices for a conjugated turn fixing any
+distinct $q$ in the plane and cycling $p$ through $n$ sites. More
+precisely, a common word sends $p$ into one closed disk away from its
+centre and sends $q$ strictly outside that disk. If every such disk test
+transferred to $q$, the simultaneous itineraries would have finitely
+many possible displacements. Within any one displacement, replay of a
+small shift would force a bounded set to contain a nonzero translate of
+itself. At order 110 the density theorem supplies this hypothesis at
+radius two for every site in the closed union.
+[Cone proof](proofs/walls-pair-cone.md) ·
+[Radius-two density](../TDCSG/Supercritical/LargeOverlap.lean)
+
 ### Finite support for superposed codewords
 
 Take a single register with the sites as an orthonormal basis. The error
@@ -1657,8 +1670,10 @@ For a qubit this gives at least four sites at the fivefold endpoint,
 five at the sevenfold endpoint and six at tenfold radius two, in each
 case throughout the closed union and for every larger radius. At ten
 the same six-site bound starts at $U_{10}$ when all sites are active.
-Existence at these sizes and the case of infinite support remain open.
-[Open questions](proofs/walls-next.md#9-can-superposed-codewords-evade-the-point-obstruction)
+At ten the infinite-suborbit result excludes all square-summable
+codes of dimension at least two from radius forty. The existence of
+a superposed code for $2\le r<40$ remains open.
+[Permutation equations](proofs/walls-permutation-kl.md)
 
 ## 31. Sharp fidelity for one known erasure in infinite dimension
 
@@ -1824,13 +1839,45 @@ exactly the two signs.
 [Spin phase classification](proofs/walls-spin-sites.md#prescribing-a-phase) ·
 [Independent review](proofs/referee-report-walls-spin-kl.md)
 
+## 34. Phase-free errors on one register
+
+At order ten and $r\ge40$, the stabilizer of any site $q$ in the
+closed union moves every other site $p$ there to infinitely many images.
+A common word puts the two sites across one rim. Turning the inner site
+alone and then translating both gives room for an exact correction of
+the second output to a fixed target $b$. A dense coset of midpoint
+parameters then makes the first outputs dense in an open set. Applying
+the inverse of one word taking $q$ to $b$ returns the second output to
+$q$ and preserves the distinct first outputs.
+[Common-word transport](proofs/walls-pair-frame.md) ·
+[Two-site rim placement](proofs/walls-pair-rim.md) ·
+[Infinite suborbits](proofs/walls-pair-infinite.md)
+
+Use one register on $\ell^2(\mathbb C)$ with counting measure, no
+erasure and error $U_g|x\rangle=|gx\rangle$ for every closed disk
+permutation. In the exact pairwise Knill–Laflamme equations, all
+relative errors run through the same group. With infinite off-site
+stabilizer orbits, one net of permutations fixing $q$ converges in
+matrix entries to projection onto $q$ on the allowed support. Scalar
+compression then forces every logical amplitude at $q$ to vanish as
+soon as the code has at least two orthonormal columns. This excludes
+arbitrary square-summable codes in the closed union at order ten for
+$r\ge40$, including radius forty. For $0<r<2$, a common-syndrome ball
+supports a code for every alphabet embedding into $\mathbb C$, including
+a qubit at radius one. The arbitrary-superposition question remains
+open for $2\le r<40$. At radius two and above the existing point-code
+obstruction rules out two distinct point kets.
+[Exact permutation equations](proofs/walls-permutation-kl.md) ·
+[Independent review](proofs/referee-report-walls-pair-infinite.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>
 <a id="30-verification"></a>
 <a id="31-verification"></a>
 <a id="32-verification"></a>
+<a id="34-verification"></a>
 
-## 34. Verification
+## 35. Verification
 
 The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Fivefold approximation cost review](proofs/referee-report-walls-golden-cost.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md) · [One-register spin and return phases review](proofs/referee-report-walls-spin-kl.md)

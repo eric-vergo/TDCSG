@@ -52,7 +52,10 @@ These equations cover every logical matrix entry, including the
 off-diagonal ones. The result concerns exact scalar compression.
 It does not construct a recovery channel with an external reference
 or treat a second polarization, finite resolution or approximate recovery.
-The [phase-free question](walls-next.md) remains separate.
+For phase-free permutation errors at order ten, arbitrary
+square-summable codes are excluded from radius forty. The range
+$2\le r<40$ remains open in that model.
+[Permutation equations](walls-permutation-kl.md)
 
 ## A lower bound with continuum many labels
 

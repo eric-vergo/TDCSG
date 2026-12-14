@@ -133,15 +133,15 @@ give a finite failing budget for each such alphabet. A
 [budget fixed first](../../TDCSG/Walls/FiniteErrors.lean) still allows
 arbitrarily large finite alphabets.
 
-The cycle gives $|H_q p|\ge n$. Whether these orbits are
-[infinite](walls-next.md#8-can-a-stabilizer-move-every-other-point-infinitely-often)
-remains open. To see the distinction, consider the commutant, the
+The cycle gives $|H_q p|\ge n$. For $r\ge40$, these orbits are infinite
+for every distinct pair in the closed union. In the remaining range, the
+finite bound has an operator consequence. Consider the commutant, the
 bounded operators $B$ on the square-summable site basis commuting
 with all the permutation errors. The column $B e_q$ is constant on
 each $H_q$ orbit. Thus $n|B_{pq}|^2\le\|B e_q\|^2-|B_{qq}|^2$
-for the pairs above. An infinite orbit would force $B_{pq}=0$.
-This operator observation is a written consequence. The Lean code
-obstruction concerns point labels. For
-[superposed logical basis states](walls-next.md#9-can-superposed-codewords-evade-the-point-obstruction)
-the code projection need not commute with the errors, and the point
-test alone does not settle exact recovery.
+for the pairs above. An infinite orbit forces $B_{pq}=0$.
+This commutant observation is a written consequence. Exact permutation
+compression for arbitrary square-summable columns is impossible from
+radius forty and remains open for $2\le r<40$.
+[Infinite suborbits](walls-pair-infinite.md) ·
+[Superposed logical basis states](walls-permutation-kl.md)

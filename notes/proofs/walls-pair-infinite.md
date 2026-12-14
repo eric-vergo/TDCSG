@@ -53,8 +53,9 @@ above concerns the intermediate target $b$. The proof of infinitude
 uses only injectivity of the inverse, since a disk word can be
 discontinuous at a rim.
 
-For phase-free correction this gives arbitrarily many images under a
-point stabilizer, as needed in the
-[finite-support obstruction](walls-suborbit.md). A natural next test
-is to lower the radius bound by replacing the common straight
-translation with a path that keeps both sites farther from the rims.
+For phase-free correction the infinite suborbits give scalar compression
+of each site projection, which excludes every nontrivial code with
+arbitrary square-summable columns. A next test is to lower the radius
+bound by replacing the common straight translation with a path that keeps
+both sites farther from the rims.
+[Permutation equations](walls-permutation-kl.md)

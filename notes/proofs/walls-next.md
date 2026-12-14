@@ -107,19 +107,28 @@ length is at most $2L$.
 
 ## 8. Can a stabilizer move every other point infinitely often?
 
-For $r\ge S$ write $H_q=\{g\in G_r:gq=q\}$ and take distinct $p,q$
-in the closed disk union. **Conjecture.** The orbit $H_q p$ is infinite.
+Write $H_q=\{g\in G_r:gq=q\}$ and take distinct $p,q$ in the closed
+disk union. At order ten, $H_qp$ is infinite for every $r\ge40$.
+The proof first gives a fixed second target $b$ at which the closure of
+first outputs contains an open set. Inverting one common word carrying
+$q$ to $b$ gives the stabilizer result by injectivity.
+[Infinite suborbits](walls-pair-infinite.md) ·
+[Independent review](referee-report-walls-pair-infinite.md)
 
-A single conjugated disk turn gives $|H_q p|\ge5$ by cycling $p$ while
-fixing $q$. At equal admissible orders above the union threshold the
-same argument gives $|H_q p|\ge n$, and it reaches the order-seven
-endpoint as well. At ten it gives ten sites for $r\ge U_{10}$ with an
-active $p$ and any $q\ne p$, including the whole closed union at two.
-Test whether a second conjugated turn fixing $q$ can send a point of
-the first cycle outside it. If it can, the connected orbit under the
-two turns is larger than the first cycle. To prove infinitude, apply
-an escape test to every candidate finite orbit.
-[Conjugated turns](walls-phase-ten.md)
+Whenever the closure of the orbit of $p$ has interior at equal order
+$n>1$, a conjugated turn in $H_q$ gives at least $n$ images of $p$ for
+any distinct $q$ in the plane. This includes the fivefold and sevenfold
+closed density endpoints and radius two at equal orders $n\ge110$.
+At ten there are ten images from $U_{10}$ whenever $p$ is active, in
+particular throughout the closed union at two.
+[Cone proof](walls-pair-cone.md) · [Tenfold conjugated turns](walls-phase-ten.md)
+
+Can the tenfold bound be lowered to two? A test is to replace the
+common horizontal shift with a legal path that leaves enough room for
+the final midpoint correction. At five, can every stabilizer orbit
+be proved infinite from $S$, including contact? A finite-orbit escape
+test could start with one conjugated turn and ask whether a second
+turn fixing $q$ carries any point of the cycle outside it.
 
 ## 9. Can superposed codewords evade the point obstruction?
 
@@ -135,31 +144,16 @@ $k(k-1)>n d(d-1)$ when $k$ sites support $d\ge2$ orthonormal columns and
 each off-site stabilizer orbit has at least $n>1$ images. The strict
 bound requires at least six sites for a qubit at order ten from radius
 two in the closed union. The same bound holds from $U_{10}$ for a list
-of active sites. The existence of such a code and the obstruction for
-arbitrary square-summable logical states remain open for the disk action.
+of active sites.
 [Support bound](walls-suborbit.md) · [Independent review](referee-report-walls-suborbit.md)
 
-**Consequence of the conjecture.** Suppose the off-site suborbits are
-all infinite on the allowed invariant site set. Pick a site $q$ with
-nonzero projection onto the code. On each finite set $F$ containing
-$q$, the exact stabilizer average compresses to the rank-one projector
-$E_q$ onto that site. In this case a single permutation suffices by the
-finite coset covering argument. Its code compression is scalar if the
-code obeys Knill–Laflamme.
-
-For dimension at least two choose a pair of orthonormal logical states
-whose span has nonzero projection of $e_q$. Let $C$ be the isometry with
-these two columns and $C_F$ their truncation to $F$. Then
-$\|C-C_F\|\to0$, since both columns are square-summable. For any finite
-convex average $A$ of the permutation operators, $\|A\|\le1$ and
-$$
-\|C^*AC-C_F^*AC_F\|\le 2\|C-C_F\|.
-$$
-Use on each $F$ the average giving $C_F^*AC_F=C^*E_qC$. The scalar
-matrices are closed in operator norm, so $C^*E_qC$ would be scalar.
-It has rank one and is nonzero, which rules out the code. This is a
-written conditional argument on the point basis with counting measure.
-[Exact finite average](walls-suborbit-average.md)
+For arbitrary square-summable columns, the infinite-suborbit hypothesis
+forces exact scalar compression of each site projection. A single net
+of stabilizer permutations works for all matrix entries. This rules out
+every nontrivial phase-free code on one tenfold register for $r\ge40$.
+For $0<r<2$ a common-syndrome ball gives a continuum alphabet. The range
+$2\le r<40$ remains open for arbitrary superpositions.
+[Exact permutation equations](walls-permutation-kl.md)
 
 Without infinitude, test whether the compatible averages at larger
 supports still force a nonscalar compression. For approximate
