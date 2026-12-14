@@ -418,6 +418,7 @@ public import TDCSG.Group
 public import TDCSG.Monotonicity
 public import TDCSG.Physics
 public import TDCSG.SmallRadii
+public import TDCSG.Smoothing
 public import TDCSG.Statements
 public import TDCSG.Supercritical
 public import TDCSG.Suspension

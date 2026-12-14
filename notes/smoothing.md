@@ -1,0 +1,93 @@
+# Dense forward orbits of radial twists
+
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+
+Every forward orbit of two radial twists is dense in the plane when the turn
+fractions are continuous on $\mathbb R$ and injective on positive radii, with
+magnitude strictly between zero and a half turn there. The result allows either sign,
+independent profiles with nonzero limits at infinity, and seeds at either
+center. The more general `Forward.dense` says that every nonempty set mapped
+into itself by both twists is dense. [Lean density statements](../TDCSG/Smoothing/Minimality.lean)
+
+## The two generators
+
+Put the centers at $0$ and $1$. A turn about $c$ sends $z$ to
+$c+\exp(2\pi i f_c(|z-c|))(z-c)$, with $f_c$ measured in revolutions.
+Forward words apply the two given generators, including the empty word.
+The values of the profiles at zero play no role in the action, and the Lean
+statements assume continuity on all of $\mathbb R$. For centers $a\ne b$,
+the similarity $w=(z-a)/(b-a)$ gives the normalized action with profiles
+$r\mapsto f_c(|b-a|r)$. [Definitions and iterates](../TDCSG/Smoothing/Basic.lean)
+
+For $n\ge2$, $h>0$ and $s\in\{-1,1\}$, the logistic formula is
+
+$$
+ f(r)=\frac{s}{n\,[1+\exp((\phi(r)-\phi(R))/h)]}.
+$$
+
+Taking $\phi(r)=r$ or $\phi(r)=r^2$ gives the two logistic corollaries.
+The two generators may choose their coordinates, signs, orders, radii $R$,
+and widths $h$ independently. Affine rescaling of the radial coordinate
+for a change of units is covered by the same theorem.
+[Lean logistic profiles](../TDCSG/Smoothing/Profiles.lean)
+
+## Finite counts force accumulation
+
+Suppose a nonempty forward-invariant set meets every ball in finitely many
+points. The truncation at either center is permuted by its own twist. The
+first two angular harmonics vanish under summation with any radial weight.
+Here the strict bound excludes periods one and two at positive radius.
+The second and fourth moments of the distance to the opposite center give
+a quadratic upper bound on the number of point-center pairs in a ball and
+a linear upper bound in shells of fixed width. A separate corollary from
+these bounds excludes locally finite sets whenever one turn magnitude is
+$o(1/r)$, with no regularity assumption on the profiles.
+[Moment and shell estimates](proofs/smoothing-moments.md)
+
+For continuous injective profiles, strict monotonicity and bounded variation
+on the positive ray give a common window of width ten at radius $j$ with
+variation smaller than $1/K^2$ on each side. The ratio $K^2/j$ can be made
+arbitrarily large. Each turn can change the norm from zero by at most two,
+so a nonempty locally finite forward-invariant set must visit the window.
+At most one realized radius per center can have period at most $K$, because
+distinct rationals with those denominators differ by at least $1/K^2$.
+Each opposite radius meets a polygon in at most two points. Switching
+centers twice then gives at least $K^2/4$ point-center pairs in the shell,
+contradicting the linear upper bound. [Window argument](proofs/smoothing-windows.md)
+
+## From accumulation to density
+
+Continuity makes the orbit closure forward-invariant. A bounded infinite
+subset supplies an accumulation point. If it is a center, the other twist
+moves it off both centers. Two fixed radii about different centers meet in
+at most two points, so nearby points vary in radius about at least one center.
+An irrational limiting turn supplies a full circle by recurrence. At a
+rational limiting turn, the small nonzero differences from that turn can be
+multiplied to approximate every angle on the limiting circle. Integer
+multiples in this argument are limits of forward powers.
+
+The centers of all contained circles of a fixed positive radius form a
+closed set. On a circle about a different center, the rational turns have
+countably many preimages. At the other points the entire orbit circle is
+available. Closedness then gives invariance of the set of centers under all
+rotations about $0$ and $1$. For a nonreal target, any closest point of this
+set must minimize distance on its rotation circle about each center. This
+puts it on both lines from the target to the centers, hence at the target
+itself. Closedness fills the real axis as well.
+[Accumulation and propagation](proofs/smoothing-density.md)
+
+## The hard-disk limit
+
+For the squared-radius logistic profile, the activation at the disk rim
+is $1/2$ at every width. Away from the rim the activation tends to the hard
+test as $h\to0$. Density at fixed positive width leaves a separate question
+about how long the orbit stays near a finite hard orbit. If the minimum
+noncentral squared-radius gap on that orbit is $\delta>0$, a conjectural
+escape scale for a small fixed neighborhood is
+$h\log\ell_h\to\delta$ for the logistic profile and $2\delta$ for the cubic
+activation $3s^2-2s^3$ in the logistic coordinate $s$. Here $\ell_h$ is the
+shortest forward word escaping the neighborhood. A finite-word estimate
+with a uniform rim margin and a repeatable turn at a gap-minimizing point
+would test the lower and upper bounds, respectively.
+[Hard-disk stability](../TDCSG/Supercritical/Stability.lean) ·
+[Referee report](proofs/referee-report-smoothing.md)
