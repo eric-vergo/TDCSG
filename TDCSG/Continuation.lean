@@ -24,6 +24,7 @@ public import TDCSG.Continuation.AttainmentContraction
 public import TDCSG.Continuation.AttainmentExact
 public import TDCSG.Continuation.AttainmentLattice
 public import TDCSG.Continuation.AttainmentRecenter
+public import TDCSG.Continuation.AttainmentTen
 public import TDCSG.Continuation.AttainmentTransfer
 public import TDCSG.Continuation.AttainmentUpper
 public import TDCSG.Continuation.AttainmentWalk

@@ -14,6 +14,10 @@ and the first where even one orbit is dense. A single infinite orbit appears ear
 includes all endpoints. At order seven, the two density thresholds and the overlap
 and union infinitude thresholds also coincide at an exact polygon-contact radius.
 [Order seven](#the-order-seven-endpoint)
+At order ten every active orbit is dense in the active core from the
+overlap threshold onward, and every union orbit is dense from radius two
+onward, including both endpoints.
+[Order ten](#the-order-ten-density-endpoints)
 
 ## Four questions, three choices of seed
 
@@ -257,8 +261,9 @@ for universal infinitude on the closed overlap at equal order $n$.
 
 Each row satisfies $F_n<U_n<2$. Universal infinitude on the closed
 union begins at $T_n=2$, and every union orbit is dense at every
-larger radius. The two density infima also equal two. Whether density
-holds at radius two in these orders remains open. All five thresholds
+larger radius. The two density infima also equal two. At order ten
+density holds at two itself. This endpoint remains open at eight and
+twelve. All five thresholds
 in each row are algebraic over $\mathbb Q$.
 [Small-order threshold theorems](../TDCSG/Supercritical/SmallOrderAlgebraicity.lean)
 
@@ -291,6 +296,53 @@ The trap proof applies below each radical. At the radical an additional
 switch reaches the opposite disk rim. The covers prove universal
 infinitude on the closed overlap at each contact radius.
 [Polygon traps and exact engine examples](proofs/supercritical-polygon-trap.md)
+
+## The order-ten density endpoints
+
+Let $G=2\mathbb Z[\eta]$ and $\eta=e^{i\pi/5}$. For $r\ge U_{10}$,
+every seed in the active core has orbit closure equal to the whole
+active core. At $U_{10}$ this includes all overlap seeds and their
+single-center rotations, even at a rim contact. For $U_{10}\le r<2$ the
+disk centers are fixed. At $r=2$ the active core becomes the entire
+closed union. Thus both density predicates begin at radius two in all
+three seed domains. [Order-ten closure theorem](../TDCSG/Supercritical/GoldenOrbit.lean)
+· [Transfer between seed domains](../TDCSG/Supercritical/Domains.lean)
+
+Use the scaled offset $\varphi(z-c)$ about either center $c=\pm1$.
+A step of length $2\varphi$ in a decagonal direction rotates into the
+overlap, exchanges centers, and undoes the rotation. The two endpoint
+tests suffice for every closed disk test along this move. At the
+scaled radius $\varphi U_{10}=2\sqrt{4-\sqrt5}$, a short edge of length
+two between active offsets can be crossed by long steps. Golden
+deflation produces legal walks at arbitrarily small scales. A
+five-edge loop makes both center representations available within a
+single orbit. [Bridge](proofs/supercritical-golden-bridge.md)
+· [Deflation](proofs/supercritical-golden-deflation.md)
+· [Orbit density](proofs/supercritical-golden-orbit.md)
+
+The graph component of an active offset $x$ is the active part of
+$x+G$. A finite three-decagon trap shows that the uniform short-edge
+replacement fails at every closed radius from $5/2$ up to the
+critical scaled radius, with that radius excluded. It also fails when
+all ball tests are strict at the critical scaled radius.
+[Exact components](proofs/supercritical-golden-exact.md)
+· [Sharpness](proofs/supercritical-golden-sharp.md)
+
+In physical coordinates, an active seed $p$ reaches exactly the active
+points in the union of the cosets $1+\eta^j(p-1)+G$, for $0\le j<10$.
+More precisely, a frame $z\mapsto uz+b$ is reachable at $p$ if its image
+$up+b$ is active, $u$ is a power of $\eta$, and $b+u-1$ belongs to $G$.
+The full frame transfers down to any $r\ge U_{10}$ where both endpoints
+are active, even when this requires a different word.
+[Exact affine frames](proofs/supercritical-golden-frame.md)
+· [Independent review](proofs/referee-report-supercritical-golden.md)
+
+The frame criterion also gives attainment of the least word cost at
+any finite cost at least $U_{10}$. When either endpoint has finite
+orbit, a gap in the possible next disk tests already gives attainment.
+Since every orbit is finite below $F_{10}$, any missed finite infimum
+at order ten must lie in $[F_{10},U_{10})$.
+[Attainment theorem](../TDCSG/Continuation/AttainmentTen.lean)
 
 ## Large orders separate the overlap from the union
 
@@ -543,7 +595,7 @@ gives the distinct values $R$ and $S$ above.
 ## Open questions
 
 1. For the remaining admissible orders, does one orbit become dense at $T$
-   itself? Does every orbit? Both questions are settled for $(5,5)$, $(7,7)$ and
+   itself? Does every orbit? Both questions are settled for $(5,5)$, $(7,7)$, $(10,10)$ and
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
 2. What are the exact values of $U$ for the remaining pairs? The polygon
    formula gives $U$ at orders seven and eight and at equal orders
@@ -556,7 +608,8 @@ gives the distinct values $R$ and $S$ above.
 4. What is the exact first radius $F_7$, and is it algebraic?
 5. Does every infinite orbit have closure equal to the active core at
    $U$ itself and throughout the range from $U$ to the sufficient density
-   bound? For particular orders, the first further contact of the rotation
+   bound? Order ten has core density for every $r\ge U_{10}$. For other
+   orders, the first further contact of the rotation
    polygons gives a candidate radius to test by looking for paths to a
    region of known density.
 
@@ -594,7 +647,9 @@ covers the stronger order-seven frontier and the exact endpoints at
 eight and twelve.
 The [order-ten referee report](proofs/referee-report-supercritical-ten-cover.md)
 covers the exact overlap endpoint at ten and algebraicity at eight, ten
-and twelve.
+and twelve. The [golden referee report](proofs/referee-report-supercritical-golden.md)
+checks the decagonal bridge, its sharpness, exact frames and both
+order-ten density endpoints.
 The [plate review](proofs/referee-report-walls-phase.md#radius-plate-checks)
 records the byte-identical reproduction and independent checks of all
 three radius figures.

@@ -32,6 +32,17 @@ public import TDCSG.Supercritical.FiveExact
 public import TDCSG.Supercritical.FiveTriangle
 public import TDCSG.Supercritical.FrontierChords
 public import TDCSG.Supercritical.FrontierDirection
+public import TDCSG.Supercritical.GoldenBridge
+public import TDCSG.Supercritical.GoldenBridgeBasic
+public import TDCSG.Supercritical.GoldenBridgeGeometry
+public import TDCSG.Supercritical.GoldenBridgeReverse
+public import TDCSG.Supercritical.GoldenBridgeRoutes
+public import TDCSG.Supercritical.GoldenBridgeSharp
+public import TDCSG.Supercritical.GoldenDeflation
+public import TDCSG.Supercritical.GoldenDeflationSteps
+public import TDCSG.Supercritical.GoldenExact
+public import TDCSG.Supercritical.GoldenFrame
+public import TDCSG.Supercritical.GoldenOrbit
 public import TDCSG.Supercritical.LargeOverlap
 public import TDCSG.Supercritical.LargeOverlapGeometry
 public import TDCSG.Supercritical.LocalShifts
