@@ -57,7 +57,12 @@ public import TDCSG.Supercritical.SevenTriangle
 public import TDCSG.Supercritical.SharpOverlap
 public import TDCSG.Supercritical.SharpOverlapGeometry
 public import TDCSG.Supercritical.SharpOverlapLimits
+public import TDCSG.Supercritical.SmallOrderAlgebraicity
 public import TDCSG.Supercritical.Stability
+public import TDCSG.Supercritical.TenCover
+public import TDCSG.Supercritical.TenCoverArithmetic
+public import TDCSG.Supercritical.TenCoverChord
+public import TDCSG.Supercritical.TenCoverExact
 public import TDCSG.Supercritical.Thresholds
 public import TDCSG.Supercritical.TranslationContraction
 public import TDCSG.Supercritical.TranslationDensity

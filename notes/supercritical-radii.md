@@ -244,20 +244,23 @@ diameter stays outside the other disk. This [obstructs universal infinitude](../
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
 
-## The overlap endpoints at orders eight and twelve
+## The overlap endpoints at orders eight, ten and twelve
 
-Write $U_n=U(n,n)$ for the universal infinitude threshold on the closed
-overlap at equal order $n$. At eight and twelve these thresholds are
-exact, algebraic, and attained.
+Write $F_n=F(n,n)$ for the first infinite-orbit radius and $U_n=U(n,n)$
+for universal infinitude on the closed overlap at equal order $n$.
 
-$$
-U_8=N_8=\sqrt{12-6\sqrt2},\qquad
-U_{12}=\sqrt{44-24\sqrt3}.
-$$
+| $n$ | $F_n$ | $U_n$ |
+|---|---|---|
+| 8 | $\sqrt{10-5\sqrt2}$ | $N_8=\sqrt{12-6\sqrt2}$ |
+| 10 | $\sqrt{4-\varphi}$ | $\sqrt{34-14\sqrt5}$ |
+| 12 | $\sqrt{40-22\sqrt3}$ | $\sqrt{44-24\sqrt3}$ |
 
-In either case $U_n<2$, so $T=2$ by the general union threshold formula.
-Every orbit of the closed union is infinite at radius two. The general
-density theorem applies at every larger radius.
+Each row satisfies $F_n<U_n<2$. Universal infinitude on the closed
+union begins at $T_n=2$, and every union orbit is dense at every
+larger radius. The two density infima also equal two. Whether density
+holds at radius two in these orders remains open. All five thresholds
+in each row are algebraic over $\mathbb Q$.
+[Small-order threshold theorems](../TDCSG/Supercritical/SmallOrderAlgebraicity.lean)
 
 The upper proofs reduce any hypothetical finite overlap orbit to a
 first-quadrant point of minimum norm among its overlap points, allowing
@@ -272,17 +275,21 @@ radius. The extra radius transports infinitude to the routed seed.
   infinite seeds. Three closed strips route to two rectangles around
   the reflected chord segments. The necklace obstruction supplies the
   matching lower bound. [Three-strip proof guide](proofs/supercritical-eight-cover.md)
+- At ten, thirteen closed triangles route to two rectangles around the
+  critical chord and its reflection. All eight rim ties in the vertex
+  tests occur at the axial seed $\sqrt5-2$. This attains the matching
+  three-polygon lower bound. The thresholds satisfy $\varphi U_{10}=T_5$.
+  [Thirteen-triangle proof guide](proofs/supercritical-ten-cover.md)
 - At twelve, ten closed triangles route to balls of radius $179/1000$
   around symmetry images of the known infinite seed. The first escape
   radius of the three-polygon trap supplies the matching lower bound. [Ten-triangle proof guide](proofs/supercritical-twelve-cover.md)
 
 The finite polygon configurations at orders ten and twelve extend past
 necklace contact. They give
-$N_{10}<\sqrt{34-14\sqrt5}\le U_{10}$ and
-$N_{12}<\sqrt{44-24\sqrt3}=U_{12}$.
-The trap proof applies up to the radical with that endpoint excluded.
-At the radical an additional switch reaches the opposite disk rim.
-The exact overlap threshold at order ten remains open.
+$N_{10}<U_{10}$ and $N_{12}<U_{12}$.
+The trap proof applies below each radical. At the radical an additional
+switch reaches the opposite disk rim. The covers prove universal
+infinitude on the closed overlap at each contact radius.
 [Polygon traps and exact engine examples](proofs/supercritical-polygon-trap.md)
 
 ## Large orders separate the overlap from the union
@@ -540,8 +547,8 @@ gives the distinct values $R$ and $S$ above.
    for $\min(m,n)\ge110$. The general proof gives density above $T$.
 2. What are the exact values of $U$ for the remaining pairs? The polygon
    formula gives $U$ at orders seven and eight and at equal orders
-   $n\ge629$. At twelve the exact value comes from the first new
-   three-polygon contact. Does the analogous contact give $U$ at ten?
+   $n\ge629$. At ten and twelve the exact values come from the first
+   new three-polygon contact.
    For $k\ge111$ we have $U<2$, and if either order is at most six then
    $U=T\ge2$. Which other small equal or mixed orders have $U<2$?
 3. What are the leading inverse-square constants for $F-1$ and $U-1$
@@ -585,6 +592,9 @@ and the earlier order-seven certificate. The
 [small-order referee report](proofs/referee-report-supercritical-small-orders.md)
 covers the stronger order-seven frontier and the exact endpoints at
 eight and twelve.
+The [order-ten referee report](proofs/referee-report-supercritical-ten-cover.md)
+covers the exact overlap endpoint at ten and algebraicity at eight, ten
+and twelve.
 The [plate review](proofs/referee-report-walls-phase.md#radius-plate-checks)
 records the byte-identical reproduction and independent checks of all
 three radius figures.
