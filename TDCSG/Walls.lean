@@ -191,6 +191,7 @@ public import TDCSG.Walls.SpinReferenceDecoder
 public import TDCSG.Walls.SpinReferencePath
 public import TDCSG.Walls.SpinResolution
 public import TDCSG.Walls.SpinResolutionPixel
+public import TDCSG.Walls.SpinSelectorExamples
 public import TDCSG.Walls.SpinSites
 public import TDCSG.Walls.SpinSitesReturn
 public import TDCSG.Walls.StarCode

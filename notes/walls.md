@@ -2063,6 +2063,21 @@ exactly the two signs.
 [Spin phase classification](proofs/walls-spin-sites.md#prescribing-a-phase) ·
 [Independent review](proofs/referee-report-walls-spin-kl.md)
 
+### Comparing two literal lifts
+
+Coherent control of two lifted words with a common endpoint gives a
+selector whose optimum reads their relative spin phase. For a transported
+membership test, compare a reference word with the same word preceded
+by the full-turn probe. The real setting separates hit and miss under
+absolute optimum error strictly below $1/18$ with no third flag, or
+$1/24$ with the balanced flag. One calibrated exact setting suffices
+for closed-word phases at known order. An unconditional probe also
+reads membership with a coherent superposition of the seed and a site
+outside both disks and a projection onto that same state. A single-site
+doublet can read the squared phase and loses a scalar sign.
+[Literal-word selectors](proofs/walls-spin-selector.md) ·
+[Independent review](proofs/referee-report-gate-spin.md)
+
 ### 33.1. Both moving-frame polarizations
 
 At order ten and $r\ge U_{10}$, remove the six exceptional closed

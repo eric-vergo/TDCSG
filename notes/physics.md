@@ -866,6 +866,16 @@ on nonzero magnitudes.
 [Controlled loops](proofs/physics-loop-selector.md) ·
 [Independent review](proofs/referee-report-finite-loop.md)
 
+For two specified lifted disk words, use the first moving-frame line
+on the counting-measure site register. With a common endpoint the
+overlap is the spin phase of the word that follows the second path and
+reverses the first. One exact calibrated setting determines a closed
+word's phase at known order. Two balanced settings give the uniform
+bound above. These readings require coherent control of the specified
+lifts and access to the optimum values.
+[Literal-word selectors](proofs/walls-spin-selector.md) ·
+[Independent review](proofs/referee-report-gate-spin.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1376,6 +1386,17 @@ bounded errors on the four raw counts. Exact tests give $181/5$ at
 width one. The best width can change when more periods are observed.
 [Gate recovery](proofs/physics-gate-recovery.md) ·
 [Independent review](proofs/referee-report-gates-fields.md)
+
+With $M$ independent raw readings, take widths one through $M-1$ at
+period one and width one at period two. The second-period reading fixes
+the terminal prefix for backward recovery. Lean proves the exact
+worst-coordinate amplification, including the lower bound for arbitrary
+decoders on nonnegative profiles. For $M\ge4$ its sharp uniform bound
+is $151/25$. All $M$ widths at period one give $4\cdot3^{M-1}-3$.
+A written proof gives order $(\log M)/M^2$ for all widths at period
+three with absolute errors on unnormalized counts.
+[Square gate recovery](proofs/physics-square-gate.md) ·
+[Independent review](proofs/referee-report-gate-spin.md)
 
 Real detuning by moving both squared-radius parameters to $1/4-ah$
 changes the limiting cut. A change of variables puts it on the same
