@@ -97,6 +97,7 @@ public import TDCSG.Walls.LocalHaarBoundary
 public import TDCSG.Walls.LocalHaarFive
 public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
+public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
 public import TDCSG.Walls.MeasureTransportProbability
 public import TDCSG.Walls.ModelDensity

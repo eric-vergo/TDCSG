@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 module
 
 public import TDCSG.Smoothing.EscapeProfiles
+public import TDCSG.Smoothing.FourierOrbit
 public import TDCSG.Smoothing.HorseshoeLimit
 public import TDCSG.Smoothing.InvariantProfiles
 public import TDCSG.Smoothing.Profiles

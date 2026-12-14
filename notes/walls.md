@@ -1434,6 +1434,28 @@ permutations and relative phases.
 [Channel and proof](proofs/walls-collective-phase.md) ·
 [Independent review](proofs/referee-report-entropy-phase.md)
 
+### Two flagged losses on the adjacent squares
+
+The [two-harmonic smooth twists](proofs/smoothing-fourier-orbit.md)
+have a six-site orbit of two squares sharing an edge at orders
+three and four. On one moving-frame spin line, an unknown common
+lifted word acts on ordered registers. If two positions are lost
+and flagged, six registers are necessary and sufficient for one
+qubit. The same threshold holds if one unknown position receives
+an independent lifted word and all registers survive.
+
+The encoder matches two triples using just three input sites.
+It works for arbitrary common site permutations and phases, even
+with an arbitrary local fault in the unflagged model. The lower
+bound for the actual lifted group uses its opposite quarter phases
+and its action on ordered triples. Lean verifies the six-register
+scalar overlap tests and the five-register obstruction under the
+stated group hypotheses. The recovery construction and the
+1,800-dimensional syndrome bound on this encoder's unflagged
+error span are written proofs.
+[Channel and proof](proofs/walls-matching-code.md) ·
+[Independent review](proofs/referee-report-fourier-matching.md)
+
 ## 25. A common word on two critical chords
 
 **Two-site threshold.** The quadrant $\mathbb N^2$ and either one-sided

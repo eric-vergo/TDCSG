@@ -240,3 +240,27 @@ multiplying the exponential. The proof guide also compares the tails
 of two ways of truncating the activation in Fourier modes.
 [Escape law and examples](proofs/smoothing-escape.md) ·
 [Independent review](proofs/referee-report-record-escape.md)
+
+## Finite orbits from two Fourier harmonics
+
+Replace the squared-radius logistic activation $s$ by
+$P(2s-1)$, where $P(x)=1/2+3x/2-x^3$. This endpoint normalization
+allows a sign reversal and a fixed circle. The injective density
+theorem above does not apply.
+
+For common $R,h>0$, order $n\ge3$ and either sign at each center,
+the nonsingleton finite orbits have three, four, five or six sites.
+Triangles give the first three sizes at order three. Two squares
+sharing an edge give six sites at orders three and four. Lean proves
+the singleton criterion and realizes every listed example from
+every starting site. The written exhaustion allows two logistic coordinates
+for the hexagon level at order seven. A separate
+written argument gives density of every infinite orbit for two
+fixed nonconstant polynomials with real algebraic coefficients
+applied to squared-radius logistic activations, without clipping.
+
+On the two squares the actual signed turns are zero or a quarter
+turn, so the half-angle lift gives the same moving six-site alphabet
+at either order. [Classification and witnesses](proofs/smoothing-fourier-orbit.md) ·
+[Matching code](proofs/walls-matching-code.md) ·
+[Independent review](proofs/referee-report-fourier-matching.md)
