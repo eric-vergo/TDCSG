@@ -15,6 +15,9 @@ public import TDCSG.Tensor.GaussianThreshold
 public import TDCSG.Tensor.Hexagon
 public import TDCSG.Tensor.HexagonVertices
 public import TDCSG.Tensor.HexagonWidth
+public import TDCSG.Tensor.Laminar
+public import TDCSG.Tensor.LaminarCrossing
+public import TDCSG.Tensor.LaminarExamples
 public import TDCSG.Tensor.MinorEnergy
 public import TDCSG.Tensor.MinorExistence
 public import TDCSG.Tensor.MinorGrid

@@ -43,6 +43,7 @@ public import TDCSG.Physics.PhaseSector
 public import TDCSG.Physics.PrimeEntropy
 public import TDCSG.Physics.PrimeModes
 public import TDCSG.Physics.QubitRecovery
+public import TDCSG.Physics.RadialScanRecords
 public import TDCSG.Physics.Rectangle
 public import TDCSG.Physics.RectangleApplications
 public import TDCSG.Physics.RecordHolonomy

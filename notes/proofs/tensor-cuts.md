@@ -1,6 +1,6 @@
 # Cut ranks of finite continuation samples
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol
 
 The formal results below concern matrix ranks, their integrals and
 restriction costs. The distinction between a cut integral and a spectral
@@ -133,6 +133,11 @@ For the cut integral $H$, the candidate exponential $2^{H/(3/2)}$
 therefore gives $36^{1/3}$ on the direct sum, strictly above the
 required $2\cdot 4^{1/3}$. This is a written example. The matrix
 bounds alone can select different maximizing summands on different cuts.
+With ordinary norm error the laminar estimate selects the same summand
+across disjoint or nested cuts. It yields the planar price for collinear
+or three-site placements and, by written uncrossing, for a single target
+support or noncrossing support hulls in strictly convex position.
+[Laminar cuts and crossing control](tensor-laminar.md)
 
 The broader spectral statements are in
 [*Arithmetic tensor geometry*, §§1–2 and the appendix on abelian codes](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).

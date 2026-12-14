@@ -1190,6 +1190,17 @@ isolated fixed points uses an external uniform finiteness theorem.
 [Proof and Lean experiment](proofs/physics-tangent-spectrum.md) ·
 [Independent review](proofs/referee-report-tangent-spectrum.md)
 
+Mark the first winding bin before the first block and read a radial
+profile before the second. On the subsystem that keeps only the upper
+source side at the saturation edge, the first $M$ physical periods
+determine every weight on its $M$ bins. Lean proves recovery from the
+decorated records over commutative rings with two invertible. The written
+disk coding identifies those records with selected marked returns. The
+written integer calculation gives Smith factors $1,4,\ldots,4^{M-1}$
+and the sharp raw-count error amplification $2\cdot4^{M-1}-1$.
+[Radial scan](proofs/physics-radial-scan.md) ·
+[Independent review](proofs/referee-report-radial-laminar.md)
+
 Real detuning by moving both squared-radius parameters to $1/4-ah$
 changes the limiting cut. A change of variables puts it on the same
 triangle with an exponential weight. Complex continuation of the

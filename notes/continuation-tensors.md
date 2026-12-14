@@ -263,10 +263,20 @@ profile to vary with $n$. For [two sites](../TDCSG/Tensor/RobustLimit.lean)
 one cut suffices, so the bound holds for some actual summand's wire
 product even when the products differ.
 
-**The open formalization problem.** For many sites and different wire
-products in each summand, [Corollary 1.2 of the preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L261-L270)
-gives the lower bound for some actual product. This stronger conclusion
-remains external. A dominating profile may cost more than every summand.
+**Different wire products.** With ordinary norm error, a single summand
+retains a fraction $(1-\epsilon^2)/M$ of the target rank simultaneously
+on any disjoint or nested family of cuts. Lean proves the weighted bound
+for site restrictions of unrelated shared sources. Collinear sites and
+three-site placements give their planar prices. A written uncrossing
+argument extends the planar conclusion to a single target support and to
+noncrossing support hulls in strictly convex position. Two crossing cuts
+can fail the simultaneous rank test at zero error.
+[Laminar cuts](proofs/tensor-laminar.md) ·
+[Independent review](proofs/referee-report-radial-laminar.md)
+
+The full planar conclusion with both errors remains external. A dominating
+profile may cost more than every summand.
+[Corollary 1.2 of the preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L261-L270)
 The bounds measure tensor approximation cost. They give no physical wire
 count or bound on the number of disk turns.
 
