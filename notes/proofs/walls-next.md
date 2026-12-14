@@ -110,16 +110,13 @@ length is at most $2L$.
 For $r\ge S$ write $H_q=\{g\in G_r:gq=q\}$ and take distinct $p,q$
 in the closed disk union. **Conjecture.** The orbit $H_q p$ is infinite.
 
-The [directed separation theorem](../../TDCSG/Walls/FoldStabilizer.lean)
-gives $|H_q p|\ge2$. For $|H_q p|\ge5$ try assuming only that
-each conjugated disk turn fixing $q$ fixes $p$. Conjugation preserves
-that hypothesis after every common step. If a turn genuinely moves $p$,
-it must move $q$. In the exceptional case where $p$ is the centre, the
-companion's distance to it stays fixed even if only the companion turns.
-Thus the distance estimate and transfer of valid words should still
-force $p=q$. Its contrapositive supplies a conjugated turn fixing $q$
-and moving $p$ in a five-cycle. Next test whether finitely many points
-can form an invariant set for all such conjugates.
+A single conjugated disk turn gives $|H_q p|\ge5$ by cycling $p$ while
+fixing $q$. At equal admissible orders above the union threshold the
+same argument gives $|H_q p|\ge n$, and it reaches the order-seven
+endpoint as well. At ten it gives ten sites for $r\ge U_{10}$ with an
+active $p$ and any $q\ne p$, including the whole closed union at two.
+Test whether finitely many points can form an invariant set for all
+such conjugates. [Conjugated turns](walls-phase-ten.md)
 
 ## 9. Can superposed codewords evade the point obstruction?
 
@@ -129,6 +126,12 @@ orbit, the Knill–Laflamme equations hold exactly when their stabilizers
 agree. The question here concerns codes whose logical states can be
 superpositions of site states.
 [Point code theorem](../walls.md#29-three-sites-with-equal-stabilizers)
+
+The conjugated-turn theorem gives a finite lower bound on stabilizer
+suborbit sizes, which supplies input for averaging permutations on a
+finite support. Such an estimate constrains support size relative to code
+dimension. Exact obstruction for arbitrary square-summable logical
+states remains a separate question. [Suborbit bound](walls-phase-ten.md#one-register-and-the-remaining-question)
 
 For a code with finite support $F$ choose $q\in F$ with nonzero
 projection onto the code. If the conjecture in Section 8 holds, each
@@ -205,13 +208,12 @@ then use a countable cover to compare these subspaces almost everywhere.
 Check the argument at $r=S$, where eight open seeds have finite strict
 orbits. [Proposed argument](walls-measure-transport.md#next-question--weak-mixing)
 
-Separately, bound the shortest word taking $0$ within $\varepsilon$ of
-$1/4$ for $r\ge S$. The Fibonacci modes suggest a lower bound proportional
-to $1/\varepsilon$ by telescoping the defect of a mode with an odd Fibonacci
-number and a wavelength comparable to $\varepsilon$. Compare with
-algebraic separation of unrestricted endpoints and seek a matching upper
-bound using translations that can be executed locally.
-[Wave estimate](walls-golden-modes.md#further-question-on-word-length)
+The fivefold quarter-target problem has reciprocal bounds. For
+$0<\varepsilon\le 1/4$ and $r\ge\sqrt{24-11\varphi}$, the shortest signed
+word taking zero into the open $\varepsilon$-ball about $1/4$ has length
+$m$ with $1/36\le \varepsilon m\le44\sqrt5$. The planar problem asks for
+a comparable bound in two independent directions on a common neighbourhood.
+[Fivefold word-length proof](walls-golden-cost.md)
 
 ## 13. How much regularity can a one-site encoding have?
 

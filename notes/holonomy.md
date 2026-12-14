@@ -1,6 +1,6 @@
 # What algebra does analytic continuation preserve?
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol
 
 **Abstract.** Every analytic continuation along a path belongs to a
 canonical isomorphism of complex algebras. We characterize its graph by
@@ -268,6 +268,21 @@ The average above can be anywhere in the plane. Suppose a working center
 is a generating disk center, the exponent agrees with its rotation order
 and $f(x)$ lies strictly inside that disk. Then the rotations are legal
 words on the values. These are additional geometric hypotheses.
+
+### 4.1. Order-ten disk returns
+
+From the closed overlap threshold $U_{10}=\sqrt{34-14\sqrt5}$, exactly
+six dense orbits in the active core have nonidentity affine returns.
+Their groups of slopes have orders $10,2,2,2,5,5$. All other active
+sites have only slope one. For strict motions the same return orders
+hold at points active at some smaller radius $s\ge U_{10}$. On these
+orbits a holomorphic germ is path independent exactly when the degrees
+of its nonzero Taylor coefficients are divisible by the return order.
+At radius two this covers all noncentral sites in the open union. Each
+centre has singleton strict point orbit and still admits all ten slopes,
+so the same Taylor rule with order ten applies there.
+[Classification and proof](proofs/walls-golden-isotropy.md) ·
+[Independent review](proofs/referee-report-walls-golden-isotropy.md)
 
 ## 5. The two sides of composition
 

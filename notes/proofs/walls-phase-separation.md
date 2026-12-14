@@ -1,6 +1,6 @@
 # Prescribed rotation and separation of point stabilizers
 
-Eric Vergo and OpenAI GPT-6.3 Astra
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol
 
 Let $D_r$ be the closed union at radius $r>0$, with equal order $n>1$.
 Write $L=-1$ for the left centre. The
@@ -80,7 +80,15 @@ allow arbitrarily large alphabets when the budget is fixed first.
 
 ## Research directions
 
-At $r=2$ the left centre has singleton strict orbit. A possible substitute
+At $r=2$ the left centre has singleton strict orbit. Order ten nevertheless
+has directed separation throughout the closed union at equality. The
+exact affine-frame criterion gives translations dense in the overlap,
+which suffice to construct a conjugated turn fixing one site and cycling
+the other through ten sites. This holds from $U_{10}$ onward for an
+active moving site and any distinct fixed site in the plane.
+[Tenfold separation](walls-phase-ten.md)
+
+For other orders with $T=2$, a possible substitute for the centre
 is a point fixed by a strictly active word with rotation generating the
 whole group of factors. At odd orders the two-turn word at the polygon
 corner supplies the rotation exponent two. At even orders one could
@@ -88,12 +96,14 @@ combine it with the fixed point of a three-turn word of exponent three.
 If both fixed points have dense strict orbits, compose paths through small
 neighbourhoods of both, correcting the total rotation by powers of the
 two words. The neighbourhoods must accommodate every correction that
-might be needed. The present result leaves this endpoint open.
+might be needed. The radius-two question remains open here for these
+other orders.
 
 For codes allowing arbitrary square-summable superpositions, an additional
 route would be to prove that the stabilizer of each site has infinite
 orbits on all other sites in the union. Its invariant vectors would then
 be supported at the chosen site alone. A projection onto those vectors
 could be approximated by convex combinations of stabilizer actions, giving
-a rank-one compression test on a candidate code. Point separation alone
-only rules out further singleton orbits.
+a rank-one compression test on a candidate code. The conjugated turns
+give a lower bound of $n$ on the suborbit sizes in their stated range.
+[Suborbit question](walls-next.md#8-can-a-stabilizer-move-every-other-point-infinitely-often)

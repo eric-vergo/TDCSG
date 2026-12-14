@@ -1591,8 +1591,8 @@ entire correction uses radius zero. The missing radius gives enough
 room to replay the corrected path from the nearby point. The endpoint
 error equals the initial distance to the centre.
 
-Suppose $p$ has dense orbit and every element fixing another site $q$
-in the closed union also fixes $p$. This inclusion persists under
+Suppose $p$ has dense orbit and every conjugated disk turn fixing another
+site $q$ in the closed union also fixes $p$. This implication persists under
 common words by conjugation. A turn active at $p$ preserves the
 distance between the two sites. A noncentral point in the active disk
 moves, forcing the other site into that disk. A turn started at the
@@ -1608,18 +1608,29 @@ in the direction of the translation.
 The hypotheses hold throughout the closed union strictly above the
 universal infinitude threshold for admissible equal orders. At orders
 five and seven they also hold at the exact endpoints. Given distinct
-sites, some permutation fixes either prescribed site and moves the
-other. For each fixed alphabet of at least two distinct point labels,
+sites, a conjugated disk turn fixes either prescribed site and cycles the
+other through $n$ sites. For each fixed alphabet of at least two distinct point labels,
 the identity and one other permutation already suffice to violate the
 Knill–Laflamme equations. Repeated labels fail the identity test.
 The two permutations fit in some finite
 word ball. The bound can depend on the alphabet, since every fixed
 finite word ball admits arbitrarily large finite point alphabets.
-At $r=2$ the left centre has singleton strict orbit, and this proof
-leaves separation at that endpoint open.
 [Threshold and code results](../TDCSG/Walls/PhaseSeparationThreshold.lean) ·
 [Finite-budget codes](../TDCSG/Walls/FiniteErrors.lean) ·
 [Independent review](proofs/referee-report-walls-phase.md)
+
+**Order ten at the overlap threshold.** For $r\ge U_{10}=\sqrt{34-14\sqrt5}$,
+the exact frame criterion gives translation endpoints dense in the closed
+overlap from each active site. Under the same supposition about conjugated
+turns, companions of those endpoints must pass both disk tests, giving
+the compactness contradiction on the overlap. Thus a conjugated turn
+cycles any active $p$ through ten sites while fixing any $q\ne p$ in
+the plane. At two this applies throughout the closed union, including
+the centres and rims. The same pair of errors obstructs every fixed
+alphabet with at least two symbols and one active site.
+[Cycling and code theorems](../TDCSG/Walls/PhaseSeparationTen.lean) ·
+[Proof guide](proofs/walls-phase-ten.md) ·
+[Independent review](proofs/referee-report-walls-golden-isotropy.md)
 
 ## 31. Sharp fidelity for one known erasure in infinite dimension
 

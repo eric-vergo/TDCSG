@@ -43,8 +43,8 @@ $1-uw=(1-u)+u(1-w)$ and powers of $\eta$ preserve $G$.
 The half-turn test is $2v\in G$, or $v\in O$. The fifth-turn test is
 $(1-\eta^2)v\in G$. Since $(1-\eta)(\eta^3+\eta)=1$, this is equivalent
 to $(1+\eta)v\in G$. For any tenth root $u$, the decomposition
-$u=(u^2)^3u^5$ separates these tests. If $u^2\ne1$, it generates all
-fifth roots. If $u^5\ne1$, it is the half-turn. Thus each nonidentity
+$u=(u^2)^3u^5$ separates these tests. If $u^2\ne1$, then $u^2$ generates
+all fifth roots. If $u^5\ne1$, then $u^5$ is the half-turn. Thus each nonidentity
 part requires exactly its corresponding test.
 [Lean arithmetic](../../TDCSG/Walls/GoldenIsotropyBasic.lean)
 

@@ -63,6 +63,12 @@ public import TDCSG.Walls.GoldenCostLower
 public import TDCSG.Walls.GoldenCostNorm
 public import TDCSG.Walls.GoldenCostSeed
 public import TDCSG.Walls.GoldenCostUpper
+public import TDCSG.Walls.GoldenIsotropy
+public import TDCSG.Walls.GoldenIsotropyBasic
+public import TDCSG.Walls.GoldenIsotropyGerm
+public import TDCSG.Walls.GoldenIsotropyResidues
+public import TDCSG.Walls.GoldenIsotropySeeds
+public import TDCSG.Walls.GoldenIsotropyTwo
 public import TDCSG.Walls.GoldenModes
 public import TDCSG.Walls.GoldenModesEnergy
 public import TDCSG.Walls.GoldenModesGap
@@ -124,6 +130,7 @@ public import TDCSG.Walls.PentagridTiling
 public import TDCSG.Walls.PentagridWalk
 public import TDCSG.Walls.PentagridWindow
 public import TDCSG.Walls.PhaseSeparation
+public import TDCSG.Walls.PhaseSeparationTen
 public import TDCSG.Walls.PhaseSeparationThreshold
 public import TDCSG.Walls.PlaneFoldLimits
 public import TDCSG.Walls.PlaneWave
