@@ -22,6 +22,17 @@ At orders $3,4,6$ the mobile orbits have finite intersection with every bounded 
 
 The motivating interior model turns points in the closed disk and fixes the exterior. There the fivefold group becomes infinite at $r=\sqrt{3+\varphi}$, and density for seeds in the disks starts at $r=2\sqrt{4-\sqrt5}$. For the exterior model, changing $r$ changes the mobile set, with $r=1$ the first contact of the two closed disks. The same rerouting and mobile-orbit density theorems apply on both sides of that contact and at contact itself. [Hearn et al., Two-Disk Compound Symmetry Groups](https://arxiv.org/abs/2302.12950) · [Interior critical and dense regimes](../README.md#when-every-orbit-becomes-dense)
 
+For the interior model with orders $m,n\ge3$, suppose an unrestricted
+word connects two sites of the closed disk union at radius $r\ge25$.
+An active signed word realizes the same unrestricted affine map and
+preserves the two integer exponent sums. At $r>25$, endpoints in the
+open union admit one common smaller test radius for the whole word.
+The proof controls each exchange with a six-block bound and uses a
+two-direction translation lattice to keep subsequent exchanges within
+reach. It also determines the actual spin action over the chosen site.
+[Mixed-order spelling](proofs/walls-mixed-spelling.md) ·
+[Independent review](proofs/referee-report-mixed-spelling.md)
+
 ## 2. Which circles carry jumps?
 
 A test circle in starting coordinates has centre equal to the inverse image of the letter's centre under the prefix used up to the test. For a literal word, branch histories are lists of active and idle answers. On a given history, retain just the active letters and use their prefixes to pull the tests back. The history cell is the intersection of the strict exterior conditions for the active tests and closed disk conditions for the idle tests.

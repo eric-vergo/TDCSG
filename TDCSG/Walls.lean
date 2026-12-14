@@ -106,6 +106,7 @@ public import TDCSG.Walls.MarkedMean
 public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
 public import TDCSG.Walls.MeasureTransportProbability
+public import TDCSG.Walls.MixedSpelling
 public import TDCSG.Walls.ModelDensity
 public import TDCSG.Walls.ModelSet
 public import TDCSG.Walls.Normal

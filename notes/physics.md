@@ -1269,6 +1269,21 @@ change the spin sign while preserving the plane action.
 [Lean compiler](../TDCSG/Physics/SpinMaskCompiler.lean) ·
 [Independent review](proofs/referee-report-spin-stride-entry.md)
 
+### 6.10. Prescribing the spin action at one site
+
+For mixed orders $m,n\ge3$, any unrestricted signed word connecting
+two sites of the closed union at $r\ge25$ has an active realization
+with the same unrestricted affine map and the same pair of integer
+exponent sums. For open endpoints at $r>25$, the realization admits
+strict tests. With exponent sums $(i,j)$ the moving-frame action on
+the entire input fibre is diagonal with entries $p,\bar p$, where
+$p=\exp(-\pi i/m)^i\exp(-\pi i/n)^j$. A represented phase-one
+translation whose image of zero lies in the closed union at 25 has
+one strict realization on the whole open ball of radius $r-25$.
+[Spelling and lift](proofs/walls-mixed-spelling.md) ·
+[Lean](../TDCSG/Walls/MixedSpelling.lean) ·
+[Independent review](proofs/referee-report-mixed-spelling.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
