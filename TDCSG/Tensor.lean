@@ -30,6 +30,7 @@ public import TDCSG.Tensor.LaminarPowerRank
 public import TDCSG.Tensor.LaminarPowerSlots
 public import TDCSG.Tensor.LaminarPowerTrace
 public import TDCSG.Tensor.LaminarPowerTriangle
+public import TDCSG.Tensor.LaminarSparse
 public import TDCSG.Tensor.MinorEnergy
 public import TDCSG.Tensor.MinorExistence
 public import TDCSG.Tensor.MinorGrid
