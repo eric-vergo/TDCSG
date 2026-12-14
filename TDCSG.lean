@@ -277,6 +277,8 @@ public import TDCSG.CriticalRadius.StrictSplit
 public import TDCSG.CriticalRadius.StrictThickening
 public import TDCSG.CriticalRadius.StrictThreshold
 public import TDCSG.CriticalRadius.Strip
+public import TDCSG.CriticalRadius.StripMarkerGap
+public import TDCSG.CriticalRadius.StripMarkerLift
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge
