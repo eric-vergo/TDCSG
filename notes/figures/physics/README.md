@@ -1,4 +1,4 @@
-# Disk orbits in seventeen paired plates
+# Disk orbits in eighteen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -333,6 +333,19 @@ the third traces agree, the fourth trace is smaller for row A.
 [Proof and experiment](../../proofs/physics-heat-records.md) ·
 [Independent review](../../proofs/referee-report-heat-records.md)
 
+## 18. One edge and the multiplication table
+
+![A clockwise sevenfold left orbit beside its binary disk record and the stride-three multiplication matrix](18-pulse.svg)
+
+Observe the right-membership bit while applying only clockwise left
+turns at radius two. Sites 1, 2 and 3 are inside, and the rise is at
+tick 1. The highlighted column 2 of $H_3$ matches column 6 of $H_1$
+at row 2. This puts the nonzero entry of column 2 of $P_3$ in row 6.
+The stride-three permutation cycles all six nonzero labels, so its
+determinant is $-1$. The sign row includes the singular stride zero.
+[Proof and experiment](../../proofs/physics-pulse.md) ·
+[Independent review](../../proofs/referee-report-pulse.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -432,4 +445,13 @@ Omit `--check` to regenerate it.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HeatRecords.lean --check
+```
+
+For plate 18 the [script](../../../scripts/Pulse.lean) replays the
+clockwise placements, computes the stride matrices and their finite
+determinant controls, and compares the stored SVG byte for byte.
+Omit `--check` to regenerate it.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/Pulse.lean --check
 ```

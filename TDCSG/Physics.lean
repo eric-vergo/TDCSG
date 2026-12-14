@@ -55,6 +55,7 @@ public import TDCSG.Physics.PrimeModes
 public import TDCSG.Physics.PrimeTensorInverse
 public import TDCSG.Physics.PrimeTensorPolynomial
 public import TDCSG.Physics.PrimitiveReadout
+public import TDCSG.Physics.Pulse
 public import TDCSG.Physics.PurityList
 public import TDCSG.Physics.QubitRecovery
 public import TDCSG.Physics.RadialScanRecords

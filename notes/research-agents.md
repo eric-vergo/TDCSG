@@ -46,6 +46,12 @@ of a role, refresh its versioned briefing and affected cross-references.
 Check TOML parsing, role names and links, then have another agent test
 discovery and an assignment against the actual project.
 
+For a cross-topic example, use the [one-flag construction](proofs/physics-pulse.md)
+and its [independent review](proofs/referee-report-pulse.md). The generalist
+checks the literal disk placements and delay reference. The spectra and
+continuation roles can then check how the measured coefficients enter
+the signed interpolation, periodic germ and two Mellin evaluations.
+
 The coordinator counts each assignment once when the agent launches,
 under its primary role. Follow-ups and secondary briefs add no runs.
 Give each direction one specialist research assignment per cycle.

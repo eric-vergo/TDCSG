@@ -1711,6 +1711,31 @@ hypotheses change.
 [Exact finite cases](../scripts/PrimeTensor.lean) ·
 [Independent review](proofs/referee-report-prime-clock-spectrum.md)
 
+### 7.14. Arithmetic from one disk flag
+
+At every common radius $R>1$ and left order $N\ge3$, some strictly
+legal left orbit avoids the right rim and yields exactly one rising edge
+per period in the right-membership bit. Comparing delayed copies of
+that edge against the stride-one reference yields the matrices of
+multiplication on $\mathbb Z/N\mathbb Z$, including nonunits. Lean
+proves independence of the starting tick and observation direction at
+prime order, where the determinants give the Legendre symbol. Smaller
+additive subgroups give the odd prime signs and the primitive signs
+of conductors four and eight. The composite classification and the
+raw block invertibility criterion have written proofs.
+
+Using the determinants as weights of the calibrated spin interpolation
+gives the ordinary Dirichlet coefficients at odd primes. The measured
+sign at $-1$ selects the parity of the functional equation. Additive
+translates of the determinant recover a labeled law given its total
+mass. At five the unshifted determinant misses both laws in §7.12,
+and the translated family separates them. The record supplies relative
+tick labels. Comparing those labels with a preparation requires a
+registration, and the analytic reading uses a chosen interpolation.
+[Pulse proof](proofs/physics-pulse.md) ·
+[Plate 18](figures/physics/README.md#18-one-edge-and-the-multiplication-table) ·
+[Independent review](proofs/referee-report-pulse.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
@@ -1753,6 +1778,11 @@ hypotheses change.
    to locate the crossing of the third traces and check the sign of
    the fourth-trace difference there. Compare the probabilities of
    zero photons at intensity one.
+8. **Binary record.** In [plate 18](figures/physics/README.md#18-one-edge-and-the-multiplication-table)
+   follow the clockwise site labels through the right-membership bit
+   and its rising edge. Match column two of the stride-three delay
+   table with the stride-one reference, then follow the resulting
+   multiplication permutation to obtain its sign.
 
 For the formal development run
 `lake build TDCSG.Physics TDCSG.Continuation TDCSG.Smoothing`
