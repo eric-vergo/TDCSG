@@ -126,11 +126,17 @@ table by pulling seeds back through one of its affine rows.
 At the upper bound, [zero has an infinite orbit](../TDCSG/CriticalRadius/RestrictedCycleSeven.lean).
 An odd palindrome replaces each folded switch. Its endpoints shrink
 toward the folded image of zero while all intermediate tests fit the
-same disk. The local density argument below uses a slightly larger radius.
+same disk. After cancelling immediate reversals, overlapping pairs
+and the direction of the next gap determine the reduced word.
+A second route uses shorter arcs between marks. The written limit
+proof gives infinite range for both words at the same bound.
+The local density argument below uses a slightly larger radius.
 The exact value and algebraicity of $F_7$ remain open.
 [Frontier certificate](proofs/seven-frontier.md) ·
 [Palindromic replacements](proofs/critical-restricted-cycle.md) ·
 [Independent review](proofs/referee-report-restricted-cycle.md) ·
+[Reduced words and mixed triples](proofs/critical-reduced-pair.md) ·
+[Independent review of both routes](proofs/referee-report-triples-memory.md) ·
 [Order-seven classification](../TDCSG/Supercritical/SevenExact.lean) ·
 [Proof guide](proofs/supercritical-seven-exact.md)
 

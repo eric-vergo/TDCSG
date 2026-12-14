@@ -21,6 +21,15 @@ positive element of the real cubic field. The written argument gives
 an algebraic enclosing radius for this walk. Its optimality is open.
 [Independent review](proofs/referee-report-restricted-cycle.md)
 
+[Erasing immediate reversals](proofs/critical-reduced-pair.md)
+leaves a substitution on consecutive overlapping pairs if one
+retains the direction of the next gap. Bare pairs fail the length
+test at these cuts. A complete lap still repeats a signed vertex.
+Following the shorter arc between successive marks removes full
+laps within a gap. Both limiting words have infinite range at the
+same upper bound. Global injectivity of the shorter walk is open.
+[Independent review](proofs/referee-report-triples-memory.md)
+
 At $1.623576155885$ the [shifted pair](../TDCSG/Physics/Seven.lean)
 also transfers an algebraic chord and a dense coset walk.
 The chord gives a walk on finitely many algebraic parallel lines. The
@@ -127,6 +136,18 @@ different plane isometry. This forces the model's enclosing radius
 to be at least the first radius $F$. If it fits at $F$ and satisfies
 the [discounted cover condition](proofs/critical-restricted-cycle.md#discounted-sums-with-several-successors)
 over $\mathbb Q(\zeta_N)$, Lean puts its center and $F^2$ in that field.
+
+A [triple model](proofs/critical-reduced-pair.md#the-mixed-triple-criterion)
+also allows a different disk center for every tuple in a fixed
+compact family. Match each small test set to coordinates of one
+tuple using its own isometry. If all tuples fit at $F$, one
+extreme tuple needs the full radius. With finitely many states
+and positive discounts acting on whole tuples, Lean proves
+$F^2\in\mathbb Q(\zeta_N)$ under the stated field and variation
+conditions. The written construction when seven divides both
+orders gives an attained upper witness of degree at most six.
+Whether it fits at $F$ remains open.
+[Independent review](proofs/referee-report-triples-memory.md)
 
 ### The gap to the overlap threshold
 

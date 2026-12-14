@@ -209,12 +209,28 @@ inside the outer graph arrives close enough to sample the full
 support, or a clipped angular window, on its next turn. This written
 proof uses independent letters and a positive lower bound on mean
 angular drift in units of the target. That bound fails at the fold.
-The passage scale from a fixed core is open. For one turning circle
-a separate clearance test guarantees that the smooth flag preserves
-the prefix needed for [period recovery](walls.md#how-many-ticks-identify-the-order).
+For one turning circle a separate clearance test guarantees that the
+smooth flag preserves the prefix needed for [period recovery](walls.md#how-many-ticks-identify-the-order).
 [Proof and walk replay](proofs/smoothing-outer-entry.md) ·
 [Lean brackets](../TDCSG/Smoothing/OuterEntry.lean) ·
 [Independent review](proofs/referee-report-spin-stride-entry.md)
+
+### Crossings before entry and decoding with detuning
+
+The inverse drift of a cutoff bounds both early hits and the discounted
+number of marked transitions before a hit. The written regular-band
+estimate gives a lower passage scale of $1/(R^3\eta^2)$ from a fixed
+compact core, where $\eta=e^{-\alpha R^2}$. A first-order angular
+correction gives this bound for point starts. A compact covering
+argument gives many sampled crossings in both directions for bounded
+area densities. A matching passage upper bound remains open.
+
+For one turning circle, each tick whose arc bound reaches the hard
+clearance adds one possible substitution. The order-eight example has
+one such tick in its 31-bit record. With uncalibrated radii, orders six
+and seven can produce the same entire smooth record at a common width.
+[Proof and rational replay](proofs/smoothing-collar-transport.md) ·
+[Independent review](proofs/referee-report-collar-transport.md)
 
 ## One forward word for two seeds
 

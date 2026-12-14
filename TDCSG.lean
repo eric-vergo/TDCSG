@@ -210,6 +210,8 @@ public import TDCSG.CriticalRadius.RayResynchronization
 public import TDCSG.CriticalRadius.RaySplit
 public import TDCSG.CriticalRadius.RaySync
 public import TDCSG.CriticalRadius.RecurrentRay
+public import TDCSG.CriticalRadius.ReducedPair
+public import TDCSG.CriticalRadius.ReducedPairTriples
 public import TDCSG.CriticalRadius.RejoinCount
 public import TDCSG.CriticalRadius.Renormalization
 public import TDCSG.CriticalRadius.RestrictedCosets

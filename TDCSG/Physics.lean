@@ -7,6 +7,8 @@ module
 public import TDCSG.Physics.ActionReadout
 public import TDCSG.Physics.AnnulusGram
 public import TDCSG.Physics.AnnulusGramEnergy
+public import TDCSG.Physics.ApproximateOrbit
+public import TDCSG.Physics.ApproximateOrbitSigns
 public import TDCSG.Physics.ApproxPatch
 public import TDCSG.Physics.ApproxScale
 public import TDCSG.Physics.BlindSpectrum

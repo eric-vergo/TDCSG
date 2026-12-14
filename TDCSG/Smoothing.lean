@@ -4,6 +4,8 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 module
 
+public import TDCSG.Smoothing.CollarTransport
+public import TDCSG.Smoothing.CollarTransportPulse
 public import TDCSG.Smoothing.EdgeRecovery
 public import TDCSG.Smoothing.EscapeProfiles
 public import TDCSG.Smoothing.FourierOrbit

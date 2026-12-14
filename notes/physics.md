@@ -758,6 +758,35 @@ under the stated matching hypothesis.
 [Orbit budget](proofs/physics-weighted-orbit.md) ·
 [Weighted cut review](proofs/referee-report-weighted-orbit.md)
 
+### 4.6. When a small recovery error helps
+
+Take $m$ point registers, $b$ available infinite orbits and up to $e$
+**flagged** erasures. Require error at most $\epsilon\le\epsilon_0<1/2$
+for every common word and loss set. Use either infidelity on a maximally
+entangled input or half the diamond norm of the difference between
+the recovered channel and the identity. The latter tests arbitrary
+inputs with a reference. The converse requires joint
+finite matching across orbits with a common phase in fixed site gauges.
+For disk words this is a separate hypothesis. The codes allow arbitrary
+collective monomial motion preserving each orbit.
+
+Using natural logarithms, put $\ell=1+\log(m/b)$ and
+$Q=\int_0^\ell (1+et/m)^{-1}\,dt$. Set
+$Q_*=\min(\ell,Q+\ell\log(1/\epsilon)/e)$ for positive error and
+loss, and $Q_*=\ell$ otherwise. The written result for either test is
+$$
+ \log K=(m-2e)_+\log(m/Q_*)+O_{\epsilon_0}(m).
+$$
+For one orbit at fixed loss fraction strictly between zero and half,
+a fixed positive tolerance changes the subtraction inside the rate
+from $\log\log m$ to $\log\log\log m$, up to bounded terms.
+At or above half loss, $K\le(1-2\epsilon)^{-1}$ even without matching.
+Lean checks the two projected vectors' overlap, weighted slices and
+sign moments. Extending the exact doubling rule for unknown faults
+to approximate correction remains open.
+[Approximate memory](proofs/physics-approximate-orbit.md) ·
+[Independent review](proofs/referee-report-triples-memory.md)
+
 ## 5. Which boundary registers recover a subspace?
 
 In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees
