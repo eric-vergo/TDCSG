@@ -52,6 +52,8 @@ public import TDCSG.Physics.RectangleApplications
 public import TDCSG.Physics.RecordHolonomy
 public import TDCSG.Physics.RecordHolonomyThree
 public import TDCSG.Physics.RecordRadiusThree
+public import TDCSG.Physics.ReturnClock
+public import TDCSG.Physics.ReturnClockMixtures
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.Seven
 public import TDCSG.Physics.SignedEdge
@@ -65,4 +67,5 @@ public import TDCSG.Physics.SpectralClock
 public import TDCSG.Physics.SpectralRoofApplications
 public import TDCSG.Physics.SpectralSpin
 public import TDCSG.Physics.SpinHolonomy
+public import TDCSG.Physics.SpinMultisetExamples
 public import TDCSG.Physics.SpinTransport

@@ -346,7 +346,8 @@ at depth one or two gives signed centered quarter change $-1/2$ at
 period one and identical responses thereafter. Unsigned changes at
 period two are $118$ and $310$. Several separated changes still give
 a position-independent signed total by the determinant formula in the
-same guide. The one-comparison proof uses one changed edge.
+same guide. For several changes, a [single cut](physics-spin-multiset.md)
+recovers two multisets of weights. Even all cuts miss the directions.
 
 ## When does a second mark recover the whole profile?
 
@@ -498,8 +499,8 @@ The same distinctions suggest concrete tests across the disk models.
 | 3. [Tensor geometry](tensor-laminar.md) | Lean gives one summand with simultaneous rank bounds for nested or disjoint cuts of a shared target, and a crossing obstruction even at zero error. Prefixes here are nested, but our rank is the dimension of a linear measurement. Test the tensor theorem on the amplitude array of closed paths with nested sets of **sites**. |
 | 4. [Quantum recovery](physics-record-radius.md) | In the commuting record model the optimal worst squared entanglement fidelity is the best common squared fidelity to the lost states. The channel argument is written. Lean proves the center criterion and two-use trine bounds, $1/2$ for repetition and $1/4$ for all nine letters. Test coherent side erasure with a specified preparation, beyond classical recovery of a label. |
 | 5. [Overlapping records](physics-record-holonomy.md) | Pairwise decoder rotations can be incompatible. Lean proves a positive loss from the pairwise prediction $109/135$ in a three-letter model. After passing to nonorthogonal readings, compare three bins jointly before inferring a decoder from two-bin tests. |
-| 6. [Spin](physics-signed-edge.md) | Lean gives signed powers. The written determinant drops locations for separated changes. For two altered edges, test whether marked prefixes detect relative orientations that are lost for a single edge. |
-| 7. [Arithmetic spectra](physics-dyadic-return.md) | Lean proves unsigned doubling and inverse substitution. The two-angle reconstruction uses even physical periods. Bound the error of the full map from measured moments to residue series on a compact part of $0<X<1$. |
+| 6. [Spin](physics-spin-multiset.md) | Independent row weights miss orientation even with reciprocal changes. Lean proves that four ordered bins distinguish interior directions. Test how much bin resolution the ordered observation needs. |
+| 7. [Arithmetic spectra](physics-return-clock.md) | Lean proves unsigned doubling and single-cut rigidity for an exact analytic clock. The two-angle reconstruction uses even physical periods. Bound the error of the full map from measured moments to residue series on a compact part of $0<X<1$. |
 | 8. [Smooth escape](smoothing-escape.md) | For finite hard orbits with a positive weighted gap $D$ away from noncentral rim tests, Lean gives $h\log L_h\to D$ for the shortest exit from sufficiently small fixed neighborhoods. Tangency can have zero gap. Test which signs remain measurable as the geometric clearance shrinks. |
 | 9. [Frame thresholds](critical-frame-rate.md) | At order seven the finite frame approximation to the first radius has a Lean upper error bound of order $k^{-1/16}$ and a written improvement to $k^{-1/8}$. The index counts affine frames, which may agree at a seed. Compare frame and endpoint observations before inferring a rate for another threshold. Algebraicity of the limit remains open. |
 | 10. [Analytic continuation](holonomy-jet-obstruction.md) | Lean gives finite tests excluding polynomial differential relations via independent changes of derivative data on loops. The detuned application is written. The rational cuts above are single-valued. Test branch separation on the detuned germs before applying such a criterion. |

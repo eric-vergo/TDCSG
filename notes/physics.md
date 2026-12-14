@@ -1233,6 +1233,17 @@ same extra weight $\eta$. Comparing spin lifts uses a reference path
 for each block or a coherent reference for their product.
 [Signed saturation edges](proofs/physics-signed-edge.md)
 
+Change at most one direction in each reflected pair and keep the
+middle multiplicity fixed. A cut on the shallow half splits the
+pair weights into two multisets. The signed totals and raw prefix
+counts recover both in two periods for additions and deletions.
+They miss the directions, even at all cuts. An ordered four-bin
+observation detects each interior direction. Lean proves local
+elimination, inversion of the transfer polynomial and the ordered
+test. The link from the determinant to the counts is a written proof.
+[Signed cut recovery](proofs/physics-spin-multiset.md) ·
+[Independent review](proofs/referee-report-clock-multiset.md)
+
 In the unsigned system mark a cut after bin $B$ and subtract the
 fraction $B/M$ of the total count. Lean proves that doubling the grid
 and copying the centered weight substitutes $2z/(1-z^2)$ into the
@@ -1255,6 +1266,19 @@ unshifted quarter cut already gives the normalized modulo-eight
 character after the change of variable and expansion at zero.
 [Finite resolvent and path test](proofs/holonomy-return-resolvent.md) ·
 [Independent review](proofs/referee-report-resolvent-selector.md)
+
+Suppose the rational continuation on one exact doubling orbit agrees
+after a fixed affine calibration with a normalized analytic germ at
+zero. For positive contracting bases, Lean forces the calibration
+and gives completely multiplicative single-cut coefficients only
+at fractions $1/2,1/4,1/6$ up to reflection. Nonnegative mixtures
+also allow equal weights at $1/10,3/10$ and at $1/12,5/12$.
+Lean verifies the two tables. The general mixture reduction and
+the Fourier bound excluding larger moduli are written proofs.
+The observer supplies the analytic clock assumption and chooses
+the cuts.
+[Arithmetic clocks](proofs/physics-return-clock.md) ·
+[Independent review](proofs/referee-report-clock-multiset.md)
 
 In the profile experiment the gate tests the first site and the weight
 is read at the second. The full and gated lists recover all

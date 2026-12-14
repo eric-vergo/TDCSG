@@ -564,6 +564,15 @@ path test above.
 [Return resolvent](proofs/holonomy-return-resolvent.md) ·
 [Independent review](proofs/referee-report-resolvent-selector.md)
 
+The [clock test](proofs/physics-return-clock.md) constrains the
+unshifted expansion by requiring exact agreement on a positive
+contracting doubling orbit. For the multiplicative mixtures at
+moduli twenty and twenty-four, translation by half a period negates
+the table. The mean vanishes, so the periodic Dirichlet germ lifts
+along every path from its convergence half-plane. The change from
+ordinary powers to Dirichlet series is an additional operation.
+[Independent review](proofs/referee-report-clock-multiset.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional
