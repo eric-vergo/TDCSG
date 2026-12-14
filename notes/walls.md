@@ -612,6 +612,34 @@ existence of a budget as a function of the tolerance.
 [Strict separator](proofs/walls-uniform-separation.md) ·
 [Uniform access and finite tests](proofs/walls-uniform-access.md)
 
+### Locating a seed with one returning word
+
+A signed turn supplies one bit of a different kind. It records
+membership in the current closed disk, including its centre even
+though the point stays fixed there. Read the next bit at the actual
+image. At fivefold order and positive radius, one predetermined word
+per tolerance can locate every seed in the closed union and return
+every point of the plane to its starting position exactly when
+$r\ge S$. Below $S$ an open ball gives identical records for all
+words. At any common order, every fixed $N$-letter word leaves a
+closed ball of radius $r/(4N+2)$ indistinguishable. Lean also proves
+that a local estimate on the number of differing bits extends to the
+whole union at linear cost by repeating a coarse schedule and trying
+every route.
+[Threshold](../TDCSG/Walls/Scan.lean) ·
+[Area bound](../TDCSG/Walls/ScanArea.lean) ·
+[Hamming distance](../TDCSG/Walls/ScanLift.lean)
+
+The [written constructions](proofs/walls-scan.md) at fivefold $r\ge S$
+use $O(N)$ turns. Two rim crossings sampled on a Fibonacci grid give
+error $O((t+1)/N)$ after $t$ substitutions in the raw observations.
+A protected running parity gives $O(1/N)$ error under a small fixed
+fraction of output substitutions. Choosing comparisons adaptively
+gives $O(N^{-4/3})$ error under a small fixed fraction of raw bit
+substitutions. These guarantees require reliable motion and, where
+used, reliable memory and controls.
+[Independent review](proofs/referee-report-scan-annulus.md)
+
 ## 17. Unique invariant probability and ergodicity
 
 For the interior fivefold action at $r>0$, write $D_r$ for the closed

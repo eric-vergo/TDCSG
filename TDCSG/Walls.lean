@@ -167,6 +167,10 @@ public import TDCSG.Walls.RegularBasis
 public import TDCSG.Walls.RhombHole
 public import TDCSG.Walls.RhombRadius
 public import TDCSG.Walls.RhombStar
+public import TDCSG.Walls.Scan
+public import TDCSG.Walls.ScanArea
+public import TDCSG.Walls.ScanBasic
+public import TDCSG.Walls.ScanLift
 public import TDCSG.Walls.SingleExcitation
 public import TDCSG.Walls.SpinDoublet
 public import TDCSG.Walls.SpinDoubletKL

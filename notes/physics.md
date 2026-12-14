@@ -486,6 +486,29 @@ orbit meets both samples.
 [Strip recovery and counterexamples](proofs/tensor-strip-recovery.md) ·
 [Independent review](proofs/referee-report-tenfold-strips.md)
 
+### 3.5. Volume and selection for a cycle of branches
+
+Let $f$ be a nowhere-zero holomorphic vector on $R^{-1}<|w|<R$,
+$R>1$. Read it on the $d$ sheets over $z=w^d$ and normalize each
+vector separately. Their product tensor has rank one across every
+cut. Its squared alternating projection times $d!$ gives the Gram
+determinant $\Delta$ of the unit vectors. For independent columns,
+deleting one column and dividing the remaining Gram determinant by
+$\Delta$ gives the squared norm of the corresponding exact selector
+on their span. The selector keeps that column and kills the others.
+
+For two sheets and two coordinates, [Lean](../TDCSG/Physics/AnnulusGram.lean)
+proves the best uniform lower bound is $(2R/(R^2+1))^2$, attained by
+$(1,w)$. In matching dimension $d$, put $L=\log R$ and
+$C_k=\cosh((2k-d+1)L)$ for $0\le k<d$. The [written proofs](proofs/tensor-annulus-gram.md)
+give the largest guaranteed determinant $\prod_k C_k^{-1}$ for
+$w^k/\sqrt{C_k}$ and the least worst selector norm
+$\sinh(dL)/(d\sinh L)$ for $w^k$. Each prescription is unique up to
+a fixed unitary and a common nowhere-zero holomorphic factor. They
+differ from three sheets onward. One extra coordinate always improves
+the guaranteed determinant.
+[Independent review](proofs/referee-report-scan-annulus.md)
+
 ## 4. A qubit in the order of six returns
 
 Two intercepts on the chord give the records

@@ -565,6 +565,18 @@ $((1-|z|)/(1+|z|))^2$. They are therefore orthogonal on the unit
 circle, and their fidelity varies in every neighbourhood of $1$.
 [Lean examples](../TDCSG/Continuation/BranchDetectorExamples.lean)
 
+On the whole annulus $R^{-1}<|w|<R$, $R>1$, with $z=w^2$, this
+two-coordinate example minimizes the worst squared overlap among
+all nowhere-zero holomorphic two-coordinate detectors $f(w)$ paired
+with $f(-w)$. The optimal supremum is $((R^2-1)/(R^2+1))^2$. For
+independent columns the reflection acting by $+1,-1$ on their lines
+is holomorphic and odd. Its squared entry norms sum to $4/(1-c)-2$,
+where $c$ is the squared overlap. The two-circle energy inequality
+for odd functions forces the bound without boundary values.
+[Sharp theorem](../TDCSG/Physics/AnnulusGram.lean) ·
+[Written equality and higher-dimensional cases](proofs/tensor-annulus-gram.md) ·
+[Independent review](proofs/referee-report-scan-annulus.md)
+
 ## Questions left by the proofs
 
 1. Can the path criteria be made effective for a specified class

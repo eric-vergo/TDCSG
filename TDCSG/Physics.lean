@@ -4,6 +4,8 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.Physics.AnnulusGram
+public import TDCSG.Physics.AnnulusGramEnergy
 public import TDCSG.Physics.ApproxPatch
 public import TDCSG.Physics.ApproxScale
 public import TDCSG.Physics.Boundary
