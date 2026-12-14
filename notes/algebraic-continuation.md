@@ -525,6 +525,16 @@ can have identical determinant functions and ranks at all strides.
 [Proof and finite examples](proofs/holonomy-stride-mellin.md) ·
 [Independent review](proofs/referee-report-spin-stride-entry.md)
 
+The complete [repeated block of one entry](holonomy.md#recovering-an-anonymous-stride-block)
+recovers the unit ratio and every operator at its least positive period.
+An odd period can also come from its doubled modulus when the idempotent
+that discards the two component keeps every character line. The odd
+section recovers the smaller law and identifies the correction on even
+strides. Lean checks the local factor identity and the nonzero residue
+of the continued determinant at one for every extension.
+[Recovery proof](proofs/holonomy-anonymous-stride.md) ·
+[Independent review](proofs/referee-report-anonymous-stride.md)
+
 A finite list of [positive real samples](holonomy.md#positive-real-samples-of-a-dirichlet-entry)
 also identifies an arbitrary periodic Dirichlet entry. For period
 $N$, Lean proves that the derivatives of orders $0$ through $N-1$

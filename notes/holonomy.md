@@ -835,9 +835,9 @@ weighted by $i\pi/\sin(\pi s/2)$ and $\pi/\cos(\pi s/2)$.
 At one the matrix residue is the uniform projection for the
 maximal extension and $\varphi(N)/N$ times that projection for
 extension by zero. Lean checks the residue limit of the determinant
-and its Euler product. A written positivity argument shows that the
-pole cannot cancel. Changing the extension preserves the determinant
-zeros with multiplicity in $\Re s>0$.
+and its Euler product. The checked local factor comparison makes the
+determinant residue nonzero for every extension. Changing the extension
+preserves the determinant zeros with multiplicity in $\Re s>0$.
 
 At a fixed labeled level the determinant function determines every
 stochastic extension exactly when the units modulo $N/p^{v_p(N)}$
@@ -848,6 +848,32 @@ converses give collisions even with the ranks supplied, first at
 [Integral and determinant proofs](proofs/holonomy-stride-mellin.md) ·
 [Lean entry point](../TDCSG/Continuation/StrideMellin.lean) ·
 [Independent review](proofs/referee-report-spin-stride-entry.md)
+
+### Recovering an anonymous stride block
+
+Given a repeated coefficient block from one unit-basis entry, take its
+least positive period. Its unit positions determine the column-to-row
+ratio. Unit covariance then reconstructs every stride operator,
+including stride zero. The modulus can also be twice that period when
+the period is odd and the idempotent discarding the two component
+keeps every line. Otherwise the modulus equals the period.
+
+At an odd doubling, the odd section gives the smaller-level law. The
+correction subtracts its composition with the complementary projection
+on the even strides. On each line this accounts for the optional Euler
+factor at two. Lean checks the operator formula, the comparison with
+the original-modulus Dirichlet $L$-function and the nonzero determinant
+residue at one. The complete block determines the primitive functions
+and the selected local factors on the reconstructed character lines.
+
+One suitably chosen real value above one distinguishes any finite
+known menu after identifying identical sequences. At levels 14 and 24
+one specified stride entry separates each determinant collision. At
+level 66 two choices on a quadratic line agree at one and have
+different first derivatives. The general derivative bound uses
+labelled character readings and a nonzero common primitive factor.
+[Recovery and finite tests](proofs/holonomy-anonymous-stride.md) ·
+[Independent review](proofs/referee-report-anonymous-stride.md)
 
 ### Positive real samples of a Dirichlet entry
 

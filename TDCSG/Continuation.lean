@@ -19,6 +19,8 @@ public import TDCSG.Continuation.AnalyticSection
 public import TDCSG.Continuation.AnalyticSpace
 public import TDCSG.Continuation.AnalyticSurface
 public import TDCSG.Continuation.AnalyticTranslation
+public import TDCSG.Continuation.AnonymousStrideDoubling
+public import TDCSG.Continuation.AnonymousStrideFactors
 public import TDCSG.Continuation.Attainment
 public import TDCSG.Continuation.AttainmentContraction
 public import TDCSG.Continuation.AttainmentExact
