@@ -761,11 +761,21 @@ through a cross block for each pair of letters. For two sectors and
 two letters, Lean gives the sharp operator optimum using a rotation
 of the correct-output columns. In a three-letter example the rotations
 along two routes disagree and force a uniform gap below the sum of
-pairwise optima. The channel interpretation and the sharper simultaneous
-optimum obtained by choosing a common reference state for the erased
-records are written proofs.
+pairwise optima.
 [Recovery with overlapping erased records](proofs/physics-record-holonomy.md) ·
 [Independent review](proofs/referee-report-jet-record.md)
+
+For the worst-input criterion, let $g$ be the largest minimum squared
+fidelity between a common state and the erased letter states. One
+decoder attains worst-input squared entanglement fidelity $g$ and half
+diamond error $1-g$. A readable flag for an exact recovery branch is
+governed by the largest trace of a positive operator dominated by every
+erased letter state. Three trine records have optimal fidelity $1/2$
+on the two-use repetition code and $1/4$ on the whole nine-letter
+alphabet. The record-center amplitude criterion and phase examples
+are in Lean. The channel statements have written proofs.
+[Worst-input recovery](proofs/physics-record-radius.md) ·
+[Independent review](proofs/referee-report-record-escape.md)
 
 ### 5.3. One positive measurement for all sectors
 

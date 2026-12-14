@@ -217,14 +217,20 @@ checks and numerical replays run in standalone Lean.
 
 For the squared-radius logistic profile, the activation at the disk rim
 is $1/2$ at every width. Away from the rim the activation tends to the hard
-test as $h\to0$. Density at fixed positive width leaves a separate question
-about how long the orbit stays near a finite hard orbit. If the minimum
-noncentral squared-radius gap on that orbit is $\delta>0$, a conjectural
-escape scale for a small fixed neighborhood is
-$h\log\ell_h\to\delta$ for the logistic profile and $2\delta$ for the cubic
-activation $3s^2-2s^3$ in the logistic coordinate $s$. Here $\ell_h$ is the
-shortest forward word escaping the neighborhood. A finite-word estimate
-with a uniform rim margin and a repeatable turn at a gap-minimizing point
-would test the lower and upper bounds, respectively.
-[Hard-disk stability](../TDCSG/Supercritical/Stability.lean) ·
-[Referee report](proofs/referee-report-smoothing.md)
+test as $h\downarrow0$. Fix a sufficiently small neighborhood consisting
+of balls of one radius about a finite hard forward orbit. Let $L_h$ be
+the length of the shortest forward word exiting it. If the least
+noncentral weighted squared-radius gap is $D>0$, Lean proves eventual
+existence of an exiting word and $h\log L_h\to D$. The weight is one
+for a logistic letter and two for a cubic letter with activation
+$3s^2-2s^3$ in the logistic coordinate $s$. The signs, orders, radii
+and profiles can differ between the two letters. The lower bound
+tracks every short word, while the upper bound repeats one letter
+after a fixed prefix to a minimizing hard site.
+
+The written results for a tie between two exterior rates show how
+swapping the signs or permitting inverse letters changes the factor
+multiplying the exponential. The proof guide also compares the tails
+of two ways of truncating the activation in Fourier modes.
+[Escape law and examples](proofs/smoothing-escape.md) ·
+[Independent review](proofs/referee-report-record-escape.md)
