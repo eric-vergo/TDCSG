@@ -983,6 +983,33 @@ The limits and the diffraction formula have written proofs.
 [Pair frequencies and diffraction](proofs/walls-golden-correlation.md) ·
 [Independent review](proofs/referee-report-census-correlation.md)
 
+Can an observer pick out one complete embedded Penrose tiling?
+For $r\ge25/8$ on the even golden subsequence preserving the classes,
+let the observer see the exact oriented displacements around each
+site. A bounded radius identifies the coarse affine class. In a
+limiting zoom, even giving the observer this class leaves a member
+and a nonmember with identical patches at any fixed radius. In a
+crop of radius $L$, a sufficiently large multiple of $L$ distinguishes
+every site when the patches can extend beyond the crop. Lean proves
+the radius theorems and the collisions for closed four-window sets
+and both signed real limits. A written argument shows that every rule of
+radius $o(L)$ has positive limiting lower error, even with a separate
+rule for each crop. At maximum tiling density the optimal limiting
+error is $3/(25\sqrt5)$ of all sites. The same lower bound holds
+on actual depth images when the crop and all its observations fit
+in a fixed closed central disk of radius less than $r-\sqrt{3+\varphi}$
+before zooming. The target there is the fixed limiting tiling.
+
+One extra bit at each site can change the answer. In the limiting
+zoom, align a single phase of the exterior circle centres at observer
+$9$ with the prescribed placement. Mark coincidences with that pattern.
+For a centred one-sided model of the matching parity, a fixed marked
+patch then suffices for exact selection. For fixed source and
+placement, almost every internal shift that fits defeats exact
+selection by this marking scheme. Both results have written proofs.
+[Local selection and marks](proofs/walls-golden-local.md) ·
+[Independent review](proofs/referee-report-purity-local.md)
+
 At $r\ge200$ a written proof also settles singular scales on the
 even golden subsequence preserving the five classes. For budget
 $\lfloor\lambda\varphi^j\rfloor$, any site on the internal boundary

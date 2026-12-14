@@ -78,6 +78,7 @@ public import TDCSG.Walls.GoldenIsotropyGerm
 public import TDCSG.Walls.GoldenIsotropyResidues
 public import TDCSG.Walls.GoldenIsotropySeeds
 public import TDCSG.Walls.GoldenIsotropyTwo
+public import TDCSG.Walls.GoldenLocalRadius
 public import TDCSG.Walls.GoldenModes
 public import TDCSG.Walls.GoldenModesEnergy
 public import TDCSG.Walls.GoldenModesGap

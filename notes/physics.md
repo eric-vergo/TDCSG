@@ -1650,6 +1650,20 @@ continuous recovery on a dense orbit have written proofs.
 [Gaussian records and cyclic traces](proofs/physics-heat-records.md) ·
 [Independent review](proofs/referee-report-heat-records.md)
 
+How many coherent states does a finite preparation need to approach
+the minimum purity among all quantum states? At mean photon number
+$t$, put $T=3t$. For unrestricted planar amplitudes, a gap of order
+$T^{-5/2}$ requires and admits order $T\log T$ entries with freely
+chosen positive weights. An equal list needs order $T^{3/2}$, even
+allowing repeated sites. A strip near the edge forces the stronger
+bound. Three equal radial nodes per ordinary band and regular polygons
+attain that order. The rates have written proofs. Lean checks the
+moment rule, Gaussian integral, diagonal estimates and weighted
+Gram identity. The sharp gap coefficient at these list sizes and
+the disk word cost of preparing such lists remain open.
+[Finite preparations](proofs/physics-purity-list.md) ·
+[Independent review](proofs/referee-report-purity-local.md)
+
 ### 7.12. Two pentagon laws with the same spectra
 
 On a regular pentagon prepare label $j$ with probability
