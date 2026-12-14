@@ -603,6 +603,21 @@ checks locates a zero off the critical line.
 [Zero certificate](proofs/holonomy-exit-zero.md) ·
 [Certificate review](proofs/referee-report-exit-zero.md)
 
+Allow any probability law of interior cuts $t$ and average
+$\cosh((1-2t)Lu)/\cosh(Lu)$. The written Fourier argument forces
+every reciprocal law onto the odd nodes of an even grid $M=2r$,
+with $L=\pi\sqrt r$. For that known scale and absolute calibration,
+$r$ distinct positive frequencies suffice. This number is sharp
+in the worst case even with deterministic adaptation. A shorter
+transcript at a fully occupied reciprocal law can also come from
+a strictly positive smooth density. Lean proves the equally spaced
+support test, recovery of the reflected masses, the finite sine
+equation test and a noise bound. The six-bin example distinguishes
+support from reciprocity.
+[Reciprocal grids](proofs/holonomy-reciprocal-grid.md) ·
+[Exact checks](../scripts/ReciprocalGrid.lean) ·
+[Independent review](proofs/referee-report-power-grid.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional

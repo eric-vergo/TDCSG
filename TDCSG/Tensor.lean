@@ -19,6 +19,17 @@ public import TDCSG.Tensor.Laminar
 public import TDCSG.Tensor.LaminarCrossing
 public import TDCSG.Tensor.LaminarExamples
 public import TDCSG.Tensor.LaminarFieldExamples
+public import TDCSG.Tensor.LaminarPower
+public import TDCSG.Tensor.LaminarPowerBound
+public import TDCSG.Tensor.LaminarPowerDimension
+public import TDCSG.Tensor.LaminarPowerGrid
+public import TDCSG.Tensor.LaminarPowerMass
+public import TDCSG.Tensor.LaminarPowerPrice
+public import TDCSG.Tensor.LaminarPowerProjector
+public import TDCSG.Tensor.LaminarPowerRank
+public import TDCSG.Tensor.LaminarPowerSlots
+public import TDCSG.Tensor.LaminarPowerTrace
+public import TDCSG.Tensor.LaminarPowerTriangle
 public import TDCSG.Tensor.MinorEnergy
 public import TDCSG.Tensor.MinorExistence
 public import TDCSG.Tensor.MinorGrid

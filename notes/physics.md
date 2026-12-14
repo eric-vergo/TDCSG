@@ -473,6 +473,14 @@ general simultaneous norm and divisibility error theorem remains
 external. The [local formal bounds](proofs/tensor-robust.md) have
 additional hypotheses.
 
+For $h$ disjoint or nested cuts the [large modulus theorem](proofs/tensor-laminar-power.md)
+uses permutations of copies to select one of $m$ summands retaining
+a fraction $2^{-16h}/m$ of every target rank. The relative Frobenius
+error must be at most $1/256$ and the modulus must clear the mesh
+and the permutation denominators. Three independent wires on a
+triangle qualify even though every site cut misses a wire.
+[Independent review](proofs/referee-report-power-grid.md)
+
 ### 3.3. Reconstructing class polygons
 
 For the order-ten Taylor tensor, retain the rank on each half-plane cut
@@ -1368,6 +1376,19 @@ probability and different memory requirements.
 [Plate 14](figures/physics/README.md#14-a-first-exit-from-four-bins) ·
 [Independent review](proofs/referee-report-exit-walk.md) ·
 [Eight-bin control](proofs/holonomy-exit-zero.md)
+
+The [reciprocity classification](proofs/holonomy-reciprocal-grid.md)
+allows arbitrary interior starting laws. Reciprocity forces an even
+grid of $M$ bins. At known scale $L=\pi\sqrt{M/2}$ exactly $M/2$
+calibrated positive samples suffice in the worst case. Among the
+reciprocal laws, multiplication of coefficients on coprime arguments
+leaves the four primitive examples and one six-bin law. Its folded
+midpoint weight relative to the first cut is $(\sqrt3-1)/2$.
+Its series is $(1+\sqrt3\,3^{-s})L(s,\chi_{-4})$. Lean checks
+the finite sine and arithmetic calculations. The general size
+bound is written. The converse from zero-freeness to the arithmetic
+classification uses an external zero-count theorem.
+[Independent review](proofs/referee-report-power-grid.md)
 
 In the profile experiment the gate tests the first site and the weight
 is read at the second. The full and gated lists recover all

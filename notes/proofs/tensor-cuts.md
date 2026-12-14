@@ -143,7 +143,12 @@ The [arithmetic laminar estimate](tensor-laminar-field.md) gives
 simultaneous ranks over any field in the exact case and in
 characteristic zero with divisible error. With both errors, the
 written sampling argument covers a cut splitting all used labels
-and $b=o(n)$ at power $n$.
+and $b=o(n)$ at power $n$. The [permutation tests](tensor-laminar-power.md)
+cover sufficiently large $q$ even on a triangle without a common
+splitting cut. In the common split case the two arguments together
+give the asymptotic price bound for $q\ge1$ and $b/q\to0$ under
+the stated growth and error hypotheses.
+[Independent review](referee-report-power-grid.md)
 
 The broader spectral statements are in
 [*Arithmetic tensor geometry*, §§1–2 and the appendix on abelian codes](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).

@@ -81,6 +81,10 @@ public import TDCSG.Continuation.RadiusLow
 public import TDCSG.Continuation.RadiusPatch
 public import TDCSG.Continuation.RadiusShort
 public import TDCSG.Continuation.RadiusSwitch
+public import TDCSG.Continuation.ReciprocalGrid
+public import TDCSG.Continuation.ReciprocalGridArithmetic
+public import TDCSG.Continuation.ReciprocalGridNoise
+public import TDCSG.Continuation.ReciprocalGridSine
 public import TDCSG.Continuation.Residue
 public import TDCSG.Continuation.ResidueChart
 public import TDCSG.Continuation.ResidueExamples

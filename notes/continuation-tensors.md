@@ -284,6 +284,23 @@ with vanishing relative error and subexponentially many terms.
 [Arithmetic rank bounds](proofs/tensor-laminar-field.md) ·
 [Independent review](proofs/referee-report-gates-fields.md)
 
+A sufficiently large modulus removes the common splitting requirement.
+For $h\ge1$ disjoint or nested cuts take $t=4h\ell$ with $\ell$ at
+least the square of every target cut rank. Suppose the sum of $m\ge1$
+complex terms has mesh $2^{-b}$, the divisible error has step $2^q$,
+and the relative Frobenius error is at most $1/256$. When
+$2^q>4\cdot2^b t^{2h}\|Y\|_F^2$, Lean gives one term retaining at
+least $2^{-16h}/m$ of every target rank. For local restrictions of
+shared sources, the weighted log-rank loss is at most
+$(16h+\log_2 m)$ times the total cut weight. Three independent
+28-bit wires on a triangle give rank at least 128 at all three
+vertices in one of two terms for $b=100,q=882$. With a compatible
+cut splitting every used label, combining this bound with sampling
+on paper covers $b_n/q_n\to0$ with $q_n\ge1$ under the same vanishing
+error and term growth assumptions.
+[Permutation proof](proofs/tensor-laminar-power.md) ·
+[Independent review](proofs/referee-report-power-grid.md)
+
 The full planar conclusion with both errors remains external. A dominating
 profile may cost more than every summand.
 [Corollary 1.2 of the preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L261-L270)
