@@ -1,11 +1,11 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Sol
+Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 import Std
 
 /-! Generate the paired wall plates with `lean --run scripts/WallPlates.lean`.
-All membership, distance and patch comparisons use exact integer arithmetic. -/
+Penrose and wall checks use exact integer arithmetic. Smooth dynamics use numerical replay. -/
 
 namespace WallPlates
 
@@ -1416,6 +1416,329 @@ def erasurePlate : IO String := do
   return frame "15" "Four registers protect a qutrit" "One known erasure · a common unknown permutation of physical sites"
     "Equality classes survive relabeling" left right
 
+/-! The two one-sided Penrose patches, selected by the value and slope at zero. -/
+
+def defectWeights : Array Int := #[1,2,-2,-1]
+
+/-- The exact doubled component along ζʲ, physically or under the star map. -/
+def doubledComponent (a : Label) (j : Nat) (internal := false) : Gold :=
+  (Array.range 5).foldl (fun sum i ↦
+    sum + (doubleCos ((if internal then 2 else 1) * (i+5-j))).scale a[i]!) ⟨0,0⟩
+
+def penroseMargin (a : Label) (j : Nat) : Gold :=
+  let w := labelWeight a
+  let scale : Gold := if w.natAbs == 1 then ⟨0,1⟩ else ⟨1,1⟩
+  let orientation : Int := if w == 1 || w == -2 then 1 else -1
+  scale + (doubledComponent a j true).scale orientation
+
+def sideAtZero (a : Label) (sign : Int) : Bool :=
+  (Array.range 5).all fun j ↦
+    let margin := penroseMargin a j
+    let w := labelWeight a
+    let orientation : Int := if w == 1 || w == -2 then 1 else -1
+    margin.nonneg && (margin != ⟨0,0⟩ || ((doubleCos (2*j)).scale (sign*orientation)).nonneg)
+
+/-- The doubles of the signed distances from zero to the four lines of each normal. -/
+def defectLevels : Array Gold := #[⟨-1,1⟩,⟨2,-1⟩,⟨-2,1⟩,⟨1,-1⟩]
+
+def Gold.toFloat (g : Gold) : Float := g.a.toFloat + g.b.toFloat * (1+tau)
+
+def defectSegment (v : View) (level : Gold) (j : Nat) (active : Bool) : String :=
+  let θ := angle j
+  let d := level.toFloat / 2
+  let half := (64-d*d).sqrt
+  let endpoint (t : Float) := v.place (d*θ.cos-t*θ.sin, d*θ.sin+t*θ.cos)
+  line (endpoint (-half)) (endpoint half) (if active then "#3e596a" else "#30495c")
+    (if active then 1.1 else 0.8) (if active then "" else "stroke-dasharray=\"3 5\"")
+
+def defectPlate (shared even odd : Array Label) (hits : Array (Array (Array Label))) : String := Id.run do
+  let v : View := ⟨312,377,27.5⟩
+  let mut field := ring (v.x,v.y) (8*v.scale) "#547185"
+  for l in [:4] do
+    for j in [:5] do
+      field := field ++ defectSegment v defectLevels[l]! j (!hits[l]![j]!.isEmpty)
+  let left := field ++ dots shared v 1.65 "#9eb4c6" ++ dots even v 3.25 gold ++ dots odd v 3.25 cyan ++
+    ring (v.place (1,0)) 6.2 cyan 1.15 ++
+    badge 42 635 "#9eb4c6" s!"{shared.size} shared" pale ++
+    badge 200 635 gold s!"{even.size} even only" pale ++
+    badge 369 635 cyan s!"{odd.size} odd only" pale
+  let u : View := ⟨782,251,100⟩
+  let witness := u.place (1,0)
+  let mut diagram := polygon ((Array.range 5).map (fun j ↦ u.place (project (basis j))))
+    "fill=\"#eaf4f3\" stroke=\"#adc5ce\" stroke-width=\"1.3\""
+  for j in [1,4] do
+    diagram := diagram ++ line witness (u.place (project (basis j))) teal 2
+  let axis := "marker-end=\"url(#penrose-in)\""
+  let axisOut := "marker-end=\"url(#penrose-out)\""
+  diagram := diagram ++ "<defs>" ++ arrow "penrose-in" teal ++ arrow "penrose-out" rust ++ "</defs>" ++
+    line (witness.1-7,witness.2) (witness.1-51,witness.2) teal 1.6 axis ++
+    line (witness.1+7,witness.2) (witness.1+46,witness.2) rust 1.6 axisOut ++ dot witness 4 ink ++
+    centeredLabel 838 235 "−ε" teal "mono" ++ centeredLabel 908 235 "+ε" rust "mono" ++
+    label 860 297 "P*(e₀) = 1" ink "mono"
+  let mut matrix := label 656 473 "CHANGED VERTICES ON EACH LINE" slate "eyebrow"
+  let levelNames := #["φ − 1", "2 − φ", "φ − 2", "1 − φ"]
+  for j in [:5] do
+    matrix := matrix ++ centeredLabel (888+60*j.toFloat) 500 s!"{j}" slate "mono"
+  matrix := matrix ++ label 671 500 "2 × offset" slate "small" ++ label 778 500 "normal j" slate "small" ++
+    line (656,510) (1156,510) "#cfdae0"
+  for l in [:4] do
+    let y := 533+28*l.toFloat
+    matrix := matrix ++ label 671 y levelNames[l]! ink "mono"
+    for j in [:5] do
+      let sites := hits[l]![j]!
+      let e := (sites.filter even.contains).size
+      let o := sites.size-e
+      let content := if e == 0 then s!"{o} odd" else if o == 0 then s!"{e} even" else s!"{e}/{o}"
+      matrix := matrix ++ centeredLabel (888+60*j.toFloat) y content (if e == 0 then teal else rust)
+  let right := label 656 133 "INTERNAL WINDOW · WEIGHT ONE" slate "eyebrow" ++
+    diagram ++ label 966 222 "Odd shift enters both" teal ++ label 966 248 "tight half-planes." teal ++
+    label 966 285 "Even shift exits both." rust ++
+    label 656 383 "Conjugate each tight equality to the physical plane." ink ++
+    label 656 412 "2 Re(z ζ̄ʲ) = −ψ c′" slate "mono" ++ label 881 412 "ψ = 1 − φ" slate "mono" ++
+    line (656,442) (1156,442) "#cfdae0" ++ matrix ++
+    label 656 649 "All twenty lines are populated. A vertex can count on two lines." slate "small"
+  return frame "16" "The two Penrose limits" "Observer 9 · exact one-sided selection · closed disk of radius 8"
+    "A tie changes the selected side" left right
+
+def checkDefect (recovered : Array Label) : IO String := do
+  let candidates := defectWeights.flatMap fun w ↦ boundedLabels 8 2 5 w
+  let evenPatch := candidates.filter (sideAtZero · 1)
+  let oddPatch := candidates.filter (sideAtZero · (-1))
+  let shared := evenPatch.filter oddPatch.contains
+  let even := evenPatch.filter fun a ↦ !oddPatch.contains a
+  let odd := oddPatch.filter fun a ↦ !evenPatch.contains a
+  let changed := even ++ odd
+  let hits := defectLevels.map fun level ↦ (Array.range 5).map fun j ↦
+    changed.filter fun a ↦ doubledComponent a j == level
+  check (sameLabels evenPatch recovered && shared.size == 200 && even.size == 46 && odd.size == 46 &&
+    hits.all (·.all (fun sites ↦ !sites.isEmpty))) "Radius-eight defect counts or observation replay failed"
+  check (odd.contains (basis 0) && sameLabels (even.map (scaled (-1))) odd)
+    "Penrose defect parity or witness failed"
+  for a in changed do
+    let l := (defectWeights.findIdx? (· == labelWeight a)).getD 4
+    check (l < 4 && (Array.range 5).any (fun j ↦ penroseMargin a j == ⟨0,0⟩) &&
+      (Array.range 5).all (fun j ↦ penroseMargin a j != ⟨0,0⟩ ||
+        hits[l]![j]!.contains a)) "A tight Penrose equality missed its corresponding physical line"
+  IO.println s!"Exact Penrose defect in radius 8: {shared.size} shared, {even.size} even only, {odd.size} odd only"
+  for l in [:4] do
+    for j in [:5] do
+      let sites := hits[l]![j]!
+      let evenCount := (sites.filter even.contains).size
+      let witness := sites[0]?.map (·.toList)
+      IO.println s!"  weight {defectWeights[l]!}, normal {j}: {evenCount} even, {sites.size-evenCount} odd; witness {witness}"
+  return defectPlate shared even odd hits
+
+/-! Numerical crossings for the signed logistic word and the scaled rim experiment. -/
+
+def pointSq (z : Point) : Float := z.1*z.1 + z.2*z.2
+
+def subtractPoint (z w : Point) : Point := (z.1-w.1,z.2-w.2)
+
+def reflectCenters (z : Point) : Point := (1-z.1,-z.2)
+
+def conjugatePoint (z : Point) : Point := (z.1,-z.2)
+
+def rotatePoint (z : Point) (t : Float) : Point :=
+  (t.cos*z.1-t.sin*z.2,t.sin*z.1+t.cos*z.2)
+
+def logisticTurns (x : Float) : Float := 2 / (1+x.exp)
+
+def inverseTurns (t : Float) : Float := ((2-t)/t).log
+
+def scaledRadius (h : Float) (z : Point) : Float := (pointSq z - 1)/h
+
+def smoothStep (s h : Float) (z : Point) : Point :=
+  reflectCenters (rotatePoint z (2*pi*s*logisticTurns (scaledRadius h z)))
+
+/-- Replay the literal word, recomputing the distance before every letter. -/
+def smoothLetters (s h : Float) (n : Nat) (z : Point) : Point := Id.run do
+  let mut w := z
+  for k in [:4*n] do
+    let c : Float := if k < 2*n then 0 else 1
+    let offset := (w.1-c,w.2)
+    let frac := s * logisticTurns (scaledRadius h offset) / (2*n.toFloat)
+    let rotated := rotatePoint offset (2*pi*frac)
+    w := (c+rotated.1,rotated.2)
+  return w
+
+/-- Two squared radii and the sign of the imaginary part determine one site. -/
+def rimSite (upper : Bool) (left right : Float) : Point :=
+  let re := (1+left-right)/2
+  let im := (left-re*re).sqrt
+  (re,if upper then im else -im)
+
+structure CyclicRimWord where
+  upper : Array Bool
+  winding : Array Nat
+
+def cyclicRimWords (period : Nat) : Array CyclicRimWord := Id.run do
+  let mut words := #[]
+  for mask in [:2^period] do
+    let upper := (Array.range period).map fun j ↦ (mask / 2^j) % 2 == 1
+    let mut windings : Array (Array Nat) := #[#[]]
+    for j in [:period] do
+      let sign := upper[j]!
+      let next := upper[(j+1)%period]!
+      let allowed := if sign != next then #[1] else if sign then #[1,2] else #[0,1]
+      windings := windings.flatMap fun initial ↦ allowed.map initial.push
+    words := words ++ windings.map (⟨upper,·⟩)
+  return words
+
+def scaledAngle (h x y : Float) : Float := ((1+h*(x-y))/(2*(1+h*x).sqrt)).acos
+
+def solveCyclicRim (h : Float) (word : CyclicRimWord) : IO (Array Point × Float) := do
+  let period := word.upper.size
+  let indices := Array.range period
+  let mut xs : Array Float := indices.map (fun _ ↦ 0)
+  let mut converged := false
+  for _ in [:80] do
+    let next := indices.map fun j ↦
+      let k := (j+1)%period
+      let x := xs[j]!
+      let prevAngle := scaledAngle h x xs[(j+period-1)%period]!
+      let nextAngle := scaledAngle h x xs[k]!
+      let orient (i : Nat) (a : Float) := if word.upper[i]! then a else -a
+      inverseTurns (word.winding[j]!.toFloat - (orient j prevAngle + orient k nextAngle)/(2*pi))
+    converged := indices.all (fun j ↦ (next[j]!-xs[j]!).abs ≤ 1e-13)
+    xs := next
+    if converged then break
+  check (converged && xs.all (fun x ↦ x.abs ≤ 3)) "Scaled rim recurrence failed to converge in the box"
+  let sites := indices.map fun j ↦ rimSite word.upper[j]! ((1 : Float)+h*xs[j]!)
+    ((1 : Float)+h*xs[(j+period-1)%period]!)
+  let mut residual : Float := 0
+  for j in [:period] do
+    let z := sites[j]!
+    let k := (j+1)%period
+    for sign in [true,false] do
+      let s : Float := if sign then 1 else -1
+      let start := if sign then z else conjugatePoint z
+      let finish := if sign then sites[k]! else conjugatePoint sites[k]!
+      let reflected := reflectCenters finish
+      let x := scaledRadius h start
+      let angleChange := Float.atan2 start.2 start.1 - Float.atan2 reflected.2 reflected.1
+      let winding := s*logisticTurns x + angleChange/(2*pi)
+      let error := (pointSq (subtractPoint (smoothStep s h start) finish)).sqrt
+      check (error ≤ 1e-11 && x.abs ≤ 3 && (scaledRadius h (reflectCenters start)).abs ≤ 3 &&
+        decide (start.2 > 0) == (word.upper[j]! == sign) && (winding-s*word.winding[j]!.toFloat).abs ≤ 1e-11)
+        "Scaled rim orbit failed independent forward replay"
+      residual := max residual error
+  return (sites,residual)
+
+/-- Sort first coordinates so distant pairs can be skipped in the separation check. -/
+def nearestSquared (sites : Array Point) : Float := Id.run do
+  let sorted := sites.qsort (fun a b ↦ a.1 ≤ b.1)
+  let mut best : Float := 4
+  for i in [:sorted.size] do
+    for j in [i+1:sorted.size] do
+      let d := subtractPoint sorted[j]! sorted[i]!
+      if d.1*d.1 > best then break
+      best := min best (pointSq d)
+  return best
+
+def checkCyclicRims : IO Unit := do
+  for h in [0.01,0.005] do
+    for n in [1,2,3,4] do
+      let words := cyclicRimWords (2*n)
+      let mut sites := #[]
+      let mut residual : Float := 0
+      for word in words do
+        let (orbit,error) ← solveCyclicRim h word
+        sites := sites.push orbit[0]!
+        residual := max residual error
+      let separation := (nearestSquared sites).sqrt
+      check (sites.size == 9^n+1 && separation > 0) "Periodic rim count or site distinctness failed"
+      IO.println s!"Rim h={h}, W^{n}: {sites.size} candidates; maximum step residual {residual*1e15}e-15; minimum separation {separation*1e12}e-12"
+
+def crossingSite (h t : Float) : Point := rimSite true (1+h*inverseTurns t) 1
+
+def smoothPalette : Array String := #[cyan,gold,pink,"#f5f9ff"]
+
+def smoothPlate (h : Float) (sites : Array Point) : String := Id.run do
+  let v : View := ⟨250,302,131⟩
+  let mut rims := ""
+  for c in ([0,1] : List Nat) do
+    let center := v.place (c.toFloat,0)
+    rims := rims ++ ring center v.scale "#7b94a9" 1.6
+    for t in [0.25,0.75,1.25,1.75] do
+      rims := rims ++ ring center (v.scale*(1+h*inverseTurns t).sqrt) cyan 0.27
+    let dx : Float := if c == 0 then -17 else 17
+    rims := rims ++ dot center 3 pale ++ centeredLabel (center.1+dx) (center.2+21) s!"{c}" pale "mono"
+  for σ in [1,-1] do
+    rims := rims ++ ring (v.place (0.5,σ*(0.75 : Float).sqrt)) 6 cyan 1.3
+  let chart : View := ⟨213,562,18⟩
+  let bands : Array (Float × Float) := #[(inverseTurns 0.75,inverseTurns 0.25),(inverseTurns 1.75,inverseTurns 1.25)]
+  let mut plot := ""
+  for (lo,hi) in bands do
+    for (low,high) in bands do
+      let corner := chart.place (lo,high)
+      plot := plot ++ rect corner.1 corner.2 ((hi-lo)*chart.scale) ((high-low)*chart.scale) "#385063"
+  plot := plot ++ line (164,562) (262,562) "#8da5b9" ++ line (213,605) (213,519) "#8da5b9" ++
+    label 268 567 "x₀" pale "mono" ++ label 221 521 "x₁" pale "mono"
+  let mut legend := ""
+  for i in [:sites.size] do
+    let z := sites[i]!
+    let scaled := chart.place (scaledRadius h z,scaledRadius h (smoothStep (-1) h z))
+    plot := plot ++ dot scaled 3 smoothPalette[i]!
+    legend := legend ++ badge (342+96*(i%2).toFloat) (552+30*(i/2).toFloat) smoothPalette[i]!
+      s!"{i/2}{i%2}" pale
+  let left := rims ++ line (42,455) (582,455) "#385063" ++
+    label 42 484 "UPPER CROSSING · SCALED RIM COORDINATES" cyan "eyebrow" ++
+    plot ++ legend ++
+    label 42 639 "x₀ = (|z|²−1)/h, x₁ = (|T(z)|²−1)/h · dots show numerical examples" pale "small"
+  let a := smoothStep (-1) h (crossingSite h 0.25)
+  let b := smoothStep (-1) h (crossingSite h 0.75)
+  let low := ((pointSq a * 1000 + 0.5).toUInt64.toNat)
+  let high := ((pointSq b * 1000 + 0.5).toUInt64.toNat)
+  let mut crossing := "<defs>" ++ arrow "crossing-arrow" slate ++ "</defs>"
+  for i in [:2] do
+    let y := 218+50*i.toFloat
+    crossing := crossing ++ rect 656 (y-24) 146 36 "#eef4f6" ++
+      centeredLabel 729 y (if i == 0 then "[¼, ¾]" else "[1¼, 1¾]") ink "mono" ++
+      line (820,y-6) (871,y-6) slate 1.2 "marker-end=\"url(#crossing-arrow)\"" ++
+      centeredLabel 945 y "below a²" teal "small" ++ centeredLabel 1076 y "above b²" rust "small"
+  let right := label 656 133 "A subpath in each turn strip crosses again under T(z) = 1 − A(z)." slate "small" ++
+    label 656 174 "TURN STRIP" slate "eyebrow" ++ label 884 174 "FIRST RADIUS² AFTER T" slate "eyebrow" ++ crossing ++
+    label 656 312 "At the strip ends, A(z) = ±iz and |T(z)−1| = |z|." ink ++
+    label 656 338 "Each pair straddles [a²,b²], where a = 0.95 and b = 1.05." slate "small" ++
+    label 656 362 s!"Example squared radii ≈ {low/1000}.{low%1000} and {high/1000}.{high%1000}. Bounds are 0.9025 and 1.1025." slate "small" ++
+    line (656,389) (1156,389) "#cfdae0" ++
+    label 656 424 "Two choices at each of two half steps" ink ++
+    label 656 452 "W = T² gives symbols 00, 01, 10, 11 in one full word." slate "small" ++
+    rect 656 486 500 109 "#eef4f6" ++ line (905,501) (905,580) "#cfdae0" ++
+    centeredLabel 780 520 "CLOSED SHARP WORD" slate "eyebrow" ++
+    centeredLabel 780 560 "Identity" ink "section" ++
+    centeredLabel 1030 520 "SMOOTH WORD ON K" slate "eyebrow" ++
+    centeredLabel 1030 560 "Entropy ≥ log 4" teal "section" ++
+    label 656 634 "The theorem gives every infinite sequence of the four symbols." slate "small"
+  return frame "17" "One word, four choices" "Clockwise order five · ten turns about 0, then ten about 1 · h = 0.01"
+    "Two crossings in one word" left right
+
+def checkSmooth : IO String := do
+  let h : Float := 0.01
+  let mut seeds := #[]
+  for i in [:4] do
+    let word : CyclicRimWord := ⟨#[false,false],#[i/2,i%2]⟩
+    let (orbit,_) ← solveCyclicRim h word
+    let z := conjugatePoint orbit[0]!
+    let w := smoothStep (-1) h z
+    let readings := #[logisticTurns (scaledRadius h z),logisticTurns (scaledRadius h w)]
+    for j in [:2] do
+      let lo := 0.25 + word.winding[j]!.toFloat
+      check (lo ≤ readings[j]! && readings[j]! ≤ lo+0.5) "Smooth example missed its coding strip"
+    check (pointSq (subtractPoint z (smoothLetters (-1) h 5 z)) ≤ 1e-20 &&
+      pointSq (subtractPoint z (smoothStep (-1) h w)) ≤ 1e-20)
+      "Literal smooth word failed to replay the plotted example"
+    seeds := seeds.push z
+    IO.println s!"Clockwise symbol {i/2}{i%2}: z={z}; turns {readings}"
+  for t in [0.25,1.25] do
+    let start := crossingSite h t
+    let finish := crossingSite h (t+0.5)
+    check (pointSq (smoothStep (-1) h start) < 0.95^2 && pointSq (smoothStep (-1) h finish) > 1.05^2 &&
+      (pointSq (reflectCenters (smoothStep (-1) h start)) - pointSq start).abs ≤ 1e-12)
+      "Numerical crossing ends failed"
+  checkCyclicRims
+  return smoothPlate h seeds
+
 def main : IO Unit := do
   let pts := boundedLabels 12 5 8
   check (sq (root 0) == ⟨3,-1⟩ && sq (root 0) true == ⟨2,1⟩) "Wrong root lengths"
@@ -1465,6 +1788,8 @@ def main : IO Unit := do
   writePlate "13-paired-tracks" (← pairedPlate)
   writePlate "14-plane-residual" (← planeResidualPlate vertices tiles)
   writePlate "15-erasure-qutrit" (← erasurePlate)
+  writePlate "16-penrose-defect" (← checkDefect vertices)
+  writePlate "17-smooth-word" (← checkSmooth)
 
 end WallPlates
 

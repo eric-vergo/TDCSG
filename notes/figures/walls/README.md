@@ -1,4 +1,4 @@
-# Fivefold walls in fifteen paired plates
+# Walls and disk words in seventeen paired plates
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -12,9 +12,12 @@ the contact and covering thresholds and compare what paired fold
 coordinates and disk orbits retain. Plates 11–15 follow Penrose edges
 into the disks, explain the obstruction at the critical radius, and
 compare synchronized motion, classical residuals and one-register erasure.
+Plate 16 follows the changes between the two Penrose limits. Plate 17 shows
+the four symbols of one logistic disk word.
 
-The SVGs open offline. The generator compares distances, budgets and
-window memberships exactly. Rendering uses approximate coordinates.
+The SVGs open offline. The wall generator compares distances, budgets and
+window memberships exactly. Smooth orbit examples and rendering use
+approximate coordinates.
 
 ## 1. A literal word cuts the plane
 
@@ -416,6 +419,38 @@ Optimizing the alphabet inside the closed disk union realizes four
 below $S=2\sqrt{4-\sqrt5}$ and three at and above $S$.
 [Coherent recovery](../../proofs/walls-erasure-code.md) · [Sharp dimension theorem](../../../TDCSG/Walls/ErasureBoundSharp.lean)
 
+## 16. The two Penrose limits
+
+![The shared even and odd vertices and parity defects on twenty lines, beside the internal tie at one and a table of line counts](16-penrose-defect.svg)
+
+At observer nine the four-stage extraction converges to two one-sided
+selections. Inside the radius-eight disk, 200 vertices are shared and
+46 occur on each side alone. The exact test uses the sign of the
+internal margin at zero and the shift direction at a tie. The positive
+shift excludes the marked vertex at $1$ in even stages. Its two tight
+half-planes accept the negative shift in odd stages. Conjugating a
+tight internal equality gives a physical supporting line. All twenty
+lines contain changed vertices in this sample, and the table counts a
+vertex on every line through it.
+[Global proof](../../proofs/walls-penrose-defect.md) · [Exact sample and witnesses](../../proofs/walls-cycle-experiments.md#penrose-parity-at-observer-nine)
+
+## 17. One word, four choices
+
+![Thin annular strips near the two unit circles, four symbols in scaled radii, and the two crossing tests giving positive entropy](17-smooth-word.svg)
+
+At centres $0$ and $1$, take ten clockwise turns of order five at each
+centre in succession. For closed sharp disks of radius one this word
+is the identity. For the squared-radius logistic profile of width
+$h=0.01$, the first block followed by the exchange of centres defines
+$T$, and the word is $T^2$. In each turn strip a subpath of any
+crossing gives another crossing after one half step. The displayed sites give one
+numerical example for each two-strip symbol, checked by replaying all
+twenty letters. The four-symbol one-sided shift factor on a compact
+forward-invariant set gives entropy at least $\log 4$ per full word.
+[Shift and entropy proof](../../proofs/smoothing-horseshoe.md) · [Scaled rim experiment](../../proofs/walls-cycle-experiments.md#scaled-rim-periodic-replay)
+
+[Independent review of plates 16 and 17](../../proofs/referee-report-cycle-plates.md)
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
@@ -449,6 +484,8 @@ radius-one contact. Plate 8 checks the thick-rhomb distances and witness.
 Plates 9 and 10 check the two code realizations and the overlap construction.
 Plate 11 checks the star correspondences and the explicit positive-edge word.
 Plate 12 is schematic. Plates 13–15 check paired turn masks and endpoints,
-the three nearest vertices, and the erasure equality classes. The clean diff
-checks regeneration on the same toolchain and platform. The linked proofs
-establish the global results.
+the three nearest vertices, and the erasure equality classes. Plate 16
+checks the zero-shift selections and the populated line counts. Plate 17
+replays the four examples and reports periodic data for two widths.
+The clean diff checks regeneration on the same toolchain and platform.
+The linked proofs establish the global results.
