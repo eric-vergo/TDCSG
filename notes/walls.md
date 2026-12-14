@@ -1010,6 +1010,19 @@ selection by this marking scheme. Both results have written proofs.
 [Local selection and marks](proofs/walls-golden-local.md) ·
 [Independent review](proofs/referee-report-purity-local.md)
 
+Registered phases give an exact arithmetic criterion for the shifts
+with zero limiting error when source and target edges are nonparallel.
+A proper list of phases allows internal labels in the available residues.
+All four phases allow the larger set $D^{-1}O$, with $O=\mathbb Z[\zeta]$
+and $D=1-\zeta$. Exact selection also tests the tie direction on
+singular lines. Parallel source edges can supply missing tests from
+index five onward. A written counting argument gives discrepancy
+$O((1+s)/L)$ for all radius-$s$ decisions in a circular crop of radius
+$L$. A separate orbit experiment just above the first radius compares
+trained tables on the observed sites at two signed depths.
+[Registration criterion](proofs/walls-golden-registration.md) ·
+[Independent review](proofs/referee-report-memory-registration.md)
+
 At $r\ge200$ a written proof also settles singular scales on the
 even golden subsequence preserving the five classes. For budget
 $\lfloor\lambda\varphi^j\rfloor$, any site on the internal boundary

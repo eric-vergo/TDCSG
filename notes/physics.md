@@ -730,6 +730,24 @@ amplitudes and an implemented loop.
 [Proof and examples](proofs/physics-primitive-readout.md) ·
 [Independent review](proofs/referee-report-cover-memory-edge.md)
 
+### 4.5. Collective memory with local faults
+
+In ordered point registers, allow $s$ flagged erasures and $t$
+unflagged faults interleaved with an unknown common disk word. Put
+$e=s+2t$. With freely selected distinct orbits a code achieves
+$2^{-4m-e}m^{m-2e}$ logical dimensions when $2e<m$. If the word
+family has the stated finite interpolation property, an upper bound
+is $m^{m-2e}$, and the optimum is one when $2e\ge m$. The converse
+projects onto an exact site sector before applying a two-cut rank
+bound. On one orbit, uniform superpositions of site labels on
+equal-sized blocks give 15 dimensions in six registers after one
+flagged loss, for arbitrary common monomial motion. On an infinite
+orbit the block construction gives at least
+$(m-2e)_+(\log_2m-\log_2\log_2m)-O(m)$ logical bits for the same
+fault budget.
+[Collective memory](proofs/physics-collective-memory.md) ·
+[Independent review](proofs/referee-report-memory-registration.md)
+
 ## 5. Which boundary registers recover a subspace?
 
 In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees

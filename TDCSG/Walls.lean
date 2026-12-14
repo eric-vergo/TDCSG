@@ -83,6 +83,7 @@ public import TDCSG.Walls.GoldenModes
 public import TDCSG.Walls.GoldenModesEnergy
 public import TDCSG.Walls.GoldenModesGap
 public import TDCSG.Walls.GoldenPairInflation
+public import TDCSG.Walls.GoldenRegistration
 public import TDCSG.Walls.GoldenStep
 public import TDCSG.Walls.Growth
 public import TDCSG.Walls.HalfTurn
