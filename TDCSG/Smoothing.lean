@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Sol
+Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 module
 
@@ -9,8 +9,9 @@ public import TDCSG.Smoothing.InvariantProfiles
 public import TDCSG.Smoothing.Profiles
 public import TDCSG.Smoothing.RimPeriodic
 public import TDCSG.Smoothing.SeparationProfiles
+public import TDCSG.Smoothing.Tuples
 
 /-! # Dynamics of radial twists
 
-Forward orbits, invariant measures, common-word separation and symbolic dynamics.
+Forward orbits, invariant measures, common-word separation, tuple density and symbolic dynamics.
 -/

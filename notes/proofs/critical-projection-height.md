@@ -41,11 +41,12 @@ $$
   slopes, giving a uniform bound on frame counts there. This proves
   `firstRadius_eq_iSup_threshold`.
 
-A monotone supremum of algebraic numbers can be transcendental. Whether
-all the mixed thresholds lie strictly below the limit and whether the
-[equal-order quotient and gap bounds](critical-depth-height.md) extend
-to mixed orders are separate questions. None of these bounds decides
-algebraicity of the first radius at seven.
+A monotone supremum of algebraic numbers can be transcendental. The
+[mixed frame gap](critical-mixed-frame-gap.md) puts each finite threshold
+strictly below the limit, with an explicit inverse-power bound in the
+frame index. Extending the [equal-order quotient bounds](critical-depth-height.md)
+to mixed orders remains open. These estimates leave algebraicity of
+the first radius at seven undecided.
 
 ## One calibrated coordinate
 

@@ -1,6 +1,6 @@
 # When every two-disk orbit becomes dense
 
-Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
 
 Place the centers at $-1$ and $1$ in the complex plane. A move rotates one **closed**
 disk clockwise, fixing points outside it. The left and right turns are $2\pi/m$ and
@@ -252,6 +252,31 @@ If either generator is a half-turn, a pair near opposite ends of its vertical
 diameter stays outside the other disk. This [obstructs universal infinitude](../TDCSG/Supercritical/Obstructions.lean#L175)
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
+
+## Approaching the first radius by finite frame counts
+
+For every admissible pair let $R_k$ be the least common closed radius
+at which one seed admits at least $k+2$ distinct affine maps
+$z\mapsto uz+b$ along active paths. Two such maps can agree at the seed.
+These [finite thresholds](proofs/critical-projection-height.md) are
+algebraic and increase weakly to $F$. Every one is strictly smaller.
+With $e=\varphi(L)/2-1$ for Euler's totient and $B\ge F$,
+
+$$
+F-R_k\ge\frac{1}{48 B^3(6[2(4L+1)]^4)^e(k+1)^{4e}}.
+$$
+
+At $F$ an infinite path of distinct frames exists. In every block of
+$k+1$ turns, some turn acts on a point at distance at least $R_k$
+from its rotation center. Otherwise the block could be replayed at a smaller
+radius while retaining all $k+2$ frames. Too thin an annulus would
+put infinitely many distinct pulled-back tests on a single circle,
+contradicting finiteness for cyclotomic integers. This controls the
+approximation rate while leaving algebraicity of the limit open in
+general.
+[Gap proof](proofs/critical-mixed-frame-gap.md) ·
+[Lean estimates](../TDCSG/CriticalRadius/MixedFrameGap.lean) ·
+[Independent review](proofs/referee-report-tuples-mixed-gap.md)
 
 ## The overlap endpoints at orders eight, ten and twelve
 

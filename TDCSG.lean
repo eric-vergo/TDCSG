@@ -1,3 +1,7 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
+-/
 module
 
 public import TDCSG.Basic
@@ -141,6 +145,8 @@ public import TDCSG.CriticalRadius.MinimalMoving
 public import TDCSG.CriticalRadius.MinimalRay
 public import TDCSG.CriticalRadius.MinimalSegments
 public import TDCSG.CriticalRadius.MinimalStrict
+public import TDCSG.CriticalRadius.MixedFrameGap
+public import TDCSG.CriticalRadius.MixedFrameGapRay
 public import TDCSG.CriticalRadius.MovingExterior
 public import TDCSG.CriticalRadius.MovingNeighborhood
 public import TDCSG.CriticalRadius.MovingSaturation

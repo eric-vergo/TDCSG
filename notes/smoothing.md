@@ -122,6 +122,29 @@ on $[0,1]$ also gives dense forward orbits for both cubic turns.
 [Lean profiles](../TDCSG/Smoothing/SeparationProfiles.lean) ·
 [Independent review](proofs/referee-report-taylor-separation.md)
 
+## One forward word for a finite tuple
+
+Apply each letter to every coordinate. For continuous profiles injective
+on positive radii, the tuples with dense orbit form a dense countable
+intersection of open sets in every finite product of planes. A particular
+tuple qualifies if its orbit closure contains a product of circles of
+positive radii. Lean proves both statements without the half-turn bound.
+For example, $f_0(r)=f_1(r)=r$ gives generic density even though the
+distinct pair $(0,1)$ is fixed.
+
+Two further results have written proofs. Any two nonempty open sets of
+tuples communicate at every sufficiently large exact word length. The
+starting tuple can depend on the length. For real analytic profiles on
+positive radii, every distinct tuple has dense orbit if each single seed
+can reach an irrational turn away from its center. The small-turn
+hypotheses of the one-point theorem ensure this access when one profile
+is logistic or cubic logistic in squared radius. A shared word preserves
+coincident coordinates, so for repeated points the orbit closure then
+consists of exactly the tuples obeying the original equalities.
+[Tuple proofs](proofs/smoothing-tuples.md) ·
+[Lean statements](../TDCSG/Smoothing/Tuples.lean) ·
+[Independent review](proofs/referee-report-tuples-mixed-gap.md)
+
 ## Positive entropy from one fixed word
 
 With centres $0,1$ and common radius one, choose a common order $n>0$,
