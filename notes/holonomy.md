@@ -725,9 +725,14 @@ $$
  \end{cases}
 $$
 Lean first proves the identity for ordinary Dirichlet partial-sum
-limits. Comparison with Mathlib's continuation then gives an entire
-identity after clearing the trigonometric denominator and multiplying
-by reciprocal gamma. The [odd clock](physics.md#68-how-large-a-clock-prepares-the-signed-law)
+limits. For primitive conductor above one, reflection supplies a
+second analytic formula on the left half-plane $\Re s<1$. The
+[glued function](../TDCSG/Continuation/StrideMellinGlue.lean)
+is entire and agrees with the periodic continuation. Clearing the
+trigonometric denominator and multiplying by reciprocal gamma gives
+the [entire equation](../TDCSG/Continuation/StrideMellinEquation.lean).
+Comparison with Mathlib's continuation is a separate proof.
+The [odd clock](physics.md#68-how-large-a-clock-prepares-the-signed-law)
 prepares real-time probabilities. Imaginary time and the Mellin
 variable are analytic parameters.
 
@@ -788,6 +793,35 @@ alone cannot register the physical sites.
 [Construction and measurement counts](proofs/holonomy-stable-stride.md) ·
 [Lean entry point](../TDCSG/Continuation/StableStride.lean) ·
 [Independent review](proofs/referee-report-duration-stride.md)
+
+### The Mellin integral of the stride matrix
+
+Use the same extension $B$ and form
+$\mathcal L_B(s)=\sum_{n\ge1}B_n n^{-s}$. For any row
+$a(j)=(B_jv)(x)$, use the row mean and the nonzero gain to calibrate
+the spin reading on the lower imaginary ray. From the resulting
+cotangent sum subtract both
+$ia(0)/u$ and the constant from the nonzero sites. The integral
+against $u^{-s}\,du$ now converges absolutely for $1<\Re s<2$.
+It gives the even and odd parts of $\mathcal L_B(s)v$ at $x$,
+weighted by $i\pi/\sin(\pi s/2)$ and $\pi/\cos(\pi s/2)$.
+
+At one the matrix residue is the uniform projection for the
+maximal extension and $\varphi(N)/N$ times that projection for
+extension by zero. Lean checks the residue limit of the determinant
+and its Euler product. A written positivity argument shows that the
+pole cannot cancel. Changing the extension preserves the determinant
+zeros with multiplicity in $\Re s>0$.
+
+At a fixed labeled level the determinant function determines every
+stochastic extension exactly when the units modulo $N/p^{v_p(N)}$
+form a cyclic group for each prime $p\mid N$. For arbitrary complex
+extensions, $p$ itself must generate that group. The written
+converses give collisions even with the ranks supplied, first at
+24 and 14 respectively.
+[Integral and determinant proofs](proofs/holonomy-stride-mellin.md) ·
+[Lean entry point](../TDCSG/Continuation/StrideMellin.lean) ·
+[Independent review](proofs/referee-report-spin-stride-entry.md)
 
 ### Parallel logistic readings of an alternating kernel
 

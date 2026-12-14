@@ -486,8 +486,9 @@ realizes the integer rule in a chosen spin frame. With a supplied
 primitive character of conductor above one, evaluate the interpolation
 on the lower imaginary ray. The [two expansions of that reading](holonomy.md#two-expansions-of-one-character-reading)
 give the Dirichlet functional equation in the open strip by ordinary
-partial sums. Its [entire form](proofs/holonomy-cotangent-spectrum.md)
-uses a separate comparison with Mathlib's continuation.
+partial sums. [Gluing those ordinary formulas](proofs/holonomy-stride-mellin.md#direct-entire-gluing)
+gives the entire equation directly. A [separate proof](proofs/holonomy-cotangent-spectrum.md)
+compares with Mathlib's continuation.
 
 One exact rational value of an ordinary character series in $0<q<1$
 recovers the coefficient row across arbitrary positive moduli. The
@@ -507,6 +508,13 @@ ranks recovers primitive character rows, with exactly the ambiguity
 between an odd modulus and its double when the modulus is unknown.
 [Proof and hypotheses](proofs/holonomy-stable-stride.md) ·
 [Independent review](proofs/referee-report-duration-stride.md)
+
+The [matrix integral](holonomy.md#the-mellin-integral-of-the-stride-matrix)
+retains the principal line by subtracting the pole and constant of
+the calibrated cotangent sum before integration. Different extensions
+can have identical determinant functions and ranks at all strides.
+[Proof and finite examples](proofs/holonomy-stride-mellin.md) ·
+[Independent review](proofs/referee-report-spin-stride-entry.md)
 
 ## 8. When a disk infimum is missed
 

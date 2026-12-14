@@ -1193,6 +1193,28 @@ the integer shift and sign.
 [Lean theorem](../TDCSG/Physics/SpinClock.lean) ·
 [Independent review](proofs/referee-report-prime-clock-spectrum.md)
 
+### 6.9. Choosing the spin signs on a disk orbit
+
+For orders $N,M\ge2$ and any common radius $r>1$, choose a strict
+left cycle of $N$ sites. On one such cycle every subset can be
+negated by a signed word fixing the whole plane. The signs hold for
+every spinor on neighborhoods of the chosen sites. At two, a short
+arc of right-disk hits can contain several sites. A conjugated left
+step sends just the predecessor of that block out of the left disk.
+Comparing the two full-turn tests isolates its sign.
+
+For $1<r<2$ there is a placement with one right-disk hit. Reserve
+that site and its image under a right power as two spares. A supplied
+permutation of the other $N-1$ sites compiles into disk words that
+preserve the transported spinors. Odd permutations exchange the
+spares. A left-membership test reads this parity without a phase
+reference. The forced parity applies to products of the compiler's
+three-cycles. Replacing an inverse by a positive completion can
+change the spin sign while preserving the plane action.
+[Proof and larger registers](proofs/physics-spin-mask.md) ·
+[Lean compiler](../TDCSG/Physics/SpinMaskCompiler.lean) ·
+[Independent review](proofs/referee-report-spin-stride-entry.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1758,6 +1780,14 @@ registration, and the analytic reading uses a chosen interpolation.
 [Pulse proof](proofs/physics-pulse.md) ·
 [Plate 18](figures/physics/README.md#18-one-edge-and-the-multiplication-table) ·
 [Independent review](proofs/referee-report-pulse.md)
+
+The [disk compiler](#69-choosing-the-spin-signs-on-a-disk-orbit)
+implements supplied unit permutations below radius two. The pulse
+instead measures multiplication using a delay reference. Extending
+its unit action to all residues and choosing the interpolation gives
+a [matrix Mellin integral](holonomy.md#the-mellin-integral-of-the-stride-matrix).
+Its determinant can agree for different actions even when every
+stride rank is known.
 
 ## 8. What to verify
 

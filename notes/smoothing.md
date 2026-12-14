@@ -193,6 +193,29 @@ under exact tuning and stochastic sampling use written proofs.
 [Proof and replay](proofs/smoothing-signed-cap.md) ·
 [Independent review](proofs/referee-report-cap-substitution.md)
 
+### First outer entry
+
+For opposing exponential tails a small positive reading can occur
+beside the cancellation circle. If the forward value on a larger
+circle strictly exceeds the target, the whole circle separates
+these hits from the far exterior. Under the fast-to-slow ratio
+bound, Lean brackets the first exterior hit by two squared-radius
+tests along any sampled path. A balanced logistic pair has the same
+target level after shifting the fast gap. Its zero curve uses the
+original gap.
+
+In the regular regime with limiting scaled gap $D>1$, a walk started
+inside the outer graph arrives close enough to sample the full
+support, or a clipped angular window, on its next turn. This written
+proof uses independent letters and a positive lower bound on mean
+angular drift in units of the target. That bound fails at the fold.
+The passage scale from a fixed core is open. For one turning circle
+a separate clearance test guarantees that the smooth flag preserves
+the prefix needed for [period recovery](walls.md#how-many-ticks-identify-the-order).
+[Proof and walk replay](proofs/smoothing-outer-entry.md) ·
+[Lean brackets](../TDCSG/Smoothing/OuterEntry.lean) ·
+[Independent review](proofs/referee-report-spin-stride-entry.md)
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common

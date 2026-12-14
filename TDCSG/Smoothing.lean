@@ -9,6 +9,8 @@ public import TDCSG.Smoothing.EscapeProfiles
 public import TDCSG.Smoothing.FourierOrbit
 public import TDCSG.Smoothing.HorseshoeLimit
 public import TDCSG.Smoothing.InvariantProfiles
+public import TDCSG.Smoothing.OuterEntryLogistic
+public import TDCSG.Smoothing.OuterEntryPulse
 public import TDCSG.Smoothing.Profiles
 public import TDCSG.Smoothing.RandomExtremes
 public import TDCSG.Smoothing.RandomTwistProfiles
