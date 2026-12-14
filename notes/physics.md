@@ -179,6 +179,14 @@ $\pm\zeta^i E\alpha^k$ cannot serve as edges for $k\ge0$.
 [Orbit and scale proof](proofs/physics-single-seed.md) ·
 [Independent review](proofs/referee-report-seed-reference.md)
 
+A depth cutoff gives a different question. In a golden zoom of all
+endpoints from zero at $r\ge25/8$, a complete embedded Penrose tiling
+can contain at most $1/(5\sqrt5)$ of the points by density. Choosing the
+scale and affine class attains that fraction. Even with overlaps the
+best $m$ such tilings miss a fraction of order $1/m$. These results
+use a written argument in the infinite local limit.
+[Zoom and complete tilings](proofs/walls-zoom-boundary.md)
+
 ### 1.3. A word read from time
 
 There is also a canonical one-dimensional structure. On the half-open
@@ -1084,6 +1092,28 @@ is at least $1/2$. The code using markers $1,2$ attains that
 squared distance for every normalized input.
 [Period lift and distance proof](proofs/physics-period-lift.md) ·
 [Independent review](proofs/referee-report-period-lift.md)
+
+How well can the decoder do below the distance needed for exact
+recovery? For a fixed isometric encoding $J$ of dimension $K>0$,
+project its columns onto each character sector with $P_\psi$.
+Lean proves the best entanglement fidelity on the maximally mixed
+input is
+$$
+ K^{-2}\sum_\psi
+ \left(\operatorname{Tr}\sqrt{J^*P_\psi J}\right)^2 .
+$$
+One finite decoder attains it on the full residue register.
+
+For the three-to-six lift, require equal sector probabilities only
+on the maximally mixed qubit. With squared distance at most $\delta$
+for **every** input, the best fidelity is
+$1/2+\sqrt{\delta(1-\delta)}$ up to $\delta=1/2$. A bound on the
+**mean** squared distance already permits perfect recovery at $1/4$.
+The optimization over encodings and the corresponding half diamond
+distance $1-F$ are written results, including lifts with sectors
+absent at the smaller period.
+[Decoder and sharp recovery curves](proofs/physics-qubit-recovery.md) ·
+[Independent review](proofs/referee-report-zoom-qubit.md)
 
 ### 7.8. Can the preparation itself read out an extra zero?
 

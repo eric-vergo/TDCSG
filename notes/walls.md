@@ -939,11 +939,27 @@ limiting convex body with decagonal symmetries at every radius of
 left continuity, including every radius from the fivefold all-orbits
 threshold. Every compact subset of its interior eventually fills in
 each affine class. For $r\ge25/8$ the body is a regular decagon.
-In this range the supremum fraction of unfiltered golden-zoom
-points belonging to an embedded whole four-window Penrose tiling
-is $1/(5\sqrt5)$. The exact boundary rule remains open.
+In this range one whole four-window Penrose tiling can account
+for at most $1/(5\sqrt5)$ of the points in an unfiltered golden
+zoom. The maximum is attained by choosing the scale and translating
+to an affine class that avoids all boundary contacts. In a fixed zoom
+limit the least missed fraction with at most $m$ complete embedded
+tilings is of order $1/m$.
+
 [Limiting convex body](proofs/walls-depth-window.md#the-limiting-convex-body) ·
 [Exact decagon and Penrose density](proofs/walls-depth-decagon.md)
+
+At $r\ge200$ a written proof also settles singular scales on the
+even golden subsequence preserving the five classes. For budget
+$\lfloor\lambda\varphi^j\rfloor$, any site on the internal boundary
+forces $\lambda\in\mathbb Q(\sqrt5)$. A positive conjugate excludes
+all such sites. A negative conjugate admits them except at two
+antipodal corners whose shortest slope paths miss the starting
+slope. Countably many complete tilings cover the entire limit.
+Lean checks the coordinate minimum, lower bounds on actual words
+and an example where the missing starting slope costs one extra turn.
+[Boundary rule and covering proof](proofs/walls-zoom-boundary.md) ·
+[Independent review](proofs/referee-report-zoom-qubit.md)
 
 ## 21. Bounded turns on arbitrary vertex assignments
 

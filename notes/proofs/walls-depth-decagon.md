@@ -8,8 +8,9 @@ the body at all radii, and the body is strictly smaller for
 $r<\sqrt{16-3\sqrt5}$ wherever it is defined. At each radius of left
 continuity, the body also controls the density of Penrose vertices an
 unfiltered golden zoom can contain. The optimal fraction in the
-large-radius regime is $1/(5\sqrt5)$ as a supremum. These are written
-arguments. Lean checks the finite root enclosures and rational
+large-radius regime is $1/(5\sqrt5)$, attained at a
+[matched scale](walls-zoom-boundary.md#attaining-the-one-tiling-optimum-without-using-the-boundary).
+These are written arguments. Lean checks the finite root enclosures and rational
 interval comparisons for the large-radius construction.
 [Depth and continuity](walls-depth-window.md) · [Independent review](referee-report-depth-window.md#decagon-and-penrose-density)
 
@@ -291,8 +292,9 @@ $\pi/5$. The index-one decagons all have orientation $H_0$, so
 the largest possible area ratio is $|H_0|/|K|$.
 
 For $r\ge25/8$ the exact depth decagon has this same orientation
-because $E^\star=\zeta^2D^\star$. The optimal supremum is then
-$1/(5\sqrt5)$. This concerns the density of complete four-window
-tilings in an infinite local limit. The saturation radius, the
-exact boundary rule for the zoom, and the status of scattered
-rhombs in a finite crop are separate questions.
+because $E^\star=\zeta^2D^\star$. The maximum is then
+$1/(5\sqrt5)$. The [boundary and covering proof](walls-zoom-boundary.md)
+gives attainment by changing affine class, the sharp rate for
+unions of complete tilings and an exact boundary rule for $r\ge200$.
+The saturation radius, the boundary rule at smaller radii and
+the status of scattered rhombs in a finite crop remain separate questions.

@@ -226,3 +226,4 @@ public import TDCSG.Walls.WeakMixingSpan
 public import TDCSG.Walls.WindowGauge
 public import TDCSG.Walls.WindowLimit
 public import TDCSG.Walls.WindowPattern
+public import TDCSG.Walls.ZoomBoundary
