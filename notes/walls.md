@@ -934,6 +934,17 @@ lie inside the patch.
 [Depth, coverage and count](proofs/walls-depth-window.md) ·
 [Independent review](proofs/referee-report-depth-window.md)
 
+For $r>R$ and every sufficiently large depth, the full depth image
+and a full Penrose vertex crop disagree in a two-way match at inverse
+depth scale, uniformly at every similarity scale. Lean gives the
+nine-site test on a fixed central seed ball
+with $3ρ<r-R$. A written translation-lens argument reaches every
+fixed central ball with $ρ<r-R$. For a crop centered at zero a pair
+already excludes the matching Penrose model if its diagonal $b$ is
+present. A crop of radius $45|b|$ with error $1/(100N)$ suffices.
+[Finite depth tests](proofs/walls-golden-pair.md) ·
+[Independent review](proofs/referee-report-pairs-flags.md)
+
 A written argument gives the normalized internal sets a common
 limiting convex body with decagonal symmetries at every radius of
 left continuity, including every radius from the fivefold all-orbits

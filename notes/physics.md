@@ -181,8 +181,18 @@ $\pm\zeta^i E\alpha^k$ cannot serve as edges for $k\ge0$.
 [Orbit and scale proof](proofs/physics-single-seed.md) ·
 [Independent review](proofs/referee-report-seed-reference.md)
 
-A depth cutoff gives a different question. In a golden zoom of all
-endpoints from zero at $r\ge25/8$, a complete embedded Penrose tiling
+Fix $r>R$. For sufficiently large $N$, a two-way local comparison
+of every endpoint through depth $N$ excludes the full four-window
+Penrose vertex sets and both one-sided limits at every similarity scale. The crop and
+error tolerance are proportional to $1/N$ for seeds in a fixed smaller
+central ball. At zero a single diagonal and the absence of its inflated
+displacement suffice. Hearn’s image motivates the comparison. The
+test applies to an image with a specified seed and full endpoint
+sampling rule.
+[Finite depth tests](proofs/walls-golden-pair.md) ·
+[Independent review](proofs/referee-report-pairs-flags.md)
+
+In a golden zoom of all endpoints from zero at $r\ge25/8$, a complete embedded Penrose tiling
 can contain at most $1/(5\sqrt5)$ of the points by density. Choosing the
 scale and affine class attains that fraction. Even with overlaps the
 best $m$ such tilings miss a fraction of order $1/m$. These results
@@ -776,6 +786,18 @@ alphabet. The record-center amplitude criterion and phase examples
 are in Lean. The channel statements have written proofs.
 [Worst-input recovery](proofs/physics-record-radius.md) ·
 [Independent review](proofs/referee-report-record-escape.md)
+
+With a finite decoder ancilla, the success rank and the sum of the
+residual ranks give the exact cost of a readable flag with prescribed
+success marginal. The full visible input must also fit, including
+unused directions. Retaining the logical label on failure imposes
+a rank bound on each record block. In the commuting spike example
+with $d$ letters, the optimum jumps from
+$d/((d-1)/c+1/t)$ to $dc$ when the ancilla grows from $d$ to $d+1$.
+The success channel preserves the full logical state with any
+untouched reference, scaled by the success probability.
+[Heralded recovery with finite ancilla](proofs/physics-flag-budget.md) ·
+[Independent review](proofs/referee-report-pairs-flags.md)
 
 ### 5.3. One positive measurement for all sectors
 
