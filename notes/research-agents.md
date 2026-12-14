@@ -15,8 +15,8 @@ the research cycle, integration and publication.
 | --- | --- |
 | [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | Synthesis, [radii](supercritical-radii.md), [disk-word continuation costs](algebraic-continuation.md), [affine and parameter holonomy](holonomy.md), and [suspension clocks](suspension.md) |
 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | [Penrose selection](proofs/walls-observer-penrose.md), Fibonacci budgets, window ties, other orders and exterior walls |
-| [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | [Boundary tests](proofs/physics-boundary.md), graph transport, plane folding and address costs |
-| [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md), [finite Taylor records](proofs/tensor-taylor.md) and cut measurements |
+| [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | [Boundary tests](proofs/physics-boundary.md), graph transport, plane folding, [tenfold spin readout](proofs/walls-ten-fold.md) and address costs |
+| [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Direction 3, geometry from [shared indices](continuation-tensors.md), [permutation wires](orbit-tensors.md), [finite Taylor records](proofs/tensor-taylor.md) and [calibrated strip recovery](proofs/tensor-strip-recovery.md) |
 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | [Quantum error correction](walls.md), stationary and moving alphabets, erasures and recovery |
 | [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) | [Regional observables](proofs/physics-holography.md), reconstructible subspaces and [positive simultaneous detectors](proofs/physics-simplex-detector.md) |
 | [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Spin transport](proofs/physics-spin.md), entanglement, renormalization and critical behavior |

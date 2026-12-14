@@ -197,6 +197,7 @@ public import TDCSG.Walls.Suborbit
 public import TDCSG.Walls.SuborbitAverage
 public import TDCSG.Walls.SuborbitBasic
 public import TDCSG.Walls.SuborbitTrace
+public import TDCSG.Walls.TenFold
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
 public import TDCSG.Walls.SyndromeBall

@@ -44,4 +44,5 @@ public import TDCSG.Tensor.SpectralOperations
 public import TDCSG.Tensor.SpectralSum
 public import TDCSG.Tensor.Stadium
 public import TDCSG.Tensor.StadiumWidth
+public import TDCSG.Tensor.StripRecovery
 public import TDCSG.Tensor.Taylor

@@ -1981,6 +1981,20 @@ from the full tensor product is a written argument.
 [Charge model and proof](proofs/walls-spin-reference.md) ·
 [Independent review](proofs/referee-report-seed-reference.md)
 
+### 33.3. A tenfold Penrose fold with spin readout
+
+At every $r\ge U_{10}$, a Borel embedding of the plane in the closed
+active core assigns each selected nearest-vertex residual its own
+regular orbit. The seed family saturates a Borel null set dense in the
+core. The exact output site determines the outgoing slope from its
+seed, so the endpoint gauge corrects the moving-frame doublet up to
+a common phase. For $r>U_{10}$ one strict word per coded edge
+displacement works across the chart at every common residual.
+A written argument gives a source-dependent finite closed menu
+at $U_{10}$ and a strict translation patch at a common smaller radius.
+[Fold and gauge](proofs/walls-ten-fold.md) ·
+[Independent review](proofs/referee-report-tenfold-strips.md)
+
 ## 34. Phase-free errors on one register
 
 For equal orders $n=5$ or $n\ge7$, let $T$ be the universal infinitude

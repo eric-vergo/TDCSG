@@ -468,6 +468,24 @@ can recover the interior membership by testing successive sites.
 [Polygon and strip proofs](proofs/tensor-polygon-cut.md) ·
 [Independent review](proofs/referee-report-polygons-clocks.md)
 
+### 3.4. Recovering unlabelled sites with calibrated strips
+
+At depth ten an exact strip scan in a separating direction locates
+the projected marks with another sampled member in their strict orbit.
+The singleton readings recover return orders, and consecutive
+detections recover class membership. With a known countable candidate
+set, one generic slope recovers the planar locations. For a fully
+visible sample and a known height bound, the spacing in a separating
+first scan sets the tilt of a second scan that locates every mark.
+
+For any preset list of $m$ angles, at $r>2$ two disjoint samples of
+$2^{m+1}$ marks each can fit in any ball about the right centre.
+Each sample consists of visible regular half-turn pairs. All strip
+ranks agree in the listed directions at every depth, and no strict
+orbit meets both samples.
+[Strip recovery and counterexamples](proofs/tensor-strip-recovery.md) ·
+[Independent review](proofs/referee-report-tenfold-strips.md)
+
 ## 4. A qubit in the order of six returns
 
 Two intercepts on the chord give the records
