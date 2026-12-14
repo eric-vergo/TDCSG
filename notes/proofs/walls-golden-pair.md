@@ -10,6 +10,9 @@ each point of either set in that ball to have a partner within $e$ in
 the other set. Partners may be outside the ball. Neither multiplicity,
 order, orientation labels nor tile edges are observed.
 
+Translated witnesses give quantitative bad-site and edit bounds in a
+fixed physical crop. [Crop counts and edit bounds](walls-golden-crop.md)
+
 There are two tests.
 
 * Fix $R=\sqrt{3+\varphi}$, $r>R$ and $0\le3\rho<r-R$. For some

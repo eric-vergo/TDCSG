@@ -165,6 +165,8 @@ public import TDCSG.CriticalRadius.Nonempty
 public import TDCSG.CriticalRadius.OddHeight
 public import TDCSG.CriticalRadius.OrbitChain
 public import TDCSG.CriticalRadius.OrbitCrossings
+public import TDCSG.CriticalRadius.OrbitDimension
+public import TDCSG.CriticalRadius.OrbitDimensionExamples
 public import TDCSG.CriticalRadius.OrbitOperator
 public import TDCSG.CriticalRadius.OrbitQuotient
 public import TDCSG.CriticalRadius.OrbitRankGrowth

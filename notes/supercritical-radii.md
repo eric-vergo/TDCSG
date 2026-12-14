@@ -303,6 +303,16 @@ at fixed orders is written.
 [Lean modulus](../TDCSG/CriticalRadius/FrameRate.lean) ·
 [Independent review and mixed example](proofs/referee-report-frame-zoom.md)
 
+The square of the fixed-lens radius lies in the common rotation field.
+For $N=\operatorname{lcm}(m,n)$, the boundary-free minimizing seeds
+strictly inside the overlap at $F$ have Hausdorff measure at least
+$1/(2N)$ at exponent $1/(\varphi(N)/2-1)$. If $U^2$ is outside the
+rotation field, the same bound holds for boundary-free local maxima
+at $U$. Both bounds allow deleting any prescribed countable family
+of circles and use Hausdorff measure defined by sums of diameter powers.
+[Critical orbit measure](proofs/critical-orbit-dimension.md) ·
+[Independent review](proofs/referee-report-dimension-crop.md)
+
 ## The overlap endpoints at orders eight, ten and twelve
 
 Write $F_n=F(n,n)$ for the first infinite-orbit radius and $U_n=U(n,n)$

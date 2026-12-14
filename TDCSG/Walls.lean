@@ -69,6 +69,7 @@ public import TDCSG.Walls.GoldenCostLower
 public import TDCSG.Walls.GoldenCostNorm
 public import TDCSG.Walls.GoldenCostSeed
 public import TDCSG.Walls.GoldenCostUpper
+public import TDCSG.Walls.GoldenCrop
 public import TDCSG.Walls.GoldenIsotropy
 public import TDCSG.Walls.GoldenIsotropyBasic
 public import TDCSG.Walls.GoldenIsotropyGerm

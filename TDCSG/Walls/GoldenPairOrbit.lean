@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
@@ -109,14 +109,14 @@ private theorem internal_offset (i : Fin 5) : ‖internal (basis i - basis 0)‖
 variable {r ρ σ : ℝ} {z : ℂ} {N k : ℕ}
 
 private theorem replay (hρ : 0 ≤ ρ) (hs : 2 * ρ < σ) (hr : σ < r - ρ - R) :
-    ∃ A : ℝ, 1 ≤ A ∧ ∀ N k : ℕ, A * φ ^ k ≤ N → 2 * ρ + 8 * ‖chordScale k‖ ≤ σ →
-      ∀ z : ℂ, ‖z‖ ≤ ρ → ∀ (i : Fin 5) (a : Label), ‖internal a‖ ≤ 12 →
-      ∀ x : ℂ, ‖x‖ ≤ 8 → chordScale k * x =
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ N k : ℕ, A * φ ^ k ≤ N →
+      ∀ z : ℂ, ‖z‖ ≤ ρ → ∀ (i : Fin 5) (a : Label), ‖internal a‖ ≤ 15 →
+      ∀ x : ℂ, 2 * ρ + ‖chordScale k‖ * ‖x‖ ≤ σ → chordScale k * x =
         (dir i - 1) * (z + 1) + chordScale k * proj a → x ∈ photograph r N z k := by
   obtain ⟨s, hs', C, hC⟩ := strict_depthImage_words (by linarith : 0 < σ) hr
   let A : ℝ := 100 * (C + 1 : ℝ)
   refine ⟨A, by unfold A; linarith [Nat.cast_nonneg (α := ℝ) C],
-    fun N k hN hk z hz i a hi x hx he ↦ ?_⟩
+    fun N k hN z hz i a hi x hx he ↦ ?_⟩
   let b := constant k i a
   have hp : ‖proj b‖ ≤ σ := by
     have hb : proj b = chordScale k * x - (dir i - 1) * z := by
@@ -125,14 +125,13 @@ private theorem replay (hρ : 0 ≤ ρ) (hs : 2 * ρ < σ) (hr : σ < r - ρ - R
     refine (norm_sub_le ..).trans ?_
     rw [norm_mul, norm_mul]
     have hd : ‖dir i - 1‖ ≤ 2 := (norm_sub_le ..).trans (by rw [norm_dir, norm_one]; norm_num)
-    linarith [mul_le_mul hd hz (norm_nonneg _) (by norm_num),
-      mul_le_mul_of_nonneg_left hx (norm_nonneg (chordScale k))]
+    linarith [mul_le_mul hd hz (norm_nonneg _) (by norm_num)]
   obtain ⟨u, hu, he'⟩ := scaled_affine k a
   have ho : proj b ∈ orbit 5 5 (r - ρ) (r - ρ) 0 :=
     (mem_orbit_zero_iff_cyclotomic (hp.trans_lt hr)).mpr
       ⟨i, u, hu, by rw [show b = constant k i a from rfl, proj_constant, he']; rfl⟩
   have hk' : 1 ≤ φ ^ k := one_le_pow₀ Real.one_lt_goldenRatio.le
-  have hv : ‖starInternal (proj b)‖ ≤ ⌈50 * φ ^ k⌉₊ := by
+  have hv : ‖starInternal (proj b)‖ ≤ ⌈62 * φ ^ k⌉₊ := by
     rw [starInternal_proj, show b = constant k i a from rfl, constant, internal_add,
       internal_convolution]
     refine (norm_add_le ..).trans (le_trans ?_ (Nat.le_ceil _))
@@ -142,11 +141,11 @@ private theorem replay (hρ : 0 ≤ ρ) (hs : 2 * ρ < σ) (hr : σ < r - ρ - R
   obtain ⟨w, hw, hvalid, hq⟩ := hC _ _ ho hp hv
   have hw' : w.length ≤ N := by
     refine hw.trans ?_
-    have hcc : (C : ℝ) * ((⌈50 * φ ^ k⌉₊ : ℝ) + 1) ≤ N := by
+    have hcc : (C : ℝ) * ((⌈62 * φ ^ k⌉₊ : ℝ) + 1) ≤ N := by
       refine le_trans ?_ hN
       unfold A
       nlinarith [Nat.cast_nonneg (α := ℝ) C, mul_le_mul_of_nonneg_left
-        (Nat.ceil_lt_add_one (by linarith : 0 ≤ 50 * φ ^ k)).le (Nat.cast_nonneg (α := ℝ) C)]
+        (Nat.ceil_lt_add_one (by linarith : 0 ≤ 62 * φ ^ k)).le (Nat.cast_nonneg (α := ℝ) C)]
     exact_mod_cast hcc
   have hwz := wordValid_add (v := z) hvalid
   rw [zero_add] at hwz
@@ -199,16 +198,20 @@ private theorem physical_scale (k : ℕ) :
   constructor <;> nlinarith [shortChord_pos, shortChord_sq, Real.goldenRatio_lt_two,
     Real.goldenRatio_pos]
 
-/-- The depth and crop constants are uniform in the seed. The scale index can be
-chosen before the seed is known. -/
-theorem moving_witnesses (hρ : 0 ≤ ρ) (hr : 3 * ρ < r - R) :
+/-- The depth and crop constants are uniform in the seed. Within a fixed physical
+crop, the witness configurations can be translated to within one normalized unit
+of each target with eleven units of clearance from the crop boundary. -/
+theorem moving_shifted_witnesses {δ : ℝ} (hρ : 0 ≤ ρ) (hδ : 0 < δ)
+    (hr : δ + 3 * ρ < r - R) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ N : ℕ in atTop, ∃ k : ℕ,
       2 ≤ N * ‖chordScale k‖ ∧ N * ‖chordScale k‖ ≤ 2 * B ∧
-      ∀ z : ℂ, ‖z‖ ≤ ρ → ∃ p, Witnesses (photograph r N z k) p B := by
-  obtain ⟨σ, hs, hs'⟩ := exists_between (by linarith : 2 * ρ < r - ρ - R)
-  obtain ⟨A, hA, hit⟩ := replay hρ hs hs'
+      ∀ z : ℂ, ‖z‖ ≤ ρ → ∃ p, Witnesses (photograph r N z k) p B ∧
+        ∀ y : ℂ, ‖y‖ ≤ δ / ‖chordScale k‖ - 11 → ∃ u : ℂ, ‖y - u‖ ≤ 1 ∧
+          Witnesses ((fun x ↦ x - u) '' photograph r N z k) p B := by
+  obtain ⟨σ, hs, hs'⟩ := exists_between (by linarith : δ + 2 * ρ < r - ρ - R)
+  obtain ⟨A, hA, hit⟩ := replay hρ (by linarith) hs'
   have hpos : 0 < A := by linarith
-  refine ⟨4 * A + 12, by linarith, ?_⟩
+  refine ⟨4 * A + 15, by linarith, ?_⟩
   filter_upwards [eventually_ge_atTop (⌈A⌉₊), eventually_ge_atTop ⌈64 * A / (σ - 2 * ρ)⌉₊,
     eventually_ge_atTop 1] with N hN hN' hn
   have hu : A ≤ (N : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hN)
@@ -232,38 +235,86 @@ theorem moving_witnesses (hρ : 0 ≤ ρ) (hr : 3 * ρ < r - R) :
       ((Nat.le_ceil _).trans (by exact_mod_cast hN' : (⌈64 * A / (σ - 2 * ρ)⌉₊ : ℝ) ≤ N))
     apply le_of_mul_le_mul_left _ (show (0 : ℝ) < N by linarith)
     linarith
-  let u := (zeta - 1) * (z + 1) / chordScale k
-  obtain ⟨_, hy, hy'⟩ := penroseSide_cover 0 (-u)
+  let q := (zeta - 1) * (z + 1) / chordScale k
+  obtain ⟨_, hy, hy'⟩ := penroseSide_cover 0 (-q)
   obtain ⟨l, rfl, -, -, hl⟩ := exists_label_of_penroseSide hy
-  let p := u + proj l
+  let p := q + proj l
   have hp : ‖p‖ ≤ 2 := by
-    rw [show -u - proj l = -(u + proj l) by ring, norm_neg] at hy'
+    rw [show -q - proj l = -(q + proj l) by ring, norm_neg] at hy'
     unfold p
     linarith [Real.goldenRatio_lt_two]
   have hp' (i : Fin 5) : chordScale k * (proj (step true i) * p) =
       (dir i - 1) * (z + 1) + chordScale k * proj (convolution (step true i) l) := by
     rw [proj_convolution, ← proj_step_mul]
-    unfold p u
+    unfold p q
     rw [mul_left_comm, mul_add, mul_div_cancel₀ _ (chordScale_ne_zero _)]
     ring
   have hl' (i : Fin 5) : ‖internal (convolution (step true i) l)‖ ≤ 12 := by
     rw [internal_convolution, norm_mul]
     exact (mul_le_mul (step_bounds true i).2 hl (norm_nonneg _) (by norm_num)).trans (by norm_num)
-  refine ⟨p, hp, fun j ↦ ?_, fun i ↦ ?_, fun x hx ↦ ?_⟩
-  · apply hit N k hk hsmall z hz 0 (step false j)
-    · exact (step_bounds false j).2.trans (by norm_num)
-    · rw [← proj_step]; exact (step_bounds false j).1.trans (by norm_num)
-    · simp [proj_step]
-  · apply hit N k hk hsmall z hz i _ (hl' i) _ _ (hp' i)
-    rw [norm_mul]
-    exact (mul_le_mul (step_bounds true i).1 hp (norm_nonneg _) (by norm_num)).trans (by norm_num)
-  · obtain ⟨i, a, he, ha⟩ := outer_bound hA hn hk' hx
-    refine ⟨i, a - convolution (step true i) l, ?_, ?_⟩
-    · apply mul_left_cancel₀ (chordScale_ne_zero k)
-      rw [mul_add, hp', he, map_sub]
-      ring
-    · rw [internal_sub]
-      exact norm_sub_le_of_le ha (hl' i)
+  have shifted (a : Label) (ha : ‖internal a‖ ≤ 3)
+      (hm : 2 * ρ + ‖chordScale k‖ * (‖proj a‖ + 8) ≤ σ) :
+      Witnesses ((fun x ↦ x - proj a) '' photograph r N z k) p (4 * A + 15) := by
+    have bound {x : ℂ} (hx : ‖x‖ ≤ 8) :
+        2 * ρ + ‖chordScale k‖ * ‖x + proj a‖ ≤ σ :=
+      calc
+        _ ≤ 2 * ρ + ‖chordScale k‖ * (‖proj a‖ + 8) := by
+          gcongr
+          exact (norm_add_le x (proj a)).trans (by linarith)
+        _ ≤ σ := hm
+    refine ⟨hp, fun j ↦ ⟨(j.val : ℂ) + proj a, ?_, by ring⟩,
+      fun i ↦ ⟨proj (step true i) * p + proj a, ?_, by ring⟩, ?_⟩
+    · apply hit N k hk z hz 0 (step false j + a)
+      · rw [internal_add]
+        exact (norm_add_le ..).trans (by linarith [(step_bounds false j).2])
+      · apply bound
+        rw [← proj_step]
+        exact (step_bounds false j).1.trans (by norm_num)
+      · rw [map_add, proj_step]
+        simp
+    · apply hit N k hk z hz i (convolution (step true i) l + a)
+      · rw [internal_add]
+        exact (norm_add_le ..).trans (by linarith [hl' i])
+      · apply bound
+        rw [norm_mul]
+        exact (mul_le_mul (step_bounds true i).1 hp (norm_nonneg _) (by norm_num)).trans
+          (by norm_num)
+      · rw [map_add]
+        linear_combination hp' i
+    · intro x hx
+      obtain ⟨v, hv, rfl⟩ := hx
+      obtain ⟨i, b, he, hb⟩ := outer_bound hA hn hk' hv
+      refine ⟨i, b - convolution (step true i) l - a, ?_, ?_⟩
+      · apply mul_left_cancel₀ (chordScale_ne_zero k)
+        rw [mul_add, hp', mul_sub, he, map_sub, map_sub]
+        ring
+      · rw [internal_sub, internal_sub]
+        have h := norm_sub_le_of_le (norm_sub_le_of_le hb (hl' i)) ha
+        linarith
+  refine ⟨p, ?_, fun y hL ↦ ?_⟩
+  · simpa using shifted (0 : Label) (by simp [internal, Lattice.mode])
+      (by simpa [mul_comm] using hsmall)
+  obtain ⟨u, hu, hyu⟩ := penroseSide_cover 0 y
+  obtain ⟨a, rfl, -, -, ha⟩ := exists_label_of_penroseSide hu
+  have hyu' : ‖y - proj a‖ ≤ 1 := by linarith [Real.goldenRatio_lt_two]
+  refine ⟨proj a, hyu', shifted a ha ?_⟩
+  have hdist := norm_le_norm_sub_add (proj a) y
+  rw [norm_sub_rev] at hdist
+  have hb : ‖proj a‖ + 8 ≤ δ / ‖chordScale k‖ := by linarith
+  have hh : 0 < ‖chordScale k‖ := norm_pos_iff.mpr (chordScale_ne_zero _)
+  have hc := (le_div_iff₀ hh).mp hb
+  linarith
+
+/-- The depth and crop constants are uniform in the seed. The scale index can be
+chosen before the seed is known. -/
+theorem moving_witnesses (hρ : 0 ≤ ρ) (hr : 3 * ρ < r - R) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ N : ℕ in atTop, ∃ k : ℕ,
+      2 ≤ N * ‖chordScale k‖ ∧ N * ‖chordScale k‖ ≤ 2 * B ∧
+      ∀ z : ℂ, ‖z‖ ≤ ρ → ∃ p, Witnesses (photograph r N z k) p B := by
+  obtain ⟨δ, hδ, hδ'⟩ := exists_between (sub_pos.mpr hr)
+  obtain ⟨B, hB, h⟩ := moving_shifted_witnesses (r := r) hρ hδ (by linarith)
+  exact ⟨B, hB, h.mono fun _ ⟨k, hk, hk', he⟩ ↦
+    ⟨k, hk, hk', fun z hz ↦ (he z hz).imp fun _ h ↦ h.1⟩⟩
 
 /-- No two-way match at inverse depth, simultaneously for every similarity and seed. -/
 theorem moving_exclusion (hρ : 0 ≤ ρ) (hr : 3 * ρ < r - R) :

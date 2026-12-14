@@ -1,6 +1,6 @@
 # Three blocks and one fixed lens
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 ## The reduction in Lean
 
@@ -68,7 +68,7 @@ all lie in $[0,3/L]$. Theorems **threshold_gaps** and **closure_gaps**
 cover the lens and the closure respectively. [Examples](../../TDCSG/CriticalRadius/FixedLensExamples.lean)
 check tangency, a minimizing seed at seven and the mixed pair $(5,10)$.
 
-## Polygonal recognition and field bounds on paper
+## Polygonal recognition and field bounds
 
 Take $H=\mathbb Q(\zeta_N)$ and $H^+=H\cap\mathbb R$. Use real coordinates
 $p=x+y\zeta_N$. The Euclidean inner product in this basis has diagonal
@@ -78,6 +78,12 @@ so every disk comparison pulls back to a squared distance to a point
 of $H$. Split the maximum defining $\ell(p)$ into its two branches.
 Subtracting two squared distances cancels the common quadratic term.
 Thus the three-block test uses only affine signs over $H^+$.
+
+Lean proves that each entry maximizer on $\overline E$ lies in $H$ and
+that the squared fixed-lens radius $A^2$ lies in $H^+$. The proof
+finds three distinct tied cyclotomic centers even when the maximizer
+itself fails the three-block test. It moves nearby passing seeds while
+preserving both signs of every test. [Arithmetic of the fixed lens](critical-orbit-dimension.md#arithmetic-at-a-maximum)
 
 Keep all nonempty sign cells passing the test, including edges and
 vertices, discarding identically constant comparisons. Each cell is
@@ -104,14 +110,14 @@ different finite extrema.
 
 ## What remains for algebraicity
 
-At equal orders, [FixedLensAlgebraicity](../../TDCSG/CriticalRadius/FixedLensAlgebraicity.lean)
-proves that transcendence of $U$ forces either $A=U$ or a local
-maximum of the seed threshold in $\overline E$ at value $U$ with
-infinite strict orbit. In the second case $A<U$ puts the seed
-strictly inside both disks at $U$, so universal infinitude makes
-it a local maximum in the plane. A finite strict orbit would give
-algebraicity by [finite isolation](../../TDCSG/CriticalRadius/SeedThreshold.lean).
-The written field bound rules out the first case under transcendence.
-The arithmetic of the limit remains open even with uniform convergence.
+For admissible mixed or equal orders, $U^2\notin H$ implies $A<U$.
+A seed in $\overline E$ attaining $f=U$ lies strictly inside both disks.
+It is a local maximum because the closed orbit of every nearby seed
+is infinite at $U$. A finite strict orbit there would force $U^2\in H$.
+In the closure of each such strict orbit, the boundary-free local
+maxima have Hausdorff measure at least $1/(2N)$ at exponent
+$1/(\varphi(N)/2-1)$. The arithmetic of $U$ still requires a separate
+argument. [Hausdorff measure of critical seeds](critical-orbit-dimension.md) ·
+[Independent review](referee-report-dimension-crop.md)
 A useful next test is whether maximizing cells stabilize on a finite
 family of active distance comparisons, including ties at their vertices.

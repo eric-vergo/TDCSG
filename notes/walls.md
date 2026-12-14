@@ -945,6 +945,17 @@ present. A crop of radius $45|b|$ with error $1/(100N)$ suffices.
 [Finite depth tests](proofs/walls-golden-pair.md) ·
 [Independent review](proofs/referee-report-pairs-flags.md)
 
+For a fixed physical crop radius $\delta$ with $0<\delta<r-R-3\rho$,
+the number of distinct photograph sites grows quadratically with depth.
+At inverse-depth tolerance, a two-way match with any tested similarity
+requires quadratically many insertions and deletions in total. One side
+also needs edits exceeding a uniform fraction of its original crop
+count. Bounded motion of retained sites is allowed by increasing the
+crop radius by the motion bound and reducing the tolerance by twice
+that bound. Partner sites may lie anywhere in the compared sets.
+[Crop counts and edit bounds](proofs/walls-golden-crop.md) ·
+[Independent review](proofs/referee-report-dimension-crop.md)
+
 A written argument gives the normalized internal sets a common
 limiting convex body with decagonal symmetries at every radius of
 left continuity, including every radius from the fivefold all-orbits
