@@ -1,6 +1,6 @@
 # What survives a disk rotation? Quasicrystals, quantum records and spectra
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../LICENSE)
 
 **Abstract.** A single fivefold orbit contains locally matched Penrose
 rhombs at four scales while the group is still finite. At the critical
@@ -425,6 +425,21 @@ general simultaneous norm and divisibility error theorem remains
 external. The [local formal bounds](proofs/tensor-robust.md) have
 additional hypotheses.
 
+### 3.3. Reconstructing class polygons
+
+For the order-ten Taylor tensor, retain the rank on each half-plane cut
+of a fixed finite sample. If the marks are distinct and no three are
+collinear, four cuts near the line through a pair recover a weighted
+edge test. At depth ten the resulting graph gives the hull and return
+order of every nonsingleton sampled component in the earlier cores.
+The weighted hulls determine the complete half-plane table. In a
+seven-mark weighted partition, the origin belongs to the interior of
+two triangular hulls and all half-plane readings agree under either
+assignment. Strip cuts in a single direction with distinct projections
+can recover the interior membership by testing successive sites.
+[Polygon and strip proofs](proofs/tensor-polygon-cut.md) ·
+[Independent review](proofs/referee-report-polygons-clocks.md)
+
 ## 4. A qubit in the order of six returns
 
 Two intercepts on the chord give the records
@@ -805,6 +820,25 @@ cannot both be integer multiples of a single tick. Their ratio would
 be rational, equating powers of coprime bases. This test does not
 exclude variable return times or a more general
 [trace interpretation](https://arxiv.org/abs/math/9811068).
+
+For a finite menu of times, the rational span bounds how many distinct
+primes can have a nonzero integer multiple of their logarithm appear as
+a period sum. A roof that reads consecutive symbols yields a sharper
+bound from closed-walk edge counts. On the logistic four-shift a roof
+reading two consecutive labels has 16 transitions and four vertices.
+Its cycle space has dimension 13, which bounds the number of primes even
+after a common rescaling and a telescoping correction on periodic seeds.
+The unit-return and letter clocks of both golden suspensions together
+span a single rational line in any common unit.
+
+A positive continuous roof with unbounded lookahead can read the bits
+following a marker and realize total $\log n$ for every integer $n\ge2$.
+Lean gives periodic time readings on the smoothed disk survivor. The
+periodic lifts used to compute the symbolic orbit product come from a
+separate written contraction proof. Two primitive symbolic cycles
+already contribute time $\log 6$, outside prime-power support.
+[Clock proofs and orbit product](proofs/physics-spectral-roof.md) ·
+[Independent review](proofs/referee-report-polygons-clocks.md)
 
 ### 7.3. What arithmetic occurs without fitting a spectrum?
 

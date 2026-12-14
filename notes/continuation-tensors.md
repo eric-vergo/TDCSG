@@ -190,6 +190,28 @@ each component's half-perimeter by $\lfloor D/h\rfloor\log_2 11$.
 [Lean rank and decoder](../TDCSG/Tensor/Taylor.lean) ·
 [Independent review](proofs/referee-report-taylor-separation.md)
 
+## Recovering the sampled class polygons
+
+Keep the individual rank readings from open half-plane cuts of a known
+finite sample with distinct marks and no three collinear. For each
+pair, take the line through the two marks and move it slightly to test
+all four choices of including those marks. The finite difference of
+base-eleven rank exponents gives the class weight on a supporting edge,
+twice the weight on an isolated pair, and zero on other pairs. The
+positive differences join exactly the extreme vertices of each visible
+class. The weighted hulls of the positive nonsingleton classes determine
+the entire half-plane table. At depth ten their weights give the strict
+return orders in the earlier cores.
+
+A mark inside two class hulls can change classes while retaining every
+half-plane reading. The seven-mark example demonstrates this for weighted
+partitions. A single direction with distinct projections suffices to
+recover positive nonsingleton memberships if two parallel boundaries
+can be moved independently. Comparing their strip readings locates each
+mark's next class member in projection order.
+[Polygon and strip proofs](proofs/tensor-polygon-cut.md) ·
+[Independent review](proofs/referee-report-polygons-clocks.md)
+
 ## What survives two errors?
 
 Let $Y$ be a real tensor of shared indices, including the bit products
