@@ -32,10 +32,13 @@ critical line with the same two regularizations.
 [analytic path criteria](holonomy-word-atlas.md) are Lean theorems.
 The [loop-history results](holonomy-loop-growth.md) verify the sharp
 words, block exponents, letter stretch and phase power law.
-The determinant, continuation and operator arguments here are written
-proofs. The [executable](../../scripts/OrbitDeterminants.lean) checks
-finite instances using exact arithmetic in Lean with `Std`. It does
-not formalize those proofs.
+The [scalar continuation](holonomy-periodic-series.md) is a Lean
+theorem for every periodic complex coefficient sequence, including
+the residue at one and the criterion for continuation along paths.
+The primitive product, its identification with the signed determinant
+and the operator arguments below are written proofs. The
+[executable](../../scripts/OrbitDeterminants.lean) checks finite
+instances using exact arithmetic in Lean with `Std`.
 
 ![Two sharp loops, their seventh powers and the fifth-root action](../figures/physics/10-orbit-determinants.svg)
 
@@ -257,6 +260,13 @@ The extra weight on digit zero changes the residue transfer matrix
 for $q>1$. This unsigned calculation uses only the one-state model.
 
 ## 4. Continuing the regularized series
+
+The [Lean construction](holonomy-periodic-series.md) proves the
+scalar continuation below, using a mean value estimate and exact
+agreement of overlapping finite-difference charts. The
+[truncation theorem](../../TDCSG/Continuation/PeriodicSeriesTail.lean)
+proves the pointwise estimate below. A compact set admits the stated
+uniform bound by bounding the prefactor and real parts there.
 
 Let $a$ be any periodic readout above. Set $Q=bq$ and
 $c_0(n)=a(n)-b\mathbf1_{b\mid n}a(n/b)$ with the second term
@@ -480,9 +490,9 @@ and spin sums at each depth before restricting by weight.
 
 The next formal targets are the pointed side involution, the finite
 residue trace and the primitive block correspondence with powers.
-An independent analytic target is the finite-difference bound on
-compact sets, before applying the existing path criteria. For a
-geometric test, change the digit assigned to only one of $EX,OX$.
+An independent analytic target is a numerical implementation of
+the certified truncation estimate. For a geometric test, change the
+digit assigned to only one of $EX,OX$.
 The toggle then fails to preserve the observer. Compare the first
 changed coefficient with the unsigned control to measure how much
 of the arithmetic depends on the chosen projection.

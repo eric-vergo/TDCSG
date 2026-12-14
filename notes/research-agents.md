@@ -23,7 +23,7 @@ the research cycle, integration and publication.
 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | [Arithmetic spectra](proofs/physics-spectral.md), clocks and Hilbert–Pólya tests |
 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Smoothly varying rotations, [rim coding and periodic lifts](proofs/smoothing-rim.md), singular limits and comparison with [sharp disk tests](supercritical-radii.md) |
 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Algebraicity of thresholds, [finite frame heights](proofs/critical-depth-height.md), finite isolation, [order-seven bounds](proofs/seven-frontier.md) and parameter dependence |
-| [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Direction 10, analytic continuation along arbitrary complex paths, [scalar residues and jets](proofs/holonomy-residue.md), [word atlases](proofs/holonomy-word-atlas.md), intrinsic chart rings, finite tests and branch detection |
+| [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Direction 10, analytic continuation along arbitrary complex paths, [scalar residues and jets](proofs/holonomy-residue.md), [word atlases](proofs/holonomy-word-atlas.md), [periodic Dirichlet series](proofs/holonomy-periodic-series.md), intrinsic chart rings, finite tests and branch detection |
 
 ## Start and refresh
 

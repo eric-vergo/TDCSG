@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
@@ -61,6 +61,7 @@ public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.Parameter
 public import TDCSG.Continuation.ParameterDisks
 public import TDCSG.Continuation.ParameterGerm
+public import TDCSG.Continuation.PeriodicSeries
 public import TDCSG.Continuation.Polynomial
 public import TDCSG.Continuation.PolynomialCode
 public import TDCSG.Continuation.PolynomialHolonomy

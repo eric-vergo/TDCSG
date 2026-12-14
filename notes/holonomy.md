@@ -524,8 +524,26 @@ The binary and ternary block systems each enumerate $n\ge2$ exactly
 once. A root exponent is multiplied by $n$ modulo its order. On
 $w^q=z$, ordinary continuation along a loop translates every exponent
 by its winding modulo $q$. The [formal word and clock results](proofs/holonomy-loop-growth.md)
-and [written continuation of the signed series](proofs/physics-orbit-determinants.md#4-continuing-the-regularized-series)
+and [signed orbit determinant argument](proofs/physics-orbit-determinants.md)
 use these as distinct operations.
+
+## 9. Periodic Dirichlet series and their exact path domain
+
+A periodic complex coefficient sequence defines an absolutely convergent
+Dirichlet series for $\Re s>1$. The Lean construction continues it by
+finite differences and repeated summation by parts. At zero mean the
+continuation is entire. For general periodic coefficients, the binary
+and ternary quotients cover the punctured plane, and multiplication by
+$s-1$ extends across one with value the coefficient mean.
+
+Starting from the original series germ, any complex path lifts if the
+mean is zero or the path avoids one at every time. The endpoint germ
+is unique, and the same criterion gives the domain of disk-word
+transport on any universal word chart. The scalar results apply to
+the periodic readouts in the signed orbit determinant argument. The
+[continuation guide](proofs/holonomy-periodic-series.md) gives the
+construction and exact examples.
+[Path theorem](../TDCSG/Continuation/PeriodicSeriesPath.lean)
 
 ## Questions left by the proofs
 
