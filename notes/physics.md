@@ -1887,6 +1887,34 @@ a [matrix Mellin integral](holonomy.md#the-mellin-integral-of-the-stride-matrix)
 Its determinant can agree for different actions even when every
 stride rank is known.
 
+### 7.15. Can equal spectra hide a group table?
+
+Give each cell of a four-by-four table $h$ distinct copies. A move
+chooses a new state uniformly among those with the same row, the
+same column or the same table entry, according to a chosen button.
+Compare the entries $c-r$ in the cyclic and Klein groups of order four.
+Any two different buttons in succession give the uniform distribution
+on all $16h$ states. The joint spectra agree even for all words.
+
+One more operation distinguishes the tables. Reuse a state label
+in three transition probabilities. In [plate 20](figures/physics/README.md#20-a-six-edge-test)
+the horizontal edges keep the row, the vertical edges keep the column
+and the diagonals keep the entry. Multiply the six probabilities,
+sum over all ordered assignments of four states and multiply by
+$(16h)^2$. The result is **two versus four**. It counts solutions of
+$d=-d$ in the group. With repetitions allowed, no smaller number of
+edges can distinguish these tables by such a graph sum.
+
+One signed disk word per button implements the move when we choose a
+uniformly random power. The left order is $16h+1$. Both experiments
+can use the same contact at any radius strictly between one and two.
+The choice of power and the reuse of labels are external operations.
+
+[Proof, mixed buttons and arithmetic realization](proofs/physics-tetrahedron.md) ·
+[Lean matrices](../TDCSG/Physics/Tetrahedron.lean) ·
+[Disk realization](../TDCSG/Physics/TetrahedronDisk.lean) ·
+[Independent review](proofs/referee-report-tetrahedron.md)
+
 ## 8. What to verify
 
 1. **Geometry.** Use the [plate generator and replay instructions](figures/physics/README.md)
@@ -1938,6 +1966,10 @@ stride rank is known.
    locate the three gold centres. Compare the two errors on the
    fixed qubit with the optimal dimensions over all encoders.
    Check which restored centres are missing from the dictionary.
+10. **Shared states.** In [plate 20](figures/physics/README.md#20-a-six-edge-test)
+    compare the two diagonals in each outlined square. Count the
+    rectangles with both diagonals matching, then include the 16
+    constant assignments before normalizing.
 
 For the formal development run
 `lake build TDCSG.Physics TDCSG.Continuation TDCSG.Smoothing`

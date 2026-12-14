@@ -1,4 +1,4 @@
-# Disk orbits in nineteen paired plates
+# Disk orbits in twenty paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -362,6 +362,21 @@ the optimal half diamond error.
 [Channels and held-out test](../../proofs/physics-hidden-location.md) ·
 [Independent review](../../proofs/referee-report-jet-location-duration.md)
 
+## 20. A six-edge test
+
+![Cyclic and Klein four tables with a shared-index test on four vertices](20-tetrahedron.svg)
+
+Read the four corners in the order $x,y,z,w$ shown on the right.
+Both main diagonals in the outlined squares read $0,0$. The other
+diagonal reads $1,3$ in the cyclic table and $1,1$ in the Klein
+table. A matching rectangle contributes four orders, one for each
+choice of first corner. Add 16 assignments with all corners equal.
+Dividing by 16 gives two and four, unchanged when every cell has the
+same number of copies. The [proof](../../proofs/physics-tetrahedron.md)
+explains how random powers of signed disk words realize each move.
+The [independent review](../../proofs/referee-report-tetrahedron.md)
+checks the counts and the scope of the six-edge minimum.
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -481,4 +496,17 @@ compares the SVG byte for byte. Omit `--check` to regenerate it.
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocation.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocationPlate.lean --check
+```
+
+For plate 20 the [counting script](../../../scripts/Tetrahedron.lean)
+checks all 4,096 simple graphs on four labelled vertices with each
+edge absent or assigned one of three colours. It also counts
+rectangles and the units in each cell at modulus 510510. Run the
+[plate generator](../../../scripts/TetrahedronPlate.lean) without
+`--check` to regenerate the SVG.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.TetrahedronDisk
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/Tetrahedron.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TetrahedronPlate.lean --check
 ```

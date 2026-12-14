@@ -1,0 +1,141 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 776' width='1400' height='776' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>A tetrahedral correlation separates two group tables</title>
+<desc id='desc'>The cyclic table has four matching rectangles and the Klein table has twelve. After including coincident corners the six-edge test gives two and four.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra -->
+<rect x='0' y='0' width='1400' height='776' rx='0' fill='#fff'/>
+<rect x='0' y='0' width='700' height='776' rx='0' fill='#091c30'/>
+<text x='44' y='54' font-size='17' fill='#65dfd7' text-anchor='start' font-weight='700'>20    /    GROUP TABLES</text>
+<text x='44' y='103' font-size='34' fill='#fff' text-anchor='start' font-weight='700'>Same spectra, different rectangles</text>
+<text x='44' y='145' font-size='19' fill='#bcd6e4' text-anchor='start' font-weight='400'>Each square shows the column minus the row in its group.</text>
+<text x='193' y='206' font-size='23' fill='#ffffff' text-anchor='middle' font-weight='700'>Cyclic four</text>
+<text x='106' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>0</text>
+<text x='57' y='289' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>0</text>
+<rect x='79' y='256' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='106' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='137' y='256' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='164' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<rect x='195' y='256' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='222' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<rect x='253' y='256' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='280' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<text x='164' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>1</text>
+<text x='57' y='347' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>1</text>
+<rect x='79' y='314' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='106' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<rect x='137' y='314' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='164' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='195' y='314' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='222' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<rect x='253' y='314' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='280' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<text x='222' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>2</text>
+<text x='57' y='405' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>2</text>
+<rect x='79' y='372' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='106' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<rect x='137' y='372' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='164' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<rect x='195' y='372' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='222' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='253' y='372' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='280' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<text x='280' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>3</text>
+<text x='57' y='463' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>3</text>
+<rect x='79' y='430' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='106' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<rect x='137' y='430' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='164' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<rect x='195' y='430' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='222' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<rect x='253' y='430' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='280' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='74' y='251' width='122' height='122' rx='10' stroke='#fff' stroke-width='3' fill='none'/>
+<text x='193' y='531' font-size='25' fill='#ffffff' text-anchor='middle' font-weight='700'>1 ≠ 3</text>
+<text x='193' y='576' font-size='22' fill='#ffd283' text-anchor='middle' font-weight='700'>4 rectangles</text>
+<text x='504' y='206' font-size='23' fill='#ffffff' text-anchor='middle' font-weight='700'>Klein four</text>
+<text x='417' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>0</text>
+<text x='368' y='289' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>0</text>
+<rect x='390' y='256' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='417' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='448' y='256' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='475' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<rect x='506' y='256' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='533' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<rect x='564' y='256' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='591' y='291' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<text x='475' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>1</text>
+<text x='368' y='347' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>1</text>
+<rect x='390' y='314' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='417' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<rect x='448' y='314' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='475' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='506' y='314' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='533' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<rect x='564' y='314' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='591' y='349' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<text x='533' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>2</text>
+<text x='368' y='405' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>2</text>
+<rect x='390' y='372' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='417' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<rect x='448' y='372' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='475' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<rect x='506' y='372' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='533' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='564' y='372' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='591' y='407' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<text x='591' y='246' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>3</text>
+<text x='368' y='463' font-size='17' fill='#bcd6e4' text-anchor='middle' font-weight='500'>3</text>
+<rect x='390' y='430' width='54' height='54' rx='6' fill='#f39a89'/>
+<text x='417' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>3</text>
+<rect x='448' y='430' width='54' height='54' rx='6' fill='#b7b8ff'/>
+<text x='475' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>2</text>
+<rect x='506' y='430' width='54' height='54' rx='6' fill='#ffd283'/>
+<text x='533' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>1</text>
+<rect x='564' y='430' width='54' height='54' rx='6' fill='#65dfd7'/>
+<text x='591' y='465' font-size='25' fill='#091c30' text-anchor='middle' font-weight='700'>0</text>
+<rect x='385' y='251' width='122' height='122' rx='10' stroke='#fff' stroke-width='3' fill='none'/>
+<text x='504' y='531' font-size='25' fill='#ffffff' text-anchor='middle' font-weight='700'>1 = 1</text>
+<text x='504' y='576' font-size='22' fill='#ffd283' text-anchor='middle' font-weight='700'>12 rectangles</text>
+<path d='M44 613 L656 613' stroke='#2c465c' stroke-width='2'/>
+<text x='44' y='651' font-size='21' fill='#65dfd7' text-anchor='start' font-weight='700'>Look at the four outlined cells.</text>
+<text x='44' y='687' font-size='19' fill='#bcd6e4' text-anchor='start' font-weight='400'>A rectangle counts when both diagonals match in colour.</text>
+<text x='44' y='719' font-size='19' fill='#bcd6e4' text-anchor='start' font-weight='400'>The totals use all pairs of distinct rows and columns.</text>
+<text x='744' y='54' font-size='17' fill='#087c78' text-anchor='start' font-weight='700'>PROOF DIAGRAM    /    FOUR SHARED INDICES</text>
+<text x='744' y='103' font-size='34' fill='#142c3c' text-anchor='start' font-weight='700'>A six-edge test</text>
+<text x='744' y='145' font-size='19' fill='#142c3c' text-anchor='start' font-weight='400'>Each vertex supplies one state to three matrix entries.</text>
+<path d='M786 225 L1010 225' stroke='#087c78' stroke-width='5'/>
+<path d='M786 411 L1010 411' stroke='#087c78' stroke-width='5'/>
+<path d='M786 225 L786 411' stroke='#5d50a9' stroke-width='5'/>
+<path d='M1010 225 L1010 411' stroke='#5d50a9' stroke-width='5'/>
+<path d='M786 225 L1010 411' stroke='#b85326' stroke-width='5'/>
+<path d='M786 411 L1010 225' stroke='#fff' stroke-width='14'/>
+<path d='M786 411 L1010 225' stroke='#b85326' stroke-width='5'/>
+<circle cx='786' cy='225' r='22' fill='#142c3c'/>
+<text x='786' y='232' font-size='22' fill='#fff' text-anchor='middle' font-weight='700'>x</text>
+<circle cx='1010' cy='225' r='22' fill='#142c3c'/>
+<text x='1010' y='232' font-size='22' fill='#fff' text-anchor='middle' font-weight='700'>y</text>
+<circle cx='786' cy='411' r='22' fill='#142c3c'/>
+<text x='786' y='418' font-size='22' fill='#fff' text-anchor='middle' font-weight='700'>z</text>
+<circle cx='1010' cy='411' r='22' fill='#142c3c'/>
+<text x='1010' y='418' font-size='22' fill='#fff' text-anchor='middle' font-weight='700'>w</text>
+<text x='1080' y='220' font-size='21' fill='#142c3c' text-anchor='start' font-weight='700'>Equal labels</text>
+<path d='M1080 262 L1125 262' stroke='#087c78' stroke-width='5'/>
+<text x='1141' y='269' font-size='21' fill='#087c78' text-anchor='start' font-weight='700'>Row</text>
+<path d='M1080 315 L1125 315' stroke='#5d50a9' stroke-width='5'/>
+<text x='1141' y='322' font-size='21' fill='#5d50a9' text-anchor='start' font-weight='700'>Column</text>
+<path d='M1080 368 L1125 368' stroke='#b85326' stroke-width='5'/>
+<text x='1141' y='375' font-size='21' fill='#b85326' text-anchor='start' font-weight='700'>Difference</text>
+<text x='744' y='480' font-size='18' fill='#142c3c' text-anchor='start' font-weight='400'>Include coincidences and all four orders of each rectangle.</text>
+<path d='M744 504 L1356 504' stroke='#c7d9df' stroke-width='2'/>
+<text x='744' y='541' font-size='19' fill='#142c3c' text-anchor='start' font-weight='700'>Ordered cell assignments</text>
+<text x='1190' y='541' font-size='18' fill='#142c3c' text-anchor='middle' font-weight='700'>Cyclic</text>
+<text x='1310' y='541' font-size='18' fill='#142c3c' text-anchor='middle' font-weight='700'>Klein</text>
+<text x='744' y='578' font-size='19' fill='#142c3c' text-anchor='start' font-weight='400'>16 constant + 4 per rectangle</text>
+<text x='1190' y='578' font-size='20' fill='#142c3c' text-anchor='middle' font-weight='700'>32</text>
+<text x='1310' y='578' font-size='20' fill='#142c3c' text-anchor='middle' font-weight='700'>64</text>
+<rect x='734' y='598' width='632' height='56' rx='8' fill='#e5f3f2'/>
+<text x='744' y='634' font-size='21' fill='#087c78' text-anchor='start' font-weight='700'>Normalized count  /  16</text>
+<text x='1190' y='635' font-size='26' fill='#087c78' text-anchor='middle' font-weight='700'>2</text>
+<text x='1310' y='635' font-size='26' fill='#087c78' text-anchor='middle' font-weight='700'>4</text>
+<text x='744' y='697' font-size='18' fill='#142c3c' text-anchor='start' font-weight='400'>The result survives uniform replication of the cells.</text>
+<text x='744' y='726' font-size='18' fill='#142c3c' text-anchor='start' font-weight='400'>Every graph with fewer than six edges gives a tie.</text>
+</svg>
