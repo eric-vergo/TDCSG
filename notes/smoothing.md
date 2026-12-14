@@ -260,7 +260,12 @@ fixed nonconstant polynomials with real algebraic coefficients
 applied to squared-radius logistic activations, without clipping.
 
 On the two squares the actual signed turns are zero or a quarter
-turn, so the half-angle lift gives the same moving six-site alphabet
-at either order. [Classification and witnesses](proofs/smoothing-fourier-orbit.md) ·
-[Matching code](proofs/walls-matching-code.md) ·
-[Independent review](proofs/referee-report-fourier-matching.md)
+turn. Lean transfers every common forward word to a table of site
+permutations and half-angle phases. Both tuned orders give the same
+table for all four orientation choices. With matched signs, they
+agree at every word prefix. A signed ten-letter word returns all six
+sites with phases $i,-i$ at two sites. The three-site triangle also
+has an infinite-order phase at the center fixed by the right twist.
+[Classification and witnesses](proofs/smoothing-fourier-orbit.md) ·
+[Lift and word lengths](proofs/smoothing-square-lift.md) ·
+[Independent lift review](proofs/referee-report-square-lift.md)

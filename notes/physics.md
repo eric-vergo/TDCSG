@@ -994,6 +994,23 @@ letters in any transfer.
 [Spatial proof](proofs/walls-spin-propagation.md) ·
 [Independent review](proofs/referee-report-spin-compression.md)
 
+### 6.4. Six sites return and two phases change
+
+On two adjacent squares, the tuned smooth twists of orders three and
+four both move a site by a signed quarter turn or fix it with zero
+turn. Their lifted actions on the six sites agree at every prefix
+when the signs match. A ten-letter word using both orientations
+fixes all six sites and gives phases $i$ and $-i$ at an ordered pair.
+Conjugating by another word transports this test to any ordered pair.
+These phases separate triple occupancies and give the phase tests
+for the five-register obstruction. The ten-letter claim and the
+connection to the literal forward action have Lean proofs. The full
+group counts and the orientation-dependent shortest lengths also
+have exact finite replays.
+[Lift and error tests](proofs/smoothing-square-lift.md) ·
+[Plate 15](figures/physics/README.md#15-four-smooth-orbits-and-a-two-phase-return) ·
+[Independent review](proofs/referee-report-square-lift.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -1456,6 +1473,11 @@ of the finite Lean jet test is a written argument.
    [plate 14](figures/physics/README.md#14-a-first-exit-from-four-bins),
    compare the first-hit counts with the two moments, remembering
    to weight paths by their length-dependent probabilities.
+5. **Smooth phase return.** In
+   [plate 15](figures/physics/README.md#15-four-smooth-orbits-and-a-two-phase-return),
+   follow the two marked paths through the signed letters and compare
+   their endpoint phases. Run the exact search to check how fixing one
+   orientation per center changes the shortest lengths.
 
 For the formal development run `lake build TDCSG.Physics TDCSG.Continuation`
 from the repository root. See the review reports on

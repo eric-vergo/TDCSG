@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
-[Independent review](referee-report-fourier-matching.md) · [Quantum code on the squares](walls-matching-code.md)
+[Independent review](referee-report-fourier-matching.md) · [Physical lifts and shortest words](smoothing-square-lift.md) · [Quantum code on the squares](walls-matching-code.md)
 
 The two generators rotate about $0,1$. The angle in revolutions is the signed profile value, with the signs chosen independently. A forward orbit uses the two generators and the empty word. On a finite forward orbit the generators restrict to permutations because each radial twist is injective. For physical centers at distance $d>0$, normalize the transition radii by $d$ and the widths by $d^2$.
 

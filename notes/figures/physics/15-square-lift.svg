@@ -1,0 +1,351 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 804' width='1400' height='804' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Four orbits of smooth twists and a return with two phases</title>
+<desc id='desc'>Triangles give three, four or five sites. The adjacent squares have six sites at both orders three and four. A ten-step word returns all six, with phases i at site one and minus i at site five. Each other phase is one.</desc>
+<!-- Apache 2.0 · Eric Vergo and OpenAI GPT-6.3 Astra -->
+<rect width='1400' height='804' fill='#fff'/><rect width='700' height='804' fill='#091c30'/>
+<text x='44.0' y='54.0' fill='#7ce8dc' font-size='17' text-anchor='start' font-weight='700'>DISK ORBITS     /     15</text>
+<text x='44.0' y='103.0' fill='#fff' font-size='36' text-anchor='start' font-weight='700'>Four orbits of smooth twists</text>
+<path d='M45.0 141.0L57.0 141.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M51.0 135.0L51.0 147.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<text x='67.0' y='147.0' fill='#7ce8dc' font-size='19' text-anchor='start' font-weight='400'>Left (A)</text>
+<path d='M172.0 141.0L184.0 141.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M178.0 135.0L178.0 147.0' stroke='#ffce77' stroke-width='3.0'/>
+<text x='194.0' y='147.0' fill='#ffce77' font-size='19' text-anchor='start' font-weight='400'>Right (B)</text>
+<g stroke-dasharray='4 6'><path d='M321.0 141.0L365.0 141.0' stroke='#d8eff5' stroke-width='2.0'/>
+</g>
+<text x='377.0' y='147.0' fill='#d8eff5' font-size='19' text-anchor='start' font-weight='400'>Circle of zero turn</text>
+<text x='183.0' y='192.0' fill='#fff' font-size='21' text-anchor='middle' font-weight='700'>3 sites   ·   order 3</text>
+<clipPath id='orbit3'><rect x='32.0' y='210.0' width='302' height='190'/></clipPath>
+<g clip-path='url(#orbit3)'>
+<g transform='translate(251.3 305.0) rotate(-150.0) translate(0 0.0)'>
+<path d='M0.0 0.0L157.6 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M72.8 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(114.8 226.2) rotate(90.0) translate(0 0.0)'>
+<path d='M0.0 0.0L157.6 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M72.8 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(114.8 383.8) rotate(-30.0) translate(0 0.0)'>
+<path d='M0.0 0.0L157.6 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M72.8 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='251.3' cy='305.0' r='157.6' fill='none' stroke='#ffce77' stroke-width='1.8'/>
+</g>
+<circle cx='251.3' cy='305.0' r='12.0' fill='#091c30' stroke='#fff' stroke-width='3.0'/>
+<circle cx='114.8' cy='226.2' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='114.8' cy='383.8' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<path d='M154.3 305.0L166.3 305.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M160.3 299.0L160.3 311.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M245.3 305.0L257.3 305.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M251.3 299.0L251.3 311.0' stroke='#ffce77' stroke-width='3.0'/>
+</g>
+<text x='183.0' y='424.0' fill='#d8eff5' font-size='17' text-anchor='middle' font-weight='400'>3 permutations · infinitely many lifts</text>
+<text x='513.0' y='192.0' fill='#fff' font-size='21' text-anchor='middle' font-weight='700'>4 sites   ·   order 3</text>
+<clipPath id='orbit4'><rect x='362.0' y='210.0' width='302' height='190'/></clipPath>
+<g clip-path='url(#orbit4)'>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='472.0' cy='305.0' r='164.0' fill='none' stroke='#7ce8dc' stroke-width='1.8'/>
+</g>
+<g transform='translate(390.0 305.0) rotate(30.0) translate(0 0.0)'>
+<path d='M0.0 0.0L142.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M65.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(513.0 376.0) rotate(-90.0) translate(0 -4.5)'>
+<path d='M0.0 0.0L142.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M65.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(513.0 234.0) rotate(150.0) translate(0 0.0)'>
+<path d='M0.0 0.0L142.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M65.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='554.0' cy='305.0' r='164.0' fill='none' stroke='#ffce77' stroke-width='1.8'/>
+</g>
+<g transform='translate(513.0 376.0) rotate(-30.0) translate(0 0.0)'>
+<path d='M0.0 0.0L142.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M65.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(513.0 234.0) rotate(90.0) translate(0 -4.5)'>
+<path d='M0.0 0.0L142.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M65.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(636.0 305.0) rotate(-150.0) translate(0 0.0)'>
+<path d='M0.0 0.0L142.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M65.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<circle cx='390.0' cy='305.0' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='513.0' cy='376.0' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='513.0' cy='234.0' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='636.0' cy='305.0' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<path d='M466.0 305.0L478.0 305.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M472.0 299.0L472.0 311.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M548.0 305.0L560.0 305.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M554.0 299.0L554.0 311.0' stroke='#ffce77' stroke-width='3.0'/>
+</g>
+<text x='513.0' y='424.0' fill='#d8eff5' font-size='17' text-anchor='middle' font-weight='400'>12 permutations · 5,184 lifts</text>
+<text x='183.0' y='457.0' fill='#fff' font-size='21' text-anchor='middle' font-weight='700'>5 sites   ·   order 3</text>
+<clipPath id='orbit5'><rect x='32.0' y='475.0' width='302' height='190'/></clipPath>
+<g clip-path='url(#orbit5)'>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='110.0' cy='570.0' r='193.1' fill='none' stroke='#7ce8dc' stroke-width='1.8'/>
+</g>
+<g transform='translate(183.0 570.0) rotate(-150.0) translate(0 0.0)'>
+<path d='M0.0 0.0L126.4 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M57.2 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(73.5 506.8) rotate(90.0) translate(0 0.0)'>
+<path d='M0.0 0.0L126.4 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M57.2 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(73.5 633.2) rotate(-30.0) translate(0 0.0)'>
+<path d='M0.0 0.0L126.4 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M57.2 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='256.0' cy='570.0' r='193.1' fill='none' stroke='#ffce77' stroke-width='1.8'/>
+</g>
+<g transform='translate(183.0 570.0) rotate(30.0) translate(0 0.0)'>
+<path d='M0.0 0.0L126.4 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M57.2 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(292.5 506.8) rotate(150.0) translate(0 0.0)'>
+<path d='M0.0 0.0L126.4 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M57.2 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(292.5 633.2) rotate(-90.0) translate(0 0.0)'>
+<path d='M0.0 0.0L126.4 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M57.2 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<circle cx='183.0' cy='570.0' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='73.5' cy='506.8' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='73.5' cy='633.2' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='292.5' cy='506.8' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<circle cx='292.5' cy='633.2' r='8.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<path d='M104.0 570.0L116.0 570.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M110.0 564.0L110.0 576.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M250.0 570.0L262.0 570.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M256.0 564.0L256.0 576.0' stroke='#ffce77' stroke-width='3.0'/>
+</g>
+<text x='183.0' y='689.0' fill='#d8eff5' font-size='17' text-anchor='middle' font-weight='400'>60 permutations · 1,920 lifts</text>
+<text x='513.0' y='457.0' fill='#fff' font-size='21' text-anchor='middle' font-weight='700'>6 sites   ·   orders 3 and 4</text>
+<clipPath id='orbit6'><rect x='362.0' y='475.0' width='302' height='190'/></clipPath>
+<g clip-path='url(#orbit6)'>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='457.0' cy='570.0' r='177.1' fill='none' stroke='#7ce8dc' stroke-width='1.8'/>
+</g>
+<g transform='translate(513.0 626.0) rotate(-90.0) translate(0 -4.5)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(513.0 514.0) rotate(180.0) translate(0 0.0)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(401.0 514.0) rotate(90.0) translate(0 0.0)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g transform='translate(401.0 626.0) rotate(0.0) translate(0 0.0)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#7ce8dc'/></g>
+<g opacity='0.72' stroke-dasharray='4 6'><circle cx='569.0' cy='570.0' r='177.1' fill='none' stroke='#ffce77' stroke-width='1.8'/>
+</g>
+<g transform='translate(513.0 626.0) rotate(0.0) translate(0 0.0)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(513.0 514.0) rotate(90.0) translate(0 -4.5)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(625.0 626.0) rotate(-90.0) translate(0 0.0)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<g transform='translate(625.0 514.0) rotate(180.0) translate(0 0.0)'>
+<path d='M0.0 0.0L112.0 0.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M50.0 -6l15 6 -15 6z' fill='#ffce77'/></g>
+<circle cx='513.0' cy='626.0' r='14.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<text x='513.0' y='631.5' fill='#091c30' font-size='16' text-anchor='middle' font-weight='700'>1</text>
+<circle cx='513.0' cy='514.0' r='14.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<text x='513.0' y='519.5' fill='#091c30' font-size='16' text-anchor='middle' font-weight='700'>2</text>
+<circle cx='401.0' cy='514.0' r='14.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<text x='401.0' y='519.5' fill='#091c30' font-size='16' text-anchor='middle' font-weight='700'>3</text>
+<circle cx='401.0' cy='626.0' r='14.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<text x='401.0' y='631.5' fill='#091c30' font-size='16' text-anchor='middle' font-weight='700'>4</text>
+<circle cx='625.0' cy='626.0' r='14.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<text x='625.0' y='631.5' fill='#091c30' font-size='16' text-anchor='middle' font-weight='700'>5</text>
+<circle cx='625.0' cy='514.0' r='14.0' fill='#fff' stroke='#091c30' stroke-width='2.0'/>
+<text x='625.0' y='519.5' fill='#091c30' font-size='16' text-anchor='middle' font-weight='700'>6</text>
+<path d='M451.0 570.0L463.0 570.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M457.0 564.0L457.0 576.0' stroke='#7ce8dc' stroke-width='3.0'/>
+<path d='M563.0 570.0L575.0 570.0' stroke='#ffce77' stroke-width='3.0'/>
+<path d='M569.0 564.0L569.0 576.0' stroke='#ffce77' stroke-width='3.0'/>
+</g>
+<text x='513.0' y='689.0' fill='#d8eff5' font-size='17' text-anchor='middle' font-weight='400'>120 permutations · 122,880 lifts</text>
+<path d='M44.0 717.0L656.0 717.0' stroke='#365366' stroke-width='1.5'/>
+<text x='44.0' y='751.0' fill='#ffce77' font-size='21' text-anchor='start' font-weight='700'>A fixed site can still carry a changing phase.</text>
+<text x='44.0' y='782.0' fill='#d8eff5' font-size='19' text-anchor='start' font-weight='400'>On the first triangle, B fixes every site but spins the ringed one.</text>
+<text x='744.0' y='54.0' fill='#007568' font-size='17' text-anchor='start' font-weight='700'>PROOF DIAGRAM</text>
+<text x='744.0' y='103.0' fill='#102b40' font-size='36' text-anchor='start' font-weight='700'>A return with two phases</text>
+<text x='744.0' y='145.0' fill='#102b40' font-size='20' text-anchor='start' font-weight='400'>At squared distance D, divide the profile value by the order.</text>
+<text x='744.0' y='177.0' fill='#102b40' font-size='20' text-anchor='start' font-weight='400'>For the squares, ¾ ÷ 3 and 1 ÷ 4 give the same quarter turn.</text>
+<text x='744.0' y='219.0' fill='#007568' font-size='16' text-anchor='start' font-weight='700'>SITES</text>
+<text x='916.0' y='219.0' fill='#007568' font-size='16' text-anchor='middle' font-weight='700'>D FOR MOTION</text>
+<text x='1098.0' y='219.0' fill='#007568' font-size='16' text-anchor='middle' font-weight='700'>D FOR ZERO TURN</text>
+<text x='1285.0' y='219.0' fill='#007568' font-size='16' text-anchor='middle' font-weight='700'>TURN</text>
+<text x='767.0' y='252.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>3</text>
+<text x='916.0' y='252.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>1</text>
+<text x='1098.0' y='252.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>3</text>
+<text x='1285.0' y='252.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>⅓</text>
+<text x='767.0' y='284.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>4</text>
+<text x='916.0' y='284.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>1</text>
+<text x='1098.0' y='284.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>4</text>
+<text x='1285.0' y='284.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>⅓</text>
+<text x='767.0' y='316.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>5</text>
+<text x='916.0' y='316.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>¼</text>
+<text x='1098.0' y='316.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>7/4</text>
+<text x='1285.0' y='316.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>⅓</text>
+<text x='767.0' y='348.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>6</text>
+<text x='916.0' y='348.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>½</text>
+<text x='1098.0' y='348.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='400'>5/2</text>
+<text x='1285.0' y='348.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>¼</text>
+<path d='M744.0 370.0L1356.0 370.0' stroke='#bad1db' stroke-width='1.5'/>
+<text x='744.0' y='403.0' fill='#007568' font-size='16' text-anchor='start' font-weight='700'>SIX SITES     /     TEN SIGNED STEPS</text>
+<text x='744.0' y='435.0' fill='#102b40' font-size='19' text-anchor='start' font-weight='400'>Follow sites 1 and 5 from left to right. A minus reverses a turn.</text>
+<text x='744.0' y='474.0' fill='#102b40' font-size='16' text-anchor='start' font-weight='700'>Site</text>
+<text x='1332.0' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>Phase</text>
+<path d='M808.0 503.0L1278.0 503.0' stroke='#dbe7ec' stroke-width='1.4'/>
+<text x='759.0' y='509.0' fill='#007568' font-size='18' text-anchor='middle' font-weight='700'>1</text>
+<text x='1332.0' y='509.0' fill='#007568' font-size='20' text-anchor='middle' font-weight='700'>+i</text>
+<circle cx='808.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='855.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='902.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='949.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='996.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1043.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1090.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1137.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1184.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1231.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1278.0' cy='503.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<path d='M808.0 537.0L1278.0 537.0' stroke='#dbe7ec' stroke-width='1.4'/>
+<text x='759.0' y='543.0' fill='#102b40' font-size='18' text-anchor='middle' font-weight='700'>2</text>
+<text x='1332.0' y='543.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>1</text>
+<circle cx='808.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='855.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='902.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='949.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='996.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1043.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1090.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1137.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1184.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1231.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1278.0' cy='537.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<path d='M808.0 571.0L1278.0 571.0' stroke='#dbe7ec' stroke-width='1.4'/>
+<text x='759.0' y='577.0' fill='#102b40' font-size='18' text-anchor='middle' font-weight='700'>3</text>
+<text x='1332.0' y='577.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>1</text>
+<circle cx='808.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='855.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='902.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='949.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='996.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1043.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1090.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1137.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1184.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1231.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1278.0' cy='571.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<path d='M808.0 605.0L1278.0 605.0' stroke='#dbe7ec' stroke-width='1.4'/>
+<text x='759.0' y='611.0' fill='#102b40' font-size='18' text-anchor='middle' font-weight='700'>4</text>
+<text x='1332.0' y='611.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>1</text>
+<circle cx='808.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='855.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='902.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='949.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='996.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1043.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1090.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1137.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1184.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1231.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1278.0' cy='605.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<path d='M808.0 639.0L1278.0 639.0' stroke='#dbe7ec' stroke-width='1.4'/>
+<text x='759.0' y='645.0' fill='#aa4622' font-size='18' text-anchor='middle' font-weight='700'>5</text>
+<text x='1332.0' y='645.0' fill='#aa4622' font-size='20' text-anchor='middle' font-weight='700'>−i</text>
+<circle cx='808.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='855.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='902.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='949.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='996.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1043.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1090.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1137.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1184.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1231.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1278.0' cy='639.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<path d='M808.0 673.0L1278.0 673.0' stroke='#dbe7ec' stroke-width='1.4'/>
+<text x='759.0' y='679.0' fill='#102b40' font-size='18' text-anchor='middle' font-weight='700'>6</text>
+<text x='1332.0' y='679.0' fill='#102b40' font-size='20' text-anchor='middle' font-weight='700'>1</text>
+<circle cx='808.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='855.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='902.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='949.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='996.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1043.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1090.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1137.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1184.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1231.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<circle cx='1278.0' cy='673.0' r='3.0' fill='#bad1db' stroke='none' stroke-width='2.0'/>
+<text x='831.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>A</text>
+<text x='878.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>A</text>
+<text x='925.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>B</text>
+<text x='972.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>A</text>
+<text x='1019.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>B−</text>
+<text x='1066.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>A−</text>
+<text x='1113.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>B−</text>
+<text x='1160.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>B−</text>
+<text x='1207.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>A−</text>
+<text x='1254.5' y='474.0' fill='#102b40' font-size='16' text-anchor='middle' font-weight='700'>B</text>
+<path d='M808.0 503.0L855.0 537.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M808.0 503.0L855.0 537.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M855.0 537.0L902.0 571.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M855.0 537.0L902.0 571.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M902.0 571.0L949.0 571.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M902.0 571.0L949.0 571.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M949.0 571.0L996.0 605.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M949.0 571.0L996.0 605.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M996.0 605.0L1043.0 605.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M996.0 605.0L1043.0 605.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M1043.0 605.0L1090.0 571.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1043.0 605.0L1090.0 571.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M1090.0 571.0L1137.0 571.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1090.0 571.0L1137.0 571.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M1137.0 571.0L1184.0 571.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1137.0 571.0L1184.0 571.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M1184.0 571.0L1231.0 537.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1184.0 571.0L1231.0 537.0' stroke='#007568' stroke-width='4.0'/>
+<path d='M1231.0 537.0L1278.0 503.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1231.0 537.0L1278.0 503.0' stroke='#007568' stroke-width='4.0'/>
+<circle cx='808.0' cy='503.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='855.0' cy='537.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='902.0' cy='571.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='949.0' cy='571.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='996.0' cy='605.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1043.0' cy='605.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1090.0' cy='571.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1137.0' cy='571.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1184.0' cy='571.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1231.0' cy='537.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1278.0' cy='503.0' r='6.0' fill='#007568' stroke='#fff' stroke-width='1.5'/>
+<path d='M808.0 639.0L855.0 639.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M808.0 639.0L855.0 639.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M855.0 639.0L902.0 639.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M855.0 639.0L902.0 639.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M902.0 639.0L949.0 673.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M902.0 639.0L949.0 673.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M949.0 673.0L996.0 673.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M949.0 673.0L996.0 673.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M996.0 673.0L1043.0 639.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M996.0 673.0L1043.0 639.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M1043.0 639.0L1090.0 639.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1043.0 639.0L1090.0 639.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M1090.0 639.0L1137.0 503.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1090.0 639.0L1137.0 503.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M1137.0 503.0L1184.0 537.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1137.0 503.0L1184.0 537.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M1184.0 537.0L1231.0 503.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1184.0 537.0L1231.0 503.0' stroke='#aa4622' stroke-width='4.0'/>
+<path d='M1231.0 503.0L1278.0 639.0' stroke='#fff' stroke-width='8.0'/>
+<path d='M1231.0 503.0L1278.0 639.0' stroke='#aa4622' stroke-width='4.0'/>
+<circle cx='808.0' cy='639.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='855.0' cy='639.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='902.0' cy='639.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='949.0' cy='673.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='996.0' cy='673.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1043.0' cy='639.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1090.0' cy='639.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1137.0' cy='503.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1184.0' cy='537.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1231.0' cy='503.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<circle cx='1278.0' cy='639.0' r='6.0' fill='#aa4622' stroke='#fff' stroke-width='1.5'/>
+<path d='M744.0 717.0L1356.0 717.0' stroke='#bad1db' stroke-width='1.5'/>
+<text x='744.0' y='751.0' fill='#102b40' font-size='21' text-anchor='start' font-weight='700'>All six sites return. Only two phases change.</text>
+<text x='744.0' y='782.0' fill='#102b40' font-size='19' text-anchor='start' font-weight='400'>Each moving step adds or subtracts an eighth turn of spin.</text>
+</svg>

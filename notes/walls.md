@@ -1446,15 +1446,16 @@ an independent lifted word and all registers survive.
 
 The encoder matches two triples using just three input sites.
 It works for arbitrary common site permutations and phases, even
-with an arbitrary local fault in the unflagged model. The lower
-bound for the actual lifted group uses its opposite quarter phases
-and its action on ordered triples. Lean verifies the six-register
-scalar overlap tests and the five-register obstruction under the
-stated group hypotheses. The recovery construction and the
-1,800-dimensional syndrome bound on this encoder's unflagged
-error span are written proofs.
+with an arbitrary local fault in the unflagged model. Lean verifies
+the six-register scalar overlap tests and proves that the actual
+forward words at both tuned orders supply the opposite quarter
+phases and triple transport needed for the five-register obstruction.
+The channel reduction, recovery construction and 1,800-dimensional
+syndrome bound on this encoder's unflagged error span have written
+proofs.
 [Channel and proof](proofs/walls-matching-code.md) ·
-[Independent review](proofs/referee-report-fourier-matching.md)
+[Lift review](proofs/referee-report-square-lift.md) ·
+[Code review](proofs/referee-report-fourier-matching.md)
 
 ## 25. A common word on two critical chords
 

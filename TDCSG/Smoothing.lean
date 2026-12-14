@@ -11,6 +11,7 @@ public import TDCSG.Smoothing.InvariantProfiles
 public import TDCSG.Smoothing.Profiles
 public import TDCSG.Smoothing.RimPeriodic
 public import TDCSG.Smoothing.SeparationProfiles
+public import TDCSG.Smoothing.SquareLift
 public import TDCSG.Smoothing.TangentRecords
 public import TDCSG.Smoothing.Tuples
 

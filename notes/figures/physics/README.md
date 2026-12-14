@@ -1,4 +1,4 @@
-# Disk orbits in fourteen paired plates
+# Disk orbits in fifteen paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -279,6 +279,20 @@ symmetry alone allows zeros off the critical line.
 [Proof and experiment](../../proofs/holonomy-exit-walk.md) ·
 [Eight-bin control](../../proofs/holonomy-exit-zero.md)
 
+## 15. Four smooth orbits and a two-phase return
+
+![Four finite smooth orbits beside the two marked paths of a ten-step return](15-square-lift.svg)
+
+The squares at orders three and four have the same quarter turns and
+zero turns. In the right panel the teal and rust paths start at sites
+one and five. Read the signed letters from left to right. Both paths
+return to their starting sites with phases $i$ and $-i$. The first
+triangle shows a second way to keep a phase while fixing sites. Its
+ringed vertex coincides with the center of the right twist and takes
+an irrational half-angle turn.
+[Signed words and code tests](../../proofs/smoothing-square-lift.md) ·
+[Independent review](../../proofs/referee-report-square-lift.md)
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -342,4 +356,14 @@ finite arithmetic used in the eight-bin zero certificate.
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitWalk.lean --check
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitClockZero.lean --check
+```
+
+For plate 15 the [script](../../../scripts/SquareLift.lean) checks the
+finite group sizes and diagonal phase constraints, then searches for
+the first occurrence of every opposite quarter-phase pair. It checks
+all four fixed orientation choices and the separate alphabet with
+both signs. Omit `--check` to regenerate the SVG.
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/SquareLift.lean --check
 ```

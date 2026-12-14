@@ -1,6 +1,6 @@
 # One independently moved register on the six-site orbit
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 On the two adjacent squares, **six ordered registers are necessary
 and sufficient for a qubit** if one unknown register may receive an
@@ -19,6 +19,7 @@ monomial unitaries and any single local channel in the unflagged model.
 [Lean entry point](../../TDCSG/Walls/MatchingCode.lean) ·
 [Exact computations](../../scripts/MatchingCode.lean) ·
 [Square geometry](smoothing-fourier-orbit.md) ·
+[Actual lifted action](smoothing-square-lift.md) ·
 [Independent review](referee-report-fourier-matching.md)
 
 ## Channel and proof scope
@@ -57,13 +58,15 @@ Lean checks the normalized six-register amplitudes, the full two-site
 matrix test with arbitrary output embeddings, the flagged tests with
 phases and all pairs of unflagged local faults. It proves the five-slot
 vanishing theorem from collective monomial tests, including the step
-from separating diagonal phases to the projected sectors. For six sites
-it proves that opposite quarter phases suffice. The application to the
-specific lifted group below, the reduction between the two noise models,
-the short-length capacity arguments and the decoder construction are
-written proofs. The three-slot collision criterion is also checked in
-Lean. The exact script checks the numerical ranks and the Fourier
-counterexample independently of the symbolic proofs.
+from separating diagonal phases to the projected sectors. At the tuned
+orders three and four, `SquareLift.five_zero` applies those scalar tests
+to the actual smooth forward action with either sign at each center.
+The reduction between the two noise models, the short-length capacity
+arguments and the decoder construction are written proofs. Lean also
+checks the three-slot collision criterion. The exact script checks the
+numerical ranks and the Fourier counterexample independently of the
+symbolic proofs.
+[Lift review](referee-report-square-lift.md)
 
 ## What the square supplies
 
@@ -76,8 +79,10 @@ $\pm1/4,0$. The actual radial twists and these signed turns are checked
 by [the square chart](../../TDCSG/Smoothing/FourierOrbit.lean).
 Use the continuous half-angle lift, multiplying the moving ket by
 $\zeta^{\pm1}$, $\zeta=e^{\pi i/4}$, and a fixed ket by one. Both
-choices of each generator sign give the same group, since the
-restriction has finite order and changing sign takes its inverse.
+choices of each generator sign give the same lifted action.
+`SquareLift.action_eq_table` proves this for literal forward words.
+Seven repetitions implement the inverse because the restriction has
+order eight on position and phase.
 
 With the chart's one-based labels the positive permutations are
 $A=(1\,2\,3\,4)$ and $B=(2\,1\,5\,6)$. Products act right to left.
