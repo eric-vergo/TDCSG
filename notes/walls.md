@@ -1775,12 +1775,62 @@ and sparse placements require separate analysis in regimes outside
 [Decoder guide](proofs/walls-disk-excitation.md) ·
 [Independent review](proofs/referee-report-walls-disk-excitation.md)
 
+## 33. Exact correction with spin lifts on one register
+
+Turn the two closed disks of radius $r>0$ about $-1,1$ with equal
+order $n$. Write $T_n$ for universal infinitude on the closed union
+and $U_n$ for universal infinitude on the closed overlap. Choose one
+complex amplitude per site in the first line of its moving frame. The
+site Hilbert space uses counting measure. Every unknown spin lift $G$
+acts as $|x\rangle\mapsto s_G(x)|gx\rangle$, where $g$ is the planar
+permutation and $s_G(x)$ is a unit phase. The relative error for two
+lifts $G,H$ is the lift $G^{-1}H$.
+[Moving-frame lift](../TDCSG/Family/SpinKernel.lean) ·
+[Site unitary and error equations](../TDCSG/Walls/SpinKLBasic.lean)
+
+For $n=5$ or $n\ge7$, every alphabet that embeds into $\mathbb C$ has
+orthonormal code columns satisfying exact Knill–Laflamme for $0<r<T_n$.
+The columns can be distinct point kets in one open ball. They have a
+common syndrome and the same answers to all transported closed-disk
+tests, so each fixed lift has the same phase on all labels. Above $T_n$,
+two or more columns are impossible even with arbitrary square-summable
+support in the closed union. The impossibility includes $r=T_n$ at
+orders five, seven and ten. The model has an unrestricted lifted error
+word on one register, with no erasure. It tests scalar compression on
+the first moving-frame line. A two-polarization register and phase-free
+permutation errors are separate models.
+[Exact spin threshold](proofs/walls-spin-kl.md) ·
+[Phase-free support bounds](proofs/walls-suborbit.md)
+
+A transported full turn fixes the plane and supplies a sign for one
+disk test. Products of the corresponding two-outcome projections select
+the sites agreeing on any finite bank of tests. Dominated convergence
+then gives scalar compression on each full signature class. At any
+site whose signature is unique, orthogonality and equal mass force both
+amplitudes of a logical pair to vanish. At the first-infinite-orbit
+radius every infinite-orbit site has this property. At order ten it
+holds throughout the active core from $U_{10}$ onward, even when
+$r<2$ and codes on other sites still exist. At $T_{10}=2$ the active
+core is the entire closed union, including both centres and the rims.
+[Signature projections](../TDCSG/Walls/SpinKLSign.lean) ·
+[Transported disk tests](proofs/walls-spin-sites.md)
+
+For a seed in the closed union, either square root of a reachable
+frame slope occurs as a lift phase at the corresponding endpoint.
+A full turn in a disk containing the seed exchanges the two choices.
+At ten, from $U_{10}$ onward the six exceptional closed orbits have
+return phase groups of orders $20,4,4,4,10,10$. Every other active site has
+exactly the two signs.
+[Spin phase classification](proofs/walls-spin-sites.md#prescribing-a-phase) ·
+[Independent review](proofs/referee-report-walls-spin-kl.md)
+
+<a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>
 <a id="30-verification"></a>
 <a id="31-verification"></a>
 <a id="32-verification"></a>
 
-## 33. Verification
+## 34. Verification
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Fivefold approximation cost review](proofs/referee-report-walls-golden-cost.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md)
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Fivefold approximation cost review](proofs/referee-report-walls-golden-cost.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md) · [Disk excitation and syndrome balls review](proofs/referee-report-walls-disk-excitation.md) · [One-register spin and return phases review](proofs/referee-report-walls-spin-kl.md)

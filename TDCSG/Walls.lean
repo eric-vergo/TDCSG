@@ -146,6 +146,11 @@ public import TDCSG.Walls.RhombHole
 public import TDCSG.Walls.RhombRadius
 public import TDCSG.Walls.RhombStar
 public import TDCSG.Walls.SingleExcitation
+public import TDCSG.Walls.SpinKL
+public import TDCSG.Walls.SpinKLBasic
+public import TDCSG.Walls.SpinKLSign
+public import TDCSG.Walls.SpinSites
+public import TDCSG.Walls.SpinSitesReturn
 public import TDCSG.Walls.StarCode
 public import TDCSG.Walls.StarCodeCloud
 public import TDCSG.Walls.StarCodeEdges
