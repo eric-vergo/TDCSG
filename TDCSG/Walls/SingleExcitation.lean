@@ -51,8 +51,7 @@ theorem spot_eq_iff {k l : ι} {j t : ℕ} : spot k j = spot l t ↔ k = l ∧ j
   · intro h
     have hk := congrFun h k
     by_cases he : k = l
-    · simp [he] at hk
-      exact ⟨he, hk⟩
+    · exact ⟨he, by simpa only [he, spot_self, Option.some.injEq] using hk⟩
     · simp [spot, he] at hk
   · rintro ⟨rfl, rfl⟩
     rfl

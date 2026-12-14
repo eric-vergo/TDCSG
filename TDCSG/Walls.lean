@@ -35,6 +35,9 @@ public import TDCSG.Walls.Detour
 public import TDCSG.Walls.ErasureBoundSharp
 public import TDCSG.Walls.ErasureBoundWeight
 public import TDCSG.Walls.ErasureCodeQutrit
+public import TDCSG.Walls.ErasureDecoder
+public import TDCSG.Walls.ErasureDecoderBound
+public import TDCSG.Walls.ErasureDecoderState
 public import TDCSG.Walls.Escape
 public import TDCSG.Walls.FiniteErrors
 public import TDCSG.Walls.FiniteErrorsGeometry
@@ -61,6 +64,8 @@ public import TDCSG.Walls.Growth
 public import TDCSG.Walls.HalfTurn
 public import TDCSG.Walls.HybridErasure
 public import TDCSG.Walls.HybridPairDecoder
+public import TDCSG.Walls.InfiniteErasure
+public import TDCSG.Walls.InfiniteErasureBasic
 public import TDCSG.Walls.Intrinsic
 public import TDCSG.Walls.IntrinsicCost
 public import TDCSG.Walls.JointGeometry
@@ -126,6 +131,7 @@ public import TDCSG.Walls.RegularBasis
 public import TDCSG.Walls.RhombHole
 public import TDCSG.Walls.RhombRadius
 public import TDCSG.Walls.RhombStar
+public import TDCSG.Walls.SingleExcitation
 public import TDCSG.Walls.StarCode
 public import TDCSG.Walls.StarCodeCloud
 public import TDCSG.Walls.StarCodeEdges

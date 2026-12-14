@@ -1585,10 +1585,65 @@ leaves separation at that endpoint open.
 [Finite-budget codes](../TDCSG/Walls/FiniteErrors.lean) ·
 [Independent review](proofs/referee-report-walls-phase.md)
 
+## 31. Sharp fidelity for one known erasure in infinite dimension
+
+Take $N\ge1$ registers with orthonormal basis labels in an arbitrary
+alphabet $A$. An isometry encodes the logical Hilbert space $\ell^2(\mathbb N)$
+into $\ell^2(A^N)$. The decoder knows which register was erased and applies
+a fixed isometry to the surviving tuple. The erased label stays in the
+environment. The loss in this section consists of the erasure alone.
+[Isometric decoder model](proofs/walls-erasure-decoder.md)
+
+Let $F_i(p)$ be the probability that the decoded logical system and its
+reference pass the test for their original joint pure state after loss
+of position $i$. The tested states are
+$\sum_j\sqrt{p_j}\,|j\rangle|j\rangle$ with nonnegative weights summing to
+one on finitely many labels of the chosen logical basis. Then
+
+$$
+\min_i\inf_p F_i(p)\le 1-\frac1N.
+$$
+
+The same proof bounds $\sum_i\inf_p F_i(p)$ by $N-1$. It also gives one
+finite reference with total fidelity $\sum_i F_i(p)$ below $N-1+\varepsilon$
+for every $\varepsilon>0$. The worst fidelity is an infimum. These test
+states suffice for an upper bound when the worst case includes a larger
+reference class.
+[Upper bound](../TDCSG/Walls/ErasureDecoderBound.lean) ·
+[Finite-reference proof](proofs/walls-infinite-erasure.md)
+
+For the upper bound, project each decoded basis state onto the correct
+logical label, leaving an environment vector $v_{ij}$. The fidelity is
+$\|\sum_j p_j v_{ij}\|^2$, since both the reference and the ideal logical
+state use square-root weights. Stack the vectors over loss positions and
+take the nearest point to zero in the closed convex hull of the stacks.
+After restricting the erased labels to a finite set $F$, each physical
+tuple outside $F^N$ contributes to at most $N-1$ positions. Bessel's
+inequality makes the encoded mass on $F^N$ tend to zero along the logical
+basis. The nearest-point inequality, followed by removal of the label
+restriction, bounds the squared norm of the nearest point by $N-1$.
+Finite convex combinations give the stated fidelity bounds.
+[Environment projection](../TDCSG/Walls/ErasureDecoderState.lean) ·
+[Convex hull bound](../TDCSG/Walls/InfiniteErasure.lean)
+
+The upper bound is attained by a **single excitation**. Add a vacuum
+label and encode a logical basis state as the uniform coherent sum of
+its excitation at each of the $N$ positions. If it survives, the decoder
+returns its logical label and stores its location in an ancillary state.
+The successful environment vector is independent of the logical label,
+so superpositions and their reference correlations survive on that
+branch. If the excitation was erased, the decoder returns a failure
+flag. The two branches have squared norms $1-1/N$ and $1/N$. The same
+encoder and fixed decoder at each position attain $1-1/N$ for every
+finite reference tested in Lean, including fidelity zero at $N=1$.
+[Single-excitation encoder and decoder](../TDCSG/Walls/SingleExcitation.lean) ·
+[Independent review](proofs/referee-report-walls-infinite-erasure.md)
+
 <a id="28-verification"></a>
 <a id="29-verification"></a>
 <a id="30-verification"></a>
+<a id="31-verification"></a>
 
-## 31. Verification
+## 32. Verification
 
-The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md)
+The theorem and proof notes link to the Lean files under [TDCSG.Walls](../TDCSG/Walls.lean), available through `import TDCSG`. The plate generator uses exact decisions for the enumerated labels. Its SVG coordinates are approximate. The reviews give the scope of the formal checks and independent plate reproduction. [Branch and record review](proofs/referee-report-walls-first.md) · [Orbit and regularity review](proofs/referee-report-walls-orbit.md) · [Decagon review](proofs/referee-report-walls-decagon.md) · [Plate review](proofs/referee-report-walls-plates.md) · [Four-phase review](proofs/referee-report-walls-cycle.md) · [Observer and Penrose review](proofs/referee-report-walls-penrose.md) · [Rhomb tiling review](proofs/referee-report-walls-tiling.md) · [Walk and radius review](proofs/referee-report-walls-radius.md) · [Folding and recovery review](proofs/referee-report-walls-fold.md) · [Joint and finite error review](proofs/referee-report-walls-uniform.md) · [Invariant measures and spectrum review](proofs/referee-report-walls-spectrum.md) · [Penrose orbit and edge-word review](proofs/referee-report-walls-star.md) · [Portal and finite obstruction review](proofs/referee-report-walls-portals.md) · [Plane encoding review](proofs/referee-report-walls-plane.md) · [Binary erasure review](proofs/referee-report-walls-erasure.md) · [Synchronized pairs review](proofs/referee-report-walls-paired.md) · [Moving alphabet review](proofs/referee-report-walls-block.md) · [Joint decoder review](proofs/referee-report-walls-hybrid.md) · [Synchronized triples and point codes review](proofs/referee-report-walls-triple.md) · [Prescribed rotations and radius plates review](proofs/referee-report-walls-phase.md) · [Infinite-dimensional erasure review](proofs/referee-report-walls-infinite-erasure.md)

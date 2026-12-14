@@ -354,28 +354,47 @@ arbitrarily short opposite cuts.
 
 ## 19. How much information can infinitely many site labels carry?
 
-For a finite number $N\ge1$ of registers, exact correction of the loss
-of any one register precludes an infinite-dimensional logical subspace
-even with infinite alphabets. Here is a direct argument to formalize for
-the Hilbert space with orthonormal point basis. It only needs the identity
-word. In each register the one-register marginal is the same for every
-unit code vector by the erasure equations. Choose a finite coordinate
-set $F_i$ capturing more than $1-1/(2N)$ of its diagonal mass. The union
-bound gives mass greater than $1/2$ on $F=\prod_i F_i$ for every such
-vector. For $K$ orthonormal code vectors, Bessel's inequality at each
-basis point of $F$ gives $K/2<|F|$. The bound depends on the code.
+For a countably infinite logical basis and $N\ge1$ registers, the
+sharp worst entanglement fidelity after one known erasure is $1-1/N$
+in the isometric decoder model, with a worst case over finite references
+in the logical basis. The uniform single-excitation code attains it at
+all positions. In particular perfect correction for all known single
+losses cannot support such an infinite code. The upper-bound argument
+uses the identity disk word.
+[Sharp erasure result](../walls.md#31-sharp-fidelity-for-one-known-erasure-in-infinite-dimension) ·
+[Independent review](referee-report-walls-infinite-erasure.md)
 
-For an approximate version first specify the error measure. Suppose
-that in each register every marginal is within trace distance
-$\varepsilon$ of a fixed state, using half the trace norm. Choosing
-the finite sets to miss less than $\eta$ of the fixed states leaves
-mass at least $1-N(\varepsilon+\eta)$ in the product. This still excludes
-infinite dimension for $\varepsilon<1/N$. At equality, encode a state
-orthogonal to a vacuum label as the uniform superposition of a single
-excitation carrying that state in each of the $N$ possible positions.
-Each marginal is a mixture of vacuum and the input with input weight
-$1/N$. Check the corresponding sharp bounds for recovery error with a
-reference system and for extra collective disk errors separately.
+The marginal trace-distance question uses a different metric. Suppose
+each register's reduced state is within trace distance $\varepsilon$ of a
+fixed state, with trace distance defined as half the trace norm. Choose a
+finite label set capturing all but $\eta$ of the fixed state in each
+register. The union bound gives mass at least $1-N(\varepsilon+\eta)$ in
+their product. For $\varepsilon<1/N$ and sufficiently small $\eta$, Bessel's
+inequality then excludes an infinite orthonormal family. In the uniform
+single-excitation construction each marginal is a mixture of the vacuum
+and the input, with input weight $1/N$.
+
+**Conjecture for known losses of several registers.** Let $\mathcal E$
+be a nonempty family of erased subsets of the $N$ positions. For weights
+$w_E\ge0$ summing to one on $\mathcal E$, conjecture that the corresponding
+weighted sum of worst fidelities is at most
+
+$$
+1-\min_i \sum_{E\ni i} w_E.
+$$
+
+In the convex hull proof, weight the environment for pattern $E$ by
+$\sqrt{w_E}$ and truncate the erased tuples to a finite set for each
+pattern. Outside a common finite box, some coordinate $i$ escapes the
+truncations for every pattern containing it. This would give the
+proposed weighted bound. If the excitation is placed with probabilities
+$q_i$, its survival probability for pattern $E$ is $1-\sum_{i\in E}q_i$.
+Finite minimax duality suggests an optimal worst fidelity of
+$1-\min_q\max_{E\in\mathcal E}\sum_{i\in E}q_i$, equal to $1-t/N$ when all
+losses of $t$ positions are allowed. The weighted bound and extension to
+several erased registers remain unproved here. Extra unknown disk words
+raise a further question about the decoder.
+[Several-loss direction](walls-infinite-erasure.md#open-direction-involving-several-erased-positions)
 
 ## 20. Can one decoder return a classical residual and a quantum state?
 
