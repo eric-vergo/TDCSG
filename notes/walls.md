@@ -1640,10 +1640,9 @@ centre and sends $q$ strictly outside that disk. If every such disk test
 transferred to $q$, the simultaneous itineraries would have finitely
 many possible displacements. Within any one displacement, replay of a
 small shift would force a bounded set to contain a nonzero translate of
-itself. At admissible equal orders with $U<2$ and at every equal
-order $n\ge110$, the radius-two density theorems give this hypothesis
-throughout the closed union for every $r\ge2$. This includes the
-centres and rims. At eight and twelve the same separation holds
+itself. At every equal order $n\ge8$, the radius-two density theorem
+gives this hypothesis throughout the closed union for every $r\ge2$,
+including the centres and rims. At eight and twelve the same separation holds
 for $r>U$ whenever $p$ is active, with $q$ anywhere in the plane.
 [Cone proof](proofs/walls-pair-cone.md) ·
 [Annulus separation](proofs/walls-spin-kl-annulus.md)
@@ -1672,8 +1671,8 @@ singleton, which forces the code to contain all $k$ site states.
 For a qubit this gives at least four sites at the fivefold endpoint,
 five at the sevenfold endpoint and six at tenfold radius two, in each
 case throughout the closed union and for every larger radius. The
-same inequality applies from radius two for all admissible equal
-orders with attained density there. Within the active core, it gives
+same inequality applies from radius two for every equal
+order $n\ge8$. Within the active core, it gives
 at least five sites at eight and six at twelve for $r>U$, and at least
 six at ten from $U_{10}$ including equality.
 [Annulus support bounds](proofs/walls-spin-kl-annulus.md)
@@ -1817,17 +1816,16 @@ For $n=5$ or $n\ge7$, every alphabet that embeds into $\mathbb C$ has
 orthonormal code columns satisfying exact Knill–Laflamme for $0<r<T_n$.
 The columns can be distinct point kets in one open ball. They have a
 common syndrome and the same answers to all transported closed-disk
-tests, so each fixed lift has the same phase on all labels. Above $T_n$,
+tests, so each fixed lift has the same phase on all labels. At $r\ge T_n$,
 two or more columns are impossible even with arbitrary square-summable
-support in the closed union. The impossibility includes $r=T_n$ at
-orders five, seven and ten, and at $T_n=2$ whenever closed-union density
-holds at two. The latter covers eight, twelve, every admissible equal
-order with $U_n<2$, and every $n\ge110$. The model tests exact scalar
-compression for unrestricted lifted words on one register on the first
-moving-frame line, with no erasure.
+support in the closed union. The threshold equals $2\sqrt{4-\sqrt5}$
+at five, $\sqrt{\sec^2(\pi/7)+16\sin^2(\pi/7)}$ at seven, and two at
+every order from eight on. The model tests exact scalar compression
+for unrestricted lifted words on one register on the first moving-frame
+line, with no erasure.
 [Exact spin threshold](proofs/walls-spin-kl.md) ·
-[Annulus spin thresholds](proofs/walls-spin-kl-annulus.md) ·
-[Phase-free support bounds](proofs/walls-suborbit.md)
+[Lean code classification](../TDCSG/Walls/HeightConsequences.lean) ·
+[Independent review](proofs/referee-report-supercritical-height.md)
 
 A transported full turn fixes the plane and supplies a sign for one
 disk test. Products of the corresponding two-outcome projections select
@@ -1860,8 +1858,9 @@ For equal orders $n=5$ or $n\ge7$, let $T$ be the universal infinitude
 radius of the closed union. Put $k=\lceil4(T+10)\rceil$. If
 $r\ge100(k+1)$, then for every distinct $p,q$ in the closed union the
 closure of the images of $p$ under words fixing $q$ contains an open
-ball. The single radius $47{,}700$ suffices for all those orders, and
-the shorter tenfold construction gives the same conclusion at $r\ge40$.
+ball. The single radius $47{,}700$ suffices for all those orders.
+For $n\ge8$ the formula gives $4900$ because $T_n=2$, and the separate
+tenfold construction gives the conclusion at $r\ge40$.
 
 A common word places the sites across one rim. One fixed word turns
 the inner site and translates both further into the disks, with strict

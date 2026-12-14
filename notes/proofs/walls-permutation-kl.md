@@ -25,11 +25,12 @@ The [point-label obstruction](walls-phase-ten.md) already applies at two.
 At every admissible equal order, let $T$ be the universal infinitude
 radius of the closed union. The obstruction holds for
 $r\ge100(\lceil4(T+10)\rceil+1)$, with $47{,}700$ sufficient
-independently of the order. Below $T$, a common-syndrome ball gives a
-code for every alphabet embedding into the plane when $r>0$. The
+independently of the order. For $n\ge8$, $T=2$ and the formula gives
+$4900$. Below $T$, a common-syndrome ball gives a code for every
+alphabet embedding into the plane when $r>0$. The
 arbitrary-superposition threshold near $T$ remains open.
 [General equal-order application](walls-pair-general.md) ·
-[Independent review](referee-report-walls-pair-general.md)
+[Radius-$4900$ obstruction](../../TDCSG/Walls/HeightConsequences.lean)
 
 ## Isolating a single site by permutations
 

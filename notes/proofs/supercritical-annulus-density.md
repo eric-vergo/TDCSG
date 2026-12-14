@@ -16,6 +16,8 @@ points that can reach the closed overlap. The orders are admissible.
   equivalent to $s\ge2$. At two, strict orbits from the open union
   except the centres have closure the entire closed union. The centres
   and all points outside the open union have singleton strict orbits.
+  The [cyclotomic height bound](supercritical-height.md) verifies
+  $U<2$ at every equal order from eight on.
 
 [AnnulusDensity](../../TDCSG/Supercritical/AnnulusDensity.lean)
 gives the closed-orbit results and

@@ -4,9 +4,10 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 [SpinKLAnnulus](../../TDCSG/Walls/SpinKLAnnulus.lean) concerns equal
 admissible orders. Suppose every closed-union orbit is dense at two.
-This holds whenever the overlap threshold $U<2$, including orders
-eight and twelve, by [annulus density](supercritical-annulus-density.md).
-It also holds at all [orders at least 110](../../TDCSG/Supercritical/LargeOverlap.lean).
+By [annulus density](supercritical-annulus-density.md), this holds
+whenever the overlap threshold $U<2$. The
+[height bound](supercritical-height.md) gives $U<2$ at all equal
+orders from eight on.
 
 For a nontrivial logical alphabet embedding into $\mathbb C$, a
 one-register [spin code](walls-spin-kl.md) on the closed union exists
@@ -15,9 +16,8 @@ threshold to equal two, so the general point-ket construction applies
 below two. At radius two and above, even a pair of orthonormal
 logical states cannot satisfy the spin correction equations. The
 upper obstruction needs no alphabet size bound.
-The public results include `existsCode_iff_eight`, `existsCode_iff_twelve`,
-`existsCode_iff_of_overlapSuperRadius_lt_two` and
-`existsCode_iff_of_large_order` in `TDCSG.SpinKL`.
+The public result is
+[`TDCSG.SpinKL.existsCode_iff_of_eight_le`](../../TDCSG/Walls/HeightConsequences.lean).
 
 For the obstruction, density propagates to larger radii and gives
 interior to the closure of every orbit in the union. By

@@ -4,7 +4,8 @@ Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Let $U_n$ be the universal infinitude threshold on the closed overlap at
 common order $n$. The bounds $U_9,U_{11}\le 1.98$ hold at the stated radius,
-with closed disk tests. Both follow from the chart-switch criterion in
+with closed disk tests. The exact values of $U_9$ and $U_{11}$ remain
+open. Both upper bounds follow from the chart-switch criterion in
 [`HeightBasic.lean`](../../TDCSG/Supercritical/HeightBasic.lean).
 
 ## Additive heights

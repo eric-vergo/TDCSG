@@ -9,24 +9,21 @@ radius where all orbits in the union are infinite.
 **Theorem.** For admissible equal orders ($n=5$ or $n\ge7$), allow all
 spin lifts on the first moving-frame line. At $0<r<T_n$, there are
 orthonormal columns satisfying the exact Knill–Laflamme equations for
-any alphabet that embeds into $\mathbb C$. At $r>T_n$ even two columns
-are impossible. The obstruction includes $r=T_n$ for $n=5,7,10$
-and whenever closed-union density is attained at two.
+any alphabet that embeds into $\mathbb C$. At $r\ge T_n$ two or more logical columns are impossible,
+including at the threshold. The obstruction requires only a nontrivial
+alphabet and allows arbitrary square-summable columns.
 
 | Order | Exact range with a nontrivial code | Lean theorem |
 | --- | --- | --- |
 | Five | $0<r<2\sqrt{4-\sqrt5}$ | [existsCode_iff_five](../../TDCSG/Walls/SpinKL.lean) |
 | Seven | $0<r<\sqrt{\sec^2(\pi/7)+16\sin^2(\pi/7)}$ | [existsCode_iff_seven](../../TDCSG/Walls/SpinKL.lean) |
-| Eight | $0<r<2$ | [existsCode_iff_eight](../../TDCSG/Walls/SpinKLAnnulus.lean) |
-| Ten | $0<r<2$ | [existsCode_iff_ten](../../TDCSG/Walls/SpinKL.lean) |
-| Twelve | $0<r<2$ | [existsCode_iff_twelve](../../TDCSG/Walls/SpinKLAnnulus.lean) |
-| Admissible with $U_n<2$ | $0<r<2$ | [existsCode_iff_of_overlapSuperRadius_lt_two](../../TDCSG/Walls/SpinKLAnnulus.lean) |
-| $n\ge110$ | $0<r<2$ | [existsCode_iff_of_large_order](../../TDCSG/Walls/SpinKLAnnulus.lean) |
+| $n\ge8$ | $0<r<2$ | [existsCode_iff_of_eight_le](../../TDCSG/Walls/HeightConsequences.lean) |
 
-The [general statements](../../TDCSG/Walls/SpinKL.lean) are
-**existsCode_of_lt_superRadius**, **not_existsCode_of_superRadius_lt**
-and **existsCode_iff_of_ne** in the namespace **TDCSG.SpinKL**.
-See the [radius theorems](../supercritical-radii.md) for the endpoint values.
+The combined result is
+[`TDCSG.SpinKL.existsCode_iff_of_admissible_equal`](../../TDCSG/Walls/HeightConsequences.lean).
+At $n\ge8$ it uses the [height bound](supercritical-height.md) to make
+[annulus separation](walls-spin-kl-annulus.md) apply at two.
+[Independent review](referee-report-supercritical-height.md)
 
 ## What the error equations test
 

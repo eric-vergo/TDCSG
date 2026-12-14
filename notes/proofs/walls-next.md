@@ -111,7 +111,9 @@ Write $H_q=\{g\in G_r:gq=q\}$ and take distinct $p,q$ in the closed
 disk union. At admissible equal orders, $H_qp$ has interior in its
 closure at $r\ge100(\lceil4(T+10)\rceil+1)$, where $T$ is the
 universal infinitude radius for the closed union. The uniform radius
-$47{,}700$ suffices, and at order ten $r\ge40$ suffices. The proof first
+$47{,}700$ suffices for every admissible equal order.
+For $n\ge8$, the formula gives $4900$ since $T=2$.
+At order ten $r\ge40$ suffices. The proof first
 gives a fixed second target $b$ with first outputs dense in an open set.
 The inverse of a word taking $q$ to $b$ agrees with an isometry on a
 subball of that open set, so the interior survives for $H_qp$.
@@ -121,8 +123,7 @@ subball of that open set, so the interior survives for $H_qp$.
 Whenever the closure of the orbit of $p$ has interior at equal order
 $n>1$, a conjugated turn in $H_q$ gives at least $n$ images of $p$ for
 any distinct $q$ in the plane. This includes the fivefold and sevenfold
-closed density endpoints and radius two at equal orders with $U<2$
-or $n\ge110$. At eight and twelve it also applies from active sites
+closed density endpoints and radius two at all equal orders $n\ge8$. At eight and twelve it also applies from active sites
 for $r>U$. At ten there are ten images from $U_{10}$ whenever $p$ is
 active.
 [Cone proof](walls-pair-cone.md) · [Annulus separation](walls-spin-kl-annulus.md) ·
@@ -158,8 +159,8 @@ For arbitrary square-summable columns, the infinite-suborbit hypothesis
 forces exact scalar compression of each site projection. A single net
 of stabilizer permutations works for all matrix entries. This rules out
 every nontrivial phase-free code on one register at the sufficient radii
-in Section 8, including forty at ten and the uniform $47{,}700$ at
-admissible equal orders. For $0<r<T$ a common-syndrome ball gives a
+in Section 8, including forty at ten, $4900$ for $n\ge8$ and the
+uniform $47{,}700$ at admissible equal orders. For $0<r<T$ a common-syndrome ball gives a
 continuum alphabet. The range $2\le r<40$ remains open for arbitrary
 superpositions at ten. At the other admissible equal orders, determine
 whether the obstruction starts at $T$ or at a higher radius.

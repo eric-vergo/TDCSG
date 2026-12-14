@@ -52,6 +52,13 @@ public import TDCSG.Supercritical.GoldenDeflationSteps
 public import TDCSG.Supercritical.GoldenExact
 public import TDCSG.Supercritical.GoldenFrame
 public import TDCSG.Supercritical.GoldenOrbit
+public import TDCSG.Supercritical.Height
+public import TDCSG.Supercritical.HeightAngles
+public import TDCSG.Supercritical.HeightBasic
+public import TDCSG.Supercritical.HeightEmbedding
+public import TDCSG.Supercritical.HeightLarge
+public import TDCSG.Supercritical.HeightSigns
+public import TDCSG.Supercritical.HeightStep
 public import TDCSG.Supercritical.LargeOverlap
 public import TDCSG.Supercritical.LargeOverlapGeometry
 public import TDCSG.Supercritical.LocalShifts
@@ -77,6 +84,10 @@ public import TDCSG.Supercritical.SevenTriangle
 public import TDCSG.Supercritical.SharpOverlap
 public import TDCSG.Supercritical.SharpOverlapGeometry
 public import TDCSG.Supercritical.SharpOverlapLimits
+public import TDCSG.Supercritical.SmallHeight
+public import TDCSG.Supercritical.SmallHeightGeometry
+public import TDCSG.Supercritical.SmallHeightNine
+public import TDCSG.Supercritical.SmallHeightWeights
 public import TDCSG.Supercritical.SmallOrderAlgebraicity
 public import TDCSG.Supercritical.Stability
 public import TDCSG.Supercritical.TenCover

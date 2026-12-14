@@ -18,9 +18,10 @@ At order ten every active orbit is dense in the active core from the
 overlap threshold onward, and every union orbit is dense from radius two
 onward, including both endpoints.
 [Order ten](#the-order-ten-density-endpoints)
-For every admissible pair with overlap threshold $U<2$, closed-union
-density starts at two, including equality. This covers orders eight
-and twelve and also unequal orders.
+For every admissible equal order from eight on, closed-union density
+starts at two, including equality. For unequal orders the same conclusion
+holds whenever the overlap threshold is strictly below two.
+[Equal-order classification](#the-attained-threshold-at-equal-orders) ·
 [The radius-two endpoint](#density-from-the-two-annuli)
 
 ## Four questions, three choices of seed
@@ -319,6 +320,40 @@ core density at $U$ open.
 [Annulus proof guide](proofs/supercritical-annulus-density.md) ·
 [Independent review](proofs/referee-report-supercritical-annulus.md)
 
+## The attained threshold at equal orders
+
+Let $U_n$ be the universal infinitude threshold on the closed overlap.
+At every equal order $n\ge8$, a cyclotomic height bound gives $U_n\le1.98$.
+In the chart at $c=\pm1$ with physical coordinate $c(1-y)$, two legal
+turns take $y$ to $2u-y$ in the opposite chart, where $u^n=1$. A
+finite overlap orbit gives a nonempty finite set of chart coordinates
+in an annulus. An additive functional whose absolute value can
+always increase along these switches excludes that finite set.
+Orders nine and eleven use explicit weights for the functional.
+Orders thirteen and above use a cyclotomic embedding extended by
+rational linearity. The exact overlap thresholds at eight, ten and
+twelve supply the other cases of the bound.
+[Height proof](proofs/supercritical-height.md) ·
+[Small-order certificates](proofs/supercritical-height-small.md)
+
+For admissible equal orders the universal threshold on the closed union is
+
+| Order $n$ | $T_n$ |
+|---|---|
+| $5$ | $2\sqrt{4-\sqrt5}$ |
+| $7$ | $\sqrt{\sec^2(\pi/7)+16\sin^2(\pi/7)}$ |
+| $n\ge8$ | $2$ |
+
+At every positive radius, existence of a dense orbit and density
+of every orbit are each equivalent to $r\ge T_n$ on each of the three
+seed domains. The closed action and the target closed union are the
+same for each domain. Thus both density infima and $T_n$ are algebraic.
+At $n\ge8$ the strict action at two gives dense orbits from every
+noncentral open-union seed, with singleton strict orbits at
+both centres and at every point outside the open union.
+[Lean classification](../TDCSG/Supercritical/Height.lean) ·
+[Independent review](proofs/referee-report-supercritical-height.md)
+
 ## The order-ten density endpoints
 
 Let $G=2\mathbb Z[\eta]$ and $\eta=e^{i\pi/5}$. For $r\ge U_{10}$,
@@ -616,16 +651,17 @@ gives the distinct values $R$ and $S$ above.
 
 ## Open questions
 
-1. For the remaining admissible orders, does one orbit become dense at $T$
-   itself? Does every orbit? Both questions are settled for $(5,5)$,
-   $(7,7)$, every pair with $U<2$ and every pair with
-   $\min(m,n)\ge110$. The general proof gives density above $T$.
+1. For the remaining admissible unequal orders, does one orbit become
+   dense at $T$ itself? Does every orbit? The endpoint is settled at all
+   admissible equal orders, at every pair with $U<2$ and at every pair
+   with $\min(m,n)\ge110$. The general proof gives density above $T$.
 2. What are the exact values of $U$ for the remaining pairs? The polygon
    formula gives $U$ at orders seven and eight and at equal orders
    $n\ge629$. At ten and twelve the exact values come from the first
    new three-polygon contact.
    For $k\ge111$ we have $U<2$, and if either order is at most six then
-   $U=T\ge2$. Which other small equal or mixed orders have $U<2$?
+   $U=T\ge2$. Which remaining unequal orders have $U<2$?
+   The exact values of $U_9$ and $U_{11}$ remain open.
 3. What are the leading inverse-square constants for $F-1$ and $U-1$
    at mixed orders, and how do they depend on the ratio of the orders?
 4. What is the exact first radius $F_7$, and is it algebraic?
@@ -675,6 +711,9 @@ covers the exact overlap endpoint at ten and algebraicity at eight, ten
 and twelve. The [golden referee report](proofs/referee-report-supercritical-golden.md)
 checks the decagonal bridge, its sharpness, exact frames and both
 order-ten density endpoints.
+The [height referee report](proofs/referee-report-supercritical-height.md)
+records the public endpoint checks and kernel replay for all admissible
+equal orders.
 The [plate review](proofs/referee-report-walls-phase.md#radius-plate-checks)
 records the byte-identical reproduction and independent checks of all
 three radius figures.

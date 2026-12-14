@@ -7,7 +7,8 @@ Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICE
 For every equal order $n\ge8$, every seed in the closed overlap of the
 radius-$1.98$ disks has infinite orbit. This includes seeds on either rim.
 The equivalence `allInfinite_overlap_iff` extends the conclusion to every
-larger radius. In [`Height.lean`](../../TDCSG/Supercritical/Height.lean), the
+larger radius. The bound at nine and eleven leaves both exact overlap
+thresholds open. In [`Height.lean`](../../TDCSG/Supercritical/Height.lean), the
 combined result is `TDCSG.Supercritical.Height.overlap_le_of_eight_le`.
 
 The exact overlap radii at [eight](../../TDCSG/Supercritical/EightCoverExact.lean),
@@ -118,7 +119,8 @@ At $n\ge8$ the endpoint follows from
 For strict disk tests at $n\ge8$ and $r=2$, every seed of the open union other
 than the two centres has orbit closure equal to the closed union. Each centre
 is fixed by its own rotation and sits on the other disk's rim, so its strict
-orbit is a singleton. See `closure_strictOrbit_two_of_eight_le` and
+orbit is a singleton. Every point outside the open union also has a
+singleton strict orbit. See `closure_strictOrbit_two_of_eight_le` and
 [`AnnulusStrict.lean`](../../TDCSG/Supercritical/AnnulusStrict.lean).
 
 ## Consequences for one-register codes
@@ -126,9 +128,9 @@ orbit is a singleton. See `closure_strictOrbit_two_of_eight_le` and
 For a nontrivial alphabet admitting an embedding into $\mathbb C$, a spin
 code in the first moving-frame line exists precisely at $0<r<T_n$ at
 every admissible equal order. At eight and above, closed-orbit density at
-two gives point separation at the endpoint, including for the centres and
-for square-summable columns. The small orders use their own endpoint
-separation results. See `SpinKL.existsCode_iff_of_admissible_equal` in
+two gives point separation at the endpoint, including at the centres.
+Signature projections extend the obstruction to arbitrary square-summable
+columns. The small orders use their own endpoint separation results. See `SpinKL.existsCode_iff_of_admissible_equal` in
 [`HeightConsequences.lean`](../../TDCSG/Walls/HeightConsequences.lean) and the
 [spin proof](walls-spin-kl.md).
 
@@ -136,8 +138,11 @@ For phase-free permutation errors at equal orders from eight on, codes
 exist below two for every alphabet that embeds into the plane. For any
 nontrivial alphabet the obstruction holds from $4900$, obtained by
 substituting $T_n=2$ into $100(\lceil4(T_n+10)\rceil+1)$.
-The radius range between two and the sufficient obstruction remains open
-in general. See `PermutationKL.existsCode_of_eight_le` and
+The arbitrary-superposition threshold within that range remains open
+in general. At ten, a separate result gives the obstruction from forty,
+leaving $2\le r<40$ open. See `PermutationKL.existsCode_of_eight_le` and
 `PermutationKL.not_existsCode_of_eight_le` in
 [`HeightConsequences.lean`](../../TDCSG/Walls/HeightConsequences.lean) and the
 [stabilizer-suborbit proof](../../TDCSG/Walls/PairGeneralInfinite.lean).
+The [independent review](referee-report-supercritical-height.md)
+records the public checks.
