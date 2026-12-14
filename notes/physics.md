@@ -704,6 +704,21 @@ gives the exact cost for one endpoint projector. The least possible
 maximum of the operator and adjoint errors, in operator norm on the
 code including leakage, is $|\langle p,q\rangle|/2$ for a left realization.
 
+### 5.3. One positive measurement for all sectors
+
+Take $m=k+1\ge3$ matched products $u_i\otimes e_i$ with orthonormal
+right labels and unit left vectors of common real overlap $r$ at
+distinct labels. Lean gives the least squared operator error of one
+positive measurement on the left whose effects sum to identity. Each
+effect approximates its sector projector on every superposition,
+with leakage included. For $-1/k<r\le0$ the error is $(kr/m)^2$.
+For $0<r<1$ the optimum is given by the positive root of a quadratic.
+The explicit simplex family also covers the two singular overlaps.
+At $m=3$ and $r=17/20$ the optimum is $13/45$. Three symmetric
+operators summing to identity achieve $41/144$ when positivity is
+dropped. [Proof and formulas](proofs/physics-simplex-detector.md) ·
+[Independent review](proofs/referee-report-simplex-detector.md)
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
