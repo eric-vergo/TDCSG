@@ -118,14 +118,13 @@ on linked linear annular twists fixing their boundaries. The logistic
 profiles have tails at all radii. The proof above derives the crossings
 and the entropy bound directly.
 
-There is no uniqueness or hyperbolicity assertion. A periodic symbolic
-sequence could have a fibre on which the corresponding iterate has no
-fixed point. To test exact periodic counts, prescribe a two-sided
-sequence and try to prove uniqueness in scaled squared radii
-$(r^2-1)/h$. For a [spectral interpretation](physics-spectral.md), even
-a periodic count would leave the return times, prime weights and
-operator to be derived. The fixed integer letter clock still fails
-the $\log 2,\log 3$ test.
+For positive rotation, the [two-sided coding theorem](smoothing-rim.md)
+uses contraction in the scaled squared radii $(r^2-1)/h$. It gives
+exactly two periodic lifts of each periodic four-symbol sequence, one
+for each sign of the imaginary part. The fixed integer letter clock
+still fails the $\log 2,\log 3$ test. A spectral interpretation also
+needs a choice of return times, prime weights and operator.
+[Spectral questions](physics-spectral.md)
 
 ## Reproduction
 

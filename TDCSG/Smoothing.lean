@@ -6,6 +6,7 @@ module
 
 public import TDCSG.Smoothing.HorseshoeLimit
 public import TDCSG.Smoothing.Profiles
+public import TDCSG.Smoothing.RimPeriodic
 public import TDCSG.Smoothing.SeparationProfiles
 
-/-! # Forward orbits, common-word separation and fixed-word entropy for radial twists -/
+/-! # Forward orbits, common-word separation and symbolic dynamics for radial twists -/

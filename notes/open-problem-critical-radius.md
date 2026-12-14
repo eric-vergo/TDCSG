@@ -21,6 +21,20 @@ imply algebraicity.
 [Close-pair proof](seven-close-pair.md) · [Algebraic slice walks](interval-slices.md) ·
 [Dense coset walks](dense-coset-walks.md)
 
+At every equal order admitting an infinite group, the critical radius
+is the supremum of finite frame thresholds, each of which is strictly
+smaller. A witness for $k+2$ distinct affine frames needs at most $k+1$
+shared disk tests along paths of depth at most $k+1$. At an attaining
+seed the smallest enclosing disk for these tests has the threshold
+radius. Its squared radius is a quotient of real cyclotomic integers
+whose conjugates have polynomial bounds in $k$, with a denominator
+bounded independently of $k$ in the physical embedding. The gap from
+the squared critical radius has an inverse-power lower bound in $k$.
+A separate conditional transcendence test uses the heights of chosen
+quotients. Its hypothesis is open at order seven.
+[Finite frame heights](proofs/critical-depth-height.md) ·
+[Independent review](proofs/referee-report-rim-depth.md)
+
 Status labels used throughout: **machine-checked** (Lean 4 / Mathlib, no `sorry`, standard axioms only); **refereed proof** (a written proof with an independent referee report); **proved modulo a certified computation**; **computed, not certified**; **conjecture**. Claims attributed to a referee's own computation or analysis, not yet independently checked, are marked as such.
 
 ---

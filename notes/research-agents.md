@@ -21,8 +21,8 @@ the research cycle, integration and publication.
 | [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) | [Regional observables](proofs/physics-holography.md), reconstructible subspaces and information shared across regions |
 | [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Spin transport](proofs/physics-spin.md), entanglement, renormalization and critical behavior |
 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | [Arithmetic spectra](proofs/physics-spectral.md), clocks and Hilbert–Pólya tests |
-| [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Smoothly varying rotations, singular limits and comparison with [sharp disk tests](supercritical-radii.md) |
-| [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Algebraicity of thresholds, finite isolation, [order-seven bounds](proofs/seven-frontier.md) and parameter dependence |
+| [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Smoothly varying rotations, [rim coding and periodic lifts](proofs/smoothing-rim.md), singular limits and comparison with [sharp disk tests](supercritical-radii.md) |
+| [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Algebraicity of thresholds, [finite frame heights](proofs/critical-depth-height.md), finite isolation, [order-seven bounds](proofs/seven-frontier.md) and parameter dependence |
 | [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Direction 10, analytic continuation along arbitrary complex paths, [scalar residues and jets](proofs/holonomy-residue.md), [word atlases](proofs/holonomy-word-atlas.md), intrinsic chart rings, finite tests and branch detection |
 
 ## Start and refresh
@@ -77,7 +77,7 @@ and all role files leave the choice of model open.
 
 Pursue ten independent, connected tracks.
 
-1. Quasicrystals. Test Hearn’s Penrose observation, Fibonacci dynamics, substitutions, cut-and-project sets, exterior rotations and moving walls.
+1. Quasicrystals. Test Hearn’s Penrose observation in a single point’s interior orbit above the first critical radius, Fibonacci dynamics, substitutions, cut-and-project sets, exterior rotations and moving walls.
 2. Boundary reconstruction. Relate arcs, transported tests, orbit cuts, covering radii and lossless encodings of the plane.
 3. Tensor geometry. Recover intrinsic and disk geometry from correlations. Develop arithmetic tensor geometry and invariants.
 4. Quantum information. Construct quantum and hybrid codes. Prove recovery and capacity bounds under motion, erasure, approximation and noise.

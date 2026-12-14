@@ -117,10 +117,30 @@ For every such width there is a varying seed on $[1,21/20]$ whose
 displacement is at least two. The factor gives all forward
 itineraries. Each twist is injective, while the one-sided shift
 identifies sequences differing only in their first symbol. The
-factor must identify distinct seeds. Period-preserving lifts
-remain open here.
+factor must identify distinct seeds.
 [Crossings and narrow-width limit](proofs/smoothing-horseshoe.md) ·
 [Independent review](proofs/referee-report-entropy-phase.md)
+
+## Two-sided coding and periodic seeds
+
+With positive rotation and the same width bound, the half step $T$ is
+the full turn block about zero followed by $z\mapsto 1-z$. The actual
+word is $T^2$. Write $x_j=(|z_j|^2-1)/h$ for $z_{j+1}=T(z_j)$. The
+compact set of starting points with $|x_j|\le3$ at every integer half
+step is conjugate to the shift on paths with two sign vertices, two
+loops at each vertex and one edge in each direction between them.
+Each legal path determines one trajectory by contraction in the
+scaled squared radii.
+
+In the forward strip survivor, each periodic four-symbol itinerary has
+exactly one periodic lift above the real axis and one below. For every
+$m>0$, the $m$th word iterate fixes exactly $2\cdot4^m$ seeds in this
+survivor, including seeds with shorter periods dividing $m$. For the
+larger two-sided layer, counting paths gives $9^m+1$ fixed seeds and
+entropy $\log 9$ per full word by a written argument. The Lean count
+concerns the strip survivor.
+[Two-sided coding and strip count](proofs/smoothing-rim.md) ·
+[Independent review](proofs/referee-report-rim-depth.md)
 
 ## The hard-disk limit
 
