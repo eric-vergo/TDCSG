@@ -237,6 +237,7 @@ public import TDCSG.Walls.TenFold
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
 public import TDCSG.Walls.SyndromeBall
+public import TDCSG.Walls.TargetTree
 public import TDCSG.Walls.ThreeEdges
 public import TDCSG.Walls.ThreeEdgesTable
 public import TDCSG.Walls.ThreeEdgesTail

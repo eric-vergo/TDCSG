@@ -1129,6 +1129,16 @@ The closed moves work at equality. Strict moves require $r>R$.
 This proves that increasing the depth at the original squared radius
 $3+\varphi+1/100$ can never recover this vertex.
 
+**The same radius works for all 312 prescribed vertices.** In the chart
+$q=\varphi^6x/(1-\zeta)$ take the listed shift-one Penrose targets with
+$13<|q|\le22$. A [rooted tree of paths](proofs/walls-target-tree.md)
+connects them to zero. Its 312 links use 1,694 signed turns in total,
+with at most 12 turns per link. A route from zero may need several
+links. Lean checks that the vertices are distinct, verifies the window
+and annulus conditions and replays every turn. An executable checks
+that the list exhausts the filtered crop. The one vertex $y$ supplies
+the matching lower bound for the entire list under both rim conventions.
+
 The same computation describes a whole neighborhood. Let $v$ have
 cyclotomic coefficients $(-96,11,-68,-46)$, so that $|v|=R$.
 For every complex $h$ of norm at most $1/1000$, the first radius
