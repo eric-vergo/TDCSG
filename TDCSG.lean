@@ -473,4 +473,5 @@ public import TDCSG.Statements
 public import TDCSG.Supercritical
 public import TDCSG.Suspension
 public import TDCSG.Tensor
+public import TDCSG.Tiling
 public import TDCSG.Walls
