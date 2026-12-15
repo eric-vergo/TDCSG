@@ -803,6 +803,26 @@ comes from Descartes' rule after changing the interval to the positive
 half-line.
 [Crossing diagram and exact signs](figures/physics/exceptional-crossings.svg)
 
+**How early can two different principal rows agree?** Write $R_n(x)$
+for the sum of $x^i$ over positive indices coprime to $n$. The
+[sharp threshold](proofs/holonomy-principal-floor.md) is the unique
+$t\in(0,1)$ with
+$$
+\sum_{j\ge 0}t^{2^j}=\frac{t}{1-t^2},
+\qquad 0.758651<t<0.758652.
+$$
+For every $0<x\le t$, one reading determines the prime divisors
+of the level. This includes the endpoint. To see why ties come
+arbitrarily close on the right, compare level two with the product
+of the odd primes through $B$. The former keeps all odd indices.
+The latter keeps exactly the powers of two through $B$, plus a
+tail bounded by $x^{B+1}/(1-x)$. The limit has a crossing at $t$.
+Every finite product is still strictly above the competing row
+there. A separate comparison excludes earlier ties when both
+levels are even or both are odd. This threshold concerns the
+weight of an ordinary generating series.
+
+
 **What does a rational observation tell us about the modulus?** A prime $p$
 divides $N$ exactly when $χ(p)=0$. Thus the real reading determines
 the set of prime divisors of $N$. Conversely, if two levels have the

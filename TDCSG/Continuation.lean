@@ -90,6 +90,7 @@ public import TDCSG.Continuation.PeriodicSeries
 public import TDCSG.Continuation.Polynomial
 public import TDCSG.Continuation.PolynomialCode
 public import TDCSG.Continuation.PolynomialHolonomy
+public import TDCSG.Continuation.PrincipalFloor
 public import TDCSG.Continuation.Radius
 public import TDCSG.Continuation.RadiusEndpoint
 public import TDCSG.Continuation.RadiusLens
