@@ -129,6 +129,7 @@ public import TDCSG.Physics.SingleSeedRhomb
 public import TDCSG.Physics.SingleSwap
 public import TDCSG.Physics.SingleSwapExamples
 public import TDCSG.Physics.SingleSwapRecovery
+public import TDCSG.Physics.SiteDecoder
 public import TDCSG.Physics.SpectralClock
 public import TDCSG.Physics.SpectralRoofApplications
 public import TDCSG.Physics.SpectralSpin
