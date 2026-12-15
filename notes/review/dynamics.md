@@ -190,12 +190,36 @@ onward. The invariant finite-dimensional subspaces of complex $L^2$ then contain
 proves this characterization for every $r>0$ and gives the analogous statement in $L^p$. The Poincaré
 inequality for the two generator differences fails at **every** positive radius, including above $S$,
 via explicit almost-invariant Fibonacci modes. This gives weak mixing without a spectral gap for the
-planar group action. Strong mixing along escaping group elements is a separate unresolved test in the
-reviewed work. It cannot be assessed by choosing long representatives of one group element. [Invariant
+planar group action. [Invariant
 probability](../../TDCSG/Walls/MeasureTransportProbability.lean#L139) · [Weak-mixing
 equivalence](../../TDCSG/Walls/WeakMixing.lean#L189) · [No Poincaré
 inequality](../../TDCSG/Walls/GoldenModesGap.lean#L74) · [Independent
 review](../proofs/referee-report-weak-mixing.md)
+
+### Why strong mixing fails
+
+**Written consequence of an outside theorem.** Take any common positive finite radius and two
+nontrivial disk rotations with distinct centers. Suppose their permutation group is infinite.
+With normalized area on the union, the action cannot be totally ergodic, mildly mixing or strongly
+mixing. The group is countably infinite, the plane regions are standard Borel spaces, and the action
+preserves the probability since each generator rotates its disk and fixes its complement.
+[Tucker-Drob, Theorem 1.4](https://arxiv.org/pdf/1208.0655#page=2) says that if every infinite
+subgroup acted ergodically, the group fixing a point would be the same finite normal subgroup at
+almost every point. Each element would then fix either zero or full area. The left generator fixes
+the part of the right disk outside the left, of strictly positive area, and moves nearly every point
+in the left disk. This contradicts the dichotomy. The argument allows distinct words or even
+distinct permutations to agree almost everywhere. It needs no faithfulness assumption modulo null sets.
+
+There is also a direct check for strong mixing. Let $A$ be the fixed set of the left turn, of
+probability $a$ strictly between zero and one. If that turn has finitely many conjugates, its
+centralizer is infinite and preserves $A$, contrary to mixing. Otherwise take a sequence of distinct
+conjugates. Each fixes a set of probability $a$. Partition the union into finitely many measurable
+cells of probability less than $a$, possible because area has no atoms. The probability that a point
+and its image occupy the same cell is at least $a$ along the sequence. Mixing would force the limit
+to be the sum of the squares of the cell probabilities, strictly less than $a$. Thus at and above
+the fivefold threshold the action gives a concrete example of weak mixing without strong mixing.
+Decay for a particular random walk or along a specified family of words is a different question.
+Neither argument here is a Lean proof of the strong-mixing obstruction.
 
 ## Spectra and the choice of clock
 
