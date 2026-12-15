@@ -461,8 +461,9 @@ that freedom at the original radius too.
 The [unequal-speed theorem](proofs/smoothing-sigmoid-sweep.md) lets
 the points start on different circles. Assume a continuous left profile
 injective at positive radii and a squared-radius logistic right profile.
-Suppose each seed can reach an irrational turn about a centre different
-from its current position. Then one forward word approximates any
+Suppose every point of the plane has a forward word reaching a position
+with an irrational turn about a centre distinct from that position.
+Then one forward word approximates any
 prescribed targets for all distinct inputs simultaneously. Comparing
 decay along two vertical lines in the complex angle shows that the
 only persistent terms from moving points are centered opposite pairs

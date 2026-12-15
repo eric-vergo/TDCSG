@@ -170,7 +170,7 @@ private theorem right_pair (hK : IsClosed K)
       (fun i _ j _ ↦ hv i j) hm hiS hjS ho
 
 /-- A vertical active point can rotate about one while every other coordinate
-stays fixed. All radii and speeds of the other points are allowed. -/
+stays fixed. Points at equal radii must have equal signed speeds. -/
 theorem right_circle_of_sweep (hK : IsClosed K)
     (hL : MapsTo (fun y j ↦ twist 0 f (y j)) K K)
     (hT : MapsTo (fun y j ↦ twist 1 G (y j)) K K)
