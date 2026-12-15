@@ -59,7 +59,13 @@ its opening assignment and older passages that discuss the same claim.
    arbitrarily large disks. [Two indexed charts](../TDCSG/Continuation/ReturnGermLimitFive.lean)
    can identify an exact affine motion with a prescribed slope.
    Check the common erasure after translation and both thresholds.
-   Seek quantitative bounds on separating
+   With [one large noisy crop](proofs/walls-chart-margin.md),
+   inclusion from the larger to the smaller radius gives one
+   exact registration near the proposed shift and bounds the
+   radius gap plus offset error by $C/N$. Keep both radii in
+   a compact interval above the threshold. At four, variations
+   on the scale $1/N^2$ can preserve all five exact crops.
+   Resolve the rate gap. Seek quantitative bounds on separating
    menus, recovery at criticality, recovery without calibration and
    word-depth bounds for finite physical sample coverage.
    Seek isolated seeds, prove their algebraicity
@@ -149,7 +155,13 @@ its opening assignment and older passages that discuss the same claim.
    phase changes the possible rows above the identity while
    preserving splitting. Test normalization on four sites and
    which phase differences can occur on actual disk registers.
-7. **Spectra.** The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
+7. **Spectra.** For a [weighted mask](proofs/walls-mask-power.md)
+   on $m$ distinct sites, the uniform power estimate has exponent
+   $2^{m-1}$. No natural power below $m$ works for all masks.
+   Try to close the gap for three taps. Test a linear estimate
+   for each individual chart at or above the necklace radius
+   by choosing its outermost circular arc.
+   The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
    separates the two metrics. [The active-set test](proofs/physics-lift-span.md)
    decides when one word spans every lift. On seven sites three
    shortest routes can be necessary. [Ten routes](proofs/physics-route-spectrum.md)

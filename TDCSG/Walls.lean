@@ -15,6 +15,7 @@ public import TDCSG.Walls.BranchArc
 public import TDCSG.Walls.BranchExceptions
 public import TDCSG.Walls.BranchRigidity
 public import TDCSG.Walls.BranchSingle
+public import TDCSG.Walls.ChartMargin
 public import TDCSG.Walls.ChordObserverOrbit
 public import TDCSG.Walls.CollectivePhase
 public import TDCSG.Walls.Coset
@@ -122,6 +123,7 @@ public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
 public import TDCSG.Walls.MarkedMean
 public import TDCSG.Walls.MarkerHoldout
+public import TDCSG.Walls.MaskPower
 public import TDCSG.Walls.MaskSpectrum
 public import TDCSG.Walls.MarkerAnnuli
 public import TDCSG.Walls.MatchingCode
