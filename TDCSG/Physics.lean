@@ -91,6 +91,7 @@ public import TDCSG.Physics.PairedLossRecovery
 public import TDCSG.Physics.ParkedSpin
 public import TDCSG.Physics.PhaseCode
 public import TDCSG.Physics.PhaseCompressionBasic
+public import TDCSG.Physics.PhaseFibre
 public import TDCSG.Physics.PhaseSector
 public import TDCSG.Physics.PrimeEntropy
 public import TDCSG.Physics.PrimeModes

@@ -142,9 +142,13 @@ its opening assignment and older passages that discuss the same claim.
    two cycles, any additional cycles are allowed. With [all permutations](proofs/physics-spin-symmetric.md)
    on at least two sites, splitting requires exactly a proper
    even-length turn and either an odd-length turn or odd register
-   size. Determine every attainable phase over a given permutation.
-   Compare the two overlapping four-cycles on five sites before and
-   after reversing just the second position cycle at fixed phase.
+   size. [All phase rows](proofs/physics-phase-fibre.md) can be
+   tested using ratios and an abelian subgroup of triples when
+   there are at least five sites or a proper even turn. On five
+   sites, reversing one of two overlapping four-cycles at fixed
+   phase changes the possible rows above the identity while
+   preserving splitting. Test normalization on four sites and
+   which phase differences can occur on actual disk registers.
 7. **Spectra.** The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
    separates the two metrics. [The active-set test](proofs/physics-lift-span.md)
    decides when one word spans every lift. On seven sites three
