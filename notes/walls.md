@@ -1159,6 +1159,60 @@ Only at $h=0$ does the stated path end at zero. The calculation
 concerns the specified chart and selected vertex in one fivefold
 system. The seed and registration of Hearn’s photograph remain open.
 
+### How many sites certify a lower bound?
+
+For order $n>0$, let $D(x,y)$ be the infimum of the radii of
+words carrying $x$ to $y$, allowing infinity. A finite set containing
+$x$ and excluding $y$ certifies $D(x,y)\ge r$ if every turn costing
+strictly less than $r$ stays inside the set. For $r>0$ the
+[smallest possible certificate](proofs/walls-finite-cut.md)
+is the strict orbit of $x$. This explains why an infinite closed
+orbit at the threshold can still admit a finite proof of optimality.
+
+Suppose an infinite orbit exists at some radius and let $T(x)$ be
+the first such radius for the seed $x$. The [best lower bound](../TDCSG/Walls/FiniteCutValue.lean)
+obtainable as a supremum with $x$ as source is $\min(D(x,y),T(x))$.
+Allowing either orientation raises it to
+$$
+\min\{D(x,y),\max(T(x),T(y))\}.
+$$
+A strict gap occurs exactly when both orbits are infinite at some
+radius and remain separate at a larger one. Even when the supremum
+agrees with $D(x,y)$, the [number of sites](../TDCSG/Walls/FiniteCutBudget.lean)
+needed for successively better bounds can be unbounded.
+
+At order five and $S=2\sqrt{4-\sqrt5}$, every pair with $D(x,y)=S$
+has a realizing word and a certificate on at most **eight sites**.
+One exit from the two pentagons requires all eight sites on one
+side and admits no finite certificate on the other. For $D(x,y)>S$
+finite, **one site** suffices. In that case at least one endpoint
+lies outside both open disks at the optimal radius.
+[Sharp bounds](../TDCSG/Walls/FiniteCutUpper.lean)
+
+Three other examples show where the hypotheses matter.
+
+* At the [first fivefold critical radius](../TDCSG/Walls/FiniteCut.lean)
+  there are boundary points joined at that price whose strict
+  orbits are both infinite and disjoint. A finite set proves every
+  positive smaller bound. None proves the sharp one in either direction.
+* In the [moving forty-point example](../TDCSG/Walls/FiniteCut.lean)
+  above, the best bound from $\zeta^4h$ alone is at most
+  $\sqrt{3+\varphi}+|h|$, strictly below $r(h)$. From $y+h$
+  the least certificate at $r(h)$ has exactly forty sites.
+* [At order ten](../TDCSG/Walls/FiniteCutTen.lean), above the
+  overlap threshold $U_{10}$ the sharp uniform bound is ten sites
+  for $r<2$ and one site for $r\ge2$. At $U_{10}$ itself the
+  optimal word still exists, and any uniform bound needs at least
+  ten sites. A matching upper bound there remains open.
+
+There is an equivalent dynamical question at order five. Do finite
+certificates give the correct supremum for every pair related by an
+unrestricted word? By the [zero-approach theorem](../TDCSG/Walls/FiniteCutZero.lean)
+this holds exactly when the following statement holds. If a seed has
+infinite closed orbit at $r$, then for every $s>r$ its strict orbit at
+$s$ comes arbitrarily close to zero. The equivalence is proved. The
+universal assertion remains open.
+
 ### The cost of walking between neighbours
 
 Consider chart steps $q\mapsto q+2\zeta^k$ for $0\le k<5$ with

@@ -52,6 +52,7 @@ public import TDCSG.Walls.ErasureDecoderBound
 public import TDCSG.Walls.ErasureDecoderState
 public import TDCSG.Walls.Escape
 public import TDCSG.Walls.EvenMarkersOrbit
+public import TDCSG.Walls.FiniteCut
 public import TDCSG.Walls.FiniteErrors
 public import TDCSG.Walls.FiniteErrorsGeometry
 public import TDCSG.Walls.FoldCode
