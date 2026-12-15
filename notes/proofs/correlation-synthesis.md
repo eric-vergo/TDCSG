@@ -524,6 +524,20 @@ The proofs isolate three questions with different data requirements.
 
 ## Verification
 
+The [independent review](referee-report-correlation-synthesis.md)
+covers the [library results](correlation-synthesis-roots.txt) and
+[downstream checks](correlation-synthesis-scripts.txt).
+Two of the checks connect the experiments directly.
+For an anchored occupied pattern that fits at $s<r$, with $r$ above
+the first fivefold threshold,
+[`placement_lower_bound`](../../scripts/ChartPatchReview.lean) gives
+the lower bound $((r-s)/(r+1))^2$ for its window fraction.
+For a pair with a weight-zero offset,
+[`uniform_pair_read`](../../scripts/CorrelationSynthesisReview.lean)
+identifies the limiting pair frequency with a two-site reading for
+the uniform distribution on the anchor window. This calibration
+fixes the distribution. A freely chosen encoder need not have it.
+
 The stride declarations are in
 `TDCSG.Continuation.Mahler.Poles.Stride`. Both scripts import `TDCSG`.
 The first checks good and bad strides, the rank bound and sharpness.
