@@ -9,6 +9,8 @@ theorem TDCSG.CriticalRadius.criticalRadius_five : criticalRadius 5 = √(3 + φ
 
 [Read the illustrated proof](https://eric-vergo.github.io/TDCSG/) · [Read the challenge statement](Comparator/FiveDisk/Challenge.lean) · [Inspect the Lean proof](TDCSG/CriticalRadius/Five.lean) · [Check the published revision](https://eric-vergo.github.io/TDCSG/verification.json)
 
+[Read the project-wide mathematics review](notes/mathematics-review.md) for the main results, connections to other fields, independent checks and open questions.
+
 Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. The formal proof establishes this qualitative classification. The written proof also bounds the growth of the conjugate translations as the threshold approaches. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
 
 R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. Lean proves all four equalities. The critical radii for orders 8, 10 and 12 are √(10−5√2), √(4−φ) and √(40−22√3), respectively. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
