@@ -112,5 +112,7 @@ Run `lake build TDCSG.Walls.StarModelControls` and
 [public checks](../../scripts/StarModel.lean), including a finite
 seed at six. The test concerns a specified internal observation.
 It leaves Hearn's original seed, sampling and tile selection open.
-A next test is whether every exceptional chart admits a unique pair,
-or some require a larger occupied pattern.
+In the [three-site example](walls-star-triangle.md), every occupied
+pair repeats with bounded gaps and one triangle occurs only once.
+The least witness size there is three. A uniform bound on witness
+size over all exceptional charts remains open.

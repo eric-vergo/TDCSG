@@ -49,8 +49,9 @@ may use an unrelated infinite seed and index.
   This compares one crop to the entire competing chart.
 * **Noise.** Suppose two nonempty photographs of radius $N$ both
   fit the same nonempty bounded set $D$ to Hausdorff error $\epsilon$
-  in squared distances. In each direction every number has distance
-  at most $\epsilon$ from the other set. Then
+  in squared distances. For every number in either set, the
+  infimum of its distances to the other set is at most $\epsilon$.
+  The observation $D$ need not be closed. Then
   $$
   2\epsilon(1+\max(r,s))^2<5\quad\Longrightarrow\quad |s-r|\le C/N.
   $$
@@ -93,7 +94,8 @@ The [cyclotomic norm](../../TDCSG/Walls/GoldenPairBasic.lean) gives
 a lower bound of one for arbitrary labels. Sum zero allows division
 by $\zeta-1$ via the geometric sums for $\zeta^k-1$. Restoring the
 two squared chord factors multiplies the bound by
-$(3-\varphi)(2+\varphi)=5$. An adjacent root and zero attain it.
+$(3-\varphi)(2+\varphi)=5$. The labels $a=e_0-e_1$ and $b=0$
+attain the bound since $P(a)$ is the difference of adjacent roots.
 
 A physical displacement between chart points is $2P(a)$ for a
 difference label $a$. Its norm is at most $2(1+s)$ at radii through
@@ -165,6 +167,31 @@ Two [Lean controls](../../scripts/StarMeter.lean) show what is lost.
    even perfect distance data cannot determine repetition. The
    [exceptional radii](walls-star-exception.md) are countable and dense
    above $R$, with $r^2$ and every witnessing seed in $\mathbb Q(\zeta)$.
+
+The [independent controls](../../scripts/StarInverseReview.lean)
+sharpen both conclusions.
+
+* Under the noise inequality above, two compatible photographs have
+  **identical exact squared-distance sets**. Any matched pair of
+  unequal readings would violate the arithmetic gap. This recovers
+  the underlying set even though the disk radius can remain ambiguous.
+* At the three-site minimum, even retaining all directed differences
+  $S-S$ loses the triangle. Each of the five charts of a suitable
+  repetitive seed has the same differences as the exceptional chart
+  and contains no translate of its triangle.
+* For every sufficiently large $N$, keep the exceptional seed and
+  **all five** radius-$N$ crops about zero. They include the triangle
+  in chart zero. There exists a larger radius $s=s(N)$ giving those
+  exact crops at the same seed, with all five charts repetitive and a
+  strictly larger set of persistent squared distances in chart zero.
+
+![The pair from 0 to −5 in internal space corresponds to the two opposite disk tips.](../figures/physics/fivefold-pair.svg)
+
+![The triangle has twelve further copies of side AB in the crop. Three rim contacts force the full triangle to occur only once.](../figures/physics/fivefold-triangle.svg)
+
+The [two plates](inverse-plates.md) show complete internal crops of
+radius ten at left and the corresponding physical constraints at
+right. The uniqueness claims apply to the entire charts.
 
 ## Arithmetic dimension and the cost of one more observation
 

@@ -924,10 +924,12 @@ m(A)=\min_{p\in\mathbb C}\max_{a\in A}T(p+2P(a)).
 $$
 [The exceptional radii](proofs/walls-star-exception.md) are
 **exactly** these minima above $R$. Below a minimum the pattern
-cannot occur. At the minimum every occurrence has to include a
-contact, so each chart contains only finitely many occurrences.
-Some chart contains at least one. Above the minimum there is a
-strict placement, hence bounded gaps in every eligible chart.
+cannot occur. Suppose $m(A)>R$. At $m(A)$ each occurrence needs
+a contact, so each chart contains only finitely many occurrences
+and some chart contains at least one. At any $r>m(A)$ a strict
+placement gives bounded gaps in every eligible chart.
+The endpoint matters. At $R$ the [zero-seed test](../scripts/StarInverseReview.lean)
+exhibits infinitely many threshold contacts in one chart.
 
 Every exceptional chart has $x,r^2\in\mathbb Q(\zeta)$.
 To see the arithmetic restriction, choose finite disk tests that
@@ -974,6 +976,12 @@ noninteger. This rules out every pair. At this radius any two
 occupied sites have copies with bounded gaps in every eligible
 chart. [Three sites are necessary and sufficient](../scripts/StarTriangle.lean)
 to witness this particular threshold.
+
+The [paired diagrams](proofs/inverse-plates.md) compare the unique
+pair at four with this triangle. Even [all directed displacements](../scripts/StarInverseReview.lean)
+can agree with those of a repetitive chart missing the triangle.
+The [inverse problem](proofs/inverse-synthesis.md) explains what
+survives if we also forget directions.
 
 ### Reading the radius without labels or directions
 
