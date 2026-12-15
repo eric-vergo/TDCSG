@@ -125,8 +125,10 @@ at the revision specified by
 For 0 ≤ r < R = √(3+φ), Lean also proves the recurrence estimate of Lemma 4
 (`TDCSG.Five.exists_fib_isGoodLevel`). A single Fibonacci number N ≤ 16√5/(R² − r²)
 works for every window center and coordinate. Every block of N levels contains a good level.
-The explicit orbit bound and the O(1/(R² − r²)) growth bound on the Galois conjugates of
-the translations are written results only.
+With that same N, `TDCSG.Five.exists_fib_encard_orbit_le` bounds the absolute value of
+every reachable label coordinate by N + 3 and every orbit size by 1 + 10(2N + 7)⁵.
+The O(1/(R² − r²)) growth bound on the Galois conjugates of the translations has a written
+proof only.
 
 ### Other results proved in Lean
 

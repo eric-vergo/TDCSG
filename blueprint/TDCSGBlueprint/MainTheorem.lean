@@ -63,4 +63,5 @@ confinement and the group”, evaluates this as $`M\le16\sqrt5/\delta`, where
 $`\delta=R^2-r^2`. This $`M` plays the role of $`2K+1` for the recurrence bound $`K` of
 Chapter 6. By the paragraph “Orbits are uniformly bounded” of Section 4, every orbit then has at
 most $`1+10(2M+7)^5` points. Lean proves the explicit recurrence estimate
-(`TDCSG.Five.exists_fib_isGoodLevel`). The explicit orbit bound has a written proof only.
+(`TDCSG.Five.exists_fib_isGoodLevel`) and the orbit bound for the same block size
+(`TDCSG.Five.exists_fib_encard_orbit_le`).

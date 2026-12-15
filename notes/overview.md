@@ -105,7 +105,8 @@ Details in [`arithmetic.md`](arithmetic.md).
   [`open-problem-critical-radius.md`](open-problem-critical-radius.md) §2). For n = 5 and 0 ≤ r < √(3+φ)
   the written fivefold proof bounds them explicitly: |σ(t)| ≤ 10N + 32 with σ: ζ ↦ ζ² and
   N ≤ 16√5/(3 + φ − r²) ([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
-  §4). Lean proves the bound on N (`TDCSG.Five.exists_fib_isGoodLevel`). The conjugate
+  §4). Lean proves the bound on N (`TDCSG.Five.exists_fib_isGoodLevel`). It also proves the corresponding
+  orbit size bound 1 + 10(2N + 7)⁵ (`TDCSG.Five.exists_fib_encard_orbit_le`). The conjugate
   estimate has a written proof only. The engine prints the exact conjugates of every orbit point
   with `orbit --format lines --conj-points` ([`engine.md`](engine.md)).
 - **The omitted half of Theorem 1** [proved]. If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the ambient group is

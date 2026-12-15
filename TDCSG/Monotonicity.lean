@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude
+Authors: Eric Vergo, Claude, OpenAI GPT-6.3 Astra
 -/
 module
 
@@ -54,16 +54,23 @@ theorem finite_of_encard_orbit_le {n₁ n₂ : ℕ} {r₁ r₂ : ℝ} (N : ℕ)
     rw [mulAction_orbit_eq]
     exact h p
 
+/-- An orbit covered by its seed and the image of a set has at most one more element than
+the set. The map need not be injective. -/
+theorem encard_orbit_le_of_subset_insert_image {n₁ n₂ : ℕ} {r₁ r₂ : ℝ} {ι : Type*} {T : Set ι}
+    {p : ℂ} {f : ι → ℂ} (h : orbit n₁ n₂ r₁ r₂ p ⊆ insert p (f '' T)) :
+    (orbit n₁ n₂ r₁ r₂ p).encard ≤ T.encard + 1 := calc
+  _ ≤ (insert p (f '' T)).encard := Set.encard_le_encard h
+  _ ≤ (f '' T).encard + 1 := Set.encard_insert_le _ _
+  _ ≤ T.encard + 1 := by gcongr; exact Set.encard_image_le _ _
+
 /-- The two-disk group is finite if every orbit consists of its base point and images of one
 fixed finite set `T`, under a map that may depend on the base point. -/
 theorem finite_of_orbit_subset_insert_image {n₁ n₂ : ℕ} {r₁ r₂ : ℝ} {ι : Type*} {T : Set ι}
     (hT : T.Finite) (f : ℂ → ι → ℂ) (h : ∀ p, orbit n₁ n₂ r₁ r₂ p ⊆ insert p (f p '' T)) :
     Finite (GG n₁ n₂ r₁ r₂) :=
-  finite_of_encard_orbit_le (T.ncard + 1) fun p ↦ calc
-    _ ≤ (insert p (f p '' T)).encard := Set.encard_le_encard (h p)
-    _ ≤ (f p '' T).encard + 1 := Set.encard_insert_le _ _
-    _ ≤ T.encard + 1 := by gcongr; exact Set.encard_image_le _ _
-    _ = ((T.ncard + 1 : ℕ) : ℕ∞) := by rw [← hT.cast_ncard_eq]; push_cast; rfl
+  finite_of_encard_orbit_le (T.ncard + 1) fun p ↦ by
+    rw [Nat.cast_add, Nat.cast_one, hT.cast_ncard_eq]
+    exact encard_orbit_le_of_subset_insert_image (h p)
 
 /-- A finite group has orbits of size at most its order. -/
 theorem encard_orbit_le_card (n₁ n₂ : ℕ) (r₁ r₂ : ℝ) [Finite (GG n₁ n₂ r₁ r₂)] (p : ℂ) :

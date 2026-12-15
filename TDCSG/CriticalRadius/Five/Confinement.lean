@@ -1,10 +1,11 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 module
 
-public import TDCSG.CriticalRadius.Five.Levels
+public import Mathlib.Data.Int.Interval
+public import TDCSG.CriticalRadius.Five.Fibonacci
 public import TDCSG.DiskUnion
 public import TDCSG.ForMathlib.SimpleGraph
 
@@ -25,6 +26,8 @@ words and walks every orbit consists of its base point and the images of one fin
 * `TDCSG.Five.leaf_of_crossing`: an edge that crosses a good level has a leaf end.
 * `TDCSG.Five.exists_abs_le_of_centerReach`: below the critical radius, the reachable labels lie
   in a box independent of the window centre.
+* `TDCSG.Five.exists_fib_encard_orbit_le`: explicit simultaneous bounds on return times,
+  reachable labels and orbit sizes.
 * `TDCSG.Five.finite_GG_of_lt`: below the critical radius, `GG 5 5 r r` is finite.
 -/
 
@@ -97,22 +100,19 @@ theorem leaf_of_crossing (hr : 0 ≤ r) (hc : r < √(3 + φ)) {j : Fin 5} {lo h
     obtain ⟨rfl, hm⟩ := isGoodLevel_of_crossing hlo hhi (iff_of_false hb (not_not_intro ha))
     exact (leaf_of_isGoodLevel hr hc he hm).symm
 
-/-- **Paths stay in a box.** Below the critical radius there is a bound `N` such that, for every
-window centre `x`, every label reachable in the centre graph has coordinates of absolute value
-at most `N`. -/
-theorem exists_abs_le_of_centerReach (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
-    ∃ N : ℕ, ∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ j, |n j| ≤ N := by
-  obtain ⟨K, hK⟩ := exists_isGoodLevel hr hc
-  refine ⟨2 * K + 4, fun x n ⟨s, hs, hp⟩ j ↦ ?_⟩
-  obtain ⟨i, hi, hlo⟩ := hK x j (-K - 3)
-  obtain ⟨i', hi', hhi⟩ := hK x j (K + 3)
-  rw [abs_le] at hi hi'
+/-- Two good cuts enclosing the starting labels and their neighbours keep every reachable
+coordinate within one step of the slab. -/
+private theorem abs_le_of_good_cuts (hr : 0 ≤ r) (hc : r < √(3 + φ)) {n : Label}
+    (hn : CenterReach r x n) {j : Fin 5} {lo hi : ℤ} (hlo : IsGoodLevel r x j lo)
+    (hhi : IsGoodLevel r x j hi) (hl : lo < -2) (hu : 2 < hi) {M : ℤ}
+    (hlM : -M ≤ lo) (huM : hi + 1 ≤ M) : |n j| ≤ M := by
+  obtain ⟨s, hs, hp⟩ := hn
   have hsj : 0 ≤ s j ∧ s j ≤ 1 := by
     rcases hs with rfl | rfl
     · simp
     · rw [basis_apply]
       split_ifs <;> simp
-  let S : Set Label := {v | -K - 3 + i < v j ∧ v j ≤ K + 3 + i'}
+  let S : Set Label := {v | lo < v j ∧ v j ≤ hi}
   have hstart : (centerGraph r x).neighborSet s ⊆ S := fun y he ↦ by
     have := abs_le.1 (abs_sub_le_one_of_adj he j)
     simp only [S, Set.mem_ofPred_eq]
@@ -121,14 +121,82 @@ theorem exists_abs_le_of_centerReach (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
     simp only [S, Set.mem_ofPred_eq]
     omega
   rw [abs_le]
-  push_cast
   rcases hp.mem_or_exists_adj_of_leaf hs' hstart
-      (fun a b ha hb hab ↦ leaf_of_crossing hr hc hlo hhi ha hb hab) with hn | ⟨v, hv, he⟩
-  · simp only [S, Set.mem_ofPred_eq] at hn
+      (fun a b ha hb hab ↦ leaf_of_crossing hr hc hlo hhi ha hb hab) with hinside | ⟨v, hv, he⟩
+  · simp only [S, Set.mem_ofPred_eq] at hinside
     omega
   · have := abs_le.1 (abs_sub_le_one_of_adj he j)
     simp only [S, Set.mem_ofPred_eq] at hv
     omega
+
+/-- **Paths stay in a box.** Below the critical radius there is a bound `N` such that, for every
+window centre `x`, every label reachable in the centre graph has coordinates of absolute value
+at most `N`. -/
+theorem exists_abs_le_of_centerReach (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
+    ∃ N : ℕ, ∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ j, |n j| ≤ N := by
+  obtain ⟨K, hK⟩ := exists_isGoodLevel hr hc
+  refine ⟨2 * K + 4, fun x n hn j ↦ ?_⟩
+  obtain ⟨i, hi, hlo⟩ := hK x j (-K - 3)
+  obtain ⟨i', hi', hhi⟩ := hK x j (K + 3)
+  rw [abs_le] at hi hi'
+  apply abs_le_of_good_cuts hr hc hn hlo hhi <;> omega
+
+/-- A box of radius `N` provides at most `10 (2N+1)⁵` choices of centre, direction and label. -/
+private theorem encard_triples_le (N : ℕ) :
+    (({leftCenter, rightCenter} : Set ℂ) ×ˢ (Set.univ : Set (Fin 5)) ×ˢ
+      (Set.pi Set.univ fun _ : Fin 5 ↦ Set.Icc (-(N : ℤ)) N)).encard ≤
+        ↑(10 * (2 * N + 1) ^ 5 : ℕ) := by
+  have h : (Set.Icc (-(N : ℤ)) N).encard = ↑(2 * N + 1 : ℕ) := by
+    rw [← Finset.coe_Icc, Set.encard_coe_eq_coe_finsetCard, Int.card_Icc]
+    congr 1
+    omega
+  rw [Set.encard_prod, Set.encard_prod, Set.encard_pi_eq_prod_encard]
+  have hc : ({leftCenter, rightCenter} : Set ℂ).encard ≤ 2 := by
+    simpa [one_add_one_eq_two] using Set.encard_insert_le ({rightCenter} : Set ℂ) leftCenter
+  simp only [h, Finset.prod_const, Finset.card_univ, Fintype.card_fin, Set.encard_univ,
+    ENat.card_eq_coe_fintype_card]
+  push_cast
+  refine (mul_le_mul_left hc _).trans_eq ?_
+  rw [← mul_assoc]
+  norm_num
+
+/-- A uniform bound on the coordinates of reachable labels bounds each orbit, including
+the singleton orbits outside both disks. -/
+theorem encard_orbit_le_of_centerReach (N : ℕ)
+    (hN : ∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ j, |n j| ≤ N) (z : ℂ) :
+    (orbit 5 5 r r z).encard ≤ ↑(1 + 10 * (2 * N + 1) ^ 5 : ℕ) := by
+  let box : Set Label := Set.pi Set.univ fun _ ↦ Set.Icc (-(N : ℤ)) N
+  let T : Set (ℂ × Fin 5 × Label) := ({leftCenter, rightCenter} : Set ℂ) ×ˢ Set.univ ×ˢ box
+  let f := fun q : ℂ × Fin 5 × Label ↦ q.1 + 2 * ((z + 1) / 2 - proj q.2.2) / dir q.2.1
+  rw [Nat.add_comm, Nat.cast_add, Nat.cast_one]
+  refine (encard_orbit_le_of_subset_insert_image (T := T) (f := f) ?_).trans
+    (add_le_add_left (encard_triples_le N) _)
+  rintro y ⟨g, hg, rfl⟩
+  by_cases hz : z ∈ diskUnion r r
+  · obtain ⟨c, hc', j, n, hn, hy⟩ :=
+      exists_centerReach_of_mem_orbit ⟨g, hg, rfl⟩ (apply_mem_diskUnion hg hz)
+    exact .inr ⟨(c, j, n), ⟨hc', Set.mem_univ _, fun k _ ↦ abs_le.1 (hN _ n hn k)⟩, hy.symm⟩
+  · exact .inl (apply_eq_of_notMem_diskUnion hg hz)
+
+/-- One Fibonacci block size works for every window centre, coordinate and seed. It bounds
+gaps between good levels, the coordinates of reachable labels up to three extra steps,
+and the cardinality of every orbit by the explicit polynomial of the pentagrid proof. -/
+theorem exists_fib_encard_orbit_le (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
+    ∃ k : ℕ, 3 ≤ k ∧ 0 < Nat.fib k ∧
+      (Nat.fib k : ℝ) ≤ 16 * √5 / (3 + φ - r ^ 2) ∧
+      (∀ (x : ℂ) (j : Fin 5) (z : ℤ), ∃ i : ℕ, i < Nat.fib k ∧ IsGoodLevel r x j (z + i)) ∧
+      (∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ j, |n j| ≤ (Nat.fib k : ℤ) + 3) ∧
+      ∀ z : ℂ, (TDCSG.orbit 5 5 r r z).encard ≤
+        ↑(1 + 10 * (2 * Nat.fib k + 7) ^ 5 : ℕ) := by
+  obtain ⟨k, hk, hp, hsize, hblocks⟩ := exists_fib_isGoodLevel hr hc
+  have hbox (x : ℂ) (n : Label) (hn : CenterReach r x n) (j : Fin 5) :
+      |n j| ≤ (Nat.fib k : ℤ) + 3 := by
+    obtain ⟨i, hi, hlo⟩ := hblocks x j (-(Nat.fib k : ℤ) - 2)
+    obtain ⟨i', hi', hhi⟩ := hblocks x j 3
+    apply abs_le_of_good_cuts hr hc hn hlo hhi <;> omega
+  refine ⟨k, hk, hp, hsize, hblocks, hbox, fun z ↦ ?_⟩
+  rw [show 2 * Nat.fib k + 7 = 2 * (Nat.fib k + 3) + 1 by omega]
+  exact encard_orbit_le_of_centerReach _ (by simpa using hbox) z
 
 /-- **Finiteness below the threshold.** For every `r < √(3 + φ)` the group `GG 5 5 r r` is
 finite. -/
@@ -136,18 +204,7 @@ theorem finite_GG_of_lt (hc : r < √(3 + φ)) : Finite (GG 5 5 r r) := by
   rcases lt_or_ge r 0 with hr | hr
   · exact finite_GG_of_lt_one 5 (by linarith)
   obtain ⟨N, hN⟩ := exists_abs_le_of_centerReach hr hc
-  let box : Set Label := Set.pi Set.univ fun _ ↦ Set.Icc (-(N : ℤ)) N
-  let T : Set (ℂ × Fin 5 × Label) := ({leftCenter, rightCenter} : Set ℂ) ×ˢ Set.univ ×ˢ box
-  have hT : T.Finite := ((Set.finite_singleton _).insert _).prod
-    (Set.finite_univ.prod (Set.Finite.pi fun _ ↦ Set.finite_Icc _ _))
-  refine finite_of_orbit_subset_insert_image hT
-    (fun z q ↦ q.1 + 2 * ((z + 1) / 2 - proj q.2.2) / dir q.2.1) fun z ↦ ?_
-  rintro y ⟨g, hg, rfl⟩
-  by_cases hz : z ∈ diskUnion r r
-  · obtain ⟨c, hc', j, n, hn, hy⟩ :=
-      exists_centerReach_of_mem_orbit ⟨g, hg, rfl⟩ (apply_mem_diskUnion hg hz)
-    exact .inr ⟨(c, j, n), ⟨hc', Set.mem_univ _, fun k _ ↦ abs_le.1 (hN _ n hn k)⟩, hy.symm⟩
-  · exact .inl (apply_eq_of_notMem_diskUnion hg hz)
+  exact finite_of_encard_orbit_le _ (encard_orbit_le_of_centerReach N hN)
 
 end TDCSG.Five
 
