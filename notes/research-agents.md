@@ -2,18 +2,163 @@
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../LICENSE)
 
-The eleven project roles in `.codex/agents/` cover ten specialist directions
-and cross-topic generalist work. File names follow the pattern
-`tdcsg_generalist.toml`. Every role can author work or independently review
-another author’s result.
-The coordinator chooses the model for each assignment and owns
-the research cycle, integration and publication.
+The [twelve roles](../.codex/agents/) comprise nine active specialists,
+two reserve specialists and one generalist. The coordinator chooses the
+model for each assignment and owns dispatch, integration and publication.
+Keep the direction numbers stable across papers, reviews and launch records.
+The [mathematics review](mathematics-review.md) describes the results
+through the ten-direction checkpoint and the separate local checks.
 
-**Work in Lean first.** After reading the relevant definitions, typecheck
-the target statements, then prove and test them before writing prose.
-Start an independent review with the Lean artifacts too.
+**Work in Lean first.** After targeted reading, state the question on the
+actual definitions, check the hypotheses are realizable and test
+counterexamples before attempting a proof. Review the built artifact
+before reading its report.
 
-## Current tests for the ten directions
+## Choose a role
+
+Use the [questions after the experiments](physics-directions.md) for the
+controls and [proof index](#proof-index) for supporting results. Give each
+active direction one turn per authorized cycle.
+
+| ID | Active specialist | Decisive test |
+|---|---|---|
+| 1 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | Fix the calibration and edge rule first. Distinguish locally identical candidates by legal transport or exhibit a collision. Supply geometry to 11. |
+| 2 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | Recover registration and radius from a noisy or erased crop. Find the least extra occurrence record that detects zero-frequency exceptions. |
+| 3 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Identify the supplied coordinates and labels. Test simultaneous rank recovery on actual disk cuts against a crossing-cut obstruction. |
+| 4 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | Specify the loss channel, decoder and capacity for one fixed encoder. Test coherence as well as diagonal probabilities on the families from 11. |
+| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Use harmonic analysis for sparse recovery. Decide whether three arbitrarily placed taps need power three or four in the uniform inverse estimate. |
+| 8 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Bound the shortest shared forward word for simultaneous control. Start with two nearby seeds and separated targets, varying precision and width. |
+| 9 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Test a finite affine return certificate at the actual first radius, or obstruct it. Use seven and mixed orders to check the mechanism. |
+| 10 | [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Bound the samples and precision needed to detect a branch or recover sparse Mahler data. Construct blind sampling patterns. |
+| 11 | [tdcsg_tiling_qecc](../.codex/agents/tdcsg_tiling_qecc.toml) | Construct tiling-derived quantum codes or prove an obstruction. Compare orders, bounded defects and connected versus scattered erasures at matched resources. |
+
+**Targeted consultation and independent review only.** Both reserve roles
+may review another author's work. Neither gets a turn or reactivates
+automatically. Assign a specific mathematical question under the named owner.
+
+- **5** [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) assists
+  3 on geometry from specified observables and 4 on complementary regions
+  and recoverable operator algebras.
+- **6** [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) assists 4 on spin,
+  fermions and parity constraints and 8 on mixing and dynamics.
+
+[tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) handles
+foundations, cross-topic work, synthesis and independent review outside
+the specialist rotation.
+
+### A shared fivefold test
+
+Pair [two proposed tests](physics-directions.md#11-which-erasures-can-a-tiling-code-survive).
+For a nontrivial exact quantum code supported on binary rows $F$, test
+$d\le\operatorname{VCdim}(F)$ in Lean, where $d$ is the smallest size
+of an uncorrectable known erasure. Then test the conjectural cap of seven
+on that dimension for a single registered fivefold occupation window at
+fixed $r\ge 2\sqrt{4-\sqrt5}$. The proposed count uses at most $2m$
+circles for $m$ sites. On eight sites it must give fewer than 256
+patterns **including boundary ties**.
+
+Pair the bound with a concrete code or obstruction on the same support.
+Hold the encoder and loss budget fixed and compare connected
+spatial losses with scattered ones. A bound on arbitrary erasures alone
+leaves the connected case open. Direction 1 supplies legal geometry and
+transport, 11 the support family and erasure shapes, and 4 the channel,
+decoder and capacity checks. Keep lattice and cut-and-project examples
+separate. Use exterior motion as a control.
+
+## Start and refresh
+
+In a fresh trusted project session with a role selector, request a role by
+name, for example “Use tdcsg_algebraicity to review the split-chord
+hypotheses.” Select its name as the agent type and choose the model
+separately. See the [subagent configuration guide](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+If the launcher lacks a role selector, pass the entire `developer_instructions`
+field as the brief or direct the assignee to read that exact TOML before
+starting. Give the question, allowed paths, expected evidence and whether
+the assignment is authorship or independent review.
+
+Every role begins from the assigned checkout and consults
+`notes/research-brief.md`, `notes/research-map.md` and `notes/agent-ledger.md`
+when present. Keep all three local and untracked. Use the
+actual Lean definitions and declarations even when the local notes are
+absent. After gathering targeted context, stage compact, nonvacuous
+statements on those definitions in Lean. Test examples, counterexamples
+and finite certificates there, then prove and build. Check fresh
+downstream examples through public imports and inspect axioms before
+writing a short article or report that names the verified declarations
+and any remaining gaps. Use Mathlib style and project attribution.
+Use no `sorry`, `native_decide` or new axioms. Check the literature and
+prove required external results in Lean. Distinguish checked declarations,
+written arguments, executable evidence and proposals.
+
+An independent reviewer starts with the actual definitions, theorem types,
+hypotheses and proofs. Rebuild and run fresh downstream checks before
+consulting the report. When a result changes a role's scope, refresh its
+versioned briefing and affected cross-references. Check TOML parsing,
+role names and links, then have another agent test discovery and an
+assignment against the actual project.
+
+For a cross-topic example, use the [one-flag construction](proofs/physics-pulse.md)
+and its [independent review](proofs/referee-report-pulse.md). The generalist
+checks the literal disk placements and delay reference. The spectra and
+continuation roles can then check how the measured coefficients enter
+the signed interpolation, periodic germ and two Mellin evaluations.
+
+## Synthesize across tracks
+
+For each turn record an incoming idea, an outgoing idea, the remaining
+obstacle and a test. Have `tdcsg_generalist` compare three questions.
+Use the [finite observations](../scripts/StarMeter.lean) and
+[direct examples](../scripts/Resolution.lean) to separate
+the data available to the observer from the cost of producing them.
+
+- **Arithmetic dimension.** A rational principal reading fixes prime
+  support. Compare the residue counts at fixed level, fixed reading and
+  fixed field degree in [the arithmetic tests](proofs/separation-synthesis.md#the-level-the-field-and-the-residue-count).
+  Orders five and twelve both have endpoint
+  exponent two. The golden mechanical slope belongs to the rotation
+  field at five only. Compare field membership in §9, supported torsion
+  in §3 and the norm gap in §10. State the arithmetic data each test
+  needs. [Arithmetic comparison](proofs/transport-synthesis.md#arithmetic-and-the-resources-counted)
+- **Resource costs.** Compare the cost of moving all probes with one word
+  per target assignment with the shared-registration cost in §7 and the two
+  cuts of one encoder in §4. Count signed blocks, probes, acquisitions
+  and logical dimensions separately. [Common-word bounds](proofs/registered-synthesis.md#how-many-targets-can-one-word-serve)
+- **Symbolic reconstruction.** Compare the marked keys and full bare
+  words in §1 with the pooled outputs studied under 4 with 5. In §§2 and 8 compare a
+  histogram, an ordered list of survivors and a list with some tick
+  indices known. Specify which permutation acts, what is observed and
+  whether the receiver can undo it. Compare 11's spatial erasures with
+  4's loss of selected registers at the same cost. [Fivefold comparison](proofs/transport-synthesis.md#information-lost-in-a-fivefold-crop)
+
+## Count launches and close a cycle
+
+Count each launch once under its primary role, including interrupted
+work. Follow-ups and secondary briefs add no runs. Record completions,
+unfinished work and independent checks separately. Keep the historical
+counts and IDs. Among active directions still due a turn, choose the
+fewest lifetime research launches, breaking ties by direction number.
+Reviews, reserve consultations and generalist work never consume turns.
+
+After all nine turns, complete synthesis, independent review and the
+user check-in. An active goal repeats unless the user names a stopping
+cycle. At that boundary stop after the check-in, before drafting another
+assignment, rolling over the ledger or launching agents. A paused goal
+resumes only on the user's instruction.
+
+## Example handoff
+
+Have 1 supply a registered finite window with the rim convention and
+paths for neighboring sites. Ask 11 for normalized logical states,
+the allowed losses and a matched control. Ask 4 to recover a logical
+off-diagonal matrix unit after each allowed loss or exhibit leakage.
+A fresh reviewer should replay the checks through public imports and try
+a scattered loss of equal size. Consult 5 under 4 only if a specific
+question about the surviving algebra remains.
+
+## Proof index
+
+<details>
+<summary>Results and open comparisons by direction, including reserve expertise</summary>
 
 Start with [which observations preserve the distinction](proofs/correlation-synthesis.md),
 [what returns with a germ](proofs/window-synthesis.md),
@@ -122,7 +267,7 @@ its opening assignment and older passages that discuss the same claim.
    is unique in absolute amplitudes and the iteration converges
    from every unit start. Test whether one spare row can beat this
    minimum and whether the leading coefficient can change.
-5. **Holography.** At most $n$ logical letters can have identical
+5. **Holography consultation for 3 and 4.** At most $n$ logical letters can have identical
    single-site occupation probabilities across $n$ sectors if their
    squared amplitudes have compact, separated essential supports in
    each sector. [The bound is attained](proofs/physics-sector-bound.md)
@@ -147,7 +292,7 @@ its opening assignment and older passages that discuss the same claim.
    correction in the two-mode family. Test a third adjustable
    column using reflection-fixed row four and a receiver rotation.
    Seek a sharp coefficient and an effective bound on the full crop.
-6. **Spin.** On [two strict cycles with one joint](proofs/physics-hinge-frames.md)
+6. **Spin consultation for 4 and 8.** On [two strict cycles with one joint](proofs/physics-hinge-frames.md)
    the site permutation determines the spin transport up to signs.
    The [two-square correspondence](../scripts/FramesCostReview.lean)
    transfers pair loops to a two-joint example. Each position action
@@ -164,10 +309,11 @@ its opening assignment and older passages that discuss the same claim.
    phase changes the possible rows above the identity while
    preserving splitting. Test normalization on four sites and
    which phase differences can occur on actual disk registers.
-7. **Spectra.** For a [weighted mask](proofs/walls-mask-power.md)
+7. **Harmonic analysis and sparse recovery.** For a [weighted mask](proofs/walls-mask-power.md)
    on $m$ distinct sites, the uniform power estimate has exponent
    $2^{m-1}$. No natural power below $m$ works for all masks.
-   Try to close the gap for three taps. Test a linear estimate
+   [Equally spaced taps](review/inversion.md)
+   attain exponent $m$. Try three arbitrary positions. Test a linear estimate
    for each individual chart at or above the necklace radius
    by choosing its outermost circular arc.
    The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
@@ -179,7 +325,7 @@ its opening assignment and older passages that discuss the same claim.
    turn minimum. Test which sparse registrations allow
    [doubling tick indices](../scripts/RegisteredPeriod.lean) by one word.
    Compare the physical cost with the arithmetic sign tests in §10.
-8. **Smoothing.** The [exact phase test](proofs/smoothing-tuple-torus.md)
+8. **Quantitative simultaneous control.** The [exact phase test](proofs/smoothing-tuple-torus.md)
    proves joint forward density for a fixed pair of logistic seeds.
    [Analytic continuation in the angle](proofs/smoothing-sigmoid-poles.md)
    proves it for every finite list of distinct points on an irrational
@@ -191,8 +337,9 @@ its opening assignment and older passages that discuss the same claim.
    order at least two and nonzero width when the left turn satisfies
    the small continuous injective hypotheses. A single forward word
    approximates every prescribed finite list of destinations from
-   distinct inputs to any given accuracy. Test closure on the
-   compactified plane and the cubic profile. At forty ticks
+   distinct inputs to any given accuracy. Compare [the written compactification argument and
+   the sequential obstruction](review/dynamics.md#smoothing-and-simultaneous-control).
+   Test quantitative control and the cubic profile. At forty ticks
    [twenty deletions](../TDCSG/Smoothing/DriftTwoSharp.lean)
    first merge drift classes. Test other lengths, shared phases,
    open gates and how far the square correspondence in §6 persists
@@ -265,7 +412,12 @@ its opening assignment and older passages that discuss the same claim.
     Test which complex character readings
     at finitely many points can be approximated at prime conductor.
 
-### A shared fivefold test
+11. **Tiling codes.** Compare the [finite burst code](proofs/physics-code.md)
+    with [spatial erasure](review/information.md#what-transfers-from-quasicrystal-codes)
+    and the [unfinished bounded-defect questions](review/unfinished.md#can-a-monotile-hide-a-bounded-change).
+    Check both full lost-pattern laws and cross terms.
+
+### Other fivefold observations
 
 The [directed differences](../scripts/StarInverseReview.lean) miss a
 unique triple. In contrast, [jumps on circular arcs](proofs/walls-arc-tomography.md)
@@ -278,7 +430,7 @@ logical space from each such reading.
 - **2 and 3.** Quantify finite separation. Compare the size of a
   menu with the physical and internal radii it requires. Separate
   positive atomic weights from a continuous profile in uniform norm.
-- **4 and 5.** The [decoder criterion](proofs/physics-site-decoder.md)
+- **4, with 5 available for consultation.** The [decoder criterion](proofs/physics-site-decoder.md)
   handles a copied occupation bit. Compare simultaneous queries with
   geometric deletion. Bound the largest dimension hidden from each
   site when the occupied supports overlap. Compare a conclusive
@@ -286,42 +438,19 @@ logical space from each such reading.
   with distinguishing a given basis by the whole record.
 - **7.** For two distinct mask centres the optimal squared peak
   bound is mass times error. The [general power](proofs/walls-mask-power.md)
-  grows exponentially in mask size. Seek the optimal linear
-  exponent suggested by binomial weights. Contrast individual
+  grows exponentially in mask size. Test whether the [sharp progression
+  exponent](../TDCSG/Walls/MaskProgression.lean) holds at arbitrary positions. Contrast individual
   coefficient bounds with total variation.
   [Parity on six translates](proofs/walls-adaptive-readout.md)
   needs three fixed probes or two adaptive probes. Seek matching
   bounds for longer lists and for other decision rules.
 
-## Synthesize across tracks
+</details>
 
-For each turn record an incoming idea, an outgoing idea, the remaining
-obstacle and a test. Have `tdcsg_generalist` compare three questions.
-Use the [finite observations](../scripts/StarMeter.lean) and
-[direct examples](../scripts/Resolution.lean) to separate
-the data available to the observer from the cost of producing them.
+<details>
+<summary>Role files, proof guides and independent reports</summary>
 
-- **Arithmetic dimension.** A rational principal reading fixes prime
-  support. Compare the residue counts at fixed level, fixed reading and
-  fixed field degree in [the arithmetic tests](proofs/separation-synthesis.md#the-level-the-field-and-the-residue-count).
-  Orders five and twelve both have endpoint
-  exponent two. The golden mechanical slope belongs to the rotation
-  field at five only. Compare field membership in §9, supported torsion
-  in §3 and the norm gap in §10. State the arithmetic data each test
-  needs. [Arithmetic comparison](proofs/transport-synthesis.md#arithmetic-and-the-resources-counted)
-- **Resource costs.** Compare the cost of moving all probes with one word
-  per target assignment with the shared-registration cost in §7 and the two
-  cuts of one encoder in §4. Count signed blocks, probes, acquisitions
-  and logical dimensions separately. [Common-word bounds](proofs/registered-synthesis.md#how-many-targets-can-one-word-serve)
-- **Symbolic reconstruction.** Compare the marked keys and full bare
-  words in §1 with the pooled outputs in §5. In §§2 and 8 compare a
-  histogram, an ordered list of survivors and a list with some tick
-  indices known. Specify which permutation acts, what is observed and
-  whether the receiver can undo it. [Fivefold comparison](proofs/transport-synthesis.md#information-lost-in-a-fivefold-crop)
-
-## Choose a role
-
-| Project role | Assignments and starting points |
+| Project role | Supporting results and further reading |
 | --- | --- |
 | [tdcsg_generalist](../.codex/agents/tdcsg_generalist.toml) | [What a tie near the first possible weight reveals](proofs/resolution-synthesis.md), [Arithmetic and disk orders review](proofs/referee-report-resolution.md), [Spin lifts and word costs review](proofs/referee-report-spin-words.md), [Graph gaps and quantum recovery review](proofs/referee-report-modes.md), [Fivefold limit and lens review](proofs/referee-report-lenses.md), [Crossings, return words and simultaneous twists review](proofs/referee-report-crossings.md), [Which disk records separate two explanations?](proofs/separation-synthesis.md), [What a disk record determines](proofs/opening-synthesis.md), [Records in order](proofs/observation-synthesis.md), [Transport synthesis](proofs/transport-synthesis.md), [Finite-phase surplus memory and frozen-key additions review](proofs/referee-report-surplus-golden.md), [Slow resonance and active triple review](proofs/referee-report-resonance-triples.md), [Simultaneous spin matching and cyclic sensor review](proofs/referee-report-spin-sensor.md), [Pulse duration and table correlations review](proofs/referee-report-pulse-hexagon.md), [Real character readings and exact reflected-loss memory review](proofs/referee-report-thermal-loss.md), [Six-edge group table review](proofs/referee-report-tetrahedron.md), [Frozen fivefold observer and parallel boundary review](proofs/referee-report-golden-transfer.md), [Reduced switches, mixed triples and approximate memory review](proofs/referee-report-triples-memory.md), [Anonymous stride recovery review](proofs/referee-report-anonymous-stride.md), [Signed mixed-order spelling review](proofs/referee-report-mixed-spelling.md), [Calibrated entries and spectrum matching review](proofs/referee-report-entry-collision.md), [Real jets, hidden location and duration review](proofs/referee-report-jet-location-duration.md), [Weighted cuts and collective memory rate review](proofs/referee-report-weighted-orbit.md), [Collective memory and registered selection review](proofs/referee-report-memory-registration.md), [Sevenfold palindromes and mixed frame review](proofs/referee-report-restricted-cycle.md), [Spin registers, matrix integrals and outer entry review](proofs/referee-report-spin-stride-entry.md), [Pulse duration and stride review](proofs/referee-report-duration-stride.md), [Rational character rows and erasure decoder review](proofs/referee-report-rational-zoom.md), [Finite preparations and local selection review](proofs/referee-report-purity-local.md), [Signed caps and switch substitution review](proofs/referee-report-cap-substitution.md), [Prime tensors, spin clocks and Mellin identities](proofs/referee-report-prime-clock-spectrum.md), [Spin readings, spectra and calibrated tests](proofs/referee-report-spin-blind-mark.md), synthesis, [Gaussian pair records and cyclic traces](proofs/physics-heat-records.md), [heat record review](proofs/referee-report-heat-records.md), [capacity and chord review](proofs/referee-report-capacity-observer.md), [moving rates and planar rank review](proofs/referee-report-crossover-rank.md), [thermal tensor, exterior spin and multiplication review](proofs/referee-report-thermal-spin-spectrum.md), [thermal cover, memory and edge review](proofs/referee-report-cover-memory-edge.md), [random first passage and moving boundaries](proofs/smoothing-random-extremes.md), [six-site spin lifts](proofs/smoothing-square-lift.md), [marked disk returns](proofs/physics-marked-returns.md), [first exits and reciprocal clocks](proofs/holonomy-exit-walk.md), [divisibility under refinement](proofs/holonomy-exit-refinement.md), [eight-bin zero control](proofs/holonomy-exit-zero.md), [radii](supercritical-radii.md), [disk-word continuation costs](algebraic-continuation.md), [affine and parameter holonomy](holonomy.md), and [suspension clocks](suspension.md) |
 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | [Uniform frequencies](proofs/walls-patch-frequency.md), [The three-site obstruction](proofs/walls-star-triangle.md), [Exceptional radii](proofs/walls-star-exception.md), [Internal charts and repetition](proofs/walls-star-model.md), [Exact lens prices](proofs/walls-midpoint-lens.md), [Crops from every infinite orbit above criticality](proofs/walls-penrose-transport.md), [Descent and common Penrose entry](proofs/walls-golden-descent.md), [Selective idles](proofs/walls-active-trap.md), [Shared local words](proofs/walls-target-edges.md), [The 312-site tree](proofs/walls-target-tree.md), [Local threshold and contact](proofs/walls-pin-germ.md), [First arrivals](proofs/walls-marker-annuli.md), [Held-out fivefold crops](proofs/walls-marker-holdout.md), [Added ports on a frozen fivefold photograph](proofs/walls-golden-additions.md), [Frozen finite phase and parallel ties](proofs/walls-golden-transfer.md), [Registered phase selection and circular crop counts](proofs/walls-golden-registration.md), [Local Penrose selection and residue marks](proofs/walls-golden-local.md), [Fivefold and sevenfold chord tests](proofs/walls-chord-observer.md), [Penrose selection](proofs/walls-observer-penrose.md), [interior word depth and limiting bodies](proofs/walls-depth-window.md), [zoom boundaries and tiling covers](proofs/walls-zoom-boundary.md), [depth near criticality](proofs/walls-zoom-scale.md), [full depth photos versus Penrose](proofs/walls-golden-pair.md), [crop counts and edit costs](proofs/walls-golden-crop.md), [pair frequencies and diffraction](proofs/walls-golden-correlation.md), Fibonacci switch budgets, window ties, other orders and exterior walls |
@@ -330,74 +459,13 @@ the data available to the observer from the cost of producing them.
 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | [Two-site confidence](proofs/physics-lens-projector.md), [Optimal amplitudes](proofs/physics-mode-control.md), [Two-mode improvement](proofs/physics-marker-tilt.md), [Exact perfect-cut optimum](proofs/physics-qutrit-perfect.md), [Qutrit purity inequalities](proofs/physics-qutrit-gap.md), [Qutrit test](proofs/referee-report-joint-tail.md), [Two erasures](proofs/physics-joint-tail.md), [Erased-reference spectral tails](proofs/physics-memory-tail.md), [One extra survivor with finite spin phases](proofs/physics-surplus-memory.md), [Approximate memory under flagged erasure](proofs/physics-approximate-orbit.md), [Orbit budget for collective memory](proofs/physics-weighted-orbit.md), [Collective memory under flagged erasures and unknown faults](proofs/physics-collective-memory.md), [Finite coherent preparations at the purity edge](proofs/physics-purity-list.md), [Quantum error correction](walls.md), stationary and moving alphabets, erasures, [matching codes on adjacent squares](proofs/walls-matching-code.md), [exact joint square capacity](proofs/physics-square-census.md), [natural boundaries of the optimal dimensions](proofs/physics-square-boundary.md), [phase-register capacity](proofs/physics-phase-code.md), [optimal qubit recovery](proofs/physics-qubit-recovery.md), [worst-input recovery from overlapping records](proofs/physics-record-radius.md) and [finite ancilla budgets for readable flags](proofs/physics-flag-budget.md) |
 | [tdcsg_holography](../.codex/agents/tdcsg_holography.toml) | [Optimal marker test and decoder](proofs/physics-marker-optimum.md), [Recovery error at dimension ten](proofs/physics-marker-rate.md), [Orbit counts and route markers](proofs/physics-orbit-attainment.md), [One transposition](proofs/physics-single-swap.md), [Capacity of the reflected packing](proofs/physics-paired-loss.md), [Reflected rank test](../TDCSG/Physics/PairedLoss.lean), [Reversed packing](proofs/walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing), [Nine-row error](proofs/physics-reflection-cost.md), [Capacity across reflected erasure cells](proofs/physics-cross-cell.md), [Exact memory on the frozen transfer apparatus](proofs/physics-loss-circulation.md), [Hidden loss disks and coherent alignment](proofs/physics-hidden-location.md), [Coherent grouping after finite occupation erasure](proofs/physics-zoom-decoder.md), [Equal coherent spectra and phase references](proofs/physics-blind-spectrum.md), [Regional observables](proofs/physics-holography.md), [primitive three-label readout](proofs/physics-primitive-readout.md), reconstructible subspaces, [positive simultaneous detectors](proofs/physics-simplex-detector.md), [adjoint tests](proofs/physics-simplex-adjoint.md), [triangle phase](proofs/physics-cyclic-selector.md), [controlled loop products](proofs/physics-loop-selector.md), [overlapping erased records](proofs/physics-record-holonomy.md), [joint readout of the square action](proofs/physics-action-readout.md) and [signed sector bounds](proofs/physics-square-census.md) |
 | [tdcsg_spin](../.codex/agents/tdcsg_spin.toml) | [Compatible spin lifts](proofs/physics-spin-section.md), [Two squares and 1,024 lifts](proofs/smoothing-square-extension.md), [Full spin fibres](proofs/physics-hinge-frames.md), [Hinge permutations and masks](proofs/physics-hinge-position.md), [Signs on two cycles sharing one site](proofs/physics-hinge-spin.md), [Sign masks on a strict parked register](proofs/physics-parked-spin.md), [Simultaneous matching and signed cyclic laps](proofs/physics-spin-wrap.md), [Signed mixed-order spelling at one site](proofs/walls-mixed-spelling.md), [Strict spin masks and permutation words](proofs/physics-spin-mask.md), [Signed transport and minimum clock dimension](proofs/physics-spin-clock.md), [Exterior odds and marked chords](proofs/walls-spin-odds.md), [Spin transport](proofs/physics-spin.md), [collective memory on the smooth triangle](proofs/physics-triangle-memory.md), [literal-word selectors](proofs/walls-spin-selector.md), [signed saturation edges](proofs/physics-signed-edge.md), [multiset recovery and ordered marks](proofs/physics-spin-multiset.md), entanglement, renormalization, [fivefold weak mixing](proofs/walls-weak-mixing.md), [spatial propagation and compact operators](proofs/walls-spin-propagation.md) and critical behavior |
-| [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | [When three shortest routes are necessary](proofs/physics-lift-span.md), [All 3,840 spin costs](proofs/physics-lift-cost.md), [Signs at optimal cost](proofs/physics-shared-clock-spin.md), [Odd tick permutations](../scripts/RegisteredPeriod.lean), [Shared registrations](proofs/physics-shared-clock.md), [Marked clock under uncertain registration](proofs/physics-thick-clock.md), [Cyclic acquisitions and phase budgets](proofs/holonomy-cyclic-sensor.md), [Anonymous stride blocks and local factors](proofs/holonomy-anonymous-stride.md), [Stride matrix Mellin integral and determinants](proofs/holonomy-stride-mellin.md), [Paired cotangent sums and the Dirichlet functional equation](proofs/holonomy-cotangent-spectrum.md), [Multiplication and polygon geometry](proofs/holonomy-multiplicative-spectrum.md), [Arithmetic spectra](proofs/physics-spectral.md), [dyadic tangent returns](proofs/physics-dyadic-return.md), [analytic clocks and positive cut mixtures](proofs/physics-return-clock.md), [reciprocal grid identification and coprime multiplication](proofs/holonomy-reciprocal-grid.md), [arithmetic classification at every size](proofs/holonomy-clock-classification.md), [periodic phase blocks](proofs/physics-phase-sector.md), [same-state zeros](proofs/physics-phase-compression.md), clocks and Hilbert–Pólya tests |
+| [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | [Progression power and sublevel estimates](review/inversion.md), [Arbitrary masks](proofs/walls-mask-power.md), [When three shortest routes are necessary](proofs/physics-lift-span.md), [All 3,840 spin costs](proofs/physics-lift-cost.md), [Signs at optimal cost](proofs/physics-shared-clock-spin.md), [Odd tick permutations](../scripts/RegisteredPeriod.lean), [Shared registrations](proofs/physics-shared-clock.md), [Marked clock under uncertain registration](proofs/physics-thick-clock.md), [Cyclic acquisitions and phase budgets](proofs/holonomy-cyclic-sensor.md), [Anonymous stride blocks and local factors](proofs/holonomy-anonymous-stride.md), [Stride matrix Mellin integral and determinants](proofs/holonomy-stride-mellin.md), [Paired cotangent sums and the Dirichlet functional equation](proofs/holonomy-cotangent-spectrum.md), [Multiplication and polygon geometry](proofs/holonomy-multiplicative-spectrum.md), [Arithmetic spectra](proofs/physics-spectral.md), [dyadic tangent returns](proofs/physics-dyadic-return.md), [analytic clocks and positive cut mixtures](proofs/physics-return-clock.md), [reciprocal grid identification and coprime multiplication](proofs/holonomy-reciprocal-grid.md), [arithmetic classification at every size](proofs/holonomy-clock-classification.md), [periodic phase blocks](proofs/physics-phase-sector.md), [same-state zeros](proofs/physics-phase-compression.md), clocks and Hilbert–Pólya tests |
 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | [Exact phase test and fixed seeds](proofs/smoothing-tuple-torus.md), [Sharp loss budget](proofs/smoothing-drift-two.md), [Recovering cuts after deletion](proofs/smoothing-drift-survivors.md), [Real drift intervals and words](proofs/smoothing-drift-bands.md), [Equal periods](../TDCSG/Smoothing/RegisteredPeriod.lean), [Detuned loss](proofs/smoothing-detuned-loss.md), [Moving phase thresholds](proofs/smoothing-drift-window.md), [One lost reading at zero drift](proofs/transport-synthesis.md#what-one-lost-tick-costs), [Slow resonance, order ambiguity and moving windows](proofs/smoothing-slow-resonance.md), [Crossings before entry and detuned decoding](proofs/referee-report-collar-transport.md), [First outer entry and pulse replay](proofs/smoothing-outer-entry.md), Smoothly varying rotations, [vanishing caps and split support](proofs/smoothing-signed-cap.md), [passage clocks at moving rates](proofs/smoothing-twist-crossover.md), [fast-center recovery](proofs/smoothing-edge-recovery.md), [random twists and occupation laws](proofs/smoothing-random-twist.md), [finite Fourier orbits](proofs/smoothing-fourier-orbit.md), [simultaneous density](proofs/smoothing-tuples.md), [common invariant measures](proofs/smoothing-invariant.md), [rim coding and periodic lifts](proofs/smoothing-rim.md), [marked returns at tangency](proofs/smoothing-tangent.md), [first escape from a finite hard orbit](proofs/smoothing-escape.md) and comparison with [sharp disk tests](supercritical-radii.md) |
 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | [Word clearance](proofs/critical-word-margin.md), [The rank-four obstruction](proofs/critical-cubic-rank.md), [The quartic infimum](proofs/critical-quartic-tracks.md), [Minimal spellings and residue counts](proofs/critical-spelling-reduction.md), [Sharp placement contacts](proofs/critical-sturmian-two-rims.md), [Strict rephasing](proofs/critical-sturmian-strict.md), [Optimal placement](proofs/critical-sturmian-placement.md), [Sturmian obstructions](proofs/critical-sturmian.md), [Fixed-word realization and cost](proofs/transport-synthesis.md#which-slopes-occur), [Critical active triples and itinerary recovery](proofs/critical-active-triples.md), [Reduced switches and separately centered triples](proofs/critical-reduced-pair.md), Algebraicity of thresholds, [sevenfold palindromes and mixed frame tests](proofs/critical-restricted-cycle.md), [prime-power substitutions and escaping tubes](proofs/critical-switch-substitution.md), [planar rank, mixed gaps and varying tubes](proofs/critical-planar-rank.md), [finite frame heights](proofs/critical-depth-height.md), [projection gaps](proofs/critical-projection-height.md), [mixed frame gaps](proofs/critical-mixed-frame-gap.md), [frame count bounds and radius algorithms](proofs/critical-frame-rate.md), [three-block test and fixed lens](proofs/critical-fixed-lens.md), [critical orbit measure](proofs/critical-orbit-dimension.md), [crossing components at the overlap maximum](proofs/critical-strip-marker.md), finite isolation, [order-seven bounds](proofs/seven-frontier.md) and parameter dependence |
 | [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | [Tail rigidity](proofs/holonomy-mahler-tail.md), [Height and cancellation](proofs/holonomy-mahler-height.md), [Algebraic values and the threshold](proofs/holonomy-mahler-value.md), [Least level and degree near a tie](proofs/continuation-price-floor.md), [The first principal tie](proofs/holonomy-principal-floor.md), [Degree ratios and bounds](proofs/holonomy-degree-balance.md), [Exceptional readings](proofs/holonomy-exceptional-reading.md), [All character orders](proofs/holonomy-full-trace.md), [Odd character orders](proofs/holonomy-odd-trace.md), [Degree-sensitive norm gap](proofs/holonomy-reading-norm.md), [Real reading precision](proofs/holonomy-reading-precision.md), [Twelfth-root carry](proofs/holonomy-twelfth-carry.md), [Real character readings and the odd gate](proofs/holonomy-real-thermal.md), [Positive real samples of periodic Dirichlet entries](proofs/holonomy-real-jet.md), [One rational reading of a character row](proofs/holonomy-rational-row.md), [Signed samples and path domains](proofs/holonomy-spin-germ.md), Direction 10, analytic continuation along arbitrary complex paths, [scalar residues and jets](proofs/holonomy-residue.md), [word atlases](proofs/holonomy-word-atlas.md), [periodic Dirichlet series](proofs/holonomy-periodic-series.md), [logistic power-cover residues](proofs/holonomy-thermal-cover.md), [finite return resolvents](proofs/holonomy-return-resolvent.md), [single-cut identification](proofs/holonomy-finite-clock.md), [dyadic natural boundaries](proofs/holonomy-natural-boundary.md), [sharp finite exit designs](proofs/holonomy-width-design.md), intrinsic chart rings, finite tests and [branch fidelity](proofs/holonomy-branch-detector.md) and [finite differential-obstruction tests](proofs/holonomy-jet-obstruction.md) |
+| [tdcsg_tiling_qecc](../.codex/agents/tdcsg_tiling_qecc.toml) | [Patch erasure](../TDCSG/Physics/CodePatch.lean), [Fivefold window](../TDCSG/Walls/OrbitMeterWindow.lean), [Registered samples](../TDCSG/Walls/StarModel.lean), [Li and Boyle](https://arxiv.org/abs/2311.13040), [Batle and Bednorz](https://arxiv.org/abs/2607.15326) and [bounds to test](physics-directions.md#11-which-erasures-can-a-tiling-code-survive) |
 
-## Start and refresh
-
-In a fresh trusted project session with a role selector, request a role by
-name, for example “Use tdcsg_algebraicity to review the split-chord
-hypotheses.” Select its name as the agent type and choose the model
-separately. See the [subagent configuration guide](https://learn.chatgpt.com/docs/agent-configuration/subagents).
-If the launcher lacks a role selector, pass the entire `developer_instructions`
-field as the brief or direct the assignee to read that exact TOML before
-starting. Give the question, allowed paths, expected evidence and whether
-the assignment is authorship or independent review.
-
-Every role begins from the assigned checkout and consults
-`notes/research-brief.md`, `notes/research-map.md` and `notes/agent-ledger.md`
-when present. Keep all three local and untracked. Use the
-actual Lean definitions and declarations even when the local notes are
-absent. After gathering targeted context, stage compact, nonvacuous
-statements on those definitions in Lean. Test examples, counterexamples
-and finite certificates there, then prove and build. Check fresh
-downstream examples through public imports and inspect axioms before
-writing a short article or report that names the verified declarations
-and any remaining gaps.
-
-An independent reviewer starts with the actual definitions, theorem types,
-hypotheses and proofs. Rebuild and run fresh downstream checks before
-consulting the report. When a result changes a role's scope, refresh its
-versioned briefing and affected cross-references. Check TOML parsing,
-role names and links, then have another agent test discovery and an
-assignment against the actual project.
-
-For a cross-topic example, use the [one-flag construction](proofs/physics-pulse.md)
-and its [independent review](proofs/referee-report-pulse.md). The generalist
-checks the literal disk placements and delay reference. The spectra and
-continuation roles can then check how the measured coefficients enter
-the signed interpolation, periodic germ and two Mellin evaluations.
-
-## Count launches and close a cycle
-
-The coordinator counts each new agent once at launch under its primary
-role. Follow-ups and secondary briefs add no runs. Launch counts measure
-dispatch. Track completed results, unfinished proofs and independent
-checks separately, especially when resuming an interrupted cycle.
-Give each direction one specialist research assignment per cycle.
-Among directions still due a turn, start with the fewest research
-launches in the ledger and use direction number for ties. Independent
-reviews and generalist work do not consume specialist turns. After all
-ten turns, finish synthesis, independent review and the check-in.
-An active goal repeats automatically. If the user names a stopping
-cycle, finish that cycle's check-in and stop before preparing the next
-cycle, rolling over the ledger or launching another assignment.
-A paused goal stays paused.
-
-## Example handoff
-
-Ask `tdcsg_boundary` for a four-register example in which one common
-word moves an ordered pair along a critical grid edge. Require the two
-actual sites, chronological letters and all intermediate disk tests.
-Give those same data to `tdcsg_quantum` to check recovery of an
-off-diagonal logical matrix unit after one known erasure. Record whether
-the decoder needs collective motion or also handles independently chosen
-words. Assign a fresh reviewer to replay the example through public
-imports and test an incorrect motion hypothesis. Pass the difference
-to `tdcsg_holography` as a question about which observations preserve
-coherence.
+</details>
 
 ## Portable goal
 
@@ -405,30 +473,31 @@ The model policy below is specific to this project’s research campaign,
 and all role files leave the choice of model open.
 
 ```text
-/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Follow the user’s global AGENTS.md instructions. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy.
+/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Follow AGENTS.md. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy.
 
-Work Lean-first. Read the actual definitions, typecheck compact nonvacuous statements, test counterexamples and certificates in Lean, then prove, build and check public imports and axioms before writing prose. Follow Mathlib style. No sorry, native_decide or new axioms. Check the literature and prove needed external results in Lean. Independent reviewers inspect definitions, types, hypotheses and proofs, rebuild and run fresh downstream tests before reading reports.
+Work Lean-first. Read definitions, typecheck compact nonvacuous statements and test counterexamples in Lean before proofs. Check public imports, downstream examples and axioms before prose. Follow Mathlib style. No sorry, native_decide or new axioms. Check primary literature and prove required external results in Lean. Independent reviewers inspect definitions, types, hypotheses and proofs, rebuild and run fresh downstream tests before reading reports.
 
-While active, repeat automatically unless the user names a stopping cycle. Finish its synthesis, review and check-in, then stop before next-cycle preparation, ledger rollover or launch.
+While active, repeat automatically unless I name a stopping cycle. Finish its synthesis, review and check-in, then stop before next-cycle preparation, rollover or launches. Respect pauses.
 
-Pursue ten connected tracks independently.
+One specialist turn per active track per cycle. Keep IDs.
 
-1. Test Hearn’s Penrose observation in one interior orbit above the first critical radius. Study Fibonacci substitutions, cut-and-project sets and exterior walls.
-2. Reconstruct the plane from boundary arcs, transported disk tests, orbit cuts and covering radii.
-3. Recover intrinsic and disk geometry from correlations and arithmetic tensor invariants.
-4. Bound quantum and hybrid code capacity and recovery under motion, erasure, approximation and noise.
-5. Recover bulk geometry from observable algebras, complementary regions and nonorthogonal detectors.
-6. Study spin transport, fermions, entanglement, renormalization, mixing and phase transitions.
-7. Test entropy, arithmetic spectra, clocks, statistics and Hilbert–Pólya proposals.
-8. Compare sigmoid, Fourier and other smooth rotations. Study invariant measures, escape, boundary layers, symbolic dynamics, entropy and singular limits.
-9. Seek general algebraicity proofs, effective bounds and transcendence tests for critical radii at equal and mixed orders including seven.
-10. Develop analytic and algebraic continuation within and beyond TDCSGs. Study residues, jets, germs, monodromy, holonomy and parameter loops. Recover geometry from rings. Test universal word atlases, fixed maps and branch certificates. Separate equivalence, computability and stability.
+1. Test Hearn's Penrose observation in one interior orbit above onset. Test selection rules against controls, substitutions, projections and exterior walls.
+2. Reconstruct geometry from arcs, transported tests, orbit cuts, covering radii and calibrated correlations. Resolve what frequencies miss.
+3. Recover geometry from arithmetic tensors. Test simultaneous cut ranks, crossing obstructions, stability and observable algebras.
+4. Study quantum and hybrid channels, decoders and capacity under motion, erasure and noise. Test complementary recovery and spin or fermionic information.
+7. Study harmonic analysis and sparse recovery. Seek sharp powers for arbitrary translation masks, small-value bounds and intrinsic spectral predictions.
+8. Quantify simultaneous control by smooth rotations. Compare sigmoid and Fourier limits, mixing, entropy, escape and boundary layers.
+9. Seek algebraicity proofs, bounds and obstructions for equal and mixed critical radii, including seven.
+10. Develop analytic and algebraic continuation within and beyond TDCSGs. Study germs, residues, jets, branch certificates, holonomy, parameter loops and arithmetic sampling. Separate equivalence, computability and stability.
+11. Compare tiling-derived quantum codes across crystallographic and non-crystallographic orders. Separate generated geometry from imposed labels. Test Wang, Hat, Spectre, Penrose and Ammann–Beenker families and bounded defects. Test the conjecture d ≤ VCdim(F) in Lean. Pair it with a construction or obstruction for connected versus scattered erasures at matched resources.
 
-One coordinator delegates research, proofs, computation and independent review. Select GPT-6.3 Astra or GPT-6.2 Sol explicitly, at most two of each concurrently. Queue excess work. Use .codex/agents/ and notes/research-agents.md. Keep specialist and generalist briefings up to date with new results. Pass role instructions directly if needed.
+Use 5 (holography) on request under 3/4 and 6 (spin) under 4/8. Neither gets a scheduled turn. Skip fitted clocks, uncalibrated images and isolated radius refinements without a testable mechanism.
 
-Read notes/{research-map,research-brief,agent-ledger}.md and keep them local and untracked. Log new agents once at launch by primary role. Track completion separately. Give each track one specialist turn per cycle (3 tdcsg_tensors, 10 tdcsg_continuation). Choose unserved tracks by fewest lifetime research launches, then number. Reviews and generalists take no turns.
+One coordinator delegates research, proofs, computation and independent review. Explicitly choose GPT-6.3 Astra or GPT-6.2 Sol per assignment, at most two of each concurrently. Queue excess work. Use .codex/agents/ and notes/research-agents.md, including tdcsg_tiling_qecc for 11. Refresh briefs. Pass them directly if needed.
 
-Maintain paper, Lean library, paired figures, reproducible experiments and concise reports naming declarations and gaps. Separate Lean proofs, written arguments, experiments and conjectures. Record failures, questions and next tests. Verify integrated builds, examples, tests and kernel replay. Periodically push reviewed checkpoints including roles to that branch only.
+Read notes/{research-map,research-brief,agent-ledger}.md and keep them local and untracked. Log launches once by primary role. Track completion separately. Choose unserved active tracks by fewest lifetime research launches, then ID. Consultations, reviews and generalists take no turns.
 
-Revisit all tracks after major discoveries. After ten turns have tdcsg_generalist synthesize arithmetic dimension, resource costs and symbolic reconstruction. Finish independent review and check in.
+Maintain paper, Lean, paired figures, reproducible experiments and reports naming declarations and gaps. Separate Lean proofs, written work, experiments and conjectures. Record failures and next tests. Verify integrated builds, tests and kernel replay. Periodically push reviewed checkpoints including roles to that branch only.
+
+Revisit all tracks after major discoveries. After nine turns have tdcsg_generalist synthesize arithmetic dimension, resource costs and symbolic reconstruction. Finish independent review and check in.
 ```
