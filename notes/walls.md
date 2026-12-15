@@ -1604,6 +1604,18 @@ One of them must survive. The order of the radii matters here.
 [The tests](../scripts/OrbitRow.lean) also check the opposite
 inclusion for charts of the same seed at different radii.
 
+**How large a surviving disk suffices?** Fix $F<a\le s\le r\le b$.
+On a disk of sufficiently large radius $N$, require every occupied
+site of the first chart to be within $\varepsilon$ of a site of the
+second, using one proposed translation $u$. If
+$2(r+s+2)\varepsilon<\sqrt5$, one weight-zero label corrects the
+translation by at most $\varepsilon$ and makes that inclusion exact.
+After this correction the radius difference plus the physical
+endpoint error is at most $C(a,b)/N$. This conclusion uses the
+direction from the larger radius to the smaller one. Near radius
+four, even five exact crops can miss changes of order $1/N^2$.
+[Bounds and examples](proofs/walls-chart-margin.md)
+
 **Can the picture tell us which rotation a word performs?**
 Keep the chart indices. Write $S_i(x,r)$ for chart $i$ of seed
 $x$ at observation radius $r$, and $T(x)$ for the first radius at

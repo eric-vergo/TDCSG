@@ -1414,6 +1414,16 @@ for **every** $z$, using one fixed encoding. This includes every
 single occupation test. A measurement of the sector alone also
 has scalar compression. Both claims include superpositions.
 
+When the squared amplitudes of different basis letters have disjoint
+compact essential supports within each sector, $n$ is the largest
+possible dimension. In fact equality of the single-site probabilities
+on the basis already gives this bound. An extreme point of the
+common occupation support needs one contributing sector for each
+letter, and separation prevents sharing. If the supports overlap,
+even two orthogonal states in one sector can have equal densities.
+Their superpositions may still be distinguishable. See the
+[capacity proof and controls](proofs/physics-sector-bound.md).
+
 Two sectors illustrate the limit of each privacy statement. Pick
 the [swapped windows](../TDCSG/Physics/DiffuseWindowPair.lean)
 at radii $r<s$, and write $A_u$ for the area of $K_u$. The origin
@@ -1436,6 +1446,24 @@ gives a pair whose double hit identifies letter one for every
 $R<r<s$, where $R$ is the first fivefold radius. With the first site
 fixed at zero, the second can be arbitrarily far away in the internal
 plane.
+
+**What if the encoder is arbitrary?** In the same direct sum at
+distinct radii, every isometrically encoded qubit has a fixed
+orthogonal pair $v,w$ with the following property. For any
+$\varepsilon>0$ there are two sites where the joint hit probabilities
+satisfy $J_w<\varepsilon J_v$. With equal priors the confidence that
+the input was $v$ given a hit exceeds $1/(1+\varepsilon)$. The sites
+can be as far apart internally as desired and can avoid an erased set
+with arbitrarily large holes. The [proof](proofs/physics-lens-projector.md)
+shrinks the overlap of two translated windows in the largest occupied
+sector while excluding the smaller ones. Varying the midpoint recovers
+every integrable sector density up to null sets.
+
+The basis and the hit rate matter. At two fixed radii, a code can
+correct every single-site bit and make every joint hit arbitrarily
+unlikely, uniformly over inputs and pairs. A different basis can even
+give identical joint probabilities at every pair.
+[Confidence controls](../scripts/LensProjector.lean)
 
 The [quantum decoder](proofs/physics-site-decoder.md) restores the
 logical state after the environment copies one site bit, with the
