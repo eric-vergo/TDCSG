@@ -238,6 +238,7 @@ public import TDCSG.Walls.StarCodeLens
 public import TDCSG.Walls.StarCodeMetric
 public import TDCSG.Walls.StarCodePath
 public import TDCSG.Walls.StarException
+public import TDCSG.Walls.StarExceptionalOrbitFour
 public import TDCSG.Walls.StarFinite
 public import TDCSG.Walls.StarFiniteCover
 public import TDCSG.Walls.StarLower
