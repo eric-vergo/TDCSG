@@ -112,7 +112,8 @@ A further test is to bound the word depth as $t$ decreases to $R$.
 
 ## Replay
 
-All named results are in `TDCSG.Walls.FiniteCut`. The downstream
+The cut results are in `TDCSG.Walls.FiniteCut`. The strip proof uses
+`TDCSG.Five.cyclotomic_lens_zero`. The downstream
 axiom checks use only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
