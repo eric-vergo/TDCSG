@@ -46,16 +46,31 @@ one may keep each record's deletion position.
 [Hard-clock edge lift](../../TDCSG/Walls/ThreeEdgesBasic.lean),
 [intact-word classification](smoothing-drift-bands.md)
 
+## The first failure at a shorter length
+
+Through length four the intact word sets on both clocks are the same
+for all $|\delta|\le1/10$. At five ticks the short clock distinguishes
+$-1/10$ from zero. But every four-bit survivor possible at either
+drift is possible at the other, on each clock.
+[DriftFirstMerge.first_merge](../../scripts/DriftFirstMerge.lean)
+checks the four finite inclusions over representative phases and
+loss positions. The phase covering and realization lemmas transfer
+the checks to all real starting phases.
+
 ## Beyond forty
 
 At nominal length 42 the short-clock survivor pattern with hits at
 $0,1,3,40$ exists for $0\le\delta\le1/10$ exactly when
 $\delta\le88/1025$. The middle hits force a loss between them, so the
 endpoint bits read original ticks $0,41$. Phase zero and deletion at
-tick two witness the pattern throughout the stated interval. Thus
+tick two witness the pattern for every $0\le\delta\le88/1025$. Thus
 $2/25$ and $9/100$ agree on `Matches 42` and have different short-clock
-survivor sets. A full cut list at 41 and 42 would determine where the
-new comparison first becomes observable.
+survivor sets. The [exact enumeration](referee-report-survivor-probes.md)
+uses every drift where gate edges coincide and one rational sample
+in each intervening interval. It finds 13 classes at length 41
+and 14 at 42, both before and after one loss. At 40 all 13 also
+survive two losses. The enumeration uses a written proof of coverage
+for the drift and phase intervals.
 [Lean length-42 checks](../../scripts/DriftSurvivors.lean)
 
 ## Replay
@@ -63,6 +78,7 @@ new comparison first becomes observable.
 ```sh
 LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake build TDCSG.Smoothing
 LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean --run scripts/DriftSurvivors.lean
+LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/DriftFirstMerge.lean
 ```
 
 The replay checks the public import and theorems' axioms. It enumerates
