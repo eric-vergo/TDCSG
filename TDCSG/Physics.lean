@@ -78,6 +78,7 @@ public import TDCSG.Physics.MarkerTilt
 public import TDCSG.Physics.MemoryBudget
 public import TDCSG.Physics.MemoryTailErasure
 public import TDCSG.Physics.MixtureRecovery
+public import TDCSG.Physics.ModeControl
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
 public import TDCSG.Physics.OrbitAttainment

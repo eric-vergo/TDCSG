@@ -1315,8 +1315,37 @@ over that family and all complete finite joint decoders. Allowing
 both modes improves it strictly whenever both routes occur and the
 overlap is positive. For each fixed pair of real amplitude pairs the
 best decoder can compensate the signs, so the four absolute values
-suffice for the [score](../scripts/MarkerOptimum.lean). The sharp
-error over all isometric encoders is still open.
+suffice for the [score](../scripts/MarkerOptimum.lean).
+
+The [optimal two-mode code](proofs/physics-mode-control.md) is
+determined up to the signs of these four amplitudes. Set
+$K=8/\sqrt2$ and $t=1-2q_{\rm opt}$. Normalize each of the vectors
+on the right to obtain the next pair in turn,
+$$
+(u,v)\ \leftarrow\ (K+b,t(K+c)),\qquad
+(b,c)\ \leftarrow\ (K+u,K+tv).
+$$
+Starting from any real unit pair $(b,c)$, one full update reduces
+the distance to the maximizing pair by a factor of at most
+$(K-1)^{-2}$. The [finite-step certificate](../TDCSG/Physics/ModeControlIteration.lean)
+therefore controls the precision before taking a limit. With
+equal priors and marker overlap $3/5$ in absolute value, the
+[certified minimum](../scripts/ModeControl.lean) is between
+$0.016958223116560597$ and $0.016958223116560598$.
+
+Write $e$ for this loss at general priors and $s=p_0p_1h^2$.
+[Two uniform estimates](../TDCSG/Physics/ModeControl.lean) separate
+the size of the gain from the leading cost,
+$$
+\frac{q_{\rm opt}^2}{1000}\le L(q_{\rm opt})-e
+\le\frac{23q_{\rm opt}^2}{100},\qquad
+\left|e-\frac{9s}{50}\right|\le\frac{s^2}{5}.
+$$
+Optimizing the second mode improves the error at positive
+$q_{\rm opt}$ while preserving the leading quadratic dependence
+on the marker overlap. An unused reflection-fixed row gives a
+way to test whether varying an earlier column can improve this
+minimum. The sharp error over all isometric encoders is open.
 
 ## 6. Lifted returns, fermions and the transition
 
