@@ -41,9 +41,9 @@ its opening assignment and older passages that discuss the same claim.
    against the [coloured query threshold](proofs/physics-anonymous-graph.md).
    At order 121 test degrees 18 to 21.
 4. **Quantum.** The [purity inequality](proofs/physics-qutrit-gap.md)
-   gives $(\sqrt{401}-3)/21$ for a qutrit in three qubits. Test the
-   conjectured exact optimum $(1+\sqrt 5)/3$ when one error vanishes.
-   Compare a pure computational packing with general mixed targets.
+   gives $(\sqrt{401}-3)/21$ for a qutrit in three qubits. Formalize
+   the [written optimum](proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
+   $(1+\sqrt 5)/3$ when one error vanishes, including mixed targets.
    Quantify stability as the first error tends to zero.
 5. **Holography.** [One transposition](proofs/physics-single-swap.md)
    lowers the exact capacity on the 27 rows. Formalize the general

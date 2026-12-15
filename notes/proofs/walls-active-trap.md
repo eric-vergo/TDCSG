@@ -13,12 +13,13 @@ $R=\sqrt{14753-9114\varphi}\le r<5/2$, where $\varphi=(1+\sqrt5)/2$.
 
 ## The requests
 
-Write $\zeta=e^{2\pi i/5}$. The address $(a,b,c,d)$ denotes
+Use the closed order-five disks centred at $\pm1$. Write $\zeta=e^{2\pi i/5}$.
+The address $(a,b,c,d)$ denotes
 $q=a+b\zeta+c\zeta^2+d\zeta^3$. Its physical point is
 $X(q)=(1-\zeta)(13-8\varphi)q$. Take $p_i=q_i+2$ and request
 $X(p_i)\mapsto X(q_i)$.
 
-| $i$ | Destination $q_i$ | Active length with $i$ omitted | Idle turns at $p_i$ in the common word |
+| $i$ | Destination $q_i$ | Active witness length with $i$ omitted | Idle turns at $p_i$ in the common word |
 |---:|---|---:|---|
 | 0 | $(3,6,0,-6)$ | 45 | 3, 10, 38, 40 |
 | 1 | $(3,10,8,2)$ | 48 | 5, 6, 8, 10, 34, 41 |
@@ -35,9 +36,9 @@ sources intersect in pairs and have empty triple intersection.
 
 The cost `wordCost` is the largest pre-turn distance to the chosen centre
 along the unrestricted rotations. Track the three points together.
-At each of 21 listed configurations, each of the four signed turns either
-gives another listed configuration or puts at least one pre-turn point
-at distance $\ge5/2$ from the chosen centre. The proof checks this bound
+For each of 21 listed configurations, check all four signed turns.
+Whenever the unrestricted turn leaves the list, at least one point
+starts at distance $\ge5/2$ from the chosen centre. The proof checks this bound
 by integer comparisons in $\mathbb Z[\varphi]$. Induction confines every word
 whose three costs are below $5/2$ to the list. Even the first destination
 is absent from its first coordinates. This proves `cost_gap` and

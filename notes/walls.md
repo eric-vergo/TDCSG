@@ -1215,7 +1215,8 @@ does not establish the shortest piecewise solution.
 
 ### Two depth scales near the first radius
 
-Set $r=R+\epsilon$ with $\epsilon>0$ small. If
+Here $R=\sqrt{3+\varphi}$ is the first radius admitting an infinite
+orbit. Set $r=R+\epsilon$ with $\epsilon>0$ small. If
 $\epsilon(N+1)^2<1/28$, every word from zero of length at most $N$
 has its critical endpoint and gives the same next disk tests.
 Lean also checks a critical path of 36 letters to a tangent line

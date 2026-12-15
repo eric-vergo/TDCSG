@@ -97,6 +97,72 @@ $7u^2/12+u/6=14/27$. At $2/5$ and $41/100$ it is positive, a
 contradiction. A next test is to bound $b$ more tightly when $x$ is
 small by using the rank of the part selected by one direction on $B$.
 
+## If one cut is perfect
+
+**Written result.** Under the additional assumption $y=0$, the exact
+minimum of $x$ is $(1+\sqrt5)/3$. This calculation still needs a Lean
+formalization. It leaves the unrestricted minimum of $x+y$ open.
+
+Since $D_B=\tau\otimes 1_I/3$ has rank at most $\dim(AC)=4$,
+$\tau$ must be pure. The pure joint state therefore factors at $B$.
+After removing this fixed qubit, the encoding is a three-dimensional
+subspace of $A\otimes C$. Take Schmidt bases for its unit normal
+$s|00\rangle+t|11\rangle$, with $s,t\ge0$ and $s^2+t^2=1$.
+Use the input basis whose images are
+$$
+|01\rangle,\quad |10\rangle,\quad t|00\rangle-s|11\rangle.
+$$
+The input basis change acts by a unitary on the reference, leaving its
+maximally mixed target unchanged. The output basis change simply
+relabels the arbitrary target $\sigma$.
+
+On the ordered pairs of $(A,I)$ indices $((1,2),(0,3))$ and
+$((0,1),(1,3))$, the two nonzero blocks of $3D_A$ are $v_zv_z^*$
+with $v_z=(1,z)^{\mathsf T}$ and $z=t,-s$ respectively.
+Put $h=s+t$, $L=\sqrt{1+4h^2}=\sqrt{5+8st}$. Use a Hermitian
+test $H$ with respective blocks
+$$
+H_\pm=\frac1L\begin{pmatrix}1&\pm 2h\\\pm 2h&-1\end{pmatrix}
+$$
+and value $-1$ on the unused indices $(1,1)$ and $(0,2)$.
+Both blocks square to the identity. Their off-diagonal entries
+join different reference indices, and their diagonal contributions
+cancel on each qubit value. Thus $\operatorname{tr}_I H=-1_A$.
+For any density target $\sigma$, write
+$\Delta=3D_A-\sigma\otimes 1_I$. Evaluating $H$ on an eigenbasis
+of $\Delta$ gives
+$$
+3x=\|\Delta\|_1\ge\operatorname{tr}(H\Delta)
+=1+\frac{2-s^2-t^2+4h(s+t)}L=1+L.
+$$
+
+**The exact answer at fixed $s,t$ is $(1+L)/3$.** Take
+$\sigma=\operatorname{diag}(u,1-u)$ with
+$2u=t^2+t/h$ and $2(1-u)=s^2+s/h$.
+The two blocks of $\Delta$ have traces $t^2,s^2$ and diagonal
+differences $t/h,s/h$. Their eigenvalue gaps are $tL/h,sL/h$.
+Each gap is at least the corresponding trace, so these are also
+the trace norms. The unused entries contribute one more in total.
+
+This target is unique. Equality forces $H$ to act on each eigenvector
+of $\Delta$ with nonzero eigenvalue by its sign. In particular
+$H\Delta=\Delta H$. At row $(1,3)$ and column $(1,1)$ the commutator
+entry is $2h\sigma_{01}/L$, so $\sigma$ is diagonal. At row $(1,2)$
+and column $(0,3)$ it is $(2t-2h(2\sigma_{00}-t^2))/L$. Thus
+$\sigma_{00}=u$. The argument includes the endpoints.
+
+Over all normals the minimum occurs precisely when $st=0$, that is,
+when the missing vector is a product. For instance, $t=1$ gives
+$\sigma=|0\rangle\langle0|$ and three computational basis columns.
+The opposite extreme $s=t=1/\sqrt2$ requires $x\ge4/3$.
+
+The [Lean block checks](../../scripts/QutritBlocks.lean) prove the
+trace formula and both commutator entries with the test multiplied
+by $L$. They also prove the unique minimum of the scalar sum of
+gaps. Passing from an arbitrary physical encoder to these blocks
+and identifying the trace norm still use the written argument.
+[Independent review](referee-report-joint-memory.md)
+
 ## Context and replay
 
 For the Hilbert–Schmidt estimate under partial trace see
@@ -112,4 +178,5 @@ $K=c$. The printed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.QutritGap
 lake env lean scripts/QutritGap.lean
+lake env lean scripts/QutritBlocks.lean
 ~~~

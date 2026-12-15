@@ -133,8 +133,9 @@ and [higher-rank scalar compression](https://arxiv.org/abs/quant-ph/0511101).
 
 There is also a written bound on the full swapped crop. Set
 $c=K/((K-9)p_*)$ and suppose $n$ bound-nine peeling rounds leave
-a core where both signed ranks for the indicated label are at most
-nine. Suppose at most nine of the core rows avoid that label on
+a core where the sum and difference of the **unweighted** branches
+for the indicated label both have rank at most nine. Suppose at most
+nine of the core rows avoid that label on
 both routes. For the same encoder and decoder assumptions,
 
 $$

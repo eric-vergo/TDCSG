@@ -829,7 +829,10 @@ $$
 Purity is the trace of the square of a density matrix. A small error
 for one lost qubit forces that qubit's actual state to have high
 purity. Reading the same encoder across the other cut then bounds
-how small its error can be. The exact minimum remains open.
+how small its error can be. If one error is zero, a
+[written calculation](proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
+gives the exact minimum $(1+\sqrt5)/3$ for the other. The unrestricted
+minimum of the sum remains open.
 
 For a $K$-dimensional input and a common surviving register of dimension
 $c$, [a purification estimate](proofs/physics-joint-tail.md) gives a
@@ -1167,8 +1170,9 @@ that route's permutation.
 
 Here is the obstruction at dimension ten. Deleting rows in small
 erased classes leaves 27 rows. Two of them exchange receiver labels
-under reversal. For the two maps that write those labels, the sum
-loses the antisymmetric direction and the difference loses the
+under reversal. Divide out the nonzero route amplitudes on the
+two branches for erased label 1. Their unweighted sum loses
+the antisymmetric direction and their difference loses the
 symmetric direction. Each map so formed has rank at most nine.
 Exact correction would force both to vanish on the code, leaving
 only nine rows available.

@@ -294,7 +294,7 @@ neither the same bound from the root nor a local move between
 neighbouring vertices. A test of local transport must prescribe the
 displacement and check every intervening disk.
 
-For the 543 requests $q\mapsto q+2\zeta^k$ within the list,
+At $R$, for the 543 requests $q\mapsto q+2\zeta^k$ within the list,
 $0\le k<5$, the [individual distances](walls-target-edges.md)
 are between 45 and 63 signed turns. For three parallel requests,
 a word with every letter active on every start costs 45, 45 and
@@ -485,10 +485,11 @@ to exchanged. For every normalized pair of nonzero route amplitudes,
 gives **ten logical dimensions before the exchange and nine after**.
 In each case eight columns use off-diagonal pairs. Two fixed $11$
 rows can support separate balanced columns with $00$ pairs. The
-exchange reduces them to a single reflected pair. Both signed
-combinations of the indicated loss branches now have rank at most
-nine, forcing their disappearance in any hypothetical larger exact
-code and leaving at most the nine $00$ rows.
+exchange reduces them to a single reflected pair. Divide out the
+nonzero route amplitudes on the branches for erased label 1.
+The sum and difference of these **unweighted** branches have
+rank at most nine. This forces them to vanish on any hypothetical
+larger exact code, leaving at most the nine $00$ rows.
 
 The [general rank bound](../../TDCSG/Physics/PairedLoss.lean)
 requires injective splits, an aligned reflection on the surviving
@@ -531,6 +532,12 @@ $$
 At least one error thus exceeds $81/200$. This is a lower bound on
 decoupling error for the specified reference input. The exact joint
 minimum and a worst-case decoding guarantee do not follow.
+If $y=0$, [a separate written proof](physics-qutrit-gap.md#if-one-cut-is-perfect)
+gives the exact minimum $x=(1+\sqrt5)/3$. The second erased qubit
+must then be pure, leaving the encoder in a three-dimensional subspace
+of the remaining four dimensions. A trace test in a Schmidt basis of
+the missing direction gives the lower bound, and three computational
+basis vectors attain it.
 
 For comparison, on **one nine-row reflection cell** with route
 probabilities $p,1-p$ and $1\le K\le9$,

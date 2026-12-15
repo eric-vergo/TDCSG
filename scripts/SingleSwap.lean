@@ -126,6 +126,7 @@ private def check : IO Unit := do
   checkColumns lost kept reflection zero one codeNine 20
   checkColumns lost keptFixed reflectionFixed zero one codeTen 22
   let changed := all.countP (fun x ↦ keptFixed true x != kept true x)
+  unless changed == 2 do throw (IO.userError "Expected exactly two changed rows in the full crop")
   IO.println s!"Bound-nine core sizes {sizes 9}; bound-ten sizes {sizes 10}."
   IO.println s!"A single receiver transposition changes {changed} minus rows, two on the core."
   IO.println "The 00 reflection has four pairs and one fixed row in both channels."
