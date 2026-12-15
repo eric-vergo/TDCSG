@@ -60,10 +60,11 @@ the specialist rotation.
 
 ### A shared fivefold test
 
-Pair [two proposed tests](physics-directions.md#11-which-erasures-can-a-tiling-code-survive).
-For a nontrivial exact quantum code supported on binary rows $F$, test
-$d\le\operatorname{VCdim}(F)$ in Lean, where $d$ is the smallest size
-of an uncorrectable known erasure. Then test the conjectural cap of seven
+Use the [support bound](../TDCSG/Tiling/Shatter.lean) for the
+[tiling comparison](physics-directions.md#11-which-erasures-can-a-tiling-code-survive).
+For a nontrivial exact quantum code supported on binary rows $F$,
+$d\le\operatorname{VCdim}(F)$, where $d$ is the smallest size
+of an uncorrectable known erasure. Test the conjectural cap of seven
 on that dimension for a single registered fivefold occupation window at
 fixed $r\ge 2\sqrt{4-\sqrt5}$. The proposed count uses at most $2m$
 circles for $m$ sites. On eight sites it must give fewer than 256
@@ -168,6 +169,11 @@ a scattered loss of equal size. Consult 5 under 4 only if a specific
 question about the surviving algebra remains.
 
 ## Proof index
+
+For 11, 3 and 10 compare [which readings suffice](proofs/support-menu.md).
+The six-site example supplies the marks. The crossing tensor uses actual
+orbits. The residue test needs rational coefficients. Check this distinction
+before transferring any of the three conclusions.
 
 For Step 0 see [tile geometry and readout](proofs/tiling-foundation.md),
 the [public imports](../TDCSG/Tiling.lean), [paired plate](figures/tiling/tiling-foundation.svg)
@@ -509,7 +515,7 @@ One specialist turn per active track per cycle. Keep IDs.
 8. Quantify simultaneous control by smooth rotations. Compare sigmoid and Fourier limits, mixing, entropy, escape and boundary layers.
 9. Seek algebraicity proofs, bounds and obstructions for equal and mixed critical radii, including seven.
 10. Develop analytic and algebraic continuation within and beyond TDCSGs. Study germs, residues, jets, branch certificates, holonomy, parameter loops and arithmetic sampling. Separate equivalence, computability and stability.
-11. Compare tiling-derived quantum codes across crystallographic and non-crystallographic orders. Separate generated geometry from imposed labels. Test Wang, Hat, Spectre, Penrose and Ammann–Beenker families and bounded defects. Test the conjecture d ≤ VCdim(F) in Lean. Pair it with a construction or obstruction for connected versus scattered erasures at matched resources.
+11. Compare tiling-derived quantum codes across crystallographic and non-crystallographic orders. Separate generated geometry from imposed labels. Test Wang, Hat, Spectre, Penrose and Ammann–Beenker families and bounded defects. Apply d ≤ VCdim(F) and its finite-alphabet extension. Compare connected and scattered losses at matched resources.
 
 Use 5 (holography) on request under 3/4 and 6 (spin) under 4/8. Neither gets a scheduled turn. Skip fitted clocks, uncalibrated images and isolated radius refinements without a testable mechanism.
 

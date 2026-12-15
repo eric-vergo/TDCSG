@@ -114,6 +114,8 @@ norm and divisibility errors. Bound the retained fraction uniformly in
 depth. Compare [nested or disjoint cuts with crossing cuts](review/information.md#when-one-summand-must-carry-many-cuts)
 and the [direct sum obstruction](proofs/tensor-spectral.md). A useful
 alternative is to replicate a fixed task and charge for regrouping sites.
+Use the [four-site orbit example](proofs/support-menu.md#two-crossing-cuts-on-actual-orbits)
+as an exact control, including its realization on two dense orbits.
 
 ## 4. How does the memory fail?
 
@@ -193,28 +195,33 @@ branch and a change of output](review/continuation.md#a-loop-can-return-three-di
 Specify the observed data and test a [finite
 branch detector](proofs/holonomy-branch-detector.md) under explicit
 degree or jet bounds. For [Mahler residues](review/continuation.md#which-sampled-poles-suffice),
-compare a good arithmetic progression with a blind one and test unions
-of incomplete progressions. Bound precision at fixed degree and height.
+use the [threshold for mixed progressions](proofs/support-menu.md#when-two-incomplete-progressions-suffice).
+Minimize the total sample count and bound precision at fixed degree and
+height. Compare rational coefficients with intermediate number fields.
 Separate finite matrix recovery from the transcendence argument.
 
 ## 11. Which erasures can a tiling code survive?
 
-**Proposed support bound.** Take a finite set of qubits and a fixed
-isometric code of logical dimension at least two supported on computational
-basis strings in $F$. Allow no extra registers. Let $d$ be the
-least number of sites supporting an operator $A$ for which $V^*AV$ is
-not a scalar multiple of the identity, where $V$ is the encoder. This is
-the smallest size of an uncorrectable known erasure.
+**Exact support bound.** Take a finite set of qubits and an isometric
+encoder $V$ of logical dimension at least two supported on computational
+basis strings in $F$. Allow no extra registers. Let $d$ be the least
+number of sites supporting an operator $A$ with nonscalar compression
+$V^*AV$. Equivalently, $d$ is the smallest size of a known erasure
+that defeats [exact recovery](../TDCSG/Tiling/DistanceRecovery.lean).
 The Vapnik–Chervonenkis dimension of $F$ is the largest number of sites
-on which its rows realize every binary pattern. Test in Lean whether
+on which its rows realize every binary pattern. The
+[support theorem](../TDCSG/Tiling/Shatter.lean) gives
 $$
  d\le \operatorname{VCdim}(F).
 $$
-Look for a smallest product $P$ of occupation projections for which
-the compression $V^* P V$ fails to be scalar. Test whether its sites must realize every
-pattern. See the [Knill–Laflamme conditions](https://arxiv.org/abs/quant-ph/9604034)
-and [shattering context](https://arxiv.org/abs/2510.13705). The proposed
-inequality needs its own proof.
+On a smallest set admitting a nonscalar compressed pattern projector,
+any nonscalar outcome has another such outcome differing only at a
+specified site. For binary symbols this gives every pattern. For any
+finite alphabet it gives a [pseudocube](https://arxiv.org/pdf/2203.01550#page=5)
+and the analogous bound by the Daniely–Shalev-Shwartz dimension.
+Compare the [Knill–Laflamme conditions](https://arxiv.org/abs/quant-ph/9604034)
+and [support and degree bounds](https://arxiv.org/abs/2510.13705).
+Seek sharp examples and quantitative versions for approximate recovery.
 
 **Proposed geometric bound.** Fix one registration, radius
 $r\ge 2\sqrt{4-\sqrt5}$ and [fivefold chart](../TDCSG/Walls/StarModel.lean).
@@ -227,9 +234,12 @@ can miss boundary ties. Test whether one small enlargement to make all
 pattern witnesses strict justifies the proposed bound $242<256$. Include
 tangencies, multiple intersections and coincident circles. Extra radii,
 hidden labels or a retained address register would change the family.
-Neither bound is established here.
+The geometric estimate needs its own proof.
 
-**Pair the bounds with a code or obstruction.** Use the same support
+**Pair the bounds with a code or obstruction.** The
+[six-site comparison](proofs/support-menu.md#six-sites-one-encoder)
+supplies a test where the marks carry all the information. Seek a family
+whose legality follows from an actual disk system. Use the same support
 family for the distance test and a finite normalized code. Fix physical
 and logical dimensions, alphabet, scale, registration, preparation cost
 and allowed operations. Give the receiver the erased sites in both tests.

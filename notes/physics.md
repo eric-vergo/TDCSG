@@ -688,6 +688,13 @@ regions and discard all marks. The resulting state is independent of
 the logical input. This control isolates information supplied by the
 encoder.
 
+A different [six-site code](proofs/support-menu.md#six-sites-one-encoder)
+repeats a triple of prescribed parity. Every adjacent loss of two sites
+is correctable. Two opposite losses expose phase information even though
+the lost states agree on basis inputs. Its distance is two, strictly below
+the [support bound](proofs/support-menu.md#how-many-patterns-does-a-quantum-memory-require)
+of three. Here the cyclic order and labels are prescribed by the encoder.
+
 ### 4.2. The exact cost of widening an erasure
 
 Repeat each bit $m\ge1$ times and double the resulting period. On this
