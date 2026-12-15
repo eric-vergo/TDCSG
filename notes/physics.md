@@ -2391,6 +2391,18 @@ pair is known. A square discriminant alone can mislead the search.
 At $K=6$ the candidate cubic $T^3-3T-1$ has discriminant 81 and no
 rational root.
 
+For the repeated weights $(1,1,-2)$, $K=-192$. A second unordered
+triple on this level would give [one of two integer systems](proofs/physics-repeat-fibre.md).
+Conversely either system would produce such a triple. The first
+requires a nonconstant arithmetic progression of three seventeenth
+powers. In the second, two seventeenth powers sum to a square.
+[Darmon and Merel](https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf)
+exclude both under the primitivity and nontriviality conditions
+proved here. Thus seventeen entries suffice to distinguish the
+reference from every other zero-total rational triple. Lean proves
+the equivalence unconditionally and the separation result assuming
+the two exponent-seventeen cases of their theorem.
+
 ### 7.18. What if the addresses are hidden?
 
 A hidden permutation changes both matrix axes together. For the

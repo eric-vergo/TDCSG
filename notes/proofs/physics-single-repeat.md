@@ -96,10 +96,13 @@ repeated factors. [Faltings](https://doi.org/10.1007/BF01388432) ·
 [Stoll on hyperelliptic curves](https://www.mathe2.uni-bayreuth.de/stoll/papers/CAR-2014-01.pdf) ·
 [Stewart and Xiao](https://arxiv.org/abs/1605.03427)
 
-A concrete next test is the repeated-weight level $K=-192$. With
-$u=-2x$ and $v=y/9$, the curve is $u^{17}=1+3v^2$. Determine whether
-its rational points with $u\ne 0$ and split cubic
-$T^3-3u^5T+2/u$ yield any second unordered triple.
+On the repeated-weight level $K=-192$, put $u=-2x$ and $v=y/9$.
+The curve becomes $u^{17}=1+3v^2$. With $u\ne0$, a rational point
+must also split $T^3-3u^5T+2/u$ to give weights.
+The [primitive integer systems](physics-repeat-fibre.md) characterize
+exactly when there is a second unordered triple. Their exclusion
+uses two results of Darmon and Merel as explicit hypotheses in Lean.
+The general question for other nonzero levels remains open.
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file
