@@ -129,10 +129,13 @@ works for every window center and coordinate. Every block of N levels contains a
 With that same N, `TDCSG.Five.exists_fib_encard_orbit_le` bounds the absolute value of
 every reachable label coordinate by N + 3 and every orbit size by 1 + 10(2N + 7)⁵.
 For every seed and signed word, `TDCSG.Five.exists_fib_norm_conjugate_le` bounds the
-conjugate translation by 10N + 32 with N subject to the same Fibonacci estimate.
+conjugate translation by 10N + 32. The joint theorem `TDCSG.Five.exists_fib_bounds`
+uses a single N for all these estimates.
 The conjugation substitutes ζ² for ζ in the integer polynomials giving the selected
-affine coefficients (`TDCSG.Five.exists_polynomial_coefficients`). Section 4 of the note
-deduces the O(1/(R² − r²)) growth bound.
+affine coefficients (`TDCSG.Five.exists_polynomial_coefficients`). The supremum M(r)
+over all seeds and signed words satisfies 0 ≤ M(r) ≤ (160√5 + 32R²)/(R² − r²)
+(`TDCSG.Five.conjugateSup_bounds`). Lean proves M(r) = O(1/(R² − r²)) as r approaches
+R from below (`TDCSG.Five.conjugateSup_isBigO`).
 
 ### Other results proved in Lean
 

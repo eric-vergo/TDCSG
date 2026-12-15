@@ -13,6 +13,10 @@ The letter test uses the actual current point. Once the active letters are selec
 their composite as an affine map on arbitrary inputs. The same pair of integer polynomials
 gives its coefficients at `ζ` and those of its conjugate at `ζ²`. Both maps share the integer
 label of a reachable centre.
+
+The bounds on gaps between good levels, orbit sizes and translation norms in
+`exists_fib_bounds` use one Fibonacci number. The supremum over all seeds and words satisfies
+the explicit estimate `conjugateSup_bounds` and the left-sided rate `conjugateSup_isBigO`.
 -/
 
 @[expose] public section
@@ -210,6 +214,73 @@ private theorem norm_second_le {n : Label} {N : ℕ} (hn : ∀ a, |n a| ≤ (N :
   refine (norm_sum_le _ _).trans ((Finset.sum_le_sum (fun a _ ↦ h a)).trans_eq ?_)
   simp [mul_add]
 
+/-- The conjugate translation norms for all seeds and signed words. Each word selects its
+active letters at the seed, then evaluates the conjugate of that affine map at zero. -/
+noncomputable def conjugateNorms (r : ℝ) : Set ℝ :=
+  Set.range fun p : ℂ × List Letter ↦ ‖conjugateAction (selected r p.2 p.1) 0‖
+
+/-- The real supremum of the conjugate translation norms. Its least upper bound property
+is established for nonnegative radii below the threshold. -/
+noncomputable def conjugateSup (r : ℝ) : ℝ := sSup (conjugateNorms r)
+
+/-- The empty word contributes the norm zero at every radius. -/
+theorem zero_mem_conjugateNorms (r : ℝ) : 0 ∈ conjugateNorms r :=
+  ⟨(0, []), norm_zero⟩
+
+/-- A common bound on all reachable coordinates controls each signed word at every seed. -/
+private theorem signed_of_box {N : ℕ}
+    (hbox : ∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ a, |n a| ≤ (N : ℤ) + 3)
+    (z : ℂ) (w : List Letter) :
+    let v := selected r w z
+    globalWord 5 v z = applyWord 5 r w z ∧
+    (∃ c ∈ ({leftCenter, rightCenter} : Set ℂ), ∃ (j : Fin 5) (n : Label),
+      CenterReach r ((z + 1) / 2) n ∧ (∀ a, |n a| ≤ (N : ℤ) + 3) ∧
+      (∀ u : ℂ, globalWord 5 v u = c + (u + 1 - 2 * Label.proj n) / dir j) ∧
+      (∀ u : ℂ, conjugateAction v u =
+        c + (u + 1 - 2 * ∑ a, (n a : ℂ) * dir a ^ 2) / dir j ^ 2)) ∧
+    ‖conjugateAction v 0‖ ≤ 10 * (N : ℝ) + 32 := by
+  obtain ⟨c, hcent, j, n, hn, hf, hg⟩ := common_center r z w
+  have hcoord := hbox _ n hn
+  refine ⟨globalWord_selected r w z, ⟨c, hcent, j, n, hn, hcoord, hf, hg⟩, ?_⟩
+  have hnorm : ‖c‖ = 1 := by
+    rcases hcent with h | h
+    · rw [h, leftCenter, norm_neg, norm_one]
+    · rw [Set.mem_singleton_iff.mp h, rightCenter, norm_one]
+  rw [hg, zero_add]
+  refine (norm_add_le _ _).trans ?_
+  rw [hnorm, norm_div, norm_pow, norm_dir, one_pow, div_one]
+  have hsub := norm_sub_le (1 : ℂ) (2 * second n)
+  rw [norm_one, norm_mul, Complex.norm_ofNat] at hsub
+  linarith [norm_second_le hcoord]
+
+/-- One Fibonacci number `N` gives gaps at most `N`, absolute coordinates at most `N + 3`,
+orbit sizes at most `1 + 10 (2N + 7)⁵` and a least upper bound at most `10N + 32` for the
+conjugate translation norms of all seeds and signed words. -/
+theorem exists_fib_bounds (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
+    ∃ k : ℕ, 3 ≤ k ∧ 0 < Nat.fib k ∧
+      (Nat.fib k : ℝ) ≤ 16 * √5 / (3 + φ - r ^ 2) ∧
+      (∀ (x : ℂ) (j : Fin 5) (z : ℤ), ∃ i : ℕ, i < Nat.fib k ∧ IsGoodLevel r x j (z + i)) ∧
+      (∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ j, |n j| ≤ (Nat.fib k : ℤ) + 3) ∧
+      (∀ z : ℂ, (TDCSG.orbit 5 5 r r z).encard ≤
+        ↑(1 + 10 * (2 * Nat.fib k + 7) ^ 5 : ℕ)) ∧
+      IsLUB (conjugateNorms r) (conjugateSup r) ∧
+      conjugateSup r ≤ 10 * (Nat.fib k : ℝ) + 32 ∧
+      ∀ (z : ℂ) (w : List Letter),
+        let v := selected r w z
+        globalWord 5 v z = applyWord 5 r w z ∧
+        (∃ c ∈ ({leftCenter, rightCenter} : Set ℂ), ∃ (j : Fin 5) (n : Label),
+          CenterReach r ((z + 1) / 2) n ∧ (∀ a, |n a| ≤ (Nat.fib k : ℤ) + 3) ∧
+          (∀ u : ℂ, globalWord 5 v u = c + (u + 1 - 2 * Label.proj n) / dir j) ∧
+          (∀ u : ℂ, conjugateAction v u =
+            c + (u + 1 - 2 * ∑ a, (n a : ℂ) * dir a ^ 2) / dir j ^ 2)) ∧
+        ‖conjugateAction v 0‖ ≤ 10 * (Nat.fib k : ℝ) + 32 := by
+  obtain ⟨k, hk, hp, hsize, hblocks, hbox, horbit⟩ := exists_fib_encard_orbit_le hr hc
+  have hub : 10 * (Nat.fib k : ℝ) + 32 ∈ upperBounds (conjugateNorms r) := by
+    rintro _ ⟨⟨z, w⟩, rfl⟩
+    exact (signed_of_box hbox z w).2.2
+  have hlub := isLUB_csSup ⟨0, zero_mem_conjugateNorms r⟩ ⟨_, hub⟩
+  exact ⟨k, hk, hp, hsize, hblocks, hbox, horbit, hlub, hlub.2 hub, signed_of_box hbox⟩
+
 /-- For all seeds and signed words, including inverse letters, the selected affine map and
 its conjugate have a common reachable label bounded coordinatewise by `Fₖ + 3`. The conjugate
 translation has norm at most `10 Fₖ + 32`, where `Fₖ ≤ 16√5 / (3 + φ - r²)`. -/
@@ -225,21 +296,33 @@ theorem exists_fib_norm_conjugate_le (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
           (∀ u : ℂ, conjugateAction v u =
             c + (u + 1 - 2 * ∑ a, (n a : ℂ) * dir a ^ 2) / dir j ^ 2)) ∧
         ‖conjugateAction v 0‖ ≤ 10 * (Nat.fib k : ℝ) + 32 := by
-  obtain ⟨k, hk, hp, hsize, -, hbox, -⟩ := exists_fib_encard_orbit_le hr hc
-  refine ⟨k, hk, hp, hsize, fun z w ↦ ?_⟩
-  obtain ⟨c, hcent, j, n, hn, hf, hg⟩ := common_center r z w
-  have hcoord := hbox _ n hn
-  refine ⟨globalWord_selected r w z, ⟨c, hcent, j, n, hn, hcoord, hf, hg⟩, ?_⟩
-  have hnorm : ‖c‖ = 1 := by
-    rcases hcent with h | h
-    · rw [h, leftCenter, norm_neg, norm_one]
-    · rw [Set.mem_singleton_iff.mp h, rightCenter, norm_one]
-  rw [hg, zero_add]
-  refine (norm_add_le _ _).trans ?_
-  rw [hnorm, norm_div, norm_pow, norm_dir, one_pow, div_one]
-  have hsub := norm_sub_le (1 : ℂ) (2 * second n)
-  rw [norm_one, norm_mul, Complex.norm_ofNat] at hsub
-  linarith [norm_second_le hcoord]
+  obtain ⟨k, hk, hp, hsize, -, -, -, -, -, h⟩ := exists_fib_bounds hr hc
+  exact ⟨k, hk, hp, hsize, h⟩
+
+/-- The supremum is nonnegative and grows at most inversely with the squared-radius gap. -/
+theorem conjugateSup_bounds (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
+    0 ≤ conjugateSup r ∧
+      conjugateSup r ≤ (160 * √5 + 32 * (3 + φ)) / (3 + φ - r ^ 2) := by
+  obtain ⟨k, -, -, hsize, -, -, -, hlub, hsup, -⟩ := exists_fib_bounds hr hc
+  have hδ := sub_pos.mpr ((Real.lt_sqrt hr).mp hc)
+  refine ⟨hlub.1 (zero_mem_conjugateNorms r), hsup.trans ((le_div_iff₀ hδ).mpr ?_)⟩
+  rw [le_div_iff₀ hδ] at hsize
+  linarith [sq_nonneg r]
+
+open scoped Topology
+
+/-- The supremum is big-O of the reciprocal squared-radius gap as the radius approaches
+the fivefold threshold from below. -/
+theorem conjugateSup_isBigO :
+    conjugateSup =O[𝓝[<] (√(3 + φ))] (fun r : ℝ ↦ 1 / (3 + φ - r ^ 2)) := by
+  refine Asymptotics.IsBigO.of_bound (160 * √5 + 32 * (3 + φ)) ?_
+  have hR : 0 < √(3 + φ) := Real.sqrt_pos.mpr (by linarith [Real.one_lt_goldenRatio])
+  filter_upwards [Ico_mem_nhdsLT hR] with r hr
+  obtain ⟨h₀, h⟩ := conjugateSup_bounds hr.1 hr.2
+  have hδ := sub_pos.mpr ((Real.lt_sqrt hr.1).mp hr.2)
+  rw [Real.norm_eq_abs, abs_of_nonneg h₀, Real.norm_eq_abs,
+    abs_of_pos (one_div_pos.mpr hδ), ← mul_div_assoc, mul_one]
+  exact h
 
 end TDCSG.Five
 
