@@ -1458,8 +1458,10 @@ the input was $v$ given a hit exceeds $1/(1+\varepsilon)$. The sites
 can be as far apart internally as desired and can avoid an erased set
 with arbitrarily large holes. The [proof](proofs/physics-lens-projector.md)
 shrinks the overlap of two translated windows in the largest occupied
-sector while excluding the smaller ones. Varying the midpoint recovers
-every integrable sector density up to null sets.
+sector while excluding the smaller ones. For two different families
+of integrable densities, vary the chord to isolate the largest
+sector where they differ. Then vary the midpoint to detect the
+difference. This identifies every sector density up to null sets.
 
 The basis and the hit rate matter. At two fixed radii, a code can
 correct every single-site bit and make every joint hit arbitrarily
