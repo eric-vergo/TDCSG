@@ -1159,6 +1159,37 @@ Only at $h=0$ does the stated path end at zero. The calculation
 concerns the specified chart and selected vertex in one fivefold
 system. The seed and registration of Hearn’s photograph remain open.
 
+### A whole Penrose patch first appears at one radius
+
+Set $p=y+h$, $a=\zeta^4h$ and $t=r(h)$. Choose either of the two
+prescribed limiting Penrose patterns. Keep **every tile meeting a
+given bounded disk**, including tiles that cross its rim. Translate
+the scaled pattern to the anchor $a$, using the golden scales $c_k$
+of the [fivefold construction](../TDCSG/Physics/SingleSeedPenrose.lean).
+For all sufficiently large $k$, each corner $q$ of every retained
+tile satisfies
+$$
+D(p,a+c_k q)=t,
+$$
+where $D$ is the infimum of the radii admitting a path. The equality
+is attained. At this same scale, one word per directed side works
+wherever that side occurs in the patch.
+
+The [proof](../TDCSG/Walls/GoldenDescentPenrose.lean) separates the
+journey into two parts. Reaching $a$ from $p$ costs exactly $t$.
+Starting at $a$, the corner and side paths work at a common radius
+strictly below $t$. The reason no cheaper entrance can help is that
+all forty sites of the strict orbit have norm at least $99/1000$.
+The anchor has norm at most $1/1000$, and the whole scaled patch
+eventually lies inside the smaller open disk of radius $99/1000$.
+
+There is a useful control. For **any** unrestricted disk motion $g$
+with $|g(a)|\le1/16$, the cost $D(p,g(a))$ is also $t$. One can
+realize $g$ from $a$ strictly below $t$. Thus the coincidence of
+first-access radii is a property of many possible point sets.
+Recognizing Penrose edges from the disk operations alone would
+require an additional rule for choosing neighbours.
+
 ### How many sites certify a lower bound?
 
 For order $n>0$, let $D(x,y)$ be the infimum of the radii of
@@ -1212,6 +1243,48 @@ this holds exactly when the following statement holds. If a seed has
 infinite closed orbit at $r$, then for every $s>r$ its strict orbit at
 $s$ comes arbitrarily close to zero. The equivalence is proved. The
 universal assertion remains open.
+
+### A single decrease of distance would settle the fivefold question
+
+Write $F$ for the first infinite-orbit radius anywhere at order five.
+For a seed $x$, let
+$$
+K(r,x)=\bigcap_{s>r}\overline{O_{<s}(x)}.
+$$
+This allows approximation after every positive increase in radius.
+A [descent criterion](../TDCSG/Walls/GoldenDescent.lean) says that the
+universal assertion above holds if and only if **for each nonzero seed
+$x$, some point of $K(T(x),x)$ lies closer to zero than $x$ does**.
+One decrease at each seed suffices. Indeed $K(T(x),x)$ is compact.
+Any point $y$ in it satisfies $T(y)\le T(x)$ and
+$K(T(y),y)\subseteq K(T(x),x)$. A point of least norm would therefore
+have to be zero.
+
+This also gives a test involving only finite words at the specified seed.
+Write $P_w(x)$ for the largest distance from the current point to the
+requested disk centre along a word, and $g_w$ for its unrestricted
+motion. Then
+$$
+0\in K(T(x),x)\quad\Longleftrightarrow\quad
+T(x)=\inf_w\max\{P_w(x),\,F+|g_w(x)|\}.
+$$
+It can matter that this is an infimum. Every point on the critical
+chord has $T(x)=F$ and satisfies the formula. Only countably many
+points can be carried exactly to zero by a word. For the other chord
+points the right side has no minimizing word. Their infinite orbits
+already exist at $F$. The quantity missing its minimum is the cost
+in the displayed formula.
+
+The [geometry of a possible counterexample](../TDCSG/Walls/GoldenDescentGeometry.lean)
+restricts the search further. After reflection one can take $x=u+iv$
+in the triangle
+$$
+0\le u\le1,\qquad 0\le v\le (1-u)\tan(\pi/5)
+$$
+with $F\le T(x)$ below the fivefold necklace radius. Its entire
+$K(T(x),x)$ must stay at distance strictly greater than $T(x)-F$
+from $K(F,0)$. Already at radius two its finite orbit can contain
+no point closer to zero.
 
 ### The cost of walking between neighbours
 
