@@ -49,6 +49,8 @@ positive exponent for which some centered power returns unchanged.
 
 [Disk orbits, quasicrystals and quantum records](notes/physics.md) · [Illustrated experiments](notes/figures/physics/README.md)
 
+[What returns with a holomorphic germ?](notes/proofs/window-synthesis.md) · [Two occupation tests](notes/proofs/window-plates.md)
+
 [Exterior disk rotations and decagonal switch limits](notes/walls.md)
 
 ## Reproduce the independent check

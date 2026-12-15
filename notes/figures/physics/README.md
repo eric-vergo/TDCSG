@@ -437,6 +437,38 @@ uses rational endpoints and continuity. A separate
 narrows the first bracket to $(0.88,0.89)$ and rules out all further
 ties in $(0,1)$.
 
+## 26. When the second question depends on the first
+
+![Six chart crops, three marked probes and an adaptive parity tree](window-adaptive.svg)
+
+Number the offsets from zero to five. The first site is occupied
+on rows 1, 2 and 3. On those rows the second probe singles out
+row 2. On the remaining rows the third probe singles out row 5.
+Two questions therefore decide parity. Two fixed sites can detect
+at most four changes in the ordered list, while parity changes
+five times. [Proof and decision rule](../../proofs/walls-adaptive-readout.md)
+
+## 27. When two private sites reveal a letter
+
+![Two occupation patterns and the change from point contact to a lens](window-joint.svg)
+
+Read the internal sites zero and five. In this swapped area code
+neither bit alone reveals the state. Both hits together identify
+the second logical basis letter with no false positives. The
+diagram shows a single offset and the full regions used to compute
+the two probabilities. Either letter can miss. Compare the
+[unique pair at four](../../proofs/inverse-plates.md) and the
+[area calculation](../../proofs/physics-two-sites.md).
+
+For plates 26 and 27, the [Lean generator](../../../scripts/WindowPlate.lean)
+checks all eight crops and compares both SVGs byte for byte. See
+the [coordinate guide](../../proofs/window-plates.md).
+
+~~~sh
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/WindowPlate.lean --check
+~~~
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The

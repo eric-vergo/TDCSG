@@ -15,9 +15,9 @@ Start an independent review with the Lean artifacts too.
 
 ## Current tests for the ten directions
 
-Start with the [fivefold inverse problem](proofs/inverse-synthesis.md)
-and [what an early tie reveals](proofs/resolution-synthesis.md)
-and its [integrated review](proofs/referee-report-resolution-synthesis.md).
+Start with [what returns with a germ](proofs/window-synthesis.md),
+the [fivefold inverse problem](proofs/inverse-synthesis.md)
+and [what an early tie reveals](proofs/resolution-synthesis.md).
 Compare [which disk records separate two explanations](proofs/separation-synthesis.md),
 the [transport synthesis](proofs/transport-synthesis.md)
 and the [tests on ordered records](proofs/observation-synthesis.md).
@@ -56,7 +56,10 @@ its opening assignment and older passages that discuss the same claim.
    a reciprocal bound when the ruler is fixed. Above criticality,
    [one translated chart](proofs/walls-orbit-row.md) recovers the
    physical orbit and radius when the surviving region contains
-   arbitrarily large disks. Seek quantitative bounds on separating
+   arbitrarily large disks. [Two indexed charts](../TDCSG/Continuation/ReturnGermLimitFive.lean)
+   can identify an exact affine motion with a prescribed slope.
+   Check the common erasure after translation and both thresholds.
+   Seek quantitative bounds on separating
    menus, recovery at criticality, recovery without calibration and
    word-depth bounds for finite physical sample coverage.
    Seek isolated seeds, prove their algebraicity
@@ -162,6 +165,8 @@ its opening assignment and older passages that discuss the same claim.
    gives infinitely many centres at $B=1.623576155884372$.
    At $B$ [exact spin returns](proofs/critical-rotation-centres.md)
    give two signs and limiting returns give all fourteen phases.
+   The [strict orbit of zero](../scripts/StrictReturnEndpoint.lean)
+   is infinite there. Study the cost margin as the tolerance shrinks.
    Every larger radius admits all eligible slopes at zero.
    Test infinitely many centres in every enlargement of the
    unknown first radius, using the [two-word criterion](../TDCSG/CriticalRadius/RotationCentres.lean),
