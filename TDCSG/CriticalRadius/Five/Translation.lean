@@ -12,7 +12,7 @@ public import TDCSG.CriticalRadius.Five.Confinement
 The letter test uses the actual current point. Once the active letters are selected, evaluate
 their composite as an affine map on arbitrary inputs. The same pair of integer polynomials
 gives its coefficients at `ζ` and those of its conjugate at `ζ²`. Both maps share the integer
-label of the last active centre.
+label of a reachable centre.
 -/
 
 @[expose] public section

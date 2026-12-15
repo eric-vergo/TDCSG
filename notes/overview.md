@@ -107,7 +107,7 @@ Details in [`arithmetic.md`](arithmetic.md).
   N ≤ 16√5/(3 + φ − r²) ([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
   §4). Lean proves the bound on N (`TDCSG.Five.exists_fib_isGoodLevel`). It also proves the corresponding
   orbit size bound 1 + 10(2N + 7)⁵ (`TDCSG.Five.exists_fib_encard_orbit_le`). The conjugate
-  estimate has a written proof only. The engine prints the exact conjugates of every orbit point
+  estimate is `TDCSG.Five.exists_fib_norm_conjugate_le`. The engine prints the exact conjugates of every orbit point
   with `orbit --format lines --conj-points` ([`engine.md`](engine.md)).
 - **The omitted half of Theorem 1** [proved]. If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the ambient group is
   a discrete group of plane motions, so its cut-down to two disks is finite for every r. Refereed

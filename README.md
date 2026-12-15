@@ -9,7 +9,7 @@ theorem TDCSG.CriticalRadius.criticalRadius_five : criticalRadius 5 = √(3 + φ
 
 [Read the illustrated proof](https://eric-vergo.github.io/TDCSG/) · [Read the challenge statement](Comparator/FiveDisk/Challenge.lean) · [Inspect the Lean proof](TDCSG/CriticalRadius/Five.lean) · [Check the published revision](https://eric-vergo.github.io/TDCSG/verification.json)
 
-Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. The formal proof establishes this qualitative classification. The written proof also bounds the growth of the conjugate translations as the threshold approaches. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
+Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. Lean proves this classification and explicit bounds on orbit sizes and conjugate translations for nonnegative subcritical radii. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
 
 R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. The latter three equalities remain open. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
 
@@ -127,8 +127,11 @@ For 0 ≤ r < R = √(3+φ), Lean also proves the recurrence estimate of Lemma 4
 works for every window center and coordinate. Every block of N levels contains a good level.
 With that same N, `TDCSG.Five.exists_fib_encard_orbit_le` bounds the absolute value of
 every reachable label coordinate by N + 3 and every orbit size by 1 + 10(2N + 7)⁵.
-The O(1/(R² − r²)) growth bound on the Galois conjugates of the translations has a written
-proof only.
+For every seed and signed word, `TDCSG.Five.exists_fib_norm_conjugate_le` bounds the
+conjugate translation by 10N + 32 with N subject to the same Fibonacci estimate.
+The conjugation substitutes ζ² for ζ in the integer polynomials giving the selected
+affine coefficients (`TDCSG.Five.exists_polynomial_coefficients`). Section 4 of the note
+deduces the O(1/(R² − r²)) growth bound.
 
 ### Other results proved in Lean
 
