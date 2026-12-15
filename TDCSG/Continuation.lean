@@ -142,6 +142,7 @@ public import TDCSG.Continuation.TangentTurns
 public import TDCSG.Continuation.TangentWords
 public import TDCSG.Continuation.ThermalCover
 public import TDCSG.Continuation.ThermalTensor
+public import TDCSG.Continuation.TrigDistribution
 public import TDCSG.Continuation.TwelfthGap
 public import TDCSG.Continuation.WordAtlas
 public import TDCSG.Continuation.WordAtlasBasic
