@@ -778,7 +778,29 @@ shows. Conjugation preserves the reading at every real argument.
 The [independent tests](proofs/referee-report-full-trace.md) include
 different moduli, conjugate rows and characters of unequal orders.
 
-**What does the observation tell us about the modulus?** A prime $p$
+**What happens at an irrational weight?** Fix two character rows of
+levels $N,M$ that differ even after conjugation. There are fewer than
+$N+M$ weights in $(0,1)$ where their real readings agree. Every such
+weight is algebraic and irrational. In particular a single transcendental
+weight also separates all rows up to conjugation.
+
+The bound depends on the levels. For every $k$ and $0\le a<1$, two
+principal characters can agree at $k$ distinct weights in $(a,1)$.
+We can even specify which of the integers from one through $B$ divide
+each initial level, by choosing any two starting levels. The construction
+enlarges both levels while preserving those tests. Large new prime
+factors make arbitrarily small changes at any fixed interior sample.
+Near one, however, the fraction of integers coprime to the level
+governs the leading term. Alternately lowering that fraction on the two
+sides forces new crossings. The two rows and the sample weights are
+chosen together. [Proof and precise quantifiers](proofs/holonomy-exceptional-reading.md)
+
+For example, [levels 105 and 22](../scripts/ExceptionalReading.lean)
+give crossings in both $(0.88,0.90)$ and $(0.97,0.98)$. These are
+existence statements. The number of crossings within each interval
+remains undetermined here.
+
+**What does a rational observation tell us about the modulus?** A prime $p$
 divides $N$ exactly when $χ(p)=0$. Thus the real reading determines
 the set of prime divisors of $N$. Conversely, if two levels have the
 same prime divisors, their principal characters have identical rows.

@@ -47,6 +47,7 @@ public import TDCSG.Continuation.CotangentSpectrumEquation
 public import TDCSG.Continuation.CyclicSensor
 public import TDCSG.Continuation.DigitNormMixed
 public import TDCSG.Continuation.EntryCollision
+public import TDCSG.Continuation.ExceptionalReading
 public import TDCSG.Continuation.ExitWalk
 public import TDCSG.Continuation.ExitWalkMoments
 public import TDCSG.Continuation.ExitWalkRefinement
