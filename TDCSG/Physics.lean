@@ -114,6 +114,7 @@ public import TDCSG.Physics.SignedEdge
 public import TDCSG.Physics.SimplexAdjoint
 public import TDCSG.Physics.SimplexAdjointThree
 public import TDCSG.Physics.SimplexDetectorThree
+public import TDCSG.Physics.SingleRepeat
 public import TDCSG.Physics.SingleSeed
 public import TDCSG.Physics.SingleSeedPenrose
 public import TDCSG.Physics.SingleSeedRhomb
