@@ -1082,6 +1082,21 @@ tie decision. A visible registered phase supplies the residue.
 
 ![The depth-84 crop, fixed observer and parallel boundary budgets](figures/walls/18-golden-transfer.svg)
 
+### Allowing new occupied ports
+
+Permit an old key to match a later row when all its occupied
+ports and marker bits agree and at most $k$ ports are added.
+On the 191 training rows the largest uniform guarantee is
+one addition. At depth 84, six additions retain all old keys
+by centre but nine old centres also match the opposite label.
+For one opposite-label pair the stage-17 marker vanishes on
+every frozen port for arithmetic reasons. The same obstruction
+holds at every stage congruent to one modulo four. The central
+stage-18 bit separates the pair.
+[Replay and argument](proofs/walls-golden-additions.md) ·
+[Plate 19](figures/walls/19-golden-additions.svg) ·
+[Independent review](proofs/referee-report-surplus-golden.md)
+
 ### Two depth scales near the first radius
 
 Set $r=R+\epsilon$ with $\epsilon>0$ small. If

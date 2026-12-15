@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 776" width="1400" height="776" font-family="Helvetica,Arial,sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">One enlarged key can support two decisions</title>
+<desc id="desc">At depth 84 the seven occupied ports of one negative row cover a positive and a negative training key. Of the 773 rows in the radius-twelve crop, allowing six additions leaves 122 unseen and 25 conflicting.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra -->
+<rect width="1400" height="776" fill="#fff"/>
+<rect width="700" height="776" fill="#091c30"/>
+<g fill="#fff">
+<text x="46" y="54" font-size="17" font-weight="700" fill="#65dfd7">19   /   FIVEFOLD TRANSFER</text>
+<text x="46" y="104" font-size="34" font-weight="700">Seven ports, two labels</text>
+<text x="46" y="144" font-size="19" fill="#c9dbea">At depth 84 one negative row contains both earlier keys.</text>
+<circle cx="350" cy="390" r="198" stroke="#61819a" stroke-width="1.5" fill="none"/>
+<path stroke="#355268" d="M152 390H548 M350 192V588"/>
+<g font-size="17" fill="#afc6d9">
+<text x="350" y="181" text-anchor="middle">i</text><text x="350" y="615" text-anchor="middle">−i</text>
+<text x="132" y="396" text-anchor="middle">−1</text><text x="578" y="396" text-anchor="middle">1</text>
+</g>
+<circle cx="373.371" cy="461.928" r="10" fill="#f8c572" stroke="#091c30" stroke-width="3"/>
+<circle cx="350.000" cy="533.855" r="10" fill="#aebed2" stroke="#091c30" stroke-width="3"/>
+<circle cx="288.815" cy="578.309" r="10" fill="#f8c572" stroke="#091c30" stroke-width="3"/>
+<circle cx="350.000" cy="390.000" r="10" fill="#ffffff" stroke="#091c30" stroke-width="3"/>
+<circle cx="411.185" cy="434.454" r="10" fill="#f8c572" stroke="#091c30" stroke-width="3"/>
+<circle cx="548.000" cy="390.000" r="10" fill="#ffffff" stroke="#091c30" stroke-width="3"/>
+<circle cx="486.815" cy="434.454" r="10" fill="#62ded3" stroke="#091c30" stroke-width="3"/>
+<text x="350" y="258" text-anchor="middle" font-size="19" fill="#d0e2ef">Relative offsets</text>
+<text x="350" y="285" text-anchor="middle" font-size="17" fill="#a3bdce">All seven are unmarked</text>
+<g font-size="18">
+<circle cx="58" cy="663" r="8" fill="#62ded3"/><text x="78" y="669">Positive key only (1)</text>
+<circle cx="369" cy="663" r="8" fill="#f8c572"/><text x="389" y="669">Negative key only (3)</text>
+<circle cx="58" cy="705" r="8" fill="#fff"/><text x="78" y="711">Both keys (2)</text>
+<circle cx="369" cy="705" r="8" fill="#aebed2"/><text x="389" y="711">Neither key (1)</text>
+</g>
+</g>
+<g fill="#102f43">
+<text x="746" y="54" font-size="17" font-weight="700" fill="#087c78">DEPTH 84   /   RADIUS 12</text>
+<text x="746" y="104" font-size="34" font-weight="700">Allowing more additions</text>
+<text x="746" y="144" font-size="19">Each bar counts all 773 photographed centres.</text>
+<g font-size="17">
+<rect x="746" y="186" width="15" height="15" rx="2" fill="#087c78"/><text x="771" y="200">Correct</text>
+<rect x="897" y="186" width="15" height="15" rx="2" fill="#cad9e4"/><text x="922" y="200">Unseen</text>
+<rect x="1048" y="186" width="15" height="15" rx="2" fill="#e5942f"/><text x="1073" y="200">Conflict</text>
+<rect x="1199" y="186" width="15" height="15" rx="2" fill="#af3554"/><text x="1224" y="200">Wrong</text>
+</g>
+<g font-size="17" font-weight="700">
+<text x="746" y="252">Limit</text><text x="840" y="252">Rows</text>
+<text x="1146" y="252" text-anchor="middle">Unseen</text>
+<text x="1246" y="252" text-anchor="middle">Conflict</text>
+<text x="1346" y="252" text-anchor="middle">Wrong</text>
+</g>
+<g font-size="20">
+<text x="746" y="299">0</text>
+<rect x="840.000" y="281" width="6.973" height="22" fill="#087c78"/>
+<rect x="846.973" y="281" width="238.027" height="22" fill="#cad9e4"/>
+<rect x="1085.000" y="281" width="0.000" height="22" fill="#e5942f"/>
+<rect x="1085.000" y="281" width="0.000" height="22" fill="#af3554"/>
+<text x="1146" y="299" text-anchor="middle">751</text>
+<text x="1246" y="299" text-anchor="middle">0</text>
+<text x="1346" y="299" text-anchor="middle">0</text>
+</g>
+<g font-size="20">
+<text x="746" y="356">1</text>
+<rect x="840.000" y="338" width="20.285" height="22" fill="#087c78"/>
+<rect x="860.285" y="338" width="224.715" height="22" fill="#cad9e4"/>
+<rect x="1085.000" y="338" width="0.000" height="22" fill="#e5942f"/>
+<rect x="1085.000" y="338" width="0.000" height="22" fill="#af3554"/>
+<text x="1146" y="356" text-anchor="middle">709</text>
+<text x="1246" y="356" text-anchor="middle">0</text>
+<text x="1346" y="356" text-anchor="middle">0</text>
+</g>
+<g font-size="20">
+<text x="746" y="413">2</text>
+<rect x="840.000" y="395" width="45.323" height="22" fill="#087c78"/>
+<rect x="885.323" y="395" width="199.360" height="22" fill="#cad9e4"/>
+<rect x="1084.683" y="395" width="0.000" height="22" fill="#e5942f"/>
+<rect x="1084.683" y="395" width="0.317" height="22" fill="#af3554"/>
+<text x="1146" y="413" text-anchor="middle">629</text>
+<text x="1246" y="413" text-anchor="middle">0</text>
+<text x="1346" y="413" text-anchor="middle">1</text>
+</g>
+<g font-size="20">
+<text x="746" y="470">6</text>
+<rect x="840.000" y="452" width="195.556" height="22" fill="#087c78"/>
+<rect x="1035.556" y="452" width="38.668" height="22" fill="#cad9e4"/>
+<rect x="1074.224" y="452" width="7.924" height="22" fill="#e5942f"/>
+<rect x="1082.147" y="452" width="2.853" height="22" fill="#af3554"/>
+<text x="1146" y="470" text-anchor="middle">122</text>
+<text x="1246" y="470" text-anchor="middle">25</text>
+<text x="1346" y="470" text-anchor="middle">9</text>
+</g>
+<g font-size="20">
+<text x="746" y="527">All</text>
+<rect x="840.000" y="509" width="193.655" height="22" fill="#087c78"/>
+<rect x="1033.655" y="509" width="31.061" height="22" fill="#cad9e4"/>
+<rect x="1064.715" y="509" width="18.383" height="22" fill="#e5942f"/>
+<rect x="1083.098" y="509" width="1.902" height="22" fill="#af3554"/>
+<text x="1146" y="527" text-anchor="middle">98</text>
+<text x="1246" y="527" text-anchor="middle">58</text>
+<text x="1346" y="527" text-anchor="middle">6</text>
+</g>
+<path stroke="#c6d5df" d="M746 558H1352"/>
+<text x="746" y="607" font-size="23" font-weight="700">Six additions retain all 191 old keys.</text>
+<text x="746" y="645" font-size="19">Nine old centres also match the opposite label.</text>
+<text x="746" y="687" font-size="19">Of 143 prescribed targets, 117 are absent.</text>
+<text x="746" y="716" font-size="19">They supply no row to score.</text>
+</g>
+</svg>

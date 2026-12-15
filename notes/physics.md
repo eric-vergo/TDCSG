@@ -787,6 +787,22 @@ to approximate correction remains open.
 [Approximate memory](proofs/physics-approximate-orbit.md) ·
 [Independent review](proofs/referee-report-triples-memory.md)
 
+### 4.7. One extra survivor with finite spin phases
+
+Fix a positive integer $c$ and write $m=2e+c$. A written proof
+gives codes of dimension $K=o((m/\log m)^c)$ with vanishing
+half diamond error after at most $e$ flagged slot erasures and
+one unknown common word. One encoder works for every cut.
+Occupation counts congruent to one modulo the common spin
+phase order give all code columns the same scalar phase.
+Joint finite matching gives $(1-2\epsilon)K\le m^c$ at error
+$\epsilon<1/2$, so the exponent is sharp at fixed positive
+tolerance. For unrestricted phases a fixed-type construction
+gives $K=o(m^{c/2})$. Its optimal exponent remains open.
+[Argument and finite controls](proofs/physics-surplus-memory.md) ·
+[Lean](../TDCSG/Physics/SurplusMemory.lean) ·
+[Independent review](proofs/referee-report-surplus-golden.md)
+
 ## 5. Which boundary registers recover a subspace?
 
 In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees

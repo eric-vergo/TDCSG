@@ -65,6 +65,7 @@ public import TDCSG.Walls.FoldSyndrome
 public import TDCSG.Walls.Folding
 public import TDCSG.Walls.FoldingLoss
 public import TDCSG.Walls.FoldingOrbit
+public import TDCSG.Walls.GoldenAdditions
 public import TDCSG.Walls.Golden
 public import TDCSG.Walls.GoldenCorrelationCrop
 public import TDCSG.Walls.GoldenCost

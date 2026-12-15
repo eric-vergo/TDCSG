@@ -1,4 +1,4 @@
-# Walls and disk words in eighteen paired plates
+# Walls and disk words in nineteen paired plates
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -15,7 +15,8 @@ compare synchronized motion, classical residuals and one-register erasure.
 Plate 16 follows the changes between the two Penrose limits. Plate 17 shows
 the four symbols of one logistic disk word. Plate 18 compares a frozen
 fivefold observer with later photographs and shows the depth cut at a
-parallel boundary.
+parallel boundary. Plate 19 follows the same frozen observer as occupied
+ports are added.
 
 The SVGs open offline. The wall generator compares distances, budgets and
 window memberships exactly. Smooth orbit examples and rendering use
@@ -472,6 +473,19 @@ one turn over budget. Two corners need a further turn.
 [Experiment and argument](../../proofs/walls-golden-transfer.md) ·
 [Independent review](../../proofs/referee-report-golden-transfer.md)
 
+## 19. One enlarged key with two labels
+
+![Seven occupied ports contain both earlier keys, and five addition budgets give different classification scores](19-golden-additions.svg)
+
+The three occupied ports of the positive training row and the five
+of the negative row share two offsets. All six lie among the seven
+occupied ports of the same negative centre at depth 84. The marker
+is false on all seven. The five score bars use the radius-twelve crop
+of 773 rows. At six additions, 122 are unseen, 25 match both labels
+and nine receive the wrong label. The 117 absent targets supply no row.
+[Collision criterion and census](../../proofs/walls-golden-additions.md) ·
+[Independent review](../../proofs/referee-report-surplus-golden.md)
+
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
@@ -520,4 +534,15 @@ the final command to write the plate.
 lake build TDCSG.Walls.GoldenTransfer TDCSG.Walls.GoldenTransferData
 lake env lean --run scripts/GoldenTransfer.lean
 lake env lean --run scripts/GoldenTransferPlate.lean --check
+```
+
+For plate 19 the [census](../../../scripts/GoldenAdditions.lean) prints
+the occupied offsets and original key memberships for the left pane,
+and the score counts for the right pane. The SVG uses the complex
+embedding of the offsets.
+
+```sh
+lake build TDCSG.Walls.GoldenAdditions TDCSG.Physics.LossCirculationData
+lake env lean --run scripts/GoldenAdditions.lean
+lake env lean --run scripts/GoldenAdditions.lean --rows 84 12
 ```
