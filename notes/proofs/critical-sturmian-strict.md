@@ -65,6 +65,7 @@ endpoint cost.
 The [checks](../../scripts/SturmianStrict.lean) combine strictness,
 infinite range and absence of a uniform margin at attained minima
 for the golden slope at orders $(5,5)$ and $(3,5)$.
+[Independent review of placement and strictness](referee-report-sturmian-placement.md)
 
 ```sh
 lake build TDCSG.CriticalRadius.SturmianStrictMixed
