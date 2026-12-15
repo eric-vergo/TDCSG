@@ -1,0 +1,3 @@
+RadiiTransfer RadiiTransfer.finite_iff_lt_firstRadius
+RadiiTransfer RadiiTransfer.infinite_iff_firstRadius_le
+RadiiTransfer RadiiTransfer.infinite_radii_eq_Ici
