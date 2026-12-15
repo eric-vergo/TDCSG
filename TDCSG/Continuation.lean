@@ -120,6 +120,8 @@ public import TDCSG.Continuation.ResidueExamples
 public import TDCSG.Continuation.ResidueHolonomy
 public import TDCSG.Continuation.ResidueJets
 public import TDCSG.Continuation.Resolution
+public import TDCSG.Continuation.ReturnGermLimit
+public import TDCSG.Continuation.ReturnGermLimitSeven
 public import TDCSG.Continuation.ReturnResolvent
 public import TDCSG.Continuation.ReturnResolventGreen
 public import TDCSG.Continuation.ReturnResolventSeries

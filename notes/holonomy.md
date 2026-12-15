@@ -368,6 +368,49 @@ so the same Taylor rule with order ten applies there.
 [Classification and proof](proofs/walls-golden-isotropy.md) ·
 [Independent review](proofs/referee-report-walls-golden-isotropy.md)
 
+### 4.2. Exact loops, nearby returns and one analytic function
+
+Consider a germ $p$ at $x$. A strict disk word from $x$ to $y$
+with slope $u$ carries it by the inverse affine coordinate change
+$$
+z\longmapsto x+u^{-1}(z-y).
+$$
+Thus the value at $y$ is always $p(x)$, and Taylor coefficient
+$c_k$ in the coordinate centered at the moving endpoint becomes
+$c_k u^{-k}$. Ordinary analytic continuation in a fixed coordinate
+allows the value to vary as the base point moves. Here the word
+specifies how to change coordinates. [Formula in Lean](../TDCSG/Continuation/GermTaylor.lean)
+
+For any positive order, call $u$ a limiting slope at $x$ if
+endpoints with this slope come arbitrarily close to $x$. Exact
+loops count. The [local criterion](../TDCSG/Continuation/ReturnGermLimit.lean)
+compares three requirements.
+
+1. **Path independence.** Words with the same endpoint transport
+   the same germ. This tests $u^k=1$ for every exact loop slope
+   and every $k$ with $c_k\ne0$.
+2. **Coefficient continuity.** Each transported coefficient tends
+   to its original value at $x$, uniformly over word choices near
+   $x$. This tests the same equation for every limiting slope.
+   Only finitely many slopes are possible, so one neighborhood
+   works for exact equality of all coefficients at once.
+3. **A common representative.** One holomorphic function on a
+   neighborhood of $x$ induces every transported germ there.
+   If $x$ is isolated in its strict orbit, path independence
+   suffices. Otherwise the function takes the fixed value $p(x)$
+   on a sequence of distinct endpoints tending to $x$. The identity
+   theorem forces a constant germ, and a constant always works.
+
+The [sevenfold example](../TDCSG/Continuation/ReturnGermLimitSeven.lean)
+separates these tests at zero for every $s>1.623576155884372$.
+Exact loops have slope one. For each seventh root $u\ne1$ there
+are strict motions of slope $u$ to nonzero points $C^j(1-u)$,
+where $0<|C|<1$ comes from a [scaled model](proofs/critical-rotation-centres.md).
+Consequently every germ passes the first test, precisely the series
+supported in degrees divisible by seven pass the second, and only
+constants pass the third. The strict inequality on $s$ supplies
+room for every prefix of the word.
+
 ## 5. The two sides of composition
 
 For a motion $g$ sending $x$ to $y$, and a function germ $[f]_x$, there
