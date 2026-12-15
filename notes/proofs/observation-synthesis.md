@@ -10,12 +10,22 @@ substitutions. At the other speed the periods are 175 and 33 survivors
 suffice. Keeping the sequence even after losing its original tick
 labels reveals a distinction that a full histogram misses.
 
+![A common period of 175 and the first separating tick after one loss](../figures/physics/registered-period.svg)
+
+On the left both orbits start at the same angle. Each makes 64 hits
+in 175 ticks. On the right the two phases can differ. The example
+shows why 32 surviving readings can still be ambiguous. The
+[Lean checks](../../scripts/ObservationPlate.lean) locate each
+changed bit and exhibit the common received string.
+
 ## Two orders with the same period
 
 Use the [calibrated logistic turns](../../TDCSG/Smoothing/SlowResonanceLogistic.lean)
-at centres $-1,1$. Sample membership in the closed right disk of
-radius one during repeated left turns at distance $2\cos(9\pi/25)$
-from the left centre. With $|\delta|\le1$ the speed factor on this
+in [unit-separation coordinates](../../TDCSG/Smoothing/DriftIndicesBasic.lean).
+Rotate about $0$ and test membership in the closed unit disk about
+$1$. The orbit circle has radius $2\cos(9\pi/25)$. In coordinates
+$z\mapsto 2z-1$ the centres become $-1,1$ and both radii double.
+With $|\delta|\le1$ the speed factor on this
 circle is $3(1+\delta/8)/4$. In tick units let the order-three phase
 be $x$ and the order-six phase $y$. By `SlowResonance.logistic` their
 binary records are
@@ -272,8 +282,10 @@ each have rank at most nine.
 is the abstract Lean converse. It requires injective splits into
 lost and kept labels, a reflection exchanging the loss coordinates
 and aligning the kept outputs, the paired cell and the two size
-bounds. For the lower bound use eight reflected pairs from the
-off-diagonal cells and one uniform column on four diagonal rows.
+bounds. The decoder must be trace-preserving, so its branch matrices
+satisfy $\sum_d D_d^*D_d=I$. For the lower bound use eight reflected
+pairs from the off-diagonal cells and one uniform column on four
+diagonal rows.
 Each column assigns half its mass to each of the two lost labels.
 [PairedLoss.exact_of_balanced_rows](../../TDCSG/Physics/PairedLossRecovery.lean)
 builds an isometric encoder and a complete decoder, including the
@@ -281,6 +293,16 @@ embedding into the full register. The
 [concrete support and reflection checks](../../scripts/PairedLoss.lean)
 and [packing certificates](../../scripts/MarkerAnnuli.lean) use
 executable data. The orbit enumeration is outside the kernel proof.
+
+![The fivefold orbit and the effect of exchanging the two rows of cell 11](../figures/physics/paired-loss.svg)
+
+The [figure](../figures/physics/README.md#paired-loss-and-registered-period)
+keeps the same twenty physical sites in both encoders. The first
+uses ten pairs, the second eight pairs and one group of four.
+After reversal, the first fails 16 scalar Gram-entry checks. The
+[lexicographic pairing](walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing)
+fails 36. Either count rules out the particular code. The rank
+argument rules out **every** ten-dimensional code.
 
 A [27-row model](../../TDCSG/Physics/PairedLossExamples.lean) isolates
 the effect of the receiver labels entirely in Lean. With reflected

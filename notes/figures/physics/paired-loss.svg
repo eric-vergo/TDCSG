@@ -1,0 +1,1255 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='940' viewBox='0 0 1600 940' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Why reversing one receiver string costs one dimension</title>
+<desc id='desc'>The depth-93 chart contains 1,069 bare rows. Iterated pruning leaves cells of sizes 9, 8, 8, 2. Sixteen teal sites in reflected pairs and four gold sites support ten uniform vectors in the ordinary packing and nine after reversing the minus string. Each signed combination of the two nonzero-loss maps has rank at most nine.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra -->
+<rect x='0' y='0' width='1600' height='940' fill='white' />
+<rect x='0' y='0' width='760' height='940' fill='#0b1d31' />
+<text x='48' y='52' fill='#74e6dc' font-size='17' font-weight='700' text-anchor='start'>FIVEFOLD INTERIOR ORBIT   /   DEPTH 93</text>
+<text x='48' y='100' fill='white' font-size='38' font-weight='700' text-anchor='start'>The 27-row core</text>
+<text x='48' y='140' fill='#bfd2e3' font-size='21' font-weight='400' text-anchor='start'>Chart radius 13   ·   Bare words   1,069 → 223 → 47 → 27</text>
+<circle cx='380' cy='456' r='286' fill='none' stroke='#45637a' stroke-dasharray='3 5'/>
+<g transform='translate(380 456) scale(.1)'>
+<circle cx='-152' cy='2819' r='17' fill='#799bb3' data-q='-7,-11,-8,-4'/>
+<circle cx='-84' cy='2610' r='17' fill='#799bb3' data-q='-7,-10,-8,-4'/>
+<circle cx='-796' cy='2610' r='17' fill='#799bb3' data-q='-7,-10,-6,-2'/>
+<circle cx='-16' cy='2659' r='17' fill='#799bb3' data-q='-7,-9,-9,-3'/>
+<circle cx='-194' cy='2788' r='17' fill='#799bb3' data-q='-7,-9,-9,-2'/>
+<circle cx='-16' cy='2400' r='17' fill='#799bb3' data-q='-7,-9,-8,-4'/>
+<circle cx='-372' cy='2659' r='17' fill='#799bb3' data-q='-7,-9,-8,-2'/>
+<circle cx='-194' cy='2271' r='17' fill='#799bb3' data-q='-7,-9,-7,-4'/>
+<circle cx='-372' cy='2400' r='17' fill='#799bb3' data-q='-7,-9,-7,-3'/>
+<circle cx='-550' cy='2530' r='17' fill='#799bb3' data-q='-7,-9,-7,-2'/>
+<circle cx='-728' cy='2659' r='17' fill='#799bb3' data-q='-7,-9,-7,-1'/>
+<circle cx='-728' cy='2400' r='17' fill='#799bb3' data-q='-7,-9,-6,-2'/>
+<circle cx='-906' cy='2271' r='17' fill='#799bb3' data-q='-7,-9,-5,-2'/>
+<circle cx='-1084' cy='2400' r='17' fill='#799bb3' data-q='-7,-9,-5,-1'/>
+<circle cx='-1084' cy='2142' r='17' fill='#799bb3' data-q='-7,-9,-4,-2'/>
+<circle cx='-660' cy='2191' r='17' fill='#799bb3' data-q='-7,-8,-6,-2'/>
+<circle cx='-1016' cy='1932' r='17' fill='#799bb3' data-q='-7,-8,-4,-2'/>
+<circle cx='-1372' cy='2191' r='17' fill='#799bb3' data-q='-7,-8,-4,0'/>
+<circle cx='-592' cy='1982' r='17' fill='#799bb3' data-q='-7,-7,-6,-2'/>
+<circle cx='-948' cy='2241' r='17' fill='#799bb3' data-q='-7,-7,-6,0'/>
+<circle cx='-770' cy='1853' r='17' fill='#799bb3' data-q='-7,-7,-5,-2'/>
+<circle cx='-948' cy='1982' r='17' fill='#799bb3' data-q='-7,-7,-5,-1'/>
+<circle cx='-1126' cy='2111' r='17' fill='#799bb3' data-q='-7,-7,-5,0'/>
+<circle cx='-1304' cy='1982' r='17' fill='#799bb3' data-q='-7,-7,-4,0'/>
+<circle cx='-1482' cy='1853' r='17' fill='#799bb3' data-q='-7,-7,-3,0'/>
+<circle cx='-1660' cy='1982' r='17' fill='#799bb3' data-q='-7,-7,-3,1'/>
+<circle cx='-1660' cy='1723' r='17' fill='#799bb3' data-q='-7,-7,-2,0'/>
+<circle cx='-1838' cy='1594' r='17' fill='#799bb3' data-q='-7,-7,-1,0'/>
+<circle cx='-1592' cy='1514' r='17' fill='#799bb3' data-q='-7,-6,-2,0'/>
+<circle cx='-1948' cy='1773' r='17' fill='#799bb3' data-q='-7,-6,-2,2'/>
+<circle cx='-2304' cy='1514' r='17' fill='#799bb3' data-q='-7,-6,0,2'/>
+<circle cx='-1524' cy='1563' r='17' fill='#799bb3' data-q='-7,-5,-3,1'/>
+<circle cx='-1702' cy='1693' r='17' fill='#799bb3' data-q='-7,-5,-3,2'/>
+<circle cx='-1524' cy='1305' r='17' fill='#799bb3' data-q='-7,-5,-2,0'/>
+<circle cx='-1880' cy='1563' r='17' fill='#799bb3' data-q='-7,-5,-2,2'/>
+<circle cx='-1702' cy='1175' r='17' fill='#799bb3' data-q='-7,-5,-1,0'/>
+<circle cx='-1880' cy='1305' r='17' fill='#799bb3' data-q='-7,-5,-1,1'/>
+<circle cx='-2058' cy='1434' r='17' fill='#799bb3' data-q='-7,-5,-1,2'/>
+<circle cx='-2236' cy='1563' r='17' fill='#799bb3' data-q='-7,-5,-1,3'/>
+<circle cx='-2236' cy='1305' r='17' fill='#799bb3' data-q='-7,-5,0,2'/>
+<circle cx='-2414' cy='1175' r='17' fill='#799bb3' data-q='-7,-5,1,2'/>
+<circle cx='-2592' cy='1046' r='17' fill='#799bb3' data-q='-7,-5,2,2'/>
+<circle cx='-2168' cy='1096' r='17' fill='#799bb3' data-q='-7,-4,0,2'/>
+<circle cx='-2524' cy='837' r='17' fill='#799bb3' data-q='-7,-4,2,2'/>
+<circle cx='-2100' cy='886' r='17' fill='#799bb3' data-q='-7,-3,0,2'/>
+<circle cx='-2278' cy='757' r='17' fill='#799bb3' data-q='-7,-3,1,2'/>
+<circle cx='-2456' cy='886' r='17' fill='#799bb3' data-q='-7,-3,1,3'/>
+<circle cx='-2634' cy='1016' r='17' fill='#799bb3' data-q='-7,-3,1,4'/>
+<circle cx='136' cy='2610' r='17' fill='#799bb3' data-q='-6,-10,-8,-4'/>
+<circle cx='-576' cy='2610' r='17' fill='#799bb3' data-q='-6,-10,-6,-2'/>
+<circle cx='-932' cy='2351' r='17' fill='#799bb3' data-q='-6,-10,-4,-2'/>
+<circle cx='-84' cy='2450' r='17' fill='#799bb3' data-q='-6,-8,-8,-2'/>
+<circle cx='-440' cy='2708' r='17' fill='#799bb3' data-q='-6,-8,-8,0'/>
+<circle cx='-796' cy='2450' r='17' fill='#799bb3' data-q='-6,-8,-6,0'/>
+<circle cx='-796' cy='1932' r='17' fill='#799bb3' data-q='-6,-8,-4,-2'/>
+<circle cx='-1152' cy='2191' r='17' fill='#799bb3' data-q='-6,-8,-4,0'/>
+<circle cx='-1508' cy='1932' r='17' fill='#799bb3' data-q='-6,-8,-2,0'/>
+<circle cx='-660' cy='2031' r='17' fill='#799bb3' data-q='-6,-6,-6,0'/>
+<circle cx='-1016' cy='1773' r='17' fill='#799bb3' data-q='-6,-6,-4,0'/>
+<circle cx='-1372' cy='2031' r='17' fill='#799bb3' data-q='-6,-6,-4,2'/>
+<circle cx='-1372' cy='1514' r='17' fill='#799bb3' data-q='-6,-6,-2,0'/>
+<circle cx='-1728' cy='1773' r='17' fill='#799bb3' data-q='-6,-6,-2,2'/>
+<circle cx='-1728' cy='1255' r='17' fill='#799bb3' data-q='-6,-6,0,0'/>
+<circle cx='-2084' cy='1514' r='17' fill='#799bb3' data-q='-6,-6,0,2'/>
+<circle cx='-2440' cy='1255' r='17' fill='#799bb3' data-q='-6,-6,2,2'/>
+<circle cx='-1592' cy='1354' r='17' fill='#799bb3' data-q='-6,-4,-2,2'/>
+<circle cx='-1948' cy='1613' r='17' fill='#799bb3' data-q='-6,-4,-2,4'/>
+<circle cx='-2304' cy='1354' r='17' fill='#799bb3' data-q='-6,-4,0,4'/>
+<circle cx='-2304' cy='837' r='17' fill='#799bb3' data-q='-6,-4,2,2'/>
+<circle cx='-2524' cy='677' r='17' fill='#799bb3' data-q='-6,-2,2,4'/>
+<circle cx='288' cy='2819' r='17' fill='#799bb3' data-q='-5,-11,-8,-4'/>
+<circle cx='-68' cy='2819' r='17' fill='#799bb3' data-q='-5,-11,-7,-3'/>
+<circle cx='-356' cy='2610' r='17' fill='#799bb3' data-q='-5,-10,-6,-2'/>
+<circle cx='-1068' cy='2610' r='17' fill='#799bb3' data-q='-5,-10,-4,0'/>
+<circle cx='780' cy='2659' r='17' fill='#799bb3' data-q='-5,-9,-10,-4'/>
+<circle cx='246' cy='2788' r='17' fill='#799bb3' data-q='-5,-9,-9,-2'/>
+<circle cx='68' cy='2659' r='17' fill='#799bb3' data-q='-5,-9,-8,-2'/>
+<circle cx='246' cy='2271' r='17' fill='#799bb3' data-q='-5,-9,-7,-4'/>
+<circle cx='68' cy='2400' r='17' fill='#799bb3' data-q='-5,-9,-7,-3'/>
+<circle cx='-110' cy='2530' r='17' fill='#799bb3' data-q='-5,-9,-7,-2'/>
+<circle cx='-288' cy='2659' r='17' fill='#799bb3' data-q='-5,-9,-7,-1'/>
+<circle cx='-466' cy='2788' r='17' fill='#799bb3' data-q='-5,-9,-7,0'/>
+<circle cx='68' cy='2142' r='17' fill='#799bb3' data-q='-5,-9,-6,-4'/>
+<circle cx='-288' cy='2400' r='17' fill='#799bb3' data-q='-5,-9,-6,-2'/>
+<circle cx='-644' cy='2659' r='17' fill='#799bb3' data-q='-5,-9,-6,0'/>
+<circle cx='-288' cy='2142' r='17' fill='#799bb3' data-q='-5,-9,-5,-3'/>
+<circle cx='-644' cy='2400' r='17' fill='#799bb3' data-q='-5,-9,-5,-1'/>
+<circle cx='-822' cy='2530' r='17' fill='#799bb3' data-q='-5,-9,-5,0'/>
+<circle cx='-1000' cy='2659' r='17' fill='#799bb3' data-q='-5,-9,-5,1'/>
+<circle cx='-644' cy='2142' r='17' fill='#799bb3' data-q='-5,-9,-4,-2'/>
+<circle cx='-1000' cy='2400' r='17' fill='#799bb3' data-q='-5,-9,-4,0'/>
+<circle cx='-1000' cy='2142' r='17' fill='#799bb3' data-q='-5,-9,-3,-1'/>
+<circle cx='-1178' cy='2271' r='17' fill='#799bb3' data-q='-5,-9,-3,0'/>
+<circle cx='136' cy='2450' r='17' fill='#799bb3' data-q='-5,-8,-8,-2'/>
+<circle cx='-220' cy='2708' r='17' fill='#799bb3' data-q='-5,-8,-8,0'/>
+<circle cx='136' cy='1932' r='17' fill='#799bb3' data-q='-5,-8,-6,-4'/>
+<circle cx='-220' cy='2191' r='17' fill='#799bb3' data-q='-5,-8,-6,-2'/>
+<circle cx='-576' cy='2450' r='17' fill='#799bb3' data-q='-5,-8,-6,0'/>
+<circle cx='-576' cy='1932' r='17' fill='#799bb3' data-q='-5,-8,-4,-2'/>
+<circle cx='-932' cy='2191' r='17' fill='#799bb3' data-q='-5,-8,-4,0'/>
+<circle cx='-1288' cy='1932' r='17' fill='#799bb3' data-q='-5,-8,-2,0'/>
+<circle cx='204' cy='1982' r='17' fill='#799bb3' data-q='-5,-7,-7,-3'/>
+<circle cx='26' cy='2111' r='17' fill='#799bb3' data-q='-5,-7,-7,-2'/>
+<circle cx='-152' cy='2241' r='17' fill='#799bb3' data-q='-5,-7,-7,-1'/>
+<circle cx='-330' cy='2370' r='17' fill='#799bb3' data-q='-5,-7,-7,0'/>
+<circle cx='-508' cy='2499' r='17' fill='#799bb3' data-q='-5,-7,-7,1'/>
+<circle cx='-152' cy='1982' r='17' fill='#799bb3' data-q='-5,-7,-6,-2'/>
+<circle cx='-864' cy='2499' r='17' fill='#799bb3' data-q='-5,-7,-6,2'/>
+<circle cx='-330' cy='1853' r='17' fill='#799bb3' data-q='-5,-7,-5,-2'/>
+<circle cx='-508' cy='1982' r='17' fill='#799bb3' data-q='-5,-7,-5,-1'/>
+<circle cx='-686' cy='2111' r='17' fill='#799bb3' data-q='-5,-7,-5,0'/>
+<circle cx='-864' cy='2241' r='17' fill='#799bb3' data-q='-5,-7,-5,1'/>
+<circle cx='-508' cy='1723' r='17' fill='#799bb3' data-q='-5,-7,-4,-2'/>
+<circle cx='-864' cy='1982' r='17' fill='#799bb3' data-q='-5,-7,-4,0'/>
+<circle cx='-1220' cy='2241' r='17' fill='#799bb3' data-q='-5,-7,-4,2'/>
+<circle cx='-864' cy='1723' r='17' fill='#799bb3' data-q='-5,-7,-3,-1'/>
+<circle cx='-1042' cy='1853' r='17' fill='#799bb3' data-q='-5,-7,-3,0'/>
+<circle cx='-1220' cy='1982' r='17' fill='#799bb3' data-q='-5,-7,-3,1'/>
+<circle cx='-1398' cy='2111' r='17' fill='#799bb3' data-q='-5,-7,-3,2'/>
+<circle cx='-1220' cy='1723' r='17' fill='#799bb3' data-q='-5,-7,-2,0'/>
+<circle cx='-1576' cy='1982' r='17' fill='#799bb3' data-q='-5,-7,-2,2'/>
+<circle cx='-1576' cy='1723' r='17' fill='#799bb3' data-q='-5,-7,-1,1'/>
+<circle cx='-1754' cy='1853' r='17' fill='#799bb3' data-q='-5,-7,-1,2'/>
+<circle cx='-2110' cy='1594' r='17' fill='#799bb3' data-q='-5,-7,1,2'/>
+<circle cx='-440' cy='2031' r='17' fill='#799bb3' data-q='-5,-6,-6,0'/>
+<circle cx='-440' cy='1514' r='17' fill='#799bb3' data-q='-5,-6,-4,-2'/>
+<circle cx='-796' cy='1773' r='17' fill='#799bb3' data-q='-5,-6,-4,0'/>
+<circle cx='-1152' cy='2031' r='17' fill='#799bb3' data-q='-5,-6,-4,2'/>
+<circle cx='-1508' cy='1773' r='17' fill='#799bb3' data-q='-5,-6,-2,2'/>
+<circle cx='-1508' cy='1255' r='17' fill='#799bb3' data-q='-5,-6,0,0'/>
+<circle cx='-1864' cy='1514' r='17' fill='#799bb3' data-q='-5,-6,0,2'/>
+<circle cx='-2220' cy='1773' r='17' fill='#799bb3' data-q='-5,-6,0,4'/>
+<circle cx='-2220' cy='1255' r='17' fill='#799bb3' data-q='-5,-6,2,2'/>
+<circle cx='-372' cy='1563' r='17' fill='#799bb3' data-q='-5,-5,-5,-1'/>
+<circle cx='-550' cy='1693' r='17' fill='#799bb3' data-q='-5,-5,-5,0'/>
+<circle cx='-728' cy='1822' r='17' fill='#799bb3' data-q='-5,-5,-5,1'/>
+<circle cx='-372' cy='1305' r='17' fill='#799bb3' data-q='-5,-5,-4,-2'/>
+<circle cx='-728' cy='1563' r='17' fill='#799bb3' data-q='-5,-5,-4,0'/>
+<circle cx='-550' cy='1175' r='17' fill='#799bb3' data-q='-5,-5,-3,-2'/>
+<circle cx='-728' cy='1305' r='17' fill='#799bb3' data-q='-5,-5,-3,-1'/>
+<circle cx='-1262' cy='1693' r='17' fill='#799bb3' data-q='-5,-5,-3,2'/>
+<circle cx='-1440' cy='1822' r='17' fill='#799bb3' data-q='-5,-5,-3,3'/>
+<circle cx='-728' cy='1046' r='17' fill='#799bb3' data-q='-5,-5,-2,-2'/>
+<circle cx='-1440' cy='1563' r='17' fill='#799bb3' data-q='-5,-5,-2,2'/>
+<circle cx='-1796' cy='1822' r='17' fill='#799bb3' data-q='-5,-5,-2,4'/>
+<circle cx='-1262' cy='1175' r='17' fill='#799bb3' data-q='-5,-5,-1,0'/>
+<circle cx='-1440' cy='1305' r='17' fill='#799bb3' data-q='-5,-5,-1,1'/>
+<circle cx='-1618' cy='1434' r='17' fill='#799bb3' data-q='-5,-5,-1,2'/>
+<circle cx='-1796' cy='1563' r='17' fill='#799bb3' data-q='-5,-5,-1,3'/>
+<circle cx='-1974' cy='1693' r='17' fill='#799bb3' data-q='-5,-5,-1,4'/>
+<circle cx='-2152' cy='1822' r='17' fill='#799bb3' data-q='-5,-5,-1,5'/>
+<circle cx='-1440' cy='1046' r='17' fill='#799bb3' data-q='-5,-5,0,0'/>
+<circle cx='-1796' cy='1305' r='17' fill='#799bb3' data-q='-5,-5,0,2'/>
+<circle cx='-2152' cy='1563' r='17' fill='#799bb3' data-q='-5,-5,0,4'/>
+<circle cx='-1796' cy='1046' r='17' fill='#799bb3' data-q='-5,-5,1,1'/>
+<circle cx='-2152' cy='1305' r='17' fill='#799bb3' data-q='-5,-5,1,3'/>
+<circle cx='-2330' cy='1434' r='17' fill='#799bb3' data-q='-5,-5,1,4'/>
+<circle cx='-2152' cy='1046' r='17' fill='#799bb3' data-q='-5,-5,2,2'/>
+<circle cx='-2508' cy='1305' r='17' fill='#799bb3' data-q='-5,-5,2,4'/>
+<circle cx='-2508' cy='1046' r='17' fill='#799bb3' data-q='-5,-5,3,3'/>
+<circle cx='-660' cy='837' r='17' fill='#799bb3' data-q='-5,-4,-2,-2'/>
+<circle cx='-1016' cy='1096' r='17' fill='#799bb3' data-q='-5,-4,-2,0'/>
+<circle cx='-1372' cy='1354' r='17' fill='#799bb3' data-q='-5,-4,-2,2'/>
+<circle cx='-1728' cy='1613' r='17' fill='#799bb3' data-q='-5,-4,-2,4'/>
+<circle cx='-1372' cy='837' r='17' fill='#799bb3' data-q='-5,-4,0,0'/>
+<circle cx='-1728' cy='1096' r='17' fill='#799bb3' data-q='-5,-4,0,2'/>
+<circle cx='-2084' cy='1354' r='17' fill='#799bb3' data-q='-5,-4,0,4'/>
+<circle cx='-2084' cy='837' r='17' fill='#799bb3' data-q='-5,-4,2,2'/>
+<circle cx='-2440' cy='1096' r='17' fill='#799bb3' data-q='-5,-4,2,4'/>
+<circle cx='-592' cy='886' r='17' fill='#799bb3' data-q='-5,-3,-3,-1'/>
+<circle cx='-770' cy='1016' r='17' fill='#799bb3' data-q='-5,-3,-3,0'/>
+<circle cx='-948' cy='886' r='17' fill='#799bb3' data-q='-5,-3,-2,0'/>
+<circle cx='-1126' cy='757' r='17' fill='#799bb3' data-q='-5,-3,-1,0'/>
+<circle cx='-1304' cy='886' r='17' fill='#799bb3' data-q='-5,-3,-1,1'/>
+<circle cx='-1482' cy='1016' r='17' fill='#799bb3' data-q='-5,-3,-1,2'/>
+<circle cx='-1660' cy='1145' r='17' fill='#799bb3' data-q='-5,-3,-1,3'/>
+<circle cx='-1838' cy='1274' r='17' fill='#799bb3' data-q='-5,-3,-1,4'/>
+<circle cx='-1660' cy='886' r='17' fill='#799bb3' data-q='-5,-3,0,2'/>
+<circle cx='-1838' cy='757' r='17' fill='#799bb3' data-q='-5,-3,1,2'/>
+<circle cx='-2016' cy='886' r='17' fill='#799bb3' data-q='-5,-3,1,3'/>
+<circle cx='-2194' cy='1016' r='17' fill='#799bb3' data-q='-5,-3,1,4'/>
+<circle cx='-2372' cy='1145' r='17' fill='#799bb3' data-q='-5,-3,1,5'/>
+<circle cx='-2016' cy='628' r='17' fill='#799bb3' data-q='-5,-3,2,2'/>
+<circle cx='-2372' cy='886' r='17' fill='#799bb3' data-q='-5,-3,2,4'/>
+<circle cx='-2372' cy='628' r='17' fill='#799bb3' data-q='-5,-3,3,3'/>
+<circle cx='-2550' cy='757' r='17' fill='#799bb3' data-q='-5,-3,3,4'/>
+<circle cx='-2728' cy='628' r='17' fill='#799bb3' data-q='-5,-3,4,4'/>
+<circle cx='-1948' cy='936' r='17' fill='#799bb3' data-q='-5,-2,0,4'/>
+<circle cx='-1948' cy='418' r='17' fill='#799bb3' data-q='-5,-2,2,2'/>
+<circle cx='-2304' cy='677' r='17' fill='#799bb3' data-q='-5,-2,2,4'/>
+<circle cx='-2660' cy='936' r='17' fill='#799bb3' data-q='-5,-2,2,6'/>
+<circle cx='-1880' cy='468' r='17' fill='#799bb3' data-q='-5,-1,1,3'/>
+<circle cx='-2058' cy='597' r='17' fill='#799bb3' data-q='-5,-1,1,4'/>
+<circle cx='-2236' cy='468' r='17' fill='#799bb3' data-q='-5,-1,2,4'/>
+<circle cx='-2770' cy='597' r='17' fill='#799bb3' data-q='-5,-1,3,6'/>
+<circle cx='-2770' cy='80' r='17' fill='#799bb3' data-q='-5,-1,5,4'/>
+<circle cx='-136' cy='2610' r='17' fill='#799bb3' data-q='-4,-10,-6,-2'/>
+<circle cx='-848' cy='2610' r='17' fill='#799bb3' data-q='-4,-10,-4,0'/>
+<circle cx='0' cy='2708' r='17' fill='#799bb3' data-q='-4,-8,-8,0'/>
+<circle cx='0' cy='2191' r='49' fill='#74e6dc' data-q='-4,-8,-6,-2'/>
+<circle cx='-356' cy='2450' r='17' fill='#799bb3' data-q='-4,-8,-6,0'/>
+<circle cx='-712' cy='2708' r='17' fill='#799bb3' data-q='-4,-8,-6,2'/>
+<circle cx='-356' cy='1932' r='17' fill='#799bb3' data-q='-4,-8,-4,-2'/>
+<circle cx='-712' cy='2191' r='17' fill='#799bb3' data-q='-4,-8,-4,0'/>
+<circle cx='-1068' cy='2450' r='17' fill='#799bb3' data-q='-4,-8,-4,2'/>
+<circle cx='-1068' cy='1932' r='17' fill='#799bb3' data-q='-4,-8,-2,0'/>
+<circle cx='-1424' cy='2191' r='17' fill='#799bb3' data-q='-4,-8,-2,2'/>
+<circle cx='136' cy='1773' r='17' fill='#799bb3' data-q='-4,-6,-6,-2'/>
+<circle cx='-220' cy='2031' r='17' fill='#799bb3' data-q='-4,-6,-6,0'/>
+<circle cx='-220' cy='1514' r='17' fill='#799bb3' data-q='-4,-6,-4,-2'/>
+<circle cx='-576' cy='1773' r='49' fill='#74e6dc' data-q='-4,-6,-4,0'/>
+<circle cx='-932' cy='2031' r='17' fill='#799bb3' data-q='-4,-6,-4,2'/>
+<circle cx='-576' cy='1255' r='17' fill='#799bb3' data-q='-4,-6,-2,-2'/>
+<g data-q='-4,-6,-2,2'><path d='M-1288 1710l63 63l-63 63l-63 -63Z' stroke='none' stroke-width='0' fill='#ffcc78' />
+</g>
+<circle cx='-1644' cy='2031' r='17' fill='#799bb3' data-q='-4,-6,-2,4'/>
+<circle cx='-1644' cy='1514' r='17' fill='#799bb3' data-q='-4,-6,0,2'/>
+<circle cx='-2000' cy='1773' r='17' fill='#799bb3' data-q='-4,-6,0,4'/>
+<circle cx='-2356' cy='1514' r='17' fill='#799bb3' data-q='-4,-6,2,4'/>
+<circle cx='-440' cy='1354' r='17' fill='#799bb3' data-q='-4,-4,-4,0'/>
+<circle cx='-440' cy='837' r='17' fill='#799bb3' data-q='-4,-4,-2,-2'/>
+<circle cx='-796' cy='1096' r='17' fill='#799bb3' data-q='-4,-4,-2,0'/>
+<circle cx='-1508' cy='1613' r='17' fill='#799bb3' data-q='-4,-4,-2,4'/>
+<circle cx='-1152' cy='837' r='17' fill='#799bb3' data-q='-4,-4,0,0'/>
+<circle cx='-1508' cy='1096' r='49' fill='#74e6dc' data-q='-4,-4,0,2'/>
+<circle cx='-1864' cy='1354' r='17' fill='#799bb3' data-q='-4,-4,0,4'/>
+<circle cx='-2220' cy='1613' r='17' fill='#799bb3' data-q='-4,-4,0,6'/>
+<circle cx='-1864' cy='837' r='17' fill='#799bb3' data-q='-4,-4,2,2'/>
+<circle cx='-2220' cy='1096' r='17' fill='#799bb3' data-q='-4,-4,2,4'/>
+<circle cx='-2576' cy='837' r='17' fill='#799bb3' data-q='-4,-4,4,4'/>
+<circle cx='-660' cy='677' r='17' fill='#799bb3' data-q='-4,-2,-2,0'/>
+<circle cx='-1016' cy='936' r='17' fill='#799bb3' data-q='-4,-2,-2,2'/>
+<circle cx='-1372' cy='677' r='17' fill='#799bb3' data-q='-4,-2,0,2'/>
+<circle cx='-1728' cy='936' r='17' fill='#799bb3' data-q='-4,-2,0,4'/>
+<circle cx='-1728' cy='418' r='17' fill='#799bb3' data-q='-4,-2,2,2'/>
+<circle cx='-2084' cy='677' r='49' fill='#74e6dc' data-q='-4,-2,2,4'/>
+<circle cx='-2440' cy='936' r='17' fill='#799bb3' data-q='-4,-2,2,6'/>
+<circle cx='152' cy='2659' r='17' fill='#799bb3' data-q='-3,-9,-7,-1'/>
+<circle cx='-26' cy='2788' r='17' fill='#799bb3' data-q='-3,-9,-7,0'/>
+<circle cx='152' cy='2400' r='17' fill='#799bb3' data-q='-3,-9,-6,-2'/>
+<circle cx='-204' cy='2659' r='17' fill='#799bb3' data-q='-3,-9,-6,0'/>
+<circle cx='-26' cy='2271' r='17' fill='#799bb3' data-q='-3,-9,-5,-2'/>
+<circle cx='-204' cy='2400' r='17' fill='#799bb3' data-q='-3,-9,-5,-1'/>
+<circle cx='-382' cy='2530' r='17' fill='#799bb3' data-q='-3,-9,-5,0'/>
+<circle cx='-560' cy='2659' r='17' fill='#799bb3' data-q='-3,-9,-5,1'/>
+<circle cx='-560' cy='2400' r='17' fill='#799bb3' data-q='-3,-9,-4,0'/>
+<circle cx='-916' cy='2659' r='17' fill='#799bb3' data-q='-3,-9,-4,2'/>
+<circle cx='-738' cy='2271' r='17' fill='#799bb3' data-q='-3,-9,-3,0'/>
+<circle cx='-916' cy='2400' r='17' fill='#799bb3' data-q='-3,-9,-3,1'/>
+<circle cx='220' cy='2191' r='17' fill='#799bb3' data-q='-3,-8,-6,-2'/>
+<circle cx='-136' cy='2450' r='17' fill='#799bb3' data-q='-3,-8,-6,0'/>
+<circle cx='-492' cy='2708' r='17' fill='#799bb3' data-q='-3,-8,-6,2'/>
+<circle cx='-136' cy='1932' r='17' fill='#799bb3' data-q='-3,-8,-4,-2'/>
+<circle cx='-848' cy='2450' r='17' fill='#799bb3' data-q='-3,-8,-4,2'/>
+<circle cx='288' cy='2241' r='17' fill='#799bb3' data-q='-3,-7,-7,-1'/>
+<circle cx='288' cy='1982' r='17' fill='#799bb3' data-q='-3,-7,-6,-2'/>
+<circle cx='-68' cy='2241' r='17' fill='#799bb3' data-q='-3,-7,-6,0'/>
+<circle cx='-424' cy='2499' r='17' fill='#799bb3' data-q='-3,-7,-6,2'/>
+<circle cx='288' cy='1723' r='17' fill='#799bb3' data-q='-3,-7,-5,-3'/>
+<circle cx='110' cy='1853' r='17' fill='#799bb3' data-q='-3,-7,-5,-2'/>
+<circle cx='-68' cy='1982' r='17' fill='#799bb3' data-q='-3,-7,-5,-1'/>
+<circle cx='-246' cy='2111' r='17' fill='#799bb3' data-q='-3,-7,-5,0'/>
+<circle cx='-602' cy='2370' r='17' fill='#799bb3' data-q='-3,-7,-5,2'/>
+<circle cx='-68' cy='1723' r='17' fill='#799bb3' data-q='-3,-7,-4,-2'/>
+<circle cx='-424' cy='1982' r='17' fill='#799bb3' data-q='-3,-7,-4,0'/>
+<circle cx='-780' cy='2241' r='17' fill='#799bb3' data-q='-3,-7,-4,2'/>
+<circle cx='-424' cy='1723' r='17' fill='#799bb3' data-q='-3,-7,-3,-1'/>
+<circle cx='-602' cy='1853' r='17' fill='#799bb3' data-q='-3,-7,-3,0'/>
+<circle cx='-780' cy='1982' r='17' fill='#799bb3' data-q='-3,-7,-3,1'/>
+<circle cx='-958' cy='2111' r='17' fill='#799bb3' data-q='-3,-7,-3,2'/>
+<circle cx='-1136' cy='2241' r='17' fill='#799bb3' data-q='-3,-7,-3,3'/>
+<circle cx='-1136' cy='1982' r='17' fill='#799bb3' data-q='-3,-7,-2,2'/>
+<circle cx='-1314' cy='1853' r='17' fill='#799bb3' data-q='-3,-7,-1,2'/>
+<circle cx='-1492' cy='1982' r='17' fill='#799bb3' data-q='-3,-7,-1,3'/>
+<circle cx='0' cy='2031' r='17' fill='#799bb3' data-q='-3,-6,-6,0'/>
+<circle cx='-356' cy='1773' r='17' fill='#799bb3' data-q='-3,-6,-4,0'/>
+<circle cx='-712' cy='2031' r='17' fill='#799bb3' data-q='-3,-6,-4,2'/>
+<circle cx='-356' cy='1255' r='17' fill='#799bb3' data-q='-3,-6,-2,-2'/>
+<circle cx='-712' cy='1514' r='17' fill='#799bb3' data-q='-3,-6,-2,0'/>
+<circle cx='-1068' cy='1773' r='17' fill='#799bb3' data-q='-3,-6,-2,2'/>
+<circle cx='-1424' cy='2031' r='17' fill='#799bb3' data-q='-3,-6,-2,4'/>
+<circle cx='-1780' cy='1773' r='17' fill='#799bb3' data-q='-3,-6,0,4'/>
+<circle cx='-110' cy='1693' r='17' fill='#799bb3' data-q='-3,-5,-5,0'/>
+<circle cx='-288' cy='1822' r='17' fill='#799bb3' data-q='-3,-5,-5,1'/>
+<circle cx='-288' cy='1563' r='17' fill='#799bb3' data-q='-3,-5,-4,0'/>
+<circle cx='-644' cy='1822' r='17' fill='#799bb3' data-q='-3,-5,-4,2'/>
+<circle cx='-110' cy='1175' r='17' fill='#799bb3' data-q='-3,-5,-3,-2'/>
+<circle cx='-288' cy='1305' r='17' fill='#799bb3' data-q='-3,-5,-3,-1'/>
+<circle cx='-466' cy='1434' r='17' fill='#799bb3' data-q='-3,-5,-3,0'/>
+<circle cx='-644' cy='1563' r='17' fill='#799bb3' data-q='-3,-5,-3,1'/>
+<circle cx='-822' cy='1693' r='17' fill='#799bb3' data-q='-3,-5,-3,2'/>
+<circle cx='-288' cy='1046' r='17' fill='#799bb3' data-q='-3,-5,-2,-2'/>
+<circle cx='-644' cy='1305' r='17' fill='#799bb3' data-q='-3,-5,-2,0'/>
+<circle cx='-1356' cy='1822' r='17' fill='#799bb3' data-q='-3,-5,-2,4'/>
+<circle cx='-644' cy='1046' r='17' fill='#799bb3' data-q='-3,-5,-1,-1'/>
+<circle cx='-822' cy='1175' r='17' fill='#799bb3' data-q='-3,-5,-1,0'/>
+<circle cx='-1356' cy='1563' r='17' fill='#799bb3' data-q='-3,-5,-1,3'/>
+<circle cx='-1534' cy='1693' r='17' fill='#799bb3' data-q='-3,-5,-1,4'/>
+<circle cx='-1356' cy='1305' r='17' fill='#799bb3' data-q='-3,-5,0,2'/>
+<circle cx='-1712' cy='1563' r='17' fill='#799bb3' data-q='-3,-5,0,4'/>
+<circle cx='-1356' cy='1046' r='17' fill='#799bb3' data-q='-3,-5,1,1'/>
+<circle cx='-1534' cy='1175' r='17' fill='#799bb3' data-q='-3,-5,1,2'/>
+<circle cx='-1712' cy='1305' r='17' fill='#799bb3' data-q='-3,-5,1,3'/>
+<circle cx='-1890' cy='1434' r='17' fill='#799bb3' data-q='-3,-5,1,4'/>
+<circle cx='-2068' cy='1563' r='17' fill='#799bb3' data-q='-3,-5,1,5'/>
+<circle cx='-2246' cy='1693' r='17' fill='#799bb3' data-q='-3,-5,1,6'/>
+<circle cx='-2068' cy='1305' r='17' fill='#799bb3' data-q='-3,-5,2,4'/>
+<circle cx='-2246' cy='1175' r='17' fill='#799bb3' data-q='-3,-5,3,4'/>
+<circle cx='-2424' cy='1305' r='17' fill='#799bb3' data-q='-3,-5,3,5'/>
+<circle cx='136' cy='1096' r='17' fill='#799bb3' data-q='-3,-4,-4,-2'/>
+<circle cx='-220' cy='1354' r='17' fill='#799bb3' data-q='-3,-4,-4,0'/>
+<circle cx='-576' cy='1613' r='17' fill='#799bb3' data-q='-3,-4,-4,2'/>
+<circle cx='-220' cy='837' r='17' fill='#799bb3' data-q='-3,-4,-2,-2'/>
+<circle cx='-576' cy='1096' r='17' fill='#799bb3' data-q='-3,-4,-2,0'/>
+<circle cx='-932' cy='837' r='17' fill='#799bb3' data-q='-3,-4,0,0'/>
+<circle cx='-1288' cy='1096' r='17' fill='#799bb3' data-q='-3,-4,0,2'/>
+<circle cx='-1644' cy='1354' r='17' fill='#799bb3' data-q='-3,-4,0,4'/>
+<circle cx='-2000' cy='1613' r='17' fill='#799bb3' data-q='-3,-4,0,6'/>
+<circle cx='-1644' cy='837' r='17' fill='#799bb3' data-q='-3,-4,2,2'/>
+<circle cx='-2356' cy='1354' r='17' fill='#799bb3' data-q='-3,-4,2,6'/>
+<circle cx='204' cy='886' r='17' fill='#799bb3' data-q='-3,-3,-4,-2'/>
+<circle cx='26' cy='757' r='17' fill='#799bb3' data-q='-3,-3,-3,-2'/>
+<circle cx='-152' cy='886' r='17' fill='#799bb3' data-q='-3,-3,-3,-1'/>
+<circle cx='-330' cy='1016' r='17' fill='#799bb3' data-q='-3,-3,-3,0'/>
+<circle cx='-508' cy='1145' r='17' fill='#799bb3' data-q='-3,-3,-3,1'/>
+<circle cx='-152' cy='628' r='17' fill='#799bb3' data-q='-3,-3,-2,-2'/>
+<circle cx='-508' cy='886' r='17' fill='#799bb3' data-q='-3,-3,-2,0'/>
+<circle cx='-864' cy='1145' r='17' fill='#799bb3' data-q='-3,-3,-2,2'/>
+<circle cx='-330' cy='498' r='17' fill='#799bb3' data-q='-3,-3,-1,-2'/>
+<circle cx='-686' cy='757' r='17' fill='#799bb3' data-q='-3,-3,-1,0'/>
+<circle cx='-864' cy='886' r='17' fill='#799bb3' data-q='-3,-3,-1,1'/>
+<circle cx='-1042' cy='1016' r='17' fill='#799bb3' data-q='-3,-3,-1,2'/>
+<circle cx='-1220' cy='1145' r='17' fill='#799bb3' data-q='-3,-3,-1,3'/>
+<circle cx='-508' cy='369' r='17' fill='#799bb3' data-q='-3,-3,0,-2'/>
+<circle cx='-864' cy='628' r='17' fill='#799bb3' data-q='-3,-3,0,0'/>
+<circle cx='-1220' cy='886' r='17' fill='#799bb3' data-q='-3,-3,0,2'/>
+<circle cx='-1576' cy='1145' r='17' fill='#799bb3' data-q='-3,-3,0,4'/>
+<circle cx='-1932' cy='1404' r='17' fill='#799bb3' data-q='-3,-3,0,6'/>
+<circle cx='-1220' cy='628' r='17' fill='#799bb3' data-q='-3,-3,1,1'/>
+<circle cx='-1398' cy='757' r='17' fill='#799bb3' data-q='-3,-3,1,2'/>
+<circle cx='-1576' cy='886' r='17' fill='#799bb3' data-q='-3,-3,1,3'/>
+<circle cx='-1754' cy='1016' r='17' fill='#799bb3' data-q='-3,-3,1,4'/>
+<circle cx='-2110' cy='1274' r='17' fill='#799bb3' data-q='-3,-3,1,6'/>
+<circle cx='-1576' cy='628' r='17' fill='#799bb3' data-q='-3,-3,2,2'/>
+<circle cx='-1932' cy='886' r='17' fill='#799bb3' data-q='-3,-3,2,4'/>
+<circle cx='-2288' cy='1145' r='17' fill='#799bb3' data-q='-3,-3,2,6'/>
+<circle cx='-1932' cy='628' r='17' fill='#799bb3' data-q='-3,-3,3,3'/>
+<circle cx='-2110' cy='757' r='17' fill='#799bb3' data-q='-3,-3,3,4'/>
+<circle cx='-2288' cy='886' r='17' fill='#799bb3' data-q='-3,-3,3,5'/>
+<circle cx='-2466' cy='1016' r='17' fill='#799bb3' data-q='-3,-3,3,6'/>
+<circle cx='-2644' cy='886' r='17' fill='#799bb3' data-q='-3,-3,4,6'/>
+<circle cx='-84' cy='418' r='17' fill='#799bb3' data-q='-3,-2,-2,-2'/>
+<circle cx='-796' cy='936' r='17' fill='#799bb3' data-q='-3,-2,-2,2'/>
+<circle cx='-440' cy='160' r='17' fill='#799bb3' data-q='-3,-2,0,-2'/>
+<circle cx='-796' cy='418' r='17' fill='#799bb3' data-q='-3,-2,0,0'/>
+<circle cx='-1152' cy='677' r='17' fill='#799bb3' data-q='-3,-2,0,2'/>
+<circle cx='-1508' cy='936' r='17' fill='#799bb3' data-q='-3,-2,0,4'/>
+<circle cx='-1864' cy='677' r='17' fill='#799bb3' data-q='-3,-2,2,4'/>
+<circle cx='-2220' cy='936' r='17' fill='#799bb3' data-q='-3,-2,2,6'/>
+<circle cx='-2220' cy='418' r='17' fill='#799bb3' data-q='-3,-2,4,4'/>
+<circle cx='-2576' cy='677' r='17' fill='#799bb3' data-q='-3,-2,4,6'/>
+<circle cx='-16' cy='468' r='17' fill='#799bb3' data-q='-3,-1,-3,-1'/>
+<circle cx='-194' cy='597' r='17' fill='#799bb3' data-q='-3,-1,-3,0'/>
+<circle cx='-16' cy='209' r='17' fill='#799bb3' data-q='-3,-1,-2,-2'/>
+<circle cx='-372' cy='468' r='17' fill='#799bb3' data-q='-3,-1,-2,0'/>
+<circle cx='-194' cy='80' r='17' fill='#799bb3' data-q='-3,-1,-1,-2'/>
+<circle cx='-372' cy='209' r='17' fill='#799bb3' data-q='-3,-1,-1,-1'/>
+<circle cx='-550' cy='339' r='17' fill='#799bb3' data-q='-3,-1,-1,0'/>
+<circle cx='-728' cy='468' r='17' fill='#799bb3' data-q='-3,-1,-1,1'/>
+<circle cx='-906' cy='597' r='17' fill='#799bb3' data-q='-3,-1,-1,2'/>
+<circle cx='-1084' cy='726' r='17' fill='#799bb3' data-q='-3,-1,-1,3'/>
+<circle cx='-728' cy='209' r='17' fill='#799bb3' data-q='-3,-1,0,0'/>
+<circle cx='-1084' cy='468' r='17' fill='#799bb3' data-q='-3,-1,0,2'/>
+<circle cx='-906' cy='80' r='17' fill='#799bb3' data-q='-3,-1,1,0'/>
+<circle cx='-1084' cy='209' r='17' fill='#799bb3' data-q='-3,-1,1,1'/>
+<circle cx='-1618' cy='597' r='17' fill='#799bb3' data-q='-3,-1,1,4'/>
+<circle cx='-1796' cy='726' r='17' fill='#799bb3' data-q='-3,-1,1,5'/>
+<circle cx='-1796' cy='468' r='17' fill='#799bb3' data-q='-3,-1,2,4'/>
+<circle cx='-2152' cy='726' r='17' fill='#799bb3' data-q='-3,-1,2,6'/>
+<circle cx='-1974' cy='339' r='17' fill='#799bb3' data-q='-3,-1,3,4'/>
+<circle cx='-2152' cy='468' r='17' fill='#799bb3' data-q='-3,-1,3,5'/>
+<circle cx='-2330' cy='597' r='17' fill='#799bb3' data-q='-3,-1,3,6'/>
+<circle cx='-1728' cy='259' r='17' fill='#799bb3' data-q='-3,0,2,4'/>
+<circle cx='440' cy='2191' r='17' fill='#799bb3' data-q='-2,-8,-6,-2'/>
+<circle cx='84' cy='1932' r='17' fill='#799bb3' data-q='-2,-8,-4,-2'/>
+<circle cx='-272' cy='2191' r='17' fill='#799bb3' data-q='-2,-8,-4,0'/>
+<circle cx='220' cy='2031' r='17' fill='#799bb3' data-q='-2,-6,-6,0'/>
+<circle cx='-136' cy='1773' r='17' fill='#799bb3' data-q='-2,-6,-4,0'/>
+<circle cx='-492' cy='2031' r='17' fill='#799bb3' data-q='-2,-6,-4,2'/>
+<circle cx='-492' cy='1514' r='17' fill='#799bb3' data-q='-2,-6,-2,0'/>
+<circle cx='-356' cy='1613' r='17' fill='#799bb3' data-q='-2,-4,-4,2'/>
+<circle cx='0' cy='837' r='17' fill='#799bb3' data-q='-2,-4,-2,-2'/>
+<circle cx='-356' cy='1096' r='49' fill='#74e6dc' data-q='-2,-4,-2,0'/>
+<circle cx='-712' cy='1354' r='17' fill='#799bb3' data-q='-2,-4,-2,2'/>
+<circle cx='-712' cy='837' r='17' fill='#799bb3' data-q='-2,-4,0,0'/>
+<circle cx='-1068' cy='1096' r='17' fill='#799bb3' data-q='-2,-4,0,2'/>
+<circle cx='-1424' cy='837' r='17' fill='#799bb3' data-q='-2,-4,2,2'/>
+<circle cx='-1780' cy='1096' r='17' fill='#799bb3' data-q='-2,-4,2,4'/>
+<circle cx='136' cy='936' r='17' fill='#799bb3' data-q='-2,-2,-4,0'/>
+<circle cx='136' cy='418' r='17' fill='#799bb3' data-q='-2,-2,-2,-2'/>
+<circle cx='-220' cy='677' r='17' fill='#799bb3' data-q='-2,-2,-2,0'/>
+<circle cx='-576' cy='936' r='17' fill='#799bb3' data-q='-2,-2,-2,2'/>
+<circle cx='-220' cy='160' r='17' fill='#799bb3' data-q='-2,-2,0,-2'/>
+<circle cx='-576' cy='418' r='17' fill='#799bb3' data-q='-2,-2,0,0'/>
+<circle cx='-932' cy='677' r='49' fill='#74e6dc' data-q='-2,-2,0,2'/>
+<circle cx='-1288' cy='936' r='17' fill='#799bb3' data-q='-2,-2,0,4'/>
+<circle cx='-932' cy='160' r='17' fill='#799bb3' data-q='-2,-2,2,0'/>
+<circle cx='-1644' cy='677' r='17' fill='#799bb3' data-q='-2,-2,2,4'/>
+<circle cx='-2000' cy='936' r='17' fill='#799bb3' data-q='-2,-2,2,6'/>
+<circle cx='-2000' cy='418' r='17' fill='#799bb3' data-q='-2,-2,4,4'/>
+<circle cx='-84' cy='259' r='17' fill='#799bb3' data-q='-2,0,-2,0'/>
+<circle cx='-440' cy='0' r='17' fill='#799bb3' data-q='-2,0,0,0'/>
+<circle cx='-796' cy='259' r='17' fill='#799bb3' data-q='-2,0,0,2'/>
+<circle cx='-1864' cy='517' r='17' fill='#799bb3' data-q='-2,0,2,6'/>
+<circle cx='-2220' cy='259' r='17' fill='#799bb3' data-q='-2,0,4,6'/>
+<circle cx='194' cy='2111' r='17' fill='#799bb3' data-q='-1,-7,-5,0'/>
+<circle cx='16' cy='1982' r='17' fill='#799bb3' data-q='-1,-7,-4,0'/>
+<circle cx='-162' cy='1853' r='17' fill='#799bb3' data-q='-1,-7,-3,0'/>
+<circle cx='84' cy='1773' r='17' fill='#799bb3' data-q='-1,-6,-4,0'/>
+<circle cx='-272' cy='2031' r='17' fill='#799bb3' data-q='-1,-6,-4,2'/>
+<circle cx='-204' cy='1822' r='17' fill='#799bb3' data-q='-1,-5,-4,2'/>
+<circle cx='-204' cy='1563' r='17' fill='#799bb3' data-q='-1,-5,-3,1'/>
+<circle cx='-382' cy='1693' r='17' fill='#799bb3' data-q='-1,-5,-3,2'/>
+<circle cx='-204' cy='1305' r='17' fill='#799bb3' data-q='-1,-5,-2,0'/>
+<circle cx='-560' cy='1563' r='17' fill='#799bb3' data-q='-1,-5,-2,2'/>
+<circle cx='-204' cy='1046' r='17' fill='#799bb3' data-q='-1,-5,-1,-1'/>
+<circle cx='-382' cy='1175' r='17' fill='#799bb3' data-q='-1,-5,-1,0'/>
+<circle cx='-560' cy='1305' r='17' fill='#799bb3' data-q='-1,-5,-1,1'/>
+<circle cx='220' cy='837' r='17' fill='#799bb3' data-q='-1,-4,-2,-2'/>
+<circle cx='-136' cy='1096' r='17' fill='#799bb3' data-q='-1,-4,-2,0'/>
+<circle cx='-492' cy='1354' r='17' fill='#799bb3' data-q='-1,-4,-2,2'/>
+<circle cx='-492' cy='837' r='17' fill='#799bb3' data-q='-1,-4,0,0'/>
+<circle cx='288' cy='1145' r='17' fill='#799bb3' data-q='-1,-3,-4,0'/>
+<circle cx='288' cy='886' r='17' fill='#799bb3' data-q='-1,-3,-3,-1'/>
+<circle cx='110' cy='1016' r='17' fill='#799bb3' data-q='-1,-3,-3,0'/>
+<circle cx='-68' cy='1145' r='17' fill='#799bb3' data-q='-1,-3,-3,1'/>
+<circle cx='288' cy='628' r='17' fill='#799bb3' data-q='-1,-3,-2,-2'/>
+<circle cx='-68' cy='886' r='17' fill='#799bb3' data-q='-1,-3,-2,0'/>
+<circle cx='-424' cy='1145' r='17' fill='#799bb3' data-q='-1,-3,-2,2'/>
+<circle cx='-68' cy='628' r='17' fill='#799bb3' data-q='-1,-3,-1,-1'/>
+<circle cx='-246' cy='757' r='17' fill='#799bb3' data-q='-1,-3,-1,0'/>
+<circle cx='-424' cy='886' r='17' fill='#799bb3' data-q='-1,-3,-1,1'/>
+<circle cx='-602' cy='1016' r='17' fill='#799bb3' data-q='-1,-3,-1,2'/>
+<circle cx='-780' cy='886' r='17' fill='#799bb3' data-q='-1,-3,0,2'/>
+<circle cx='-424' cy='369' r='17' fill='#799bb3' data-q='-1,-3,1,-1'/>
+<circle cx='-602' cy='498' r='17' fill='#799bb3' data-q='-1,-3,1,0'/>
+<circle cx='-780' cy='628' r='17' fill='#799bb3' data-q='-1,-3,1,1'/>
+<circle cx='-958' cy='757' r='17' fill='#799bb3' data-q='-1,-3,1,2'/>
+<circle cx='-1136' cy='886' r='17' fill='#799bb3' data-q='-1,-3,1,3'/>
+<circle cx='-1314' cy='1016' r='17' fill='#799bb3' data-q='-1,-3,1,4'/>
+<circle cx='-1492' cy='886' r='17' fill='#799bb3' data-q='-1,-3,2,4'/>
+<circle cx='-1670' cy='757' r='17' fill='#799bb3' data-q='-1,-3,3,4'/>
+<circle cx='-1848' cy='886' r='17' fill='#799bb3' data-q='-1,-3,3,5'/>
+<circle cx='0' cy='677' r='17' fill='#799bb3' data-q='-1,-2,-2,0'/>
+<circle cx='-356' cy='936' r='17' fill='#799bb3' data-q='-1,-2,-2,2'/>
+<rect x='-25' y='135' width='50' height='50' fill='#ffcc78' data-q='-1,-2,0,-2'/>
+<circle cx='-356' cy='418' r='17' fill='#799bb3' data-q='-1,-2,0,0'/>
+<circle cx='-712' cy='677' r='17' fill='#799bb3' data-q='-1,-2,0,2'/>
+<circle cx='-1068' cy='936' r='17' fill='#799bb3' data-q='-1,-2,0,4'/>
+<circle cx='-712' cy='160' r='17' fill='#799bb3' data-q='-1,-2,2,0'/>
+<circle cx='-1068' cy='418' r='17' fill='#799bb3' data-q='-1,-2,2,2'/>
+<circle cx='-1424' cy='677' r='17' fill='#799bb3' data-q='-1,-2,2,4'/>
+<circle cx='780' cy='209' r='17' fill='#799bb3' data-q='-1,-1,-3,-3'/>
+<circle cx='246' cy='597' r='17' fill='#799bb3' data-q='-1,-1,-3,0'/>
+<circle cx='68' cy='726' r='17' fill='#799bb3' data-q='-1,-1,-3,1'/>
+<circle cx='780' cy='-49' r='17' fill='#799bb3' data-q='-1,-1,-2,-4'/>
+<circle cx='68' cy='468' r='17' fill='#799bb3' data-q='-1,-1,-2,0'/>
+<circle cx='-288' cy='726' r='17' fill='#799bb3' data-q='-1,-1,-2,2'/>
+<circle cx='246' cy='80' r='17' fill='#799bb3' data-q='-1,-1,-1,-2'/>
+<circle cx='68' cy='209' r='17' fill='#799bb3' data-q='-1,-1,-1,-1'/>
+<circle cx='-110' cy='339' r='17' fill='#799bb3' data-q='-1,-1,-1,0'/>
+<circle cx='-288' cy='468' r='17' fill='#799bb3' data-q='-1,-1,-1,1'/>
+<circle cx='-644' cy='726' r='17' fill='#799bb3' data-q='-1,-1,-1,3'/>
+<circle cx='68' cy='-49' r='19' fill='white' data-q='-1,-1,0,-2'/>
+<circle cx='-288' cy='209' r='17' fill='#799bb3' data-q='-1,-1,0,0'/>
+<circle cx='-644' cy='468' r='17' fill='#799bb3' data-q='-1,-1,0,2'/>
+<circle cx='-1000' cy='726' r='17' fill='#799bb3' data-q='-1,-1,0,4'/>
+<circle cx='-288' cy='-49' r='17' fill='#799bb3' data-q='-1,-1,1,-1'/>
+<circle cx='-466' cy='80' r='17' fill='#799bb3' data-q='-1,-1,1,0'/>
+<circle cx='-644' cy='209' r='17' fill='#799bb3' data-q='-1,-1,1,1'/>
+<circle cx='-822' cy='339' r='17' fill='#799bb3' data-q='-1,-1,1,2'/>
+<circle cx='-1000' cy='468' r='17' fill='#799bb3' data-q='-1,-1,1,3'/>
+<circle cx='-1178' cy='597' r='17' fill='#799bb3' data-q='-1,-1,1,4'/>
+<circle cx='-644' cy='-49' r='17' fill='#799bb3' data-q='-1,-1,2,0'/>
+<circle cx='-1000' cy='209' r='17' fill='#799bb3' data-q='-1,-1,2,2'/>
+<circle cx='-1712' cy='726' r='17' fill='#799bb3' data-q='-1,-1,2,6'/>
+<circle cx='-1178' cy='80' r='17' fill='#799bb3' data-q='-1,-1,3,2'/>
+<circle cx='-1712' cy='468' r='17' fill='#799bb3' data-q='-1,-1,3,5'/>
+<circle cx='-1890' cy='597' r='17' fill='#799bb3' data-q='-1,-1,3,6'/>
+<circle cx='-2068' cy='468' r='17' fill='#799bb3' data-q='-1,-1,4,6'/>
+<circle cx='848' cy='-259' r='17' fill='#799bb3' data-q='-1,0,-2,-4'/>
+<circle cx='492' cy='0' r='17' fill='#799bb3' data-q='-1,0,-2,-2'/>
+<circle cx='136' cy='259' r='17' fill='#799bb3' data-q='-1,0,-2,0'/>
+<circle cx='-220' cy='517' r='17' fill='#799bb3' data-q='-1,0,-2,2'/>
+<circle cx='136' cy='-259' r='17' fill='#799bb3' data-q='-1,0,0,-2'/>
+<circle cx='-220' cy='0' r='17' fill='#799bb3' data-q='-1,0,0,0'/>
+<circle cx='-576' cy='259' r='17' fill='#799bb3' data-q='-1,0,0,2'/>
+<circle cx='-932' cy='517' r='17' fill='#799bb3' data-q='-1,0,0,4'/>
+<circle cx='-932' cy='0' r='17' fill='#799bb3' data-q='-1,0,2,2'/>
+<circle cx='916' cy='-209' r='17' fill='#799bb3' data-q='-1,1,-3,-3'/>
+<circle cx='738' cy='-80' r='17' fill='#799bb3' data-q='-1,1,-3,-2'/>
+<circle cx='916' cy='-468' r='17' fill='#799bb3' data-q='-1,1,-2,-4'/>
+<circle cx='560' cy='-209' r='17' fill='#799bb3' data-q='-1,1,-2,-2'/>
+<circle cx='738' cy='-597' r='17' fill='#799bb3' data-q='-1,1,-1,-4'/>
+<circle cx='560' cy='-468' r='17' fill='#799bb3' data-q='-1,1,-1,-3'/>
+<circle cx='382' cy='-339' r='17' fill='#799bb3' data-q='-1,1,-1,-2'/>
+<circle cx='204' cy='-209' r='17' fill='#799bb3' data-q='-1,1,-1,-1'/>
+<circle cx='26' cy='-80' r='19' fill='white' data-q='-1,1,-1,0'/>
+<circle cx='-152' cy='49' r='19' fill='white' data-q='-1,1,-1,1'/>
+<circle cx='204' cy='-468' r='17' fill='#799bb3' data-q='-1,1,0,-2'/>
+<circle cx='-152' cy='-209' r='17' fill='#799bb3' data-q='-1,1,0,0'/>
+<circle cx='26' cy='-597' r='17' fill='#799bb3' data-q='-1,1,1,-2'/>
+<circle cx='-152' cy='-468' r='17' fill='#799bb3' data-q='-1,1,1,-1'/>
+<circle cx='-686' cy='-80' r='17' fill='#799bb3' data-q='-1,1,1,2'/>
+<circle cx='-864' cy='49' r='17' fill='#799bb3' data-q='-1,1,1,3'/>
+<circle cx='-152' cy='-726' r='17' fill='#799bb3' data-q='-1,1,2,-2'/>
+<circle cx='272' cy='-677' r='17' fill='#799bb3' data-q='-1,2,0,-2'/>
+<circle cx='-84' cy='-936' r='17' fill='#799bb3' data-q='-1,2,2,-2'/>
+<circle cx='-440' cy='-677' r='17' fill='#799bb3' data-q='-1,2,2,0'/>
+<circle cx='340' cy='-886' r='17' fill='#799bb3' data-q='-1,3,0,-2'/>
+<circle cx='162' cy='-1016' r='17' fill='#799bb3' data-q='-1,3,1,-2'/>
+<circle cx='-16' cy='-886' r='17' fill='#799bb3' data-q='-1,3,1,-1'/>
+<circle cx='-194' cy='-757' r='17' fill='#799bb3' data-q='-1,3,1,0'/>
+<circle cx='84' cy='1096' r='17' fill='#799bb3' data-q='0,-4,-2,0'/>
+<circle cx='-272' cy='837' r='17' fill='#799bb3' data-q='0,-4,0,0'/>
+<circle cx='220' cy='677' r='49' fill='#74e6dc' data-q='0,-2,-2,0'/>
+<circle cx='-136' cy='936' r='17' fill='#799bb3' data-q='0,-2,-2,2'/>
+<circle cx='-136' cy='418' r='17' fill='#799bb3' data-q='0,-2,0,0'/>
+<circle cx='-492' cy='160' r='17' fill='#799bb3' data-q='0,-2,2,0'/>
+<circle cx='-848' cy='418' r='17' fill='#799bb3' data-q='0,-2,2,2'/>
+<circle cx='1068' cy='-259' r='17' fill='#799bb3' data-q='0,0,-2,-4'/>
+<circle cx='712' cy='0' r='49' fill='#74e6dc' data-q='0,0,-2,-2'/>
+<circle cx='0' cy='517' r='17' fill='#799bb3' data-q='0,0,-2,2'/>
+<circle cx='712' cy='-517' r='17' fill='#799bb3' data-q='0,0,0,-4'/>
+<circle cx='356' cy='-259' r='17' fill='#799bb3' data-q='0,0,0,-2'/>
+<circle cx='0' cy='0' r='19' fill='white' data-q='0,0,0,0'/>
+<circle cx='-356' cy='259' r='17' fill='#799bb3' data-q='0,0,0,2'/>
+<circle cx='-712' cy='517' r='17' fill='#799bb3' data-q='0,0,0,4'/>
+<circle cx='0' cy='-517' r='17' fill='#799bb3' data-q='0,0,2,-2'/>
+<circle cx='-712' cy='0' r='49' fill='#74e6dc' data-q='0,0,2,2'/>
+<circle cx='-1068' cy='259' r='17' fill='#799bb3' data-q='0,0,2,4'/>
+<circle cx='848' cy='-418' r='17' fill='#799bb3' data-q='0,2,-2,-2'/>
+<circle cx='492' cy='-160' r='17' fill='#799bb3' data-q='0,2,-2,0'/>
+<circle cx='136' cy='-418' r='17' fill='#799bb3' data-q='0,2,0,0'/>
+<circle cx='136' cy='-936' r='17' fill='#799bb3' data-q='0,2,2,-2'/>
+<circle cx='-220' cy='-677' r='49' fill='#74e6dc' data-q='0,2,2,0'/>
+<circle cx='272' cy='-837' r='17' fill='#799bb3' data-q='0,4,0,0'/>
+<circle cx='-84' cy='-1096' r='17' fill='#799bb3' data-q='0,4,2,0'/>
+<circle cx='194' cy='757' r='17' fill='#799bb3' data-q='1,-3,-1,0'/>
+<circle cx='16' cy='886' r='17' fill='#799bb3' data-q='1,-3,-1,1'/>
+<circle cx='-162' cy='1016' r='17' fill='#799bb3' data-q='1,-3,-1,2'/>
+<circle cx='-340' cy='886' r='17' fill='#799bb3' data-q='1,-3,0,2'/>
+<circle cx='440' cy='677' r='17' fill='#799bb3' data-q='1,-2,-2,0'/>
+<circle cx='84' cy='936' r='17' fill='#799bb3' data-q='1,-2,-2,2'/>
+<circle cx='-272' cy='677' r='17' fill='#799bb3' data-q='1,-2,0,2'/>
+<circle cx='152' cy='726' r='17' fill='#799bb3' data-q='1,-1,-2,2'/>
+<circle cx='864' cy='-49' r='17' fill='#799bb3' data-q='1,-1,-1,-3'/>
+<circle cx='686' cy='80' r='17' fill='#799bb3' data-q='1,-1,-1,-2'/>
+<circle cx='152' cy='468' r='17' fill='#799bb3' data-q='1,-1,-1,1'/>
+<circle cx='-26' cy='597' r='17' fill='#799bb3' data-q='1,-1,-1,2'/>
+<circle cx='152' cy='209' r='17' fill='#799bb3' data-q='1,-1,0,0'/>
+<circle cx='-204' cy='468' r='17' fill='#799bb3' data-q='1,-1,0,2'/>
+<circle cx='152' cy='-49' r='19' fill='white' data-q='1,-1,1,-1'/>
+<circle cx='-26' cy='80' r='19' fill='white' data-q='1,-1,1,0'/>
+<circle cx='-204' cy='209' r='17' fill='#799bb3' data-q='1,-1,1,1'/>
+<circle cx='-382' cy='339' r='17' fill='#799bb3' data-q='1,-1,1,2'/>
+<circle cx='-560' cy='468' r='17' fill='#799bb3' data-q='1,-1,1,3'/>
+<circle cx='-738' cy='597' r='17' fill='#799bb3' data-q='1,-1,1,4'/>
+<circle cx='-560' cy='209' r='17' fill='#799bb3' data-q='1,-1,2,2'/>
+<circle cx='-916' cy='468' r='17' fill='#799bb3' data-q='1,-1,2,4'/>
+<circle cx='-738' cy='80' r='17' fill='#799bb3' data-q='1,-1,3,2'/>
+<circle cx='-916' cy='209' r='17' fill='#799bb3' data-q='1,-1,3,3'/>
+<circle cx='932' cy='0' r='17' fill='#799bb3' data-q='1,0,-2,-2'/>
+<circle cx='932' cy='-517' r='17' fill='#799bb3' data-q='1,0,0,-4'/>
+<circle cx='576' cy='-259' r='17' fill='#799bb3' data-q='1,0,0,-2'/>
+<circle cx='220' cy='0' r='17' fill='#799bb3' data-q='1,0,0,0'/>
+<circle cx='-136' cy='259' r='17' fill='#799bb3' data-q='1,0,0,2'/>
+<circle cx='220' cy='-517' r='17' fill='#799bb3' data-q='1,0,2,-2'/>
+<circle cx='-136' cy='-259' r='17' fill='#799bb3' data-q='1,0,2,0'/>
+<circle cx='-492' cy='0' r='17' fill='#799bb3' data-q='1,0,2,2'/>
+<circle cx='-848' cy='259' r='17' fill='#799bb3' data-q='1,0,2,4'/>
+<circle cx='2068' cy='-468' r='17' fill='#799bb3' data-q='1,1,-4,-6'/>
+<circle cx='1890' cy='-597' r='17' fill='#799bb3' data-q='1,1,-3,-6'/>
+<circle cx='1712' cy='-468' r='17' fill='#799bb3' data-q='1,1,-3,-5'/>
+<circle cx='1178' cy='-80' r='17' fill='#799bb3' data-q='1,1,-3,-2'/>
+<circle cx='1712' cy='-726' r='17' fill='#799bb3' data-q='1,1,-2,-6'/>
+<circle cx='1000' cy='-209' r='17' fill='#799bb3' data-q='1,1,-2,-2'/>
+<circle cx='644' cy='49' r='17' fill='#799bb3' data-q='1,1,-2,0'/>
+<circle cx='1178' cy='-597' r='17' fill='#799bb3' data-q='1,1,-1,-4'/>
+<circle cx='1000' cy='-468' r='17' fill='#799bb3' data-q='1,1,-1,-3'/>
+<circle cx='822' cy='-339' r='17' fill='#799bb3' data-q='1,1,-1,-2'/>
+<circle cx='644' cy='-209' r='17' fill='#799bb3' data-q='1,1,-1,-1'/>
+<circle cx='466' cy='-80' r='17' fill='#799bb3' data-q='1,1,-1,0'/>
+<circle cx='288' cy='49' r='17' fill='#799bb3' data-q='1,1,-1,1'/>
+<circle cx='1000' cy='-726' r='17' fill='#799bb3' data-q='1,1,0,-4'/>
+<circle cx='644' cy='-468' r='17' fill='#799bb3' data-q='1,1,0,-2'/>
+<circle cx='288' cy='-209' r='17' fill='#799bb3' data-q='1,1,0,0'/>
+<circle cx='-68' cy='49' r='19' fill='white' data-q='1,1,0,2'/>
+<circle cx='644' cy='-726' r='17' fill='#799bb3' data-q='1,1,1,-3'/>
+<circle cx='288' cy='-468' r='17' fill='#799bb3' data-q='1,1,1,-1'/>
+<circle cx='110' cy='-339' r='17' fill='#799bb3' data-q='1,1,1,0'/>
+<circle cx='-68' cy='-209' r='17' fill='#799bb3' data-q='1,1,1,1'/>
+<circle cx='-246' cy='-80' r='17' fill='#799bb3' data-q='1,1,1,2'/>
+<circle cx='288' cy='-726' r='17' fill='#799bb3' data-q='1,1,2,-2'/>
+<circle cx='-68' cy='-468' r='17' fill='#799bb3' data-q='1,1,2,0'/>
+<circle cx='-780' cy='49' r='17' fill='#799bb3' data-q='1,1,2,4'/>
+<circle cx='-68' cy='-726' r='17' fill='#799bb3' data-q='1,1,3,-1'/>
+<circle cx='-246' cy='-597' r='17' fill='#799bb3' data-q='1,1,3,0'/>
+<circle cx='-780' cy='-209' r='17' fill='#799bb3' data-q='1,1,3,3'/>
+<circle cx='1424' cy='-677' r='17' fill='#799bb3' data-q='1,2,-2,-4'/>
+<circle cx='1068' cy='-418' r='17' fill='#799bb3' data-q='1,2,-2,-2'/>
+<circle cx='712' cy='-160' r='17' fill='#799bb3' data-q='1,2,-2,0'/>
+<circle cx='1068' cy='-936' r='17' fill='#799bb3' data-q='1,2,0,-4'/>
+<circle cx='712' cy='-677' r='17' fill='#799bb3' data-q='1,2,0,-2'/>
+<circle cx='356' cy='-418' r='17' fill='#799bb3' data-q='1,2,0,0'/>
+<rect x='-25' y='-185' width='50' height='50' fill='#ffcc78' data-q='1,2,0,2'/>
+<circle cx='356' cy='-936' r='17' fill='#799bb3' data-q='1,2,2,-2'/>
+<circle cx='0' cy='-677' r='17' fill='#799bb3' data-q='1,2,2,0'/>
+<circle cx='1848' cy='-886' r='17' fill='#799bb3' data-q='1,3,-3,-5'/>
+<circle cx='1670' cy='-757' r='17' fill='#799bb3' data-q='1,3,-3,-4'/>
+<circle cx='1492' cy='-886' r='17' fill='#799bb3' data-q='1,3,-2,-4'/>
+<circle cx='1314' cy='-1016' r='17' fill='#799bb3' data-q='1,3,-1,-4'/>
+<circle cx='1136' cy='-886' r='17' fill='#799bb3' data-q='1,3,-1,-3'/>
+<circle cx='958' cy='-757' r='17' fill='#799bb3' data-q='1,3,-1,-2'/>
+<circle cx='780' cy='-628' r='17' fill='#799bb3' data-q='1,3,-1,-1'/>
+<circle cx='602' cy='-498' r='17' fill='#799bb3' data-q='1,3,-1,0'/>
+<circle cx='424' cy='-369' r='17' fill='#799bb3' data-q='1,3,-1,1'/>
+<circle cx='780' cy='-886' r='17' fill='#799bb3' data-q='1,3,0,-2'/>
+<circle cx='602' cy='-1016' r='17' fill='#799bb3' data-q='1,3,1,-2'/>
+<circle cx='424' cy='-886' r='17' fill='#799bb3' data-q='1,3,1,-1'/>
+<circle cx='246' cy='-757' r='17' fill='#799bb3' data-q='1,3,1,0'/>
+<circle cx='68' cy='-628' r='17' fill='#799bb3' data-q='1,3,1,1'/>
+<circle cx='424' cy='-1145' r='17' fill='#799bb3' data-q='1,3,2,-2'/>
+<circle cx='68' cy='-886' r='17' fill='#799bb3' data-q='1,3,2,0'/>
+<circle cx='-288' cy='-628' r='17' fill='#799bb3' data-q='1,3,2,2'/>
+<circle cx='68' cy='-1145' r='17' fill='#799bb3' data-q='1,3,3,-1'/>
+<circle cx='-110' cy='-1016' r='17' fill='#799bb3' data-q='1,3,3,0'/>
+<circle cx='-288' cy='-886' r='17' fill='#799bb3' data-q='1,3,3,1'/>
+<circle cx='-288' cy='-1145' r='17' fill='#799bb3' data-q='1,3,4,0'/>
+<circle cx='492' cy='-837' r='17' fill='#799bb3' data-q='1,4,0,0'/>
+<circle cx='492' cy='-1354' r='17' fill='#799bb3' data-q='1,4,2,-2'/>
+<circle cx='136' cy='-1096' r='17' fill='#799bb3' data-q='1,4,2,0'/>
+<circle cx='-220' cy='-837' r='17' fill='#799bb3' data-q='1,4,2,2'/>
+<circle cx='560' cy='-1305' r='17' fill='#799bb3' data-q='1,5,1,-1'/>
+<circle cx='382' cy='-1175' r='17' fill='#799bb3' data-q='1,5,1,0'/>
+<circle cx='204' cy='-1046' r='17' fill='#799bb3' data-q='1,5,1,1'/>
+<circle cx='560' cy='-1563' r='17' fill='#799bb3' data-q='1,5,2,-2'/>
+<circle cx='204' cy='-1305' r='17' fill='#799bb3' data-q='1,5,2,0'/>
+<circle cx='382' cy='-1693' r='17' fill='#799bb3' data-q='1,5,3,-2'/>
+<circle cx='204' cy='-1563' r='17' fill='#799bb3' data-q='1,5,3,-1'/>
+<circle cx='204' cy='-1822' r='17' fill='#799bb3' data-q='1,5,4,-2'/>
+<circle cx='272' cy='-2031' r='17' fill='#799bb3' data-q='1,6,4,-2'/>
+<circle cx='-84' cy='-1773' r='17' fill='#799bb3' data-q='1,6,4,0'/>
+<circle cx='162' cy='-1853' r='17' fill='#799bb3' data-q='1,7,3,0'/>
+<circle cx='-16' cy='-1982' r='17' fill='#799bb3' data-q='1,7,4,0'/>
+<circle cx='-194' cy='-2111' r='17' fill='#799bb3' data-q='1,7,5,0'/>
+<circle cx='2220' cy='-259' r='17' fill='#799bb3' data-q='2,0,-4,-6'/>
+<circle cx='1864' cy='-517' r='17' fill='#799bb3' data-q='2,0,-2,-6'/>
+<circle cx='796' cy='-259' r='17' fill='#799bb3' data-q='2,0,0,-2'/>
+<circle cx='440' cy='0' r='17' fill='#799bb3' data-q='2,0,0,0'/>
+<circle cx='84' cy='-259' r='17' fill='#799bb3' data-q='2,0,2,0'/>
+<circle cx='2000' cy='-418' r='17' fill='#799bb3' data-q='2,2,-4,-4'/>
+<circle cx='2000' cy='-936' r='17' fill='#799bb3' data-q='2,2,-2,-6'/>
+<circle cx='1644' cy='-677' r='17' fill='#799bb3' data-q='2,2,-2,-4'/>
+<circle cx='932' cy='-160' r='17' fill='#799bb3' data-q='2,2,-2,0'/>
+<circle cx='1288' cy='-936' r='17' fill='#799bb3' data-q='2,2,0,-4'/>
+<circle cx='932' cy='-677' r='49' fill='#74e6dc' data-q='2,2,0,-2'/>
+<circle cx='576' cy='-418' r='17' fill='#799bb3' data-q='2,2,0,0'/>
+<circle cx='220' cy='-160' r='17' fill='#799bb3' data-q='2,2,0,2'/>
+<circle cx='576' cy='-936' r='17' fill='#799bb3' data-q='2,2,2,-2'/>
+<circle cx='220' cy='-677' r='17' fill='#799bb3' data-q='2,2,2,0'/>
+<circle cx='-136' cy='-418' r='17' fill='#799bb3' data-q='2,2,2,2'/>
+<circle cx='-136' cy='-936' r='17' fill='#799bb3' data-q='2,2,4,0'/>
+<circle cx='1780' cy='-1096' r='17' fill='#799bb3' data-q='2,4,-2,-4'/>
+<circle cx='1424' cy='-837' r='17' fill='#799bb3' data-q='2,4,-2,-2'/>
+<circle cx='1068' cy='-1096' r='17' fill='#799bb3' data-q='2,4,0,-2'/>
+<circle cx='712' cy='-837' r='17' fill='#799bb3' data-q='2,4,0,0'/>
+<circle cx='712' cy='-1354' r='17' fill='#799bb3' data-q='2,4,2,-2'/>
+<circle cx='356' cy='-1096' r='49' fill='#74e6dc' data-q='2,4,2,0'/>
+<circle cx='0' cy='-837' r='17' fill='#799bb3' data-q='2,4,2,2'/>
+<circle cx='356' cy='-1613' r='17' fill='#799bb3' data-q='2,4,4,-2'/>
+<circle cx='492' cy='-1514' r='17' fill='#799bb3' data-q='2,6,2,0'/>
+<circle cx='492' cy='-2031' r='17' fill='#799bb3' data-q='2,6,4,-2'/>
+<circle cx='136' cy='-1773' r='17' fill='#799bb3' data-q='2,6,4,0'/>
+<circle cx='-220' cy='-2031' r='17' fill='#799bb3' data-q='2,6,6,0'/>
+<circle cx='272' cy='-2191' r='17' fill='#799bb3' data-q='2,8,4,0'/>
+<circle cx='-84' cy='-1932' r='17' fill='#799bb3' data-q='2,8,4,2'/>
+<circle cx='-440' cy='-2191' r='17' fill='#799bb3' data-q='2,8,6,2'/>
+<circle cx='1728' cy='-259' r='17' fill='#799bb3' data-q='3,0,-2,-4'/>
+<circle cx='2330' cy='-597' r='17' fill='#799bb3' data-q='3,1,-3,-6'/>
+<circle cx='2152' cy='-468' r='17' fill='#799bb3' data-q='3,1,-3,-5'/>
+<circle cx='1974' cy='-339' r='17' fill='#799bb3' data-q='3,1,-3,-4'/>
+<circle cx='2152' cy='-726' r='17' fill='#799bb3' data-q='3,1,-2,-6'/>
+<circle cx='1796' cy='-468' r='17' fill='#799bb3' data-q='3,1,-2,-4'/>
+<circle cx='1796' cy='-726' r='17' fill='#799bb3' data-q='3,1,-1,-5'/>
+<circle cx='1618' cy='-597' r='17' fill='#799bb3' data-q='3,1,-1,-4'/>
+<circle cx='1084' cy='-209' r='17' fill='#799bb3' data-q='3,1,-1,-1'/>
+<circle cx='906' cy='-80' r='17' fill='#799bb3' data-q='3,1,-1,0'/>
+<circle cx='1084' cy='-468' r='17' fill='#799bb3' data-q='3,1,0,-2'/>
+<circle cx='728' cy='-209' r='17' fill='#799bb3' data-q='3,1,0,0'/>
+<circle cx='1084' cy='-726' r='17' fill='#799bb3' data-q='3,1,1,-3'/>
+<circle cx='906' cy='-597' r='17' fill='#799bb3' data-q='3,1,1,-2'/>
+<circle cx='728' cy='-468' r='17' fill='#799bb3' data-q='3,1,1,-1'/>
+<circle cx='550' cy='-339' r='17' fill='#799bb3' data-q='3,1,1,0'/>
+<circle cx='372' cy='-209' r='17' fill='#799bb3' data-q='3,1,1,1'/>
+<circle cx='194' cy='-80' r='17' fill='#799bb3' data-q='3,1,1,2'/>
+<circle cx='372' cy='-468' r='17' fill='#799bb3' data-q='3,1,2,0'/>
+<circle cx='16' cy='-209' r='17' fill='#799bb3' data-q='3,1,2,2'/>
+<circle cx='194' cy='-597' r='17' fill='#799bb3' data-q='3,1,3,0'/>
+<circle cx='16' cy='-468' r='17' fill='#799bb3' data-q='3,1,3,1'/>
+<circle cx='2576' cy='-677' r='17' fill='#799bb3' data-q='3,2,-4,-6'/>
+<circle cx='2220' cy='-418' r='17' fill='#799bb3' data-q='3,2,-4,-4'/>
+<circle cx='2220' cy='-936' r='17' fill='#799bb3' data-q='3,2,-2,-6'/>
+<circle cx='1864' cy='-677' r='17' fill='#799bb3' data-q='3,2,-2,-4'/>
+<circle cx='1508' cy='-936' r='17' fill='#799bb3' data-q='3,2,0,-4'/>
+<circle cx='1152' cy='-677' r='17' fill='#799bb3' data-q='3,2,0,-2'/>
+<circle cx='796' cy='-418' r='17' fill='#799bb3' data-q='3,2,0,0'/>
+<circle cx='440' cy='-160' r='17' fill='#799bb3' data-q='3,2,0,2'/>
+<circle cx='796' cy='-936' r='17' fill='#799bb3' data-q='3,2,2,-2'/>
+<circle cx='84' cy='-418' r='17' fill='#799bb3' data-q='3,2,2,2'/>
+<circle cx='2644' cy='-886' r='17' fill='#799bb3' data-q='3,3,-4,-6'/>
+<circle cx='2466' cy='-1016' r='17' fill='#799bb3' data-q='3,3,-3,-6'/>
+<circle cx='2288' cy='-886' r='17' fill='#799bb3' data-q='3,3,-3,-5'/>
+<circle cx='2110' cy='-757' r='17' fill='#799bb3' data-q='3,3,-3,-4'/>
+<circle cx='1932' cy='-628' r='17' fill='#799bb3' data-q='3,3,-3,-3'/>
+<circle cx='2288' cy='-1145' r='17' fill='#799bb3' data-q='3,3,-2,-6'/>
+<circle cx='1932' cy='-886' r='17' fill='#799bb3' data-q='3,3,-2,-4'/>
+<circle cx='1576' cy='-628' r='17' fill='#799bb3' data-q='3,3,-2,-2'/>
+<circle cx='2110' cy='-1274' r='17' fill='#799bb3' data-q='3,3,-1,-6'/>
+<circle cx='1754' cy='-1016' r='17' fill='#799bb3' data-q='3,3,-1,-4'/>
+<circle cx='1576' cy='-886' r='17' fill='#799bb3' data-q='3,3,-1,-3'/>
+<circle cx='1398' cy='-757' r='17' fill='#799bb3' data-q='3,3,-1,-2'/>
+<circle cx='1220' cy='-628' r='17' fill='#799bb3' data-q='3,3,-1,-1'/>
+<circle cx='1932' cy='-1404' r='17' fill='#799bb3' data-q='3,3,0,-6'/>
+<circle cx='1576' cy='-1145' r='17' fill='#799bb3' data-q='3,3,0,-4'/>
+<circle cx='1220' cy='-886' r='17' fill='#799bb3' data-q='3,3,0,-2'/>
+<circle cx='864' cy='-628' r='17' fill='#799bb3' data-q='3,3,0,0'/>
+<circle cx='508' cy='-369' r='17' fill='#799bb3' data-q='3,3,0,2'/>
+<circle cx='1220' cy='-1145' r='17' fill='#799bb3' data-q='3,3,1,-3'/>
+<circle cx='1042' cy='-1016' r='17' fill='#799bb3' data-q='3,3,1,-2'/>
+<circle cx='864' cy='-886' r='17' fill='#799bb3' data-q='3,3,1,-1'/>
+<circle cx='686' cy='-757' r='17' fill='#799bb3' data-q='3,3,1,0'/>
+<circle cx='330' cy='-498' r='17' fill='#799bb3' data-q='3,3,1,2'/>
+<circle cx='864' cy='-1145' r='17' fill='#799bb3' data-q='3,3,2,-2'/>
+<circle cx='508' cy='-886' r='17' fill='#799bb3' data-q='3,3,2,0'/>
+<circle cx='152' cy='-628' r='17' fill='#799bb3' data-q='3,3,2,2'/>
+<circle cx='508' cy='-1145' r='17' fill='#799bb3' data-q='3,3,3,-1'/>
+<circle cx='330' cy='-1016' r='17' fill='#799bb3' data-q='3,3,3,0'/>
+<circle cx='152' cy='-886' r='17' fill='#799bb3' data-q='3,3,3,1'/>
+<circle cx='-26' cy='-757' r='17' fill='#799bb3' data-q='3,3,3,2'/>
+<circle cx='-204' cy='-886' r='17' fill='#799bb3' data-q='3,3,4,2'/>
+<circle cx='2356' cy='-1354' r='17' fill='#799bb3' data-q='3,4,-2,-6'/>
+<circle cx='1644' cy='-837' r='17' fill='#799bb3' data-q='3,4,-2,-2'/>
+<circle cx='2000' cy='-1613' r='17' fill='#799bb3' data-q='3,4,0,-6'/>
+<circle cx='1644' cy='-1354' r='17' fill='#799bb3' data-q='3,4,0,-4'/>
+<circle cx='1288' cy='-1096' r='17' fill='#799bb3' data-q='3,4,0,-2'/>
+<circle cx='932' cy='-837' r='17' fill='#799bb3' data-q='3,4,0,0'/>
+<circle cx='576' cy='-1096' r='17' fill='#799bb3' data-q='3,4,2,0'/>
+<circle cx='220' cy='-837' r='17' fill='#799bb3' data-q='3,4,2,2'/>
+<circle cx='576' cy='-1613' r='17' fill='#799bb3' data-q='3,4,4,-2'/>
+<circle cx='220' cy='-1354' r='17' fill='#799bb3' data-q='3,4,4,0'/>
+<circle cx='-136' cy='-1096' r='17' fill='#799bb3' data-q='3,4,4,2'/>
+<circle cx='2424' cy='-1305' r='17' fill='#799bb3' data-q='3,5,-3,-5'/>
+<circle cx='2246' cy='-1175' r='17' fill='#799bb3' data-q='3,5,-3,-4'/>
+<circle cx='2068' cy='-1305' r='17' fill='#799bb3' data-q='3,5,-2,-4'/>
+<circle cx='2246' cy='-1693' r='17' fill='#799bb3' data-q='3,5,-1,-6'/>
+<circle cx='2068' cy='-1563' r='17' fill='#799bb3' data-q='3,5,-1,-5'/>
+<circle cx='1890' cy='-1434' r='17' fill='#799bb3' data-q='3,5,-1,-4'/>
+<circle cx='1712' cy='-1305' r='17' fill='#799bb3' data-q='3,5,-1,-3'/>
+<circle cx='1534' cy='-1175' r='17' fill='#799bb3' data-q='3,5,-1,-2'/>
+<circle cx='1356' cy='-1046' r='17' fill='#799bb3' data-q='3,5,-1,-1'/>
+<circle cx='1712' cy='-1563' r='17' fill='#799bb3' data-q='3,5,0,-4'/>
+<circle cx='1356' cy='-1305' r='17' fill='#799bb3' data-q='3,5,0,-2'/>
+<circle cx='1534' cy='-1693' r='17' fill='#799bb3' data-q='3,5,1,-4'/>
+<circle cx='1356' cy='-1563' r='17' fill='#799bb3' data-q='3,5,1,-3'/>
+<circle cx='822' cy='-1175' r='17' fill='#799bb3' data-q='3,5,1,0'/>
+<circle cx='644' cy='-1046' r='17' fill='#799bb3' data-q='3,5,1,1'/>
+<circle cx='1356' cy='-1822' r='17' fill='#799bb3' data-q='3,5,2,-4'/>
+<circle cx='644' cy='-1305' r='17' fill='#799bb3' data-q='3,5,2,0'/>
+<circle cx='288' cy='-1046' r='17' fill='#799bb3' data-q='3,5,2,2'/>
+<circle cx='822' cy='-1693' r='17' fill='#799bb3' data-q='3,5,3,-2'/>
+<circle cx='644' cy='-1563' r='17' fill='#799bb3' data-q='3,5,3,-1'/>
+<circle cx='466' cy='-1434' r='17' fill='#799bb3' data-q='3,5,3,0'/>
+<circle cx='288' cy='-1305' r='17' fill='#799bb3' data-q='3,5,3,1'/>
+<circle cx='110' cy='-1175' r='17' fill='#799bb3' data-q='3,5,3,2'/>
+<circle cx='644' cy='-1822' r='17' fill='#799bb3' data-q='3,5,4,-2'/>
+<circle cx='288' cy='-1563' r='17' fill='#799bb3' data-q='3,5,4,0'/>
+<circle cx='288' cy='-1822' r='17' fill='#799bb3' data-q='3,5,5,-1'/>
+<circle cx='110' cy='-1693' r='17' fill='#799bb3' data-q='3,5,5,0'/>
+<circle cx='1780' cy='-1773' r='17' fill='#799bb3' data-q='3,6,0,-4'/>
+<circle cx='1424' cy='-2031' r='17' fill='#799bb3' data-q='3,6,2,-4'/>
+<circle cx='1068' cy='-1773' r='17' fill='#799bb3' data-q='3,6,2,-2'/>
+<circle cx='712' cy='-1514' r='17' fill='#799bb3' data-q='3,6,2,0'/>
+<circle cx='356' cy='-1255' r='17' fill='#799bb3' data-q='3,6,2,2'/>
+<circle cx='712' cy='-2031' r='17' fill='#799bb3' data-q='3,6,4,-2'/>
+<circle cx='356' cy='-1773' r='17' fill='#799bb3' data-q='3,6,4,0'/>
+<circle cx='0' cy='-2031' r='17' fill='#799bb3' data-q='3,6,6,0'/>
+<circle cx='1492' cy='-1982' r='17' fill='#799bb3' data-q='3,7,1,-3'/>
+<circle cx='1314' cy='-1853' r='17' fill='#799bb3' data-q='3,7,1,-2'/>
+<circle cx='1136' cy='-1982' r='17' fill='#799bb3' data-q='3,7,2,-2'/>
+<circle cx='1136' cy='-2241' r='17' fill='#799bb3' data-q='3,7,3,-3'/>
+<circle cx='958' cy='-2111' r='17' fill='#799bb3' data-q='3,7,3,-2'/>
+<circle cx='780' cy='-1982' r='17' fill='#799bb3' data-q='3,7,3,-1'/>
+<circle cx='602' cy='-1853' r='17' fill='#799bb3' data-q='3,7,3,0'/>
+<circle cx='424' cy='-1723' r='17' fill='#799bb3' data-q='3,7,3,1'/>
+<circle cx='780' cy='-2241' r='17' fill='#799bb3' data-q='3,7,4,-2'/>
+<circle cx='424' cy='-1982' r='17' fill='#799bb3' data-q='3,7,4,0'/>
+<circle cx='68' cy='-1723' r='17' fill='#799bb3' data-q='3,7,4,2'/>
+<circle cx='602' cy='-2370' r='17' fill='#799bb3' data-q='3,7,5,-2'/>
+<circle cx='246' cy='-2111' r='17' fill='#799bb3' data-q='3,7,5,0'/>
+<circle cx='68' cy='-1982' r='17' fill='#799bb3' data-q='3,7,5,1'/>
+<circle cx='-110' cy='-1853' r='17' fill='#799bb3' data-q='3,7,5,2'/>
+<circle cx='-288' cy='-1723' r='17' fill='#799bb3' data-q='3,7,5,3'/>
+<circle cx='424' cy='-2499' r='17' fill='#799bb3' data-q='3,7,6,-2'/>
+<circle cx='68' cy='-2241' r='17' fill='#799bb3' data-q='3,7,6,0'/>
+<circle cx='-288' cy='-1982' r='17' fill='#799bb3' data-q='3,7,6,2'/>
+<circle cx='-288' cy='-2241' r='17' fill='#799bb3' data-q='3,7,7,1'/>
+<circle cx='848' cy='-2450' r='17' fill='#799bb3' data-q='3,8,4,-2'/>
+<circle cx='136' cy='-1932' r='17' fill='#799bb3' data-q='3,8,4,2'/>
+<circle cx='492' cy='-2708' r='17' fill='#799bb3' data-q='3,8,6,-2'/>
+<circle cx='136' cy='-2450' r='17' fill='#799bb3' data-q='3,8,6,0'/>
+<circle cx='-220' cy='-2191' r='17' fill='#799bb3' data-q='3,8,6,2'/>
+<circle cx='916' cy='-2400' r='17' fill='#799bb3' data-q='3,9,3,-1'/>
+<circle cx='738' cy='-2271' r='17' fill='#799bb3' data-q='3,9,3,0'/>
+<circle cx='916' cy='-2659' r='17' fill='#799bb3' data-q='3,9,4,-2'/>
+<circle cx='560' cy='-2400' r='17' fill='#799bb3' data-q='3,9,4,0'/>
+<circle cx='560' cy='-2659' r='17' fill='#799bb3' data-q='3,9,5,-1'/>
+<circle cx='382' cy='-2530' r='17' fill='#799bb3' data-q='3,9,5,0'/>
+<circle cx='204' cy='-2400' r='17' fill='#799bb3' data-q='3,9,5,1'/>
+<circle cx='26' cy='-2271' r='17' fill='#799bb3' data-q='3,9,5,2'/>
+<circle cx='204' cy='-2659' r='17' fill='#799bb3' data-q='3,9,6,0'/>
+<circle cx='-152' cy='-2400' r='17' fill='#799bb3' data-q='3,9,6,2'/>
+<circle cx='26' cy='-2788' r='17' fill='#799bb3' data-q='3,9,7,0'/>
+<circle cx='-152' cy='-2659' r='17' fill='#799bb3' data-q='3,9,7,1'/>
+<circle cx='2440' cy='-936' r='17' fill='#799bb3' data-q='4,2,-2,-6'/>
+<circle cx='2084' cy='-677' r='49' fill='#74e6dc' data-q='4,2,-2,-4'/>
+<circle cx='1728' cy='-418' r='17' fill='#799bb3' data-q='4,2,-2,-2'/>
+<circle cx='1728' cy='-936' r='17' fill='#799bb3' data-q='4,2,0,-4'/>
+<circle cx='1372' cy='-677' r='17' fill='#799bb3' data-q='4,2,0,-2'/>
+<circle cx='1016' cy='-936' r='17' fill='#799bb3' data-q='4,2,2,-2'/>
+<circle cx='660' cy='-677' r='17' fill='#799bb3' data-q='4,2,2,0'/>
+<circle cx='2576' cy='-837' r='17' fill='#799bb3' data-q='4,4,-4,-4'/>
+<circle cx='2220' cy='-1096' r='17' fill='#799bb3' data-q='4,4,-2,-4'/>
+<circle cx='1864' cy='-837' r='17' fill='#799bb3' data-q='4,4,-2,-2'/>
+<circle cx='2220' cy='-1613' r='17' fill='#799bb3' data-q='4,4,0,-6'/>
+<circle cx='1864' cy='-1354' r='17' fill='#799bb3' data-q='4,4,0,-4'/>
+<circle cx='1508' cy='-1096' r='49' fill='#74e6dc' data-q='4,4,0,-2'/>
+<circle cx='1152' cy='-837' r='17' fill='#799bb3' data-q='4,4,0,0'/>
+<circle cx='1508' cy='-1613' r='17' fill='#799bb3' data-q='4,4,2,-4'/>
+<circle cx='796' cy='-1096' r='17' fill='#799bb3' data-q='4,4,2,0'/>
+<circle cx='440' cy='-837' r='17' fill='#799bb3' data-q='4,4,2,2'/>
+<circle cx='440' cy='-1354' r='17' fill='#799bb3' data-q='4,4,4,0'/>
+<circle cx='2356' cy='-1514' r='17' fill='#799bb3' data-q='4,6,-2,-4'/>
+<circle cx='2000' cy='-1773' r='17' fill='#799bb3' data-q='4,6,0,-4'/>
+<circle cx='1644' cy='-1514' r='17' fill='#799bb3' data-q='4,6,0,-2'/>
+<circle cx='1644' cy='-2031' r='17' fill='#799bb3' data-q='4,6,2,-4'/>
+<g data-q='4,6,2,-2'><path d='M1288 -1836l63 63l-63 63l-63 -63Z' stroke='none' stroke-width='0' fill='#ffcc78' />
+</g>
+<circle cx='576' cy='-1255' r='17' fill='#799bb3' data-q='4,6,2,2'/>
+<circle cx='932' cy='-2031' r='17' fill='#799bb3' data-q='4,6,4,-2'/>
+<circle cx='576' cy='-1773' r='49' fill='#74e6dc' data-q='4,6,4,0'/>
+<circle cx='220' cy='-1514' r='17' fill='#799bb3' data-q='4,6,4,2'/>
+<circle cx='220' cy='-2031' r='17' fill='#799bb3' data-q='4,6,6,0'/>
+<circle cx='-136' cy='-1773' r='17' fill='#799bb3' data-q='4,6,6,2'/>
+<circle cx='1424' cy='-2191' r='17' fill='#799bb3' data-q='4,8,2,-2'/>
+<circle cx='1068' cy='-1932' r='17' fill='#799bb3' data-q='4,8,2,0'/>
+<circle cx='1068' cy='-2450' r='17' fill='#799bb3' data-q='4,8,4,-2'/>
+<circle cx='712' cy='-2191' r='17' fill='#799bb3' data-q='4,8,4,0'/>
+<circle cx='356' cy='-1932' r='17' fill='#799bb3' data-q='4,8,4,2'/>
+<circle cx='712' cy='-2708' r='17' fill='#799bb3' data-q='4,8,6,-2'/>
+<circle cx='356' cy='-2450' r='17' fill='#799bb3' data-q='4,8,6,0'/>
+<circle cx='0' cy='-2191' r='49' fill='#74e6dc' data-q='4,8,6,2'/>
+<circle cx='0' cy='-2708' r='17' fill='#799bb3' data-q='4,8,8,0'/>
+<circle cx='848' cy='-2610' r='17' fill='#799bb3' data-q='4,10,4,0'/>
+<circle cx='136' cy='-2610' r='17' fill='#799bb3' data-q='4,10,6,2'/>
+<circle cx='2770' cy='-80' r='17' fill='#799bb3' data-q='5,1,-5,-4'/>
+<circle cx='2770' cy='-597' r='17' fill='#799bb3' data-q='5,1,-3,-6'/>
+<circle cx='2236' cy='-468' r='17' fill='#799bb3' data-q='5,1,-2,-4'/>
+<circle cx='2058' cy='-597' r='17' fill='#799bb3' data-q='5,1,-1,-4'/>
+<circle cx='1880' cy='-468' r='17' fill='#799bb3' data-q='5,1,-1,-3'/>
+<circle cx='2660' cy='-936' r='17' fill='#799bb3' data-q='5,2,-2,-6'/>
+<circle cx='2304' cy='-677' r='17' fill='#799bb3' data-q='5,2,-2,-4'/>
+<circle cx='1948' cy='-418' r='17' fill='#799bb3' data-q='5,2,-2,-2'/>
+<circle cx='1948' cy='-936' r='17' fill='#799bb3' data-q='5,2,0,-4'/>
+<circle cx='2728' cy='-628' r='17' fill='#799bb3' data-q='5,3,-4,-4'/>
+<circle cx='2550' cy='-757' r='17' fill='#799bb3' data-q='5,3,-3,-4'/>
+<circle cx='2372' cy='-628' r='17' fill='#799bb3' data-q='5,3,-3,-3'/>
+<circle cx='2372' cy='-886' r='17' fill='#799bb3' data-q='5,3,-2,-4'/>
+<circle cx='2016' cy='-628' r='17' fill='#799bb3' data-q='5,3,-2,-2'/>
+<circle cx='2372' cy='-1145' r='17' fill='#799bb3' data-q='5,3,-1,-5'/>
+<circle cx='2194' cy='-1016' r='17' fill='#799bb3' data-q='5,3,-1,-4'/>
+<circle cx='2016' cy='-886' r='17' fill='#799bb3' data-q='5,3,-1,-3'/>
+<circle cx='1838' cy='-757' r='17' fill='#799bb3' data-q='5,3,-1,-2'/>
+<circle cx='1660' cy='-886' r='17' fill='#799bb3' data-q='5,3,0,-2'/>
+<circle cx='1838' cy='-1274' r='17' fill='#799bb3' data-q='5,3,1,-4'/>
+<circle cx='1660' cy='-1145' r='17' fill='#799bb3' data-q='5,3,1,-3'/>
+<circle cx='1482' cy='-1016' r='17' fill='#799bb3' data-q='5,3,1,-2'/>
+<circle cx='1304' cy='-886' r='17' fill='#799bb3' data-q='5,3,1,-1'/>
+<circle cx='1126' cy='-757' r='17' fill='#799bb3' data-q='5,3,1,0'/>
+<circle cx='948' cy='-886' r='17' fill='#799bb3' data-q='5,3,2,0'/>
+<circle cx='770' cy='-1016' r='17' fill='#799bb3' data-q='5,3,3,0'/>
+<circle cx='592' cy='-886' r='17' fill='#799bb3' data-q='5,3,3,1'/>
+<circle cx='2440' cy='-1096' r='17' fill='#799bb3' data-q='5,4,-2,-4'/>
+<circle cx='2084' cy='-837' r='17' fill='#799bb3' data-q='5,4,-2,-2'/>
+<circle cx='2084' cy='-1354' r='17' fill='#799bb3' data-q='5,4,0,-4'/>
+<circle cx='1728' cy='-1096' r='17' fill='#799bb3' data-q='5,4,0,-2'/>
+<circle cx='1372' cy='-837' r='17' fill='#799bb3' data-q='5,4,0,0'/>
+<circle cx='1728' cy='-1613' r='17' fill='#799bb3' data-q='5,4,2,-4'/>
+<circle cx='1372' cy='-1354' r='17' fill='#799bb3' data-q='5,4,2,-2'/>
+<circle cx='1016' cy='-1096' r='17' fill='#799bb3' data-q='5,4,2,0'/>
+<circle cx='660' cy='-837' r='17' fill='#799bb3' data-q='5,4,2,2'/>
+<circle cx='2508' cy='-1046' r='17' fill='#799bb3' data-q='5,5,-3,-3'/>
+<circle cx='2508' cy='-1305' r='17' fill='#799bb3' data-q='5,5,-2,-4'/>
+<circle cx='2152' cy='-1046' r='17' fill='#799bb3' data-q='5,5,-2,-2'/>
+<circle cx='2330' cy='-1434' r='17' fill='#799bb3' data-q='5,5,-1,-4'/>
+<circle cx='2152' cy='-1305' r='17' fill='#799bb3' data-q='5,5,-1,-3'/>
+<circle cx='1796' cy='-1046' r='17' fill='#799bb3' data-q='5,5,-1,-1'/>
+<circle cx='2152' cy='-1563' r='17' fill='#799bb3' data-q='5,5,0,-4'/>
+<circle cx='1796' cy='-1305' r='17' fill='#799bb3' data-q='5,5,0,-2'/>
+<circle cx='1440' cy='-1046' r='17' fill='#799bb3' data-q='5,5,0,0'/>
+<circle cx='2152' cy='-1822' r='17' fill='#799bb3' data-q='5,5,1,-5'/>
+<circle cx='1974' cy='-1693' r='17' fill='#799bb3' data-q='5,5,1,-4'/>
+<circle cx='1796' cy='-1563' r='17' fill='#799bb3' data-q='5,5,1,-3'/>
+<circle cx='1618' cy='-1434' r='17' fill='#799bb3' data-q='5,5,1,-2'/>
+<circle cx='1440' cy='-1305' r='17' fill='#799bb3' data-q='5,5,1,-1'/>
+<circle cx='1262' cy='-1175' r='17' fill='#799bb3' data-q='5,5,1,0'/>
+<circle cx='1796' cy='-1822' r='17' fill='#799bb3' data-q='5,5,2,-4'/>
+<circle cx='1440' cy='-1563' r='17' fill='#799bb3' data-q='5,5,2,-2'/>
+<circle cx='728' cy='-1046' r='17' fill='#799bb3' data-q='5,5,2,2'/>
+<circle cx='1440' cy='-1822' r='17' fill='#799bb3' data-q='5,5,3,-3'/>
+<circle cx='1262' cy='-1693' r='17' fill='#799bb3' data-q='5,5,3,-2'/>
+<circle cx='728' cy='-1305' r='17' fill='#799bb3' data-q='5,5,3,1'/>
+<circle cx='550' cy='-1175' r='17' fill='#799bb3' data-q='5,5,3,2'/>
+<circle cx='728' cy='-1563' r='17' fill='#799bb3' data-q='5,5,4,0'/>
+<circle cx='372' cy='-1305' r='17' fill='#799bb3' data-q='5,5,4,2'/>
+<circle cx='728' cy='-1822' r='17' fill='#799bb3' data-q='5,5,5,-1'/>
+<circle cx='550' cy='-1693' r='17' fill='#799bb3' data-q='5,5,5,0'/>
+<circle cx='372' cy='-1563' r='17' fill='#799bb3' data-q='5,5,5,1'/>
+<circle cx='2220' cy='-1255' r='17' fill='#799bb3' data-q='5,6,-2,-2'/>
+<circle cx='2220' cy='-1773' r='17' fill='#799bb3' data-q='5,6,0,-4'/>
+<circle cx='1864' cy='-1514' r='17' fill='#799bb3' data-q='5,6,0,-2'/>
+<circle cx='1508' cy='-1255' r='17' fill='#799bb3' data-q='5,6,0,0'/>
+<circle cx='1508' cy='-1773' r='17' fill='#799bb3' data-q='5,6,2,-2'/>
+<circle cx='1152' cy='-2031' r='17' fill='#799bb3' data-q='5,6,4,-2'/>
+<circle cx='796' cy='-1773' r='17' fill='#799bb3' data-q='5,6,4,0'/>
+<circle cx='440' cy='-1514' r='17' fill='#799bb3' data-q='5,6,4,2'/>
+<circle cx='440' cy='-2031' r='17' fill='#799bb3' data-q='5,6,6,0'/>
+<circle cx='2110' cy='-1594' r='17' fill='#799bb3' data-q='5,7,-1,-2'/>
+<circle cx='1754' cy='-1853' r='17' fill='#799bb3' data-q='5,7,1,-2'/>
+<circle cx='1576' cy='-1723' r='17' fill='#799bb3' data-q='5,7,1,-1'/>
+<circle cx='1576' cy='-1982' r='17' fill='#799bb3' data-q='5,7,2,-2'/>
+<circle cx='1220' cy='-1723' r='17' fill='#799bb3' data-q='5,7,2,0'/>
+<circle cx='1398' cy='-2111' r='17' fill='#799bb3' data-q='5,7,3,-2'/>
+<circle cx='1220' cy='-1982' r='17' fill='#799bb3' data-q='5,7,3,-1'/>
+<circle cx='1042' cy='-1853' r='17' fill='#799bb3' data-q='5,7,3,0'/>
+<circle cx='864' cy='-1723' r='17' fill='#799bb3' data-q='5,7,3,1'/>
+<circle cx='1220' cy='-2241' r='17' fill='#799bb3' data-q='5,7,4,-2'/>
+<circle cx='864' cy='-1982' r='17' fill='#799bb3' data-q='5,7,4,0'/>
+<circle cx='508' cy='-1723' r='17' fill='#799bb3' data-q='5,7,4,2'/>
+<circle cx='864' cy='-2241' r='17' fill='#799bb3' data-q='5,7,5,-1'/>
+<circle cx='686' cy='-2111' r='17' fill='#799bb3' data-q='5,7,5,0'/>
+<circle cx='508' cy='-1982' r='17' fill='#799bb3' data-q='5,7,5,1'/>
+<circle cx='330' cy='-1853' r='17' fill='#799bb3' data-q='5,7,5,2'/>
+<circle cx='864' cy='-2499' r='17' fill='#799bb3' data-q='5,7,6,-2'/>
+<circle cx='152' cy='-1982' r='17' fill='#799bb3' data-q='5,7,6,2'/>
+<circle cx='508' cy='-2499' r='17' fill='#799bb3' data-q='5,7,7,-1'/>
+<circle cx='330' cy='-2370' r='17' fill='#799bb3' data-q='5,7,7,0'/>
+<circle cx='152' cy='-2241' r='17' fill='#799bb3' data-q='5,7,7,1'/>
+<circle cx='-26' cy='-2111' r='17' fill='#799bb3' data-q='5,7,7,2'/>
+<circle cx='-204' cy='-1982' r='17' fill='#799bb3' data-q='5,7,7,3'/>
+<circle cx='1288' cy='-1932' r='17' fill='#799bb3' data-q='5,8,2,0'/>
+<circle cx='932' cy='-2191' r='17' fill='#799bb3' data-q='5,8,4,0'/>
+<circle cx='576' cy='-1932' r='17' fill='#799bb3' data-q='5,8,4,2'/>
+<circle cx='576' cy='-2450' r='17' fill='#799bb3' data-q='5,8,6,0'/>
+<circle cx='220' cy='-2191' r='17' fill='#799bb3' data-q='5,8,6,2'/>
+<circle cx='-136' cy='-1932' r='17' fill='#799bb3' data-q='5,8,6,4'/>
+<circle cx='220' cy='-2708' r='17' fill='#799bb3' data-q='5,8,8,0'/>
+<circle cx='-136' cy='-2450' r='17' fill='#799bb3' data-q='5,8,8,2'/>
+<circle cx='1178' cy='-2271' r='17' fill='#799bb3' data-q='5,9,3,0'/>
+<circle cx='1000' cy='-2142' r='17' fill='#799bb3' data-q='5,9,3,1'/>
+<circle cx='1000' cy='-2400' r='17' fill='#799bb3' data-q='5,9,4,0'/>
+<circle cx='644' cy='-2142' r='17' fill='#799bb3' data-q='5,9,4,2'/>
+<circle cx='1000' cy='-2659' r='17' fill='#799bb3' data-q='5,9,5,-1'/>
+<circle cx='822' cy='-2530' r='17' fill='#799bb3' data-q='5,9,5,0'/>
+<circle cx='644' cy='-2400' r='17' fill='#799bb3' data-q='5,9,5,1'/>
+<circle cx='288' cy='-2142' r='17' fill='#799bb3' data-q='5,9,5,3'/>
+<circle cx='644' cy='-2659' r='17' fill='#799bb3' data-q='5,9,6,0'/>
+<circle cx='288' cy='-2400' r='17' fill='#799bb3' data-q='5,9,6,2'/>
+<circle cx='-68' cy='-2142' r='17' fill='#799bb3' data-q='5,9,6,4'/>
+<circle cx='466' cy='-2788' r='17' fill='#799bb3' data-q='5,9,7,0'/>
+<circle cx='288' cy='-2659' r='17' fill='#799bb3' data-q='5,9,7,1'/>
+<circle cx='110' cy='-2530' r='17' fill='#799bb3' data-q='5,9,7,2'/>
+<circle cx='-68' cy='-2400' r='17' fill='#799bb3' data-q='5,9,7,3'/>
+<circle cx='-246' cy='-2271' r='17' fill='#799bb3' data-q='5,9,7,4'/>
+<circle cx='-68' cy='-2659' r='17' fill='#799bb3' data-q='5,9,8,2'/>
+<circle cx='-246' cy='-2788' r='17' fill='#799bb3' data-q='5,9,9,2'/>
+<circle cx='-780' cy='-2659' r='17' fill='#799bb3' data-q='5,9,10,4'/>
+<circle cx='1068' cy='-2610' r='17' fill='#799bb3' data-q='5,10,4,0'/>
+<circle cx='356' cy='-2610' r='17' fill='#799bb3' data-q='5,10,6,2'/>
+<circle cx='68' cy='-2819' r='17' fill='#799bb3' data-q='5,11,7,3'/>
+<circle cx='-288' cy='-2819' r='17' fill='#799bb3' data-q='5,11,8,4'/>
+<circle cx='2524' cy='-677' r='17' fill='#799bb3' data-q='6,2,-2,-4'/>
+<circle cx='2304' cy='-837' r='17' fill='#799bb3' data-q='6,4,-2,-2'/>
+<circle cx='2304' cy='-1354' r='17' fill='#799bb3' data-q='6,4,0,-4'/>
+<circle cx='1948' cy='-1613' r='17' fill='#799bb3' data-q='6,4,2,-4'/>
+<circle cx='1592' cy='-1354' r='17' fill='#799bb3' data-q='6,4,2,-2'/>
+<circle cx='2440' cy='-1255' r='17' fill='#799bb3' data-q='6,6,-2,-2'/>
+<circle cx='2084' cy='-1514' r='17' fill='#799bb3' data-q='6,6,0,-2'/>
+<circle cx='1728' cy='-1255' r='17' fill='#799bb3' data-q='6,6,0,0'/>
+<circle cx='1728' cy='-1773' r='17' fill='#799bb3' data-q='6,6,2,-2'/>
+<circle cx='1372' cy='-1514' r='17' fill='#799bb3' data-q='6,6,2,0'/>
+<circle cx='1372' cy='-2031' r='17' fill='#799bb3' data-q='6,6,4,-2'/>
+<circle cx='1016' cy='-1773' r='17' fill='#799bb3' data-q='6,6,4,0'/>
+<circle cx='660' cy='-2031' r='17' fill='#799bb3' data-q='6,6,6,0'/>
+<circle cx='1508' cy='-1932' r='17' fill='#799bb3' data-q='6,8,2,0'/>
+<circle cx='1152' cy='-2191' r='17' fill='#799bb3' data-q='6,8,4,0'/>
+<circle cx='796' cy='-1932' r='17' fill='#799bb3' data-q='6,8,4,2'/>
+<circle cx='796' cy='-2450' r='17' fill='#799bb3' data-q='6,8,6,0'/>
+<circle cx='440' cy='-2708' r='17' fill='#799bb3' data-q='6,8,8,0'/>
+<circle cx='84' cy='-2450' r='17' fill='#799bb3' data-q='6,8,8,2'/>
+<circle cx='932' cy='-2351' r='17' fill='#799bb3' data-q='6,10,4,2'/>
+<circle cx='576' cy='-2610' r='17' fill='#799bb3' data-q='6,10,6,2'/>
+<circle cx='-136' cy='-2610' r='17' fill='#799bb3' data-q='6,10,8,4'/>
+<circle cx='2634' cy='-1016' r='17' fill='#799bb3' data-q='7,3,-1,-4'/>
+<circle cx='2456' cy='-886' r='17' fill='#799bb3' data-q='7,3,-1,-3'/>
+<circle cx='2278' cy='-757' r='17' fill='#799bb3' data-q='7,3,-1,-2'/>
+<circle cx='2100' cy='-886' r='17' fill='#799bb3' data-q='7,3,0,-2'/>
+<circle cx='2524' cy='-837' r='17' fill='#799bb3' data-q='7,4,-2,-2'/>
+<circle cx='2168' cy='-1096' r='17' fill='#799bb3' data-q='7,4,0,-2'/>
+<circle cx='2592' cy='-1046' r='17' fill='#799bb3' data-q='7,5,-2,-2'/>
+<circle cx='2414' cy='-1175' r='17' fill='#799bb3' data-q='7,5,-1,-2'/>
+<circle cx='2236' cy='-1305' r='17' fill='#799bb3' data-q='7,5,0,-2'/>
+<circle cx='2236' cy='-1563' r='17' fill='#799bb3' data-q='7,5,1,-3'/>
+<circle cx='2058' cy='-1434' r='17' fill='#799bb3' data-q='7,5,1,-2'/>
+<circle cx='1880' cy='-1305' r='17' fill='#799bb3' data-q='7,5,1,-1'/>
+<circle cx='1702' cy='-1175' r='17' fill='#799bb3' data-q='7,5,1,0'/>
+<circle cx='1880' cy='-1563' r='17' fill='#799bb3' data-q='7,5,2,-2'/>
+<circle cx='1524' cy='-1305' r='17' fill='#799bb3' data-q='7,5,2,0'/>
+<circle cx='1702' cy='-1693' r='17' fill='#799bb3' data-q='7,5,3,-2'/>
+<circle cx='1524' cy='-1563' r='17' fill='#799bb3' data-q='7,5,3,-1'/>
+<circle cx='2304' cy='-1514' r='17' fill='#799bb3' data-q='7,6,0,-2'/>
+<circle cx='1948' cy='-1773' r='17' fill='#799bb3' data-q='7,6,2,-2'/>
+<circle cx='1592' cy='-1514' r='17' fill='#799bb3' data-q='7,6,2,0'/>
+<circle cx='1838' cy='-1594' r='17' fill='#799bb3' data-q='7,7,1,0'/>
+<circle cx='1660' cy='-1723' r='17' fill='#799bb3' data-q='7,7,2,0'/>
+<circle cx='1660' cy='-1982' r='17' fill='#799bb3' data-q='7,7,3,-1'/>
+<circle cx='1482' cy='-1853' r='17' fill='#799bb3' data-q='7,7,3,0'/>
+<circle cx='1304' cy='-1982' r='17' fill='#799bb3' data-q='7,7,4,0'/>
+<circle cx='1126' cy='-2111' r='17' fill='#799bb3' data-q='7,7,5,0'/>
+<circle cx='948' cy='-1982' r='17' fill='#799bb3' data-q='7,7,5,1'/>
+<circle cx='770' cy='-1853' r='17' fill='#799bb3' data-q='7,7,5,2'/>
+<circle cx='948' cy='-2241' r='17' fill='#799bb3' data-q='7,7,6,0'/>
+<circle cx='592' cy='-1982' r='17' fill='#799bb3' data-q='7,7,6,2'/>
+<circle cx='1372' cy='-2191' r='17' fill='#799bb3' data-q='7,8,4,0'/>
+<circle cx='1016' cy='-1932' r='17' fill='#799bb3' data-q='7,8,4,2'/>
+<circle cx='660' cy='-2191' r='17' fill='#799bb3' data-q='7,8,6,2'/>
+<circle cx='1084' cy='-2142' r='17' fill='#799bb3' data-q='7,9,4,2'/>
+<circle cx='1084' cy='-2400' r='17' fill='#799bb3' data-q='7,9,5,1'/>
+<circle cx='906' cy='-2271' r='17' fill='#799bb3' data-q='7,9,5,2'/>
+<circle cx='728' cy='-2400' r='17' fill='#799bb3' data-q='7,9,6,2'/>
+<circle cx='728' cy='-2659' r='17' fill='#799bb3' data-q='7,9,7,1'/>
+<circle cx='550' cy='-2530' r='17' fill='#799bb3' data-q='7,9,7,2'/>
+<circle cx='372' cy='-2400' r='17' fill='#799bb3' data-q='7,9,7,3'/>
+<circle cx='194' cy='-2271' r='17' fill='#799bb3' data-q='7,9,7,4'/>
+<circle cx='372' cy='-2659' r='17' fill='#799bb3' data-q='7,9,8,2'/>
+<circle cx='16' cy='-2400' r='17' fill='#799bb3' data-q='7,9,8,4'/>
+<circle cx='194' cy='-2788' r='17' fill='#799bb3' data-q='7,9,9,2'/>
+<circle cx='16' cy='-2659' r='17' fill='#799bb3' data-q='7,9,9,3'/>
+<circle cx='796' cy='-2610' r='17' fill='#799bb3' data-q='7,10,6,2'/>
+<circle cx='84' cy='-2610' r='17' fill='#799bb3' data-q='7,10,8,4'/>
+<circle cx='152' cy='-2819' r='17' fill='#799bb3' data-q='7,11,8,4'/>
+</g>
+<circle cx='380' cy='456' r='20' fill='none' stroke='#9fb8cb' stroke-dasharray='2 3'/>
+<circle cx='100' cy='220' r='60' fill='#122e46' stroke='#9fb8cb'/>
+<g transform='translate(100 220) scale(.1)'>
+<rect x='-51' y='429' width='102' height='102' fill='#ffcc78' data-q='-1,-2,0,-2'/>
+<circle cx='204' cy='-147' r='42' fill='white' data-q='-1,-1,0,-2'/>
+<circle cx='78' cy='-240' r='42' fill='white' data-q='-1,1,-1,0'/>
+<circle cx='-456' cy='147' r='42' fill='white' data-q='-1,1,-1,1'/>
+<circle cx='0' cy='0' r='42' fill='white' data-q='0,0,0,0'/>
+<circle cx='456' cy='-147' r='42' fill='white' data-q='1,-1,1,-1'/>
+<circle cx='-78' cy='240' r='42' fill='white' data-q='1,-1,1,0'/>
+<circle cx='-204' cy='147' r='42' fill='white' data-q='1,1,0,2'/>
+<rect x='-51' y='-531' width='102' height='102' fill='#ffcc78' data-q='1,2,0,2'/>
+</g>
+<text x='100' y='306' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>Centre ×3</text>
+<circle cx='55' cy='781' r='6' fill='#74e6dc' />
+<text x='73' y='788' fill='#74e6dc' font-size='20' font-weight='700' text-anchor='start'>8 reflected pairs</text>
+<rect x='365' y='775' width='12' height='12' fill='#ffcc78' />
+<text x='389' y='788' fill='#ffcc78' font-size='20' font-weight='700' text-anchor='start'>2 chosen rows in 00</text>
+<circle cx='55' cy='821' r='5' fill='white' />
+<text x='73' y='828' fill='white' font-size='20' font-weight='700' text-anchor='start'>7 other rows in 00</text>
+<path d='M371 813l8 8l-8 8l-8 -8Z' stroke='none' stroke-width='0' fill='#ffcc78' />
+<text x='389' y='828' fill='#ffcc78' font-size='20' font-weight='700' text-anchor='start'>±u = ±(4, 6, 2, −2) in 11</text>
+<path d='M48 852H712' stroke='#38526b' stroke-width='1' fill='none' />
+<text x='48' y='886' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='start'>Start at zero with r² = 3 + φ + 1/100. The faint dots are pruned.</text>
+<text x='48' y='913' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='start'>Addresses are exact. The magnified chart is drawn to rounded coordinates.</text>
+<text x='812' y='52' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>EXACT RECOVERY   /   TWO NONZERO ROUTES</text>
+<text x='812' y='100' fill='#193045' font-size='38' font-weight='700' text-anchor='start'>Why reversal costs one dimension</text>
+<text x='812' y='140' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>For dimension 10, repeatedly drop rows in either loss group of size below 10.</text>
+<text x='812' y='196' fill='#193045' font-size='22' font-weight='700' text-anchor='start'>Rows by erased word</text>
+<text x='990' y='230' fill='#193045' font-size='18' font-weight='700' text-anchor='middle'>− route</text>
+<text x='945' y='257' fill='#193045' font-size='18' font-weight='700' text-anchor='middle'>0</text>
+<text x='1035' y='257' fill='#193045' font-size='18' font-weight='700' text-anchor='middle'>1</text>
+<text x='812' y='335' fill='#193045' font-size='18' font-weight='700' text-anchor='start'>+ route</text>
+<text x='882' y='303' fill='#193045' font-size='18' font-weight='700' text-anchor='middle'>0</text>
+<text x='882' y='369' fill='#193045' font-size='18' font-weight='700' text-anchor='middle'>1</text>
+<rect x='900' y='267' width='88' height='64' fill='#edf2f6' />
+<rect x='991' y='267' width='88' height='64' fill='#daf2ef' />
+<rect x='900' y='334' width='88' height='64' fill='#daf2ef' />
+<rect x='991' y='334' width='88' height='64' fill='#ffebcf' />
+<text x='944' y='311' fill='#193045' font-size='34' font-weight='700' text-anchor='middle'>9</text>
+<text x='1035' y='311' fill='#006c65' font-size='34' font-weight='700' text-anchor='middle'>8</text>
+<text x='944' y='378' fill='#006c65' font-size='34' font-weight='700' text-anchor='middle'>8</text>
+<text x='1035' y='378' fill='#934c0b' font-size='34' font-weight='700' text-anchor='middle'>2</text>
+<text x='812' y='438' fill='#193045' font-size='18' font-weight='400' text-anchor='start'>0 is the all-zero word.</text>
+<text x='812' y='463' fill='#193045' font-size='18' font-weight='400' text-anchor='start'>1 is the other 22-bit word.</text>
+<text x='1125' y='196' fill='#193045' font-size='21' font-weight='700' text-anchor='start'>Ordinary packing</text>
+<text x='1544' y='196' fill='#006c65' font-size='19' font-weight='700' text-anchor='end'>10 vectors</text>
+<rect x='1127' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='-4,-6,-4,0'><circle cx='1143' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='4,6,4,0'><circle cx='1143' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1168' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='-4,-2,2,4'><circle cx='1184' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='4,2,-2,-4'><circle cx='1184' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1209' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='-2,-2,0,2'><circle cx='1225' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='2,2,0,-2'><circle cx='1225' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1250' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='0,0,2,2'><circle cx='1266' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='0,0,-2,-2'><circle cx='1266' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1291' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='0,2,2,0'><circle cx='1307' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='0,-2,-2,0'><circle cx='1307' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1332' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='2,4,2,0'><circle cx='1348' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='-2,-4,-2,0'><circle cx='1348' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1373' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='4,4,0,-2'><circle cx='1389' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='-4,-4,0,2'><circle cx='1389' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1414' y='216' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='4,8,6,2'><circle cx='1430' cy='234' r='7' fill='#006c65' />
+</g>
+<g data-q='-4,-8,-6,-2'><circle cx='1430' cy='262' r='7' fill='#006c65' />
+</g>
+<rect x='1455' y='216' width='32' height='64' fill='#ffebcf' rx='15'/>
+<g data-q='-1,-2,0,-2'><rect x='1465' y='228' width='12' height='12' fill='#934c0b' />
+</g>
+<g data-q='4,6,2,-2'><path d='M1471 253l9 9l-9 9l-9 -9Z' stroke='none' stroke-width='0' fill='#934c0b' />
+</g>
+<rect x='1496' y='216' width='32' height='64' fill='#ffebcf' rx='15'/>
+<g data-q='1,2,0,2'><rect x='1506' y='228' width='12' height='12' fill='#934c0b' />
+</g>
+<g data-q='-4,-6,-2,2'><path d='M1512 253l9 9l-9 9l-9 -9Z' stroke='none' stroke-width='0' fill='#934c0b' />
+</g>
+<text x='1125' y='350' fill='#193045' font-size='21' font-weight='700' text-anchor='start'>Reversed minus string</text>
+<text x='1544' y='350' fill='#934c0b' font-size='19' font-weight='700' text-anchor='end'>9 vectors</text>
+<rect x='1127' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='-4,-6,-4,0'><circle cx='1143' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='4,6,4,0'><circle cx='1143' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1168' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='-4,-2,2,4'><circle cx='1184' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='4,2,-2,-4'><circle cx='1184' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1209' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='-2,-2,0,2'><circle cx='1225' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='2,2,0,-2'><circle cx='1225' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1250' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='0,0,2,2'><circle cx='1266' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='0,0,-2,-2'><circle cx='1266' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1291' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='0,2,2,0'><circle cx='1307' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='0,-2,-2,0'><circle cx='1307' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1332' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='2,4,2,0'><circle cx='1348' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='-2,-4,-2,0'><circle cx='1348' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1373' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='4,4,0,-2'><circle cx='1389' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='-4,-4,0,2'><circle cx='1389' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1414' y='370' width='32' height='64' fill='#daf2ef' rx='15'/>
+<g data-q='4,8,6,2'><circle cx='1430' cy='388' r='7' fill='#006c65' />
+</g>
+<g data-q='-4,-8,-6,-2'><circle cx='1430' cy='416' r='7' fill='#006c65' />
+</g>
+<rect x='1455' y='370' width='73' height='64' fill='#ffebcf' rx='15'/>
+<g data-q='-1,-2,0,-2'><rect x='1465' y='382' width='12' height='12' fill='#934c0b' />
+</g>
+<g data-q='1,2,0,2'><rect x='1506' y='382' width='12' height='12' fill='#934c0b' />
+</g>
+<g data-q='4,6,2,-2'><path d='M1471 407l9 9l-9 9l-9 -9Z' stroke='none' stroke-width='0' fill='#934c0b' />
+</g>
+<g data-q='-4,-6,-2,2'><path d='M1512 407l9 9l-9 9l-9 -9Z' stroke='none' stroke-width='0' fill='#934c0b' />
+</g>
+<text x='1125' y='308' fill='#193045' font-size='18' font-weight='400' text-anchor='start'>Alternate code · reversal fails 16 Gram checks.</text>
+<text x='1125' y='463' fill='#193045' font-size='18' font-weight='400' text-anchor='start'>Keep eight pairs. Combine the four gold rows</text>
+<text x='1125' y='487' fill='#193045' font-size='18' font-weight='400' text-anchor='start'>into a single uniform vector.</text>
+<path d='M812 502H1548' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='812' y='549' fill='#193045' font-size='26' font-weight='700' text-anchor='start'>The swap in cell 11</text>
+<text x='812' y='587' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>F and G are the + and − maps for loss 1, with route amplitudes removed.</text>
+<text x='812' y='616' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>After reversal, G at −q writes the same receiver basis vector as F at q.</text>
+<rect x='812' y='643' width='736' height='116' fill='#eff4f7' />
+<text x='838' y='681' fill='#193045' font-size='18' font-weight='700' text-anchor='start'>Input rows</text>
+<text x='1025' y='681' fill='#193045' font-size='20' font-weight='700' text-anchor='middle'>F</text>
+<text x='1130' y='681' fill='#193045' font-size='20' font-weight='700' text-anchor='middle'>G</text>
+<text x='1280' y='681' fill='#006c65' font-size='20' font-weight='700' text-anchor='middle'>F + G</text>
+<text x='1450' y='681' fill='#934c0b' font-size='20' font-weight='700' text-anchor='middle'>F − G</text>
+<path d='M845 716l8 8l-8 8l-8 -8Z' stroke='none' stroke-width='0' fill='#934c0b' />
+<text x='864' y='731' fill='#193045' font-size='22' font-weight='700' text-anchor='start'>u, −u</text>
+<text x='1025' y='731' fill='#193045' font-size='22' font-weight='400' text-anchor='middle'>a, b</text>
+<text x='1130' y='731' fill='#193045' font-size='22' font-weight='400' text-anchor='middle'>b, a</text>
+<text x='1280' y='731' fill='#006c65' font-size='22' font-weight='700' text-anchor='middle'>a+b, a+b</text>
+<text x='1450' y='731' fill='#934c0b' font-size='22' font-weight='700' text-anchor='middle'>a−b, b−a</text>
+<text x='812' y='802' fill='#193045' font-size='23' font-weight='700' text-anchor='start'>Each signed sum has rank at most 8 + 1 = 9.</text>
+<text x='812' y='838' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>Each teal pair contributes one direction. The two gold diamonds</text>
+<text x='812' y='866' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>also give only one, since the columns agree up to sign. At dimension 10</text>
+<text x='812' y='894' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>exact recovery forces both sums to vanish on the code. Only 00 remains.</text>
+</svg>

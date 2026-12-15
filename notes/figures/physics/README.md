@@ -533,3 +533,24 @@ GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Ph
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculationPlate.lean --check
 ```
+
+### Paired loss and registered period
+
+[Paired loss](paired-loss.svg) uses the same 20 sites in both codes.
+Each shaded group supports one uniform vector. After reversal the
+alternate ten-vector code fails 16 scalar Gram-entry checks, compared
+with 36 for the [lexicographic pairing](../../../scripts/MarkerAnnuli.lean).
+The nine-vector code passes. The crop and these counts are finite
+computations. [Registered period](registered-period.svg) matches the
+starting angles on the left and permits independent phases on the right.
+[Lean](../../../TDCSG/Smoothing/RegisteredPeriod.lean) proves the common
+least period and the separation at 34 scheduled ticks.
+
+The [generator](../../../scripts/ObservationPlate.lean) rounds plotted
+coordinates only. Use `--plate` to regenerate both SVGs or check the
+data and exact bytes with
+
+```sh
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.LossCirculationData TDCSG.Physics.PairedLoss TDCSG.Smoothing.RegisteredPeriod
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ObservationPlate.lean --check
+```
