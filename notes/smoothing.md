@@ -264,6 +264,16 @@ real starting phases for every rational rate in the calibration range.
 The closed flag makes a boundary phase essential when a rising edge
 for one reading meets a falling edge for another. The test keeps both
 the edge and a point in the adjacent open interval.
+[Independent checks of the thresholds and the full grid](proofs/referee-report-lost-ticks.md)
+
+Two related problems clarify which assumptions the test needs.
+[Frid and Jamet, equation (1)](https://arxiv.org/pdf/1302.3722#page=1)
+use a half-open arc for binary rotation words. Here both endpoints
+count as hits. [Smagloy, Welter, Wachter-Zeh and Yaakobi](https://arxiv.org/abs/2005.09352)
+study codes for a deletion and substitutions. Here the possible
+messages come from disk orbits. Two records with different initial
+phases can represent the same order, so only collisions between
+orders prevent decoding.
 
 ## One forward word for two seeds
 

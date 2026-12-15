@@ -2474,7 +2474,8 @@ surviving positions. The next bit breaks the tie.
 
 [How the clocks align](proofs/walls-deleted-pulse.md) ·
 [All substitution budgets](proofs/walls-deleted-threshold.md) ·
-[Calibrated smooth orders three and six](proofs/smoothing-detuned-loss.md)
+[Calibrated smooth orders three and six](proofs/smoothing-detuned-loss.md) ·
+[Independent review of both clocks](proofs/referee-report-lost-ticks.md)
 
 <a id="33-verification"></a>
 <a id="28-verification"></a>
