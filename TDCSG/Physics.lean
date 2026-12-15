@@ -54,6 +54,7 @@ public import TDCSG.Physics.HiddenLocation
 public import TDCSG.Physics.HiddenLocationBounds
 public import TDCSG.Physics.HiddenLocationCrop
 public import TDCSG.Physics.HiddenWalk
+public import TDCSG.Physics.HingeFrames
 public import TDCSG.Physics.HingePosition
 public import TDCSG.Physics.HingeSpin
 public import TDCSG.Physics.Holography
@@ -71,8 +72,10 @@ public import TDCSG.Physics.LossCirculationMatrix
 public import TDCSG.Physics.LossCirculationOrder
 public import TDCSG.Physics.MemoryBudget
 public import TDCSG.Physics.MemoryTailErasure
+public import TDCSG.Physics.MixtureRecovery
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
+public import TDCSG.Physics.OrbitAttainment
 public import TDCSG.Physics.PairedLoss
 public import TDCSG.Physics.PairedLossExamples
 public import TDCSG.Physics.PairedLossRecovery

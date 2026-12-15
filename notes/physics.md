@@ -1208,6 +1208,41 @@ changed minus outputs out of 1,069 and both pruning certificates.
 The estimates on approximate recovery in the guide are written
 arguments.
 
+### 5.13. When do orbit counts give the exact dimension?
+
+Consider a nonempty finite input with two routes, a binary erased
+label and one decoder. Use normalized nonzero route amplitudes.
+Suppose an involution exchanges the erased labels and aligns the
+receiver outputs, and on one route the surviving labels alone
+identify each row. Group rows by their two erased labels. The
+$01$ and $10$ cells each have $m$ rows. Let $s_0,s_1$ count orbits
+in the $00$ and $11$ cells. The [largest exact dimension](../TDCSG/Physics/OrbitAttainment.lean)
+is
+$$
+\max\{s_0,s_1,m+\min(s_0,s_1)\}.
+$$
+The first two choices use a single diagonal. The third takes one
+column per off-diagonal pair and matches as many orbits as possible
+between the two diagonals.
+
+The converse still holds when only the pair of erased and surviving
+labels identifies each row. The count can then overestimate capacity.
+On two bits, erase one or the other and keep its partner. Each
+route splits the row injectively. The count is two, yet a single
+qubit cannot be recovered exactly. The [four-row obstruction](../TDCSG/Physics/OrbitAttainmentSplit.lean)
+holds even if the decoder need only satisfy the recovery equations.
+
+A [pure state marking the route](proofs/physics-orbit-attainment.md#pure-route-flags)
+gives a sharp distinction. If the two normalized states have nonzero
+overlap, the same maximum holds. The overlap multiplies a matrix of
+inner products in each recovery equation. Any nonzero factor can be
+cancelled, however small. For orthogonal markers that equation drops
+out. Lean checks a two-row example where the maximum increases from
+one to two. For general orthogonal markers a [written argument](proofs/physics-orbit-attainment.md#orthogonal-endpoint-written-proof)
+counts individual diagonal rows in place of orbits and predicts ten
+dimensions on the reflected 27 rows. The rate of improvement for
+approximate recovery as the overlap falls remains open.
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1503,6 +1538,21 @@ When either order is odd we may choose any subset.
 The [relative sign proof](proofs/physics-hinge-position.md) uses
 the original disk action. Its construction preserves the plane map
 everywhere. Its obstruction requires agreement only on the register.
+
+These choices [exhaust the possible lifts](proofs/physics-hinge-frames.md).
+On a register of $n$ sites each attainable permutation has exactly
+$2^{n-1}$ lifts if both orders are even, and $2^n$ otherwise. The
+squared phase is determined by the endpoints. On either cycle take
+the displacement from its centre, normalized to one at the joint.
+The two assignments agree there, so their ratios telescope along
+every path.
+
+The result can fail with two joints. At radius two take two
+quarter-turns $A,B$ with common sites $i,-i$. Then $(AB)^5$ fixes
+all six sites. From $-i$ it uses ten active turns. From each other
+site it uses six. The [squared phase](../TDCSG/Physics/HingeFramesObstruction.lean)
+is $-1$ at every site, so even allowing one sign per site cannot
+make this spin action agree with the empty word.
 
 A different geometry gives a sharp cost comparison. A quarter-turn
 and a half-turn share a six-site register at radius two. The same
@@ -2171,6 +2221,19 @@ to the sixteen edges, just six give a nonzero difference. They
 permute the original colours. One colour appears six times and
 the others five times each. Repeating an edge pairs the weight of
 that first colour either with itself or with a different weight.
+
+**Can we infer the three weights?** Measure each graph on both
+tables with a common positive replica count. For each graph subtract
+the cyclic reading from the product reading. Repeat a row edge and
+a difference edge together. In every surviving colouring each
+colour now occurs six times. This gives a gap of $605052(abc)^6$.
+It determines $|abc|$, and the sign of the column gap fixes the sign
+of $abc$. The base and column gaps then yield $a+b+c$ and
+$a^2+b^2+c^2$. These determine $ab+bc+ca$, giving all coefficients
+of the monic cubic with roots $a,b,c$. The [recovery theorem](proofs/physics-mixture-recovery.md)
+therefore identifies the unordered weights, even at zero total.
+This uses three differences of graph readings. Each reading itself
+sums over many assignments of the states.
 
 ### 7.18. What if the addresses are hidden?
 
