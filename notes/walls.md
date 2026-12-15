@@ -1613,6 +1613,18 @@ test strictly separates the two. This persists under small changes
 of the pair, so compactness gives a [finite menu](../TDCSG/Walls/OrbitRowMenu.lean).
 The number and location of the tests can depend on the competing sets.
 
+**Can the next question depend on the answer?** Take the
+[six translates](proofs/walls-adaptive-readout.md) of a single
+fivefold chart at $r=\sqrt{17/2}$. In increasing physical offset
+order, three sites give the strings 011100, 001000 and 000001.
+Ask the first site. After a hit use the second bit. After a miss
+use the complement of the third bit. This recovers even parity of
+the index starting at zero. Every fixed pair of sites fails. On
+these offsets a single site can change at most twice, so two sites
+cannot detect all five changes of parity. The three sites fit within
+internal radius nine. The [lower bound](../TDCSG/Walls/AdaptiveReadout.lean)
+allows fixed sites anywhere in the internal plane.
+
 **What if each reading is a sum over many charts?** Assign complex
 coefficients $c_i$ to distinct translated charts $S_i$, with
 $\sum_i |c_i|<\infty$. Even after the same erasure as above, the

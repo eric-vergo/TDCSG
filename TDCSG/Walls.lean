@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 module
 
 public import TDCSG.Walls.ActiveTrap
+public import TDCSG.Walls.AdaptiveReadout
 public import TDCSG.Walls.ArcTomographyFinite
 public import TDCSG.Walls.BlockCapacity
 public import TDCSG.Walls.BlockCount
