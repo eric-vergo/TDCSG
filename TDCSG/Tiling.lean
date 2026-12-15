@@ -4,12 +4,17 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.Tiling.Distance
+public import TDCSG.Tiling.DistanceRecovery
 public import TDCSG.Tiling.Marking
 public import TDCSG.Tiling.MarkingExample
 public import TDCSG.Tiling.Motion
+public import TDCSG.Tiling.Parity
+public import TDCSG.Tiling.ParityDistance
 public import TDCSG.Tiling.Readout
 public import TDCSG.Tiling.ReadoutMarks
 public import TDCSG.Tiling.Rhombs
+public import TDCSG.Tiling.Shatter
 
 /-!
 # Tile placements and observations
