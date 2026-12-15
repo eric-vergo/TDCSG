@@ -1647,6 +1647,30 @@ of sixteen overlap on eight and cover all shortest lifts. In the
 24 cases with full coverage, [one shortest word](../TDCSG/Physics/LiftCostFamilies.lean)
 already suffices after such edits.
 
+**When do we need several shortest words?** On two four-cycles
+meeting at a single site, number the sites so the left and right
+quarter turns are $(0\,1\,2\,3)$ and $(0\,4\,5\,6)$. The
+[three-cycle on the right](proofs/physics-lift-span.md)
+$(0\,5\,6)$ needs seven signed blocks. Up to inserting complete
+turns within blocks there are three shortest routes. Each temporarily
+uses one of $1,2,3$. On the remaining two sites the input signs
+must match. Every pair of equal signs is possible subject to even
+total parity.
+
+One route gives 32 of the 64 permitted patterns. Any two give 48.
+All three give 64 because at least two of three binary signs agree.
+For instance, negating just $0$ and $1$ forces the route using $1$.
+If we pay separately for each forward or backward quarter turn, the
+minimum becomes eight turns. Only three patterns survive, and this
+last example disappears.
+
+The [general test](../TDCSG/Physics/LiftSpanBasic.lean) asks which
+binary colourings have even sum on every set of inputs active at
+a block. A single word spans all lifts of its positional action
+on a one-joint register exactly when only constant colourings pass
+for two even orders, or only the zero colouring passes if either
+order is odd.
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
