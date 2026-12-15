@@ -257,6 +257,10 @@ It applies to this cell alone. The joint calculation still needs a Lean proof.
 
 ## Verification
 
+The [independent review](referee-report-transport-synthesis.md) records
+the integrated checks and kernel replay commands for the
+[163 library theorems](transport-roots.txt) and 11 script theorems.
+
 The [realization checks](../../scripts/SturmianRealization.lean) include
 both sides of the fivefold divisibility test, half the golden slope at
 order ten, rephasing, and simultaneous legality at the seam.
