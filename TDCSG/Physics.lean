@@ -154,6 +154,8 @@ public import TDCSG.Physics.TorsionGraph
 public import TDCSG.Physics.TorsionGraphPair
 public import TDCSG.Physics.TorsionSigned
 public import TDCSG.Physics.TriangleMemory
+public import TDCSG.Physics.TwoSites
+public import TDCSG.Physics.TwoSitesDistant
 public import TDCSG.Physics.WeightedOrbit
 public import TDCSG.Physics.ZoomDecoderConverse
 public import TDCSG.Physics.ZoomDecoderLocation
