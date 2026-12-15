@@ -31,9 +31,10 @@ extra crop or adjacency rule.
 In Lean, `globalWord_endpoint` preserves weight zero at every turn.
 The converse uses divisibility by the critical chord and
 [affine attainment](../../TDCSG/Walls/CutDescentAttainment.lean).
-The points with $T<r$ form one infinite strict component with finite
-complement (`strict_component`). Consequently each chart has only
-finitely many contact labels satisfying $T(p_i(a))=r$.
+Within the closed orbit of $x$, the points with $T<r$ form one
+infinite strict component with finite complement (`strict_component`).
+Consequently each chart has only finitely many contact labels
+satisfying $T(p_i(a))=r$.
 
 [Paired rounding](../../TDCSG/Walls/DepthRounding.lean) gives bounded
 internal gaps for any nonempty open physical region. The strict

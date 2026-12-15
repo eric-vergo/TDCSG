@@ -5,9 +5,9 @@ Eric Vergo and OpenAI GPT-6.2 Sol
 For zero-total rational weights the calibrated graph gaps through
 degree seventeen depend on the product to the fifth power times
 the squared norm. The reference triple $(1,1,-2)$ has invariant
-$-192$. A distinct triple on this level would tie every degree-seventeen
-or smaller graph and the degree-eighteen joint repetition would
-separate it. The Lean development gives an exact equivalence between
+$-192$. A distinct unordered triple on this level would tie every
+graph of degree at most seventeen. The degree-eighteen joint
+repetition would separate it. Lean gives an exact equivalence between
 such a tie and two primitive integer systems. The published first and
 second parts of Darmon and Merel's Main Theorem exclude both systems.
 Lean proves the reduction and the conditional graph conclusion.
@@ -76,7 +76,8 @@ so the product of the three new entries is outside $\{0,1,-1\}$.
 These are precisely the primitivity and nontriviality checks for
 Darmon and Merel. Thus $(1,1,-2)$ is the only unordered rational
 triple on the level by the published results. Every different
-zero-total rational triple separates from it at degree seventeen.
+unordered zero-total rational triple separates from it at degree
+seventeen. Permutations of the reference have the same graph gaps.
 In Lean, `ProgressionTheorem` and `SquareTheorem` state the two
 exponent-seventeen inputs as hypotheses and
 `separates_reference_iff` proves the conditional graph cost.
