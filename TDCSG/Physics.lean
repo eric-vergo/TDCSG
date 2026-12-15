@@ -83,6 +83,7 @@ public import TDCSG.Physics.ReturnClockMixtures
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.RouteOverlapData
 public import TDCSG.Physics.RouteOverlapRecovery
+public import TDCSG.Physics.SensorBlocksTriangle
 public import TDCSG.Physics.Seven
 public import TDCSG.Physics.SignedEdge
 public import TDCSG.Physics.SimplexAdjoint
@@ -96,6 +97,7 @@ public import TDCSG.Physics.SpectralRoofApplications
 public import TDCSG.Physics.SpectralSpin
 public import TDCSG.Physics.SpinClock
 public import TDCSG.Physics.SpinHolonomy
+public import TDCSG.Physics.SpinIsolation
 public import TDCSG.Physics.SpinMaskCompiler
 public import TDCSG.Physics.SpinMultisetExamples
 public import TDCSG.Physics.SpinTransport

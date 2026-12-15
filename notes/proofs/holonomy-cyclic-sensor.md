@@ -69,6 +69,36 @@ independent cubic coordinates. The corresponding declarations are
 `Triangle.packed_generate` and `Triangle.one_packed_fails_characters`.
 [Packing and complex calibrations](../../TDCSG/Continuation/CyclicSensorPacking.lean)
 
+## The price of moving the marks
+
+Use two closed unit disks with centres $-1,1$. Each acquisition has its
+own prime left order $p$ and a right half-turn. The left disk carries
+$p$ evenly spaced ticks on its rim, with tick zero at the common contact.
+With two cosets, the two input marks are distinct nonzero ticks. The
+stride is prescribed to the device. The decoder uses the endpoints and
+fixed marks.
+
+**Five signed blocks are necessary and sufficient for every nonidentity
+stride.** Rotate the first mark to contact. The right half-turn parks it
+at 2 while a left turn adjusts the second mark. Release the parked mark
+and rotate the pair into place. Any word of fewer than five blocks that
+carries nonzero ticks back to nonzero ticks gives both the same additive
+advance. Multiplication by a nonidentity unit cannot do that on two
+distinct marks in a prime field.
+[Construction and lower bound](../../TDCSG/Physics/SensorBlocks.lean)
+
+At $31,43,71$ this uses six comparisons and three words totalling 15
+blocks. Global reversal needs all 15 to realize its prescribed endpoints,
+although its measured products agree with those of identity. The identity
+can use empty words. Counting output phases alone loses this distinction.
+[Triangle and reversal](../../TDCSG/Physics/SensorBlocksTriangle.lean)
+
+An angular registration error off the tick grid disables every right
+turn and prevents a nonidentity stride even when the targets share the
+offset. This happens for every sufficiently small nonzero offset.
+Multiplying the value at one comparison by a deck element multiplies
+the final product by that element while leaving every endpoint fixed.
+
 ## Reversal and replay
 
 At eight the directed transfer at full level is constant. Stride five
@@ -97,8 +127,8 @@ The [downstream replay](../../scripts/CyclicSensor.lean) uses the public
 The next formal step for arbitrary odd budgets is to connect the local
 valuation theorem to isolation of every prime incidence under reduction of
 prime powers. The squarefree pair-edge proposal then uses a symmetric chain
-decomposition of the Boolean lattice. A separate geometric question is the
-cost of acquiring the marked comparisons from a disk word with imperfect
-registration. The coefficients are exact and can be used in the existing
+decomposition of the Boolean lattice. Test whether enlarging both disks
+while keeping the unit register fixed restores the acquisition uniformly
+over an interval of offsets. The coefficients are exact and can be used in the existing
 periodic series construction. Weighting and analytic continuation are
 separate operations. [Symmetric chain decomposition, Srinivasan](https://arxiv.org/abs/1001.0280)

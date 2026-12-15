@@ -107,8 +107,38 @@ would give a rational relation among $1,\zeta,\ldots,\zeta^{d-1}$,
 excluded by the [cyclotomic degree](../../TDCSG/CriticalRadius/QuarticCosets.lean).
 Here the choice of increment can depend on the current point.
 A matching upper construction for **two common substituted words**
-remains open. A first test is to implement the floor corrections
-simultaneously on the finite grid at order eight.
+remains open. The following construction handles one local correction.
+
+## A shared correction and its rim clearance
+
+[SpinIsolation](../../TDCSG/Physics/SpinIsolation.lean) tests clearance
+along the actual orbit, including blocks that miss their disks. The
+clearance at a test is the absolute difference between the distance to
+the selected centre and the radius. Reversing a word at its endpoint
+preserves the lower bound on clearance. Strict clearance at each site
+of a finite set gives a single positive lower bound for that set.
+
+At orders eight and eight and radius 128, supply two access words
+$u,u'$ and a translation word $p$ of displacement $d$, with the
+placement and branch hypotheses of `isolate_eight`. One common word
+then displaces the selected site by $(e^{2\pi i/8}-1)d$, fixes each
+site with matching branch decisions at the two placements and preserves
+the spinor in moving coordinates. Its length is
+$$
+ 128+2(|u|+|u'|)+4|p|
+$$
+signed blocks. Four sweeps of 31 blocks and four conditional tests
+account for 128. The middle translation must compensate for slope $-1$.
+Without compensation a single correction on a miss branch drifts by
+$-2d$ under the control's own branch hypotheses.
+
+**Obstruction.** Two inputs closer than twice the common margin $e$
+must make the same decision at every test. Each block then preserves
+their distance. Hence if their displacements differ by more than twice
+their initial separation, $e$ is at most half that separation. This
+constrains the placement of nearby sites across a floor jump. Neither
+the placement lengths nor a common margin over growing grids are supplied
+by the local construction.
 
 ## Two uses of the bound
 
