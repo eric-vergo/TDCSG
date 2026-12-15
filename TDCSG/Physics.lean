@@ -82,6 +82,7 @@ public import TDCSG.Physics.MixtureRecovery
 public import TDCSG.Physics.ModeControl
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
+public import TDCSG.Physics.ObservationMenu
 public import TDCSG.Physics.OrbitAttainment
 public import TDCSG.Physics.PairedLoss
 public import TDCSG.Physics.PairedLossExamples
