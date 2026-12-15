@@ -1559,6 +1559,46 @@ Sample count alone cannot certify the covering error.
 [Proof and sharpness](proofs/walls-orbit-meter.md) ·
 [Endpoint and sampling tests](../scripts/OrbitMeter.lean)
 
+### Recovering an orbit from the surviving bits
+
+Imagine erasing half the internal plane. For $r>F$, the other half
+of a single translated chart still determines the entire chart, the
+radius and the physical orbit. The observer knows which sites were
+erased and uses a fixed orientation and scale. The seed, chart index
+and translation can all be unknown.
+
+The [erasure theorem](proofs/walls-orbit-row.md) allows any erased
+set whose complement contains disks of arbitrarily large radius.
+To see why, compare two explanations with radii $r\ge s>F$. Unless
+the explanations give the same chart and physical orbit at the same
+radius, the sites occupied only in the first chart have bounded gaps.
+One of them must survive. The order of the radii matters here.
+[The tests](../scripts/OrbitRow.lean) also check the opposite
+inclusion for charts of the same seed at different radii.
+
+There is a finite version with a different hypothesis. Use a fixed
+module of internal labels and describe a row by the radius and its
+physical offset. Take finitely many disjoint compact sets of such
+parameters, all above $F$. A finite set of surviving labels suffices
+to decide which set contains the row. At each competing pair, one
+test strictly separates the two. This persists under small changes
+of the pair, so compactness gives a [finite menu](../TDCSG/Walls/OrbitRowMenu.lean).
+The number and location of the tests can depend on the competing sets.
+
+**What if each reading is a sum over many charts?** Assign complex
+coefficients $c_i$ to distinct translated charts $S_i$, with
+$\sum_i |c_i|<\infty$. Now assume all sites can be read. The values
+$\sum_i c_i\mathbf 1_{S_i}(u)$ determine every coefficient, even
+when infinitely many rows have the same radius. In physical
+coordinates, [jumps across circular arcs](proofs/walls-arc-tomography.md)
+isolate a short sum of coefficients at a single radius.
+[Cancellation of the translated sums](../TDCSG/Walls/MaskSpectrum.lean)
+then isolates each coefficient. Under a bound on total mass the
+individual estimates are uniform above any fixed cutoff larger than
+$F$. The [alternating examples](../scripts/MaskSpectrum.lean)
+show why inversion of the short sums in total variation is a
+stronger requirement.
+
 ### What a single decrease of distance tells us
 
 For a seed $x$, let

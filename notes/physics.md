@@ -1347,6 +1347,38 @@ on the marker overlap. An unused reflection-fixed row gives a
 way to test whether varying an earlier column can improve this
 minimum. The sharp error over all isometric encoders is open.
 
+### 5.14. What can a single occupation bit reveal?
+
+A fivefold chart at radius $r$ and physical offset $x$ reads the
+internal site $I(a)$ by testing $2P(a)-x\in K_r$ for a weight-zero
+label $a$. Here $K_r$ is the closed set of seeds with infinite
+orbits. A [theorem on sums of charts](walls.md#recovering-an-orbit-from-the-surviving-bits)
+distinguishes all absolutely summable mixtures on distinct patterns.
+What changes when $x$ is distributed over area?
+
+Choose any $n\ge1$ distinct radii above the first fivefold radius.
+Use one copy of $L^2(\mathbb C)$ per radius. In sector $i$, the
+projection $P_z$ multiplies a function of $x$ by
+$\mathbf1_{K_{r_i}}(z-x)$. The [diffuse code](proofs/physics-diffuse-window.md)
+has an isometric encoder $V$ of $n$ logical dimensions with
+$$
+V^*P_zV=p(z)I
+$$
+for **every** $z$, using one fixed encoding. This includes every
+single occupation test. A measurement of the sector alone also
+has scalar compression. Both claims include superpositions.
+
+Two sectors illustrate the limit of each privacy statement. Pick
+the [swapped windows](../TDCSG/Physics/DiffuseWindowPair.lean)
+at radii $r<s$, and write $A_u$ for the area of $K_u$. The origin
+is occupied with probability $A_r/(A_r+A_s)$ for every logical
+state. For logical basis states, once the origin is occupied, the
+sector identifies the input letter exactly. The [joint test](../scripts/DiffuseWindow.lean)
+therefore distinguishes states that neither separate reading can
+distinguish. This concerns the classical outcomes of two commuting
+projections. Recovery of a coherent state after an environment
+copies one outcome requires a decoder.
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -1667,6 +1699,18 @@ cycles on the same register. A compatible choice exists exactly when
 some cycle has odd length or the number of sites is odd. For instance,
 three edges along a four-site path admit no such choice. Adding a
 triangle restores one.
+
+Suppose instead that the allowed cycles generate *all* permutations
+of the register, which has at least two sites. In this case there is
+an [exact criterion for arbitrary overlaps](proofs/physics-spin-symmetric.md).
+Some even-length cycle must leave a site fixed. In addition, either
+a cycle or the register must have odd size. The first requirement
+can fail even in the presence of an odd cycle. For instance, the
+six-cycle $(012345)$ and the three-cycle $(012)$ generate all
+permutations but admit no compatible choice. On five sites the
+two four-cycles $(0123),(0124)$ do admit one. These are tests of
+the finite phase model. Realizing a prescribed register by literal
+disks requires a separate placement argument.
 
 The earlier conclusion about squared phases can fail with two joints.
 At radius two take two

@@ -850,6 +850,23 @@ At $b=2$ the summand $X$ cannot have that form, since at $X=1$ any
 such difference vanishes. If $t$ were algebraic, the defining equation
 would equate a transcendental number to the algebraic $t/(1-t^2)$.
 
+**Which terms can cancel?** Organize the positive powers of $X$ into
+chains $m,mb,mb^2,\ldots$ with $b\nmid m$. The [finite test](proofs/holonomy-mahler-chain.md)
+adds the coefficients along each chain. The sum of readings is
+algebraic exactly when every chain total vanishes. For instance,
+$X^2-X^4$ gives $x^2$ at base two. At base four the powers $2$ and
+$4$ belong to different chains, so the reading is transcendental
+at every algebraic $x$ in the interval, even though the two coefficients
+still add to zero.
+
+For several polynomials, put their chain totals in adjacent columns.
+The matrix rank over $\mathbb Q$ counts the independent readings
+modulo algebraic numbers. A vector in the kernel also gives a
+polynomial formula for the corresponding combination throughout
+the interval. [Lean statements](../TDCSG/Continuation/MahlerChainFamily.lean)
+and [worked checks](../scripts/MahlerChain.lean) distinguish this
+linear question from polynomial relations between the readings.
+
 There is a sharp price for getting close. For a tie below
 $0.758652$, the [least possible larger level](proofs/continuation-price-floor.md)
 is the product $L=307444891294245705$ of the odd primes through 47.
