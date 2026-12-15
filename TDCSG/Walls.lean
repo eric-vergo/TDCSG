@@ -126,6 +126,8 @@ public import TDCSG.Walls.MarkerHoldout
 public import TDCSG.Walls.MaskPower
 public import TDCSG.Walls.MaskProgression
 public import TDCSG.Walls.MaskSpectrum
+public import TDCSG.Walls.MaskThree
+public import TDCSG.Walls.MaskThreeSharp
 public import TDCSG.Walls.MarkerAnnuli
 public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
