@@ -470,6 +470,35 @@ only persistent terms from moving points are centered opposite pairs
 with equal coefficients. The [three-point test](../scripts/SigmoidSweep.lean)
 keeps two coordinates fixed while freeing the third in the orbit closure.
 
+### Arbitrary starts and widths
+
+For a pair of signed logistic turns in **squared** radius, let each order
+be at least two. The signs, radius parameters and nonzero widths may be
+chosen independently. Given distinct starts $z_1,\dots,z_k$, arbitrary
+destinations $w_1,\dots,w_k$ and $\varepsilon>0$, there is **one forward
+word** $L$ satisfying
+$$
+\max_{1\le i\le k}|L(z_i)-w_i|<\varepsilon
+$$
+for $k\ge 1$. A continuous left turn injective on positive radii with
+$0<|f(r)|<1/2$ there also works. The
+[irrational access theorem](proofs/smoothing-sigmoid-access.md)
+uses [six real exponentials](proofs/physics-exponential-gram.md)
+to exclude rational readings at all eight positions of a suitable
+polygonal path. The path starts in an open region reachable from every
+seed. No uniform length bound follows.
+
+The [public theorem](../TDCSG/Smoothing/SigmoidAccess.lean) gives
+density in the space of all maps from the plane to itself with the
+topology of pointwise convergence. This includes approximation to
+constant maps on arbitrary finite samples. Yet for **any sequence**
+of the words, the set of points that converge to a fixed destination
+has planar area zero. The [sequence test](../scripts/SigmoidAccess.lean)
+uses preservation of area. For an open neighborhood of the destination,
+the set eventually mapped into it has at most its area. Shrink the
+neighborhood to the destination.
+
+
 Two further results have written proofs. Any two nonempty open sets of
 tuples communicate at every sufficiently large exact word length. The
 starting tuple can depend on the length. For real analytic profiles on

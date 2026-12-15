@@ -177,8 +177,13 @@ its opening assignment and older passages that discuss the same claim.
    left circle, even when every common rotation leaves a resonance.
    [Unequal speeds](proofs/smoothing-sigmoid-sweep.md) extend
    density to arbitrary distinct inputs given irrational access.
-   Test access by two polygon averages and a rational exponential
-   grid. Try cubic sigmoid turns. At forty ticks
+   [Irrational access](proofs/smoothing-sigmoid-access.md) holds
+   for every signed squared-radius logistic profile on the right of
+   order at least two and nonzero width when the left turn satisfies
+   the small continuous injective hypotheses. A single forward word
+   approximates every prescribed finite list of destinations from
+   distinct inputs to any given accuracy. Test closure on the
+   compactified plane and the cubic profile. At forty ticks
    [twenty deletions](../TDCSG/Smoothing/DriftTwoSharp.lean)
    first merge drift classes. Test other lengths, shared phases,
    open gates and how far the square correspondence in §6 persists

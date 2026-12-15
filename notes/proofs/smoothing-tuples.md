@@ -285,8 +285,11 @@ example (x y : Fin 2 → ℂ) (ε : ℝ) (hε : 0 < ε) :
 
 The [finite torus proof](smoothing-tuple-torus.md) covers the exact
 single-letter closure, inverse invariance and the angular curves.
-Arbitrary distinct configurations still require irrational access,
-the open projection argument and the two resonance arguments in Lean.
-The large-block result has a separate path-crossing proof above.
-Neither written result is part
-of the machine-checked claim.
+For a continuous left profile injective on positive radii with absolute
+turns strictly between zero and a half there, and a signed squared-radius
+logistic right profile of order at least two and nonzero width, the
+[access theorem](smoothing-sigmoid-access.md) and
+[unequal-speed argument](smoothing-sigmoid-sweep.md) prove simultaneous
+density in Lean for every distinct tuple. The broader analytic-profile
+argument, access via a cubic logistic profile, and mixing at every
+sufficiently large exact length remain written results here.
