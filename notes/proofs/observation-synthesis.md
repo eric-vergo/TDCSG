@@ -313,9 +313,10 @@ The erased labels are unchanged. Now `exact_ten_without_swap` gives
 a ten-dimensional code. This control keeps the same 27 inputs.
 See [the full register construction](physics-paired-loss.md) for
 the application to 1,069 inputs. The
-[independent check](referee-report-annuli-paired.md) found ranks
-18 and 18 for the two signed combinations in the ordinary packing,
-and nine and nine after reversal.
+[independent check](referee-report-annuli-paired.md) restricted the
+two signed combinations to the same 27 rows in both packings.
+Their ranks are 18 and 18 in ordinary order and nine and nine
+after reversal.
 
 ## Tests still open
 
@@ -348,8 +349,10 @@ and nine and nine after reversal.
 ## Replay
 
 The [library manifest](observation-roots.txt) lists 262 public
-theorems and lemmas in 49 source files. Its second column gives
-the fully qualified Lean names for kernel replay.
+theorems and lemmas from 48 defining modules. The
+[spin import](../../TDCSG/Physics/HingeSpin.lean) collects two
+of these modules. Use the second column of the manifest for the
+fully qualified Lean names in kernel replay.
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2

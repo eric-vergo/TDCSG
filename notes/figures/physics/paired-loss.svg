@@ -1,6 +1,6 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='1600' height='940' viewBox='0 0 1600 940' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
 <title id='title'>Why reversing one receiver string costs one dimension</title>
-<desc id='desc'>The depth-93 chart contains 1,069 bare rows. Iterated pruning leaves cells of sizes 9, 8, 8, 2. Sixteen teal sites in reflected pairs and four gold sites support ten uniform vectors in the ordinary packing and nine after reversing the minus string. Each signed combination of the two nonzero-loss maps has rank at most nine.</desc>
+<desc id='desc'>The depth-93 chart contains 1,069 bare rows. Iterated pruning leaves cells of sizes 9, 8, 8, 2. Sixteen teal sites in reflected pairs and four gold sites support ten uniform vectors in the ordinary packing and nine after reversing the minus string. On the pruned 27-row core, each signed combination of the two nonzero-loss maps has rank at most nine.</desc>
 <!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra -->
 <rect x='0' y='0' width='1600' height='940' fill='white' />
 <rect x='0' y='0' width='760' height='940' fill='#0b1d31' />
@@ -1248,7 +1248,7 @@
 <text x='1130' y='731' fill='#193045' font-size='22' font-weight='400' text-anchor='middle'>b, a</text>
 <text x='1280' y='731' fill='#006c65' font-size='22' font-weight='700' text-anchor='middle'>a+b, a+b</text>
 <text x='1450' y='731' fill='#934c0b' font-size='22' font-weight='700' text-anchor='middle'>a−b, b−a</text>
-<text x='812' y='802' fill='#193045' font-size='23' font-weight='700' text-anchor='start'>Each signed sum has rank at most 8 + 1 = 9.</text>
+<text x='812' y='802' fill='#193045' font-size='23' font-weight='700' text-anchor='start'>On the 27-row core, each signed sum has rank at most 8 + 1 = 9.</text>
 <text x='812' y='838' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>Each teal pair contributes one direction. The two gold diamonds</text>
 <text x='812' y='866' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>also give only one, since the columns agree up to sign. At dimension 10</text>
 <text x='812' y='894' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>exact recovery forces both sums to vanish on the code. Only 00 remains.</text>

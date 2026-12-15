@@ -304,7 +304,7 @@ private def packing (p : Crop) : String :=
   label 1025 731 "a, b" ink 22 400 "middle" ++ label 1130 731 "b, a" ink 22 400 "middle" ++
   label 1280 731 "a+b, a+b" teal 22 700 "middle" ++
   label 1450 731 "a−b, b−a" ochre 22 700 "middle" ++
-  label 812 802 "Each signed sum has rank at most 8 + 1 = 9." ink 23 700 ++
+  label 812 802 "On the 27-row core, each signed sum has rank at most 8 + 1 = 9." ink 23 700 ++
   label 812 838 "Each teal pair contributes one direction. The two gold diamonds" ink ++
   label 812 866 "also give only one, since the columns agree up to sign. At dimension 10" ink ++
   label 812 894 "exact recovery forces both sums to vanish on the code. Only 00 remains." ink
@@ -313,7 +313,8 @@ private def pairedLoss (p : Crop) := frame "Why reversing one receiver string co
   ("The depth-93 chart contains 1,069 bare rows. Iterated pruning leaves cells of " ++
     "sizes 9, 8, 8, 2. Sixteen teal sites in reflected pairs and four gold sites support " ++
     "ten uniform vectors in the ordinary packing and nine after reversing the minus " ++
-    "string. Each signed combination of the two nonzero-loss maps has rank at most nine.")
+    "string. On the pruned 27-row core, each signed combination of the two nonzero-loss " ++
+    "maps has rank at most nine.")
   (field p ++ packing p)
 
 /-- At matched angle zero, site j lies j/175 turns past the closed gate's rise.
