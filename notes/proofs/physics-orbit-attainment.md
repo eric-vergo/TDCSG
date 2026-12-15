@@ -117,9 +117,14 @@ For asymptotic capacities with flags see
 [Fanizza, Kianvash and Giovannetti](https://arxiv.org/abs/1911.01977)
 and [Kianvash, Fanizza and Giovannetti](https://arxiv.org/abs/2008.02461).
 The present one-use proof derives the required identities directly.
-How fast the error at dimension ten falls as flag overlap tends to zero
-is open here. The [1,069-row pruning estimates](physics-single-swap.md#stability-through-pruning)
-remain written arguments.
+For the reflected table at dimension ten a [written bound](referee-report-cost-flags.md#error-at-dimension-ten)
+gives the quadratic rate. With isometric encoding, let $h$ be the
+absolute inner product of the two flags and $p_*$ the smaller route
+probability. The infimum of entanglement infidelity on the maximally
+mixed input lies between $p_*h^2/64000$ and $p_*h^2$. The sharp
+coefficient remains open. Extending the rate to the full crop uses
+[pruning](physics-single-swap.md#stability-through-pruning) and
+executable data. The proof gives no explicit lower constant there.
 
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file

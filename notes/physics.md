@@ -1259,8 +1259,14 @@ one to two. On the reflected 27 rows the maximum increases from
 nine to ten with [two basis states](../scripts/OrbitFlagsReview.lean).
 The receiver can undo the swap on just one route. For general
 orthogonal markers a [written argument](proofs/physics-orbit-attainment.md#orthogonal-endpoint-written-proof)
-counts individual diagonal rows in place of orbits. The rate of improvement for
-approximate recovery as the overlap falls remains open.
+counts individual diagonal rows in place of orbits.
+
+The exact capacity drops as soon as the markers overlap. The error
+of a ten-dimensional code can still be small. At fixed nonzero route
+probabilities, the [optimal entanglement infidelity](proofs/referee-report-cost-flags.md#error-at-dimension-ten)
+on the reflected 27 rows scales as the square of the absolute marker
+overlap. This written bound assumes an isometric encoder and allows
+joint decoding. The optimal leading coefficient remains open.
 
 ## 6. Lifted returns, fermions and the transition
 

@@ -45,23 +45,22 @@ its opening assignment and older passages that discuss the same claim.
 4. **Quantum.** Use the [sharp boundary](../TDCSG/Physics/QutritPerfect.lean)
    for a qutrit in three qubits. Test $x+5y\ge(1+\sqrt5)/3$ by
    projecting the second qubit onto a ray and completing the resulting
-   map to an isometry. Optimize mixed targets along a continuous
-   family between the two perfect cuts. Can both errors be positive
+   map to an isometry. Formalize the [one-column calculation](proofs/referee-report-perfect.md#check-of-the-proposed-split-family)
+   and try moving two columns together. Can both errors be positive
    at the joint minimum?
 5. **Holography.** [Pure route markers](proofs/physics-orbit-attainment.md)
    with nonzero overlap preserve the exact reflected maximum of nine.
    [Basis markers](../scripts/OrbitFlagsReview.lean) restore ten on
    27 rows. Extend this to arbitrary orthonormal pairs and aligned
-   tables. Bound the approximation error as the overlap tends to zero.
-   Test whether the
-   [pruning bounds](proofs/physics-single-swap.md#stability-through-pruning)
-   extend the result to the full crop.
+   tables. Formalize the [quadratic error bounds](proofs/referee-report-cost-flags.md#error-at-dimension-ten).
+   Compare the best joint decoder with guessing the route first.
+   Seek a sharp coefficient and an effective bound on the full crop.
 6. **Spin.** On [two strict cycles with one joint](proofs/physics-hinge-frames.md)
    the site permutation determines the spin transport up to signs.
    The [two-square correspondence](../scripts/FramesCostReview.lean)
    transfers pair loops to a two-joint example. Formalize the kernel
    count and the [obstruction to lifting products](proofs/physics-hinge-frames.md#two-common-sites).
-   Test the predicted 256 lifts of order four and 768 of order eight
+   Prove the observed 256 lifts of order four and 768 of order eight
    over $BABAA$ in smooth time order. Extend the construction to trees.
 7. **Spectra.** The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
    separates the two metrics. Seek a criterion for

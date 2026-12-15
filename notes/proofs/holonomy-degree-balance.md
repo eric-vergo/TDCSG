@@ -70,7 +70,10 @@ $$
 Exact rational arithmetic gives a positive value at $4/5$ and a
 negative value at $17/20$. `DegreeBalance.explicit_contrast` certifies
 an algebraic irrational crossing between them and proves the degree,
-residue and contact entries of the table. A further test is whether
+residue and contact entries of the table. The
+[coefficient certificate](referee-report-degree-balance.md#one-tie-at-equal-degrees)
+also gives uniqueness and simplicity in a written argument.
+A further test is whether
 three levels with prescribed degree ratios can share the same
 exceptional weights. [Lean example](../../TDCSG/Continuation/DegreeBalanceExample.lean)
 

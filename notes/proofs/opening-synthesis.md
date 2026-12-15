@@ -622,12 +622,14 @@ blocks and recording ticks separately is essential to these comparisons.
 2. For the golden pair, exclude repeated affine prefixes, keeping
    track of any prescribed turn totals as well. Can two contacts
    persist without the reversible excursion?
-3. Determine how many unlocated losses preserve the thirteen
-   drift classes at forty ticks. Characterize the window lengths
-   at which losing one tick merges intact classes.
-4. Reveal partial information about the route on the exchanged
-   $11$ pair. Determine exactly which side information restores
-   dimension ten, retaining one decoder for the stated output.
+3. At forty ticks [nineteen losses](smoothing-drift-two.md) preserve
+   the thirteen classes of survivor sets. Explain why the
+   [one-loss sweep](referee-report-barriers-clocks.md) finds a merger
+   only at five ticks through length 64. Test longer windows.
+4. [Two basis states](../../scripts/OrbitFlagsReview.lean) identifying
+   the hidden route restore dimension ten on the reflected 27 rows.
+   Any nonzero overlap leaves the exact limit at nine. Determine
+   the optimal approximate decoder at dimension ten.
 
 ## Independent checks
 

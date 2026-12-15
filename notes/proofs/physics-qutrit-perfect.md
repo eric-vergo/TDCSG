@@ -69,8 +69,8 @@ first weight is $2/3$, strictly suboptimal. A nonreal pure competitor
 also fails. At $(3/5,4/5)$ the unique first weight is $106/175$.
 At $s=t$ only $I_2/2$ attains $4/3$.
 
-With **both errors positive**, the unrestricted minimum of their sum
-remains open. The [purity bound](physics-qutrit-gap.md) still applies.
+Whether **two positive errors** can attain or beat the one-perfect-cut
+optimum remains open. The [purity bound](physics-qutrit-gap.md) still applies.
 Two proposed tests are typechecked as propositions only in the script.
 For $u,v>0$ with $u^2+v^2=1$, use columns
 $|001\rangle,u|100\rangle+v|010\rangle,|000\rangle$.
@@ -78,8 +78,12 @@ $|001\rangle,u|100\rangle+v|010\rangle,|000\rangle$.
 where $f(z)=(z^2+z\sqrt{z^2+4})/3$. It asks whether each falls below
 the perfect-cut threshold while their sum stays above.
 `QutritSplit.freeTargets` asks whether this sum is minimal for that
-encoder, uniquely at the two zero-bit targets. Try a signed test on the
-active pair and choose its unused signs to favor the zero-bit target.
+encoder, uniquely at the two zero-bit targets.
+The [written proof](referee-report-perfect.md#check-of-the-proposed-split-family)
+uses a signed test on the active pair and four other signs chosen to
+penalize moving the target. It gives the proposed errors and their
+unique minimizers, with sum strictly above the perfect-cut optimum
+in the interior. Test the effect of moving two columns together.
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
