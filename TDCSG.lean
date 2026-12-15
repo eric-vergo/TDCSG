@@ -224,6 +224,7 @@ public import TDCSG.CriticalRadius.RestrictedLines
 public import TDCSG.CriticalRadius.RestrictedOrbit
 public import TDCSG.CriticalRadius.ReturnGapSeven
 public import TDCSG.CriticalRadius.ReturnGerm
+public import TDCSG.CriticalRadius.RotationCentres
 public import TDCSG.CriticalRadius.SeedNeighborhood
 public import TDCSG.CriticalRadius.SeedThreshold
 public import TDCSG.CriticalRadius.SegmentAttainment
