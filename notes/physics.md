@@ -1564,11 +1564,36 @@ from the reference lift by a unique even subset of sign changes.
 Adding a full turn at selected blocks changes the signs without
 altering the permutation. Five independent choices give
 [all 32 patterns](proofs/physics-shared-clock-spin.md) at the
-same minimum of ten blocks. The total number of individual turns
-can change. An [independent search](proofs/referee-report-lifts.md)
-finds that 24 of the 120 attainable permutations admit every lift at
-their positional minimum. These include all permutations of minimum
-cost eight or more.
+same minimum of ten blocks. Counting individual turns changes the
+answer. For 24 of these lifts the minimum remains ten. The other
+eight require twelve turns.
+
+The [shortest-path certificates](proofs/physics-lift-cost.md)
+cover all $120\cdot32$ spin actions. Store the images of three
+positions and five of the six signs. The position determines the
+remaining images, and parity determines the last sign. Each step can
+decrease the tabulated distance by at most one. Every state except
+the identity admits a decreasing step. These two checks certify both
+the lower bound and the existence of a shortest word.
+
+Exactly 24 of the 120 permutations admit every lift at their positional
+minimum. They include all permutations at distance at least eight
+blocks and six at distance seven. For each remaining permutation at
+seven, either 16 or 24 lifts cost seven. All others cost eight.
+The hardest action by individual turns leaves every position fixed.
+It negates the spin at the two parking sites and nowhere else.
+This costs **14 turns** or **12 signed blocks**.
+[Counts and extremal actions](../TDCSG/Physics/LiftCostCensus.lean)
+
+How can 24 of 32 lifts be available at the minimum? For a fixed
+shortest word, editing the powers by full turns gives an affine
+space over the field of two elements. Its size is a power of two.
+The [inactive pairs](../TDCSG/Physics/LiftCostGraph.lean) give linear
+tests for membership. In each of the six cases with precisely 24
+shortest lifts, [two families](../TDCSG/Physics/LiftCostOverlap.lean)
+of sixteen overlap on eight and cover all shortest lifts. In the
+24 cases with full coverage, [one shortest word](../TDCSG/Physics/LiftCostFamilies.lean)
+already suffices after such edits.
 
 ## 7. Spectral tests for prime clocks and periodic readings
 
