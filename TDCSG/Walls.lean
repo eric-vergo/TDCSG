@@ -112,6 +112,7 @@ public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
 public import TDCSG.Walls.MarkedMean
 public import TDCSG.Walls.MarkerHoldout
+public import TDCSG.Walls.MarkerAnnuli
 public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
 public import TDCSG.Walls.MeasureTransportProbability

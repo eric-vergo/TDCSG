@@ -1097,6 +1097,23 @@ stage-18 bit separates the pair.
 [Plate 19](figures/walls/19-golden-additions.svg) ·
 [Independent review](proofs/referee-report-surplus-golden.md)
 
+### What happens at newly reached sites?
+
+Freeze those 191 centres and compare 69 with 71 marked ports. In
+[nine fresh bands](proofs/walls-marker-annuli.md) the 7,130 first
+arrivals include no prescribed Penrose vertices. Two extra ports cut
+false positives from 157 to zero and conflicts from 113 to two.
+They also increase unmatched rows from 4,751 to 5,669. None of the
+opposite-label matches lay in the predicted cost window of 23 to 27.
+The first arrivals test rejection of negatives. They give no estimate
+of recognition among new positives.
+
+Of 312 target vertices at chart radii above 13 through 22, 198 were
+already present by depth 151 and 114 remained absent at depth 361.
+That last count leaves open whether a longer path can reach them.
+[Earlier crops](proofs/walls-marker-holdout.md) ·
+[Exact register replay](../scripts/MarkerAnnuli.lean)
+
 ### Two depth scales near the first radius
 
 Set $r=R+\epsilon$ with $\epsilon>0$ small. If
