@@ -1375,9 +1375,20 @@ is occupied with probability $A_r/(A_r+A_s)$ for every logical
 state. For logical basis states, once the origin is occupied, the
 sector identifies the input letter exactly. The [joint test](../scripts/DiffuseWindow.lean)
 therefore distinguishes states that neither separate reading can
-distinguish. This concerns the classical outcomes of two commuting
-projections. Recovery of a coherent state after an environment
-copies one outcome requires a decoder.
+distinguish.
+
+The [quantum decoder](proofs/physics-site-decoder.md) restores the
+logical state after the environment copies one site bit, with the
+receiver retaining the area register. The decoder can depend on the
+site. A separate decoder corrects the entire sector measurement.
+Copying even the conjunction of occupancy at zero and membership in
+the first sector defeats recovery. In counting space, every encoded
+qubit on distinct translated patterns has a site where deletion is
+uncorrectable, even when the receiver gets the full remaining pattern.
+In area measure a [measurable inverse](../scripts/SiteDecoder.lean)
+recovers the labels from the surviving sites outside a bounded crop.
+Identifying the quantum channel on those surviving rows requires
+a further argument.
 
 ## 6. Lifted returns, fermions and the transition
 

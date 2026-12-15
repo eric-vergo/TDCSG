@@ -458,6 +458,17 @@ that freedom at the original radius too.
 [Proof by analytic continuation](proofs/smoothing-sigmoid-poles.md) ·
 [Two and four resonant seeds](../scripts/SigmoidPoles.lean)
 
+The [unequal-speed theorem](proofs/smoothing-sigmoid-sweep.md) lets
+the points start on different circles. Assume a continuous left profile
+injective at positive radii and a squared-radius logistic right profile.
+Suppose each seed can reach an irrational turn about a centre different
+from its current position. Then one forward word approximates any
+prescribed targets for all distinct inputs simultaneously. Comparing
+decay along two vertical lines in the complex angle shows that the
+only persistent terms from moving points are centered opposite pairs
+with equal coefficients. The [three-point test](../scripts/SigmoidSweep.lean)
+keeps two coordinates fixed while freeing the third in the orbit closure.
+
 Two further results have written proofs. Any two nonempty open sets of
 tuples communicate at every sufficiently large exact word length. The
 starting tuple can depend on the length. For real analytic profiles on

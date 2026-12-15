@@ -858,6 +858,24 @@ algebraically. Can reachable disk motions produce such a span and
 preserve it at all smaller scales? The [four-order tests](../scripts/CubicRank.lean)
 leave this question open.
 
+[Return scales and loop rotations](proofs/critical-sturmian-scale.md)
+give two ways to probe this obstruction. Fix any positive lower bound
+on displacement length. Sufficiently close above the first radius,
+every placement respecting this bound already works at the first
+radius with the same translations, possibly at a different base.
+Even one such placement proves algebraicity. At the four orders above,
+if one irrational field slope in $(0,1)$ has the first radius as
+its infimum and misses it, then every such slope has that infimum.
+
+Conversely, if any eligible slope fails to have that infimum, there is
+one jump tolerance for which every loop of infinite seeds has rotation
+factor $u$ satisfying $u^6=1$. This holds throughout a right neighbourhood
+of the first radius, including the endpoint, without assuming
+nonalgebraicity. At seven this forces $u=1$. Under nonalgebraicity,
+[finite prefix tests](../scripts/SturmianScale.lean) permit the slope
+to vary with the prefix, even at a prescribed phase. Detecting a
+fixed slope from those finite tests remains open.
+
 ## Open questions
 
 1. For the remaining admissible unequal orders, does one orbit become
