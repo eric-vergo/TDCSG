@@ -33,7 +33,7 @@
 <circle cx='477' cy='463' r='3' fill='#bfd2e3' />
 <text x='283' y='491' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>−1</text>
 <text x='477' y='491' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>+1</text>
-<text x='393' y='384' fill='white' font-size='20' font-weight='700' text-anchor='start'>q</text>
+<text x='368' y='373' fill='white' font-size='20' font-weight='700' text-anchor='end'>q</text>
 <text x='368' y='560' fill='white' font-size='20' font-weight='700' text-anchor='end'>−q</text>
 <text x='428' y='330' fill='#a4c6ff' font-size='18' font-weight='700' text-anchor='middle'>Right turn B</text>
 <path d='M514 341l8 8l-8 8l-8 -8Z' stroke='none' stroke-width='0' fill='#ffcc78' />

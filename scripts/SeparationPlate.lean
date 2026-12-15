@@ -226,7 +226,7 @@ private def necklaceGeometry : String :=
     circle x y 5 (if shared then "white" else if leftSites.contains q then mint else blue)) ++
   circle 283 463 3 ice ++ circle 477 463 3 ice ++
   label 283 491 "−1" ice 17 700 "middle" ++ label 477 491 "+1" ice 17 700 "middle" ++
-  label (qx+13) (qy-9) "q" "white" 20 700 ++ label (lx-12) (ly+27) "−q" "white" 20 700 "end" ++
+  label (qx-12) (qy-20) "q" "white" 20 700 "end" ++ label (lx-12) (ly+27) "−q" "white" 20 700 "end" ++
   label 428 330 "Right turn B" blue 18 700 "middle" ++
   diamond cx cy 8 amber ++
   path s!"M{cx+8} {cy-5}l28 -41h23" amber ++

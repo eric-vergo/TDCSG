@@ -1195,10 +1195,12 @@ require an additional rule for choosing neighbours.
 For order $n>0$, let $D(x,y)$ be the infimum of the radii of
 words carrying $x$ to $y$, allowing infinity. A finite set containing
 $x$ and excluding $y$ certifies $D(x,y)\ge r$ if every turn costing
-strictly less than $r$ stays inside the set. For $r>0$ the
-[smallest possible certificate](proofs/walls-finite-cut.md)
-is the strict orbit of $x$. This explains why an infinite closed
-orbit at the threshold can still admit a finite proof of optimality.
+strictly less than $r$ stays inside the set. For $r>0$ a certificate
+exists exactly when the strict orbit of $x$ is finite and excludes
+$y$. In that case the orbit itself is the
+[smallest possible certificate](proofs/walls-finite-cut.md).
+This explains why an infinite closed orbit at the threshold can
+still admit a finite proof of optimality.
 
 Suppose an infinite orbit exists at some radius and let $T(x)$ be
 the first such radius for the seed $x$. The [best lower bound](../TDCSG/Walls/FiniteCutValue.lean)
@@ -1225,8 +1227,9 @@ Three other examples show where the hypotheses matter.
 
 * At the [first fivefold critical radius](../TDCSG/Walls/FiniteCut.lean)
   there are boundary points joined at that price whose strict
-  orbits are both infinite and disjoint. A finite set proves every
-  positive smaller bound. None proves the sharp one in either direction.
+  orbits are both infinite and disjoint. Each smaller positive bound
+  admits a finite certificate. No fixed budget works for all of them,
+  and neither direction admits a finite certificate at the sharp price.
 * In the [moving forty-point example](../TDCSG/Walls/FiniteCut.lean)
   above, the best bound from $\zeta^4h$ alone is at most
   $\sqrt{3+\varphi}+|h|$, strictly below $r(h)$. From $y+h$
