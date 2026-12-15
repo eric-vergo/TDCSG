@@ -989,6 +989,12 @@ at most $D$ once $2N+1\ge D-\lfloor D/b\rfloor$. Here the polynomials
 vanish at zero and use the same base and algebraic input in $(0,1)$.
 [Rank theorem](../TDCSG/Continuation/MahlerStride.lean)
 
+For a fixed candidate set of heads, [the precision estimate](../scripts/CorrelationPrecision.lean)
+bounds the change in each reconstructed chain total in terms of
+the degree, stride, number of heads and error in the scaled
+residues. The [proof and comparison with spatial observations](proofs/correlation-synthesis.md)
+explain why this estimate needs a bound on the candidate exponents.
+
 There is a sharp price for getting close. For a tie below
 $0.758652$, the [least possible larger level](proofs/continuation-price-floor.md)
 is the product $L=307444891294245705$ of the odd primes through 47.

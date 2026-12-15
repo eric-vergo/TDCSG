@@ -26,6 +26,8 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[Which observations preserve the distinction?](proofs/correlation-synthesis.md) ·
+[A rare orbit marker and a narrow area test](proofs/correlation-plates.md) ·
 [A bound for rational exponential correlations](proofs/physics-exponential-gram.md) ·
 [Simultaneous control by smooth rotations](proofs/smoothing-sigmoid-access.md) ·
 [Reconstruction from noisy fivefold crops](proofs/walls-chart-margin.md) ·

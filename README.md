@@ -51,6 +51,8 @@ positive exponent for which some centered power returns unchanged.
 
 [What returns with a holomorphic germ?](notes/proofs/window-synthesis.md) · [Two occupation tests](notes/proofs/window-plates.md)
 
+[Which observations preserve the distinction?](notes/proofs/correlation-synthesis.md) · [A rare orbit marker and a narrow area test](notes/proofs/correlation-plates.md)
+
 [Exterior disk rotations and decagonal switch limits](notes/walls.md)
 
 ## When the disk edge is smooth

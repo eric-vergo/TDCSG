@@ -15,7 +15,8 @@ Start an independent review with the Lean artifacts too.
 
 ## Current tests for the ten directions
 
-Start with [what returns with a germ](proofs/window-synthesis.md),
+Start with [which observations preserve the distinction](proofs/correlation-synthesis.md),
+[what returns with a germ](proofs/window-synthesis.md),
 the [fivefold inverse problem](proofs/inverse-synthesis.md)
 and [what an early tie reveals](proofs/resolution-synthesis.md).
 Compare [which disk records separate two explanations](proofs/separation-synthesis.md),
