@@ -14,6 +14,18 @@ actual definitions, check the hypotheses are realizable and test
 counterexamples before attempting a proof. Review the built artifact
 before reading its report.
 
+## Step 0. Generalist assignments
+
+Run the [tile foundation](physics-directions.md#step-0-what-counts-as-the-same-tile)
+once before launching the specialist rotation. Assign the rhomb placements,
+markings, disk action and quantum readout to `tdcsg_generalist` agents.
+Queue work within the usual model limits. The coordinator integrates
+the public imports. Give a generalist who wrote none of the proofs the
+definitions and the build target first. Require fresh examples, including
+a loss of information, before sharing the report. Record each new launch
+under the generalist role, with reviews counted separately. None takes
+a turn. Reuse the checked interface in later cycles.
+
 ## Choose a role
 
 Use the [questions after the experiments](physics-directions.md) for the
@@ -156,6 +168,12 @@ a scattered loss of equal size. Consult 5 under 4 only if a specific
 question about the surviving algebra remains.
 
 ## Proof index
+
+For Step 0 see [tile geometry and readout](proofs/tiling-foundation.md),
+the [public imports](../TDCSG/Tiling.lean), [paired plate](figures/tiling/tiling-foundation.svg)
+and [independent checks](proofs/referee-report-tiling-foundation.md).
+Use the existing foundation when resuming. Recheck affected examples
+after a change in the representation or in Mathlib.
 
 <details>
 <summary>Results and open comparisons by direction, including reserve expertise</summary>
@@ -478,6 +496,8 @@ and all role files leave the choice of model open.
 Work Lean-first. Read definitions, typecheck compact nonvacuous statements and test counterexamples in Lean before proofs. Check public imports, downstream examples and axioms before prose. Follow Mathlib style. No sorry, native_decide or new axioms. Check primary literature and prove required external results in Lean. Independent reviewers inspect definitions, types, hypotheses and proofs, rebuild and run fresh downstream tests before reading reports.
 
 While active, repeat automatically unless I name a stopping cycle. Finish its synthesis, review and check-in, then stop before next-cycle preparation, rollover or launches. Respect pauses.
+
+Step 0, once. Have tdcsg_generalist agents build and independently verify the Mathlib tile foundation in notes/physics-directions.md before specialist turns.
 
 One specialist turn per active track per cycle. Keep IDs.
 

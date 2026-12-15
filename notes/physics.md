@@ -194,6 +194,15 @@ uses the bound $L+4$ on the original corners. The same construction
 works on all bounded subsets of $O$, so legality alone leaves the tile
 selection open.
 
+What if a **single word moves the whole tile**? Whenever all points
+of a rhomb agree on the next disk test after each prefix, deleting
+inactive letters gives one rigid motion on that rhomb. At order five
+this carries the four corners and the closed region to another
+placement in the same palette. Even a single contact matters. For the
+rhomb spanned by directions 0 and 1 at zero, the closed left unit disk
+moves only the origin. Its image omits the limit of the fixed points
+on the outgoing edge. [When a rhomb survives](proofs/tiling-foundation.md)
+
 At **any** radius a rhomb in the
 orbit of zero with edge vectors $d$ and $\pm\zeta^j d$, $1\le j\le4$,
 has both vectors in $M$. In particular the ten vectors
@@ -668,6 +677,16 @@ any one missing bit is determined by the rest. Every position is one
 in three shifts of each row family. Thus any known one-site erasure is
 correctable. Simply writing down the two unshifted records would lose
 the relative phase upon erasing a differing bit.
+
+The same decoder works on observed tile rows. A
+[three-site test](proofs/tiling-foundation.md) assigns two different
+tile types to identical singleton regions. The rows have marks
+$(i,i,b\mathbin{\oplus}i)$, with $i$ a uniform sample bit. Erase the
+first site. The remaining marks distinguish all four rows, and the
+erased mark reveals only the sample. Alternatively retain all three
+regions and discard all marks. The resulting state is independent of
+the logical input. This control isolates information supplied by the
+encoder.
 
 ### 4.2. The exact cost of widening an erasure
 

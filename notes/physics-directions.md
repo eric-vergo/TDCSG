@@ -13,6 +13,57 @@ to [quantum recovery](#4-how-does-the-memory-fail). A memory might
 survive the loss of a large connected region yet leak information at
 a handful of widely separated sites. Test both with the same encoder.
 
+## Step 0. What counts as the same tile?
+
+Before the nine specialist turns, have `tdcsg_generalist` agents build
+this shared foundation once. A separate generalist checks it through
+public imports. Repeat the checks when the representation changes.
+This work uses no specialist turn.
+
+Start with Mathlib's [individual tiles](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Tiling/Tile.html).
+Use the pinned `DiscreteTiling.Prototile`, `Protoset` and `PlacedTile`.
+A prototile specifies a region and the motions that leave its markings
+unchanged. A placed tile retains its type and a placement modulo those
+motions. Use an indexed family `ι → PlacedTile ps`. An address, a type
+and a region in the plane can carry different information. Reindexing
+addresses must also carry the erasure mask and adjacency along.
+Keep any adapter for the [proposed collection API](https://github.com/leanprover-community/mathlib4/pull/33928)
+separate. Check the installed declarations before changing imports.
+
+1. **Geometry.** Realize the [fivefold rhombs](../TDCSG/Walls/PentagridTiling.lean)
+   as translates of a finite palette. Recover their closed regions and
+   vertices. Transfer coverage, disjoint interiors, permitted shared faces
+   and local finiteness from the existing tiling proofs. State matching
+   rules and global extendibility separately. A finite crop need not
+   cover the plane.
+2. **Markings.** Fix the type and placed region. If $K$ preserves the
+   region of the prototype and $H$ preserves its markings, identify the
+   remaining choices with the cosets $K/H$ after choosing a placement.
+   Test a proper nonnormal subgroup and two types with identical regions.
+   Record which choices the observer sees. A marking count alone gives
+   no quantum distance.
+3. **Motion.** Compare rigid placement with the pointwise action of
+   a disk word. Certify the motion on each region where the successive
+   disk tests agree. Test a tile cut by a rim before treating a word as a
+   permutation of whole tiles. Specify the rule for points on that rim.
+4. **Readout.** Fix the addresses, observation and erased subset. Split
+   the observed rows into lost and retained registers of the
+   [patch decoder](../TDCSG/Physics/CodePatch.lean). Check recovery of
+   cross terms and compare with the same experiment after forgetting
+   marks. Distinguish information supplied by the encoder from information
+   forced by disk motion.
+
+**Shared results.** Use the [tile library](../TDCSG/Tiling.lean) and
+[worked examples](proofs/tiling-foundation.md) to test a proposed
+extension. The [proof checks](../scripts/TilingReview.lean) and
+[enumeration](../scripts/TilingPlate.lean) exercise the public interface.
+
+**Handoff.** Require a fresh downstream example, an adverse case,
+an axiom audit and kernel replay. Send the geometry and motion hypotheses
+to 1, the readout and decoder to 4 and the common family of observations
+to 11. The [distance test](#11-which-erasures-can-a-tiling-code-survive)
+remains a separate research question.
+
 ## 1. Which patches does the dynamics select?
 
 Above the first fivefold threshold, [every finite cyclotomic pattern](proofs/physics-cloud.md)
