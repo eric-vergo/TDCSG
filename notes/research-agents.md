@@ -42,7 +42,7 @@ its opening assignment and older passages that discuss the same claim.
    the sum of unhalved trace errors is at least $3-\sqrt{1+8c/K}$
    for input dimension $K$ and common survivor dimension $c$. For
    three qubits and $K=3$, formalize the [written strict inequality](proofs/referee-report-joint-tail.md#stronger-qutrit-test-written-argument)
-   $E>2/3$ for arbitrary targets. Seek matching upper bounds.
+   $E>2/3$ for arbitrary targets. Find an encoder attaining the minimum.
 5. **Holography.** Compare the [single-cell formula](proofs/physics-reflection-cost.md)
    with small-fibre bounds outside that cell. On the [1,069-row crop](proofs/walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing)
    reversing one route changes the exact maximum dimension from ten

@@ -312,7 +312,10 @@ diagonal cells stay fixed and the off-diagonal cells still exchange.
 The erased labels are unchanged. Now `exact_ten_without_swap` gives
 a ten-dimensional code. This control keeps the same 27 inputs.
 See [the full register construction](physics-paired-loss.md) for
-the application to 1,069 inputs.
+the application to 1,069 inputs. The
+[independent check](referee-report-annuli-paired.md) found ranks
+18 and 18 for the two signed combinations in the ordinary packing,
+and nine and nine after reversal.
 
 ## Tests still open
 
@@ -322,8 +325,9 @@ the application to 1,069 inputs.
    obstruction against the four/eight pair with the four suffix costs.
 3. **Tensors.** Evaluate the sixteen possible repetitions on the
    doubling graph and identify a nonzero coefficient at $(1,1,-2)$.
-4. **Quantum.** Minimize the joint error over qutrit encoders into
-   three qubits and compare with $3-\sqrt{19/3}$.
+4. **Quantum.** Formalize the [written bound](referee-report-joint-tail.md#stronger-qutrit-test-written-argument)
+   $E>2/3$ for a qutrit in three qubits with arbitrary targets.
+   Seek the exact minimum and an explicit encoder attaining it.
 5. **Holography.** Replace the reflection by a different permutation
    on the 27 surviving rows and check the two ranks before extending
    a cell error bound.

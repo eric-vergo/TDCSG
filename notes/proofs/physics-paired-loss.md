@@ -77,7 +77,8 @@ checks that a second pruning round can remove a row surviving the
 first. The orbit generation and raw-word comparison for the geometric
 crop are executable finite checks. A closed kernel theorem for the
 generated crop remains open.
-[Exact examples](../../TDCSG/Physics/PairedLossExamples.lean)
+[Exact examples](../../TDCSG/Physics/PairedLossExamples.lean) ·
+[Independent checks of the ranks and both codes](referee-report-annuli-paired.md)
 
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
