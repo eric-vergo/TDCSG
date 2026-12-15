@@ -10,6 +10,10 @@ substitutions. At the other speed the periods are 175 and 33 survivors
 suffice. Keeping the sequence even after losing its original tick
 labels reveals a distinction that a full histogram misses.
 
+[Integrated review and kernel replay](referee-report-observation-synthesis.md) ·
+[Independent orbit and capacity checks](referee-report-annuli-paired.md) ·
+[Figure checks](referee-report-observation-plates.md)
+
 ![A common period of 175 and the first separating tick after one loss](../figures/physics/registered-period.svg)
 
 On the left both orbits start at the same angle. Each makes 64 hits
