@@ -208,9 +208,11 @@ two. Its 120 permutations each carry 32 lifts. For 24 permutations
 the shortest positional length suffices for every lift via full-turn
 edits of a single word (`LiftCost.single_word_iff` and `census`).
 A sign change on just the two extra sites over the identity costs
-twelve signed blocks or fourteen individual turns. The arithmetic
-reduction above preserves active paths. This register experiment
-also tracks sites that can sit out a turn. Test the single-word
+twelve signed blocks or fourteen individual turns. At positive radius
+the arithmetic reduction preserves endpoint and spin for every input
+where all turns were active. It can remove intermediate tests and
+thereby admit new inputs. This register experiment also tracks sites
+that can sit out a turn. Test the single-word
 criterion on larger registers with several inactive sites.
 
 **Exact recovery and approximation.** Take an [aligned reflected

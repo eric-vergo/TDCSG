@@ -75,6 +75,19 @@ and the resulting obstruction on five registers on the moving spin line
 are Lean theorems.
 [Smooth square chart and kernel](smoothing-square-lift.md#3-what-is-forgotten-with-the-phases)
 
+**Can lifts respect multiplication?** Here is a written obstruction.
+Use positive turns in smooth time order. The word $BABAA$ acts on
+the sites as $(0\,5)(1\,2)(3\,4)$. Every word giving this permutation
+has odd length because each generator is a four-cycle. In eighths
+of a turn, either orientation adds four to the sum of the six spin
+exponents modulo eight. Thus every lift has total four. If a lift
+squared to the identity, the exponents on each exchanged pair
+would sum to zero modulo eight. Summing over the three pairs gives
+a contradiction. Consequently no choice of one lift per permutation
+can respect products. The [comparison](../../scripts/FramesCostReview.lean)
+carries this obstruction to the sharp two-joint action since the
+change of frames cancels at every intermediate site.
+
 ## Reproduction
 
 ```sh

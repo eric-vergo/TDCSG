@@ -26,6 +26,8 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[Which disk records separate two explanations?](proofs/separation-synthesis.md) ·
+[The necklace and two exceptional crossings](proofs/separation-plates.md) ·
 [What a disk record determines](proofs/opening-synthesis.md) ·
 [What the order of observations reveals](proofs/observation-synthesis.md) ·
 [Which records can two disk words carry?](proofs/transport-synthesis.md) ·
@@ -190,6 +192,16 @@ has both vectors in $M$. In particular the ten vectors
 $\pm\zeta^i E\alpha^k$ cannot serve as edges for $k\ge0$.
 [Orbit and scale proof](proofs/physics-single-seed.md) ·
 [Independent review](proofs/referee-report-seed-reference.md)
+
+**Can the first visit identify an edge?** In a neighbourhood of a
+fivefold seed with forty strict orbit points at its threshold, one
+103-turn word opens access to the centre region. After that entrance,
+a single word per directed side works at radius $12/5$ throughout the
+seed neighbourhood, once the prescribed crop is sufficiently small.
+The same word works between any two sites in the crop with that
+difference. Even the exact first-access price agrees for competing
+patterns. An explanation of the edges still needs a selection rule.
+[Uniform entry and its controls](proofs/separation-synthesis.md#one-barrier-for-a-whole-crop)
 
 Fix $r>R$. For sufficiently large $N$, a two-way local comparison
 of every endpoint through depth $N$ excludes the full four-window
