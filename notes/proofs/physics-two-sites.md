@@ -6,8 +6,10 @@ In the swapped area code with radii $r<s$, each physical occupation bit
 can be copied to the environment and corrected on its own. The conjunction
 of two occupation bits can reveal a logical basis letter without copying
 the radius sector. In Lean, `event` is the product of the two commuting
-site projections, and `event_channel` checks that copying this binary
-event gives an isometric channel. [Area code](physics-diffuse-window.md) ·
+site projections. By `event_channel` and
+[`channel_iff_isometry`](../../TDCSG/Physics/SiteDecoderChannel.lean),
+copying the binary event gives an isometry into the receiver and flag
+registers before the flag is discarded. [Area code](physics-diffuse-window.md) ·
 [Two-site operator](../../TDCSG/Physics/TwoSitesBasic.lean)
 
 Let $K_u$ be the closed threshold sublevel at radius $u$, let
