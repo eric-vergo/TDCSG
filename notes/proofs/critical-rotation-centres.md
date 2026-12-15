@@ -107,7 +107,7 @@ tests the excluded order three, proves the critical price equality at
 five and transports Penrose crops from centres near a critical chord
 endpoint to centres near zero there. At seven it matches finite prefixes
 simultaneously for finitely many phases, including the golden target
-whose full coding is impossible.
+whose full all-phase coding by a common pair of words is impossible.
 The certificate supplies algebraic prices below every $s>B$.
 The next test is to obtain prices below every $s>R$, or to separate
 the two infima. Algebraicity of the sevenfold $R$ remains open.

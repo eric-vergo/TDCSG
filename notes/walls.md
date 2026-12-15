@@ -1624,6 +1624,9 @@ these offsets a single site can change at most twice, so two sites
 cannot detect all five changes of parity. The three sites fit within
 internal radius nine. The [lower bound](../TDCSG/Walls/AdaptiveReadout.lean)
 allows fixed sites anywhere in the internal plane.
+The [paired diagram](figures/physics/window-adaptive.svg) marks
+the three sites in all six rows. Its [Lean generator](proofs/window-plates.md)
+checks the crops and every answer used by the decision tree.
 
 **What if each reading is a sum over many charts?** Assign complex
 coefficients $c_i$ to distinct translated charts $S_i$, with

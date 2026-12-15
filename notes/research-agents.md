@@ -157,6 +157,8 @@ its opening assignment and older passages that discuss the same claim.
    must have sixth power one uniformly just above the first
    radius. At seven a [scaled model](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
    gives infinitely many centres at $B=1.623576155884372$.
+   At $B$ [exact spin returns](proofs/critical-rotation-centres.md)
+   give two signs and limiting returns give all fourteen phases.
    Every larger radius admits all eligible slopes at zero.
    Test infinitely many centres in every enlargement of the
    unknown first radius, using the [two-word criterion](../TDCSG/CriticalRadius/RotationCentres.lean),

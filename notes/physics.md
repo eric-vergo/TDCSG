@@ -311,6 +311,20 @@ a pair of words supports the corresponding mechanical sequence
 for every starting phase. The displacement can be made arbitrarily
 small by choosing the words accordingly.
 
+At $B$ we can already [distinguish two kinds of return](proofs/critical-rotation-centres.md).
+If a word returns zero to itself, its spin is $1$ or $-1$.
+If we allow the endpoint to approach zero, every fourteenth root
+of unity occurs as a fixed spin along a sequence of returns.
+Both statements persist at larger radii.
+
+There is also a limit to what finite symbolic data can tell us.
+Fix any slope $0\le t<1$, a finite list of starting phases and a
+prefix length. At $1.6235761558844$, a [single larger irrational
+slope](../scripts/RotationCentres.lean) realized at zero matches
+all those prefixes simultaneously. This applies even to the golden
+slope, for which no single pair of words at seven works for
+all phases and all times.
+
 ## 2. What makes a cut visible?
 
 A circle drawn through a cloud of endpoints can also be a test performed
@@ -1386,6 +1400,19 @@ state. For logical basis states, once the origin is occupied, the
 sector identifies the input letter exactly. The [joint test](../scripts/DiffuseWindow.lean)
 therefore distinguishes states that neither separate reading can
 distinguish.
+
+Can two sites do this without access to the sector? At radii four
+and five take internal sites zero and five. Their physical inputs
+are zero and ten. On basis letter zero, requiring both hits leaves
+one possible offset, which has area zero. On basis letter one,
+the offsets include a disk of radius $1/2$. Thus a double hit
+identifies letter one with no false positives and occurs with
+probability at least $1/328$ on that letter. Either letter can miss.
+The [paired diagram](figures/physics/window-joint.svg) shows the
+same offset in both rows. The [two-site theorem](proofs/physics-two-sites.md)
+also gives a conclusive pair for every $R<r<s$, where $R$ is the
+first fivefold radius. With the first site fixed at zero, the second
+can be arbitrarily far away in the internal plane.
 
 The [quantum decoder](proofs/physics-site-decoder.md) restores the
 logical state after the environment copies one site bit, with the
