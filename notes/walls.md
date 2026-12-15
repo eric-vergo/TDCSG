@@ -976,6 +976,25 @@ the labels reduces them to the four physical points $\pm5,\pm3$.
 At $\pm3$ the contacts can move together to the strict side.
 Only the two tips survive.
 
+**Can frequency detect this exception?** At radius four the tip pair
+occurs exactly once in chart zero at seed $5$. Its limiting frequency
+is zero. In fact all finite patterns, even those prescribing vacancies,
+have the same frequencies on this chart as on any repetitive chart at
+four. A single observation can supply information missing from the
+whole family of frequency tables.
+
+For each fixed $r>R$, count occurrences with an occupied anchor inside
+a large disk and divide by the number of occupied sites inside it.
+Check all the specified offsets, including those outside the disk.
+The [limit](proofs/walls-patch-frequency.md) is the area of the allowed
+physical placements divided by the area of the full window. Convergence
+is uniform over eligible seeds, chart indices and disk centers.
+For occupied offsets alone, the limit is positive exactly when the
+pattern fits at some smaller radius. Between any two radii above $R$
+there is a two-site placement minimum. Thus **which calibrated pairs
+have positive frequency determines the radius**, even without the
+values of those frequencies.
+
 ### Every pair repeats and one triangle occurs just once
 
 There is an exceptional radius that **no pair can detect** by
