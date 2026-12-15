@@ -124,6 +124,9 @@ For this pair $P_{105}-P_{104}$ is positive at $4/5$ and negative at
 $17/20$. [Lean](../../TDCSG/Continuation/DegreeBalanceExample.lean)
 gives an algebraic irrational tie inside that interval. This is a
 different pair from the two-crossing example with levels 105 and 22.
+The [coefficient test](referee-report-degree-balance.md) for 105
+and 104 gives exactly one simple tie by a written application of
+Descartes' rule of signs. Lean verifies the coefficient signs.
 The equal degrees in the unbounded construction are free to grow.
 If both degrees are at most $D$, the [numerical bound](../../scripts/DegreeBoundReview.lean)
 is **fewer than $4D^2$ ties**, even for inequivalent nonprincipal
@@ -259,9 +262,36 @@ attained by columns $001,100,000$ with zero-bit targets
 (`JointTail.qutrit_perfect_isLeast`). This is the unhalved trace norm
 for the maximally entangled reference input with arbitrary density
 targets. The route calculation requires exact recovery on every
-logical matrix unit. The questions about approximate recovery at
-dimension ten as flag overlap tends to zero and about two positive
-qutrit errors require separate bounds.
+logical matrix unit. The optimal qutrit sum with two positive errors
+remains open.
+
+For the reflected 27 rows, let $h$ be the absolute overlap and
+$p_*$ the smaller route probability. At dimension ten with an
+isometric encoder, the [written estimate](referee-report-cost-flags.md#error-at-dimension-ten)
+for the best entanglement infidelity on the maximally mixed input is
+$$
+p_*h^2/64000 \le \inf\delta \le p_*h^2.
+$$
+The upper bound guesses the route before decoding. The lower bound
+uses the two signed rank obstructions and allows joint decoding.
+It remains to find the optimal coefficient.
+
+## Independent checks
+
+The [integrated review](referee-report-separation-synthesis.md) gives
+replay instructions for the [library declarations](separation-synthesis-roots.txt)
+and [script theorems](separation-synthesis-scripts.txt). The
+[illustrated comparisons](separation-plates.md) separate the fivefold
+orbit exit from the two exceptional crossings.
+
+| Question | Independent checks |
+| --- | --- |
+| Which motions survive reduction? | [Totals, spin and descent](referee-report-compression-descent.md) |
+| Which finite records suffice? | [Barriers and deletion clocks](referee-report-barriers-clocks.md) |
+| Can spin transport be inferred from positions? | [Hinges, squares and word lengths](referee-report-frames-cost.md) |
+| Which gaps and flags recover information? | [Order-49 weights and the reflected channel](referee-report-cost-flags.md) |
+| How expensive is one perfect cut? | [Qutrit optimum and split family](referee-report-perfect.md) |
+| How many readings can tie? | [Two crossings](referee-report-prime-readings.md) and [degree restrictions](referee-report-degree-balance.md) |
 
 ## Replay
 
