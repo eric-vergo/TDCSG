@@ -94,8 +94,10 @@ its opening assignment and older passages that discuss the same claim.
 7. **Spectra.** The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
    separates the two metrics. [The active-set test](proofs/physics-lift-span.md)
    decides when one word spans every lift. On seven sites three
-   shortest routes can be necessary. Can the minimum number
-   grow without bound? Test which sparse registrations allow
+   shortest routes can be necessary. [Ten routes](proofs/physics-route-spectrum.md)
+   are necessary on nine sites. Assemble the general reflection
+   construction in Lean and count surviving lifts at the individual
+   turn minimum. Test which sparse registrations allow
    [doubling tick indices](../scripts/RegisteredPeriod.lean) by one word.
    Compare the physical cost with the arithmetic sign tests in §10.
 8. **Smoothing.** The [exact phase test](proofs/smoothing-tuple-torus.md)

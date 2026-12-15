@@ -1733,6 +1733,32 @@ on a one-joint register exactly when only constant colourings pass
 for two even orders, or only the zero colouring passes if either
 order is odd.
 
+**Ten shortest routes on nine sites.** Take a square and a hexagon
+sharing zero, with centres at $-1,1$ and common disk radius $3/2$.
+The target exchanges two disjoint pairs on the square and fixes
+the other five sites. Its minimum is eleven signed blocks, or
+twelve individual turns. All 256 permitted lifts attain the block
+minimum. Covering them requires exactly **ten** shortest routes,
+counting words that differ only by whole revolutions within their
+blocks as one route.
+
+To see why, focus on the five hexagon inputs outside the square.
+Every shortest route leaves at least three of these with equal
+signs relative to the reference. A word for each choice of three
+realizes every even mask respecting that equality. Some three of
+the five signs always agree. Conversely, flipping just the other
+two signs forces that particular triple. The ten witnesses therefore
+exclude even a more economical menu of previously unlisted words.
+[Physical register and lower bound](proofs/physics-route-spectrum.md) ·
+[Lean minimum](../TDCSG/Physics/RouteSpectrumTen.lean)
+
+The same proof note gives a written construction for regular polygons
+of orders $2m,2m+2$, with even $m\ge2$. For a reflection on the first
+polygon the proposed count is $\binom{2m+1}{m}$ routes of $6m-1$
+blocks. [Executable tests](../scripts/RouteSpectrum.lean) verify
+all the displayed choices for $m=2,4,6$. The general lower and
+upper bounds still need to be assembled in Lean.
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
