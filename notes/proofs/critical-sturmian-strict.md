@@ -54,13 +54,11 @@ and both versions of `of_tail_bound` and `no_clearance`.
 This conclusion concerns replay of the prescribed trajectory.
 It leaves the first infinite-orbit radius open in general.
 
-**Next test, unproved.** To test sharpness of the two-contact bound,
-spell $-h$ by the second word followed by the inverse of the first.
-Repeat this translation many times and undo it. Insert the same loop
-at the end of the second word and at the start of the first.
-At phase $1-a$ those loops start at the same point on consecutive
-returns. Test whether their common cost dominates every branch
-endpoint cost.
+The [two-contact construction](critical-sturmian-two-rims.md)
+shows the bound is sharp at an attained placement minimum. It
+preserves both translations and, for mixed words, both signed turn
+totals. The two contacts use the same reversible excursion.
+
 
 The [checks](../../scripts/SturmianStrict.lean) combine strictness,
 infinite range and absence of a uniform margin at attained minima

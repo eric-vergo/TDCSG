@@ -177,7 +177,8 @@ For inequivalent rows of positive levels $N,M$ in that alphabet,
 least $H^{-2}$, where $H=\operatorname{lcm}(2^N-1,2^M-1)$.
 For arbitrary characters the [norm bound](holonomy-reading-norm.md)
 gives $H^{-d}$ for unequal readings, with $d$ the degree of their difference.
-This leaves open which character rows have equal readings in general.
+The [full trace theorem](holonomy-full-trace.md) identifies all such
+ties up to global conjugation, for every rational setting in $(0,1)$.
 
 A different comparison fixes the reference at level one. Among **all**
 Dirichlet characters at levels 2 through 256, the least gap below the

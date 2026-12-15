@@ -730,6 +730,31 @@ has an infinite-dimensional cyclic span exactly when $r\ge F$.
 when $r\ge T$. The [fivefold slice](../TDCSG/Supercritical/Universal.lean#L131)
 gives the distinct values $R$ and $S$ above.
 
+## What changes when the two return words are prescribed?
+
+Code an irrational rotation of slope $0<a<1$ by recording whether
+each step wraps past one. Let the two return words act globally as
+translations by $ah$ and $(a-1)h$, with $h\ne0$. To perform this
+sequence in the disks, every intermediate letter of each word
+must be legal. Minimize the radius over placements of the segment.
+The [placement theorem](proofs/critical-sturmian-placement.md) gives an
+algebraic minimum. The [strictness theorem](proofs/critical-sturmian-strict.md)
+limits contact with the rim to at most two consecutive returns.
+
+That bound is [sharp even at the minimum](proofs/critical-sturmian-two-rims.md).
+Take the phase $1-a$. Append an excursion and its exact reversal to
+the wrapping word and prepend the same loop to the other word.
+The first two returns use the loop from the same site. Extending the
+excursion can raise the optimal radius above any prescribed bound
+while preserving both translations and both signed turn totals.
+The construction works at positive mixed orders whenever the two
+translations have such spellings. It counts returns that require
+the rim, allowing multiple contacts inside a return.
+
+A different phase realizes a strict infinite orbit at the same
+radius. Optimizing over all spellings raises a separate question
+of attainment, even with the translations held fixed.
+
 ## Open questions
 
 1. For the remaining admissible unequal orders, does one orbit become
