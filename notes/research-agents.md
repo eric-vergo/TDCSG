@@ -156,8 +156,8 @@ its opening assignment and older passages that discuss the same claim.
    two cycles, any additional cycles are allowed. With [all permutations](proofs/physics-spin-symmetric.md)
    on at least two sites, splitting requires exactly a proper
    even-length turn and either an odd-length turn or odd register
-   size. [All phase rows](proofs/physics-phase-fibre.md) can be
-   tested using ratios and an abelian subgroup of triples when
+   size. With full symmetric positions, [all phase rows](proofs/physics-phase-fibre.md)
+   can be tested using ratios and an abelian subgroup of triples when
    there are at least five sites or a proper even turn. On five
    sites, reversing one of two overlapping four-cycles at fixed
    phase changes the possible rows above the identity while
