@@ -31,6 +31,7 @@ integers.
 [One swap at two registrations](proofs/physics-shared-clock.md) ·
 [A single averaged detector](proofs/physics-torsion-graph.md) ·
 [When a signed detector needs a seventeenth entry](proofs/physics-torsion-signed.md) ·
+[Review of the spin, clock and signed detector results](proofs/referee-report-signed-clock.md) ·
 [Exact error in the nine-row cell](proofs/physics-reflection-cost.md) ·
 [Registering the observations and counting the moves](proofs/registered-synthesis.md) ·
 [Questions and proposed tests](physics-directions.md) ·
