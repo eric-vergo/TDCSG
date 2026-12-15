@@ -828,7 +828,15 @@ is the product $L=307444891294245705$ of the odd primes through 47.
 The least possible larger cyclotomic degree is $85287729364992000$.
 The **same** pair $(L,2)$ attains both minima. A much smaller pair
 $(111546435,2)$ has [a tie](../scripts/PriceFloor.lean) between
-$0.758652$ and $0.76$.
+$0.758652$ and $0.76$. The [independent tests](../scripts/ResolutionReview.lean)
+put $t$ strictly between $0.7586512733$ and $0.7586512734$.
+They also give admissible orders $(L,5)$ and $(8,8)$ attaining
+both size minima and disagreeing on the golden two-contact test.
+Through $19/25$, replace the odd level by the product of the first
+$s$ odd primes, where $s$ counts its distinct prime divisors.
+Replace the even level by two. The [new pair](proofs/resolution-synthesis.md)
+ties no later, strictly earlier if the odd prime support changed.
+[Coefficient diagram and price bounds](figures/physics/principal-prime-price.svg)
 
 The [general test](../TDCSG/Continuation/ResolutionFamilies.lean)
 applies to any family of ordered pairs of positive levels. It has

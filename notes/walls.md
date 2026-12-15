@@ -1247,7 +1247,8 @@ $d\in\mathbb Z[\zeta]$ that price is a **minimum** at every $k$.
 It works even for $T(a)=F$. This explains why the cost alone
 cannot select Penrose neighbours.
 [Window bounds](../TDCSG/Walls/PenroseWindowCost.lean) ·
-[Attainment](proofs/walls-midpoint-lens.md)
+[Attainment](proofs/walls-midpoint-lens.md) ·
+[Ten lenses and the midpoint margin](figures/physics/fivefold-lens-price.svg)
 
 Why can the sharp price work at a critical center? For a nonzero
 shift the lens is narrower than the disk. Every point in it lies
