@@ -30,8 +30,12 @@ integers.
 [A rare orbit marker and a narrow area test](proofs/correlation-plates.md) ·
 [A bound for rational exponential correlations](proofs/physics-exponential-gram.md) ·
 [Simultaneous control by smooth rotations](proofs/smoothing-sigmoid-access.md) ·
+[The cost of a common word](proofs/smoothing-shared-cost.md) ·
 [Reconstruction from noisy fivefold crops](proofs/walls-chart-margin.md) ·
 [Stability of weighted translation tests](proofs/walls-mask-power.md) ·
+[Three translations with a dominant weight](proofs/three-translation-bound.md) ·
+[How many records can two disks produce?](proofs/two-disk-patterns.md) ·
+[Mixed rotation words along a chord](proofs/critical-mixed-chord.md) ·
 [Dimension of separated area codes](proofs/physics-sector-bound.md) ·
 [Spin phases over symmetric permutations](proofs/physics-phase-fibre.md) ·
 [Which disk records separate two explanations?](proofs/separation-synthesis.md) ·
@@ -694,6 +698,14 @@ is correctable. Two opposite losses expose phase information even though
 the lost states agree on basis inputs. Its distance is two, strictly below
 the [support bound](proofs/support-menu.md#how-many-patterns-does-a-quantum-memory-require)
 of three. Here the cyclic order and labels are prescribed by the encoder.
+
+With [three copies per bit](proofs/one-chart-code.md), a change of
+logical basis gives Shor's nine-qubit code. The distance is three,
+optimal on the eight selected rows. All eight occur with bounded gaps
+as a fixed list of internal addresses moves through a single fivefold
+chart at or above the necklace radius. The physical seed remains in
+one orbit. Turning these readings into a coherent state requires an
+encoding operation.
 
 ### 4.2. The exact cost of widening an erasure
 

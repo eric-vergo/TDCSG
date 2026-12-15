@@ -38,8 +38,8 @@ active direction one turn per authorized cycle.
 | 2 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | Recover registration and radius from a noisy or erased crop. Find the least extra occurrence record that detects zero-frequency exceptions. |
 | 3 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Identify the supplied coordinates and labels. Test simultaneous rank recovery on actual disk cuts against a crossing-cut obstruction. |
 | 4 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | Specify the loss channel, decoder and capacity for one fixed encoder. Test coherence as well as diagonal probabilities on the families from 11. |
-| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Use harmonic analysis for sparse recovery. Decide whether three arbitrarily placed taps need power three or four in the uniform inverse estimate. |
-| 8 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Bound the shortest shared forward word for simultaneous control. Start with two nearby seeds and separated targets, varying precision and width. |
+| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Test the cubic inverse estimate for strict triangles of tap magnitudes, starting with three equal magnitudes at arbitrary positions. |
+| 8 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Test whether switching centers improves the linear cost of a pure run. Seek constructive steering for many separated inputs. |
 | 9 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Test a finite affine return certificate at the actual first radius, or obstruct it. Use seven and mixed orders to check the mechanism. |
 | 10 | [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Bound the samples and precision needed to detect a branch or recover sparse Mahler data. Construct blind sampling patterns. |
 | 11 | [tdcsg_tiling_qecc](../.codex/agents/tdcsg_tiling_qecc.toml) | Construct tiling-derived quantum codes or prove an obstruction. Compare orders, bounded defects and connected versus scattered erasures at matched resources. |
@@ -64,11 +64,10 @@ Use the [support bound](../TDCSG/Tiling/Shatter.lean) for the
 [tiling comparison](physics-directions.md#11-which-erasures-can-a-tiling-code-survive).
 For a nontrivial exact quantum code supported on binary rows $F$,
 $d\le\operatorname{VCdim}(F)$, where $d$ is the smallest size
-of an uncorrectable known erasure. Test the conjectural cap of seven
-on that dimension for a single registered fivefold occupation window at
-fixed $r\ge 2\sqrt{4-\sqrt5}$. The proposed count uses at most $2m$
-circles for $m$ sites. On eight sites it must give fewer than 256
-patterns **including boundary ties**.
+of an uncorrectable known erasure. For fixed internal addresses and
+common $r\ge 2\sqrt{4-\sqrt5}$, the [fivefold chart bound](proofs/two-disk-patterns.md)
+gives at most 249 patterns on any eight sites, including boundary ties.
+Consequently $d\le7$. Test which distances a single orbit realizes.
 
 Pair the bound with a concrete code or obstruction on the same support.
 Hold the encoder and loss budget fixed and compare connected
@@ -169,6 +168,13 @@ a scattered loss of equal size. Consult 5 under 4 only if a specific
 question about the surviving algebra remains.
 
 ## Proof index
+
+For 2, 4 and 11 compare the [count for every offset](proofs/two-disk-patterns.md)
+with [eight selected readings in one orbit](proofs/one-chart-code.md).
+For 7, 8 and 9 compare the [power in a peak bound](proofs/three-translation-bound.md),
+the [length of a common word](proofs/smoothing-shared-cost.md) and the
+[signed blocks per chord step](proofs/critical-mixed-chord.md).
+These are three different resources.
 
 For 11, 3 and 10 compare [which readings suffice](proofs/support-menu.md).
 The six-site example supplies the marks. The crossing tensor uses actual

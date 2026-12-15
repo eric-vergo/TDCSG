@@ -61,8 +61,8 @@ extension. The [proof checks](../scripts/TilingReview.lean) and
 **Handoff.** Require a fresh downstream example, an adverse case,
 an axiom audit and kernel replay. Send the geometry and motion hypotheses
 to 1, the readout and decoder to 4 and the common family of observations
-to 11. The [distance test](#11-which-erasures-can-a-tiling-code-survive)
-remains a separate research question.
+to 11. Apply the [distance bound](#11-which-erasures-can-a-tiling-code-survive)
+only after identifying every physical degree of freedom.
 
 ## 1. Which patches does the dynamics select?
 
@@ -82,6 +82,11 @@ complex conjugate misses part of the internal space. Supply 11 with the
 legal sites, paths, scale and [exterior controls](review/windows.md#exterior-rotations-and-selecting-vertices).
 
 ## 2. Can visibility be quantified?
+
+In a [392-letter example](proofs/two-disk-patterns.md#a-decoder-that-needs-more-than-ten-sites)
+some finite list of tests suffices but ten fixed sites always fail.
+Test adaptive choice against the same code. Count the required bits
+of registration and hold the radius fixed within each sector.
 
 At radius four a [unique pair](proofs/walls-patch-frequency.md) can have
 zero frequency. Find the smallest supplementary occurrence record that
@@ -127,6 +132,13 @@ bound. Test logical coherences as well as basis probabilities. Copying
 region define different channels. Report [hit probability alongside
 conditional confidence](proofs/physics-lens-projector.md).
 
+At nine sites the [three-class code](proofs/one-chart-code.md) attains
+the support bound. Its 127 correctable sets include some four-site
+losses. Compare a loss of one whole class with a loss of one bit in
+each class, then inject imperfect registration and test stability of
+the surviving logical observables. State whether the receiver knows
+the registration error.
+
 Use the [finite burst code](proofs/physics-code.md) as a control. Its
 $12m$ qubits protect one logical qubit against any known burst of
 $2m+1$ sites. At $2m+2$ some burst leaks a basis distinction. Test two
@@ -146,7 +158,11 @@ $$
 holds uniformly over $m$ distinct positions and complex weights. For
 [equally spaced positions](review/inversion.md) the sharp power is $m$.
 For [arbitrary masks](proofs/walls-mask-power.md) the known range is
-$m\le p\le 2^{m-1}$. Decide between three and four for three taps.
+$m\le p\le 2^{m-1}$. For three taps the [sharp cubic power](proofs/three-translation-bound.md)
+holds when one magnitude is at least the sum of the other two. For
+strict triangles, smaller powers fail uniformly even at $0,1,3$.
+Test equal magnitudes first, then seek a uniform cubic bound as the
+triangle degenerates.
 Padding a long progression with zeros makes its length part of the bound.
 Keep the exponent separate from the best constant and distinguish peak
 recovery from recovery in total variation. Compare the [small-value
@@ -165,10 +181,11 @@ count can deteriorate near rational approximations.
 
 Two [fixed logistic turns](proofs/smoothing-sigmoid-access.md) under
 the stated hypotheses steer any finite list of distinct inputs near
-arbitrary destinations with one forward word. For two nearby seeds and
-separated targets, derive a length lower bound from derivatives and
-seek a constructive upper bound. Specify the input separation, bounded
-target region, tolerance and widths. Then vary the number of seeds.
+arbitrary destinations with one forward word. Use the
+[run and packing bounds](proofs/smoothing-shared-cost.md) to test
+how much switching centers saves. On the explicit pair, close the gap
+between logarithmic and linear growth. For many seeds seek a constructive
+upper bound at fixed minimum separation, tolerance and widths.
 Compare [finite steering with limits of sequences](review/dynamics.md#smoothing-and-simultaneous-control).
 Track width and iteration count separately in entropy and escape tests.
 For mixing, measure convergence for a specified random walk. The
@@ -180,10 +197,13 @@ rules out strong mixing of the full infinite disk action.
 At seven the [centered certificate](proofs/physics-seven.md) gives an
 upper bound. Seek three contacts on an infinite orbit at the actual
 first radius, or a limiting model disk of positive scale with legal
-words throughout. Test whether a [finite affine menu](review/radii.md#algebraicity-and-what-would-settle-it)
-executes an irrational rotation on a chord at that radius, or identify
-an obstruction to any such menu. Keep the slope fixed across all phases,
-including contact. Use numerical refinements to distinguish mechanisms.
+words throughout. A [finite choice of mixed words](proofs/critical-mixed-chord.md)
+executing an irrational chord at that radius implies algebraicity.
+For a proposed menu fix the slope and chord vector. Bound the minimum
+over bases from below, testing both closed phase intervals. A minimum
+above the certified upper bound rules out the menu. A candidate inside
+the [known interval](review/radii.md#algebraicity-and-what-would-settle-it)
+still needs a matching lower bound for the first radius.
 Compare mixed orders and separate the first infinite orbit from universal
 infinitude. For [square-tiled returns](suspension.md), certify that every
 proper prefix avoids the section before claiming a first return.
@@ -223,23 +243,23 @@ Compare the [Knill–Laflamme conditions](https://arxiv.org/abs/quant-ph/9604034
 and [support and degree bounds](https://arxiv.org/abs/2510.13705).
 Seek sharp examples and quantitative versions for approximate recovery.
 
-**Proposed geometric bound.** Fix one registration, radius
-$r\ge 2\sqrt{4-\sqrt5}$ and [fivefold chart](../TDCSG/Walls/StarModel.lean).
-Vary only a common planar offset. Record binary occupancy of each site in
-the [union of the two closed disks](../TDCSG/Walls/OrbitMeterWindow.lean).
-For $m$ sites the offset tests use at most $2m$ boundary circles. Test the
-conjecture $\operatorname{VCdim}(F)\le7$ by bounding the number of patterns
-on any eight sites strictly below $256$. Counting open regions alone
-can miss boundary ties. Test whether one small enlargement to make all
-pattern witnesses strict justifies the proposed bound $242<256$. Include
-tangencies, multiple intersections and coincident circles. Extra radii,
-hidden labels or a retained address register would change the family.
-The geometric estimate needs its own proof.
+**Geometric bound.** Fix the internal addresses and a common radius
+$r\ge 2\sqrt{4-\sqrt5}$. A [fivefold chart](../TDCSG/Walls/StarModel.lean)
+may use a different seed and index on each row. The
+[window](../TDCSG/Walls/OrbitMeterWindow.lean) then varies by a common
+offset. The [pattern count](proofs/two-disk-patterns.md) gives at most
+249 records on eight sites, with rim contacts included. Hence
+$d\le\operatorname{VCdim}(F)\le7$. Seek the largest shattered set
+and the largest attainable distance separately. Test what changes
+if the radius varies or the registration is hidden.
 
 **Pair the bounds with a code or obstruction.** The
 [six-site comparison](proofs/support-menu.md#six-sites-one-encoder)
-supplies a test where the marks carry all the information. Seek a family
-whose legality follows from an actual disk system. Use the same support
+supplies a test where the marks carry all the information. A
+[single chart](proofs/one-chart-code.md) also supplies the support
+of this encoder and its nine-qubit version at selected translations.
+Test an intrinsic rule for choosing the translations and compare a
+periodic array carrying the same eight local rows. Use the same support
 family for the distance test and a finite normalized code. Fix physical
 and logical dimensions, alphabet, scale, registration, preparation cost
 and allowed operations. Give the receiver the erased sites in both tests.
