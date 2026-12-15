@@ -1,6 +1,6 @@
 # A moving resonance in two logistic disk records
 
-Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol and OpenAI GPT-6 · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Observe one turning circle about zero with the closed unit disk about one.
 At orders three and six the sharp length for correcting $t$ substitutions
@@ -97,9 +97,47 @@ argument is written. The final gap shrinks to zero with $e$.
 
 For $t=3$, $e=1/800$, the six disagreements are
 $6,7,14,15,22,23$. A shared word can assign three to each candidate.
-The exact phase sweep gives minima $6,7,7$ at $L=31$ for
-$d=-1/100,0,1/100$, respectively. The limiting curve alone loses
-this directional distinction.
+The minima are $6,7,7$ at $L=31$ for $d=-1/100,0,1/100$,
+respectively. The limiting curve alone loses this directional distinction.
+
+## One extra tick for a slowdown
+
+**Lean theorem.** Set $w=9/25$, give each candidate $t$ substitutions
+and put $J=8t+6$. Under the strict condition $J|d|/8<3/25$ the first
+length identifying which of the two orders generated the record is
+$$
+ L_*=\begin{cases}
+ 8t+8 & d<0,\\
+ 8t+7 & d\ge0.
+ \end{cases}
+$$
+[signed_cutoff](../../TDCSG/Smoothing/DriftIndices.lean) allows
+independent unknown phases and includes the noiseless case $t=0$.
+The condition bounds the accumulated drift at tick $J$. For negative
+drift the decision uses one more tick, $J+1$. The bound depends on $t$
+and eventually fails for any fixed nonzero $d$.
+
+Here is why the sign survives optimization over phases. Two residue
+classes of the long signal must be on, and the two opposite classes
+must be off. The short signal has one stable hit and at most one
+switching residue modulo four. The latter changes at most once.
+[Peeling complete blocks](../../TDCSG/Smoothing/DriftIndicesBlocks.lean)
+from the end away from the switch gives two forced disagreements per
+eight ticks. The last seven ticks of the reduced problem force one more
+when $d\ge0$. With eight ticks left both signs force at least one more.
+
+For a matching example take
+$$
+ x=2-(J-1/2)\min(d,0)/8,\qquad y=347/50-Jd/16.
+$$
+Through tick $J$, the mismatches are 6 and 7 modulo eight, except that
+negative drift removes tick $J$ itself. The long record stays unchanged.
+Thus the minimum at $J+1$ ticks is $2t$ for a slowdown and $2t+1$
+otherwise. This is an indexed comparison with the
+[hard four/eight pair](walls-pulse-cutoff.md). It uses ticks $0,\ldots,J$.
+For $t=3$ shifting these same phases to ticks $1,\ldots,31$ adds a
+disagreement at 31 and removes an agreement at zero. This last comparison
+keeps the starting phases fixed.
 
 ## Which ticks can change?
 
@@ -140,14 +178,22 @@ $10^{-10}$ and its magnitude below 20. The $10^{-7}$ margin covers
 the squared distance and both squared thresholds. These error estimates
 and the phase sweep are external to the Lean proofs.
 
+These thresholds assume that the observation clock retains its tick
+labels. [Best and Peres](https://arxiv.org/abs/2608.11763) study edit
+distances for interval codings of a fixed irrational rotation. Here the
+two speeds differ and only substitutions are allowed. A useful next
+test would let the receiver lose one tick without knowing its position.
+
 For the fixed irrational rotation discrepancy problem see
 [Grepstad and Lev](https://arxiv.org/abs/1404.0165). Here the speed
-varies between windows, and no irrationality is required. A next test
-is the exact positive-drift threshold before the first bend, including
-possible missing terminal ticks. Another is the competition with
+varies between windows, and no irrationality is required. The
+[written endpoint argument](referee-report-indexed-drift.md#the-drift-endpoint)
+covers $J|d|/8=3/25$. Test how far the cutoff persists beyond this
+boundary and the competition with
 orders in ratio three at aperture $2/5$.
 
 ```sh
-lake build TDCSG.Smoothing.SlowResonance
+lake build TDCSG.Smoothing.DriftIndices
+lake env lean scripts/DriftIndices.lean
 lake env lean --run scripts/SlowResonance.lean --check
 ```

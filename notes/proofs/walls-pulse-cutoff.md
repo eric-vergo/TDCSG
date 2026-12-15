@@ -1,6 +1,6 @@
 # Exact pulse duration at every cutoff from eight
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6 · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Result with a finite computation.** Read the right flag before each clockwise
 left turn at radius two. On noncentral strict circles avoiding rim hits, allow
@@ -18,6 +18,50 @@ from 34, and **once** otherwise, assigning ties to the adjacent term.
 [Lean reduction](../../TDCSG/Walls/PulseCutoff.lean) ·
 [Paired blocks](../../TDCSG/Walls/PulseCutoffBlocks.lean) ·
 [Finite check](../../scripts/PulseCutoff.lean)
+
+## A finite test at each cutoff
+
+For two admissible pulses of distinct orders $3\le n<m\le K$, take
+$P=\operatorname{lcm}(n,m)$ and sort the disagreement ticks in one
+period. Repeat this list in both the same
+order and the same registration, adding $P$ at each wrap. Write $p_i$
+for the resulting tick positions, indexed from zero. For substitution
+budget $t$ the required number of ticks is
+$$
+  \max_{\text{pulse pairs}}\ \max_{i}\ (p_{i+2t+1}-p_i).
+$$
+Take $i$ in one period. It suffices to start the first phase at zero
+and vary the second modulo the greatest common divisor of the orders.
+[duration_iff](../../TDCSG/Walls/IndexedPulseDuration.lean) proves
+the exact length for the discrete model. For $K≥4$,
+[extremal](../../TDCSG/Walls/IndexedPulse.lean) starts immediately
+after a maximizing disagreement. The final tick is the $(2t+1)$st
+disagreement. Removing it allows the two substitution balls to meet.
+
+For **each fixed $K≥8$**, [all_budgets_iff](../../TDCSG/Walls/IndexedPulseFinite.lean)
+reduces the proposed closed formula for every budget to checking the
+finite maximum above for $0≤t<K^2$. This leaves the cutoff unbounded.
+At $K=8$ [eight_iff](../../TDCSG/Walls/IndexedPulseEight.lean) proves all
+budgets. With zero-based indexing, these are extremal examples.
+
+| Errors per record | First sufficient length | Disagreement ticks |
+| ---: | ---: | --- |
+| 0 | 13 | 12 |
+| 1 | 20 | 12, 14, 19 |
+| 2 | 27 | 4, 6, 19, 21, 26 |
+| $t≥3$ | $8t+7$ | 6 and 7 modulo 8 |
+
+If the two hypotheses have free changes on fixed index sets $A,B$
+and paid budgets $t,u$, [possible_iff](../../TDCSG/Walls/IndexedPulseMasks.lean)
+shows that a common observation exists exactly when at most $t+u$
+disagreements lie outside $A\cup B$. At the calibrated order-three and
+order-six [logistic resonance](smoothing-slow-resonance.md), for
+$d=0$ and $1/3<w<3/8$, one can minimize over one even and one odd residue
+modulo eight, counting only unmasked ticks.
+[resonant_iff](../../TDCSG/Walls/IndexedPulseResonance.lean) allows
+independent starting phases. Free changes at fixed sites and changes
+forced by a single drifting phase are different error models.
+
 
 ## Reduction
 
@@ -118,21 +162,25 @@ Other pairs can tie the controlling expression.
 
 ## Evidence and scope
 
-Run `lake build TDCSG.Walls.PulseCutoff` then
+Run `lake build TDCSG.Walls.IndexedPulse` then
 `lake env lean --run scripts/PulseCutoff.lean --check`.
 The sweep passed with 2,759 period-pair and budget combinations below $T$
 sent to the gap check, 3,037 cycle representatives and 490,463 packed
 upper comparisons including tails. Public import tests covered $K=8,26,3000$,
 orders 94 and 96 at arbitrary budgets, and the tiled bound at 38 and 40.
-The checked declarations use only the standard axioms. The adjacent
-extension, finite computation and switch count are outside the Lean theorem.
-A remaining formal target is a kernel-checked certificate for the gap maxima.
+For even $K=2j≥8$, [return_iff](../../TDCSG/Walls/IndexedPulseSwitch.lean)
+checks when the adjacent expression returns from strictly below the
+four/eight expression at $t=⌊j^2/4⌋$. This occurs exactly for $K=26,30$
+and even $K≥34$, counting ties for the adjacent expression. The full
+switch count, the general adjacent extension and the global sweep
+remain outside these Lean proofs.
 
 [Period recovery](https://doi.org/10.4230/LIPIcs.ESA.2020.5) allows general
 seeds. [Streaming mismatch periods](https://doi.org/10.4230/LIPIcs.ISAAC.2025.36)
 compare a string to a shift. Here the aperture restricts both clean
 candidates. For a [smooth replay](smoothing-collar-transport.md) retain
-the physical tick labels, counting the union of uncertified indices and
-substitutions for each candidate. A next test is to keep the actual sets
-and compare the mismatch positions outside their union near the three/six
-resonance. Hidden deletions require separate synchronization.
+the physical tick labels. [Actual flips](../../TDCSG/Walls/IndexedPulseMasks.lean)
+change the mismatch set by the symmetric difference of the two flip sets.
+Simultaneous flips cancel. The [signed drift test](smoothing-slow-resonance.md#one-extra-tick-for-a-slowdown)
+uses this registration near the three/six resonance. Hidden deletions
+require separate synchronization.

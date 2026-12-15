@@ -94,6 +94,7 @@ public import TDCSG.Walls.HalfTurn
 public import TDCSG.Walls.HeightConsequences
 public import TDCSG.Walls.HybridErasure
 public import TDCSG.Walls.HybridPairDecoder
+public import TDCSG.Walls.IndexedPulse
 public import TDCSG.Walls.InfiniteErasure
 public import TDCSG.Walls.InfiniteErasureBasic
 public import TDCSG.Walls.Intrinsic
