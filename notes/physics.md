@@ -2300,6 +2300,17 @@ therefore identifies the unordered weights, even at zero total.
 This uses three differences of graph readings. Each reading itself
 sums over many assignments of the states.
 
+**Could a different graph use fewer readings?** When the three
+weights sum to zero, every [gap through degree seventeen](proofs/physics-single-repeat.md)
+is a known multiple of $K=(abc)^5(a^2+b^2+c^2)$. This holds even
+when the experiment demands distinct full states at different vertices.
+One column repetition suffices to distinguish two values of $K$.
+If two different unordered triples have the same nonzero $K$, the
+joint repetition is optimal at eighteen entries. No such rational
+pair is known. A square discriminant alone can mislead the search.
+At $K=6$ the candidate cubic $T^3-3T-1$ has discriminant 81 and no
+rational root.
+
 ### 7.18. What if the addresses are hidden?
 
 A hidden permutation changes both matrix axes together. For the

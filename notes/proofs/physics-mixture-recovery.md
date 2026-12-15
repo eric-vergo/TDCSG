@@ -78,9 +78,10 @@ six colour permutations preserve the coefficient. Averaging the weight
 products over those permutations gives $p^5E/3$ or $p^5t/3$,
 respectively, and $t=-E/2$ at zero total. Thus every such gap is a scalar
 multiple of $K$. At degree sixteen all gaps vanish at zero total, and at
-lower degree all weights tie. This written argument concerns dependence
-of the gap polynomials. The rational collision question is separate.
-[Signed graph bounds](physics-torsion-signed.md)
+lower degree all weights tie. In Lean, [the graph factorization](physics-single-repeat.md)
+gives the exact separation cost for any pair with first product
+nonzero. A distinct unordered rational pair at the same nonzero $K$
+would require eighteen entries. Finding such a pair remains open.
 
 The rational controls below show three ways to lose information. Each
 pair ties on the retained graph gaps and has different unordered weights.

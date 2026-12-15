@@ -43,22 +43,22 @@ events with a weight-dependent reply alphabet, are a separate experiment.
 
 ## Primitive directions and prime exponents
 
-Up to permutation every nonzero rational zero-total triple is
+Up to permutation every zero-total rational triple with nonzero product is
 $s(a,b,-(a+b))$ with $a,b$ positive coprime integers and $s$ a nonzero
 rational. Let $P=ab(a+b)$, $Q=a^2+ab+b^2$ and $F=P^5Q$.
 Then $K=-2s^{17}F$. Also $P$ and $Q$ are coprime. Modulo each of
 $a,b,a+b$, the norm $Q$ is the square of a coprime integer.
 Two primitive directions can have equal readings at nonzero rational
 scales exactly when their values of $F$ differ by a rational seventeenth
-power. Equivalently, at every prime $ell$ their values of
-$5v_ell(P)+v_ell(Q)$ agree modulo seventeen.
+power. Equivalently, at every prime $\ell$ their values of
+$5v_\ell(P)+v_\ell(Q)$ agree modulo seventeen.
 [Arithmetic proof](../../TDCSG/Physics/SingleRepeatArithmetic.lean)
 
 This criterion proves recovery for two primitive directions whose
 products are fourth-power-free and whose norms are fifth-power-free.
 More generally, in each direction the product exponents may range
 through sixteen if their positive residues after multiplication by five
-lie in $5,ldots,16$. The norm exponents lie in $0,ldots,4$.
+lie in $5,\ldots,16$. The norm exponents lie in $0,\ldots,4$.
 Coprimality lets each residue recover the originating factor and its
 exponent. The two factors then agree across the directions. Equality of
 the readings fixes the common scale by the odd seventeenth power, and
@@ -76,8 +76,7 @@ $D^2+27p^2=4(E/2)^3$ yields, with $x=1/p$ and $y=D/p$,
 $$
 y^2=4C^3x^{17}-27.
 $$
-At fixed $K
-e0$ the coordinate $x$ recovers $p$, then $E$ and the unordered
+At fixed $K\ne 0$ the coordinate $x$ recovers $p$, then $E$ and the unordered
 weights. Conversely a nonzero rational $x$ comes from such weights
 exactly when $T^3-Cx^5T-x^{-1}$ splits as three rational linear factors.
 Their roots give the weights. The two signs of $y$ correspond to the two
@@ -86,8 +85,7 @@ checks the split point $K=-192$, $x=-1/2$ from $(1,1,-2)$. It also checks
 $K=6$, $x=1$, $y=9$, where the cubic $T^3-3T-1$ has no rational root.
 [Curve reduction in Lean](../../TDCSG/Physics/SingleRepeat.lean) · [Exact controls](../../scripts/SingleRepeat.lean)
 
-The degree-seventeen polynomial is squarefree for $C
-e0$. Its derivative
+The degree-seventeen polynomial is squarefree for $C\ne 0$. Its derivative
 can vanish only at $x=0$, where the polynomial equals $-27$. The smooth
 projective model has genus eight, so Faltings' theorem gives finitely many
 unordered rational triples on any fixed nonzero level. This is a written
@@ -100,8 +98,7 @@ repeated factors. [Faltings](https://doi.org/10.1007/BF01388432) ·
 
 A concrete next test is the repeated-weight level $K=-192$. With
 $u=-2x$ and $v=y/9$, the curve is $u^{17}=1+3v^2$. Determine whether
-its rational points with $u
-e 0$ and split cubic
+its rational points with $u\ne 0$ and split cubic
 $T^3-3u^5T+2/u$ yield any second unordered triple.
 
 ```sh
