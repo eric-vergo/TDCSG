@@ -1,0 +1,15 @@
+# Independent review of sampling, analytic charts and occupation
+
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+
+I checked the selected claims in the [overview](../mathematics-review.md), [continuation](continuation.md) and [information](information.md) against definitions, proofs and a fresh client of `import TDCSG`. The incremental `lake build TDCSG` and `lake env lean` client passed. Axiom checks on the eleven declarations named below returned only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Sampling.** I tested [`good_iff_tests`](../../TDCSG/Continuation/MahlerStrideRecovery.lean#L101) at base four. Stride two fails at every starting index. [`blind_transcendental`](../../TDCSG/Continuation/MahlerStrideCollision.lean#L91) allows the witness to depend on that index. At stride one, [`finrank_weighted_eq_column`](../../TDCSG/Continuation/MahlerStride.lean#L96) gave the rational rank modulo algebraic numbers for three polynomials of degree at most four with zero constant term, using modes zero and one at a common real algebraic input in $(0,1)$.
+
+[Arreche and Zhang, Definition 4.1](https://arxiv.org/pdf/2202.09805#page=10) gives the chain sums at positive exponents. The heads represent the classes in [Adamczewski and Faverjon, Lemma 5.3](https://arxiv.org/pdf/2611.12396#page=15). That external result gives algebraic independence of the head values. The local sampling theorem concerns rational linear relations.
+
+**Analytic charts.** I tested [`ResidueChart.analytic`](../../TDCSG/Continuation/ResidueChart.lean#L128) at the center and [`lift_iff_residueTransport`](../../TDCSG/Continuation/Residue.lean#L151) on a constant path. Analyticity follows from scalar division and bounds on noninvertible translates. Treating it as an assumption would understate the result. [`exists_universalWordChart`](../../TDCSG/Continuation/WordAtlas.lean#L257) still requires full endpoint germs. [`LoopFamily.exists_separating_depth`](../../TDCSG/Continuation/ResidueHolonomy.lean#L58) gives a depth specific to a finite orbit.
+
+**Occupation.** I checked [`ObservationMenu.universal`](../../TDCSG/Physics/ObservationMenu.lean#L93) and instantiated the construction for three outcomes on a qubit using six distinct radii above the first fivefold threshold. Each site and each sector separately has scalar compression. The menu can depend on the erasure and the input isometry on the measurement. [`eq_zero_of_read_zero`](../../TDCSG/Physics/LensProjectorRead.lean#L131) identifies integrable densities up to null sets. I tested [`confidence_lub`](../../TDCSG/Physics/LensProjector.lean#L114) with two radii and internal separation greater than ten and checked [`exists_not_restores`](../../TDCSG/Physics/LensProjector.lean#L165). The [small probability bound](../../scripts/LensProjector.lean) applies specifically to simultaneous occupation. Extending it to every joint event would include the complementary outcome and be false.
+
+I read the probability controls without rerunning that script. I checked the cited external statements, without independently verifying their proofs or assessing priority.

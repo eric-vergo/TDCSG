@@ -213,8 +213,7 @@ for progression, passed fresh `#check` and `#print axioms` from
 worktree. Their axiom lists contain only `propext`,
 `Classical.choice` and `Quot.sound`. The
 [downstream script index](script-roots.txt) records controls
-outside the public Lean library. The pre-pause independent
-check by `wide_ref_analysis` tested the conclusions and has
-no completed approval report in the record. The mixed-norm
+outside the public Lean library. The [independent report](referee-analysis.md)
+checks the hypotheses, conclusions and prior results. The mixed-norm
 and sharp degree comparisons above are written arguments and
 are outside the 37 checked library declarations.

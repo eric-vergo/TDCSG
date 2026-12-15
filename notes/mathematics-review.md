@@ -7,7 +7,7 @@ Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICE
 Three other observations show how far this distinction travels.
 
 - Infinitely many regularly spaced residue readings can miss a transcendental number. A finite list with the right spacing detects it.
-- A quantum observation can identify the input with arbitrarily high conditional confidence. The event carrying that information may be very rare.
+- A joint hit in a two-site quantum measurement can identify one of two equally likely inputs with arbitrarily high conditional confidence. Such hits can be very rare.
 - Two fixed smooth rotations can approximate an arbitrary assignment of finitely many distinct inputs to targets. No sequence of their words can even converge pointwise on the plane to the map $z\mapsto z/2$.
 
 These are different theorems. In each one, specifying the observation, the quantifiers and the resource limit turns a broad analogy into something another mathematician can test. This is where I would put the most weight on the project.
@@ -129,6 +129,8 @@ The ordering below reflects the size of the missing mathematical step. It cites 
 If choosing a short list of problems to put in front of other mathematicians, I would lead with **quantitative simultaneous control**, **the sharp power for nonprogression masks**, and **reconstruction beyond zero-density ambiguity**. Each has an exact positive result, a counterpressure from an existing example, and a way to tell whether another technique has really helped.
 
 ## Verification and scope
+
+Two independent reports check the [inverse estimates, dynamics, windows and outside applications](review/referee-analysis.md) and the [sampling, analytic charts and quantum measurements](review/referee-data.md). Each identifies the definitions checked, fresh Lean examples and limits of the comparison.
 
 The cycle 22 tree contains 2,038 library files in the TDCSG directory, 260 Lean scripts and 219 referee reports in the proof guides. This is a review of the whole program through selected results and primary sources. The fresh checks sample that record. They do not independently reprove every statement in those files. The [cycle synthesis](proofs/correlation-synthesis.md) and [independent report](proofs/referee-report-correlation-synthesis.md) describe the integrated checkpoint. [Illustrated experiments](figures/physics/README.md) and the [engine guide](engine.md) give entry points for reproduction.
 
