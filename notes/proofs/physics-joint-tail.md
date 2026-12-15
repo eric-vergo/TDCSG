@@ -5,8 +5,9 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 A qutrit stored in three qubits can leave the first qubit in a
 prescribed basis state, or the second in a prescribed basis state.
 Each prescription separately costs zero, yet any single encoder
-pays at least $2/3$ in combined error. Even choosing **both** erased
-states freely costs at least $3-\sqrt{19/3}>12/25$ in this example.
+pays at least $2/3$ in combined error by the basis estimate.
+Even choosing both erased states freely costs more than $0.81$ by
+the [qubit purity estimate](physics-qutrit-gap.md).
 The general bound $3-\sqrt{1+8c/K}$ depends only on the logical
 dimension $K$ and the dimension $c$ retained by both cuts.
 

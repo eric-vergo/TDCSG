@@ -820,11 +820,15 @@ for its erased qubit to have a specified state independent of the
 three-dimensional reference. Measure the deviation in unhalved trace
 norm. With a prescribed basis state, either test alone admits a perfect
 encoder. For one common encoder the errors sum to at least $2/3$.
-For arbitrary target states the bound verified in Lean is
-$3-\sqrt{19/3}>12/25$. A [written argument](proofs/referee-report-joint-tail.md#stronger-qutrit-test-written-argument)
-strengthens this to a strict inequality above $2/3$. It uses a logical
-direction whose image misses the two leading target directions jointly.
-The exact minimum remains open.
+Even allowing arbitrary target states, the [purity bound](proofs/physics-qutrit-gap.md)
+gives
+$$
+e_A+e_B\ \ge\ \frac{\sqrt{401}-3}{21}\ >\ 0.81 .
+$$
+Purity is the trace of the square of a density matrix. A small error
+for one lost qubit forces that qubit's actual state to have high
+purity. Reading the same encoder across the other cut then bounds
+how small its error can be. The exact minimum remains open.
 
 For a $K$-dimensional input and a common surviving register of dimension
 $c$, [a purification estimate](proofs/physics-joint-tail.md) gives a
