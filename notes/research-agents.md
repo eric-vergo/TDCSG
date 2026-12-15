@@ -15,7 +15,8 @@ Start an independent review with the Lean artifacts too.
 
 ## Current tests for the ten directions
 
-Start with [what an early tie reveals](proofs/resolution-synthesis.md)
+Start with the [fivefold inverse problem](proofs/inverse-synthesis.md)
+and [what an early tie reveals](proofs/resolution-synthesis.md)
 and its [integrated review](proofs/referee-report-resolution-synthesis.md).
 Compare [which disk records separate two explanations](proofs/separation-synthesis.md),
 the [transport synthesis](proofs/transport-synthesis.md)
@@ -159,7 +160,8 @@ its opening assignment and older passages that discuss the same claim.
 
 For each turn record an incoming idea, an outgoing idea, the remaining
 obstacle and a test. Have `tdcsg_generalist` compare three questions.
-Use the [direct examples](../scripts/Resolution.lean) to separate
+Use the [finite observations](../scripts/StarMeter.lean) and
+[direct examples](../scripts/Resolution.lean) to separate
 the data available to the observer from the cost of producing them.
 
 - **Arithmetic dimension.** A rational principal reading fixes prime
