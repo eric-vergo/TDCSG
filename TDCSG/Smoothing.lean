@@ -29,6 +29,7 @@ public import TDCSG.Smoothing.RegisteredPeriod
 public import TDCSG.Smoothing.RimPeriodic
 public import TDCSG.Smoothing.SeparationProfiles
 public import TDCSG.Smoothing.SigmoidPoles
+public import TDCSG.Smoothing.SigmoidSweepDensity
 public import TDCSG.Smoothing.SignedCapBounds
 public import TDCSG.Smoothing.SignedCapReadout
 public import TDCSG.Smoothing.SignedCapThreshold

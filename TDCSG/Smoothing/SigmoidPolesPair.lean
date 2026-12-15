@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
@@ -71,7 +71,9 @@ private theorem left_of_right (hK : IsClosed K)
   funext j
   by_cases hj : j = i <;> simp [swing, hj, Circle.coe_exp]
 
-private theorem free_pair (hs : s ≠ 0) (hn : n ≠ 0) (hh : h ≠ 0)
+/-- Opposite right rotations of a vertical centered pair give a full right
+rotation of its first point with all other coordinates fixed. -/
+theorem free_pair (hs : s ≠ 0) (hn : n ≠ 0) (hh : h ≠ 0)
     (hK : IsClosed K) (hL : MapsTo (fun y i ↦ twist 0 f (y i)) K K)
     (hT : MapsTo (fun y i ↦ twist 1 G (y i)) K K)
     (hcf : Continuous f) (hif : InjOn f (Ioi 0))
