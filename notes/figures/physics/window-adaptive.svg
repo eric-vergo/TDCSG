@@ -1,0 +1,1234 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='1160' viewBox='0 0 1800 1160' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Two adaptive occupation queries or three fixed ones</title>
+<desc id='desc'>Six radius-nine crops of a fivefold chart. A hits inputs 1, 2, 3. B hits 2 and C hits 5. After a hit at A, even means a hit at B. Otherwise even means a miss at C. The short physical span forces every fixed pair to miss a parity change.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra -->
+<rect width='1800' height='1160' fill='white'/>
+<rect width='990' height='1160' fill='#0b1d31'/>
+<text x='48' y='53' font-size='18' fill='#75ead8' font-weight='700' text-anchor='start'>FIVEFOLD ORBIT   /   INTERNAL PLANE</text>
+<text x='48' y='107' font-size='41' fill='white' font-weight='700' text-anchor='start'>Six translates of one chart</text>
+<text x='48' y='149' font-size='23' fill='#c1d8e9' font-weight='400' text-anchor='start'>Each view has internal radius 9. The physical disks have radius √(17/2).</text>
+<circle cx='175' cy='343' r='144' fill='none' stroke='#506b83' stroke-width='1.5'/>
+<circle cx='41.3' cy='367.6' r='3' fill='#f0f9ff'><title>[-4, 2, 0, -1, 3]</title></circle>
+<circle cx='41.3' cy='318.4' r='3' fill='#f0f9ff'><title>[-4, 3, -1, 0, 2]</title></circle>
+<circle cx='88.2' cy='432.1' r='3' fill='#f0f9ff'><title>[-3, 0, 2, -2, 3]</title></circle>
+<circle cx='70.3' cy='377.0' r='3' fill='#f0f9ff'><title>[-3, 1, 0, -1, 3]</title></circle>
+<circle cx='70.3' cy='407.5' r='3' fill='#779eb8'><title>[-3, 1, 1, -2, 3]</title></circle>
+<circle cx='88.2' cy='382.8' r='3' fill='#f0f9ff'><title>[-3, 1, 1, -1, 2]</title></circle>
+<circle cx='70.3' cy='437.9' r='3' fill='#f0f9ff'><title>[-3, 1, 2, -3, 3]</title></circle>
+<circle cx='52.4' cy='352.4' r='3' fill='#779eb8'><title>[-3, 2, -1, -1, 3]</title></circle>
+<circle cx='70.3' cy='327.8' r='3' fill='#779eb8'><title>[-3, 2, -1, 0, 2]</title></circle>
+<circle cx='88.2' cy='303.2' r='3' fill='#f0f9ff'><title>[-3, 2, -1, 1, 1]</title></circle>
+<circle cx='52.4' cy='382.8' r='3' fill='#779eb8'><title>[-3, 2, 0, -2, 3]</title></circle>
+<circle cx='70.3' cy='358.2' r='3' fill='#779eb8'><title>[-3, 2, 0, -1, 2]</title></circle>
+<circle cx='52.4' cy='413.3' r='3' fill='#f0f9ff'><title>[-3, 2, 1, -3, 3]</title></circle>
+<circle cx='52.4' cy='272.7' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 1, 2]</title></circle>
+<circle cx='70.3' cy='248.1' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 2, 1]</title></circle>
+<circle cx='34.5' cy='327.8' r='3' fill='#779eb8'><title>[-3, 3, -2, -1, 3]</title></circle>
+<circle cx='52.4' cy='303.2' r='3' fill='#779eb8'><title>[-3, 3, -2, 0, 2]</title></circle>
+<circle cx='70.3' cy='278.5' r='3' fill='#779eb8'><title>[-3, 3, -2, 1, 1]</title></circle>
+<circle cx='88.2' cy='253.9' r='3' fill='#f0f9ff'><title>[-3, 3, -2, 2, 0]</title></circle>
+<circle cx='34.5' cy='358.2' r='3' fill='#779eb8'><title>[-3, 3, -1, -2, 3]</title></circle>
+<circle cx='52.4' cy='333.6' r='3' fill='#779eb8'><title>[-3, 3, -1, -1, 2]</title></circle>
+<circle cx='70.3' cy='309.0' r='3' fill='#f0f9ff'><title>[-3, 3, -1, 0, 1]</title></circle>
+<circle cx='117.1' cy='471.9' r='3' fill='#f0f9ff'><title>[-2, -1, 3, -3, 3]</title></circle>
+<circle cx='99.2' cy='416.9' r='3' fill='#779eb8'><title>[-2, 0, 1, -2, 3]</title></circle>
+<circle cx='117.1' cy='392.2' r='3' fill='#f0f9ff'><title>[-2, 0, 1, -1, 2]</title></circle>
+<circle cx='99.2' cy='447.3' r='3' fill='#779eb8'><title>[-2, 0, 2, -3, 3]</title></circle>
+<circle cx='117.1' cy='422.7' r='3' fill='#f0f9ff'><title>[-2, 0, 2, -2, 2]</title></circle>
+<circle cx='117.1' cy='312.6' r='3' fill='#f0f9ff'><title>[-2, 1, -1, 1, 1]</title></circle>
+<circle cx='81.3' cy='392.2' r='3' fill='#779eb8'><title>[-2, 1, 0, -2, 3]</title></circle>
+<circle cx='99.2' cy='367.6' r='3' fill='#779eb8'><title>[-2, 1, 0, -1, 2]</title></circle>
+<circle cx='117.1' cy='343.0' r='3' fill='#f0f9ff'><title>[-2, 1, 0, 0, 1]</title></circle>
+<circle cx='81.3' cy='422.7' r='3' fill='#779eb8'><title>[-2, 1, 1, -3, 3]</title></circle>
+<circle cx='99.2' cy='398.1' r='3' fill='#779eb8'><title>[-2, 1, 1, -2, 2]</title></circle>
+<circle cx='117.1' cy='373.4' r='3' fill='#f0f9ff'><title>[-2, 1, 1, -1, 1]</title></circle>
+<circle cx='81.3' cy='312.6' r='3' fill='#779eb8'><title>[-2, 2, -2, 0, 2]</title></circle>
+<circle cx='99.2' cy='287.9' r='3' fill='#779eb8'><title>[-2, 2, -2, 1, 1]</title></circle>
+<circle cx='117.1' cy='263.3' r='3' fill='#f0f9ff'><title>[-2, 2, -2, 2, 0]</title></circle>
+<circle cx='81.3' cy='343.0' r='3' fill='#779eb8'><title>[-2, 2, -1, -1, 2]</title></circle>
+<circle cx='99.2' cy='318.4' r='3' fill='#779eb8'><title>[-2, 2, -1, 0, 1]</title></circle>
+<circle cx='117.1' cy='293.8' r='3' fill='#f0f9ff'><title>[-2, 2, -1, 1, 0]</title></circle>
+<circle cx='81.3' cy='373.4' r='3' fill='#779eb8'><title>[-2, 2, 0, -2, 2]</title></circle>
+<circle cx='81.3' cy='263.3' r='3' fill='#779eb8'><title>[-2, 3, -3, 1, 1]</title></circle>
+<circle cx='99.2' cy='238.7' r='3' fill='#779eb8'><title>[-2, 3, -3, 2, 0]</title></circle>
+<circle cx='117.1' cy='214.1' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 3, -1]</title></circle>
+<circle cx='81.3' cy='293.8' r='3' fill='#779eb8'><title>[-2, 3, -2, 0, 1]</title></circle>
+<circle cx='99.2' cy='269.1' r='3' fill='#779eb8'><title>[-2, 3, -2, 1, 0]</title></circle>
+<circle cx='146.1' cy='481.3' r='3' fill='#f0f9ff'><title>[-1, -2, 3, -3, 3]</title></circle>
+<circle cx='163.9' cy='456.7' r='3' fill='#f0f9ff'><title>[-1, -2, 3, -2, 2]</title></circle>
+<circle cx='128.2' cy='456.7' r='3' fill='#779eb8'><title>[-1, -1, 2, -3, 3]</title></circle>
+<circle cx='146.1' cy='432.1' r='3' fill='#779eb8'><title>[-1, -1, 2, -2, 2]</title></circle>
+<circle cx='163.9' cy='407.5' r='3' fill='#f0f9ff'><title>[-1, -1, 2, -1, 1]</title></circle>
+<circle cx='146.1' cy='462.5' r='3' fill='#779eb8'><title>[-1, -1, 3, -3, 2]</title></circle>
+<circle cx='128.2' cy='377.0' r='3' fill='#779eb8'><title>[-1, 0, 0, -1, 2]</title></circle>
+<circle cx='146.1' cy='352.4' r='3' fill='#779eb8'><title>[-1, 0, 0, 0, 1]</title></circle>
+<circle cx='163.9' cy='327.8' r='3' fill='#f0f9ff'><title>[-1, 0, 0, 1, 0]</title></circle>
+<circle cx='110.3' cy='432.1' r='3' fill='#779eb8'><title>[-1, 0, 1, -3, 3]</title></circle>
+<circle cx='128.2' cy='407.5' r='3' fill='#779eb8'><title>[-1, 0, 1, -2, 2]</title></circle>
+<circle cx='146.1' cy='382.8' r='3' fill='#779eb8'><title>[-1, 0, 1, -1, 1]</title></circle>
+<circle cx='163.9' cy='358.2' r='3' fill='#f0f9ff'><title>[-1, 0, 1, 0, 0]</title></circle>
+<circle cx='128.2' cy='437.9' r='3' fill='#779eb8'><title>[-1, 0, 2, -3, 2]</title></circle>
+<circle cx='146.1' cy='413.3' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -2, 1]</title></circle>
+<circle cx='146.1' cy='272.7' r='3' fill='#f0f9ff'><title>[-1, 1, -2, 2, 0]</title></circle>
+<circle cx='128.2' cy='327.8' r='3' fill='#779eb8'><title>[-1, 1, -1, 0, 1]</title></circle>
+<circle cx='146.1' cy='303.2' r='3' fill='#779eb8'><title>[-1, 1, -1, 1, 0]</title></circle>
+<circle cx='163.9' cy='278.5' r='3' fill='#f0f9ff'><title>[-1, 1, -1, 2, -1]</title></circle>
+<circle cx='110.3' cy='382.8' r='3' fill='#779eb8'><title>[-1, 1, 0, -2, 2]</title></circle>
+<circle cx='128.2' cy='358.2' r='3' fill='#779eb8'><title>[-1, 1, 0, -1, 1]</title></circle>
+<circle cx='146.1' cy='333.6' r='3' fill='#779eb8'><title>[-1, 1, 0, 0, 0]</title></circle>
+<circle cx='128.2' cy='248.1' r='3' fill='#779eb8'><title>[-1, 2, -3, 2, 0]</title></circle>
+<circle cx='146.1' cy='223.5' r='3' fill='#779eb8'><title>[-1, 2, -3, 3, -1]</title></circle>
+<circle cx='110.3' cy='303.2' r='3' fill='#779eb8'><title>[-1, 2, -2, 0, 1]</title></circle>
+<circle cx='128.2' cy='278.5' r='3' fill='#779eb8'><title>[-1, 2, -2, 1, 0]</title></circle>
+<circle cx='146.1' cy='253.9' r='3' fill='#779eb8'><title>[-1, 2, -2, 2, -1]</title></circle>
+<circle cx='163.9' cy='229.3' r='3' fill='#f0f9ff'><title>[-1, 2, -2, 3, -2]</title></circle>
+<circle cx='128.2' cy='309.0' r='3' fill='#779eb8'><title>[-1, 2, -1, 0, 0]</title></circle>
+<circle cx='110.3' cy='253.9' r='3' fill='#779eb8'><title>[-1, 3, -3, 1, 0]</title></circle>
+<circle cx='128.2' cy='229.3' r='3' fill='#779eb8'><title>[-1, 3, -3, 2, -1]</title></circle>
+<circle cx='146.1' cy='204.7' r='3' fill='#f0f9ff'><title>[-1, 3, -3, 3, -2]</title></circle>
+<circle cx='192.9' cy='416.9' r='3' fill='#f0f9ff'><title>[0, -2, 2, -1, 1]</title></circle>
+<circle cx='175.0' cy='471.9' r='3' fill='#779eb8'><title>[0, -2, 3, -3, 2]</title></circle>
+<circle cx='192.9' cy='447.3' r='3' fill='#779eb8'><title>[0, -2, 3, -2, 1]</title></circle>
+<circle cx='192.9' cy='477.7' r='3' fill='#f0f9ff'><title>[0, -2, 4, -3, 1]</title></circle>
+<circle cx='157.1' cy='416.9' r='3' fill='#779eb8'><title>[0, -1, 1, -2, 2]</title></circle>
+<circle cx='175.0' cy='392.2' r='3' fill='#779eb8'><title>[0, -1, 1, -1, 1]</title></circle>
+<circle cx='192.9' cy='367.6' r='3' fill='#779eb8'><title>[0, -1, 1, 0, 0]</title></circle>
+<circle cx='157.1' cy='447.3' r='3' fill='#779eb8'><title>[0, -1, 2, -3, 2]</title></circle>
+<circle cx='175.0' cy='422.7' r='3' fill='#779eb8'><title>[0, -1, 2, -2, 1]</title></circle>
+<circle cx='192.9' cy='398.1' r='3' fill='#f0f9ff'><title>[0, -1, 2, -1, 0]</title></circle>
+<circle cx='175.0' cy='312.6' r='3' fill='#779eb8'><title>[0, 0, -1, 1, 0]</title></circle>
+<circle cx='192.9' cy='287.9' r='3' fill='#f0f9ff'><title>[0, 0, -1, 2, -1]</title></circle>
+<circle cx='157.1' cy='367.6' r='3' fill='#779eb8'><title>[0, 0, 0, -1, 1]</title></circle>
+<circle cx='175.0' cy='343.0' r='3' fill='#779eb8'><title>[0, 0, 0, 0, 0]</title></circle>
+<circle cx='192.9' cy='318.4' r='3' fill='#779eb8'><title>[0, 0, 0, 1, -1]</title></circle>
+<circle cx='157.1' cy='398.1' r='3' fill='#779eb8'><title>[0, 0, 1, -2, 1]</title></circle>
+<circle cx='175.0' cy='373.4' r='3' fill='#779eb8'><title>[0, 0, 1, -1, 0]</title></circle>
+<circle cx='192.9' cy='208.3' r='3' fill='#f0f9ff'><title>[0, 1, -3, 4, -2]</title></circle>
+<circle cx='157.1' cy='287.9' r='3' fill='#779eb8'><title>[0, 1, -2, 1, 0]</title></circle>
+<circle cx='175.0' cy='263.3' r='3' fill='#779eb8'><title>[0, 1, -2, 2, -1]</title></circle>
+<circle cx='192.9' cy='238.7' r='3' fill='#779eb8'><title>[0, 1, -2, 3, -2]</title></circle>
+<circle cx='157.1' cy='318.4' r='3' fill='#779eb8'><title>[0, 1, -1, 0, 0]</title></circle>
+<circle cx='175.0' cy='293.8' r='3' fill='#779eb8'><title>[0, 1, -1, 1, -1]</title></circle>
+<circle cx='192.9' cy='269.1' r='3' fill='#f0f9ff'><title>[0, 1, -1, 2, -2]</title></circle>
+<circle cx='157.1' cy='238.7' r='3' fill='#779eb8'><title>[0, 2, -3, 2, -1]</title></circle>
+<circle cx='175.0' cy='214.1' r='3' fill='#779eb8'><title>[0, 2, -3, 3, -2]</title></circle>
+<circle cx='157.1' cy='269.1' r='3' fill='#779eb8'><title>[0, 2, -2, 1, -1]</title></circle>
+<circle cx='203.9' cy='481.3' r='3' fill='#779eb8'><title>[1, -3, 3, -3, 2]</title></circle>
+<circle cx='221.8' cy='456.7' r='3' fill='#779eb8'><title>[1, -3, 3, -2, 1]</title></circle>
+<circle cx='239.7' cy='432.1' r='3' fill='#f0f9ff'><title>[1, -3, 3, -1, 0]</title></circle>
+<circle cx='239.7' cy='462.5' r='3' fill='#f0f9ff'><title>[1, -3, 4, -2, 0]</title></circle>
+<circle cx='221.8' cy='377.0' r='3' fill='#f0f9ff'><title>[1, -2, 1, 0, 0]</title></circle>
+<circle cx='239.7' cy='352.4' r='3' fill='#f0f9ff'><title>[1, -2, 1, 1, -1]</title></circle>
+<circle cx='203.9' cy='432.1' r='3' fill='#779eb8'><title>[1, -2, 2, -2, 1]</title></circle>
+<circle cx='221.8' cy='407.5' r='3' fill='#779eb8'><title>[1, -2, 2, -1, 0]</title></circle>
+<circle cx='239.7' cy='382.8' r='3' fill='#f0f9ff'><title>[1, -2, 2, 0, -1]</title></circle>
+<circle cx='203.9' cy='462.5' r='3' fill='#779eb8'><title>[1, -2, 3, -3, 1]</title></circle>
+<circle cx='221.8' cy='437.9' r='3' fill='#779eb8'><title>[1, -2, 3, -2, 0]</title></circle>
+<circle cx='203.9' cy='352.4' r='3' fill='#779eb8'><title>[1, -1, 0, 0, 0]</title></circle>
+<circle cx='221.8' cy='327.8' r='3' fill='#779eb8'><title>[1, -1, 0, 1, -1]</title></circle>
+<circle cx='239.7' cy='303.2' r='3' fill='#f0f9ff'><title>[1, -1, 0, 2, -2]</title></circle>
+<circle cx='203.9' cy='382.8' r='3' fill='#779eb8'><title>[1, -1, 1, -1, 0]</title></circle>
+<circle cx='221.8' cy='358.2' r='3' fill='#779eb8'><title>[1, -1, 1, 0, -1]</title></circle>
+<circle cx='239.7' cy='333.6' r='3' fill='#f0f9ff'><title>[1, -1, 1, 1, -2]</title></circle>
+<circle cx='221.8' cy='248.1' r='3' fill='#779eb8'><title>[1, 0, -2, 3, -2]</title></circle>
+<circle cx='239.7' cy='223.5' r='3' fill='#f0f9ff'><title>[1, 0, -2, 4, -3]</title></circle>
+<circle cx='203.9' cy='303.2' r='3' fill='#779eb8'><title>[1, 0, -1, 1, -1]</title></circle>
+<circle cx='221.8' cy='278.5' r='3' fill='#779eb8'><title>[1, 0, -1, 2, -2]</title></circle>
+<circle cx='239.7' cy='253.9' r='3' fill='#f0f9ff'><title>[1, 0, -1, 3, -3]</title></circle>
+<circle cx='203.9' cy='333.6' r='3' fill='#779eb8'><title>[1, 0, 0, 0, -1]</title></circle>
+<circle cx='221.8' cy='309.0' r='3' fill='#f0f9ff'><title>[1, 0, 0, 1, -2]</title></circle>
+<circle cx='203.9' cy='223.5' r='3' fill='#779eb8'><title>[1, 1, -3, 3, -2]</title></circle>
+<circle cx='203.9' cy='253.9' r='3' fill='#779eb8'><title>[1, 1, -2, 2, -2]</title></circle>
+<circle cx='221.8' cy='229.3' r='3' fill='#779eb8'><title>[1, 1, -2, 3, -3]</title></circle>
+<circle cx='203.9' cy='204.7' r='3' fill='#779eb8'><title>[1, 2, -3, 3, -3]</title></circle>
+<circle cx='268.7' cy='441.5' r='3' fill='#f0f9ff'><title>[2, -4, 3, -1, 0]</title></circle>
+<circle cx='250.8' cy='416.9' r='3' fill='#779eb8'><title>[2, -3, 2, -1, 0]</title></circle>
+<circle cx='268.7' cy='392.2' r='3' fill='#779eb8'><title>[2, -3, 2, 0, -1]</title></circle>
+<circle cx='286.6' cy='367.6' r='3' fill='#f0f9ff'><title>[2, -3, 2, 1, -2]</title></circle>
+<circle cx='232.9' cy='471.9' r='3' fill='#779eb8'><title>[2, -3, 3, -3, 1]</title></circle>
+<circle cx='250.8' cy='447.3' r='3' fill='#779eb8'><title>[2, -3, 3, -2, 0]</title></circle>
+<circle cx='268.7' cy='422.7' r='3' fill='#779eb8'><title>[2, -3, 3, -1, -1]</title></circle>
+<circle cx='268.7' cy='312.6' r='3' fill='#f0f9ff'><title>[2, -2, 0, 2, -2]</title></circle>
+<circle cx='232.9' cy='392.2' r='3' fill='#779eb8'><title>[2, -2, 1, -1, 0]</title></circle>
+<circle cx='250.8' cy='367.6' r='3' fill='#779eb8'><title>[2, -2, 1, 0, -1]</title></circle>
+<circle cx='268.7' cy='343.0' r='3' fill='#779eb8'><title>[2, -2, 1, 1, -2]</title></circle>
+<circle cx='286.6' cy='318.4' r='3' fill='#f0f9ff'><title>[2, -2, 1, 2, -3]</title></circle>
+<circle cx='232.9' cy='422.7' r='3' fill='#779eb8'><title>[2, -2, 2, -2, 0]</title></circle>
+<circle cx='250.8' cy='398.1' r='3' fill='#779eb8'><title>[2, -2, 2, -1, -1]</title></circle>
+<circle cx='268.7' cy='373.4' r='3' fill='#f0f9ff'><title>[2, -2, 2, 0, -2]</title></circle>
+<circle cx='250.8' cy='287.9' r='3' fill='#779eb8'><title>[2, -1, -1, 2, -2]</title></circle>
+<circle cx='268.7' cy='263.3' r='3' fill='#779eb8'><title>[2, -1, -1, 3, -3]</title></circle>
+<circle cx='232.9' cy='343.0' r='3' fill='#779eb8'><title>[2, -1, 0, 0, -1]</title></circle>
+<circle cx='250.8' cy='318.4' r='3' fill='#779eb8'><title>[2, -1, 0, 1, -2]</title></circle>
+<circle cx='268.7' cy='293.8' r='3' fill='#779eb8'><title>[2, -1, 0, 2, -3]</title></circle>
+<circle cx='232.9' cy='263.3' r='3' fill='#779eb8'><title>[2, 0, -2, 2, -2]</title></circle>
+<circle cx='250.8' cy='238.7' r='3' fill='#779eb8'><title>[2, 0, -2, 3, -3]</title></circle>
+<circle cx='232.9' cy='293.8' r='3' fill='#779eb8'><title>[2, 0, -1, 1, -2]</title></circle>
+<circle cx='250.8' cy='269.1' r='3' fill='#779eb8'><title>[2, 0, -1, 2, -3]</title></circle>
+<circle cx='268.7' cy='244.5' r='3' fill='#f0f9ff'><title>[2, 0, -1, 3, -4]</title></circle>
+<circle cx='232.9' cy='214.1' r='3' fill='#779eb8'><title>[2, 1, -3, 3, -3]</title></circle>
+<circle cx='297.6' cy='352.4' r='3' fill='#779eb8'><title>[3, -3, 1, 1, -2]</title></circle>
+<circle cx='315.5' cy='327.8' r='3' fill='#f0f9ff'><title>[3, -3, 1, 2, -3]</title></circle>
+<circle cx='279.7' cy='407.5' r='3' fill='#779eb8'><title>[3, -3, 2, -1, -1]</title></circle>
+<circle cx='297.6' cy='382.8' r='3' fill='#779eb8'><title>[3, -3, 2, 0, -2]</title></circle>
+<circle cx='315.5' cy='358.2' r='3' fill='#f0f9ff'><title>[3, -3, 2, 1, -3]</title></circle>
+<circle cx='279.7' cy='437.9' r='3' fill='#779eb8'><title>[3, -3, 3, -2, -1]</title></circle>
+<circle cx='279.7' cy='327.8' r='3' fill='#779eb8'><title>[3, -2, 0, 1, -2]</title></circle>
+<circle cx='297.6' cy='303.2' r='3' fill='#779eb8'><title>[3, -2, 0, 2, -3]</title></circle>
+<circle cx='279.7' cy='358.2' r='3' fill='#779eb8'><title>[3, -2, 1, 0, -2]</title></circle>
+<circle cx='297.6' cy='333.6' r='3' fill='#779eb8'><title>[3, -2, 1, 1, -3]</title></circle>
+<circle cx='279.7' cy='248.1' r='3' fill='#779eb8'><title>[3, -1, -2, 3, -3]</title></circle>
+<circle cx='279.7' cy='278.5' r='3' fill='#779eb8'><title>[3, -1, -1, 2, -3]</title></circle>
+<circle cx='308.7' cy='367.6' r='3' fill='#779eb8'><title>[4, -3, 1, 0, -2]</title></circle>
+<circle cx='308.7' cy='318.4' r='3' fill='#779eb8'><title>[4, -2, 0, 1, -3]</title></circle>
+<g transform='translate(203.9 413.3)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<g transform='translate(81.3 244.5)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<g transform='translate(110.3 413.3)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<text x='175' y='526' font-size='23' fill='white' font-weight='700' text-anchor='middle'>Input 0   ·   173 sites</text>
+<text x='91' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>A</text>
+<g transform='translate(114.0 554.0)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='163' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>B</text>
+<g transform='translate(186.0 554.0)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<text x='235' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>C</text>
+<g transform='translate(258.0 554.0)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<circle cx='495' cy='343' r='144' fill='none' stroke='#506b83' stroke-width='1.5'/>
+<circle cx='361.3' cy='367.6' r='3' fill='#f0f9ff'><title>[-4, 2, 0, -1, 3]</title></circle>
+<circle cx='361.3' cy='318.4' r='3' fill='#f0f9ff'><title>[-4, 3, -1, 0, 2]</title></circle>
+<circle cx='390.3' cy='377.0' r='3' fill='#f0f9ff'><title>[-3, 1, 0, -1, 3]</title></circle>
+<circle cx='390.3' cy='407.5' r='3' fill='#779eb8'><title>[-3, 1, 1, -2, 3]</title></circle>
+<circle cx='390.3' cy='437.9' r='3' fill='#f0f9ff'><title>[-3, 1, 2, -3, 3]</title></circle>
+<circle cx='372.4' cy='352.4' r='3' fill='#779eb8'><title>[-3, 2, -1, -1, 3]</title></circle>
+<circle cx='390.3' cy='327.8' r='3' fill='#779eb8'><title>[-3, 2, -1, 0, 2]</title></circle>
+<circle cx='372.4' cy='382.8' r='3' fill='#779eb8'><title>[-3, 2, 0, -2, 3]</title></circle>
+<circle cx='390.3' cy='358.2' r='3' fill='#779eb8'><title>[-3, 2, 0, -1, 2]</title></circle>
+<circle cx='372.4' cy='413.3' r='3' fill='#f0f9ff'><title>[-3, 2, 1, -3, 3]</title></circle>
+<circle cx='372.4' cy='272.7' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 1, 2]</title></circle>
+<circle cx='390.3' cy='248.1' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 2, 1]</title></circle>
+<circle cx='354.5' cy='327.8' r='3' fill='#779eb8'><title>[-3, 3, -2, -1, 3]</title></circle>
+<circle cx='372.4' cy='303.2' r='3' fill='#779eb8'><title>[-3, 3, -2, 0, 2]</title></circle>
+<circle cx='390.3' cy='278.5' r='3' fill='#779eb8'><title>[-3, 3, -2, 1, 1]</title></circle>
+<circle cx='354.5' cy='358.2' r='3' fill='#779eb8'><title>[-3, 3, -1, -2, 3]</title></circle>
+<circle cx='372.4' cy='333.6' r='3' fill='#779eb8'><title>[-3, 3, -1, -1, 2]</title></circle>
+<circle cx='390.3' cy='309.0' r='3' fill='#f0f9ff'><title>[-3, 3, -1, 0, 1]</title></circle>
+<circle cx='437.1' cy='471.9' r='3' fill='#f0f9ff'><title>[-2, -1, 3, -3, 3]</title></circle>
+<circle cx='419.2' cy='416.9' r='3' fill='#779eb8'><title>[-2, 0, 1, -2, 3]</title></circle>
+<circle cx='437.1' cy='392.2' r='3' fill='#f0f9ff'><title>[-2, 0, 1, -1, 2]</title></circle>
+<circle cx='419.2' cy='447.3' r='3' fill='#779eb8'><title>[-2, 0, 2, -3, 3]</title></circle>
+<circle cx='437.1' cy='422.7' r='3' fill='#f0f9ff'><title>[-2, 0, 2, -2, 2]</title></circle>
+<circle cx='401.3' cy='392.2' r='3' fill='#779eb8'><title>[-2, 1, 0, -2, 3]</title></circle>
+<circle cx='419.2' cy='367.6' r='3' fill='#779eb8'><title>[-2, 1, 0, -1, 2]</title></circle>
+<circle cx='437.1' cy='343.0' r='3' fill='#f0f9ff'><title>[-2, 1, 0, 0, 1]</title></circle>
+<circle cx='401.3' cy='422.7' r='3' fill='#779eb8'><title>[-2, 1, 1, -3, 3]</title></circle>
+<circle cx='419.2' cy='398.1' r='3' fill='#779eb8'><title>[-2, 1, 1, -2, 2]</title></circle>
+<circle cx='401.3' cy='312.6' r='3' fill='#779eb8'><title>[-2, 2, -2, 0, 2]</title></circle>
+<circle cx='419.2' cy='287.9' r='3' fill='#779eb8'><title>[-2, 2, -2, 1, 1]</title></circle>
+<circle cx='437.1' cy='263.3' r='3' fill='#f0f9ff'><title>[-2, 2, -2, 2, 0]</title></circle>
+<circle cx='401.3' cy='343.0' r='3' fill='#779eb8'><title>[-2, 2, -1, -1, 2]</title></circle>
+<circle cx='419.2' cy='318.4' r='3' fill='#779eb8'><title>[-2, 2, -1, 0, 1]</title></circle>
+<circle cx='437.1' cy='293.8' r='3' fill='#f0f9ff'><title>[-2, 2, -1, 1, 0]</title></circle>
+<circle cx='401.3' cy='373.4' r='3' fill='#779eb8'><title>[-2, 2, 0, -2, 2]</title></circle>
+<circle cx='401.3' cy='263.3' r='3' fill='#779eb8'><title>[-2, 3, -3, 1, 1]</title></circle>
+<circle cx='419.2' cy='238.7' r='3' fill='#779eb8'><title>[-2, 3, -3, 2, 0]</title></circle>
+<circle cx='437.1' cy='214.1' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 3, -1]</title></circle>
+<circle cx='401.3' cy='293.8' r='3' fill='#779eb8'><title>[-2, 3, -2, 0, 1]</title></circle>
+<circle cx='419.2' cy='269.1' r='3' fill='#779eb8'><title>[-2, 3, -2, 1, 0]</title></circle>
+<circle cx='466.1' cy='481.3' r='3' fill='#f0f9ff'><title>[-1, -2, 3, -3, 3]</title></circle>
+<circle cx='448.2' cy='456.7' r='3' fill='#779eb8'><title>[-1, -1, 2, -3, 3]</title></circle>
+<circle cx='466.1' cy='432.1' r='3' fill='#779eb8'><title>[-1, -1, 2, -2, 2]</title></circle>
+<circle cx='483.9' cy='407.5' r='3' fill='#f0f9ff'><title>[-1, -1, 2, -1, 1]</title></circle>
+<circle cx='466.1' cy='462.5' r='3' fill='#779eb8'><title>[-1, -1, 3, -3, 2]</title></circle>
+<circle cx='448.2' cy='377.0' r='3' fill='#779eb8'><title>[-1, 0, 0, -1, 2]</title></circle>
+<circle cx='466.1' cy='352.4' r='3' fill='#779eb8'><title>[-1, 0, 0, 0, 1]</title></circle>
+<circle cx='483.9' cy='327.8' r='3' fill='#f0f9ff'><title>[-1, 0, 0, 1, 0]</title></circle>
+<circle cx='430.3' cy='432.1' r='3' fill='#779eb8'><title>[-1, 0, 1, -3, 3]</title></circle>
+<circle cx='448.2' cy='407.5' r='3' fill='#779eb8'><title>[-1, 0, 1, -2, 2]</title></circle>
+<circle cx='466.1' cy='382.8' r='3' fill='#779eb8'><title>[-1, 0, 1, -1, 1]</title></circle>
+<circle cx='483.9' cy='358.2' r='3' fill='#f0f9ff'><title>[-1, 0, 1, 0, 0]</title></circle>
+<circle cx='430.3' cy='462.5' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -4, 3]</title></circle>
+<circle cx='448.2' cy='437.9' r='3' fill='#779eb8'><title>[-1, 0, 2, -3, 2]</title></circle>
+<circle cx='466.1' cy='413.3' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -2, 1]</title></circle>
+<circle cx='466.1' cy='272.7' r='3' fill='#f0f9ff'><title>[-1, 1, -2, 2, 0]</title></circle>
+<circle cx='430.3' cy='352.4' r='3' fill='#f0f9ff'><title>[-1, 1, -1, -1, 2]</title></circle>
+<circle cx='448.2' cy='327.8' r='3' fill='#779eb8'><title>[-1, 1, -1, 0, 1]</title></circle>
+<circle cx='466.1' cy='303.2' r='3' fill='#779eb8'><title>[-1, 1, -1, 1, 0]</title></circle>
+<circle cx='483.9' cy='278.5' r='3' fill='#f0f9ff'><title>[-1, 1, -1, 2, -1]</title></circle>
+<circle cx='430.3' cy='382.8' r='3' fill='#779eb8'><title>[-1, 1, 0, -2, 2]</title></circle>
+<circle cx='448.2' cy='358.2' r='3' fill='#779eb8'><title>[-1, 1, 0, -1, 1]</title></circle>
+<circle cx='466.1' cy='333.6' r='3' fill='#779eb8'><title>[-1, 1, 0, 0, 0]</title></circle>
+<circle cx='448.2' cy='248.1' r='3' fill='#779eb8'><title>[-1, 2, -3, 2, 0]</title></circle>
+<circle cx='466.1' cy='223.5' r='3' fill='#779eb8'><title>[-1, 2, -3, 3, -1]</title></circle>
+<circle cx='430.3' cy='303.2' r='3' fill='#779eb8'><title>[-1, 2, -2, 0, 1]</title></circle>
+<circle cx='448.2' cy='278.5' r='3' fill='#779eb8'><title>[-1, 2, -2, 1, 0]</title></circle>
+<circle cx='466.1' cy='253.9' r='3' fill='#779eb8'><title>[-1, 2, -2, 2, -1]</title></circle>
+<circle cx='430.3' cy='333.6' r='3' fill='#f0f9ff'><title>[-1, 2, -1, -1, 1]</title></circle>
+<circle cx='448.2' cy='309.0' r='3' fill='#779eb8'><title>[-1, 2, -1, 0, 0]</title></circle>
+<circle cx='430.3' cy='223.5' r='3' fill='#f0f9ff'><title>[-1, 3, -4, 2, 0]</title></circle>
+<circle cx='430.3' cy='253.9' r='3' fill='#779eb8'><title>[-1, 3, -3, 1, 0]</title></circle>
+<circle cx='448.2' cy='229.3' r='3' fill='#779eb8'><title>[-1, 3, -3, 2, -1]</title></circle>
+<circle cx='466.1' cy='204.7' r='3' fill='#f0f9ff'><title>[-1, 3, -3, 3, -2]</title></circle>
+<circle cx='512.9' cy='416.9' r='3' fill='#f0f9ff'><title>[0, -2, 2, -1, 1]</title></circle>
+<circle cx='495.0' cy='471.9' r='3' fill='#779eb8'><title>[0, -2, 3, -3, 2]</title></circle>
+<circle cx='512.9' cy='447.3' r='3' fill='#779eb8'><title>[0, -2, 3, -2, 1]</title></circle>
+<circle cx='512.9' cy='477.7' r='3' fill='#f0f9ff'><title>[0, -2, 4, -3, 1]</title></circle>
+<circle cx='477.1' cy='416.9' r='3' fill='#779eb8'><title>[0, -1, 1, -2, 2]</title></circle>
+<circle cx='495.0' cy='392.2' r='3' fill='#779eb8'><title>[0, -1, 1, -1, 1]</title></circle>
+<circle cx='512.9' cy='367.6' r='3' fill='#779eb8'><title>[0, -1, 1, 0, 0]</title></circle>
+<circle cx='477.1' cy='447.3' r='3' fill='#779eb8'><title>[0, -1, 2, -3, 2]</title></circle>
+<circle cx='495.0' cy='422.7' r='3' fill='#779eb8'><title>[0, -1, 2, -2, 1]</title></circle>
+<circle cx='512.9' cy='398.1' r='3' fill='#f0f9ff'><title>[0, -1, 2, -1, 0]</title></circle>
+<circle cx='477.1' cy='477.7' r='3' fill='#f0f9ff'><title>[0, -1, 3, -4, 2]</title></circle>
+<circle cx='495.0' cy='312.6' r='3' fill='#779eb8'><title>[0, 0, -1, 1, 0]</title></circle>
+<circle cx='512.9' cy='287.9' r='3' fill='#f0f9ff'><title>[0, 0, -1, 2, -1]</title></circle>
+<circle cx='477.1' cy='367.6' r='3' fill='#779eb8'><title>[0, 0, 0, -1, 1]</title></circle>
+<circle cx='495.0' cy='343.0' r='3' fill='#779eb8'><title>[0, 0, 0, 0, 0]</title></circle>
+<circle cx='512.9' cy='318.4' r='3' fill='#779eb8'><title>[0, 0, 0, 1, -1]</title></circle>
+<circle cx='477.1' cy='398.1' r='3' fill='#779eb8'><title>[0, 0, 1, -2, 1]</title></circle>
+<circle cx='495.0' cy='373.4' r='3' fill='#779eb8'><title>[0, 0, 1, -1, 0]</title></circle>
+<circle cx='512.9' cy='208.3' r='3' fill='#f0f9ff'><title>[0, 1, -3, 4, -2]</title></circle>
+<circle cx='477.1' cy='287.9' r='3' fill='#779eb8'><title>[0, 1, -2, 1, 0]</title></circle>
+<circle cx='495.0' cy='263.3' r='3' fill='#779eb8'><title>[0, 1, -2, 2, -1]</title></circle>
+<circle cx='512.9' cy='238.7' r='3' fill='#779eb8'><title>[0, 1, -2, 3, -2]</title></circle>
+<circle cx='477.1' cy='318.4' r='3' fill='#779eb8'><title>[0, 1, -1, 0, 0]</title></circle>
+<circle cx='495.0' cy='293.8' r='3' fill='#779eb8'><title>[0, 1, -1, 1, -1]</title></circle>
+<circle cx='512.9' cy='269.1' r='3' fill='#f0f9ff'><title>[0, 1, -1, 2, -2]</title></circle>
+<circle cx='477.1' cy='208.3' r='3' fill='#f0f9ff'><title>[0, 2, -4, 3, -1]</title></circle>
+<circle cx='477.1' cy='238.7' r='3' fill='#779eb8'><title>[0, 2, -3, 2, -1]</title></circle>
+<circle cx='495.0' cy='214.1' r='3' fill='#779eb8'><title>[0, 2, -3, 3, -2]</title></circle>
+<circle cx='477.1' cy='269.1' r='3' fill='#779eb8'><title>[0, 2, -2, 1, -1]</title></circle>
+<circle cx='523.9' cy='481.3' r='3' fill='#779eb8'><title>[1, -3, 3, -3, 2]</title></circle>
+<circle cx='541.8' cy='456.7' r='3' fill='#779eb8'><title>[1, -3, 3, -2, 1]</title></circle>
+<circle cx='559.7' cy='432.1' r='3' fill='#f0f9ff'><title>[1, -3, 3, -1, 0]</title></circle>
+<circle cx='559.7' cy='462.5' r='3' fill='#f0f9ff'><title>[1, -3, 4, -2, 0]</title></circle>
+<circle cx='541.8' cy='377.0' r='3' fill='#f0f9ff'><title>[1, -2, 1, 0, 0]</title></circle>
+<circle cx='559.7' cy='352.4' r='3' fill='#f0f9ff'><title>[1, -2, 1, 1, -1]</title></circle>
+<circle cx='523.9' cy='432.1' r='3' fill='#779eb8'><title>[1, -2, 2, -2, 1]</title></circle>
+<circle cx='541.8' cy='407.5' r='3' fill='#779eb8'><title>[1, -2, 2, -1, 0]</title></circle>
+<circle cx='559.7' cy='382.8' r='3' fill='#f0f9ff'><title>[1, -2, 2, 0, -1]</title></circle>
+<circle cx='523.9' cy='462.5' r='3' fill='#779eb8'><title>[1, -2, 3, -3, 1]</title></circle>
+<circle cx='541.8' cy='437.9' r='3' fill='#779eb8'><title>[1, -2, 3, -2, 0]</title></circle>
+<circle cx='523.9' cy='352.4' r='3' fill='#779eb8'><title>[1, -1, 0, 0, 0]</title></circle>
+<circle cx='541.8' cy='327.8' r='3' fill='#779eb8'><title>[1, -1, 0, 1, -1]</title></circle>
+<circle cx='559.7' cy='303.2' r='3' fill='#f0f9ff'><title>[1, -1, 0, 2, -2]</title></circle>
+<circle cx='506.1' cy='407.5' r='3' fill='#f0f9ff'><title>[1, -1, 1, -2, 1]</title></circle>
+<circle cx='523.9' cy='382.8' r='3' fill='#779eb8'><title>[1, -1, 1, -1, 0]</title></circle>
+<circle cx='541.8' cy='358.2' r='3' fill='#779eb8'><title>[1, -1, 1, 0, -1]</title></circle>
+<circle cx='559.7' cy='333.6' r='3' fill='#f0f9ff'><title>[1, -1, 1, 1, -2]</title></circle>
+<circle cx='523.9' cy='413.3' r='3' fill='#f0f9ff'><title>[1, -1, 2, -2, 0]</title></circle>
+<circle cx='523.9' cy='272.7' r='3' fill='#f0f9ff'><title>[1, 0, -2, 2, -1]</title></circle>
+<circle cx='541.8' cy='248.1' r='3' fill='#779eb8'><title>[1, 0, -2, 3, -2]</title></circle>
+<circle cx='559.7' cy='223.5' r='3' fill='#f0f9ff'><title>[1, 0, -2, 4, -3]</title></circle>
+<circle cx='506.1' cy='327.8' r='3' fill='#f0f9ff'><title>[1, 0, -1, 0, 0]</title></circle>
+<circle cx='523.9' cy='303.2' r='3' fill='#779eb8'><title>[1, 0, -1, 1, -1]</title></circle>
+<circle cx='541.8' cy='278.5' r='3' fill='#779eb8'><title>[1, 0, -1, 2, -2]</title></circle>
+<circle cx='559.7' cy='253.9' r='3' fill='#f0f9ff'><title>[1, 0, -1, 3, -3]</title></circle>
+<circle cx='506.1' cy='358.2' r='3' fill='#f0f9ff'><title>[1, 0, 0, -1, 0]</title></circle>
+<circle cx='523.9' cy='333.6' r='3' fill='#779eb8'><title>[1, 0, 0, 0, -1]</title></circle>
+<circle cx='541.8' cy='309.0' r='3' fill='#f0f9ff'><title>[1, 0, 0, 1, -2]</title></circle>
+<circle cx='523.9' cy='223.5' r='3' fill='#779eb8'><title>[1, 1, -3, 3, -2]</title></circle>
+<circle cx='506.1' cy='278.5' r='3' fill='#f0f9ff'><title>[1, 1, -2, 1, -1]</title></circle>
+<circle cx='523.9' cy='253.9' r='3' fill='#779eb8'><title>[1, 1, -2, 2, -2]</title></circle>
+<circle cx='541.8' cy='229.3' r='3' fill='#779eb8'><title>[1, 1, -2, 3, -3]</title></circle>
+<circle cx='523.9' cy='204.7' r='3' fill='#779eb8'><title>[1, 2, -3, 3, -3]</title></circle>
+<circle cx='570.8' cy='416.9' r='3' fill='#779eb8'><title>[2, -3, 2, -1, 0]</title></circle>
+<circle cx='588.7' cy='392.2' r='3' fill='#779eb8'><title>[2, -3, 2, 0, -1]</title></circle>
+<circle cx='552.9' cy='471.9' r='3' fill='#779eb8'><title>[2, -3, 3, -3, 1]</title></circle>
+<circle cx='570.8' cy='447.3' r='3' fill='#779eb8'><title>[2, -3, 3, -2, 0]</title></circle>
+<circle cx='588.7' cy='422.7' r='3' fill='#779eb8'><title>[2, -3, 3, -1, -1]</title></circle>
+<circle cx='588.7' cy='312.6' r='3' fill='#f0f9ff'><title>[2, -2, 0, 2, -2]</title></circle>
+<circle cx='552.9' cy='392.2' r='3' fill='#779eb8'><title>[2, -2, 1, -1, 0]</title></circle>
+<circle cx='570.8' cy='367.6' r='3' fill='#779eb8'><title>[2, -2, 1, 0, -1]</title></circle>
+<circle cx='588.7' cy='343.0' r='3' fill='#779eb8'><title>[2, -2, 1, 1, -2]</title></circle>
+<circle cx='552.9' cy='422.7' r='3' fill='#779eb8'><title>[2, -2, 2, -2, 0]</title></circle>
+<circle cx='570.8' cy='398.1' r='3' fill='#779eb8'><title>[2, -2, 2, -1, -1]</title></circle>
+<circle cx='588.7' cy='373.4' r='3' fill='#f0f9ff'><title>[2, -2, 2, 0, -2]</title></circle>
+<circle cx='570.8' cy='287.9' r='3' fill='#779eb8'><title>[2, -1, -1, 2, -2]</title></circle>
+<circle cx='588.7' cy='263.3' r='3' fill='#779eb8'><title>[2, -1, -1, 3, -3]</title></circle>
+<circle cx='552.9' cy='343.0' r='3' fill='#779eb8'><title>[2, -1, 0, 0, -1]</title></circle>
+<circle cx='570.8' cy='318.4' r='3' fill='#779eb8'><title>[2, -1, 0, 1, -2]</title></circle>
+<circle cx='588.7' cy='293.8' r='3' fill='#779eb8'><title>[2, -1, 0, 2, -3]</title></circle>
+<circle cx='552.9' cy='263.3' r='3' fill='#779eb8'><title>[2, 0, -2, 2, -2]</title></circle>
+<circle cx='570.8' cy='238.7' r='3' fill='#779eb8'><title>[2, 0, -2, 3, -3]</title></circle>
+<circle cx='552.9' cy='293.8' r='3' fill='#779eb8'><title>[2, 0, -1, 1, -2]</title></circle>
+<circle cx='570.8' cy='269.1' r='3' fill='#779eb8'><title>[2, 0, -1, 2, -3]</title></circle>
+<circle cx='552.9' cy='214.1' r='3' fill='#779eb8'><title>[2, 1, -3, 3, -3]</title></circle>
+<circle cx='599.7' cy='377.0' r='3' fill='#f0f9ff'><title>[3, -3, 1, 0, -1]</title></circle>
+<circle cx='617.6' cy='352.4' r='3' fill='#779eb8'><title>[3, -3, 1, 1, -2]</title></circle>
+<circle cx='635.5' cy='327.8' r='3' fill='#f0f9ff'><title>[3, -3, 1, 2, -3]</title></circle>
+<circle cx='599.7' cy='407.5' r='3' fill='#779eb8'><title>[3, -3, 2, -1, -1]</title></circle>
+<circle cx='617.6' cy='382.8' r='3' fill='#779eb8'><title>[3, -3, 2, 0, -2]</title></circle>
+<circle cx='635.5' cy='358.2' r='3' fill='#f0f9ff'><title>[3, -3, 2, 1, -3]</title></circle>
+<circle cx='599.7' cy='437.9' r='3' fill='#779eb8'><title>[3, -3, 3, -2, -1]</title></circle>
+<circle cx='617.6' cy='413.3' r='3' fill='#f0f9ff'><title>[3, -3, 3, -1, -2]</title></circle>
+<circle cx='617.6' cy='272.7' r='3' fill='#f0f9ff'><title>[3, -2, -1, 3, -3]</title></circle>
+<circle cx='599.7' cy='327.8' r='3' fill='#779eb8'><title>[3, -2, 0, 1, -2]</title></circle>
+<circle cx='617.6' cy='303.2' r='3' fill='#779eb8'><title>[3, -2, 0, 2, -3]</title></circle>
+<circle cx='599.7' cy='358.2' r='3' fill='#779eb8'><title>[3, -2, 1, 0, -2]</title></circle>
+<circle cx='617.6' cy='333.6' r='3' fill='#779eb8'><title>[3, -2, 1, 1, -3]</title></circle>
+<circle cx='599.7' cy='248.1' r='3' fill='#779eb8'><title>[3, -1, -2, 3, -3]</title></circle>
+<circle cx='599.7' cy='278.5' r='3' fill='#779eb8'><title>[3, -1, -1, 2, -3]</title></circle>
+<circle cx='599.7' cy='309.0' r='3' fill='#f0f9ff'><title>[3, -1, 0, 1, -3]</title></circle>
+<circle cx='628.7' cy='367.6' r='3' fill='#779eb8'><title>[4, -3, 1, 0, -2]</title></circle>
+<circle cx='628.7' cy='318.4' r='3' fill='#779eb8'><title>[4, -2, 0, 1, -3]</title></circle>
+<g transform='translate(523.9 413.3)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<g transform='translate(401.3 244.5)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<g transform='translate(430.3 413.3)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<text x='495' y='526' font-size='23' fill='white' font-weight='700' text-anchor='middle'>Input 1   ·   177 sites</text>
+<text x='411' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>A</text>
+<g transform='translate(434.0 554.0)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='483' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>B</text>
+<g transform='translate(506.0 554.0)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<text x='555' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>C</text>
+<g transform='translate(578.0 554.0)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<circle cx='815' cy='343' r='144' fill='none' stroke='#506b83' stroke-width='1.5'/>
+<circle cx='681.3' cy='367.6' r='3' fill='#f0f9ff'><title>[-4, 2, 0, -1, 3]</title></circle>
+<circle cx='681.3' cy='318.4' r='3' fill='#f0f9ff'><title>[-4, 3, -1, 0, 2]</title></circle>
+<circle cx='710.3' cy='407.5' r='3' fill='#779eb8'><title>[-3, 1, 1, -2, 3]</title></circle>
+<circle cx='710.3' cy='437.9' r='3' fill='#f0f9ff'><title>[-3, 1, 2, -3, 3]</title></circle>
+<circle cx='692.4' cy='352.4' r='3' fill='#779eb8'><title>[-3, 2, -1, -1, 3]</title></circle>
+<circle cx='710.3' cy='327.8' r='3' fill='#779eb8'><title>[-3, 2, -1, 0, 2]</title></circle>
+<circle cx='692.4' cy='382.8' r='3' fill='#779eb8'><title>[-3, 2, 0, -2, 3]</title></circle>
+<circle cx='710.3' cy='358.2' r='3' fill='#779eb8'><title>[-3, 2, 0, -1, 2]</title></circle>
+<circle cx='710.3' cy='248.1' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 2, 1]</title></circle>
+<circle cx='674.5' cy='327.8' r='3' fill='#779eb8'><title>[-3, 3, -2, -1, 3]</title></circle>
+<circle cx='692.4' cy='303.2' r='3' fill='#779eb8'><title>[-3, 3, -2, 0, 2]</title></circle>
+<circle cx='710.3' cy='278.5' r='3' fill='#779eb8'><title>[-3, 3, -2, 1, 1]</title></circle>
+<circle cx='674.5' cy='358.2' r='3' fill='#779eb8'><title>[-3, 3, -1, -2, 3]</title></circle>
+<circle cx='692.4' cy='333.6' r='3' fill='#779eb8'><title>[-3, 3, -1, -1, 2]</title></circle>
+<circle cx='757.1' cy='471.9' r='3' fill='#f0f9ff'><title>[-2, -1, 3, -3, 3]</title></circle>
+<circle cx='721.3' cy='441.5' r='3' fill='#f0f9ff'><title>[-2, 0, 1, -3, 4]</title></circle>
+<circle cx='739.2' cy='416.9' r='3' fill='#779eb8'><title>[-2, 0, 1, -2, 3]</title></circle>
+<circle cx='757.1' cy='392.2' r='3' fill='#f0f9ff'><title>[-2, 0, 1, -1, 2]</title></circle>
+<circle cx='739.2' cy='447.3' r='3' fill='#779eb8'><title>[-2, 0, 2, -3, 3]</title></circle>
+<circle cx='757.1' cy='422.7' r='3' fill='#f0f9ff'><title>[-2, 0, 2, -2, 2]</title></circle>
+<circle cx='721.3' cy='392.2' r='3' fill='#779eb8'><title>[-2, 1, 0, -2, 3]</title></circle>
+<circle cx='739.2' cy='367.6' r='3' fill='#779eb8'><title>[-2, 1, 0, -1, 2]</title></circle>
+<circle cx='757.1' cy='343.0' r='3' fill='#f0f9ff'><title>[-2, 1, 0, 0, 1]</title></circle>
+<circle cx='721.3' cy='422.7' r='3' fill='#779eb8'><title>[-2, 1, 1, -3, 3]</title></circle>
+<circle cx='739.2' cy='398.1' r='3' fill='#779eb8'><title>[-2, 1, 1, -2, 2]</title></circle>
+<circle cx='721.3' cy='312.6' r='3' fill='#779eb8'><title>[-2, 2, -2, 0, 2]</title></circle>
+<circle cx='739.2' cy='287.9' r='3' fill='#779eb8'><title>[-2, 2, -2, 1, 1]</title></circle>
+<circle cx='757.1' cy='263.3' r='3' fill='#f0f9ff'><title>[-2, 2, -2, 2, 0]</title></circle>
+<circle cx='703.4' cy='367.6' r='3' fill='#f0f9ff'><title>[-2, 2, -1, -2, 3]</title></circle>
+<circle cx='721.3' cy='343.0' r='3' fill='#779eb8'><title>[-2, 2, -1, -1, 2]</title></circle>
+<circle cx='739.2' cy='318.4' r='3' fill='#779eb8'><title>[-2, 2, -1, 0, 1]</title></circle>
+<circle cx='757.1' cy='293.8' r='3' fill='#f0f9ff'><title>[-2, 2, -1, 1, 0]</title></circle>
+<circle cx='721.3' cy='373.4' r='3' fill='#779eb8'><title>[-2, 2, 0, -2, 2]</title></circle>
+<circle cx='721.3' cy='263.3' r='3' fill='#779eb8'><title>[-2, 3, -3, 1, 1]</title></circle>
+<circle cx='739.2' cy='238.7' r='3' fill='#779eb8'><title>[-2, 3, -3, 2, 0]</title></circle>
+<circle cx='757.1' cy='214.1' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 3, -1]</title></circle>
+<circle cx='703.4' cy='318.4' r='3' fill='#f0f9ff'><title>[-2, 3, -2, -1, 2]</title></circle>
+<circle cx='721.3' cy='293.8' r='3' fill='#779eb8'><title>[-2, 3, -2, 0, 1]</title></circle>
+<circle cx='739.2' cy='269.1' r='3' fill='#779eb8'><title>[-2, 3, -2, 1, 0]</title></circle>
+<circle cx='721.3' cy='244.5' r='3' fill='#f0f9ff'><title>[-2, 4, -3, 1, 0]</title></circle>
+<circle cx='786.1' cy='481.3' r='3' fill='#f0f9ff'><title>[-1, -2, 3, -3, 3]</title></circle>
+<circle cx='768.2' cy='456.7' r='3' fill='#779eb8'><title>[-1, -1, 2, -3, 3]</title></circle>
+<circle cx='786.1' cy='432.1' r='3' fill='#779eb8'><title>[-1, -1, 2, -2, 2]</title></circle>
+<circle cx='786.1' cy='462.5' r='3' fill='#779eb8'><title>[-1, -1, 3, -3, 2]</title></circle>
+<circle cx='768.2' cy='377.0' r='3' fill='#779eb8'><title>[-1, 0, 0, -1, 2]</title></circle>
+<circle cx='786.1' cy='352.4' r='3' fill='#779eb8'><title>[-1, 0, 0, 0, 1]</title></circle>
+<circle cx='750.3' cy='432.1' r='3' fill='#779eb8'><title>[-1, 0, 1, -3, 3]</title></circle>
+<circle cx='768.2' cy='407.5' r='3' fill='#779eb8'><title>[-1, 0, 1, -2, 2]</title></circle>
+<circle cx='786.1' cy='382.8' r='3' fill='#779eb8'><title>[-1, 0, 1, -1, 1]</title></circle>
+<circle cx='750.3' cy='462.5' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -4, 3]</title></circle>
+<circle cx='768.2' cy='437.9' r='3' fill='#779eb8'><title>[-1, 0, 2, -3, 2]</title></circle>
+<circle cx='750.3' cy='352.4' r='3' fill='#f0f9ff'><title>[-1, 1, -1, -1, 2]</title></circle>
+<circle cx='768.2' cy='327.8' r='3' fill='#779eb8'><title>[-1, 1, -1, 0, 1]</title></circle>
+<circle cx='786.1' cy='303.2' r='3' fill='#779eb8'><title>[-1, 1, -1, 1, 0]</title></circle>
+<circle cx='750.3' cy='382.8' r='3' fill='#779eb8'><title>[-1, 1, 0, -2, 2]</title></circle>
+<circle cx='768.2' cy='358.2' r='3' fill='#779eb8'><title>[-1, 1, 0, -1, 1]</title></circle>
+<circle cx='786.1' cy='333.6' r='3' fill='#779eb8'><title>[-1, 1, 0, 0, 0]</title></circle>
+<circle cx='768.2' cy='248.1' r='3' fill='#779eb8'><title>[-1, 2, -3, 2, 0]</title></circle>
+<circle cx='786.1' cy='223.5' r='3' fill='#779eb8'><title>[-1, 2, -3, 3, -1]</title></circle>
+<circle cx='750.3' cy='303.2' r='3' fill='#779eb8'><title>[-1, 2, -2, 0, 1]</title></circle>
+<circle cx='768.2' cy='278.5' r='3' fill='#779eb8'><title>[-1, 2, -2, 1, 0]</title></circle>
+<circle cx='786.1' cy='253.9' r='3' fill='#779eb8'><title>[-1, 2, -2, 2, -1]</title></circle>
+<circle cx='750.3' cy='333.6' r='3' fill='#f0f9ff'><title>[-1, 2, -1, -1, 1]</title></circle>
+<circle cx='768.2' cy='309.0' r='3' fill='#779eb8'><title>[-1, 2, -1, 0, 0]</title></circle>
+<circle cx='750.3' cy='223.5' r='3' fill='#f0f9ff'><title>[-1, 3, -4, 2, 0]</title></circle>
+<circle cx='750.3' cy='253.9' r='3' fill='#779eb8'><title>[-1, 3, -3, 1, 0]</title></circle>
+<circle cx='768.2' cy='229.3' r='3' fill='#779eb8'><title>[-1, 3, -3, 2, -1]</title></circle>
+<circle cx='786.1' cy='204.7' r='3' fill='#f0f9ff'><title>[-1, 3, -3, 3, -2]</title></circle>
+<circle cx='832.9' cy='416.9' r='3' fill='#f0f9ff'><title>[0, -2, 2, -1, 1]</title></circle>
+<circle cx='815.0' cy='471.9' r='3' fill='#779eb8'><title>[0, -2, 3, -3, 2]</title></circle>
+<circle cx='832.9' cy='447.3' r='3' fill='#779eb8'><title>[0, -2, 3, -2, 1]</title></circle>
+<circle cx='797.1' cy='416.9' r='3' fill='#779eb8'><title>[0, -1, 1, -2, 2]</title></circle>
+<circle cx='815.0' cy='392.2' r='3' fill='#779eb8'><title>[0, -1, 1, -1, 1]</title></circle>
+<circle cx='832.9' cy='367.6' r='3' fill='#779eb8'><title>[0, -1, 1, 0, 0]</title></circle>
+<circle cx='797.1' cy='447.3' r='3' fill='#779eb8'><title>[0, -1, 2, -3, 2]</title></circle>
+<circle cx='815.0' cy='422.7' r='3' fill='#779eb8'><title>[0, -1, 2, -2, 1]</title></circle>
+<circle cx='832.9' cy='398.1' r='3' fill='#f0f9ff'><title>[0, -1, 2, -1, 0]</title></circle>
+<circle cx='797.1' cy='477.7' r='3' fill='#f0f9ff'><title>[0, -1, 3, -4, 2]</title></circle>
+<circle cx='815.0' cy='312.6' r='3' fill='#779eb8'><title>[0, 0, -1, 1, 0]</title></circle>
+<circle cx='832.9' cy='287.9' r='3' fill='#f0f9ff'><title>[0, 0, -1, 2, -1]</title></circle>
+<circle cx='797.1' cy='367.6' r='3' fill='#779eb8'><title>[0, 0, 0, -1, 1]</title></circle>
+<circle cx='815.0' cy='343.0' r='3' fill='#779eb8'><title>[0, 0, 0, 0, 0]</title></circle>
+<circle cx='832.9' cy='318.4' r='3' fill='#779eb8'><title>[0, 0, 0, 1, -1]</title></circle>
+<circle cx='797.1' cy='398.1' r='3' fill='#779eb8'><title>[0, 0, 1, -2, 1]</title></circle>
+<circle cx='815.0' cy='373.4' r='3' fill='#779eb8'><title>[0, 0, 1, -1, 0]</title></circle>
+<circle cx='797.1' cy='287.9' r='3' fill='#779eb8'><title>[0, 1, -2, 1, 0]</title></circle>
+<circle cx='815.0' cy='263.3' r='3' fill='#779eb8'><title>[0, 1, -2, 2, -1]</title></circle>
+<circle cx='832.9' cy='238.7' r='3' fill='#779eb8'><title>[0, 1, -2, 3, -2]</title></circle>
+<circle cx='797.1' cy='318.4' r='3' fill='#779eb8'><title>[0, 1, -1, 0, 0]</title></circle>
+<circle cx='815.0' cy='293.8' r='3' fill='#779eb8'><title>[0, 1, -1, 1, -1]</title></circle>
+<circle cx='832.9' cy='269.1' r='3' fill='#f0f9ff'><title>[0, 1, -1, 2, -2]</title></circle>
+<circle cx='797.1' cy='208.3' r='3' fill='#f0f9ff'><title>[0, 2, -4, 3, -1]</title></circle>
+<circle cx='797.1' cy='238.7' r='3' fill='#779eb8'><title>[0, 2, -3, 2, -1]</title></circle>
+<circle cx='815.0' cy='214.1' r='3' fill='#779eb8'><title>[0, 2, -3, 3, -2]</title></circle>
+<circle cx='797.1' cy='269.1' r='3' fill='#779eb8'><title>[0, 2, -2, 1, -1]</title></circle>
+<circle cx='843.9' cy='481.3' r='3' fill='#779eb8'><title>[1, -3, 3, -3, 2]</title></circle>
+<circle cx='861.8' cy='456.7' r='3' fill='#779eb8'><title>[1, -3, 3, -2, 1]</title></circle>
+<circle cx='879.7' cy='432.1' r='3' fill='#f0f9ff'><title>[1, -3, 3, -1, 0]</title></circle>
+<circle cx='861.8' cy='377.0' r='3' fill='#f0f9ff'><title>[1, -2, 1, 0, 0]</title></circle>
+<circle cx='826.1' cy='456.7' r='3' fill='#f0f9ff'><title>[1, -2, 2, -3, 2]</title></circle>
+<circle cx='843.9' cy='432.1' r='3' fill='#779eb8'><title>[1, -2, 2, -2, 1]</title></circle>
+<circle cx='861.8' cy='407.5' r='3' fill='#779eb8'><title>[1, -2, 2, -1, 0]</title></circle>
+<circle cx='879.7' cy='382.8' r='3' fill='#f0f9ff'><title>[1, -2, 2, 0, -1]</title></circle>
+<circle cx='843.9' cy='462.5' r='3' fill='#779eb8'><title>[1, -2, 3, -3, 1]</title></circle>
+<circle cx='861.8' cy='437.9' r='3' fill='#779eb8'><title>[1, -2, 3, -2, 0]</title></circle>
+<circle cx='843.9' cy='352.4' r='3' fill='#779eb8'><title>[1, -1, 0, 0, 0]</title></circle>
+<circle cx='861.8' cy='327.8' r='3' fill='#779eb8'><title>[1, -1, 0, 1, -1]</title></circle>
+<circle cx='879.7' cy='303.2' r='3' fill='#f0f9ff'><title>[1, -1, 0, 2, -2]</title></circle>
+<circle cx='826.1' cy='407.5' r='3' fill='#f0f9ff'><title>[1, -1, 1, -2, 1]</title></circle>
+<circle cx='843.9' cy='382.8' r='3' fill='#779eb8'><title>[1, -1, 1, -1, 0]</title></circle>
+<circle cx='861.8' cy='358.2' r='3' fill='#779eb8'><title>[1, -1, 1, 0, -1]</title></circle>
+<circle cx='843.9' cy='413.3' r='3' fill='#f0f9ff'><title>[1, -1, 2, -2, 0]</title></circle>
+<circle cx='843.9' cy='272.7' r='3' fill='#f0f9ff'><title>[1, 0, -2, 2, -1]</title></circle>
+<circle cx='861.8' cy='248.1' r='3' fill='#779eb8'><title>[1, 0, -2, 3, -2]</title></circle>
+<circle cx='826.1' cy='327.8' r='3' fill='#f0f9ff'><title>[1, 0, -1, 0, 0]</title></circle>
+<circle cx='843.9' cy='303.2' r='3' fill='#779eb8'><title>[1, 0, -1, 1, -1]</title></circle>
+<circle cx='861.8' cy='278.5' r='3' fill='#779eb8'><title>[1, 0, -1, 2, -2]</title></circle>
+<circle cx='879.7' cy='253.9' r='3' fill='#f0f9ff'><title>[1, 0, -1, 3, -3]</title></circle>
+<circle cx='826.1' cy='358.2' r='3' fill='#f0f9ff'><title>[1, 0, 0, -1, 0]</title></circle>
+<circle cx='843.9' cy='333.6' r='3' fill='#779eb8'><title>[1, 0, 0, 0, -1]</title></circle>
+<circle cx='861.8' cy='309.0' r='3' fill='#f0f9ff'><title>[1, 0, 0, 1, -2]</title></circle>
+<circle cx='843.9' cy='223.5' r='3' fill='#779eb8'><title>[1, 1, -3, 3, -2]</title></circle>
+<circle cx='826.1' cy='278.5' r='3' fill='#f0f9ff'><title>[1, 1, -2, 1, -1]</title></circle>
+<circle cx='843.9' cy='253.9' r='3' fill='#779eb8'><title>[1, 1, -2, 2, -2]</title></circle>
+<circle cx='861.8' cy='229.3' r='3' fill='#779eb8'><title>[1, 1, -2, 3, -3]</title></circle>
+<circle cx='826.1' cy='229.3' r='3' fill='#f0f9ff'><title>[1, 2, -3, 2, -2]</title></circle>
+<circle cx='843.9' cy='204.7' r='3' fill='#779eb8'><title>[1, 2, -3, 3, -3]</title></circle>
+<circle cx='890.8' cy='416.9' r='3' fill='#779eb8'><title>[2, -3, 2, -1, 0]</title></circle>
+<circle cx='908.7' cy='392.2' r='3' fill='#779eb8'><title>[2, -3, 2, 0, -1]</title></circle>
+<circle cx='872.9' cy='471.9' r='3' fill='#779eb8'><title>[2, -3, 3, -3, 1]</title></circle>
+<circle cx='890.8' cy='447.3' r='3' fill='#779eb8'><title>[2, -3, 3, -2, 0]</title></circle>
+<circle cx='908.7' cy='422.7' r='3' fill='#779eb8'><title>[2, -3, 3, -1, -1]</title></circle>
+<circle cx='908.7' cy='312.6' r='3' fill='#f0f9ff'><title>[2, -2, 0, 2, -2]</title></circle>
+<circle cx='872.9' cy='392.2' r='3' fill='#779eb8'><title>[2, -2, 1, -1, 0]</title></circle>
+<circle cx='890.8' cy='367.6' r='3' fill='#779eb8'><title>[2, -2, 1, 0, -1]</title></circle>
+<circle cx='908.7' cy='343.0' r='3' fill='#779eb8'><title>[2, -2, 1, 1, -2]</title></circle>
+<circle cx='872.9' cy='422.7' r='3' fill='#779eb8'><title>[2, -2, 2, -2, 0]</title></circle>
+<circle cx='890.8' cy='398.1' r='3' fill='#779eb8'><title>[2, -2, 2, -1, -1]</title></circle>
+<circle cx='908.7' cy='373.4' r='3' fill='#f0f9ff'><title>[2, -2, 2, 0, -2]</title></circle>
+<circle cx='872.9' cy='312.6' r='3' fill='#f0f9ff'><title>[2, -1, -1, 1, -1]</title></circle>
+<circle cx='890.8' cy='287.9' r='3' fill='#779eb8'><title>[2, -1, -1, 2, -2]</title></circle>
+<circle cx='908.7' cy='263.3' r='3' fill='#779eb8'><title>[2, -1, -1, 3, -3]</title></circle>
+<circle cx='872.9' cy='343.0' r='3' fill='#779eb8'><title>[2, -1, 0, 0, -1]</title></circle>
+<circle cx='890.8' cy='318.4' r='3' fill='#779eb8'><title>[2, -1, 0, 1, -2]</title></circle>
+<circle cx='908.7' cy='293.8' r='3' fill='#779eb8'><title>[2, -1, 0, 2, -3]</title></circle>
+<circle cx='872.9' cy='373.4' r='3' fill='#f0f9ff'><title>[2, -1, 1, -1, -1]</title></circle>
+<circle cx='872.9' cy='263.3' r='3' fill='#779eb8'><title>[2, 0, -2, 2, -2]</title></circle>
+<circle cx='890.8' cy='238.7' r='3' fill='#779eb8'><title>[2, 0, -2, 3, -3]</title></circle>
+<circle cx='872.9' cy='293.8' r='3' fill='#779eb8'><title>[2, 0, -1, 1, -2]</title></circle>
+<circle cx='890.8' cy='269.1' r='3' fill='#779eb8'><title>[2, 0, -1, 2, -3]</title></circle>
+<circle cx='872.9' cy='214.1' r='3' fill='#779eb8'><title>[2, 1, -3, 3, -3]</title></circle>
+<circle cx='919.7' cy='377.0' r='3' fill='#f0f9ff'><title>[3, -3, 1, 0, -1]</title></circle>
+<circle cx='937.6' cy='352.4' r='3' fill='#779eb8'><title>[3, -3, 1, 1, -2]</title></circle>
+<circle cx='955.5' cy='327.8' r='3' fill='#f0f9ff'><title>[3, -3, 1, 2, -3]</title></circle>
+<circle cx='901.8' cy='432.1' r='3' fill='#f0f9ff'><title>[3, -3, 2, -2, 0]</title></circle>
+<circle cx='919.7' cy='407.5' r='3' fill='#779eb8'><title>[3, -3, 2, -1, -1]</title></circle>
+<circle cx='937.6' cy='382.8' r='3' fill='#779eb8'><title>[3, -3, 2, 0, -2]</title></circle>
+<circle cx='955.5' cy='358.2' r='3' fill='#f0f9ff'><title>[3, -3, 2, 1, -3]</title></circle>
+<circle cx='919.7' cy='437.9' r='3' fill='#779eb8'><title>[3, -3, 3, -2, -1]</title></circle>
+<circle cx='937.6' cy='413.3' r='3' fill='#f0f9ff'><title>[3, -3, 3, -1, -2]</title></circle>
+<circle cx='937.6' cy='272.7' r='3' fill='#f0f9ff'><title>[3, -2, -1, 3, -3]</title></circle>
+<circle cx='919.7' cy='327.8' r='3' fill='#779eb8'><title>[3, -2, 0, 1, -2]</title></circle>
+<circle cx='937.6' cy='303.2' r='3' fill='#779eb8'><title>[3, -2, 0, 2, -3]</title></circle>
+<circle cx='901.8' cy='382.8' r='3' fill='#f0f9ff'><title>[3, -2, 1, -1, -1]</title></circle>
+<circle cx='919.7' cy='358.2' r='3' fill='#779eb8'><title>[3, -2, 1, 0, -2]</title></circle>
+<circle cx='937.6' cy='333.6' r='3' fill='#779eb8'><title>[3, -2, 1, 1, -3]</title></circle>
+<circle cx='919.7' cy='248.1' r='3' fill='#779eb8'><title>[3, -1, -2, 3, -3]</title></circle>
+<circle cx='901.8' cy='303.2' r='3' fill='#f0f9ff'><title>[3, -1, -1, 1, -2]</title></circle>
+<circle cx='919.7' cy='278.5' r='3' fill='#779eb8'><title>[3, -1, -1, 2, -3]</title></circle>
+<circle cx='919.7' cy='309.0' r='3' fill='#f0f9ff'><title>[3, -1, 0, 1, -3]</title></circle>
+<circle cx='901.8' cy='253.9' r='3' fill='#f0f9ff'><title>[3, 0, -2, 2, -3]</title></circle>
+<circle cx='948.7' cy='367.6' r='3' fill='#779eb8'><title>[4, -3, 1, 0, -2]</title></circle>
+<circle cx='948.7' cy='318.4' r='3' fill='#779eb8'><title>[4, -2, 0, 1, -3]</title></circle>
+<g transform='translate(843.9 413.3)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<g transform='translate(721.3 244.5)'><title>B · occupied</title><g fill='#75ead8' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<g transform='translate(750.3 413.3)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<text x='815' y='526' font-size='23' fill='white' font-weight='700' text-anchor='middle'>Input 2   ·   173 sites</text>
+<text x='731' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>A</text>
+<g transform='translate(754.0 554.0)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='803' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>B</text>
+<g transform='translate(826.0 554.0)'><title>B · occupied</title><g fill='#75ead8' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<text x='875' y='561' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>C</text>
+<g transform='translate(898.0 554.0)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<circle cx='175' cy='752' r='144' fill='none' stroke='#506b83' stroke-width='1.5'/>
+<circle cx='70.3' cy='816.5' r='3' fill='#779eb8'><title>[-3, 1, 1, -2, 3]</title></circle>
+<circle cx='70.3' cy='846.9' r='3' fill='#f0f9ff'><title>[-3, 1, 2, -3, 3]</title></circle>
+<circle cx='52.4' cy='761.4' r='3' fill='#779eb8'><title>[-3, 2, -1, -1, 3]</title></circle>
+<circle cx='70.3' cy='736.8' r='3' fill='#779eb8'><title>[-3, 2, -1, 0, 2]</title></circle>
+<circle cx='52.4' cy='791.8' r='3' fill='#779eb8'><title>[-3, 2, 0, -2, 3]</title></circle>
+<circle cx='70.3' cy='767.2' r='3' fill='#779eb8'><title>[-3, 2, 0, -1, 2]</title></circle>
+<circle cx='52.4' cy='822.3' r='3' fill='#f0f9ff'><title>[-3, 2, 1, -3, 3]</title></circle>
+<circle cx='52.4' cy='681.7' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 1, 2]</title></circle>
+<circle cx='70.3' cy='657.1' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 2, 1]</title></circle>
+<circle cx='34.5' cy='736.8' r='3' fill='#779eb8'><title>[-3, 3, -2, -1, 3]</title></circle>
+<circle cx='52.4' cy='712.2' r='3' fill='#779eb8'><title>[-3, 3, -2, 0, 2]</title></circle>
+<circle cx='70.3' cy='687.5' r='3' fill='#779eb8'><title>[-3, 3, -2, 1, 1]</title></circle>
+<circle cx='34.5' cy='767.2' r='3' fill='#779eb8'><title>[-3, 3, -1, -2, 3]</title></circle>
+<circle cx='52.4' cy='742.6' r='3' fill='#779eb8'><title>[-3, 3, -1, -1, 2]</title></circle>
+<circle cx='117.1' cy='880.9' r='3' fill='#f0f9ff'><title>[-2, -1, 3, -3, 3]</title></circle>
+<circle cx='99.2' cy='825.9' r='3' fill='#779eb8'><title>[-2, 0, 1, -2, 3]</title></circle>
+<circle cx='99.2' cy='856.3' r='3' fill='#779eb8'><title>[-2, 0, 2, -3, 3]</title></circle>
+<circle cx='117.1' cy='831.7' r='3' fill='#f0f9ff'><title>[-2, 0, 2, -2, 2]</title></circle>
+<circle cx='81.3' cy='801.2' r='3' fill='#779eb8'><title>[-2, 1, 0, -2, 3]</title></circle>
+<circle cx='99.2' cy='776.6' r='3' fill='#779eb8'><title>[-2, 1, 0, -1, 2]</title></circle>
+<circle cx='117.1' cy='752.0' r='3' fill='#f0f9ff'><title>[-2, 1, 0, 0, 1]</title></circle>
+<circle cx='81.3' cy='831.7' r='3' fill='#779eb8'><title>[-2, 1, 1, -3, 3]</title></circle>
+<circle cx='99.2' cy='807.1' r='3' fill='#779eb8'><title>[-2, 1, 1, -2, 2]</title></circle>
+<circle cx='81.3' cy='721.6' r='3' fill='#779eb8'><title>[-2, 2, -2, 0, 2]</title></circle>
+<circle cx='99.2' cy='696.9' r='3' fill='#779eb8'><title>[-2, 2, -2, 1, 1]</title></circle>
+<circle cx='117.1' cy='672.3' r='3' fill='#f0f9ff'><title>[-2, 2, -2, 2, 0]</title></circle>
+<circle cx='63.4' cy='776.6' r='3' fill='#f0f9ff'><title>[-2, 2, -1, -2, 3]</title></circle>
+<circle cx='81.3' cy='752.0' r='3' fill='#779eb8'><title>[-2, 2, -1, -1, 2]</title></circle>
+<circle cx='99.2' cy='727.4' r='3' fill='#779eb8'><title>[-2, 2, -1, 0, 1]</title></circle>
+<circle cx='63.4' cy='807.1' r='3' fill='#f0f9ff'><title>[-2, 2, 0, -3, 3]</title></circle>
+<circle cx='81.3' cy='782.4' r='3' fill='#779eb8'><title>[-2, 2, 0, -2, 2]</title></circle>
+<circle cx='63.4' cy='696.9' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 0, 2]</title></circle>
+<circle cx='81.3' cy='672.3' r='3' fill='#779eb8'><title>[-2, 3, -3, 1, 1]</title></circle>
+<circle cx='99.2' cy='647.7' r='3' fill='#779eb8'><title>[-2, 3, -3, 2, 0]</title></circle>
+<circle cx='117.1' cy='623.1' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 3, -1]</title></circle>
+<circle cx='63.4' cy='727.4' r='3' fill='#f0f9ff'><title>[-2, 3, -2, -1, 2]</title></circle>
+<circle cx='81.3' cy='702.8' r='3' fill='#779eb8'><title>[-2, 3, -2, 0, 1]</title></circle>
+<circle cx='99.2' cy='678.1' r='3' fill='#779eb8'><title>[-2, 3, -2, 1, 0]</title></circle>
+<circle cx='146.1' cy='890.3' r='3' fill='#f0f9ff'><title>[-1, -2, 3, -3, 3]</title></circle>
+<circle cx='128.2' cy='865.7' r='3' fill='#779eb8'><title>[-1, -1, 2, -3, 3]</title></circle>
+<circle cx='146.1' cy='841.1' r='3' fill='#779eb8'><title>[-1, -1, 2, -2, 2]</title></circle>
+<circle cx='146.1' cy='871.5' r='3' fill='#779eb8'><title>[-1, -1, 3, -3, 2]</title></circle>
+<circle cx='128.2' cy='786.0' r='3' fill='#779eb8'><title>[-1, 0, 0, -1, 2]</title></circle>
+<circle cx='146.1' cy='761.4' r='3' fill='#779eb8'><title>[-1, 0, 0, 0, 1]</title></circle>
+<circle cx='110.3' cy='841.1' r='3' fill='#779eb8'><title>[-1, 0, 1, -3, 3]</title></circle>
+<circle cx='128.2' cy='816.5' r='3' fill='#779eb8'><title>[-1, 0, 1, -2, 2]</title></circle>
+<circle cx='146.1' cy='791.8' r='3' fill='#779eb8'><title>[-1, 0, 1, -1, 1]</title></circle>
+<circle cx='110.3' cy='871.5' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -4, 3]</title></circle>
+<circle cx='128.2' cy='846.9' r='3' fill='#779eb8'><title>[-1, 0, 2, -3, 2]</title></circle>
+<circle cx='110.3' cy='761.4' r='3' fill='#f0f9ff'><title>[-1, 1, -1, -1, 2]</title></circle>
+<circle cx='128.2' cy='736.8' r='3' fill='#779eb8'><title>[-1, 1, -1, 0, 1]</title></circle>
+<circle cx='146.1' cy='712.2' r='3' fill='#779eb8'><title>[-1, 1, -1, 1, 0]</title></circle>
+<circle cx='110.3' cy='791.8' r='3' fill='#779eb8'><title>[-1, 1, 0, -2, 2]</title></circle>
+<circle cx='128.2' cy='767.2' r='3' fill='#779eb8'><title>[-1, 1, 0, -1, 1]</title></circle>
+<circle cx='146.1' cy='742.6' r='3' fill='#779eb8'><title>[-1, 1, 0, 0, 0]</title></circle>
+<circle cx='128.2' cy='657.1' r='3' fill='#779eb8'><title>[-1, 2, -3, 2, 0]</title></circle>
+<circle cx='146.1' cy='632.5' r='3' fill='#779eb8'><title>[-1, 2, -3, 3, -1]</title></circle>
+<circle cx='110.3' cy='712.2' r='3' fill='#779eb8'><title>[-1, 2, -2, 0, 1]</title></circle>
+<circle cx='128.2' cy='687.5' r='3' fill='#779eb8'><title>[-1, 2, -2, 1, 0]</title></circle>
+<circle cx='146.1' cy='662.9' r='3' fill='#779eb8'><title>[-1, 2, -2, 2, -1]</title></circle>
+<circle cx='110.3' cy='742.6' r='3' fill='#f0f9ff'><title>[-1, 2, -1, -1, 1]</title></circle>
+<circle cx='128.2' cy='718.0' r='3' fill='#779eb8'><title>[-1, 2, -1, 0, 0]</title></circle>
+<circle cx='110.3' cy='632.5' r='3' fill='#f0f9ff'><title>[-1, 3, -4, 2, 0]</title></circle>
+<circle cx='110.3' cy='662.9' r='3' fill='#779eb8'><title>[-1, 3, -3, 1, 0]</title></circle>
+<circle cx='128.2' cy='638.3' r='3' fill='#779eb8'><title>[-1, 3, -3, 2, -1]</title></circle>
+<circle cx='146.1' cy='613.7' r='3' fill='#f0f9ff'><title>[-1, 3, -3, 3, -2]</title></circle>
+<circle cx='175.0' cy='850.5' r='3' fill='#f0f9ff'><title>[0, -2, 2, -2, 2]</title></circle>
+<circle cx='175.0' cy='880.9' r='3' fill='#779eb8'><title>[0, -2, 3, -3, 2]</title></circle>
+<circle cx='192.9' cy='856.3' r='3' fill='#779eb8'><title>[0, -2, 3, -2, 1]</title></circle>
+<circle cx='157.1' cy='825.9' r='3' fill='#779eb8'><title>[0, -1, 1, -2, 2]</title></circle>
+<circle cx='175.0' cy='801.2' r='3' fill='#779eb8'><title>[0, -1, 1, -1, 1]</title></circle>
+<circle cx='192.9' cy='776.6' r='3' fill='#779eb8'><title>[0, -1, 1, 0, 0]</title></circle>
+<circle cx='139.2' cy='880.9' r='3' fill='#f0f9ff'><title>[0, -1, 2, -4, 3]</title></circle>
+<circle cx='157.1' cy='856.3' r='3' fill='#779eb8'><title>[0, -1, 2, -3, 2]</title></circle>
+<circle cx='175.0' cy='831.7' r='3' fill='#779eb8'><title>[0, -1, 2, -2, 1]</title></circle>
+<circle cx='192.9' cy='807.1' r='3' fill='#f0f9ff'><title>[0, -1, 2, -1, 0]</title></circle>
+<circle cx='157.1' cy='886.7' r='3' fill='#f0f9ff'><title>[0, -1, 3, -4, 2]</title></circle>
+<circle cx='175.0' cy='721.6' r='3' fill='#779eb8'><title>[0, 0, -1, 1, 0]</title></circle>
+<circle cx='192.9' cy='696.9' r='3' fill='#f0f9ff'><title>[0, 0, -1, 2, -1]</title></circle>
+<circle cx='139.2' cy='801.2' r='3' fill='#f0f9ff'><title>[0, 0, 0, -2, 2]</title></circle>
+<circle cx='157.1' cy='776.6' r='3' fill='#779eb8'><title>[0, 0, 0, -1, 1]</title></circle>
+<circle cx='175.0' cy='752.0' r='3' fill='#779eb8'><title>[0, 0, 0, 0, 0]</title></circle>
+<circle cx='192.9' cy='727.4' r='3' fill='#779eb8'><title>[0, 0, 0, 1, -1]</title></circle>
+<circle cx='139.2' cy='831.7' r='3' fill='#f0f9ff'><title>[0, 0, 1, -3, 2]</title></circle>
+<circle cx='157.1' cy='807.1' r='3' fill='#779eb8'><title>[0, 0, 1, -2, 1]</title></circle>
+<circle cx='175.0' cy='782.4' r='3' fill='#779eb8'><title>[0, 0, 1, -1, 0]</title></circle>
+<circle cx='157.1' cy='696.9' r='3' fill='#779eb8'><title>[0, 1, -2, 1, 0]</title></circle>
+<circle cx='175.0' cy='672.3' r='3' fill='#779eb8'><title>[0, 1, -2, 2, -1]</title></circle>
+<circle cx='192.9' cy='647.7' r='3' fill='#779eb8'><title>[0, 1, -2, 3, -2]</title></circle>
+<circle cx='139.2' cy='752.0' r='3' fill='#f0f9ff'><title>[0, 1, -1, -1, 1]</title></circle>
+<circle cx='157.1' cy='727.4' r='3' fill='#779eb8'><title>[0, 1, -1, 0, 0]</title></circle>
+<circle cx='175.0' cy='702.8' r='3' fill='#779eb8'><title>[0, 1, -1, 1, -1]</title></circle>
+<circle cx='157.1' cy='617.3' r='3' fill='#f0f9ff'><title>[0, 2, -4, 3, -1]</title></circle>
+<circle cx='139.2' cy='672.3' r='3' fill='#f0f9ff'><title>[0, 2, -3, 1, 0]</title></circle>
+<circle cx='157.1' cy='647.7' r='3' fill='#779eb8'><title>[0, 2, -3, 2, -1]</title></circle>
+<circle cx='175.0' cy='623.1' r='3' fill='#779eb8'><title>[0, 2, -3, 3, -2]</title></circle>
+<circle cx='139.2' cy='702.8' r='3' fill='#f0f9ff'><title>[0, 2, -2, 0, 0]</title></circle>
+<circle cx='157.1' cy='678.1' r='3' fill='#779eb8'><title>[0, 2, -2, 1, -1]</title></circle>
+<circle cx='175.0' cy='653.5' r='3' fill='#f0f9ff'><title>[0, 2, -2, 2, -2]</title></circle>
+<circle cx='139.2' cy='623.1' r='3' fill='#f0f9ff'><title>[0, 3, -4, 2, -1]</title></circle>
+<circle cx='203.9' cy='890.3' r='3' fill='#779eb8'><title>[1, -3, 3, -3, 2]</title></circle>
+<circle cx='221.8' cy='865.7' r='3' fill='#779eb8'><title>[1, -3, 3, -2, 1]</title></circle>
+<circle cx='221.8' cy='786.0' r='3' fill='#f0f9ff'><title>[1, -2, 1, 0, 0]</title></circle>
+<circle cx='186.1' cy='865.7' r='3' fill='#f0f9ff'><title>[1, -2, 2, -3, 2]</title></circle>
+<circle cx='203.9' cy='841.1' r='3' fill='#779eb8'><title>[1, -2, 2, -2, 1]</title></circle>
+<circle cx='221.8' cy='816.5' r='3' fill='#779eb8'><title>[1, -2, 2, -1, 0]</title></circle>
+<circle cx='203.9' cy='871.5' r='3' fill='#779eb8'><title>[1, -2, 3, -3, 1]</title></circle>
+<circle cx='221.8' cy='846.9' r='3' fill='#779eb8'><title>[1, -2, 3, -2, 0]</title></circle>
+<circle cx='203.9' cy='761.4' r='3' fill='#779eb8'><title>[1, -1, 0, 0, 0]</title></circle>
+<circle cx='221.8' cy='736.8' r='3' fill='#779eb8'><title>[1, -1, 0, 1, -1]</title></circle>
+<circle cx='186.1' cy='816.5' r='3' fill='#f0f9ff'><title>[1, -1, 1, -2, 1]</title></circle>
+<circle cx='203.9' cy='791.8' r='3' fill='#779eb8'><title>[1, -1, 1, -1, 0]</title></circle>
+<circle cx='221.8' cy='767.2' r='3' fill='#779eb8'><title>[1, -1, 1, 0, -1]</title></circle>
+<circle cx='186.1' cy='846.9' r='3' fill='#f0f9ff'><title>[1, -1, 2, -3, 1]</title></circle>
+<circle cx='203.9' cy='822.3' r='3' fill='#f0f9ff'><title>[1, -1, 2, -2, 0]</title></circle>
+<circle cx='203.9' cy='681.7' r='3' fill='#f0f9ff'><title>[1, 0, -2, 2, -1]</title></circle>
+<circle cx='221.8' cy='657.1' r='3' fill='#779eb8'><title>[1, 0, -2, 3, -2]</title></circle>
+<circle cx='186.1' cy='736.8' r='3' fill='#f0f9ff'><title>[1, 0, -1, 0, 0]</title></circle>
+<circle cx='203.9' cy='712.2' r='3' fill='#779eb8'><title>[1, 0, -1, 1, -1]</title></circle>
+<circle cx='221.8' cy='687.5' r='3' fill='#779eb8'><title>[1, 0, -1, 2, -2]</title></circle>
+<circle cx='186.1' cy='767.2' r='3' fill='#f0f9ff'><title>[1, 0, 0, -1, 0]</title></circle>
+<circle cx='203.9' cy='742.6' r='3' fill='#779eb8'><title>[1, 0, 0, 0, -1]</title></circle>
+<circle cx='221.8' cy='718.0' r='3' fill='#f0f9ff'><title>[1, 0, 0, 1, -2]</title></circle>
+<circle cx='186.1' cy='657.1' r='3' fill='#f0f9ff'><title>[1, 1, -3, 2, -1]</title></circle>
+<circle cx='203.9' cy='632.5' r='3' fill='#779eb8'><title>[1, 1, -3, 3, -2]</title></circle>
+<circle cx='186.1' cy='687.5' r='3' fill='#f0f9ff'><title>[1, 1, -2, 1, -1]</title></circle>
+<circle cx='203.9' cy='662.9' r='3' fill='#779eb8'><title>[1, 1, -2, 2, -2]</title></circle>
+<circle cx='221.8' cy='638.3' r='3' fill='#779eb8'><title>[1, 1, -2, 3, -3]</title></circle>
+<circle cx='186.1' cy='638.3' r='3' fill='#f0f9ff'><title>[1, 2, -3, 2, -2]</title></circle>
+<circle cx='203.9' cy='613.7' r='3' fill='#779eb8'><title>[1, 2, -3, 3, -3]</title></circle>
+<circle cx='250.8' cy='825.9' r='3' fill='#779eb8'><title>[2, -3, 2, -1, 0]</title></circle>
+<circle cx='268.7' cy='801.2' r='3' fill='#779eb8'><title>[2, -3, 2, 0, -1]</title></circle>
+<circle cx='232.9' cy='880.9' r='3' fill='#779eb8'><title>[2, -3, 3, -3, 1]</title></circle>
+<circle cx='250.8' cy='856.3' r='3' fill='#779eb8'><title>[2, -3, 3, -2, 0]</title></circle>
+<circle cx='268.7' cy='831.7' r='3' fill='#779eb8'><title>[2, -3, 3, -1, -1]</title></circle>
+<circle cx='268.7' cy='721.6' r='3' fill='#f0f9ff'><title>[2, -2, 0, 2, -2]</title></circle>
+<circle cx='232.9' cy='801.2' r='3' fill='#779eb8'><title>[2, -2, 1, -1, 0]</title></circle>
+<circle cx='250.8' cy='776.6' r='3' fill='#779eb8'><title>[2, -2, 1, 0, -1]</title></circle>
+<circle cx='268.7' cy='752.0' r='3' fill='#779eb8'><title>[2, -2, 1, 1, -2]</title></circle>
+<circle cx='232.9' cy='831.7' r='3' fill='#779eb8'><title>[2, -2, 2, -2, 0]</title></circle>
+<circle cx='250.8' cy='807.1' r='3' fill='#779eb8'><title>[2, -2, 2, -1, -1]</title></circle>
+<circle cx='268.7' cy='782.4' r='3' fill='#f0f9ff'><title>[2, -2, 2, 0, -2]</title></circle>
+<circle cx='232.9' cy='721.6' r='3' fill='#f0f9ff'><title>[2, -1, -1, 1, -1]</title></circle>
+<circle cx='250.8' cy='696.9' r='3' fill='#779eb8'><title>[2, -1, -1, 2, -2]</title></circle>
+<circle cx='268.7' cy='672.3' r='3' fill='#779eb8'><title>[2, -1, -1, 3, -3]</title></circle>
+<circle cx='232.9' cy='752.0' r='3' fill='#779eb8'><title>[2, -1, 0, 0, -1]</title></circle>
+<circle cx='250.8' cy='727.4' r='3' fill='#779eb8'><title>[2, -1, 0, 1, -2]</title></circle>
+<circle cx='268.7' cy='702.8' r='3' fill='#779eb8'><title>[2, -1, 0, 2, -3]</title></circle>
+<circle cx='232.9' cy='782.4' r='3' fill='#f0f9ff'><title>[2, -1, 1, -1, -1]</title></circle>
+<circle cx='232.9' cy='672.3' r='3' fill='#779eb8'><title>[2, 0, -2, 2, -2]</title></circle>
+<circle cx='250.8' cy='647.7' r='3' fill='#779eb8'><title>[2, 0, -2, 3, -3]</title></circle>
+<circle cx='232.9' cy='702.8' r='3' fill='#779eb8'><title>[2, 0, -1, 1, -2]</title></circle>
+<circle cx='250.8' cy='678.1' r='3' fill='#779eb8'><title>[2, 0, -1, 2, -3]</title></circle>
+<circle cx='232.9' cy='623.1' r='3' fill='#779eb8'><title>[2, 1, -3, 3, -3]</title></circle>
+<circle cx='279.7' cy='786.0' r='3' fill='#f0f9ff'><title>[3, -3, 1, 0, -1]</title></circle>
+<circle cx='297.6' cy='761.4' r='3' fill='#779eb8'><title>[3, -3, 1, 1, -2]</title></circle>
+<circle cx='315.5' cy='736.8' r='3' fill='#f0f9ff'><title>[3, -3, 1, 2, -3]</title></circle>
+<circle cx='261.8' cy='841.1' r='3' fill='#f0f9ff'><title>[3, -3, 2, -2, 0]</title></circle>
+<circle cx='279.7' cy='816.5' r='3' fill='#779eb8'><title>[3, -3, 2, -1, -1]</title></circle>
+<circle cx='297.6' cy='791.8' r='3' fill='#779eb8'><title>[3, -3, 2, 0, -2]</title></circle>
+<circle cx='315.5' cy='767.2' r='3' fill='#f0f9ff'><title>[3, -3, 2, 1, -3]</title></circle>
+<circle cx='279.7' cy='846.9' r='3' fill='#779eb8'><title>[3, -3, 3, -2, -1]</title></circle>
+<circle cx='297.6' cy='822.3' r='3' fill='#f0f9ff'><title>[3, -3, 3, -1, -2]</title></circle>
+<circle cx='297.6' cy='681.7' r='3' fill='#f0f9ff'><title>[3, -2, -1, 3, -3]</title></circle>
+<circle cx='261.8' cy='761.4' r='3' fill='#f0f9ff'><title>[3, -2, 0, 0, -1]</title></circle>
+<circle cx='279.7' cy='736.8' r='3' fill='#779eb8'><title>[3, -2, 0, 1, -2]</title></circle>
+<circle cx='297.6' cy='712.2' r='3' fill='#779eb8'><title>[3, -2, 0, 2, -3]</title></circle>
+<circle cx='261.8' cy='791.8' r='3' fill='#f0f9ff'><title>[3, -2, 1, -1, -1]</title></circle>
+<circle cx='279.7' cy='767.2' r='3' fill='#779eb8'><title>[3, -2, 1, 0, -2]</title></circle>
+<circle cx='297.6' cy='742.6' r='3' fill='#779eb8'><title>[3, -2, 1, 1, -3]</title></circle>
+<circle cx='279.7' cy='657.1' r='3' fill='#779eb8'><title>[3, -1, -2, 3, -3]</title></circle>
+<circle cx='261.8' cy='712.2' r='3' fill='#f0f9ff'><title>[3, -1, -1, 1, -2]</title></circle>
+<circle cx='279.7' cy='687.5' r='3' fill='#779eb8'><title>[3, -1, -1, 2, -3]</title></circle>
+<circle cx='261.8' cy='742.6' r='3' fill='#f0f9ff'><title>[3, -1, 0, 0, -2]</title></circle>
+<circle cx='279.7' cy='718.0' r='3' fill='#f0f9ff'><title>[3, -1, 0, 1, -3]</title></circle>
+<circle cx='261.8' cy='662.9' r='3' fill='#f0f9ff'><title>[3, 0, -2, 2, -3]</title></circle>
+<circle cx='308.7' cy='776.6' r='3' fill='#779eb8'><title>[4, -3, 1, 0, -2]</title></circle>
+<circle cx='308.7' cy='727.4' r='3' fill='#779eb8'><title>[4, -2, 0, 1, -3]</title></circle>
+<g transform='translate(203.9 822.3)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<g transform='translate(81.3 653.5)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<g transform='translate(110.3 822.3)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<text x='175' y='935' font-size='23' fill='white' font-weight='700' text-anchor='middle'>Input 3   ·   178 sites</text>
+<text x='91' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>A</text>
+<g transform='translate(114.0 963.0)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='163' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>B</text>
+<g transform='translate(186.0 963.0)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<text x='235' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>C</text>
+<g transform='translate(258.0 963.0)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<circle cx='495' cy='752' r='144' fill='none' stroke='#506b83' stroke-width='1.5'/>
+<circle cx='390.3' cy='816.5' r='3' fill='#779eb8'><title>[-3, 1, 1, -2, 3]</title></circle>
+<circle cx='372.4' cy='761.4' r='3' fill='#779eb8'><title>[-3, 2, -1, -1, 3]</title></circle>
+<circle cx='390.3' cy='736.8' r='3' fill='#779eb8'><title>[-3, 2, -1, 0, 2]</title></circle>
+<circle cx='372.4' cy='791.8' r='3' fill='#779eb8'><title>[-3, 2, 0, -2, 3]</title></circle>
+<circle cx='390.3' cy='767.2' r='3' fill='#779eb8'><title>[-3, 2, 0, -1, 2]</title></circle>
+<circle cx='372.4' cy='822.3' r='3' fill='#f0f9ff'><title>[-3, 2, 1, -3, 3]</title></circle>
+<circle cx='372.4' cy='681.7' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 1, 2]</title></circle>
+<circle cx='354.5' cy='736.8' r='3' fill='#779eb8'><title>[-3, 3, -2, -1, 3]</title></circle>
+<circle cx='372.4' cy='712.2' r='3' fill='#779eb8'><title>[-3, 3, -2, 0, 2]</title></circle>
+<circle cx='390.3' cy='687.5' r='3' fill='#779eb8'><title>[-3, 3, -2, 1, 1]</title></circle>
+<circle cx='354.5' cy='767.2' r='3' fill='#779eb8'><title>[-3, 3, -1, -2, 3]</title></circle>
+<circle cx='372.4' cy='742.6' r='3' fill='#779eb8'><title>[-3, 3, -1, -1, 2]</title></circle>
+<circle cx='419.2' cy='825.9' r='3' fill='#779eb8'><title>[-2, 0, 1, -2, 3]</title></circle>
+<circle cx='419.2' cy='856.3' r='3' fill='#779eb8'><title>[-2, 0, 2, -3, 3]</title></circle>
+<circle cx='383.4' cy='825.9' r='3' fill='#f0f9ff'><title>[-2, 1, 0, -3, 4]</title></circle>
+<circle cx='401.3' cy='801.2' r='3' fill='#779eb8'><title>[-2, 1, 0, -2, 3]</title></circle>
+<circle cx='419.2' cy='776.6' r='3' fill='#779eb8'><title>[-2, 1, 0, -1, 2]</title></circle>
+<circle cx='401.3' cy='831.7' r='3' fill='#779eb8'><title>[-2, 1, 1, -3, 3]</title></circle>
+<circle cx='419.2' cy='807.1' r='3' fill='#779eb8'><title>[-2, 1, 1, -2, 2]</title></circle>
+<circle cx='401.3' cy='721.6' r='3' fill='#779eb8'><title>[-2, 2, -2, 0, 2]</title></circle>
+<circle cx='419.2' cy='696.9' r='3' fill='#779eb8'><title>[-2, 2, -2, 1, 1]</title></circle>
+<circle cx='383.4' cy='776.6' r='3' fill='#f0f9ff'><title>[-2, 2, -1, -2, 3]</title></circle>
+<circle cx='401.3' cy='752.0' r='3' fill='#779eb8'><title>[-2, 2, -1, -1, 2]</title></circle>
+<circle cx='419.2' cy='727.4' r='3' fill='#779eb8'><title>[-2, 2, -1, 0, 1]</title></circle>
+<circle cx='383.4' cy='807.1' r='3' fill='#f0f9ff'><title>[-2, 2, 0, -3, 3]</title></circle>
+<circle cx='401.3' cy='782.4' r='3' fill='#779eb8'><title>[-2, 2, 0, -2, 2]</title></circle>
+<circle cx='383.4' cy='696.9' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 0, 2]</title></circle>
+<circle cx='401.3' cy='672.3' r='3' fill='#779eb8'><title>[-2, 3, -3, 1, 1]</title></circle>
+<circle cx='419.2' cy='647.7' r='3' fill='#779eb8'><title>[-2, 3, -3, 2, 0]</title></circle>
+<circle cx='383.4' cy='727.4' r='3' fill='#f0f9ff'><title>[-2, 3, -2, -1, 2]</title></circle>
+<circle cx='401.3' cy='702.8' r='3' fill='#779eb8'><title>[-2, 3, -2, 0, 1]</title></circle>
+<circle cx='419.2' cy='678.1' r='3' fill='#779eb8'><title>[-2, 3, -2, 1, 0]</title></circle>
+<circle cx='383.4' cy='678.1' r='3' fill='#f0f9ff'><title>[-2, 4, -3, 0, 1]</title></circle>
+<circle cx='448.2' cy='865.7' r='3' fill='#779eb8'><title>[-1, -1, 2, -3, 3]</title></circle>
+<circle cx='466.1' cy='841.1' r='3' fill='#779eb8'><title>[-1, -1, 2, -2, 2]</title></circle>
+<circle cx='466.1' cy='871.5' r='3' fill='#779eb8'><title>[-1, -1, 3, -3, 2]</title></circle>
+<circle cx='448.2' cy='786.0' r='3' fill='#779eb8'><title>[-1, 0, 0, -1, 2]</title></circle>
+<circle cx='466.1' cy='761.4' r='3' fill='#779eb8'><title>[-1, 0, 0, 0, 1]</title></circle>
+<circle cx='430.3' cy='841.1' r='3' fill='#779eb8'><title>[-1, 0, 1, -3, 3]</title></circle>
+<circle cx='448.2' cy='816.5' r='3' fill='#779eb8'><title>[-1, 0, 1, -2, 2]</title></circle>
+<circle cx='466.1' cy='791.8' r='3' fill='#779eb8'><title>[-1, 0, 1, -1, 1]</title></circle>
+<circle cx='430.3' cy='871.5' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -4, 3]</title></circle>
+<circle cx='448.2' cy='846.9' r='3' fill='#779eb8'><title>[-1, 0, 2, -3, 2]</title></circle>
+<circle cx='430.3' cy='761.4' r='3' fill='#f0f9ff'><title>[-1, 1, -1, -1, 2]</title></circle>
+<circle cx='448.2' cy='736.8' r='3' fill='#779eb8'><title>[-1, 1, -1, 0, 1]</title></circle>
+<circle cx='466.1' cy='712.2' r='3' fill='#779eb8'><title>[-1, 1, -1, 1, 0]</title></circle>
+<circle cx='430.3' cy='791.8' r='3' fill='#779eb8'><title>[-1, 1, 0, -2, 2]</title></circle>
+<circle cx='448.2' cy='767.2' r='3' fill='#779eb8'><title>[-1, 1, 0, -1, 1]</title></circle>
+<circle cx='466.1' cy='742.6' r='3' fill='#779eb8'><title>[-1, 1, 0, 0, 0]</title></circle>
+<circle cx='448.2' cy='657.1' r='3' fill='#779eb8'><title>[-1, 2, -3, 2, 0]</title></circle>
+<circle cx='466.1' cy='632.5' r='3' fill='#779eb8'><title>[-1, 2, -3, 3, -1]</title></circle>
+<circle cx='430.3' cy='712.2' r='3' fill='#779eb8'><title>[-1, 2, -2, 0, 1]</title></circle>
+<circle cx='448.2' cy='687.5' r='3' fill='#779eb8'><title>[-1, 2, -2, 1, 0]</title></circle>
+<circle cx='466.1' cy='662.9' r='3' fill='#779eb8'><title>[-1, 2, -2, 2, -1]</title></circle>
+<circle cx='430.3' cy='742.6' r='3' fill='#f0f9ff'><title>[-1, 2, -1, -1, 1]</title></circle>
+<circle cx='448.2' cy='718.0' r='3' fill='#779eb8'><title>[-1, 2, -1, 0, 0]</title></circle>
+<circle cx='430.3' cy='632.5' r='3' fill='#f0f9ff'><title>[-1, 3, -4, 2, 0]</title></circle>
+<circle cx='430.3' cy='662.9' r='3' fill='#779eb8'><title>[-1, 3, -3, 1, 0]</title></circle>
+<circle cx='448.2' cy='638.3' r='3' fill='#779eb8'><title>[-1, 3, -3, 2, -1]</title></circle>
+<circle cx='495.0' cy='880.9' r='3' fill='#779eb8'><title>[0, -2, 3, -3, 2]</title></circle>
+<circle cx='512.9' cy='856.3' r='3' fill='#779eb8'><title>[0, -2, 3, -2, 1]</title></circle>
+<circle cx='477.1' cy='825.9' r='3' fill='#779eb8'><title>[0, -1, 1, -2, 2]</title></circle>
+<circle cx='495.0' cy='801.2' r='3' fill='#779eb8'><title>[0, -1, 1, -1, 1]</title></circle>
+<circle cx='512.9' cy='776.6' r='3' fill='#779eb8'><title>[0, -1, 1, 0, 0]</title></circle>
+<circle cx='459.2' cy='880.9' r='3' fill='#f0f9ff'><title>[0, -1, 2, -4, 3]</title></circle>
+<circle cx='477.1' cy='856.3' r='3' fill='#779eb8'><title>[0, -1, 2, -3, 2]</title></circle>
+<circle cx='495.0' cy='831.7' r='3' fill='#779eb8'><title>[0, -1, 2, -2, 1]</title></circle>
+<circle cx='477.1' cy='886.7' r='3' fill='#f0f9ff'><title>[0, -1, 3, -4, 2]</title></circle>
+<circle cx='495.0' cy='721.6' r='3' fill='#779eb8'><title>[0, 0, -1, 1, 0]</title></circle>
+<circle cx='459.2' cy='801.2' r='3' fill='#f0f9ff'><title>[0, 0, 0, -2, 2]</title></circle>
+<circle cx='477.1' cy='776.6' r='3' fill='#779eb8'><title>[0, 0, 0, -1, 1]</title></circle>
+<circle cx='495.0' cy='752.0' r='3' fill='#779eb8'><title>[0, 0, 0, 0, 0]</title></circle>
+<circle cx='512.9' cy='727.4' r='3' fill='#779eb8'><title>[0, 0, 0, 1, -1]</title></circle>
+<circle cx='459.2' cy='831.7' r='3' fill='#f0f9ff'><title>[0, 0, 1, -3, 2]</title></circle>
+<circle cx='477.1' cy='807.1' r='3' fill='#779eb8'><title>[0, 0, 1, -2, 1]</title></circle>
+<circle cx='495.0' cy='782.4' r='3' fill='#779eb8'><title>[0, 0, 1, -1, 0]</title></circle>
+<circle cx='477.1' cy='696.9' r='3' fill='#779eb8'><title>[0, 1, -2, 1, 0]</title></circle>
+<circle cx='495.0' cy='672.3' r='3' fill='#779eb8'><title>[0, 1, -2, 2, -1]</title></circle>
+<circle cx='512.9' cy='647.7' r='3' fill='#779eb8'><title>[0, 1, -2, 3, -2]</title></circle>
+<circle cx='459.2' cy='752.0' r='3' fill='#f0f9ff'><title>[0, 1, -1, -1, 1]</title></circle>
+<circle cx='477.1' cy='727.4' r='3' fill='#779eb8'><title>[0, 1, -1, 0, 0]</title></circle>
+<circle cx='495.0' cy='702.8' r='3' fill='#779eb8'><title>[0, 1, -1, 1, -1]</title></circle>
+<circle cx='477.1' cy='617.3' r='3' fill='#f0f9ff'><title>[0, 2, -4, 3, -1]</title></circle>
+<circle cx='459.2' cy='672.3' r='3' fill='#f0f9ff'><title>[0, 2, -3, 1, 0]</title></circle>
+<circle cx='477.1' cy='647.7' r='3' fill='#779eb8'><title>[0, 2, -3, 2, -1]</title></circle>
+<circle cx='495.0' cy='623.1' r='3' fill='#779eb8'><title>[0, 2, -3, 3, -2]</title></circle>
+<circle cx='459.2' cy='702.8' r='3' fill='#f0f9ff'><title>[0, 2, -2, 0, 0]</title></circle>
+<circle cx='477.1' cy='678.1' r='3' fill='#779eb8'><title>[0, 2, -2, 1, -1]</title></circle>
+<circle cx='459.2' cy='623.1' r='3' fill='#f0f9ff'><title>[0, 3, -4, 2, -1]</title></circle>
+<circle cx='523.9' cy='890.3' r='3' fill='#779eb8'><title>[1, -3, 3, -3, 2]</title></circle>
+<circle cx='541.8' cy='865.7' r='3' fill='#779eb8'><title>[1, -3, 3, -2, 1]</title></circle>
+<circle cx='541.8' cy='786.0' r='3' fill='#f0f9ff'><title>[1, -2, 1, 0, 0]</title></circle>
+<circle cx='506.1' cy='865.7' r='3' fill='#f0f9ff'><title>[1, -2, 2, -3, 2]</title></circle>
+<circle cx='523.9' cy='841.1' r='3' fill='#779eb8'><title>[1, -2, 2, -2, 1]</title></circle>
+<circle cx='541.8' cy='816.5' r='3' fill='#779eb8'><title>[1, -2, 2, -1, 0]</title></circle>
+<circle cx='523.9' cy='871.5' r='3' fill='#779eb8'><title>[1, -2, 3, -3, 1]</title></circle>
+<circle cx='541.8' cy='846.9' r='3' fill='#779eb8'><title>[1, -2, 3, -2, 0]</title></circle>
+<circle cx='523.9' cy='761.4' r='3' fill='#779eb8'><title>[1, -1, 0, 0, 0]</title></circle>
+<circle cx='541.8' cy='736.8' r='3' fill='#779eb8'><title>[1, -1, 0, 1, -1]</title></circle>
+<circle cx='506.1' cy='816.5' r='3' fill='#f0f9ff'><title>[1, -1, 1, -2, 1]</title></circle>
+<circle cx='523.9' cy='791.8' r='3' fill='#779eb8'><title>[1, -1, 1, -1, 0]</title></circle>
+<circle cx='541.8' cy='767.2' r='3' fill='#779eb8'><title>[1, -1, 1, 0, -1]</title></circle>
+<circle cx='506.1' cy='846.9' r='3' fill='#f0f9ff'><title>[1, -1, 2, -3, 1]</title></circle>
+<circle cx='541.8' cy='657.1' r='3' fill='#779eb8'><title>[1, 0, -2, 3, -2]</title></circle>
+<circle cx='506.1' cy='736.8' r='3' fill='#f0f9ff'><title>[1, 0, -1, 0, 0]</title></circle>
+<circle cx='523.9' cy='712.2' r='3' fill='#779eb8'><title>[1, 0, -1, 1, -1]</title></circle>
+<circle cx='541.8' cy='687.5' r='3' fill='#779eb8'><title>[1, 0, -1, 2, -2]</title></circle>
+<circle cx='506.1' cy='767.2' r='3' fill='#f0f9ff'><title>[1, 0, 0, -1, 0]</title></circle>
+<circle cx='523.9' cy='742.6' r='3' fill='#779eb8'><title>[1, 0, 0, 0, -1]</title></circle>
+<circle cx='541.8' cy='718.0' r='3' fill='#f0f9ff'><title>[1, 0, 0, 1, -2]</title></circle>
+<circle cx='506.1' cy='657.1' r='3' fill='#f0f9ff'><title>[1, 1, -3, 2, -1]</title></circle>
+<circle cx='523.9' cy='632.5' r='3' fill='#779eb8'><title>[1, 1, -3, 3, -2]</title></circle>
+<circle cx='506.1' cy='687.5' r='3' fill='#f0f9ff'><title>[1, 1, -2, 1, -1]</title></circle>
+<circle cx='523.9' cy='662.9' r='3' fill='#779eb8'><title>[1, 1, -2, 2, -2]</title></circle>
+<circle cx='541.8' cy='638.3' r='3' fill='#779eb8'><title>[1, 1, -2, 3, -3]</title></circle>
+<circle cx='506.1' cy='638.3' r='3' fill='#f0f9ff'><title>[1, 2, -3, 2, -2]</title></circle>
+<circle cx='523.9' cy='613.7' r='3' fill='#779eb8'><title>[1, 2, -3, 3, -3]</title></circle>
+<circle cx='570.8' cy='825.9' r='3' fill='#779eb8'><title>[2, -3, 2, -1, 0]</title></circle>
+<circle cx='588.7' cy='801.2' r='3' fill='#779eb8'><title>[2, -3, 2, 0, -1]</title></circle>
+<circle cx='552.9' cy='880.9' r='3' fill='#779eb8'><title>[2, -3, 3, -3, 1]</title></circle>
+<circle cx='570.8' cy='856.3' r='3' fill='#779eb8'><title>[2, -3, 3, -2, 0]</title></circle>
+<circle cx='588.7' cy='831.7' r='3' fill='#779eb8'><title>[2, -3, 3, -1, -1]</title></circle>
+<circle cx='552.9' cy='801.2' r='3' fill='#779eb8'><title>[2, -2, 1, -1, 0]</title></circle>
+<circle cx='570.8' cy='776.6' r='3' fill='#779eb8'><title>[2, -2, 1, 0, -1]</title></circle>
+<circle cx='588.7' cy='752.0' r='3' fill='#779eb8'><title>[2, -2, 1, 1, -2]</title></circle>
+<circle cx='535.0' cy='856.3' r='3' fill='#f0f9ff'><title>[2, -2, 2, -3, 1]</title></circle>
+<circle cx='552.9' cy='831.7' r='3' fill='#779eb8'><title>[2, -2, 2, -2, 0]</title></circle>
+<circle cx='570.8' cy='807.1' r='3' fill='#779eb8'><title>[2, -2, 2, -1, -1]</title></circle>
+<circle cx='552.9' cy='721.6' r='3' fill='#f0f9ff'><title>[2, -1, -1, 1, -1]</title></circle>
+<circle cx='570.8' cy='696.9' r='3' fill='#779eb8'><title>[2, -1, -1, 2, -2]</title></circle>
+<circle cx='588.7' cy='672.3' r='3' fill='#779eb8'><title>[2, -1, -1, 3, -3]</title></circle>
+<circle cx='535.0' cy='776.6' r='3' fill='#f0f9ff'><title>[2, -1, 0, -1, 0]</title></circle>
+<circle cx='552.9' cy='752.0' r='3' fill='#779eb8'><title>[2, -1, 0, 0, -1]</title></circle>
+<circle cx='570.8' cy='727.4' r='3' fill='#779eb8'><title>[2, -1, 0, 1, -2]</title></circle>
+<circle cx='588.7' cy='702.8' r='3' fill='#779eb8'><title>[2, -1, 0, 2, -3]</title></circle>
+<circle cx='552.9' cy='782.4' r='3' fill='#f0f9ff'><title>[2, -1, 1, -1, -1]</title></circle>
+<circle cx='552.9' cy='672.3' r='3' fill='#779eb8'><title>[2, 0, -2, 2, -2]</title></circle>
+<circle cx='570.8' cy='647.7' r='3' fill='#779eb8'><title>[2, 0, -2, 3, -3]</title></circle>
+<circle cx='535.0' cy='727.4' r='3' fill='#f0f9ff'><title>[2, 0, -1, 0, -1]</title></circle>
+<circle cx='552.9' cy='702.8' r='3' fill='#779eb8'><title>[2, 0, -1, 1, -2]</title></circle>
+<circle cx='570.8' cy='678.1' r='3' fill='#779eb8'><title>[2, 0, -1, 2, -3]</title></circle>
+<circle cx='535.0' cy='647.7' r='3' fill='#f0f9ff'><title>[2, 1, -3, 2, -2]</title></circle>
+<circle cx='552.9' cy='623.1' r='3' fill='#779eb8'><title>[2, 1, -3, 3, -3]</title></circle>
+<circle cx='599.7' cy='786.0' r='3' fill='#f0f9ff'><title>[3, -3, 1, 0, -1]</title></circle>
+<circle cx='617.6' cy='761.4' r='3' fill='#779eb8'><title>[3, -3, 1, 1, -2]</title></circle>
+<circle cx='581.8' cy='841.1' r='3' fill='#f0f9ff'><title>[3, -3, 2, -2, 0]</title></circle>
+<circle cx='599.7' cy='816.5' r='3' fill='#779eb8'><title>[3, -3, 2, -1, -1]</title></circle>
+<circle cx='617.6' cy='791.8' r='3' fill='#779eb8'><title>[3, -3, 2, 0, -2]</title></circle>
+<circle cx='599.7' cy='846.9' r='3' fill='#779eb8'><title>[3, -3, 3, -2, -1]</title></circle>
+<circle cx='617.6' cy='822.3' r='3' fill='#f0f9ff'><title>[3, -3, 3, -1, -2]</title></circle>
+<circle cx='617.6' cy='681.7' r='3' fill='#f0f9ff'><title>[3, -2, -1, 3, -3]</title></circle>
+<circle cx='581.8' cy='761.4' r='3' fill='#f0f9ff'><title>[3, -2, 0, 0, -1]</title></circle>
+<circle cx='599.7' cy='736.8' r='3' fill='#779eb8'><title>[3, -2, 0, 1, -2]</title></circle>
+<circle cx='617.6' cy='712.2' r='3' fill='#779eb8'><title>[3, -2, 0, 2, -3]</title></circle>
+<circle cx='581.8' cy='791.8' r='3' fill='#f0f9ff'><title>[3, -2, 1, -1, -1]</title></circle>
+<circle cx='599.7' cy='767.2' r='3' fill='#779eb8'><title>[3, -2, 1, 0, -2]</title></circle>
+<circle cx='617.6' cy='742.6' r='3' fill='#779eb8'><title>[3, -2, 1, 1, -3]</title></circle>
+<circle cx='599.7' cy='657.1' r='3' fill='#779eb8'><title>[3, -1, -2, 3, -3]</title></circle>
+<circle cx='581.8' cy='712.2' r='3' fill='#f0f9ff'><title>[3, -1, -1, 1, -2]</title></circle>
+<circle cx='599.7' cy='687.5' r='3' fill='#779eb8'><title>[3, -1, -1, 2, -3]</title></circle>
+<circle cx='581.8' cy='742.6' r='3' fill='#f0f9ff'><title>[3, -1, 0, 0, -2]</title></circle>
+<circle cx='599.7' cy='718.0' r='3' fill='#f0f9ff'><title>[3, -1, 0, 1, -3]</title></circle>
+<circle cx='581.8' cy='662.9' r='3' fill='#f0f9ff'><title>[3, 0, -2, 2, -3]</title></circle>
+<circle cx='628.7' cy='776.6' r='3' fill='#779eb8'><title>[4, -3, 1, 0, -2]</title></circle>
+<circle cx='628.7' cy='727.4' r='3' fill='#779eb8'><title>[4, -2, 0, 1, -3]</title></circle>
+<g transform='translate(523.9 822.3)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<g transform='translate(401.3 653.5)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<g transform='translate(430.3 822.3)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<text x='495' y='935' font-size='23' fill='white' font-weight='700' text-anchor='middle'>Input 4   ·   165 sites</text>
+<text x='411' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>A</text>
+<g transform='translate(434.0 963.0)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='483' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>B</text>
+<g transform='translate(506.0 963.0)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<text x='555' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>C</text>
+<g transform='translate(578.0 963.0)'><title>C · empty</title><g fill='#0b1d31' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<circle cx='815' cy='752' r='144' fill='none' stroke='#506b83' stroke-width='1.5'/>
+<circle cx='710.3' cy='816.5' r='3' fill='#779eb8'><title>[-3, 1, 1, -2, 3]</title></circle>
+<circle cx='692.4' cy='761.4' r='3' fill='#779eb8'><title>[-3, 2, -1, -1, 3]</title></circle>
+<circle cx='710.3' cy='736.8' r='3' fill='#779eb8'><title>[-3, 2, -1, 0, 2]</title></circle>
+<circle cx='692.4' cy='791.8' r='3' fill='#779eb8'><title>[-3, 2, 0, -2, 3]</title></circle>
+<circle cx='710.3' cy='767.2' r='3' fill='#779eb8'><title>[-3, 2, 0, -1, 2]</title></circle>
+<circle cx='692.4' cy='822.3' r='3' fill='#f0f9ff'><title>[-3, 2, 1, -3, 3]</title></circle>
+<circle cx='692.4' cy='681.7' r='3' fill='#f0f9ff'><title>[-3, 3, -3, 1, 2]</title></circle>
+<circle cx='674.5' cy='736.8' r='3' fill='#779eb8'><title>[-3, 3, -2, -1, 3]</title></circle>
+<circle cx='692.4' cy='712.2' r='3' fill='#779eb8'><title>[-3, 3, -2, 0, 2]</title></circle>
+<circle cx='710.3' cy='687.5' r='3' fill='#779eb8'><title>[-3, 3, -2, 1, 1]</title></circle>
+<circle cx='674.5' cy='767.2' r='3' fill='#779eb8'><title>[-3, 3, -1, -2, 3]</title></circle>
+<circle cx='692.4' cy='742.6' r='3' fill='#779eb8'><title>[-3, 3, -1, -1, 2]</title></circle>
+<circle cx='739.2' cy='825.9' r='3' fill='#779eb8'><title>[-2, 0, 1, -2, 3]</title></circle>
+<circle cx='739.2' cy='856.3' r='3' fill='#779eb8'><title>[-2, 0, 2, -3, 3]</title></circle>
+<circle cx='703.4' cy='825.9' r='3' fill='#f0f9ff'><title>[-2, 1, 0, -3, 4]</title></circle>
+<circle cx='721.3' cy='801.2' r='3' fill='#779eb8'><title>[-2, 1, 0, -2, 3]</title></circle>
+<circle cx='739.2' cy='776.6' r='3' fill='#779eb8'><title>[-2, 1, 0, -1, 2]</title></circle>
+<circle cx='721.3' cy='831.7' r='3' fill='#779eb8'><title>[-2, 1, 1, -3, 3]</title></circle>
+<circle cx='739.2' cy='807.1' r='3' fill='#779eb8'><title>[-2, 1, 1, -2, 2]</title></circle>
+<circle cx='721.3' cy='721.6' r='3' fill='#779eb8'><title>[-2, 2, -2, 0, 2]</title></circle>
+<circle cx='739.2' cy='696.9' r='3' fill='#779eb8'><title>[-2, 2, -2, 1, 1]</title></circle>
+<circle cx='703.4' cy='776.6' r='3' fill='#f0f9ff'><title>[-2, 2, -1, -2, 3]</title></circle>
+<circle cx='721.3' cy='752.0' r='3' fill='#779eb8'><title>[-2, 2, -1, -1, 2]</title></circle>
+<circle cx='739.2' cy='727.4' r='3' fill='#779eb8'><title>[-2, 2, -1, 0, 1]</title></circle>
+<circle cx='703.4' cy='807.1' r='3' fill='#f0f9ff'><title>[-2, 2, 0, -3, 3]</title></circle>
+<circle cx='721.3' cy='782.4' r='3' fill='#779eb8'><title>[-2, 2, 0, -2, 2]</title></circle>
+<circle cx='703.4' cy='696.9' r='3' fill='#f0f9ff'><title>[-2, 3, -3, 0, 2]</title></circle>
+<circle cx='721.3' cy='672.3' r='3' fill='#779eb8'><title>[-2, 3, -3, 1, 1]</title></circle>
+<circle cx='739.2' cy='647.7' r='3' fill='#779eb8'><title>[-2, 3, -3, 2, 0]</title></circle>
+<circle cx='703.4' cy='727.4' r='3' fill='#f0f9ff'><title>[-2, 3, -2, -1, 2]</title></circle>
+<circle cx='721.3' cy='702.8' r='3' fill='#779eb8'><title>[-2, 3, -2, 0, 1]</title></circle>
+<circle cx='739.2' cy='678.1' r='3' fill='#779eb8'><title>[-2, 3, -2, 1, 0]</title></circle>
+<circle cx='703.4' cy='678.1' r='3' fill='#f0f9ff'><title>[-2, 4, -3, 0, 1]</title></circle>
+<circle cx='768.2' cy='865.7' r='3' fill='#779eb8'><title>[-1, -1, 2, -3, 3]</title></circle>
+<circle cx='786.1' cy='841.1' r='3' fill='#779eb8'><title>[-1, -1, 2, -2, 2]</title></circle>
+<circle cx='786.1' cy='871.5' r='3' fill='#779eb8'><title>[-1, -1, 3, -3, 2]</title></circle>
+<circle cx='768.2' cy='786.0' r='3' fill='#779eb8'><title>[-1, 0, 0, -1, 2]</title></circle>
+<circle cx='786.1' cy='761.4' r='3' fill='#779eb8'><title>[-1, 0, 0, 0, 1]</title></circle>
+<circle cx='750.3' cy='841.1' r='3' fill='#779eb8'><title>[-1, 0, 1, -3, 3]</title></circle>
+<circle cx='768.2' cy='816.5' r='3' fill='#779eb8'><title>[-1, 0, 1, -2, 2]</title></circle>
+<circle cx='786.1' cy='791.8' r='3' fill='#779eb8'><title>[-1, 0, 1, -1, 1]</title></circle>
+<circle cx='750.3' cy='871.5' r='3' fill='#f0f9ff'><title>[-1, 0, 2, -4, 3]</title></circle>
+<circle cx='768.2' cy='846.9' r='3' fill='#779eb8'><title>[-1, 0, 2, -3, 2]</title></circle>
+<circle cx='750.3' cy='761.4' r='3' fill='#f0f9ff'><title>[-1, 1, -1, -1, 2]</title></circle>
+<circle cx='768.2' cy='736.8' r='3' fill='#779eb8'><title>[-1, 1, -1, 0, 1]</title></circle>
+<circle cx='786.1' cy='712.2' r='3' fill='#779eb8'><title>[-1, 1, -1, 1, 0]</title></circle>
+<circle cx='732.4' cy='816.5' r='3' fill='#f0f9ff'><title>[-1, 1, 0, -3, 3]</title></circle>
+<circle cx='750.3' cy='791.8' r='3' fill='#779eb8'><title>[-1, 1, 0, -2, 2]</title></circle>
+<circle cx='768.2' cy='767.2' r='3' fill='#779eb8'><title>[-1, 1, 0, -1, 1]</title></circle>
+<circle cx='786.1' cy='742.6' r='3' fill='#779eb8'><title>[-1, 1, 0, 0, 0]</title></circle>
+<circle cx='750.3' cy='822.3' r='3' fill='#f0f9ff'><title>[-1, 1, 1, -3, 2]</title></circle>
+<circle cx='750.3' cy='681.7' r='3' fill='#f0f9ff'><title>[-1, 2, -3, 1, 1]</title></circle>
+<circle cx='768.2' cy='657.1' r='3' fill='#779eb8'><title>[-1, 2, -3, 2, 0]</title></circle>
+<circle cx='786.1' cy='632.5' r='3' fill='#779eb8'><title>[-1, 2, -3, 3, -1]</title></circle>
+<circle cx='750.3' cy='712.2' r='3' fill='#779eb8'><title>[-1, 2, -2, 0, 1]</title></circle>
+<circle cx='768.2' cy='687.5' r='3' fill='#779eb8'><title>[-1, 2, -2, 1, 0]</title></circle>
+<circle cx='786.1' cy='662.9' r='3' fill='#779eb8'><title>[-1, 2, -2, 2, -1]</title></circle>
+<circle cx='750.3' cy='742.6' r='3' fill='#f0f9ff'><title>[-1, 2, -1, -1, 1]</title></circle>
+<circle cx='768.2' cy='718.0' r='3' fill='#779eb8'><title>[-1, 2, -1, 0, 0]</title></circle>
+<circle cx='750.3' cy='632.5' r='3' fill='#f0f9ff'><title>[-1, 3, -4, 2, 0]</title></circle>
+<circle cx='732.4' cy='687.5' r='3' fill='#f0f9ff'><title>[-1, 3, -3, 0, 1]</title></circle>
+<circle cx='750.3' cy='662.9' r='3' fill='#779eb8'><title>[-1, 3, -3, 1, 0]</title></circle>
+<circle cx='768.2' cy='638.3' r='3' fill='#779eb8'><title>[-1, 3, -3, 2, -1]</title></circle>
+<circle cx='815.0' cy='880.9' r='3' fill='#779eb8'><title>[0, -2, 3, -3, 2]</title></circle>
+<circle cx='832.9' cy='856.3' r='3' fill='#779eb8'><title>[0, -2, 3, -2, 1]</title></circle>
+<circle cx='797.1' cy='825.9' r='3' fill='#779eb8'><title>[0, -1, 1, -2, 2]</title></circle>
+<circle cx='815.0' cy='801.2' r='3' fill='#779eb8'><title>[0, -1, 1, -1, 1]</title></circle>
+<circle cx='832.9' cy='776.6' r='3' fill='#779eb8'><title>[0, -1, 1, 0, 0]</title></circle>
+<circle cx='779.2' cy='880.9' r='3' fill='#f0f9ff'><title>[0, -1, 2, -4, 3]</title></circle>
+<circle cx='797.1' cy='856.3' r='3' fill='#779eb8'><title>[0, -1, 2, -3, 2]</title></circle>
+<circle cx='815.0' cy='831.7' r='3' fill='#779eb8'><title>[0, -1, 2, -2, 1]</title></circle>
+<circle cx='797.1' cy='886.7' r='3' fill='#f0f9ff'><title>[0, -1, 3, -4, 2]</title></circle>
+<circle cx='815.0' cy='721.6' r='3' fill='#779eb8'><title>[0, 0, -1, 1, 0]</title></circle>
+<circle cx='779.2' cy='801.2' r='3' fill='#f0f9ff'><title>[0, 0, 0, -2, 2]</title></circle>
+<circle cx='797.1' cy='776.6' r='3' fill='#779eb8'><title>[0, 0, 0, -1, 1]</title></circle>
+<circle cx='815.0' cy='752.0' r='3' fill='#779eb8'><title>[0, 0, 0, 0, 0]</title></circle>
+<circle cx='832.9' cy='727.4' r='3' fill='#779eb8'><title>[0, 0, 0, 1, -1]</title></circle>
+<circle cx='779.2' cy='831.7' r='3' fill='#f0f9ff'><title>[0, 0, 1, -3, 2]</title></circle>
+<circle cx='797.1' cy='807.1' r='3' fill='#779eb8'><title>[0, 0, 1, -2, 1]</title></circle>
+<circle cx='815.0' cy='782.4' r='3' fill='#779eb8'><title>[0, 0, 1, -1, 0]</title></circle>
+<circle cx='797.1' cy='696.9' r='3' fill='#779eb8'><title>[0, 1, -2, 1, 0]</title></circle>
+<circle cx='815.0' cy='672.3' r='3' fill='#779eb8'><title>[0, 1, -2, 2, -1]</title></circle>
+<circle cx='832.9' cy='647.7' r='3' fill='#779eb8'><title>[0, 1, -2, 3, -2]</title></circle>
+<circle cx='779.2' cy='752.0' r='3' fill='#f0f9ff'><title>[0, 1, -1, -1, 1]</title></circle>
+<circle cx='797.1' cy='727.4' r='3' fill='#779eb8'><title>[0, 1, -1, 0, 0]</title></circle>
+<circle cx='815.0' cy='702.8' r='3' fill='#779eb8'><title>[0, 1, -1, 1, -1]</title></circle>
+<circle cx='797.1' cy='617.3' r='3' fill='#f0f9ff'><title>[0, 2, -4, 3, -1]</title></circle>
+<circle cx='779.2' cy='672.3' r='3' fill='#f0f9ff'><title>[0, 2, -3, 1, 0]</title></circle>
+<circle cx='797.1' cy='647.7' r='3' fill='#779eb8'><title>[0, 2, -3, 2, -1]</title></circle>
+<circle cx='815.0' cy='623.1' r='3' fill='#779eb8'><title>[0, 2, -3, 3, -2]</title></circle>
+<circle cx='779.2' cy='702.8' r='3' fill='#f0f9ff'><title>[0, 2, -2, 0, 0]</title></circle>
+<circle cx='797.1' cy='678.1' r='3' fill='#779eb8'><title>[0, 2, -2, 1, -1]</title></circle>
+<circle cx='779.2' cy='623.1' r='3' fill='#f0f9ff'><title>[0, 3, -4, 2, -1]</title></circle>
+<circle cx='843.9' cy='890.3' r='3' fill='#779eb8'><title>[1, -3, 3, -3, 2]</title></circle>
+<circle cx='861.8' cy='865.7' r='3' fill='#779eb8'><title>[1, -3, 3, -2, 1]</title></circle>
+<circle cx='826.1' cy='865.7' r='3' fill='#f0f9ff'><title>[1, -2, 2, -3, 2]</title></circle>
+<circle cx='843.9' cy='841.1' r='3' fill='#779eb8'><title>[1, -2, 2, -2, 1]</title></circle>
+<circle cx='861.8' cy='816.5' r='3' fill='#779eb8'><title>[1, -2, 2, -1, 0]</title></circle>
+<circle cx='843.9' cy='871.5' r='3' fill='#779eb8'><title>[1, -2, 3, -3, 1]</title></circle>
+<circle cx='861.8' cy='846.9' r='3' fill='#779eb8'><title>[1, -2, 3, -2, 0]</title></circle>
+<circle cx='826.1' cy='786.0' r='3' fill='#f0f9ff'><title>[1, -1, 0, -1, 1]</title></circle>
+<circle cx='843.9' cy='761.4' r='3' fill='#779eb8'><title>[1, -1, 0, 0, 0]</title></circle>
+<circle cx='861.8' cy='736.8' r='3' fill='#779eb8'><title>[1, -1, 0, 1, -1]</title></circle>
+<circle cx='826.1' cy='816.5' r='3' fill='#f0f9ff'><title>[1, -1, 1, -2, 1]</title></circle>
+<circle cx='843.9' cy='791.8' r='3' fill='#779eb8'><title>[1, -1, 1, -1, 0]</title></circle>
+<circle cx='861.8' cy='767.2' r='3' fill='#779eb8'><title>[1, -1, 1, 0, -1]</title></circle>
+<circle cx='826.1' cy='846.9' r='3' fill='#f0f9ff'><title>[1, -1, 2, -3, 1]</title></circle>
+<circle cx='861.8' cy='657.1' r='3' fill='#779eb8'><title>[1, 0, -2, 3, -2]</title></circle>
+<circle cx='826.1' cy='736.8' r='3' fill='#f0f9ff'><title>[1, 0, -1, 0, 0]</title></circle>
+<circle cx='843.9' cy='712.2' r='3' fill='#779eb8'><title>[1, 0, -1, 1, -1]</title></circle>
+<circle cx='861.8' cy='687.5' r='3' fill='#779eb8'><title>[1, 0, -1, 2, -2]</title></circle>
+<circle cx='826.1' cy='767.2' r='3' fill='#f0f9ff'><title>[1, 0, 0, -1, 0]</title></circle>
+<circle cx='843.9' cy='742.6' r='3' fill='#779eb8'><title>[1, 0, 0, 0, -1]</title></circle>
+<circle cx='826.1' cy='657.1' r='3' fill='#f0f9ff'><title>[1, 1, -3, 2, -1]</title></circle>
+<circle cx='843.9' cy='632.5' r='3' fill='#779eb8'><title>[1, 1, -3, 3, -2]</title></circle>
+<circle cx='826.1' cy='687.5' r='3' fill='#f0f9ff'><title>[1, 1, -2, 1, -1]</title></circle>
+<circle cx='843.9' cy='662.9' r='3' fill='#779eb8'><title>[1, 1, -2, 2, -2]</title></circle>
+<circle cx='861.8' cy='638.3' r='3' fill='#779eb8'><title>[1, 1, -2, 3, -3]</title></circle>
+<circle cx='826.1' cy='718.0' r='3' fill='#f0f9ff'><title>[1, 1, -1, 0, -1]</title></circle>
+<circle cx='826.1' cy='638.3' r='3' fill='#f0f9ff'><title>[1, 2, -3, 2, -2]</title></circle>
+<circle cx='843.9' cy='613.7' r='3' fill='#779eb8'><title>[1, 2, -3, 3, -3]</title></circle>
+<circle cx='890.8' cy='825.9' r='3' fill='#779eb8'><title>[2, -3, 2, -1, 0]</title></circle>
+<circle cx='908.7' cy='801.2' r='3' fill='#779eb8'><title>[2, -3, 2, 0, -1]</title></circle>
+<circle cx='872.9' cy='880.9' r='3' fill='#779eb8'><title>[2, -3, 3, -3, 1]</title></circle>
+<circle cx='890.8' cy='856.3' r='3' fill='#779eb8'><title>[2, -3, 3, -2, 0]</title></circle>
+<circle cx='908.7' cy='831.7' r='3' fill='#779eb8'><title>[2, -3, 3, -1, -1]</title></circle>
+<circle cx='872.9' cy='801.2' r='3' fill='#779eb8'><title>[2, -2, 1, -1, 0]</title></circle>
+<circle cx='890.8' cy='776.6' r='3' fill='#779eb8'><title>[2, -2, 1, 0, -1]</title></circle>
+<circle cx='908.7' cy='752.0' r='3' fill='#779eb8'><title>[2, -2, 1, 1, -2]</title></circle>
+<circle cx='855.0' cy='856.3' r='3' fill='#f0f9ff'><title>[2, -2, 2, -3, 1]</title></circle>
+<circle cx='872.9' cy='831.7' r='3' fill='#779eb8'><title>[2, -2, 2, -2, 0]</title></circle>
+<circle cx='890.8' cy='807.1' r='3' fill='#779eb8'><title>[2, -2, 2, -1, -1]</title></circle>
+<circle cx='872.9' cy='721.6' r='3' fill='#f0f9ff'><title>[2, -1, -1, 1, -1]</title></circle>
+<circle cx='890.8' cy='696.9' r='3' fill='#779eb8'><title>[2, -1, -1, 2, -2]</title></circle>
+<circle cx='908.7' cy='672.3' r='3' fill='#779eb8'><title>[2, -1, -1, 3, -3]</title></circle>
+<circle cx='855.0' cy='776.6' r='3' fill='#f0f9ff'><title>[2, -1, 0, -1, 0]</title></circle>
+<circle cx='872.9' cy='752.0' r='3' fill='#779eb8'><title>[2, -1, 0, 0, -1]</title></circle>
+<circle cx='890.8' cy='727.4' r='3' fill='#779eb8'><title>[2, -1, 0, 1, -2]</title></circle>
+<circle cx='908.7' cy='702.8' r='3' fill='#779eb8'><title>[2, -1, 0, 2, -3]</title></circle>
+<circle cx='872.9' cy='782.4' r='3' fill='#f0f9ff'><title>[2, -1, 1, -1, -1]</title></circle>
+<circle cx='872.9' cy='672.3' r='3' fill='#779eb8'><title>[2, 0, -2, 2, -2]</title></circle>
+<circle cx='890.8' cy='647.7' r='3' fill='#779eb8'><title>[2, 0, -2, 3, -3]</title></circle>
+<circle cx='855.0' cy='727.4' r='3' fill='#f0f9ff'><title>[2, 0, -1, 0, -1]</title></circle>
+<circle cx='872.9' cy='702.8' r='3' fill='#779eb8'><title>[2, 0, -1, 1, -2]</title></circle>
+<circle cx='890.8' cy='678.1' r='3' fill='#779eb8'><title>[2, 0, -1, 2, -3]</title></circle>
+<circle cx='855.0' cy='647.7' r='3' fill='#f0f9ff'><title>[2, 1, -3, 2, -2]</title></circle>
+<circle cx='872.9' cy='623.1' r='3' fill='#779eb8'><title>[2, 1, -3, 3, -3]</title></circle>
+<circle cx='919.7' cy='786.0' r='3' fill='#f0f9ff'><title>[3, -3, 1, 0, -1]</title></circle>
+<circle cx='937.6' cy='761.4' r='3' fill='#779eb8'><title>[3, -3, 1, 1, -2]</title></circle>
+<circle cx='901.8' cy='841.1' r='3' fill='#f0f9ff'><title>[3, -3, 2, -2, 0]</title></circle>
+<circle cx='919.7' cy='816.5' r='3' fill='#779eb8'><title>[3, -3, 2, -1, -1]</title></circle>
+<circle cx='937.6' cy='791.8' r='3' fill='#779eb8'><title>[3, -3, 2, 0, -2]</title></circle>
+<circle cx='919.7' cy='846.9' r='3' fill='#779eb8'><title>[3, -3, 3, -2, -1]</title></circle>
+<circle cx='901.8' cy='761.4' r='3' fill='#f0f9ff'><title>[3, -2, 0, 0, -1]</title></circle>
+<circle cx='919.7' cy='736.8' r='3' fill='#779eb8'><title>[3, -2, 0, 1, -2]</title></circle>
+<circle cx='937.6' cy='712.2' r='3' fill='#779eb8'><title>[3, -2, 0, 2, -3]</title></circle>
+<circle cx='901.8' cy='791.8' r='3' fill='#f0f9ff'><title>[3, -2, 1, -1, -1]</title></circle>
+<circle cx='919.7' cy='767.2' r='3' fill='#779eb8'><title>[3, -2, 1, 0, -2]</title></circle>
+<circle cx='937.6' cy='742.6' r='3' fill='#779eb8'><title>[3, -2, 1, 1, -3]</title></circle>
+<circle cx='919.7' cy='657.1' r='3' fill='#779eb8'><title>[3, -1, -2, 3, -3]</title></circle>
+<circle cx='901.8' cy='712.2' r='3' fill='#f0f9ff'><title>[3, -1, -1, 1, -2]</title></circle>
+<circle cx='919.7' cy='687.5' r='3' fill='#779eb8'><title>[3, -1, -1, 2, -3]</title></circle>
+<circle cx='901.8' cy='742.6' r='3' fill='#f0f9ff'><title>[3, -1, 0, 0, -2]</title></circle>
+<circle cx='919.7' cy='718.0' r='3' fill='#f0f9ff'><title>[3, -1, 0, 1, -3]</title></circle>
+<circle cx='901.8' cy='662.9' r='3' fill='#f0f9ff'><title>[3, 0, -2, 2, -3]</title></circle>
+<circle cx='948.7' cy='776.6' r='3' fill='#779eb8'><title>[4, -3, 1, 0, -2]</title></circle>
+<circle cx='948.7' cy='727.4' r='3' fill='#779eb8'><title>[4, -2, 0, 1, -3]</title></circle>
+<g transform='translate(843.9 822.3)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<g transform='translate(721.3 653.5)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<g transform='translate(750.3 822.3)'><title>C · occupied</title><g fill='#c9adff' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<text x='815' y='935' font-size='23' fill='white' font-weight='700' text-anchor='middle'>Input 5   ·   167 sites</text>
+<text x='731' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>A</text>
+<g transform='translate(754.0 963.0)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='803' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>B</text>
+<g transform='translate(826.0 963.0)'><title>B · empty</title><g fill='#0b1d31' stroke='#75ead8' stroke-width='2.4' stroke-linejoin='round'><rect x='-5.6' y='-5.6' width='11.2' height='11.2'/></g>
+</g>
+<text x='875' y='970' font-size='20' fill='#c1d8e9' font-weight='700' text-anchor='middle'>C</text>
+<g transform='translate(898.0 963.0)'><title>C · occupied</title><g fill='#c9adff' stroke='#c9adff' stroke-width='2.4' stroke-linejoin='round'><path d='M0 -7.5 L7.5 0 L0 7.5 L-7.5 0 Z'/></g>
+</g>
+<path d='M48 1011 H942' stroke='#415c73' stroke-width='2' fill='none' />
+<circle cx='65' cy='1052' r='4' fill='#779eb8' />
+<text x='87' y='1060' font-size='22' fill='#c1d8e9' font-weight='400' text-anchor='start'>Present in all six views</text>
+<circle cx='510' cy='1052' r='4' fill='white' />
+<text x='532' y='1060' font-size='22' fill='#c1d8e9' font-weight='400' text-anchor='start'>Present in some views</text>
+<g transform='translate(65.0 1101.0)'><title>A · occupied</title><g fill='#ffca68' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='87' y='1109' font-size='22' fill='#c1d8e9' font-weight='400' text-anchor='start'>Filled mark = occupied</text>
+<g transform='translate(510.0 1101.0)'><title>A · empty</title><g fill='#0b1d31' stroke='#ffca68' stroke-width='2.4' stroke-linejoin='round'><circle r='6'/></g>
+</g>
+<text x='532' y='1109' font-size='22' fill='#c1d8e9' font-weight='400' text-anchor='start'>Open mark = empty</text>
+<text x='1035' y='53' font-size='18' fill='#006a60' font-weight='700' text-anchor='start'>PARITY   /   DECISION TREE</text>
+<text x='1035' y='107' font-size='41' fill='#193045' font-weight='700' text-anchor='start'>Two adaptive queries suffice</text>
+<text x='1035' y='149' font-size='23' fill='#466276' font-weight='400' text-anchor='start'>Ask A first. Its answer selects the second site.</text>
+<path d='M1395 222 L1215 310 M1395 222 L1575 310 M1215 310 L1125 391 M1215 310 L1305 391
+    M1575 310 L1485 391 M1575 310 L1665 391' stroke='#8ba7b7' stroke-width='3' fill='none' />
+<circle cx='1395' cy='222' r='27' fill='#ffca68' />
+<text x='1395' y='231' font-size='26' fill='#193045' font-weight='700' text-anchor='middle'>A</text>
+<circle cx='1215' cy='310' r='27' fill='#75ead8' />
+<text x='1215' y='319' font-size='26' fill='#193045' font-weight='700' text-anchor='middle'>B</text>
+<circle cx='1575' cy='310' r='27' fill='#c9adff' />
+<text x='1575' y='319' font-size='26' fill='#193045' font-weight='700' text-anchor='middle'>C</text>
+<text x='1289' y='249' font-size='20' fill='#006a60' font-weight='700' text-anchor='middle'>hit</text>
+<text x='1502' y='249' font-size='20' fill='#466276' font-weight='700' text-anchor='middle'>miss</text>
+<text x='1148' y='345' font-size='20' fill='#006a60' font-weight='700' text-anchor='middle'>hit</text>
+<text x='1289' y='345' font-size='20' fill='#466276' font-weight='700' text-anchor='middle'>miss</text>
+<text x='1508' y='345' font-size='20' fill='#006a60' font-weight='700' text-anchor='middle'>hit</text>
+<text x='1649' y='345' font-size='20' fill='#466276' font-weight='700' text-anchor='middle'>miss</text>
+<text x='1125' y='423' font-size='24' fill='#006a60' font-weight='700' text-anchor='middle'>Even</text>
+<text x='1125' y='455' font-size='20' fill='#466276' font-weight='400' text-anchor='middle'>i = 2</text>
+<text x='1305' y='423' font-size='24' fill='#193045' font-weight='700' text-anchor='middle'>Odd</text>
+<text x='1305' y='455' font-size='20' fill='#466276' font-weight='400' text-anchor='middle'>i = 1, 3</text>
+<text x='1485' y='423' font-size='24' fill='#193045' font-weight='700' text-anchor='middle'>Odd</text>
+<text x='1485' y='455' font-size='20' fill='#466276' font-weight='400' text-anchor='middle'>i = 5</text>
+<text x='1665' y='423' font-size='24' fill='#006a60' font-weight='700' text-anchor='middle'>Even</text>
+<text x='1665' y='455' font-size='20' fill='#466276' font-weight='400' text-anchor='middle'>i = 0, 4</text>
+<path d='M1035 493 H1755' stroke='#c2d2dc' stroke-width='2' fill='none' />
+<text x='1035' y='548' font-size='33' fill='#193045' font-weight='700' text-anchor='start'>Why two fixed sites fail</text>
+<text x='1035' y='589' font-size='22' fill='#466276' font-weight='400' text-anchor='start'>The bars show the physical offsets x that give a hit at each site.</text>
+<text x='1035' y='627' font-size='23' fill='#193045' font-weight='700' text-anchor='start'>x = k (18√5 − 40)    with    k = −2, 0, 2, 4, 5, 6</text>
+<text x='1048' y='670' font-size='21' fill='#466276' font-weight='700' text-anchor='start'>i</text>
+<text x='1113' y='670' font-size='19' fill='#466276' font-weight='700' text-anchor='middle'>0</text>
+<path d='M1113 682 V888' stroke='#c2d2dc' stroke-width='1' fill='none' stroke-dasharray='4 5'/>
+<text x='1170' y='670' font-size='19' fill='#466276' font-weight='700' text-anchor='middle'>1</text>
+<path d='M1170 682 V888' stroke='#c2d2dc' stroke-width='1' fill='none' stroke-dasharray='4 5'/>
+<text x='1227' y='670' font-size='19' fill='#466276' font-weight='700' text-anchor='middle'>2</text>
+<path d='M1227 682 V888' stroke='#c2d2dc' stroke-width='1' fill='none' stroke-dasharray='4 5'/>
+<text x='1284' y='670' font-size='19' fill='#466276' font-weight='700' text-anchor='middle'>3</text>
+<path d='M1284 682 V888' stroke='#c2d2dc' stroke-width='1' fill='none' stroke-dasharray='4 5'/>
+<text x='1312' y='670' font-size='19' fill='#466276' font-weight='700' text-anchor='middle'>4</text>
+<path d='M1312 682 V888' stroke='#c2d2dc' stroke-width='1' fill='none' stroke-dasharray='4 5'/>
+<text x='1340' y='670' font-size='19' fill='#466276' font-weight='700' text-anchor='middle'>5</text>
+<path d='M1340 682 V888' stroke='#c2d2dc' stroke-width='1' fill='none' stroke-dasharray='4 5'/>
+<text x='1053' y='732' font-size='25' fill='#99500d' font-weight='700' text-anchor='middle'>A</text>
+<path d='M1092 725 H1746' stroke='#c2d2dc' stroke-width='2' fill='none' />
+<path d='M1121 725 H1306' stroke='#99500d' stroke-width='8' fill='none' />
+<path d='M1349 725 H1534' stroke='#99500d' stroke-width='8' fill='none' />
+<circle cx='1113' cy='708' r='6' fill='white' stroke='#99500d' stroke-width='2.3'/>
+<circle cx='1170' cy='708' r='6' fill='#99500d' stroke='#99500d' stroke-width='2.3'/>
+<circle cx='1227' cy='708' r='6' fill='#99500d' stroke='#99500d' stroke-width='2.3'/>
+<circle cx='1284' cy='708' r='6' fill='#99500d' stroke='#99500d' stroke-width='2.3'/>
+<circle cx='1312' cy='708' r='6' fill='white' stroke='#99500d' stroke-width='2.3'/>
+<circle cx='1340' cy='708' r='6' fill='white' stroke='#99500d' stroke-width='2.3'/>
+<text x='1053' y='808' font-size='25' fill='#006a60' font-weight='700' text-anchor='middle'>B</text>
+<path d='M1092 801 H1746' stroke='#c2d2dc' stroke-width='2' fill='none' />
+<path d='M1224 801 H1277' stroke='#006a60' stroke-width='8' fill='none' />
+<path d='M1452 801 H1505' stroke='#006a60' stroke-width='8' fill='none' />
+<circle cx='1113' cy='784' r='6' fill='white' stroke='#006a60' stroke-width='2.3'/>
+<circle cx='1170' cy='784' r='6' fill='white' stroke='#006a60' stroke-width='2.3'/>
+<circle cx='1227' cy='784' r='6' fill='#006a60' stroke='#006a60' stroke-width='2.3'/>
+<circle cx='1284' cy='784' r='6' fill='white' stroke='#006a60' stroke-width='2.3'/>
+<circle cx='1312' cy='784' r='6' fill='white' stroke='#006a60' stroke-width='2.3'/>
+<circle cx='1340' cy='784' r='6' fill='white' stroke='#006a60' stroke-width='2.3'/>
+<text x='1053' y='884' font-size='25' fill='#664197' font-weight='700' text-anchor='middle'>C</text>
+<path d='M1092 877 H1746' stroke='#c2d2dc' stroke-width='2' fill='none' />
+<path d='M1316 877 H1501' stroke='#664197' stroke-width='8' fill='none' />
+<path d='M1544 877 H1729' stroke='#664197' stroke-width='8' fill='none' />
+<circle cx='1113' cy='860' r='6' fill='white' stroke='#664197' stroke-width='2.3'/>
+<circle cx='1170' cy='860' r='6' fill='white' stroke='#664197' stroke-width='2.3'/>
+<circle cx='1227' cy='860' r='6' fill='white' stroke='#664197' stroke-width='2.3'/>
+<circle cx='1284' cy='860' r='6' fill='white' stroke='#664197' stroke-width='2.3'/>
+<circle cx='1312' cy='860' r='6' fill='white' stroke='#664197' stroke-width='2.3'/>
+<circle cx='1340' cy='860' r='6' fill='#664197' stroke='#664197' stroke-width='2.3'/>
+<path d='M1501 894 V919 M1729 894 V919 M1501 910 H1599 M1631 910 H1729' stroke='#664197' stroke-width='2' fill='none' />
+<text x='1615' y='918' font-size='22' fill='#664197' font-weight='700' text-anchor='middle'>2</text>
+<text x='1035' y='965' font-size='22' fill='#193045' font-weight='400' text-anchor='start'>The two disk slices are equal intervals shifted by 2.</text>
+<text x='1035' y='1002' font-size='22' fill='#193045' font-weight='400' text-anchor='start'>The offsets span less than 2, so a site switches at most twice.</text>
+<text x='1035' y='1058' font-size='24' fill='#193045' font-weight='700' text-anchor='start'>Two fixed sites can change on at most 4 of the 5 steps.</text>
+<text x='1035' y='1099' font-size='22' fill='#006a60' font-weight='700' text-anchor='start'>Parity changes on all 5. Reading A, B and C in advance works.</text>
+</svg>
