@@ -1261,12 +1261,24 @@ The receiver can undo the swap on just one route. For general
 orthogonal markers a [written argument](proofs/physics-orbit-attainment.md#orthogonal-endpoint-written-proof)
 counts individual diagonal rows in place of orbits.
 
-The exact capacity drops as soon as the markers overlap. The error
-of a ten-dimensional code can still be small. At fixed nonzero route
-probabilities, the [optimal entanglement infidelity](proofs/referee-report-cost-flags.md#error-at-dimension-ten)
-on the reflected 27 rows scales as the square of the absolute marker
-overlap. This written bound assumes an isometric encoder and allows
-joint decoding. The optimal leading coefficient remains open.
+The exact capacity drops as soon as the markers overlap. How much
+error must we accept to keep ten logical dimensions? Let $h$ be the
+absolute overlap and $p_*$ the smaller route probability. On the
+reflected 27 rows the [optimal entanglement infidelity](proofs/physics-marker-rate.md)
+on the maximally mixed logical input satisfies
+$$
+\frac{p_*h^2}{14400}\le \inf\delta \le \frac9{50}p_*h^2.
+$$
+This allows any isometric encoder and any complete joint decoder
+with finitely many branches. The upper bound uses a measurement of
+the marker followed by a conditional correction. With this particular
+encoder a wrong guess swaps the last two logical labels on just one
+of two equally weighted sectors. The trace on that sector drops from
+ten to eight. A guess error $q$ therefore costs $9q/50$.
+For equally likely routes and marker inner product $3i/5$, a
+[tilted test](../scripts/MarkerRate.lean) improves the error from
+$81/2500$ to $9/500$. The best leading coefficient for small $h$
+remains open.
 
 ## 6. Lifted returns, fermions and the transition
 
