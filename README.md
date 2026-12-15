@@ -93,7 +93,8 @@ the kernel replay that decides which nodes the site marks as proved.
 
 Every claim below has one of these statuses: **proved in Lean**; **refereed written proof** (a
 note with a report in `notes/proofs/`, limited to the material the report covers. Reviewer
-roles follow the reports and imply neither independent authorship nor human peer review); **proved modulo a certified computation**; **computed, not
+roles follow the reports and imply neither independent authorship nor human peer review);
+**proved modulo a certified computation**; **computed, not
 certified**; **conjecture**; **open**.
 
 In Lean there is no `sorry`, no `native_decide` and no extra axiom: every theorem of `TDCSG`
@@ -118,10 +119,14 @@ uniformly. Lean obtains the bound from density and compactness, without an expli
 The note and the report on Sections 1–3 and confinement both credit Eric Vergo and OpenAI
 GPT-6.2 Astra. The latter is listed as referee in
 [`referee-report-sharp-lower-bound-n5-pentagrid.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid.md).
-Claude is listed as referee for the rest of §4 and §5 in
+Claude is listed as referee for the conclusion of §4 and the Lean coverage described in §5
+at the revision specified by
 [`referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md).
-For 0 ≤ r < R = √(3+φ), only the written proof gives the explicit bound N ≤ 16√5/δ, δ = R² − r², and the growth
-O(1/(3+φ−r²)) of the Galois conjugates of the translations as r approaches the threshold.
+For 0 ≤ r < R = √(3+φ), Lean also proves the recurrence estimate of Lemma 4
+(`TDCSG.Five.exists_fib_isGoodLevel`). A single Fibonacci number N ≤ 16√5/(R² − r²)
+works for every window center and coordinate. Every block of N levels contains a good level.
+The explicit orbit bound and the O(1/(R² − r²)) growth bound on the Galois conjugates of
+the translations are written results only.
 
 ### Other results proved in Lean
 
@@ -147,8 +152,8 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `natCard_compoundSymmetryGroup`).
 - **Monotonicity.** Orbits grow with the radii (`orbit_mono`); finiteness of the group passes to
   smaller radii (`finite_GG_of_le`); in `TDCSG/CriticalRadius/Basic.lean`, infinitude passes to
-  larger radii (`TDCSG.infinite_GG_of_le`) and, when `infiniteRadii n` is nonempty, the critical radius separates finite from
-  infinite groups (`TDCSG.finite_GG_of_lt_criticalRadius`,
+  larger radii (`TDCSG.infinite_GG_of_le`) and, when `infiniteRadii n` is nonempty, the critical radius
+  separates finite from infinite groups (`TDCSG.finite_GG_of_lt_criticalRadius`,
   `TDCSG.infinite_GG_of_criticalRadius_lt`). For an empty set Lean returns zero as the
   infimum even though the group is finite at every radius.
 - **The omitted half of Theorem 1.** If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the orbits are uniformly
@@ -163,8 +168,8 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `touchesBoundary_or_accumulatesInside`, `of_not_touchesBoundary`).
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
-- **Disjoint disks.** For positive orders and positive radii with r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order
-  n₁n₂ (`nonempty_mulEquiv_of_add_lt_two`, `card_GG_of_add_lt_two`).
+- **Disjoint disks.** For positive orders and positive radii with r₁ + r₂ < 2 the group is isomorphic
+  to C_{n₁} × C_{n₂} and has order n₁n₂ (`nonempty_mulEquiv_of_add_lt_two`, `card_GG_of_add_lt_two`).
 - **Infinitude at the closed forms for n = 8, 10, 12.** GG_n(r) is infinite for every r at or
   above √(10−5√2) (n = 8, `infinite_GG_eight`), √(4−φ) (n = 10, `infinite_GG_ten`) and
   √(40−22√3) (n = 12, `infinite_GG_twelve`), through explicit infinite orbits: of 0 for n = 10

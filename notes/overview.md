@@ -105,7 +105,8 @@ Details in [`arithmetic.md`](arithmetic.md).
   [`open-problem-critical-radius.md`](open-problem-critical-radius.md) §2). For n = 5 and 0 ≤ r < √(3+φ)
   the written fivefold proof bounds them explicitly: |σ(t)| ≤ 10N + 32 with σ: ζ ↦ ζ² and
   N ≤ 16√5/(3 + φ − r²) ([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
-  §4; written proof only, not in Lean). The engine prints the exact conjugates of every orbit point
+  §4). Lean proves the bound on N (`TDCSG.Five.exists_fib_isGoodLevel`). The conjugate
+  estimate has a written proof only. The engine prints the exact conjugates of every orbit point
   with `orbit --format lines --conj-points` ([`engine.md`](engine.md)).
 - **The omitted half of Theorem 1** [proved]. If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the ambient group is
   a discrete group of plane motions, so its cut-down to two disks is finite for every r. Refereed
@@ -248,8 +249,8 @@ Status of each item, as of the notes in this repository (details in the README's
   n = 79 and n = 100 by hand.
 - Orbit computations stored points exactly in ℤ[ζ_n] but tested disk membership in floating point;
   two independent scripts agree on the units. See "Preliminary numbers" above.
-- The proofs cited in §2 and §4 have been independently refereed
-  ([`proofs/referee-report-thread1.md`](proofs/referee-report-thread1.md)) and formalized in Lean;
+- Claude is listed as referee for the converse and boundary contact notes in
+  [`proofs/referee-report-thread1.md`](proofs/referee-report-thread1.md). See §§2 and 4 for Lean coverage;
   the sketches in [`analytic-continuation.md`](analytic-continuation.md) and
   [`arithmetic.md`](arithmetic.md) are not refereed as such.
 - Literature citations marked "from memory, to be checked" need checking before use.

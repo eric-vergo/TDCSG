@@ -60,9 +60,10 @@ being the analytic threshold, is the radius where the orbit space stops being Ha
   $r_c$ for $n\notin\{5,8,10,12\}$.
 - **[conjecture]**: all bump classes have the same threshold, equal to $\max(2,d_n)$, the radius where
   the last explicit island dies (§6).
-- **Refereeing.** The note has been independently refereed; the report is
+- **Refereeing.** Claude is listed as referee in
   [`referee-report-regularity-scale.md`](referee-report-regularity-scale.md), and §9 records its
-  verdicts. Two arguments were completed after the report and have not yet been refereed:
+  verdicts. The report does not cover the following details:
+  - the positive-measure requirement for measurable bumps and its use in Lemma 4.1;
   - the proof that a.e.-invariance and everywhere-invariance agree (Lemma 1.3);
   - the extension of the non-Hausdorff statement to every $r>r_A$ (Proposition 8.2).
 
@@ -822,11 +823,9 @@ This would give the two ends a parallel description:
 
 ## 9. Status and gaps
 
-**Independent referee's verdicts**
-([`referee-report-regularity-scale.md`](referee-report-regularity-scale.md)). The referee
-re-derived every proof in §§1–5, §7(c) and §8 by hand, and found no fatal error and no gap in any
-proof. The issues raised were overstatements of wording and small omissions; their fixes are
-incorporated.
+**Reported verdicts**
+([`referee-report-regularity-scale.md`](referee-report-regularity-scale.md)). These verdicts apply to the text examined in the report. The positive-measure condition in
+Definition 4.0 is essential for measurable classes.
 
 | claim | verdict |
 |---|---|

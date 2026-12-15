@@ -11,6 +11,7 @@ public import TDCSG.CriticalRadius.Five
 public import TDCSG.CriticalRadius.Five.Chord
 public import TDCSG.CriticalRadius.Five.Confinement
 public import TDCSG.CriticalRadius.Five.Cyclotomic
+public import TDCSG.CriticalRadius.Five.Fibonacci
 public import TDCSG.CriticalRadius.Five.Labels
 public import TDCSG.CriticalRadius.Five.Lens
 public import TDCSG.CriticalRadius.Five.LensTip
