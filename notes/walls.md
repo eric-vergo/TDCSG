@@ -1381,6 +1381,34 @@ whether the list ever needs to be nonempty. This density statement
 concerns the set of infinite-orbit seeds, which can be smaller than
 the disk union. [Tests and corollaries](../scripts/CrossingsReview.lean)
 
+### Reading the radius from one orbit
+
+Fix the centres at $-1,1$. Observe an infinite closed fivefold orbit
+without its seed or its word labels. Its diameter determines the common
+radius. Even its width in **one** fixed direction suffices. Both
+claims include the first radius $F$.
+
+Let $A,B$ be infinite orbits at $r<s$. The seeds can differ. For any
+$z\in\overline A$, the ball of radius $s-r$ about $z$ lies in
+$\{T<s\}$ by the Lipschitz bound on $T$. Taking closures places the
+**closed** ball in $B'$. Thus, with $w$ denoting diameter or width
+in a fixed unit direction,
+$$
+w(B)\ge w(A)+2(s-r).
+$$
+The resulting inverse has sharp Lipschitz constant $1/2$. For instance,
+once the orbits are dense in the full disk unions their diameters
+are $2(r+1)$ and $2(s+1)$.
+
+For a reading $d=w(A)$ the exact inverse is the least $t\ge F$
+with $w(K_t)\ge d$. When a nonempty sample lies in the orbit and
+covers it to distance $\varepsilon$, applying this diameter inverse
+to the sample returns a value between $r-\varepsilon$ and $r$.
+Arbitrarily many points can be shared by orbits at different radii.
+Sample count alone cannot certify the covering error.
+[Proof and sharpness](proofs/walls-orbit-meter.md) ·
+[Endpoint and sampling tests](../scripts/OrbitMeter.lean)
+
 ### What a single decrease of distance tells us
 
 For a seed $x$, let

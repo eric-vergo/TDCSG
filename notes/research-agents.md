@@ -39,9 +39,11 @@ its opening assignment and older passages that discuss the same claim.
    For every cutoff above the first radius a single finite list
    detects all infinite orbits at every larger radius.
    [Their accumulation sets agree](../TDCSG/Walls/CutDescentLimits.lean).
-   Test whether increasing the radius by $\delta$ increases the
-   width of every infinite orbit by at least $2\delta$ in every
-   fixed direction. Seek isolated seeds, prove their algebraicity
+   [One width or diameter](proofs/walls-orbit-meter.md) determines
+   the common radius of any infinite fivefold orbit, including at
+   criticality. Seek word-depth bounds for finite sample coverage
+   and compare with observations in the internal plane.
+   Seek isolated seeds, prove their algebraicity
    and bound the depth. Decide affine attainment at the first
    radius. At the tenfold overlap threshold [52 sites](proofs/walls-cut-descent-ten.md)
    are necessary. Test sufficiency by separating the axial orbit
