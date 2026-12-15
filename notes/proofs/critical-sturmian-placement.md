@@ -77,11 +77,13 @@ $\alpha$, show that every finite cap misses some slopes in the field.
 **Limit.** Even with the actions fixed, an excursion of $k+1$ repetitions
 of the first word followed by its reversal forces two tests at distance
 $k\|ah\|$. Hence optimal costs of equivalent spellings are unbounded
-above (`unbounded_placement`). Whether the infimum over all spellings
-is attained or algebraic remains open. At the known fivefold first
-radius, test whether any pair under a given length cap can carry the
-golden record. The [existing return construction](transport-synthesis.md)
-uses three words.
+above (`unbounded_placement`). For admissible degree-four pairs
+the [unrestricted infimum](critical-quartic-tracks.md) is the first
+infinite-orbit radius. At the four equal orders it is algebraic.
+The [height criterion](critical-spelling-reduction.md) tests
+attainment. At five, determine whether a given length cap allows two
+words at the golden slope on the critical chord. The
+[existing return construction](transport-synthesis.md) uses three.
 
 **Background.** [Akiyama, §1](https://arxiv.org/pdf/2103.13619)
 reviews irrational rotation coding. [Welzl, §2](https://www.ibr.cs.tu-bs.de/courses/ws2122/ag/otherstuff/smallest-disk-welzl.pdf?lang=en)

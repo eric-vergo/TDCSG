@@ -113,8 +113,10 @@ An ordinary planar radius controls only the physical embedding.
 At seven, take competitors with no repeated frames and costs approaching
 the infimum. Test for escape of the offsets in at least one of the two
 other conjugate planes.
-These are [selected returns](critical-sturmian-two-rims.md). Their
-optimum need not locate the first infinite orbit.
+For the full family at an irrational field slope and admissible
+orders with a degree-four rotation field, [the infimum](critical-quartic-tracks.md)
+equals the first infinite-orbit radius. A fixed pair of
+[selected returns](critical-sturmian-two-rims.md) can still cost more.
 
 [Checks](../../scripts/SpellingReduction.lean) include the four rows
 above, spin replay, the identity obstruction, a golden placement with

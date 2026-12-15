@@ -197,6 +197,7 @@ public import TDCSG.CriticalRadius.QuadraticSigns
 public import TDCSG.CriticalRadius.QuarticCosets
 public import TDCSG.CriticalRadius.QuarticLines
 public import TDCSG.CriticalRadius.QuarticReturns
+public import TDCSG.CriticalRadius.QuarticTracks
 public import TDCSG.CriticalRadius.RadiusDegree
 public import TDCSG.CriticalRadius.RadiusField
 public import TDCSG.CriticalRadius.RadiusLens

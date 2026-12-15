@@ -795,9 +795,45 @@ give $D=1$. Orders seven and fourteen give $D=7$. The residue count
 is exact for unrestricted words. Some of those words may cost more
 than a prescribed radius.
 
-The first infinite orbit can use other motions. Applying the criterion
-to that threshold requires both a suitable family with the same
-infimum and the bound on conjugates.
+### Two return words at the first radius in degree four
+
+Let $m,n\ge3$ with $l=\mathrm{lcm}(m,n)\in\{5,8,10,12\}$.
+For each irrational $0<a<1$ in the rotation field, the infimum
+over **all** pairs of return words is [exactly the first
+infinite-orbit radius](proofs/critical-quartic-tracks.md).
+This includes seven unordered mixed pairs. At equal orders the
+infimum is algebraic, even with one pair required to work at
+every phase. The proof leaves open whether it is a minimum
+for each slope. The criterion above now tests attainment at
+the first radius itself.
+
+Here is the stronger statement about a particular seed. Suppose
+$p$ has infinite orbit at $r$. For any $s>r$ there are two words
+and a nonzero displacement $d$ such that the sites
+$$
+p+\{x+ja\}d,\qquad j=0,1,\ldots
+$$
+follow the selected returns for every phase $x$. Braces denote
+fractional part. Both words are legal at every site. One translates
+by $ad$, the other by $(a-1)d$. The choice records whether the
+fractional part wraps past one. This says nothing about intervening
+visits during a word.
+
+Compare two legal paths from $p$ with the same linear part and
+nearby endpoints. Reversing one after the other gives a small
+translation with a little extra room for its tests. In degree four
+the rational span of the short shifts contains $v,av,a^2v$ for
+some nonzero $v$. After clearing denominators, choose integers
+$i,j$ with $d=(i+ja)v$ arbitrarily small. Now $d,ad$ both lie
+in the integer span. [Rounding the coefficients](../TDCSG/CriticalRadius/QuarticTracksRound.lean)
+along straight segments keeps every partial sum near the starting
+point, even when $i,j$ are large.
+
+At seven, [the same construction](../TDCSG/CriticalRadius/QuarticTracks.lean)
+would work if the shifts below every positive cutoff at one
+critical seed had rational rank at least five. A line over the
+real cubic field in each span also suffices. Both tests remain
+open at the sevenfold threshold.
 
 ## Open questions
 
