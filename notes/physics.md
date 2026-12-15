@@ -1385,10 +1385,36 @@ Copying even the conjunction of occupancy at zero and membership in
 the first sector defeats recovery. In counting space, every encoded
 qubit on distinct translated patterns has a site where deletion is
 uncorrectable, even when the receiver gets the full remaining pattern.
-In area measure a [measurable inverse](../scripts/SiteDecoder.lean)
-recovers the labels from the surviving sites outside a bounded crop.
-Identifying the quantum channel on those surviving rows requires
-a further argument.
+For area measure, fix a radius and leave holes of arbitrarily large
+radius in the erased set. A [measurable inverse](../scripts/SiteDecoder.lean)
+recovers the physical offset from the surviving aligned row. Give
+the rows the measure obtained by mapping planar area onto them.
+[Pullback](../scripts/SiteWindowReview.lean) is then a unitary from
+the resulting $L^2$ space onto the original sector. In contrast, a
+classical observer who reads that whole row can identify a basis
+letter exactly. Tracing away independent spatial registers would
+require a model specifying those registers and the channel.
+
+### 5.15. Reading a quantum measurement from finitely many sites
+
+Fix an input dimension $d\ge1$ and an outcome count $m\ge1$.
+Choose any $md$ distinct radii above the first fivefold threshold.
+The [finite readout theorem](proofs/physics-observation-menu.md)
+uses the same diffuse code for every measurement of this shape.
+For each allowed erasure there is a finite list of surviving sites
+and a fixed rule for turning their occupation bits into an outcome.
+
+What changes with the measurement? If the desired positive operators
+$M_a$ sum to the identity, first map $v$ to the list of vectors
+$(\sqrt{M_a}v)_a$. This preserves inner products. The code encodes
+the resulting $md$ coordinates. The sites identify the coordinate
+and the rule keeps its first index $a$. The resulting logical effects
+are exactly $M_a$, including their off-diagonal matrix entries.
+Each individual site and the sector register separately remain
+private. The [qubit example](../scripts/ObservationMenu.lean) checks
+a pair of noncommuting effects and an imaginary off-diagonal
+entry. The input map is part of the encoder. Its dependence on the
+measurement matters when comparing experiments on one fixed state.
 
 ## 6. Lifted returns, fermions and the transition
 
