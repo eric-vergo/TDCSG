@@ -26,6 +26,7 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[What the order of observations reveals](proofs/observation-synthesis.md) ·
 [Which records can two disk words carry?](proofs/transport-synthesis.md) ·
 [Spin signs at a single shared site](proofs/physics-hinge-spin.md) ·
 [One swap at two registrations](proofs/physics-shared-clock.md) ·
@@ -819,8 +820,11 @@ for its erased qubit to have a specified state independent of the
 three-dimensional reference. Measure the deviation in unhalved trace
 norm. With a prescribed basis state, either test alone admits a perfect
 encoder. For one common encoder the errors sum to at least $2/3$.
-Allowing arbitrary target states still costs at least
-$3-\sqrt{19/3}>12/25$.
+For arbitrary target states the bound verified in Lean is
+$3-\sqrt{19/3}>12/25$. A [written argument](proofs/referee-report-joint-tail.md#stronger-qutrit-test-written-argument)
+strengthens this to a strict inequality above $2/3$. It uses a logical
+direction whose image misses the two leading target directions jointly.
+The exact minimum remains open.
 
 For a $K$-dimensional input and a common surviving register of dimension
 $c$, [a purification estimate](proofs/physics-joint-tail.md) gives a
@@ -1145,6 +1149,33 @@ supplies the finite hypotheses.
 [Proof and crop data](proofs/physics-loss-circulation.md) ·
 [Plate 21](figures/physics/README.md#21-exact-memory-after-two-reflected-losses) ·
 [Independent review](proofs/referee-report-thermal-loss.md)
+
+### 5.11. Can the order of the surviving ports change capacity?
+
+At depth 93 and chart radius 13, the same apparatus gives 1,069
+distinct input words. With both routes present and the route hidden,
+the original packing transmits a ten-dimensional state exactly.
+Reverse the order of the surviving ports on just one route and
+the maximum dimension falls to nine. The erased ports have stayed
+the same. If the receiver knew which route was used, it could undo
+that route's permutation.
+
+Here is the obstruction at dimension ten. Deleting rows in small
+erased classes leaves 27 rows. Two of them exchange receiver labels
+under reversal. For the two maps that write those labels, the sum
+loses the antisymmetric direction and the difference loses the
+symmetric direction. Each map so formed has rank at most nine.
+Exact correction would force both to vanish on the code, leaving
+only nine rows available.
+
+The [rank proof](../TDCSG/Physics/PairedLoss.lean) and the
+[decoder on reflected pairs](../TDCSG/Physics/PairedLossRecovery.lean)
+are general. The [27-row model](../TDCSG/Physics/PairedLossExamples.lean)
+has sharp dimension nine in Lean. The [application to the full crop](proofs/physics-paired-loss.md)
+also uses
+[finite checks](proofs/walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing)
+and the [reflection replay](../scripts/PairedLoss.lean).
+
 
 ## 6. Lifted returns, fermions and the transition
 

@@ -257,8 +257,8 @@ theorem exact_of_rename_loss {P D : Type*} [Fintype P] [Fintype D]
     simp [hzero r e he]
 
 omit [Fintype I] [DecidableEq Y] [Nonempty I] in
-/-- The full channel on encoder columns extended by zero agrees with the
-restriction of its route data to the selected rows. -/
+/-- Writing encoder columns into the full register factors the exactness
+test through the corresponding restriction of the route data. -/
 theorem exact_extend_iff {C P D : Type*} [Fintype C] [Fintype P] [Fintype D]
     (lost : Bool → X → E) (kept : Bool → X → Y) (ι : C → X) (a : Bool → ℂ)
     (encode : P → Matrix C I ℂ) (decode : D → Matrix I Y ℂ) :

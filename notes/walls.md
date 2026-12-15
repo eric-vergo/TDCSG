@@ -1112,7 +1112,8 @@ Of 312 target vertices at chart radii above 13 through 22, 198 were
 already present by depth 151 and 114 remained absent at depth 361.
 That last count leaves open whether a longer path can reach them.
 [Earlier crops](proofs/walls-marker-holdout.md) ·
-[Exact register replay](../scripts/MarkerAnnuli.lean)
+[Exact register replay](../scripts/MarkerAnnuli.lean) ·
+[How reversing one route costs a dimension](physics.md#511-can-the-order-of-the-surviving-ports-change-capacity)
 
 ### Two depth scales near the first radius
 
