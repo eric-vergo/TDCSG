@@ -78,6 +78,19 @@ probabilities over address assignments on the doubling graph and multiplying
 by $m^{16}$ recovers the ordinary sum (`all_hits`). A probability gap alone
 does not give a decoder guaranteed correct on every permutation.
 
+**A common transcript, written argument.** For a deterministic policy
+follow the branch giving $m$ for identical addresses and zero otherwise.
+Each nonloop pair on this fixed branch has unconditional hit probability
+$q=(49h-1)/(2401h-1)$ under either uniformly relabelled table. A first
+departure requires at least one of these hits. For $t$ queries the
+branch thus has probability at least $1-tq$ on both tables. This
+is positive for $t\le49$. With equal prior probabilities, even the
+best decoder must make an error with probability at least $(1-tq)/2$.
+The same bound holds after conditioning on independent random coins
+used by the policy and decoder. At sixteen queries success is at most
+$(1+16q)/2<65/98<2/3$. The [independent review](referee-report-tensor-cost.md)
+gives the equivalent total variation bound.
+
 **Open extension.** For exact queries of the mixed entry, test whether
 sixteen always suffice when $abc\ne0$, even at zero total weight.
 Try expanding response indicators in the constant, the three colour hits

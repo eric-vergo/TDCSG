@@ -441,8 +441,11 @@ $1/(49h)$, so the indicator of an answer is affine in the entry.
 Fixing a transcript also fixes all branch queries. Its probability
 therefore reduces to coloured sums. Every adaptive transcript through
 15 queries ties. A fixed list of 16 separates **in law**. A probability
-gap gives no guarantee of success on a single draw. Exact queries
-of a mixed entry require a separate analysis.
+gap gives no guarantee of success on a single draw. In fact the
+[common-transcript bound](referee-report-tensor-cost.md) rules out
+perfect identification through 49 queries. With equal priors it
+puts the success probability at 16 queries below $2/3$. This is a
+written bound. Exact queries of a mixed entry require a separate analysis.
 
 ### A permutation on one hidden route
 

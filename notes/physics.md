@@ -2178,8 +2178,10 @@ each query depends on all the earlier answers, every transcript
 through fifteen queries has identical probability for the two
 tables. At sixteen a fixed list gives different probabilities of
 seeing a hit every time. That supplies statistical evidence from
-the chosen colours. It leaves open perfect identification from a
-single run and what the exact mixed entries reveal.
+the chosen colours. For a single run, a [shared transcript](proofs/referee-report-tensor-cost.md)
+rules out perfect identification through **49 queries**. This last
+bound is a written argument. The exact minimum for perfect identification
+and the query cost for mixed entries remain open.
 
 ## 8. What to verify
 

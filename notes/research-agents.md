@@ -27,8 +27,9 @@ its opening assignment and older passages that discuss the same claim.
    taking at least 45. Do selective idles close either covering gap
    at 46 turns? Test the growth of simultaneous costs under inflation.
 2. **Boundary.** [Three directed edges](proofs/walls-three-edges.md)
-   settle the clean one-loss bound at all cutoffs and the exact
-   durations at nine and ten. For $K\ge11$ compare the adjacent pair
+   settle the clean one-loss bound for $K\ge6$. Use the [small-order
+   cases](proofs/walls-deleted-pulse.md) at four and five. For
+   $K\ge11$ compare the adjacent pair
    and four/eight. Seek a reduction for all large orders that keeps
    the two original loss positions independent. Compare finite cuts
    with the onset of infinite orbits on the marked patch.
