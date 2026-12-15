@@ -1177,6 +1177,25 @@ also uses
 and the [reflection replay](../scripts/PairedLoss.lean).
 
 
+### 5.12. How few outputs need to change?
+
+Keep the four reflected pairs and the fixed row in the $00$ cell.
+In the $11$ cell, either keep its two rows fixed or exchange their
+receiver labels on the hidden minus route. These two positions alone
+determine whether the maximum logical dimension is ten or nine.
+
+Both codes use eight columns supported on off-diagonal pairs.
+When each $11$ row is fixed, pair it with its own reflected $00$ pair.
+Give the single row amplitude $1/\sqrt{2}$ and each row in the pair
+amplitude $1/2$. This gives two more columns. With the exchange,
+the two $11$ rows instead serve a single column. The
+[sharp comparison](proofs/physics-single-swap.md) in Lean allows
+any normalized pair of nonzero route amplitudes on the 27 rows.
+The [full replay](../scripts/SingleSwap.lean) checks exactly two
+changed minus outputs out of 1,069 and both pruning certificates.
+The estimates on approximate recovery in the guide are written
+arguments.
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
@@ -2090,6 +2109,25 @@ is different. When only the sum vanishes, every product summed over
 the shared indices agrees through degree sixteen. Repeating one edge
 of a fixed graph suffices at degree seventeen. The cost counts matrix
 factors per product. Computing the sum can require many products.
+
+### 7.18. What if the addresses are hidden?
+
+A hidden permutation changes both matrix axes together. For the
+two tables at order 49, [nine distinct states](proofs/physics-anonymous-graph.md)
+are necessary even with unlimited factors. Those same nine suffice
+at the minimum degrees of sixteen and seventeen above. Allowing
+every invariant polynomial with rational coefficients gives the same
+minimum degree.
+
+There is a second way to measure the cost. Choose one of the three
+colours and a pair of addresses, then observe the exact entry.
+Use the same uniformly random permutation throughout. Even when
+each query depends on all the earlier answers, every transcript
+through fifteen queries has identical probability for the two
+tables. At sixteen a fixed list gives different probabilities of
+seeing a hit every time. That supplies statistical evidence from
+the chosen colours. It leaves open perfect identification from a
+single run and what the exact mixed entries reveal.
 
 ## 8. What to verify
 

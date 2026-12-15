@@ -7,6 +7,7 @@ module
 public import TDCSG.Physics.ActionReadout
 public import TDCSG.Physics.AnnulusGram
 public import TDCSG.Physics.AnnulusGramEnergy
+public import TDCSG.Physics.AnonymousGraph
 public import TDCSG.Physics.ApproximateOrbit
 public import TDCSG.Physics.ApproximateOrbitSigns
 public import TDCSG.Physics.ApproxPatch
@@ -107,6 +108,9 @@ public import TDCSG.Physics.SimplexDetectorThree
 public import TDCSG.Physics.SingleSeed
 public import TDCSG.Physics.SingleSeedPenrose
 public import TDCSG.Physics.SingleSeedRhomb
+public import TDCSG.Physics.SingleSwap
+public import TDCSG.Physics.SingleSwapExamples
+public import TDCSG.Physics.SingleSwapRecovery
 public import TDCSG.Physics.SpectralClock
 public import TDCSG.Physics.SpectralRoofApplications
 public import TDCSG.Physics.SpectralSpin
