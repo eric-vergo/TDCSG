@@ -138,6 +138,7 @@ public import TDCSG.Physics.SpinIsolation
 public import TDCSG.Physics.SpinMaskCompiler
 public import TDCSG.Physics.SpinMultisetExamples
 public import TDCSG.Physics.SpinSection
+public import TDCSG.Physics.SpinSymmetric
 public import TDCSG.Physics.SpinTransport
 public import TDCSG.Physics.SpinWrap
 public import TDCSG.Physics.SurplusMemory
