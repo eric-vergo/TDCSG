@@ -357,12 +357,14 @@ connected Riemann surface and $\pi:\Omega_r\to Q$ is holomorphic in the charts b
    The second condition can be met. Otherwise there would be $z_k\to p$ with $\gamma z_k\to p$; the
    argument of Lemma 5.3 then gives $p\in U_\gamma$ and $\gamma p=p$, so $\gamma\in G_p$.
 3. **Charts.** $D(p,\varepsilon)/G_p\to Q$ is an open embedding. The function $w=(z-p)^m$ is a chart
-   on it. For $m>1$, shrink $\varepsilon$ so that $D(p,\varepsilon)$ contains no other point with
-   non-trivial isotropy; then $[p]$ lies in no other chart of this kind.
-   - On an overlap of two charts not containing a cone point, the transition is
-     $w\mapsto\big(\gamma(p+w^{1/m})-p'\big)^{m'}$ for a single-valued branch of $w^{1/m}$, with
-     $\gamma\in\mathcal P$. Either $m=1$, or the overlap lies in the punctured disk, where the branch
-     is holomorphic.
+   on it. Choose one such chart per cone orbit and cover the other points by ordinary
+   charts. By the good disk property every stabilizer in the disk is contained in $G_p$,
+   whose nonidentity rotations fix only $p$. Thus distinct charts overlap only at regular points.
+   - At any overlap point choose lifts in both disks and a motion $\gamma\in\mathcal P$
+     carrying one lift to the other. Its domain is open. On a sufficiently small neighbourhood
+     choose the holomorphic inverse branch $p+w^{1/m}$ through the first lift, so that its
+     image stays in the domain and maps by $\gamma$ into the second disk. The transition
+     there is $w\mapsto\big(\gamma(p+w^{1/m})-p'\big)^{m'}$.
    - So the transitions are holomorphic.
 4. **Connectedness and second countability.** $Q$ is connected because $\Omega_r$ is. It is second
    countable because $\pi$ is open, so the images of a countable base of $\Omega_r$ form a base of
@@ -372,8 +374,8 @@ connected Riemann surface and $\pi:\Omega_r\to Q$ is holomorphic in the charts b
 compact.
 
 *Proof.*
-1. **Test points.** For $s<r$ let $z_s=-1+se^{i\pi/n}$. Its images $A^kz_s$ are the points
-   $-1+se^{i\theta}$ with $\theta=\pi/n+2\pi k/n$.
+1. **Test points.** For $0\le s<r$ let $z_s=-1+se^{i\pi/n}$. Its images $A^kz_s$ are the points
+   $-1+se^{i\theta}$ with $\theta=\pi/n-2\pi k/n$.
 2. **They avoid $\bar D_2$.** For each such $\theta$,
    $|{-1}+se^{i\theta}-1|^2 \ge s^2+4-4s\cos(\pi/n)$.
    - The right side is decreasing in $s$ for $s<2\cos(\pi/n)$, and $r<2\cos(\pi/n)$ for $n\ge5$.

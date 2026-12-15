@@ -334,7 +334,11 @@ the Behnke–Stein invariants. For every class satisfying (C0)–(C4) it is $r_A
 - it satisfies (C1) and (C2);
 - it is local: a function that agrees near each point with a member of the class is a member;
 - for some $\delta_0>0$ and every $\delta\in(0,\delta_0)$, $\mathcal C(\mathbb C)$ contains a
-  function $\psi\ge0$ with $\psi(0)>0$, support in $D(0,\delta)$, and $\psi(\zeta z)=\psi(z)$.
+  nonnegative function $\psi$ supported in $D(0,\delta)$, invariant under $z\mapsto\zeta z$,
+  and positive on a set of positive planar measure. For measurable classes these requirements
+  are up to null sets (use essential support). For continuous functions positivity at the
+  origin suffices by continuity. For measurable functions a value at one point says nothing
+  about the class, since even the zero class has a representative positive at zero.
 
 Examples:
 - non-quasi-analytic Denjoy–Carleman classes. Take a compactly supported $g\ge0$ in the one-variable
@@ -350,7 +354,7 @@ $\partial D_1\cup\partial D_2$. Write ${\rm Reg}_r$ for the set of such points.
 
 **Lemma 4.1 (islands)** [proved]. Let $O=\{y_1,\dots,y_N\}=O_r(p)$ be finite and avoid both circles.
 Choose $\varepsilon>0$ smaller than three quantities:
-- $\tfrac12\min_{i\ne j}|y_i-y_j|$;
+- $\tfrac12\min_{i\ne j}|y_i-y_j|$ (take $+\infty$ for a singleton);
 - $\big||y_i-c_k|-r\big|$ for all $i$ and $k$;
 - the $\delta_0$ of the class.
 
@@ -358,8 +362,8 @@ Then $U=\bigcup_iD(y_i,\varepsilon)\subset\Omega_r$ is $P_r$-invariant, and each
 disk $D(y_i,\varepsilon)$ that it acts on isometrically onto some $D(y_j,\varepsilon)$. Consequently:
 
 for every bump class, the function $f=\psi(\cdot-y_i)$ on $D(y_i,\varepsilon)$, extended by $0$ on
-$\Omega_r\setminus U$, is a non-constant invariant in $\mathcal C(\Omega_r)$. For measurable classes
-$\mathbf 1_U$ is one, and $U$ and $\Omega_r\setminus\bar U$ both have positive measure. So $P_r$ is
+$\Omega_r\setminus U$, is a non-constant invariant in $\mathcal C(\Omega_r)$. In the full measurable space
+$\mathbf 1_U$ is another witness (it need not lie in the chosen subspace), and $U$ and $\Omega_r\setminus\bar U$ both have positive measure. So $P_r$ is
 not ergodic.
 
 *Proof.*
@@ -374,8 +378,13 @@ not ergodic.
 4. **$f$ is invariant.** Every generator acts on $D(y_i,\varepsilon)$ as a motion $z\mapsto\zeta^jz+\tau$
    carrying $y_i$ to $y_{i'}$. It carries $\psi(\cdot-y_i)$ to $\psi(\cdot-y_{i'})$, because $\psi$ is
    $\zeta$-invariant.
-5. **$f$ is in the class.** It is in $\mathcal C$ by (C2) and locality. It is non-constant since
-   $f(y_1)>0=f$ off $U$. ∎
+5. **$f$ is in the class.** Take $\delta<\varepsilon$. By (C2), linearity and (C1), the sum of the
+   translates $\sum_i\psi(\cdot-y_i)$ restricts to a member of $\mathcal C(\Omega_r)$. It equals
+   $f$ by disjointness, almost everywhere for measurable classes. Motions preserve null sets,
+   so the invariance proof also holds almost everywhere. On the first disk $f$ is positive
+   on a set of positive measure. It vanishes off $U$, including on a nonempty open set:
+   the strict bounds on $\varepsilon$ allow a small increase, leaving a free annulus around
+   the first disk inside $\Omega_r$ and outside $\bar U$. ∎
 
 **Proposition 4.2 (below $r_c$ almost every point is stable)** [proved]. If $GG_n(r)$ (closed disks)
 is finite, then ${\rm Reg}_r$ is open and of full measure in $\Omega_r$.
@@ -402,11 +411,11 @@ corners $\pm q$ counted once. It avoids both circles, so $q$ is stable periodic.
 
 *Proof.*
 1. **Where the points lie.** Write $s=\sec(\pi/n)$. Then $|q\pm1|=s<r$, so $q$ is in both disks.
-   Seen from $-1$, $q$ has angle $\pi/n$, so $A^kq=-1+se^{i(2k+1)\pi/n}$; these points include
+   Seen from $-1$, $q$ has angle $\pi/n$, so $A^kq=-1+se^{i(1-2k)\pi/n}$; these points include
    $\bar q=-q$ (AR, Lemma 1.2: $A$ maps $q$ to $-q$). By symmetry the $B^kq$ lie on the circle of
    radius $s$ about $1$ and also include $\pm q$.
 2. **The other points lie outside the other disk.** The distance from $A^kq$ to $+1$ satisfies
-   $|A^kq-1|^2=s^2+4-4s\cos\frac{(2k+1)\pi}{n}$. Apart from the corners ($k=0,n-1$), it is smallest at
+   $|A^kq-1|^2=s^2+4-4s\cos\frac{(1-2k)\pi}{n}$. Apart from the corners ($k=0,1$), it is smallest at
    angle $\pm3\pi/n$. There it equals
    $$s^2+4-4\tfrac{\cos(3\pi/n)}{\cos(\pi/n)}=s^2+8-8\cos\tfrac{2\pi}{n}=d_n^2,$$
    using $\cos3x/\cos x=2\cos2x-1$. So for $r<d_n$ the non-corner points of the $A$-circle lie
@@ -430,11 +439,11 @@ As $n\to\infty$, $d_n=1+\frac{17\pi^2}{2n^2}+O(n^{-4})$, while $r_c\approx g(n)=
 - for $n=5$ [proved]: $GG_5(r)$ is infinite for $r\ge\sqrt{3+\varphi}=2.149$
   (`critical-radius-n5.md`, Theorem A), so $r_c(5)\le2.149<d_5$.
 
-For $n\ge7$ the dependence on the table could be removed by proving $GG_n(r)$ infinite for some
-$r\le2$. The referee found, in floating point, that the orbit of $-1$ is infinite at $r=2.001$ for
-$n=7,8,10,12$, which suggests this is true.
+A proof of infinitude at some $r<d_n$ would give $r_c\le r<d_n$. Infinitude at
+$r\le2$ suffices for this argument only when $2<d_n$. The reported floating-point orbit
+observations at $r=2.001$ for $n=7,8,10,12$ do not establish infinitude.
 
-The island is born exactly at $r_A$, when the lens corners enter both disks. That is the same
+The island exists just above $r_A$, when the lens corners enter both disks. That is the same
 necklace event that kills analytic invariants.
 
 **Theorem 4.4 (central islands)** [proved]. For $r<2$ and $0<|z+1|<\min(r,2-r)$, $O_r(z)=\{A^kz\}$
@@ -461,7 +470,7 @@ class is non-rigid at every $r<\max(2,d_n)$.
 
 *Proof.* The quasi-analytic case is Theorem 3.1 with Proposition 3.2. In the non-quasi-analytic case,
 $\mathcal C$ is a bump class, and an island exists by Theorem 4.3 (when $r<d_n$) or Theorem 4.4 (when
-$r<2$). Apply Lemma 4.1. For $r\le r_A$, use Proposition 2.2. ∎
+$r<2$). Apply Lemma 4.1. For $0<r\le r_A<2$, Theorem 4.4 and Lemma 4.1 apply to every bump class. ∎
 
 The proof needs no computation and does not use $r_c$. For $n=5$ the interval contains
 $(r_A,r_c)$ [proved]; for the other $n$ it does so according to the paper's table [computed].
