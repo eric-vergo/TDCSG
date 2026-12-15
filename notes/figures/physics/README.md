@@ -469,6 +469,36 @@ GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/WindowPlate.lean --check
 ~~~
 
+## 28. One occurrence with limiting frequency zero
+
+![Two crops at radii four and four and a half, beside the contact and the lens](correlation-marker.svg)
+
+At radius four, only one anchor in this entire chart carries the
+ordered pair. At radius four and a half, seven complete pairs fit
+in the pictured crop. The physical placement on the right explains
+the change in the limiting fraction. A point has area zero and
+the lens has positive area. [Uniform frequency theorem](../../proofs/walls-patch-frequency.md)
+
+## 29. A distant pair selects a radius
+
+![Two registered fields, with a magnified view of the smaller overlap and the posterior probability](correlation-lens.svg)
+
+The longer chord misses the radius-four sector and leaves a thin
+lens in the radius-five sector. For the two uniform states in this
+example, a joint hit identifies the latter with certainty. Its
+probability on that state is positive and at most one ninth.
+[Confidence for arbitrary qubit encodings](../../proofs/physics-lens-projector.md)
+
+The [coordinate guide](../../proofs/correlation-plates.md) explains
+the two planes and the difference between a link in the crop and
+an anchor counted in a frequency. Reproduce both figures with the
+[Lean generator](../../../scripts/CorrelationPlate.lean).
+
+~~~sh
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/CorrelationPlate.lean --check
+~~~
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
