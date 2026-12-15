@@ -158,6 +158,7 @@ public import TDCSG.Walls.PairInfinite
 public import TDCSG.Walls.PairRim
 public import TDCSG.Walls.PairShift
 public import TDCSG.Walls.PairedPlaneFold
+public import TDCSG.Walls.PatchFrequency
 public import TDCSG.Walls.Path
 public import TDCSG.Walls.PathExpose
 public import TDCSG.Walls.PathExposeRuns
