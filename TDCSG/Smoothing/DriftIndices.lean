@@ -19,7 +19,8 @@ open Finset CollarTransport SlowResonance Walls.EdgeCrossover Walls.IndexedPulse
 
 variable {d x y f : ℝ} {a b i p : ℕ}
 
-private theorem register (hp : 0 < p) (x c : ℝ) :
+/-- Register a real phase by a residue and an offset in a chosen unit interval. -/
+theorem register (hp : 0 < p) (x c : ℝ) :
     ∃ (a : Fin p) (f : ℝ) (m : ℤ), c ≤ f ∧ f < c + 1 ∧
       x = a.val + f + (p : ℝ) * m := by
   let n := ⌊x - c⌋
@@ -34,7 +35,8 @@ private theorem register (hp : 0 < p) (x c : ℝ) :
   dsimp
   linarith
 
-private theorem local_hit (hp : 0 < p) (m : ℤ)
+/-- Read a closed-arc hit from its registered local coordinate. -/
+theorem local_hit (hp : 0 < p) (m : ℤ)
     (hx : x = a + f + p * (m : ℝ)) (d : ℝ) (i : ℕ)
     (hl : -(p : ℝ) / 2 < f + i * d / 8)
     (hu : ↑((i + a) % p) + (f + i * d / 8) < p) :
@@ -145,7 +147,8 @@ private theorem one_cut (L : ℕ) (g : ℕ → Bool) (v : Bool)
   simp [he]
   cases v <;> cases heq : g i <;> simp_all
 
-private theorem short_rows {L : ℕ} (hd : |d| ≤ 1)
+/-- In a small sweep, the short record has a single possible edge crossing. -/
+theorem short_rows {L : ℕ} (hd : |d| ≤ 1)
     (hsweep : ∀ i < L, |(i : ℝ) * d / 8| < 1 / 5) (x : ℝ) :
     ∃ (a : Fin 4) (rise : Bool) (k : Fin (L + 1)), ∀ i < L,
       short d x i = shortRow a rise ((i < k.val) == (rise == decide (d < 0))) i := by
@@ -223,7 +226,8 @@ private theorem long_witness (hy : -(3 / 25) < y - 7 + i * d / 8) (hy' : y - 7 +
   interval_cases (i + 7) % 8 <;> norm_num <;> try constructor
   all_goals intros; linarith
 
-private theorem short_witness {J : ℕ} (hJ : J % 8 = 6)
+/-- The registered short row loses its terminal hit exactly when the terminal offset is negative. -/
+theorem short_witness {J : ℕ} (hJ : J % 8 = 6)
     (hl : -1 / 2 < x - 2 + i * d / 8) (hu : x - 2 + i * d / 8 ≤ 11 / 25)
     (hz : x - 2 + i * d / 8 < 0 ↔ d < 0 ∧ i = J) :
     signal (9 / 25) x d 4 i = (pulse 4 2 2 i && !decide (d < 0 ∧ i = J)) := by

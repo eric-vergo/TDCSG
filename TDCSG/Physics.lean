@@ -63,6 +63,7 @@ public import TDCSG.Physics.LossCirculationData
 public import TDCSG.Physics.LossCirculationMatrix
 public import TDCSG.Physics.LossCirculationOrder
 public import TDCSG.Physics.MemoryBudget
+public import TDCSG.Physics.MemoryTailErasure
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
 public import TDCSG.Physics.ParkedSpin
@@ -112,6 +113,7 @@ public import TDCSG.Physics.SquareBoundary
 public import TDCSG.Physics.SquareCensus
 public import TDCSG.Physics.SquareGate
 public import TDCSG.Physics.TetrahedronDisk
+public import TDCSG.Physics.ThickClockPhase
 public import TDCSG.Physics.TorsionCost
 public import TDCSG.Physics.TriangleMemory
 public import TDCSG.Physics.WeightedOrbit
