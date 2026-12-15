@@ -246,6 +246,25 @@ curve at total drift $N|d|$, where $d$ is the drift per eight ticks.
 [Proof and phase sweep](proofs/smoothing-slow-resonance.md) ·
 [Independent review](proofs/referee-report-resonance-triples.md)
 
+### When one reading is missing
+
+Each clock still advances at every scheduled tick. Each explanation
+can place the loss at a different tick and change up to three surviving
+bits. With the same calibrated logistic profiles at orders three and
+six, the sharp lengths depend on the speed.
+
+| Drift per eight ticks | Intact | Scheduled with one loss | Received |
+| --- | ---: | ---: | ---: |
+| $-8/225$ | 30 | 37 | 36 |
+| $0$ | 31 | 37 | 36 |
+| $8/175$ | 29 | 34 | 33 |
+
+The [finite phase test](proofs/smoothing-detuned-loss.md) covers all
+real starting phases for every rational rate in the calibration range.
+The closed flag makes a boundary phase essential when a rising edge
+for one reading meets a falling edge for another. The test keeps both
+the edge and a point in the adjacent open interval.
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common

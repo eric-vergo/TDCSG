@@ -136,7 +136,10 @@ The smooth pair already separates. The [transfer checks](../../scripts/SturmianR
 prove this is the only such positive length. At nonzero drift removing
 an eight-bit block changes the later phases. Even with no loss the
 thresholds at drifts $-8/225,8/175$ are 30 and 29, respectively.
-A transfer would have to keep the accumulated phase change.
+[Keeping the accumulated phase change](smoothing-detuned-loss.md)
+gives nominal thresholds of 37 and 34 with a loss. In the second
+case the smooth pair separates while the hard bank still fails at
+every length from 34 through 37.
 
 ## Arithmetic and the resources counted
 
