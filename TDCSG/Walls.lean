@@ -121,6 +121,7 @@ public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
 public import TDCSG.Walls.MarkedMean
 public import TDCSG.Walls.MarkerHoldout
+public import TDCSG.Walls.MaskSpectrum
 public import TDCSG.Walls.MarkerAnnuli
 public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
@@ -142,6 +143,7 @@ public import TDCSG.Walls.Orbit
 public import TDCSG.Walls.OrbitDensity
 public import TDCSG.Walls.OrbitFive
 public import TDCSG.Walls.OrbitMeter
+public import TDCSG.Walls.OrbitRow
 public import TDCSG.Walls.PairCone
 public import TDCSG.Walls.PairFrame
 public import TDCSG.Walls.PairGeneralAngles
