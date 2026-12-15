@@ -951,6 +951,25 @@ the interval. [Lean statements](../TDCSG/Continuation/MahlerChainFamily.lean)
 and [worked checks](../scripts/MahlerChain.lean) distinguish this
 linear question from polynomial relations between the readings.
 
+**Can the poles alone decide the question?** For the same polynomial
+$r$ and base $b$, consider
+$$
+ F(s)=\frac{\sum_{n>0}r_n n^{-s}}{1-b^{-s}},
+ \qquad s_k=2\pi i k/\log b .
+$$
+Take any consecutive block of $|\operatorname{supp}r|$ indices.
+For algebraic $0<x<1$ the reading is algebraic exactly when every
+singularity of $F$ in that block is removable. Each chain contributes
+one exponential sequence to the scaled residues. Its frequency
+identifies the chain head, so a Vandermonde matrix recovers the
+totals if the candidate heads are known. This gives a
+[rank test for several readings](proofs/holonomy-mahler-poles.md).
+Consecutiveness matters. At base four the reading for $X-X^2$
+is transcendental at every such $x$, yet every even sample vanishes.
+Even at base two a fixed finite menu can give arbitrarily small
+residues for a transcendental reading as the degree increases.
+[Sampling and precision tests](../scripts/MahlerPoles.lean)
+
 There is a sharp price for getting close. For a tie below
 $0.758652$, the [least possible larger level](proofs/continuation-price-floor.md)
 is the product $L=307444891294245705$ of the odd primes through 47.

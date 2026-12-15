@@ -26,6 +26,12 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[A bound for rational exponential correlations](proofs/physics-exponential-gram.md) ·
+[Simultaneous control by smooth rotations](proofs/smoothing-sigmoid-access.md) ·
+[Reconstruction from noisy fivefold crops](proofs/walls-chart-margin.md) ·
+[Stability of weighted translation tests](proofs/walls-mask-power.md) ·
+[Dimension of separated area codes](proofs/physics-sector-bound.md) ·
+[Spin phases over symmetric permutations](proofs/physics-phase-fibre.md) ·
 [Which disk records separate two explanations?](proofs/separation-synthesis.md) ·
 [The necklace and two exceptional crossings](proofs/separation-plates.md) ·
 [What a disk record determines](proofs/opening-synthesis.md) ·
