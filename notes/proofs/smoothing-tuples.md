@@ -283,8 +283,10 @@ example (x y : Fin 2 → ℂ) (ε : ℝ) (hε : 0 < ε) :
   exact ⟨z, hz, l, (dist_pi_lt_iff hε).mp hl⟩
 ```
 
-The missing Lean steps for arbitrary distinct configurations are
-irrational access, finite torus approximation, the open projection
-argument and the two resonance arguments. The large-block result has
-a separate path-crossing proof above. Neither written result is part
+The [finite torus proof](smoothing-tuple-torus.md) covers the exact
+single-letter closure, inverse invariance and the angular curves.
+Arbitrary distinct configurations still require irrational access,
+the open projection argument and the two resonance arguments in Lean.
+The large-block result has a separate path-crossing proof above.
+Neither written result is part
 of the machine-checked claim.

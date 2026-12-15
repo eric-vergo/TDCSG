@@ -393,6 +393,30 @@ positive radii. Lean proves both statements without the half-turn bound.
 For example, $f_0(r)=f_1(r)=r$ gives generic density even though the
 distinct pair $(0,1)$ is fixed.
 
+Here is a test for a **given** tuple. Pick either center and
+suppose no seed lies there. Measure the first turns $a_i$ in
+revolutions. The [closed orbit of a repeated letter](proofs/smoothing-tuple-torus.md)
+allows exactly the phase vectors $b$ for which
+$$
+k\cdot a\in\mathbb Z\ \Longrightarrow\ k\cdot b\in\mathbb Z
+\qquad(k\in\mathbb Z^n).
+$$
+If $1,a_1,\ldots,a_n$ are rationally independent this gives a full
+product of circles. With both letters available a single forward
+word can then take the tuple into any prescribed product of open
+balls. The same conclusion holds if a tuple passing this test is
+in the orbit closure.
+
+For instance, use $f(r)=1/(2(1+\exp(r^2)))$ at both centers and take
+the two positive real seeds $\sqrt{\log(4/u-1)}$ with $u=\sqrt2,\sqrt3$.
+Their turns about zero are $u/8$, which pass the test. In contrast,
+repetitions with turns $(\sqrt2,2\sqrt2)$ miss the phase target
+$(0,1/2)$ because of the relation $(-2,1)$. Lean checks both
+[examples](../scripts/TupleTorus.lean). Even with relations, a
+coordinate whose turn lies outside the rational span of one and the
+turns at selected sites can trace its circle in the closure while
+those sites remain fixed. [Angular motion](../TDCSG/Smoothing/TupleTorusMotion.lean)
+
 Two further results have written proofs. Any two nonempty open sets of
 tuples communicate at every sufficiently large exact word length. The
 starting tuple can depend on the length. For real analytic profiles on

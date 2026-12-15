@@ -35,6 +35,7 @@ public import TDCSG.Smoothing.SlowResonance
 public import TDCSG.Smoothing.SquareExtension
 public import TDCSG.Smoothing.SquareLift
 public import TDCSG.Smoothing.TangentRecords
+public import TDCSG.Smoothing.TupleTorusMotion
 public import TDCSG.Smoothing.Tuples
 public import TDCSG.Smoothing.TwistCrossover
 public import TDCSG.Smoothing.TwistCrossoverKernel
