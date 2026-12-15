@@ -13,8 +13,8 @@ in $\mathcal C$ is constant. Then:
    quasi-analytic Denjoy–Carleman class containing $C^\omega$. Smaller quasi-analytic classes can have
    a smaller threshold (Remark 3.4).
 2. **Bump functions give a much larger threshold.** This covers every non-quasi-analytic
-   Denjoy–Carleman class, the Gevrey classes, $C^\infty$, $C^k$, Hölder, Sobolev and continuous
-   functions, and $L^p$ and measurable functions taken modulo null sets. Their thresholds satisfy
+   Denjoy–Carleman class, the Gevrey classes, $C^\infty$, $C^k$, local Hölder, local Sobolev and continuous
+   functions, and $L^p_{\rm loc}$ and measurable functions taken modulo null sets. Their thresholds satisfy
    $$
    \max\bigl(2,\ d_n\bigr)\ \le\ r_{\mathcal C}(n)\ \le\ R_{\rm erg}(n)<\infty,\qquad
    d_n=\sqrt{\sec^2\tfrac{\pi}{n}+16\sin^2\tfrac{\pi}{n}} .
@@ -343,11 +343,14 @@ the Behnke–Stein invariants. For every class satisfying (C0)–(C4) it is $r_A
 
 Examples:
 - non-quasi-analytic Denjoy–Carleman classes. Take a compactly supported $g\ge0$ in the one-variable
-  class, with $g(0)>0$ (Proposition 3.2, part 2, followed by squaring and translating). Put
+  class, with $g(0)>0$ (Proposition 3.2, part 2, followed by squaring and translating).
+  Shrink its support into $(-\delta/2,\delta/2)$ by replacing $g(t)$ by $g(at)$ for large
+  $a>0$. The factor $a^k$ in the derivative of order $k$ is absorbed by replacing $\rho$ by
+  $a\rho$ in the defining bound. Put
   $\varphi(x+iy)=g(x)g(y)$, which is in the class by log-convexity, $M_jM_{k-j}\le M_k$. Then take
   $\psi=\sum_{k<n}\varphi(\zeta^kz)$;
 - Gevrey classes $G^s$ with $s>1$;
-- $C^\infty$, $C^k$, Hölder and local Sobolev classes;
+- $C^\infty$, $C^k$, local Hölder and local Sobolev classes;
 - $C^0$, $L^p_{\rm loc}$ and measurable functions.
 
 **Definition.** A point $p\in\Omega_r$ is *stable periodic* if $O_r(p)$ is finite and disjoint from
@@ -447,7 +450,7 @@ observations at $r=2.001$ for $n=7,8,10,12$ do not establish infinitude.
 The island exists just above $r_A$, when the lens corners enter both disks. That is the same
 necklace event that kills analytic invariants.
 
-**Theorem 4.4 (central islands)** [proved]. For $r<2$ and $0<|z+1|<\min(r,2-r)$, $O_r(z)=\{A^kz\}$
+**Theorem 4.4 (central islands)** [proved]. For $0<r<2$ and $0<|z+1|<\min(r,2-r)$, $O_r(z)=\{A^kz\}$
 has $n$ points and avoids both circles.
 
 *Proof.* We have $|A^kz-1|\ge2-|z+1|>r$, so no orbit point is in $\bar D_2$. Each point is at

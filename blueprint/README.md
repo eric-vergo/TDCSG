@@ -156,8 +156,8 @@ PILean draws sixteen animations. Two use the following checks.
 
 - The front page shows `TDCSGFigures.orbitRadius`, an illustration. The theorem
   `orbitRadius_keys` describes the construction. The orbit sizes, inclusion and search
-  completion flags are checked by evaluation in `TDCSGTests.Motions`. The last orbit is a
-  finite sample. Its infinitude follows separately from `infinite_orbit_zero_five`.
+  completion flags are checked by evaluation in `TDCSGTests.Motions`. The last frame shows a
+  finite sample of an orbit that `infinite_orbit_zero_five` proves infinite.
 - Chapter 5 shows `TDCSGFigures.Lens.lensRadius`. The linked theorem `lensRadius_spec`
   specifies the lens and enlarged tip panels, the key data and the intermediate pictures
   sampled at sixths of each change of squared radius. It pins builders and Boolean tests
@@ -177,9 +177,9 @@ interval exchange and the orbit on the chord of chapter 3 (`wordLoop1`, `wordLoo
 chapter 6 (`TDCSGFigures.Levels.terminalCrossing`, with the end of its edge enlarged in a second
 panel, and `levelWinding`, a circle above the plot of the phases) and the
 walk and the component of zero found layer by layer of chapter 7
-(`TDCSGFigures.Confinement.walkToLeaf`, `componentOfZero`). For these fourteen each key is a `Plane.Figure` of exact data, and each step
-between two keys declares its moves: a turn of named items by a fifth of a full turn about an
-exact centre, a slide along an exact vector, or an item that appears or vanishes. The moves are
+(`TDCSGFigures.Confinement.walkToLeaf`, `componentOfZero`). For these fourteen each key
+is a `Plane.Figure` of exact data. A step can turn named items about an
+exact centre, slide them along an exact vector, or show or hide an item. The moves are
 declared once, exactly (`TDCSGFigures.ExactMove` in `TDCSGFigures/Data/Moves.lean`, or the frame
 pair's own steps), and read twice: by PILean's engine, which draws them, and by the exact arrival
 check (`TDCSGFigures.allArrive`), which applies each to the exact anchors of the actors of one key

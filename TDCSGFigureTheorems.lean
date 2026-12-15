@@ -23,7 +23,8 @@ PILean from exact data: points of $`\mathbb Z[\zeta]` and reals of $`\mathbb Q(\
 incidence a figure records decided exactly. Under each figure a source line names that declaration
 and, when the figure has one, the theorem stated here. Each theorem writes out the figure's items as
 the figure's code builds them, so a change to the figure that the theorem does not repeat breaks the
-build, and proves the facts the caption relies on, by `rfl` and `decide +kernel`. What a theorem
+build. The proofs use `rfl` and `decide +kernel`. A Boolean test in a statement gives its
+specified result. Its geometric interpretation needs a separate argument. What a theorem
 does not state is said at the end of its doc string: how the builders draw, the layout, the
 lettering, the color values and the pixels. PILean attaches each theorem to its figure with
 `figure_links`, which accepts only a theorem whose statement names the figure and which depends on
@@ -2341,19 +2342,18 @@ one key draws and the next does not appears or vanishes. The items of every key 
 `tipOf (h²) = (c₁/2 + √(h² s²), √(s²/4) - √(h² c₁²))` with `h² = r²/4 - 1/4` (`hSqOf`), recording
 that it lies on both circles and on the lens and, below `R`, outside both half-planes, at `R` on
 both edges; `v*` and the margin `η` at the first key; in the enlarged panel, the margin `η` as a bar
-above the box below `R`, and `η = 0` at `R`. The Boolean tests in `ℚ(√5)` describe these claims using the
-coordinates of the tip drawn (`tipOnCircles`, `reAtMost`, written out): at every key and at every
+above the box below `R`, and `η = 0` at `R`. The Boolean tests in `ℚ(√5)` describe these claims using
+the coordinates of the tip drawn (`tipOnCircles`, `reAtMost`, written out): at every key and at every
 sample (all of whose radii are below `R`) the tip lies on both circles, so on the perpendicular
 bisector of `0` and `u`, and its real part is at most `κ - 2η` (`LensLoopConfig.tipOnBoth`); at
-every key below `R` it lies left of `κ - η` (`tipFacts`). For every radius, every point of the lens
-has real part at most `κ - 2η` (`TDCSG.Five.re_le_of_mem_lens`), which is what the captions say of
+every key below `R` it lies left of `κ - η` (`tipFacts`). For this adjacent direction and every
+radius, every point of the lens has real part at most `κ - 2η` (`TDCSG.Five.re_le_of_mem_lens`), which is what the captions say of
 the tip below `R`. At `R` the
 margin is `0` (`margin` is `η` of `TDCSG.Five.IsGoodLevel`), `h² = s²` and `c₁/2 + s² = κ`, so the
 tip is `v*`, which lies on both circles of radius `R/2` with real part `κ`; the disk `|v| ≤ r/2`
-lies left of `κ - η` at `1.8`, `2` and `2.08` and the strict left test is false at `2.12` (`diskLeftOfCut`). This last result alone
-does not exclude equality. The theorem states the tests, not a proof that their interpretation
-in the real plane is correct. The
-captions are stated as a function of the data (`LensLoopConfig.caption`), their words pinned by
+lies left of `κ - η` at `1.8`, `2` and `2.08` and the strict left test is false at `2.12`
+(`diskLeftOfCut`). This last result alone does not exclude equality. Interpretation of these
+tests in the real plane requires a separate proof. The captions are stated as a function of the data (`LensLoopConfig.caption`), their words pinned by
 `#guard` in `TDCSGTests.Motions`. Not stated: how the builders draw, the layout, the scale of each
 panel, the timing and the frames the browser draws between the samples. -/
 theorem lensRadius_spec :
