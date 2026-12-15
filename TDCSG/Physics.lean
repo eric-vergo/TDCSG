@@ -70,6 +70,9 @@ public import TDCSG.Physics.MemoryBudget
 public import TDCSG.Physics.MemoryTailErasure
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
+public import TDCSG.Physics.PairedLoss
+public import TDCSG.Physics.PairedLossExamples
+public import TDCSG.Physics.PairedLossRecovery
 public import TDCSG.Physics.ParkedSpin
 public import TDCSG.Physics.PhaseCode
 public import TDCSG.Physics.PhaseCompressionBasic

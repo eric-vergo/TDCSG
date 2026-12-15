@@ -171,8 +171,17 @@ $\pm(4,6,2,-2)$. The ten-vector code fails 36 compressed Gram-entry
 checks after reversing one route. The eight normalized symmetric
 off-diagonal pairs together with one uniform vector on two
 reflected diagonal pairs pass every check and give dimension nine.
+On those twenty selected rows the two loss labels have equal mass
+in each column. Reflection preserves each column and a single
+packing separates all twenty outputs. These are the hypotheses of
+[the decoder construction](../../TDCSG/Physics/PairedLossRecovery.lean)
+`exact_of_balanced_rows`, which extends the encoder to the full input
+register and permits additional unused loss labels.
 
-The reversed upper bound is a written argument. For a logical
+The [general upper bound](../../TDCSG/Physics/PairedLoss.lean)
+is in Lean as `card_le_of_core_reflection`. The
+[finite replay](../../scripts/PairedLoss.lean) checks its inputs on
+this orbit. For a logical
 dimension of at least ten, each tagged lost-label effect must
 compress to a scalar. In a fibre with fewer than ten active rows,
 rank forces that scalar to be zero, so every encoder branch
