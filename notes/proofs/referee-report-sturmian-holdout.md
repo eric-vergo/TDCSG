@@ -26,9 +26,10 @@ common positive exponent and infinite endpoint range. Commutation
 alone permits finite ranges. I checked golden field exclusion at one,
 membership at 30, and finite range for the fivefold record at intercept
 zero replayed at order 12. The field test alone supplies no valid
-paths. A return length can hide several global actions. A useful next
-test is to group actual return paths by affine action within each
-label before applying the two-map criterion.
+paths at a prescribed radius. The [realization theorem](transport-synthesis.md#which-slopes-occur)
+allows the radius to vary. A return length can hide several global
+actions. A useful next test is to group actual return paths by affine
+action within each label before applying the two-map criterion.
 
 ## Frozen observations
 

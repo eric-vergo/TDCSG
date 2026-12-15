@@ -1,0 +1,108 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1442' height='808' viewBox='0 0 1442 808' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Golden returns and the four endpoint costs</title>
+<desc id='desc'>Left, the order-five chord at intercept one tenth. The six displayed transitions have lengths five, six, five, six, six, five. Only the normalized return coordinates are drawn. Right, the two fixed words act on separate half-open branches. The four closed endpoint tests include both words at the seam. Density forces the tests from any one legal infinite track. Convexity gives legality for every phase.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.2 Sol -->
+<defs>
+<marker id='forward' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0 0L9 4.5L0 9Z' fill='#74e6dc'/></marker>
+<marker id='wrap' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto' markerUnits='userSpaceOnUse'><path d='M0 0L9 4.5L0 9Z' fill='#ffcc78'/></marker>
+</defs>
+<rect x='0' y='0' width='1442' height='808' fill='white' />
+<rect x='0' y='0' width='710' height='808' fill='#0b1d31' />
+<text x='47' y='57' fill='#74e6dc' font-size='17' font-weight='700' text-anchor='start'>FIVEFOLD CHORD</text>
+<text x='46' y='105' fill='white' font-size='38' font-weight='700' text-anchor='start'>Golden return track</text>
+<text x='47' y='145' fill='#bfd2e3' font-size='21' font-weight='400' text-anchor='start'>Seven sites at phases tᵢ = {1/10 + ia}, a = 1/φ.</text>
+<rect x='106' y='185' width='210' height='393' fill='#74e6dc' fill-opacity='.055'/>
+<rect x='316' y='185' width='340' height='393' fill='#ffcc78' fill-opacity='.055'/>
+<text x='79' y='176' fill='#bfd2e3' font-size='15' font-weight='700' text-anchor='middle'>i</text>
+<path d='M106 213L656 213' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='219' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0</text>
+<path d='M106 271L656 271' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='277' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>1</text>
+<path d='M106 329L656 329' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='335' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>2</text>
+<path d='M106 387L656 387' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='393' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>3</text>
+<path d='M106 445L656 445' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='451' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>4</text>
+<path d='M106 503L656 503' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='509' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>5</text>
+<path d='M106 561L656 561' fill='none' stroke='#355168' stroke-width='1' />
+<text x='79' y='567' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>6</text>
+<path d='M106 185L106 578' fill='none' stroke='#618095' stroke-width='1' />
+<path d='M316 185L316 578' fill='none' stroke='#8096a8' stroke-width='1' stroke-dasharray='4 5'/>
+<path d='M656 185L656 578' fill='none' stroke='#618095' stroke-width='1' />
+<path d='M106 578L656 578' fill='none' stroke='#7893a7' stroke-width='1' />
+<path d='M170 215L481 268' fill='none' stroke='#74e6dc' stroke-width='2' marker-end='url(#forward)'/>
+<rect x='315' y='230' width='32' height='24' fill='#0b1d31' rx='12' stroke='#74e6dc' stroke-opacity='.68'/>
+<text x='331' y='248' fill='#74e6dc' font-size='16' font-weight='700' text-anchor='middle'>5</text>
+<path d='M495 273L304 326' fill='none' stroke='#ffcc78' stroke-width='2' marker-end='url(#wrap)'/>
+<rect x='380' y='288' width='32' height='24' fill='#0b1d31' rx='12' stroke='#ffcc78' stroke-opacity='.68'/>
+<text x='396' y='306' fill='#ffcc78' font-size='16' font-weight='700' text-anchor='middle'>6</text>
+<path d='M300 331L611 384' fill='none' stroke='#74e6dc' stroke-width='2' marker-end='url(#forward)'/>
+<rect x='445' y='346' width='32' height='24' fill='#0b1d31' rx='12' stroke='#74e6dc' stroke-opacity='.68'/>
+<text x='461' y='364' fill='#74e6dc' font-size='16' font-weight='700' text-anchor='middle'>5</text>
+<path d='M625 389L434 442' fill='none' stroke='#ffcc78' stroke-width='2' marker-end='url(#wrap)'/>
+<rect x='510' y='404' width='32' height='24' fill='#0b1d31' rx='12' stroke='#ffcc78' stroke-opacity='.68'/>
+<text x='526' y='422' fill='#ffcc78' font-size='16' font-weight='700' text-anchor='middle'>6</text>
+<path d='M415 447L224 500' fill='none' stroke='#ffcc78' stroke-width='2' marker-end='url(#wrap)'/>
+<rect x='300' y='462' width='32' height='24' fill='#0b1d31' rx='12' stroke='#ffcc78' stroke-opacity='.68'/>
+<text x='316' y='480' fill='#ffcc78' font-size='16' font-weight='700' text-anchor='middle'>6</text>
+<path d='M220 505L531 558' fill='none' stroke='#74e6dc' stroke-width='2' marker-end='url(#forward)'/>
+<rect x='365' y='520' width='32' height='24' fill='#0b1d31' rx='12' stroke='#74e6dc' stroke-opacity='.68'/>
+<text x='381' y='538' fill='#74e6dc' font-size='16' font-weight='700' text-anchor='middle'>5</text>
+<circle cx='161' cy='213' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<circle cx='501' cy='271' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<circle cx='291' cy='329' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<circle cx='631' cy='387' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<circle cx='421' cy='445' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<circle cx='211' cy='503' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<circle cx='551' cy='561' r='6' fill='white' stroke='#0b1d31' stroke-width='2'/>
+<text x='106' y='605' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='middle'>0</text>
+<text x='316' y='605' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='middle'>1 − a</text>
+<text x='656' y='605' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='middle'>1</text>
+<text x='381' y='634' fill='#bfd2e3' font-size='18' font-weight='700' text-anchor='middle'>Normalized return phase</text>
+<path d='M48 681L77 681' fill='none' stroke='#74e6dc' stroke-width='2' marker-end='url(#forward)'/>
+<text x='91' y='687' fill='#74e6dc' font-size='18' font-weight='700' text-anchor='start'>No wrap · 5 letters</text>
+<path d='M355 681L384 681' fill='none' stroke='#ffcc78' stroke-width='2' marker-end='url(#wrap)'/>
+<text x='399' y='687' fill='#ffcc78' font-size='18' font-weight='700' text-anchor='start'>Wrap · 6 letters</text>
+<path d='M47 718L656 718' fill='none' stroke='#375369' stroke-width='1' />
+<text x='47' y='752' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='start'>Arrows join successive returns. Disk paths between sites are omitted.</text>
+<text x='47' y='776' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='start'>The chord uses three disk words to produce the two lengths.</text>
+<text x='763' y='57' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>TWO FIXED WORDS</text>
+<text x='763' y='105' fill='#193045' font-size='38' font-weight='700' text-anchor='start'>Four costs certify the track</text>
+<text x='763' y='145' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>The words translate by ah and (a − 1)h, with h ≠ 0.</text>
+<text x='763' y='191' fill='#193045' font-size='17' font-weight='400' text-anchor='start'>t = 0</text>
+<text x='1005' y='191' fill='#193045' font-size='17' font-weight='400' text-anchor='middle'>t = 1 − a</text>
+<text x='1396' y='191' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>t = 1</text>
+<path d='M763 207L1396 207' fill='none' stroke='#a4b8c4' stroke-width='1' />
+<path d='M763 202L763 212' fill='none' stroke='#647b8d' stroke-width='1' />
+<path d='M1005 202L1005 212' fill='none' stroke='#647b8d' stroke-width='1' />
+<path d='M1396 202L1396 212' fill='none' stroke='#647b8d' stroke-width='1' />
+<text x='763' y='235' fill='#193045' font-size='20' font-weight='700' text-anchor='start'>c</text>
+<text x='1005' y='235' fill='#193045' font-size='20' font-weight='700' text-anchor='middle'>m = c + (1 − a)h</text>
+<text x='1396' y='235' fill='#193045' font-size='20' font-weight='700' text-anchor='end'>c + h</text>
+<path d='M1005 250L1005 440' fill='none' stroke='#9aafbd' stroke-width='1' stroke-dasharray='4 4'/>
+<text x='763' y='274' fill='#006c65' font-size='19' font-weight='700' text-anchor='start'>Choose w₀ on [0, 1 − a)</text>
+<path d='M763 299L1005 299' fill='none' stroke='#006c65' stroke-width='4' stroke-linecap='round'/>
+<circle cx='763' cy='299' r='6' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<circle cx='1005' cy='299' r='6' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<text x='763' y='330' fill='#006c65' font-size='21' font-weight='700' text-anchor='start'>C₀(c)</text>
+<text x='1005' y='330' fill='#006c65' font-size='21' font-weight='700' text-anchor='middle'>C₀(m)</text>
+<text x='1396' y='372' fill='#8e5119' font-size='19' font-weight='700' text-anchor='end'>Choose w₁ on [1 − a, 1)</text>
+<path d='M1005 397L1396 397' fill='none' stroke='#8e5119' stroke-width='4' stroke-linecap='round'/>
+<circle cx='1005' cy='397' r='6' fill='#8e5119' stroke='#8e5119' stroke-width='2'/>
+<circle cx='1396' cy='397' r='6' fill='#8e5119' stroke='#8e5119' stroke-width='2'/>
+<text x='1005' y='428' fill='#8e5119' font-size='21' font-weight='700' text-anchor='middle'>C₁(m)</text>
+<text x='1396' y='428' fill='#8e5119' font-size='21' font-weight='700' text-anchor='end'>C₁(c + h)</text>
+<rect x='763' y='455' width='633' height='44' fill='#eef4f7' rx='5'/>
+<text x='779' y='483' fill='#193045' font-size='18' font-weight='700' text-anchor='start'>At m the orbit chooses w₁. The closed test needs both costs.</text>
+<text x='763' y='544' fill='#193045' font-size='22' font-weight='700' text-anchor='start'>One legal infinite track  →  four costs ≤ r</text>
+<text x='763' y='574' fill='#193045' font-size='19' font-weight='400' text-anchor='start'>Irrational returns are dense on each branch. Continuity</text>
+<text x='763' y='598' fill='#193045' font-size='19' font-weight='400' text-anchor='start'>extends the cost bound to both endpoints of each branch.</text>
+<text x='763' y='647' fill='#193045' font-size='22' font-weight='700' text-anchor='start'>Four costs ≤ r  →  every starting phase works</text>
+<text x='763' y='677' fill='#193045' font-size='19' font-weight='400' text-anchor='start'>A word’s disk tests give a convex validity set. The endpoints</text>
+<text x='763' y='701' fill='#193045' font-size='19' font-weight='400' text-anchor='start'>therefore give legality along the whole branch segment.</text>
+<path d='M763 718L1396 718' fill='none' stroke='#c2d0d9' stroke-width='1' />
+<text x='763' y='752' fill='#193045' font-size='17' font-weight='400' text-anchor='start'>Each C is the largest distance before a letter to its required centre.</text>
+<text x='763' y='776' fill='#193045' font-size='17' font-weight='400' text-anchor='start'>All four markers are closed-disk tests at the common radius r.</text>
+</svg>

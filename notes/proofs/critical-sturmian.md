@@ -111,8 +111,10 @@ the field obtained contains a primitive $5n$-th root and therefore
 has at least four times the original degree. The converse follows
 from the trace identity. Consequently `five_dvd_of_record` rules out
 infinitely many endpoints at seven even with two fixed valid words
-selected by the fivefold return record. Divisibility by five alone
-says nothing about validity.
+selected by the fivefold return record. When both words and radius
+may be chosen, the [realization theorem](transport-synthesis.md#which-slopes-occur)
+makes divisibility by five sufficient. A prescribed pair at a given
+radius still needs its own legality tests.
 
 Background on [Sturmian asymptotic pairs](https://arxiv.org/abs/2011.08112)
 and [bounded isometric cocycles](https://arxiv.org/abs/1101.3523)
