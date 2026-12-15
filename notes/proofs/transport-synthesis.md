@@ -161,16 +161,17 @@ Two other arithmetic tests observe different data. A
 [closed doubling chain](physics-doubling-tensor.md) counts solutions
 of $7d'=0$ using sixteen matrix entries on nine shared indices.
 On the two abelian groups of order 49 the counts are 7 and 49.
-The lower bound for a supported relation is in Lean. The reduction
-from arbitrary distinguishing graphs to such a relation remains
-written. For [twelfth-root character rows](holonomy-twelfth-carry.md)
+The [graph bound](physics-torsion-graph.md) proves sixteen is minimal
+even for the uniform average of the three projections.
+For [twelfth-root character rows](holonomy-twelfth-carry.md)
 one exact real reading $\Re\sum_{j\ge1}\chi(j)2^{-j}$ recovers all
 indexed values up to one global conjugation. Zero values are allowed.
 For inequivalent rows of positive levels $N,M$ in that alphabet,
 [`reading_gap`](holonomy-reading-precision.md) gives separation at
 least $H^{-2}$, where $H=\operatorname{lcm}(2^N-1,2^M-1)$.
-The quadratic norm controls the error after both denominators are
-cleared.
+For arbitrary characters the [norm bound](holonomy-reading-norm.md)
+gives $H^{-d}$ for unequal readings, with $d$ the degree of their difference.
+This leaves open which character rows have equal readings in general.
 
 A different comparison fixes the reference at level one. Among **all**
 Dirichlet characters at levels 2 through 256, the least gap below the
@@ -237,7 +238,7 @@ abstract result. A separate [qubit example](../../scripts/MemoryTail.lean)
 attains distance $1/2$ by an actual isometry with two survivor labels
 and a target tail of $1/4$.
 
-**A nine-row calculation to formalize.** A pure erased state paired with
+**Sharp error in the nine-row cell.** A pure erased state paired with
 a maximally mixed reference can make the tail bound zero here.
 Let $V$ encode isometrically into the nine-row cell and let $J$
 reverse its rows. After encoding, apply the route isometry
@@ -245,7 +246,7 @@ $\sqrt p\,|0\rangle\otimes I+
 \sqrt{1-p}\,|1\rangle\otimes J$ with $0<p<1$. The route stays in the
 environment. Starting with a maximally entangled logical reference,
 call the environment and reference marginal $D_V$. For $1\le K\le9$
-the proposed Lean target is
+[ReflectionCost.minimum](physics-reflection-cost.md) proves
 $$
  \min_{V,\sigma}\|D_V-\sigma\otimes I_K/K\|_1
  =4\sqrt{p(1-p)}\,(K-5)_+/K,
@@ -253,7 +254,8 @@ $$
 where $V$ ranges over isometric encoders into this cell and $\sigma$
 over environment states. The [written proof](referee-report-realization-tail.md#nine-row-cell-calculation-in-writing)
 pairs forced intersections of the code with the two eigenspaces of $J$.
-It applies to this cell alone. The joint calculation still needs a Lean proof.
+The Lean proof measures in a basis adapted to these two signs.
+Both arguments apply only to encoders supported on this cell.
 
 ## Verification
 

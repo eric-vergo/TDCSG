@@ -69,7 +69,7 @@ give the smaller gap $4/35$. Run `lake env lean scripts/ReadingPrecisionControl.
 For a given level cap, finding the sharp minimum over all pairs of
 distinct readings remains open in general. With no cap, the prime
 examples approach zero, so there is no smallest positive gap.
-**Next test, conjectural.** In a common real cyclotomic field of degree
-$d$, test whether the last digit makes $HR$ integral and the first
-keeps all conjugates of $R$ in $[0,1]$, giving $H^{-d}$ separation
-for unequal readings independently of row identification.
+
+The [general norm estimate](holonomy-reading-norm.md) gives $H^{-d}$
+for unequal readings. One can use the degree of a common field of the
+real digits or the degree of the difference itself.

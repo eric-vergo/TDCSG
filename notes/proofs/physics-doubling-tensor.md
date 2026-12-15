@@ -2,14 +2,14 @@
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
-**Sixteen entries suffice for seventh roots.** On the two abelian groups
-of order 49 the normalized readings are 7 and 49. Lean also proves that
-a supported relation modulo seven without an integral lift costs at least
-sixteen forest edges. The passage from an arbitrary distinguishing graph
-to such a relation uses the [written support reduction](physics-hexagon-tensor.md#why-smaller-graphs-tie).
-With that step the minimum is sixteen for the shared-index contractions
-there, allowing coincident assignments. Extra tagged registers and other
-detector operations fall outside this argument.
+**Sixteen entries are necessary and sufficient at seven.** On the two
+abelian groups of order 49 the normalized readings of the coloured
+construction are 7 and 49. A supported relation modulo seven without
+an integral lift costs at least sixteen forest edges. The
+[graph reduction](physics-torsion-graph.md) proves in Lean that every
+distinguishing graph supplies such a relation within its edge budget.
+This minimum allows coincident assignments. Extra tagged registers
+and other detector operations fall outside the argument.
 
 ## Upper bound in Lean
 
@@ -120,9 +120,7 @@ lake env lean scripts/DoublingTensor.lean
 lake env lean scripts/DoublingMinor.lean
 ```
 
-The remaining formal step is to derive a supported obstruction from
-unequal graph counts and bound its forest cost by the original edge
-count. At eleven, test whether fewer than 22 entries distinguish the
+At eleven, test whether fewer than 22 entries distinguish the
 order-121 pair. A separate transfer test for memory and erasure is
 whether identifying two labels preserves the observable, as it does here
 when closing the chain.

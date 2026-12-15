@@ -22,6 +22,12 @@ $190-i$ for every $i$. Of those matches, 178 join distinct common erased
 cells. A common erased cell is a class of rows having the same pair of
 lost words.
 
+There is also a [sharp approximation formula](physics-reflection-cost.md)
+for isometric encoders supported on the nine-row cell. With a fair
+hidden route the minimum unhalved trace distance between the joint
+environment and reference state and a product with the tracial reference
+is zero for five logical dimensions and $1/3$ for six.
+
 ## Capacity certificates
 
 On the nine-row cell with indices

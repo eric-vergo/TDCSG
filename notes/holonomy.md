@@ -779,6 +779,18 @@ an odd representative in the common period, giving full recovery.
 [Proof and exact controls](proofs/holonomy-real-thermal.md) ·
 [Independent review](proofs/referee-report-thermal-loss.md)
 
+At the ungated half setting, [twelfth-root values](proofs/holonomy-twelfth-carry.md)
+also allow recovery for all positive moduli. For arbitrary characters
+there is a separate [separation theorem](proofs/holonomy-reading-norm.md).
+If the readings at levels $N,M$ differ by $δ≠0$ of algebraic degree $d$,
+then
+$$
+|δ|\ge\operatorname{lcm}(2^N-1,2^M-1)^{-d}.
+$$
+The [level-eleven calculation](../scripts/ReadingNorm.lean) includes an
+order-five pair of characters and a sharp rational example. Classifying
+all pairs with equal readings at one half remains open.
+
 ### What the stride spectrum recovers
 
 The [one-flag experiment](proofs/physics-pulse.md) gives a table

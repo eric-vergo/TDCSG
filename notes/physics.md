@@ -27,6 +27,8 @@ integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
 [Which records can two disk words carry?](proofs/transport-synthesis.md) ·
+[A single averaged detector](proofs/physics-torsion-graph.md) ·
+[Exact error in the nine-row cell](proofs/physics-reflection-cost.md) ·
 [Registering the observations and counting the moves](proofs/registered-synthesis.md) ·
 [Questions and proposed tests](physics-directions.md) ·
 [Lean modules](../TDCSG/Physics)

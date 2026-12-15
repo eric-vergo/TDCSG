@@ -13,9 +13,10 @@ depends on whether different vertices may use the same microscopic state.
 | 5 | 14 | 18 | 14 | 8 |
 
 The degree-three bound allows repetitions. All counts use ordered
-assignments. The two new contractions and the sharp lifting test at three
-are Lean theorems. The reductions from arbitrary graphs, shape classification,
-prime-five lower bound and injective comparison below are written arguments.
+assignments. Lean proves the two contractions, the lifting test at
+three and the [reduction to supported relations](physics-torsion-graph.md).
+The shape classification, prime-five lower bound and injective
+comparison below are written arguments.
 The [replay](../../scripts/HexagonTensor.lean) checks both shape classifications
 independently by finite enumeration.
 
@@ -32,7 +33,8 @@ coordinates and any such $d$ determine all nine cells. The row, column
 and difference constraints need five, six and five edges respectively.
 
 The normalized contraction gives **7** on $C_{49}$ and **49** on
-$C_7^2$ by `seven_separation`. The minimum at seven remains open.
+$C_7^2$ by `seven_separation`. The [sixteen-entry lower bound](../../TDCSG/Physics/TorsionGraphCost.lean)
+applies to every coloured graph with ordinary assignments.
 
 ## What to measure
 
@@ -180,6 +182,6 @@ $b$ row steps back to $R_0$, each pairing the current row at $C_0$
 with the next at $C_a$. These steps add $at$ on the left.
 Closure gives $(ab+1)t=0$ with just the two anchor labels free.
 The $2(a+b)$ vertices need $4(a+b)-2$ edges. At seven this costs
-eighteen entries for $a=2,b=3$. Can fifteen suffice? For a general formal lower
-bound the remaining bridge is the passage from arbitrary graphs to
-the three support partitions and from lifted relations to equal counts.
+eighteen entries for $a=2,b=3$. The [doubling chain](physics-doubling-tensor.md)
+attains the minimum of sixteen. The least cost at seven with at most
+three edges incident to each vertex remains a separate question.

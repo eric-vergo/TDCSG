@@ -84,6 +84,7 @@ public import TDCSG.Physics.RectangleApplications
 public import TDCSG.Physics.RecordHolonomy
 public import TDCSG.Physics.RecordHolonomyThree
 public import TDCSG.Physics.RecordRadiusThree
+public import TDCSG.Physics.ReflectionCost
 public import TDCSG.Physics.ReturnClock
 public import TDCSG.Physics.ReturnClockMixtures
 public import TDCSG.Physics.Rhomb
@@ -115,6 +116,8 @@ public import TDCSG.Physics.SquareGate
 public import TDCSG.Physics.TetrahedronDisk
 public import TDCSG.Physics.ThickClockPhase
 public import TDCSG.Physics.TorsionCost
+public import TDCSG.Physics.TorsionGraph
+public import TDCSG.Physics.TorsionGraphPair
 public import TDCSG.Physics.TriangleMemory
 public import TDCSG.Physics.WeightedOrbit
 public import TDCSG.Physics.ZoomDecoderConverse
