@@ -325,6 +325,15 @@ all those prefixes simultaneously. This applies even to the golden
 slope, for which no single pair of words at seven works for
 all phases and all times.
 
+What extra information would decide the slope? The first bit
+at phase $1-b$, with $0<b<1$, tells us whether $b\le t$.
+Allow all phases and this first bit already determines $t$.
+Alternatively, reveal the [two executing words](../scripts/RotationCentresReview.lean)
+for a full irrational track. Their global translations are
+$v_0=td$ and $v_1=(t-1)d$ with $d\ne0$, so $t=v_0/(v_0-v_1)$.
+This works even if the radius, starting phase and base point
+are hidden.
+
 ## 2. What makes a cut visible?
 
 A circle drawn through a cloud of endpoints can also be a test performed
@@ -1410,9 +1419,10 @@ identifies letter one with no false positives and occurs with
 probability at least $1/328$ on that letter. Either letter can miss.
 The [paired diagram](figures/physics/window-joint.svg) shows the
 same offset in both rows. The [two-site theorem](proofs/physics-two-sites.md)
-also gives a conclusive pair for every $R<r<s$, where $R$ is the
-first fivefold radius. With the first site fixed at zero, the second
-can be arbitrarily far away in the internal plane.
+gives a pair whose double hit identifies letter one for every
+$R<r<s$, where $R$ is the first fivefold radius. With the first site
+fixed at zero, the second can be arbitrarily far away in the internal
+plane.
 
 The [quantum decoder](proofs/physics-site-decoder.md) restores the
 logical state after the environment copies one site bit, with the
@@ -1452,6 +1462,20 @@ private. The [qubit example](../scripts/ObservationMenu.lean) checks
 a pair of noncommuting effects and an imaginary off-diagonal
 entry. The input map is part of the encoder. Its dependence on the
 measurement matters when comparing experiments on one fixed state.
+
+**Which two measurements can share one encoder?** The exact condition
+is [joint measurability](../scripts/WindowReadoutReview.lean).
+There must be positive operators $J_{ab}$ summing to the identity
+whose row sums give the first measurement and column sums the second.
+Indeed, an observer can read both site lists together, so the two
+decoders give just such a table. Conversely, fix the code with
+$d\,m_1m_2$ distinct eligible radii for two outcome counts $m_1,m_2$.
+Encode the joint measurement once. Reading either coordinate gives
+the required effects, still with privacy at each site and for the
+sector alone. The input isometry can depend on the pair and works
+for every erased set with arbitrarily large holes. The site lists
+may depend on the erasure. The theorem leaves the minimum number
+of radii open.
 
 ## 6. Lifted returns, fermions and the transition
 

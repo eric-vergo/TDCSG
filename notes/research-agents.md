@@ -100,8 +100,11 @@ its opening assignment and older passages that discuss the same claim.
    minimum and whether the leading coefficient can change.
 5. **Holography.** A [finite occupation menu](proofs/physics-observation-menu.md)
    realizes every measurement with a fixed number of outcomes and
-   a fixed input dimension. The input isometry can change. Classify
-   families that share one encoder and count the sectors needed.
+   a fixed input dimension. The input isometry can change.
+   [Two measurements](../scripts/WindowReadoutReview.lean) share
+   a private encoder of the specified product size exactly when
+   they have a joint measurement. Extend this to arbitrary finite
+   families and bound the minimum number of sectors needed.
    [Pure route markers](proofs/physics-orbit-attainment.md)
    with nonzero overlap preserve the exact reflected maximum of nine.
    [Basis markers](../scripts/OrbitFlagsReview.lean) restore ten on
