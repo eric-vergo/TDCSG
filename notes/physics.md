@@ -811,6 +811,28 @@ gives $K=o(m^{c/2})$. Its optimal exponent remains open.
 [Lean](../TDCSG/Physics/SurplusMemory.lean) ·
 [Independent review](proofs/referee-report-surplus-golden.md)
 
+### 4.8. Can one encoder satisfy two erasure tests?
+
+Encode a three-dimensional state into three qubits. Erase the first
+or the second qubit and retain the third in either case. Each test asks
+for its erased qubit to have a specified state independent of the
+three-dimensional reference. Measure the deviation in unhalved trace
+norm. With a prescribed basis state, either test alone admits a perfect
+encoder. For one common encoder the errors sum to at least $2/3$.
+Allowing arbitrary target states still costs at least $3/7$.
+
+For a $K$-dimensional input and a common surviving register of dimension
+$c$, [a purification estimate](proofs/physics-joint-tail.md) gives a
+lower bound $4-2\sqrt{2+2c/K}$ on this sum. It stays positive for
+$c<K$, regardless of both erased dimensions. The spectral tests retain
+additional information about the targets. These bounds concern the
+erased state and reference. A worst-case guarantee for all decoded
+inputs would require a further argument.
+
+[Two cuts in Lean](../TDCSG/Physics/JointTail.lean) ·
+[Common purification](../TDCSG/Physics/JointTailPurify.lean) ·
+[Finite examples](../scripts/JointTail.lean)
+
 ## 5. Which boundary registers recover a subspace?
 
 In [holographic toy codes](https://arxiv.org/abs/1503.06237) degrees
