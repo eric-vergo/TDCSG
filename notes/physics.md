@@ -1298,6 +1298,26 @@ $q/14400\le\inf\delta<L(q)$. An [independent check](proofs/referee-report-modes.
 constructs an achievable error in this interval, including a test
 with unequal route probabilities and imaginary marker overlap.
 
+**How much does an unrestricted decoder buy?** Hold the original
+encoder fixed. Write $p_0,p_1$ for the two route probabilities and
+$$
+q_{\rm opt}=\frac{1-\sqrt{1-4p_0p_1h^2}}2.
+$$
+A measurement of the marker alone achieves this probability of guessing
+the wrong route. Even a decoder acting jointly on the received row
+and marker [cannot beat](proofs/physics-marker-optimum.md)
+$9q_{\rm opt}/50$ in entanglement infidelity. In the example with equal
+priors and overlap $3/5$ the $9/500$ above is therefore exact.
+
+Let the encoder change too. Varying the antisymmetric mode alone gives
+the [exact minimum](../TDCSG/Physics/MarkerOptimum.lean) $L(q_{\rm opt})$
+over that family and all complete finite joint decoders. Allowing
+both modes improves it strictly whenever both routes occur and the
+overlap is positive. For each fixed pair of real amplitude pairs the
+best decoder can compensate the signs, so the four absolute values
+suffice for the [score](../scripts/MarkerOptimum.lean). The sharp
+error over all isometric encoders is still open.
+
 ## 6. Lifted returns, fermions and the transition
 
 ### 6.1. A sign retained by the suspension
