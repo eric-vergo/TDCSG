@@ -299,6 +299,13 @@ The [proof](proofs/smoothing-drift-survivors.md) uses gaps between
 hits to constrain the missing position. For example, two hits two
 places apart on the short clock force the loss between them.
 
+Shorter windows can lose a distinction. At length five the intact
+words at drifts $-1/10$ and zero differ, but the sets of four-bit
+survivors agree for both clocks. Lean proves this is the
+[first such length](../scripts/DriftFirstMerge.lean). At forty
+ticks an [exact enumeration](proofs/referee-report-survivor-probes.md)
+finds that even two missing ticks preserve all thirteen classes.
+
 ### Equal periods can hide the rotation order
 
 At drift $8/175$ both signals have least period 175 for **every**

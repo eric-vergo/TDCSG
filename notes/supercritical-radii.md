@@ -752,8 +752,11 @@ translations have such spellings. It counts returns that require
 the rim, allowing multiple contacts inside a return.
 
 A different phase realizes a strict infinite orbit at the same
-radius. Optimizing over all spellings raises a separate question
-of attainment, even with the translations held fixed.
+radius. Even keeping the seed of the two-contact track, the
+[fivefold example](../scripts/PlacementSeed.lean) has an infinite
+orbit at a smaller radius where the prescribed pair cannot run
+at any phase. Optimizing over all spellings raises a separate
+question of attainment, even with the translations held fixed.
 
 ## Open questions
 

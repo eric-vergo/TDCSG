@@ -831,8 +831,11 @@ for one lost qubit forces that qubit's actual state to have high
 purity. Reading the same encoder across the other cut then bounds
 how small its error can be. If one error is zero, a
 [written calculation](proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
-gives the exact minimum $(1+\sqrt5)/3$ for the other. The unrestricted
-minimum of the sum remains open.
+gives the exact minimum $(1+\sqrt5)/3$ for the other. The
+[block identities](../scripts/QutritBlocks.lean) are proved in Lean.
+The reduction to those blocks and the trace-norm calculation have
+[written proofs](proofs/referee-report-survivor-probes.md).
+The unrestricted minimum of the sum remains open.
 
 For a $K$-dimensional input and a common surviving register of dimension
 $c$, [a purification estimate](proofs/physics-joint-tail.md) gives a
@@ -1512,7 +1515,10 @@ Adding a full turn at selected blocks changes the signs without
 altering the permutation. Five independent choices give
 [all 32 patterns](proofs/physics-shared-clock-spin.md) at the
 same minimum of ten blocks. The total number of individual turns
-can change.
+can change. An [independent search](proofs/referee-report-lifts.md)
+finds that 24 of the 120 attainable permutations admit every lift at
+their positional minimum. These include all permutations of minimum
+cost eight or more.
 
 ## 7. Spectral tests for prime clocks and periodic readings
 

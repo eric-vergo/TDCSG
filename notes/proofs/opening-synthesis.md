@@ -9,12 +9,15 @@ seeds gives the same answers. Yet the radius at which the orbit becomes
 infinite ranges over an interval of length $1/500$.
 
 There is also an experiment in which **one real number** suffices.
-A rationally weighted sum of a Dirichlet character determines its whole
-row up to conjugation. If the level is chosen to be the least common
-multiple of the disk orders, this reading decides whether two fixed
-words can follow the golden mechanical sequence with two consecutive
-rim contacts at an arbitrarily high placement minimum. It can leave
-the dimension of the rotation field undecided.
+For any rational $0<u<1$, the real part of the series of a Dirichlet
+character with weights $u^j$ determines the whole row up to complex
+conjugation. If the level is chosen to be the least common
+multiple of the disk orders, the reading decides the following
+question. For every bound, can one choose a pair of words whose
+least placement radius exceeds the bound and whose golden track
+at a specified phase requires the rim at exactly its first two
+steps? The words may depend on the bound. The same reading can
+leave the dimension of the rotation field undecided.
 
 The distinction is which inputs an observation identifies. A quantity
 is determined precisely when it is constant on every class of inputs
@@ -229,6 +232,16 @@ active track at that very minimum. An infimum over all spellings is a
 different problem. The reversible excursion also leaves open what
 shortest spellings can force.
 
+The difference matters even with the starting point held fixed.
+[PlacementSeedChecks.same_seed](../../scripts/PlacementSeed.lean)
+gives such pairs at order five above any prescribed bound.
+The initial point of the two-contact track already has an infinite
+orbit at some smaller radius where **no** phase admits a placement
+of those words. The first disk contains both endpoints of a segment,
+with the seed strictly between them. Hence it still contains that seed
+after a small decrease from a sufficiently large radius. See the
+[argument for the seed and the signed turns](referee-report-golden-levels.md).
+
 ### Two kinds of parity on a finite register
 
 Suppose two full disk cycles cover a finite register, meet at one
@@ -251,9 +264,18 @@ constraint on a relative word. Equivalently, $2\mid P$ tests whether
 **either** order is even and $2\mid G$ tests whether **both** are.
 The [six-site example](../../TDCSG/Physics/HingeSpinExample.lean)
 with orders 4 and 3 at radius two allows every permutation and
-every relative mask. These are reachability criteria. They leave
-open whether all lifts of a permutation on every such hinge can
-differ only by signs.
+every relative mask.
+
+A [written frame argument](referee-report-lifts.md) explains why
+signs exhaust the freedom on this register. Fix a frame at the
+joint. Transport it around each cycle, stopping just before its
+return to the joint. Since the two cycles share only the joint,
+each site gets one frame. A move along a cycle preserves the
+chosen frames except on the closing edge, where a full rotation
+contributes a minus sign. The inverse moves obey the same rule.
+Two actual words inducing the same permutation must therefore
+differ by signs on the registered fibres. The statement concerns
+the restriction to this register.
 
 ## What one word has to do
 
@@ -286,6 +308,14 @@ number of simultaneous constraints.
   masks. For example, editing indices $0,2,4$ in multiplication order
   flips just $\{0,5\}$. Individual turns can increase while the number
   of blocks stays fixed.
+
+An [independent finite enumeration](referee-report-lifts.md) computes
+all 3,840 signed actions on the six sites. For each of the 18
+permutations whose shortest words cost at least eight blocks, all 32
+lifts cost the same as the permutation itself. At seven blocks only
+six of 24 permutations have that property. Below seven every permutation
+has some more expensive lift. One can ask which spaces of masks the
+different shortest words supply and how their union fills out the lifts.
 
 The distinction between one path and many links matters in the
 fivefold chart as well. A tree joining prescribed vertices can route
@@ -384,7 +414,7 @@ separates and the hard bank through nine still fails. See
 [OpeningChecks.eight_iff and nine](../../scripts/OpeningSynthesis.lean).
 This compares decision thresholds. It does not identify the word sets.
 
-There are three different observations even on the smooth pair.
+Four observations of the same smooth pair give different information.
 
 * **A histogram.** At $\delta=-8/225$ and $8/175$ the least periods
   are respectively 225 and 175 for both orders. With matched initial
@@ -398,8 +428,36 @@ There are three different observations even on the smooth pair.
   complete word sets distinguish 13 drift classes. At $1/50$ and
   $24/925$ both thresholds are 39. Only the latter allows a long
   word hitting both 0 and 37. This is an existence test over phases.
-  Which of these distinctions persist in the sets of deleted words
-  remains open. [Full language and endpoint conventions](smoothing-drift-bands.md)
+  [Full language and endpoint conventions](smoothing-drift-bands.md)
+* **Sets of attainable survivors.** Delete any one tick, at an
+  unknown position, from each possible word of length 40. The two
+  resulting sets of 39-bit words still distinguish **exactly the same
+  13 classes**. Two observed hits $n$ positions apart must have come
+  from a gap of $n$ or $n+1$. For ten tests the geometry of the clock
+  rules out one of the two. On the short clock two hits at survivor
+  distance two force the deletion between them. That locates the
+  indices needed for a separate sign test. This compares entire sets
+  of words, with no substitutions. [Proof](smoothing-drift-survivors.md)
+
+This preservation of the classes depends on window length. Through
+four ticks all calibrated drifts have the same intact word sets.
+At **five ticks** the drifts $-1/10$ and zero have different intact
+word sets, but their four-bit survivor sets agree on both clocks.
+[DriftFirstMerge.first_merge](../../scripts/DriftFirstMerge.lean)
+proves this is the first such merger. The complete phase sets are
+needed in both directions of the comparison.
+
+An [exact computation with a written coverage argument](referee-report-survivor-probes.md)
+also finds all thirteen classes after **two** losses at forty ticks.
+It checks the drifts where two gate edges coincide and one point
+between each consecutive pair. Within each open interval the labelled
+edges keep the same circular order. Hence the attainable words, and
+all deletions of those words, stay the same. A second [sweep over
+lengths](referee-report-opening-synthesis.md) uses the intact-word
+theorem to reduce the real interval to 25 rational drifts. Up to
+forty scheduled ticks, one loss merges intact classes only at length
+five, and two losses only at lengths five, six and seven. This wider
+comparison is a computation.
 
 ![Two phase windows meet while the duration remains unchanged](../figures/physics/drift-bands.svg)
 
@@ -535,9 +593,17 @@ minimum and a worst-case decoding guarantee do not follow.
 If $y=0$, [a separate written proof](physics-qutrit-gap.md#if-one-cut-is-perfect)
 gives the exact minimum $x=(1+\sqrt5)/3$. The second erased qubit
 must then be pure, leaving the encoder in a three-dimensional subspace
-of the remaining four dimensions. A trace test in a Schmidt basis of
-the missing direction gives the lower bound, and three computational
-basis vectors attain it.
+of the remaining four dimensions. If the unit normal to that subspace
+has Schmidt coefficients $s,t$, the minimum over targets for this
+encoder is
+$$
+\frac{1+\sqrt{5+8st}}3.
+$$
+A product normal attains the overall minimum. A maximally entangled
+normal raises the minimum to $4/3$. The [Lean block checks](../../scripts/QutritBlocks.lean)
+cover the trace witness, commutator entries and scalar minimization.
+Reducing the physical encoder to these blocks and computing its trace
+norm are [written arguments](referee-report-survivor-probes.md).
 
 For comparison, on **one nine-row reflection cell** with route
 probabilities $p,1-p$ and $1\le K\le9$,
@@ -554,16 +620,30 @@ blocks and recording ticks separately is essential to these comparisons.
    their distances and certify which exits actually lead to infinite
    components. This tests where a single distance stops determining
    the threshold.
-2. For the golden pair, remove repeated affine prefixes before
-   optimizing placement. The excursion proof loses its mechanism
-   under that restriction. Test whether two rim contacts persist.
-3. Compare the two sets of possible **survivors** just across
-   $24/925$. The original-index probe at 0 and 37 detects this
-   change while the duration misses it. Independent deletion may
-   remove the distinguishing pattern.
+2. For the golden pair, exclude repeated affine prefixes, keeping
+   track of any prescribed turn totals as well. Can two contacts
+   persist without the reversible excursion?
+3. Determine how many unlocated losses preserve the thirteen
+   drift classes at forty ticks. Characterize the window lengths
+   at which losing one tick merges intact classes.
 4. Reveal partial information about the route on the exchanged
    $11$ pair. Determine exactly which side information restores
    dimension ten, retaining one decoder for the stated output.
+
+## Independent checks
+
+The [integrated review](referee-report-opening-synthesis.md) gives the
+kernel replay commands for the [library declarations](opening-synthesis-roots.txt)
+and [script theorems](opening-synthesis-scripts.txt). The topic reports
+explain which results require a written argument or an exhaustive search.
+
+| Question | Independent checks |
+| --- | --- |
+| Which words work on the fivefold patch? | [Threshold, spanning tree and shared motion](referee-report-fivefold-opening.md) |
+| What does a character reading reveal? | [Recovery of the row](referee-report-full-trace.md) and [prime support and placement](referee-report-golden-levels.md) |
+| When does a spin lift cost more? | [Hinges and the six-site register](referee-report-lifts.md) |
+| Which distinctions survive a lost tick? | [Hard and smooth clocks](referee-report-edge-bands.md) and [attainable survivor sets](referee-report-survivor-probes.md) |
+| What survives a hidden permutation or erasure? | [Anonymous tables](referee-report-tensor-cost.md), [route exchange and erasure bounds](referee-report-joint-memory.md) and [the perfect cut](referee-report-survivor-probes.md) |
 
 ## Replay
 
@@ -575,11 +655,11 @@ test the six-site register and report the axioms of the selected theorems.
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
-lake build TDCSG.Continuation.OpeningSynthesis TDCSG.Walls.PinGerm TDCSG.Walls.ThreeEdgesTable \
-  TDCSG.Physics.FixedEdge TDCSG.Physics.AnonymousGraph TDCSG.Physics.QutritGap \
-  TDCSG.Physics.SharedClockSpin TDCSG.Physics.SingleSwapExamples \
-  TDCSG.Smoothing.DriftBands TDCSG.Smoothing.RegisteredPeriod
+lake build TDCSG
 lake env lean scripts/OpeningSynthesis.lean
+lake env lean scripts/PlacementSeed.lean
+lake env lean scripts/DriftFirstMerge.lean
+lake env lean --run scripts/OpeningPlate.lean --check
 ```
 
 The checked declarations use only `propext`, `Classical.choice` and
