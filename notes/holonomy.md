@@ -970,6 +970,25 @@ Even at base two a fixed finite menu can give arbitrarily small
 residues for a transcendental reading as the degree increases.
 [Sampling and precision tests](../scripts/MahlerPoles.lean)
 
+**Which regular sampling intervals work?** Fix a positive integer
+stride $d$ and any starting index $k$. The same test at
+$k,k+d,k+2d,\ldots$ works for every allowed polynomial exactly when
+there is no prime divisor $q$ of $d$ for which $b$ is a $q$th power.
+For example every stride works at base two. At base four precisely
+the odd strides work. When the test fails, for each start a polynomial
+of degree below $b$ can have a transcendental reading even though
+every sampled singularity is removable.
+[Criterion](../TDCSG/Continuation/MahlerStrideRecovery.lean) ·
+[Counterexamples](../TDCSG/Continuation/MahlerStrideCollision.lean)
+
+With an admissible stride and start zero, conjugate symmetry saves
+samples. Among the integers $1,\ldots,D$ only $D-\lfloor D/b\rfloor$
+can head a chain. The samples at $0,d,\ldots,Nd$ determine the rational
+rank modulo algebraic numbers for an entire finite family of degree
+at most $D$ once $2N+1\ge D-\lfloor D/b\rfloor$. Here the polynomials
+vanish at zero and use the same base and algebraic input in $(0,1)$.
+[Rank theorem](../TDCSG/Continuation/MahlerStride.lean)
+
 There is a sharp price for getting close. For a tie below
 $0.758652$, the [least possible larger level](proofs/continuation-price-floor.md)
 is the product $L=307444891294245705$ of the odd primes through 47.

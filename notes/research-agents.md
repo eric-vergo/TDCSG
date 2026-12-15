@@ -254,8 +254,11 @@ its opening assignment and older passages that discuss the same claim.
     recover this rank. A block as long as the number of nonzero terms
     detects every nonzero chain vector. The length is sharp across
     varying bases. Even indices alone can miss a pole at base four.
-    Classify reliable sampling progressions and test precision under
-    a fixed degree and coefficient bound. Extend the
+    For [positive stride $d$](../TDCSG/Continuation/MahlerStrideRecovery.lean),
+    every start works exactly when no prime $q\mid d$ makes $b$
+    a $q$th power. At zero, [conjugation](../TDCSG/Continuation/MahlerStride.lean)
+    saves almost half the samples. Test unions of incomplete
+    progressions and precision at bounded degree and height. Extend the
     [sparse return theorem](../TDCSG/Continuation/MahlerValueSparse.lean)
     to nonzero constant terms and several readings.
     Test which complex character readings
