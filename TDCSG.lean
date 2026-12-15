@@ -290,6 +290,7 @@ public import TDCSG.CriticalRadius.StripMarkerLift
 public import TDCSG.CriticalRadius.SturmianRealizationCost
 public import TDCSG.CriticalRadius.SturmianPlacementMenu
 public import TDCSG.CriticalRadius.SturmianPlacementMixed
+public import TDCSG.CriticalRadius.SturmianStrictMixed
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge

@@ -11,6 +11,10 @@ $R^2$ lie in $K=\mathbb Q(\exp(-2\pi i/\operatorname{lcm}(m,n)))$,
 so $R$ is algebraic. Existence of some pair at some radius is
 equivalent to $a\in K$. No claim of first visits is involved.
 
+[Changing the starting phase](critical-sturmian-strict.md) makes
+every selected letter strict at the same radius. At the minimum
+there need be no common smaller radius, even on a late tail.
+
 ## Four endpoints, one disk
 
 At equal orders write $v_b$ for the image of zero under word $w_b$.
