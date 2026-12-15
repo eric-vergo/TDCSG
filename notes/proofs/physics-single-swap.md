@@ -45,9 +45,11 @@ decoder.
 
 ## Orbit counts for other involutions
 
-Suppose the loss alphabet is binary, each route has injective packing,
-and an involution transposes the lost labels and aligns the two receiver
-images. Write $m$ for the number of $01$ rows, which is also the number
+Suppose the loss alphabet is binary, the receiver labels alone are
+injective on one route, and an involution transposes the lost labels
+and aligns the two receiver images. Then both receiver maps are
+injective. Use normalized nonzero route amplitudes, a nonempty input
+and a complete decoder. Write $m$ for the number of $01$ rows, also the number
 of $10$ rows. Let $s_0,s_1$ count the involution orbits in the diagonal
 cells. The capacity is
 
@@ -65,16 +67,27 @@ the displayed formula. `card_le_of_binary_orbit_covers` checks the
 two bounds for any supplied finite covers of the diagonal orbits.
 [Rank and converse](../../TDCSG/Physics/SingleSwap.lean)
 
-The general attainment argument is written. Either diagonal alone
+[PairedLoss.isGreatest_orbitBound](../../TDCSG/Physics/OrbitAttainment.lean)
+proves the maximum, and `attainable_iff_le_orbitBound` gives every
+positive dimension up to it. Either diagonal alone
 supports one normalized positive sum per orbit. The two routes
 write the same receiver vectors on those columns. To achieve the
 third term, use the $m$ off-diagonal pairs and match
 $\min(s_0,s_1)$ orbits between the diagonal cells. Each matched
 column puts equal weight on the rows within each orbit and half
 its mass on each of its two orbits. This gives exactly the
-hypotheses of the row-weighted decoder. The parameterized maximum
-was typechecked as a Lean statement. The two general attaining
-constructions still need Lean proofs.
+hypotheses of the row-weighted decoder.
+[Diagonal construction](../../TDCSG/Physics/OrbitAttainmentDiagonal.lean) ·
+[Matched construction](../../TDCSG/Physics/OrbitAttainmentMixed.lean)
+
+The upper bound requires only that the erased label and receiver
+label together identify a row on one route. This weaker hypothesis
+can fail to give attainment. Take the four inputs $(i,j)$ with $i,j$
+bits. Erase $i$ on the first route and $j$ on the second, keeping
+the other bit each time. The reflection interchanges the two bits.
+The displayed count gives two, yet [Split.impossible](../../TDCSG/Physics/OrbitAttainmentSplit.lean)
+rules out exact transmission of a qubit, even with multiple encoder
+branches.
 
 For $s_0\ge2$, fixing the $11$ pair gives $\max(s_0,m+2)$.
 Exchanging it gives $\max(s_0,m+1)$. The loss is one precisely
