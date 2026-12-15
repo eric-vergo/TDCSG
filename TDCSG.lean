@@ -158,6 +158,7 @@ public import TDCSG.CriticalRadius.MinimalMoving
 public import TDCSG.CriticalRadius.MinimalRay
 public import TDCSG.CriticalRadius.MinimalSegments
 public import TDCSG.CriticalRadius.MinimalStrict
+public import TDCSG.CriticalRadius.MixedChordMinimum
 public import TDCSG.CriticalRadius.MixedFrameGap
 public import TDCSG.CriticalRadius.MixedFrameGapRay
 public import TDCSG.CriticalRadius.MovingExterior
