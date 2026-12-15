@@ -33,6 +33,8 @@ public import TDCSG.Walls.DeepRing
 public import TDCSG.Walls.DeepShort
 public import TDCSG.Walls.DeepSideThreshold
 public import TDCSG.Walls.DeepThreshold
+public import TDCSG.Walls.DeletedPulseBounds
+public import TDCSG.Walls.DeletedPulseSharp
 public import TDCSG.Walls.DepthCount
 public import TDCSG.Walls.DepthRounding
 public import TDCSG.Walls.DepthWindow
@@ -108,6 +110,7 @@ public import TDCSG.Walls.LocalHaarFive
 public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
 public import TDCSG.Walls.MarkedMean
+public import TDCSG.Walls.MarkerHoldout
 public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
 public import TDCSG.Walls.MeasureTransportProbability
