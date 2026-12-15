@@ -25,7 +25,9 @@ namespace TDCSG.CriticalRadius
 
 variable {n : ℕ} {R ε : ℝ} {x y α : ℂ}
 
-private theorem eventually_approx_activeTurn (hε : 0 < ε) :
+/-- Every turn on an infinite orbit at a sufficiently close larger radius has a nearby
+source with the same turn active on an infinite orbit at the original radius. -/
+theorem eventually_approx_activeTurn (hε : 0 < ε) :
     ∀ᶠ s in 𝓝[>] R, ∀ (l : Letter) (p : ℂ), p ∈ closedBall l.center s →
       (orbit n n s s p).Infinite →
       ∃ q ∈ closedBall l.center R, (orbit n n R R q).Infinite ∧ dist p q < ε := by
@@ -76,7 +78,9 @@ private theorem dist_letter_glob (n : ℕ) (l : Letter) (p q : ℂ) :
   simp only [dist_eq_norm, Letter.glob, add_sub_add_left_eq_sub, ← mul_sub,
     sub_sub_sub_cancel_right, norm_mul, l.norm_factor, one_mul]
 
-private theorem frameChain_of_near_valid_word {s : ℝ} {w : List Letter} {p b : ℂ}
+/-- A valid word between infinite seeds descends to a chain between nearby seeds
+with the same factor when each of its active turns admits a close approximation. -/
+theorem frameChain_of_near_valid_word {s : ℝ} {w : List Letter} {p b : ℂ}
     (hn : n ≠ 0)
     (happrox : ∀ (l : Letter) (p : ℂ), p ∈ closedBall l.center s →
       (orbit n n s s p).Infinite →

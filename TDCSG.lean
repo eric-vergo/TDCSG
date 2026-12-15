@@ -292,6 +292,8 @@ public import TDCSG.CriticalRadius.Strip
 public import TDCSG.CriticalRadius.StripMarkerGap
 public import TDCSG.CriticalRadius.StripMarkerLift
 public import TDCSG.CriticalRadius.SturmianRealizationCost
+public import TDCSG.CriticalRadius.SturmianScaleDensity
+public import TDCSG.CriticalRadius.SturmianScaleHolonomy
 public import TDCSG.CriticalRadius.SturmianPlacementMenu
 public import TDCSG.CriticalRadius.SturmianPlacementMixed
 public import TDCSG.CriticalRadius.SturmianStrictMixed
