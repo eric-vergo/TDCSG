@@ -59,9 +59,27 @@ phase $a$. At orders three and five both totals stay zero, and no
 smaller radius works uniformly from index two onwards.
 
 ```sh
-lake build TDCSG.CriticalRadius.SturmianTwoRimsMixed
+lake build TDCSG.CriticalRadius.SturmianTwoRimsMixed TDCSG.Supercritical.Thresholds
 lake env lean scripts/SturmianTwoRims.lean
+lake env lean scripts/PlacementSeed.lean
 ```
+
+## A second radius for the very same point
+
+[PlacementSeedChecks.same_seed](../../scripts/PlacementSeed.lean)
+gives a fivefold example above any prescribed bound. Even though
+the two chosen words require radius $R$ at every phase, the initial
+point $z_0$ on the two-contact track already has an infinite orbit
+at a smaller radius. The outward excursion starts with a disk test
+that holds at both $c$ and $c+h$. As $z_0=c+(1-a)h$ lies strictly
+between them, it lies strictly inside that disk. Choose $R$ above
+the radius where the entire union has infinite orbits. Shrink the
+disks while keeping $z_0$ and staying above that threshold.
+
+At orders two and five, `PlacementSeedChecks.nonzero_turns` keeps
+both signed left totals equal to two. A full left turn fixes the
+plane but contributes to the total. Thus a search constrained by
+signed totals must remember more than the successive affine maps.
 
 **Open.** The excursion explicitly backtracks. Can two contacts occur
 for shortest spellings of prescribed translations? The construction
