@@ -1333,6 +1333,24 @@ one strict realization on the whole open ball of radius $r-25$.
 [Lean](../TDCSG/Walls/MixedSpelling.lean) ·
 [Independent review](proofs/referee-report-mixed-spelling.md)
 
+### 6.11. Simultaneous matching and signed laps
+
+For fixed admissible even orders and radius $r\ge128$, every finite
+register size occurs in the central ball with one correction class.
+One signed word realizes each permutation and preserves every spinor
+in its moving frame. The same local matching separates any finite
+set of free-group words by their actual plane endpoints. Thus the
+fixed planar disk group has no nontrivial law.
+
+On the separate strict contact register, one word gives arbitrary
+signs at the cyclic seams. Its uniform powers through one period
+give the same plane projection for each sign choice. A density
+matrix loses the sign. A coherent reference retains contrast
+proportional to the real overlap of the environment records.
+[Matching and signed-lap proofs](proofs/physics-spin-wrap.md) ·
+[Lean](../TDCSG/Physics/SpinWrap.lean) ·
+[Independent review](proofs/referee-report-spin-sensor.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding

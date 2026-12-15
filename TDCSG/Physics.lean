@@ -96,6 +96,7 @@ public import TDCSG.Physics.SpinHolonomy
 public import TDCSG.Physics.SpinMaskCompiler
 public import TDCSG.Physics.SpinMultisetExamples
 public import TDCSG.Physics.SpinTransport
+public import TDCSG.Physics.SpinWrap
 public import TDCSG.Physics.SquareBoundary
 public import TDCSG.Physics.SquareCensus
 public import TDCSG.Physics.SquareGate

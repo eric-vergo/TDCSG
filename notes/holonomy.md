@@ -960,6 +960,20 @@ alternating thermal block. The chord test checks complete multiplication
 using a finite table of factors and their products.
 [Polygon multiplication test](proofs/holonomy-multiplicative-spectrum.md)
 
+### Cyclic acquisitions and phase budgets
+
+A marked cyclic detector multiplies its coset shifts to read
+$g^{[G:H]}$. At level $31\cdot43\cdot71$ with phase budget 105, three
+single-divisor acquisitions are necessary and sufficient to generate
+all characters of order dividing 105. The measured outputs can be
+packed into two cyclic slots of 105 phases each. At eight a directed
+reading at four and a chord reading at eight recover every unit
+stride together. The gate for zero extension uses the full circle
+at the original level.
+[Sensor and packing proofs](proofs/holonomy-cyclic-sensor.md) ·
+[Lean](../TDCSG/Continuation/CyclicSensor.lean) ·
+[Independent review](proofs/referee-report-spin-sensor.md)
+
 ## 10. How well can two branch readings be distinguished?
 
 Suppose one loop carries every coordinate of a finite-dimensional
