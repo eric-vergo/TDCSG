@@ -224,6 +224,12 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   group has an infinite orbit. If the set of radii with infinite group is nonempty, it is a closed
   half-line with endpoint `TDCSG.criticalRadius n > 1`. At that endpoint, some point on a disk
   boundary has an infinite orbit. [Lean proof](TDCSG/CriticalRadius/Attainment.lean)
+- **Group onset for mixed orders.** Let both orders be at least three and their least
+  common multiple lie outside $\{1,2,3,4,6\}$. For a common closed radius, the group
+  is infinite exactly when $r\geq\mathrm{firstRadius}(m,n)$. This includes the
+  endpoint. The [public import test](scripts/RadiiTransfer.lean) combines
+  [local stability](TDCSG/Supercritical/Stability.lean) with the
+  [first orbit theorem](TDCSG/Supercritical/FirstRadius.lean) and tests orders five and ten.
 - **A lower bound from turns in the lens.** For matching orders and equal radii, an infinite
   group has an infinite-orbit point in the intersection of the disks from which both forward
   turns or both inverse turns remain in that intersection. Writing g(n) = |2 − exp(−2πi/n)|,
@@ -415,9 +421,9 @@ chains for all r < r_c, not finiteness of any GG_n(r).
 - **Algebraicity of the remaining critical radii.** It suffices to consider orders at least 7
   other than 8, 10 and 12 whose origin orbit is finite at g(n) = |2 − exp(−2πi/n)|.
   [Lean reduction](TDCSG/CriticalRadius/Nonempty.lean)
-- **Unequal rotation orders.** For a common radius on both disks with different rotation orders,
-  attainment of the group-level critical radius is outside the scope of the matching-order
-  theorem. [Lean proof for matching orders](TDCSG/CriticalRadius/Attainment.lean)
+- **Mixed orders.** Determine which pairs have an algebraic first radius.
+  The [mixed-order results](notes/supercritical-radii.md#different-orders)
+  describe several families and bounds.
 - **The rank conjecture**: the self-similarity is governed by the unit group of ℤ[ζ_n]⁺.
 - **The large-n entries** of the paper's critical-radius table: true critical radii, or the onset
   of very large finite orbits.
