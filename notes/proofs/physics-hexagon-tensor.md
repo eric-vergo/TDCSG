@@ -1,4 +1,4 @@
-# Ten entries for cube roots and fourteen for fifth roots
+# Tensor contractions for third, fifth and seventh roots
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
@@ -18,6 +18,21 @@ are Lean theorems. The reductions from arbitrary graphs, shape classification,
 prime-five lower bound and injective comparison below are written arguments.
 The [replay](../../scripts/HexagonTensor.lean) checks both shape classifications
 independently by finite enumeration.
+
+## A sixteen-entry upper bound at seven
+
+[`TorsionCost.seven_eq`](../../TDCSG/Physics/TorsionCost.lean) counts the elements
+with $7d=0$ in any finite additive group, with any positive replication.
+The three diagonal cells share a difference. Three more cells share
+an anchor row. Pair each of these with a cell whose row displacement
+is $d$, $2d$ or $4d$, respectively, and whose column is the next one
+in cyclic order. Equality of differences doubles the displacement on
+each step. Closing the cycle forces $8d=d$. Conversely the two anchor
+coordinates and any such $d$ determine all nine cells. The row, column
+and difference constraints need five, six and five edges respectively.
+
+The normalized contraction gives **7** on $C_{49}$ and **49** on
+$C_7^2$ by `seven_separation`. The minimum at seven remains open.
 
 ## What to measure
 
@@ -164,7 +179,7 @@ colour. Each step adds $t=R_1-R_0$ on the left. From $R_1$ take
 $b$ row steps back to $R_0$, each pairing the current row at $C_0$
 with the next at $C_a$. These steps add $at$ on the left.
 Closure gives $(ab+1)t=0$ with just the two anchor labels free.
-The $2(a+b)$ vertices need $4(a+b)-2$ edges. Try $a=2,b=3$ at seven
-and test whether seventeen entries suffice. For a general formal lower
+The $2(a+b)$ vertices need $4(a+b)-2$ edges. At seven this costs
+eighteen entries for $a=2,b=3$. Can fifteen suffice? For a general formal lower
 bound the remaining bridge is the passage from arbitrary graphs to
 the three support partitions and from lifted relations to equal counts.

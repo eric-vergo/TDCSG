@@ -2,12 +2,40 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-The two classical loss routes have the same exact logical capacity with
-either a hidden or a supplied route flag. The upper bound allows mixed
-encoders and trace-preserving recovery on the occupied receiver space. Every
-capacity here is attained by encoding on one common erased cell.
+On the seven original-order crops, the two classical loss routes have
+the same exact logical capacity with either a hidden or a supplied route
+flag. The upper bound allows mixed encoders and trace-preserving recovery
+on the occupied receiver space. Encoding on one common erased cell attains
+each of these seven capacities.
 
 ![The training crop and exact dimensions of the seven transfer crops](../figures/physics/21-loss-circulation.svg)
+
+## When the two routes share outputs
+
+Hold fixed nine distinct input strings in one common erased cell.
+Reorder the surviving positions of one route. With positive probability
+on both routes, the maximum exactly recoverable logical dimensions are
+
+| Packing | Distinct outputs across routes | Hidden route | Supplied route |
+| --- | ---: | ---: | ---: |
+| Disjoint | 18 | 9 | 9 |
+| One directed crossing | 17 | 8 | 9 |
+| One fixed input | 17 | 8 | 9 |
+| Identical | 9 | 9 | 9 |
+| Reversal | 9 | 5 | 9 |
+
+Identical and reversed packings have the same output count. Identical
+packings agree on every state. Reversal agrees on the symmetric subspace,
+with one dimension per pair and one for the fixed input. This gives five
+dimensions, and the [involution bound](../../TDCSG/Physics/RouteOverlapInvolution.lean)
+excludes six. Supplying the route allows the decoder to invert either packing.
+
+The [replay](../../scripts/RouteOverlap.lean) checks the actual strings
+and cross-route coincidences by computation. Lean checks the abstract
+matching bounds and [trace-preserving decoders](../../TDCSG/Physics/RouteOverlapRecovery.lean).
+These dimensions concern the chosen cell only. The cross terms are the
+mixed products in the [Knill–Laflamme criterion](https://arxiv.org/abs/quant-ph/9604034).
+
 
 ## Physical registers and capacities
 
@@ -90,9 +118,8 @@ order independently of the minimum-degree queue that proposes it.
 
 The channel is classical in the route and in any announced marker.
 A coherent location or a marker copied exclusively to the receiver
-defines a different operation. A useful next test is to change
-the order in which negative-route survivors are packed until the route
-images overlap, keeping each erased cell fixed. On one cell,
+defines a different operation. A next test is to extend the overlapping
+packings above to several erased cells. On one cell,
 `match_lt_of_lt` and `periodic_match_eq` show that an order-preserving
 cross-route matching can have only fixed-point cycles. The spectral
 capacity of its paths, the general matrix circulation feasibility
@@ -103,6 +130,8 @@ cells remain outside the Lean results here.
 [Quantum deletion errors](https://www.jstage.jst.go.jp/article/transfun/advpub/0/advpub_2024TAI0001/_article/-char/ja)
 
 ~~~sh
+lake build TDCSG.Physics.RouteOverlapData TDCSG.Physics.RouteOverlapRecovery
+lake env lean --run scripts/RouteOverlap.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.LossCirculationData TDCSG.Physics.LossCirculationChannel TDCSG.Physics.LossCirculationMatrix TDCSG.Physics.LossCirculationOrder
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean --certificate 84 12

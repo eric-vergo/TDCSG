@@ -17,8 +17,26 @@ The choice of conjugation is global. The moduli may differ.
 the series and the finite thermal kernel in
 `RealThermal.series_eq_iff` and `RealThermal.kernel_eq_iff`.
 
-**One half.** The ungated theorem here requires even moduli at
-$t=1/2$. A separate gate retaining just the odd $j$ with the same
+**One half.** At $t=1/2$ the same equivalence holds for arbitrary
+positive moduli if each row takes its nonzero values in the fourth
+or the sixth roots of unity. Choose the alphabet separately for each
+row. [Half.series_eq_iff](../../TDCSG/Continuation/HalfCertificate.lean)
+uses the original reading with every positive index present. For levels
+above one with at least one nonzero value at two, the
+[finite search](../../TDCSG/Continuation/HalfCertificateSound.lean)
+and the carry constraints force agreement of the first six real traces.
+[Multiplication by two and three](../../TDCSG/Continuation/HalfCertificateRigidity.lean)
+then excludes a first later disagreement. This recovers the row up to
+conjugation, without identifying a particular presentation by a modulus.
+The proof treats level one separately and uses the even-modulus
+theorem when both rows vanish at two.
+
+For unrestricted twelfth roots the [opposite-parity experiment](../../TDCSG/Continuation/HalfCertificateCount.lean)
+excludes simultaneous zeros at two. It counts 512 surviving ordered
+prime assignments through term 23 and zero through term 24.
+These are computed counts. The unrestricted character problem remains open.
+
+A separate gate retaining just the odd $j$ with the same
 weights recovers the odd row at *every* rational setting
 (`gated_eq_iff`). For two odd moduli it recovers the entire row
 (`gated_odd_iff`). With unknown modulus parity it cannot distinguish

@@ -67,6 +67,8 @@ public import TDCSG.Continuation.GermRadius
 public import TDCSG.Continuation.GermSheets
 public import TDCSG.Continuation.GermSpace
 public import TDCSG.Continuation.GermTaylor
+public import TDCSG.Continuation.HalfCertificate
+public import TDCSG.Continuation.HalfCertificateCount
 public import TDCSG.Continuation.Holonomy
 public import TDCSG.Continuation.HolonomyExtension
 public import TDCSG.Continuation.JetObstruction

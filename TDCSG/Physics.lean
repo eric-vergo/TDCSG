@@ -81,6 +81,8 @@ public import TDCSG.Physics.RecordRadiusThree
 public import TDCSG.Physics.ReturnClock
 public import TDCSG.Physics.ReturnClockMixtures
 public import TDCSG.Physics.Rhomb
+public import TDCSG.Physics.RouteOverlapData
+public import TDCSG.Physics.RouteOverlapRecovery
 public import TDCSG.Physics.Seven
 public import TDCSG.Physics.SignedEdge
 public import TDCSG.Physics.SimplexAdjoint
@@ -103,6 +105,7 @@ public import TDCSG.Physics.SquareBoundary
 public import TDCSG.Physics.SquareCensus
 public import TDCSG.Physics.SquareGate
 public import TDCSG.Physics.TetrahedronDisk
+public import TDCSG.Physics.TorsionCost
 public import TDCSG.Physics.TriangleMemory
 public import TDCSG.Physics.WeightedOrbit
 public import TDCSG.Physics.ZoomDecoderConverse
