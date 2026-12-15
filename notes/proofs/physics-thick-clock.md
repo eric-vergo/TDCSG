@@ -78,9 +78,10 @@ See [no_isolated and sharp](../../TDCSG/Physics/ThickClockPhase.lean)
 and the [downstream checks](../../scripts/ThickClock.lean).
 
 The acquisition fixes marked endpoints. It leaves the detector
-phases and their calibration to the observer. A next test is to
-minimize the cost of a single word across several possible active sets
-when registration is unknown.
+phases and their calibration to the observer. At radius two on
+the square, a [single word across opposite registrations](physics-shared-clock.md)
+can require ten signed powers. The shift obstruction holds at every
+order. Sufficiency beyond this square remains open.
 
 ## Replay
 

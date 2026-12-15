@@ -18,6 +18,11 @@ precisely the masks with even support when $N$ is even. Every realizing
 word fixes the entire plane and applies the chosen scalar sign to each
 full spin fibre in the register.
 
+A separate [two-cycle classification](physics-hinge-spin.md) allows
+arbitrary orders when the two strict orbits meet in one site and each
+has the full length prescribed by its disk. At orders four and three,
+a single parked fibre can be negated.
+
 ## Constructing the masks
 
 A left full turn negates every main site. Conjugate this test using

@@ -52,6 +52,7 @@ public import TDCSG.Physics.HiddenLocation
 public import TDCSG.Physics.HiddenLocationBounds
 public import TDCSG.Physics.HiddenLocationCrop
 public import TDCSG.Physics.HiddenWalk
+public import TDCSG.Physics.HingeSpin
 public import TDCSG.Physics.Holography
 public import TDCSG.Physics.HolographyCut
 public import TDCSG.Physics.HolographyDisk
@@ -91,6 +92,7 @@ public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.RouteOverlapData
 public import TDCSG.Physics.RouteOverlapRecovery
 public import TDCSG.Physics.SensorBlocksTriangle
+public import TDCSG.Physics.SharedClock
 public import TDCSG.Physics.Seven
 public import TDCSG.Physics.SignedEdge
 public import TDCSG.Physics.SimplexAdjoint
