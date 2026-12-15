@@ -81,8 +81,8 @@ gives $\Re⟨Y,Z⟩≤q$. Now $2-E/2≤‖Y+Z‖≤\sqrt{2+2q}$.
 
 ## Reducing the squared norm
 
-[clip_bound](../../TDCSG/Physics/JointTailClip.lean) strengthens the
-dimension-independent estimate to
+For $q<1$, [clip_bound](../../TDCSG/Physics/JointTailClip.lean) strengthens
+the dimension-independent estimate to
 
 $$
 E ≥ 3-\sqrt{1+8q}.
