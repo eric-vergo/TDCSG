@@ -33,7 +33,7 @@ namespace SevenOrigin
 
 /-- The outermost point of the model disk is moved by the model turn. Its scaled
 image must therefore lie in the physical union, forcing a strict contraction. -/
-private theorem norm_lt_one (hn : 1 < n) (hR : 0 < R) (hr : r < R) (hC : C ≠ 0)
+theorem norm_lt_one (hn : 1 < n) (hR : 0 < R) (hr : r < R) (hC : C ≠ 0)
     (hg : g ∈ GG n n r r) (h : ∀ z ∈ rightDisk R, g (C * z) = C * permB n R z) :
     ‖C‖ < 1 := by
   let z : ℂ := 1 + (R : ℂ)
