@@ -80,10 +80,12 @@ its opening assignment and older passages that discuss the same claim.
    threshold](proofs/physics-anonymous-graph.md). At order 121 test
    degrees 18 to 21.
 4. **Quantum.** The [area decoder](proofs/physics-site-decoder.md)
-   corrects copying any one occupation bit. Determine which spatial
-   receiver realizes this isometry using the measurable inverse of
-   the surviving row map. Test two simultaneous bits, finite menus
-   and the information revealed by joining the radius to one bit.
+   corrects copying any one occupation bit. The [coherent receiver](../scripts/SiteWindowReview.lean)
+   uses the measure on surviving rows induced by area. Test the
+   channel obtained by discarding spatial factors. For arbitrary
+   encoded qubits, probe two-site leakage by shrinking the overlap
+   of two windows. Track event probability and conditional
+   confidence separately.
    Use the [sharp boundary](../TDCSG/Physics/QutritPerfect.lean)
    for a qutrit in three qubits. Test $x+5y\ge(1+\sqrt5)/3$ by
    projecting the second qubit onto a ray and completing the resulting
@@ -96,7 +98,11 @@ its opening assignment and older passages that discuss the same claim.
    is unique in absolute amplitudes and the iteration converges
    from every unit start. Test whether one spare row can beat this
    minimum and whether the leading coefficient can change.
-5. **Holography.** [Pure route markers](proofs/physics-orbit-attainment.md)
+5. **Holography.** A [finite occupation menu](proofs/physics-observation-menu.md)
+   realizes every measurement with a fixed number of outcomes and
+   a fixed input dimension. The input isometry can change. Classify
+   families that share one encoder and count the sectors needed.
+   [Pure route markers](proofs/physics-orbit-attainment.md)
    with nonzero overlap preserve the exact reflected maximum of nine.
    [Basis markers](../scripts/OrbitFlagsReview.lean) restore ten on
    27 rows. Extend this to arbitrary orthonormal pairs and aligned
@@ -193,16 +199,17 @@ logical space from each such reading.
 - **2 and 3.** Quantify finite separation. Compare the size of a
   menu with the physical and internal radii it requires. Separate
   positive atomic weights from a continuous profile in uniform norm.
-- **4 and 5.** Prove the exact decoding criterion for an environment
-  copying one bit. Compare several simultaneous queries with geometric
-  deletion. Test finite measurements on the separated compact supports
-  and the largest dimension that can be hidden from each site.
+- **4 and 5.** The [decoder criterion](proofs/physics-site-decoder.md)
+  handles a copied occupation bit. Compare simultaneous queries with
+  geometric deletion. Bound the largest dimension hidden from each
+  site and the number of probes needed to read a basis.
 - **7.** For two distinct mask centres the optimal squared peak
   bound is mass times error. Derive an explicit power bound at
   larger mask sizes by multiplying with a modulated convolution.
-  Contrast individual coefficient bounds with total variation. Test
-  alternating offsets on a short line and compare the exact number
-  of queries needed by fixed menus and adaptive trees.
+  Contrast individual coefficient bounds with total variation.
+  [Parity on six translates](proofs/walls-adaptive-readout.md)
+  needs three fixed probes or two adaptive probes. Seek matching
+  bounds for longer lists and for other decision rules.
 
 ## Synthesize across tracks
 
