@@ -266,6 +266,24 @@ for one reading meets a falling edge for another. The test keeps both
 the edge and a point in the adjacent open interval.
 [Independent checks of the thresholds and the full grid](proofs/referee-report-lost-ticks.md)
 
+### Equal periods can hide the rotation order
+
+At drift $8/175$ both signals have least period 175 for **every**
+starting phase. One moves by $44/175$ of a turn per tick and the
+other by $22/175$. From a common starting angle, one visits the other’s
+sites at twice the tick index. Doubling permutes the 175 ticks.
+Counting all the hits in a full period therefore cannot distinguish
+the orders. In sequence, 33 surviving readings distinguish them even
+with three substitutions and one unlocated loss. At $-8/225$ the
+corresponding counts are 225 and 36.
+
+The [period theorem](../TDCSG/Smoothing/RegisteredPeriod.lean) covers
+odd reduced denominators. [Two counterexamples](../scripts/RegisteredPeriod.lean)
+explain the hypotheses. At negative drift, independent phases can
+give 82 hits against 81. At zero drift and the same angle, doubling
+has only four distinct images among eight ticks.
+
+
 Two related problems clarify which assumptions the test needs.
 [Frid and Jamet, equation (1)](https://arxiv.org/pdf/1302.3722#page=1)
 use a half-open arc for binary rotation words. Here both endpoints
