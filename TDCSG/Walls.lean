@@ -35,6 +35,7 @@ public import TDCSG.Walls.DeepSideThreshold
 public import TDCSG.Walls.DeepThreshold
 public import TDCSG.Walls.DeletedPulseBounds
 public import TDCSG.Walls.DeletedPulseSharp
+public import TDCSG.Walls.DeletedThreshold
 public import TDCSG.Walls.DepthCount
 public import TDCSG.Walls.DepthRounding
 public import TDCSG.Walls.DepthWindow

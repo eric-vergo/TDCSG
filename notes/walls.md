@@ -2461,6 +2461,21 @@ with substitutions. Both candidates need the same tick labels.
 [Column review](proofs/referee-report-jet-location-duration.md) ·
 [Independent review](proofs/referee-report-pulse-hexagon.md)
 
+### One missing observation
+
+Suppose the disk turns on every tick and the observer misses exactly
+one reading at an unknown position. Each candidate may choose a
+different lost tick. For orders three through eight at radius two the
+sharp number of scheduled readings is 21, 28, 35, 38 at substitution
+budgets zero through three. It is $8t+13$ for $t\ge4$. One fewer bit
+arrives. At the last ambiguous length for $t\ge4$, a strict order-four
+orbit and a strict order-eight orbit disagree in exactly $2t$
+surviving positions. The next bit breaks the tie.
+
+[How the clocks align](proofs/walls-deleted-pulse.md) ·
+[All substitution budgets](proofs/walls-deleted-threshold.md) ·
+[Calibrated smooth orders three and six](proofs/smoothing-detuned-loss.md)
+
 <a id="33-verification"></a>
 <a id="28-verification"></a>
 <a id="29-verification"></a>

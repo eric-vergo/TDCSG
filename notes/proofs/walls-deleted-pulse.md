@@ -5,7 +5,9 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 At radius two, with unknown order from three through eight, **21 nominal
 ticks** distinguish the order after one unlocated loss. The observer sees
 20 bits. With one, two or three substitutions on the surviving record,
-the respective nominal thresholds are **28, 35 and 38**.
+the respective nominal thresholds are **28, 35 and 38**. For every
+larger budget the [sharp duration](walls-deleted-threshold.md) is
+$8t+13$.
 
 ## The two clocks
 
@@ -80,7 +82,7 @@ survivors (`eight_sufficient`).
 `lake env lean --run scripts/DeletedPulse.lean`. Experiments checked
 both sides of the adjacent lower bound at zero substitutions for
 $9\le K\le16$, and of $8t+13$ at cutoff eight for $4\le t\le20$.
-Sharpness in these two general families remains open. For the latter,
-test a periodic bound on the four suffix costs after subtracting the
-two discrepancies per eight ticks. Independent bounds for the three
-runs discard their shared phases.
+Sharpness of the adjacent lower bound for general cutoffs remains
+open. At cutoff eight, [coupling the four suffix costs](walls-deleted-threshold.md)
+preserves the shared phases and proves the lower bound is attained for
+every $t\ge4$.
