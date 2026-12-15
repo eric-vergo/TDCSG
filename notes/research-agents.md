@@ -102,10 +102,12 @@ its opening assignment and older passages that discuss the same claim.
    Compare the physical cost with the arithmetic sign tests in §10.
 8. **Smoothing.** The [exact phase test](proofs/smoothing-tuple-torus.md)
    proves joint forward density for a fixed pair of logistic seeds.
-   Combine the angular curves with the open projection argument in
-   [finite configurations](proofs/smoothing-tuples.md) to break
-   resonances. Reproduce the [doubly resonant example](../scripts/CrossingsReview.lean)
-   with bounded sigmoid profiles. At forty ticks
+   [Analytic continuation in the angle](proofs/smoothing-sigmoid-poles.md)
+   proves it for every finite list of distinct points on an irrational
+   left circle, even when every common rotation leaves a resonance.
+   Test unequal initial radii and speeds by comparing decay along
+   vertical complex lines. Prove irrational access using the finite
+   moment estimates for the six exponentials test. At forty ticks
    [twenty deletions](../TDCSG/Smoothing/DriftTwoSharp.lean)
    first merge drift classes. Test other lengths, shared phases,
    open gates and how far the square correspondence in §6 persists

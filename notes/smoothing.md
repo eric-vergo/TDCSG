@@ -427,6 +427,30 @@ right turns are $2\sqrt2,\sqrt6$, rationally independent together
 with one. This is enough for density.
 [Lean test](../scripts/CrossingsReview.lean)
 
+**Distinct points on a single circle.** Suppose $f$ is continuous,
+injective at positive radii, and $f(r)$ is irrational for some $r>0$.
+Use the squared-radius logistic twist about one, with nonzero width
+and multiplier. From **any** finite list of distinct points on
+$|z|=r$, common forward words approximate every list of destinations.
+The target points may even coincide.
+
+Here the initial left turns all agree. After a common left rotation
+the right turns are proportional to reciprocals of
+$1+\exp(A-B\cos(t+\theta_j))$. Continuing in the complex angle $t$
+usually isolates a zero of one denominator where all others are
+nonzero. This rules out a persistent linear relation involving that
+point. At $A=0$, however, opposite points give reciprocal terms
+whose sum is one. No common angle breaks that identity.
+
+The identity still permits turning the two points in opposite
+directions about one. Align them vertically first. Their next
+positions are conjugates, with a common varying distance to zero.
+This permits turning the pair together about zero at a new radius.
+There one can move either point independently. Taking limits gives
+that freedom at the original radius too.
+[Proof by analytic continuation](proofs/smoothing-sigmoid-poles.md) ·
+[Two and four resonant seeds](../scripts/SigmoidPoles.lean)
+
 Two further results have written proofs. Any two nonempty open sets of
 tuples communicate at every sufficiently large exact word length. The
 starting tuple can depend on the length. For real analytic profiles on
