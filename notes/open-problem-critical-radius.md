@@ -10,12 +10,20 @@ thresholds. The open questions concern that structure and the algebraicity of th
 critical radii.
 [Fivefold proof](proofs/sharp-lower-bound-n5-pentagrid.md) · [Projected barriers](coordinate-barriers.md) · [Lean equalities for orders 8, 10 and 12](../TDCSG/CriticalRadius/Statements.lean)
 
-For order seven, Lean proves $1.621<r_c(7)\le 1.6235761558844$,
+For order seven, Lean proves $1.621<r_c(7)\le B=1.623576155884372$,
 strictly below the algebraic candidate from the origin-orbit sweep.
 The [lower bound](proofs/seven-frontier.md) uses a finite arc cover.
-At the [upper endpoint](proofs/critical-restricted-cycle.md), a bridge
-between two rotated copies of one point gives an infinite orbit from
-zero. The seven odd palindromes share one boundary direction and use
+At $B$ a [scaled model](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
+gives an infinite orbit at zero. A nonzero algebraic contraction $C$
+gives distinct legal rotation centres $C^k$ accumulating at zero.
+For every $s>B$, every irrational slope in $(0,1)$ in the real
+seventh cyclotomic subfield has arbitrarily small all-phase placements
+at zero. Infinitude holds at $B$ itself. The placement proof uses
+the enlargement.
+
+At $1.6235761558844$, a [palindromic construction](proofs/critical-restricted-cycle.md)
+also gives an infinite orbit from zero. The seven odd palindromes
+share one boundary direction and use
 all seven directions inside. Two rounds scale even displacements by a
 positive element of the real cubic field. The written argument gives
 an algebraic enclosing radius for this walk. Its optimality is open.

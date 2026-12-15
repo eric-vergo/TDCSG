@@ -214,11 +214,14 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   at least 7. At orders 5, 8, 10 and 12 they exist exactly for r ≥ r_c(n). A walk of
   this form at the critical radius forces that radius to be algebraic.
   [Slice theorems](notes/interval-slices.md)
-- **A strict upper bound at order seven.** Two centered folded walks transfer an algebraic
-  chord to radius 1.623576155885. The resulting infinite slice walk gives
-  r_c(7) ≤ 1.623576155885, strictly below the candidate from the origin-orbit sweep.
-  The exact value and its algebraicity remain open.
-  [Proof and certificate](notes/proofs/physics-seven.md)
+- **All starting phases at order seven.** At radius 1.623576155884372
+  zero has an infinite orbit and infinitely many legal rotation centres
+  accumulate there. At every larger radius, each irrational slope in
+  (0,1) in the real seventh cyclotomic subfield admits arbitrarily small
+  tracks at zero, with one word pair working for all starting phases.
+  The exact first radius and its algebraicity remain open.
+  [First-radius bounds](notes/open-problem-critical-radius.md) ·
+  [Lean certificate](TDCSG/CriticalRadius/RotationCentresSeven.lean)
 - **An explicit asymptotic upper bound.** For n ≥ 25, the critical radius is at most
   g(n) + 272|1 − exp(−2πi/n)|⁴. This upper bound is algebraic.
   [Lean proof](TDCSG/CriticalRadius/UniformUpperBound.lean)

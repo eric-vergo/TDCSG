@@ -118,13 +118,20 @@ $$
 
 The overlap and union thresholds are both algebraic and equal to $N_7$.
 At equality every closed-union orbit is dense. The first infinite-orbit
-radius $F_7$ satisfies $1.621<F_7\le1.6235761558844<2<N_7$.
+radius $F_7$ satisfies $1.621<F_7\le B=1.623576155884372<2<N_7$.
 The lower bound traps every legal switch from a circular boundary sector
 at $r=1.621$ using 61 closed subarcs with kernel-checked integer
 certificates. For 35 subarcs, the certificate reuses a verified switch
 table by pulling seeds back through one of its affine rows.
-At the upper bound, [zero has an infinite orbit](../TDCSG/CriticalRadius/RestrictedCycleSeven.lean).
-An odd palindrome replaces each folded switch. Its endpoints shrink
+At $B$, one [scaled copy](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
+provides infinitely many centres of legal rotations and an infinite
+orbit at zero. For every $s>B$, zero supports arbitrarily small
+all-phase tracks for every irrational slope in $(0,1)$ in the real
+seventh cyclotomic subfield. The strict inequality is essential to
+this proof.
+
+At $1.6235761558844$, a [palindromic construction](../TDCSG/CriticalRadius/RestrictedCycleSeven.lean)
+replaces each folded switch. Its endpoints shrink
 toward the folded image of zero while all intermediate tests fit the
 same disk. After cancelling immediate reversals, overlapping pairs
 and the direction of the next gap determine the reduced word.
@@ -875,6 +882,26 @@ nonalgebraicity. At seven this forces $u=1$. Under nonalgebraicity,
 [finite prefix tests](../scripts/SturmianScale.lean) permit the slope
 to vary with the prefix, even at a prescribed phase. Detecting a
 fixed slope from those finite tests remains open.
+
+### A test using the centres of two rotations
+
+Take two words whose unrestricted affine maps rotate about distinct
+centres $p,q$ with the same factor $u$, where $u^{12}\ne1$.
+Pay the greater of the two prefix costs evaluated at their respective
+centres, then add $11|p-q|$. At this price, either centre supports all
+eligible irrational slopes, with arbitrarily small nonzero displacement
+and one word pair per slope and displacement bound, valid across
+phases. See [the construction](../TDCSG/CriticalRadius/RotationCentresPairs.lean).
+The result applies at the four orders above.
+
+For any nonzero order and a fixed such factor, these algebraic
+prices have [the same lower bounds](../TDCSG/CriticalRadius/RotationCentresPrices.lean)
+as the radii admitting infinitely many legal rotation centres
+with that factor. Every price admits a strictly cheaper one.
+The first radius is the infimum for that factor exactly when some
+critical seed has [return chains](../TDCSG/CriticalRadius/RotationCentres.lean)
+of that factor with arbitrarily small jumps. This criterion leaves
+open the existence of such a seed at seven.
 
 ## Open questions
 

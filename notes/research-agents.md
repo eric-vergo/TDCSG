@@ -155,9 +155,13 @@ its opening assignment and older passages that discuss the same claim.
    at one irrational field slope force a real cubic line.
    If an eligible slope has larger placement infimum, [loop factors](proofs/critical-sturmian-scale.md)
    must have sixth power one uniformly just above the first
-   radius. Seek a nonidentity loop at arbitrarily small tolerances
-   at seven or prove an orientation by other means. Test a uniform
-   positive displacement bound, keeping the slope fixed.
+   radius. At seven a [scaled model](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
+   gives infinitely many centres at $B=1.623576155884372$.
+   Every larger radius admits all eligible slopes at zero.
+   Test infinitely many centres in every enlargement of the
+   unknown first radius, using the [two-word criterion](../TDCSG/CriticalRadius/RotationCentres.lean),
+   or prove an orientation by other means. Test a uniform positive
+   displacement bound, keeping the slope fixed.
 10. **Continuation.** [One rational weight](proofs/holonomy-full-trace.md)
     recovers a row up to conjugation. A fixed pair of inequivalent
     rows has finitely many exceptional weights. Yet [arbitrarily many](../TDCSG/Continuation/ExceptionalReading.lean)

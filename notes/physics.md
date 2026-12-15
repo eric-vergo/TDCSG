@@ -301,6 +301,16 @@ model disk of radius at least this bound would transport a
 [dense coset walk](dense-coset-walks.md) and force algebraicity.
 There is no passage to that endpoint by rounding the bound.
 
+The [same pair of words](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
+also fits a model disk of radius $1.623576156$ at the physical radius
+$B=1.623576155884372$. Here $|c-b|\le1.8867\cdot10^{-13}$. A scaled
+copy of a strictly larger model generates an infinite sequence of
+legal rotation centres approaching zero. The orbit of zero is infinite
+at $B$. For any $s>B$ and each irrational real field slope in $(0,1)$,
+a pair of words supports the corresponding mechanical sequence
+for every starting phase. The displacement can be made arbitrarily
+small by choosing the words accordingly.
+
 ## 2. What makes a cut visible?
 
 A circle drawn through a cloud of endpoints can also be a test performed

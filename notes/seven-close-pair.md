@@ -10,6 +10,10 @@ r_c(7)\le 1.623576492 < 1.6235766 < \texttt{Seven.candidate}
 $$
 [Centering the same words](proofs/physics-seven.md) gives the stronger bound
 $r_c(7)\le 1.623576155885$.
+The [rotation-centre certificate](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
+fits a model of radius $1.623576156$ at $B=1.623576155884372$.
+It proves infinitude at zero at $B$ and the all-phase placement
+result for irrational real field slopes in $(0,1)$ at every $s>B$.
 
 The same pair of folded words transfers a chord from radius $29$ and a
 dense coset walk from radius $13$, both via $1.62361$. The dense coset
