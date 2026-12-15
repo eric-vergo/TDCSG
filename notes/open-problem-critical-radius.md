@@ -14,12 +14,14 @@ For order seven, Lean proves $1.621<r_c(7)\le B=1.623576155884372$,
 strictly below the algebraic candidate from the origin-orbit sweep.
 The [lower bound](proofs/seven-frontier.md) uses a finite arc cover.
 At $B$ a [scaled model](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
-gives an infinite orbit at zero. A nonzero algebraic contraction $C$
+gives an infinite orbit at zero, even with [strict moves](../scripts/StrictReturnEndpoint.lean).
+A nonzero algebraic contraction $C$
 gives distinct legal rotation centres $C^k$ accumulating at zero.
 For every $s>B$, every irrational slope in $(0,1)$ in the real
 seventh cyclotomic subfield has arbitrarily small all-phase placements
-at zero. Infinitude holds at $B$ itself. The placement proof uses
-the enlargement.
+at zero. The placement proof uses the enlargement. The margin
+for a single finite word at zero need not work for the entire
+family of real starting points.
 
 At $1.6235761558844$, a [palindromic construction](proofs/critical-restricted-cycle.md)
 also gives an infinite orbit from zero. The seven odd palindromes

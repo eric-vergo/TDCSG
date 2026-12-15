@@ -125,7 +125,9 @@ certificates. For 35 subarcs, the certificate reuses a verified switch
 table by pulling seeds back through one of its affine rows.
 At $B$, one [scaled copy](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
 provides infinitely many centres of legal rotations and an infinite
-orbit at zero. For every $s>B$, zero supports arbitrarily small
+orbit at zero. The [endpoint argument](../scripts/StrictReturnEndpoint.lean)
+also gives an infinite strict orbit there. For every $s>B$,
+zero supports arbitrarily small
 all-phase tracks for every irrational slope in $(0,1)$ in the real
 seventh cyclotomic subfield. The strict inequality is essential to
 this proof.

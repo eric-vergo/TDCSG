@@ -317,6 +317,13 @@ If we allow the endpoint to approach zero, every fourteenth root
 of unity occurs as a fixed spin along a sequence of returns.
 Both statements persist at larger radii.
 
+The [strict endpoint test](../scripts/StrictReturnEndpoint.lean)
+also allows a finite-precision experiment below $B$. For each
+$\varepsilon>0$ there is one $t\in(1,B)$ such that at every
+$r\ge t$ all fourteen phases occur at nonzero endpoints within
+$\varepsilon$ of zero. The radius $t$ may depend on the tolerance.
+This result gives no single smaller radius with an infinite orbit.
+
 There is also a limit to what finite symbolic data can tell us.
 Fix any slope $0\le t<1$, a finite list of starting phases and a
 prefix length. At $1.6235761558844$, a [single larger irrational

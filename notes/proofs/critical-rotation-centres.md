@@ -13,6 +13,26 @@ rotation centres with a common primitive factor tends to zero. Zero itself
 has an infinite orbit. At every $s\ge B$ the exact spin phases at zero are
 $\pm1$, while approximate returns realize all fourteen roots of $z^{14}=1$.
 
+**Strict motion at the certificate.** At any positive order with
+centers $\pm1$, a word starting at an algebraic integer has
+algebraic-integer cost. Rotations preserve integrality. Each squared
+distance to a center is a product with its conjugate, and taking
+the nonnegative square root preserves integrality. A nonempty
+word costs the maximum of finitely many such distances. Thus at a
+nonnegative radius outside the algebraic integers, each reachable
+closed frame from this seed admits a strict realization with the
+same slope. In particular this holds at zero and the rational
+$B\in(1,2)$. The strict orbit is infinite, and even slope one
+occurs at nonzero endpoints arbitrarily close to zero.
+
+For each $\varepsilon>0$ there exists $1<t<B$ such that **at every
+$r\ge t$**, the phases attainable at $0<|y|<\varepsilon$ starting
+from zero are exactly the fourteen roots. For a fixed tolerance,
+choose one strict frame per squared phase at $B$. The maximum of
+their finitely many costs leaves room below $B$. Both spin signs
+over each frame are available. This gives no uniform $t<B$ over
+all tolerances. [Endpoint checks](../../scripts/StrictReturnEndpoint.lean)
+
 For every **strict** enlargement $s>B$ and every irrational $0<a<1$ in
 $\mathbb Q(e^{2\pi i/7})$, the lower mechanical coding of slope $a$ works
 at base zero. More precisely, for each $\varepsilon>0$ there are

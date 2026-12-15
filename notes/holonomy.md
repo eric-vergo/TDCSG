@@ -402,16 +402,25 @@ compares three requirements.
    theorem forces a constant germ, and a constant always works.
 
 The [sevenfold example](../TDCSG/Continuation/ReturnGermLimitSeven.lean)
-separates these tests at zero for every $s>1.623576155884372$.
+and its [endpoint proof](../scripts/StrictReturnEndpoint.lean)
+separate these tests at zero for every $s\ge B=1.623576155884372$.
 Exact loops have slope one. For each seventh root $u\ne1$ there
 are strict motions of slope $u$ to nonzero points $C^j(1-u)$,
 where $0<|C|<1$ comes from a [scaled model](proofs/critical-rotation-centres.md).
 Consequently every germ passes the first test, precisely the series
 supported in degrees divisible by seven pass the second, and only
-constants pass the third. The strict inequality on $s$ supplies
-room for every prefix of the word.
+constants pass the third.
 
-Even observing a fixed number of Taylor coefficients at **every**
+Why does the endpoint work for strict motions? Starting at zero,
+every letter preserves the algebraic integers. The distance to
+the next center is an algebraic integer, since its square is the
+product of a difference and its complex conjugate. The largest
+pre-letter distance of a finite word is therefore an algebraic
+integer. The rational number $B$ lies strictly between one and
+two, so no such maximum equals $B$. Each closed active word at
+$B$ works strictly there, with a margin that can depend on the word.
+
+For $s>B$ even observing a fixed number of Taylor coefficients at **every**
 reachable endpoint misses both distinctions. Given a cutoff $d$,
 put $m=7(d+1)$. The germs $0,z^m,z^{m+1}$ have identical
 transported coefficients through order $d$. Only the first has a
