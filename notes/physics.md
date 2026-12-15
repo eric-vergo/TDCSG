@@ -2476,10 +2476,12 @@ requires a nonconstant arithmetic progression of three seventeenth
 powers. In the second, two seventeenth powers sum to a square.
 [Darmon and Merel](https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf)
 exclude both under the primitivity and nontriviality conditions
-proved here. Thus seventeen entries suffice to distinguish the
-reference from every other zero-total rational triple. Lean proves
-the equivalence unconditionally and the separation result assuming
-the two exponent-seventeen cases of their theorem.
+proved here. Thus seventeen entries distinguish the reference
+from every different **unordered** zero-total rational triple.
+[Permuting the reference](../scripts/FibreCubicReview.lean) leaves
+all these gaps unchanged. Lean proves the equivalence unconditionally
+and the separation result assuming the two exponent-seventeen cases
+of their theorem.
 
 ### 7.18. What if the addresses are hidden?
 
