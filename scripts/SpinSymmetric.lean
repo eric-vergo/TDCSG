@@ -128,7 +128,8 @@ theorem six_without_proper :
   have hp := position_of_rotate (by decide) 0 hc (h ▸
     G.mul_mem (G.mul_mem (G.mul_mem (G.mul_mem (G.mul_mem (G.mul_mem hc ht) hc) hc) ht) hc) hc)
   exact ⟨hp, ⟨tripleSix, .inr rfl, by rw [tripleSix, triple_card]; decide⟩, fun h ↦
-    no_proper_even_full_triple 3 (by decide) ((splits_iff_of_position_eq_top (by decide) hp).mp h).1⟩
+    no_proper_even_full_triple 3 (by decide)
+      ((splits_iff_of_position_eq_top (by decide) hp).mp h).1⟩
 
 private abbrev fourA : Perm (Fin 5) := swap 4 0 * finRotate 5
 private abbrev fourB : Perm (Fin 5) := swap 3 4 * fourA * (swap 3 4)⁻¹

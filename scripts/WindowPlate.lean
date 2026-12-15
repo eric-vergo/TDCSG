@@ -667,7 +667,8 @@ private def probabilityPanel : String :=
   physicalDiagram true ++
   mid 1304 1036 "Logical 1     ·     Area ≥ π/4     ·     Joint probability ≥ 1/328" ink 25 700 ++
   txt 858 1088 "Divide the intersection area by |K₄| + |K₅| ≤ 82π." slate 22 ++
-  txt 858 1124 "A joint hit identifies 1 without a radius reading. Either letter can miss." teal 22 700
+  txt 858 1124
+    "A joint hit identifies 1 without a radius reading. Either letter can miss." teal 22 700
 
 private def secondPlate (r s : List Label) : String :=
   frame 808 "Joint occupation at two sites in the swapped code"
