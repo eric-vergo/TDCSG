@@ -83,8 +83,11 @@ forces the costs at both ends of each branch, including both costs
 at the seam. Conversely, each validity set is convex since each letter
 tests a disk pulled back by an isometry. See
 [`selectedCost_le_iff`, `tracks_iff_selectedCost` and `Tracks.rephase`](../../TDCSG/CriticalRadius/SturmianRealizationCost.lean).
-This eliminates the infinite itinerary test. Minimizing over spellings
-and segment positions remains open.
+The [minimum placement theorem](critical-sturmian-placement.md)
+pulls those four tests back to a finite set of points. Its minimum
+enclosing disk gives the optimal placement. A finite menu of feasible
+word pairs has an algebraic minimum at every phase. Minimizing over
+spellings of unrestricted length remains open.
 
 The fivefold length-six flag at $x\in[0,1)$ uses $a=1/\varphi$,
 where $\varphi$ is the golden ratio. Its field test gives the stated
