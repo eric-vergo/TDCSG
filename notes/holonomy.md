@@ -780,8 +780,19 @@ an odd representative in the common period, giving full recovery.
 [Independent review](proofs/referee-report-thermal-loss.md)
 
 At the ungated half setting, [twelfth-root values](proofs/holonomy-twelfth-carry.md)
-also allow recovery for all positive moduli. For arbitrary characters
-there is a separate [separation theorem](proofs/holonomy-reading-norm.md).
+also allow recovery for all positive moduli. A second theorem covers
+[any two odd character orders](proofs/holonomy-odd-trace.md). They can
+differ, as can the moduli. The proof uses integer tests on roots of
+unity. Each test and its reflection have disjoint support, so adding
+their values gives only $-1,0,1$. The binary carry argument recovers
+each such sequence. Products of tests on the prime-power factors
+then separate a non-cubic phase from every other inverse pair.
+Multiplication by that phase resolves the cubic part of the row.
+The [examples](../scripts/OddTrace.lean) include two presentations
+of an order-five row at levels 11 and 121.
+
+For arbitrary characters there is a separate
+[separation theorem](proofs/holonomy-reading-norm.md).
 If the readings at levels $N,M$ differ by $δ≠0$ of algebraic degree $d$,
 then
 $$
