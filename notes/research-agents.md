@@ -9,6 +9,61 @@ another author’s result.
 The coordinator chooses the model for each assignment and owns
 the research cycle, integration and publication.
 
+**Work in Lean first.** After reading the relevant definitions, typecheck
+the target statements, then prove and test them before writing prose.
+Start an independent review with the Lean artifacts too.
+
+## Ten tests from the cycle 13 synthesis
+
+These are proposed tests. Check the current declarations and local map
+for progress before assigning one. The numbers match the roles below,
+with the generalist responsible for synthesis.
+
+1. **Quasicrystals.** Test [fivefold additions](proofs/walls-golden-additions.md)
+   at even offsets of half-weight $\pm2\bmod5$ on held-out crops.
+   Count conflicts and compare whole input strings separately with §5.
+2. **Boundary.** Certify the remaining [radius-two gap maxima](proofs/walls-pulse-cutoff.md)
+   across cutoffs. Send the exact indices of disagreements to §8.
+3. **Tensors.** Test whether 17 edges detect [seven-torsion](proofs/physics-hexagon-tensor.md).
+   Check when lifting relations guarantees equal counts for general graphs.
+4. **Quantum.** Cap the common word length in the [memory converse](proofs/physics-surplus-memory.md).
+   Bound the available targets and test whether coherent recovery across
+   missing names narrows the logarithmic gap. Use an isometric encoder
+   for the uniform-target rank test.
+5. **Holography.** Force two [loss routes](proofs/physics-loss-circulation.md)
+   to share an output in one fixed cell. Compare recoverable dimensions
+   with hidden and supplied flags, excluding address labels.
+6. **Spin.** Implement the floor corrections of the [separate-word construction](proofs/physics-finite-freedom.md)
+   with common words. Measure isolation cost and minimum rim clearance.
+7. **Spectra.** Count blocks in common words for the [marked comparisons](proofs/holonomy-cyclic-sensor.md).
+   Separate acquisition count from packed slots and registration noise
+   from phase error.
+8. **Smoothing.** Compare the disagreement indices from §2 with those of
+   the [three/six pair](proofs/smoothing-slow-resonance.md) at 31 ticks
+   and drifts $-1/100,0,1/100$.
+9. **Algebraicity.** At $(7,14)$ compare surviving [chord triples](proofs/critical-active-triples.md)
+   with return gaps for repeated centre words of equal initial slope.
+10. **Continuation.** Audit the [half-weight certificate](proofs/holonomy-real-thermal.md)
+    in Lean. Check the drop from 512 assignments at term 23 to zero at
+    term 24, then measure separation as the level grows.
+
+## Synthesize across tracks
+
+For each turn record an incoming idea, an outgoing idea, the remaining
+obstacle and a test. Have `tdcsg_generalist` compare three questions.
+
+- **Arithmetic dimension.** For $P=\operatorname{lcm}(m,n)\ge3$ compare
+  the [endpoint exponent](proofs/physics-finite-freedom.md) $\varphi(P)-2$
+  with return gaps in §9 and the target counts needed in §4. Fix the
+  orders, radius and probe budget before drawing a growth conclusion.
+- **Resource costs.** Which bounds survive when a single word must move
+  every site? Compare the cost in §6 with the budgets in §§4 and 7. Count
+  signed blocks, probes, acquisitions and memory dimensions separately.
+- **Symbolic reconstruction.** Which observations distinguish two inputs?
+  Compare the directed additions of §1, masked ticks of §2 and coupled
+  phase errors of §8 on indexed records. Test whether a collision of
+  local keys also identifies the complete records used in §5.
+
 ## Choose a role
 
 | Project role | Assignments and starting points |
@@ -60,13 +115,21 @@ checks the literal disk placements and delay reference. The spectra and
 continuation roles can then check how the measured coefficients enter
 the signed interpolation, periodic germ and two Mellin evaluations.
 
-The coordinator counts each assignment once when the agent launches,
-under its primary role. Follow-ups and secondary briefs add no runs.
+## Count launches and close a cycle
+
+The coordinator counts each new agent once at launch under its primary
+role. Follow-ups and secondary briefs add no runs. Launch counts measure
+dispatch. Track completed results, unfinished proofs and independent
+checks separately, especially when resuming an interrupted cycle.
 Give each direction one specialist research assignment per cycle.
 Among directions still due a turn, start with the fewest research
 launches in the ledger and use direction number for ties. Independent
 reviews and generalist work do not consume specialist turns. After all
-ten turns, synthesize across topics before starting the next cycle.
+ten turns, finish synthesis, independent review and the check-in.
+An active goal repeats automatically. If the user names a stopping
+cycle, finish that cycle's check-in and stop before preparing the next
+cycle, rolling over the ledger or launching another assignment.
+A paused goal stays paused.
 
 ## Example handoff
 
@@ -87,26 +150,30 @@ The model policy below is specific to this project’s research campaign,
 and all role files leave the choice of model open.
 
 ```text
-/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Build on the TDCSG library, notes/research-map.md and notes/research-brief.md. Follow AGENTS.md.
+/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Follow AGENTS.md. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy.
 
-Pursue ten independent, connected tracks.
+Work Lean-first. Read the actual definitions, typecheck compact nonvacuous statements, test counterexamples and certificates in Lean, then prove, build and check public imports and axioms before writing prose. Follow Mathlib style. No sorry, native_decide or new axioms. Check the literature and prove needed external results in Lean. Independent reviewers inspect definitions, types, hypotheses and proofs, rebuild and run fresh downstream tests before reading reports.
 
-1. Quasicrystals. Test Hearn’s Penrose observation in a single point’s interior orbit above the first critical radius, Fibonacci dynamics, substitutions, cut-and-project sets, exterior rotations and moving walls.
-2. Boundary reconstruction. Relate arcs, transported tests, orbit cuts, covering radii and lossless encodings of the plane.
-3. Tensor geometry. Recover intrinsic and disk geometry from correlations. Develop arithmetic tensor geometry and invariants.
-4. Quantum information. Construct quantum and hybrid codes. Prove recovery and capacity bounds under motion, erasure, approximation and noise.
-5. Holography. Study observable algebras, complementary recovery, nonorthogonal detectors and emergence of bulk geometry.
-6. Spin and dynamics. Study spin transport, fermions, entanglement, renormalization, mixing and phase transitions.
-7. Spectra. Test entropy, arithmetic spectra, clocks, spectral statistics and Hilbert–Pólya proposals.
-8. Smooth rotations. Compare sigmoid, Fourier and other regularizations. Study invariant measures, escape, boundary layers, symbolic dynamics, entropy and singular limits.
-9. Algebraicity. Determine whether all critical radii are algebraic across equal and mixed orders, including seven. Favor general proofs, effective bounds and transcendence tests over isolated exact values.
-10. Analytic continuation. Develop algebraic continuation independently within and beyond TDCSGs. Study residues, jets, germ spaces, monodromy, holonomy and parameter loops. Recover geometry from rings. Test universal disk-word atlases, fixed algebra maps, finite certificates and branch distinguishability. Separate exact equivalence, computability and numerical stability.
+While active, repeat automatically unless the user names a stopping cycle. Finish its synthesis, review and check-in, then stop before next-cycle preparation, ledger rollover or launch.
 
-Use .codex/agents/ and notes/research-agents.md. Give each track one substantive specialist assignment per cycle, including tdcsg_tensors for 3 and tdcsg_continuation for 10. Log each launch once in notes/agent-ledger.md. Among unserved tracks choose the fewest lifetime research runs first, then track number. Reviews and generalist work do not consume turns. After all ten, run cross-track synthesis with tdcsg_generalist. Repeat continuously. Revisit all tracks after major discoveries.
+Pursue ten connected tracks independently.
 
-Keep one coordinator. Delegate research, proofs, computation and independent review. Explicitly select GPT-6.3 Astra or GPT-6.2 Sol per assignment, at most two of each concurrently. Queue excess work. Supply role instructions directly when needed. Refresh briefings from current sources.
+1. Test Hearn’s Penrose observation in one interior orbit above the first critical radius. Study Fibonacci substitutions, cut-and-project sets and exterior walls.
+2. Reconstruct the plane from boundary arcs, transported disk tests, orbit cuts and covering radii.
+3. Recover intrinsic and disk geometry from correlations and arithmetic tensor invariants.
+4. Bound quantum and hybrid code capacity and recovery under motion, erasure, approximation and noise.
+5. Recover bulk geometry from observable algebras, complementary regions and nonorthogonal detectors.
+6. Study spin transport, fermions, entanglement, renormalization, mixing and phase transitions.
+7. Test entropy, arithmetic spectra, clocks, statistics and Hilbert–Pólya proposals.
+8. Compare sigmoid, Fourier and other smooth rotations. Study invariant measures, escape, boundary layers, symbolic dynamics, entropy and singular limits.
+9. Seek general algebraicity proofs, effective bounds and transcendence tests for critical radii at equal and mixed orders including seven.
+10. Develop analytic and algebraic continuation within and beyond TDCSGs. Study residues, jets, germs, monodromy, holonomy and parameter loops. Recover geometry from rings. Test universal word atlases, fixed maps and branch certificates. Separate equivalence, computability and stability.
 
-After targeted context, work Lean-first. Stage compact nonvacuous statements on actual definitions and use Lean to test counterexamples and certificates. Prove, build and check public imports and axioms before writing prose. Use Mathlib style without sorry, native_decide or new axioms. Give self-contained Lean proofs of needed external results and check the literature. Record failed approaches, open questions and next tests. Distinguish Lean proofs, written arguments, experiments and conjectures.
+One coordinator delegates research, proofs, computation and independent review. Select GPT-6.3 Astra or GPT-6.2 Sol explicitly, at most two of each concurrently. Queue excess work. Use .codex/agents/ and notes/research-agents.md. Refresh briefs and pass role instructions directly if needed.
 
-Independently review definitions, types, hypotheses, proofs and fresh downstream checks before reading report prose. Maintain the paper, Lean library, paired figures, reproducible experiments and reports. Keep prose concise and name checked declarations and gaps. Verify integrated builds, examples, tests and kernel replay. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy. Keep the map, brief and ledger local. Periodically push reviewed checkpoints including role definitions to that branch only.
+Read notes/{research-map,research-brief,agent-ledger}.md and keep them local and untracked. Log new agents once at launch by primary role. Track completion separately. Give each track one specialist turn per cycle (3 tdcsg_tensors, 10 tdcsg_continuation). Choose unserved tracks by fewest lifetime research launches, then number. Reviews and generalists take no turns.
+
+Maintain paper, Lean library, paired figures, reproducible experiments and concise reports naming declarations and gaps. Separate Lean proofs, written arguments, experiments and conjectures. Record failures, questions and next tests. Verify integrated builds, examples, tests and kernel replay. Periodically push reviewed checkpoints including roles to that branch only.
+
+Revisit all tracks after major discoveries. After ten turns have tdcsg_generalist synthesize arithmetic dimension, resource costs and symbolic reconstruction. Finish independent review and check in.
 ```
