@@ -266,6 +266,28 @@ for one reading meets a falling edge for another. The test keeps both
 the edge and a point in the adjacent open interval.
 [Independent checks of the thresholds and the full grid](proofs/referee-report-lost-ticks.md)
 
+### A sharp change at exact resonance
+
+Keep one unknown deletion and up to three substitutions per candidate.
+Over **all real drifts** $|\delta|\le1/10$, the [sharp duration theorem](proofs/smoothing-drift-bands.md)
+gives ten intervals of constant nominal length, counting the isolated
+point at zero. In particular, arbitrarily small drift can increase
+the observation cost in either direction.
+
+| Drift | First sufficient nominal length |
+| --- | ---: |
+| $-24/875<\delta<0$ | 40 |
+| $\delta=0$ | 37 |
+| $0<\delta<24/725$ | 39 |
+
+The full words contain information that disappears in the minimum
+length. At $\delta=24/925$, the longer clock first admits a hit at
+both ticks 0 and 37 as drift increases from zero. The threshold stays
+at 39. The [word comparison](../TDCSG/Smoothing/DriftBandsWords.lean)
+applies to every window through length 40. At length 40 the two sets
+of possible words together distinguish thirteen classes of drift,
+while the duration takes eight distinct values.
+
 ### Equal periods can hide the rotation order
 
 At drift $8/175$ both signals have least period 175 for **every**

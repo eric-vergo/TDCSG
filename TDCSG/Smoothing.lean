@@ -8,6 +8,7 @@ public import TDCSG.Smoothing.CollarTransport
 public import TDCSG.Smoothing.CollarTransportPulse
 public import TDCSG.Smoothing.DeletedResonance
 public import TDCSG.Smoothing.DetunedLoss
+public import TDCSG.Smoothing.DriftBands
 public import TDCSG.Smoothing.DriftIndices
 public import TDCSG.Smoothing.DriftWindowSharp
 public import TDCSG.Smoothing.EdgeRecovery
