@@ -913,6 +913,39 @@ in the disk union is to use the opposite tips $5,-5$. At the same
 radius there are seeds with all five charts repetitive. Which
 observations reproduce the tiling in Hearn's image remains open.
 
+### The radii where repetition fails
+
+Call $r>R$ exceptional if at least one chart of one infinite orbit
+fails to repeat. For a finite nonempty set $A$ of weight-zero labels,
+ask where the prescribed internal sites $I(a)$ can first occur
+together, allowing translation. Their threshold is
+$$
+m(A)=\min_{p\in\mathbb C}\max_{a\in A}T(p+2P(a)).
+$$
+[The exceptional radii](proofs/walls-star-exception.md) are
+**exactly** these minima above $R$. Below a minimum the pattern
+cannot occur. At the minimum every occurrence has to include a
+contact, so each chart contains only finitely many occurrences.
+Some chart contains at least one. Above the minimum there is a
+strict placement, hence bounded gaps in every eligible chart.
+
+Every exceptional chart has $x,r^2\in\mathbb Q(\zeta)$.
+To see the arithmetic restriction, choose finite disk tests that
+certify the minimizing placement. Their pulled-back centres have
+smallest enclosing radius $r$. The contact equations determine
+the centre and squared radius [in the rotation field](../TDCSG/Walls/StarExceptionField.lean).
+The exceptional pairs $(r,x)$ therefore form a countable set.
+The same dense set of seeds outside the field works for all radii
+at which those seeds have infinite orbit and $r>R$.
+
+Nevertheless, the exceptional radii are **dense** in $(R,\infty)$,
+even using [just two sites](../TDCSG/Walls/StarException.lean).
+Choose any two radii in that interval. At the larger radius two
+strictly accepted points can be farther apart than the diameter
+of the smaller window. Perturb their displacement slightly to
+$2P(a)$, retaining both inequalities. The first placement of the
+pair then falls strictly between the chosen radii.
+
 ## 20. Physical walks and disk word lengths
 
 Let $x=P(a)$ and $y=P(b)$ be vertices on one side, with the lifts of weight
