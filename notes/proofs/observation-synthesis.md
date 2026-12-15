@@ -312,11 +312,21 @@ diagonal cells stay fixed and the off-diagonal cells still exchange.
 The erased labels are unchanged. Now `exact_ten_without_swap` gives
 a ten-dimensional code. This control keeps the same 27 inputs.
 See [the full register construction](physics-paired-loss.md) for
-the application to 1,069 inputs. The
-[independent check](referee-report-annuli-paired.md) restricted the
-two signed combinations to the same 27 rows in both packings.
-Their ranks are 18 and 18 in ordinary order and nine and nine
-after reversal.
+the application to 1,069 inputs.
+
+Why prune first? The [rank calculation](referee-report-observation-plates.md)
+gives the following values for the two maps associated to the
+specified nonzero loss label. The [independent check on the core](referee-report-annuli-paired.md)
+uses the same 27 columns in both packings.
+
+| Input rows | Ordinary ranks of $F+G,F-G$ | Reversed ranks of $F+G,F-G$ |
+| --- | ---: | ---: |
+| All 1,069 | 34, 34 | 17, 17 |
+| After pruning to 27 | 18, 18 | 9, 9 |
+
+Only in the last entry do both ranks fall below ten. The table
+is a finite computation. The support theorem explains why it is
+legitimate to discard the other 1,042 rows for this bound.
 
 ## Tests still open
 
