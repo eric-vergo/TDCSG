@@ -294,6 +294,17 @@ neither the same bound from the root nor a local move between
 neighbouring vertices. A test of local transport must prescribe the
 displacement and check every intervening disk.
 
+For the 543 requests $q\mapsto q+2\zeta^k$ within the list,
+$0\le k<5$, the [individual distances](walls-target-edges.md)
+are between 45 and 63 signed turns. For three parallel requests,
+a word with every letter active on every start costs 45, 45 and
+46 turns on the three pairs taken separately. Serving all three
+costs 183 turns. If a letter may leave some sites fixed outside
+its disk, the cost falls to 52. In the shorter word the first
+two sites skip positions 30 and 38 while the third skips 28, 29,
+31 and 39. The two positive replays are Lean theorems on the raw
+coordinates. The shortest lengths are computational results.
+
 ## A lost tick and an unknown phase
 
 Let $L>0$ count scheduled ticks, including the missing one. Each

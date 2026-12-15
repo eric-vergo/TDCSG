@@ -1159,6 +1159,33 @@ Only at $h=0$ does the stated path end at zero. The calculation
 concerns the specified chart and selected vertex in one fivefold
 system. The seed and registration of Hearn’s photograph remain open.
 
+### The cost of walking between neighbours
+
+Consider chart steps $q\mapsto q+2\zeta^k$ for $0\le k<5$ with
+both endpoints in the list. There are 543 such requests. The
+[edge search](proofs/walls-target-edges.md) finds one four-corner
+rhomb on each side of each segment, testing the other corners
+against the full window even if they leave the annulus. At $R$
+the shortest individual paths take **45 to 63 turns**. A tree
+whose links take at most twelve turns can therefore be a poor
+guide to the lengths of local motions.
+
+Now require a single word to carry several starts to their respective
+destinations. Call it *fully active* if every test succeeds at every
+start. With a 45-turn budget, 187 requests are feasible. They can
+all be met with 28 fully active words. There are also 28 requests
+no two of which share a word. At 46 turns these two counts separate.
+Covering the 275 feasible requests needs 49 words, but only 47
+requests can be pairwise incompatible.
+
+For one triple of parallel edges the pairwise costs are 45, 45
+and 46. The full triple takes **183** turns if all must be active,
+and **52** if a point outside the selected disk may stay put.
+A single point can discard an idle turn. For several points the
+same turn may be essential elsewhere. Lean checks the two explicit
+words on the cyclotomic coordinates. The minima, the rhomb counts
+and the covering results come from finite searches.
+
 ### Two depth scales near the first radius
 
 Set $r=R+\epsilon$ with $\epsilon>0$ small. If
