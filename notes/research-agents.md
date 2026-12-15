@@ -15,7 +15,8 @@ Start an independent review with the Lean artifacts too.
 
 ## Current tests for the ten directions
 
-Start with [what an early tie reveals](proofs/resolution-synthesis.md).
+Start with [what an early tie reveals](proofs/resolution-synthesis.md)
+and its [integrated review](proofs/referee-report-resolution-synthesis.md).
 Compare [which disk records separate two explanations](proofs/separation-synthesis.md),
 the [transport synthesis](proofs/transport-synthesis.md)
 and the [tests on ordered records](proofs/observation-synthesis.md).

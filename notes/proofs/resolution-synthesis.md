@@ -348,6 +348,9 @@ that ambiguity entirely at the level of prime support.
 
 ## Verification and reproduction
 
+The [independent integrated review](referee-report-resolution-synthesis.md)
+includes the full replay commands and the scope of each comparison.
+
 The [library list](resolution-synthesis-roots.txt) gives 351 named
 theorems available through `import TDCSG`. The [script list](resolution-synthesis-scripts.txt)
 gives 151 more, grouped by module. Lean’s default kernel accepted
