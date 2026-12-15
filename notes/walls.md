@@ -1175,6 +1175,15 @@ where $D$ is the infimum of the radii admitting a path. The equality
 is attained. At this same scale, one word per directed side works
 wherever that side occurs in the patch.
 
+The choice of words survives a change of seed. The
+[uniform theorem](../TDCSG/Continuation/SeparationSynthesisPin.lean)
+chooses the scale cutoff for the whole neighbourhood $|h|\le1/1000$.
+At any later scale, choose a corner $q$. There is one word $w_q$,
+independent of $h$, so that the 103-turn entrance followed by $w_q$
+reaches $a+c_kq$ from $y+h$ at radius $|v+h|$. Every internal word,
+including each direction word, works at radius $12/5$ from its
+specified starting point. The entrance price changes with the seed.
+
 The [proof](../TDCSG/Walls/GoldenDescentPenrose.lean) separates the
 journey into two parts. Reaching $a$ from $p$ costs exactly $t$.
 Starting at $a$, the corner and side paths work at a common radius
@@ -1189,6 +1198,17 @@ realize $g$ from $a$ strictly below $t$. Thus the coincidence of
 first-access radii is a property of many possible point sets.
 Recognizing Penrose edges from the disk operations alone would
 require an additional rule for choosing neighbours.
+
+The same forty-site certificate gives the best finite lower bound
+from $p$ for **every** target $z$ with $|z|\le1/16$, including points
+that no word can reach. In the reverse direction the supremum of the
+finite lower bounds is exactly $T(z)$, the strictly smaller threshold
+for an infinite orbit from $z$. In this ball, finite
+access from $p$ is equivalent to membership in the unrestricted orbit
+of $a$. When access is finite, a path already exists at the bound.
+This distinction is why the exactness question below concerns pairs
+that can be related by an unrestricted word.
+[Entry and both suprema](../TDCSG/Continuation/SeparationSynthesisPin.lean)
 
 ### How many sites certify a lower bound?
 

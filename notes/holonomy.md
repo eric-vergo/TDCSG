@@ -830,6 +830,31 @@ $\gcd(m,n)/\Phi_l(1)$. This count also [bounds the lengths of
 reduced translation words](supercritical-radii.md#when-does-optimization-over-spellings-attain-its-infimum).
 [Residues over one motion](../TDCSG/CriticalRadius/SpellingReductionKernel.lean)
 
+The [inverse problem](../TDCSG/Continuation/SeparationSynthesisArithmetic.lean)
+has three different answers. Write $D(m,n)$ for this residue count
+and take $l>1$.
+
+* Fix the level $l$ exactly. The possible values of $D(m,n)$ over
+  orders $m,n>1$ with least common multiple $l$ are precisely the
+  positive divisors of $D(l,l)$.
+* Fix only the principal reading at a rational weight in $(0,1)$.
+  A positive count $d$ is possible exactly when all its prime divisors
+  divide $l$. Even for one such $d$, the degree of the rotation field
+  can be arbitrarily large. For example the principal reading of
+  level five is compatible with count 25, but excludes count seven.
+* Supply the field degree too. Now the level is determined, since
+  the ratio of Euler's totient to the level depends only on prime
+  support. The pair of disk orders can still be ambiguous.
+
+For comparison, at [exceptional weights](../TDCSG/Continuation/SeparationSynthesis.lean)
+for every finite $k$ and every $0\le a<1$, there is a pair of
+principal rows that agree at $k$ distinct weights in $(a,1)$
+while only one side supports the golden two-contact construction.
+The counts $d,e$
+on the two sides can be prescribed exactly when both are positive
+and five does not divide $e$, the count on the side without the
+golden construction.
+
 The [carry proof](proofs/holonomy-real-thermal.md) handles reduced
 denominators at least three. One half is the difficult case. Integer
 tests of roots of unity give small signed digits on which binary carries
