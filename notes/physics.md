@@ -1680,7 +1680,13 @@ All three give 64 because at least two of three binary signs agree.
 For instance, negating just $0$ and $1$ forces the route using $1$.
 If we pay separately for each forward or backward quarter turn, the
 minimum becomes eight turns. Only three patterns survive, and this
-last example disappears.
+last example disappears. The [independent check](proofs/referee-report-spin-words.md)
+proves that the remaining 61 patterns all cost more than eight turns.
+A finite search finds 22 first attained at ten turns, 32 at twelve and
+seven at fourteen. It also checks all 5,040 position permutations.
+Among the 32 targets where shortest routes cover every sign pattern
+but none does so alone, all 32 require three distinct families.
+The two searches use [executable Lean](../scripts/SpinWordsReview.lean).
 
 The [general test](../TDCSG/Physics/LiftSpanBasic.lean) asks which
 binary colourings have even sum on every set of inputs active at

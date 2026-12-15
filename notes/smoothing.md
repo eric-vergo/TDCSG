@@ -575,7 +575,10 @@ agreement away from these sites.
 
 On the register we can count exactly what the positions hide.
 [Each of the 120 site permutations](proofs/smoothing-square-extension.md)
-has 1,024 lifts. Knowing the positions fixes the parity of each
+has 1,024 lifts. For each tuned profile and each fixed choice of
+orientations these give [122,880 distinct actions](proofs/referee-report-spin-words.md)
+on complex spin amplitudes and sites, since distinct ticks modulo eight
+give distinct phases. Knowing the positions fixes the parity of each
 phase in eighths of a turn, and the sign of the permutation fixes
 their total modulo eight. These conditions suffice. For example
 the five letters $BABAA$ in time order exchange three pairs of
