@@ -764,43 +764,45 @@ grow.
 
 ### One real reading identifies a row up to conjugation
 
-For characters of positive, possibly different moduli, the real part
-of the ordinary generating value at rational $0<q<1$ determines the
-whole row up to global conjugation if the reduced denominator is at
-least three or both moduli are even. Integral carries in the common
-period combine with reflection and a few multiplicative identities.
-Products of character values then force the same orientation across
-all indices.
+Let $χ$ be any Dirichlet character of positive modulus $N$. Fix one
+rational $0<q<1$. The [real reading theorem](proofs/holonomy-full-trace.md)
+says that the single real number
+$$
+R_q(χ)=\Re\sum_{n\ge1}χ(n)q^n
+$$
+determines the entire sequence, including its zeros, up to a single
+choice of complex conjugation. Its competitor can have any positive
+modulus. This is an ordinary generating function. The modulus itself
+can be ambiguous, as the [order-five row at levels 11 and 121](../scripts/OddTrace.lean)
+shows. Conjugation preserves the reading at every real argument.
 
-At $q=1/2$ one may instead retain just the odd terms with their original
-weights. This gate recovers the odd row up to conjugation at every
-rational $q$ in the interval. When both moduli are odd, every index has
-an odd representative in the common period, giving full recovery.
-[Proof and exact controls](proofs/holonomy-real-thermal.md) ·
-[Independent review](proofs/referee-report-thermal-loss.md)
+The [carry proof](proofs/holonomy-real-thermal.md) handles reduced
+denominators at least three. One half is the difficult case. Integer
+tests of roots of unity give small signed digits on which binary carries
+can be controlled. The [odd-order tests](proofs/holonomy-odd-trace.md)
+illustrate how to separate a phase from the other inverse pairs.
+For general orders, two distinct pairs can agree in every such test
+at one index. The [fifth-root example](../scripts/FullTrace.lean)
+shows how passing to fourth powers can reveal a difference.
 
-At the ungated half setting, [twelfth-root values](proofs/holonomy-twelfth-carry.md)
-also allow recovery for all positive moduli. A second theorem covers
-[any two odd character orders](proofs/holonomy-odd-trace.md). They can
-differ, as can the moduli. The proof uses integer tests on roots of
-unity. Each test and its reflection have disjoint support, so adding
-their values gives only $-1,0,1$. The binary carry argument recovers
-each such sequence. Products of tests on the prime-power factors
-then separate a non-cubic phase from every other inverse pair.
-Multiplication by that phase resolves the cubic part of the row.
-The [examples](../scripts/OddTrace.lean) include two presentations
-of an order-five row at levels 11 and 121.
+If the characters have equal signs at $-1$, a value outside the
+[twelfth roots and zero](proofs/holonomy-twelfth-carry.md) lets us
+recover the other traces through products. For opposite signs a
+divisibility condition at index two forces the small alphabet. The
+twelfth-root calculation then rules out this case. Multiplicativity
+keeps the choice of conjugation consistent across indices.
 
-For arbitrary characters there is a separate
-[separation theorem](proofs/holonomy-reading-norm.md).
-If the readings at levels $N,M$ differ by $δ≠0$ of algebraic degree $d$,
-then
+There is also a [precision guarantee](proofs/holonomy-reading-norm.md).
+For two rows inequivalent under conjugation at levels $N,M$, let
+$δ=R_{1/2}(χ)-R_{1/2}(ψ)$ and $d=[\mathbb Q(δ):\mathbb Q]$. Then
 $$
 |δ|\ge\operatorname{lcm}(2^N-1,2^M-1)^{-d}.
 $$
-The [level-eleven calculation](../scripts/ReadingNorm.lean) includes an
-order-five pair of characters and a sharp rational example. Classifying
-all pairs with equal readings at one half remains open.
+The [level-eleven calculation](../scripts/ReadingNorm.lean) includes
+an order-five pair and a sharp rational example. The bound depends on
+the levels and the degree. An exact reading and a reading with a fixed
+error tolerance are different identification problems.
+
 
 ### What the stride spectrum recovers
 

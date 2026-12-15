@@ -88,7 +88,8 @@ private theorem stop (hz : z ^ 2 = 3) (hx : Trace z χ X) (hy : Trace z ψ Y)
 def sign (χ : DirichletCharacter ℂ N) : ℤ := if χ (-1) = 1 then 1 else -1
 
 omit [NeZero N] in
-private theorem cast_sign (χ : DirichletCharacter ℂ N) : (sign χ : ℂ) = χ (-1) := by
+/-- The integer reflection sign is the character value at minus one. -/
+theorem cast_sign (χ : DirichletCharacter ℂ N) : (sign χ : ℂ) = χ (-1) := by
   have h : χ (-1) ^ 2 = 1 := by rw [← map_pow, neg_one_sq, map_one]
   rcases sq_eq_one_iff.mp h with h | h <;> norm_num [sign, h]
 
@@ -141,7 +142,8 @@ theorem level_one (hz : z ^ 2 = 3) (hx : Trace z χ X) (hy : Trace z ψ Y)
   rw [forward, forward, ha, hb, hc, hd] at hf
   split at hf <;> split at hf <;> omega
 
-private theorem prefixAux {x y : ℕ → ℤ} {n : ℕ} {b : ℤ} (hb : 0 < b) (hb' : b ≤ 2)
+/-- A common vanishing binary period with signed reflection gives a pair of carries. -/
+theorem prefixAux {x y : ℕ → ℤ} {n : ℕ} {b : ℤ} (hb : 0 < b) (hb' : b ≤ 2)
     (hx : ∀ i, |x i| ≤ b) (hy : ∀ i, |y i| ≤ b) (hl : n < L)
     (h₁ : x L = 0) (h₂ : y L = 0) (hf : forward x y L = 0)
     {a c : ℤ} (ha : a = 1 ∨ a = -1) (hc : c = 1 ∨ c = -1)

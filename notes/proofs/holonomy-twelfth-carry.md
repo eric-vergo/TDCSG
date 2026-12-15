@@ -78,6 +78,5 @@ minimum against the level-one reference for every level bound at least two.
 
 Replay with `lake build TDCSG.Continuation.TwelfthGap`, then
 `lake env lean scripts/Twelfth.lean` and `lake env lean scripts/TwelfthGap.lean`.
-The next test is the projection of higher-order character traces onto
-integer coordinates outside the twelfth-root field. The midpoint result
-here does not establish that reduction.
+The [full trace proof](holonomy-full-trace.md) projects higher-order
+traces onto integer coordinates and uses this theorem for the small alphabet.

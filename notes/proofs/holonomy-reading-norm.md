@@ -43,7 +43,8 @@ exact nearest level-one comparison. The closest pair of distinct
 readings can occur away from that reference. [Downstream examples](../../scripts/ReadingNorm.lean)
 · [Reference minimum](holonomy-reading-precision.md)
 
-General midpoint row identification remains open. For a finite
+The [full trace theorem](holonomy-full-trace.md) identifies every
+midpoint row up to conjugation. For a finite
 observation test, enumerate the degree-two fifth-root and twelfth-root
 rows up to a common level cap. Compare the exact adjacent reading gaps
 with the predicted error budget and check where the actual degree

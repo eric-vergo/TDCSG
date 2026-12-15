@@ -37,7 +37,8 @@ prime assignments through term 23 and zero through term 24.
 These are computed counts. The [twelfth-root proof](holonomy-twelfth-carry.md)
 establishes the recovery theorem for that alphabet. For unrestricted
 characters at one half the [norm estimate](holonomy-reading-norm.md)
-separates unequal readings. Classifying all ties remains open.
+separates unequal readings. The [full trace theorem](holonomy-full-trace.md)
+classifies every tie up to global conjugation.
 
 A separate gate retaining just the odd $j$ with the same
 weights recovers the odd row at *every* rational setting

@@ -77,15 +77,9 @@ a tie across 11 and 121 from the same row. For inequivalent odd-order
 rows, the [degree-sensitive gap](holonomy-reading-norm.md) now applies.
 The classification alone gives no uniform error tolerance.
 
-**Proposed extension, unverified.** For orders dividing $2m$, $m$ odd,
-and equal signs at $-1$, try $z^m f(z^2)$ on support. Its frequencies
-$m+2k$ are coprime to $2m$. At index $i^2$ the sign disappears, so
-the odd-order tests could recover $χ(i)^4$ up to inversion when
-$χ(i)^2$ is non-cubic. Squaring is bijective on the odd-order roots.
-At $i$ a nonzero symmetrized test should then determine the missing
-sign. Check the reduction to sixth roots for the remaining digits.
-Opposite signs change the reflected difference to a sum and require
-a separate argument.
+The [full trace proof](holonomy-full-trace.md) treats arbitrary orders.
+It handles opposite signs at $-1$ separately and uses powers of the
+indices to resolve ambiguities left by projected digits.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Continuation

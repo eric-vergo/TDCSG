@@ -41,7 +41,8 @@ private theorem phase_poly (hm : 0 < m) (hζ : IsPrimitiveRoot ζ m)
 
 private def mode (k : ℕ) (z : ℂ) := z ^ k + (conj z) ^ k
 
-private def period (χ : DirichletCharacter ℂ N) (F : ℂ → ℂ) (L : ℕ) :=
+/-- A period of a transformed character row starting at index one. -/
+def period (χ : DirichletCharacter ℂ N) (F : ℂ → ℂ) (L : ℕ) :=
   block (fun i ↦ F (χ (i + 1 : ℕ))) (1 / 2) L
 
 variable {χ : DirichletCharacter ℂ N} {ψ : DirichletCharacter ℂ M}
@@ -77,7 +78,8 @@ private theorem primitive_period (hm : 0 < m) (hχ : Allowed m χ) (hψ : Allowe
 /-- Symmetrization across a conjugate pair. -/
 def obs (f : ℂ → ℤ) (z : ℂ) : ℂ := (f z : ℂ) + (f (conj z) : ℂ)
 
-private theorem test_period (hm : 0 < m) (hf : Test m f)
+/-- Primitive tests preserve a trace identity on any common period. -/
+theorem test_period (hm : 0 < m) (hf : Test m f)
     (hχ : Allowed m χ) (hψ : Allowed m ψ)
     (h : period χ tr L = period ψ tr L) : period χ (obs f) L = period ψ (obs f) L := by
   obtain ⟨ι, s, c, k, hk, he⟩ := hf.expansion
@@ -99,7 +101,8 @@ private theorem test_period (hm : 0 < m) (hf : Test m f)
 
 variable [NeZero N] [NeZero M]
 
-private theorem trace_period (χ : DirichletCharacter ℂ N) (hN : N ∣ L) :
+/-- Clearing a common period of the real kernel. -/
+theorem trace_period (χ : DirichletCharacter ℂ N) (hN : N ∣ L) :
     1 / 2 * period χ tr L = (1 - (1 / 2 : ℂ) ^ L) * tr (kernel χ (1 / 2)) := by
   have hx := period_kernel χ hN (z := 1 / 2) (by norm_num)
   have hy := congrArg (conj : ℂ →+* ℂ) hx

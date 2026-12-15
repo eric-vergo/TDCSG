@@ -29,7 +29,7 @@ private def Separates (m : ℕ) : Prop :=
   ∀ x y : ℂ, x ^ m = 1 → ∃ f, Test m f ∧ f x = 1 ∧ (f y ≠ 0 → y = x)
 
 private def Distinguishes (m : ℕ) (x y : ℂ) : Prop :=
-  ∃ f, Test m f ∧ Oriented f ∧ f x = 1 ∧
+  ∃ f, Test m f ∧ Oriented f ∧ (∀ z, z ^ 3 = 1 → f z = 0) ∧ f x = 1 ∧
     (f y = 1 → y = x) ∧ (f y⁻¹ = 1 → y⁻¹ = x)
 
 private def Resolves (m : ℕ) : Prop :=
@@ -58,13 +58,16 @@ private theorem distinguish_mul (hm : 0 < m) (hn : 0 < n) (hmn : m.Coprime n)
     (h : Resolves m) (k : Separates n) (hx : x ^ (m * n) = 1) (hx' : (x ^ n) ^ 3 ≠ 1) :
     Distinguishes (m * n) x y := by
   classical
-  obtain ⟨f, hf, ho, fx, fy, fi⟩ := h (x ^ n) (y ^ n) (by rw [← pow_mul, mul_comm, hx]) hx'
+  obtain ⟨f, hf, ho, hc, fx, fy, fi⟩ := h (x ^ n) (y ^ n) (by rw [← pow_mul, mul_comm, hx]) hx'
   let w := if f (y ^ n) = 0 then y⁻¹ else y
   obtain ⟨g, hg, gx, gw⟩ := k (x ^ m) (w ^ m) (by rw [← pow_mul, hx])
   have hx₀ := ne_zero (Nat.mul_pos hm hn) hx
-  refine ⟨_, hf.prod hg hmn hm hn, ?_, by simp [fx, gx], ?_, ?_⟩
+  refine ⟨_, hf.prod hg hmn hm hn, ?_, ?_, by simp [fx, gx], ?_, ?_⟩
   · intro z hz
     simp only [inv_pow, ho _ (left_ne_zero_of_mul hz), zero_mul]
+  · intro z hz
+    have hz' : (z ^ n) ^ 3 = 1 := by rw [← pow_mul, mul_comm, pow_mul, hz, one_pow]
+    simp [hc _ hz']
   · intro he
     have ht := left_ne_zero_of_mul (ne_zero_of_eq_one he)
     have hw := gw (by simpa [w, ht] using right_ne_zero_of_mul (ne_zero_of_eq_one he))
@@ -140,18 +143,33 @@ private theorem resolve_power {e : ℕ} (hp : p.Prime) (ho : Odd (p ^ (e + 1))) 
   intro x y hx hcx
   have hx₀ := ne_zero ho.pos hx
   have hx₁ : x ≠ 1 := by rintro rfl; simp at hcx
-  obtain ⟨u, hu, hu₁, hu₂, hu₃⟩ :
-      ∃ u : ℂ, u ^ p = 1 ∧ u ≠ 1 ∧ x * u ≠ 1 ∧ x * (x * u) ≠ 1 := by
+  obtain ⟨u, hu, hu₁, hu₂, hu₃, hu₄⟩ :
+      ∃ u : ℂ, u ^ p = 1 ∧ u ≠ 1 ∧ x * u ≠ 1 ∧ x * (x * u) ≠ 1 ∧ (x * u) ^ 3 ≠ 1 := by
     by_cases h : x ^ p = 1
-    · refine ⟨x, h, hx₁, fun he ↦ hx₁ ?_, fun he ↦ hcx ?_⟩
+    · refine ⟨x, h, hx₁, fun he ↦ hx₁ ?_, fun he ↦ hcx ?_, fun he ↦ hcx ?_⟩
       · exact simultaneous (Nat.coprime_two_left.mpr ho) (by rw [sq, he]) hx
-      rw [pow_succ', sq, he]
+      · rw [pow_succ', sq, he]
+      apply simultaneous (Nat.coprime_two_left.mpr ho)
+      · rw [sq, ← mul_pow, he]
+      rw [← pow_mul, mul_comm, pow_mul, hx, one_pow]
     have hv := Complex.isPrimitiveRoot_exp p hp.ne_zero
-    refine ⟨_, hv.pow_eq_one, hv.ne_one hp.one_lt, fun he ↦ h ?_, fun he ↦ h ?_⟩
+    refine ⟨_, hv.pow_eq_one, hv.ne_one hp.one_lt, fun he ↦ h ?_, fun he ↦ h ?_, ?_⟩
     · simpa [mul_pow, hv.pow_eq_one] using congrArg (· ^ p) he
-    apply simultaneous (Nat.coprime_two_left.mpr ho)
-    · simpa [sq, mul_pow, hv.pow_eq_one] using congrArg (· ^ p) he
-    rw [← pow_mul, mul_comm, pow_mul, hx, one_pow]
+    · apply simultaneous (Nat.coprime_two_left.mpr ho)
+      · simpa [sq, mul_pow, hv.pow_eq_one] using congrArg (· ^ p) he
+      rw [← pow_mul, mul_comm, pow_mul, hx, one_pow]
+    intro he
+    by_cases h₃ : p = 3
+    · apply h
+      subst p
+      rw [mul_pow, hv.pow_eq_one, mul_one] at he
+      exact he
+    have hc := (Nat.coprime_primes hp (by decide : Nat.Prime 3)).mpr h₃
+    have hp' : (x * Complex.exp (2 * Real.pi * Complex.I / p)) ^ (p ^ (e + 1)) = 1 := by
+      rw [mul_pow, hx, one_mul, pow_succ', pow_mul, hv.pow_eq_one, one_pow]
+    have ht := simultaneous (hc.pow_left (e + 1)) hp' he
+    apply h
+    simpa [mul_pow, hv.pow_eq_one] using congrArg (· ^ p) ht
   have hx' : x ≠ x * u := fun he ↦ hu₁ (mul_left_cancel₀ hx₀ ((mul_one x).trans he)).symm
   have he : x ^ p = (x * u) ^ p := by rw [mul_pow, hu, mul_one]
   have hz : (x * u) ^ (p ^ (e + 1)) = 1 := by
@@ -160,8 +178,12 @@ private theorem resolve_power {e : ℕ} (hp : p.Prime) (ho : Odd (p ^ (e + 1))) 
     by_contra ha
     simp [pair, ha] at hh
     split at hh <;> contradiction
-  exact ⟨_, test_pair hp hx hz he, oriented_pair ho hx hz hx₁ hu₂ hu₃,
+  refine ⟨_, test_pair hp hx hz he, oriented_pair ho hx hz hx₁ hu₂ hu₃, ?_,
     by simp [pair, hx'], eq _, eq _⟩
+  intro z h
+  have hn : z ≠ x := fun hz ↦ hcx (hz ▸ h)
+  have hm : z ≠ x * u := fun hz ↦ hu₄ (hz ▸ h)
+  simp [pair, hn, hm]
 
 private theorem induction (hm : Odd m) : Separates m ∧ Resolves m := by
   induction m using Nat.recOnPrimeCoprime with
@@ -191,12 +213,24 @@ private theorem induction (hm : Odd m) : Separates m ∧ Resolves m := by
       exact distinguish_mul hb' ha' hab.symm rb sa hx k
     exact distinguish_mul ha' hb' hab ra sb hx h
 
+/-- A test that vanishes at a given rival unless the two phases coincide. -/
+theorem exists_separator (hm : Odd m) (hx : x ^ m = 1) (y : ℂ) :
+    ∃ f, Test m f ∧ f x = 1 ∧ (f y ≠ 0 → y = x) :=
+  (induction hm).1 x y hx
+
+/-- A separating test can simultaneously vanish at all cubic roots. -/
+theorem exists_test_avoids (hm : Odd m) (hx : x ^ m = 1) (hcx : x ^ 3 ≠ 1) (y : ℂ) :
+    ∃ f, Test m f ∧ Oriented f ∧ (∀ z, z ^ 3 = 1 → f z = 0) ∧ f x = 1 ∧
+      (f y = 1 → y = x) ∧ (f y⁻¹ = 1 → y⁻¹ = x) :=
+  (induction hm).2 x y hx hcx
+
 /-- A non-cubic root can be distinguished from every other inverse pair,
 including zero, by a test bounded even after symmetrization. -/
 theorem exists_test (hm : Odd m) (hx : x ^ m = 1) (hcx : x ^ 3 ≠ 1) (y : ℂ) :
     ∃ f, Test m f ∧ Oriented f ∧ f x = 1 ∧
       (f y = 1 → y = x) ∧ (f y⁻¹ = 1 → y⁻¹ = x) :=
-  (induction hm).2 x y hx hcx
+  let ⟨f, hf, ho, _, hx', hy, hi⟩ := exists_test_avoids hm hx hcx y
+  ⟨f, hf, ho, hx', hy, hi⟩
 
 end
 

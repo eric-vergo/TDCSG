@@ -57,6 +57,7 @@ public import TDCSG.Continuation.Five
 public import TDCSG.Continuation.FiveExact
 public import TDCSG.Continuation.FiveExit
 public import TDCSG.Continuation.FullClassification
+public import TDCSG.Continuation.FullTrace
 public import TDCSG.Continuation.Germ
 public import TDCSG.Continuation.GermCharts
 public import TDCSG.Continuation.GermDomain
