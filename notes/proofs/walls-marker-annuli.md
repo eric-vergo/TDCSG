@@ -222,7 +222,6 @@ fresh downstream import and use only `propext`, `Classical.choice`
 and `Quot.sound`.
 
 The nine tests sample one orbit, with all observed labels negative.
-A next test should stratify the 114 absent targets by physical disk
-membership and cyclotomic window position, and check reachability
-with explicit signed paths at the same radius. That would distinguish
-slower target arrivals from persistent gaps in the fixed placement.
+A [40-site certificate](walls-pin-germ.md) rules out reaching one
+of the 114 absent targets at this radius, at any depth. The test uses
+a finite invariant set and an explicit escape path at a larger radius.

@@ -58,8 +58,9 @@ $t\ge4$.
 The proof transfers the four alignment states from the finite one-loss
 test to an unbounded record length. In a smooth comparison the mismatch
 sets can be compared on the surviving indices, while the two original
-loss positions specify the physical replay. The sharp duration for
-cutoffs above eight is a separate question.
+loss positions specify the physical replay.
+[Cutoffs nine and ten](walls-three-edges.md) have the same persistent
+linear law starting at substitution budgets five and seven.
 [Finite one-loss test](walls-deleted-pulse.md)
 
 Replay the examples and axiom checks through the public import with

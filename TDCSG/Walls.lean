@@ -148,6 +148,7 @@ public import TDCSG.Walls.PathExposeRuns
 public import TDCSG.Walls.PathMinimum
 public import TDCSG.Walls.PathPattern
 public import TDCSG.Walls.PathSort
+public import TDCSG.Walls.PinGerm
 public import TDCSG.Walls.PenroseCoordinates
 public import TDCSG.Walls.PenroseDefect
 public import TDCSG.Walls.PenroseDefectCount
@@ -236,6 +237,9 @@ public import TDCSG.Walls.TenFold
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwitchMinimum
 public import TDCSG.Walls.SyndromeBall
+public import TDCSG.Walls.ThreeEdges
+public import TDCSG.Walls.ThreeEdgesTable
+public import TDCSG.Walls.ThreeEdgesTail
 public import TDCSG.Walls.Transversal
 public import TDCSG.Walls.TransversalAreaOrbit
 public import TDCSG.Walls.Transverse

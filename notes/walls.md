@@ -1110,10 +1110,42 @@ of recognition among new positives.
 
 Of 312 target vertices at chart radii above 13 through 22, 198 were
 already present by depth 151 and 114 remained absent at depth 361.
-That last count leaves open whether a longer path can reach them.
+The count alone cannot distinguish an unreachable site from a slow
+arrival. One of the missing targets supplies a sharp test of that distinction.
 [Earlier crops](proofs/walls-marker-holdout.md) ·
 [Exact register replay](../scripts/MarkerAnnuli.lean) ·
 [How reversing one route costs a dimension](physics.md#511-can-the-order-of-the-surviving-ports-change-capacity)
+
+### One opening changes forty sites into an infinite orbit
+
+Take the prescribed vertex with chart address $(-3,6,8,4)$, in the
+basis $1,\zeta,\zeta^2,\zeta^3$. Write $y$ for its point in the disk
+plane. The [contact theorem](proofs/walls-pin-germ.md) gives the exact
+radius at which the orbit of zero first contains $y$,
+$$
+R=\sqrt{14753-9114\varphi}\simeq 2.497644.
+$$
+The closed moves work at equality. Strict moves require $r>R$.
+This proves that increasing the depth at the original squared radius
+$3+\varphi+1/100$ can never recover this vertex.
+
+The same computation describes a whole neighborhood. Let $v$ have
+cyclotomic coefficients $(-96,11,-68,-46)$, so that $|v|=R$.
+For every complex $h$ of norm at most $1/1000$, the first radius
+giving $y+h$ an infinite orbit is
+$$
+r(h)=|v+h|.
+$$
+At exactly $r(h)$ the strict orbit has **40 points**. Just one
+point and disk center realize equality. Allowing the boundary opens
+a 103-turn path to $\zeta^4h$, whose orbit is already infinite.
+The level sets in this neighborhood are pieces of circles centered
+at $y-v$. The range fills $[R-1/1000,R+1/1000]$.
+
+The starting point at the other end of this path moves with $h$.
+Only at $h=0$ does the stated path end at zero. The calculation
+concerns the specified chart and selected vertex in one fivefold
+system. The seed and registration of Hearn’s photograph remain open.
 
 ### Two depth scales near the first radius
 
@@ -2483,12 +2515,39 @@ with substitutions. Both candidates need the same tick labels.
 
 Suppose the disk turns on every tick and the observer misses exactly
 one reading at an unknown position. Each candidate may choose a
-different lost tick. For orders three through eight at radius two the
-sharp number of scheduled readings is 21, 28, 35, 38 at substitution
+different lost tick. At radius two, for orders three through $K\ge6$
+and no substitutions, the exact number of scheduled readings is
+$$
+3K-\lfloor K/3\rfloor-1.
+$$
+To see why, track changes to a specified bit. Three such changes
+on the larger clock span at least two periods minus one tick. On
+the smaller clock three will fit in two of its periods, except
+when the final deletion removes the last change. In that case two
+complete runs give a second test. A single deletion can shorten only
+one of the two matching runs on the larger clock.
+[Three directed edges](proofs/walls-three-edges.md)
+
+For orders three through eight, the sharp number is 21, 28, 35, 38 at substitution
 budgets zero through three. It is $8t+13$ for $t\ge4$. One fewer bit
 arrives. At the last ambiguous length for $t\ge4$, a strict order-four
 orbit and a strict order-eight orbit disagree in exactly $2t$
 surviving positions. The next bit breaks the tie.
+
+At cutoffs nine and ten, the [exact threshold](proofs/walls-three-edges.md#positive-substitution-budgets-at-cutoffs-nine-and-ten)
+also settles into $8t+13$. The two largest orders give the sharp
+obstruction at small budgets. The order-four and order-eight pair
+eventually costs more.
+
+| Maximum order | Scheduled lengths from $t=0$ up to the linear regime | First $t$ for the persistent law |
+| --- | --- | ---: |
+| 8 | 21, 28, 35, 38 | 4 |
+| 9 | 23, 32, 39, 42, 48 | 5 |
+| 10 | 26, 35, 44, 47, 53, 56, 62 | 7 |
+
+At the first crossover, the orders eight and nine require 51 ticks,
+while the full cutoff requires 53. The corresponding comparison at
+cutoff ten is 65 against 69.
 
 [How the clocks align](proofs/walls-deleted-pulse.md) ·
 [All substitution budgets](proofs/walls-deleted-threshold.md) ·

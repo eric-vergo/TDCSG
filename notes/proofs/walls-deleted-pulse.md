@@ -82,7 +82,8 @@ survivors (`eight_sufficient`).
 `lake env lean --run scripts/DeletedPulse.lean`. Experiments checked
 both sides of the adjacent lower bound at zero substitutions for
 $9\le K\le16$, and of $8t+13$ at cutoff eight for $4\le t\le20$.
-Sharpness of the adjacent lower bound for general cutoffs remains
-open. At cutoff eight, [coupling the four suffix costs](walls-deleted-threshold.md)
+The [directed-edge proof](walls-three-edges.md) gives sharpness of the
+adjacent lower bound for zero substitutions at every $K\ge6$.
+At cutoff eight, [coupling the four suffix costs](walls-deleted-threshold.md)
 preserves the shared phases and proves the lower bound is attained for
 every $t\ge4$.
