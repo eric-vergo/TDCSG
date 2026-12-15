@@ -6,7 +6,7 @@ This note collects what is currently known or suspected about the two-disk syste
 *Two-Disk Compound Symmetry Groups* (Hearn, Kretschmer, Rokicki, Streeter, Vergo, arXiv:2302.12950)
 beyond the paper itself, and sets out a research program. The detailed material is in
 [`arithmetic.md`](arithmetic.md), [`analytic-continuation.md`](analytic-continuation.md) and
-[`experiments.md`](experiments.md). Written proofs, each with an independent referee report, are in
+[`experiments.md`](experiments.md). Written proofs and their referee reports are in
 [`proofs/`](proofs/). The current status of every result (proved in Lean, refereed, certified,
 computed, open) is summarized in the Results section of the [README](../README.md).
 
@@ -17,7 +17,7 @@ computed, open) is summarized in the Results section of the [README](../README.m
 Each claim carries one label:
 
 - **[proved]**: an argument has been written out. Where a full proof exists in [`proofs/`](proofs/)
-  it has been independently refereed, and the main ones are formalized in Lean (§2, §4); a bare
+  see the corresponding reports for their scope and §2 and §4 for Lean coverage. A bare
   [proved] in the exploratory notes marks a sketch;
 - **[computed]**: found by computation;
 - **[classical]**: a known theorem applied to this setting;
@@ -102,7 +102,7 @@ Details in [`arithmetic.md`](arithmetic.md).
   translation parts stay bounded. For the group, the set of word maps is finite if and only if
   the Galois conjugates of all their translation parts are bounded, and finiteness of the word maps
   implies finiteness of the group (refereed;
-  [`open-problem-critical-radius.md`](open-problem-critical-radius.md) §2). For n = 5 below √(3+φ)
+  [`open-problem-critical-radius.md`](open-problem-critical-radius.md) §2). For n = 5 and 0 ≤ r < √(3+φ)
   the written fivefold proof bounds them explicitly: |σ(t)| ≤ 10N + 32 with σ: ζ ↦ ζ² and
   N ≤ 16√5/(3 + φ − r²) ([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
   §4; written proof only, not in Lean). The engine prints the exact conjugates of every orbit point

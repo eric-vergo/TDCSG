@@ -24,7 +24,7 @@ open. None of it is used in the proof of the main theorem.
 The chord construction suggests searching for new infinite orbits when the disks rotate through
 an eighth, tenth or twelfth turn. All three orders have proved upper bounds. Finiteness on the
 whole range below each bound is open. Certificates prove finiteness on initial ranges through a
-written theorem, with an independent referee report in the repository, and a computer check,
+written theorem, with a report in the repository, and a computer check,
 neither of them in Lean, as described at the end of this chapter.
 
 :::theorem "other_upper" (lean := "TDCSG.CriticalRadius.criticalRadius_eight_le, TDCSG.CriticalRadius.criticalRadius_ten_le, TDCSG.CriticalRadius.criticalRadius_twelve_le, TDCSG.CriticalRadius.infinite_orbit_zero_ten, TDCSG.CriticalRadius.infinite_orbit_pStar_eight, TDCSG.CriticalRadius.infinite_orbit_pStar_twelve, TDCSG.CriticalRadius.pStar_eight_mem_sphere, TDCSG.CriticalRadius.pStar_twelve_mem_sphere") (uses := "critical_radius_def, infinite_of_orbit, generated_by_two")
@@ -135,8 +135,8 @@ theorem says that such a certificate at radius $`r` makes the group finite at $`
 monotonicity at every smaller radius. It is Theorem 4.2, “finiteness certificate”, of the note
 {repoFile "notes/proofs/critical-radius-n5.md"}[Bounds on the critical radius of GG₅]
 (`notes/proofs/critical-radius-n5.md` in the repository), a written proof that is not part of
-this site. The theorem holds for every order, and the note has an independent referee report in
-the repository. It has no Lean counterpart: the library contains
+this site. The theorem holds for every order, and Claude is listed as referee in
+{repoFile "notes/proofs/referee-report-critical-radius-n5.md"}[the report on the note]. It has no Lean counterpart: the library contains
 neither the theorem nor a definition of a certificate.
 
 The search and verification programs are separate. The checker reads a finished certificate

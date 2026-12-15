@@ -55,13 +55,14 @@ $`\operatorname{Re}(v)\le r/2+c_2`, which lies below $`\kappa-(3+\varphi-r^2)/16
 $`0\le r<R`.
 :::
 
-At equality, $`r=R`, the two circles meet at the point $`v_*=1+tu` of the proof, where
-$`t=1/2-c_1=(2-\varphi)/2`; its real part is $`\kappa`. Below $`R` the proof gives more than the
-lemma states: every point of the lens has real part at most $`\kappa-2\eta`, with
-$`\eta=(3+\varphi-r^2)/16` (`TDCSG.Five.re_le_of_mem_lens`, for every radius), so the tip of the lens stays at least $`\eta` left of the line
-$`\operatorname{Re}v=\kappa-\eta`. The estimate is sharp in the sense that this bound on the tip
-holds with equality only at $`r=R`, where $`\eta=0` and the tip is $`v_*` on the line
-$`\operatorname{Re}v=\kappa`. The margin $`\eta` supplies the room needed to choose the good
+Take the adjacent direction $`\operatorname{Re}u=c_1`. For every radius, every point of this
+lens satisfies $`\operatorname{Re}v\le\kappa-2\eta` with $`\eta=(3+\varphi-r^2)/16`
+(`TDCSG.Five.re_le_of_mem_lens`). For $`r<1` the lens is empty. For $`1\le r<R` its tip stays at
+least $`\eta` left of the line $`\operatorname{Re}v=\kappa-\eta`. Equality in the bound forces
+$`|v-v_*|^2=0` in the expansion above, and both disk tests must be tight since both weights
+are positive. Thus $`r=R`. Conversely at $`r=R` the two circles meet at
+$`v_*=1+tu`, where $`t=1/2-c_1=(2-\varphi)/2`, and $`\operatorname{Re}v_*=\kappa`.
+The margin $`\eta` supplies the room needed to choose the good
 levels of Chapter 6; at $`r=R` it is zero, which is why the argument stops at the threshold.
 
 For most radii below $`R` the lemma holds for want of any $`v`. The disk $`|v|\le r/2` reaches the

@@ -56,7 +56,7 @@ Lean proof obtains the bound below $`R` from density and compactness, without an
 The written proof of the finite half, the note
 {repoFile "notes/proofs/sharp-lower-bound-n5-pentagrid.md"}[Integer coordinate barriers for the fivefold disk rotations]
 (`notes/proofs/sharp-lower-bound-n5-pentagrid.md` in the repository), makes the bound explicit.
-Lemma 4 of that note, in its Section 3, “Integer cuts with only leaf edges”, says that every
+For $`0\le r<R`, Lemma 4 of that note in Section 3 says that every
 $`M` consecutive levels contain a good level (the note writes $`N` for $`M`). Its proof takes
 for $`M` a Fibonacci number at most $`2L/\eta`, and the last paragraph of Section 4, “Uniform
 confinement and the group”, evaluates this as $`M\le16\sqrt5/\delta`, where

@@ -53,7 +53,7 @@ The final command makes two changes to the challenge, each in its own disposable
 | `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site and its animations (`check-pages.py`, `check-motion.py`, `check-engines.py`) |
 | `certificates/` | Small finiteness certificates and relative certificates, with their SHA-256 sums; formats in [`notes/certificates.md`](notes/certificates.md) and [`notes/relative-certificates.md`](notes/relative-certificates.md) |
 | `notes/` | Research notes; start with [`overview.md`](notes/overview.md) and [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md) |
-| `notes/proofs/` | Written proofs, each with an independent referee report (`referee-report-*.md`) |
+| `notes/proofs/` | Written proofs and referee reports (`referee-report-*.md`) |
 
 ## Building
 
@@ -92,8 +92,8 @@ the kernel replay that decides which nodes the site marks as proved.
 ## Results
 
 Every claim below has one of these statuses: **proved in Lean**; **refereed written proof** (a
-note in `notes/proofs/` with an independent referee report in the repository; "refereed" here
-does not mean journal peer review); **proved modulo a certified computation**; **computed, not
+note with a report in `notes/proofs/`, limited to the material the report covers. Reviewer
+roles follow the reports and imply neither independent authorship nor human peer review); **proved modulo a certified computation**; **computed, not
 certified**; **conjecture**; **open**.
 
 In Lean there is no `sorry`, no `native_decide` and no extra axiom: every theorem of `TDCSG`
@@ -115,11 +115,12 @@ crossing edges end at leaves; these levels confine every walk to a box and bound
 uniformly. Lean obtains the bound from density and compactness, without an explicit value.
 
 **Refereed written proof**: [`sharp-lower-bound-n5-pentagrid.md`](notes/proofs/sharp-lower-bound-n5-pentagrid.md).
-Sections 1–3 and the confinement step are refereed in
-[`referee-report-sharp-lower-bound-n5-pentagrid.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid.md);
-the conclusion of §4 and §5 (what Lean proves) are refereed, correct after minor fixes, in
+The note and the report on Sections 1–3 and confinement both credit Eric Vergo and OpenAI
+GPT-6.2 Astra. The latter is listed as referee in
+[`referee-report-sharp-lower-bound-n5-pentagrid.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid.md).
+Claude is listed as referee for the rest of §4 and §5 in
 [`referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md).
-Only the written proof gives the explicit bound N ≤ 16√5/δ, δ = R² − r², and the growth
+For 0 ≤ r < R = √(3+φ), only the written proof gives the explicit bound N ≤ 16√5/δ, δ = R² − r², and the growth
 O(1/(3+φ−r²)) of the Galois conjugates of the translations as r approaches the threshold.
 
 ### Other results proved in Lean
@@ -146,9 +147,10 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `natCard_compoundSymmetryGroup`).
 - **Monotonicity.** Orbits grow with the radii (`orbit_mono`); finiteness of the group passes to
   smaller radii (`finite_GG_of_le`); in `TDCSG/CriticalRadius/Basic.lean`, infinitude passes to
-  larger radii (`TDCSG.infinite_GG_of_le`) and the critical radius separates finite from
+  larger radii (`TDCSG.infinite_GG_of_le`) and, when `infiniteRadii n` is nonempty, the critical radius separates finite from
   infinite groups (`TDCSG.finite_GG_of_lt_criticalRadius`,
-  `TDCSG.infinite_GG_of_criticalRadius_lt`).
+  `TDCSG.infinite_GG_of_criticalRadius_lt`). For an empty set Lean returns zero as the
+  infimum even though the group is finite at every radius.
 - **The omitted half of Theorem 1.** If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the orbits are uniformly
   bounded (`exists_encard_orbit_le`) and the group is finite for all radii, equal or unequal
   (`finite_GG`). The bounds are stated as existing; the written proof gives them explicitly.
@@ -161,7 +163,7 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `touchesBoundary_or_accumulatesInside`, `of_not_touchesBoundary`).
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
-- **Disjoint disks.** For r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order
+- **Disjoint disks.** For positive orders and positive radii with r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order
   n₁n₂ (`nonempty_mulEquiv_of_add_lt_two`, `card_GG_of_add_lt_two`).
 - **Infinitude at the closed forms for n = 8, 10, 12.** GG_n(r) is infinite for every r at or
   above √(10−5√2) (n = 8, `infinite_GG_eight`), √(4−φ) (n = 10, `infinite_GG_ten`) and

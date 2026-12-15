@@ -7,7 +7,7 @@ Authors: Eric Vergo, Claude
 - **(Stability)** A finite orbit stays unchanged for radii slightly above, so for each point the set of radii with an infinite orbit is either empty or a closed half-line $[r^*(p),\infty)$.
 - **(Boundary contact)** At $r^*(p)$ the infinite orbit either contains a point lying exactly on a boundary circle, or has, for every $\varepsilon>0$, infinitely many points strictly inside a disk within $\varepsilon$ of its boundary, and therefore an accumulation point on a boundary circle.
 
-**Status: all three are proved.** The paper's stated *reason* for monotonicity ("all group elements that affect it are still available") is **imprecise**. Read at the level of group words it is false: the same word acts differently at different radii, and there is no generator-preserving homomorphism between the groups at two radii (Example 3.2). Its intended meaning, that every move applied to the point is still applicable, is made rigorous by the chain argument of Theorem 3.1. The proofs have been independently refereed. The report is `referee-report-thread1.md` in this directory, and §10 records its verdicts and what it did not check. **Lean.** All three results are proved in Lean, in `TDCSG/Statements.lean`: Theorem 3.1 as `TDCSG.Statements.orbit_mono`, Theorem 3.4 as `finite_GG_of_le`, Theorem 4.1 as `exists_orbit_eq_of_finite` (with $\delta$ stated as existing), Corollary 4.2 as `infinite_orbit_radii` (with $r_0>1$), and Theorem 5.1, parts 1–3, as `boundary_depth`, `touchesBoundary_or_accumulatesInside` and `of_not_touchesBoundary`. `lean-check-thread1.md` is an independent check of the first Lean statements.
+**Status: all three are proved.** The paper's stated *reason* for monotonicity ("all group elements that affect it are still available") is **imprecise**. Read at the level of group words it is false: the same word acts differently at different radii, and there is no generator-preserving homomorphism between the groups at two radii (Example 3.2). Its intended meaning, that every move applied to the point is still applicable, is made rigorous by the chain argument of Theorem 3.1. Claude is listed as referee in `referee-report-thread1.md` in this directory, and §10 records its verdicts and what it did not check. **Lean.** All three results are proved in Lean, in `TDCSG/Statements.lean`: Theorem 3.1 as `TDCSG.Statements.orbit_mono`, Theorem 3.4 as `finite_GG_of_le`, Theorem 4.1 as `exists_orbit_eq_of_finite` (with $\delta$ stated as existing), Corollary 4.2 as `infinite_orbit_radii` (with $r_0>1$), and Theorem 5.1, parts 1–3, as `boundary_depth`, `touchesBoundary_or_accumulatesInside` and `of_not_touchesBoundary`. `lean-check-thread1.md` is an independent check of the first Lean statements.
 
 The boundary-contact theorem does **not** say *where* the contact occurs. It does not show that the specific limit point used in the paper's closed-form radii lies on a boundary circle. It does not decide which alternative of the dichotomy occurs. And it does not show that the group-level critical radius has an infinite orbit (the paper's footnote 4). These remain open (§10). For $n=8$ and $12$ the closed-form radii no longer depend on the limit-point assumption: `critical-radius-n8.md` and `critical-radius-n12.md` prove infinitude at and above those radii through an explicit lattice point $p^\ast$ lying on $\partial D_1$ exactly at $r_c$ (also in Lean). That $p^\ast$ is the limit point of the paper's path is not shown there.
 
@@ -114,7 +114,7 @@ with $\delta=+\infty$ if the set is empty, so that $\delta>0$. Then $O_r(p)=S$ f
 
 Closedness is used in step 1: a point with $|y-c_k|=r_0$ is in $D_k(r_0)$ and stays in $D_k(r)$.
 
-**Corollary 4.2 (the per-point critical radius is attained).** For every $p$, either $\mathcal I(p)=\emptyset$ or $\mathcal I(p)=[r^*(p),\infty)$. In other words, $O_{r^*(p)}(p)$ is infinite.
+**Corollary 4.2 (the per-point critical radius is attained).** For every $p$, either $\mathcal I(p)=\emptyset$ or $\mathcal I(p)=[r^*(p),\infty)$. In the nonempty case, $O_{r^*(p)}(p)$ is infinite.
 
 *Proof.* First, $r^*(p)\ge1>0$, so $O_{r^*(p)}(p)$ is defined: for $r\le1$ the disks are disjoint or tangent, and every orbit is finite (Proposition 7.1 of `theorem1-converse.md`). $\mathcal I(p)$ is an up-set (Theorem 3.1). Suppose $r^*=r^*(p)<\infty$ and $O_{r^*}(p)$ were finite. Then Theorem 4.1 gives $O_r(p)=O_{r^*}(p)$, finite, for all $r\in[r^*,r^*+\delta)$. That contradicts $r^*=\inf\mathcal I(p)$. $\square$
 
@@ -182,7 +182,7 @@ The boundary convention matters, and the open-disk statements are slightly diffe
 2. If no orbit point lies on a circle, let $\delta''$ be the minimum of $|y-c_k|-r_0$ over orbit points with $|y-c_k|>r_0$, with $\delta''=+\infty$ if there are none. Membership in the open disks then agrees for $r\in[r_0,r_0+\delta'')$, and the argument of Theorem 4.1 applies there: the generators at $r$ agree with those at $r_0$ on $S$, so $S$ is invariant at radius $r$ and $O_r(p)\subseteq S$, while monotonicity ($r\ge r_0$) gives $S\subseteq O_r(p)$.
 3. Part 1 of Theorem 5.1 goes through with open disks. Non-trivial chain steps start strictly inside, so the argument of Theorem 5.1(3) applies without assumption. $\square$
 
-So with open disks the critical behaviour is "accumulation from inside" (case (A)) whenever the orbit is infinite at its critical radius. With closed disks, Theorem 4.1 makes the critical radius always carry an infinite orbit, at the price of the extra alternative (B).
+So with open disks the critical behaviour is "accumulation from inside" (case (A)) whenever the orbit is infinite at its critical radius. For closed disks, if $p$ has an infinite orbit at some radius, it has one at its own threshold by Corollary 4.2, with (B) also possible. This gives no attainment statement for the group.
 
 ---
 
@@ -198,7 +198,7 @@ This section is a **sketch**. It is not among the results claimed in the status 
 ## 8. Relation to `analytic-continuation.md`
 
 - The proposition in §2.3 of [`analytic-continuation.md`](../analytic-continuation.md) (the "Cauchy–Hadamard theorem for two-disk orbits") is **correct**. It is Theorem 5.1(1) here, with the same proof.
-- That section's remark that the set of radii with an infinite orbit has the form $(r^*,\infty)$ or $[r^*,\infty)$ is weaker than the truth for closed disks: it is always $[r^*,\infty)$ (Corollary 4.2).
+- That section's remark that the set of radii with an infinite orbit has the form $(r^*,\infty)$ or $[r^*,\infty)$ is weaker than the truth for closed disks: when nonempty it is $[r^*,\infty)$ (Corollary 4.2).
 - That section relies on "the paper's monotonicity of orbit sizes". That monotonicity is true (Theorem 3.1); the paper's justification is imprecise (Example 3.2).
 - Group-level monotonicity, which the paper's definition of the critical radius needs, is proved here via Proposition 3.3 (Theorem 3.4).
 
@@ -225,7 +225,7 @@ Verdicts are those of the independent referee (`referee-report-thread1.md`), who
 | Theorem 3.1: orbits non-decreasing (as sets) in the radii, any n₁, n₂ | proved; refereed correct |
 | Example 3.2: words act differently, and no generator-preserving homomorphism exists in general | proved; refereed correct; the paper's stated reason is imprecise |
 | Proposition 3.3, Theorem 3.4, Corollary 3.6: G finite at r′ ⇒ G finite at r ≤ r′ (so r_c is well defined) | proved; refereed correct |
-| Theorem 4.1, Corollary 4.2: finite orbits are right-stable; 𝓘(p) = [r*(p), ∞) (closed disks) | proved; refereed correct |
+| Theorem 4.1, Corollary 4.2: finite orbits are right-stable; 𝓘(p) = ∅ or [r*(p), ∞) (closed disks) | proved; refereed correct |
 | Theorem 5.1, Corollary 5.2: boundary contact dichotomy (A)/(B) at r*(p); (A) and blow-up of \|O_r(p)\| if (B) fails | proved; refereed correct |
 | Proposition 6.1: open-disk version, always (A) | proved; refereed correct |
 | §7: other one-parameter families | sketch only; not claimed |

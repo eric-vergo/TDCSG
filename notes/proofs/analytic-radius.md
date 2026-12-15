@@ -15,7 +15,7 @@ $(g-1)/(r_A-1) \to 8$, and far below the critical radius $r_c(n)$ of the paper's
 
 **Status.** The theorem (Theorem 4.1) is **[proved]** here, with complete elementary proofs. The proofs
 cite three classical results: the Behnke–Stein theorem, Jordan's theorem on primitive groups and the
-Steinitz lemma. The note has been independently refereed; the report is
+Steinitz lemma. Claude is listed as referee in
 [`referee-report-thread6.md`](referee-report-thread6.md), and §11 records its verdicts and what it
 did not check. For $n=5$, $r_A<r_c$ is proved modulo the certified finiteness computation of
 `critical-radius-n5.md` (refereed), and likewise for $n=8,10,12$ by the certificates of
