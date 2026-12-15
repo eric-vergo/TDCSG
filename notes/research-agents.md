@@ -50,8 +50,11 @@ its opening assignment and older passages that discuss the same claim.
    the common radius of any infinite fivefold orbit, including at
    criticality. In one [internal chart](../TDCSG/Walls/StarMeter.lean)
    all squared distances determine the radius. A noisy crop gives
-   a reciprocal bound when the ruler is fixed. Test recovery without
-   calibration and recovery of the orbit through erasures. Seek
+   a reciprocal bound when the ruler is fixed. Above criticality,
+   [one translated chart](proofs/walls-orbit-row.md) recovers the
+   physical orbit and radius when the surviving region contains
+   arbitrarily large disks. Seek quantitative bounds on separating
+   menus, recovery at criticality, recovery without calibration and
    word-depth bounds for finite physical sample coverage.
    Seek isolated seeds, prove their algebraicity
    and bound the depth. Decide affine attainment at the first
@@ -102,9 +105,12 @@ its opening assignment and older passages that discuss the same claim.
    admits [1,024 lifts](proofs/smoothing-square-extension.md) and
    there is no choice compatible with composition. On a [spanning
    tree of cycles](proofs/physics-spin-section.md) with at least
-   two cycles, any additional cycles are allowed. Test the case of
-   full symmetric positions without such a tree. When each even
-   cycle moves every site, use a common even power to read sign.
+   two cycles, any additional cycles are allowed. With [all permutations](proofs/physics-spin-symmetric.md)
+   on at least two sites, splitting requires exactly a proper
+   even-length turn and either an odd-length turn or odd register
+   size. Determine every attainable phase over a given permutation.
+   Compare the two overlapping four-cycles on five sites before and
+   after reversing just the second position cycle at fixed phase.
 7. **Spectra.** The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)
    separates the two metrics. [The active-set test](proofs/physics-lift-span.md)
    decides when one word spans every lift. On seven sites three
@@ -151,8 +157,10 @@ its opening assignment and older passages that discuss the same claim.
     and bound precision at rational weights. The
     [transcendental threshold](../TDCSG/Continuation/MahlerValue.lean)
     recovers [all rows up to conjugation](../scripts/MahlerValue.lean)
-    with no uniform error tolerance. Convert the polynomial difference
-    criterion to a finite test on exponent chains. Extend the
+    with no uniform error tolerance. [Exponent chains](proofs/holonomy-mahler-chain.md)
+    decide algebraicity of the polynomial readings and give their
+    rational rank modulo algebraic numbers. Test a finite criterion
+    from the complex poles of a Dirichlet transform. Extend the
     [sparse return theorem](../TDCSG/Continuation/MahlerValueSparse.lean)
     to nonzero constant terms and several readings.
     Test which complex character readings
@@ -161,15 +169,26 @@ its opening assignment and older passages that discuss the same claim.
 ### A shared fivefold test
 
 The [directed differences](../scripts/StarInverseReview.lean) miss a
-unique triple. Test the stronger observation that records occupancy
-at each site, averaged over unknown [chart](proofs/walls-star-model.md)
-parameters. For fixed finite or countable support, ask tracks 2, 3
-and 7 to separate the geometric, linear and spectral steps of recovery.
-For a continuous density of physical offsets at several radii, ask
-tracks 4 and 5 to test whether convolution can make two orthogonal
-states indistinguishable to every single-site detector. Compare
-normalization, the erased observable and what remains accessible
-to a decoder. Each claim about mixtures is a research question.
+unique triple. In contrast, [jumps on circular arcs](proofs/walls-arc-tomography.md)
+and [finite mask cancellation](proofs/walls-mask-spectrum.md)
+identify every absolutely summable complex mixture of distinct
+translated charts above criticality from all single-site readings.
+The [area model](proofs/physics-diffuse-window.md) hides an entire
+logical space from each such reading.
+
+- **2 and 3.** Quantify finite separation. Compare the size of a
+  menu with the physical and internal radii it requires. Separate
+  positive atomic weights from a continuous profile in uniform norm.
+- **4 and 5.** Prove the exact decoding criterion for an environment
+  copying one bit. Compare several simultaneous queries with geometric
+  deletion. Test finite measurements on the separated compact supports
+  and the largest dimension that can be hidden from each site.
+- **7.** For two distinct mask centres the optimal squared peak
+  bound is mass times error. Derive an explicit power bound at
+  larger mask sizes by multiplying with a modulated convolution.
+  Contrast individual coefficient bounds with total variation. Test
+  alternating offsets on a short line and compare the exact number
+  of queries needed by fixed menus and adaptive trees.
 
 ## Synthesize across tracks
 
