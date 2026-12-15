@@ -110,8 +110,9 @@ excluding two. At two the only finite strict orbits at order ten
 are singletons, including both centres.
 
 At the tenfold overlap threshold itself `word_ten` still gives an
-optimal word. Any uniform budget there must be at least ten.
-Existence of a finite budget at that endpoint remains open here.
+optimal word. The [axial pair](walls-cut-descent-ten.md) forces
+at least 52 sites. A uniform upper bound at that endpoint remains
+open.
 
 ## A test for two infinite components
 

@@ -34,9 +34,10 @@ its opening assignment and older passages that discuss the same claim.
    detects all infinite orbits at every larger radius. Turn this
    into intersections of balls and bound the depth as the cutoff
    falls. Decide attainment of prescribed motions at the first
-   radius. Settle the tenfold overlap endpoint. For [one missing
-   tick](proofs/walls-three-edges.md) compare adjacent periods and
-   four/eight at cutoffs above ten.
+   radius. At the tenfold overlap threshold [52 sites](proofs/walls-cut-descent-ten.md)
+   are necessary. Test sufficiency by separating the axial orbit
+   from the open triangles. For [one missing tick](proofs/walls-three-edges.md)
+   compare adjacent periods and four/eight at cutoffs above ten.
 3. **Tensors.** At order 49, [three gaps](proofs/physics-mixture-recovery.md)
    recover the unordered nonzero weights across two calibrated tables.
    At zero total, [all gaps through degree 17](proofs/physics-single-repeat.md)

@@ -1257,8 +1257,11 @@ Three other examples show where the hypotheses matter.
 * [At order ten](../TDCSG/Walls/FiniteCutTen.lean), above the
   overlap threshold $U_{10}$ the sharp uniform bound is ten sites
   for $r<2$ and one site for $r\ge2$. At $U_{10}$ itself the
-  optimal word still exists, and any uniform bound needs at least
-  ten sites. A matching upper bound there remains open.
+  optimal word still exists. At that price one pair needs **52
+  sites**. The seed $\sqrt5-2$ has 52 strict images. A ten-turn
+  word reaches a point with infinite strict orbit, so reversing
+  the direction cannot save sites. It remains open whether 52
+  suffice for all pairs. [Exact example](proofs/walls-cut-descent-ten.md)
 
 ### A finite search detects every infinite fivefold orbit above a cutoff
 
