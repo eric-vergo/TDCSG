@@ -1292,7 +1292,11 @@ modes. For equally likely routes and marker inner product $3i/5$, a
 error from $81/2500$ to $9/500$. At that same measurement the
 [two adjustments](../scripts/MarkerTilt.lean) bring it below
 $9(1-\sqrt{41/50})/50$. The best leading coefficient as $h$ tends
-to zero remains open.
+to zero remains open. For $q=p_*h^2>0$ the
+[combined bound](../scripts/Resolution.lean) gives
+$q/14400\le\inf\delta<L(q)$. An [independent check](proofs/referee-report-modes.md)
+constructs an achievable error in this interval, including a test
+with unequal route probabilities and imaginary marker overlap.
 
 ## 6. Lifted returns, fermions and the transition
 

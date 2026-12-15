@@ -1216,7 +1216,9 @@ Fix the fivefold system. Write $F=\sqrt{3+\varphi}$ for its first
 infinite-orbit radius. Write $T(x)$ for the first radius at which
 the orbit from $x$ is infinite. The pin calculation extends to
 [every starting point](proofs/walls-penrose-transport.md). Fix one
-anchor before choosing the size of the crop. Each directed side
+anchor before choosing the size of the crop. In every infinite
+orbit at $r>F$ [all but finitely many points](../scripts/Resolution.lean)
+can serve as that anchor. Each directed side
 gets one word valid wherever **both endpoints** fit in the enlarged
 crop disk. The words can depend on scale and crop size.
 
@@ -1236,7 +1238,11 @@ region. Put a physical disk of radius $\rho>0$ about $a$. At golden
 scale $c_k$ require one word for each shift $c_k d$, valid on the
 intersection of that disk with its translate by $-c_kd$. For the
 ten directed sides the infimal activation radius tends to
-$T(a)+\rho$ as $k$ grows. For **all** differences
+$T(a)+\rho$ as $k$ grows. At this radius every scale works,
+including at critical centers. No smaller radius works at all
+sufficiently fine scales. [Fixed-disk test](../scripts/LensReview.lean) ·
+[Independent checks](proofs/referee-report-lenses.md)
+For **all** differences
 $d\in\mathbb Z[\zeta]$ that price is a **minimum** at every $k$.
 It works even for $T(a)=F$. This explains why the cost alone
 cannot select Penrose neighbours.
