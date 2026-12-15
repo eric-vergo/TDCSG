@@ -302,8 +302,20 @@ a word with every letter active on every start costs 45, 45 and
 costs 183 turns. If a letter may leave some sites fixed outside
 its disk, the cost falls to 52. In the shorter word the first
 two sites skip positions 30 and 38 while the third skips 28, 29,
-31 and 39. The two positive replays are Lean theorems on the raw
-coordinates. The shortest lengths are computational results.
+31 and 39. Lean verifies both positive replays on the physical points.
+The shortest lengths are computational results.
+
+**Can enough extra turns always solve the problem?** For a
+[second triple](walls-active-trap.md) the answer is no. Each pair
+has a word of at most 51 turns spelling exactly the requested
+translation on the full plane before disk tests. The simultaneous
+active component has just 21 ordered triples. It misses the
+destination for every $R\le r<5/2$. Throughout this interval
+a 62-turn word succeeds in the piecewise system. Every solution
+must include a turn that moves one point while another is strictly
+outside the disk. This is a Lean separation between two notions
+of control. The controller selects one word, and the disk tests
+decide which letters each site actually experiences.
 
 ## A lost tick and an unknown phase
 

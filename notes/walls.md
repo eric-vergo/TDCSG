@@ -1183,8 +1183,35 @@ and 46. The full triple takes **183** turns if all must be active,
 and **52** if a point outside the selected disk may stay put.
 A single point can discard an idle turn. For several points the
 same turn may be essential elsewhere. Lean checks the two explicit
-words on the cyclotomic coordinates. The minima, the rhomb counts
+words on the physical points. The minima, the rhomb counts
 and the covering results come from finite searches.
+
+### When extra turns can never suffice
+
+Here is a second triple, with a different obstruction. Prescribe
+three destinations in the same chart,
+$$
+q_0=(3,6,0,-6),\qquad q_1=(3,10,8,2),\qquad q_2=(7,14,4,-2),
+$$
+and start at $p_i=q_i+(2,0,0,0)$. These are six distinct sites on
+the list. All three requests specify exactly the same translation.
+For **every** $R\le r<5/2$, the following hold.
+
+* Any pair can share a fully active word. Omitting request 0, 1
+  or 2 gives words of 45, 48 or 51 turns respectively.
+* No fully active word serves all three, even at unbounded length.
+  The source triple can visit exactly 21 ordered triples under
+  simultaneous active turns. None has the required first endpoint.
+* One 62-turn piecewise word serves all three. Every solution
+  must move one point while another lies strictly outside the
+  selected disk on that same turn.
+
+The [Lean obstruction](proofs/walls-active-trap.md) uses the
+physical action throughout. The three pair witnesses also induce
+the very same unrestricted translation on the whole plane.
+What differs is the set of starting points where every turn
+is legal. The 62-turn word gives an upper bound. The argument
+does not establish the shortest piecewise solution.
 
 ### Two depth scales near the first radius
 

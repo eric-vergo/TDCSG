@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra
 -/
 import TDCSG.Walls.TargetTree
+import TDCSG.Walls.ActiveTrapReplay
 
 /-! Signed words for prescribed translations on the fivefold annulus at the pin radius. -/
 
@@ -223,6 +224,28 @@ set_option maxRecDepth 8192 in
 theorem active_witness :
     activeWord.length = 183 ∧ triangle.all (serves 3 activeWord) := by
   decide +kernel
+
+set_option maxRecDepth 4096 in
+/-- The 52 signed turns serve all three starts in the physical piecewise system. -/
+theorem piecewise_physical {r : ℝ} (hr : R ≤ r) (hr' : r < 5 / 2) :
+    (targetSpell idleWord).length = 52 ∧
+    ∀ q ∈ triangle, applyWord 5 r (targetSpell idleWord) (physical (targetPoint q)) =
+      physical (targetPoint (q + shift 3)) := by
+  have h : triangle.all (fun q ↦
+      Walls.ActiveTrap.targetReplay (targetSpell idleWord) (targetPoint q) ==
+        some (targetPoint (q + shift 3))) := by decide +kernel
+  refine ⟨by decide +kernel, fun q hq ↦ Walls.ActiveTrap.targetReplay_sound hr hr' ?_⟩
+  exact beq_iff_eq.mp (List.all_eq_true.mp h q hq)
+
+set_option maxRecDepth 8192 in
+/-- The 183 signed turns are simultaneously active and give the same physical endpoints. -/
+theorem active_physical {r : ℝ} (hr : R ≤ r) :
+    (targetSpell activeWord).length = 183 ∧ ∀ q ∈ triangle,
+    Continuation.wordCost 5 (targetSpell activeWord) (physical (targetPoint q)) ≤ r ∧
+    applyWord 5 r (targetSpell activeWord) (physical (targetPoint q)) =
+      physical (targetPoint (q + shift 3)) := by
+  refine ⟨by decide +kernel, fun q hq ↦ Walls.ActiveTrap.activeTrace_sound hr ?_⟩
+  exact beq_iff_eq.mp (List.all_eq_true.mp active_witness.2 q hq)
 
 private def idlePositions (q : Cyc) : Array Nat := Id.run do
   let mut x := targetPoint q

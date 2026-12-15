@@ -12,7 +12,10 @@ These minima and the tables below are exact finite searches in the
 [Lean executable](../../scripts/TargetEdges.lean). The two positive
 replays `TargetEdges.active_witness` and `TargetEdges.piecewise_witness`
 are kernel proofs on the cyclotomic addresses. They check the lengths and
-endpoints of explicit words. Minimality and the search algorithms have
+endpoints of explicit words. The physical theorems
+`TargetEdges.piecewise_physical` and `TargetEdges.active_physical`
+lift them to the actual disk action. They give upper bounds throughout
+$R\le r<5/2$. Minimality at $R$ and the search algorithms have
 written arguments and executable checks.
 
 ## Which edges and which words?
@@ -147,6 +150,6 @@ gives the disk tests and signed moves. Run from the repository root.
 Use `--data` for the words, column masks, covers and packings.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build +TDCSG.Walls.TargetTree
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.TargetTree TDCSG.Walls.ActiveTrapReplay
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/TargetEdges.lean --check
 ```
