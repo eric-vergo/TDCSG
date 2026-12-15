@@ -48,7 +48,8 @@ theorem independent (hz : z ^ 2 = 3) {a b c d : ℤ}
   subst d
   exact ⟨Int.cast_injective (α := ℂ) (add_right_cancel he), rfl⟩
 
-private theorem scaled (hx : Trace z χ X) (hN : N ∣ L) :
+/-- Clearing a period of the half reading gives two integral trace coordinates. -/
+theorem scaled (hx : Trace z χ X) (hN : N ∣ L) :
     (2 : ℂ) ^ L * (1 - (1 / 2 : ℂ) ^ L) * tr (kernel χ (1 / 2)) =
       (forward (read X) 0 L : ℂ) + (forward (root X) 0 L : ℂ) * z := by
   have hh := period_kernel χ hN (z := 1 / 2) (by norm_num)

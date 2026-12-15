@@ -63,7 +63,9 @@ prime $p$ differ by $1/(2^p-1)$, since only multiples of $p$ are lost.
 The [gap experiment](../../scripts/TwelfthGap.lean) enumerates twelfth-root
 rows by extending along unit subgroups. It orders exact readings in
 $\mathbb Q(\sqrt3)$ and skips zero gaps, combining repeated presentations
-and conjugates. Minimality in this table is experimental.
+and conjugates. Minimality over arbitrary pairs in the table is experimental.
+The [precision estimates](holonomy-reading-precision.md) prove the exact
+minimum against the level-one reference for every level bound at least two.
 
 | Level bound | Presentations | Distinct readings | Closest levels | Gap |
 |---:|---:|---:|---:|---:|
