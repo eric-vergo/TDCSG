@@ -111,6 +111,7 @@ public import TDCSG.Physics.ReturnClockMixtures
 public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.RouteOverlapData
 public import TDCSG.Physics.RouteOverlapRecovery
+public import TDCSG.Physics.RouteSpectrum
 public import TDCSG.Physics.SensorBlocksTriangle
 public import TDCSG.Physics.SharedClock
 public import TDCSG.Physics.SharedClockSpin
