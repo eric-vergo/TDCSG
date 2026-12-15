@@ -41,6 +41,11 @@ pruning data, the finite symmetry and cardinality checks, and the
 exact channel equations.
 [Rank and support certificates](../../TDCSG/Physics/PairedLoss.lean)
 
+Ordinary packing uses the same erased labels and peels to an empty support
+at bound ten, with counts $1069\to187\to9\to0$. With the verified split
+injections, decoder completeness and any nonzero route amplitudes,
+`supported_core` and `card_le_of_supported` give logical dimension at most ten.
+
 ## Lower certificate
 
 Eight logical columns use one reflected off-diagonal pair each. The
@@ -75,9 +80,10 @@ generated crop remains open.
 [Exact examples](../../TDCSG/Physics/PairedLossExamples.lean)
 
 ```sh
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake build TDCSG.Physics.PairedLossExamples
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean --run scripts/PairedLoss.lean
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean --run scripts/MarkerAnnuli.lean --prune
+export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
+lake build TDCSG.Physics.PairedLossExamples TDCSG.Walls.MarkerAnnuli TDCSG.Physics.LossCirculationData
+lake env lean --run scripts/PairedLoss.lean
+lake env lean --run scripts/MarkerAnnuli.lean --prune
 ```
 
 Next, keep the observed $00$ reflection and fix just the final $11$

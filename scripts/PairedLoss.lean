@@ -15,8 +15,10 @@ namespace PairedLossReplay
 private def lostWord (r : Bool) (row : Row) : ByteArray :=
   if r then row.lostMinus else row.lostPlus
 
-private def keptWord (r : Bool) (row : Row) : ByteArray :=
-  if r then ⟨row.keptMinus.data.reverse⟩ else row.keptPlus
+private def keptWord (r reversed : Bool) (row : Row) : ByteArray :=
+  if r then
+    if reversed then ⟨row.keptMinus.data.reverse⟩ else row.keptMinus
+  else row.keptPlus
 
 private def crop : IO (Array Row) := do
   let photos := walk #[67, 93] 18
@@ -33,13 +35,18 @@ private def crop : IO (Array Row) := do
 private def check : IO Unit := do
   let rs ← crop
   let lost (r : Bool) (x : Fin rs.size) := (lostWord r rs[x]).data
-  let kept (r : Bool) (x : Fin rs.size) := (keptWord r rs[x]).data
-  for r in [false, true] do
-    let mut seen : Std.HashSet (Array UInt8 × Array UInt8) := {}
-    for x in List.finRange rs.size do
-      let (duplicate, new) := seen.containsThenInsert (lost r x, kept r x)
-      if duplicate then throw (IO.userError "The route split is not injective")
-      seen := new
+  let kept (r : Bool) (x : Fin rs.size) := (keptWord r true rs[x]).data
+  for reversed in [false, true] do
+    for r in [false, true] do
+      let mut seen : Std.HashSet (Array UInt8 × Array UInt8) := {}
+      for x in List.finRange rs.size do
+        let (duplicate, new) := seen.containsThenInsert (lost r x, (keptWord r reversed rs[x]).data)
+        if duplicate then
+          throw (IO.userError s!"The route split is not injective for route {r}, reversed={reversed}")
+        seen := new
+  let ordinary := (List.range 4).toArray.map fun n ↦ (core lost 10 n).card
+  unless ordinary == #[1069, 187, 9, 0] do
+    throw (IO.userError "The ordinary packing bound-ten pruning certificate changed")
   let mut active : Finset (Fin rs.size) := Finset.univ
   let mut sizes := #[active.card]
   for _ in [:4] do
@@ -94,7 +101,9 @@ private def check : IO Unit := do
   unless code.length == 9 && used.size == 20 do
     throw (IO.userError "The lower-bound basis changed")
   IO.println s!"Pruning sizes {sizes}; cells {cells}."
-  IO.println "Verified both split injections, core transpose, receiver alignment and two-row swap."
+  IO.println s!"Bound-ten pruning sizes for ordinary packing {ordinary}."
+  IO.println "Verified both route split injections for ordinary and reversed packing."
+  IO.println "Verified core transpose, receiver alignment and two-row swap."
   IO.println "Verified nine reflected supports, balanced erased fibres and disjoint packed labels."
 
 end PairedLossReplay
