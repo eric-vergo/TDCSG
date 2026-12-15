@@ -226,6 +226,7 @@ public import TDCSG.CriticalRadius.ReturnGapSeven
 public import TDCSG.CriticalRadius.ReturnGerm
 public import TDCSG.CriticalRadius.RotationCentres
 public import TDCSG.CriticalRadius.RotationCentresSeven
+public import TDCSG.CriticalRadius.RotationCentresSpin
 public import TDCSG.CriticalRadius.SeedNeighborhood
 public import TDCSG.CriticalRadius.SeedThreshold
 public import TDCSG.CriticalRadius.SegmentAttainment
