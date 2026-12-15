@@ -1,0 +1,86 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='940' viewBox='0 0 1600 940' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Two crossing brackets for principal readings at levels 105 and 22</title>
+<desc id='desc'>The difference is shown by rational samples of an exact inclusion–exclusion formula. It has signs plus and minus at 0.88 and 0.90, and minus and plus at 0.97 and 0.98. Each open interval contains a tie, and the two weights are algebraic irrational.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6 -->
+<rect x='0' y='0' width='1600' height='940' fill='white' />
+<rect x='0' y='0' width='760' height='940' fill='#0b1d31' />
+<text x='48' y='52' fill='#74e6dc' font-size='17' font-weight='700' text-anchor='start'>PRINCIPAL CHARACTER READINGS</text>
+<text x='48' y='100' fill='white' font-size='38' font-weight='700' text-anchor='start'>Levels 105 and 22</text>
+<text x='48' y='140' fill='#bfd2e3' font-size='21' font-weight='400' text-anchor='start'>The two readings exchange order in two disjoint brackets.</text>
+<text x='105' y='198' fill='#bfd2e3' font-size='22' font-weight='700' text-anchor='start'>Δ(r) = P₁₀₅(r) − P₂₂(r)</text>
+<rect x='105' y='220' width='600' height='437' fill='#122b40' />
+<rect x='238' y='220' width='89' height='437' fill='#b98c53' opacity='.25'/>
+<rect x='638' y='220' width='45' height='437' fill='#5d83b9' opacity='.25'/>
+<path d='M105 258H705' stroke='#35536b' stroke-width='1' fill='none' />
+<text x='92' y='264' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='end'>+0.10</text>
+<path d='M105 357H705' stroke='#35536b' stroke-width='1' fill='none' />
+<text x='92' y='363' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='end'>+0.05</text>
+<path d='M105 457H705' stroke='#bfd2e3' stroke-width='1' fill='none' stroke-dasharray='5 4'/>
+<text x='92' y='463' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='end'>0</text>
+<path d='M105 556H705' stroke='#35536b' stroke-width='1' fill='none' />
+<text x='92' y='562' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='end'>−0.05</text>
+<path d='M105 656H705' stroke='#35536b' stroke-width='1' fill='none' />
+<text x='92' y='662' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='end'>−0.10</text>
+<path d='M105 220V657H705' stroke='#7791a4' stroke-width='1' fill='none' />
+<path d='M105 361L109 364L114 367L118 370L123 373L127 376L132 379L136 382L141 385L145 387L149 390L154 393L158 396L163 399L167 402L172 405L176 408L181 412L185 415L189 418L194 421L198 424L203 427L207 430L212 433L216 436L221 439L225 443L229 446L234 449L238 452L243 455L247 459L252 462L256 465L261 468L265 471L269 475L274 478L278 481L283 484L287 487L292 491L296 494L301 497L305 500L309 503L314 507L318 510L323 513L327 516L332 519L336 522L341 526L345 529L349 532L354 535L358 538L363 541L367 544L372 547L376 550L381 553L385 556L389 559L394 561L398 564L403 567L407 570L412 572L416 575L421 577L425 580L429 582L434 585L438 587L443 589L447 591L452 593L456 595L461 597L465 599L469 601L474 602L478 604L483 605L487 606L492 608L496 609L501 609L505 610L509 611L514 611L518 611L523 611L527 611L532 611L536 610L541 609L545 608L549 607L554 606L558 604L563 602L567 599L572 597L576 594L581 591L585 587L589 583L594 579L598 574L603 569L607 564L612 558L616 551L621 544L625 537L629 529L634 520L638 511L643 501L647 490L652 479L656 467L661 454L665 440L669 425L674 409L678 391L683 373L687 352L692 330L696 306L701 280L705 250' stroke='#74e6dc' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/>
+<path d='M105 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='105' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.85</text>
+<path d='M238 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='238' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.88</text>
+<path d='M327 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='327' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.90</text>
+<path d='M461 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='461' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.93</text>
+<path d='M549 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='549' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.95</text>
+<path d='M638 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='638' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.97</text>
+<path d='M683 657v8' stroke='#bfd2e3' stroke-width='1' fill='none' />
+<text x='683' y='693' fill='#bfd2e3' font-size='16' font-weight='400' text-anchor='middle'>0.98</text>
+<circle cx='238' cy='452' r='6' fill='#ffcc78' stroke='#0b1d31' stroke-width='2'/>
+<text x='238' y='434' fill='#ffcc78' font-size='23' font-weight='700' text-anchor='middle'>+</text>
+<circle cx='327' cy='516' r='6' fill='#ffcc78' stroke='#0b1d31' stroke-width='2'/>
+<text x='327' y='546' fill='#ffcc78' font-size='23' font-weight='700' text-anchor='middle'>−</text>
+<circle cx='638' cy='511' r='6' fill='#a4c6ff' stroke='#0b1d31' stroke-width='2'/>
+<text x='638' y='541' fill='#a4c6ff' font-size='23' font-weight='700' text-anchor='middle'>−</text>
+<circle cx='683' cy='373' r='6' fill='#a4c6ff' stroke='#0b1d31' stroke-width='2'/>
+<text x='666' y='355' fill='#a4c6ff' font-size='23' font-weight='700' text-anchor='middle'>+</text>
+<text x='705' y='731' fill='#bfd2e3' font-size='18' font-weight='700' text-anchor='end'>weight r</text>
+<path d='M48 768H712' stroke='#45647b' stroke-width='1' fill='none' />
+<rect x='48' y='804' width='15' height='15' fill='#ffcc78' rx='3'/>
+<text x='78' y='818' fill='#bfd2e3' font-size='20' font-weight='400' text-anchor='start'>First bracket</text>
+<rect x='284' y='804' width='15' height='15' fill='#a4c6ff' rx='3'/>
+<text x='314' y='818' fill='#bfd2e3' font-size='20' font-weight='400' text-anchor='start'>Second bracket</text>
+<text x='48' y='873' fill='#bfd2e3' font-size='20' font-weight='400' text-anchor='start'>Curve drawn from exact rational samples.</text>
+<text x='812' y='52' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>EXACT SIGN CERTIFICATES</text>
+<text x='812' y='100' fill='#193045' font-size='38' font-weight='700' text-anchor='start'>Two distinct ties</text>
+<text x='812' y='140' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>Each sign reversal yields an interior zero of Δ.</text>
+<rect x='812' y='192' width='736' height='166' fill='#f6f9fa' rx='8' stroke='#d7e4e8'/>
+<text x='839' y='239' fill='#006c65' font-size='25' font-weight='700' text-anchor='start'>M<tspan baseline-shift='sub' font-size='70%'>k</tspan>(r) = r<tspan baseline-shift='super' font-size='70%'>k</tspan> / (1 − r<tspan baseline-shift='super' font-size='70%'>k</tspan>)</text>
+<text x='839' y='285' fill='#193045' font-size='25' font-weight='400' text-anchor='start'>Δ(r) = M₂ + M₁₁ − M₂₂ − M₃ − M₅ − M₇</text>
+<text x='916' y='322' fill='#193045' font-size='25' font-weight='400' text-anchor='start'>+ M₁₅ + M₂₁ + M₃₅ − M₁₀₅</text>
+<rect x='812' y='399' width='354' height='241' fill='#fff4e6' rx='8'/>
+<text x='839' y='439' fill='#934c0b' font-size='17' font-weight='700' text-anchor='start'>FIRST CROSSING BRACKET</text>
+<text x='872' y='497' fill='#934c0b' font-size='37' font-weight='700' text-anchor='middle'>+</text>
+<text x='1106' y='497' fill='#934c0b' font-size='37' font-weight='700' text-anchor='middle'>−</text>
+<path d='M872 525H1106' stroke='#934c0b' stroke-width='2' fill='none' />
+<circle cx='872' cy='525' r='6' fill='#fff4e6' stroke='#934c0b' stroke-width='2'/>
+<circle cx='1106' cy='525' r='6' fill='#fff4e6' stroke='#934c0b' stroke-width='2'/>
+<text x='872' y='562' fill='#193045' font-size='21' font-weight='700' text-anchor='middle'>0.88</text>
+<text x='1106' y='562' fill='#193045' font-size='21' font-weight='700' text-anchor='middle'>0.90</text>
+<text x='989' y='610' fill='#193045' font-size='24' font-weight='700' text-anchor='middle'>∃ u ∈ (0.88, 0.90)</text>
+<rect x='1194' y='399' width='354' height='241' fill='#eaf1fc' rx='8'/>
+<text x='1221' y='439' fill='#345988' font-size='17' font-weight='700' text-anchor='start'>SECOND CROSSING BRACKET</text>
+<text x='1254' y='497' fill='#345988' font-size='37' font-weight='700' text-anchor='middle'>−</text>
+<text x='1488' y='497' fill='#345988' font-size='37' font-weight='700' text-anchor='middle'>+</text>
+<path d='M1254 525H1488' stroke='#345988' stroke-width='2' fill='none' />
+<circle cx='1254' cy='525' r='6' fill='#eaf1fc' stroke='#345988' stroke-width='2'/>
+<circle cx='1488' cy='525' r='6' fill='#eaf1fc' stroke='#345988' stroke-width='2'/>
+<text x='1254' y='562' fill='#193045' font-size='21' font-weight='700' text-anchor='middle'>0.97</text>
+<text x='1488' y='562' fill='#193045' font-size='21' font-weight='700' text-anchor='middle'>0.98</text>
+<text x='1371' y='610' fill='#193045' font-size='24' font-weight='700' text-anchor='middle'>∃ v ∈ (0.97, 0.98)</text>
+<path d='M812 690H1548' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='812' y='739' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>WHAT THE BRACKETS PROVE</text>
+<text x='812' y='794' fill='#193045' font-size='27' font-weight='700' text-anchor='start'>P₁₀₅(u) = P₂₂(u)    and    P₁₀₅(v) = P₂₂(v)</text>
+<text x='812' y='846' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>Both weights are algebraic irrational numbers.</text>
+</svg>

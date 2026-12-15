@@ -1218,7 +1218,8 @@ One exit from the two pentagons requires all eight sites on one
 side and admits no finite certificate on the other. For $D(x,y)>S$
 finite, **one site** suffices. In that case at least one endpoint
 lies outside both open disks at the optimal radius.
-[Sharp bounds](../TDCSG/Walls/FiniteCutUpper.lean)
+[Sharp bounds](../TDCSG/Walls/FiniteCutUpper.lean) ·
+[Pentagons and the first exit](figures/physics/fivefold-necklace-exit.svg)
 
 Three other examples show where the hypotheses matter.
 

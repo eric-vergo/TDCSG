@@ -1,0 +1,94 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='940' viewBox='0 0 1600 940' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>The fivefold necklace exit and its certificate</title>
+<desc id='desc'>Two pentagons share upper and lower corners and make the eight-site strict orbit. A clockwise left turn on the rim exits that orbit at exact price S. The source requires all eight sites to certify the lower bound. The target has a dense strict orbit. At larger prices a one-site certificate suffices for every pair.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6 -->
+<rect x='0' y='0' width='1600' height='940' fill='white' />
+<rect x='0' y='0' width='760' height='940' fill='#0b1d31' />
+<text x='48' y='52' fill='#74e6dc' font-size='17' font-weight='700' text-anchor='start'>FIVEFOLD DISK ROTATIONS</text>
+<text x='48' y='100' fill='white' font-size='38' font-weight='700' text-anchor='start'>The fivefold necklace</text>
+<text x='48' y='140' fill='#bfd2e3' font-size='21' font-weight='400' text-anchor='start'>The two pentagons share the side from −q to q.</text>
+<defs><marker id='exit-tip' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10Z' stroke='none' stroke-width='0' fill='#ffcc78' />
+</marker></defs>
+<defs><marker id='right-tip' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10Z' stroke='none' stroke-width='0' fill='#a4c6ff' />
+</marker></defs>
+<circle cx='283' cy='463' r='258' fill='#102940' stroke='#54748d' stroke-width='1.5'/>
+<circle cx='477' cy='463' r='258' fill='#182e43' opacity='.58'/>
+<circle cx='477' cy='463' r='258' fill='none' stroke='#537087' stroke-width='1.5'/>
+<path d='M27 463H733M380 202V723' stroke='#496177' stroke-width='1' fill='none' stroke-dasharray='4 6'/>
+<polygon points='380,393 380,533 246,577 163,463 246,349' stroke='#74e6dc' stroke-width='2' fill='#145057' fill-opacity='.75' stroke-linejoin='round'/>
+<polygon points='380,533 380,393 514,349 597,463 514,577' stroke='#a4c6ff' stroke-width='2' fill='#304964' fill-opacity='.75' stroke-linejoin='round'/>
+<path d='M380 393L380 533' stroke='#bfd2e3' stroke-width='2' fill='none' stroke-dasharray='3 6'/>
+<path d='M283 463L514 349M283 463L463 648' stroke='#8b7863' stroke-width='1' fill='none' stroke-dasharray='4 6'/>
+<path d='M380 393A120 120 0 0 1 507 347' stroke='#a4c6ff' stroke-width='2' fill='none' stroke-dasharray='4 5' marker-end='url(#right-tip)'/>
+<path d='M514 349A258 258 0 0 1 470 640' stroke='#ffcc78' stroke-width='3' fill='none' marker-end='url(#exit-tip)'/>
+<circle cx='380' cy='393' r='5' fill='white' />
+<circle cx='380' cy='533' r='5' fill='white' />
+<circle cx='246' cy='577' r='5' fill='#74e6dc' />
+<circle cx='163' cy='463' r='5' fill='#74e6dc' />
+<circle cx='246' cy='349' r='5' fill='#74e6dc' />
+<circle cx='514' cy='349' r='5' fill='#a4c6ff' />
+<circle cx='597' cy='463' r='5' fill='#a4c6ff' />
+<circle cx='514' cy='577' r='5' fill='#a4c6ff' />
+<circle cx='283' cy='463' r='3' fill='#bfd2e3' />
+<circle cx='477' cy='463' r='3' fill='#bfd2e3' />
+<text x='283' y='491' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>−1</text>
+<text x='477' y='491' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>+1</text>
+<text x='393' y='384' fill='white' font-size='20' font-weight='700' text-anchor='start'>q</text>
+<text x='368' y='560' fill='white' font-size='20' font-weight='700' text-anchor='end'>−q</text>
+<text x='428' y='330' fill='#a4c6ff' font-size='18' font-weight='700' text-anchor='middle'>Right turn B</text>
+<path d='M514 341l8 8l-8 8l-8 -8Z' stroke='none' stroke-width='0' fill='#ffcc78' />
+<path d='M522 344l28 -41h23' stroke='#ffcc78' stroke-width='1' fill='none' />
+<text x='581' y='308' fill='#ffcc78' font-size='20' font-weight='700' text-anchor='start'>Rim contact x</text>
+<text x='572' y='529' fill='#ffcc78' font-size='20' font-weight='700' text-anchor='start'>Left turn A</text>
+<circle cx='463' cy='648' r='7' fill='#0b1d31' stroke='#ffcc78' stroke-width='3'/>
+<path d='M470 652l21 28h19' stroke='#ffcc78' stroke-width='1' fill='none' />
+<text x='519' y='687' fill='#ffcc78' font-size='20' font-weight='700' text-anchor='start'>Exit z</text>
+<path d='M48 768H712' stroke='#45647b' stroke-width='1' fill='none' />
+<text x='48' y='815' fill='white' font-size='25' font-weight='700' text-anchor='start'>S = 2√(4 − √5)</text>
+<text x='303' y='815' fill='#bfd2e3' font-size='23' font-weight='400' text-anchor='start'>q = i tan(π/5)</text>
+<path d='M48 861h24' stroke='#74e6dc' stroke-width='3' fill='none' />
+<text x='83' y='868' fill='#bfd2e3' font-size='19' font-weight='400' text-anchor='start'>Left pentagon</text>
+<path d='M268 861h24' stroke='#a4c6ff' stroke-width='3' fill='none' />
+<text x='303' y='868' fill='#bfd2e3' font-size='19' font-weight='400' text-anchor='start'>Right pentagon</text>
+<circle cx='494' cy='861' r='5' fill='white' />
+<text x='508' y='868' fill='#bfd2e3' font-size='19' font-weight='400' text-anchor='start'>Shared corners</text>
+<text x='812' y='52' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>EXACT ENDPOINT PRICE</text>
+<text x='812' y='100' fill='#193045' font-size='38' font-weight='700' text-anchor='start'>One turn, eight sites</text>
+<text x='812' y='140' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>A closed left turn attains price S from x to z.</text>
+<defs><marker id='certificate-tip' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10Z' stroke='none' stroke-width='0' fill='#934c0b' />
+</marker></defs>
+<rect x='812' y='196' width='736' height='248' fill='#f6f9fa' rx='8' stroke='#d7e4e8'/>
+<text x='839' y='239' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>AT PRICE S</text>
+<circle cx='894' cy='318' r='7' fill='#006c65' />
+<circle cx='921' cy='318' r='7' fill='#006c65' />
+<circle cx='948' cy='318' r='7' fill='#006c65' />
+<circle cx='975' cy='318' r='7' fill='#006c65' />
+<circle cx='894' cy='345' r='7' fill='#006c65' />
+<circle cx='921' cy='345' r='7' fill='#006c65' />
+<circle cx='948' cy='345' r='7' fill='#006c65' />
+<circle cx='975' cy='345' r='7' fill='#006c65' />
+<path d='M1050 332H1324' stroke='#934c0b' stroke-width='2' fill='none' marker-end='url(#certificate-tip)'/>
+<path d='M1186 326l6 6l-6 6l-6 -6Z' stroke='none' stroke-width='0' fill='#934c0b' />
+<text x='1186' y='306' fill='#934c0b' font-size='20' font-weight='700' text-anchor='middle'>Closed rim turn A</text>
+<circle cx='1416' cy='332' r='31' fill='none' stroke='#86a1a6' stroke-width='1.4' stroke-dasharray='3 4'/>
+<circle cx='1416' cy='332' r='20' fill='none' stroke='#86a1a6' stroke-width='1.4' stroke-dasharray='3 4'/>
+<circle cx='1416' cy='332' r='7' fill='white' stroke='#934c0b' stroke-width='2'/>
+<text x='935' y='401' fill='#193045' font-size='20' font-weight='700' text-anchor='middle'>Source x</text>
+<text x='1416' y='401' fill='#193045' font-size='20' font-weight='700' text-anchor='middle'>Target z</text>
+<text x='812' y='499' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>FROM x</text>
+<text x='812' y='553' fill='#193045' font-size='41' font-weight='700' text-anchor='start'>8 sites</text>
+<text x='812' y='593' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>Every finite lower certificate contains</text>
+<text x='812' y='623' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>the entire strict orbit of x.</text>
+<path d='M1171 479V643' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='1201' y='499' fill='#934c0b' font-size='17' font-weight='700' text-anchor='start'>FROM z</text>
+<text x='1201' y='553' fill='#193045' font-size='31' font-weight='700' text-anchor='start'>No finite certificate</text>
+<text x='1201' y='593' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>The strict orbit from z is dense</text>
+<text x='1201' y='623' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>in the closed union.</text>
+<path d='M812 690H1548' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='812' y='736' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>UNIVERSAL BUDGET FOR PAIRS OF PRICE r</text>
+<text x='812' y='787' fill='#193045' font-size='24' font-weight='700' text-anchor='start'>r = S</text>
+<text x='962' y='787' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>8 sites always suffice, and some pair needs all 8.</text>
+<text x='812' y='841' fill='#193045' font-size='24' font-weight='700' text-anchor='start'>r &gt; S</text>
+<text x='962' y='841' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>1 site always suffices.</text>
+<text x='812' y='891' fill='#193045' font-size='19' font-weight='400' text-anchor='start'>The budget uses the cheaper of the two orientations.</text>
+</svg>

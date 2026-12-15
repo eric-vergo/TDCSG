@@ -798,7 +798,8 @@ chosen together. [Proof and precise quantifiers](proofs/holonomy-exceptional-rea
 For example, [levels 105 and 22](../scripts/ExceptionalReading.lean)
 give crossings in both $(0.88,0.90)$ and $(0.97,0.98)$. These are
 existence statements. The number of crossings within each interval
-remains undetermined here.
+remains undetermined by the sign checks alone.
+[Crossing diagram and exact signs](figures/physics/exceptional-crossings.svg)
 
 **What does a rational observation tell us about the modulus?** A prime $p$
 divides $N$ exactly when $χ(p)=0$. Thus the real reading determines

@@ -412,6 +412,28 @@ three changes in the [sets of possible words](../../proofs/smoothing-drift-bands
 leave the minimum sufficient duration unchanged. Open circles exclude
 an endpoint and filled circles include it.
 
+## 24. How many sites certify one turn?
+
+![Two pentagons and a rim exit beside the eight-site certificate](fivefold-necklace-exit.svg)
+
+The two shared corners leave eight sites. At $S=2\sqrt{4-\sqrt5}$
+a closed left turn reaches $z$ from $x$. To certify that no cheaper
+path exists, every finite barrier from $x$ must contain all eight
+sites. From $z$ no finite barrier suffices. At higher endpoint prices
+a single site always suffices in at least one orientation.
+[Sharp bounds](../../proofs/walls-finite-cut.md)
+
+## 25. Two crossings of the same pair of readings
+
+![Difference of principal readings at levels 105 and 22 beside exact signs](exceptional-crossings.svg)
+
+The principal reading $P_N(r)$ adds $r^k$ over positive integers $k$
+coprime to $N$. Inclusion and exclusion give the ten terms on the
+right. A separate exact sign change in each shaded interval gives at
+least two distinct weights where the levels tie. The curve on the left
+uses samples. The [existence proof](../../../scripts/ExceptionalReading.lean)
+uses rational endpoints and continuity.
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -585,4 +607,14 @@ to regenerate both figures. To compare the saved files byte for byte, run
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.TargetTree TDCSG.Smoothing.DriftBands
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/OpeningPlate.lean --check
+```
+
+For plates 24 and 25 the [generator](../../../scripts/SeparationPlate.lean)
+checks the eight positions, the rim exit, both budgets and the four
+signs. Use `--plate` to regenerate both figures, or compare them
+byte for byte with
+
+```sh
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.FiniteCut TDCSG.Continuation.ExceptionalReading
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/SeparationPlate.lean --check
 ```
