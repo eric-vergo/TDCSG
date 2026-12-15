@@ -429,10 +429,17 @@ with one. This is enough for density.
 
 **Distinct points on a single circle.** Suppose $f$ is continuous,
 injective at positive radii, and $f(r)$ is irrational for some $r>0$.
-Use the squared-radius logistic twist about one, with nonzero width
-and multiplier. From **any** finite list of distinct points on
-$|z|=r$, common forward words approximate every list of destinations.
-The target points may even coincide.
+Use the squared-radius logistic twist about one, with positive order
+$n$, nonzero width and nonzero multiplier. From **any** finite list
+of distinct points on $|z|=r$, common forward words approximate
+every list of destinations. The target points may even coincide.
+
+Under these hypotheses, distinctness is necessary as well as
+sufficient. Equal inputs stay equal. Two different inputs can
+get arbitrarily close to any one common target, but injectivity
+prevents an exact collision. The irrationality hypothesis also
+has content. For $f(r)=r$ the right centre $1$ stays fixed under
+both generators. [Lean checks](../scripts/BoundaryPolesReview.lean)
 
 Here the initial left turns all agree. After a common left rotation
 the right turns are proportional to reciprocals of

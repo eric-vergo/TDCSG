@@ -67,11 +67,13 @@ constant relation gives equal coefficients to these two points
 The useful consequence is freedom to rotate that pair in opposite
 directions about one, leaving the other points fixed. In general
 [`displace_of_local`](../../TDCSG/Smoothing/SigmoidPolesMotion.lean)
-takes a continuous family in a closed invariant set. A direction
-orthogonal to all integer relations holding on neighborhoods is
-available everywhere in the family. Baire and the torus criterion
-give the motion on a dense subset. Closedness supplies it even at
-points with additional relations.
+takes a continuous family of finite tuples parametrized by a Baire
+space, where countable intersections of dense open sets are dense.
+The family lies in a closed set preserved by a twist with continuous
+profile. A direction orthogonal to every integer relation holding
+on a neighbourhood is available throughout the family. The Baire
+property and the torus criterion give the motion on a dense subset.
+Closedness supplies it even at points with additional relations.
 
 1. Rotate the chosen antipodes to $ir,-ir$. Opposite right rotations
    produce conjugates $w,\bar w$ with $w$ on a circle about one of

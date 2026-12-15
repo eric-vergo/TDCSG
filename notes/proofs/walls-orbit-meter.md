@@ -44,8 +44,8 @@ extrema, including at the first radius for closed observations.
 [Radius recovery](../../TDCSG/Walls/OrbitMeter.lean)
 
 At the necklace radius $S$, both $K_r$ and $H_r$ reach the full
-closed disk union. Below $S$ the necklace point has a finite orbit
-and lies in the overlap, so both sets omit it. For $r\ge S$, the
+closed disk union. For $R\le r<S$ the necklace point has a finite
+orbit and lies in the overlap, so both sets omit it. For $r\ge S$, the
 full-union diameter is $2(r+1)$ and the width in the direction of
 $L$ is $2r+2|L(1)|$. The minimum width is $2r$ and occurs for the
 imaginary coordinate. The Hausdorff distance between any such pair
@@ -57,17 +57,27 @@ $\lVert z\rVert^2=3+4\varphi$ gives $\operatorname{diam} H_r>6$.
 [Full union and diameter witness](../../TDCSG/Walls/OrbitMeterWindow.lean),
 [Hausdorff equality](../../TDCSG/Walls/OrbitMeter.lean)
 
-A finite subcloud gives a lower radius bound. If its Hausdorff
-distance to the orbit is at most $\varepsilon$, applying the diameter
-inverse to the subcloud gives an estimate between $r-\varepsilon$ and
-$r$. For a shared noisy diameter reading, two compatible radii differ
-by at most half the sum of their diameter error bounds. Sample size
+A finite subcloud gives a lower radius bound. If it is nonempty
+and its Hausdorff distance to the orbit is at most $\varepsilon$,
+applying the diameter inverse to the subcloud gives an estimate
+between $r-\varepsilon$ and $r$. For a shared noisy diameter reading,
+two compatible radii differ by at most half the sum of their diameter
+error bounds. Sample size
 alone gives no covering error. The orbit of zero at $R$ is nested
 in its orbit at every greater radius, so arbitrarily large finite
 subclouds can be compatible with both. Even the full eight-site
 necklace orbit can occur at different radii when infinitude is dropped.
 [Observation bounds](../../TDCSG/Walls/OrbitMeter.lean),
 [downstream checks](../../scripts/OrbitMeter.lean)
+
+An observation of the entire infinite orbit with **any finite
+set deleted** still determines $r$ by either the diameter or a
+fixed unit width, even at $R$. This allows the reading to change
+under deletion. Above $R$ the surviving closure still contains
+$H_r$. At $R$ use the lower bound on all candidate radii.
+Fixing the projection matters. For $r\ge S$ the horizontal width
+at $r$ and the vertical width at $r+1$ coincide even for seed zero.
+[Independent checks](../../scripts/BoundaryPolesReview.lean)
 
 The coverage result takes a Hausdorff error as input. A uniform bound on
 the number of turns needed to obtain such coverage would require a
