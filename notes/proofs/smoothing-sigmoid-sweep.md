@@ -99,8 +99,10 @@ speed condition. The axiom checks report `propext`, `Classical.choice` and
 `Quot.sound`. [Lean checks](../../scripts/SigmoidSweep.lean)
 
 The local identity and coordinate-release theorems require no arithmetic
-access hypothesis. The joint-density theorem uses `IrrationalAccess`. The
-arithmetic question for unrestricted widths concerns the one-point orbit.
-An elementary six-exponentials irrationality argument is relevant to that
-question. Meromorphic identifiability results for affine inputs to tanh
+access hypothesis. The joint-density theorem uses `IrrationalAccess`.
+[An eight-reading test](smoothing-sigmoid-access.md) establishes this
+condition when the left turns have magnitude strictly between zero
+and half a turn at positive radii, $|s|=1$ and $n\ge2$. It works for
+every nonzero width by real six-exponentials irrationality.
+Meromorphic identifiability results for affine inputs to tanh
 provide related background for the local identity. [Waldschmidt](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SixExponentialsIrrationality.pdf) · [Vlačić and Bölcskei](https://arxiv.org/abs/2006.11727)

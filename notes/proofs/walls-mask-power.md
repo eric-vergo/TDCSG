@@ -83,13 +83,18 @@ $K>0$, [lower](../../TDCSG/Walls/MaskPowerLower.lean) constructs a finite
 input with $|c(0)|^p>K\varepsilon$. The same fixed mask works after
 normalizing its largest weight to one by `normalized_lower` in the controls.
 
-The optimal natural exponent for general $m\ge3$ remains between $m$
-and $2^{m-1}$. [Lawton, Theorem 1, equation (3)](https://arxiv.org/pdf/1904.09373)
-bounds the mean measure of small values of a trigonometric polynomial
-with $m$ frequencies by a constant times the threshold to power
-$1/(m-1)$ after normalization. A separate argument transferring that
-distribution estimate to coefficient recovery could improve the upper
-bound for larger masks. The Lean proofs above use no such result.
+For general $m\ge3$ these proofs leave a gap between $m$ and $2^{m-1}$.
+One possible approach uses the [Turán–Nazarov inequality](https://www.mathnet.ru/eng/aa397)
+in the form of [Bownik and Speegle, Theorem 2.1](https://arxiv.org/pdf/1206.1657#page=3).
+For a trigonometric sum $f$ with $m$ distinct real frequencies,
+apply it on $I=[-L,L]$ with $E=\{x\in I:|f(x)|<u\}$. It gives
+$|E|/|I|\le A(u/\sup_I|f|)^{1/(m-1)}$ with an absolute constant
+$A$. As $L$ increases, averaging against any one frequency shows
+that the limiting supremum dominates the modulus of its coefficient.
+Compare the estimate in [Lawton, equation (3)](https://arxiv.org/pdf/1904.09373#page=1).
+Transferring this distribution estimate to a sharp bound for the
+mask requires a further inverse estimate. The Lean proofs above use
+neither external result.
 
 ## Fivefold observations
 
