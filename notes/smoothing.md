@@ -268,6 +268,8 @@ the edge and a point in the adjacent open interval.
 
 ### A sharp change at exact resonance
 
+![Order-six phase intervals and the separating lengths for orders three and six](figures/physics/drift-bands.svg)
+
 Keep one unknown deletion and up to three substitutions per candidate.
 Over **all real drifts** $|\delta|\le1/10$, the [sharp duration theorem](proofs/smoothing-drift-bands.md)
 gives ten intervals of constant nominal length, counting the isolated

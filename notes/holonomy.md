@@ -775,6 +775,25 @@ choice of complex conjugation. Its competitor can have any positive
 modulus. This is an ordinary generating function. The modulus itself
 can be ambiguous, as the [order-five row at levels 11 and 121](../scripts/OddTrace.lean)
 shows. Conjugation preserves the reading at every real argument.
+The [independent tests](proofs/referee-report-full-trace.md) include
+different moduli, conjugate rows and characters of unequal orders.
+
+**What does the observation tell us about the modulus?** A prime $p$
+divides $N$ exactly when $χ(p)=0$. Thus the real reading determines
+the set of prime divisors of $N$. Conversely, if two levels have the
+same prime divisors, their principal characters have identical rows.
+So the statistics of the level that can be recovered for every input
+character are exactly those depending only on its prime divisors.
+[Level criterion](../TDCSG/Continuation/OpeningSynthesis.lean)
+
+For example, choose the level to be the least common multiple of two
+disk orders greater than one. The reading then detects whether the
+golden mechanical sequence admits spellings of arbitrarily high
+minimum cost with two consecutive forced contacts. This uses the
+[contact theorem](proofs/critical-sturmian-two-rims.md) and the test
+$χ(5)=0$. The choice of level is part of the experiment. Principal
+characters of levels 5 and 25 agree, although the two cyclotomic
+fields have different degrees.
 
 The [carry proof](proofs/holonomy-real-thermal.md) handles reduced
 denominators at least three. One half is the difficult case. Integer

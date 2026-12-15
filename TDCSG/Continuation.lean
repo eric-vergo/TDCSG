@@ -80,6 +80,7 @@ public import TDCSG.Continuation.MultiplicativeSpectrumChord
 public import TDCSG.Continuation.NaturalBoundary
 public import TDCSG.Continuation.NormalForm
 public import TDCSG.Continuation.OddTrace
+public import TDCSG.Continuation.OpeningSynthesis
 public import TDCSG.Continuation.Parameter
 public import TDCSG.Continuation.ParameterDisks
 public import TDCSG.Continuation.ParameterGerm

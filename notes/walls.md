@@ -1118,6 +1118,8 @@ arrival. One of the missing targets supplies a sharp test of that distinction.
 
 ### One opening changes forty sites into an infinite orbit
 
+![A tree of 312 targets and the unique opening on the forty-site orbit](figures/physics/fivefold-opening.svg)
+
 Take the prescribed vertex with chart address $(-3,6,8,4)$, in the
 basis $1,\zeta,\zeta^2,\zeta^3$. Write $y$ for its point in the disk
 plane. The [contact theorem](proofs/walls-pin-germ.md) gives the exact

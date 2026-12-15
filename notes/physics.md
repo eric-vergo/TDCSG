@@ -26,6 +26,7 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[What a disk record determines](proofs/opening-synthesis.md) ·
 [What the order of observations reveals](proofs/observation-synthesis.md) ·
 [Which records can two disk words carry?](proofs/transport-synthesis.md) ·
 [Spin signs at a single shared site](proofs/physics-hinge-spin.md) ·

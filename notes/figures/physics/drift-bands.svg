@@ -1,0 +1,261 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='940' viewBox='0 0 1600 940' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Drift cutoff bands and complete word sets</title>
+<desc id='desc'>The order-six hit intervals at two positive drifts, with an enlarged view of their contact at ticks zero and 37. For the order-3 and order-6 comparison with one lost reading and three substitutions per candidate, the first separating lengths make ten bands, including the singleton zero. The two uncorrupted word sets through forty ticks have thirteen classes, with three additional cuts shown in gold.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.2 Sol -->
+<rect x='0' y='0' width='1600' height='940' fill='white' />
+<rect x='0' y='0' width='760' height='940' fill='#0b1d31' />
+<text x='48' y='52' fill='#74e6dc' font-size='17' font-weight='700' text-anchor='start'>CALIBRATED SMOOTH PAIR   /   ORDER 6</text>
+<text x='48' y='100' fill='white' font-size='38' font-weight='700' text-anchor='start'>Two ticks that can touch</text>
+<text x='48' y='140' fill='#bfd2e3' font-size='21' font-weight='400' text-anchor='start'>Each column shows the starting phases that give a hit.</text>
+<text x='48' y='197' fill='white' font-size='24' font-weight='700' text-anchor='start'>δ = 1/50</text>
+<text x='714' y='197' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='end'>Starting phase x</text>
+<rect x='82' y='225' width='636' height='168' fill='#132b40' rx='4'/>
+<path d='M82 393H718' stroke='#39566b' stroke-width='1' fill='none' />
+<text x='69' y='399' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='end'>0</text>
+<path d='M82 309H718' stroke='#39566b' stroke-width='1' fill='none' />
+<text x='69' y='315' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='end'>4</text>
+<path d='M82 225H718' stroke='#39566b' stroke-width='1' fill='none' />
+<text x='69' y='231' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='end'>8</text>
+<rect x='82' y='225' width='12' height='168' fill='#3d3840' />
+<rect x='84' y='333' width='8' height='60' fill='#ffcc78' rx='2'/>
+<rect x='84' y='225' width='8' height='1' fill='#ffcc78' rx='2'/>
+<rect x='100' y='354' width='8' height='39' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='100' y='225' width='8' height='21' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='116' y='375' width='8' height='18' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='116' y='225' width='8' height='42' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='132' y='228' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='148' y='249' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='164' y='270' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='180' y='291' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='196' y='312' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='212' y='333' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='212' y='225' width='8' height='1' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='228' y='354' width='8' height='39' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='228' y='225' width='8' height='21' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='244' y='375' width='8' height='18' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='244' y='225' width='8' height='43' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='260' y='228' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='276' y='249' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='292' y='270' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='308' y='291' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='324' y='312' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='340' y='333' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='340' y='225' width='8' height='1' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='356' y='354' width='8' height='39' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='356' y='225' width='8' height='22' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='372' y='375' width='8' height='18' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='372' y='225' width='8' height='43' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='388' y='229' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='404' y='250' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='420' y='271' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='436' y='292' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='452' y='313' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='468' y='334' width='8' height='59' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='468' y='225' width='8' height='1' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='484' y='355' width='8' height='38' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='484' y='225' width='8' height='22' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='500' y='376' width='8' height='17' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='500' y='225' width='8' height='43' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='516' y='229' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='532' y='250' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='548' y='271' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='564' y='292' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='580' y='313' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='596' y='334' width='8' height='59' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='596' y='225' width='8' height='2' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='612' y='355' width='8' height='38' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='612' y='225' width='8' height='23' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='628' y='376' width='8' height='17' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='628' y='225' width='8' height='44' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='644' y='229' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='660' y='250' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='674' y='225' width='12' height='168' fill='#3d3840' />
+<rect x='676' y='271' width='8' height='61' fill='#ffcc78' rx='2'/>
+<rect x='692' y='293' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='708' y='314' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<text x='88' y='418' fill='#ffcc78' font-size='17' font-weight='700' text-anchor='middle'>0</text>
+<text x='216' y='418' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>8</text>
+<text x='344' y='418' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>16</text>
+<text x='472' y='418' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>24</text>
+<text x='600' y='418' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>32</text>
+<text x='680' y='418' fill='#ffcc78' font-size='17' font-weight='700' text-anchor='middle'>37</text>
+<text x='48' y='469' fill='white' font-size='24' font-weight='700' text-anchor='start'>δ = 24/925</text>
+<text x='714' y='469' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='end'>Starting phase x</text>
+<rect x='82' y='496' width='636' height='168' fill='#132b40' rx='4'/>
+<path d='M82 664H718' stroke='#39566b' stroke-width='1' fill='none' />
+<text x='69' y='670' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='end'>0</text>
+<path d='M82 580H718' stroke='#39566b' stroke-width='1' fill='none' />
+<text x='69' y='586' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='end'>4</text>
+<path d='M82 496H718' stroke='#39566b' stroke-width='1' fill='none' />
+<text x='69' y='502' fill='#bfd2e3' font-size='17' font-weight='400' text-anchor='end'>8</text>
+<rect x='82' y='496' width='12' height='168' fill='#3d3840' />
+<rect x='84' y='604' width='8' height='60' fill='#ffcc78' rx='2'/>
+<rect x='84' y='496' width='8' height='1' fill='#ffcc78' rx='2'/>
+<rect x='100' y='625' width='8' height='39' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='100' y='496' width='8' height='21' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='116' y='646' width='8' height='18' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='116' y='496' width='8' height='42' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='132' y='499' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='148' y='520' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='164' y='541' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='180' y='562' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='196' y='583' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='212' y='604' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='212' y='496' width='8' height='1' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='228' y='625' width='8' height='39' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='228' y='496' width='8' height='22' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='244' y='646' width='8' height='18' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='244' y='496' width='8' height='43' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='260' y='499' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='276' y='520' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='292' y='541' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='308' y='562' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='324' y='584' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='340' y='605' width='8' height='59' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='340' y='496' width='8' height='1' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='356' y='626' width='8' height='38' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='356' y='496' width='8' height='22' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='372' y='647' width='8' height='17' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='372' y='496' width='8' height='43' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='388' y='500' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='404' y='521' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='420' y='542' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='436' y='563' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='452' y='584' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='468' y='605' width='8' height='59' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='468' y='496' width='8' height='2' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='484' y='626' width='8' height='38' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='484' y='496' width='8' height='23' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='500' y='647' width='8' height='17' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='500' y='496' width='8' height='44' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='516' y='500' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='532' y='521' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='548' y='542' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='564' y='564' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='580' y='585' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='596' y='606' width='8' height='58' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='596' y='496' width='8' height='2' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='612' y='627' width='8' height='37' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='612' y='496' width='8' height='23' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='628' y='648' width='8' height='16' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='628' y='496' width='8' height='44' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='644' y='501' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='660' y='522' width='8' height='60' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='674' y='496' width='12' height='168' fill='#3d3840' />
+<rect x='676' y='543' width='8' height='61' fill='#ffcc78' rx='2'/>
+<rect x='692' y='564' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<rect x='708' y='585' width='8' height='61' fill='#74e6dc' rx='2' opacity='.77'/>
+<text x='88' y='689' fill='#ffcc78' font-size='17' font-weight='700' text-anchor='middle'>0</text>
+<text x='216' y='689' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>8</text>
+<text x='344' y='689' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>16</text>
+<text x='472' y='689' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>24</text>
+<text x='600' y='689' fill='#bfd2e3' font-size='17' font-weight='700' text-anchor='middle'>32</text>
+<text x='680' y='689' fill='#ffcc78' font-size='17' font-weight='700' text-anchor='middle'>37</text>
+<text x='714' y='723' fill='#bfd2e3' font-size='18' font-weight='400' text-anchor='end'>Original tick index</text>
+<path d='M48 748H712' stroke='#45647b' stroke-width='1' fill='none' />
+<text x='48' y='785' fill='white' font-size='21' font-weight='700' text-anchor='start'>Phase detail near x = 72/25</text>
+<text x='206' y='814' fill='#ffcc78' font-size='17' font-weight='700' text-anchor='start'>Tick 0</text>
+<text x='610' y='814' fill='#ffcc78' font-size='17' font-weight='700' text-anchor='end'>Tick 37</text>
+<path d='M206 834H391 M493 846H610' stroke='#ffcc78' stroke-width='3' fill='none' />
+<circle cx='391' cy='834' r='4' fill='#ffcc78' />
+<circle cx='493' cy='846' r='4' fill='#ffcc78' />
+<path d='M391 834V846 M493 834V846' stroke='#ffcc78' stroke-width='1' fill='none' />
+<text x='48' y='847' fill='#bfd2e3' font-size='18' font-weight='700' text-anchor='start'>At 1/50</text>
+<text x='627' y='847' fill='#ffcc78' font-size='18' font-weight='700' text-anchor='start'>Gap</text>
+<path d='M206 887H391 M391 899H610' stroke='#ffcc78' stroke-width='3' fill='none' />
+<circle cx='391' cy='887' r='4' fill='#ffcc78' />
+<circle cx='391' cy='899' r='4' fill='#ffcc78' />
+<path d='M391 887V899 M391 887V899' stroke='#ffcc78' stroke-width='1' fill='none' />
+<text x='48' y='900' fill='#bfd2e3' font-size='18' font-weight='700' text-anchor='start'>At 24/925</text>
+<text x='627' y='900' fill='#ffcc78' font-size='18' font-weight='700' text-anchor='start'>Touch</text>
+<text x='812' y='52' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>ORDERS 3 AND 6   /   ONE LOST READING EACH</text>
+<text x='812' y='100' fill='#193045' font-size='38' font-weight='700' text-anchor='start'>Ten cutoff bands</text>
+<text x='812' y='140' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>With independent starting phases and three substitutions per candidate.</text>
+<text x='813' y='190' fill='#193045' font-size='21' font-weight='700' text-anchor='start'>First separating length (scheduled ticks)</text>
+<circle cx='1296' cy='183' r='4' fill='#006c65' />
+<text x='1307' y='189' fill='#193045' font-size='17' font-weight='400' text-anchor='start'>Included</text>
+<circle cx='1412' cy='183' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<text x='1423' y='189' fill='#193045' font-size='17' font-weight='400' text-anchor='start'>Excluded</text>
+<path d='M860 439H1532' stroke='#d8e2e8' stroke-width='1' fill='none' />
+<text x='843' y='445' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>30</text>
+<path d='M860 397H1532' stroke='#d8e2e8' stroke-width='1' fill='none' />
+<text x='843' y='403' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>32</text>
+<path d='M860 355H1532' stroke='#d8e2e8' stroke-width='1' fill='none' />
+<text x='843' y='361' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>34</text>
+<path d='M860 313H1532' stroke='#d8e2e8' stroke-width='1' fill='none' />
+<text x='843' y='319' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>36</text>
+<path d='M860 271H1532' stroke='#d8e2e8' stroke-width='1' fill='none' />
+<text x='843' y='277' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>38</text>
+<path d='M860 229H1532' stroke='#d8e2e8' stroke-width='1' fill='none' />
+<text x='843' y='235' fill='#193045' font-size='17' font-weight='400' text-anchor='end'>40</text>
+<path d='M860 443v7' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='860' y='477' fill='#193045' font-size='17' font-weight='400' text-anchor='middle'>−0.10</text>
+<path d='M1028 443v7' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='1028' y='477' fill='#193045' font-size='17' font-weight='400' text-anchor='middle'>−0.05</text>
+<path d='M1196 443v7' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='1196' y='477' fill='#193045' font-size='17' font-weight='400' text-anchor='middle'>0</text>
+<path d='M1364 443v7' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='1364' y='477' fill='#193045' font-size='17' font-weight='400' text-anchor='middle'>0.05</text>
+<path d='M1532 443v7' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='1532' y='477' fill='#193045' font-size='17' font-weight='400' text-anchor='middle'>0.10</text>
+<text x='1576' y='477' fill='#193045' font-size='18' font-weight='700' text-anchor='end'>δ</text>
+<path d='M860 439H903' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='860' cy='439' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<circle cx='903' cy='439' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<path d='M903 376H1026' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='903' cy='376' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<circle cx='1026' cy='376' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<path d='M1026 292H1077' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1026' cy='292' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<circle cx='1077' cy='292' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<path d='M1077 271H1104' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1077' cy='271' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<circle cx='1104' cy='271' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<path d='M1104 229H1196' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1104' cy='229' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<circle cx='1196' cy='229' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<path d='M1196 250H1307' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1196' cy='250' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<circle cx='1307' cy='250' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<path d='M1307 292H1350' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1307' cy='292' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<circle cx='1350' cy='292' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<path d='M1350 355H1444' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1350' cy='355' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<circle cx='1444' cy='355' r='4' fill='white' stroke='#006c65' stroke-width='2'/>
+<path d='M1444 418H1532' stroke='#006c65' stroke-width='4' fill='none' />
+<circle cx='1444' cy='418' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<circle cx='1532' cy='418' r='4' fill='#006c65' stroke='#006c65' stroke-width='2'/>
+<path d='M1196 286l6 6l-6 6l-6 -6Z' stroke='none' stroke-width='0' fill='#006c65' />
+<path d='M1204 292h26l15 13h14' stroke='#006c65' stroke-width='1' fill='none' />
+<text x='1268' y='311' fill='#006c65' font-size='17' font-weight='700' text-anchor='start'>δ = 0 only</text>
+<text x='812' y='532' fill='#193045' font-size='22' font-weight='700' text-anchor='start'>Full word sets through 40 ticks</text>
+<rect x='861' y='551' width='31' height='19' fill='#b2d5d2' />
+<rect x='894' y='551' width='8' height='19' fill='#dbe9ec' />
+<rect x='904' y='551' width='121' height='19' fill='#b2d5d2' />
+<rect x='1027' y='551' width='49' height='19' fill='#dbe9ec' />
+<rect x='1078' y='551' width='25' height='19' fill='#b2d5d2' />
+<rect x='1105' y='551' width='90' height='19' fill='#dbe9ec' />
+<rect x='1197' y='551' width='85' height='19' fill='#b2d5d2' />
+<rect x='1284' y='551' width='22' height='19' fill='#dbe9ec' />
+<rect x='1308' y='551' width='41' height='19' fill='#b2d5d2' />
+<rect x='1351' y='551' width='92' height='19' fill='#dbe9ec' />
+<rect x='1445' y='551' width='70' height='19' fill='#b2d5d2' />
+<rect x='1517' y='551' width='14' height='19' fill='#dbe9ec' />
+<path d='M1196 549v23' stroke='#006c65' stroke-width='2' fill='none' />
+<path d='M1196 555l5 5l-5 5l-5 -5Z' stroke='none' stroke-width='0' fill='#006c65' />
+<path d='M893 548v35L862 594' stroke='#934c0b' stroke-width='2' fill='none' />
+<text x='862' y='614' fill='#934c0b' font-size='18' font-weight='700' text-anchor='middle'>−88/975</text>
+<path d='M1283 548v35L1299 594' stroke='#934c0b' stroke-width='2' fill='none' />
+<text x='1299' y='614' fill='#934c0b' font-size='18' font-weight='700' text-anchor='middle'>24/925</text>
+<path d='M1516 548v35L1529 594' stroke='#934c0b' stroke-width='2' fill='none' />
+<text x='1529' y='614' fill='#934c0b' font-size='18' font-weight='700' text-anchor='middle'>88/925</text>
+<text x='812' y='650' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>13 word-set classes at length 40. The gold cuts leave the cutoff unchanged.</text>
+<path d='M812 691H1548' stroke='#b8cbd5' stroke-width='1' fill='none' />
+<text x='812' y='736' fill='#006c65' font-size='21' font-weight='700' text-anchor='start'>At zero drift</text>
+<text x='1024' y='736' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>40 just below, 37 at zero, 39 just above.</text>
+<text x='812' y='788' fill='#934c0b' font-size='21' font-weight='700' text-anchor='start'>At δ = 24/925</text>
+<text x='1024' y='788' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>Order 6 can first record hits together</text>
+<text x='1024' y='819' fill='#193045' font-size='21' font-weight='400' text-anchor='start'>at original ticks 0 and 37. The cutoff stays 39.</text>
+<text x='812' y='891' fill='#193045' font-size='20' font-weight='400' text-anchor='start'>Length 38 first distinguishes δ = 1/50 from δ = 24/925.</text>
+</svg>

@@ -1,4 +1,4 @@
-# Disk orbits in twenty-one paired plates
+# Disk orbits in paired plates
 
 Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../../LICENSE)
 
@@ -389,6 +389,29 @@ repeated bare words, some split into different inputs by an announcement.
 [Proof and exact crop data](../../proofs/physics-loss-circulation.md) ·
 [Independent review](../../proofs/referee-report-thermal-loss.md)
 
+## 22. One shared radius and a single opening
+
+![The 312 marked targets and the first escape from a forty-site orbit](fivefold-opening.svg)
+
+The dark field draws one segment per link in a rooted tree. Each
+segment represents a [checked word of up to twelve turns](../../proofs/walls-target-tree.md).
+The intermediate points can lie far from that segment. On the right,
+begin at the highlighted pin and exclude boundary contacts. Exactly
+forty sites are accessible. Including the unique contact on the left
+rim lets the seventh turn of a [103-turn route](../../proofs/walls-pin-germ.md)
+leave the finite set.
+
+## 23. A change the duration misses
+
+![A pair of phase intervals first meeting at one point and the ten duration bands](drift-bands.svg)
+
+In the left panel a column shows the starting phases that give a hit
+at its tick. The highlighted intervals for ticks 0 and 37 first touch
+at drift $24/925$. The closed test includes that phase. On the right,
+three changes in the [sets of possible words](../../proofs/smoothing-drift-bands.md)
+leave the minimum sufficient duration unchanged. Open circles exclude
+an endpoint and filled circles include it.
+
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
@@ -553,4 +576,13 @@ data and exact bytes with
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.LossCirculationData TDCSG.Physics.PairedLoss TDCSG.Smoothing.RegisteredPeriod
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ObservationPlate.lean --check
+```
+
+For plates 22 and 23 the [generator](../../../scripts/OpeningPlate.lean)
+checks the strict sites and selected clock comparisons. Use `--plate`
+to regenerate both figures. To compare the saved files byte for byte, run
+
+```sh
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.TargetTree TDCSG.Smoothing.DriftBands
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/OpeningPlate.lean --check
 ```

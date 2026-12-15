@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Sol
+Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 module
 
@@ -25,7 +25,8 @@ def targetMove (l : Letter) (q : Cyc) : Cyc :=
 def targetActive (l : Letter) (q : Cyc) : Bool :=
   memCheckAt 14753 (-9114) origin (q - q.mulZeta - center l)
 
-private theorem physical_targetMove (l : Letter) (q : Cyc) :
+/-- In physical coordinates the chart step is the unrestricted signed rotation. -/
+theorem physical_targetMove (l : Letter) (q : Cyc) :
     physical (targetMove l q) = l.glob 5 (physical q) := by
   have hl : embed left = (-1 : ℂ) := by simp [embed, left]
   have hr : embed right = (1 : ℂ) := by simp [embed, right]
@@ -38,7 +39,8 @@ private theorem physical_targetMove (l : Letter) (q : Cyc) :
   · linear_combination zeta_pow_five
   · ring
 
-private theorem targetActive_sound {l : Letter} {q : Cyc} (h : targetActive l q) :
+/-- Passing the chart test puts the physical point in the closed disk. -/
+theorem targetActive_sound {l : Letter} {q : Cyc} (h : targetActive l q) :
     physical q ∈ closedBall l.center R := by
   have h₀ : embed origin = 0 := by simp [origin, embed]
   have hm := mem_closedBall_of_memCheckAt h le_rfl
