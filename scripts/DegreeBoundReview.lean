@@ -81,8 +81,21 @@ theorem ties_of_bounded_degree [NeZero n] [NeZero m]
   obtain ⟨hf, ht⟩ := finite_ties h
   exact ⟨hf, ht.trans_le (by linarith [bound hn, bound hm])⟩
 
+/-- The coefficient of `t^j` contributed by level `n` with the other period `m`.
+The comparison uses the substitution `r = 1 / (1 + t)` and exponent `n + m - 1`. -/
+def transformedTerm (n m j : ℕ) : ℤ :=
+  ((List.range n).map fun i ↦ if (i + 1).Coprime n then
+    (Nat.fast_choose (n + m - 1 - i) j : ℤ) - Nat.fast_choose (n - 1 - i) j else 0).sum
+
+/-- Exact ascending signs of the transformed comparison for the equal-degree pair. -/
+theorem transformed_signs :
+    (List.range 209).map (fun j ↦ (transformedTerm 105 104 j - transformedTerm 104 105 j).sign) =
+      [0] ++ List.replicate 31 (-1) ++ List.replicate 176 1 ++ [0] := by
+  decide +kernel
+
 #print axioms level_dvd_factorial
 #print axioms level_le_two_mul_sq
 #print axioms ties_of_bounded_degree
+#print axioms transformed_signs
 
 end TDCSG.Continuation.DegreeBoundReview
