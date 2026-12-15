@@ -10,6 +10,7 @@ public import TDCSG.Smoothing.DeletedResonance
 public import TDCSG.Smoothing.DetunedLoss
 public import TDCSG.Smoothing.DriftBands
 public import TDCSG.Smoothing.DriftIndices
+public import TDCSG.Smoothing.DriftSurvivors
 public import TDCSG.Smoothing.DriftWindowSharp
 public import TDCSG.Smoothing.EdgeRecovery
 public import TDCSG.Smoothing.EscapeProfiles

@@ -81,7 +81,9 @@ private theorem sign_bits (hδ : |δ| ≤ 1 / 10) (x : ℝ)
     gate (by linarith) (by linarith)]
   exact ⟨Iff.rfl, Iff.rfl⟩
 
-private theorem direction (hδ : |δ| ≤ 1 / 10) (b : Bool) :
+/-- The short-clock triple at ticks zero, one and four determines the drift sign
+when the first bit is a hit and the last is a miss. -/
+theorem direction (hδ : |δ| ≤ 1 / 10) (b : Bool) :
     (∃ x, signal (9 / 25) x δ 4 0 = true ∧ signal (9 / 25) x δ 4 1 = b ∧
       signal (9 / 25) x δ 4 4 ≠ true) ↔ if b then δ < 0 else 0 < δ := by
   have hh := abs_le.mp hδ

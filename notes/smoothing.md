@@ -290,6 +290,15 @@ applies to every window through length 40. At length 40 the two sets
 of possible words together distinguish thirteen classes of drift,
 while the duration takes eight distinct values.
 
+All thirteen distinctions survive one unknown deletion. More
+precisely, take all possible phases on each clock and all possible
+choices of the lost tick. The two sets of 39-bit records determine
+exactly the same drift class as the two sets of intact 40-bit
+records. A single observed record can fit more than one class.
+The [proof](proofs/smoothing-drift-survivors.md) uses gaps between
+hits to constrain the missing position. For example, two hits two
+places apart on the short clock force the loss between them.
+
 ### Equal periods can hide the rotation order
 
 At drift $8/175$ both signals have least period 175 for **every**

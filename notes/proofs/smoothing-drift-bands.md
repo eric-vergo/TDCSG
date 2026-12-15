@@ -82,6 +82,9 @@ The extra three cuts $-88/975$, $24/925$ and $88/925$ leave the
 separation threshold unchanged. For example, the long words at
 $1/50$ and $24/925$ agree through 37 ticks. At length 38 only the
 latter allows simultaneous hits at 0 and 37. Both thresholds are 39.
+The [one-deletion theorem](smoothing-drift-survivors.md) shows the
+same 13 classes can be recovered from the two sets of 39-bit
+survivors.
 
 ## Replay
 
@@ -93,7 +96,7 @@ LEAN_NUM_THREADS=2 lake env lean --run scripts/DriftBands.lean
 [The script](../../scripts/DriftBands.lean) checks all event values,
 the two range endpoints and each intervening midpoint. It prints
 survivor and original tick labels for the last collisions at
-$\pm1/50$. The 20 public theorem checks across the five modules use
+$\pm1/50$. The public theorem checks across the five modules use
 only `propext`, `Classical.choice` and `Quot.sound`.
 
 For related questions see Frid and Jamet on
