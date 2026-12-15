@@ -40,6 +40,8 @@ public import TDCSG.CriticalRadius.CountClasses
 public import TDCSG.CriticalRadius.CountMinimal
 public import TDCSG.CriticalRadius.CrossingAngle
 public import TDCSG.CriticalRadius.CrossingHeightPair
+public import TDCSG.CriticalRadius.CubicRankCritical
+public import TDCSG.CriticalRadius.CubicRankExample
 public import TDCSG.CriticalRadius.CutPath
 public import TDCSG.CriticalRadius.CutWindow
 public import TDCSG.CriticalRadius.CyclotomicModel

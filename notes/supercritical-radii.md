@@ -829,11 +829,34 @@ in the integer span. [Rounding the coefficients](../TDCSG/CriticalRadius/Quartic
 along straight segments keeps every partial sum near the starting
 point, even when $i,j$ are large.
 
-At seven, [the same construction](../TDCSG/CriticalRadius/QuarticTracks.lean)
-would work if the shifts below every positive cutoff at one
-critical seed had rational rank at least five. A line over the
-real cubic field in each span also suffices. Both tests remain
-open at the sevenfold threshold.
+### What could fail at orders seven, nine, fourteen and eighteen?
+
+At these orders the rotation field $K$ has degree six and its real
+part $F$ has degree three. Fix an irrational $a\in F$ and a set $S$
+of cyclotomic integers. There is a [sharp test](proofs/critical-cubic-rank.md)
+for arbitrarily small nonzero shifts $h$ with both $h$ and $ah$
+in the integer span of $S$. The rational span of $S$ must contain
+$xF$ for some $x\ne0$, and that condition suffices. A single slope
+thus tests every irrational slope in $F$.
+
+Apply the test to differences of reachable frames with equal
+linear part. Suppose the first radius is nonalgebraic. At every
+infinite critical seed, at every positive cutoff, the rational
+span already contains a nonzero pair $h,ah$. If the all-phase
+placement infimum differs from the first radius even for one
+irrational field slope in $(0,1)$, the
+[critical orbit theorem](../TDCSG/CriticalRadius/CubicRankCritical.lean)
+forces the following behavior at **every** infinite critical seed.
+For all sufficiently small cutoffs the span has rational dimension
+four and contains no $xF$ with $x\ne0$. For each fixed irrational
+slope the nonzero pairs in the integer span then have a positive
+lower bound on $|h|$, uniform over these cutoffs.
+
+Even [a dense integer span](../TDCSG/CriticalRadius/CubicRankExample.lean)
+can have exactly this obstruction. The example specifies generators
+algebraically. Can reachable disk motions produce such a span and
+preserve it at all smaller scales? The [four-order tests](../scripts/CubicRank.lean)
+leave this question open.
 
 ## Open questions
 
