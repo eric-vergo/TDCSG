@@ -77,8 +77,14 @@ gives $P_5-P_{77}=g_7+g_{11}-g_{77}-g_5$. The signs at $9/10$ and
 $19/20$ are negative and positive. For $P_{105}-P_{22}$ the signs
 at $0.88,0.90,0.97,0.98$ are $+,-,-,+$. The [checks](../../scripts/ExceptionalReading.lean)
 use the identity $P_{pn}(r)=P_n(r)-P_n(r^p)$ for a prime $p$ coprime
-to $n$. They prove two disjoint brackets. These are existence tests.
-Uniqueness inside the brackets remains open here.
+to $n$. These two sign changes give existence. The
+[independent coefficient proof](../../scripts/PrimeReadingsReview.lean)
+gives **exactly two** ties for $105$ versus $22$ in $(0,1)$,
+one in $(0.88,0.89)$ and one in $(0.97,0.98)$. After clearing the
+denominators and putting $r=1/(1+t)$, the coefficient sequence
+has exactly two sign changes. Descartes' rule bounds the number
+of positive roots by two. The [review](referee-report-prime-readings.md)
+also gives a written argument that both roots are simple.
 
 Thus a one-crossing rule fails even for principal rows. No fixed
 number of arbitrary distinct real samples guarantees recovery as

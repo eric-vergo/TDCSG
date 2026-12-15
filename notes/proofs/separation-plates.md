@@ -35,7 +35,9 @@ $P_{105}-P_{22}$. Its exact signs at $0.88,0.90,0.97,0.98$ are
 $+,-,-,+$. By continuity, each of the disjoint open intervals
 $(0.88,0.90)$ and $(0.97,0.98)$ contains a tie. The two weights are
 algebraic and irrational. The line joins 136 exact rational samples
-rounded to the drawing grid.
+rounded to the drawing grid. A [separate coefficient proof](../../scripts/PrimeReadingsReview.lean)
+narrows the first bracket to $(0.88,0.89)$ and proves that the two
+brackets exhaust all ties in the open unit interval.
 [Reading theorems](holonomy-exceptional-reading.md),
 [exact formula and signs](../../scripts/ExceptionalReading.lean)
 

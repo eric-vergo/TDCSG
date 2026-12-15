@@ -432,7 +432,10 @@ coprime to $N$. Inclusion and exclusion give the ten terms on the
 right. A separate exact sign change in each shaded interval gives at
 least two distinct weights where the levels tie. The curve on the left
 uses samples. The [existence proof](../../../scripts/ExceptionalReading.lean)
-uses rational endpoints and continuity.
+uses rational endpoints and continuity. A separate
+[coefficient certificate](../../../scripts/PrimeReadingsReview.lean)
+narrows the first bracket to $(0.88,0.89)$ and rules out all further
+ties in $(0,1)$.
 
 ## Reproduce and inspect
 

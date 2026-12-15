@@ -796,9 +796,11 @@ sides forces new crossings. The two rows and the sample weights are
 chosen together. [Proof and precise quantifiers](proofs/holonomy-exceptional-reading.md)
 
 For example, [levels 105 and 22](../scripts/ExceptionalReading.lean)
-give crossings in both $(0.88,0.90)$ and $(0.97,0.98)$. These are
-existence statements. The number of crossings within each interval
-remains undetermined by the sign checks alone.
+agree at **exactly two** weights in $(0,1)$. The first lies between
+$0.88$ and $0.89$, the second between $0.97$ and $0.98$. Sign changes
+give existence. The [upper bound](../scripts/PrimeReadingsReview.lean)
+comes from Descartes' rule after changing the interval to the positive
+half-line.
 [Crossing diagram and exact signs](figures/physics/exceptional-crossings.svg)
 
 **What does a rational observation tell us about the modulus?** A prime $p$
