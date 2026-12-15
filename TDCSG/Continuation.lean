@@ -45,6 +45,7 @@ public import TDCSG.Continuation.Cost
 public import TDCSG.Continuation.CostExample
 public import TDCSG.Continuation.CotangentSpectrumEquation
 public import TDCSG.Continuation.CyclicSensor
+public import TDCSG.Continuation.DegreeBalance
 public import TDCSG.Continuation.DigitNormMixed
 public import TDCSG.Continuation.EntryCollision
 public import TDCSG.Continuation.ExceptionalReading
