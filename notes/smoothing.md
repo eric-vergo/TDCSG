@@ -302,9 +302,34 @@ places apart on the short clock force the loss between them.
 Shorter windows can lose a distinction. At length five the intact
 words at drifts $-1/10$ and zero differ, but the sets of four-bit
 survivors agree for both clocks. Lean proves this is the
-[first such length](../scripts/DriftFirstMerge.lean). At forty
-ticks an [exact enumeration](proofs/referee-report-survivor-probes.md)
-finds that even two missing ticks preserve all thirteen classes.
+[first such length](../scripts/DriftFirstMerge.lean).
+
+For forty scheduled ticks the [sharp cutoff](proofs/smoothing-drift-two.md)
+is **twenty deletions**. Keep the two clock labels, allow all phases
+and compare sets of records with exactly the specified number of
+ticks missing at arbitrary positions. For every drift in $[-1/10,1/10]$
+and every loss count through nineteen, the pair of sets still
+distinguishes all thirteen classes. Nine [subsequence tests](../TDCSG/Smoothing/DriftTwo.lean)
+of length at most 21 suffice. Each asks whether the pattern can
+occur in order, with gaps allowed. A pattern present in an intact
+word extends to a surviving record of any length from its own
+length through forty.
+
+At twenty losses the drifts $-1/10$ and $-88/975$ become
+indistinguishable. The longer clock already has the same intact
+language at both drifts. On the shorter clock both admit
+$(0110)^{10}$. Split this word into twenty adjacent pairs. Each
+pair contains both bits, so selecting one per pair produces any
+twenty-bit word. Deleting more ticks preserves the equality.
+
+Two losses also merge classes at window lengths five, six and
+seven. At length 42 even the comparison list for length forty
+is insufficient. For $0\le\delta\le1/10$, ask whether the shorter
+clock can have hits at surviving indices $0,1,3,4,6,39$ after
+two deletions. The answer is yes exactly for $\delta\le88/1025$.
+Thus $2/25$ and $9/100$ can be distinguished there. The
+[window proofs](../TDCSG/Smoothing/DriftTwoWindows.lean) allow the
+two losses at arbitrary positions.
 
 ### Equal periods can hide the rotation order
 
