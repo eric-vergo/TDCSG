@@ -1,6 +1,6 @@
 # One limiting triple of a critical walk
 
-Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol and OpenAI GPT-6 · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Let the rotation orders $m,n\ge 3$ have least common multiple $N$
 equal to five or at least seven. Use closed disks of common radius
@@ -101,6 +101,68 @@ On these injective critical rays an infinite active itinerary
 determines the physical position. One position can support several
 itineraries or frames.
 
+## How much of a gap does a return force?
+
+**Lean.** Let $D_k$ count the distinct length-$(k+1)$ words of disk centres on
+one injective active frame ray at $F$. For $N=\operatorname{lcm}(m,n)$
+and $d=\varphi(N)$, the [language bound](../../TDCSG/CriticalRadius/ReturnGapComplexity.lean)
+gives
+$$
+ (F^2-T_k^2)(N D_k)^{d-2}\ge 1.
+$$
+It also covers the closure of the physical sites by $D_k$ closed sets
+of diameter at most $2\sqrt{F^2-T_k^2}$. Use $D_k\le 2^{k+1}$ for
+a bound independent of the itinerary. At $(7,14)$ the exponent is four.
+These are counts on one ray. They give no invariant measure or entropy
+formula by themselves.
+
+Indeed, among $ND_k+1$ starting positions two have the same word and
+the same initial slope. Let $C$ count centre changes between the two
+starts. The [return inequality](../../TDCSG/CriticalRadius/ReturnGap.lean)
+replaces $ND_k$ above by $C$. More locally, if $L+1$ consecutive
+starts exhibit just $P$ words with $NP\le L$, the same argument
+gives a return with $C\le L$. Dividing the test displacement by two
+makes each switch contribute a signed $N$th root of unity, while repeated turns
+about the same centre contribute zero. The normalized displacement is
+nonzero by frame injectivity. Its other conjugates have modulus at most
+$C$. Its algebraic norm gives the lower bound and the shared word
+gives the upper bound.
+
+There is also a local geometric test. Suppose two matching windows start
+at $s,t$ with the same slope. Write $\Delta$ for half the difference
+of their first pulled-back tests. Corresponding tests in the two windows
+differ by the same translation. The midpoint construction in
+`support_sq_add_return_sq_le` implies that any supporting triple
+in the first window has squared radius at most $F^2-|\Delta|^2$.
+
+[Sevenfold example](../../TDCSG/CriticalRadius/ReturnGapSeven.lean).
+The folded word $[0,6,5,4,3,1]$ translates by a vector of modulus
+greater than $23/50$. At $(7,14)$, if a return has that normalized
+modulus and the budget is at most $203/125$, every such supporting
+radius is below $39/25$. Since $F_{7,14}\le F_{7,7}\le1.6235761558844$
+and $F_{7,7}>1.621$,
+this excludes any isometric copy of a sevenfold critical limiting
+support in such a window on a mixed critical ray. See
+`no_seven_limit_in_bridge_window`.
+
+**Finite replay and written application.** The [bridge prefix](../../scripts/ReturnGap.lean)
+on the upper witness gives the same 53 centre symbols just after
+digits 5 and 11, counting from one. Write $A,B$ for elementary
+clockwise turns on the left and right. The first six runs form
+$W=B^{12}A^6B^{12}A^6B^{12}A^5$. The next six runs form $WA$.
+Each right run doubles the seventh-turn count at order fourteen.
+
+In fact any occurrence of $WW$ on a mixed active frame ray suffices.
+The first copy turns through $70$ fourteenth-turns, so the incoming
+slope repeats. In the [bridge registration](critical-reduced-pair.md#a-mixed-family-with-an-upper-certificate)
+it is $\zeta_7^{-1}$ at both cuts. Each switch contributes the
+inverse outgoing slope times the signed change of centre divided
+by two. Thus $\Delta=-1+\zeta_7^6-\zeta_7^5+\zeta_7^4-\zeta_7^3+\zeta_7$,
+exactly the folded translation. Changing the incoming slope rotates
+this vector. The return has $C=6$ and $k=52$. The replay does not
+establish that a mixed critical ray contains $WW$. Algebraicity
+remains open. See the [independent review](referee-report-return-gap.md).
+
 ## A failed transfer at multiples of seven
 
 **Lean.** When $m,n\ge180$ the [quadratic bound](../../TDCSG/Supercritical/QuadraticBounds.lean)
@@ -121,6 +183,11 @@ the shorter substitution. A mismatch excludes that match. A
 positive result still needs a fit of the chosen state at $F$.
 
 ## Reproduction
+
+Run `lake build TDCSG.CriticalRadius.ReturnGapSeven TDCSG.CriticalRadius.ActiveTripleSeven` and
+`lake env lean --run scripts/ReturnGap.lean` for the return bounds.
+The numerical moduli in the output are illustrative. The lower bound
+$23/50$ is proved using exact inequalities.
 
 Build `TDCSG.CriticalRadius.ActiveTripleSeven` and
 `TDCSG.CriticalRadius.ActiveTripleItinerary` with `lake build`.
