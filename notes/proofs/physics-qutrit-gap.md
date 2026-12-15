@@ -99,9 +99,10 @@ small by using the rank of the part selected by one direction on $B$.
 
 ## If one cut is perfect
 
-**Written result.** Under the additional assumption $y=0$, the exact
-minimum of $x$ is $(1+\sqrt5)/3$. This calculation still needs a Lean
-formalization. It leaves the unrestricted minimum of $x+y$ open.
+**Sharp boundary.** Under the additional assumption $y=0$, the exact
+minimum of $x$ is $(1+\sqrt5)/3$. The [attainment theorem](../../TDCSG/Physics/QutritPerfect.lean)
+is `JointTail.qutrit_perfect_isLeast`. The unrestricted minimum of
+$x+y$ remains open.
 
 Since $D_B=\tau\otimes 1_I/3$ has rank at most $\dim(AC)=4$,
 $\tau$ must be pure. The pure joint state therefore factors at $B$.
@@ -156,12 +157,14 @@ when the missing vector is a product. For instance, $t=1$ gives
 $\sigma=|0\rangle\langle0|$ and three computational basis columns.
 The opposite extreme $s=t=1/\sqrt2$ requires $x\ge4/3$.
 
-The [Lean block checks](../../scripts/QutritBlocks.lean) prove the
-trace formula and both commutator entries with the test multiplied
-by $L$. They also prove the unique minimum of the scalar sum of
-gaps. Passing from an arbitrary physical encoder to these blocks
-and identifying the trace norm still use the written argument.
-[Independent review](referee-report-joint-memory.md)
+In Lean the [factorization](../../TDCSG/Physics/QutritPerfectFactor.lean)
+and [change of basis](../../TDCSG/Physics/QutritPerfectPlane.lean)
+reduce the encoder to these [two blocks](../../TDCSG/Physics/QutritPerfectBlocks.lean).
+The [trace test](../../TDCSG/Physics/QutritPerfectTest.lean) includes
+the equality condition. In [the full bound](../../TDCSG/Physics/QutritPerfectBound.lean)
+`Perfect.envelope` chooses the basis and the unique optimizer before
+quantifying over every candidate target.
+[Review of the purity argument](referee-report-joint-memory.md)
 
 ## Context and replay
 
@@ -176,7 +179,8 @@ $K=c$. The printed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
-lake build TDCSG.Physics.QutritGap
+lake build TDCSG.Physics.QutritPerfect
 lake env lean scripts/QutritGap.lean
 lake env lean scripts/QutritBlocks.lean
+lake env lean scripts/QutritPerfect.lean
 ~~~

@@ -93,6 +93,7 @@ public import TDCSG.Physics.Pulse
 public import TDCSG.Physics.PurityList
 public import TDCSG.Physics.QubitRecovery
 public import TDCSG.Physics.QutritGap
+public import TDCSG.Physics.QutritPerfect
 public import TDCSG.Physics.RadialScanRecords
 public import TDCSG.Physics.Rectangle
 public import TDCSG.Physics.RectangleApplications

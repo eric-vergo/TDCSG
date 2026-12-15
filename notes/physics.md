@@ -829,13 +829,18 @@ $$
 Purity is the trace of the square of a density matrix. A small error
 for one lost qubit forces that qubit's actual state to have high
 purity. Reading the same encoder across the other cut then bounds
-how small its error can be. If one error is zero, a
-[written calculation](proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
-gives the exact minimum $(1+\sqrt5)/3$ for the other. The
-[block identities](../scripts/QutritBlocks.lean) are proved in Lean.
-The reduction to those blocks and the trace-norm calculation have
-[written proofs](proofs/referee-report-survivor-probes.md).
-The unrestricted minimum of the sum remains open.
+how small its error can be.
+
+If one error vanishes, the [exact minimum](../TDCSG/Physics/QutritPerfect.lean)
+for the other is $(1+\sqrt5)/3$. To see where it comes from, remove the
+perfectly decoupled qubit, which must be in a pure state. In the
+remaining four dimensions the image of the encoder has one missing
+direction. Let $s,t$ be its two Schmidt coefficients, the nonnegative
+coefficients in a suitable product basis, with $s^2+t^2=1$. For this
+encoder the [best possible error](proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
+is $(1+\sqrt{5+8st})/3$, and just one target achieves it. A product
+direction gives the overall minimum. A maximally entangled one raises
+the minimum to $4/3$. The unrestricted minimum of the sum remains open.
 
 For a $K$-dimensional input and a common surviving register of dimension
 $c$, [a purification estimate](proofs/physics-joint-tail.md) gives a

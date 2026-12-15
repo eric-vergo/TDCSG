@@ -590,7 +590,7 @@ $$
 At least one error thus exceeds $81/200$. This is a lower bound on
 decoupling error for the specified reference input. The exact joint
 minimum and a worst-case decoding guarantee do not follow.
-If $y=0$, [a separate written proof](physics-qutrit-gap.md#if-one-cut-is-perfect)
+If $y=0$, [the perfect-cut theorem](../../TDCSG/Physics/QutritPerfect.lean)
 gives the exact minimum $x=(1+\sqrt5)/3$. The second erased qubit
 must then be pure, leaving the encoder in a three-dimensional subspace
 of the remaining four dimensions. If the unit normal to that subspace
@@ -600,10 +600,9 @@ $$
 \frac{1+\sqrt{5+8st}}3.
 $$
 A product normal attains the overall minimum. A maximally entangled
-normal raises the minimum to $4/3$. The [Lean block checks](../../scripts/QutritBlocks.lean)
-cover the trace witness, commutator entries and scalar minimization.
-Reducing the physical encoder to these blocks and computing its trace
-norm are [written arguments](referee-report-survivor-probes.md).
+normal raises the minimum to $4/3$. The [fixed-encoder bound](../../TDCSG/Physics/QutritPerfectBound.lean)
+includes the uniqueness of the optimizing target for each encoder.
+See [the block computation](physics-qutrit-gap.md#if-one-cut-is-perfect).
 
 For comparison, on **one nine-row reflection cell** with route
 probabilities $p,1-p$ and $1\le K\le9$,
