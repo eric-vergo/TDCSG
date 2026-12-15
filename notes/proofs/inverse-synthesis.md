@@ -283,14 +283,37 @@ arbitrarily large $N$? Can the entire squared-distance set determine
 the radius when known only up to a common positive factor? The second
 test would remove the scale calibration used in the norm gap.
 
-## Reproduction
+## Verification and reproduction
 
-The finite inverse and controls use the actual
-[chart definition](../../TDCSG/Walls/StarModel.lean). The script
-checks the axioms of the public results and its applications.
+The [library list](inverse-synthesis-roots.txt) groups 452 public
+theorems by topic. The [script list](inverse-synthesis-scripts.txt)
+groups 168 further theorems by module. Lean's default kernel accepted
+the proof exports. The only reported axioms were `propext`,
+`Classical.choice` and `Quot.sound`. That check leaves all explicit
+hypotheses in place, including the two number-theoretic inputs to
+the graph result. The route searches and the site counts in the
+figures are executable checks.
+
+Read the independent reviews of the [fivefold inverse](referee-report-star-inverse.md),
+[orbit widths and smooth motion](referee-report-boundary-poles.md),
+[graph readings and rank](referee-report-fibre-cubic.md),
+[series values](referee-report-mahler.md), [spin and routes](referee-report-route-spectrum.md)
+and [quantum recovery](referee-report-marker-control.md).
+
+Run the public checks, the finite searches and the figure comparisons
+from the repository root.
 
 ~~~sh
+set -eu
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
-caffeinate -i lake build TDCSG.Walls.StarMeter TDCSG.Walls.StarModelControls TDCSG.Walls.StarTriangle
-caffeinate -i lake env lean scripts/StarMeter.lean
+caffeinate -i lake build TDCSG
+caffeinate -i lake test
+for m in $(awk '!seen[$1]++ {print $1}' notes/proofs/inverse-synthesis-scripts.txt)
+do
+  case "$m" in
+    SpinSection|RouteReview) caffeinate -i lake env lean --run "scripts/$m.lean" ;;
+    InversePlate) caffeinate -i lake env lean --run "scripts/$m.lean" --check ;;
+    *) caffeinate -i lake env lean "scripts/$m.lean" ;;
+  esac
+done
 ~~~
