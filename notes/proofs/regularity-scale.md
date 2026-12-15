@@ -470,7 +470,7 @@ lie below $\max(2,d_n)$, so neither changes any bound in this note.
 **Theorem 4.5 (the dichotomy)** [proved]. Let $n=5$ or $n\ge7$, let $r_A<r<\max(2,d_n)$, and let
 $\mathcal C=C\{M\}$ be a log-convex Denjoy–Carleman class with $M_0=1$. Then $\mathcal C$ is rigid at
 $r$ if and only if $\sum M_k/M_{k+1}=\infty$, i.e. iff $\mathcal C$ is quasi-analytic. Every bump
-class is non-rigid at every $r<\max(2,d_n)$.
+class is non-rigid at every $0<r<\max(2,d_n)$.
 
 *Proof.* The quasi-analytic case is Theorem 3.1 with Proposition 3.2. In the non-quasi-analytic case,
 $\mathcal C$ is a bump class, and an island exists by Theorem 4.3 (when $r<d_n$) or Theorem 4.4 (when

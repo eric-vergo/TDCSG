@@ -13,7 +13,7 @@ Authors: Eric Vergo, Claude
   - This note's own exact certificates reach $\delta_\ast=1/14$ ($r_\ast\approx1.690415$, Table 3.1); those beyond $\delta=1/7$ are not refereed.
   - The deepest certified range is recorded in [`../certificates.md`](../certificates.md): the repository's Lean engine generates and independently checks a certificate at $\delta=1/36$, giving finiteness for $r\le1.703278$, an open window of length $r_c-r\approx0.008135$, modulo that computation. The best certified radius is now $\delta=547/25000=0.02188$ ($r\le1.705008$, open window $0.006404$), from a symmetry-reduced closure checked with (C1)–(C4) ([`../relative-certificates.md`](../relative-certificates.md) §§7, 10).
   - The window between the certified radius and $r_c$ is not proved.
-- **Refereeing.** This note was independently refereed; see `referee-report-critical-radius-n8-n12.md` in this directory. The referee reproduced Part A fully and exactly, from Appendix A and the definitions, including end-to-end checks that expand the induction into explicit group words for $k\le7$ and apply them letter by letter with the true generators. It reproduced the Theorem B certificates at every table radius up to $\delta=1/7$ with its own closure program, which used floating-point comparisons; all canonical invariants agree.
+- **Refereeing.** Claude is listed as referee in `referee-report-critical-radius-n8-n12.md` in this directory. The referee reproduced Part A fully and exactly, from Appendix A and the definitions, including end-to-end checks that expand the induction into explicit group words for $k\le7$ and apply them letter by letter with the true generators. It reproduced the Theorem B certificates at every table radius up to $\delta=1/7$ with its own closure program, which used floating-point comparisons; all canonical invariants agree.
 - **Is $r_c$ the exact threshold?** What is proved is $r_\ast\le\inf\{r: GG_8(r)\text{ infinite}\}\le r_c$. The closed form is confirmed as an *upper bound* for the critical radius, and as the exact radius at which this particular mechanism switches on: $p^\ast$ enters $D_1$ exactly at $r_c$. Whether some other point already has an infinite orbit at a radius in $(r_\ast,r_c)$ is not excluded. The numerical evidence (§5) says no.
 
 Throughout, "verified exactly" means that every equality, and the sign of every real number used, is decided by integer and rational arithmetic in $\mathbb Q(\sqrt2)$ or in towers $\mathbb Q(\sqrt2)(\sqrt{H_1},\sqrt{H_2})$ with $H_i\in\mathbb Q(\sqrt2)$. No floating-point decision enters any proof step. Floats are used only to *search* for the data that are then checked.
@@ -288,7 +288,7 @@ Conjecture R₈ alone does **not** imply (B). It describes $K(r)$ only in shrink
 
 ## 6. Status and gaps
 
-Verdicts are those of the independent referee report (`referee-report-critical-radius-n8-n12.md`) unless marked otherwise.
+Verdicts are those of the report by Claude (`referee-report-critical-radius-n8-n12.md`) unless marked otherwise.
 
 | claim | status |
 |---|---|

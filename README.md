@@ -113,7 +113,8 @@ depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 Below the threshold, integer labels for the active disk centers meet coordinate levels whose
 crossing edges end at leaves; these levels confine every walk to a box and bound every orbit
-uniformly. Lean obtains the bound from density and compactness, without an explicit value.
+uniformly. The finiteness proof `TDCSG.Five.finite_GG_of_lt` uses density and compactness
+for its recurrence step and needs no explicit block length.
 
 **Refereed written proof**: [`sharp-lower-bound-n5-pentagrid.md`](notes/proofs/sharp-lower-bound-n5-pentagrid.md).
 The note and the report on Sections 1–3 and confinement both credit Eric Vergo and OpenAI

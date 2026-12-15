@@ -10,7 +10,7 @@ are certificates for, what was reproduced from
 ranges, the interval-of-validity computation, and the hybrid certificate. Ordinary cut-set
 certificates and their checker are in [`certificates.md`](certificates.md).
 
-The note has been independently refereed; the report is
+Claude is listed as referee in
 [`proofs/referee-report-relative-certificates.md`](proofs/referee-report-relative-certificates.md),
 and §11 records its verdicts.
 

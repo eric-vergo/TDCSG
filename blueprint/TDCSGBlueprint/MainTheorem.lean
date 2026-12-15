@@ -52,7 +52,8 @@ supremum is $`R`. The other two statements are the infinite half.
 
 Both endpoints of the threshold are therefore settled: below $`R` every orbit is bounded by one
 number depending only on $`r`, and at $`R` a single orbit, that of zero, is already infinite. The
-Lean proof obtains the bound below $`R` from density and compactness, without an explicit value.
+Lean proof `TDCSG.Five.finite_GG_of_lt` uses density and compactness to obtain a block length
+without needing its explicit value.
 The written proof of the finite half, the note
 {repoFile "notes/proofs/sharp-lower-bound-n5-pentagrid.md"}[Integer coordinate barriers for the fivefold disk rotations]
 (`notes/proofs/sharp-lower-bound-n5-pentagrid.md` in the repository), makes the bound explicit.

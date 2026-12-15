@@ -218,7 +218,7 @@ The scripts were scratch work and are not part of this repository.
 
 ## 10. Status
 
-Verdicts are those of the independent referee (`referee-report-thread1.md`), who also re-ran the computations of §9 and wider ones (orders $n=3,4,5,6$, boundary starting points, open disks) with no counterexample.
+Verdicts are those of Claude, the listed referee (`referee-report-thread1.md`), who also re-ran the computations of §9 and wider ones (orders $n=3,4,5,6$, boundary starting points, open disks) with no counterexample.
 
 | Statement | Status |
 |---|---|

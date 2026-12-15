@@ -732,7 +732,7 @@ precision. None of the proofs depends on them.
 - Theorem 8.1, Corollaries 8.2 and 8.3, and Proposition 9.1.
 - The thresholds (ii)–(v) of §10.1 and the asymptotics.
 
-**Independent referee's verdicts** ([`referee-report-thread6.md`](referee-report-thread6.md)). Every
+**Reported verdicts** ([`referee-report-thread6.md`](referee-report-thread6.md)). Every
 step of §§1, 3, 5, 6, 8 and 9 was re-derived by hand. No fatal error, and no gap in the proof of the
 main theorem, was found.
 

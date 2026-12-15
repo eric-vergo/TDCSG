@@ -13,7 +13,7 @@ coauthors; the aim is to record what the exact computation does and does not see
 **Status.** All numbers are **[computed]** with exact membership (commands at the end). "Finite"
 means an exhausted search; "cap" means the cap was reached and nothing is claimed about finiteness.
 The paper imaged points with at least 10¹⁰ images; the caps here are 2·10⁶ to 10⁸. The conclusion
-is "undetermined". This note was independently refereed; the report, with its verdicts,
+is "undetermined". Claude is listed as referee. The report, with its verdicts,
 reproductions and the list of what the referee did not check, is
 [`referee-report-engine-campaign.md`](referee-report-engine-campaign.md). The referee reproduced the
 n = 33 origin, the four- and five-root scans, the sweep of the earliest-capping point and the
