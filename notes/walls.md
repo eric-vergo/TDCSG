@@ -878,6 +878,41 @@ a uniform edge bound at equality for every such injection.
 [Compact walk](proofs/walls-star-walk.md) ·
 [Critical orbit of zero](../TDCSG/CriticalRadius/Five.lean)
 
+### The complete orbit seen in the other plane
+
+The Penrose test prescribes the edges to seek. We can also start with
+a single orbit, keep **every** point and ask what patterns it supplies.
+Fix $r>R$ and a seed $x$ of infinite closed orbit. Write $T(y)$ for
+the first radius at which $y$ has infinite orbit. For each rotation
+index $i=0,\ldots,4$ take every integral label $a$ of weight zero and
+use the physical endpoint
+$$
+p_i(a)=\zeta^i(x+1)-1+2P(a).
+$$
+Keep $I(a)$ exactly when $T(p_i(a))\le r$. The five lists of retained
+physical endpoints together give [the entire orbit](proofs/walls-star-model.md).
+The internal points form five aperiodic Meyer sets. Each has bounded
+gaps, and even the differences between its points are uniformly separated.
+This recipe uses neither a word-length cutoff nor a choice of tile edges.
+
+A contact is a label for which $T(p_i(a))=r$. There are finitely
+many per chart. The following [test for repetition](../TDCSG/Walls/StarModelRepetition.lean)
+uses only those labels. Can arbitrarily small translations move
+**all** their physical endpoints at once to $T<r$? If so, every
+bounded patch, including the empty spaces between its points,
+[recurs with bounded gaps](../TDCSG/Walls/StarModelTransfer.lean)
+in every chart of every infinite seed at that radius. If the test
+fails, some finite pattern of occupied sites occurs just once in the
+source and is absent from every repetitive chart at that radius.
+
+At $r=4$, the seed $5$ in chart zero gives a
+[two-point witness](../scripts/StarModel.lean). An internal pair
+$t,t-5$ occurs precisely at $t=0$. Its endpoints in the physical
+plane have separation ten. The only way to achieve that displacement
+in the disk union is to use the opposite tips $5,-5$. At the same
+radius there are seeds with all five charts repetitive. Which
+observations reproduce the tiling in Hearn's image remains open.
+
 ## 20. Physical walks and disk word lengths
 
 Let $x=P(a)$ and $y=P(b)$ be vertices on one side, with the lifts of weight

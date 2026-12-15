@@ -238,6 +238,7 @@ public import TDCSG.Walls.StarFinite
 public import TDCSG.Walls.StarFiniteCover
 public import TDCSG.Walls.StarLower
 public import TDCSG.Walls.StarLowerAffine
+public import TDCSG.Walls.StarModelControls
 public import TDCSG.Walls.StarWalk
 public import TDCSG.Walls.StarWalkThreshold
 public import TDCSG.Walls.Suborbit
