@@ -946,6 +946,80 @@ of the smaller window. Perturb their displacement slightly to
 $2P(a)$, retaining both inequalities. The first placement of the
 pair then falls strictly between the chosen radii.
 
+### Every pair repeats and one triangle occurs just once
+
+There is an exceptional radius that **no pair can detect** by
+its first placement. Put
+$$
+r=\frac{18+\varphi}{4},\qquad x=-1-r,\qquad v=2(\zeta-\zeta^4).
+$$
+In chart zero the three physical offsets $0,10+v,10-v$ have
+[a unique placement](proofs/walls-star-triangle.md). The first
+point sits on the far left tip. The other two touch the right
+circle. Indeed any possible base $p$ has $\Re p\ge -1-r$, and the
+average of the last two squared distance tests gives
+$$
+(\Re p+9)^2+(\Im p)^2\le(8-r)^2 .
+$$
+So $p=x$. The associated three internal sites occur only at their
+original translation.
+
+To see why this test needs three sites, consider an arbitrary
+two-site minimum above the necklace radius. The sublevel is the
+disk union. Placing the pair symmetrically about the two assigned
+centres shows that its squared minimum is
+[an algebraic integer](../TDCSG/Walls/StarTrianglePair.lean).
+But for $q=r^2$ one has $687q-16q^2=116281/16$, a rational
+noninteger. This rules out every pair. At this radius any two
+occupied sites have copies with bounded gaps in every eligible
+chart. [Three sites are necessary and sufficient](../scripts/StarTriangle.lean)
+to witness this particular threshold.
+
+### Reading the radius without labels or directions
+
+Retain only the **set of squared distances** in one internal
+chart of an infinite orbit. Discard multiplicities, directions,
+label coordinates, the seed and the rotation index. In the units
+of $I$, this record [determines the radius](../TDCSG/Walls/StarMeter.lean),
+including at $R$. It need not decide whether the chart is
+repetitive. At the triangle radius every chart has the very same
+distance set, including those missing the exceptional triangle.
+At four, squared distance $25$ distinguishes the chart of the two
+tips from every repetitive chart. [Both tests](../scripts/StarMeter.lean)
+use the full distance set. If we keep only distances whose starting
+sites have bounded gaps, strict inclusion of these sets agrees
+exactly with strict radius order for $r>R$.
+
+A quantitative version works on a finite crop. Suppose a nonempty
+bounded list or set of real readings is within Hausdorff distance
+$\epsilon$ of the squared distances of each of two nonempty crops
+of radius $N\ge1$. This means every reading has a match to that
+precision in each crop, and conversely, with the distance understood
+as an infimum. The crop centres can differ. For candidate disk
+radii $r,s$, there is a universal $C>0$ such that
+$$
+2\epsilon(1+\max(r,s))^2<5\quad\Longrightarrow\quad
+|s-r|\le C/N .
+$$
+For errors $\eta$ in matched point positions the corresponding
+bound on squared distances is $8N\eta+4\eta^2$. Every fixed
+bounded crop above $R$ can stay unchanged under a sufficiently
+small increase in radius, so exact finite identification fails.
+
+Two estimates drive the proof. For weight-zero labels of different
+physical lengths the [sharp arithmetic gap](../TDCSG/Walls/StarMeterGap.lean)
+is
+$$
+5\le\left||P(a)|^2-|P(b)|^2\right|
+      \left||I(a)|^2-|I(b)|^2\right| .
+$$
+When $s-r>C/N$, [rounding a long chord](../TDCSG/Walls/StarMeterSeparation.lean)
+produces two sites in any specified crop at $s$ farther apart
+physically than any pair at $r$. The arithmetic gap then separates
+their squared internal distance from every reading at $r$.
+The constant is existential. Extracting practical bounds on
+sample size and removing the calibration are open tests.
+
 ## 20. Physical walks and disk word lengths
 
 Let $x=P(a)$ and $y=P(b)$ be vertices on one side, with the lifts of weight
