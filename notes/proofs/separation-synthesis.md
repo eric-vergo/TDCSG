@@ -124,10 +124,11 @@ For this pair $P_{105}-P_{104}$ is positive at $4/5$ and negative at
 $17/20$. [Lean](../../TDCSG/Continuation/DegreeBalanceExample.lean)
 gives an algebraic irrational tie inside that interval. This is a
 different pair from the two-crossing example with levels 105 and 22.
-Fixing the numerical degree in advance would bound the available levels.
-Indeed for each prime power $p^j$ dividing a level of degree $D$,
-$p^{j-1}(p-1)$ divides $D$, so both $p$ and $j$ are bounded.
 The equal degrees in the unbounded construction are free to grow.
+If both degrees are at most $D$, the [numerical bound](../../scripts/DegreeBoundReview.lean)
+is **fewer than $4D^2$ ties**, even for inequivalent nonprincipal
+rows. Indeed $N\le 2\varphi(N)^2$ by Euler's product formula, so
+$N+M\le 4D^2$. Each allowed level also divides $(2D)!$.
 
 ## One barrier for a whole crop
 
@@ -245,8 +246,11 @@ orbit counts, the maximum exact dimension is
 $\max\{s_0,s_1,m+\min(s_0,s_1)\}$. Pure route flags with nonzero overlap
 preserve it (`PairedLoss.flagAttainable_iff_le_orbitBound`).
 On 27 rows, $(8,5,1)$ gives nine and fixing one diagonal pair gives
-ten. The orthogonal-flag increase to ten on the reflected table has a
-written proof. Lean checks the two-row orthogonal control.
+ten. On the original reflected table, giving the receiver the two
+[basis markers](../../scripts/OrbitFlagsReview.lean) also gives ten.
+The decoder undoes the swap only when it sees the second marker.
+Extending this result to any orthonormal pair uses a written change
+of coordinates.
 
 For a [qutrit in three qubits](physics-qutrit-perfect.md) use one
 isometry and two known erasure cuts. Making either cut perfectly
@@ -275,4 +279,6 @@ lake build TDCSG.Continuation TDCSG.Physics.HingeFrames TDCSG.Physics.LiftCost \
 lake env lean scripts/SeparationSynthesis.lean
 lake env lean scripts/PrimeReadingsReview.lean
 lake env lean scripts/DegreeBalance.lean
+lake env lean scripts/DegreeBoundReview.lean
+lake env lean scripts/OrbitFlagsReview.lean
 ~~~

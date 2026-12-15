@@ -74,6 +74,19 @@ residue and contact entries of the table. A further test is whether
 three levels with prescribed degree ratios can share the same
 exceptional weights. [Lean example](../../TDCSG/Continuation/DegreeBalanceExample.lean)
 
+## Fixing the numerical degree
+
+If two levels have degrees at most $D$, the
+[Lean review](../../scripts/DegreeBoundReview.lean) bounds their sum by
+$4D^2$. The key inequality $n\le 2\varphi(n)^2$ follows by multiplying
+$p\le(p-1)^2$ at every odd prime and accounting separately for two.
+Thus any inequivalent pair, including nonprincipal characters, has
+fewer than $4D^2$ distinct ties. Moreover each prime power dividing
+an allowed level is at most $2D$, so every such level divides $(2D)!$.
+The unbounded construction fixes the degree ratio and allows the
+degrees themselves to grow. The best growth rate of the maximal
+number of ties remains open.
+
 ## Replay
 
 ```sh

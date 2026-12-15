@@ -42,7 +42,8 @@ The plotted line joins 136 exact rational samples rounded to the drawing
 grid. The labels and caption make existence claims. The extra count comes
 from the separate coefficient argument. The source, holonomy exposition,
 research brief and role summary agree on the scope of the original sign
-checks. The original proof note leaves uniqueness open there.
+checks. Uniqueness in each bracket follows from the coefficient
+certificate in this review.
 [SVG](../figures/physics/exceptional-crossings.svg),
 [generator](../../scripts/SeparationPlate.lean),
 [plate exposition](separation-plates.md),
