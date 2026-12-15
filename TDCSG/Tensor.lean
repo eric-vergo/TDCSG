@@ -37,6 +37,8 @@ public import TDCSG.Tensor.MinorGrid
 public import TDCSG.Tensor.MinorKernel
 public import TDCSG.Tensor.MinorUpper
 public import TDCSG.Tensor.Orbit
+public import TDCSG.Tensor.OrbitCrossing
+public import TDCSG.Tensor.OrbitCrossingControl
 public import TDCSG.Tensor.OrbitDisk
 public import TDCSG.Tensor.OrbitWeight
 public import TDCSG.Tensor.Perimeter
