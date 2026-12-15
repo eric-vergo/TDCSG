@@ -82,6 +82,7 @@ public import TDCSG.Continuation.MahlerAuxiliary
 public import TDCSG.Continuation.MahlerChainFamily
 public import TDCSG.Continuation.MahlerHeight
 public import TDCSG.Continuation.MahlerPoles
+public import TDCSG.Continuation.MahlerStride
 public import TDCSG.Continuation.MahlerTail
 public import TDCSG.Continuation.MahlerValue
 public import TDCSG.Continuation.MahlerValueSparse
