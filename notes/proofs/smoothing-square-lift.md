@@ -15,8 +15,9 @@ phase tests in the five-register obstruction.
 the [signed word calculations](../../TDCSG/Smoothing/SquareLiftWords.lean)
 and the [transfer to physical motion and error tests](../../TDCSG/Smoothing/SquareLift.lean).
 It also proves that the three-site system has a spin phase of infinite
-order. The group sizes below have written proofs and independent
-finite calculations for the finite lifts. The shortest lengths are
+order. The [six-site count](smoothing-square-extension.md) is proved
+in Lean. The other finite group sizes have written proofs. Independent
+finite calculations check the counts. The shortest lengths are
 [exact search results](../../scripts/SquareLift.lean). The capacity
 interpretation and the response to changing radius are written arguments.
 [Independent review](referee-report-square-lift.md)
@@ -139,8 +140,10 @@ the sum of all input exponents. A diagonal return therefore gives
 fourth roots whose product is one. Conversely pair returns supply any
 fourth roots on five chosen sites, using the sixth to compensate.
 The kernel is precisely this $4^5$-element group. Only $1,-1$ occur
-as scalar phases. Lean checks the constructive pair step. The
-congruence and counting arguments here are on paper.
+as scalar phases. In Lean, [the two congruences](../../TDCSG/Smoothing/SquareExtensionBasic.lean)
+characterize all rows over any reached permutation. The [count](../../TDCSG/Smoothing/SquareExtensionAction.lean)
+gives 122,880 rows. The [replay](../../scripts/SquareExtension.lean)
+also transfers the count per permutation to the smooth phases.
 
 **Four sites.** Both cycles are even. Transitivity and a three-cycle
 fixing one point give order at least twelve, hence the whole alternating

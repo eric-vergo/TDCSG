@@ -69,13 +69,15 @@ The [full-fibre comparison](../../scripts/FramesCostReview.lean)
 proves that the two models realize the same set of actions in these
 coordinates. In affine frames each smooth phase $s$ corresponds to the
 diagonal matrix with entries $\overline s,s$. The classification into
-120 positional permutations and 1,024 diagonal returns has a written
-proof and an independent finite replay. The two-site phase construction
+120 positional permutations and 1,024 diagonal returns has a
+[Lean proof and finite replay](smoothing-square-extension.md).
+The two-site phase construction
 and the resulting obstruction on five registers on the moving spin line
 are Lean theorems.
 [Smooth square chart and kernel](smoothing-square-lift.md#3-what-is-forgotten-with-the-phases)
 
-**Can lifts respect multiplication?** Here is a written obstruction.
+**Can lifts respect multiplication?** The [obstruction](../../TDCSG/Smoothing/SquareExtension.lean)
+already appears in one permutation.
 Use positive turns in smooth time order. The word $BABAA$ acts on
 the sites as $(0\,5)(1\,2)(3\,4)$. Every word giving this permutation
 has odd length because each generator is a four-cycle. In eighths
@@ -84,7 +86,8 @@ exponents modulo eight. Thus every lift has total four. If a lift
 squared to the identity, the exponents on each exchanged pair
 would sum to zero modulo eight. Summing over the three pairs gives
 a contradiction. Consequently no choice of one lift per permutation
-can respect products. The [comparison](../../scripts/FramesCostReview.lean)
+can respect products. Exactly 256 lifts have order four, and the
+other 768 have order eight. The [comparison](../../scripts/FramesCostReview.lean)
 carries this obstruction to the sharp two-joint action since the
 change of frames cancels at every intermediate site.
 

@@ -538,3 +538,19 @@ $s$ acts by $\operatorname{diag}(\overline s,s)$ in the corresponding
 affine frames. [The Lean comparison](../scripts/FramesCostReview.lean)
 allows different words to represent the same action. It imposes no
 agreement away from these sites.
+
+On the register we can count exactly what the positions hide.
+[Each of the 120 site permutations](proofs/smoothing-square-extension.md)
+has 1,024 lifts. Knowing the positions fixes the parity of each
+phase in eighths of a turn, and the sign of the permutation fixes
+their total modulo eight. These conditions suffice. For example
+the five letters $BABAA$ in time order exchange three pairs of
+sites. Every choice of phases above those exchanges survives
+the second repetition as a nonidentity action. Of the 1,024 choices,
+256 return on the fourth repetition and the rest on the eighth.
+This rules out a choice of one lift per permutation that respects
+composition. If we keep only the square of each phase, a
+[consistent choice](../scripts/SquareExtension.lean) becomes possible.
+Colour the squares like a checkerboard. The difference in colour
+between finish and start fixes a compatible squared phase
+at each site.
