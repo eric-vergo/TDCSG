@@ -16,6 +16,7 @@ public import TDCSG.Walls.BranchSingle
 public import TDCSG.Walls.ChordObserverOrbit
 public import TDCSG.Walls.CollectivePhase
 public import TDCSG.Walls.Coset
+public import TDCSG.Walls.CutDescent
 public import TDCSG.Walls.CycleGeometry
 public import TDCSG.Walls.CycleLimit
 public import TDCSG.Walls.Decagon

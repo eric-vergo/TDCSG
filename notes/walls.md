@@ -1260,25 +1260,50 @@ Three other examples show where the hypotheses matter.
   optimal word still exists, and any uniform bound needs at least
   ten sites. A matching upper bound there remains open.
 
-There is an equivalent dynamical question at order five. Do finite
-certificates give the correct supremum for every pair related by an
-unrestricted word? By the [zero-approach theorem](../TDCSG/Walls/FiniteCutZero.lean)
-this holds exactly when the following statement holds. If a seed has
-infinite closed orbit at $r$, then for every $s>r$ its strict orbit at
-$s$ comes arbitrarily close to zero. The equivalence is proved. The
-universal assertion remains open.
+### A finite search detects every infinite fivefold orbit above a cutoff
 
-### A single decrease of distance would settle the fivefold question
+Let $F=\sqrt{3+\varphi}$ be the first infinite-orbit radius. For
+**each** $t>F$ there is a single integer $N$ such that, for all
+$r\ge t$ and all $x$ in the plane,
+$$
+T(x)\le r
+\quad\Longleftrightarrow\quad
+\#\{w(x): |w|\le N\}>N .
+$$
+Use disk words at radius $r$ and count distinct endpoints. A search
+that crosses this bound certifies infinitude. If it fails to cross,
+the orbit is finite. The theorem gives existence of a depth for each
+cutoff. It leaves the numerical size of that depth open.
 
-Write $F$ for the first infinite-orbit radius anywhere at order five.
+The [geometric proof](proofs/walls-cut-descent.md) shows that above
+$F$ every infinite orbit approaches zero **at its own radius**.
+In the second plane of the fivefold lattice, follow the labels of
+a long walk and construct a transverse walk from a small central
+region. Both have step lengths at most one. When each walk spans the
+strip containing the other, a pair of vertices lies within
+$1/\sqrt2$ in that plane. This bound is sharp for perpendicular
+unit segments with a common midpoint. The arithmetic of the two
+projections turns proximity into a legal connection of the walks.
+
+Consequently finite certificates in the two directions recover
+$D(x,y)$ as a supremum on every pair related by an unrestricted
+word. For each $t>F$ a single bound on certificate size works at
+**every** finite price at least $t$. Among positive prices only $F$
+lacks a uniform finite bound. Away from $F$ an optimal word exists
+even if one prescribes the whole affine map. The critical example
+above concerns failure of a finite certificate. It has an optimal
+word. [Attainment and certificate sizes](../TDCSG/Walls/CutDescentAttainment.lean)
+
+### What a single decrease of distance tells us
+
 For a seed $x$, let
 $$
 K(r,x)=\bigcap_{s>r}\overline{O_{<s}(x)}.
 $$
 This allows approximation after every positive increase in radius.
-A [descent criterion](../TDCSG/Walls/GoldenDescent.lean) says that the
-universal assertion above holds if and only if **for each nonzero seed
-$x$, some point of $K(T(x),x)$ lies closer to zero than $x$ does**.
+The [descent criterion](../TDCSG/Walls/GoldenDescent.lean) now gives
+a conclusion at every threshold, including $F$. **For each nonzero
+$x$, some point of $K(T(x),x)$ lies closer to zero than $x$ does.**
 One decrease at each seed suffices. Indeed $K(T(x),x)$ is compact.
 Any point $y$ in it satisfies $T(y)\le T(x)$ and
 $K(T(y),y)\subseteq K(T(x),x)$. A point of least norm would therefore
@@ -1299,16 +1324,18 @@ points the right side has no minimizing word. Their infinite orbits
 already exist at $F$. The quantity missing its minimum is the cost
 in the displayed formula.
 
-The [geometry of a possible counterexample](../TDCSG/Walls/GoldenDescentGeometry.lean)
-restricts the search further. After reflection one can take $x=u+iv$
-in the triangle
+For $T(x)>F$ a [minimizing word](../scripts/CutDescent.lean)
+can take $x$ arbitrarily close to zero. In fact the
+[finite search](../TDCSG/Walls/CutDescent.lean) gives a single
+finite family $\mathcal F$ of finite, nonempty word lists depending
+only on $t>F$ such that
 $$
-0\le u\le1,\qquad 0\le v\le (1-u)\tan(\pi/5)
+\max(t,T(x))=\min_{W\in\mathcal F}\max_{w\in W}\max(t,P_w(x)).
 $$
-with $F\le T(x)$ below the fivefold necklace radius. Its entire
-$K(T(x),x)$ must stay at distance strictly greater than $T(x)-F$
-from $K(F,0)$. Already at radius two its finite orbit can contain
-no point closer to zero.
+This time the formula works simultaneously at every seed, with the
+values below $t$ clipped to $t$. For algebraic $x$, the threshold
+itself is algebraic. The same conclusion holds for the value at
+every local maximum. [Algebraicity and strict orbits](../TDCSG/Walls/CutDescentBounds.lean)
 
 ### The cost of walking between neighbours
 

@@ -142,12 +142,13 @@ equivalent tests.
   norm. Exactness forces the nearby targets into the strict orbit
   at $s$.
 
-The fivefold condition remains open. A next test is to look for a
-rational seed supporting an infinite orbit whose enlargement avoids
-a fixed ball about zero. An orbit search stopping at finite depth
-cannot establish this avoidance. Failure of either test would also
-separate the cost of prescribing a whole affine motion from the two
-infinitude thresholds.
+The [fivefold crossing theorem](walls-cut-descent.md) proves the
+condition. At any $r>R$ the original infinite orbit approaches
+zero. At $r=R$ apply this result between $R$ and $s$ to get the
+required strict approximation. For every $t>R$ the certificate
+sizes are uniformly bounded over all finite prices at least $t$.
+At $R$ the supremum is still exact, even for a pair where neither
+direction has a finite certificate at that price.
 
 ## Replay
 

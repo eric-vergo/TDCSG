@@ -31,17 +31,16 @@ endpoints from zero form a countable set. Hence the infimum can be
 unattained. [Descent and value](../../TDCSG/Walls/GoldenDescent.lean) ·
 [Critical chord example](../../TDCSG/Walls/GoldenDescentGeometry.lean)
 
-## Where an obstruction can lie
+## Why a nonzero minimum is impossible
 
-A nonzero minimum can be taken in the upper right quarter of the kite
-$|\Re x|\le1$, $|\Im x|\le(1-|\Re x|)\tan(\pi/5)$, by the two disk rotations,
-negation and conjugation. It lies in the radius-two overlap and minimizes
-norm on its finite radius-two orbit. Its own threshold satisfies
-$R\le T(x)<S$. Every $y\in K(T(x),x)$ has distance strictly greater than
-$T(x)-R$ from every $p\in K(R,0)$. A point at distance at most that increment
-would share the zero closure under each strict enlargement. The open
-question is whether any nonzero point $x$ in this region can minimize
-norm throughout $K(T(x),x)$. [Geometry](../../TDCSG/Walls/GoldenDescentGeometry.lean)
+The [geometric reduction](../../TDCSG/Walls/GoldenDescentGeometry.lean)
+confines any obstruction to a sector of the radius-two overlap.
+The [crossing argument](walls-cut-descent.md) excludes one everywhere.
+For each $s>T(x)$ take an intermediate radius $t$. The orbit at $t$
+is infinite, comes arbitrarily close to zero, and lies in the strict
+orbit at $s$. Thus $0\in K(T(x),x)$. For $T(x)>R$ one can take
+$t=T(x)$ itself and use the [attainment theorem](../../scripts/CutDescent.lean)
+to obtain a minimizing word in the displayed infimum.
 
 ## Exact access to a Penrose crop
 
