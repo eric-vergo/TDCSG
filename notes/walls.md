@@ -1237,9 +1237,26 @@ scale $c_k$ require one word for each shift $c_k d$, valid on the
 intersection of that disk with its translate by $-c_kd$. For the
 ten directed sides the infimal activation radius tends to
 $T(a)+\rho$ as $k$ grows. For **all** differences
-$d\in\mathbb Z[\zeta]$ that is the exact infimum at every $k$.
-This explains why the cost alone cannot select Penrose neighbours.
-[Window bounds](../TDCSG/Walls/PenroseWindowCost.lean)
+$d\in\mathbb Z[\zeta]$ that price is a **minimum** at every $k$.
+It works even for $T(a)=F$. This explains why the cost alone
+cannot select Penrose neighbours.
+[Window bounds](../TDCSG/Walls/PenroseWindowCost.lean) ·
+[Attainment](proofs/walls-midpoint-lens.md)
+
+Why can the sharp price work at a critical center? For a nonzero
+shift the lens is narrower than the disk. Every point in it lies
+strictly inside a disk of radius $\rho$ about the midpoint of
+the two centers. The extra room allows a second set of disk tests
+at that midpoint. A walk using tests from either set works for
+every starting point in the lens.
+
+There is a useful distinction for an arbitrary affine disk word
+$g$. Suppose $T(x)=T(y)=F$. Ask for a single word realizing $g$
+on all $z$ with $|z-x|,|g(z)-y|\le\rho$, at radius $F+\rho$.
+If $g(x)\ne y$ this is always possible. For $g(x)=y$ the lens
+is a full disk. The answer then equals the answer for the single
+point $x$ at radius $F$ itself. Whether every such aligned pair
+works remains open. [Affine lens criterion](../TDCSG/Walls/MidpointLensGlobal.lean)
 
 ### How many sites certify a lower bound?
 

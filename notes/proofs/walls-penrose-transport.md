@@ -72,8 +72,9 @@ on the infimum is $T(c)+B|h_k|$. Descend near zero, apply a rotated
 [translation word](physics-single-seed.md), and reverse the descent
 from the shifted endpoint. Requiring all differences in $\mathbb Z[\zeta]$
 makes this upper bound exact for every $B>0$, since arbitrarily small
-golden steps remove the loss in the lower bound. At $T(c)>R$ the exact
-price is attained. For just ten directions on a fixed physical disk
+golden steps remove the loss in the lower bound. The
+[exact price is attained](walls-midpoint-lens.md) even when $T(c)=R$.
+For just ten directions on a fixed physical disk
 $B=\rho/|h_k|$, $\rho>0$, the infimum tends to $T(c)+\rho$
 (`tendsto_sInf_penroseWindow`).
 

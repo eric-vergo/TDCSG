@@ -124,6 +124,7 @@ public import TDCSG.Walls.MarkerAnnuli
 public import TDCSG.Walls.MatchingCode
 public import TDCSG.Walls.MeasureTransport
 public import TDCSG.Walls.MeasureTransportProbability
+public import TDCSG.Walls.MidpointLensGlobal
 public import TDCSG.Walls.MixedSpelling
 public import TDCSG.Walls.ModelDensity
 public import TDCSG.Walls.ModelSet
