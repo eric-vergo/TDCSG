@@ -285,6 +285,13 @@ test would remove the scale calibration used in the norm gap.
 
 ## Verification and reproduction
 
+The [integrated review](referee-report-inverse-synthesis.md) includes
+the full replay commands and an additional test combining observations.
+When the two candidates also fit a common width reading to error
+$\eta$ in a fixed unit direction, their radii differ by at most
+$\min(C/N,\eta)$ under the crop hypotheses above. The full orbit
+used to measure the width can have a different seed from the crop.
+
 The [library list](inverse-synthesis-roots.txt) groups 452 public
 theorems by topic. The [script list](inverse-synthesis-scripts.txt)
 groups 168 further theorems by module. Lean's default kernel accepted
