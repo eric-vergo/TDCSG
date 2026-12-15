@@ -95,10 +95,24 @@ Among ties below $0.758652$ the [sharp minima](continuation-price-floor.md)
 are $307\,444\,891\,294\,245\,705$ for the larger level and
 $85\,287\,729\,364\,992\,000$
 for the larger degree. The product of the odd primes through 47 paired
-with two attains both. These minima allow unrestricted pairs. For ties
-through $19/25$ a further test is to replace the odd level by the
-product of the same number of distinct, smallest odd primes and the
-even level by two. Does this always preserve or lower the first tie?
+with two attains both. A [finer bracket](../../scripts/ResolutionReview.lean)
+is $0.7586512733<t<0.7586512734$.
+
+**Replacement principle.** For any tie $x\le19/25$, put the odd level
+$n$ first and the even level $m$ second. Let $L$ be the product of
+the first $s$ odd primes, where $s$ is the number of distinct primes
+dividing $n$. Then $(L,2)$ has a tie in $(t,x]$, strictly before $x$
+if the odd support changed. Indeed, in that case the smallest prime
+in exactly one odd support divides $L$. The first differing coefficient
+orders these two rows throughout this interval. Thus
+$P_L(x)\le P_n(x)=P_m(x)\le P_2(x)$, with strict first inequality
+for changed support. At $t$ we have $P_L(t)>P_2(t)$. See
+[`initial_primes` and `replacement`](../../scripts/ResolutionReview.lean),
+which allow any initial segment of at least $s$ odd primes.
+A further question is how fast the least possible level grows as the
+allowed gap above $t$ shrinks.
+
+![The odd prime product and level two through index 53, with the necessary and sufficient cost estimates](../figures/physics/principal-prime-price.svg)
 
 ## Which disk data survive?
 
@@ -117,6 +131,13 @@ above a specified bound, independent of phase. At phase $1-\alpha$
 exactly the first two selected words require the rim. For orders greater
 than one, the test holds at every bound exactly when five divides the
 level.
+
+The two size minima above persist even for admissible disk systems.
+Put $L=307444891294245705$. The systems $(L,5)$ and $(8,8)$ have
+levels $L$ and eight. Level eight retains exactly the odd indices.
+[`sharp_admissible`](../../scripts/ResolutionReview.lean) gives a
+tie below $0.758652$, opposite golden tests at every bound and
+residue counts five and four for every signed word.
 
 **Disk theorem.** Fix a positive rational degree ratio $Y/X$ (first
 over second), nonnegative integers $d,e,k$ and a weight $t<a<1$. Take
@@ -236,6 +257,8 @@ is the cost of one word restricted to actual edges against that on the
 full lens. For just the ten side directions the
 [fixed-disk test](referee-report-lenses.md) gives the same cutoff for feasibility at all sufficiently deep scales.
 
+![Ten fivefold displacement lenses. A 3–4–5 triangle shows the margin for the illustrated displacement.](../figures/physics/fivefold-lens-price.svg)
+
 ## Which hidden labels can be reconstructed?
 
 A word can depend on a
@@ -262,7 +285,10 @@ one generator. Asking for spin adds a choice above each permutation.
   to a reference path. Full-turn edits on one shortest route reach 32
   masks. Two routes reach 48, and three cover all 64 at seven signed
   blocks. Counting individual signed quarter-turns gives minimum eight
-  and just three masks at that length.
+  and just three masks at that length. The [independent search](referee-report-spin-words.md)
+  finds the other 61 first appearing in groups of 22, 32 and seven at
+  lengths ten, twelve and fourteen. The count of 61 is a Lean theorem.
+  The breakdown by length is computational.
   [`cost_units`](../../scripts/Resolution.lean) separates the two tests
   by the mask $\{0,1\}$. It remains open whether the least number
   of shortest routes needed for all signs can grow without bound.
@@ -319,3 +345,32 @@ memory problem a single encoder and decoder must handle both routes.
 For principal ties the construction chooses the weights together
 with the competing levels. Holding a rational weight fixed removes
 that ambiguity entirely at the level of prime support.
+
+## Verification and reproduction
+
+The [library list](resolution-synthesis-roots.txt) gives 351 named
+theorems available through `import TDCSG`. The [script list](resolution-synthesis-scripts.txt)
+gives 151 more, grouped by module. Lean’s default kernel accepted
+the exports with the proofs of these declarations. The only axioms
+found were `propext`, `Classical.choice` and `Quot.sound`.
+The finite searches printed by `#eval` and the drawings are separate
+checks. Neither provides a proof of a general claim.
+
+The independent checks cover [prime replacement and orders](referee-report-resolution.md),
+[Penrose lenses](referee-report-lenses.md), [crossings, quartic orders
+and smooth tuples](referee-report-crossings.md), [graph gaps and
+quantum recovery](referee-report-modes.md) and [spin costs](referee-report-spin-words.md).
+To check the combined examples, finite searches and figure generation
+from the repository root, run
+
+```sh
+export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
+lake build TDCSG
+lake test
+lake env lean scripts/Resolution.lean
+lake env lean scripts/ResolutionReview.lean
+lake env lean scripts/LiftSpan.lean
+lake env lean scripts/SpinWordsReview.lean
+lake env lean --run scripts/SquareExtension.lean
+lake env lean --run scripts/ResolutionPlate.lean --check
+```
