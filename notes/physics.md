@@ -1781,12 +1781,17 @@ exclude even a more economical menu of previously unlisted words.
 [Physical register and lower bound](proofs/physics-route-spectrum.md) ·
 [Lean minimum](../TDCSG/Physics/RouteSpectrumTen.lean)
 
-The same proof note gives a written construction for regular polygons
-of orders $2m,2m+2$, with even $m\ge2$. For a reflection on the first
-polygon the proposed count is $\binom{2m+1}{m}$ routes of $6m-1$
-blocks. [Executable tests](../scripts/RouteSpectrum.lean) verify
-all the displayed choices for $m=2,4,6$. The general lower and
-upper bounds still need to be assembled in Lean.
+For a reflection on the first of two regular polygons of orders
+$2m,2m+2$, with even $m\ge2$, the same proof note gives written
+lower and upper bounds matching at $\binom{2m+1}{m}$ routes of
+$6m-1$ blocks. [Executable tests](../scripts/RouteSpectrum.lean)
+verify all the displayed choices for $m=2,4,6$. The
+[independent review](proofs/referee-report-route-spectrum.md)
+also tests $m=8$. The [nine-site search](../scripts/RouteReview.lean)
+finds 45 normalized shortest spellings. In 20 of them, two distinct
+inputs on the right cycle reach the joint after right turns,
+excluding the input that started at the joint. The general
+construction and matching lower bound still need assembly in Lean.
 
 ## 7. Spectral tests for prime clocks and periodic readings
 
