@@ -1559,6 +1559,17 @@ site it uses six. The [squared phase](../TDCSG/Physics/HingeFramesObstruction.le
 is $-1$ at every site, so even allowing one sign per site cannot
 make this spin action agree with the empty word.
 
+In this example we can transfer the [smooth square calculation](proofs/smoothing-square-lift.md).
+Send a smooth site $z$ to $2\overline z-1$. For any choice of smooth
+orientations the [full correspondence](../scripts/FramesCostReview.lean)
+identifies the sets of realizable actions on the six sites. A smooth
+phase $s$ corresponds to the two diagonal entries $\overline s,s$ in
+the sharp affine frames. Restricting to the second entry gives the
+same obstruction to encoding a qubit in five registers with two
+flagged erasures and a common unknown word on the survivors. This
+restriction matters. An encoder using both spin coordinates would
+require a separate argument.
+
 A different geometry gives a sharp cost comparison. A quarter-turn
 and a half-turn share a six-site register at radius two. The same
 word must exchange ticks 2 and 3 at both $-\pi/4$ and $3\pi/4$.
@@ -1580,6 +1591,10 @@ remaining images, and parity determines the last sign. Each step can
 decrease the tabulated distance by at most one. Every state except
 the identity admits a decreasing step. These two checks certify both
 the lower bound and the existence of a shortest word.
+
+Across all 3,840 actions, the shortest turn count exceeds the shortest
+block count by at most four. Exactly three actions reach that gap.
+[Independent search and sharp penalty](proofs/referee-report-frames-cost.md)
 
 Exactly 24 of the 120 permutations admit every lift at their positional
 minimum. They include all permutations at distance at least eight

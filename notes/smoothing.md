@@ -530,3 +530,11 @@ has an infinite-order phase at the center fixed by the right twist.
 [Classification and witnesses](proofs/smoothing-fourier-orbit.md) ·
 [Lift and word lengths](proofs/smoothing-square-lift.md) ·
 [Independent lift review](proofs/referee-report-square-lift.md)
+
+The [sharp two-square system](proofs/physics-hinge-frames.md)
+has exactly the same set of spin actions on its six marked sites,
+under the coordinate map $z\mapsto 2\overline z-1$. A smooth phase
+$s$ acts by $\operatorname{diag}(\overline s,s)$ in the corresponding
+affine frames. [The Lean comparison](../scripts/FramesCostReview.lean)
+allows different words to represent the same action. It imposes no
+agreement away from these sites.

@@ -65,18 +65,23 @@ The map $z\mapsto (1+\overline{z})/2$ takes these six sites to the
 adjacent squares of the smooth model with the same zero-based labels.
 It takes the two clockwise quarter turns to the positive turns there.
 Conjugating the half-angle phase matches the two sign conventions.
-The smooth chart already has a written classification of its 120
-positional permutations and 1,024 diagonal returns, with the pair
-return construction in Lean. A formal correspondence on full fibres
-would transfer that classification to the sharp register.
+The [full-fibre comparison](../../scripts/FramesCostReview.lean)
+proves that the two models realize the same set of actions in these
+coordinates. In affine frames each smooth phase $s$ corresponds to the
+diagonal matrix with entries $\overline s,s$. The classification into
+120 positional permutations and 1,024 diagonal returns has a written
+proof and an independent finite replay. The two-site phase construction
+and the resulting obstruction on five registers on the moving spin line
+are Lean theorems.
 [Smooth square chart and kernel](smoothing-square-lift.md#3-what-is-forgotten-with-the-phases)
 
 ## Reproduction
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
-lake build TDCSG.Physics.HingeFrames
+lake build TDCSG.Physics.HingeFrames TDCSG.Physics.LiftCost TDCSG.Smoothing.SquareLift
 lake env lean --run scripts/HingeFrames.lean
+lake env lean --run scripts/FramesCostReview.lean
 ```
 
 The replay checks a signed-word comparison and 64 lifts of a
