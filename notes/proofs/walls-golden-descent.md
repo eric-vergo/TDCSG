@@ -68,6 +68,10 @@ for selecting tiles from the full observed orbit.
 [Hearn's talk](https://youtu.be/uHyO7eVun08) ·
 [Two-Disk Compound Symmetry Groups, p. 36](https://archive.bridgesmathart.org/2023/bridges2023-29.pdf#page=8)
 
+The [criterion for arbitrary seeds](walls-penrose-transport.md)
+retains one anchor for all crop sizes. The pin calculation supplies
+an explicit entrance and a choice uniform over perturbations.
+
 The downstream script checks that the entire pin neighborhood has threshold
 strictly between $R$ and $5/2<S$. It also checks the forty-site count, the
 unperturbed exact cost and the core axiom lists.

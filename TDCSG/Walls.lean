@@ -17,6 +17,7 @@ public import TDCSG.Walls.ChordObserverOrbit
 public import TDCSG.Walls.CollectivePhase
 public import TDCSG.Walls.Coset
 public import TDCSG.Walls.CutDescent
+public import TDCSG.Walls.CutDescentLimits
 public import TDCSG.Walls.CutDescentTen
 public import TDCSG.Walls.CycleGeometry
 public import TDCSG.Walls.CycleLimit
@@ -164,6 +165,7 @@ public import TDCSG.Walls.PenroseGeneric
 public import TDCSG.Walls.PenrosePeriods
 public import TDCSG.Walls.PenroseSlice
 public import TDCSG.Walls.PenroseWindow
+public import TDCSG.Walls.PenroseWindowTransport
 public import TDCSG.Walls.PentagonHull
 public import TDCSG.Walls.PentagonStar
 public import TDCSG.Walls.Pentagrid

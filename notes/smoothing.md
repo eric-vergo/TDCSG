@@ -417,6 +417,16 @@ coordinate whose turn lies outside the rational span of one and the
 turns at selected sites can trace its circle in the closure while
 those sites remain fixed. [Angular motion](../TDCSG/Smoothing/TupleTorusMotion.lean)
 
+Even if **both** initial vectors have a relation, the common
+forward orbit can be dense. At centers $0,1$ take profiles $r$
+and $\sqrt2 r$, with the two starting points $-1,\sqrt2$. The
+first left turn is integral. The right turns satisfy $a_1+2a_2=4$.
+In the closure of the repeated left turns we can hold the first
+point fixed and turn the second by a quarter revolution. Now the
+right turns are $2\sqrt2,\sqrt6$, rationally independent together
+with one. This is enough for density.
+[Lean test](../scripts/CrossingsReview.lean)
+
 Two further results have written proofs. Any two nonempty open sets of
 tuples communicate at every sufficiently large exact word length. The
 starting tuple can depend on the length. For real analytic profiles on

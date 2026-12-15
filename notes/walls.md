@@ -1210,6 +1210,37 @@ This distinction is why the exactness question below concerns pairs
 that can be related by an unrestricted word.
 [Entry and both suprema](../TDCSG/Continuation/SeparationSynthesisPin.lean)
 
+### Which orbits can carry these patches?
+
+Fix the fivefold system. Write $F=\sqrt{3+\varphi}$ for its first
+infinite-orbit radius. Write $T(x)$ for the first radius at which
+the orbit from $x$ is infinite. The pin calculation extends to
+[every starting point](proofs/walls-penrose-transport.md). Fix one
+anchor before choosing the size of the crop. Each directed side
+gets one word valid wherever **both endpoints** fit in the enlarged
+crop disk. The words can depend on scale and crop size.
+
+* Such an anchor exists exactly when $r>F$ and $T(x)\le r$.
+  At $r=F$ the critical chord gives infinite orbits but this
+  transport test always fails.
+* A prescribed anchor $a$ works exactly when it belongs to the
+  orbit from $x$ and $T(a)<r$. If some unrestricted word takes
+  $x$ to $a$, the [infimum](../scripts/PenroseWindow.lean) is
+  $\max(T(x),T(a))$. It is attained precisely when $T(a)<T(x)$.
+* At $r=T(x)>F$ every corner in every sufficiently deflated crop
+  at a witness anchor has that same first-access price. The
+  entrance can use the rim. The subsequent moves can be strict.
+
+There is a quantitative cost to using the same word throughout a
+region. Put a physical disk of radius $\rho>0$ about $a$. At golden
+scale $c_k$ require one word for each shift $c_k d$, valid on the
+intersection of that disk with its translate by $-c_kd$. For the
+ten directed sides the infimal activation radius tends to
+$T(a)+\rho$ as $k$ grows. For **all** differences
+$d\in\mathbb Z[\zeta]$ that is the exact infimum at every $k$.
+This explains why the cost alone cannot select Penrose neighbours.
+[Window bounds](../TDCSG/Walls/PenroseWindowCost.lean)
+
 ### How many sites certify a lower bound?
 
 For order $n>0$, let $D(x,y)$ be the infimum of the radii of
@@ -1296,6 +1327,35 @@ lacks a uniform finite bound. Away from $F$ an optimal word exists
 even if one prescribes the whole affine map. The critical example
 above concerns failure of a finite certificate. It has an optimal
 word. [Attainment and certificate sizes](../TDCSG/Walls/CutDescentAttainment.lean)
+
+### What do all infinite orbits have in common?
+
+For $r>F$, write $K_r=\{x:T(x)\le r\}$ and $U_r=\{x:T(x)<r\}$.
+These are the seeds with infinite orbits for closed and strict
+moves, respectively. If $O$ is any infinite orbit under the closed
+disk rule, [one strict orbit](../TDCSG/Walls/CutDescentLimits.lean)
+contains all but finitely many of its points. Moreover
+$$
+O'=K_r'=\overline{U_r},
+$$
+where the prime denotes the set of accumulation points. In particular,
+different infinite orbits can be disjoint and still have exactly the
+same accumulation points.
+
+What could prevent $O$ from being dense in $K_r$? Only isolated
+points of $K_r$. These are precisely the local minima of $T$ with
+value $r$. For each cutoff $t>F$ there are only finitely many such
+points across **all** $r\ge t$. One finite family of word tests
+works throughout this range. If two distinct minima used the same
+test, moving from the higher one towards the other would strictly
+lower its cost, by strict convexity of the disks. Thus each test
+can account for at most one minimum.
+
+It follows that outside a finite list of possible exceptions above
+each cutoff, every infinite orbit is dense in $K_r$. We do not know
+whether the list ever needs to be nonempty. This density statement
+concerns the set of infinite-orbit seeds, which can be smaller than
+the disk union. [Tests and corollaries](../scripts/CrossingsReview.lean)
 
 ### What a single decrease of distance tells us
 
