@@ -156,20 +156,20 @@ private theorem eval_parity (P : Register ι N M R) (hN : Even N) (hM : Even M) 
     rw [phase_product, signature, turn_sign, pow_succ, hb.neg_one_pow, one_mul]
     norm_num
 
-/-- Any signed word that fixes the plane and realizes a mask has even support
-when both disk orders are even. -/
-theorem even_of_realizes (P : Register ι N M R) (hN : Even N) (hM : Even M)
-    {w : Word} {S : Finset ι} (hw : Realizes P w S) : Even S.card := by
+/-- At two even orders, a word acting by signs on the registered fibres
+has an even number of negative signs. -/
+theorem even_of_fibre_signs (P : Register ι N M R) (hN : Even N) (hM : Even M)
+    [DecidableEq ι] {w : Word} {S : Finset ι}
+    (hw : ∀ i (v : SpinFiber),
+      (eval N M R w).2 (P.site i, v) = (P.site i, if i ∈ S then -v else v)) :
+    Even S.card := by
   classical
   obtain ⟨p, s, hs, hp⟩ := eval_parity P hN hM w
   have hp1 : p = 1 := by
     ext i
-    apply P.injective
-    have hh := congrArg Prod.fst (hs i 1)
-    rw [eval_fst, hw.1, Perm.one_apply] at hh
-    exact hh.symm
+    exact P.injective (congrArg Prod.fst ((hs i 1).symm.trans (hw i (1 • unitVector))))
   have hphase (i : ι) : s i = if i ∈ S then -1 else 1 := by
-    have hh := (hs i 1).symm.trans (hw.2 i (1 • unitVector))
+    have hh := (hs i 1).symm.trans (hw i (1 • unitVector))
     have h0 := congrArg (fun z : SpinBundle ↦ z.2 0) hh
     by_cases hi : i ∈ S <;> simpa [hi, unitVector] using h0
   have hprod : (∏ i, s i) = (-1 : ℂ) ^ S.card := by
@@ -181,6 +181,15 @@ theorem even_of_realizes (P : Register ι N M R) (hN : Even N) (hM : Even M)
   rw [hprod, hp1] at hp
   exact (neg_one_pow_eq_one_iff_even (by norm_num : (-1 : ℂ) ≠ 1)).mp
     (by simpa [signature] using hp)
+
+/-- Any signed word that fixes the plane and realizes a mask has even support
+when both disk orders are even. -/
+theorem even_of_realizes (P : Register ι N M R) (hN : Even N) (hM : Even M)
+    {w : Word} {S : Finset ι} (hw : Realizes P w S) : Even S.card := by
+  classical
+  apply even_of_fibre_signs P hN hM (w := w)
+  intro i v
+  by_cases hi : i ∈ S <;> simpa [hi] using hw.2 i v
 
 /-- The exact sign kernel on the named fibres, with witnesses that fix
 the entire plane. -/

@@ -63,8 +63,8 @@ labels. The register here includes every right image and both full
 cycles. [Half-turn registers](physics-parked-spin.md) ·
 [Working contact register](physics-spin-wrap.md#a-signed-control-on-the-contact-register)
 
-For position compilation, test whether the commutators of left and
-right powers generate every anchored three-cycle by products and
-conjugation. This would give the positional group and let a compiler
-combine actual site permutation costs with the sign correction here.
+For orders at least two, [commutators and conjugation](physics-hinge-position.md)
+generate every three-cycle through the joint. The same proof guide
+classifies relative masks above any specified word. Sharp simultaneous
+costs for arbitrary positions and signs remain open.
 [Primitive permutation groups containing a cycle](https://arxiv.org/abs/1209.5169)

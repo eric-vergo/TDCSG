@@ -67,10 +67,11 @@ The common swap forces triple $(1,0,3)$, of cost ten. For the second
 angle alone, every triple $(1,0,z)$ with $z\ne0,1$ costs at least seven.
 The first angle uses the exterior reversal bound.
 
-Sufficiency for general widths and levels remains open here. A next
-spin test is to compute the available fibre signs above the reflection
-with triple $(1,0,3)$, first for shortest words and then for all
-spellings. Its planar completion exchanges the two bays.
+Sufficiency for general widths and levels remains open here.
+The reflection with triple $(1,0,3)$ exchanges the two bays.
+[The spin calculation](physics-shared-clock-spin.md) gives all
+32 possible relative sign patterns on these six sites at the
+minimum cost of ten signed blocks.
 
 ## Replay
 

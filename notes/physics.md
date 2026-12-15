@@ -1474,6 +1474,37 @@ is a separate question.
 [Lean](../TDCSG/Physics/FiniteFreedom.lean) ·
 [Independent review](proofs/referee-report-finite-freedom.md)
 
+### 6.13. Can a word move the sites and still choose the spin signs?
+
+Consider two complete strict cycles meeting at one site. Each has
+order at least two. A commutator of powers of the turns cycles
+the joint and one point on each side. Conjugating these moves
+gives every three-cycle through the joint. As in the
+[abstract cyclic shift puzzle](https://doi.org/10.1587/transinf.2021FCP0010),
+this gives every even permutation, and an even order supplies
+an odd permutation too.
+
+Fix a word realizing the desired position change. On which input
+sites can we negate the entire spin fibre while keeping that motion?
+When both orders are even we may choose any even number of sites.
+When either order is odd we may choose any subset.
+The [relative sign proof](proofs/physics-hinge-position.md) uses
+the original disk action. Its construction preserves the plane map
+everywhere. Its obstruction requires agreement only on the register.
+
+A different geometry gives a sharp cost comparison. A quarter-turn
+and a half-turn share a six-site register at radius two. The same
+word must exchange ticks 2 and 3 at both $-\pi/4$ and $3\pi/4$.
+That fixes the permutation of all six sites, including both parking
+sites. The [positional minimum](proofs/physics-shared-clock.md) is
+ten signed blocks. In suitable coordinates, every lift differs
+from the reference lift by a unique even subset of sign changes.
+Adding a full turn at selected blocks changes the signs without
+altering the permutation. Five independent choices give
+[all 32 patterns](proofs/physics-shared-clock-spin.md) at the
+same minimum of ten blocks. The total number of individual turns
+can change.
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
@@ -2109,6 +2140,22 @@ is different. When only the sum vanishes, every product summed over
 the shared indices agrees through degree sixteen. Repeating one edge
 of a fixed graph suffices at degree seventeen. The cost counts matrix
 factors per product. Computing the sum can require many products.
+
+The choice of edge has a simple answer. Write $a,b,c$ for the
+weights, assumed nonzero. The normalized difference of readings
+before repetition is $84(abc)^5(a+b+c)$. Repeating any one of the
+six original column edges gives $4116(abc)^5(a^2+b^2+c^2)$.
+Repeating any of the other ten gives $4116(abc)^5(ab+bc+ca)$.
+At zero total weight the latter is minus half the former, so
+every choice works. At $(2,2,-1)$ the latter vanishes, even
+though the tables could be distinguished before the repetition.
+
+The [classification of edge colours](proofs/physics-fixed-edge.md)
+explains the two expressions. Of all assignments of three colours
+to the sixteen edges, just six give a nonzero difference. They
+permute the original colours. One colour appears six times and
+the others five times each. Repeating an edge pairs the weight of
+that first colour either with itself or with a different weight.
 
 ### 7.18. What if the addresses are hidden?
 

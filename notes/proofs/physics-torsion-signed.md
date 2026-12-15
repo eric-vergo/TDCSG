@@ -70,8 +70,9 @@ $$
 $$
 Indeed $6\cdot2-10=2$. Some $D_j$ is nonzero on the doubling graph.
 This gives one edge for all such weights and all positive replications.
-The proof leaves its index unspecified. Finding that index and the exact
-gap on each repeated wiring is a further test.
+[The exact calculation for all sixteen choices](physics-fixed-edge.md)
+shows that each one works at zero total weight. The six column edges
+also work at every other nonzero-product mixture.
 
 ## Replay
 
