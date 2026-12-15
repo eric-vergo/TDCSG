@@ -336,6 +336,7 @@ public import TDCSG.CriticalRadius.WidthContacts
 public import TDCSG.CriticalRadius.WidthDerivative
 public import TDCSG.CriticalRadius.WidthIndependence
 public import TDCSG.CriticalRadius.WidthProduct
+public import TDCSG.CriticalRadius.WordMargin
 public import TDCSG.Disjoint
 public import TDCSG.DiskUnion
 public import TDCSG.Family.ApproximateSpinReturn
