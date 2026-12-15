@@ -822,6 +822,34 @@ there. A separate comparison excludes earlier ties when both
 levels are even or both are odd. This threshold concerns the
 weight of an ordinary generating series.
 
+**Does the limiting weight distinguish more than prime support?**
+Yes. The [value theorem](proofs/holonomy-mahler-value.md)
+proves $t$ transcendental. Consequently a single real reading at
+$t$ determines **any** character row up to one global conjugation.
+The [controls](../scripts/MahlerValue.lean) put limits on this
+inverse. The principal rows at 5 and 25 are identical. The principal
+row of a sufficiently large prime can have a different reading
+arbitrarily close to that of level one. Exact uniqueness gives no
+uniform positive tolerance across all levels.
+
+Here is the general test behind the answer. Let $b\ge2$ be an integer,
+$r$ a rational polynomial with $r(0)=0$, and $x$ a real algebraic
+number in $(0,1)$. Then
+$$
+\sum_{j\ge0}r(x^{b^j})\text{ is algebraic}
+\quad\Longleftrightarrow\quad
+r(X)=q(X)-q(X^b)\quad\text{for some }q\in\mathbb Q[X].
+$$
+The right side gives the sum $q(x)-q(0)$ by cancellation. Conversely
+an algebraic sum gives a [lower bound](proofs/holonomy-mahler-height.md)
+on every nonzero evaluation of an auxiliary polynomial. Choose the
+polynomial so that its evaluations decay faster than that bound.
+They must eventually vanish. The [algebraic argument](proofs/holonomy-mahler-tail.md)
+on the resulting sequence forces the displayed polynomial difference.
+At $b=2$ the summand $X$ cannot have that form, since at $X=1$ any
+such difference vanishes. If $t$ were algebraic, the defining equation
+would equate a transcendental number to the algebraic $t/(1-t^2)$.
+
 There is a sharp price for getting close. For a tie below
 $0.758652$, the [least possible larger level](proofs/continuation-price-floor.md)
 is the product $L=307444891294245705$ of the odd primes through 47.

@@ -34,9 +34,10 @@ at base two, vary the offset and test both endpoints. For $r=X$,
 [principal threshold](holonomy-principal-floor.md).
 The [classical dyadic theorem](https://adamczewski.perso.math.cnrs.fr/Mahler_Selecta.pdf)
 is the comparison in Adamczewski, Theorem 0.1. This algebraic step uses
-no convergence or algebraicity of $x$. To deduce a transcendence result
-for a series one also needs to force a nonzero relation from algebraicity
-of its value.
+no convergence or algebraicity of $x$.
+[The value theorem](../../TDCSG/Continuation/MahlerValue.lean)
+uses the [height argument](holonomy-mahler-height.md) to force a
+relation from algebraicity of the value and starting point.
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2

@@ -52,8 +52,14 @@ $(d+1)^2$ positions forces $P=0$ by `auxiliary_sharp`.
 [Lean checks](../../scripts/MahlerAuxiliary.lean) use the actual partial
 sum with $L=d^2$. They also test $d=1$. At $S=X^2$, $XY$ achieves
 order three and no nonzero test reaches four. At $S=X$, $Y-X$ works
-at every order. Passing from finite cancellation to an estimate for
-the full series requires a separate tail bound.
+at every order. For $r(0)=0$ the
+[analytic bound](../../TDCSG/Continuation/MahlerValue.lean)
+then gives $|P(t,S_r(t))|\le C t^L$ for $0<t\le1/2$.
+At a real algebraic $0<x<1$, choose $d$ with $x^d H<1$ before
+choosing $P$. After multiplying by $H^{d b^k}$ the resulting
+upper bound $C(x^d H)^{d b^k}$ tends to zero. Under the assumption
+that $S_r(x)$ is algebraic the lower bound forces exact vanishing
+at every sufficiently late sample.
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2

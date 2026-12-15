@@ -76,12 +76,17 @@ suffice to certify both sharp minima at the cutoff $0.758652$.
 
 The finite period numerators are
 [principal Fekete polynomials](https://arxiv.org/abs/2307.14896).
-Separately, [Adamczewski, *Mahler’s Method*, Theorem 0.1](https://ems.press/content/book-chapter-files/27395?nt=1)
-gives transcendence of $F(x)$ for nonzero algebraic $x$ in the open unit
-disk. This implies $a$ is transcendental, since otherwise $a/(1-a^2)$
-would be algebraic. **Lean proves this implication conditionally** in
-`transcendental_of_mahler`. The external theorem remains unformalized
-here. The infimum and nonattainment proofs are unconditional.
+**The infimum is transcendental.** The
+[series theorem](../../TDCSG/Continuation/MahlerValue.lean)
+proves transcendence of $F(x)$ at every real algebraic $0<x<1$.
+Otherwise the [height bound](holonomy-mahler-height.md) and finite
+cancellation would force a nonzero polynomial relation on the power
+orbit, which [tail rigidity](holonomy-mahler-tail.md) excludes for
+the summand $X$. If $a$ were algebraic then $a/(1-a^2)$ would be
+algebraic. This would contradict the equation for $F(a)$.
+The unconditional Lean result is `PrincipalFloor.transcendental_threshold`.
+For the classical theorem including complex arguments see
+[Adamczewski, *Mahler’s Method*, Theorem 0.1](https://ems.press/content/book-chapter-files/27395?nt=1).
 
 ~~~sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
