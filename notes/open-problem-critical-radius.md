@@ -146,8 +146,19 @@ and positive discounts acting on whole tuples, Lean proves
 $F^2\in\mathbb Q(\zeta_N)$ under the stated field and variation
 conditions. The written construction when seven divides both
 orders gives an attained upper witness of degree at most six.
-Whether it fits at $F$ remains open.
 [Independent review](proofs/referee-report-triples-memory.md)
+
+A single [limiting support](proofs/critical-active-triples.md)
+also suffices. Three actual rim tests can be chosen from each
+growing window on a critical injective frame ray, then taken to
+a limit along a subsequence. One isometric copy of this limit
+in a compact state that fits at $F$ and satisfies the finite
+discount hypotheses gives $F^2$ and all squared chords in the
+common rotation field. At orders at least 180 each, the
+first radius lies below the sevenfold first radius, so even
+one sevenfold limiting support exceeds the budget. Establishing
+a matching discounted state remains open at $(7,7)$ and $(7,14)$.
+[Independent review](proofs/referee-report-resonance-triples.md)
 
 ### The gap to the overlap threshold
 

@@ -4,6 +4,8 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 module
 
+public import TDCSG.CriticalRadius.ActiveTripleItinerary
+public import TDCSG.CriticalRadius.ActiveTripleSeven
 public import TDCSG.Supercritical.ActiveCore
 public import TDCSG.Supercritical.ActiveCoreDensity
 public import TDCSG.Supercritical.AnnulusAngles

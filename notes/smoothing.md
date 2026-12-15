@@ -232,6 +232,20 @@ and seven can produce the same entire smooth record at a common width.
 [Proof and rational replay](proofs/smoothing-collar-transport.md) ·
 [Independent review](proofs/referee-report-collar-transport.md)
 
+### A slow resonance at orders three and six
+
+A single turning circle and a common positive logistic width can
+produce periods four and eight at orders three and six. With
+independent starting phases and up to $t$ substitutions per
+candidate, the sharp distinguishing length is $8t+7$ at this
+resonance. An arbitrarily small negative detuning can remove the
+last distinguishing hit at that length even when every sampled
+point has strict clearance. On windows of $8N$ ticks the minimum
+disagreement fraction is within $|d|+1/N$ of the integrated grid
+curve at total drift $N|d|$, where $d$ is the drift per eight ticks.
+[Proof and phase sweep](proofs/smoothing-slow-resonance.md) ·
+[Independent review](proofs/referee-report-resonance-triples.md)
+
 ## One forward word for two seeds
 
 Given two distinct seeds and any distance threshold $B$, one common

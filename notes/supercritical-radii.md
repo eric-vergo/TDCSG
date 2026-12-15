@@ -290,6 +290,15 @@ general.
 [Lean estimates](../TDCSG/CriticalRadius/MixedFrameGap.lean) ·
 [Independent review](proofs/referee-report-tuples-mixed-gap.md)
 
+Each window has a minimum disk supported by at most three of
+its pulled-back tests. At $F$ the centers of these disks tend
+to the ray's seed as the window length grows. A subsequence of
+supports converges to a triple on the critical rim. Two occurrences
+of the same active disk choices have starting sites within
+$2\sqrt{F^2-R_k^2}$ when the common block has $k+1$ turns.
+[Supporting triples and itinerary recovery](proofs/critical-active-triples.md) ·
+[Independent review](proofs/referee-report-resonance-triples.md)
+
 There is also a polynomial **upper** bound. Take
 $L=\operatorname{lcm}(m,n)$, $B\ge\max(2,F)$, $C=L(1+12B)^2$
 and $D=C(4(4C)^2)^{2e}$. For $k+2>D$ Lean proves
