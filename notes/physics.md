@@ -1255,9 +1255,11 @@ overlap, the same maximum holds. The overlap multiplies a matrix of
 inner products in each recovery equation. Any nonzero factor can be
 cancelled, however small. For orthogonal markers that equation drops
 out. Lean checks a two-row example where the maximum increases from
-one to two. For general orthogonal markers a [written argument](proofs/physics-orbit-attainment.md#orthogonal-endpoint-written-proof)
-counts individual diagonal rows in place of orbits and predicts ten
-dimensions on the reflected 27 rows. The rate of improvement for
+one to two. On the reflected 27 rows the maximum increases from
+nine to ten with [two basis states](../scripts/OrbitFlagsReview.lean).
+The receiver can undo the swap on just one route. For general
+orthogonal markers a [written argument](proofs/physics-orbit-attainment.md#orthogonal-endpoint-written-proof)
+counts individual diagonal rows in place of orbits. The rate of improvement for
 approximate recovery as the overlap falls remains open.
 
 ## 6. Lifted returns, fermions and the transition

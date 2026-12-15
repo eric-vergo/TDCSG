@@ -50,8 +50,10 @@ its opening assignment and older passages that discuss the same claim.
    at the joint minimum?
 5. **Holography.** [Pure route markers](proofs/physics-orbit-attainment.md)
    with nonzero overlap preserve the exact reflected maximum of nine.
-   Formalize the orthogonal endpoint, then bound approximate recovery
-   at dimension ten as the overlap tends to zero. Test whether the
+   [Basis markers](../scripts/OrbitFlagsReview.lean) restore ten on
+   27 rows. Extend this to arbitrary orthonormal pairs and aligned
+   tables. Bound the approximation error as the overlap tends to zero.
+   Test whether the
    [pruning bounds](proofs/physics-single-swap.md#stability-through-pruning)
    extend the result to the full crop.
 6. **Spin.** On [two strict cycles with one joint](proofs/physics-hinge-frames.md)

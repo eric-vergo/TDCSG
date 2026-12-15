@@ -6,8 +6,9 @@ On the [27-row reflected table](physics-single-swap.md), a receiver who
 gets a pure state identifying the route imperfectly can transmit nine
 logical dimensions exactly. This holds at every nonzero overlap of the
 two states, however small. Orthogonal route states permit ten. The
-nonorthogonal result and the hidden-route formula below are Lean theorems.
-The general orthogonal endpoint has a written proof below.
+nonorthogonal result, the hidden-route formula and the 27-row endpoint
+for two basis states are Lean theorems. The general orthogonal endpoint
+has a written proof below.
 
 ## Hidden route
 
@@ -102,8 +103,13 @@ where $R'$ fixes all diagonal rows and agrees with $R$ off the diagonal.
 Leave unused receiver words unchanged. This changes the packing to
 $K_0(R'x)$ without changing the lost bit. The hidden-route construction
 for $R'$ attains the bound. On the 27 rows $d_0=9$ and $d_1=2$.
-Lean checks the basis-flag reduction in `flagExact_basis_iff` and the
-two-row control. The general controlled permutation remains to formalize.
+For two basis states, [`OrbitFlagsReview.orthogonal`](../../scripts/OrbitFlagsReview.lean)
+proves the 27-row maximum ten. The receiver undoes the transposition
+conditional on the route. The upper bound `basis_bound` even allows
+several encoder branches. Passing between an arbitrary orthonormal
+pair and the basis uses an isometry on their span, extended to a
+channel on unused inputs. That change of coordinates and the controlled
+permutation for arbitrary reflected tables remain to formalize.
 
 The scalar test is related to [Knill and Laflamme](https://arxiv.org/abs/quant-ph/9604034)
 and [higher-rank compressions](https://arxiv.org/abs/quant-ph/0511101).
@@ -120,4 +126,5 @@ export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Physics.OrbitAttainment TDCSG.Physics.SingleSwapExamples \
   TDCSG.Physics.CrossCellRecovery
 lake env lean scripts/OrbitAttainment.lean
+lake env lean scripts/OrbitFlagsReview.lean
 ```
