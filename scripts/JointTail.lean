@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI GPT-6.3 Astra
 -/
 import TDCSG.Physics.JointTail
-import TDCSG.Physics.JointTailPurify
+import TDCSG.Physics.JointTailClip
 import Mathlib.Tactic
 
 open Matrix
@@ -98,3 +98,29 @@ example :
     (exchange probe * (phaseᴴ ⊗ₖ (1 : Matrix Unit Unit ℂ))) ((), ()) (false, ()) =
       Complex.I := by
   simp [phase, probe, exchange, Matrix.mul_apply, Fintype.sum_prod_type]
+
+#print axioms Clip.generalized_inverse
+#print axioms Clip.split_difference
+#print axioms Clip.comparison
+#print axioms clip_bound
+
+-- With no target restriction the improved estimate strictly exceeds the power test.
+example (V : Encoder) (hV : Vᴴ * V = 1) (σ τ : Matrix Bool Bool ℂ)
+    (hσ : σ.PosSemidef) (hτ : τ.PosSemidef) (hs : σ.trace = 1) (ht : τ.trace = 1) :
+    3 / 7 < (12 / 25 : ℝ) ∧ 12 / 25 < err V hσ + err (other V) hτ := by
+  have he := clip_bound hV hσ hτ hs ht
+  norm_num at he
+  have hh : Real.sqrt (19 / 3) < 63 / 25 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  rw [Real.sqrt_div (by norm_num)] at hh
+  exact ⟨by norm_num, by linarith⟩
+
+-- The gap persists with arbitrarily large erased registers.
+example {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+    (V : Matrix (A × B × Unit) Bool ℂ) (hV : Vᴴ * V = 1)
+    (σ : Matrix A A ℂ) (τ : Matrix B B ℂ)
+    (hσ : σ.PosSemidef) (hτ : τ.PosSemidef) (hs : σ.trace = 1) (ht : τ.trace = 1) :
+    3 / 4 < err V hσ + err (other V) hτ := by
+  have he := clip_bound hV hσ hτ hs ht
+  norm_num at he
+  have hh : Real.sqrt 5 < 9 / 4 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  linarith

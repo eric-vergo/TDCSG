@@ -58,6 +58,7 @@ public import TDCSG.Physics.HolographyCut
 public import TDCSG.Physics.HolographyDisk
 public import TDCSG.Physics.JointTail
 public import TDCSG.Physics.JointTailPurify
+public import TDCSG.Physics.JointTailClip
 public import TDCSG.Physics.Lattice
 public import TDCSG.Physics.LoopSelectorCycle
 public import TDCSG.Physics.LoopSelectorTriangle

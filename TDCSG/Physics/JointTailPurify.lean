@@ -23,11 +23,13 @@ open MemoryTail
 variable {A B C I S : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype I] [Fintype S]
   [DecidableEq A] [DecidableEq B] [DecidableEq I] [Nonempty I]
 
-private def amplitude (V : Matrix (A × S) I ℂ) : Matrix (A × I) S ℂ :=
+/-- The normalized encoder array with erased-reference rows and survivor columns. -/
+def amplitude (V : Matrix (A × S) I ℂ) : Matrix (A × I) S ℂ :=
   ((Real.sqrt (Fintype.card I : ℝ) : ℂ)⁻¹) • reshape V
 
 omit [Fintype A] [DecidableEq A] [DecidableEq I] [Nonempty I] in
-private lemma gram (V : Matrix (A × S) I ℂ) :
+/-- The row Gram matrix is the whole erased-reference marginal. -/
+theorem amplitude_gram (V : Matrix (A × S) I ℂ) :
     amplitude V * (amplitude V)ᴴ = erasedRef V := by
   have h : (Real.sqrt (Fintype.card I : ℝ) : ℂ) * (Real.sqrt (Fintype.card I : ℝ) : ℂ) =
       (Fintype.card I : ℂ) := by
@@ -37,11 +39,13 @@ private lemma gram (V : Matrix (A × S) I ℂ) :
 
 omit [DecidableEq A] in
 open scoped Classical in
-private lemma normalized {V : Matrix (A × S) I ℂ} (hV : Vᴴ * V = 1) :
+/-- A maximally entangled input and an isometry give unit total mass. -/
+theorem erasedRef_trace {V : Matrix (A × S) I ℂ} (hV : Vᴴ * V = 1) :
     (erasedRef V).trace = 1 :=
   (uniform_target V hV (Function.Embedding.refl A) univ (by simp) (p := 0) le_rfl).1
 
-private def comparison (R : Matrix A A ℂ) (U : Matrix (A × I) S ℂ) :=
+/-- Apply a local positive amplitude to a rectangular contraction. -/
+def comparison (R : Matrix A A ℂ) (U : Matrix (A × I) S ℂ) :=
   (R ⊗ₖ (1 : Matrix I I ℂ)) * U
 
 private lemma comparison_exists [DecidableEq S] {V : Matrix (A × S) I ℂ} (hV : Vᴴ * V = 1)
@@ -65,10 +69,10 @@ private lemma comparison_exists [DecidableEq S] {V : Matrix (A × S) I ℂ} (hV 
   · have h := pairing_contract_left h₂ hT.isHermitian
     rw [htr, Complex.one_re] at h
     exact h
-  · rw [gram] at hgram
+  · rw [amplitude_gram] at hgram
     have h := powers_stormer hu hT (erasedRef_posSemidef V).isHermitian
       (decoupled_posSemidef hσ).isHermitian hgram ht
-    rw [normalized hV, trace_decoupled, hs, Complex.one_re, one_add_one_eq_two] at h
+    rw [erasedRef_trace hV, trace_decoupled, hs, Complex.one_re, one_add_one_eq_two] at h
     change 2 - err V hσ ≤ 2 * pairing (amplitude V) (T * U)
     rw [pairing, conjTranspose_mul, hT.isHermitian.eq, ← Matrix.mul_assoc]
     exact h
@@ -88,7 +92,7 @@ theorem purification_bound {V : Matrix (A × B × C) I ℂ} (hV : Vᴴ * V = 1)
   let Y := comparison R U
   let Z := exchange (comparison T W)
   have hX : pairing X X = 1 := by
-    rw [pairing, show X = _ from rfl, gram, normalized hV, Complex.one_re]
+    rw [pairing, show X = _ from rfl, amplitude_gram, erasedRef_trace hV, Complex.one_re]
   have hZ : pairing Z Z ≤ 1 := by
     rw [show Z = _ from rfl, pairing_exchange]
     exact hn'

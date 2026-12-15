@@ -6,7 +6,9 @@ A qutrit stored in three qubits can leave the first qubit in a
 prescribed basis state, or the second in a prescribed basis state.
 Each prescription separately costs zero, yet any single encoder
 pays at least $2/3$ in combined error. Even choosing **both** erased
-states freely costs at least $3/7$ in this example.
+states freely costs at least $3-\sqrt{19/3}>12/25$ in this example.
+The general bound $3-\sqrt{1+8c/K}$ depends only on the logical
+dimension $K$ and the dimension $c$ retained by both cuts.
 
 ## Model and spectral tests
 
@@ -60,7 +62,7 @@ $$
 
 [transfer, power_bound and log_bound](../../TDCSG/Physics/JointTailPower.lean)
 include the choice $m=⌈\log d/(-\log q)⌉$ when $0<q<1$.
-For the qutrit take $m=2$, $q=2/3$, $d=2$.
+For the qutrit $m=2$, $q=2/3$, $d=2$ give $E≥3/7$.
 
 ## A bound independent of the erased dimensions
 
@@ -77,6 +79,35 @@ factor uses the transpose. Each transferred array has squared norm
 at most $c/K$, hence [cross](../../TDCSG/Physics/JointTailPurifyOverlap.lean)
 gives $\Re⟨Y,Z⟩≤q$. Now $2-E/2≤‖Y+Z‖≤\sqrt{2+2q}$.
 
+## Reducing the squared norm
+
+[clip_bound](../../TDCSG/Physics/JointTailClip.lean) strengthens the
+dimension-independent estimate to
+
+$$
+E ≥ 3-\sqrt{1+8q}.
+$$
+
+On either cut write $D=XX^*$, $T=R^2$ with $R≥0$, and
+$δ=‖D-T‖_1/2$. For the positive and negative parts $P,Q$ of $D-T$,
+put $U=D+Q=T+P$ and take the Hermitian generalized inverse $G$ on
+its support. [Clip.comparison](../../TDCSG/Physics/JointTailClipBasic.lean)
+uses $L=RGX$, $Y=RL$. From $GTG≤G$ and $X^*GX≤1$ it follows that
+$L$ is a contraction. Thus the same cross estimate applies.
+
+The identity $UGX=X$ gives $X-Y=PGX$. Since $UGP=P$ and $PQ=0$,
+
+$$
+\Re⟨X,X-Y⟩=\Re\operatorname{tr}(DGP)=\operatorname{tr}P=δ,
+\qquad
+‖X-Y‖^2=\operatorname{tr}(PGDGP)≤\operatorname{tr}(PGP)≤δ.
+$$
+
+Hence $\Re⟨X,Y⟩=1-δ$ and $‖Y‖^2≤1-δ$. Using these comparisons
+on both cuts gives $u=2-E/2≤‖Y+Z‖≤\sqrt{u+2q}$. Solving the
+quadratic for $u≥0$ proves the claim, which also holds for $u<0$.
+All steps allow singular targets.
+
 ## Context and replay
 
 See [Grassl, Huber and Winter](https://arxiv.org/abs/2010.07902) on
@@ -86,7 +117,12 @@ also appears in the decoder projector argument of
 [Kondra et al., Lemma S4](https://arxiv.org/pdf/2608.01308#page=14)
 and the privacy tests of
 [Wilde, Lemma 4.3](https://arxiv.org/pdf/2611.32395#page=23).
-The Lean argument estimates the two erased-reference errors directly.
+Those results bound overlaps of pulled-back tests. Here the Lean
+proof transfers the two local square roots directly between rectangular
+arrays. It needs neither a decoder nor a recovery theorem. The
+Powers–Størmer estimate enters the first purification bound.
+The stronger bound instead uses the generalized inverse and the
+positive and negative parts. Both proofs use the shared overlap estimate.
 There is no claim of priority, of sharpness for common encoders, or
 of a decoder guarantee for arbitrary inputs. A next test is the
 exact minimum over qutrit encoders. For reflected routes, the
@@ -98,6 +134,6 @@ distinguishing transpose from adjoint, separate exact encoders,
 a simultaneous zero at the boundary and public axiom checks.
 
 ~~~sh
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Physics.JointTail TDCSG.Physics.JointTailPurify
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Physics.JointTail TDCSG.Physics.JointTailClip
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/JointTail.lean
 ~~~

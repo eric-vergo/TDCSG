@@ -819,12 +819,16 @@ for its erased qubit to have a specified state independent of the
 three-dimensional reference. Measure the deviation in unhalved trace
 norm. With a prescribed basis state, either test alone admits a perfect
 encoder. For one common encoder the errors sum to at least $2/3$.
-Allowing arbitrary target states still costs at least $3/7$.
+Allowing arbitrary target states still costs at least
+$3-\sqrt{19/3}>12/25$.
 
 For a $K$-dimensional input and a common surviving register of dimension
 $c$, [a purification estimate](proofs/physics-joint-tail.md) gives a
-lower bound $4-2\sqrt{2+2c/K}$ on this sum. It stays positive for
-$c<K$, regardless of both erased dimensions. The spectral tests retain
+lower bound $4-2\sqrt{2+2c/K}$ on this sum. A
+[second estimate](../TDCSG/Physics/JointTailClip.lean) uses the
+positive and negative parts of each error matrix to give
+$3-\sqrt{1+8c/K}$. Both stay positive for $c<K$, regardless of
+the erased dimensions. The spectral tests retain
 additional information about the targets. These bounds concern the
 erased state and reference. A worst-case guarantee for all decoded
 inputs would require a further argument.
