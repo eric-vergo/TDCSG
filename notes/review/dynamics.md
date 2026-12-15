@@ -69,12 +69,13 @@ theorem](../../TDCSG/Smoothing/Invariant.lean#L121) · [Contraction
 control](../../scripts/GramSweepReview.lean#L227) · [Michor and
 Vizman](https://www.mat.univie.ac.at/~michor/n-trans.pdf)
 
-One connection to topological dynamics uses the space of pointwise limits. Adjoin a point at infinity, which each
-proper radial twist extends continuously to fix. Ask whether the closure of the forward words in the
-product topology is **every self-map fixing infinity**. Basic neighborhoods prescribe only finitely
-many images, and an image prescribed at infinity can be tested by requiring it outside a compact set.
-The existing finite-tuple result supplies the plane input to this proposal. The compactified equality
-is staged, and its sequential obstruction is already illustrated in the plane. This is a natural test
+**Written consequence in topological dynamics.** Adjoin a point at infinity, which each
+proper radial twist extends continuously to fix. Under the logistic hypotheses the closure of the
+forward words in the product topology consists of **every self-map fixing infinity**. Evaluation
+at infinity gives one inclusion. For the converse, a basic neighborhood constrains only finitely
+many inputs. For each finite input even a target neighborhood of infinity contains a nonempty
+open set of plane points. Choose finite targets in those sets and apply the simultaneous
+approximation theorem. The input at infinity is already fixed. This gives a concrete test
 case for the large enveloping semigroups studied by Glasner and Megrelishvili. The fixed point at
 infinity makes the whole compactified action nonminimal, and closure in the product topology supplies
 neither a sequence converging on the whole plane nor an entropy rate for repeatedly applying one word.
@@ -101,8 +102,8 @@ review](../proofs/referee-report-entropy-phase.md) · [Springham and
 Wiggins](https://arxiv.org/abs/0812.2552)
 
 A second order-of-limits effect occurs near a finite hard orbit away from noncentral contacts. For a
-fixed sufficiently small neighborhood of that orbit, the least forward escape length satisfies $h\log
-L_h\to D$, where $D>0$ is the minimum weighted gap in squared radius. The weights are one for logistic
+fixed sufficiently small neighborhood of that orbit, the least forward escape length satisfies
+$h\log L_h\to D$, where $D>0$ is the minimum weighted gap in squared radius. The weights are one for logistic
 tails and two for cubic logistic tails. The lower bound tracks all sufficiently short words. The upper
 bound reaches a minimizing hard site and repeats a whole period of one letter. Taking $h\to0$ at fixed
 word length hides escape, while taking long words at fixed positive width allows it. Exact rim
@@ -227,8 +228,8 @@ The fivefold signed chord return is a gauge transform of an irrational circle ro
 constant phase, resolving its Fourier modes explicitly. The unitary has the full circle as spectrum
 with countably many dense eigenvalues. Its bounded self-adjoint part has spectrum $[-1,1]$. The
 written comparison with zeta zero counting excludes the tested unwrapping to equally spaced levels of
-bounded multiplicity. It grows only linearly with height while the zero count grows as $T\log
-T/(2\pi)$. These calculations concern the signed return, a different operator from the full area
+bounded multiplicity. It grows only linearly with height while the zero count grows as
+$T\log T/(2\pi)$. These calculations concern the signed return, a different operator from the full area
 action. [Fourier return operator](../../TDCSG/Physics/SpectralSpin.lean#L178) · [Spectral
 guide](../proofs/physics-spectral.md) · [Hasanalizade, Shen and
 Wong](https://arxiv.org/abs/2107.06506)
