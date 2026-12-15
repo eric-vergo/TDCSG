@@ -156,6 +156,19 @@ its opening assignment and older passages that discuss the same claim.
     Test which complex character readings
     at finitely many points can be approximated at prime conductor.
 
+### A shared fivefold test
+
+The [directed differences](../scripts/StarInverseReview.lean) miss a
+unique triple. Test the stronger observation that records occupancy
+at each site, averaged over unknown [chart](proofs/walls-star-model.md)
+parameters. For fixed finite or countable support, ask tracks 2, 3
+and 7 to separate the geometric, linear and spectral steps of recovery.
+For a continuous density of physical offsets at several radii, ask
+tracks 4 and 5 to test whether convolution can make two orthogonal
+states indistinguishable to every single-site detector. Compare
+normalization, the erased observable and what remains accessible
+to a decoder. Each claim about mixtures is a research question.
+
 ## Synthesize across tracks
 
 For each turn record an incoming idea, an outgoing idea, the remaining
