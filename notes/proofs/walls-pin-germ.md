@@ -18,7 +18,9 @@ $\zeta=\exp(2\pi i/5)$ and $[a,b,c,d]=a+b\zeta+c\zeta^2+d\zeta^3$.
 
 In the magnified chart take $q=[-3,6,8,4]$. The [chart check](../../TDCSG/Walls/PinGermBasic.lean)
 `pin_annulus` proves the prescribed four-window predicate at internal
-shift one and $13<|q|\le22$. The physical seed is
+shift one and the annulus tests at 13 and 22. The downstream theorem
+`PinGermChecks.pin_norm` places it in the first band, with
+$|q|^2=63+74\varphi$ and $13<|q|<16$. The physical seed is
 
 $$
 y=(1-\zeta)(13-8\varphi)q=(1-\zeta)[-55,-2,-32,-36].
@@ -36,6 +38,7 @@ remain open.
 
 ## One circular level set through each seed
 
+Let $T(z)$ denote the least radius with infinite orbit from $z$.
 Put $v=[-96,11,-68,-46]$, so $|v|=R$. For **every complex** $h$
 with $|h|\le1/1000$, the [threshold theorem](../../TDCSG/Walls/PinGerm.lean)
 `seedThreshold_add` gives
