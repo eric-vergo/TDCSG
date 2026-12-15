@@ -1,6 +1,6 @@
 # One extra survivor in a moving spin memory
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
+Eric Vergo, OpenAI GPT-6.3 Astra and OpenAI GPT-6 · Apache 2.0, see [LICENSE](../../LICENSE)
 
 With $m=2e+1$ ordered slots and $e$ flagged losses, the local spin
 alphabet below carries **$m^{1-o(1)}$ logical dimensions with vanishing
@@ -115,6 +115,71 @@ zero projection. Hence $K(\|u\|^2+\|v\|^2-1)\le k^c$ by
 $\langle x,u+v\rangle=\|u\|^2+\|v\|^2$. Average over the disjoint
 pairs and let $\xi\downarrow0$. Each marginal cut is uniform.
 Half diamond error bounds target infidelity by the target measurement.
+
+## What changes with a block cap?
+
+The proof above can choose a different word of any finite length
+for each requested matching. Let $k\ge1$ count **all** names on the
+finite list before choosing a support. Give each a disjoint pool
+of $D\ge1$ targets. For each of the $D^k$ independent choices,
+require one common word of at most $B$ signed blocks preserving
+the moving frame on the entire list. The
+[pool bounds](../../TDCSG/Physics/MemoryBudget.lean) give two tests.
+
+- A single name must have $D\le G(q,B)$ possible endpoints in the patch,
+  with $G$ from the [geometric bound](physics-finite-freedom.md).
+- The complete request needs $D^k\le 1+L_B+R_B$, where $L_0=R_0=0$,
+  $L_{b+1}=(M-1)(1+R_b)$ and $R_{b+1}=(N-1)(1+L_b)$. Combine consecutive
+  powers at a common centre and reduce planar exponents. Every assignment
+  has a distinct planar effect on the probes. This counting argument
+  never assumes that reducing powers preserves spin.
+
+At $(8,8)$ the count simplifies to $3D^k+4\le 7^{B+1}$ by
+`spellings_eight`. Two blocks give at most 113 planar actions.
+Seven binary pools require 128. At disk radius 128 and $q=1/10$,
+the single-name bound $G(q,2)=529/25$ permits two. The joint
+count rules out this cap. For any fixed lists in this patch,
+`exists_pooled` supplies some finite cap.
+
+Before erasure, condition on all choices except one name present
+only in the left word of a matrix unit. The conditional mean $H$
+has a single nonzero column with $D$ entries of size $1/D$.
+Its squared Frobenius norm is exactly $1/D$,
+including repeated names. Thus `Pooled.coherence` gives
+$(1+L_B+R_B)\|H\|_F^{2k}\ge1$. This controls a step in the
+independent-pool proof. A bound on the fully averaged channel or
+the optimal code under a block cap would require a further argument.
+
+**Uniform targets.** For an isometric encoder of logical dimension
+$K$, feed half a maximally entangled state into the encoder. The
+erased-reference marginal has trace one. If $x$ selected erased
+strings use at most $s$ survivor strings, the corresponding block
+has rank at most $s$. For a uniform target of mass $p$ on that block,
+at least $(xK-s)_+$ eigenvalues vanish, contributing at least
+$(xK-s)_+p/(xK)$ absolute eigenvalue error for $xK>0$.
+[Rank and normalization](../../TDCSG/Physics/MemoryBudgetRank.lean).
+The [downstream test](../../scripts/MemoryBudget.lean) encodes three
+basis states by 012, 021 and 102. Erasing the first slot and selecting
+zero leaves only the survivor strings 12 and 21. For a target of mass
+$2/3$ on the selected block the rank bound gives at least $2/9$.
+The actual diagonal is $(1/3,1/3,0)$, so the error is $4/9$.
+Run `lake build TDCSG.Physics.MemoryBudget` followed by
+`lake env lean scripts/MemoryBudget.lean`.
+
+**Same outputs, different recovery.** In the
+[two-symbol experiment](../../TDCSG/Physics/MemoryBudgetRoutes.lean)
+each erased slot holds a common marker. The two possible survivor
+words are constant in two different names. Pack each as a single
+symbol. One word per route moves the marker to a route-specific site
+and acts on both survivor names. The even-order matching theorem
+supplies all these words at some common finite budget. If both
+routes agree on the survivors, a single decoder preserves all
+matrix units for every normalized mixture. If one
+route interchanges the names, any exact code on these two symbols
+for two nonzero route amplitudes has dimension at most one. This
+isolates the effect of hidden motion at a fixed cut. Compare the
+[nine-input example](physics-loss-circulation.md#when-the-two-routes-share-outputs)
+and the [independent review](referee-report-memory-budget.md).
 
 ## Superposing occupations
 
