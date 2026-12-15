@@ -90,6 +90,7 @@ public import TDCSG.Continuation.PeriodicSeries
 public import TDCSG.Continuation.Polynomial
 public import TDCSG.Continuation.PolynomialCode
 public import TDCSG.Continuation.PolynomialHolonomy
+public import TDCSG.Continuation.PriceFloor
 public import TDCSG.Continuation.PrincipalFloor
 public import TDCSG.Continuation.Radius
 public import TDCSG.Continuation.RadiusEndpoint
@@ -112,6 +113,7 @@ public import TDCSG.Continuation.ResidueChart
 public import TDCSG.Continuation.ResidueExamples
 public import TDCSG.Continuation.ResidueHolonomy
 public import TDCSG.Continuation.ResidueJets
+public import TDCSG.Continuation.Resolution
 public import TDCSG.Continuation.ReturnResolvent
 public import TDCSG.Continuation.ReturnResolventGreen
 public import TDCSG.Continuation.ReturnResolventSeries

@@ -70,6 +70,10 @@ $58644190679703485491635$ and $2$ strictly between $a$ and $0.758652$.
 The pairs $385,3$ and $143,7$ tie above $19/25$. Levels $2,64$ agree
 at $a$ because they have the same support.
 
+The [price of approaching the threshold](continuation-price-floor.md)
+can be measured in level or degree. The first six powers of two
+suffice to certify both sharp minima at the cutoff $0.758652$.
+
 The finite period numerators are
 [principal Fekete polynomials](https://arxiv.org/abs/2307.14896).
 Separately, [Adamczewski, *Mahler’s Method*, Theorem 0.1](https://ems.press/content/book-chapter-files/27395?nt=1)

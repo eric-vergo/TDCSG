@@ -822,6 +822,23 @@ there. A separate comparison excludes earlier ties when both
 levels are even or both are odd. This threshold concerns the
 weight of an ordinary generating series.
 
+There is a sharp price for getting close. For a tie below
+$0.758652$, the [least possible larger level](proofs/continuation-price-floor.md)
+is the product $L=307444891294245705$ of the odd primes through 47.
+The least possible larger cyclotomic degree is $85287729364992000$.
+The **same** pair $(L,2)$ attains both minima. A much smaller pair
+$(111546435,2)$ has [a tie](../scripts/PriceFloor.lean) between
+$0.758652$ and $0.76$.
+
+The [general test](../TDCSG/Continuation/ResolutionFamilies.lean)
+applies to any family of ordered pairs of positive levels. It has
+ties approaching $t$ from above exactly when, for every cutoff
+$B\ge2$, some pair can be put in this order. The first level is
+odd and divisible by every odd prime through $B$. The second is
+even and divisible by none of them. The pair can change with $B$.
+A single tie $x\le 19/25$ forces the pattern through $B$ whenever
+$x-t<t^B/9$.
+
 
 **What does a rational observation tell us about the modulus?** A prime $p$
 divides $N$ exactly when $χ(p)=0$. Thus the real reading determines
@@ -839,6 +856,17 @@ minimum cost with two consecutive forced contacts. This uses the
 $χ(5)=0$. The choice of level is part of the experiment. Principal
 characters of levels 5 and 25 agree, although the two cyclotomic
 fields have different degrees.
+
+Now require the two pairs of disk orders to give opposite answers
+to the golden test. Put the pair requiring the two contacts first.
+For each pair prescribe the number of possible signed turn residues
+at one unrestricted affine motion. [The disk criterion](../TDCSG/Continuation/Resolution.lean)
+allows principal ties arbitrarily close above $t$ exactly when
+the first count is odd and the second is a power of two, including
+one. The only possible **common** count is one. We may also fix any
+positive rational ratio of the two field degrees and demand at
+least $k$ additional ties above any fixed $a\in(t,1)$. The
+prime 5 fixes which level has to be odd.
 
 The distinction shows up on individual disk motions. Fix a global
 affine motion represented by an unrestricted word. Record the
