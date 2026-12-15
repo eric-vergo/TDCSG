@@ -26,6 +26,7 @@ public import TDCSG.Physics.CollectiveMemoryLoss
 public import TDCSG.Physics.CollectiveMemoryRate
 public import TDCSG.Physics.CrossCellRecovery
 public import TDCSG.Physics.CyclicSelectorPhase
+public import TDCSG.Physics.DiffuseWindow
 public import TDCSG.Physics.DoublingChain
 public import TDCSG.Physics.DoublingMinorSeven
 public import TDCSG.Physics.DyadicReturnSeries
