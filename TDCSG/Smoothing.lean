@@ -28,6 +28,7 @@ public import TDCSG.Smoothing.RandomTwistWords
 public import TDCSG.Smoothing.RegisteredPeriod
 public import TDCSG.Smoothing.RimPeriodic
 public import TDCSG.Smoothing.SeparationProfiles
+public import TDCSG.Smoothing.SharedCost
 public import TDCSG.Smoothing.SigmoidAccess
 public import TDCSG.Smoothing.SigmoidPoles
 public import TDCSG.Smoothing.SigmoidSweepDensity
