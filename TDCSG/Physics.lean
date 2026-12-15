@@ -105,6 +105,7 @@ public import TDCSG.Physics.RecordHolonomy
 public import TDCSG.Physics.RecordHolonomyThree
 public import TDCSG.Physics.RecordRadiusThree
 public import TDCSG.Physics.ReflectionCost
+public import TDCSG.Physics.RepeatFibre
 public import TDCSG.Physics.ReturnClock
 public import TDCSG.Physics.ReturnClockMixtures
 public import TDCSG.Physics.Rhomb
