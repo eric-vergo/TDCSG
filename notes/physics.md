@@ -1275,10 +1275,24 @@ the marker followed by a conditional correction. With this particular
 encoder a wrong guess swaps the last two logical labels on just one
 of two equally weighted sectors. The trace on that sector drops from
 ten to eight. A guess error $q$ therefore costs $9q/50$.
-For equally likely routes and marker inner product $3i/5$, a
-[tilted test](../scripts/MarkerRate.lean) improves the error from
-$81/2500$ to $9/500$. The best leading coefficient for small $h$
-remains open.
+
+Can we do better with the same measurement and correction? Yes. Take
+the difference of the two logical modes affected by the swap. Split
+its amplitude across the sectors in the ratio $1:(1-2q)$ and leave
+the other modes alone. The [optimal split for this mode](proofs/physics-marker-tilt.md)
+gives entanglement infidelity
+$$
+L(q)=\frac9{50}\left(1-\sqrt{\frac{1+(1-2q)^2}{2}}\right).
+$$
+This beats $9q/50$ for every positive $q$. Testing for the more
+probable marker gives $q=p_*h^2$. For $0<q<1$ we can do strictly
+better again by changing the sector amplitudes of the sum of the two
+modes. For equally likely routes and marker inner product $3i/5$, a
+[tilted measurement](../scripts/MarkerRate.lean) cuts the original
+error from $81/2500$ to $9/500$. At that same measurement the
+[two adjustments](../scripts/MarkerTilt.lean) bring it below
+$9(1-\sqrt{41/50})/50$. The best leading coefficient as $h$ tends
+to zero remains open.
 
 ## 6. Lifted returns, fermions and the transition
 

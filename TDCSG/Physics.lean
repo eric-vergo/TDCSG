@@ -73,6 +73,7 @@ public import TDCSG.Physics.LossCirculationData
 public import TDCSG.Physics.LossCirculationMatrix
 public import TDCSG.Physics.LossCirculationOrder
 public import TDCSG.Physics.MarkerRate
+public import TDCSG.Physics.MarkerTilt
 public import TDCSG.Physics.MemoryBudget
 public import TDCSG.Physics.MemoryTailErasure
 public import TDCSG.Physics.MixtureRecovery
