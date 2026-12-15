@@ -81,6 +81,8 @@ public import TDCSG.Continuation.LoopGrowth
 public import TDCSG.Continuation.MahlerAuxiliary
 public import TDCSG.Continuation.MahlerHeight
 public import TDCSG.Continuation.MahlerTail
+public import TDCSG.Continuation.MahlerValue
+public import TDCSG.Continuation.MahlerValueSparse
 public import TDCSG.Continuation.MultiplicativeSpectrumChord
 public import TDCSG.Continuation.NaturalBoundary
 public import TDCSG.Continuation.NormalForm
