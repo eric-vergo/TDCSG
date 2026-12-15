@@ -5,7 +5,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 A principal character reading at a rational weight tells us which primes
 can divide the number of signed turn residues at one affine map. It leaves
 that count unbounded. At exceptional weights, even two experiments with
-**the same residue count** can agree repeatedly while giving opposite
+**the same degree and residue count** can agree repeatedly while giving opposite
 answers about the need for rim contacts.
 
 A geometric test has a different ambiguity. From one fivefold seed, a
@@ -106,6 +106,28 @@ condition $P$. Then `alternating_with`, `unbounded_with` and
 finitely many samples persist because the change at weight $x$ after
 cutoff $R$ is at most $x^{R+1}/(1-x)$ per row. The new roots stay in
 the intervening intervals. They may move within those intervals.
+
+**Matching field degrees.** The condition holds for every positive
+rational ratio of cyclotomic degrees. Given $X,Y>0$ one can ensure
+$X\varphi(N)=Y\varphi(M)$, with $\varphi$ Euler's totient. In particular
+choose $X=Y$ and $d=e=1$. No finite bound on the number of exceptional
+agreements follows from equality of these two invariants.
+[Degree construction](holonomy-degree-balance.md) ·
+[Lean theorem](../../TDCSG/Continuation/DegreeBalance.lean)
+
+| Orders | Level | Degree | Residue count | Golden two contacts |
+|---|---:|---:|---:|---|
+| $(15,7)$ | 105 | 48 | 1 | Yes |
+| $(8,13)$ | 104 | 48 | 1 | No |
+
+For this pair $P_{105}-P_{104}$ is positive at $4/5$ and negative at
+$17/20$. [Lean](../../TDCSG/Continuation/DegreeBalanceExample.lean)
+gives an algebraic irrational tie inside that interval. This is a
+different pair from the two-crossing example with levels 105 and 22.
+Fixing the numerical degree in advance would bound the available levels.
+Indeed for each prime power $p^j$ dividing a level of degree $D$,
+$p^{j-1}(p-1)$ divides $D$, so both $p$ and $j$ are bounded.
+The equal degrees in the unbounded construction are free to grow.
 
 ## One barrier for a whole crop
 
@@ -252,4 +274,5 @@ lake build TDCSG.Continuation TDCSG.Physics.HingeFrames TDCSG.Physics.LiftCost \
   TDCSG.Physics.SingleSwapExamples TDCSG.Smoothing.DriftTwoSharp
 lake env lean scripts/SeparationSynthesis.lean
 lake env lean scripts/PrimeReadingsReview.lean
+lake env lean scripts/DegreeBalance.lean
 ~~~

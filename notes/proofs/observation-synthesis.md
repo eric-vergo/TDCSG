@@ -332,7 +332,11 @@ Only in the last entry do both ranks fall below ten. The table
 is a finite computation. The support theorem explains why it is
 legitimate to discard the other 1,042 rows for this bound.
 
-## Tests still open
+## Tests suggested by ordered observations
+
+For the current status of each test, see the [research guide](../research-agents.md),
+the [disk-record theorems](opening-synthesis.md) and the
+[separation results](separation-synthesis.md).
 
 1. **Quasicrystals.** Check disk membership and backwards components
    of the 114 absent targets. Find a connecting word or a finite orbit.
@@ -340,9 +344,10 @@ legitimate to discard the other 1,042 rows for this bound.
    obstruction against the four/eight pair with the four suffix costs.
 3. **Tensors.** Evaluate the sixteen possible repetitions on the
    doubling graph and identify a nonzero coefficient at $(1,1,-2)$.
-4. **Quantum.** Formalize the [written bound](referee-report-joint-tail.md#stronger-qutrit-test-written-argument)
-   $E>2/3$ for a qutrit in three qubits with arbitrary targets.
-   Seek the exact minimum and an explicit encoder attaining it.
+4. **Quantum.** The [combined error](physics-qutrit-gap.md) exceeds
+   $2/3$ for a qutrit in three qubits with arbitrary targets.
+   Find the sharp bound with both errors positive and compare with
+   [one perfect cut](physics-qutrit-perfect.md).
 5. **Holography.** Replace the reflection by a different permutation
    on the 27 surviving rows and check the two ranks before extending
    a cell error bound.

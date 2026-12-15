@@ -83,9 +83,11 @@ its opening assignment and older passages that discuss the same claim.
     recovers a row up to conjugation. A fixed pair of inequivalent
     rows has finitely many exceptional weights. Yet [arbitrarily many](../TDCSG/Continuation/ExceptionalReading.lean)
     can be chosen together with two principal rows, even with prescribed
-    initial tests. Find the first possible accumulation values, compare
-    the powers of two with all odd indices, and bound the precision
-    needed at general rational weights.
+    initial tests and [equal field degrees](proofs/holonomy-degree-balance.md).
+    Compare the series of powers of two with all odd indices to find
+    the infimum of principal ties. Bound level costs and the precision
+    needed at rational weights. Test which complex character readings
+    at finitely many points can be approximated at prime conductor.
 
 ## Synthesize across tracks
 

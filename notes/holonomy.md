@@ -853,7 +853,11 @@ while only one side supports the golden two-contact construction.
 The counts $d,e$
 on the two sides can be prescribed exactly when both are positive
 and five does not divide $e$, the count on the side without the
-golden construction.
+golden construction. Even the ratio of the rotation-field degrees
+can be any prescribed positive rational. At orders $(15,7)$ and
+$(8,13)$ both fields have degree 48, both counts are one and the
+readings coincide for some weight between $4/5$ and $17/20$.
+[Balancing the degrees](proofs/holonomy-degree-balance.md)
 
 The [carry proof](proofs/holonomy-real-thermal.md) handles reduced
 denominators at least three. One half is the difficult case. Integer
