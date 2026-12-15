@@ -271,6 +271,7 @@ public import TDCSG.CriticalRadius.SmallFrameRank
 public import TDCSG.CriticalRadius.SmallShifts
 public import TDCSG.CriticalRadius.SourceBridges
 public import TDCSG.CriticalRadius.SparseLabels
+public import TDCSG.CriticalRadius.SpellingReductionMinimum
 public import TDCSG.CriticalRadius.SplitChord
 public import TDCSG.CriticalRadius.SplitContacts
 public import TDCSG.CriticalRadius.SplitCosets

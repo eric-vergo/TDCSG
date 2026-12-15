@@ -755,8 +755,49 @@ A different phase realizes a strict infinite orbit at the same
 radius. Even keeping the seed of the two-contact track, the
 [fivefold example](../scripts/PlacementSeed.lean) has an infinite
 orbit at a smaller radius where the prescribed pair cannot run
-at any phase. Optimizing over all spellings raises a separate
-question of attainment, even with the translations held fixed.
+at any phase.
+
+### When does optimization over spellings attain its infimum?
+
+Fix an irrational slope $0<a<1$ and let $l=\operatorname{lcm}(m,n)\ge3$.
+After each signed block, record the affine map so far. Its **offset**
+is the image of zero. Include the identity before the first block.
+We allow a word to be replaced by another with the same affine map
+and signed totals, using a subset of the old intermediate maps and
+legal wherever the original was legal at every radius. Consider any
+feasible family of word pairs closed under these replacements. One
+may fix both translations and both signed totals.
+
+The [minimum criterion](../TDCSG/CriticalRadius/SpellingReductionMinimum.lean)
+is exact. There is a least feasible radius if and only if arbitrarily
+close competitors can be chosen with a **single bound on every conjugate
+of every intermediate offset**. Conjugates are the images under all
+complex embeddings of the cyclotomic field of order $l$. The bound
+is required for both words, including the parts between returns. An
+attained minimum is algebraic. Its square and a minimizing base point
+lie in that field, and the same pair and base work for every phase.
+
+The proof [removes repeated frames](../TDCSG/CriticalRadius/SpellingReduction.lean).
+Erasing a loop can change a literal signed total. Each nonzero
+translation visits both disks, so one can put back whole turns at
+surviving blocks. To allow this correction, track the turn residues
+alongside the affine map. For $m,n>1$ every unrestricted affine
+motion has exactly
+$$
+D=\frac{\gcd(m,n)}{\Phi_l(1)}
+$$
+possible left-turn residues. Here $\Phi_l$ is the $l$th cyclotomic
+polynomial. Its value at one is $p$ for $l$ a power of a prime $p$
+and one otherwise. The [residue theorem](../TDCSG/CriticalRadius/SpellingReductionKernel.lean)
+gives a bound of **strictly fewer than $LD$ blocks** when there are
+$L$ distinct intermediate maps. Equal prime orders, including seven,
+give $D=1$. Orders seven and fourteen give $D=7$. The residue count
+is exact for unrestricted words. Some of those words may cost more
+than a prescribed radius.
+
+The first infinite orbit can use other motions. Applying the criterion
+to that threshold requires both a suitable family with the same
+infimum and the bound on conjugates.
 
 ## Open questions
 

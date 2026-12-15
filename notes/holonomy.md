@@ -817,6 +817,16 @@ $χ(5)=0$. The choice of level is part of the experiment. Principal
 characters of levels 5 and 25 agree, although the two cyclotomic
 fields have different degrees.
 
+The distinction shows up on individual disk motions. Fix a global
+affine motion represented by an unrestricted word. Record the
+left turn total modulo its order. With both orders five, the motion
+determines this residue. With both orders 25 there are exactly five
+possibilities, even for the identity. In general, writing
+$l=\operatorname{lcm}(m,n)$ with $m,n>1$, the number is
+$\gcd(m,n)/\Phi_l(1)$. This count also [bounds the lengths of
+reduced translation words](supercritical-radii.md#when-does-optimization-over-spellings-attain-its-infimum).
+[Residues over one motion](../TDCSG/CriticalRadius/SpellingReductionKernel.lean)
+
 The [carry proof](proofs/holonomy-real-thermal.md) handles reduced
 denominators at least three. One half is the difficult case. Integer
 tests of roots of unity give small signed digits on which binary carries
