@@ -1587,9 +1587,12 @@ The number and location of the tests can depend on the competing sets.
 
 **What if each reading is a sum over many charts?** Assign complex
 coefficients $c_i$ to distinct translated charts $S_i$, with
-$\sum_i |c_i|<\infty$. Now assume all sites can be read. The values
-$\sum_i c_i\mathbf 1_{S_i}(u)$ determine every coefficient, even
-when infinitely many rows have the same radius. In physical
+$\sum_i |c_i|<\infty$. Even after the same erasure as above, the
+[surviving values](../scripts/ArcRowsReview.lean)
+$\sum_i c_i\mathbf 1_{S_i}(u)$ determine every coefficient. This holds
+even when infinitely many rows have the same radius. Surviving labels
+still sample a dense set of physical positions on every translated
+module. In physical
 coordinates, [jumps across circular arcs](proofs/walls-arc-tomography.md)
 isolate a short sum of coefficients at a single radius.
 [Cancellation of the translated sums](../TDCSG/Walls/MaskSpectrum.lean)
@@ -1597,7 +1600,10 @@ then isolates each coefficient. Under a bound on total mass the
 individual estimates are uniform above any fixed cutoff larger than
 $F$. The [alternating examples](../scripts/MaskSpectrum.lean)
 show why inversion of the short sums in total variation is a
-stronger requirement.
+stronger requirement. For any bounded crop and finitely many extra
+physical probes there is a pair of distinct radii whose readings agree
+on all those observations. Their two charts differ with bounded gaps,
+but the gaps can depend on the pair.
 
 ### What a single decrease of distance tells us
 

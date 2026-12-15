@@ -105,5 +105,11 @@ actual chart, and cancellation of duplicate rows. A subcritical window
 is empty. With increasing radii and unit coefficients every pointwise
 series eventually adds one at each step, so Lean's default value zero
 for a divergent sum would give a false zero test without summability.
-The estimates leave open how small a finite crop can certify a prescribed
-coefficient accuracy.
+The [finite crop test](../../scripts/ArcRowsReview.lean) rules out a
+uniform coefficient estimate from any bounded internal crop and any
+finite set of physical probes. Fix chart zero of seed zero at $s>R$ with weight
+one. A slightly larger radius gives another chart that agrees on the
+entire crop and all those probes. Giving it weight $-1$ hides the first
+coefficient. An open question is what accuracy a finite crop gives
+when the other radius-offset pairs belong to a prescribed compact set
+separated from the target.
