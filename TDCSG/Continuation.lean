@@ -78,6 +78,7 @@ public import TDCSG.Continuation.JetObstruction
 public import TDCSG.Continuation.JetObstructionBasic
 public import TDCSG.Continuation.JetObstructionExamples
 public import TDCSG.Continuation.LoopGrowth
+public import TDCSG.Continuation.MahlerTail
 public import TDCSG.Continuation.MultiplicativeSpectrumChord
 public import TDCSG.Continuation.NaturalBoundary
 public import TDCSG.Continuation.NormalForm
