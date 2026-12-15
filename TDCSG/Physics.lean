@@ -33,6 +33,7 @@ public import TDCSG.Physics.DyadicReturnSeries
 public import TDCSG.Physics.Entropy
 public import TDCSG.Physics.EntropyGeometry
 public import TDCSG.Physics.EntropyOrbit
+public import TDCSG.Physics.ExponentialGramSix
 public import TDCSG.Physics.Exterior
 public import TDCSG.Physics.ExteriorCuts
 public import TDCSG.Physics.ExteriorFive
@@ -115,6 +116,7 @@ public import TDCSG.Physics.Rhomb
 public import TDCSG.Physics.RouteOverlapData
 public import TDCSG.Physics.RouteOverlapRecovery
 public import TDCSG.Physics.RouteSpectrum
+public import TDCSG.Physics.SectorBound
 public import TDCSG.Physics.SensorBlocksTriangle
 public import TDCSG.Physics.SharedClock
 public import TDCSG.Physics.SharedClockSpin
