@@ -165,9 +165,12 @@ its opening assignment and older passages that discuss the same claim.
     and bound precision at rational weights. The
     [transcendental threshold](../TDCSG/Continuation/MahlerValue.lean)
     recovers [all rows up to conjugation](../scripts/MahlerValue.lean)
-    with no uniform error tolerance. [Exponent chains](proofs/holonomy-mahler-chain.md)
-    decide algebraicity of the polynomial readings and give their
-    rational rank modulo algebraic numbers. Test a finite criterion
+    with no uniform error tolerance.
+    At a common **algebraic** input $0<x<1$, use rational polynomials
+    vanishing at zero and one integer base $b\ge2$ throughout.
+    [Exponent chains](proofs/holonomy-mahler-chain.md) then decide
+    algebraicity of the readings and compute their rational rank
+    modulo algebraic numbers. Test a finite criterion
     from the complex poles of a Dirichlet transform. Extend the
     [sparse return theorem](../TDCSG/Continuation/MahlerValueSparse.lean)
     to nonzero constant terms and several readings.

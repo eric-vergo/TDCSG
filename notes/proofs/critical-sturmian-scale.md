@@ -2,8 +2,9 @@
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
-**Lean results.** Write $R$ for the first infinite-orbit radius at equal
-order $n>0$. Fix irrational $0<a<1$. A placement uses two chronological
+**Lean results.** At equal orders [$n=5$ or $n\ge7$](../../TDCSG/CriticalRadius/Nonempty.lean),
+write $R$ for the first infinite-orbit radius.
+Fix irrational $0<a<1$. A placement uses two chronological
 words for all phases of the lower mechanical coding. Their global
 translations are $ad$ and $(a-1)d$, with $d\ne0$. We charge both ends
 of each branch, including the common seam. These are selected returns.
@@ -46,8 +47,11 @@ nonalgebraic $R$ all these fixed slopes succeed together or fail together.
 ## Loops and varying slopes at orders 7, 9, 14 and 18
 
 [Holonomy](../../TDCSG/CriticalRadius/SturmianScaleHolonomy.lean)
-requires only failure of placement for some field slope. Then at one
-positive jump tolerance every closed chain of infinite critical seeds
+assumes that some irrational field slope in $(0,1)$ has placement
+infimum strictly greater than $R$. A slope with infimum $R$ and no
+placement at $R$ gives the preceding all-slope conclusion instead.
+Under the strict gap, at one positive jump tolerance every closed
+chain of infinite critical seeds
 has factor $u$ satisfying $u^6=1$, hence $u=1$ at seven.
 `thick_holonomy` gives a common tolerance throughout a right neighbourhood
 of $R$, including newly infinite seeds. `thick_orientation` gives a
@@ -71,8 +75,10 @@ $il-jk=1$ and $ka+l>0$. One rational pair of shifts suffices. After
 clearing denominators, make a primitive row small, complete it to a
 basis and reduce the other row modulo it. A second matrix sends the
 ratio into the desired interval. The slope can change with scale.
-`prefix_realization` matches any finite lower mechanical prefix at the
-same phase by perturbing the target slope from the right.
+For a target slope $0\le t<1$, `prefix_realization` matches any
+finite lower mechanical prefix at the same phase by increasing $t$
+slightly. The endpoint $t=1$ is excluded. At phase zero the first
+bit there differs from the first bit for every slope in $(0,1)$.
 
 **Limit.** The [checks](../../scripts/SturmianScale.lean) separate
 varying and fixed slopes in a dense rank-four module. They also exclude
