@@ -411,6 +411,38 @@ supported in degrees divisible by seven pass the second, and only
 constants pass the third. The strict inequality on $s$ supplies
 room for every prefix of the word.
 
+Even observing a fixed number of Taylor coefficients at **every**
+reachable endpoint misses both distinctions. Given a cutoff $d$,
+put $m=7(d+1)$. The germs $0,z^m,z^{m+1}$ have identical
+transported coefficients through order $d$. Only the first has a
+common representative. The first two pass the coefficient test.
+The [examples](../scripts/WindowSynthesis.lean) also give a
+quantitative obstruction for $z^7$. Its transported value is zero,
+so the error against the source Taylor polynomial at $y\ne0$ is
+exactly $|y|^7$, even arbitrarily close to zero.
+
+### 4.3. Reading the loop test from a fivefold orbit
+
+Let $T(x)$ be the first radius at which the closed fivefold orbit
+of $x$ is infinite. At a strict motion radius $s>T(x)$, all five
+slopes occur arbitrarily near $x$. Coefficient continuity therefore
+selects multiples of five, and only constant germs have a common
+representative. To decide path independence, inspect two
+[indexed charts of the orbit](walls.md#recovering-an-orbit-from-the-surviving-bits).
+If chart zero translates onto chart one, path independence is
+equivalent to coefficient continuity. Otherwise every germ is
+path independent. A common erasure after alignment is allowed if
+arbitrarily large disks survive.
+
+For $s$ above the first infinite-orbit radius but $s\le T(x)$,
+the strict orbit is finite and the three tests agree.
+At the right tip $x=5$ the change occurs as $s$ crosses four.
+At four every germ passes all three tests. Above four all five
+slopes return exactly, so the two coefficient and loop tests agree
+while the common representative still requires constancy.
+[Classification](../TDCSG/Continuation/ReturnGermLimitFive.lean) ·
+[Tip examples](../scripts/WindowSynthesis.lean)
+
 ## 5. The two sides of composition
 
 For a motion $g$ sending $x$ to $y$, and a function germ $[f]_x$, there

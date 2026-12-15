@@ -1604,6 +1604,31 @@ One of them must survive. The order of the radii matters here.
 [The tests](../scripts/OrbitRow.lean) also check the opposite
 inclusion for charts of the same seed at different radii.
 
+**Can the picture tell us which rotation a word performs?**
+Keep the chart indices. Write $S_i(x,r)$ for chart $i$ of seed
+$x$ at observation radius $r$, and $T(x)$ for the first radius at
+which $x$ has infinite orbit. Suppose $r>F$ and $T(x),T(y)\le r$.
+Choose a motion radius $s>\max(T(x),T(y))$. A strict word taking
+$x$ to $y$ with rotation factor $\zeta^i$ exists exactly when
+$$
+  \big(S_0(y,r)+u\big)\setminus E = S_i(x,r)\setminus E
+  \qquad\text{for some internal translation }u .
+$$
+The same set $E$ is erased on both sides **after** alignment.
+Its complement must contain arbitrarily large disks. The
+[proof](../TDCSG/Continuation/ReturnGermLimitFive.lean)
+recovers a weight-zero label $b$ with $I(b)=u$ and
+$y=\zeta^i(x+1)-1+2P(b)$. Strict slack at both seeds allows
+a word with this particular affine action.
+
+At $r=4$ and $y=5$ we can replace the comparison by just one
+positive witness in the unerased chart. A pair $t,t-5$ occurs
+in $S_i(x,4)$ exactly when this motion exists at $s>4$.
+The [boundary tests](../scripts/WindowSynthesis.lean) explain both
+radius restrictions. At $s=4$ even aligned charts can predict a
+rotation that fails the strict test. At $r>4$ the pair recurs
+in charts of zero, although no strict word takes zero to five.
+
 There is a finite version with a different hypothesis. Use a fixed
 module of internal labels and describe a row by the radius and its
 physical offset. Take finitely many disjoint compact sets of such

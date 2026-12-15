@@ -167,7 +167,12 @@ its opening assignment and older passages that discuss the same claim.
    unknown first radius, using the [two-word criterion](../TDCSG/CriticalRadius/RotationCentres.lean),
    or prove an orientation by other means. Test a uniform positive
    displacement bound, keeping the slope fixed.
-10. **Continuation.** [One rational weight](proofs/holonomy-full-trace.md)
+10. **Continuation.** [Three tests for affine germ transport](holonomy.md#42-exact-loops-nearby-returns-and-one-analytic-function)
+    separate at seven. Use [indexed fivefold charts](../TDCSG/Continuation/ReturnGermLimitFive.lean)
+    to read exact loop constraints. Test when limiting rotation
+    factors can be recovered from incomplete observations, and
+    determine how far finite Taylor tests work under degree bounds.
+    [One rational weight](proofs/holonomy-full-trace.md)
     recovers a row up to conjugation. A fixed pair of inequivalent
     rows has finitely many exceptional weights. Yet [arbitrarily many](../TDCSG/Continuation/ExceptionalReading.lean)
     can be chosen together with two principal rows, even with prescribed
