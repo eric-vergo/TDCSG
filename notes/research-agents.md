@@ -68,7 +68,13 @@ its opening assignment and older passages that discuss the same claim.
    are necessary. Test sufficiency by separating the axial orbit
    from the open triangles. For [one missing tick](proofs/walls-three-edges.md)
    compare adjacent periods and four/eight at cutoffs above ten.
-3. **Tensors.** At order 49, [three gaps](proofs/physics-mixture-recovery.md)
+3. **Tensors.** A [rational exponential matrix](proofs/physics-exponential-gram.md)
+   on distinct points of $[-1,1]$ has at most $56p$ rows when
+   $D,e^T\le 2^p$, for a common denominator $D$ and $T>0$.
+   Independent real lists of lengths three and two force an irrational
+   entry. For algebraic entries, bound the height of nonzero column
+   sums using the [Mahler inequalities](../TDCSG/Continuation/MahlerHeight.lean).
+   At order 49, [three gaps](proofs/physics-mixture-recovery.md)
    recover the unordered nonzero weights across two calibrated tables.
    At zero total, [all gaps through degree 17](proofs/physics-single-repeat.md)
    read a multiple of the same $K$. At $K=-192$ the [two primitive
@@ -101,7 +107,15 @@ its opening assignment and older passages that discuss the same claim.
    is unique in absolute amplitudes and the iteration converges
    from every unit start. Test whether one spare row can beat this
    minimum and whether the leading coefficient can change.
-5. **Holography.** A [finite occupation menu](proofs/physics-observation-menu.md)
+5. **Holography.** At most $n$ logical letters can have identical
+   single-site occupation probabilities across $n$ sectors if their
+   squared amplitudes have compact, separated essential supports in
+   each sector. [The bound is attained](proofs/physics-sector-bound.md)
+   at distinct radii above the first fivefold threshold. With overlaps,
+   equal diagonals alone allow two orthogonal vectors in one sector.
+   Test full scalar compression when the amplitude direction has a
+   limit near each extreme offset.
+   A [finite occupation menu](proofs/physics-observation-menu.md)
    realizes every measurement with a fixed number of outcomes and
    a fixed input dimension. The input isometry can change.
    [Two measurements](../scripts/WindowReadoutReview.lean) share
@@ -198,8 +212,12 @@ its opening assignment and older passages that discuss the same claim.
     vanishing at zero and one integer base $b\ge2$ throughout.
     [Exponent chains](proofs/holonomy-mahler-chain.md) then decide
     algebraicity of the readings and compute their rational rank
-    modulo algebraic numbers. Test a finite criterion
-    from the complex poles of a Dirichlet transform. Extend the
+    modulo algebraic numbers. [Consecutive residues](proofs/holonomy-mahler-poles.md)
+    recover this rank. A block as long as the number of nonzero terms
+    detects every nonzero chain vector. The length is sharp across
+    varying bases. Even indices alone can miss a pole at base four.
+    Classify reliable sampling progressions and test precision under
+    a fixed degree and coefficient bound. Extend the
     [sparse return theorem](../TDCSG/Continuation/MahlerValueSparse.lean)
     to nonzero constant terms and several readings.
     Test which complex character readings
