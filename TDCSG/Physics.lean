@@ -23,7 +23,10 @@ public import TDCSG.Physics.CodePatch
 public import TDCSG.Physics.CodeScale
 public import TDCSG.Physics.CollectiveMemoryLoss
 public import TDCSG.Physics.CollectiveMemoryRate
+public import TDCSG.Physics.CrossCellRecovery
 public import TDCSG.Physics.CyclicSelectorPhase
+public import TDCSG.Physics.DoublingChain
+public import TDCSG.Physics.DoublingMinorSeven
 public import TDCSG.Physics.DyadicReturnSeries
 public import TDCSG.Physics.Entropy
 public import TDCSG.Physics.EntropyGeometry
@@ -62,6 +65,7 @@ public import TDCSG.Physics.LossCirculationOrder
 public import TDCSG.Physics.MemoryBudget
 public import TDCSG.Physics.Oblique
 public import TDCSG.Physics.ObliqueApplications
+public import TDCSG.Physics.ParkedSpin
 public import TDCSG.Physics.PhaseCode
 public import TDCSG.Physics.PhaseCompressionBasic
 public import TDCSG.Physics.PhaseSector
