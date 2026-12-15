@@ -140,6 +140,7 @@ public import TDCSG.Walls.OffsetShift
 public import TDCSG.Walls.Orbit
 public import TDCSG.Walls.OrbitDensity
 public import TDCSG.Walls.OrbitFive
+public import TDCSG.Walls.OrbitMeter
 public import TDCSG.Walls.PairCone
 public import TDCSG.Walls.PairFrame
 public import TDCSG.Walls.PairGeneralAngles
