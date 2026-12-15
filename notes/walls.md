@@ -948,6 +948,34 @@ of the smaller window. Perturb their displacement slightly to
 $2P(a)$, retaining both inequalities. The first placement of the
 pair then falls strictly between the chosen radii.
 
+### Recognizing the exceptional orbits
+
+At any **fixed** $r>R$, only [finitely many physical orbits](../TDCSG/Walls/StarExceptionalOrbit.lean)
+have a nonrepetitive chart. There are also only finitely many such
+charts up to translation. A minimizing placement has two distinct
+contact centres. Their half-difference is bounded in the physical
+plane by $r$ and in the internal plane by its conjugate radius.
+In the two embeddings together these [simultaneous bounds](../TDCSG/Walls/StarExceptionalOrbitContacts.lean)
+leave only finitely many possibilities after recentering.
+
+There is a finite list of patterns of occupied sites. A chart fails to
+repeat exactly when it contains one of them. Each pattern has a unique
+possible physical placement. To get uniqueness, start with a minimizing
+pattern and add a site to exclude each competing placement. One hit
+then determines the whole chart relative to that hit and identifies
+the physical orbit. The list can depend on the radius, and this test
+does not bound where one must look for a hit.
+
+[At four](../TDCSG/Walls/StarExceptionalOrbitFour.lean) a single test
+suffices. Look for two occupied internal sites $t$ and $t-5$.
+Every chart of the orbit of the physical point $5$ contains this
+pair. Every chart of every other infinite orbit is repetitive and
+omits the pair. The [arithmetic sieve](../TDCSG/Walls/StarExceptionalOrbitFourArithmetic.lean)
+restricts the possible contact offsets to ten directions. Shifting
+the labels reduces them to the four physical points $\pm5,\pm3$.
+At $\pm3$ the contacts can move together to the strict side.
+Only the two tips survive.
+
 ### Every pair repeats and one triangle occurs just once
 
 There is an exceptional radius that **no pair can detect** by

@@ -32,8 +32,11 @@ its opening assignment and older passages that discuss the same claim.
    chart is repetitive exactly when its contacts can move together
    to strict inequality. [Exceptional radii](proofs/walls-star-exception.md)
    are countable and dense. [A unique triangle](proofs/walls-star-triangle.md)
-   can be invisible to all pairs. Test uniform bounds on witness
-   size and finiteness of exceptional orbits per radius. Check vertices alone at
+   can be invisible to all pairs. [At a fixed radius](../TDCSG/Walls/StarExceptionalOrbit.lean)
+   only finitely many orbits fail and one hit from a finite
+   dictionary identifies such an orbit. [At four](../TDCSG/Walls/StarExceptionalOrbitFour.lean)
+   the orbit of $5$ is the only exception. Classify other radii,
+   bound witness size across radii and check vertices alone at
    criticality. Compare the price for actual edges with the price
    for their full lenses at one scale. The [all-shift minimum](proofs/walls-midpoint-lens.md)
    is attained even at a critical centre.
