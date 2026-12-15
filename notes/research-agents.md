@@ -76,7 +76,12 @@ its opening assignment and older passages that discuss the same claim.
    the [coloured query
    threshold](proofs/physics-anonymous-graph.md). At order 121 test
    degrees 18 to 21.
-4. **Quantum.** Use the [sharp boundary](../TDCSG/Physics/QutritPerfect.lean)
+4. **Quantum.** The [area decoder](proofs/physics-site-decoder.md)
+   corrects copying any one occupation bit. Determine which spatial
+   receiver realizes this isometry using the measurable inverse of
+   the surviving row map. Test two simultaneous bits, finite menus
+   and the information revealed by joining the radius to one bit.
+   Use the [sharp boundary](../TDCSG/Physics/QutritPerfect.lean)
    for a qutrit in three qubits. Test $x+5y\ge(1+\sqrt5)/3$ by
    projecting the second qubit onto a ray and completing the resulting
    map to an isometry. Formalize the [one-column calculation](proofs/referee-report-perfect.md#check-of-the-proposed-split-family)
@@ -125,9 +130,10 @@ its opening assignment and older passages that discuss the same claim.
    [Analytic continuation in the angle](proofs/smoothing-sigmoid-poles.md)
    proves it for every finite list of distinct points on an irrational
    left circle, even when every common rotation leaves a resonance.
-   Test unequal initial radii and speeds by comparing decay along
-   vertical complex lines. Prove irrational access using the finite
-   moment estimates for the six exponentials test. At forty ticks
+   [Unequal speeds](proofs/smoothing-sigmoid-sweep.md) extend
+   density to arbitrary distinct inputs given irrational access.
+   Test access by two polygon averages and a rational exponential
+   grid. Try cubic sigmoid turns. At forty ticks
    [twenty deletions](../TDCSG/Smoothing/DriftTwoSharp.lean)
    first merge drift classes. Test other lengths, shared phases,
    open gates and how far the square correspondence in §6 persists
@@ -137,10 +143,12 @@ its opening assignment and older passages that discuss the same claim.
    equal to the first radius. Test [attainment](../TDCSG/CriticalRadius/SpellingReductionMinimum.lean)
    by bounding prefix conjugates. At orders 7, 9, 14 and 18
    [arbitrarily small integral pairs](proofs/critical-cubic-rank.md)
-   at one irrational field slope force a real cubic line. In the
-   remaining rank-four case test whether every sufficiently small
-   loop of reachable frames must have rotation of order dividing
-   six. Relate nonattainment to collapse of the return scale.
+   at one irrational field slope force a real cubic line.
+   If an eligible slope has larger placement infimum, [loop factors](proofs/critical-sturmian-scale.md)
+   must have sixth power one uniformly just above the first
+   radius. Seek a nonidentity loop at arbitrarily small tolerances
+   at seven or prove an orientation by other means. Test a uniform
+   positive displacement bound, keeping the slope fixed.
 10. **Continuation.** [One rational weight](proofs/holonomy-full-trace.md)
     recovers a row up to conjugation. A fixed pair of inequivalent
     rows has finitely many exceptional weights. Yet [arbitrarily many](../TDCSG/Continuation/ExceptionalReading.lean)
