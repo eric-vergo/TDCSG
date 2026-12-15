@@ -30,6 +30,7 @@ integers.
 [Spin signs at a single shared site](proofs/physics-hinge-spin.md) ·
 [One swap at two registrations](proofs/physics-shared-clock.md) ·
 [A single averaged detector](proofs/physics-torsion-graph.md) ·
+[When a signed detector needs a seventeenth entry](proofs/physics-torsion-signed.md) ·
 [Exact error in the nine-row cell](proofs/physics-reflection-cost.md) ·
 [Registering the observations and counting the moves](proofs/registered-synthesis.md) ·
 [Questions and proposed tests](physics-directions.md) ·
@@ -2018,6 +2019,19 @@ graph bounds and the distinct-state comparison have written proofs.
 [Lean hexagon](../TDCSG/Physics/HexagonTensor.lean) ·
 [Lean ladder](../TDCSG/Physics/HexagonTensorFive.lean) ·
 [Independent review](proofs/referee-report-pulse-hexagon.md)
+
+### 7.17. Which averaging schemes preserve the signal?
+
+At order 49 put the same mixture of the three label projections on
+every edge. Use rational coefficients and allow repeated states.
+[Sixteen factors](proofs/physics-torsion-graph.md) suffice to tell
+the two tables apart whenever all three coefficients and their sum
+are nonzero. Dropping any one label lets a permutation of the states
+match the entire matrix. [Cancellation](proofs/physics-torsion-signed.md)
+is different. When only the sum vanishes, every product summed over
+the shared indices agrees through degree sixteen. Repeating one edge
+of a fixed graph suffices at degree seventeen. The cost counts matrix
+factors per product. Computing the sum can require many products.
 
 ## 8. What to verify
 

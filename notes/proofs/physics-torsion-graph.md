@@ -103,6 +103,12 @@ weights. For memory readout, this offers a test for averaging measurements
 before a shared-index product. Check for a common sign of the differences
 at every assignment of measurement types to the factors.
 
+For [signed weights](physics-torsion-signed.md) the sum of the three
+coefficients matters. If they are all nonzero and their sum vanishes,
+every sixteen-factor graph ties. Repeating one edge of the doubling
+graph distinguishes the tables. The same edge works for every such
+choice of coefficients and positive replica count.
+
 ## Replay
 
 The [checks](../../scripts/TorsionGraph.lean) include a path through an
