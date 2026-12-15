@@ -35,6 +35,7 @@ public import TDCSG.Physics.ExteriorInfinity
 public import TDCSG.Physics.ExteriorProgram
 public import TDCSG.Physics.Fibonacci
 public import TDCSG.Physics.FibonacciErasure
+public import TDCSG.Physics.FiniteFreedom
 public import TDCSG.Physics.FlagBudgetReadout
 public import TDCSG.Physics.FlagBudgetSharp
 public import TDCSG.Physics.GateRecoveryFour

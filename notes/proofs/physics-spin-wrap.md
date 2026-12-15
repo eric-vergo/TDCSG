@@ -86,19 +86,18 @@ step include its reversed edge in the forward list. This proves the
 simultaneous result directly. Compare [Abért's separation criterion](https://arxiv.org/abs/math/0306364).
 Here the partial matchings are local and carry spin data.
 
-**Written cost bound.** A word of $B$ signed blocks at one seed has
-at most $P(4B+1)^P$ possible endpoints as the blocks vary. Every
-active block adds a difference of two $P$-th roots to the translation
-part after subsequent rotations, and an idle block adds zero.
-The slope has $P$ choices and each integer coefficient is between
-$-2B$ and $2B$. To separate the radius-$k$ free ball on two generators
-with substitutions of at most $D$ blocks, necessarily
-$$
-2\cdot3^k-1\le P(4kD+1)^P .
-$$
-For any fixed pair of disk words, the induced two-generator free-group
-action has no free orbit. Next bound the least $D$ by a construction and
-compare with counting in a cyclotomic basis.
+**Block cost.** The formal bound groups endpoints by slope so the
+seed cancels in their differences. The cyclotomic norm then gives
+$O(B^{\varphi(P)-2})$ possible endpoints per site for $B$ signed
+blocks at fixed orders and radius. For the spin-preserving matching
+above, the stronger bound uses the target radius $q=1/10$ and only
+phase one. The $2\cdot3^k-1$ free words through length $k$ require an
+exponential substitution budget even with any fixed number of probes.
+A fixed pair of disk words has collisions on every finite tuple of
+whole spin fibres. The least budget achievable by simultaneous matching
+remains open.
+[Bound and experiments](physics-finite-freedom.md) ·
+[Lean](../../TDCSG/Physics/FiniteFreedom.lean)
 
 ## A signed control on the contact register
 

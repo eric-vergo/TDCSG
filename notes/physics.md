@@ -1367,6 +1367,29 @@ proportional to the real overlap of the environment records.
 [Lean](../TDCSG/Physics/SpinWrap.lean) ·
 [Independent review](proofs/referee-report-spin-sensor.md)
 
+### 6.12. How many blocks does finite separation cost?
+
+Fix the common radius and write $P$ for the least common multiple of
+the two orders. For $P\ge3$, words of at most $B$ signed blocks give
+$O(B^{\varphi(P)-2})$ distinct endpoints at one site as $B$ grows. The
+same exponent bounds the number of actions on its whole spin fibre.
+Each final plane slope has two lifted phases. On a tuple of $t$ probes
+the exponent is $t(\varphi(P)-2)$, even when the word takes different
+active branches at different sites.
+
+The two-generator free ball of reduced length at most $k$ has
+$2\cdot3^k-1$ elements. At any fixed positive probe count, separating
+them requires a block budget per substitution that grows exponentially
+with $k$ when $\varphi(P)>2$. At degree two, a fixed number of probes
+gives a uniform cap even as the budget grows. Matching spin coordinates
+as in §6.11 gives a stronger one-site bound in terms of the target patch
+radius. Every fixed substitution has collisions on any fixed finite
+tuple of probes. The existence of a free subgroup of the planar group
+is a separate question.
+[Proof and finite checks](proofs/physics-finite-freedom.md) ·
+[Lean](../TDCSG/Physics/FiniteFreedom.lean) ·
+[Independent review](proofs/referee-report-finite-freedom.md)
+
 ## 7. Spectral tests for prime clocks and periodic readings
 
 The Hilbert–Pólya question asks for a self-adjoint operator encoding
