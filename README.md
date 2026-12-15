@@ -53,6 +53,25 @@ positive exponent for which some centered power returns unchanged.
 
 [Exterior disk rotations and decagonal switch limits](notes/walls.md)
 
+## When the disk edge is smooth
+
+Place the centers at $0$ and $1$. At each center replace the hard cutoff
+by a turn of $s/(n(1+\exp((r^2-R^2)/h)))$ revolutions at distance $r$.
+Choose the sign $s=\pm1$, order $n\ge2$, radius parameter $R$ and
+nonzero width $h$ independently for each generator.
+
+Given any finite list of distinct starting points and any list of
+destinations, **one forward word** moves every point as close as
+requested to its destination. Several destinations can even coincide.
+Yet every word preserves area, so no sequence of words can send every
+point of an open disk to the same limit.
+
+The [proof](notes/proofs/smoothing-sigmoid-access.md) uses a
+[real six exponentials argument](notes/proofs/physics-exponential-gram.md)
+to force an irrational turn in a short list of readings once a suitable
+region is reached. See the [Lean theorem](TDCSG/Smoothing/SigmoidAccess.lean)
+and [tests of the limiting cases](scripts/SigmoidAccess.lean).
+
 ## Reproduce the independent check
 
 The challenge states one theorem using Mathlib alone: it defines the two generators, the group they generate and the radical $\sqrt{3+(1+\sqrt5)/2}$, and asserts
