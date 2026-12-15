@@ -1,0 +1,534 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 778' width='1440' height='778' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>One extra tick for a slowdown</title>
+<desc id='desc'>The calibrated three- and sixfold orbit sites at drift plus and minus one hundredth. A slowdown drops the order-three hit at tick 30. With three substitutions per candidate, the first separating lengths are 31 at positive drift and 32 at negative drift.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6 -->
+<rect x='0' y='0' width='1440' height='778' rx='0' fill='#ffffff'/>
+<rect x='0' y='0' width='700' height='778' rx='0' fill='#091c30'/>
+<text x='44' y='55' fill='#65dfd7' font-size='17' font-weight='700' text-anchor='start'>CALIBRATED LOGISTIC TURNS</text>
+<text x='44' y='106' fill='#ffffff' font-size='36' font-weight='700' text-anchor='start'>One tick crosses the rim</text>
+<text x='44' y='145' fill='#bfd7e6' font-size='19' font-weight='400' text-anchor='start'>The same orbit circle meets the closed unit disk.</text>
+<text x='44' y='180' fill='#ffd283' font-size='19' font-weight='700' text-anchor='start'>d = +1/100</text>
+<text x='44' y='205' fill='#bfd7e6' font-size='16' font-weight='400' text-anchor='start'>801/800 of resonant speed</text>
+<circle cx='221.000000' cy='326.000000' r='102.000000' fill='#132c40' stroke='#496b81' stroke-width='1.300000'/>
+<line x1='32.141025' y1='326.000000' x2='323.000000' y2='326.000000' stroke='#304b61' stroke-width='1.000000'/>
+<circle cx='119.000000' cy='326.000000' r='86.858975' fill='none' stroke='#849eaf' stroke-width='1.400000'/>
+<path d='M 155.982753 404.592351 A 86.858975 86.858975 0 0 0 155.982753 247.407649' fill='none' stroke='#ffd283' stroke-width='3'/>
+<circle cx='119.000000' cy='326.000000' r='2.800000' fill='#bfd7e6' stroke='none' stroke-width='1.000000'/>
+<circle cx='221.000000' cy='326.000000' r='2.800000' fill='#bfd7e6' stroke='none' stroke-width='1.000000'/>
+<text x='119' y='348' fill='#bfd7e6' font-size='15' font-weight='500' text-anchor='middle'>0</text>
+<text x='221' y='348' fill='#bfd7e6' font-size='15' font-weight='500' text-anchor='middle'>1</text>
+<circle cx='84.582418' cy='405.749054' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='151.133431' cy='406.696495' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='198.816479' cy='360.260929' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='199.633245' cy='293.708184' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='153.104144' cy='246.116403' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='86.549924' cy='245.430315' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='39.049594' cy='292.052773' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='38.494186' cy='358.608212' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='85.209821' cy='406.016907' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='151.766222' cy='406.441633' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='199.083100' cy='359.633001' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='199.377142' cy='293.075895' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='152.475694' cy='245.851017' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='85.918138' cy='245.687659' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='38.785442' cy='292.681743' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='38.752770' cy='359.239491' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='85.839308' cy='406.279824' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='152.396992' cy='406.181809' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='199.344780' cy='359.002999' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='199.116080' cy='292.445636' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='151.845179' cy='245.590574' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='85.288393' cy='245.949958' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='38.526238' cy='293.312767' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='39.016305' cy='359.868719' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='86.470840' cy='406.537789' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='153.025702' cy='405.917040' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='199.601504' cy='358.370962' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='198.850076' cy='291.817447' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='151.212639' cy='245.335091' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='84.660728' cy='246.217195' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='39.284773' cy='360.495859' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<g><title>Order 6, tick 30. Phase 3967/6400 turns from entry, modulo one.</title>
+<circle cx='38.271997' cy='293.945809' r='6.400000' fill='#091c30' stroke='#b7bdfa' stroke-width='1.500000'/>
+</g>
+<circle cx='82.017247' cy='247.407649' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='40.480416' cy='363.136997' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='156.291099' cy='404.446514' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='197.373142' cy='288.554944' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='81.401131' cy='247.700532' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='40.774508' cy='363.752537' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='156.906060' cy='404.151214' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='197.076635' cy='287.940564' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='80.787334' cy='247.998245' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='41.073426' cy='364.365748' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='157.518682' cy='403.851093' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='196.775312' cy='287.328532' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='80.175895' cy='248.300769' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='41.377150' cy='364.976592' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='158.128929' cy='403.546170' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='196.469191' cy='286.718885' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='79.566850' cy='248.608086' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='41.685662' cy='365.585032' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='158.736762' cy='403.236464' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='196.158292' cy='286.111661' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='78.960238' cy='248.920177' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='41.998944' cy='366.191030' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='159.342144' cy='402.921993' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='195.842633' cy='285.506898' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='78.356096' cy='249.237023' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='42.316975' cy='366.794550' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='159.945038' cy='402.602777' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='195.522234' cy='284.904632' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='77.754460' cy='249.558604' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='42.639736' cy='367.395552' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='195.197115' cy='284.304902' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<g><title>Order 3, tick 30. Phase 3/320 turns from entry, modulo one.</title>
+<circle cx='160.545405' cy='402.278837' r='6.400000' fill='#091c30' stroke='#65dfd7' stroke-width='1.500000'/>
+<circle cx='160.545405' cy='402.278837' r='3.600000' fill='#65dfd7' stroke='none' stroke-width='1.000000'/>
+</g>
+<text x='368' y='180' fill='#ffd283' font-size='19' font-weight='700' text-anchor='start'>d = −1/100</text>
+<text x='368' y='205' fill='#bfd7e6' font-size='16' font-weight='400' text-anchor='start'>799/800 of resonant speed</text>
+<circle cx='545.000000' cy='326.000000' r='102.000000' fill='#132c40' stroke='#496b81' stroke-width='1.300000'/>
+<line x1='356.141025' y1='326.000000' x2='647.000000' y2='326.000000' stroke='#304b61' stroke-width='1.000000'/>
+<circle cx='443.000000' cy='326.000000' r='86.858975' fill='none' stroke='#849eaf' stroke-width='1.400000'/>
+<path d='M 479.982753 404.592351 A 86.858975 86.858975 0 0 0 479.982753 247.407649' fill='none' stroke='#ffd283' stroke-width='3'/>
+<circle cx='443.000000' cy='326.000000' r='2.800000' fill='#bfd7e6' stroke='none' stroke-width='1.000000'/>
+<circle cx='545.000000' cy='326.000000' r='2.800000' fill='#bfd7e6' stroke='none' stroke-width='1.000000'/>
+<text x='443' y='348' fill='#bfd7e6' font-size='15' font-weight='500' text-anchor='middle'>0</text>
+<text x='545' y='348' fill='#bfd7e6' font-size='15' font-weight='500' text-anchor='middle'>1</text>
+<circle cx='410.945809' cy='406.728003' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='477.339272' cy='405.782805' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='523.664909' cy='358.212639' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='522.850076' cy='291.817447' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='475.370962' cy='245.398496' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='408.974298' cy='246.082960' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='362.462211' cy='293.470840' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='363.016305' cy='359.868719' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='410.312767' cy='406.473762' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='476.711607' cy='406.050042' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='523.409426' cy='358.845179' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='523.116080' cy='292.445636' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='476.002999' cy='245.655220' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='409.603008' cy='245.818191' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='362.720176' cy='292.839308' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='362.752770' cy='359.239491' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='409.681743' cy='406.214558' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='476.081862' cy='406.312341' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='523.148983' cy='359.475694' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='523.377142' cy='293.075895' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='476.633001' cy='245.916900' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='410.233778' cy='245.558367' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='362.983093' cy='292.209821' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='362.494186' cy='358.608212' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='409.052773' cy='405.950406' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='475.450076' cy='406.569685' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='522.883597' cy='360.104144' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='523.633245' cy='293.708184' r='1.650000' fill='#b7bdfa' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='477.260929' cy='246.183521' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='410.866569' cy='245.303505' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<circle cx='362.240567' cy='357.974921' r='1.650000' fill='#091c30' stroke='#b7bdfa' stroke-width='0.850000'/>
+<g><title>Order 6, tick 30. Phase 3937/6400 turns from entry, modulo one.</title>
+<circle cx='363.250946' cy='291.582418' r='6.400000' fill='#091c30' stroke='#b7bdfa' stroke-width='1.500000'/>
+</g>
+<circle cx='401.529501' cy='249.680413' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='366.599133' cy='367.320566' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='484.170473' cy='402.481852' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='519.562543' cy='284.979778' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='402.130187' cy='249.357062' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='366.276962' cy='366.719247' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='483.568523' cy='402.802842' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='519.882350' cy='285.582357' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='402.733393' cy='249.038438' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='365.959523' cy='366.115416' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='482.964070' cy='403.119095' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='520.197415' cy='286.187430' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='403.339084' cy='248.724562' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='365.646837' cy='365.509110' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='482.357151' cy='403.430590' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='520.507718' cy='286.794959' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='403.947221' cy='248.415452' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='365.338922' cy='364.900367' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='481.747805' cy='403.737309' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='520.813240' cy='287.404906' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='404.557766' cy='248.111129' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='365.035798' cy='364.289225' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='481.136069' cy='404.039233' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='521.113962' cy='288.017234' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='405.170683' cy='247.811609' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='364.737482' cy='363.675721' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='480.521981' cy='404.336343' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='521.409866' cy='288.631905' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='405.785934' cy='247.516913' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='364.443995' cy='363.059893' r='1.650000' fill='#091c30' stroke='#65dfd7' stroke-width='0.850000'/>
+<circle cx='521.700933' cy='289.248881' r='1.650000' fill='#65dfd7' stroke='#65dfd7' stroke-width='0.850000'/>
+<g><title>Order 3, tick 30. Phase 6399/6400 turns from entry, modulo one.</title>
+<circle cx='479.905577' cy='404.628621' r='6.400000' fill='#091c30' stroke='#65dfd7' stroke-width='1.500000'/>
+</g>
+<circle cx='51.000000' cy='465.000000' r='5.000000' fill='#65dfd7' stroke='none' stroke-width='1.000000'/>
+<text x='64' y='471' fill='#bfd7e6' font-size='17' font-weight='400' text-anchor='start'>Order 3</text>
+<circle cx='158.000000' cy='465.000000' r='5.000000' fill='#b7bdfa' stroke='none' stroke-width='1.000000'/>
+<text x='171' y='471' fill='#bfd7e6' font-size='17' font-weight='400' text-anchor='start'>Order 6</text>
+<line x1='266.000000' y1='465.000000' x2='288.000000' y2='465.000000' stroke='#ffd283' stroke-width='3.000000'/>
+<text x='300' y='471' fill='#bfd7e6' font-size='17' font-weight='400' text-anchor='start'>Observed arc</text>
+<circle cx='444.000000' cy='465.000000' r='6.000000' fill='none' stroke='#bfd7e6' stroke-width='1.400000'/>
+<text x='458' y='471' fill='#bfd7e6' font-size='17' font-weight='400' text-anchor='start'>Tick 30</text>
+<rect x='44' y='510' width='612' height='186' rx='10' fill='#132c40'/>
+<text x='65' y='548' fill='#ffffff' font-size='22' font-weight='700' text-anchor='start'>Order 3 at tick 30</text>
+<text x='65' y='576' fill='#bfd7e6' font-size='17' font-weight='400' text-anchor='start'>Signed arc position from the entry rim</text>
+<line x1='79.000000' y1='624.000000' x2='133.000000' y2='624.000000' stroke='#849eaf' stroke-width='2.000000'/>
+<line x1='133.000000' y1='624.000000' x2='628.000000' y2='624.000000' stroke='#ffd283' stroke-width='2.500000'/>
+<line x1='133.000000' y1='604.000000' x2='133.000000' y2='632.000000' stroke='#d4e6ef' stroke-width='1.300000'/>
+<text x='133' y='601' fill='#bfd7e6' font-size='14' font-weight='600' text-anchor='middle'>Rim</text>
+<circle cx='125.000000' cy='624.000000' r='5.500000' fill='#132c40' stroke='#65dfd7' stroke-width='2.000000'/>
+<circle cx='613.000000' cy='624.000000' r='6.000000' fill='#65dfd7' stroke='#132c40' stroke-width='1.100000'/>
+<line x1='125.000000' y1='633.000000' x2='125.000000' y2='642.000000' stroke='#65dfd7' stroke-width='1.100000'/>
+<line x1='613.000000' y1='633.000000' x2='613.000000' y2='642.000000' stroke='#65dfd7' stroke-width='1.100000'/>
+<text x='65' y='667' fill='#65dfd7' font-size='17' font-weight='600' text-anchor='start'>−1/6400 turn · outside</text>
+<text x='635' y='667' fill='#65dfd7' font-size='17' font-weight='600' text-anchor='end'>+3/320 turns · inside</text>
+<text x='44' y='738' fill='#bfd7e6' font-size='17' font-weight='400' text-anchor='start'>Arc width w = 9/25 of a turn. Orbit radius r = 2 cos(πw).</text>
+<text x='737' y='55' fill='#087571' font-size='17' font-weight='700' text-anchor='start'>PROOF DIAGRAM    /    INDEXED FLAGS</text>
+<text x='737' y='106' fill='#142c3c' font-size='36' font-weight='700' text-anchor='start'>The first separating length</text>
+<text x='737' y='145' fill='#142c3c' font-size='19' font-weight='400' text-anchor='start'>Each candidate allows 3 substitutions and an unknown phase.</text>
+<text x='750' y='190' fill='#087571' font-size='15' font-weight='700' text-anchor='start'>Tick</text>
+<text x='861' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>0</text>
+<text x='878' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>1</text>
+<text x='895' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>2</text>
+<text x='912' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>3</text>
+<text x='929' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>4</text>
+<text x='946' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>5</text>
+<text x='963' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>6</text>
+<text x='980' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>7</text>
+<text x='997' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>8</text>
+<text x='1014' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>9</text>
+<text x='1031' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>10</text>
+<text x='1048' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>11</text>
+<text x='1065' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>12</text>
+<text x='1082' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>13</text>
+<text x='1099' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>14</text>
+<text x='1116' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>15</text>
+<text x='1133' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>16</text>
+<text x='1150' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>17</text>
+<text x='1167' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>18</text>
+<text x='1184' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>19</text>
+<text x='1201' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>20</text>
+<text x='1218' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>21</text>
+<text x='1235' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>22</text>
+<text x='1252' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>23</text>
+<text x='1269' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>24</text>
+<text x='1286' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>25</text>
+<text x='1303' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>26</text>
+<text x='1320' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>27</text>
+<text x='1337' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>28</text>
+<text x='1354' y='190' fill='#142c3c' font-size='13' font-weight='700' text-anchor='middle'>29</text>
+<text x='1371' y='190' fill='#a44822' font-size='13' font-weight='700' text-anchor='middle'>30</text>
+<text x='1388' y='190' fill='#5659a6' font-size='13' font-weight='700' text-anchor='middle'>31</text>
+<rect x='737' y='202' width='666' height='149' rx='10' fill='#f3f7f8'/>
+<text x='750' y='229' fill='#142c3c' font-size='18' font-weight='700' text-anchor='start'>d = +1/100</text>
+<rect x='853' y='236' width='135' height='77' rx='4' fill='#e7eff2'/>
+<rect x='989' y='236' width='135' height='77' rx='4' fill='#edf3f5'/>
+<rect x='1125' y='236' width='135' height='77' rx='4' fill='#e7eff2'/>
+<rect x='1261' y='236' width='135' height='77' rx='4' fill='#edf3f5'/>
+<rect x='1363' y='236' width='16' height='77' rx='3' fill='#fce7d9'/>
+<rect x='1380' y='236' width='16' height='77' rx='3' fill='#e4e5f5'/>
+<text x='750' y='255' fill='#087571' font-size='16' font-weight='600' text-anchor='start'>Order 3</text>
+<text x='750' y='280' fill='#5659a6' font-size='16' font-weight='600' text-anchor='start'>Order 6</text>
+<text x='750' y='305' fill='#a44822' font-size='16' font-weight='600' text-anchor='start'>Mismatch</text>
+<g><title>Tick 0. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='861.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='861.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 1. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='878.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='878.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 2. Order 3 = 1. Order 6 = 1.</title>
+<rect x='890' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='890' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 3. Order 3 = 1. Order 6 = 1.</title>
+<rect x='907' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='907' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 4. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='929.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='929.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 5. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='946.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='946.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 6. Order 3 = 1. Order 6 = 0.</title>
+<rect x='958' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='963.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 963 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 7. Order 3 = 1. Order 6 = 0.</title>
+<rect x='975' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='980.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 980 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 8. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='997.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='997.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 9. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1014.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1014.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 10. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1026' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1026' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 11. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1043' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1043' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 12. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1065.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1065.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 13. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1082.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1082.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 14. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1094' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1099.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1099 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 15. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1111' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1116.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1116 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 16. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1133.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1133.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 17. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1150.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1150.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 18. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1162' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1162' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 19. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1179' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1179' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 20. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1201.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1201.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 21. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1218.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1218.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 22. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1230' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1235.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1235 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 23. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1247' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1252.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1252 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 24. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1269.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1269.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 25. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1286.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1286.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 26. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1298' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1298' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 27. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1315' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1315' y='270' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 28. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1337.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1337.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 29. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1354.000000' cy='250.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1354.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 30. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1366' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1371.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1371 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 31. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1383' y='245' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1388.000000' cy='275.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1388 294 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<text x='750' y='335' fill='#142c3c' font-size='17' font-weight='600' text-anchor='start'>7 mismatches through tick 30</text>
+<text x='1057' y='335' fill='#a44822' font-size='17' font-weight='600' text-anchor='start'>6, 7, 14, 15, 22, 23, 30</text>
+<rect x='737' y='365' width='666' height='149' rx='10' fill='#f3f7f8'/>
+<text x='750' y='392' fill='#142c3c' font-size='18' font-weight='700' text-anchor='start'>d = −1/100</text>
+<rect x='853' y='399' width='135' height='77' rx='4' fill='#e7eff2'/>
+<rect x='989' y='399' width='135' height='77' rx='4' fill='#edf3f5'/>
+<rect x='1125' y='399' width='135' height='77' rx='4' fill='#e7eff2'/>
+<rect x='1261' y='399' width='135' height='77' rx='4' fill='#edf3f5'/>
+<rect x='1363' y='399' width='16' height='77' rx='3' fill='#fce7d9'/>
+<rect x='1380' y='399' width='16' height='77' rx='3' fill='#e4e5f5'/>
+<text x='750' y='418' fill='#087571' font-size='16' font-weight='600' text-anchor='start'>Order 3</text>
+<text x='750' y='443' fill='#5659a6' font-size='16' font-weight='600' text-anchor='start'>Order 6</text>
+<text x='750' y='468' fill='#a44822' font-size='16' font-weight='600' text-anchor='start'>Mismatch</text>
+<g><title>Tick 0. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='861.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='861.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 1. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='878.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='878.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 2. Order 3 = 1. Order 6 = 1.</title>
+<rect x='890' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='890' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 3. Order 3 = 1. Order 6 = 1.</title>
+<rect x='907' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='907' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 4. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='929.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='929.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 5. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='946.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='946.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 6. Order 3 = 1. Order 6 = 0.</title>
+<rect x='958' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='963.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 963 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 7. Order 3 = 1. Order 6 = 0.</title>
+<rect x='975' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='980.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 980 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 8. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='997.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='997.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 9. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1014.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1014.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 10. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1026' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1026' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 11. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1043' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1043' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 12. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1065.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1065.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 13. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1082.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1082.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 14. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1094' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1099.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1099 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 15. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1111' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1116.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1116 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 16. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1133.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1133.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 17. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1150.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1150.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 18. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1162' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1162' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 19. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1179' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1179' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 20. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1201.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1201.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 21. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1218.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1218.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 22. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1230' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1235.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1235 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 23. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1247' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1252.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1252 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<g><title>Tick 24. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1269.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1269.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 25. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1286.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1286.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 26. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1298' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1298' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 27. Order 3 = 1. Order 6 = 1.</title>
+<rect x='1315' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<rect x='1315' y='433' width='10' height='10' rx='2' fill='#5659a6'/>
+</g>
+<g><title>Tick 28. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1337.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1337.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 29. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1354.000000' cy='413.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<circle cx='1354.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 30. Order 3 = 0. Order 6 = 0.</title>
+<circle cx='1371.000000' cy='413.000000' r='5.000000' fill='none' stroke='#a44822' stroke-width='1.800000'/>
+<circle cx='1371.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+</g>
+<g><title>Tick 31. Order 3 = 1. Order 6 = 0.</title>
+<rect x='1383' y='408' width='10' height='10' rx='2' fill='#087571'/>
+<circle cx='1388.000000' cy='438.000000' r='1.850000' fill='#9aaeba' stroke='none' stroke-width='1.000000'/>
+<path d='M 1388 457 l 6 6 l -6 6 l -6 -6 Z' fill='#a44822'/>
+</g>
+<text x='750' y='498' fill='#142c3c' font-size='17' font-weight='600' text-anchor='start'>6 mismatches through tick 30</text>
+<text x='1057' y='498' fill='#a44822' font-size='17' font-weight='600' text-anchor='start'>6, 7, 14, 15, 22, 23</text>
+<text x='737' y='546' fill='#142c3c' font-size='17' font-weight='600' text-anchor='start'>A common record needs at most 6 mismatches.</text>
+<rect x='737' y='565' width='324' height='98' rx='10' fill='#e6f3f1'/>
+<text x='753' y='592' fill='#087571' font-size='16' font-weight='700' text-anchor='start'>d = +1/100</text>
+<text x='753' y='633' fill='#142c3c' font-size='32' font-weight='700' text-anchor='start'>31 ticks</text>
+<text x='1045' y='631' fill='#142c3c' font-size='16' font-weight='600' text-anchor='end'>7 mismatches</text>
+<rect x='1079' y='565' width='324' height='98' rx='10' fill='#eeeffa'/>
+<text x='1095' y='592' fill='#5659a6' font-size='16' font-weight='700' text-anchor='start'>d = −1/100</text>
+<text x='1095' y='633' fill='#142c3c' font-size='32' font-weight='700' text-anchor='start'>32 ticks</text>
+<text x='1387' y='631' fill='#142c3c' font-size='16' font-weight='600' text-anchor='end'>7 mismatches</text>
+<line x1='737.000000' y1='686.000000' x2='1403.000000' y2='686.000000' stroke='#c7d9df' stroke-width='1.400000'/>
+<text x='737' y='714' fill='#142c3c' font-size='18' font-weight='400' text-anchor='start'>Peeling three full blocks forces six mismatches for any phases.</text>
+<text x='737' y='743' fill='#142c3c' font-size='18' font-weight='400' text-anchor='start'>The remaining ticks force the seventh at each stated cutoff.</text>
+</svg>

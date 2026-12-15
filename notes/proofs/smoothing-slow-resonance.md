@@ -139,6 +139,15 @@ For $t=3$ shifting these same phases to ticks $1,\ldots,31$ adds a
 disagreement at 31 and removes an agreement at zero. This last comparison
 keeps the starting phases fixed.
 
+![At budget three the order-three site misses tick 30 for negative drift. Seven mismatches require 32 ticks instead of 31.](../figures/smoothing/signed-cutoff.svg)
+
+The [plate](../../scripts/DriftIndicesPlate.lean) uses the displayed
+witness phases separately for each drift sign. The diagram includes
+tick 31 to show the extra observation. Reproduce the figure with
+`lake env lean --run scripts/DriftIndicesPlate.lean` and append
+`--check` to verify the saved SVG.
+
+
 ## Which ticks can change?
 
 The [collar bound](smoothing-collar-transport.md) charges a tick when the
