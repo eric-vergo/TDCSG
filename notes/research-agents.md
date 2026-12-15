@@ -65,8 +65,10 @@ its opening assignment and older passages that discuss the same claim.
    read a multiple of the same $K$. At $K=-192$ the [two primitive
    systems](proofs/physics-repeat-fibre.md) are excluded by Darmon
    and Merel. Lean proves the reduction and the conditional cost.
-   Seek a direct proof using the extra norm equation. At other
-   levels a second unordered triple would force 18 entries.
+   Seek a direct proof using the extra norm equation. At another
+   **nonzero** value of $K$, two different unordered triples would
+   need 18 entries to distinguish them. At zero a missing colour
+   leaves no graph gap at any degree.
    Compare exact mixed entries with
    the [coloured query
    threshold](proofs/physics-anonymous-graph.md). At order 121 test
