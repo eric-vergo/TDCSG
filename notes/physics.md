@@ -1622,7 +1622,25 @@ the displacement from its centre, normalized to one at the joint.
 The two assignments agree there, so their ratios telescope along
 every path.
 
-The result can fail with two joints. At radius two take two
+**Can we choose a lift for every permutation so that products agree?**
+On a strict hinge the answer is yes. The [word theorem](../TDCSG/Physics/SpinSectionHinge.lean)
+chooses one actual disk word for each attainable permutation.
+Composing two chosen words and choosing a word for the composite
+act identically on every spinor at every registered site. This
+requires no bound on the word lengths.
+
+The [cycle criterion](proofs/physics-spin-section.md) also applies
+to larger registers. Begin with a complete cycle, attach each new
+cycle at just one site of the previous union, and cover all sites
+with at least two cycles this way. Each cycle multiplies the moving
+sites by a constant phase whose full lap is $-1$. Allow any further
+cycles on the same register. A compatible choice exists exactly when
+some cycle has odd length or the number of sites is odd. For instance,
+three edges along a four-site path admit no such choice. Adding a
+triangle restores one.
+
+The earlier conclusion about squared phases can fail with two joints.
+At radius two take two
 quarter-turns $A,B$ with common sites $i,-i$. Then $(AB)^5$ fixes
 all six sites. From $-i$ it uses ten active turns. From each other
 site it uses six. The [squared phase](../TDCSG/Physics/HingeFramesObstruction.lean)
