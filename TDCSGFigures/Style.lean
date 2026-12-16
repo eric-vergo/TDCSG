@@ -66,9 +66,12 @@ def roles : Array PlaneRole := #[
 
 /-- The house style: PILean's light colours with the roles above, lines of 2 pixels, markers of
 radius 4 with a halo of 2, and 15-pixel labels. The single-stroke lettering determines both the
-width of each label and its drawn shape. -/
+width of each label and its drawn shape. SVG uses paths so that a browser font cannot change
+the label geometry. -/
 def houseStyle : Style :=
-  { Style.light with text := TextEngine.lettering, plane := { PlaneStyle.light with
+  { Style.light with
+    text := { TextEngine.lettering with native := false }
+    plane := { PlaneStyle.light with
       lineWidth := 2, markerRadius := 4, markerRing := 2, labelSize := 15, roles } }
 
 /-- The width of a figure's page, in pixels: about the width of the text column. -/

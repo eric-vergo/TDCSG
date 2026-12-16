@@ -181,10 +181,14 @@ def diagnostics (file : String) (r : Plane.MotionPanelsReport) : List String × 
   (engine, gaps)
 
 -- Label placement depends on the stroke lettering metrics in every house style.
-example : houseStyle.text = TextEngine.lettering := rfl
-example : orbitStyle.text = TextEngine.lettering := rfl
-example : partTwoStyle.text = TextEngine.lettering := rfl
-example : radiusStyle.text = TextEngine.lettering := rfl
+example : houseStyle.text = { TextEngine.lettering with native := false } := rfl
+example : orbitStyle.text = houseStyle.text := rfl
+example : partTwoStyle.text = houseStyle.text := rfl
+example : radiusStyle.text = houseStyle.text := rfl
+
+-- The SVG must keep the same strokes even when the caller permits browser fonts.
+example : Canvas.TextMode.forSvg houseStyle.text houseStyle.fontFamily false =
+    .shapes houseStyle.text := rfl
 
 -- Every caption, title and panel title of the animations of the site has all its characters in
 -- PILean's lettering, which draws them on the contact sheets and in print.
