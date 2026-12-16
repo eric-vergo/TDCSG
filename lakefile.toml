@@ -21,37 +21,30 @@ weak.linter.style.header = false
 [[require]]
 name = "subverso"
 git = "https://github.com/eric-vergo/subverso"
-rev = "4e04c61d96960d5a1461c6c870572ccb8b45a495"
+rev = "81e03c895050c0db85c1931d5b783c08bc612ae7"
 
 [[require]]
 name = "verso"
 git = "https://github.com/eric-vergo/verso"
-rev = "94cea086b880f61f5b3847d30151b8e5f80e1259"
+rev = "4bcda3e76c851d9035cf4c59f62fff3e32834695"
 
 [[require]]
 name = "VersoBlueprint"
 git = "https://github.com/eric-vergo/verso-blueprint.git"
-rev = "11afe5e30105914a412551f4e0c042710345c459"
+rev = "c59d78cf6066ccf69aa16ae2b41ab90b7cd68d92"
 
-# PILean draws the figures; the Verso adapter puts them in the site, the LeAnTeX adapter typesets
-# their labels. The figures library imports PILean directly, so `pilean` is required here rather
-# than reached only through Verso Blueprint; both pin the same revision.
+# PILean includes LeAnTeX support. The figures import PILean directly at the revision
+# used by Verso Blueprint. The Verso adapter pins the matching Verso Blueprint revision.
 [[require]]
 name = "pilean"
 git = "https://github.com/eric-vergo/PILean"
-rev = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+rev = "85e1f0da95885574e6c6c178327ac5b917e2ecb6"
 
 [[require]]
 name = "pilean-verso"
 git = "https://github.com/eric-vergo/PILean"
-rev = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+rev = "bae2a4ff5eeaddb413e3b4bf51938640a252f701"
 subDir = "verso"
-
-[[require]]
-name = "pilean-leantex"
-git = "https://github.com/eric-vergo/PILean"
-rev = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
-subDir = "leantex"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
 # take precedence over the blueprint tool chain's when Lake resolves the workspace.

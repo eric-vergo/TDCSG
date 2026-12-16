@@ -364,8 +364,9 @@ the page `TDCSGFigureTheorems`, which needs Verso, and `lake build TDCSGBlueprin
 ## Dependencies
 
 The repository pins the fork of Verso Blueprint, the forks of Verso and SubVerso it builds on,
-PILean (`pilean`, and its Verso and LeAnTeX adapters `pilean-verso` and `pilean-leantex`, all at
-one PILean commit), Mathlib and their dependencies in `lakefile.toml` and `lake-manifest.json`.
+PILean (`pilean`), its Verso adapter (`pilean-verso`), Mathlib and their dependencies in
+`lakefile.toml` and `lake-manifest.json`. PILean includes LeAnTeX support. The adapter
+has its own revision that pins the same Verso Blueprint commit as this project.
 Verso, SubVerso and PILean are pinned at the commits the fork itself pins; the root requires
 Verso and SubVerso before the fork so that the workspace uses these revisions, `pilean` because
 `TDCSGFigures` imports PILean directly, and Mathlib last so that its revisions of the packages it

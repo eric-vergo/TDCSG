@@ -64,8 +64,8 @@ figures also use these dependencies, each pinned to a commit in `lakefile.toml`:
 - [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint), a fork of Verso
   Blueprint, with the matching forks of [Verso](https://github.com/eric-vergo/verso) and
   [SubVerso](https://github.com/eric-vergo/subverso);
-- [PILean](https://github.com/eric-vergo/PILean), which draws the figures, with its Verso and
-  LeAnTeX adapters (`pilean-verso`, `pilean-leantex`).
+- [PILean](https://github.com/eric-vergo/PILean), which draws the figures and includes
+  LeAnTeX support, and its Verso adapter (`pilean-verso`).
 
 With [elan](https://github.com/leanprover/elan) installed:
 
