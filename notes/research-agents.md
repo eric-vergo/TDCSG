@@ -169,6 +169,15 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 1, 2, 3, 4 and 11 use the [switch correspondence](proofs/switch-synthesis.md).
+At the [first switch from zero](proofs/finite-switch.md) counting sites
+permits 17 copies while requiring every walk with centered witnesses
+permits 13. The [paired figure](proofs/switch-plate.md) fixes all 16
+sites and varies the grouping. Check [mechanical sampling](proofs/star-table.md),
+[logical dimension](proofs/star-capacity.md) and [distance](proofs/referee-report-star.md)
+separately. For a new experiment identify who supplies the labels.
+See the [integrated tests](proofs/referee-report-switch-synthesis.md).
+
 For 1 and 4 compare [two tests on fivefold data](proofs/referee-report-loss.md).
 One
 [returning experiment](proofs/joint-probe.md) can identify finitely

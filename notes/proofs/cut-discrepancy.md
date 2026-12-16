@@ -44,6 +44,11 @@ walk, which flips each bit twice and ends at $u$.
 proves containment and the bound in `exists_covering_walk` and
 `card_realizable_le`. Some intermediate states may have no common threshold.
 
+Conversely, for every prescribed walk there is a [stable placement](switch-synthesis.md)
+on any one fivefold necklace orbit realizing its entire range. That
+construction changes the placement. The original sites need only
+realize a subset of the walk found by sorting their pair differences.
+
 ## Balancing the switches
 
 The active bits at a step are the intervals between first and second

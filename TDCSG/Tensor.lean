@@ -11,6 +11,7 @@ public import TDCSG.Tensor.CutDiscrepancy
 public import TDCSG.Tensor.CutSynthesis
 public import TDCSG.Tensor.CutSynthesisRank
 public import TDCSG.Tensor.CutWidth
+public import TDCSG.Tensor.FiniteSwitch
 public import TDCSG.Tensor.Gaussian
 public import TDCSG.Tensor.GaussianCode
 public import TDCSG.Tensor.GaussianCut
@@ -68,4 +69,5 @@ public import TDCSG.Tensor.SpectralSum
 public import TDCSG.Tensor.Stadium
 public import TDCSG.Tensor.StadiumWidth
 public import TDCSG.Tensor.StripRecovery
+public import TDCSG.Tensor.SwitchSynthesis
 public import TDCSG.Tensor.Taylor

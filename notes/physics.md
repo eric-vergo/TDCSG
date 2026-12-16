@@ -666,6 +666,36 @@ differ from three sheets onward. One extra coordinate always improves
 the guaranteed determinant.
 [Independent review](proofs/referee-report-scan-annulus.md)
 
+### 3.6. How much comes from the points and how much from the labels?
+
+Take the same sixteen points in the fivefold orbit of zero at
+$r_*=\sqrt{6-\sqrt5}$. Each point has its opposite. Group the
+eight opposite pairs into four pairs of pairs. A line through zero
+away from all the points selects one endpoint of every opposite
+pair. In each group record whether the two selected endpoints
+have different labels. Turning the line through half a turn gives
+eight readings in each of the two experiments below.
+
+[![The same line on sixteen points gives two different readings](figures/tiling/switch.svg)](proofs/switch-plate.md)
+
+The dashed line reads $0111$ or $1101$, depending on the grouping.
+Use all eight words of each experiment as the allowed basis states
+of a four-qubit register. The first choice permits an encoder that
+protects a qubit against any one known erasure. For the second,
+even arbitrary complex superpositions cannot protect one qubit.
+The first table also occurs by sampling a rotation of slope $4/9$.
+For the second, no choice of rotation, four fixed taps and fixed
+bit complements suffices, even allowing a fresh phase for each row.
+
+The [orbit](proofs/finite-switch.md) has exactly 71 points.
+Both readings therefore occur below the onset of infinite orbits.
+The [cut construction](proofs/switch-synthesis.md) explains why the
+same points allow many choices of table. The [quantum test](proofs/star-capacity.md)
+concerns which encoders those tables permit. The grouping is supplied,
+and the disk words do not prepare the superpositions.
+[Exact paths and reproduction](proofs/switch-plate.md) ·
+[Independent distance check](proofs/referee-report-star.md)
+
 ## 4. A qubit in the order of six returns
 
 Two intercepts on the chord give the records

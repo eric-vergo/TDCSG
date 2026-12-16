@@ -90,6 +90,39 @@ private theorem recover_letter :
       ((u ^^ decide (decide (b ≠ c) = a)) ^^
         decide (decide ((u ^^ b) ≠ (v ^^ c)) = a)) = v := by decide
 
+private theorem walk_of_sorted (hm : 0 < m) (u b : Word m) (φ : ℝ)
+    (e : Fin m × Bool ≃ Fin (2 * m))
+    (hd : ∀ x, 0 < proj φ (directed z x (pick u b x)))
+    (he : Monotone fun i ↦ slope φ (directed z (e.symm i) (pick u b (e.symm i)))) :
+    ∀ v, Realizable z v → ∃ k : Fin (2 * m), v = walk e u k := by
+  let d := fun x ↦ directed z x (pick u b x)
+  rintro v ⟨θ, t, c, hv⟩
+  let q := fun x ↦ decide (pick u b x ≠ pick v c x)
+  obtain ⟨k, a, hk⟩ := sign_prefix hd he θ q (fun x ↦ by
+    simpa [q, d] using split_sign hv x (pick u b x))
+  have hw : v = walk e u k := by
+    funext j
+    simp only [walk, hk]
+    simpa [q, pick] using (recover_letter (u j) (b j) (v j) (c j) a).symm
+  by_cases hkm : k < 2 * m
+  · exact ⟨⟨k, hkm⟩, hw⟩
+  · refine ⟨⟨0, by omega⟩, hw.trans ?_⟩
+    funext j
+    simp [walk, show ∀ x, (e x).val < k from fun _ ↦ by omega]
+
+/-- The directed difference for a switch, with labels adjusted by the initial word. -/
+def switchVector (z : Fin m × Site → ℂ) (u : Word m) (x : Fin m × Bool) : ℂ :=
+  z (x.1, x.2, x.2 && u x.1) - z (x.1, x.2, !(x.2 && u x.1))
+
+/-- A prescribed weak slope order suffices to bound the menu, even at ties. -/
+theorem realizable_mem_walk (hm : 0 < m) (u : Word m) (e : Fin m × Bool ≃ Fin (2 * m))
+    (hd : ∀ x, 0 < (switchVector z u x).re)
+    (he : Monotone fun i ↦ (switchVector z u (e.symm i)).im / (switchVector z u (e.symm i)).re) :
+    ∀ v, Realizable z v → ∃ k : Fin (2 * m), v = walk e u k := by
+  apply walk_of_sorted hm u (fun _ ↦ false) 0 e
+  · simpa [switchVector, directed, pick, proj] using hd
+  · simpa [switchVector, directed, pick, slope, proj] using he
+
 /-- All realized words lie on one walk. A line with either orientation yields the same
 state. Tied slopes may occur in any order among the switch positions. -/
 theorem exists_covering_walk (hm : 0 < m) (z : Fin m × Site → ℂ) :
@@ -100,20 +133,7 @@ theorem exists_covering_walk (hm : 0 < m) (z : Fin m × Site → ℂ) :
     let d := fun x ↦ directed z x (pick u b x)
     have hd (x) : 0 < proj φ (d x) := (split_sign hu x _).2.mpr rfl
     obtain ⟨e, he⟩ := ordered (slope φ ∘ d)
-    refine ⟨e, u, ?_⟩
-    rintro v ⟨θ, t, c, hv⟩
-    let q := fun x ↦ decide (pick u b x ≠ pick v c x)
-    obtain ⟨k, a, hk⟩ := sign_prefix hd he θ q (fun x ↦ by
-      simpa [q, d] using split_sign hv x (pick u b x))
-    have hw : v = walk e u k := by
-      funext j
-      simp only [walk, hk]
-      simpa [q, pick] using (recover_letter (u j) (b j) (v j) (c j) a).symm
-    by_cases hkm : k < 2 * m
-    · exact ⟨⟨k, hkm⟩, hw⟩
-    · refine ⟨⟨0, by omega⟩, hw.trans ?_⟩
-      funext j
-      simp [walk, show ∀ x, (e x).val < k from fun _ ↦ by omega]
+    exact ⟨e, u, walk_of_sorted hm u b φ e hd he⟩
   · exact ⟨consecutive m, fun _ ↦ false, fun v hv ↦ (hz ⟨v, hv⟩).elim⟩
 
 /-- At positive copy count even the full menu has at most two states per copy. -/

@@ -63,5 +63,9 @@ The edge labels give a double occurrence word in the sense of
 Compare the transition counts of [Flahive, §1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r128/pdf/),
 whose cyclic Gray codes visit all words. Here the count two follows
 from disk geometry and separation on $2m$ packets. The proof uses
-neither external theorem. The least internal crop radius across these
-tables and exact realization by affine cuts are separate questions.
+neither external theorem. The [affine realization](switch-synthesis.md)
+works for every such walk, even with repeated rows. For a set
+of $2m$ distinct words, an exact stable menu on one fivefold
+necklace orbit exists precisely when some ordering of the words
+can be installed here. The least internal crop radius across
+these tables remains open.

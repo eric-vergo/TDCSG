@@ -28,6 +28,8 @@ public import TDCSG.Tiling.ReadoutMarks
 public import TDCSG.Tiling.Rhombs
 public import TDCSG.Tiling.SampleTable
 public import TDCSG.Tiling.Shatter
+public import TDCSG.Tiling.StarCapacity
+public import TDCSG.Tiling.StarTable
 public import TDCSG.Tiling.TripleCode
 
 /-!

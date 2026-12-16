@@ -119,6 +119,22 @@ if we may change the table but keep both optimal counts. Test unknown
 registration together with bit errors. The sites can depend on the
 disclosed erasure.
 
+[Stable line cuts](proofs/switch-synthesis.md) give exactly the
+same sets of $2m$ distinct readings once the sensor order can vary.
+A [prefix with one free bit](proofs/star-table.md) tests the limits
+of this equivalence. It occurs at arbitrary width in both experiments.
+A fixed list of taps on a mechanical sequence can supply its entire
+table only through width three. Test a criterion using positive weights
+on all the rows and equal occurrence probabilities for all columns
+after choosing the polarities.
+
+The [finite orbit](proofs/finite-switch.md) at $\sqrt{6-\sqrt5}$
+already supports the [two four-bit experiments](proofs/switch-plate.md).
+Counting sites allows 17 groups of four. Requiring every walk
+with centered witnesses permits 13. How much can a separate
+offset for each line buy? Test whether the geometry alone ever
+distinguishes a grouping that protects a qubit.
+
 In a separate [392-letter example](proofs/two-disk-patterns.md#a-decoder-that-needs-more-than-ten-sites)
 some finite list of tests suffices but ten fixed sites always fail.
 Test adaptive choice against the same code. Count the required bits
@@ -369,7 +385,12 @@ under all single-site erasures is $\lfloor m/2\rfloor$ logical states.
 For even $m\ge4$, [every maximizer](proofs/pattern-rigidity.md)
 uses one parity of complementary pairs up to phases and changes of
 logical basis. Every loss of two or more sites defeats exact decoding.
-Test odd widths and other schedules with $2m$ rows. Specify site
+The [star table](proofs/star-capacity.md), also with $2m$ distinct
+rows, has dimension one through six sites and two from seven
+onward. It uses four separated prefixes and a free final bit for
+the qubit construction. Is $\lfloor m/2\rfloor$ a universal upper
+bound for $m\ge2$ in the two-switch family? Test odd widths and
+the effect of assigning amplitudes to neighboring words. Specify site
 order and metric before transferring a connected-loss guarantee
 between a temporal observation and a spatial crop.
 
