@@ -130,6 +130,7 @@ public import TDCSG.Walls.MarkerHoldout
 public import TDCSG.Walls.MaskEqual
 public import TDCSG.Walls.MaskPower
 public import TDCSG.Walls.MaskProgression
+public import TDCSG.Walls.MaskRight
 public import TDCSG.Walls.MaskSpectrum
 public import TDCSG.Walls.MaskThree
 public import TDCSG.Walls.MaskThreeSharp
@@ -270,6 +271,7 @@ public import TDCSG.Walls.TenFold
 public import TDCSG.Walls.SwitchLength
 public import TDCSG.Walls.SwapTranscript
 public import TDCSG.Walls.SwitchMinimum
+public import TDCSG.Walls.SwitchTable
 public import TDCSG.Walls.SyndromeBall
 public import TDCSG.Walls.TargetTree
 public import TDCSG.Walls.ThreeEdges

@@ -104,6 +104,10 @@ legal sites, paths, scale and [exterior controls](review/windows.md#exterior-rot
 
 In [one fivefold chart](proofs/adaptive-rows.md), 392 seed packets
 can be identified on nine reads from 196 sites. Both counts are optimal.
+Every [ordered table](proofs/switch-table.md) separating $2m$ packets
+with $m$ sites switches each bit twice around the cycle. Losing a site
+merges both pairs of adjacent rows where it switches. The order
+$012102$ also merges two nonadjacent rows after a single loss.
 The [common table needs linear internal radius](proofs/linear-crop.md)
 in the number of sites, even when only the seed centers must give
 the specified answers. The sufficient upper bound allows physical
@@ -214,8 +218,9 @@ $m\le p\le 2^{m-1}$. The [cubic bound with sharp constant one](proofs/equal-walk
 holds for any finite mask with one magnitude at least the sum of all
 the others. For three equal magnitudes, [keeping the complex phases](proofs/mask-variance.md)
 gives the sharp power two with constant 16. Determine the best constant.
-For three unequal magnitudes forming a strict triangle, test quadratic
-stability with a constant depending on the angles. A uniform cubic
+A [right isosceles triangle](proofs/mask-right.md) of magnitudes also
+has sharp power two, with sufficient constant $32(2+\sqrt2)$. Test
+every fixed strict triangle with a constant depending on its angles. A uniform cubic
 estimate must work even near degeneracy, where
 [smaller powers fail uniformly](proofs/three-translation-bound.md)
 even at $0,1,3$.

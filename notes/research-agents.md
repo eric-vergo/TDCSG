@@ -169,6 +169,11 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 2 and 7 see [independent sensor checks](proofs/referee-report-sensors.md).
+Reordering the same distinct rows can prevent a fivefold installation.
+For a right isosceles triple of tap magnitudes, allowing every tap
+to coincide can hide a unit signal completely.
+
 For 3, 10 and 11 ask which choices can be lost. The [cut bound](proofs/cut-discrepancy.md)
 allows the tensor term to depend on the placement. The [encoder
 classification](proofs/pattern-rigidity.md) fixes the dictionary and
@@ -250,8 +255,10 @@ For 2, [adaptive search](proofs/adaptive-rows.md) prices the whole
 list separately from the reads on one path. The upper bound builds
 a test realizing any interval of packet indices. For the common
 table [a linear crop](proofs/linear-crop.md) suffices, and the radius
-lower bound even applies at just the centers. Seek a bound uniform
-over all tables attaining both counts.
+lower bound even applies at just the centers. Use the [two switches
+per column](proofs/switch-table.md) to test other tables attaining
+both counts. The classification at $2m$ packets with $m$ sites
+assumes distinct rows and leaves the adaptive depth open.
 
 For 2, 4 and 11 compare the [count for every offset](proofs/two-disk-patterns.md)
 with [eight selected readings in one orbit](proofs/one-chart-code.md).
@@ -436,7 +443,9 @@ its opening assignment and older passages that discuss the same claim.
    attain exponent $m$. The [sharp constant one](proofs/equal-walk.md)
    applies at power three to every finite dominant mask. For three
    equal magnitudes the [sharp power is two](proofs/mask-variance.md)
-   with a sufficient constant of 16. For unequal strict triangles
+   with a sufficient constant of 16. The [same power for magnitudes
+   in ratio $1,1,\sqrt2$](proofs/mask-right.md) uses a weighted walk.
+   For arbitrary strict triangles
    seek the uniform cubic estimate. Test a linear estimate
    for each individual chart at or above the necklace radius
    by choosing its outermost circular arc.
