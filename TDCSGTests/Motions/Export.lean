@@ -4,7 +4,7 @@ Authors: Eric Vergo, Claude Opus 5.5, OpenAI GPT-6.3 Astra
 -/
 import TDCSGFigures
 import PILeanTest.MotionPanels
-import TDCSGTests.Motions.Checks
+import TDCSGTests.Motions.Registry
 
 /-!
 # What the browser checks of the animations expect
