@@ -70,8 +70,9 @@ private theorem different (i j : Fin m) (b : Bool) (hij : i ≠ j) :
 
 /-- Read at zero, then immediately after each first switch except the last one.
 The least switched nonzero entry of a putative collision is exposed by its own read. -/
-theorem after_first (hm : 0 < m) :
-    ∃ f : Fin m → Fin (2 * m), Separates (fun i ↦ walk e v (f i).val) := by
+theorem after_first_short (hm : 0 < m) :
+    ∃ f : Fin m → Fin (2 * m), Separates (fun i ↦ walk e v (f i).val) ∧
+      ∀ i, (f i).val + 2 ≤ 2 * m := by
   obtain ⟨o, -, hmax⟩ := Finset.univ.exists_max_image (first e)
     ⟨⟨0, hm⟩, Finset.mem_univ _⟩
   have hl (i : Fin m) : first e i + 1 ≤ second e i ∧ second e i < 2 * m := by
@@ -81,7 +82,18 @@ theorem after_first (hm : 0 < m) :
     omega
   let f (i : Fin m) : Fin (2 * m) :=
     if i = o then ⟨0, by omega⟩ else ⟨first e i + 1, (hl i).1.trans_lt (hl i).2⟩
-  refine ⟨f, (separates_iff _ o).mpr ?_⟩
+  have hshort (i) : (f i).val + 2 ≤ 2 * m := by
+    unfold f
+    split
+    · simp only; omega
+    rename_i hi
+    obtain ⟨b, hb⟩ := occurs e i
+    have hne := different e i o b hi
+    have := hmax i (Finset.mem_univ _)
+    have := hl o
+    simp only
+    omega
+  refine ⟨f, (separates_iff _ o).mpr ?_, hshort⟩
   intro y _ ht hg
   have hv : walk e v (f o).val = v := by ext; simp [f, walk]
   simp only [hv] at hg
@@ -119,6 +131,12 @@ theorem after_first (hm : 0 < m) :
       apply (later j hj h).not_ge
       simpa [f, hio] using this
     · rfl
+
+/-- Every positive width admits a separating list as long as the width. -/
+theorem after_first (hm : 0 < m) :
+    ∃ f : Fin m → Fin (2 * m), Separates (fun i ↦ walk e v (f i).val) := by
+  obtain ⟨f, hf, -⟩ := after_first_short e v hm
+  exact ⟨f, hf⟩
 
 /-- Every stable walk, even with repeated partition words, admits m labelled reads. -/
 theorem universal (hm : 0 < m) (hz : StableTable z (fun i ↦ walk e v i.val)) :

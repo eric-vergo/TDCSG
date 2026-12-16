@@ -43,6 +43,7 @@ public import TDCSG.Tensor.MinorGrid
 public import TDCSG.Tensor.MinorKernel
 public import TDCSG.Tensor.MinorUpper
 public import TDCSG.Tensor.MovableCut
+public import TDCSG.Tensor.OffLine
 public import TDCSG.Tensor.Orbit
 public import TDCSG.Tensor.OrbitCrossing
 public import TDCSG.Tensor.OrbitCrossingControl
@@ -54,6 +55,7 @@ public import TDCSG.Tensor.Phase
 public import TDCSG.Tensor.PhaseTaylor
 public import TDCSG.Tensor.PolygonCut
 public import TDCSG.Tensor.RankGapsDesign
+public import TDCSG.Tensor.RankQutrit
 public import TDCSG.Tensor.RobustCut
 public import TDCSG.Tensor.RobustIdentity
 public import TDCSG.Tensor.RobustLimit
