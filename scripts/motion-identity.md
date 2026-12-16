@@ -1,6 +1,8 @@
 # Animation file identity
 
-Use `release-bytes` on the final staged files. Supply two independent sets of three
+Use `archived-release` below for delivery of the unchanged archived animations with
+the recorded strict refusal. The `release-bytes` comparison alone cannot authorize
+that delivery. Use `release-bytes` to compare a current render on the final staged files. Supply two independent sets of three
 directories in the order shown. Each option is required exactly once.
 
 ```sh
@@ -42,6 +44,44 @@ The file check accepts the exact manifest labels `pilean-manifest-4` (archive) a
 hash. The check reserves each motion stem and its hyphenated variants in the declaration's
 module directory, even when a record labels an extra file as a static picture. Other
 declarations can have distinct names that start with the same letters.
+
+## Delivery of the archived animations
+
+The strict exporter refuses installation. The narrow versions of
+`TDCSGFigures.wordLoop1`, `TDCSGFigures.wordLoop2` and `TDCSGFigures.wordLoop3`
+have 12, 12 and 14 legend conflicts respectively. The narrow version of
+`terminalCrossing` has one label over an edge at key 5. Keep these four originals
+unchanged with the other twelve. The file check must report the refusal. Do not
+describe the archived images as passing the current layout checks.
+
+```sh
+python3 -I -B scripts/motion_identity.py archived-release \
+  --archive "$ARCHIVE_OUT" "$ARCHIVE_RAW" "$ARCHIVE_FIGURES" \
+  --candidate "$STAGED_OUT" "$STAGED_RAW" "$SITE/-verso-data/pilean-figures" \
+  --inputs "$TDCSG" "$PILEAN" "$LEANTEX" \
+  --evidence "$PROJECTION" "$RECEIPT" "$SUMMARY" "$DIAGNOSTICS"
+```
+
+Stage independent copies of the historical standalone and raw inventories as
+comparison material. Use the actual staged site for the third candidate directory.
+The command performs the full `release-bytes` comparison. It generates no files.
+
+Supply the three source roots for the candidate. The pinned projection describes
+the exporter inputs at TDCSG `9d5f101e36053e9bcd2f323304883eec41ac07cc`,
+PILean `c329783faaa05745a4737103e6d6079490b5742f` and LeAnTeX
+`dc3e47008bddeac29c3dcaf9d9ecf6baccf9189f`. The check hashes the 32, 208 and 190
+selected files respectively. It also requires the exact projection JSON, a standalone
+receipt with exit 1 bound to that projection and both log hashes, and the complete
+stdout and stderr transcripts. These include all 16 summaries, the native exit,
+the precise 39 diagnostics and the refusal to install. A different diagnostic,
+a build failure alone or a changed source inventory cannot satisfy these checks.
+
+Retain the evidence with the build records. Independently establish that the source
+roots belong to the staged site, the build succeeded, no files were installed by
+the refused export, and the evidence came from that build. An archived receipt
+cannot establish those facts by itself. Check the static figures, manifest, source
+records, site links, browser behavior and proof evidence separately. Keep the
+strict exporter and all checks for current renders in force.
 
 ## Current evidence
 
