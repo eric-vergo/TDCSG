@@ -7,6 +7,9 @@ module
 public import TDCSG.Tiling.CirclePatterns
 public import TDCSG.Tiling.Distance
 public import TDCSG.Tiling.DistanceRecovery
+public import TDCSG.Tiling.FactorLeak
+public import TDCSG.Tiling.FactorLeakPuncture
+public import TDCSG.Tiling.FactorLeakSamples
 public import TDCSG.Tiling.Marking
 public import TDCSG.Tiling.MarkingExample
 public import TDCSG.Tiling.Motion

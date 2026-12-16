@@ -672,6 +672,33 @@ classical strings**. We add a Hilbert space, shifts and coherent
 preparation. Closing either record into a ring creates adjacent zeros,
 which no fresh forward return can produce because $2\alpha>1$.
 
+**What can the return strings protect by themselves?** At one slope,
+every nontrivial code supported entirely on contiguous strings has
+distance one. Even with arbitrary complex amplitudes, some single
+erased bit carries logical information. The proof uses prefix sums.
+As the starting phase increases, each prefix count takes at most two
+successive values, with a single jump. These jumps separate the distinct
+strings. Consequently the total and the one-bit sums determine every
+complex weight on the strings.
+
+[Sampling at fixed times](proofs/factor-leak.md) changes the answer.
+Keep returns $0,2,5,7$, numbering from zero, and prepare
+$$
+ |0_L\rangle=(|0000\rangle+|1111\rangle)/\sqrt2,\qquad
+ |1_L\rangle=(|0101\rangle+|1010\rangle)/\sqrt2.
+$$
+All four strings occur on [one legal eleven-return path](proofs/referee-report-samples.md)
+at the first critical radius, starting at phase zero. Use the same four
+offsets relative to return 0, 1, 2 or 3. Any known single erasure is
+correctable.
+Losing the first two sites reveals the logical bit through their parity.
+No common sample list at one slope gives distance above two. Three
+sites have at most six phase thresholds and the origin, fewer than
+the eight readings required by the [support theorem](proofs/support-menu.md).
+The same four complete records occur at the periodic slope $8/13$.
+This comparison isolates the effect of choosing the registers. It
+does not supply coherent preparation from disk rotations.
+
 ### 4.1. A decoder and its two hypotheses
 
 Index rows by a logical symbol $b$ and a sample $i$ among $N$ possibilities.

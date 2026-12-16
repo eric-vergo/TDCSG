@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 module
 
 public import TDCSG.Tensor.Code
+public import TDCSG.Tensor.CrossingPower
 public import TDCSG.Tensor.Cut
 public import TDCSG.Tensor.CutWidth
 public import TDCSG.Tensor.Gaussian

@@ -274,6 +274,17 @@ can fail the simultaneous rank test at zero error.
 [Laminar cuts](proofs/tensor-laminar.md) ·
 [Independent review](proofs/referee-report-radial-laminar.md)
 
+[Replicating the crossing example](proofs/crossing-power.md) separates
+geometric cuts from choices made independently on each register.
+For $t$ copies at the same four positions, the best summand in the
+product expansion retains a fraction $4^{-\lceil t/2\rceil}$ of the
+target rank simultaneously on the two specified plane cuts. Allow a
+separate cut per copy and the fraction falls to $4^{-t}$. Only
+constant choices come from one line on these coincident placements.
+The expansion has $2^t$ terms. Multiplying by that count leaves a
+factor of one for even $t$ and one half for odd $t$ on the two plane
+cuts. This concerns ranks in the specified expansion.
+
 On a laminar family, the exact rank result holds over every field.
 Lean also allows unbounded integer multiples of $2^q$ as error in
 characteristic zero. With both errors present, the additional cost in

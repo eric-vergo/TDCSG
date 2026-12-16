@@ -169,6 +169,15 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 11, 3 and 10, start by fixing the allowed observations. The
+[mechanical samples](proofs/factor-leak.md) use one time list for
+every encoded row. The [tensor powers](proofs/crossing-power.md)
+separate a shared line from independent decisions. In the
+[Mahler criterion](proofs/mahler-phase.md) changing the coefficient
+field changes how many phase readings one row supplies. The
+[shared review](proofs/referee-report-samples.md) checks a single
+eleven-return source, mixed masks and failure at a bad stride.
+
 Use the [returning-word criterion](proofs/registration-synthesis.md)
 to distinguish certification member by member, uniform resolution
 and exact recognition of one point. The [integrated review](proofs/referee-report-registration-synthesis.md)

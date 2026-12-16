@@ -130,6 +130,12 @@ alternative is to replicate a fixed task and charge for regrouping sites.
 Use the [four-site orbit example](proofs/support-menu.md#two-crossing-cuts-on-actual-orbits)
 as an exact control, including its realization on two dense orbits.
 
+For [replicated crossing cuts](proofs/crossing-power.md) the exact rank
+fraction depends on whether a line is shared by all copies. Move the
+copies apart. Which binary cut choices survive as half-plane tests?
+Compare the rank after optimizing a single summand against this family
+with the cost of regrouping sites or changing the expansion.
+
 ## 4. How does the memory fail?
 
 Fix an encoder before the loss. Specify exactly which tensor factors are
@@ -228,6 +234,12 @@ Minimize the total sample count and bound precision at fixed degree and
 height. Compare rational coefficients with intermediate number fields.
 Separate finite matrix recovery from the transcendence argument.
 
+At base 32, [one row](proofs/mahler-phase.md) detects chain totals
+through degrees 1, 3 and 15 for complex, real and rational inputs.
+For a number field, test how its intersection with the cyclotomic
+field controls the extra phases. Check both the vanishing criterion
+and the first counterexample over that field.
+
 ## 11. Which erasures can a tiling code survive?
 
 **Exact support bound.** Take a finite set of qubits and an isometric
@@ -250,6 +262,15 @@ and the analogous bound by the Daniely–Shalev-Shwartz dimension.
 Compare the [Knill–Laflamme conditions](https://arxiv.org/abs/quant-ph/9604034)
 and [support and degree bounds](https://arxiv.org/abs/2510.13705).
 Seek sharp examples and quantitative versions for approximate recovery.
+
+**Return strings.** At a fixed slope, [contiguous factors](proofs/factor-leak.md)
+force $d=1$, while a common sampling schedule gives $d\le2$ and the
+four times $0,2,5,7$ attain equality. The same four eight-bit strings
+occur at $8/13$. Characterize which time sets support a qubit with
+$d=2$. Compare the minimum span, sensitivity to missing a return and
+which logical observables survive if the unused registers were first
+prepared and then lost. Require a disk realization for claims about
+rotation orders.
 
 **Geometric bound.** Fix the internal addresses and a common radius
 $r\ge 2\sqrt{4-\sqrt5}$. A [fivefold chart](../TDCSG/Walls/StarModel.lean)
