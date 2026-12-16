@@ -180,6 +180,12 @@ def diagnostics (file : String) (r : Plane.MotionPanelsReport) : List String × 
         else none
   (engine, gaps)
 
+-- Label placement depends on the stroke lettering metrics in every house style.
+example : houseStyle.text = TextEngine.lettering := rfl
+example : orbitStyle.text = TextEngine.lettering := rfl
+example : partTwoStyle.text = TextEngine.lettering := rfl
+example : radiusStyle.text = TextEngine.lettering := rfl
+
 -- Every caption, title and panel title of the animations of the site has all its characters in
 -- PILean's lettering, which draws them on the contact sheets and in print.
 #guard siteMotions.all fun (_, P) =>
