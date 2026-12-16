@@ -227,6 +227,13 @@ must lie outside each line. Two rows of a square lattice attain
 this bound at width $2k$. How much does one additional bit
 change the cost of learning the hidden term?
 
+On the [same lattice sites](proofs/strip-labels.md), changing the
+labels on $d$ chosen pairs leaves all optimal one-erasure encoders
+unchanged. It reduces the number of distinct rank profiles to
+$3^d4^{k-d}$ and the minimum number of predetermined reads for the
+profile to $2k-d$. Can adapting later queries to the earlier ranks
+improve this cost?
+
 ## 4. How does the memory fail?
 
 Fix an encoder before the loss. Specify exactly which tensor factors are
@@ -499,6 +506,18 @@ $d=2$. Compare the minimum span, sensitivity to missing a return and
 which logical observables survive if the unused registers were first
 prepared and then lost. Require a disk realization for claims about
 rotation orders.
+
+**Which geometric resource limits the code?** For two orders at
+least two with least common multiple 3, 4 or 6, the [primitive directions](proofs/growth-grid.md)
+and [lattice bound](proofs/growth-upper.md) give quadratic growth
+in the common radius. With [two half turns](proofs/growth-half.md)
+the first radius for dimension $k\ge2$ has infimum $8k-2$ and no
+minimum. These comparisons allow arbitrary precision. Require each
+cut to clear every site by at least $\epsilon$. For available sites
+dense in a ball of radius $R>0$ and confined to it, formalize the
+[written criterion](proofs/referee-report-growth-synthesis.md#sharp-clearance-in-a-ball-written-proof)
+$\epsilon<R\sin(\pi/(4k))$ for $\epsilon>0$ and $k\ge2$. Compare angular
+resolution, minimum site spacing and orbit word length separately.
 
 **How many logical states fit?** The [common table](proofs/pattern-synthesis.md)
 has $2m$ rows on $m$ sites. For $m\ge2$, the [exact maximum](proofs/pattern-capacity.md)

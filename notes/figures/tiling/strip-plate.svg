@@ -1,0 +1,314 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1490' height='1000' viewBox='0 0 1490 1000' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Three affine strips with a shared qubit</title>
+<desc id='desc'>The same eight links are compared in their ordinary grouping, with adjacent positive endpoints swapped, and with one ordinary endpoint lifted. The exact menus have seven, four and eight rows. The same four rows support one qubit in all three strips. In the swapped strip two mismatch counts recover both pair weights. The rank profile counts are sixteen, nine and sixteen, with minimum fixed class read budgets four, two and four.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.2 Sol -->
+<rect x='0.000000' y='0.000000' width='1490.000000' height='1000.000000' rx='0.000000' fill='#ffffff' stroke='none'/>
+<rect x='0.000000' y='0.000000' width='836.000000' height='1000.000000' rx='0.000000' fill='#101e2d' stroke='none'/>
+<text x='43.000000' y='66.000000' fill='#f1f6ff' font-size='46' font-weight='700' text-anchor='start' >Three affine strips</text>
+<text x='44.000000' y='103.000000' fill='#afc1d4' font-size='21' font-weight='400' text-anchor='start' >Four bits, eight links. One line splits every link in a row.</text>
+<text x='44.000000' y='132.000000' fill='#ffd281' font-size='16' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>upper side  y − x/(2r+1) &gt; ½</text>
+<g transform='translate(0 156.000000)'>
+<text x='43.000000' y='20.000000' fill='#f1f6ff' font-size='25' font-weight='700' text-anchor='start' >Ordinary strip</text>
+<text x='791.000000' y='20.000000' fill='#afc1d4' font-size='17' font-weight='400' text-anchor='end' >6 off the baseline</text>
+<rect x='43.000000' y='31.000000' width='750.000000' height='150.000000' rx='12.000000' fill='#142537' stroke='#2d4257'/>
+<path d='M90.000000 128.000000L744.000000 128.000000' fill='none' stroke='#61788d' stroke-width='0.800000' />
+<path d='M90.000000 90.000000L744.000000 90.000000' fill='none' stroke='#2d4257' stroke-width='1.000000' />
+<path d='M418.000000 37.000000L418.000000 148.000000' fill='none' stroke='#2d4257' stroke-width='0.800000' />
+<text x='75.000000' y='95.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='75.000000' y='132.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='75.000000' y='62.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>y</text>
+<text x='758.000000' y='155.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>x</text>
+<path d='M114.000000 132.800000L114.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='114.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>−8</text>
+<path d='M266.000000 132.800000L266.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='266.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>−4</text>
+<path d='M418.000000 132.800000L418.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='418.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<path d='M570.000000 132.800000L570.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='570.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<path d='M722.000000 132.800000L722.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='722.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>8</text>
+<path d='M380.000000 128.000000L456.000000 90.000000' fill='none' stroke='#79bde9' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M342.000000 128.000000L494.000000 90.000000' fill='none' stroke='#bdabf4' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M304.000000 128.000000L532.000000 90.000000' fill='none' stroke='#6dcbae' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M266.000000 128.000000L570.000000 90.000000' fill='none' stroke='#e3a8c1' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M228.000000 128.000000L608.000000 90.000000' fill='none' stroke='#79bde9' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M190.000000 128.000000L646.000000 90.000000' fill='none' stroke='#bdabf4' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M152.000000 128.000000L684.000000 128.000000' fill='none' stroke='#6dcbae' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M114.000000 128.000000L722.000000 128.000000' fill='none' stroke='#e3a8c1' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M96.900000 173.220000L739.100000 44.780000' fill='none' stroke='#ffd281' stroke-width='1.300000' stroke-dasharray='5 4'/>
+<text x='749.100000' y='48.780000' fill='#ffd281' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>r=2</text>
+<circle cx='380.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='456.000000' cy='90.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='342.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='494.000000' cy='90.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='304.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='532.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='266.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='570.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='228.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='608.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='190.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='646.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='152.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='684.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='114.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='722.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<text x='47.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>cut r</text>
+<text x='47.000000' y='228.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>row</text>
+<text x='163.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<rect x='129.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='163.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0000</text>
+<text x='245.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<rect x='211.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#142537' stroke='#2d4257'/>
+<text x='245.000000' y='228.000000' fill='#f1f6ff' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1000</text>
+<text x='327.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<rect x='293.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='327.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1100</text>
+<text x='409.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>3</text>
+<rect x='375.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#142537' stroke='#2d4257'/>
+<text x='409.000000' y='228.000000' fill='#f1f6ff' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1110</text>
+<text x='491.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<rect x='457.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='491.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1111</text>
+<text x='573.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>5</text>
+<rect x='539.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#142537' stroke='#2d4257'/>
+<text x='573.000000' y='228.000000' fill='#f1f6ff' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0111</text>
+<text x='655.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>6</text>
+<rect x='621.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='655.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0011</text>
+<text x='737.000000' y='200.000000' fill='#8498ac' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>7</text>
+<text x='737.000000' y='228.000000' fill='#8498ac' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>—</text>
+</g>
+<g transform='translate(0 411.000000)'>
+<text x='43.000000' y='20.000000' fill='#f1f6ff' font-size='25' font-weight='700' text-anchor='start' >Swapped positive endpoints</text>
+<text x='791.000000' y='20.000000' fill='#afc1d4' font-size='17' font-weight='400' text-anchor='end' >same 16 sites</text>
+<rect x='43.000000' y='31.000000' width='750.000000' height='150.000000' rx='12.000000' fill='#142537' stroke='#2d4257'/>
+<path d='M90.000000 128.000000L744.000000 128.000000' fill='none' stroke='#61788d' stroke-width='0.800000' />
+<path d='M90.000000 90.000000L744.000000 90.000000' fill='none' stroke='#2d4257' stroke-width='1.000000' />
+<path d='M418.000000 37.000000L418.000000 148.000000' fill='none' stroke='#2d4257' stroke-width='0.800000' />
+<text x='75.000000' y='95.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='75.000000' y='132.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='75.000000' y='62.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>y</text>
+<text x='758.000000' y='155.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>x</text>
+<path d='M114.000000 132.800000L114.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='114.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>−8</text>
+<path d='M266.000000 132.800000L266.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='266.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>−4</text>
+<path d='M418.000000 132.800000L418.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='418.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<path d='M570.000000 132.800000L570.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='570.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<path d='M722.000000 132.800000L722.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='722.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>8</text>
+<path d='M380.000000 128.000000L494.000000 90.000000' fill='none' stroke='#79bde9' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M342.000000 128.000000L456.000000 90.000000' fill='none' stroke='#bdabf4' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M304.000000 128.000000L570.000000 90.000000' fill='none' stroke='#6dcbae' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M266.000000 128.000000L532.000000 90.000000' fill='none' stroke='#e3a8c1' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M228.000000 128.000000L646.000000 90.000000' fill='none' stroke='#79bde9' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M190.000000 128.000000L608.000000 90.000000' fill='none' stroke='#bdabf4' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M152.000000 128.000000L722.000000 128.000000' fill='none' stroke='#6dcbae' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M114.000000 128.000000L684.000000 128.000000' fill='none' stroke='#e3a8c1' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M96.900000 173.220000L739.100000 44.780000' fill='none' stroke='#ffd281' stroke-width='1.300000' stroke-dasharray='5 4'/>
+<text x='749.100000' y='48.780000' fill='#ffd281' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>r=2</text>
+<circle cx='380.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='494.000000' cy='90.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='342.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='456.000000' cy='90.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='304.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='570.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='266.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='532.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='228.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='646.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='190.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='608.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='152.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='722.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='114.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='684.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<text x='47.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>cut r</text>
+<text x='47.000000' y='228.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>row</text>
+<text x='163.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<rect x='129.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='163.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0000</text>
+<text x='245.000000' y='200.000000' fill='#8498ac' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='245.000000' y='228.000000' fill='#8498ac' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>—</text>
+<text x='327.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<rect x='293.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='327.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1100</text>
+<text x='409.000000' y='200.000000' fill='#8498ac' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>3</text>
+<text x='409.000000' y='228.000000' fill='#8498ac' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>—</text>
+<text x='491.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<rect x='457.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='491.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1111</text>
+<text x='573.000000' y='200.000000' fill='#8498ac' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>5</text>
+<text x='573.000000' y='228.000000' fill='#8498ac' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>—</text>
+<text x='655.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>6</text>
+<rect x='621.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='655.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0011</text>
+<text x='737.000000' y='200.000000' fill='#8498ac' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>7</text>
+<text x='737.000000' y='228.000000' fill='#8498ac' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>—</text>
+</g>
+<g transform='translate(0 666.000000)'>
+<text x='43.000000' y='20.000000' fill='#f1f6ff' font-size='25' font-weight='700' text-anchor='start' >One endpoint raised</text>
+<text x='791.000000' y='20.000000' fill='#afc1d4' font-size='17' font-weight='400' text-anchor='end' >(7, 0) → (7, 1)</text>
+<rect x='43.000000' y='31.000000' width='750.000000' height='150.000000' rx='12.000000' fill='#142537' stroke='#2d4257'/>
+<path d='M90.000000 128.000000L744.000000 128.000000' fill='none' stroke='#61788d' stroke-width='0.800000' />
+<path d='M90.000000 90.000000L744.000000 90.000000' fill='none' stroke='#2d4257' stroke-width='1.000000' />
+<path d='M418.000000 37.000000L418.000000 148.000000' fill='none' stroke='#2d4257' stroke-width='0.800000' />
+<text x='75.000000' y='95.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='75.000000' y='132.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='75.000000' y='62.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>y</text>
+<text x='758.000000' y='155.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>x</text>
+<path d='M114.000000 132.800000L114.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='114.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>−8</text>
+<path d='M266.000000 132.800000L266.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='266.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>−4</text>
+<path d='M418.000000 132.800000L418.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='418.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<path d='M570.000000 132.800000L570.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='570.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<path d='M722.000000 132.800000L722.000000 137.000000' fill='none' stroke='#afc1d4' stroke-width='0.700000' />
+<text x='722.000000' y='153.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>8</text>
+<path d='M380.000000 128.000000L456.000000 90.000000' fill='none' stroke='#79bde9' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M342.000000 128.000000L494.000000 90.000000' fill='none' stroke='#bdabf4' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M304.000000 128.000000L532.000000 90.000000' fill='none' stroke='#6dcbae' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M266.000000 128.000000L570.000000 90.000000' fill='none' stroke='#e3a8c1' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M228.000000 128.000000L608.000000 90.000000' fill='none' stroke='#79bde9' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M190.000000 128.000000L646.000000 90.000000' fill='none' stroke='#bdabf4' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M152.000000 128.000000L684.000000 90.000000' fill='none' stroke='#6dcbae' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M114.000000 128.000000L722.000000 128.000000' fill='none' stroke='#e3a8c1' stroke-width='1.550000' stroke-opacity='.78'/>
+<path d='M96.900000 173.220000L739.100000 44.780000' fill='none' stroke='#ffd281' stroke-width='1.300000' stroke-dasharray='5 4'/>
+<text x='749.100000' y='48.780000' fill='#ffd281' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>r=2</text>
+<path d='M96.900000 130.406667L739.100000 87.593333' fill='none' stroke='#f9a4ac' stroke-width='1.300000' stroke-dasharray='3 3'/>
+<text x='749.100000' y='91.593333' fill='#f9a4ac' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>r=7</text>
+<circle cx='380.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='456.000000' cy='90.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='342.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='494.000000' cy='90.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='304.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='532.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='266.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='570.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='228.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='608.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='190.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='646.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='152.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='684.000000' cy='90.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='114.000000' cy='128.000000' r='3.300000' fill='#ffd281' stroke='#142537' stroke-width='0.850000'/>
+<circle cx='722.000000' cy='128.000000' r='3.300000' fill='#dce9f6' stroke='#142537' stroke-width='0.850000'/>
+<path d='M684.000000 128.000000L684.000000 96.000000' fill='none' stroke='#f9a4ac' stroke-width='1.500000' stroke-dasharray='2 3'/>
+<circle cx='684.000000' cy='128.000000' r='4.200000' fill='#142537' stroke='#f9a4ac' stroke-width='1.200000'/>
+<circle cx='684.000000' cy='90.000000' r='5.600000' fill='none' stroke='#f9a4ac' stroke-width='1.200000'/>
+<text x='47.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>cut r</text>
+<text x='47.000000' y='228.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>row</text>
+<text x='163.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<rect x='129.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='163.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0000</text>
+<text x='245.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<rect x='211.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#142537' stroke='#2d4257'/>
+<text x='245.000000' y='228.000000' fill='#f1f6ff' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1000</text>
+<text x='327.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<rect x='293.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='327.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1100</text>
+<text x='409.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>3</text>
+<rect x='375.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#142537' stroke='#2d4257'/>
+<text x='409.000000' y='228.000000' fill='#f1f6ff' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1110</text>
+<text x='491.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<rect x='457.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='491.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1111</text>
+<text x='573.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>5</text>
+<rect x='539.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#142537' stroke='#2d4257'/>
+<text x='573.000000' y='228.000000' fill='#f1f6ff' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0111</text>
+<text x='655.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>6</text>
+<rect x='621.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#163d3a' stroke='#35645d'/>
+<text x='655.000000' y='228.000000' fill='#91e6cf' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0011</text>
+<text x='737.000000' y='200.000000' fill='#afc1d4' font-size='13' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>7</text>
+<rect x='703.000000' y='207.000000' width='68.000000' height='30.000000' rx='5.000000' fill='#412d3c' stroke='#915968'/>
+<text x='737.000000' y='228.000000' fill='#f9a4ac' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0001</text>
+</g>
+<path d='M44.000000 923.000000L791.000000 923.000000' fill='none' stroke='#2d4257' stroke-width='1.000000' />
+<circle cx='50.000000' cy='948.000000' r='4.000000' fill='#ffd281' stroke='none' stroke-width='1.000000'/>
+<text x='62.000000' y='953.000000' fill='#afc1d4' font-size='15' font-weight='400' text-anchor='start' >Above cut 2</text>
+<circle cx='175.000000' cy='948.000000' r='4.000000' fill='#dce9f6' stroke='none' stroke-width='1.000000'/>
+<text x='187.000000' y='953.000000' fill='#afc1d4' font-size='15' font-weight='400' text-anchor='start' >Below cut 2</text>
+<text x='409.000000' y='953.000000' fill='#afc1d4' font-size='15' font-weight='400' text-anchor='start' >Bit color</text>
+<path d='M481.000000 948.000000L501.000000 948.000000' fill='none' stroke='#79bde9' stroke-width='2.000000' />
+<text x='508.000000' y='953.000000' fill='#afc1d4' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<path d='M557.000000 948.000000L577.000000 948.000000' fill='none' stroke='#bdabf4' stroke-width='2.000000' />
+<text x='584.000000' y='953.000000' fill='#afc1d4' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<path d='M633.000000 948.000000L653.000000 948.000000' fill='none' stroke='#6dcbae' stroke-width='2.000000' />
+<text x='660.000000' y='953.000000' fill='#afc1d4' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<path d='M709.000000 948.000000L729.000000 948.000000' fill='none' stroke='#e3a8c1' stroke-width='2.000000' />
+<text x='736.000000' y='953.000000' fill='#afc1d4' font-size='14' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>3</text>
+<text x='44.000000' y='978.000000' fill='#afc1d4' font-size='15' font-weight='400' text-anchor='start' >Bit j uses links j and j + 4. Green rows carry the shared qubit.</text>
+<text x='880.000000' y='65.000000' fill='#192d40' font-size='41' font-weight='700' text-anchor='start' >What a rank can tell</text>
+<text x='880.000000' y='104.000000' fill='#4a6074' font-size='20' font-weight='400' text-anchor='start' >A term indexed by u has rank 4ᵈ on a cut, where d</text>
+<text x='880.000000' y='130.000000' fill='#4a6074' font-size='20' font-weight='400' text-anchor='start' >counts the bits where u differs from the cut row.</text>
+<path d='M880.000000 154.000000L1446.000000 154.000000' fill='none' stroke='#d1dde7' stroke-width='1.000000' />
+<text x='880.000000' y='186.000000' fill='#192d40' font-size='25' font-weight='700' text-anchor='start' >Swapped strip</text>
+<text x='1071.000000' y='216.000000' fill='#4a6074' font-size='17' font-weight='500' text-anchor='middle' >a = ones in bits 0, 1</text>
+<text x='1008.000000' y='237.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='1071.000000' y='237.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='1134.000000' y='237.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<text x='961.000000' y='372.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='961.000000' y='321.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='961.000000' y='270.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<text x='925.000000' y='306.000000' fill='#4a6074' font-size='22' font-weight='700' text-anchor='middle' >b</text>
+<text x='1206.000000' y='260.000000' fill='#4a6074' font-size='17' font-weight='400' text-anchor='start' >b counts ones in bits 2, 3.</text>
+<text x='1206.000000' y='290.000000' fill='#192d40' font-size='17' font-weight='700' text-anchor='start' >Each cell gives (d₀, d₂).</text>
+<text x='1206.000000' y='318.000000' fill='#0a6656' font-size='17' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>(a+b, 2−a+b)</text>
+<text x='1206.000000' y='354.000000' fill='#4a6074' font-size='17' font-weight='400' text-anchor='start' >A weight of 1 merges</text>
+<text x='1206.000000' y='377.000000' fill='#4a6074' font-size='17' font-weight='400' text-anchor='start' >01 and 10 in that pair.</text>
+<rect x='980.000000' y='345.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#eef3f8' stroke='none'/>
+<text x='1008.000000' y='372.000000' fill='#192d40' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0, 2</text>
+<rect x='980.000000' y='294.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#e7f3f0' stroke='none'/>
+<text x='1008.000000' y='321.000000' fill='#0a6656' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1, 3</text>
+<rect x='980.000000' y='243.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#eef3f8' stroke='none'/>
+<text x='1008.000000' y='270.000000' fill='#192d40' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2, 4</text>
+<rect x='1043.000000' y='345.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#e7f3f0' stroke='none'/>
+<text x='1071.000000' y='372.000000' fill='#0a6656' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1, 1</text>
+<rect x='1043.000000' y='294.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#e7f3f0' stroke='none'/>
+<text x='1071.000000' y='321.000000' fill='#0a6656' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2, 2</text>
+<rect x='1043.000000' y='243.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#e7f3f0' stroke='none'/>
+<text x='1071.000000' y='270.000000' fill='#0a6656' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>3, 3</text>
+<rect x='1106.000000' y='345.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#eef3f8' stroke='none'/>
+<text x='1134.000000' y='372.000000' fill='#192d40' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2, 0</text>
+<rect x='1106.000000' y='294.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#e7f3f0' stroke='none'/>
+<text x='1134.000000' y='321.000000' fill='#0a6656' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>3, 1</text>
+<rect x='1106.000000' y='243.000000' width='56.000000' height='43.000000' rx='5.000000' fill='#eef3f8' stroke='none'/>
+<text x='1134.000000' y='270.000000' fill='#192d40' font-size='17' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4, 2</text>
+<text x='880.000000' y='420.000000' fill='#4a6074' font-size='18' font-weight='400' text-anchor='start' >Only whole pairs flip. The two counts above give nine classes.</text>
+<path d='M880.000000 448.000000L1446.000000 448.000000' fill='none' stroke='#d1dde7' stroke-width='1.000000' />
+<text x='880.000000' y='484.000000' fill='#192d40' font-size='25' font-weight='700' text-anchor='start' >Observable rank profiles</text>
+<text x='898.000000' y='525.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='start' >Placement</text>
+<text x='1234.000000' y='525.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' >Distinct profiles</text>
+<text x='1398.000000' y='525.000000' fill='#4a6074' font-size='15' font-weight='600' text-anchor='middle' >Min. reads</text>
+<path d='M880.000000 536.000000L1446.000000 536.000000' fill='none' stroke='#d1dde7' stroke-width='1.000000' />
+<text x='898.000000' y='572.000000' fill='#192d40' font-size='18' font-weight='500' text-anchor='start' >Ordinary strip</text>
+<text x='1234.000000' y='572.000000' fill='#192d40' font-size='23' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>16</text>
+<text x='1398.000000' y='572.000000' fill='#192d40' font-size='23' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<rect x='880.000000' y='591.000000' width='566.000000' height='46.000000' rx='6.000000' fill='#e7f3f0' stroke='none'/>
+<text x='898.000000' y='620.000000' fill='#192d40' font-size='18' font-weight='700' text-anchor='start' >Swapped positive endpoints</text>
+<text x='1234.000000' y='620.000000' fill='#0a6656' font-size='23' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>9</text>
+<text x='1398.000000' y='620.000000' fill='#0a6656' font-size='23' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>2</text>
+<text x='898.000000' y='668.000000' fill='#192d40' font-size='18' font-weight='500' text-anchor='start' >One endpoint raised</text>
+<text x='1234.000000' y='668.000000' fill='#192d40' font-size='23' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>16</text>
+<text x='1398.000000' y='668.000000' fill='#192d40' font-size='23' font-weight='600' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>4</text>
+<text x='880.000000' y='707.000000' fill='#4a6074' font-size='18' font-weight='400' text-anchor='start' >Reads are fixed in advance and distinguish profiles.</text>
+<text x='880.000000' y='731.000000' fill='#4a6074' font-size='18' font-weight='400' text-anchor='start' >With swaps, some hidden words are indistinguishable.</text>
+<path d='M880.000000 754.000000L1446.000000 754.000000' fill='none' stroke='#d1dde7' stroke-width='1.000000' />
+<text x='880.000000' y='793.000000' fill='#192d40' font-size='25' font-weight='700' text-anchor='start' >One shared qubit</text>
+<rect x='880.000000' y='814.000000' width='263.000000' height='60.000000' rx='7.000000' fill='#e7f3f0' stroke='#cce5df'/>
+<text x='895.000000' y='850.000000' fill='#0a6656' font-size='20' font-weight='700' text-anchor='start' >|0⟩</text>
+<text x='926.000000' y='850.000000' fill='#0a6656' font-size='21' font-weight='600' text-anchor='start' >→</text>
+<text x='957.000000' y='850.000000' fill='#192d40' font-size='20' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>0000 + 1111</text>
+<rect x='1183.000000' y='814.000000' width='263.000000' height='60.000000' rx='7.000000' fill='#e7f3f0' stroke='#cce5df'/>
+<text x='1198.000000' y='850.000000' fill='#0a6656' font-size='20' font-weight='700' text-anchor='start' >|1⟩</text>
+<text x='1229.000000' y='850.000000' fill='#0a6656' font-size='21' font-weight='600' text-anchor='start' >→</text>
+<text x='1260.000000' y='850.000000' fill='#192d40' font-size='20' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>1100 + 0011</text>
+<text x='880.000000' y='905.000000' fill='#4a6074' font-size='18' font-weight='400' text-anchor='start' >Each sum is normalized by 1/√2.</text>
+<text x='880.000000' y='931.000000' fill='#4a6074' font-size='18' font-weight='400' text-anchor='start' >The code corrects any one known bit erasure.</text>
+</svg>

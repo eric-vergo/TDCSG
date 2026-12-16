@@ -16,7 +16,10 @@ identical total transport. Their records give a quantum memory with an
 exactly computable loss of coherence beyond its erasure threshold.
 In a separate register formed from affine partition words, every
 infinite orbit attains the whole plane's optimal number of sites
-for correcting one disclosed loss.
+for correcting one disclosed loss. For orders at least two with
+crystallographic least common multiple, the largest protected
+dimension grows linearly for two half turns and quadratically for
+every other such pair.
 For independent detector vectors, complementary recovery requires
 complete rectangles of occupied pairs and orthogonal spans between
 different rectangles on each bank.
@@ -30,6 +33,8 @@ integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
 [How many logical dimensions fit on a disk orbit?](proofs/capacity-synthesis.md) ·
+[Growth with radius](proofs/growth-synthesis.md) ·
+[Three strips with a shared qubit](proofs/strip-plate.md) ·
 [The same table in three experiments](proofs/pattern-synthesis.md) ·
 [Eight rows on one return path](proofs/sample-plate.md) ·
 [When can disk readings certify a location?](proofs/registration-synthesis.md) ·
@@ -728,6 +733,95 @@ or frequency law is needed. For the fivefold seed zero, unbounded
 capacity begins exactly at $\sqrt{3+\varphi}$. With a half turn on
 the left, the [first infinite radius doubles](supercritical-radii.md#one-half-turn)
 and the left center witnesses it.
+
+### 3.8. Recovering the arithmetic regime from the memory
+
+Fix a common radius $r\ge0$ and two orders $m,n\ge2$. Allow a
+choice of seed, then draw all sites from its orbit. Let $k\ge2$
+be the number of logical dimensions protected against one disclosed
+erasure in the affine model. How does the largest possible $k$ grow
+with $r$? The answer detects three cases.
+
+| Least common multiple | Achievable dimensions |
+|---|---|
+| $2$ | Exactly those with $8k-2<r$ |
+| $3,4,6$ | The largest dimension grows quadratically with $r$ |
+| Any other value | Unbounded for each $r$ at or above the first infinite-orbit radius |
+
+For [two half turns](proofs/growth-half.md) each orbit lies on at
+most two horizontal lines. Each active turn reverses the sign of the
+height. At $r=8k-2$ a nonreal seed has at most $8k-1$ sites, one
+short of the minimum. A real seed has a collinear orbit, which
+cannot supply a qubit. For every larger radius a suitable seed off
+the real axis achieves the bound.
+
+In the middle case, all orbit points lie in at most six translates
+of a square or triangular lattice. [Counting lattice points](proofs/growth-upper.md)
+gives $k\le25(1+r)^2/3$. For a lower bound start at zero. Two
+independent translations and their negatives build an integer grid.
+Using primitive coordinate pairs avoids repeated directions through
+the origin. The [resulting cuts](proofs/growth-grid.md) support
+$k=t^2$ already at $r=64t+20$ for every integer $t\ge2$.
+In the last case one infinite orbit suffices for every $k$, even
+though the choice of sites can vary. All three comparisons allow
+arbitrarily fine cuts.
+
+What if the seed is chosen first? The [growth classification](proofs/growth-synthesis.md)
+gives the same growth exponents for every fixed seed off the real
+axis, though the threshold can change. On the real axis only the
+two-half-turn exponent changes, since the entire orbit stays on that
+line. For a noncrystallographic least common multiple,
+each fixed seed works for all sufficiently large radii, even when
+one generator is a half turn. That last radius may depend on the
+seed. For each positive radius the top and bottom of the half-turn
+disk still form a two-point orbit.
+
+The [criterion for general site sets](proofs/censored-sweep.md)
+makes the role of geometry precise. Unbounded dimension is possible
+exactly when every line misses infinitely many available sites.
+Above the fivefold onset this remains true inside any open ball
+about zero on an infinite orbit, even after deleting a set whose
+closure has empty interior. This conclusion concerns the endpoints.
+An intervening turn could pass through a deleted site.
+
+A fixed safety margin changes these rates. In a [written extension](proofs/referee-report-growth-synthesis.md#sharp-clearance-in-a-ball-written-proof),
+require a witness for every occupied word whose line stays at least
+$\epsilon>0$ from every selected site. If the available sites form
+a dense subset of a ball of radius $R>0$, dimension $k\ge2$ fits
+exactly when $\epsilon<R\sin(\pi/(4k))$. For an infinite fivefold
+orbit this gives largest dimension $\pi r/(4\epsilon)+O_\epsilon(1)$
+as $r$ grows. The argument uses distinct sites that may lie
+arbitrarily close together.
+
+### 3.9. Which measurements still identify a term?
+
+A rank profile records the flattening rank of one hidden binary
+term at each labelled cut. Two terms with the same profile cannot
+be distinguished by any sequence of these tests. On a strip of
+sixteen integer sites, exchange selected endpoints while leaving
+the sites fixed. The number of distinct profiles falls from sixteen
+to nine. Every optimal encoder of the qubit still works, with its
+original decoder.
+
+[![The same qubit on three strips with sixteen, nine and sixteen rank profiles](figures/tiling/strip-plate.svg)](proofs/strip-plate.md)
+
+For $k\ge2$ take $2k$ bits and exchange $d$ designated pairs in
+both halves of the [strip construction](proofs/strip-labels.md). For each
+exchanged pair the profile reveals just the sum of its bits. The
+two bits of each untouched pair remain individually identifiable.
+The $4^k$ hidden terms give $3^d4^{k-d}$ profiles and the least
+number of predetermined rank measurements to recover a profile
+is $2k-d$. The loss of classical information occurs on the same
+sites with the entire family of optimal quantum encoders unchanged.
+
+With only three qubits exact correction is impossible. In the
+[approximate experiment](proofs/spin-reference.md), one encoded
+qubit can retain squared overlap $(2+\sqrt3)/4$ with every initial
+pure joint state of the qubit and an arbitrary finite reference,
+after any one disclosed loss. This guarantee is optimal even when
+all eight basis words are allowed. The six words used by an
+optimizer occur in a fivefold experiment. Their amplitudes, phases
+and recovery operations are supplied separately.
 
 ## 4. A qubit in the order of six returns
 

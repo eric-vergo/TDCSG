@@ -204,6 +204,20 @@ The bound survives deleting any prescribed countable family of circles.
 No one smaller radius suffices. Study the approach in word cost,
 geometric precision, rate of growth and seed selection.
 
+The [grid construction](proofs/growth-grid.md) uses a single seed at
+zero. For orders at least two with least common multiple at least
+three, $r\ge16N+20$ gives dimension $k\ge2$ at width $2k$ if
+$16k\le N^2$. The [crystallographic bound](proofs/growth-upper.md)
+$k\le25(1+r)^2/3$ at $r\ge0$ allows any seed and any width.
+With [two half turns](proofs/growth-half.md) a seed carries
+dimension $k\ge2$ exactly for $r>8k-2$, with the seed allowed to
+vary. The [growth classification](proofs/growth-synthesis.md)
+holds for every fixed nonreal seed as well. Two half turns on a
+real seed cannot carry a qubit. At noncrystallographic least common
+multiple every fixed seed is eventually infinite. The radius in
+that statement can depend on the seed. Price cut precision before
+comparing growth across orders.
+
 For $n\ge3$ noncrystallographic, [the half-turn reduction](../TDCSG/Tensor/CapacitySynthesisMixed.lean)
 gives $R_{2,n}=R_{n,2}=2R_{n,n}$. For a half-turn radius $h\ge0$
 and other radius $2s$, the group is infinite exactly when the
@@ -307,7 +321,11 @@ requires at least $2k$ labelled ranks to resolve an arbitrary hidden
 word by measurements chosen in advance. Complete walks attain that
 cost. At any width, [every line](proofs/off-line.md) misses at least
 $4k-2$ sites of the code. A strip two lattice rows high attains
-equality. Test one bit of slack and dependence on the grouping.
+equality. In the [same strip](proofs/strip-labels.md), exchanging
+$d$ designated pairs of positive endpoints in both halves preserves
+all optimal encoders. The $4^k$ possible hidden words then give
+$3^d4^{k-d}$ labelled rank profiles. Exactly $2k-d$ fixed queries
+suffice to determine a profile. Test adaptation and one bit of slack.
 
 For 1, 2, 3, 4 and 11 use the [switch correspondence](proofs/switch-synthesis.md).
 At the [first switch from zero](proofs/finite-switch.md) counting sites

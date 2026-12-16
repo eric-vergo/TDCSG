@@ -121,7 +121,7 @@ private theorem local_power {p : ℕ} {c : ℂ} (hc : ‖c‖ = 1)
 
 /-- Translations in both directions of every common-root multiple of the commutator
 vector are available with a uniform radial margin. -/
-theorem exists_local_translations (hm : 3 ≤ m) (hn : 3 ≤ n) :
+theorem exists_local_translations_of_two_le (hm : 2 ≤ m) (hn : 2 ≤ n) :
     ∃ v : ℂ, v ≠ 0 ∧ ‖v‖ ≤ 8 ∧ ∀ (k : ℕ) {z : ℂ} {r : ℝ}, ‖z‖ + 20 ≤ r →
       z + exp (-(2 * π * I / Nat.lcm m n)) ^ k * v ∈ orbit m n r r z ∧
       z - exp (-(2 * π * I / Nat.lcm m n)) ^ k * v ∈ orbit m n r r z := by
@@ -162,5 +162,13 @@ theorem exists_local_translations (hm : 3 ≤ m) (hn : 3 ≤ n) :
   · convert G.difference F hr using 1
     unfold turn
     ring
+
+/-- Translations in both directions of every common-root multiple of the commutator
+vector are available with a uniform radial margin. -/
+theorem exists_local_translations (hm : 3 ≤ m) (hn : 3 ≤ n) :
+    ∃ v : ℂ, v ≠ 0 ∧ ‖v‖ ≤ 8 ∧ ∀ (k : ℕ) {z : ℂ} {r : ℝ}, ‖z‖ + 20 ≤ r →
+      z + exp (-(2 * π * I / Nat.lcm m n)) ^ k * v ∈ orbit m n r r z ∧
+      z - exp (-(2 * π * I / Nat.lcm m n)) ^ k * v ∈ orbit m n r r z :=
+  exists_local_translations_of_two_le (by omega) (by omega)
 
 end TDCSG.Supercritical

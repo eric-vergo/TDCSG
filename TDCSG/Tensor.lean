@@ -19,6 +19,10 @@ public import TDCSG.Tensor.GaussianCode
 public import TDCSG.Tensor.GaussianCut
 public import TDCSG.Tensor.GaussianPolar
 public import TDCSG.Tensor.GaussianThreshold
+public import TDCSG.Tensor.GrowthGrid
+public import TDCSG.Tensor.GrowthHalf
+public import TDCSG.Tensor.GrowthSynthesis
+public import TDCSG.Tensor.GrowthUpper
 public import TDCSG.Tensor.Hexagon
 public import TDCSG.Tensor.HexagonVertices
 public import TDCSG.Tensor.HexagonWidth
@@ -75,6 +79,7 @@ public import TDCSG.Tensor.SpectralOperations
 public import TDCSG.Tensor.SpectralSum
 public import TDCSG.Tensor.Stadium
 public import TDCSG.Tensor.StadiumWidth
+public import TDCSG.Tensor.StripLabels
 public import TDCSG.Tensor.StripRecovery
 public import TDCSG.Tensor.SwitchSynthesis
 public import TDCSG.Tensor.Taylor
