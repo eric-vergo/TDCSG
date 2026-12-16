@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 import VersoManual
 import VersoBlueprint
@@ -118,9 +118,18 @@ $`GG_5(r)`.
 
 :::proof "threshold_infinite"
 Every letter of a word is a generator or the inverse of one, hence an element of $`GG_5(r)`, so
-each word maps the orbit of zero into itself. Start from $`t_0=0`. Given $`t_k`, apply the first word if $`t_k\le1-\varphi`, the second if
-$`1-\varphi<t_k<3-2\varphi`, and the third if $`t_k\ge3-2\varphi`. The result stays in $`[-1,1)`
-and changes $`t_k` by $`2\varphi-2` modulo two. If $`t_k=t_l`, then $`(k-l)(2\varphi-2)` is an even integer, which
+each word maps the orbit of zero into itself. Start from $`t_0=0`. Given $`t_k`,
+apply the first word if $`t_k\le1-\varphi`, the second if
+$`1-\varphi<t_k<3-2\varphi`, and the third if $`t_k\ge3-2\varphi`.
+
+At the second cut, both words 2 and 3 apply.
+Word 2 gives $`(3-2\varphi)+(2\varphi-2)=1`, while word 3 gives
+$`(3-2\varphi)+(2\varphi-4)=-1`. These are distinct ends of the chord but the same
+class modulo two. Choosing word 3 keeps the parameter in $`[-1,1)`. At the first cut
+the two available words agree even before reduction modulo two.
+
+Thus each return adds $`2\varphi-2` modulo two.
+If $`t_k=t_l`, then $`(k-l)(2\varphi-2)` is an even integer, which
 forces $`k=l` because $`\varphi` is irrational. The points $`t_kE` are distinct since $`E\ne0`.
 An infinite orbit forces an infinite group.
 :::
@@ -139,6 +148,7 @@ browser slides the point.
 :::
 
 {figref "chord-orbit"}[] shows successive returns to the chord, one entire word per step.
+The finite list illustrates the return rule. Irrationality excludes a repetition at any step.
 
 This proves the infinite half of the main theorem. Chapter 8 combines it with the finite half of
 Part II.

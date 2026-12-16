@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 import VersoManual
 import VersoBlueprint
@@ -115,8 +115,9 @@ number := false
 The program `tdcsg-orbit` represents a cyclotomic integer by its coefficients in a power
 basis. Rotations operate on these integers and the disk test handles equality on the boundary.
 Breadth-first search starts from a specified point and applies both generators and their
-inverses. Exhausting the queue proves that this particular orbit has been fully enumerated
-by the algorithm. Reaching a search cap leaves its eventual size undetermined. Run
+inverses. An empty queue means that the search found no further points in this orbit.
+This is a computational result for one seed. Group finiteness requires a uniform bound
+over all seeds. Reaching a search cap leaves even this orbit’s eventual size undetermined. Run
 `lake test` to exercise the engine's self-tests. See the
 {repoFile "notes/engine.md"}[engine guide] for reproducible
 commands and exact radius syntax.

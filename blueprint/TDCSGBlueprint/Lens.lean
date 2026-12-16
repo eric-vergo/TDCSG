@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 import VersoManual
 import VersoBlueprint
@@ -47,8 +47,13 @@ $`\operatorname{Re}(v)\ge \kappa-(3+\varphi-r^2)/16`, then $`|v-u|>r/2`.
 
 :::proof "sharp_lens"
 Suppose also $`|v-u|\le r/2`. For real part $`c_1`, put $`t=1/2-c_1` and $`v_*=1+tu`. Then
-$`\operatorname{Re}(v_*)=\kappa` and $`|v_*|^2=|v_*-u|^2=(3+\varphi)/4`. Expanding about $`v_*` gives
-$`(1-t)|v|^2+t|v-u|^2=(3+\varphi)/4+2(\operatorname{Re}(v)-\kappa)+|v-v_*|^2`. Both moduli are at most
+$`\operatorname{Re}(v_*)=\kappa` and $`|v_*|^2=|v_*-u|^2=(3+\varphi)/4`.
+
+Why combine the two disk tests with weights $`1-t` and $`t`? Both weights are positive,
+and the weighted center is $`tu`, exactly one unit to the left of $`v_*`. Write
+$`h=v-v_*`. In the expansion of $`(1-t)|v|^2+t|v-u|^2` the linear term is therefore
+$`2\operatorname{Re}(h)`. The whole expression is
+$`(3+\varphi)/4+2(\operatorname{Re}(v)-\kappa)+|h|^2`. Both moduli are at most
 $`r/2`, so $`\operatorname{Re}(v)\le \kappa-(3+\varphi-r^2)/8`, which contradicts the hypothesis
 because $`r<R`. For real part $`c_2`, the second disk alone gives
 $`\operatorname{Re}(v)\le r/2+c_2`, which lies below $`\kappa-(3+\varphi-r^2)/16` for every

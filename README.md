@@ -92,8 +92,9 @@ the kernel replay that decides which nodes the site marks as proved.
 ## Results
 
 Every claim below has one of these statuses: **proved in Lean**; **refereed written proof** (a
-note with a report in `notes/proofs/`, limited to the material the report covers. Reviewer
-roles follow the reports and imply neither independent authorship nor human peer review);
+note with a report in `notes/proofs/`, limited to the material the report covers. The reports
+name Claude or OpenAI GPT-6.2 Astra as model referee. This designation implies neither
+independent authorship nor human peer review);
 **proved modulo a certified computation**; **computed, not
 certified**; **conjecture**; **open**.
 
