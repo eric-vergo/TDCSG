@@ -204,7 +204,7 @@ def lensItems {β : Type} [RealValue β] (st : Setting β) : Array Item :=
     Plane.Exact.tickAt (kc, marginY) (kc, marginY) (kappa, marginY) |> st.act "margin-tick-cut",
     Plane.Exact.tickAt (kappa, marginY) (kc, marginY) (kappa, marginY)
       |> st.act "margin-tick-kappa"] ++
-    (if st.motion then #[] else #[Plane.Exact.labelBeside "η" (kc, marginY) (kappa, marginY)])
+    (if st.motion then #[] else #[Plane.Exact.label "η" (kc, marginY) .left])
     else #[]) ++ #[
     Plane.segment ⟨0, 0⟩ (radiusEnd (RealValue.toFloat st.half)) |>.role windowRole |>.width 1.5
       |>.dashed |>.named "a radius r/2 of the disk |v| ≤ r/2" |> st.act "radius",

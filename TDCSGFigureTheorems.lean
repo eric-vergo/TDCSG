@@ -1346,6 +1346,7 @@ theorem radiusLineInfinite_spec :
       Plane.Exact.label "GG₅(r) finite for r < R" (axisAt (.rat (4 / 5)) finiteRow) .above
         |>.role finiteRole,
       Plane.Exact.label "GG₅(r) infinite for r ≥ R" (axisAt (.rat (11 / 4)) infiniteRow) .above
+        (some 12)
         |>.role infiniteRole] ∧
     QSqrt.lt (rat 4) threePlusPhi = true ∧ QSqrt.lt threePlusPhi (rat 9) = true := by
   refine ⟨rfl, rfl, rfl, rfl, ?_⟩
@@ -2074,6 +2075,7 @@ theorem radiusLineFinite_spec :
       Plane.Exact.label "GG₅(r) finite for r < R" (axisAt (.rat (4 / 5)) finiteRow) .above
         |>.role finiteRole,
       Plane.Exact.label "GG₅(r) infinite for r ≥ R" (axisAt (.rat (11 / 4)) infiniteRow) .above
+        (some 12)
         |>.role infiniteRole] ∧
     QSqrt.lt (rat 4) threePlusPhi = true ∧ QSqrt.lt threePlusPhi (rat 9) = true := by
   refine ⟨rfl, rfl, rfl, rfl, ?_⟩
@@ -2474,8 +2476,7 @@ theorem lensEstimate_spec :
         (cut (rat (4 * (9 / 10) * (9 / 10))), marginY) (kappa, marginY),
       Plane.Exact.tickAt (kappa, marginY) (cut (rat (4 * (9 / 10) * (9 / 10))), marginY)
         (kappa, marginY),
-      Plane.Exact.labelBeside "η" (cut (rat (4 * (9 / 10) * (9 / 10))), marginY)
-        (kappa, marginY),
+      Plane.Exact.label "η" (cut (rat (4 * (9 / 10) * (9 / 10))), marginY) .left,
       Plane.segment ⟨0, 0⟩ (radiusEnd (RealValue.toFloat (9 / 10 : Rat))) |>.role "window"
         |>.width 1.5 |>.dashed |>.named "a radius r/2 of the disk |v| ≤ r/2",
       Plane.labelBeside "r/2" ⟨0, 0⟩ (radiusEnd (RealValue.toFloat (9 / 10 : Rat)))
@@ -2662,7 +2663,7 @@ r2 * rat (1 / 4) - rat (1 / 4)
     Plane.Exact.tickAt (kc, marginY) (kc, marginY) (kappa, marginY) |> st.act "margin-tick-cut",
     Plane.Exact.tickAt (kappa, marginY) (kc, marginY) (kappa, marginY)
       |> st.act "margin-tick-kappa"] ++
-    (if st.motion then #[] else #[Plane.Exact.labelBeside "η" (kc, marginY) (kappa, marginY)])
+    (if st.motion then #[] else #[Plane.Exact.label "η" (kc, marginY) .left])
     else #[]) ++ #[
     Plane.segment ⟨0, 0⟩ (radiusEnd (RealValue.toFloat st.half)) |>.role windowRole |>.width 1.5
       |>.dashed |>.named "a radius r/2 of the disk |v| ≤ r/2" |> st.act "radius",
@@ -4017,10 +4018,10 @@ theorem orderEight_spec :
         |>.declRef `TDCSG.CriticalRadius.infinite_orbit_pStar_eight),
       Plane.Exact.label "−1" (centre8 (-1)) .auto |>.role leftRole,
       Plane.Exact.label "+1" (centre8 1) .auto |>.role rightRole,
-      Plane.Exact.label "p*" pStar8 .right |>.role leftRole,
+      Plane.Exact.label "p*" pStar8 .right (some 10) |>.role leftRole,
       Plane.Exact.label "q₀" q8₀ .auto,
       Plane.Exact.label "q₁" q8₁ .auto,
-      Plane.label "chord" ⟨(PlanePoint.toPoint pStar8).x, -37 / 20⟩ .right,
+      Plane.label "chord" ⟨(PlanePoint.toPoint pStar8).x, -37 / 20⟩ .left,
       Plane.Exact.label "left disk" ((-19 / 10 : Rat), (3 / 5 : Rat)) |>.role leftRole,
       Plane.Exact.label "right disk" ((19 / 10 : Rat), (3 / 5 : Rat)) |>.role rightRole] ∧
     (pStar8.coords8 == (⟨1, -1 / 2⟩, ⟨1, -3 / 2⟩)) = true ∧
@@ -4226,7 +4227,7 @@ theorem orderTwelve_spec :
       Plane.Exact.label "p*" pStar12 .auto |>.role leftRole,
       Plane.Exact.label "q₀" orbit12 .auto,
       Plane.label "chord" ((PlanePoint.toPoint pStar12).lerp (PlanePoint.toPoint orbit12) (-3.5))
-      .below,
+      .below (some 12),
       Plane.Exact.label "left disk" ((-8 / 5 : Rat), (-3 / 10 : Rat)) |>.role leftRole,
       Plane.Exact.label "right disk" ((8 / 5 : Rat), (3 / 10 : Rat)) |>.role rightRole] ∧
     (pStar12.coords12 == (⟨2, -1⟩, ⟨-4, 2⟩)) = true ∧
