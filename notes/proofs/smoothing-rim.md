@@ -79,12 +79,13 @@ in the original forward survivor extends to a two-sided orbit by
 repetition, and the strips force the radial box. The count includes
 shorter periods dividing $m$. It counts starting sites.
 
-The full-layer count $9^m+1$ remains a [written argument](referee-report-cycle-plates.md#finite-cycles-by-contraction-a-written-proof).
-For a Lean test, count paths ending at the initial or opposite sign
-by $(a_0,b_0)=(1,0)$ and $(a_{k+1},b_{k+1})=(2a_k+b_k,a_k+2b_k)$.
-Then $2a_{2m}=9^m+1$. Exact entropy, the shape of nonperiodic
-forward fibres and the opposite rotation sign are outside these
-Lean results. No full-plane entropy bound follows.
+For the full layer [the path count](rim-trace.md) uses
+$(a_0,b_0)=(1,0)$ and $(a_{k+1},b_{k+1})=(2a_k+b_k,a_k+2b_k)$
+for paths ending on the initial or opposite side. Then
+$2a_{2m}=9^m+1$. On that layer the entropy is $\log 9$ per full
+word. The [Lean statements](../../TDCSG/Smoothing/RimTraceEntropy.lean)
+use the actual word and positive rotation. Questions about the
+opposite rotation and the full plane remain separate.
 
 ## Reproduction
 

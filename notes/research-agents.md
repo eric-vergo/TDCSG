@@ -169,6 +169,12 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 8 and 9 the [itinerary checks](proofs/referee-report-itineraries.md)
+give a least physical period four, entropy under reflected rotation and
+a legal sevenfold cycle from a site admitting infinitely many returns.
+Keep the forward survivor distinct from the two-sided layer. Test which
+sequences pass every cut in a proposed interval cover.
+
 For 2 and 7 the [scale checks](proofs/referee-report-scales.md)
 test packet contact, two-sided crop bounds, a sharp primitive
 estimate and the effect of changing a single weight. The quadratic
@@ -420,6 +426,11 @@ its opening assignment and older passages that discuss the same claim.
    turn minimum. Test which sparse registrations allow
    [doubling tick indices](../scripts/RegisteredPeriod.lean) by one word.
    Compare the physical cost with the arithmetic sign tests in §10.
+   For the smooth action at positive rotation, compare the
+   [two-sided fixed counts](proofs/rim-trace.md) with arithmetic
+   clocks. The count $9^m+1$ uses the physical word and layer.
+   Check how much of it survives finite measurement precision.
+
 8. **Quantitative simultaneous control.** The [exact phase test](proofs/smoothing-tuple-torus.md)
    proves joint forward density for a fixed pair of logistic seeds.
    [Analytic continuation in the angle](proofs/smoothing-sigmoid-poles.md)

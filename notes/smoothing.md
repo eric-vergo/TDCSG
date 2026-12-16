@@ -558,10 +558,15 @@ scaled squared radii.
 In the forward strip survivor, each periodic four-symbol itinerary has
 exactly one periodic lift above the real axis and one below. For every
 $m>0$, the $m$th word iterate fixes exactly $2\cdot4^m$ seeds in this
-survivor, including seeds with shorter periods dividing $m$. For the
-larger two-sided layer, counting paths gives $9^m+1$ fixed seeds and
-entropy $\log 9$ per full word by a written argument. The Lean count
-concerns the strip survivor.
+survivor, including seeds with shorter periods dividing $m$. On the
+two-sided layer, [the fixed count and entropy](proofs/rim-trace.md)
+are $9^m+1$ and $\log 9$ per full word of $4n$ letters. At $m=3$
+the two counts are 128 and 730. There are three choices of mark
+per half step. Two preserve the sign of the imaginary coordinate,
+and one reverses it. A periodic mark record closes on its starting
+side precisely when it includes an even number of reversals per
+period. These statements concern a compact subsystem at positive
+width. The entropy of the entire plane is a separate question.
 [Two-sided coding and strip count](proofs/smoothing-rim.md) ·
 [Independent review](proofs/referee-report-rim-depth.md)
 

@@ -179,10 +179,10 @@ gives a $4h$ Lipschitz bound in the maximum norm.
 Together with the bound $32/7$ for the derivative of $F^{-1}$ on
 $[1/4,7/4]$, this gives a contraction constant below $0.06$ for the
 finite cyclic recurrence.
-The full two-sided classification still needs a checked proof of
-allowed windings and reconstruction on the entire survivor. Its
-predicted entropy $\log 9$ belongs to that survivor. The existing
-one-sided factor on $K$ gives the proved lower bound $\log 4$.
+The [two-sided classification](smoothing-rim.md) identifies the
+allowed windings and reconstructs both signs in the full layer.
+The [exact entropy](rim-trace.md) on this layer is $\log 9$.
+The one-sided factor on $K$ gives the lower bound $\log 4$ there.
 
 As a resolution test, both constructions supply exact observables with
 small distinguishing sets. Penrose parity can be read by one anchored

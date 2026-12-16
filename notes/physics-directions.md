@@ -246,6 +246,14 @@ width and radius. Can one steer the separated pair to prescribed
 destinations at a comparable cost? Compare local growth with symbolic
 dynamics on a compact invariant set before drawing entropy conclusions.
 
+At common positive rotation and narrow width $h$, [the compact
+two-sided layer](proofs/rim-trace.md) has entropy $\log 9$ per full
+word and $9^m+1$ points fixed by the $m$th iterate for $m>0$. Test the precision
+needed to read a finite segment of marks as $h$ tends to zero. At a
+fixed resolution, can the two sides be told apart after the
+distinction between their windings disappears? Compare perturbed
+profiles before extrapolating the entropy beyond this layer.
+
 ## 9. What would certify the first radius?
 
 At seven the [centered certificate](proofs/physics-seven.md) gives an
@@ -257,9 +265,12 @@ The [interval certificate](proofs/interval-trap.md) permits any finite
 cover with translating words and no nonempty sum of available steps
 equal to zero. Cut positions and length can vary. At seven, three
 rationally independent translations with overlapping images yield
-an algebraic optimum strictly above onset. Test whether transitions
-between cells rule out a formal zero sum. Allow a refinement that
-splits a cell when only part of it can reach a given neighbor.
+an algebraic optimum strictly above onset. A [directed cover](proofs/directed-trap.md)
+permits cancellations that the chosen transitions cannot follow.
+The sevenfold example even has a legal cycle when all seam choices
+are allowed. Grouping consecutive words there gives two ordinary
+returns. Seek a directed example that resists this reduction, and
+test whether positive scale and a bounded word list persist at onset.
 
 For a proposed menu fix the slope and chord vector. Bound the minimum
 over bases from below, testing both closed phase intervals. A minimum

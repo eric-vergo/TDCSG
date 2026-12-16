@@ -53,6 +53,7 @@ public import TDCSG.CriticalRadius.DenseGenerators
 public import TDCSG.CriticalRadius.DenseHeight
 public import TDCSG.CriticalRadius.DepthHeightCandidate
 public import TDCSG.CriticalRadius.DirectionRank
+public import TDCSG.CriticalRadius.DirectedTrapTower
 public import TDCSG.CriticalRadius.DisjointLimits
 public import TDCSG.CriticalRadius.DiskSigns
 public import TDCSG.CriticalRadius.DiskStability
