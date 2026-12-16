@@ -21,7 +21,7 @@ It replaces the orbit of a point by a combinatorial object: walks in a graph on 
 Its theorem writes every orbit point inside the two disks in terms of a reachable vertex of this graph, so that a bound
 on the reachable vertices, proved in Chapter 7, bounds the orbit.
 
-:::figure TDCSGFigures.Lift.unitSteps (label := "unit-steps") (inline := true) (links := TDCSGFigures.Lift.unitSteps_spec) (alt := "A circular window about x = 1/2 and five unit steps from the point 0. The steps to 1, zeta and zeta to the fourth end inside the window as filled markers; the steps to zeta squared and zeta cubed are dashed and end outside it as open rings.")
+:::figure TDCSGFigures.Lift.unitSteps (label := "unit-steps") (inline := true) (links := TDCSGFigures.Lift.unitSteps_full) (alt := "A circular window about x = 1/2 and five unit steps from the point 0. The steps to 1, zeta and zeta to the fourth end inside the window as filled markers; the steps to zeta squared and zeta cubed are dashed and end outside it as open rings.")
 The window $`|w-x|\le r/2` (shaded) at $`x=1/2` (the cross), $`r=1.95`, and the five unit steps
 from the current left center $`0` to the projections $`\zeta^j=P(e_j)` of the labels $`e_j`. The
 steps to $`1`, $`\zeta` and $`\zeta^4` end in the window (solid, ending in filled markers) and can

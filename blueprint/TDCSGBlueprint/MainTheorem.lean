@@ -23,7 +23,7 @@ Chapter 2: $`GG_5(r)` is finite if and only if $`r<R`, and the critical radius o
 exactly $`R`.
 
 ::::proof "critical_radius_five" (uses := "subcritical, threshold_infinite, critical_radius_of_iff")
-:::figure TDCSGFigures.radiusThreshold (label := "threshold-classification") (inline := true) (links := TDCSGFigures.radiusThreshold_spec) (alt := "Two half-lines meet at R. The finite half ends at an open ring and the infinite half begins at a filled dot.")
+:::figure TDCSGFigures.radiusThreshold (label := "threshold-classification") (inline := true) (links := TDCSGFigures.radiusThreshold_full) (alt := "Two half-lines meet at R. The finite half ends at an open ring and the infinite half begins at a filled dot.")
 The open ring excludes $`R` from the finite half. The filled dot includes it in the infinite half.
 :::
 

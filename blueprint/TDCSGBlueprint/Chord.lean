@@ -48,7 +48,7 @@ $`a^{-1}a^{-1}b^{-1}a^{-1}b^{-1}`, $`ababb`, and $`abab^{-1}a^{-1}b^{-1}`.
 Apply their letters from left to right.
 :::
 
-:::figure TDCSGFigures.chordPieces (label := "chord-pieces") (inline := true) (links := TDCSGFigures.chordPieces_spec) (alt := "Two closed disks of the critical radius about minus one and one, their lens, and the chord from minus E to E through the lens, cut into three pieces numbered 1, 2, 3; the three words are written below.")
+:::figure TDCSGFigures.chordPieces (label := "chord-pieces") (inline := true) (links := TDCSGFigures.chordPieces_full) (alt := "Two closed disks of the critical radius about minus one and one, their lens, and the chord from minus E to E through the lens, cut into three pieces numbered 1, 2, 3; the three words are written below.")
 The closed disks of radius $`R=\sqrt{3+\varphi}` about $`-1` and $`1`, their lens, and the chord
 from $`-E` to $`E`, where $`E=\zeta-\zeta^2` lies on the left circle and $`-E` on the right one. The
 cuts $`(1-\varphi)E` and $`(3-2\varphi)E` divide the chord into the pieces numbered 1, 2 and 3;
@@ -99,7 +99,7 @@ moved by $`(2\varphi-4)E`: it changes direction after the third letter, and its 
 around the end of the interval.
 :::
 
-:::figure TDCSGFigures.exchangedIntervals (label := "exchanged-intervals") (links := TDCSGFigures.exchangedIntervals_spec) (alt := "Before the return the pieces read 1, 2, 3. A copy of each piece slides down to the row after the return, pieces 1 and 2 to the right and piece 3 to the left end; after the return they read 3, 1, 2 on the same interval.")
+:::figure TDCSGFigures.exchangedIntervals (label := "exchanged-intervals") (links := TDCSGFigures.exchangedIntervals_full) (alt := "Before the return the pieces read 1, 2, 3. A copy of each piece slides down to the row after the return, pieces 1 and 2 to the right and piece 3 to the left end; after the return they read 3, 1, 2 on the same interval.")
 Read each row from $`-1` to $`1`. A copy of each piece slides from the row before the return to the
 row after it, by the move of its word: pieces 1 and 2 travel along different routes through the
 disks but land side by side, with the same displacement $`2\varphi-2`. Piece 3 moves by
@@ -138,7 +138,7 @@ The point starts at zero in row 0. Each hop represents one whole word. After 12 
 the point reaches row 12. The remaining rows appear together, so the final frame shows
 all 25 rows from row 0 through row 24.
 
-:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_spec) (alt := "The orbit of zero along the chord. A point makes 12 hops from row 0 to row 12, leaving a dot at each previous position. Then rows 13 through 24 appear together. Each row shows the parameter from minus one to one. Three vertical bands mark the pieces for the three words.")
+:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_full) (alt := "The orbit of zero along the chord. A point makes 12 hops from row 0 to row 12, leaving a dot at each previous position. Then rows 13 through 24 appear together. Each row shows the parameter from minus one to one. Three vertical bands mark the pieces for the three words.")
 The returns $`t_0E,t_1E,\ldots,t_{24}E` of the orbit of zero to the chord, one row per step $`k`
 from the top (the axis on the left), on the parameter line $`t\mapsto tE`, $`-1\le t<1`. A point
 hops from row to row, one return per hop, and leaves behind it the point of the row in the color of

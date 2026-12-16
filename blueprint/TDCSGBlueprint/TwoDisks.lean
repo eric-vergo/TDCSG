@@ -40,7 +40,7 @@ infinitely many elements. For a set `S`, such as an orbit, the statement that `S
 many elements is
 [`S.Infinite`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Finite/Defs.html#Set.Infinite).
 
-:::figure TDCSGFigures.generatorStep (label := "generator-step") (links := TDCSGFigures.generatorStep_spec) (alt := "Two overlapping closed disks of radius 1.5 centered at minus one and one, with their lens. The left disk turns 72 degrees clockwise about minus one, carrying the points inside it, the origin among them, while the points just outside it stay. Then the turn of the origin to a of zero is drawn as an arc.")
+:::figure TDCSGFigures.generatorStep (label := "generator-step") (links := TDCSGFigures.generatorStep_full) (alt := "Two overlapping closed disks of radius 1.5 centered at minus one and one, with their lens. The left disk turns 72 degrees clockwise about minus one, carrying the points inside it, the origin among them, while the points just outside it stay. Then the turn of the origin to a of zero is drawn as an arc.")
 The closed disks of radius $`1.5` about $`-1` (the left disk) and $`1` (the right disk), their
 lens, and one step of the left generator $`a`: the left disk turns a fifth of a turn clockwise
 about $`-1` and carries the points inside it, while the points just outside it stay where they are.

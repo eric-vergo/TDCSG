@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude Fable 5.2
+Authors: Eric Vergo, Claude Fable 5.2, OpenAI GPT-6.3 Astra, Claude Opus 5.5
 -/
 import VersoManual
 import VersoBlueprint
@@ -21,13 +21,15 @@ number := false
 Every figure of this site is the value of a Lean declaration of the library `TDCSGFigures`, drawn by
 PILean from exact data: points of $`\mathbb Z[\zeta]` and reals of $`\mathbb Q(\sqrt5)`, with every
 incidence a figure records decided exactly. Under each figure a source line names that declaration
-and, when the figure has one, the theorem stated here. Each theorem writes out the figure's items as
-the figure's code builds them, so a change to the figure that the theorem does not repeat breaks the
-build. The proofs use `rfl` and `decide +kernel`. A Boolean test in a statement gives its
+and, when the figure has one, the theorem stated here. The theorem named `_spec` writes out the
+figure's items as the figure's code builds them, so a change to the figure that the theorem does not
+repeat breaks the build. The theorem named `_full` states the whole value of the figure, the values
+of the definitions it is built from and the statement of the `_spec` theorem. The proofs use `rfl`
+and `decide +kernel`. A Boolean test in a statement gives its
 specified result. Its geometric interpretation needs a separate argument. What a theorem
 does not state is said at the end of its doc string: how the builders draw, the layout, the
-lettering, the color values and the pixels. PILean attaches each theorem to its figure with
-`figure_links`, which accepts only a theorem whose statement names the figure and which depends on
+lettering, the color values and the pixels. PILean attaches each `_full` theorem to its figure with
+`figure_links`, which accepts only a theorem that determines the whole figure and which depends on
 no axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 Many figures are animations. Each is drawn from exact key frames, which its stills show; between
@@ -51,14 +53,15 @@ drawn at the exact anchors its arrival check reads. The captions are written out
 are built from the data (the orbit on the chord, the walk, the component of zero, the phases
 winding round), stated as functions of the data; the kernel does not reduce the string functions
 they are built with, so their words are pinned by `#guard` lines in `TDCSGTests.Motions`; the test
-driver requires that PILean's engine finds no error in any animation. Where an animation stands in
-place of a
-figure with a linked theorem, its last key frame is that figure, and the theorem stays linked to
-the animation: it states that the last key frame is the figure and what the figure draws
+driver requires that PILean's engine finds no error in any animation, except where labels lie over
+lines in the narrow versions of four animations. The site serves the animations as archived files,
+which the page of each animation says. Where an animation stands in place of a
+figure with a linked theorem, its last key frame is that figure, and the theorem linked to the
+animation contains that the last key frame is the figure and what the figure draws
 (`TDCSGFigures.generatorStep_spec`, `TDCSGFigures.extensionJump_spec`,
 `TDCSGFigures.disjointDisks_spec`, `TDCSGFigures.exchangedIntervals_spec`,
 `TDCSGFigures.chordOrbit_spec`, `TDCSGFigures.Levels.terminalCrossing_spec`,
-`TDCSGFigures.Confinement.componentOfZero_spec`); the lens of chapter 5 is linked to its theorem
+`TDCSGFigures.Confinement.componentOfZero_spec`); the theorem of the lens of chapter 5 contains
 `TDCSGFigures.Lens.lensRadius_spec`, which states its key frames and the pictures between them.
 The other animations (the
 orbit of zero on the front page, the word followed letter by letter and the three words of
@@ -84,6 +87,10 @@ and its theorem `TDCSGFigures.criticalChord_spec`.
 namespace TDCSGFigures
 
 open PILean PILean.Plane PILean.Exact TDCSGFigures.Front
+
+/-- The proposition proved by the supplied theorem. This includes its exact statement in a
+conjunction without repeating its source text. -/
+abbrev specificationOf {claim : Prop} (_ : claim) : Prop := claim
 
 /-- What `criticalChord` draws, item for item, and why its records are right. The data are
 `E = ζ - ζ²`, the crossing point `ζ - ζ⁴`, the centres `-1` and `1`, the radius
@@ -159,7 +166,21 @@ theorem criticalChord_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links criticalChord criticalChord_spec
+/-- The full value of `criticalChord`, the definitions it uses and the statement of
+`criticalChord_spec`. -/
+theorem criticalChord_full :
+    criticalChord = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := houseStyle
+      checks := .fail
+      items := Front.items
+      info := { title := "The critical chord between two closed disks" } } ∧
+    (figure_pins% criticalChord) ∧ specificationOf criticalChord_spec :=
+  ⟨rfl, by figure_pins, criticalChord_spec⟩
+
+figure_links criticalChord criticalChord_full
 
 end TDCSGFigures
 ```
@@ -423,7 +444,30 @@ theorem extensionJump_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links extensionJump extensionJump_spec
+/-- The full value of `extensionJump`, the definitions it uses and the statement of
+`extensionJump_spec`. -/
+theorem extensionJump_full :
+    extensionJump = {
+      panels := #[{ motion := { keys := #[jumpKey 0, jumpKey 1, extensionJumpFinal],
+                                steps := ((List.range 2).map (exactStep ∘ jumpMoves)).toArray } }]
+      captions := jumpCaptions
+      pacing := motionPacing
+      timing := ((List.range 2).map fun k => moveTiming (jumpMoves k)).toArray
+      info := { title := "A turn of one disk, extended by the identity, is not continuous"
+                description := "A closed disk B of radius 10 about c = 0 and a bar from 8 to 12 \
+              across its boundary circle, with p = 9 inside B and q = 11 outside, 2 apart. The \
+              turn of B through 72° clockwise, extended by the identity, carries the part of the \
+              bar in B about c and leaves the part outside where it is: the bar is torn at the \
+              circle. Then p and its image ĥ(p) = 9ζ⁴ are shown with q = ĥ(q), about 11.9 from \
+              ĥ(p)." }
+      checks := .fail
+      poster := 2
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% extensionJump) ∧ specificationOf extensionJump_spec :=
+  ⟨rfl, by figure_pins, extensionJump_spec⟩
+
+figure_links extensionJump extensionJump_full
 
 /-- The key frames of `extensionJump` before the last and its moves, written out. Key `k ≤ 1`
 draws, in the frame of the figure of the jump, the disk, its radius, the bar from `8` to `12`
@@ -642,7 +686,31 @@ theorem disjointDisks_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links disjointDisks disjointDisks_spec
+/-- The full value of `disjointDisks`, the definitions it uses and the statement of
+`disjointDisks_spec`. -/
+theorem disjointDisks_full :
+    disjointDisks = {
+      panels := #[{ motion := { keys := disjointKeys,
+                                steps := ((List.range 3).map
+                                  (exactStep ∘ disjointMoves)).toArray } }]
+      captions := disjointCaptions
+      pacing := motionPacing
+      timing := ((List.range 3).map fun k => moveTiming (disjointMoves k)).toArray
+      info := { title := "Two disjoint disks, each turned by its own generator"
+                description := "The disjoint closed disks B₁ of radius 4/5 about −1 and B₂ of \
+              radius 7/10 about 1, with a point x in B₁ and a point y in B₂, drawn twice at two \
+              fifths of the size. \
+              On the left a turns x a fifth of a turn clockwise about −1, then b turns y about \
+              +1; on the right b first, then a. Both copies end in the same picture, which gives \
+              way to the figure of the two turns at full size." }
+      checks := .fail
+      poster := 3
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% disjointDisks) ∧ specificationOf disjointDisks_spec :=
+  ⟨rfl, by figure_pins, disjointDisks_spec⟩
+
+figure_links disjointDisks disjointDisks_full
 
 /-- The key frames of `disjointDisks` before the last and its moves, written out. Key `k ≤ 2`
 draws, in the frame of the figure of the two turns, two copies of the disks at two fifths of the
@@ -889,7 +957,29 @@ theorem generatorStep_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links generatorStep generatorStep_spec
+/-- The full value of `generatorStep`, the definitions it uses and the statement of
+`generatorStep_spec`. -/
+theorem generatorStep_full :
+    generatorStep = {
+      panels := #[{ motion := { keys := generatorKeys,
+                                steps := ((List.range 2).map
+                                  (exactStep ∘ generatorMoves)).toArray } }]
+      captions := generatorCaptions
+      pacing := motionPacing
+      timing := ((List.range 2).map fun k => moveTiming (generatorMoves k)).toArray
+      info := { title := "One step of the left generator"
+                description := "The closed disks of radius 1.5 about −1 and 1 and their lens. The \
+              left disk turns a fifth of a turn clockwise about −1 and carries the points inside \
+              it: the origin goes to a(0) = −1 + ζ⁴. The points outside the left disk stay \
+              where they are. Then the turn is drawn as a dashed arc from 0 to a(0)." }
+      checks := .fail
+      poster := 2
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% generatorStep) ∧ specificationOf generatorStep_spec :=
+  ⟨rfl, by figure_pins, generatorStep_spec⟩
+
+figure_links generatorStep generatorStep_full
 
 /-- The key frames of `generatorStep` before the last and its moves, written out. Key `k ≤ 1`
 draws, in the frame of the figure of the step, its disks, lens, radius, centres and names and, in
@@ -1262,7 +1352,21 @@ theorem radiusLineInfinite_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links radiusLineInfinite radiusLineInfinite_spec
+/-- The full value of `radiusLineInfinite`, the definitions it uses and the statement of
+`radiusLineInfinite_spec`. -/
+theorem radiusLineInfinite_full :
+    radiusLineInfinite = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := radiusStyle
+      checks := .fail
+      items := radiusLineItems true
+      info := { title := "Infinite from the critical radius on" } } ∧
+    (figure_pins% radiusLineInfinite) ∧ specificationOf radiusLineInfinite_spec :=
+  ⟨rfl, by figure_pins, radiusLineInfinite_spec⟩
+
+figure_links radiusLineInfinite radiusLineInfinite_full
 
 end TDCSGFigures
 ```
@@ -1357,7 +1461,21 @@ theorem chordPieces_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links chordPieces chordPieces_spec
+/-- The full value of `chordPieces`, the definitions it uses and the statement of
+`chordPieces_spec`. -/
+theorem chordPieces_full :
+    chordPieces = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := houseStyle
+      checks := .fail
+      items := chordPiecesItems
+      info := { title := "The pieces of the chord and their words" } } ∧
+    (figure_pins% chordPieces) ∧ specificationOf chordPieces_spec :=
+  ⟨rfl, by figure_pins, chordPieces_spec⟩
+
+figure_links chordPieces chordPieces_full
 
 end TDCSGFigures
 ```
@@ -1547,7 +1665,31 @@ theorem exchangedIntervals_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links exchangedIntervals exchangedIntervals_spec
+/-- The full value of `exchangedIntervals`, the definitions it uses and the statement of
+`exchangedIntervals_spec`. -/
+theorem exchangedIntervals_full :
+    exchangedIntervals = {
+      panels := #[{ motion := { keys := ((List.range 5).map intervalKey).toArray,
+                                steps := ((List.range 4).map fun k =>
+                                  exactStep (intervalMoves k)).toArray } }]
+      captions := intervalCaptions
+      pacing := motionPacing
+      timing := ((List.range 4).map fun k =>
+        moveTiming (intervalMoves k) intervalSlideDuration).toArray
+      info := { title := "The three pieces before and after one return"
+                description := "Two rows over the interval from −1 to 1: the three pieces of the \
+              chord before one return, in the order 1, 2, 3, and below them the row after. A \
+              copy of each piece slides from the upper row to its place in the lower one, moved \
+              by its word: pieces 1 and 2 by 2φ − 2 to the right, piece 3 by 2φ − 4 to the \
+              left. After the return the pieces read 3, 1, 2." }
+      checks := .fail
+      poster := 4
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% exchangedIntervals) ∧ specificationOf exchangedIntervals_spec :=
+  ⟨rfl, by figure_pins, exchangedIntervals_spec⟩
+
+figure_links exchangedIntervals exchangedIntervals_full
 
 /-- The key frames of `exchangedIntervals` before the last and its slides, written out. Key
 `k ≤ 3` draws, in the frame of the figure of the two rows, the row before the return, the names,
@@ -1762,7 +1904,30 @@ theorem chordOrbit_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links chordOrbit chordOrbit_spec
+/-- The full value of `chordOrbit`, the definitions it uses and the statement of
+`chordOrbit_spec`. -/
+theorem chordOrbit_full :
+    chordOrbit = {
+      panels := #[{ motion := { keys := ((List.range (orbitHops + 2)).map orbitKey).toArray,
+                                steps := ((List.range (orbitHops + 1)).map fun k =>
+                                  exactStep (orbitMoves k)).toArray } }]
+      captions := ((List.range (orbitHops + 2)).map orbitCaption).toArray
+      pacing := motionPacing
+      timing := ((List.range (orbitHops + 1)).map fun k => moveTiming (orbitMoves k)).toArray
+      info := { title := "The orbit of 0 along the chord"
+                description := "The parameter line −1 ≤ t < 1 of the points tE of the chord, cut \
+                  into the pieces of the three words, and below it one row per return k. A point \
+                  hops from t₀ = 0 down the rows, each hop one return: it moves by 2φ − 2 modulo 2 \
+                  and leaves behind a point in the colour of the word applied next. After twelve \
+                  hops the rows up to t₂₄ appear at once." }
+      checks := .fail
+      poster := orbitHops + 1
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% chordOrbit) ∧ specificationOf chordOrbit_spec :=
+  ⟨rfl, by figure_pins, chordOrbit_spec⟩
+
+figure_links chordOrbit chordOrbit_full
 
 /-- The key frames of `chordOrbit` before the last and its hops, written out. Key
 `k ≤ orbitHops` draws, in the frame of the figure of the returns, the frame, the axis of steps,
@@ -1915,7 +2080,21 @@ theorem radiusLineFinite_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links radiusLineFinite radiusLineFinite_spec
+/-- The full value of `radiusLineFinite`, the definitions it uses and the statement of
+`radiusLineFinite_spec`. -/
+theorem radiusLineFinite_full :
+    radiusLineFinite = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := radiusStyle
+      checks := .fail
+      items := radiusLineItems false
+      info := { title := "Finite below the critical radius" } } ∧
+    (figure_pins% radiusLineFinite) ∧ specificationOf radiusLineFinite_spec :=
+  ⟨rfl, by figure_pins, radiusLineFinite_spec⟩
+
+figure_links radiusLineFinite radiusLineFinite_full
 
 end TDCSGFigures
 ```
@@ -1997,7 +2176,39 @@ theorem unitSteps_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links unitSteps unitSteps_spec
+/-- The full value of `unitSteps`, the definitions it uses and the statement of
+`unitSteps_spec`. -/
+theorem unitSteps_full :
+    unitSteps = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := partTwoStyle
+      checks := .fail
+      items := #[
+        window,
+        Plane.Exact.segment centrePoint rimPoint |>.role windowRole |>.width 1.5 |>.dashed
+          |>.named "a radius r/2 = 0.975 of the window",
+        Plane.Exact.labelBeside "r/2 = 0.975" centrePoint rimPoint |>.role windowRole,
+        activeStep 0, activeStep 1, inactiveStep 2, inactiveStep 3, activeStep 4,
+        activeEnd 0, activeEnd 1, inactiveEnd 2, inactiveEnd 3, activeEnd 4,
+        Plane.Exact.point origin |>.role leftRole |>.size 5
+          |>.named "the current left center P(0) = 0, label 0, weight 0"
+          |>.incident .inside "the window",
+        Plane.Exact.point centrePoint |>.role windowRole |>.marker .cross
+          |>.named "the window center x = 1/2" |>.incident .inside "the window"
+          |>.incident .on "the step from 0 to 1 = P(e₀), ending in the window",
+        endLabel 0 true, endLabel 1 true, endLabel 2 false, endLabel 3 false, endLabel 4 true,
+        Plane.Exact.label "0" origin .auto |>.role leftRole,
+        Plane.Exact.label "x = 1/2" centrePoint .auto |>.role windowRole,
+        Plane.Exact.label "window |w − x| ≤ r/2" ((6 / 5 : Rat), (-11 / 10 : Rat))
+          |>.role windowRole]
+      info := {
+        title := "The five unit steps from the left center 0 and the window at x = 1/2" } } ∧
+    (figure_pins% unitSteps) ∧ specificationOf unitSteps_spec :=
+  ⟨rfl, by figure_pins, unitSteps_spec⟩
+
+figure_links unitSteps unitSteps_full
 
 end TDCSGFigures.Lift
 ```
@@ -2315,7 +2526,14 @@ theorem lensEstimate_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links lensEstimate lensEstimate_spec
+/-- The full value of `lensEstimate`, the definitions it uses and the statement of
+`lensEstimate_spec`. -/
+theorem lensEstimate_full :
+    lensEstimate = frameAt (9 / 10) "1.8" true true ∧
+    (figure_pins% lensEstimate) ∧ specificationOf lensEstimate_spec :=
+  ⟨rfl, by figure_pins, lensEstimate_spec⟩
+
+figure_links lensEstimate lensEstimate_full
 
 end TDCSGFigures.Lens
 ```
@@ -2655,7 +2873,14 @@ cfg.r2At j * rat (1 - q) + cfg.r2At (j + 1) * rat q
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
     by decide +kernel⟩
 
-figure_links lensRadius lensRadius_spec
+/-- The full value of `lensRadius`, the definitions it uses and the statement of
+`lensRadius_spec`. -/
+theorem lensRadius_full :
+    lensRadius = lensConfig.motion ∧
+    (figure_pins% lensRadius) ∧ specificationOf lensRadius_spec :=
+  ⟨rfl, by figure_pins, lensRadius_spec⟩
+
+figure_links lensRadius lensRadius_full
 
 end TDCSGFigures.Lens
 ```
@@ -2773,7 +2998,33 @@ theorem terminalCrossing_spec :
     by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
     by decide +kernel⟩
 
-figure_links terminalCrossing terminalCrossing_spec
+/-- The full value of `terminalCrossing`, the definitions it uses and the statement of
+`terminalCrossing_spec`. -/
+theorem terminalCrossing_full :
+    terminalCrossing = {
+      panels := #[{ title := "The crossing", motion := crossMotion },
+        { title := "Near the leaf, enlarged", motion := zoomMotion }]
+      captions := crossCaptions
+      pacing := { motionPacing with hold := 7 / 5 }
+      timing := ((List.range 5).map crossTiming).toArray
+      info := { title := "A crossing at the good level n₀ = 4 ends in the leaf n + e₀"
+                description := "Two panels on one clock: the crossing at r = 2.12, x = 0.472, and \
+              below it the neighborhood of the leaf n + e₀ enlarged. A circle walks from n along \
+              the thick edge across the good level n₀ = 4 to the leaf, which the enlargement shows \
+              just beyond the cut and inside the window's edge; the leaf's four other candidates \
+              appear outside the window, and the walk returns to n. The key frames are exact; \
+              between them the browser slides the circle along the edge and fades what comes and \
+              goes." }
+      checks := .fail
+      poster := 5
+      scale := .independent
+      arrangement := .stacked
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% terminalCrossing) ∧ specificationOf terminalCrossing_spec :=
+  ⟨rfl, by figure_pins, terminalCrossing_spec⟩
+
+figure_links terminalCrossing terminalCrossing_full
 
 /-- The key frames of `terminalCrossing` before the last, its walk and its moves, written out. Key
 `k < 5` of the crossing draws the items of `terminalCrossingFinal` that `crossShows k` keeps (the
@@ -2936,7 +3187,41 @@ theorem terminalZoom_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links terminalZoom terminalZoom_spec
+/-- The full value of `terminalZoom`, the definitions it uses and the statement of
+`terminalZoom_spec`. -/
+theorem terminalZoom_full :
+    terminalZoom = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      view := some zoomView
+      padding := 1
+      style := partTwoStyle
+      checks := .fail
+      items := #[
+        Plane.Exact.polygon [(crossCut, rat (-13 / 2000)), (rat (1542 / 1000), rat (-13 / 2000)),
+            (rat (1542 / 1000), rat (13 / 2000)), (crossCut, rat (13 / 2000))]
+          |>.faint |>.filled |>.noOutline |>.fillOpacity 0.16
+          |>.named "the half-plane Re w ≥ Re x + κ − η",
+        Plane.Exact.arc crossXPoint (53 / 50 : Rat) (-arcHalfAngle) arcHalfAngle |>.role windowRole
+          |>.named "the window's circle |w − x| = r/2",
+        Plane.Exact.segment edgeStart leafQ |>.width 3.5 |>.named "the edge from n to n + e₀",
+        Plane.Exact.segment ((rat (1516 / 1000), rat (-5 / 1000)) : QSqrt5 × QSqrt5)
+            (rat (1521 / 1000), rat (-5 / 1000)) |>.width 2 |>.named "a scale bar of length 0.005",
+        Plane.Exact.point leafQ |>.role rightRole |>.marker .square |>.size 6
+          |>.named "the leaf n + e₀, P = 8 − 4φ ≈ 1.52786",
+        Plane.Exact.label "n + e₀ (leaf)" leafQ .above |>.role rightRole,
+        Plane.Exact.label "0.005" ((rat (15185 / 10000), rat (-5 / 1000)) : QSqrt5 × QSqrt5) .above,
+        Plane.Exact.label "edge from n" ((rat (1518 / 1000), rat 0) : QSqrt5 × QSqrt5) .below,
+        Plane.Exact.label "the cut" ((crossCut, rat (11 / 2000)) : QSqrt5 × QSqrt5) .left,
+        Plane.Exact.label "Re w = Re x + κ − η" ((crossCut, rat (2 / 625)) : QSqrt5 × QSqrt5) .left
+          |>.size 13,
+        Plane.Exact.label "window edge" ((rat (15322 / 10000), rat (-1 / 200)) :
+          QSqrt5 × QSqrt5) .right |>.role windowRole]
+      info := { title := "Near the leaf, enlarged: the cut, the leaf and the window's edge" } } ∧
+    (figure_pins% terminalZoom) ∧ specificationOf terminalZoom_spec :=
+  ⟨rfl, by figure_pins, terminalZoom_spec⟩
+
+figure_links terminalZoom terminalZoom_full
 
 end TDCSGFigures.Levels
 ```
@@ -2975,7 +3260,38 @@ theorem levelPhases_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links levelPhases levelPhases_spec
+/-- The full value of `levelPhases`, the definitions it uses and the statement of
+`levelPhases_spec`. -/
+theorem levelPhases_full :
+    levelPhases = {
+      width := figureWidth
+      height := 400
+      title := "Phases of the levels of coordinate 0 at r = 1.8, x = 0.87"
+      checks := .fail
+      panels := #[{
+        x := { label := "level m of the coordinate n₀", domain := some (-13.5, 9.5) }
+        y := { label := "phase of m modulo L, in units of L", domain := some (-0.5, 0.5) }
+        series := #[
+          .scatterOfSamples "not good" (notGood.map sample) (some notGoodGrey) (radius := some 3),
+          .scatterOfSamples "good" ((levels.filter good).map sample) (some goodGreen)
+            (radius := some 6)]
+        notes := #[
+          .hband bandEdge 0.5 "good",
+          .hband (-0.5) (-bandEdge) "good",
+          .vband (-2.5) 2.5,
+          .text ⟨-1.1, -0.2⟩ "|m| ≤ 2",
+          .hline 0.5 "L/2",
+          .hline (-0.5) "−L/2",
+          .vline (-10),
+          .vline 3,
+          .text ⟨-9.8, 0.02⟩ "lo = −10",
+          .text ⟨3.2, 0.02⟩ "hi = 3",
+          .text ⟨-13.2, -0.2⟩ "lo is sought in m ≤ −3",
+          .text ⟨3.4, -0.3⟩ "hi is sought in m ≥ 3"] }] } ∧
+    (figure_pins% levelPhases) ∧ specificationOf levelPhases_spec :=
+  ⟨rfl, by figure_pins, levelPhases_spec⟩
+
+figure_links levelPhases levelPhases_full
 
 end TDCSGFigures.Levels
 ```
@@ -3244,7 +3560,27 @@ theorem componentOfZero_spec :
   ⟨fun _ _ => rfl, fun _ _ _ => rfl, rfl, rfl, rfl, rfl, rfl, rfl, fun _ _ => rfl, rfl, rfl,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, rfl, by decide +kernel⟩
 
-figure_links componentOfZero componentOfZero_spec
+/-- The full value of `componentOfZero`, the definitions it uses and the statement of
+`componentOfZero_spec`. -/
+theorem componentOfZero_full :
+    componentOfZero = {
+      panels := #[{ motion := compMotion }]
+      captions := ((List.range (lastLayer + 2)).map compCaption).toArray
+      pacing := { motionPacing with fade := 3 / 5, hold := 8 / 5 }
+      timing := ((List.range (lastLayer + 1)).map fun d => moveTiming (compMoves d)).toArray
+      info := { title := "The component of 0 in the center graph at r = 1.95, x = 1/2"
+                description := "The labels of the component of 0 in the center graph at r = 1.95, \
+                  x = 1/2, drawn by distance from 0: each layer appears tinted with the edges that \
+                  reach it, until the 18 labels and 19 edges of the component are drawn. The key \
+                  frames are exact; between them the browser fades what comes and goes." }
+      checks := .fail
+      poster := lastLayer + 1
+      width := figureWidth
+      narrowWidth := some narrowWidth } ∧
+    (figure_pins% componentOfZero) ∧ specificationOf componentOfZero_spec :=
+  ⟨rfl, by figure_pins, componentOfZero_spec⟩
+
+figure_links componentOfZero componentOfZero_full
 
 set_option maxHeartbeats 4000000 in
 /-- The layers of `componentOfZero` and its key frames before the last, written out. The layers
@@ -3564,7 +3900,21 @@ theorem coordinateBox_spec :
       | _ => false) = true := by
   exact ⟨rfl, by decide +kernel⟩
 
-figure_links coordinateBox coordinateBox_spec
+/-- The full value of `coordinateBox`, the definitions it uses and the statement of
+`coordinateBox_spec`. -/
+theorem coordinateBox_full :
+    coordinateBox = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 18
+      style := partTwoStyle
+      checks := .fail
+      items := (Array.range 5).flatMap coordinateRow
+      info := { title := "Five pairs of barriers enclose the reachable labels" } } ∧
+    (figure_pins% coordinateBox) ∧ specificationOf coordinateBox_spec :=
+  ⟨rfl, by figure_pins, coordinateBox_spec⟩
+
+figure_links coordinateBox coordinateBox_full
 
 end TDCSGFigures
 ```
@@ -3594,7 +3944,16 @@ theorem radiusThreshold_spec :
       |>.role infiniteRole |>.named "R, a radius of the infinite half") := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 
-figure_links radiusThreshold radiusThreshold_spec
+/-- The full value of `radiusThreshold`, the definitions it uses and the statement of
+`radiusThreshold_spec`. -/
+theorem radiusThreshold_full :
+    radiusThreshold = { radiusLineInfinite with
+      items := radiusLineItems true true
+      info := { title := "Finite below R and infinite from R onward" } } ∧
+    (figure_pins% radiusThreshold) ∧ specificationOf radiusThreshold_spec :=
+  ⟨rfl, by figure_pins, radiusThreshold_spec⟩
+
+figure_links radiusThreshold radiusThreshold_full
 
 end TDCSGFigures
 ```
@@ -3681,7 +4040,21 @@ theorem orderEight_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links orderEight orderEight_spec
+/-- The full value of `orderEight`, the definitions it uses and the statement of
+`orderEight_spec`. -/
+theorem orderEight_full :
+    orderEight = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := houseStyle
+      checks := .fail
+      items := orderEightItems
+      info := { title := "Order 8: the critical point and its orbit on the chord" } } ∧
+    (figure_pins% orderEight) ∧ specificationOf orderEight_spec :=
+  ⟨rfl, by figure_pins, orderEight_spec⟩
+
+figure_links orderEight orderEight_full
 
 end TDCSGFigures
 ```
@@ -3780,7 +4153,21 @@ theorem orderTen_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links orderTen orderTen_spec
+/-- The full value of `orderTen`, the definitions it uses and the statement of
+`orderTen_spec`. -/
+theorem orderTen_full :
+    orderTen = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := houseStyle
+      checks := .fail
+      items := orderTenItems
+      info := { title := "Order 10: the chord through 0 and its three words" } } ∧
+    (figure_pins% orderTen) ∧ specificationOf orderTen_spec :=
+  ⟨rfl, by figure_pins, orderTen_spec⟩
+
+figure_links orderTen orderTen_full
 
 end TDCSGFigures
 ```
@@ -3860,7 +4247,21 @@ theorem orderTwelve_spec :
   repeat' apply And.intro
   all_goals decide +kernel
 
-figure_links orderTwelve orderTwelve_spec
+/-- The full value of `orderTwelve`, the definitions it uses and the statement of
+`orderTwelve_spec`. -/
+theorem orderTwelve_full :
+    orderTwelve = {
+      width := figureWidth
+      narrowWidth := some narrowWidth
+      padding := 16
+      style := houseStyle
+      checks := .fail
+      items := orderTwelveItems
+      info := { title := "Order 12: the critical point and its orbit on the chord" } } ∧
+    (figure_pins% orderTwelve) ∧ specificationOf orderTwelve_spec :=
+  ⟨rfl, by figure_pins, orderTwelve_spec⟩
+
+figure_links orderTwelve orderTwelve_full
 
 end TDCSGFigures
 ```
