@@ -169,6 +169,17 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 7 and 10 compare [sharp peak stability](proofs/triangle-filter.md)
+with [exact sample recovery](proofs/sample-distance.md). For three fixed
+magnitudes forming a strict triangle the sharp residual exponent at
+unit mass rises from $1/2$ uniformly over placements with two or more
+distinct sites to $2/3$ for each mask with independent integer addresses.
+At base 512 and degree at most eight over $\mathbb Q(\zeta_3)$ with
+zero constant term, the 24 samples have distance twelve. Any thirteen
+suffice, and [five unknown replacements](proofs/referee-report-filter-sample.md)
+are correctable in the sense of uniqueness. Six can be ambiguous.
+Test the balanced six-plus-six patterns and finite precision.
+
 At width five the [rank measurements](proofs/rank-gaps.md) separate a
 fixed unknown term in four reads on some stable menus and five on
 others. A [single menu](proofs/referee-report-rank-code.md) attains
@@ -477,8 +488,10 @@ its opening assignment and older passages that discuss the same claim.
    equal magnitudes the [sharp power is two](proofs/mask-variance.md)
    with a sufficient constant of 16. The [same power for magnitudes
    in ratio $1,1,\sqrt2$](proofs/mask-right.md) uses a weighted walk.
-   For arbitrary strict triangles
-   seek the uniform cubic estimate. Test a linear estimate
+   For [arbitrary strict triangles](proofs/triangle-filter.md) the sharp
+   natural power is two with constants depending on the angles.
+   Seek a cubic bound uniform as the roots in the
+   [geometric sums](proofs/triangle-majorant.md) coalesce. Test a linear estimate
    for each individual chart at or above the necklace radius
    by choosing its outermost circular arc.
    The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)

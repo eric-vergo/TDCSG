@@ -133,6 +133,7 @@ public import TDCSG.Continuation.ReturnResolvent
 public import TDCSG.Continuation.ReturnResolventGreen
 public import TDCSG.Continuation.ReturnResolventSeries
 public import TDCSG.Continuation.ReturnResolventShifts
+public import TDCSG.Continuation.SampleNodes
 public import TDCSG.Continuation.ScaleRecoveryStability
 public import TDCSG.Continuation.SeparationSynthesis
 public import TDCSG.Continuation.Seven

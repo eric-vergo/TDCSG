@@ -282,6 +282,7 @@ public import TDCSG.Walls.TranscriptTopology
 public import TDCSG.Walls.Transversal
 public import TDCSG.Walls.TransversalAreaOrbit
 public import TDCSG.Walls.Transverse
+public import TDCSG.Walls.TriangleFilter
 public import TDCSG.Walls.Triple
 public import TDCSG.Walls.UniformAccess
 public import TDCSG.Walls.UniformAccessSeparation

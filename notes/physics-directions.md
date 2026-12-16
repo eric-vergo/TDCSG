@@ -189,6 +189,13 @@ lines. Test which smaller menus still attain equality. With one observation per
 row, [forgetting labels](../scripts/CutReview.lean) makes complementary
 terms indistinguishable. Which other ambiguities persist?
 
+With the labels retained, [four or five lines](proofs/rank-gaps.md)
+can be optimal at width five, even at the same number of available
+partitions. Some placements save a logarithmic number of reads.
+Bound the saving for overlapping cycles in the graph of measurement
+gaps. Test whether every table of even width that maximizes quantum
+capacity also needs one classical rank measurement per bit.
+
 ## 4. How does the memory fail?
 
 Fix an encoder before the loss. Specify exactly which tensor factors are
@@ -239,9 +246,15 @@ holds for any finite mask with one magnitude at least the sum of all
 the others. For three equal magnitudes, [keeping the complex phases](proofs/mask-variance.md)
 gives the sharp power two with constant 16. Determine the best constant.
 A [right isosceles triangle](proofs/mask-right.md) of magnitudes also
-has sharp power two, with sufficient constant $32(2+\sqrt2)$. Test
-every fixed strict triangle with a constant depending on its angles. A uniform cubic
-estimate must work even near degeneracy, where
+has sharp power two, with sufficient constant $32(2+\sqrt2)$.
+For [every fixed strict triangle](proofs/triangle-filter.md) of magnitudes
+and $M=1$, the optimal exponent in $|c(x)|\le C\varepsilon^\alpha$
+is $1/2$ uniformly in positions and phases. It is $2/3$ for each
+individual mask whose two shifts from one site have no nonzero integer
+relation. For instance the line with positions $0,1,\sqrt2$ achieves
+the second exponent. [Two geometric sums](proofs/triangle-majorant.md)
+control the small values of the mask. Quantify the cost as their centers
+coalesce. A uniform cubic estimate must include near-degeneracy, where
 [smaller powers fail uniformly](proofs/three-translation-bound.md)
 even at $0,1,3$.
 Padding a long progression with zeros makes its length part of the bound.
@@ -344,8 +357,10 @@ seven over $\mathbb Q(\zeta_3)$. An entire progression misses a
 degree-eight example. For the six primitive starts at stride nine,
 [whole-row distance](proofs/mahler-distance.md) is six at degree
 cap seven and three at cap eight. Each row has four readings at
-both caps. Test loss of individual readings and finite precision.
-Compare a missing measurement with a known missing progression.
+both caps. At cap eight the [individual sample distance](proofs/sample-distance.md)
+is twelve. Any thirteen readings suffice. Five suffice in a suitable
+pattern. Test all twelve-survivor patterns meeting both phase classes
+and ask how much numerical precision their inversion requires.
 
 ## 11. Which erasures can a tiling code survive?
 
@@ -388,9 +403,12 @@ logical basis. Every loss of two or more sites defeats exact decoding.
 The [star table](proofs/star-capacity.md), also with $2m$ distinct
 rows, has dimension one through six sites and two from seven
 onward. It uses four separated prefixes and a free final bit for
-the qubit construction. Is $\lfloor m/2\rfloor$ a universal upper
-bound for $m\ge2$ in the two-switch family? Test odd widths and
-the effect of assigning amplitudes to neighboring words. Specify site
+the qubit construction. For $m\ge6$ the [maximum over all switch
+orders](proofs/switch-code.md) is $\lfloor m/2\rfloor$, allowing
+repeated rows, fixed bits and arbitrary complex amplitudes. At six
+sites a second order attains three on a different table. Classify
+all maximizing orders. Test the three-site obstruction using the
+spin flip and quantify approximate recovery there. Specify site
 order and metric before transferring a connected-loss guarantee
 between a temporal observation and a spatial crop.
 
