@@ -27,6 +27,7 @@ public import TDCSG.Smoothing.RandomTwistProfiles
 public import TDCSG.Smoothing.RandomTwistWords
 public import TDCSG.Smoothing.RegisteredPeriod
 public import TDCSG.Smoothing.RimPeriodic
+public import TDCSG.Smoothing.RimResolution
 public import TDCSG.Smoothing.RimTraceEntropy
 public import TDCSG.Smoothing.SeparationProfiles
 public import TDCSG.Smoothing.SharedCost

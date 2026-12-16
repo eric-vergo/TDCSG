@@ -118,6 +118,7 @@ public import TDCSG.Walls.Intrinsic
 public import TDCSG.Walls.IntrinsicCost
 public import TDCSG.Walls.JointGeometry
 public import TDCSG.Walls.JointNoise
+public import TDCSG.Walls.JointProbe
 public import TDCSG.Walls.LinearCrop
 public import TDCSG.Walls.LinearCropLower
 public import TDCSG.Walls.LocalHaar

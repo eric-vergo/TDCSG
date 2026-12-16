@@ -810,8 +810,13 @@ the same fivefold path. Varying the input over all superpositions
 and the observation over all sites gives maximum bit gap $1/m^2$.
 For this particular code each site with index $k<2m$ leaks the
 same absolute gap on the basis states. Every singleton erasure at
-$k\ge2m$ is exactly correctable. Matching the Bell failure bound
-on the leaking sites requires a decoder estimate.
+$k\ge2m$ is exactly correctable. The [optimal decoder](proofs/golden-bell.md)
+for a known loss preserves the two diagonal entries and multiplies
+off-diagonal entries by the overlap of the square roots of the
+erased bit probabilities. For $m\ge6$ the optimal failure on a
+maximally entangled input at each leaking site lies between
+$1/(4m^4)$ and $1/m^4$. Taking $m$ proportional to $n$ gives
+the inverse fourth power in register length.
 
 ### 4.1. A decoder and its two hypotheses
 

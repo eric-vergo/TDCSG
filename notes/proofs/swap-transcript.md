@@ -52,6 +52,12 @@ See `PricedEdge.endpoint_separation`,
 `distinguishing_word_five_halves`, `same_five_halves_iff`, and
 `exists_returning_word_five_halves`. [Conjugate-norm estimate](../../TDCSG/Walls/PricedEdgeBasic.lean)
 
+For a list of $m>0$ distinct arrivals, [refining the classes](joint-probe.md)
+that remain indistinguishable takes at most $m-1$ tests. A translation
+net on an open patch also gives a linear bound on pair depth with
+an existential constant. Together these bounds give returning cost
+at most $2(m-1)\min(CL,28L^2+5L)$.
+
 The stability inequality $550(L+N+1)^2\operatorname{dist}(x,y)<1$ from
 `PricedEdge.same_of_depthImage` ensures identical depth-$N$ records near
 an arrival $x$. For a placed side, its golden shifts can preserve both

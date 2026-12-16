@@ -76,10 +76,11 @@ discuss the irrational coding and a separate finite construction using
 cyclic inflated seeds. Here legality applies to the entire register.
 [Bény and Oreshkov, equations 1–3](https://arxiv.org/pdf/0907.5391#page=2)
 relate complementary channels and optimal recovery in worst-case
-root fidelity. We use no recovery optimization theorem. Matching
-the Bell failure lower bound remains open. A next test is to bound
-both bit probabilities away from zero on the first $2m$ sites and
-construct a coherent decoder on their orthogonal survivor branches.
+root fidelity. We use no recovery optimization theorem. The [optimal Bell decoder](golden-bell.md)
+matches the inverse fourth power in the register length for $m$
+proportional to $n$. It uses the orthogonality of the four survivor
+branches and the fact that each bit appears among every three
+successive cuts on either side.
 
 ## Reproduction
 

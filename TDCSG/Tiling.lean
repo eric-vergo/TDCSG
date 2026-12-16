@@ -11,6 +11,7 @@ public import TDCSG.Tiling.FactorLeak
 public import TDCSG.Tiling.FactorLeakPuncture
 public import TDCSG.Tiling.FactorLeakSamples
 public import TDCSG.Tiling.FactorQuantitativeRecovery
+public import TDCSG.Tiling.GoldenBell
 public import TDCSG.Tiling.GoldenLeak
 public import TDCSG.Tiling.Marking
 public import TDCSG.Tiling.MarkingExample

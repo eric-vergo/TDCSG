@@ -79,10 +79,11 @@ accept unused pairs whenever they accept a sufficiently contracted
 side of the tested rhomb. Keep the shared displacement and transport
 word fixed. [Swapping the centers](proofs/swap-transcript.md)
 distinguishes any two midpoint arrivals within budget $L$ by depth
-$D=28L^2+5L$. One fixed experiment of length at most $2m^2D$
-identifies the starting site among $m$ candidates and undoes all
-motions. Can the cost be made linear in $m$ at fixed depth? Find a
-rule selecting which identified pairs are edges, and check it on
+$28L^2+5L$. A [single returning experiment](proofs/joint-probe.md)
+of length at most $2(m-1)\min(CL,28L^2+5L)$ identifies the start
+among $m>0$ distinct candidates. The linear bound uses an existential
+constant $C$. Find a rule selecting which identified pairs are edges,
+and check it on
 [held-out patches](review/windows.md#verification-and-next-tests).
 For a related question about one forward itinerary see
 [Mendes on coding discontinuous maps](https://doi.org/10.3934/dcds.2010.27.369).
@@ -91,9 +92,11 @@ Here a query can start a new signed word at either endpoint.
 For a [priced comparison](proofs/priced-edge.md), a route of length
 $L$ from zero and a probe of depth $N$ cannot see perturbations of
 size less than $1/[550(L+N+1)^2]$ at $5/2$. The translated competitors
-eventually exceed any fixed arrival budget. Test a bound growing with
-the cost of the actual side. Match the budget at both endpoints and
-include unused pairs at the same displacement.
+eventually exceed any fixed arrival budget. In a [matched test](proofs/joint-probe.md)
+the true pair and the unused pair fit a common arrival budget
+$C'(N+1)^2$ at both endpoints and agree on all probes of depth $N$.
+The displacement and active transport coincide. Close the gap
+between square-root and linear depth in the arrival budget.
 
 For eight and twelve directions use the [finite-window bounds](proofs/physics-lattice.md)
 to identify the orbit lifts and translation ideals. At seven a single
@@ -182,9 +185,10 @@ conditional confidence](proofs/physics-lens-projector.md).
 
 For [consecutive returns](proofs/factor-quantitative.md), the
 [golden construction](proofs/golden-leak.md) matches the inverse-square
-order of the one-site probability gap on one fixed path. Try decoding
-the four orthogonal branches after losing any one site. Does the worst
-failure probability with a reference qubit have order $n^{-4}$? Test
+order of the one-site probability gap on one fixed path. The [four-branch decoder](proofs/golden-bell.md)
+gives optimal Bell failure of order $n^{-4}$ at the worst known site
+for $m$ proportional to $n$. Find the leading constant and test a
+decoder that does not know the lost site. Determine
 which slopes allow both probabilities at each site to stay bounded
 away from zero, including slopes approaching a rational limit.
 
@@ -262,11 +266,14 @@ dynamics on a compact invariant set before drawing entropy conclusions.
 
 At common positive rotation and narrow width $h$, [the compact
 two-sided layer](proofs/rim-trace.md) has entropy $\log 9$ per full
-word and $9^m+1$ points fixed by the $m$th iterate for $m>0$. Test the precision
-needed to read a finite segment of marks as $h$ tends to zero. At a
-fixed resolution, can the two sides be told apart after the
-distinction between their windings disappears? Compare perturbed
-profiles before extrapolating the entropy beyond this layer.
+word and $9^m+1$ points fixed by the $m$th iterate for $m>0$. At [fixed resolution](proofs/rim-resolution.md)
+$0<\varepsilon\le7/10$ and sufficiently small $h$, only the signs
+remain distinguishable. The growth rate is $\log2$. At resolution
+$ch$ for fixed $0<c\le1/8$, both incident marks are resolved and
+the rate is $\log9$. Test whether intermediate resolution detects
+only the sign and which incident edges have the larger absolute
+scaled radius offset. Compare perturbed profiles before extrapolating
+the entropy beyond this layer.
 
 ## 9. What would certify the first radius?
 
@@ -283,8 +290,13 @@ an algebraic optimum strictly above onset. A [directed cover](proofs/directed-tr
 permits cancellations that the chosen transitions cannot follow.
 The sevenfold example even has a legal cycle when all seam choices
 are allowed. Grouping consecutive words there gives two ordinary
-returns. Seek a directed example that resists this reduction, and
-test whether positive scale and a bounded word list persist at onset.
+returns. On a single [sevenfold segment](proofs/cubic-itinerary.md)
+above $1.623576155884372$, four words support both ordinary
+two-word motion and a path whose jumps on every infinite subsequence
+of marks have rational rank three. The latter chooses one slope at
+the square steps and the other elsewhere. Seek a deterministic return
+rule with the same obstruction. Test whether positive scale and a
+bounded word list persist at onset.
 
 For a proposed menu fix the slope and chord vector. Bound the minimum
 over bases from below, testing both closed phase intervals. A minimum

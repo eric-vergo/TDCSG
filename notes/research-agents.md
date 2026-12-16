@@ -169,6 +169,21 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 1 and 4 compare [two tests on fivefold data](proofs/referee-report-loss.md).
+One
+[returning experiment](proofs/joint-probe.md) can identify finitely
+many candidates and evaluate a supplied relation on the results.
+The [known-site Bell decoder](proofs/golden-bell.md) preserves
+logical coherences up to a computed multiplier for one family of
+consecutive records. Neither procedure specifies which candidate
+pairs should count as tiles.
+
+For 8 and 9 test [what survives sampling a path](proofs/referee-report-paths.md). The
+[finite-resolution count](proofs/rim-resolution.md) needs an incoming
+mark. The [cubic itinerary](proofs/cubic-itinerary.md) has displacement
+rank three on every infinite subsequence of marks. Varying a trajectory
+and taking a subsequence of one trajectory give different tests.
+
 For 2 and 7 see [independent sensor checks](proofs/referee-report-sensors.md).
 Reordering the same distinct rows can prevent a fivefold installation.
 For a right isosceles triple of tap magnitudes, allowing every tap
@@ -461,7 +476,9 @@ its opening assignment and older passages that discuss the same claim.
    For the smooth action at positive rotation, compare the
    [two-sided fixed counts](proofs/rim-trace.md) with arithmetic
    clocks. The count $9^m+1$ uses the physical word and layer.
-   Check how much of it survives finite measurement precision.
+   The [finite precision counts](proofs/rim-resolution.md) use the
+   imaginary side and two incident marks. Compare erasing an
+   observation with losing just one of its marks.
 
 8. **Quantitative simultaneous control.** The [exact phase test](proofs/smoothing-tuple-torus.md)
    proves joint forward density for a fixed pair of logistic seeds.

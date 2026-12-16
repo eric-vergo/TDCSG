@@ -570,6 +570,14 @@ width. The entropy of the entire plane is a separate question.
 [Two-sided coding and strip count](proofs/smoothing-rim.md) ·
 [Independent review](proofs/referee-report-rim-depth.md)
 
+Three observations need not distinguish all 730 periodic points.
+At width $h=1/10000$, order seven and observation radius $1/2$,
+[at most eight trajectories](proofs/rim-resolution.md) can be
+pairwise distinguished. At radius $1/80000$ the maximum is 1458.
+This count allows all starting points on the two-sided layer.
+In general the growth rates at fixed small and sufficiently fine
+width-scaled resolutions are $\log2$ and $\log9$ per word.
+
 ## Periodic records at tangency
 
 With centres $0,1$ and common radius $1/2$, use the logistic

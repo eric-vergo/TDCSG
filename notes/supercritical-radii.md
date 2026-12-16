@@ -848,6 +848,17 @@ in the integer span of $S$. The rational span of $S$ must contain
 $xF$ for some $x\ne0$, and that condition suffices. A single slope
 thus tests every irrational slope in $F$.
 
+A [four-word itinerary](proofs/cubic-itinerary.md) on one segment
+uses both $a$ and $a^2$ modulo one. With $a^2$ chosen on the square
+steps, even arbitrary infinite subsequences of marked positions
+retain displacement rank three over $\mathbb Q$. For $\varphi(n)=6$,
+if one eligible slope has arbitrarily small two-word placements
+arbitrarily close above onset, one fixed infinite critical seed
+supports these four-word itineraries for **every** eligible slope
+at every strict enlargement and arbitrarily small positive scales.
+The converse also holds. This leaves attainment of such an itinerary
+at the critical radius open.
+
 Apply the test to differences of reachable frames with equal
 linear part. Suppose the first radius is nonalgebraic. At every
 infinite critical seed, at every positive cutoff, the rational
