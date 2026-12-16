@@ -185,6 +185,14 @@ maximum is eight logical dimensions. The [paired plate](proofs/movable-plate.md)
 and [independent checks](proofs/referee-report-movable-cut.md)
 distinguish 32 distinct readings from 34 with repetitions.
 
+For arbitrary site sets, [the exact criterion](proofs/censored-sweep.md)
+is infinitely many points outside each affine line. At five above onset
+this still holds on any central ball of positive radius in an infinite
+orbit after removing a nowhere dense set. Even the golden and integer
+controls can survive on a single line where no qubit fits. The tests
+concern endpoint selection. Retaining every intermediate point is
+a stronger requirement.
+
 For a common radius and orders at least two, unbounded dimensions
 somewhere are possible exactly for a noncrystallographic least
 common multiple at or above the first radius. Changing the seed for
@@ -202,9 +210,13 @@ and other radius $2s$, the group is infinite exactly when the
 equal-order group at $s$ is infinite if $4s^2\le h^2+4$.
 The forward implication holds at every $h$. The reverse lift uses
 the two signs at switches in the overlap. At every positive common
-radius some seeds still have finite orbits. Test what survives below
-the overlap-cover condition and when one keeps the signs as a
-physical label.
+radius some seeds still have finite orbits. In the [unequal window](proofs/half-window.md)
+for $(2,n)$ with $n\ge5$, every orbit has at most $n(1+32n^2)$
+points when $h\le2\sin(2\pi/n)$, at any other radius. Finiteness
+persists through a strictly larger window. With the half radius
+free, the least other radius for group infinitude is $2R_{n,n}$
+for admissible $(n,n)$. Test the converse optimization by studying
+the polygon of half turns.
 
 At the [unequal fivefold endpoint](../scripts/CapacitySynthesisReview.lean),
 $h=2\sqrt{2+\varphi}$ and $2s=2\sqrt{3+\varphi}$ for the golden ratio
@@ -222,7 +234,13 @@ site in the squared matrix test. Exact recovery on any switch table
 requires $m\ge2k$ for all logical dimensions $k\ge2$. The [independent
 matrix-unit calculation](proofs/referee-report-spin-flip.md) gives
 the depolarizing channel with multiplier $(1+\sqrt3)/3$ for the
-exhibited decoders. Test arbitrary references and hidden loss location.
+exhibited decoders. [Arbitrary finite references](proofs/spin-reference.md)
+preserve the sharp fidelity guarantee. The optimal binary probability
+gap is $(2-\sqrt3)/4$ and the optimal full diamond norm in the dual
+formulation is $(2-\sqrt3)/2$. Test the written fixed-encoder calculation
+for an undisclosed site with cyclic survivor order. Formalize the
+rephasing argument that restores all three optima in this convention.
+Compare increasing order and arbitrary encoders.
 
 For 9 and 8, [four disk words](proofs/cubic-torus.md) at seven above
 $1.623576155884372$ realize the torus rotation $(a,a^2)$ on arbitrarily
@@ -242,11 +260,19 @@ with [intermediate resolution](proofs/rim-scale.md). On an installed
 table of $2m$ distinct rows, strictly positive row weights giving
 equal column means after a fixed mask characterize mechanical
 sampling with independent phases. Pair reversals alone fail at
-twelve rows. On the smooth two-sided rim at common order
+twelve rows. With a reduced rational slope $p/q$ between zero and
+one, [positive integer sector lengths](proofs/arc-grid.md) must
+sum to $q$, with column sums $p$. The minimum span of the two
+taps for a square is $n$ at $2/(2n+1)$ for $n\ge2$, with
+independent phases. Test the span under a fixed phase order.
+
+On the smooth two-sided rim at common order
 $n>0$ with $0<h\le10^{-4}$ the
 strict count at $3h/4$ for $m>0$ known times in $c$ runs is
-$8^c7^{m-c}$. At $h/8$ it is $2^c9^m$. Test unknown omissions,
-the sharp scale endpoints and finite tap budgets. The [independent
+$8^c7^{m-c}$. At $h/8$ it is $2^c9^m$. With one [unknown deletion](proofs/rim-deletion.md)
+from $m+1$ consecutive observations the corresponding maxima have
+order $7^m/(m+1)$ and $9^m/(m+1)$. Test two omissions and
+the sharp scale endpoints. The [independent
 tests](proofs/referee-report-arc-rim.md) separate phase ordering,
 prescribed slope and sensitivity to the incoming turn.
 

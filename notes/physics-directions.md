@@ -74,6 +74,15 @@ radius, edge multiplicities and least strict cost on a specified word ball.
 Test whether the rule selects between overlapping A and B while rejecting
 the unmatched fan X.
 
+For an infinite orbit strictly above onset, any open ball about
+zero still has [unbounded affine capacity](proofs/censored-sweep.md)
+after removing a set whose closure has empty interior. Yet one
+infinite line section in that crop realizes both golden and integer
+displacements from one anchor and cannot carry even a qubit.
+The deletion test applies to the endpoints. Can one also protect
+the intermediate sites? How many points off the line are enough
+to restore capacity at a fixed dimension?
+
 At $5/2$ even [adaptive finite disk queries](proofs/walls-edge-transcripts.md)
 accept unused pairs whenever they accept a sufficiently contracted
 side of the tested rhomb. Keep the shared displacement and transport
@@ -129,8 +138,14 @@ table the [exact test](proofs/arc-test.md) is to choose fixed column
 polarities and assign every row positive weight so the column means
 agree. The phases may vary by row. A twelve-row table passes every
 two-column reversal test yet fails this criterion under every mask.
-For a prescribed rational slope, test integer weights with total
-equal to its reduced denominator.
+At a [prescribed reduced slope](proofs/arc-grid.md) $p/q$ between
+zero and one, the weights must be positive integers of sum $q$,
+with each masked column totalling $p$. This suffices on an
+installed table. With independent phases the least span of the
+taps is $q$ minus the largest cyclic gap attainable among
+realizing tap residues. Even for the same two sensors, the four
+binary rows at slope $2/(2n+1)$ require span $n$ for every
+$n\ge2$. Test an ordered phase constraint with a fixed seam.
 
 The [finite orbit](proofs/finite-switch.md) at $\sqrt{6-\sqrt5}$
 already supports the [two four-bit experiments](proofs/switch-plate.md).
@@ -228,8 +243,13 @@ whose position is disclosed. The [same six words](../scripts/SpinFlip.lean)
 are exactly the partition choices in a fivefold cut experiment.
 The encoder amplitudes and recovery operations are supplied separately.
 Every optimal encoder leaks the same squared matrix discrepancy $1/6$
-at each bit. Test input fidelity, including arbitrary reference systems,
-and determine which encoders attain equality.
+at each bit. With [any finite reference](proofs/spin-reference.md)
+the optimal worst-input overlap stays $(2+\sqrt3)/4$. One decoder per
+loss simultaneously minimizes the worst probability gap at $(2-\sqrt3)/4$
+and the full diamond norm at $(2-\sqrt3)/2$. Which encoders attain
+equality? If the receiver loses the site label, test the written
+argument that a change of phases restores all three optima in cyclic
+order. Can the same guarantees hold with survivors in increasing order?
 
 For [consecutive returns](proofs/factor-quantitative.md), the
 [golden construction](proofs/golden-leak.md) matches the inverse-square
@@ -341,9 +361,16 @@ the rate is $\log9$. At [intermediate resolution](proofs/rim-scale.md)
 $0.73h\le\varepsilon\le0.76h$ and $0<h\le10^{-4}$, the sign and
 both large-stay flags are readable. With $m>0$ observations in $c$
 known runs, the maximum strictly separated family has size
-$8^c7^{m-c}$. The consecutive growth rate is $\log7$. Test other
-tolerances, unlocated omissions and perturbed profiles before
-extrapolating beyond this layer.
+$8^c7^{m-c}$. The consecutive growth rate is $\log7$.
+
+If one of $m+1$ consecutive observations [disappears](proofs/rim-deletion.md)
+and its position is unknown, the maximum separated family has
+order $7^m/(m+1)$ at this intermediate tolerance and $9^m/(m+1)$
+when $134h^2<\varepsilon<h/4$ and $0<h\le10^{-2}$. Different
+records may lose different observations. For two original observations
+the exact maxima are eight and fourteen respectively. Test two
+unknown deletions and perturbed profiles before extrapolating
+beyond this layer.
 
 ## 9. What would certify the first radius?
 
@@ -353,8 +380,13 @@ $R_{2,n}=R_{n,2}=2R_{n,n}$. The sign of an unfolded point selects
 which of the two equal disks supplies the next rotation. A change of
 sign costs a half turn. At radii $h\ge0$ for the half turn and $2s$
 for the other turn, $4s^2\le h^2+4$ suffices for every switch in
-the overlap. Test the smaller central window below this bound and
-measure the number of switches needed for a finite certificate.
+the overlap. For $n\ge5$ the [closed window](proofs/half-window.md)
+$h\le2\sin(2\pi/n)$ gives a uniform bound of $n(1+32n^2)$ points
+per orbit even if the other radius is arbitrarily large. Finiteness
+holds through a strictly larger window, of unspecified width.
+Test the polygon of conjugate half turns when the larger disk
+contains all the smaller disks. Does that action determine the
+optimum half-turn radius when the other radius is free?
 
 At seven the [centered certificate](proofs/physics-seven.md) gives an
 upper bound. Seek three contacts on an infinite orbit at the actual
