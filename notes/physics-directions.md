@@ -124,9 +124,13 @@ same sets of $2m$ distinct readings once the sensor order can vary.
 A [prefix with one free bit](proofs/star-table.md) tests the limits
 of this equivalence. It occurs at arbitrary width in both experiments.
 A fixed list of taps on a mechanical sequence can supply its entire
-table only through width three. Test a criterion using positive weights
-on all the rows and equal occurrence probabilities for all columns
-after choosing the polarities.
+table only through width three. More generally, for a full installed
+table the [exact test](proofs/arc-test.md) is to choose fixed column
+polarities and assign every row positive weight so the column means
+agree. The phases may vary by row. A twelve-row table passes every
+two-column reversal test yet fails this criterion under every mask.
+For a prescribed rational slope, test integer weights with total
+equal to its reduced denominator.
 
 The [finite orbit](proofs/finite-switch.md) at $\sqrt{6-\sqrt5}$
 already supports the [two four-bit experiments](proofs/switch-plate.md).
@@ -205,6 +209,15 @@ bound. Test logical coherences as well as basis probabilities. Copying
 [one occupation bit](proofs/physics-site-decoder.md) and tracing out a
 region define different channels. Report [hit probability alongside
 conditional confidence](proofs/physics-lens-projector.md).
+
+At three physical qubits the [sharp Bell overlap](proofs/spin-flip.md)
+for one encoded qubit is $(2+\sqrt3)/4$ against the worst single loss
+whose position is disclosed. The [same six words](../scripts/SpinFlip.lean)
+are exactly the partition choices in a fivefold cut experiment.
+The encoder amplitudes and recovery operations are supplied separately.
+Every optimal encoder leaks the same squared matrix discrepancy $1/6$
+at each bit. Test input fidelity, including arbitrary reference systems,
+and determine which encoders attain equality.
 
 For [consecutive returns](proofs/factor-quantitative.md), the
 [golden construction](proofs/golden-leak.md) matches the inverse-square
@@ -299,10 +312,13 @@ word and $9^m+1$ points fixed by the $m$th iterate for $m>0$. At [fixed resoluti
 $0<\varepsilon\le7/10$ and sufficiently small $h$, only the signs
 remain distinguishable. The growth rate is $\log2$. At resolution
 $ch$ for fixed $0<c\le1/8$, both incident marks are resolved and
-the rate is $\log9$. Test whether intermediate resolution detects
-only the sign and which incident edges have the larger absolute
-scaled radius offset. Compare perturbed profiles before extrapolating
-the entropy beyond this layer.
+the rate is $\log9$. At [intermediate resolution](proofs/rim-scale.md)
+$0.73h\le\varepsilon\le0.76h$ and $0<h\le10^{-4}$, the sign and
+both large-stay flags are readable. With $m>0$ observations in $c$
+known runs, the maximum strictly separated family has size
+$8^c7^{m-c}$. The consecutive growth rate is $\log7$. Test other
+tolerances, unlocated omissions and perturbed profiles before
+extrapolating beyond this layer.
 
 ## 9. What would certify the first radius?
 
@@ -323,9 +339,18 @@ returns. On a single [sevenfold segment](proofs/cubic-itinerary.md)
 above $1.623576155884372$, four words support both ordinary
 two-word motion and a path whose jumps on every infinite subsequence
 of marks have rational rank three. The latter chooses one slope at
-the square steps and the other elsewhere. Seek a deterministic return
-rule with the same obstruction. Test whether positive scale and a
-bounded word list persist at onset.
+the square steps and the other elsewhere. In the same radius range,
+[four words on a planar tile](proofs/cubic-torus.md) give the
+deterministic rule $(x,y)\mapsto(x+a,y+a^2)$ modulo one, for any
+irrational $a\in(0,1)$ in the real cubic field of order seven.
+At each point just one of the four words ends in the half-open tile.
+Checking only the endpoint of two words [can miss the first
+choice](proofs/referee-report-cubic-torus.md). The exchange marks
+are dense up to the edges and every infinite subsequence
+has [rational jump rank three](proofs/cubic-torus-rank.md). For
+$\varphi(n)=6$, if onset is nonalgebraic, each infinite critical seed
+supports the segment or the tile construction in every enlargement.
+Test whether positive scale and a bounded word list persist at onset.
 
 For a proposed menu fix the slope and chord vector. Bound the minimum
 over bases from below, testing both closed phase intervals. A minimum
@@ -407,9 +432,11 @@ the qubit construction. For $m\ge6$ the [maximum over all switch
 orders](proofs/switch-code.md) is $\lfloor m/2\rfloor$, allowing
 repeated rows, fixed bits and arbitrary complex amplitudes. At six
 sites a second order attains three on a different table. Classify
-all maximizing orders. Test the three-site obstruction using the
-spin flip and quantify approximate recovery there. Specify site
-order and metric before transferring a connected-loss guarantee
+all maximizing orders. At three sites [the six-row code](proofs/spin-flip-example.md)
+achieves optimal Bell overlap even among unrestricted isometric
+encoders. The [corrected channel](proofs/referee-report-spin-flip.md)
+is depolarizing for the exhibited decoders. Specify site order and
+metric before transferring a connected-loss guarantee
 between a temporal observation and a spatial crop.
 
 **Geometric bound.** Fix the internal addresses and a common radius

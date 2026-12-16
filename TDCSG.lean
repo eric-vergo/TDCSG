@@ -43,6 +43,7 @@ public import TDCSG.CriticalRadius.CrossingHeightPair
 public import TDCSG.CriticalRadius.CubicItinerary
 public import TDCSG.CriticalRadius.CubicRankCritical
 public import TDCSG.CriticalRadius.CubicRankExample
+public import TDCSG.CriticalRadius.CubicTorus
 public import TDCSG.CriticalRadius.CutPath
 public import TDCSG.CriticalRadius.CutWindow
 public import TDCSG.CriticalRadius.CyclotomicModel

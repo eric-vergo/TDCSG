@@ -169,6 +169,41 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 4 and 11, one logical qubit encoded in three physical qubits has
+optimal worst-site [Bell overlap](proofs/spin-flip.md) $(2+\sqrt3)/4$
+when the lost site is known. The [six-word construction](proofs/spin-flip-example.md)
+attains it at every site. Every optimizer has leakage $1/6$ at each
+site in the squared matrix test. Exact recovery on any switch table
+requires $m\ge2k$ for all logical dimensions $k\ge2$. The [independent
+matrix-unit calculation](proofs/referee-report-spin-flip.md) gives
+the depolarizing channel with multiplier $(1+\sqrt3)/3$ for the
+exhibited decoders. Test arbitrary references and hidden loss location.
+
+For 9 and 8, [four disk words](proofs/cubic-torus.md) at seven above
+$1.623576155884372$ realize the torus rotation $(a,a^2)$ on arbitrarily
+small tiles at zero for every irrational $a\in(0,1)$ in $\mathbb Q(\zeta_7)$.
+The forward marks are dense up to the four edges. On [every infinite
+subsequence](proofs/cubic-torus-rank.md) their jumps have rational
+rank three. For $\varphi(n)=6$, nonalgebraicity of the first radius
+forces a segment itinerary or a planar exchange above onset at each
+infinite critical seed. Test whether the finite word menu can persist
+as the enlargement tends to zero. The [seam test](proofs/referee-report-cubic-torus.md)
+finds two legal two-word routes with distinct intermediate endpoints
+and the same final point. A subsequence converging to the omitted
+corner still has rank three.
+
+For 2 and 8 compare the [mechanical test](proofs/arc-test.md)
+with [intermediate resolution](proofs/rim-scale.md). On an installed
+table of $2m$ distinct rows, strictly positive row weights giving
+equal column means after a fixed mask characterize mechanical
+sampling with independent phases. Pair reversals alone fail at
+twelve rows. On the smooth two-sided rim with $0<h\le10^{-4}$ the
+strict count at $3h/4$ for $m>0$ known times in $c$ runs is
+$8^c7^{m-c}$. At $h/8$ it is $2^c9^m$. Test unknown omissions,
+the sharp scale endpoints and finite tap budgets. The [independent
+tests](proofs/referee-report-arc-rim.md) separate phase ordering,
+prescribed slope and sensitivity to the incoming turn.
+
 For 7 and 10 compare [sharp peak stability](proofs/triangle-filter.md)
 with [exact sample recovery](proofs/sample-distance.md). For three fixed
 magnitudes forming a strict triangle the sharp residual exponent at

@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.Tiling.ArcTest
 public import TDCSG.Tiling.CirclePatterns
 public import TDCSG.Tiling.Distance
 public import TDCSG.Tiling.DistanceRecovery
