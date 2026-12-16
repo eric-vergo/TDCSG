@@ -769,6 +769,14 @@ are fatal. These [tests](../scripts/PatternCapacity.lean) use the
 column order of $B$. Transferring a claim about physical adjacency
 requires the actual geometry of those sites.
 
+The [paired diagram](proofs/capacity-plate.md) uses one legal path
+of 32 returns. At a spacing of five returns the ten rows all occur,
+including the four words carrying the qubit. When 0 and 1 are erased
+the two basis inputs leave identical states on the lost sites.
+The equal superpositions with opposite signs give off-diagonal
+entries $1/2$ and $-1/2$ there. Losing sites 0 and 2 exposes a
+different observable, the parity of the erased bits.
+
 [The quantitative obstruction](proofs/factor-quantitative.md) also
 applies to approximate recovery of contiguous records. In the span of
 any two distinct logical columns, some orthonormal pair differs in the

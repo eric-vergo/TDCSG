@@ -169,6 +169,12 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 2, 3, 4 and 11 compare [four realizations of the table](proofs/cut-synthesis.md),
+[rank guarantees](proofs/cut-synthesis-rank.md) and the [five-site
+experiment](proofs/capacity-plate.md). Check the allowed partitions
+and the input dictionary before transferring a bound. The [independent
+tests](proofs/referee-report-cut-synthesis.md) include the paired figure.
+
 For 1 and 4 use the [record checks](proofs/referee-report-records.md).
 The [arrival probes](proofs/swap-transcript.md) can return every point
 to its starting site after learning which candidate was presented.

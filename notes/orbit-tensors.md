@@ -166,6 +166,38 @@ bits attain it. This illustrates how the worst-case rank can miss
 information carried by the sequence. The statement concerns only
 this expansion and these labelled partitions.
 
+## Reversing the two sides locally
+
+Suppose that at each copy the observer may exchange the two sides
+of either designated partition. The same affine line still acts on
+every copy. For every $m>0$ there is a placement of $4m$ distinct
+sites in one fivefold necklace orbit where the attainable partition
+words are exactly the $2m$ rows
+$$
+B(i,j)=[j<i\le j+m], \qquad 0\le i<2m,\quad 0\le j<m.
+$$
+All rows have strict witnesses. The characterization persists on an
+open set of placements. The [geometric construction](proofs/cut-synthesis.md)
+uses ordered directions for the two differences per copy. This
+placement and the prefix placement above are chosen separately.
+
+Reversing sides transposes a single factor's flattening, preserving
+its rank. In this placement a term chosen before the line is known
+can guarantee rank $4^{\lfloor(m-1)/2\rfloor}$, and no term can
+guarantee more. At four copies this gives rank four out of 256.
+The [sharp fraction](proofs/cut-synthesis-rank.md) multiplied by the
+number $2^m$ of terms is $1/4$ for even $m$ and $1/2$ for odd $m$.
+The profile of labelled ranks determines every bit of the term.
+With one reading per row and the labels removed, a term and its
+bitwise complement give the same multiset of ranks. Lines outside
+the two-partition menu are excluded from this guarantee.
+
+The same rows form a [quantum code dictionary](proofs/pattern-capacity.md).
+For any placement the term indexed by $v$ attains rank one on some
+admissible line exactly when the word $v$ is realizable. This
+[rank test](../scripts/CutReview.lean) checks the support of the
+encoder. Recovery after erasure also depends on its amplitudes.
+
 ## Further questions
 
 - Relate the cut ranks of word balls to the lengths of crossing edges

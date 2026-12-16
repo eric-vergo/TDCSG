@@ -1,0 +1,331 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1616' height='1012' viewBox='0 0 1616 1012' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Four fivefold patterns and two matched erasure comparisons</title>
+<desc id='desc'>A 32-return path at phase zero supplies the four encoder rows 00000, 11111, 11000 and 00111, drawn as exact fivefold return trajectories with rounded coordinates. In the sampled register erasing sites 2 and 3 or sites 2 and 4 admits recovery. The matched loss of sites 0 and 1 distinguishes the logical plus and minus states. Losing sites 0 and 2 reveals the logical computational basis bit.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.2 Sol -->
+<rect x='0' y='0' width='1616' height='1012' rx='0' fill='#fff' stroke='none'/>
+<rect x='0' y='0' width='718' height='1012' rx='0' fill='#0b1d30' stroke='none'/>
+<text x='42' y='57' fill='#81e4d5' font-size='17' font-weight='700' text-anchor='start' letter-spacing='2'>FIVEFOLD RETURN PATH</text>
+<text x='42' y='109' fill='white' font-size='43' font-weight='700' text-anchor='start' >One path, four patterns</text>
+<text x='42' y='152' fill='#c9dce9' font-size='22' font-weight='400' text-anchor='start' >Phase zero · 32 returns · taps +0, +5, +10, +15, +20</text>
+<text x='194' y='202' fill='white' font-size='24' font-weight='700' text-anchor='middle' >Logical |0⟩</text>
+<text x='524' y='202' fill='white' font-size='24' font-weight='700' text-anchor='middle' >Logical |1⟩</text>
+<rect x='42' y='220' width='304' height='298' rx='10' fill='#10263c' stroke='#29455b'/>
+<text x='59' y='251' fill='#c9dce9' font-size='19' font-weight='700' text-anchor='start' >Start 0</text>
+<text x='329' y='251' fill='#c9dce9' font-size='18' font-weight='400' text-anchor='end' >Row 0</text>
+<path d='M136.980267 382.526834L251.019733 345.473166' fill='none' stroke='#a1b4c4' stroke-width='1' stroke-dasharray='3 4'/>
+<path d='M139 364h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<path d='M241 364h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<polyline points='136.980267,382.526834 158.759867,375.450213 158.759867,352.549787 207.460533,442.480930 237.559200,326.946331 207.460533,359.626408' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='136.980267' cy='382.526834' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='158.759867' cy='375.450213' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='158.759867' cy='352.549787' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='207.460533' cy='442.480930' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='237.559200' cy='326.946331' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='207.460533' cy='359.626408' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='147.263199,379.185707 158.759867,364.638099 148.476934,349.208659 201.105331,451.228115 243.914402,335.693516 217.743465,356.285280' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='147.263199' cy='379.185707' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='158.759867' cy='364.638099' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='148.476934' cy='349.208659' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='201.105331' cy='451.228115' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='243.914402' cy='335.693516' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='217.743465' cy='356.285280' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='157.546131,375.844580 158.759867,353.825984 138.194002,345.867532 194.750130,459.975300 250.269604,344.440700 228.026398,352.944153' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='157.546131' cy='375.844580' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='158.759867' cy='353.825984' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='138.194002' cy='345.867532' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='194.750130' cy='459.975300' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='250.269604' cy='344.440700' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='228.026398' cy='352.944153' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='167.829064,372.503453 142.585338,390.241554 188.394928,274.706955 241.950537,379.580074 229.240133,365.914296 238.309330,349.603026' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='167.829064' cy='372.503453' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='142.585338' cy='390.241554' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='188.394928' cy='274.706955' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='241.950537' cy='379.580074' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='229.240133' cy='365.914296' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='238.309330' cy='349.603026' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='178.111996,369.162325 148.940540,398.988739 182.039726,283.454140 231.667604,376.238947 229.240133,355.102181 248.592262,346.261899' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='178.111996' cy='369.162325' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='148.940540' cy='398.988739' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='182.039726' cy='283.454140' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='231.667604' cy='376.238947' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='229.240133' cy='355.102181' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='248.592262' cy='346.261899' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<path d='M59 471h270' fill='none' stroke='#35516a' stroke-width='1' />
+<text x='77' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='135' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='193' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='251' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='309' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<rect x='372' y='220' width='304' height='298' rx='10' fill='#10263c' stroke='#29455b'/>
+<text x='389' y='251' fill='#c9dce9' font-size='19' font-weight='700' text-anchor='start' >Start 3</text>
+<text x='659' y='251' fill='#c9dce9' font-size='18' font-weight='400' text-anchor='end' >Row 2</text>
+<path d='M466.980267 382.526834L581.019733 345.473166' fill='none' stroke='#a1b4c4' stroke-width='1' stroke-dasharray='3 4'/>
+<path d='M469 364h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<path d='M571 364h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<polyline points='564.381599,350.879223 513.717068,446.854523 477.263199,331.319923 505.398001,357.955844 547.743465,428.327688 557.276268,312.793089 520.822399,365.032465' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='564.381599' cy='350.879223' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='513.717068' cy='446.854523' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='477.263199' cy='331.319923' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='505.398001' cy='357.955844' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='547.743465' cy='428.327688' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='557.276268' cy='312.793089' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='520.822399' cy='365.032465' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='574.664532,347.538096 520.072269,455.601707 470.907997,340.067108 495.115068,354.614717 541.388264,437.074873 563.631470,321.540274 531.105331,361.691338' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='574.664532' cy='347.538096' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='520.072269' cy='455.601707' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='470.907997' cy='340.067108' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='495.115068' cy='354.614717' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='541.388264' cy='437.074873' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='563.631470' cy='321.540274' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='531.105331' cy='361.691338' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='470.907997,381.250637 488.759867,371.320353 484.832136,351.273590 535.033062,445.822057 569.986671,330.287458 541.388264,358.350211' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='470.907997' cy='381.250637' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='488.759867' cy='371.320353' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='484.832136' cy='351.273590' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='535.033062' cy='445.822057' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='569.986671' cy='330.287458' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='541.388264' cy='358.350211' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='481.190930,377.909510 488.759867,360.508238 474.549204,347.932462 528.677860,454.569242 576.341873,339.034643 551.671196,355.009083' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='481.190930' cy='377.909510' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='488.759867' cy='360.508238' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='474.549204' cy='347.932462' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='528.677860' cy='454.569242' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='576.341873' cy='339.034643' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='551.671196' cy='355.009083' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='491.473862,374.568383 468.657608,384.835497 522.322659,269.300897 578.305738,381.645004 559.240133,372.596550 561.954128,351.667956' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='491.473862' cy='374.568383' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='468.657608' cy='384.835497' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='522.322659' cy='269.300897' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='578.305738' cy='381.645004' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='559.240133' cy='372.596550' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='561.954128' cy='351.667956' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<path d='M389 471h270' fill='none' stroke='#35516a' stroke-width='1' />
+<text x='407' y='502' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='465' y='502' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='523' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='581' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='639' y='502' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='194' y='548' fill='#c9dce9' font-size='26' font-weight='400' text-anchor='middle' >+</text>
+<text x='524' y='548' fill='#c9dce9' font-size='26' font-weight='400' text-anchor='middle' >+</text>
+<rect x='42' y='564' width='304' height='298' rx='10' fill='#10263c' stroke='#29455b'/>
+<text x='59' y='595' fill='#c9dce9' font-size='19' font-weight='700' text-anchor='start' >Start 1</text>
+<text x='329' y='595' fill='#c9dce9' font-size='18' font-weight='400' text-anchor='end' >Row 5</text>
+<path d='M136.980267 726.526834L251.019733 689.473166' fill='none' stroke='#a1b4c4' stroke-width='1' stroke-dasharray='3 4'/>
+<path d='M139 708h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<path d='M241 708h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<polyline points='207.460533,703.626408 167.078934,767.954096 163.901333,652.419497 202.319067,710.703029 234.381599,749.427261 210.638134,633.892662 163.901333,717.779650' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='207.460533' cy='703.626408' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='167.078934' cy='767.954096' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='163.901333' cy='652.419497' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='202.319067' cy='710.703029' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='234.381599' cy='749.427261' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='210.638134' cy='633.892662' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='163.901333' cy='717.779650' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='217.743465,700.285280 173.434135,776.701280 157.546131,661.166681 192.036135,707.361901 228.026398,758.174446 216.993336,642.639847 174.184265,714.438523' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='217.743465' cy='700.285280' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='173.434135' cy='776.701280' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='157.546131' cy='661.166681' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='192.036135' cy='707.361901' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='228.026398' cy='758.174446' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='216.993336' cy='642.639847' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='174.184265' cy='714.438523' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='228.026398,696.944153 179.789337,785.448465 151.190930,669.913866 181.753202,704.020774 221.671196,766.921631 223.348537,651.387032 184.467197,711.097395' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='228.026398' cy='696.944153' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='179.789337' cy='785.448465' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='151.190930' cy='669.913866' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='181.753202' cy='704.020774' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='221.671196' cy='766.921631' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='223.348537' cy='651.387032' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='184.467197' cy='711.097395' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='238.309330,693.603026 186.144539,794.195650 144.835728,678.661051 171.470270,700.679647 215.315994,775.668815 229.703739,660.134216 194.750130,707.756268' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='238.309330' cy='693.603026' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='186.144539' cy='794.195650' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='144.835728' cy='678.661051' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='171.470270' cy='700.679647' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='215.315994' cy='775.668815' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='229.703739' cy='660.134216' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='194.750130' cy='707.756268' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='248.592262,690.261899 192.499740,802.942834 138.480526,687.408235 161.187338,697.338520 208.960793,784.416000 236.058941,668.881401 205.033062,704.415141' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='248.592262' cy='690.261899' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='192.499740' cy='802.942834' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='138.480526' cy='687.408235' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='161.187338' cy='697.338520' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='208.960793' cy='784.416000' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='236.058941' cy='668.881401' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='205.033062' cy='704.415141' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<path d='M59 815h270' fill='none' stroke='#35516a' stroke-width='1' />
+<text x='77' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='135' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='193' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='251' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='309' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<rect x='372' y='564' width='304' height='298' rx='10' fill='#10263c' stroke='#29455b'/>
+<text x='389' y='595' fill='#c9dce9' font-size='19' font-weight='700' text-anchor='start' >Start 2</text>
+<text x='659' y='595' fill='#c9dce9' font-size='18' font-weight='400' text-anchor='end' >Row 7</text>
+<path d='M466.980267 726.526834L581.019733 689.473166' fill='none' stroke='#a1b4c4' stroke-width='1' stroke-dasharray='3 4'/>
+<path d='M469 708h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<path d='M571 708h8m-4 -4v8' fill='none' stroke='#70869b' stroke-width='1' />
+<polyline points='493.901333,717.779650 470.157867,730.900427 520.822399,615.365828 575.878267,724.856271 559.240133,714.044156 564.381599,694.879223' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='493.901333' cy='717.779650' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='470.157867' cy='730.900427' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='520.822399' cy='615.365828' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='575.878267' cy='724.856271' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='559.240133' cy='714.044156' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='564.381599' cy='694.879223' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='504.184265,714.438523 476.513069,739.647611 514.467197,624.113012 565.595335,721.515144 559.240133,703.232041 574.664532,691.538096' fill='none' stroke='#ffd18b' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='504.184265' cy='714.438523' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='476.513069' cy='739.647611' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='514.467197' cy='624.113012' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='565.595335' cy='721.515144' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='559.240133' cy='703.232041' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='574.664532' cy='691.538096' r='2.400000' fill='#ffd18b' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='514.467197,711.097395 482.868271,748.394796 508.111996,632.860197 555.312403,718.174016 578.592262,729.867962 526.427471,614.333363 470.907997,725.250637' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='514.467197' cy='711.097395' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='482.868271' cy='748.394796' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='508.111996' cy='632.860197' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='555.312403' cy='718.174016' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='578.592262' cy='729.867962' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='526.427471' cy='614.333363' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='470.907997' cy='725.250637' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='524.750130,707.756268 489.223472,757.141981 501.756794,641.607382 545.029470,714.832889 572.237061,738.615146 532.782673,623.080547 481.190930,721.909510' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='524.750130' cy='707.756268' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='489.223472' cy='757.141981' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='501.756794' cy='641.607382' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='545.029470' cy='714.832889' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='572.237061' cy='738.615146' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='532.782673' cy='623.080547' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='481.190930' cy='721.909510' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<polyline points='535.033062,704.415141 495.578674,765.889166 495.401592,650.354566 534.746538,711.491762 565.881859,747.362331 539.137874,631.827732 491.473862,718.568383' fill='none' stroke='#81e4d5' stroke-width='1.8' stroke-linejoin='round' stroke-opacity='.62'/>
+<circle cx='535.033062' cy='704.415141' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='495.578674' cy='765.889166' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='495.401592' cy='650.354566' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='534.746538' cy='711.491762' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='565.881859' cy='747.362331' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='539.137874' cy='631.827732' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<circle cx='491.473862' cy='718.568383' r='2.400000' fill='#81e4d5' stroke='#0b1d30' stroke-width='0.550000'/>
+<path d='M389 815h270' fill='none' stroke='#35516a' stroke-width='1' />
+<text x='407' y='846' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='465' y='846' fill='#ffd18b' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>0</text>
+<text x='523' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='581' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<text x='639' y='846' fill='#81e4d5' font-size='22' font-weight='700' text-anchor='middle' font-family='Menlo,DejaVu Sans Mono,monospace'>1</text>
+<circle cx='48.000000' cy='901.000000' r='5.000000' fill='#ffd18b' stroke='none' stroke-width='1.000000'/>
+<text x='63' y='908' fill='#c9dce9' font-size='19' font-weight='400' text-anchor='start' >0 · five-turn return</text>
+<circle cx='352.000000' cy='901.000000' r='5.000000' fill='#81e4d5' stroke='none' stroke-width='1.000000'/>
+<text x='367' y='908' fill='#c9dce9' font-size='19' font-weight='400' text-anchor='start' >1 · six-turn return</text>
+<text x='42' y='945' fill='#c9dce9' font-size='21' font-weight='400' text-anchor='start' >Each column is a coherent pair with amplitudes 1/√2.</text>
+<text x='42' y='976' fill='#c9dce9' font-size='19' font-weight='400' text-anchor='start' >Lines join turn endpoints. Crosses mark disk centres.</text>
+<text x='762' y='57' fill='#00675d' font-size='17' font-weight='700' text-anchor='start' letter-spacing='2'>EXACT RECOVERY</text>
+<text x='762' y='109' fill='#182c40' font-size='43' font-weight='700' text-anchor='start' >Equal gaps, different erasures</text>
+<text x='762' y='152' fill='#475d72' font-size='22' font-weight='400' text-anchor='start' >On these ten rows, one qubit is optimal for known single-site losses.</text>
+<rect x='762' y='173' width='18' height='17' rx='4' fill='#e9edf5' stroke='none'/>
+<text x='789' y='187' fill='#475d72' font-size='17' font-weight='400' text-anchor='start' >Block {0, 1}</text>
+<rect x='928' y='173' width='18' height='17' rx='4' fill='#e3f0ed' stroke='none'/>
+<text x='955' y='187' fill='#475d72' font-size='17' font-weight='400' text-anchor='start' >Block {2, 3, 4}</text>
+<circle cx='1131.000000' cy='180.000000' r='8.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='1147' y='187' fill='#475d72' font-size='17' font-weight='400' text-anchor='start' >Erased site</text>
+<text x='762' y='233' fill='#182c40' font-size='18' font-weight='700' text-anchor='start' letter-spacing='1.05'>GAP 1  ·  ADJACENT IN REGISTER</text>
+<rect x='762' y='247' width='397' height='268' rx='10' fill='#f6faf9' stroke='#d1dce4'/>
+<rect x='776' y='269' width='74' height='30' rx='6' fill='#e9edf5' stroke='none'/>
+<rect x='856' y='269' width='114' height='30' rx='6' fill='#e3f0ed' stroke='none'/>
+<text x='793' y='289' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >0</text>
+<text x='833' y='289' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >1</text>
+<circle cx='873.000000' cy='284.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='873' y='289' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >2</text>
+<circle cx='913.000000' cy='284.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='913' y='289' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >3</text>
+<text x='953' y='289' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >4</text>
+<text x='1141' y='290' fill='#182c40' font-size='19' font-weight='700' text-anchor='end' >Erase 2, 3</text>
+<text x='779' y='331' fill='#00675d' font-size='18' font-weight='700' text-anchor='start' letter-spacing='1'>RECOVERABLE</text>
+<path d='M778 347h365' fill='none' stroke='#d1dce4' stroke-width='1' />
+<text x='779' y='372' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Input</text>
+<text x='875' y='372' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Erased words</text>
+<text x='1013' y='372' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Survivor words</text>
+<text x='781' y='401' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|0⟩</text>
+<text x='875' y='401' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>00 / 11</text>
+<text x='1013' y='401' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>000 / 111</text>
+<text x='781' y='430' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|1⟩</text>
+<text x='875' y='430' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>00 / 11</text>
+<text x='1013' y='430' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>110 / 001</text>
+<text x='779' y='469' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >Every survivor word is distinct.</text>
+<text x='779' y='494' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >The erased state is identical for all inputs.</text>
+<rect x='1177' y='247' width='397' height='268' rx='10' fill='#fdf9f7' stroke='#d1dce4'/>
+<rect x='1191' y='269' width='74' height='30' rx='6' fill='#e9edf5' stroke='none'/>
+<rect x='1271' y='269' width='114' height='30' rx='6' fill='#e3f0ed' stroke='none'/>
+<circle cx='1208.000000' cy='284.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='1208' y='289' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >0</text>
+<circle cx='1248.000000' cy='284.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='1248' y='289' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >1</text>
+<text x='1288' y='289' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >2</text>
+<text x='1328' y='289' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >3</text>
+<text x='1368' y='289' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >4</text>
+<text x='1556' y='290' fill='#182c40' font-size='19' font-weight='700' text-anchor='end' >Erase 0, 1</text>
+<text x='1194' y='331' fill='#9e3f2b' font-size='18' font-weight='700' text-anchor='start' letter-spacing='1'>PHASE LEAK</text>
+<path d='M1193 347h365' fill='none' stroke='#d1dce4' stroke-width='1' />
+<text x='1194' y='372' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Input</text>
+<text x='1290' y='372' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Erased words</text>
+<text x='1428' y='372' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Survivor words</text>
+<rect x='1420' y='381' width='136' height='57' rx='5' fill='#f2e2da' stroke='none'/>
+<text x='1196' y='401' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|0⟩</text>
+<text x='1290' y='401' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>00 / 11</text>
+<text x='1428' y='401' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>000 / 111</text>
+<text x='1196' y='430' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|1⟩</text>
+<text x='1290' y='430' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>11 / 00</text>
+<text x='1428' y='430' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>000 / 111</text>
+<text x='1194' y='469' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >Same 00/11 probabilities for |0⟩ and |1⟩.</text>
+<text x='1194' y='494' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >The lost qubits distinguish |+⟩ from |−⟩.</text>
+<text x='762' y='557' fill='#182c40' font-size='18' font-weight='700' text-anchor='start' letter-spacing='1.05'>GAP 2  ·  SEPARATED IN REGISTER</text>
+<rect x='762' y='571' width='397' height='268' rx='10' fill='#f6faf9' stroke='#d1dce4'/>
+<rect x='776' y='593' width='74' height='30' rx='6' fill='#e9edf5' stroke='none'/>
+<rect x='856' y='593' width='114' height='30' rx='6' fill='#e3f0ed' stroke='none'/>
+<text x='793' y='613' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >0</text>
+<text x='833' y='613' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >1</text>
+<circle cx='873.000000' cy='608.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='873' y='613' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >2</text>
+<text x='913' y='613' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >3</text>
+<circle cx='953.000000' cy='608.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='953' y='613' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >4</text>
+<text x='1141' y='614' fill='#182c40' font-size='19' font-weight='700' text-anchor='end' >Erase 2, 4</text>
+<text x='779' y='655' fill='#00675d' font-size='18' font-weight='700' text-anchor='start' letter-spacing='1'>RECOVERABLE</text>
+<path d='M778 671h365' fill='none' stroke='#d1dce4' stroke-width='1' />
+<text x='779' y='696' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Input</text>
+<text x='875' y='696' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Erased words</text>
+<text x='1013' y='696' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Survivor words</text>
+<text x='781' y='725' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|0⟩</text>
+<text x='875' y='725' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>00 / 11</text>
+<text x='1013' y='725' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>000 / 111</text>
+<text x='781' y='754' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|1⟩</text>
+<text x='875' y='754' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>00 / 11</text>
+<text x='1013' y='754' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>110 / 001</text>
+<text x='779' y='793' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >Every survivor word is distinct.</text>
+<text x='779' y='818' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >The erased state is identical for all inputs.</text>
+<rect x='1177' y='571' width='397' height='268' rx='10' fill='#fdf9f7' stroke='#d1dce4'/>
+<rect x='1191' y='593' width='74' height='30' rx='6' fill='#e9edf5' stroke='none'/>
+<rect x='1271' y='593' width='114' height='30' rx='6' fill='#e3f0ed' stroke='none'/>
+<circle cx='1208.000000' cy='608.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='1208' y='613' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >0</text>
+<text x='1248' y='613' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >1</text>
+<circle cx='1288.000000' cy='608.000000' r='12.000000' fill='#9e3f2b' stroke='none' stroke-width='1.000000'/>
+<text x='1288' y='613' fill='#fff' font-size='16' font-weight='700' text-anchor='middle' >2</text>
+<text x='1328' y='613' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >3</text>
+<text x='1368' y='613' fill='#182c40' font-size='16' font-weight='700' text-anchor='middle' >4</text>
+<text x='1556' y='614' fill='#182c40' font-size='19' font-weight='700' text-anchor='end' >Erase 0, 2</text>
+<text x='1194' y='655' fill='#9e3f2b' font-size='18' font-weight='700' text-anchor='start' letter-spacing='1'>LOGICAL BASIS LEAK</text>
+<path d='M1193 671h365' fill='none' stroke='#d1dce4' stroke-width='1' />
+<text x='1194' y='696' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Input</text>
+<text x='1290' y='696' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Erased words</text>
+<text x='1428' y='696' fill='#475d72' font-size='17' font-weight='700' text-anchor='start' >Survivor words</text>
+<rect x='1282' y='705' width='105' height='57' rx='5' fill='#f2e2da' stroke='none'/>
+<text x='1196' y='725' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|0⟩</text>
+<text x='1290' y='725' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>00 / 11</text>
+<text x='1428' y='725' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>000 / 111</text>
+<text x='1196' y='754' fill='#182c40' font-size='20' font-weight='700' text-anchor='start' >|1⟩</text>
+<text x='1290' y='754' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>10 / 01</text>
+<text x='1428' y='754' fill='#182c40' font-size='19' font-weight='600' text-anchor='start' font-family='Menlo,DejaVu Sans Mono,monospace'>100 / 011</text>
+<text x='1194' y='793' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >The lost bits agree for |0⟩ and differ for |1⟩.</text>
+<text x='1194' y='818' fill='#182c40' font-size='17' font-weight='400' text-anchor='start' >Their parity reveals the logical basis bit.</text>
+<path d='M762 870H1574' fill='none' stroke='#d1dce4' stroke-width='1' />
+<text x='762' y='910' fill='#182c40' font-size='22' font-weight='700' text-anchor='start' >Gap is |j − k| in the sampled register.</text>
+<text x='762' y='945' fill='#475d72' font-size='20' font-weight='400' text-anchor='start' >Register neighbours are successive taps five returns apart.</text>
+<text x='762' y='975' fill='#475d72' font-size='20' font-weight='400' text-anchor='start' >The planar positions on the left use the actual disk coordinates.</text>
+</svg>

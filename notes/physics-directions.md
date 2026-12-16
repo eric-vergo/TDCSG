@@ -156,10 +156,16 @@ fraction depends on whether a line is shared by all copies. For
 [separated sites in a fivefold orbit](proofs/separated-masks.md),
 one arrangement realizes precisely the prefixes among the oriented
 two-choice cuts. Adjacent ranks identify each bit of a labelled term.
-Ask how that conclusion changes if each copy may independently exchange
-the two sides of its partition. Can the [common table](proofs/pattern-synthesis.md)
-be realized with exactly this larger family? Test missing or unlabelled
-cuts independently.
+With sides exchangeable in each copy, [a new placement](proofs/cut-synthesis.md)
+realizes the [common table](proofs/pattern-synthesis.md) exactly.
+The [normalized rank guarantee](proofs/cut-synthesis-rank.md)
+is $1/4$ for even size and $1/2$ for odd size. Can any placement
+give a smaller guarantee within the same menu? Try ordering the
+directions of the two differences per copy and applying
+[balanced interval coloring](https://doi.org/10.4230/LIPIcs.STACS.2011.531)
+to the resulting pairs of sign switches. With one observation per
+row, [forgetting labels](../scripts/CutReview.lean) makes complementary
+terms indistinguishable. Which other ambiguities persist?
 
 ## 4. How does the memory fail?
 
