@@ -26,6 +26,8 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[The same table in three experiments](proofs/pattern-synthesis.md) ·
+[Eight rows on one return path](proofs/sample-plate.md) ·
 [When can disk readings certify a location?](proofs/registration-synthesis.md) ·
 [Which observations preserve the distinction?](proofs/correlation-synthesis.md) ·
 [A rare orbit marker and a narrow area test](proofs/correlation-plates.md) ·
@@ -33,6 +35,8 @@ integers.
 [Simultaneous control by smooth rotations](proofs/smoothing-sigmoid-access.md) ·
 [The cost of a common word](proofs/smoothing-shared-cost.md) ·
 [Reconstruction from noisy fivefold crops](proofs/walls-chart-margin.md) ·
+[Nine reads from 196 installed sites](proofs/adaptive-rows.md) ·
+[A sharp constant for dominant translation masks](proofs/equal-walk.md) ·
 [Stability of weighted translation tests](proofs/walls-mask-power.md) ·
 [Three translations with a dominant weight](proofs/three-translation-bound.md) ·
 [How many records can two disks produce?](proofs/two-disk-patterns.md) ·
@@ -225,6 +229,15 @@ has both vectors in $M$. In particular the ten vectors
 $\pm\zeta^i E\alpha^k$ cannot serve as edges for $k\ge0$.
 [Orbit and scale proof](proofs/physics-single-seed.md) ·
 [Independent review](proofs/referee-report-seed-reference.md)
+
+**What does a near copy cost?** For [one family of translations](proofs/priced-edge.md)
+at $5/2$, put $L$ equal to the larger least distance in letters from
+zero to the two endpoints of the side. If $h$ preserves the geometric
+clearances, $550(L+N+1)^2|h|<1$ suffices to preserve every record
+through depth $N$. Along the golden shifts indexed by $j$ the displaced
+endpoints cost at least $2\varphi^j-L$ letters to reach. A fixed bound
+on arrival cost thus excludes these competitors for large $j$. Whether
+it excludes all false positives is open.
 
 **Can the first visit identify an edge?** In a neighbourhood of a
 fivefold seed with forty strict orbit points at its threshold, one
@@ -693,11 +706,53 @@ offsets relative to return 0, 1, 2 or 3. Any known single erasure is
 correctable.
 Losing the first two sites reveals the logical bit through their parity.
 No common sample list at one slope gives distance above two. Three
-sites have at most six phase thresholds and the origin, fewer than
-the eight readings required by the [support theorem](proofs/support-menu.md).
+sites give at most [six distinct readings](proofs/pattern-synthesis.md),
+fewer than the eight required by the [support theorem](proofs/support-menu.md).
 The same four complete records occur at the periodic slope $8/13$.
 This comparison isolates the effect of choosing the registers. It
 does not supply coherent preparation from disk rotations.
+
+![Sixteen returns give eight binary rows. Four installed sites and an adaptive three-read tree distinguish them. The four even rows support a qubit.](figures/tiling/sample-table.svg)
+
+In the [eight-row experiment](proofs/sample-plate.md), the four code
+words occupy the even rows. The periodic control agrees on the first
+33 returns from phase zero. Return 34 gives one for the golden slope
+and zero for $8/13$. The tree on the right identifies a classical row.
+Reading out a row of a coherent state would reveal logical information.
+
+[The comparison extends to every size](proofs/pattern-synthesis.md).
+For $m>0$ set $B(i,j)=1$ when $j<i\le j+m$, with $0\le i<2m$
+and $0\le j<m$. No choice of $m$ times on a mechanical word at
+one slope can give more than $2m$ distinct readings as phase varies.
+On the phase-zero golden path, a suitable stride realizes every row
+arbitrarily late. A word of slope $m/(2m+1)$ does the same at stride
+two. This periodic control depends on $m$ and can use different
+starting times. For $m\ge2$, no periodic mechanical word with a
+shorter period realizes the full table at equally spaced taps.
+Here each bit records whether a step crosses an integer. For
+[unrestricted binary sequences](../scripts/PatternReview.lean),
+repeating $m$ zeros followed by $m$ ones already attains the counting
+bound $2m$. With four taps the respective minimum periods are nine
+and eight. The figure uses period thirteen to match even the
+intervening bits over the displayed record.
+
+The spatial realization uses the higher [fivefold necklace
+radius](../TDCSG/Supercritical/Necklace.lean). Fix
+$r\ge 2\sqrt{4-\sqrt5}$ and disclose an excluded set with
+arbitrarily large holes in the internal plane. One can install $m$ surviving chart-zero sites
+whose readings on $2m$ prescribed seed packets give exactly $B$.
+One fixed installation attains the optimal worst-case read count
+$\lceil\log_2(2m)\rceil$. This measures access to binary tests. The
+locations, waiting times and physical preparations are separate costs.
+
+[The quantitative obstruction](proofs/factor-quantitative.md) also
+applies to approximate recovery of contiguous records. In the span of
+any two distinct logical columns, some orthonormal pair differs in the
+probability of a one at one site by at least $2/[n(n+1)]$, where $n$
+is the record length. Erase that site and test entanglement with an
+untouched reference qubit. Every decoder in the finite model fails the
+test with probability at least $1/[n(n+1)]^2$. Both the pair and the
+site are chosen before the decoder.
 
 ### 4.1. A decoder and its two hypotheses
 

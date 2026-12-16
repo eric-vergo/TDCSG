@@ -84,6 +84,13 @@ For a related question about one forward itinerary see
 [Mendes on coding discontinuous maps](https://doi.org/10.3934/dcds.2010.27.369).
 Here a query can start a new signed word at either endpoint.
 
+For a [priced comparison](proofs/priced-edge.md), a route of length
+$L$ from zero and a probe of depth $N$ cannot see perturbations of
+size less than $1/[550(L+N+1)^2]$ at $5/2$. The translated competitors
+eventually exceed any fixed arrival budget. Test a bound growing with
+the cost of the actual side. Match the budget at both endpoints and
+include unused pairs at the same displacement.
+
 For eight and twelve directions use the [finite-window bounds](proofs/physics-lattice.md)
 to identify the orbit lifts and translation ideals. At seven a single
 complex conjugate misses part of the internal space. Supply 11 with the
@@ -91,7 +98,13 @@ legal sites, paths, scale and [exterior controls](review/windows.md#exterior-rot
 
 ## 2. Can visibility be quantified?
 
-In a [392-letter example](proofs/two-disk-patterns.md#a-decoder-that-needs-more-than-ten-sites)
+In [one fivefold chart](proofs/adaptive-rows.md), 392 seed packets
+can be identified on nine reads from 196 sites. Both counts are optimal.
+Bound the crop needed to install these sites. The addresses can depend
+on the disclosed erasure. Test simultaneous robustness to unknown
+registration and bit errors.
+
+In a separate [392-letter example](proofs/two-disk-patterns.md#a-decoder-that-needs-more-than-ten-sites)
 some finite list of tests suffices but ten fixed sites always fail.
 Test adaptive choice against the same code. Count the required bits
 of registration and hold the radius fixed within each sector.
@@ -146,6 +159,14 @@ bound. Test logical coherences as well as basis probabilities. Copying
 region define different channels. Report [hit probability alongside
 conditional confidence](proofs/physics-lens-projector.md).
 
+For [consecutive returns](proofs/factor-quantitative.md), seek sharp
+rates for the observable probability gap and the failure of the
+reference-qubit test. Try slope $2/(4m+1)$ with $4m$ sites. Sort the
+period by phase, drop the last chronological position and place the
+two ones on adjacent positions in the resulting path. Test alternating
+edges with triangular weights in the two logical columns. Separately
+test the golden slope at lengths just below convergent denominators.
+
 At nine sites the [three-class code](proofs/one-chart-code.md) attains
 the support bound. Its 127 correctable sets include some four-site
 losses. Compare a loss of one whole class with a loss of one bit in
@@ -172,11 +193,13 @@ $$
 holds uniformly over $m$ distinct positions and complex weights. For
 [equally spaced positions](review/inversion.md) the sharp power is $m$.
 For [arbitrary masks](proofs/walls-mask-power.md) the known range is
-$m\le p\le 2^{m-1}$. For three taps the [sharp cubic power](proofs/three-translation-bound.md)
-holds when one magnitude is at least the sum of the other two. For
-strict triangles, smaller powers fail uniformly even at $0,1,3$.
-Test equal magnitudes first, then seek a uniform cubic bound as the
-triangle degenerates.
+$m\le p\le 2^{m-1}$. The [cubic bound with sharp constant one](proofs/equal-walk.md)
+holds for any finite mask with one magnitude at least the sum of all
+the others. Three equal magnitudes give a cubic bound with constant
+three, improved to two off an arithmetic progression. Is a quadratic
+bound possible for equal magnitudes? For unequal strict triangles
+[smaller powers fail uniformly](proofs/three-translation-bound.md)
+even at $0,1,3$. Seek a cubic estimate as the triangle degenerates.
 Padding a long progression with zeros makes its length part of the bound.
 Keep the exponent separate from the best constant and distinguish peak
 recovery from recovery in total variation. Compare the [small-value
@@ -206,6 +229,13 @@ For mixing, measure convergence for a specified random walk. The
 [written obstruction](review/dynamics.md#why-strong-mixing-fails)
 rules out strong mixing of the full infinite disk action.
 
+For a second pair with opposite signs, [switching gives logarithmic
+separation cost](proofs/switch-growth.md) on one family of inputs.
+Test the persistence of the expanding direction under changes of
+width and radius. Can one steer the separated pair to prescribed
+destinations at a comparable cost? Compare local growth with symbolic
+dynamics on a compact invariant set before drawing entropy conclusions.
+
 ## 9. What would certify the first radius?
 
 At seven the [centered certificate](proofs/physics-seven.md) gives an
@@ -213,6 +243,14 @@ upper bound. Seek three contacts on an infinite orbit at the actual
 first radius, or a limiting model disk of positive scale with legal
 words throughout. A [finite choice of mixed words](proofs/critical-mixed-chord.md)
 executing an irrational chord at that radius implies algebraicity.
+The [interval certificate](proofs/interval-trap.md) permits any finite
+cover with translating words and no nonempty sum of available steps
+equal to zero. Cut positions and length can vary. At seven, three
+rationally independent translations with overlapping images yield
+an algebraic optimum strictly above onset. Test whether transitions
+between cells rule out a formal zero sum. Allow a refinement that
+splits a cell when only part of it can reach a given neighbor.
+
 For a proposed menu fix the slope and chord vector. Bound the minimum
 over bases from below, testing both closed phase intervals. A minimum
 above the certified upper bound rules out the menu. A candidate inside
@@ -271,6 +309,16 @@ $d=2$. Compare the minimum span, sensitivity to missing a return and
 which logical observables survive if the unused registers were first
 prepared and then lost. Require a disk realization for claims about
 rotation orders.
+
+**How many logical states fit?** The [common table](proofs/pattern-synthesis.md)
+has $2m$ rows on $m$ sites. The [eight-row example](proofs/sample-plate.md)
+uses only four rows to protect a qubit. For $m\ge2$ test whether the
+largest dimension correcting every singleton loss is $\lfloor m/2\rfloor$.
+For a construction take symmetric sums on nonadjacent pairs of opposite
+rows. For a converse test what consecutive diagonal and off-diagonal
+single-site operators force on the amplitudes. Compare the temporal and
+spatial tables at fixed site count. Match the actual order and metric
+before comparing connected erasures.
 
 **Geometric bound.** Fix the internal addresses and a common radius
 $r\ge 2\sqrt{4-\sqrt5}$. A [fivefold chart](../TDCSG/Walls/StarModel.lean)

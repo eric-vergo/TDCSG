@@ -120,6 +120,7 @@ public import TDCSG.CriticalRadius.IntervalReturns
 public import TDCSG.CriticalRadius.IntervalShape
 public import TDCSG.CriticalRadius.IntervalSystem
 public import TDCSG.CriticalRadius.IntervalTransport
+public import TDCSG.CriticalRadius.IntervalTrapMinimum
 public import TDCSG.CriticalRadius.IntervalWalk
 public import TDCSG.CriticalRadius.IntervalWeights
 public import TDCSG.CriticalRadius.IntervalWidth

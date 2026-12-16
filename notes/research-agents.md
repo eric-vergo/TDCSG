@@ -38,8 +38,8 @@ active direction one turn per authorized cycle.
 | 2 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | Recover registration and radius from a noisy or erased crop. Find the least extra occurrence record that detects zero-frequency exceptions. |
 | 3 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Identify the supplied coordinates and labels. Test simultaneous rank recovery on actual disk cuts against a crossing-cut obstruction. |
 | 4 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | Specify the loss channel, decoder and capacity for one fixed encoder. Test coherence as well as diagonal probabilities on the families from 11. |
-| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Test the cubic inverse estimate for strict triangles of tap magnitudes, starting with three equal magnitudes at arbitrary positions. |
-| 8 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Test whether switching centers improves the linear cost of a pure run. Seek constructive steering for many separated inputs. |
+| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Test quadratic stability for three equal tap magnitudes and a cubic estimate for unequal strict triangles at arbitrary positions. |
+| 8 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Check how logarithmic separation depends on the rotation profile and compare separation with steering to prescribed targets. |
 | 9 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Test a finite affine return certificate at the actual first radius, or obstruct it. Use seven and mixed orders to check the mechanism. |
 | 10 | [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Bound the samples and precision needed to detect a branch or recover sparse Mahler data. Construct blind sampling patterns. |
 | 11 | [tdcsg_tiling_qecc](../.codex/agents/tdcsg_tiling_qecc.toml) | Construct tiling-derived quantum codes or prove an obstruction. Compare orders, bounded defects and connected versus scattered erasures at matched resources. |
@@ -169,6 +169,23 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 2, 4 and 11 use the [common table](proofs/pattern-synthesis.md),
+the [eight-row diagram](proofs/sample-plate.md) and the
+[independent checks](proofs/referee-report-pattern-synthesis.md).
+The [library](proofs/pattern-synthesis-roots.txt) and
+[script](proofs/pattern-synthesis-scripts.txt) manifests name the
+proofs for replay. Test whether a proposed transfer needs the time
+order, a metric on sites or a state preparation in addition to the bits.
+
+For 2, 7 and 8, [cost controls](proofs/referee-report-costs.md)
+check a full crop erasure, sharpness of a norm bound and a strict
+gain at a common word budget. For 1, 4 and 9 see the [priced edge](proofs/priced-edge.md),
+the [quantitative loss](proofs/factor-quantitative.md) and the
+[interval translation criterion](proofs/interval-trap.md). The
+[independent tests](../scripts/GeometryCostReview.lean) check the
+least arrival cost, the same Bell test in every logical basis and
+a mixed-order minimum. See the [review of all three](proofs/referee-report-geometry-cost.md).
+
 For 11, 3 and 10, start by fixing the allowed observations. The
 [mechanical samples](proofs/factor-leak.md) use one time list for
 every encoded row. The [tensor powers](proofs/crossing-power.md)
@@ -186,6 +203,11 @@ links the library and script manifests and gives replay commands.
 For 1, use the [placed edge and its competitors](proofs/walls-edge-transcripts.md).
 The same transport word works for both pairs. To test a stronger
 observer, specify which additional data it can read.
+
+For 2, [adaptive search](proofs/adaptive-rows.md) prices the whole
+list separately from the reads on one path. The upper bound builds
+a test realizing any interval of packet indices. Ask how far out
+the surviving sites must lie.
 
 For 2, 4 and 11 compare the [count for every offset](proofs/two-disk-patterns.md)
 with [eight selected readings in one orbit](proofs/one-chart-code.md).
@@ -367,7 +389,9 @@ its opening assignment and older passages that discuss the same claim.
    on $m$ distinct sites, the uniform power estimate has exponent
    $2^{m-1}$. No natural power below $m$ works for all masks.
    [Equally spaced taps](review/inversion.md)
-   attain exponent $m$. Try three arbitrary positions. Test a linear estimate
+   attain exponent $m$. The [sharp constant one](proofs/equal-walk.md)
+   applies at power three to every finite dominant mask. For
+   three taps try unequal strict triangles. Test a linear estimate
    for each individual chart at or above the necklace radius
    by choosing its outermost circular arc.
    The [full lift census](../TDCSG/Physics/LiftCostCensus.lean)

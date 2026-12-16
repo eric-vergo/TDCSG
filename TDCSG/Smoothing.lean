@@ -38,6 +38,7 @@ public import TDCSG.Smoothing.SignedCapThreshold
 public import TDCSG.Smoothing.SlowResonance
 public import TDCSG.Smoothing.SquareExtension
 public import TDCSG.Smoothing.SquareLift
+public import TDCSG.Smoothing.SwitchGrowth
 public import TDCSG.Smoothing.TangentRecords
 public import TDCSG.Smoothing.TupleTorusMotion
 public import TDCSG.Smoothing.Tuples

@@ -6,6 +6,7 @@ module
 
 public import TDCSG.Walls.ActiveTrap
 public import TDCSG.Walls.AdaptiveReadout
+public import TDCSG.Walls.AdaptiveRow
 public import TDCSG.Walls.ArcTomographyFinite
 public import TDCSG.Walls.BlockCapacity
 public import TDCSG.Walls.BlockCount
@@ -124,6 +125,7 @@ public import TDCSG.Walls.Locus
 public import TDCSG.Walls.LocusClosed
 public import TDCSG.Walls.MarkedMean
 public import TDCSG.Walls.MarkerHoldout
+public import TDCSG.Walls.MaskEqual
 public import TDCSG.Walls.MaskPower
 public import TDCSG.Walls.MaskProgression
 public import TDCSG.Walls.MaskSpectrum
@@ -201,6 +203,7 @@ public import TDCSG.Walls.PlaneFoldLimits
 public import TDCSG.Walls.PlaneWave
 public import TDCSG.Walls.PortalBudgets
 public import TDCSG.Walls.PortalPenrose
+public import TDCSG.Walls.PricedEdge
 public import TDCSG.Walls.PulseCutoff
 public import TDCSG.Walls.PulseDuration
 public import TDCSG.Walls.Record

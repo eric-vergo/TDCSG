@@ -488,6 +488,18 @@ to exclude rational readings at all eight positions of a suitable
 polygonal path. The path starts in an open region reachable from every
 seed. No uniform length bound follows.
 
+**How much does switching centers save?** For one explicit pair the
+[separation cost](proofs/switch-growth.md) is logarithmic in inverse
+initial distance. Put $p=(1+i)/2$. Use order two, radius $1/\sqrt2$,
+width $\pi$ and opposite signs, negative on the left. Four left turns
+and four right turns each fix $p$. In the basis $p,p-1$, the derivative
+of the combined word sends $(x,y)$ to $(2x+y,x+y)$. Its effect persists
+on a cone of nearby displacements up to a fixed positive separation.
+For $p,p+\varepsilon p$ with small positive $\varepsilon$, reaching
+that separation with either center alone requires at least a constant
+times $1/\varepsilon$ turns. The [cost of reaching prescribed destinations](proofs/smoothing-shared-cost.md)
+asks for more than separation.
+
 The [public theorem](../TDCSG/Smoothing/SigmoidAccess.lean) gives
 density in the space of all maps from the plane to itself with the
 topology of pointwise convergence. This includes approximation to
