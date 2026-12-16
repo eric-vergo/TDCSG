@@ -109,6 +109,7 @@ public import TDCSG.Walls.GoldenTransferData
 public import TDCSG.Walls.Growth
 public import TDCSG.Walls.HalfTurn
 public import TDCSG.Walls.HeightConsequences
+public import TDCSG.Walls.HiddenSpin
 public import TDCSG.Walls.HybridErasure
 public import TDCSG.Walls.HybridPairDecoder
 public import TDCSG.Walls.IndexedPulse
@@ -238,6 +239,7 @@ public import TDCSG.Walls.SpinPropagation
 public import TDCSG.Walls.SpinPropagationDetector
 public import TDCSG.Walls.SpinPropagationTransfer
 public import TDCSG.Walls.SpinPropagationWaves
+public import TDCSG.Walls.SpinQuartic
 public import TDCSG.Walls.SpinReference
 public import TDCSG.Walls.SpinReferenceAverage
 public import TDCSG.Walls.SpinReferenceBasic

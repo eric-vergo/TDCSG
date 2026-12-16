@@ -266,9 +266,22 @@ at each bit. With [any finite reference](proofs/spin-reference.md)
 the optimal worst-input overlap stays $(2+\sqrt3)/4$. One decoder per
 loss simultaneously minimizes the worst probability gap at $(2-\sqrt3)/4$
 and the full diamond norm at $(2-\sqrt3)/2$. Which encoders attain
-equality? If the receiver loses the site label, test the written
-argument that a change of phases restores all three optima in cyclic
-order. Can the same guarantees hold with survivors in increasing order?
+equality? The [order of the survivors](proofs/hidden-spin.md)
+matters even when their labels are hidden. In cyclic order the
+original encoder guarantees Bell overlap $(4+\sqrt3)/12$ at best.
+Local phases make both columns transform by the same scalar, so
+a single decoder then achieves all three disclosed optima. For
+that rephased encoder, sending survivors in increasing site order
+instead gives sharp fidelity $1/2$, probability gap $1/2$ and full
+diamond norm $1$. Only the middle loss reverses the two outputs.
+Can a different encoder attain the cyclic optimum in increasing
+order? For the [three paired matrices](proofs/spin-quartic.md)
+of the four-qubit state, switching conventions reverses one
+determinant and preserves a degree-four trace at each loss.
+Test whether equality in the recovery bounds forces all three
+traces to equal the same nonzero multiple of the corresponding
+determinants. With zero quadratic trace and invertible middle
+matrix, this would rule out a common optimal decoder.
 
 For [consecutive returns](proofs/factor-quantitative.md), the
 [golden construction](proofs/golden-leak.md) matches the inverse-square
@@ -422,11 +435,21 @@ sign costs a half turn. At radii $h\ge0$ for the half turn and $2s$
 for the other turn, $4s^2\le h^2+4$ suffices for every switch in
 the overlap. For $n\ge5$ the [closed window](proofs/half-window.md)
 $h\le2\sin(2\pi/n)$ gives a uniform bound of $n(1+32n^2)$ points
-per orbit even if the other radius is arbitrarily large. Finiteness
-holds through a strictly larger window, of unspecified width.
-Test the polygon of conjugate half turns when the larger disk
-contains all the smaller disks. Does that action determine the
-optimum half-turn radius when the other radius is free?
+per orbit even if the other radius is arbitrarily large. The [finite frame test](proofs/finite-window.md)
+gives a strictly larger algebraic endpoint through which finiteness
+holds. At seven the test seeks 153,763 distinct affine maps, counting
+all accessible maps from one seed. Their images can coincide.
+The bound of 153,762 sites holds strictly below that endpoint.
+The test has yet to be evaluated numerically.
+
+More generally let $m,n\ge2$ have noncrystallographic common order.
+The smallest left radius $H$ allowing an infinite orbit for some
+right radius is attained at right radius $H+2$. Finite tests give
+nondecreasing algebraic lower bounds converging to $H$. Every term
+is strictly below $H$, even if $H$ itself is algebraic. Seek a
+quantitative estimate on this gap or a different certificate for
+equality. Compare the half-turn polygon with mixed orders at which
+both generators have order at least three.
 
 At seven the [centered certificate](proofs/physics-seven.md) gives an
 upper bound. Seek three contacts on an infinite orbit at the actual

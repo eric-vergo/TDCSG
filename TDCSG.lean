@@ -65,6 +65,7 @@ public import TDCSG.CriticalRadius.EndpointBalance
 public import TDCSG.CriticalRadius.EndpointOffsets
 public import TDCSG.CriticalRadius.EvenOrderBarriers
 public import TDCSG.CriticalRadius.FamilyCosetCover
+public import TDCSG.CriticalRadius.FiniteWindow
 public import TDCSG.CriticalRadius.FirstReturn
 public import TDCSG.CriticalRadius.FirstReturnWindow
 public import TDCSG.CriticalRadius.FixedLens
