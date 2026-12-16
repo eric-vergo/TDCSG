@@ -203,8 +203,12 @@ class Identity(unittest.TestCase):
             motion.published(self.root)
             stem = "TDCSGFigures/Chord/TDCSGFigures.chordOrbit"
             key = self.root / (stem + "-key-0-dark.svg")
-            for suffix in ("-key-99.svg", "-narrow-key-0.pdf", "-poster.svg", ".png"):
-                name = stem + suffix
+            extras = [stem + suffix for suffix in ("-key-99.svg", "-narrow-key-0.pdf",
+                                                   "-poster.svg", ".png")]
+            for module, base, _ in motion.MOTIONS:
+                extras.extend((f"TDCSGFigures/{module}/{base}",
+                               f"TDCSGFigures/{module}/{base.swapcase()}"))
+            for name in extras:
                 disguised = self.root / name
                 disguised.write_bytes(key.read_bytes() + b"\n")
                 records.append(dict(path=name, decl="other", sha256=motion.digest(disguised)))
@@ -213,9 +217,10 @@ class Identity(unittest.TestCase):
                     motion.published(self.root)
                 records.pop()
                 disguised.unlink()
-            note = stem + "Note.svg"
-            (self.root / note).write_bytes(b"unrelated static picture")
-            records.append(dict(path=note, decl="note"))
+            for suffix in ("Note", ".Note"):
+                note = stem + suffix + ".svg"
+                (self.root / note).write_bytes(b"unrelated static picture")
+                records.append(dict(path=note, decl="TDCSGFigures.chordOrbit" + suffix))
             save()
             motion.published(self.root)
             records[0]["decl"] = "another"

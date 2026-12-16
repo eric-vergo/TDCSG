@@ -142,7 +142,8 @@ def published(root):
     variants = tuple(stem + "-" for stem in stems)
     for p in paths - motions:
         path = p.casefold()
-        if (path.startswith(variants) or path.removesuffix(Path(path).suffix) in stems
+        if (path in stems or path.startswith(variants)
+                or path.removesuffix(Path(path).suffix) in stems
                 or entries[p]["decl"] in motion_decls):
             raise ValueError(f"extra output of a motion: {p}")
     hashes = {}
