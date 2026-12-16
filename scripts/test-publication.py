@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
-"""Exercise the publication driver with synthetic Lake output and the real verifier."""
+"""Exercise the publication driver with synthetic Lake output and both Blueprint scripts."""
 
 import hashlib
 import json
@@ -39,6 +39,13 @@ def generator():
             sys.exit("staged evidence must be checked first")
         if case == "tamper":
             (candidate / "Comparator/index.html").write_text("edited")
+        if case == "swap":
+            saved = candidate.parent.rename("_out/original")
+            shutil.copytree(saved, candidate.parent)
+            (candidate.parent / "other").write_text("keep")
+        if case == "replace":
+            saved = candidate.rename(candidate.with_name("saved"))
+            shutil.copytree(saved, candidate)
         if case == "relocate":
             SITE.parent.rename("_out/moved")
             SITE.parent.symlink_to(Path.cwd().parent / "outside")
@@ -148,6 +155,8 @@ def test(work, verifier):
     (PACKAGE / "scripts").mkdir(parents=True)
     checker = PACKAGE / "scripts/check_replay_evidence.py"
     shutil.copy(verifier, checker)
+    promoter = checker.with_name("promote_site.py")
+    shutil.copy(verifier.with_name(promoter.name), promoter)
     pin = commit(PACKAGE)
     Path(".gitignore").write_text("/.lake/\n/_out/\n")
     Path("lakefile.toml").write_text(f'[[require]]\nname="VersoBlueprint"\nrev="{pin}"\n')
@@ -171,7 +180,11 @@ def test(work, verifier):
             assert result.returncode and error in result.stderr + result.stdout, result
             if command == "build":
                 assert not (work / case / "record.json").exists()
-                assert not list(SITE.parent.glob(".publication-*"))
+                stages = list(SITE.parent.glob(".publication-*"))
+                if case == "swap":
+                    assert len(stages) == 1 and (stages[0] / "other").read_text() == "keep"
+                else:
+                    assert not stages
                 if case in ("existing", "preview"):
                     assert (SITE / "preview").read_text() == "keep"
                     assert list(SITE.iterdir()) == [SITE / "preview"]
@@ -196,6 +209,9 @@ def test(work, verifier):
     checker.unlink()
     run("unsupported", "Missing replay evidence verifier")
     shutil.copy(verifier, checker)
+    promoter.unlink()
+    run("no-promoter", "Missing site promotion helper")
+    shutil.copy(verifier.with_name(promoter.name), promoter)
     for case, error in [("missing", "Expected one"), ("duplicate", "Expected one"),
                         ("build", "generator failed"), ("negative", "Blueprint check failed"),
                         ("check", "check process failed"), ("stale", "wrong build"),
@@ -208,7 +224,8 @@ def test(work, verifier):
         shutil.rmtree("_out")
     for case, error in [("preview", "File exists"), ("late", "File exists"),
                         ("redirect", "Keep the site inside"), ("relocate", "Keep the site inside"),
-                        ("corrupt", "page changed"),
+                        ("corrupt", "page changed"), ("replace", "directories changed"),
+                        ("swap", "directories changed"),
                         ("tamper", "page changed"), ("interrupted", "copy failed")]:
         run(case, error)
         if case == "relocate":

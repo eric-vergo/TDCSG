@@ -4,7 +4,6 @@
 """Build and verify the FiveDisk site in one trusted job, from the project root."""
 
 import argparse
-import ctypes
 import hashlib
 import json
 import os
@@ -22,6 +21,7 @@ BIN = Path(os.environ.get("ELAN_HOME", Path.home() / ".elan")) / (
     f"toolchains/leanprover--lean4---v{VERSION}/bin")
 PACKAGE = Path(".lake/packages/VersoBlueprint")
 VERIFIER = PACKAGE / "scripts/check_replay_evidence.py"
+PROMOTER = PACKAGE / "scripts/promote_site.py"
 SITE = Path("_out/site/html-multi")
 EXPECTED = ["FiveDisk", "Comparator.FiveDisk.Challenge", "Comparator.FiveDisk.Solution",
             "FiveDisk.finite_iff"]
@@ -46,6 +46,8 @@ def inputs():
     requires = tomllib.loads(Path("lakefile.toml").read_text())["require"]
     if not VERIFIER.is_file():
         sys.exit("Missing replay evidence verifier")
+    if not PROMOTER.is_file():
+        sys.exit("Missing site promotion helper")
     pin = revision(PACKAGE)
     if any(
             [p["rev"] for p in rows if p["name"] == "VersoBlueprint"] != [pin]
@@ -112,20 +114,6 @@ def require_local_site():
         sys.exit("Keep the site inside the project")
 
 
-def promote(parent, relative):
-    """Rename within the open parent only if the destination is still absent."""
-    libc = ctypes.CDLL(None, use_errno=True)
-    if sys.platform == "darwin":
-        rename, exclusive = libc.renameatx_np, 0x4  # RENAME_EXCL
-    elif sys.platform == "linux":
-        rename, exclusive = libc.renameat2, 1  # RENAME_NOREPLACE
-    else:
-        sys.exit("Publication requires exclusive directory rename")
-    if rename(parent, os.fsencode(relative), parent, os.fsencode(SITE.name), exclusive):
-        error = ctypes.get_errno()
-        raise OSError(error, os.strerror(error), SITE)
-
-
 def stage(source, directory, record):
     """Copy across volumes if necessary and verify the exact tree to promote."""
     require_local_site()
@@ -134,10 +122,13 @@ def stage(source, directory, record):
     try:
         private = Path(".publication-" + secrets.token_hex(16))
         os.mkdir(private, mode=0o700, dir_fd=parent)
+        created = os.stat(private, dir_fd=parent, follow_symlinks=False)
         try:
-            relative = private / SITE.name
-            candidate = SITE.parent / relative
+            staging = SITE.parent / private
+            candidate = staging / SITE.name
             shutil.copytree(source, candidate, symlinks=True)
+            promote = [sys.executable, "-I", "-B", PROMOTER, staging, SITE]
+            token = subprocess.check_output([*promote, "--identify"], text=True).strip()
             verify(candidate, record)
             check(candidate)
             require_local_site()
@@ -147,12 +138,14 @@ def stage(source, directory, record):
             receipt = directory / "record.json"
             try:
                 receipt.write_text(json.dumps(record))
-                promote(parent, relative)
+                subprocess.run([*promote, "--expect", token], check=True)
             except BaseException:
                 receipt.unlink(missing_ok=True)
                 raise
         finally:
-            shutil.rmtree(private, dir_fd=parent)
+            current = os.stat(private, dir_fd=parent, follow_symlinks=False)
+            if os.path.samestat(created, current):
+                shutil.rmtree(private, dir_fd=parent)
     finally:
         os.close(parent)
 
