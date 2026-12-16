@@ -27,6 +27,36 @@ not run the checkers again. `lake exe vbp build --no-kernel-replay` skips the re
 then shows no green and no page says "proved". The release check
 (`scripts/check-pages.py --release`) requires an accepted replay that covers every node.
 
+## Publication
+
+The Pages job builds both Comparator modules in the checkout. It excludes them from
+the proof cache. It requires a clean project and a clean Verso Blueprint checkout at
+the revision in both Lake files, with the replay verifier. Use Python 3.11 or later
+and the pinned Lean installation under Elan. For a local replay check, start with
+no `_out/site/html-multi` and use a private temporary directory outside the project.
+
+```sh
+job=$(mktemp -d)
+python3 -I -B scripts/publication.py build "$job/evidence"
+python3 -I -B scripts/publication.py verify "$job/evidence"
+```
+
+The build requests current source checks and fresh acceptance by both kernels.
+Keep `$job/evidence/record.json` in the trusted job. It binds the generator's digest
+and fresh identifier to the checkout, manifest, toolchain, checker binaries and
+the comparison of `FiveDisk.finite_iff` in `Comparator.FiveDisk.Challenge` and
+`Comparator.FiveDisk.Solution`. Trust depends on the job and its inputs. A record
+from the site cannot establish this result.
+
+The job repeats verification on the upload directory after the page and animation
+checks. The receipt covers the comparison inputs and the judgment pages for
+Project Stats, Comparator and FiveDisk. The Linux sandbox comparison, its
+`verification.json` record and the asset checks are separate. To exercise the
+publication commands with synthetic pages and the pinned verifier, run
+`python3 -I -B scripts/test-publication.py`.
+
+## Blueprint modules
+
 The entry point is `BlueprintMain.lean`. The chapter sequence lives in
 `blueprint/TDCSGBlueprint.lean`, one module per chapter in
 `blueprint/TDCSGBlueprint/`:

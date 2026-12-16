@@ -51,10 +51,9 @@ jobs:
           path: |
             .lake/build/lib/lean/TDCSG
             .lake/build/lib/lean/TDCSGCompute
-            .lake/build/lib/lean/Comparator
-          key: fivefold-proof-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          key: fivefold-proof-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
-            fivefold-proof-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+            fivefold-proof-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
 
       - name: Fetch the imported Mathlib modules and their dependencies
         run: |
@@ -88,9 +87,7 @@ jobs:
           # peaks near 3 GiB on this project, and the default cap is a quarter of the memory.
           VERSO_BLUEPRINT_KERNEL_REPLAY_MEMORY_MB: "8192"
         run: |
-          lake exe vbp build
-          lake exe vbp check | tee "$RUNNER_TEMP/blueprint-check.log"
-          tail -n 1 "$RUNNER_TEMP/blueprint-check.log" | jq -e '.ok == true'
+          python3 -I -B scripts/publication.py build "$RUNNER_TEMP/fivefold-release"
 
       - name: Record the verified revision
         run: |
@@ -118,6 +115,9 @@ jobs:
           "$RUNNER_TEMP/browser/bin/python" -m playwright install --with-deps chromium
           "$RUNNER_TEMP/browser/bin/python" scripts/check-motion.py _out/site/html-multi \
             "$RUNNER_TEMP/motion-out" --workers 4
+
+      - name: Verify the replay evidence on the final pages
+        run: python3 -I -B scripts/publication.py verify "$RUNNER_TEMP/fivefold-release"
 
       - name: Upload the verified site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
