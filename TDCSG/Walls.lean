@@ -225,6 +225,7 @@ public import TDCSG.Walls.ScanArea
 public import TDCSG.Walls.ScanBasic
 public import TDCSG.Walls.ScanLift
 public import TDCSG.Walls.SingleExcitation
+public import TDCSG.Walls.SparsePowerLowerSharp
 public import TDCSG.Walls.SpinDoublet
 public import TDCSG.Walls.SpinDoubletKL
 public import TDCSG.Walls.SpinDoubletTen

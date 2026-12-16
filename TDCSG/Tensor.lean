@@ -4,8 +4,11 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.Tensor.AdaptiveProfile
 public import TDCSG.Tensor.CapacitySynthesis
 public import TDCSG.Tensor.CensoredSweepGolden
+public import TDCSG.Tensor.Clearance
+public import TDCSG.Tensor.ClearanceLower
 public import TDCSG.Tensor.Code
 public import TDCSG.Tensor.CrossingPower
 public import TDCSG.Tensor.Cut

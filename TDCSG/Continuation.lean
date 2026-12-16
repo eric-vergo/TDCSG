@@ -100,6 +100,7 @@ public import TDCSG.Continuation.ParameterDisks
 public import TDCSG.Continuation.ParameterGerm
 public import TDCSG.Continuation.PeriodicSeries
 public import TDCSG.Continuation.PhaseDistanceInstability
+public import TDCSG.Continuation.PhaseStability
 public import TDCSG.Continuation.Polynomial
 public import TDCSG.Continuation.PolynomialCode
 public import TDCSG.Continuation.PolynomialHolonomy

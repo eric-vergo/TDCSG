@@ -814,6 +814,22 @@ number of predetermined rank measurements to recover a profile
 is $2k-d$. The loss of classical information occurs on the same
 sites with the entire family of optimal quantum encoders unchanged.
 
+Choosing the next cut after each answer leaves the same worst-case
+cost $2k-d$ on these strips. Once the first query is fixed, one
+hidden term has a competitor for each other boundary. The two terms
+agree everywhere except at that boundary and its complement. The
+[adversary](proofs/adaptive-profile.md) can therefore follow a single
+transcript and use any boundary the policy missed.
+
+A change to one row can make feedback useful. At width six, swap
+the first two switches of the second pass. All even rows still
+support the same qutrit. For any seed in the closed disk union at the fivefold necklace
+radius, there is a stable placement in its orbit on which six
+predetermined measurements are necessary to distinguish all 64 terms. The [explicit adaptive
+policy](../scripts/AdaptiveProfile.lean) does so in five. Here the
+data are ranks of a single hidden term in a known placement. The
+policy has no access to the amplitudes of an encoded quantum state.
+
 With only three qubits exact correction is impossible. In the
 [approximate experiment](proofs/spin-reference.md), one encoded
 qubit can retain squared overlap $(2+\sqrt3)/4$ with every initial
@@ -822,6 +838,37 @@ after any one disclosed loss. This guarantee is optimal even when
 all eight basis words are allowed. The six words used by an
 optimizer occur in a fivefold experiment. Their amplitudes, phases
 and recovery operations are supplied separately.
+
+### 3.10. How far can the sites stay from every used cut?
+
+For a register of logical dimension $k\ge2$, require every occupied
+word to have a separating line at distance at least $\epsilon>0$
+from **every** labelled site. What margin can one guarantee in
+a disk of radius $R>0$? Whenever the sites can be chosen from a
+dense subset of the disk, the exact answer at minimum width is
+$$
+0<\epsilon<R\sin\!\left(\frac{\pi}{4k}\right).
+$$
+The same upper bound holds with any number of bits, even if the
+supply of sites is finite. For one logical qubit in a unit disk the
+supremum is $\sin(\pi/8)$, and no placement attains it.
+
+The [upper bound](proofs/clearance.md) uses the recovery condition
+twice. The encoder needs at least $2k$ occupied words and at least
+$2k$ physical bits. Place normals to the corresponding lines in
+order on a half-circle. For any two consecutive words at least one
+link changes orientation. At the limiting clearance every angular
+gap must be equal and each changing link must be a diameter in a
+prescribed direction. Only one link per gap could then change, yet
+at least $4k$ distinct links have to reverse.
+
+For [the converse](proofs/clearance-lower.md), pair links along
+$2k$ equally spaced diameters and take the cuts in between. Just
+below the limit we can choose all $8k$ endpoints at distinct
+radii, then perturb them into the dense subset without losing the
+margin. This allows the endpoints to be chosen independently. It
+gives no minimum separation between sites and no bound on how many
+disk rotations are needed to reach them.
 
 ## 4. A qubit in the order of six returns
 

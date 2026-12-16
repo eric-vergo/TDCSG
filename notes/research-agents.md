@@ -38,7 +38,7 @@ active direction one turn per authorized cycle.
 | 2 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | Recover registration and radius from a noisy or erased crop. Find the least extra occurrence record that detects zero-frequency exceptions. |
 | 3 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Identify the supplied coordinates and labels. Test simultaneous rank recovery on actual disk cuts against a crossing-cut obstruction. |
 | 4 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | Specify the loss channel, decoder and capacity for one fixed encoder. Test coherence as well as diagonal probabilities on the families from 11. |
-| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Test how the quadratic stability constant depends on the angles of the triangle of weights and seek a uniform cubic estimate at arbitrary positions. |
+| 7 | [tdcsg_spectra](../.codex/agents/tdcsg_spectra.toml) | Extend the [uniform cubic estimate](proofs/triangle-uniform.md) to larger masks. Separate fixed lattice support from positions varying with the weights. |
 | 8 | [tdcsg_smoothing](../.codex/agents/tdcsg_smoothing.toml) | Check how logarithmic separation depends on the rotation profile and compare separation with steering to prescribed targets. |
 | 9 | [tdcsg_algebraicity](../.codex/agents/tdcsg_algebraicity.toml) | Test a finite affine return certificate at the actual first radius, or obstruct it. Use seven and mixed orders to check the mechanism. |
 | 10 | [tdcsg_continuation](../.codex/agents/tdcsg_continuation.toml) | Bound the samples and precision needed to detect a branch or recover sparse Mahler data. Construct blind sampling patterns. |
@@ -168,6 +168,33 @@ a scattered loss of equal size. Consult 5 under 4 only if a specific
 question about the surviving algebra remains.
 
 ## Proof index
+
+**Fixed translation patterns.** For a [sparse integer pattern](proofs/sparse-power.md)
+the number of distinct positions is the least natural power uniform
+over weights, offsets and nonzero steps. The constant can depend
+on the pattern. For a fixed nonzero polynomial the answer is one
+plus the highest multiplicity of a unit-circle root, with multiplicity
+zero if there are none. Compare the
+[finite counterexamples](proofs/sparse-power-lower.md) with the
+[uniform three-site result](proofs/triangle-uniform.md) before
+drawing conclusions about arbitrary placements.
+
+**Exact identification and stability.** For the [base-512 samples](proofs/phase-stability.md)
+test whether the data meet four residues modulo nine. With at least
+ten of the 24 specified positions retained and their indices known,
+this is exactly the Lipschitz recovery criterion.
+Exact recovery over the specified number field is possible even
+when every decoder is discontinuous. In the [rank experiment](proofs/adaptive-profile.md)
+separate recovery of a labelled profile from identifying one of
+its hidden terms. Compare the exchanged strip with a six-bit placement
+where the next query depends on the observed ranks.
+
+**Affine clearance.** Keep site injectivity, endpoint clearance and
+the support of the encoder explicit. For $k\ge2$ the strict bound
+$\epsilon<R\sin(\pi/(4k))$ holds at every width in a disk of radius $R$.
+A dense supply of sites gives every positive clearance below that
+bound at width $2k$. Compare an infinite set with a dense set before
+applying the construction to an orbit. [Clearance law](proofs/clearance-lower.md)
 
 **Exact affine capacity.** See the [synthesis](proofs/capacity-synthesis.md)
 and [independent review](proofs/referee-report-capacity-synthesis.md).
