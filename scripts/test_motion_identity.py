@@ -269,7 +269,11 @@ class Identity(unittest.TestCase):
                 save(fmt)
                 with self.assertRaisesRegex(ValueError, "manifest format"):
                     motion.published(self.root)
+            save()
+            motion.published(self.root, archived=True)
             save("pilean-manifest-9")
+            with self.assertRaisesRegex(ValueError, "require pilean-manifest-4"):
+                motion.published(self.root, archived=True)
             (self.root / "still.svg").write_bytes(b"another still")
             motion.published(self.root)
             stem = "TDCSGFigures/Chord/TDCSGFigures.chordOrbit"
