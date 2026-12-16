@@ -745,6 +745,30 @@ One fixed installation attains the optimal worst-case read count
 $\lceil\log_2(2m)\rceil$. This measures access to binary tests. The
 locations, waiting times and physical preparations are separate costs.
 
+**How much can this table protect?** Require a single isometric
+encoder supported entirely on the $2m$ rows of $B$. The decoder
+knows which site was lost. For $m\ge2$ the [maximum logical
+dimension](proofs/pattern-capacity.md) that allows exact recovery
+after any one loss is $\lfloor m/2\rfloor$. Thus six physical bits
+can protect a three-dimensional quantum system. The bound permits
+arbitrary complex amplitudes. For a nontrivial logical space, the
+amplitudes at opposite rows agree up to phase. Two neighboring
+occupied classes carry collinear amplitude vectors. An independent
+family must therefore skip at least one class between choices.
+
+Take the equal superposition of rows $2i$ and $2i+m$ for each
+$0\le i<\lfloor m/2\rfloor$. For $m\ge4$ the resulting code has
+distance exactly two. Pair consecutive sites, including a final
+extra site in the last block when $m$ is odd. This encoder corrects
+a known erasure precisely when the lost sites meet at most one
+block and every block has a survivor. For example, at five sites
+the blocks are $\{0,1\}$ and $\{2,3,4\}$. Losing sites 2 and 4
+is correctable, while losing sites 0 and 2 at the same separation
+is fatal. For adjacent pairs, 2 and 3 are correctable while 0 and 1
+are fatal. These [tests](../scripts/PatternCapacity.lean) use the
+column order of $B$. Transferring a claim about physical adjacency
+requires the actual geometry of those sites.
+
 [The quantitative obstruction](proofs/factor-quantitative.md) also
 applies to approximate recovery of contiguous records. In the span of
 any two distinct logical columns, some orthonormal pair differs in the

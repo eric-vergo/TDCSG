@@ -17,6 +17,7 @@ public import TDCSG.Tiling.Motion
 public import TDCSG.Tiling.OneChart
 public import TDCSG.Tiling.Parity
 public import TDCSG.Tiling.ParityDistance
+public import TDCSG.Tiling.PatternCapacity
 public import TDCSG.Tiling.PatternSynthesis
 public import TDCSG.Tiling.PhysicalSupportFixed
 public import TDCSG.Tiling.Readout

@@ -139,6 +139,33 @@ The Lean results here concern the exact complex tensors and exact
 linear restrictions.
 [Rank under a norm error and a divisible error](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L476)
 
+## Identifying a tensor from a sequence of cuts
+
+Fix the [two summands on four sites](proofs/crossing-power.md). Use
+$n$ copies and specify one summand at each copy by a word $w$ of $n$
+bits. This construction uses the orbit for the locations. The chosen
+coefficients are additional data.
+
+In the [separated placement](proofs/separated-masks.md), the $4n$
+sites are distinct points of one fivefold orbit. Among the cuts that
+apply one of the two designated oriented partitions to each copy,
+varying one shared affine half-plane realizes precisely the words
+$1^k0^{n-k}$.
+The measured rank for $w$ is $4^{d_H(w,1^k0^{n-k})}$, where $d_H$
+counts the positions at which two words disagree. Increasing $k$ by
+one multiplies the rank by four if the next bit of $w$ is zero and
+divides it by four if that bit is one. The labelled profile recovers
+every bit. The two endpoint cuts alone recover only the number of
+ones.
+
+For example, $10$ and $01$ have rank four at both endpoints.
+At the middle cut the ranks are one and sixteen. Yet among all terms
+the largest achievable worst-case rank fraction remains
+$4^{-\lceil n/2\rceil}$, just as for the two endpoint cuts. Alternating
+bits attain it. This illustrates how the worst-case rank can miss
+information carried by the sequence. The statement concerns only
+this expansion and these labelled partitions.
+
 ## Further questions
 
 - Relate the cut ranks of word balls to the lengths of crossing edges

@@ -50,6 +50,7 @@ public import TDCSG.Tensor.RobustCut
 public import TDCSG.Tensor.RobustIdentity
 public import TDCSG.Tensor.RobustLimit
 public import TDCSG.Tensor.RobustWire
+public import TDCSG.Tensor.SeparatedMasks
 public import TDCSG.Tensor.Shared
 public import TDCSG.Tensor.SharedBlocks
 public import TDCSG.Tensor.SharedEnergy
