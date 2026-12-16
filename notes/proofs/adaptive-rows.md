@@ -94,6 +94,7 @@ The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 The [diffuse code](two-disk-patterns.md) uses multiple radius sectors.
 Its ten-site collision gives a comparison at the same number of letters.
 No adaptive decoder for that code follows here. The present test identifies
-registered seed packets. It does not classify physical orbits up to
-reindexing or bound the internal radius needed to find the sites.
-A next test is to price the smallest observation crop for this joint optimum.
+registered seed packets. Classification up to reindexing is a separate
+question. For the specified half-length blocks, the [internal radius](linear-crop.md)
+grows linearly with the number of sites. Seek the least possible
+radius across all installations with both optimal counts.

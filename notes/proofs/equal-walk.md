@@ -26,9 +26,11 @@ The equal-modulus result permits arbitrary phases. For the fixed mask
 $1,\omega,\omega^2$ at $0,1,3$ with $\omega$ a primitive cube root,
 [`equal_lower`](../../TDCSG/Walls/MaskEqual.lean) rules out a linear
 bound even on finite signals of mass at most one. Its residual is a sum
-of three first differences with coefficients of modulus one. Whether a
-quadratic bound holds uniformly for equal moduli remains open here.
-The unequal-weight strict triangle examples use different coefficients.
+of three first differences with coefficients of modulus one. Keeping
+the phases in the cubic identity yields [a uniform quadratic bound](mask-variance.md)
+$u|c(x)|^2\le16\varepsilon M$. The cubic estimates here give smaller
+constants when expressed with the third power. The unequal-weight
+strict triangle examples use different coefficients.
 
 ## Why two sets suffice
 

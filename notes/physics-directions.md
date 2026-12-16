@@ -100,9 +100,13 @@ legal sites, paths, scale and [exterior controls](review/windows.md#exterior-rot
 
 In [one fivefold chart](proofs/adaptive-rows.md), 392 seed packets
 can be identified on nine reads from 196 sites. Both counts are optimal.
-Bound the crop needed to install these sites. The addresses can depend
-on the disclosed erasure. Test simultaneous robustness to unknown
-registration and bit errors.
+The [common table needs linear internal radius](proofs/linear-crop.md)
+in the number of sites, even when only the seed centers must give
+the specified answers. The sufficient upper bound allows physical
+offsets of order the reciprocal site count. Find the smallest crop
+if we may change the table but keep both optimal counts. Test unknown
+registration together with bit errors. The sites can depend on the
+disclosed erasure.
 
 In a separate [392-letter example](proofs/two-disk-patterns.md#a-decoder-that-needs-more-than-ten-sites)
 some finite list of tests suffices but ten fixed sites always fail.
@@ -144,10 +148,14 @@ Use the [four-site orbit example](proofs/support-menu.md#two-crossing-cuts-on-ac
 as an exact control, including its realization on two dense orbits.
 
 For [replicated crossing cuts](proofs/crossing-power.md) the exact rank
-fraction depends on whether a line is shared by all copies. Move the
-copies apart. Which binary cut choices survive as half-plane tests?
-Compare the rank after optimizing a single summand against this family
-with the cost of regrouping sites or changing the expansion.
+fraction depends on whether a line is shared by all copies. For
+[separated sites in a fivefold orbit](proofs/separated-masks.md),
+one arrangement realizes precisely the prefixes among the oriented
+two-choice cuts. Adjacent ranks identify each bit of a labelled term.
+Ask how that conclusion changes if each copy may independently exchange
+the two sides of its partition. Can the [common table](proofs/pattern-synthesis.md)
+be realized with exactly this larger family? Test missing or unlabelled
+cuts independently.
 
 ## 4. How does the memory fail?
 
@@ -195,11 +203,13 @@ holds uniformly over $m$ distinct positions and complex weights. For
 For [arbitrary masks](proofs/walls-mask-power.md) the known range is
 $m\le p\le 2^{m-1}$. The [cubic bound with sharp constant one](proofs/equal-walk.md)
 holds for any finite mask with one magnitude at least the sum of all
-the others. Three equal magnitudes give a cubic bound with constant
-three, improved to two off an arithmetic progression. Is a quadratic
-bound possible for equal magnitudes? For unequal strict triangles
+the others. For three equal magnitudes, [keeping the complex phases](proofs/mask-variance.md)
+gives the sharp power two with constant 16. Determine the best constant.
+For three unequal magnitudes forming a strict triangle, test quadratic
+stability with a constant depending on the angles. A uniform cubic
+estimate must work even near degeneracy, where
 [smaller powers fail uniformly](proofs/three-translation-bound.md)
-even at $0,1,3$. Seek a cubic estimate as the triangle degenerates.
+even at $0,1,3$.
 Padding a long progression with zeros makes its length part of the bound.
 Keep the exponent separate from the best constant and distinguish peak
 recovery from recovery in total variation. Compare the [small-value
@@ -274,9 +284,13 @@ Separate finite matrix recovery from the transcendence argument.
 
 At base 32, [one row](proofs/mahler-phase.md) detects chain totals
 through degrees 1, 3 and 15 for complex, real and rational inputs.
-For a number field, test how its intersection with the cyclotomic
-field controls the extra phases. Check both the vanishing criterion
-and the first counterexample over that field.
+For a [field embedded in the complex numbers](proofs/mahler-field.md),
+count the distinct conjugates of the phases over that field. With
+base 512, modes $1,10,19,28$ recover the chain totals through degree
+seven over $\mathbb Q(\zeta_3)$. An entire progression misses a
+degree-eight example. Test minimality of the four readings. Can the
+cost of losing a complete row be computed from its overlap with the
+remaining conjugacy classes? Hold the sample count per row fixed.
 
 ## 11. Which erasures can a tiling code survive?
 
@@ -311,14 +325,13 @@ prepared and then lost. Require a disk realization for claims about
 rotation orders.
 
 **How many logical states fit?** The [common table](proofs/pattern-synthesis.md)
-has $2m$ rows on $m$ sites. The [eight-row example](proofs/sample-plate.md)
-uses only four rows to protect a qubit. For $m\ge2$ test whether the
-largest dimension correcting every singleton loss is $\lfloor m/2\rfloor$.
-For a construction take symmetric sums on nonadjacent pairs of opposite
-rows. For a converse test what consecutive diagonal and off-diagonal
-single-site operators force on the amplitudes. Compare the temporal and
-spatial tables at fixed site count. Match the actual order and metric
-before comparing connected erasures.
+has $2m$ rows on $m$ sites. For $m\ge2$, the [exact maximum](proofs/pattern-capacity.md)
+under all single-site erasures is $\lfloor m/2\rfloor$ logical states.
+For even $m\ge4$, does equality force all occupied rows into one parity
+of antipodal classes, up to phases and changes of logical basis? Test
+other schedules with $2m$ readings and shortened tables. Specify site
+order and metric before transferring a connected-loss guarantee
+between a temporal observation and a spatial crop.
 
 **Geometric bound.** Fix the internal addresses and a common radius
 $r\ge 2\sqrt{4-\sqrt5}$. A [fivefold chart](../TDCSG/Walls/StarModel.lean)
