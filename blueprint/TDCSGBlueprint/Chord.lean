@@ -138,7 +138,7 @@ The point starts at zero in row 0. Each hop represents one whole word. After 12 
 the point reaches row 12. The remaining rows appear together, so the final frame shows
 all 25 rows from row 0 through row 24.
 
-:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_spec) (alt := "The orbit of zero along the chord: a point hops down 25 rows, one per return k from 0 to 24, each hop moving it along the parameter line from minus one to one and leaving a point in the row it leaves; three vertical bands mark the pieces of the three words.")
+:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_spec) (alt := "The orbit of zero along the chord. A point makes 12 hops from row 0 to row 12, leaving a dot at each previous position. Then rows 13 through 24 appear together. Each row shows the parameter from minus one to one. Three vertical bands mark the pieces for the three words.")
 The returns $`t_0E,t_1E,\ldots,t_{24}E` of the orbit of zero to the chord, one row per step $`k`
 from the top (the axis on the left), on the parameter line $`t\mapsto tE`, $`-1\le t<1`. A point
 hops from row to row, one return per hop, and leaves behind it the point of the row in the color of
