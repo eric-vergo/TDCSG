@@ -72,8 +72,11 @@ def refusedNarrowPage? (decl : String) : Option MotionData := do
 /-- The archived files of the figure `e`, one for each file that PILean would write for it. The
 drawing itself supplies the moving pictures that the pages put inline. -/
 def Archive.figure (archive : Archive) (e : FigureEntry) : Except String SiteFigure := do
+  -- Every call of `e.outputs` lays the whole animation out again.
+  let outputs := e.outputs ()
+  let some first := outputs[0]? | throw s!"{e.decl}: no files"
   let mut files := #[]
-  for o in e.outputs () do
+  for o in outputs do
     let path ← outputPath e.toSourceData o
     let some built := archive[path]? | throw s!"{path}: not in the archive"
     let mut motion := if o.format == .svg then o.motionPage () else none
@@ -87,8 +90,8 @@ def Archive.figure (archive : Archive) (e : FigureEntry) : Except String SiteFig
   let listed := archive.fold (fun n _ f => if f.entry.decl == e.decl then n + 1 else n) 0
   unless files.size == listed do
     throw s!"{e.decl}: {listed} files in the archive, {files.size} expected"
-  return { source := e.toSourceData, files, standing := e.standing, trusted := e.trusted,
-           checker := e.checker, floating := e.floating }
+  return { source := e.toSourceData, files, standing := first.standing, trusted := first.trusted,
+           checker := first.checker, floating := first.floating () }
 
 /-- The note above the page of an archived animation. -/
 def archiveNote (commit : String) : Doc.Block Manual :=
@@ -115,7 +118,7 @@ def renderWithArchive (archive : Archive) (entries : Array FigureEntry)
     for u in used do
       if u.decl == d then
         if let some t := u.proves then
-          if let some why := provesProblem? d e.standing t then throw why
+          if let some why := provesProblem? d fig.standing t then throw why
     let problems := inlineProblems d { decl := d } fig.files opts.inlineLimit
     unless problems.isEmpty do throw ("\n".intercalate problems.toList)
     site := { site with figures := site.figures.insert d fig }
