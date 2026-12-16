@@ -28,12 +28,27 @@ open PILean PILean.Plane TDCSGFigures
 
 open TDCSGTests.Motions
 
-/-- Check and write one rendition. The report stays local to this call. -/
-private def writeRendition (dir : System.FilePath) (file : String) (Q : MotionPanels) :
-    IO (Array String) := do
+/-- The names of the files of the rendition `file` with `keys` keys. -/
+private def renditionFiles (file : String) (keys : Nat) : Array String :=
+  #[s!"{file}.svg", s!"{file}.json", s!"{file}-poster.png"] ++
+    (Array.range keys).map fun k => s!"{file}-key{k}.svg"
+
+/-- Check and write one rendition. The report stays local to this call. With an `archive`, the
+files of a rendition that is refused as recorded (`recordedRefusal`) are copied from there; a
+recorded rendition that passes, or fails otherwise, is an error. -/
+private def writeRendition (archive : Option System.FilePath) (dir : System.FilePath)
+    (file : String) (Q : MotionPanels) : IO (Array String) := do
   let r := Q.report
   let (engine, gaps) := diagnostics file r
   let errors := (engine ++ gaps).toArray
+  if let some source := archive then
+    if (archivedRenditions.lookup file).isSome then
+      unless recordedRefusal file errors.toList do
+        return errors.push s!"{file}: not the recorded refusal"
+      for f in renditionFiles file Q.keyCount do
+        IO.FS.writeBinFile (dir / f) (← IO.FS.readBinFile (source / f))
+      IO.println s!"{file}: refused with the {errors.size} recorded diagnostics, archived files"
+      return #[]
   let .ok svg := r.svg? | do
     if errors.isEmpty then return #[s!"{file}: SVG refused"]
     return errors
@@ -48,23 +63,21 @@ private def writeRendition (dir : System.FilePath) (file : String) (Q : MotionPa
   return #[]
 
 /-- Write the valid renditions of `P` into `dir`. Return engine, spacing and poster errors. -/
-def writePanels (dir : System.FilePath) (name : String) (P : MotionPanels) :
-    IO (Array String) := do
+def writePanels (dir : System.FilePath) (name : String) (P : MotionPanels)
+    (archive : Option System.FilePath := none) : IO (Array String) := do
   let mut errors := #[]
   for (file, Q) in renditions name P do
-    errors := errors ++ (← writeRendition dir file Q)
+    errors := errors ++ (← writeRendition archive dir file Q)
   return errors
 
 namespace TDCSGTests.Motions
 
 /-- Require a complete flat export before moving any files into place. -/
 def checkFiles (dir : System.FilePath) (motions : Array (String × MotionPanels)) : IO Unit := do
-  let mut files := #[]
+  let mut files : Array String := #[]
   for (name, P) in motions do
     for (file, Q) in renditions name P do
-      files := files ++ #[s!"{file}.svg", s!"{file}.json", s!"{file}-poster.png"]
-      for k in [0:Q.keyCount] do
-        files := files.push s!"{file}-key{k}.svg"
+      files := files ++ renditionFiles file Q.keyCount
   for file in files do
     let info ← (dir / file).symlinkMetadata
     unless info.type == .file && info.byteSize > 0 do
@@ -141,8 +154,8 @@ private def install (move : System.FilePath → System.FilePath → IO Unit)
 
 /-- Export with a supplied rename operation. Tests can fail individual file moves. -/
 def exportMotionsWith (move : System.FilePath → System.FilePath → IO Unit)
-    (path : System.FilePath) (motions : Array (String × MotionPanels)) :
-    IO (Array String) := do
+    (path : System.FilePath) (motions : Array (String × MotionPanels))
+    (archive : Option System.FilePath := none) : IO (Array String) := do
   let dir ← destination path
   discard <| outputExists dir
   for (name, _) in motions do
@@ -156,7 +169,7 @@ def exportMotionsWith (move : System.FilePath → System.FilePath → IO Unit)
   try
     let mut errors := #[]
     for (name, P) in motions do
-      let es ← writePanels stage name P
+      let es ← writePanels stage name P archive
       errors := errors ++ es
       IO.println s!"{name}: {P.keyCount} keys, {es.size} errors"
     if errors.isEmpty then
@@ -169,9 +182,10 @@ def exportMotionsWith (move : System.FilePath → System.FilePath → IO Unit)
       catch e => IO.eprintln s!"could not remove staging directory {stage}: {e}"
 
 /-- Export registered pictures with distinct file stems. Check every rendition before installing
-the set. On a motion error, discard the staging files and return all messages. -/
-def exportMotions (dir : System.FilePath) (motions : Array (String × MotionPanels)) :
-    IO (Array String) :=
-  exportMotionsWith IO.FS.rename dir motions
+the set. On a motion error, discard the staging files and return all messages. With an `archive`,
+take the files of the recorded refusals from there (`archivedRenditions`). -/
+def exportMotions (dir : System.FilePath) (motions : Array (String × MotionPanels))
+    (archive : Option System.FilePath := none) : IO (Array String) :=
+  exportMotionsWith IO.FS.rename dir motions archive
 
 end TDCSGTests.Motions

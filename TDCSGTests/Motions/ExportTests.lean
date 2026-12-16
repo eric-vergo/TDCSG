@@ -123,8 +123,26 @@ private def render : IO Unit := IO.FS.withTempDir fun root => do
       (← poster.metadata).byteSize > 5 && (← root.readDir).size == 1 do
     throw <| IO.userError "failed to refresh a complete export"
 
+/-- Only the recorded number of label diagnostics of a recorded rendition is accepted, and an
+archive does not excuse a rendition that is not recorded. -/
+private def refusals : IO Unit := IO.FS.withTempDir fun root => do
+  let label := "terminalCrossing-narrow: label “x” (element 1) lies over “y” (element 0)"
+  unless recordedRefusal "terminalCrossing-narrow" [label] &&
+      !recordedRefusal "terminalCrossing-narrow" [] &&
+      !recordedRefusal "terminalCrossing-narrow" [label, label] &&
+      !recordedRefusal "terminalCrossing-narrow" ["terminalCrossing-narrow: step 1"] &&
+      !recordedRefusal "terminalCrossing" [label] do
+    throw <| IO.userError "wrong recorded refusal"
+  let errors ← exportMotions (root / "out") #[("broken", wrong)] (archive := some root)
+  if errors.isEmpty then throw <| IO.userError "the archive excused an unrecorded refusal"
+  let errors ← exportMotions (root / "out") #[("terminalCrossing-narrow", picture)]
+    (archive := some root)
+  unless errors.any (·.contains "not the recorded refusal") && !(← (root / "out").pathExists) do
+    throw <| IO.userError "a recorded rendition that passes must be reported"
+
 /-- Run the exporter checks under the native test driver. -/
 def run : IO Unit := do
+  refusals
   links
   for faults in [[1], [4], [4, 5]] do rollback faults
   render

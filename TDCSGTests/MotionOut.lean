@@ -8,13 +8,16 @@ import TDCSGTests.Motions.Export
 
 open TDCSGTests.Motions
 
-/-- Write all animations or report a failed export. -/
+/-- The files of the renditions that the strict check refuses (`archivedRenditions`). -/
+def archive : System.FilePath := "blueprint/animations/standalone"
+
+/-- Write all animations, the recorded refusals from `archive`, or report a failed export. -/
 def main (args : List String) : IO UInt32 := do
   let [dir] := args | do
     IO.eprintln "usage: tdcsg-motion-out DIR"
     return 2
   try
-    let errors ← exportMotions dir siteMotions
+    let errors ← exportMotions dir siteMotions (archive := some archive)
     for e in errors do IO.eprintln e
     unless errors.isEmpty do
       IO.eprintln "animation checks failed; motion files were not installed"

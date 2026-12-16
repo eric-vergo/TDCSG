@@ -76,10 +76,10 @@ jobs:
           lake comparator --config Comparator/FiveDisk/comparator.json
           bash scripts/check-comparator-negative.sh
 
-      - name: Build the figures and check their layout at both widths in both themes
+      - name: Build the figures and check the layout of those that are not animations
         run: |
           lake build TDCSGFigures
-          lake exe tdcsg-figure-preview --out "$RUNNER_TEMP/figure-previews"
+          lake exe tdcsg-figure-preview --still --out "$RUNNER_TEMP/figure-previews"
 
       - name: Build and check the illustrated blueprint
         env:

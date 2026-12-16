@@ -97,13 +97,20 @@ elaborated separately. The verification chapter imports only the solution.
 
 ## Figures
 
-Every figure of the site is drawn by PILean: the value of a declaration with the attribute
+Every figure of the site comes from PILean: it is the value of a declaration with the attribute
 `@[figure]` in the library `TDCSGFigures` (`TDCSGFigures/`, one module per page or chapter, plus
 `Data` and `Data/`, the exact objects, and `Style`, the house style). The library imports PILean
 and the orbit engine `TDCSGCompute` only: no Mathlib, no Verso. The generator renders the figures
-the pages use with `PILeanVerso.withFigures` into `-verso-data/pilean-figures` with a manifest,
-fingerprints and the source record of each file, and fails the build when a figure with
-`checks := .fail` has a layout problem (at its full and its narrow width, in both themes).
+that are not animations into `-verso-data/pilean-figures` with a manifest, fingerprints and the
+source record of each file, and fails the build when a figure with `checks := .fail` has a layout
+problem (at its full and its narrow width, in both themes). The animations are archived files: the
+generator serves the files of `blueprint/animations/published` byte for byte, at the addresses
+they have always had, and publishes their manifest as `archived-animations.json`
+(`TDCSGBlueprint.withArchive` in `blueprint/TDCSGBlueprint/ArchivedMotions.lean`, which follows
+PILean's `PILeanVerso.withFigures`). The page of each animation says so. `scripts/motion-identity.md`
+describes the archive and the comparisons. The generator runs interpreted, so it imports the table
+of the figures from the compiled module `TDCSGBlueprint.Figures`. Without a registered table it has
+no code and no statements for the figures' pages, and the build fails.
 
 A chapter shows a figure with `:::figure` (inline, so that the picture follows the page's theme and
 its elements link to Lean), with a label, a text alternative, the theorem it proves and the caption
@@ -126,25 +133,28 @@ row in the Lean panel of the Blueprint entry that names it, or, for the theorems
 to the inline Lean block that defines it. The build warns about a declaration with no such place.
 The page Figures lists every figure.
 
-The theorems of the figures, `<name>_spec`, are stated and proved in Lean blocks of the page
-"Figures and their theorems", `TDCSGFigureTheorems.lean`, one section per page of the site, and
-attached to their figures there with `figure_links`. Each writes out the figure's items and proves
-the facts its caption uses. The page lives at the repository root, in a library of its own,
+The theorems of the figures are stated and proved in Lean blocks of the page
+"Figures and their theorems", `TDCSGFigureTheorems.lean`, one section per page of the site. The
+theorem `<name>_spec` writes out the figure's items and proves the facts its caption uses. The
+theorem `<name>_full` states the figure's whole value, the values of the definitions it is built
+from (`figure_pins%`) and the statement of `<name>_spec`. `figure_links` attaches `<name>_full` to
+the figure: PILean accepts only a theorem that determines the whole figure. The page lives at the repository root, in a library of its own,
 because PILean derives a theorem's source link from its module name. The theorems are not
 Blueprint statements, so they add no node to the dependency graph and are not part of the kernel
 replay; `lake build TDCSGBlueprint` checks them.
 
 `scripts/check-pages.py` reads the manifest, requires a visible numbered caption, an accessible
 name and gapless numbering, allows no other image in the pages, follows the Lean links and every
-link to a place in the same page, requires every animation to be recorded as checked strictly
-(`checks` `fail`, no error left), with its narrow rendition (except the walk of chapter 7, scaled
-down as a whole on a small screen), and as an illustration or, for an animation that stands in
-place of a figure with a linked theorem, with that theorem (`LINKED_MOTIONS` in the script), and calls
+link to a place in the same page, compares every animation file with the archive
+(`scripts/motion_identity.py`), requires every animation to be recorded there as checked strictly
+(`checks` `fail`, no error left), with its narrow rendition (except the orbit of the front page and
+the walk of chapter 7, scaled down as a whole on a small screen), requires of every figure the
+standing and the theorem listed in the script (`STANDINGS`), and calls
 PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
 or an animation (`markup_check.py`), each figure's page against the manifest, with an animation's
-words, its table of steps, its stills and its files (`page_check.py`); and a fresh render of the
-figures compared with the site's folder. It also requires every link to a revision of a
+words, its table of steps, its stills, its files and the source it shows (`page_check.py`); and a
+fresh render of the figures, with the archive, compared with the site's folder. It also requires every link to a revision of a
 dependency (`…/tree/<commit>`, `…/commit/<commit>`, a file on raw.githubusercontent.com and the
 like) to name the commit `lake-manifest.json` pins, and the credits of the Verification chapter to
 link Verso Blueprint's sources at that commit. Before it reads the site it checks that rule on a
@@ -156,7 +166,8 @@ from the manifest with `TDCSGBlueprint.PinnedSource.treeUrl`
 
 `scripts/check-motion.py` calls PILean's browser checks of animations, on standalone files
 (`tools/motion-browser-check.py`) and on the site's pages (`tools/site/motion_browser.py`), with
-the exact expectations `lake exe tdcsg-motion-out` writes from Lean, and adds the positions in the
+the exact expectations `lake exe tdcsg-motion-out` writes from Lean. It first compares these files
+and the animations of the site with the archived bytes. It adds the positions in the
 dark theme, the width against the text column, that the site has no script of its own for a
 figure, and that no page scrolls sideways at 1440, 1024, 768, 560, 390 and 320 px and every
 formula is drawn inside the block that holds it. It needs Playwright for Python with its Chromium:
@@ -182,13 +193,17 @@ python3 scripts/check-engines.py _out/site/html-multi /tmp/motion-out [--workers
 
 ### Animations
 
-PILean draws sixteen animations. Two use the following checks.
+The site has sixteen animations. Their declarations are in `TDCSGFigures`, and the site serves
+archived files of them (`scripts/motion-identity.md`). With the current PILean the declarations
+give the same bytes, apart from the source records, for 26 of the 30 renditions. Its layout check
+refuses the other four, narrow versions in which labels lie over lines. Two animations use the
+following checks.
 
 - The front page shows `TDCSGFigures.orbitRadius`, an illustration. The theorem
   `orbitRadius_keys` describes the construction. The orbit sizes, inclusion and search
   completion flags are checked by evaluation in `TDCSGTests.Motions`. The last frame shows a
   finite sample of an orbit that `infinite_orbit_zero_five` proves infinite.
-- Chapter 5 shows `TDCSGFigures.Lens.lensRadius`. The linked theorem `lensRadius_spec`
+- Chapter 5 shows `TDCSGFigures.Lens.lensRadius`. The theorem `lensRadius_spec`, which the linked theorem contains,
   specifies the lens and enlarged tip panels, the key data and the intermediate pictures
   sampled at sixths of each change of squared radius. It pins builders and Boolean tests
   on quadratic surds. It does not prove how these tests interpret real coordinates, or how
@@ -215,8 +230,8 @@ pair's own steps), and read twice: by PILean's engine, which draws them, and by 
 check (`TDCSGFigures.allArrive`), which applies each to the exact anchors of the actors of one key
 in `ℚ(ζ₅)` or `ℚ(√5)²` and requires those of the next. PILean checks, at the strict level, that each
 declared move carries one key onto the next on the page, that every rest shows its key's still and
-that the written SVG draws what its plan says; the site build refuses an animation not checked
-strictly. The animations share one timing, `TDCSGFigures.motionPacing` in
+that the written SVG draws what its plan says; `lake test` fails on any refusal that is not one of
+the four recorded in `TDCSGTests.Motions.archivedRenditions`. The animations share one timing, `TDCSGFigures.motionPacing` in
 `TDCSGFigures/Style.lean` (the pieces of the interval exchange slide as long as a turn takes); the
 frame pair shows each turn with an arrow about its centre, which fades in during the rest before
 the turn and out during the rest after it, so that each key, one per state, shows the result of
@@ -227,7 +242,7 @@ Where an animation stands in place of a figure with a linked theorem (`generator
 `extensionJump`, `disjointDisks`, `exchangedIntervals`, `chordOrbit`, `terminalCrossing`,
 `componentOfZero`), it keeps the figure's name, label and number, its last key frame is that figure
 (`<name>Final`) and its poster, the still the figure page, the reduced-motion view and print show
-first, and the theorem `<name>_spec` stays linked: it states
+first, and the theorem `<name>_spec`, contained in the linked theorem `<name>_full`, states
 that the last key frame is the figure and what the figure draws. The other key frames, the moves
 and the captions are stated in a plain theorem `<name>_keys`. The remaining animations in this group are
 illustrations (`@[figure illustration]`): no theorem is linked to them, and the data of their key
@@ -269,12 +284,15 @@ sends the reader on at the address of each figure page whose declaration has a n
    previews (below).
 4. Write its specification theorem `<name>_spec` in a Lean block of its page's section of
    `TDCSGFigureTheorems.lean`, with the item list written out and the exact facts proved by `rfl`
-   and `decide +kernel` (see `TDCSGFigures.criticalChord_spec`), followed by `figure_links`.
+   and `decide +kernel` (see `TDCSGFigures.criticalChord_spec`), then the theorem `<name>_full`,
+   which `figure_links` attaches to the figure. Add the figure to `STANDINGS` in
+   `scripts/check-pages.py`.
 5. Put it in its chapter with `:::figure TDCSGFigures.name (label := "…") (inline := true)
-   (links := TDCSGFigures.name_spec) (alt := "…")`, the caption as the body; the chapter imports
+   (links := TDCSGFigures.name_full) (alt := "…")`, the caption as the body; the chapter imports
    `TDCSGFigureTheorems`.
 
-An animation is a `Plane.MotionPanels` (one panel, or several on one clock) whose keys are drawn
+The site shows archived animations only, so a new or changed animation also needs a decision about
+the archive. An animation is a `Plane.MotionPanels` (one panel, or several on one clock) whose keys are drawn
 as in step 2 and whose steps declare their moves, exactly (`exactStep`, with `moveTiming` for its
 timing), with `pacing := motionPacing`, `checks := .fail`, `width := figureWidth` and
 `narrowWidth := some narrowWidth`, marked `@[figure illustration]`; its captions, one per key,
@@ -284,7 +302,7 @@ theorem on the page of the figures' theorems that the figure is made of its keys
 (`by unfold name; with_reducible rfl`, which fails at once when they differ), what each key draws,
 the anchors, the declared moves, that they arrive exactly (`allArrive … = true`) and each caption as
 a function of its key's data; add it to `previews` and to `siteMotions` in
-`TDCSGTests/Motions.lean`, whose `engineErrors`, run compiled by `lake test`, requires that
+`TDCSGTests/Motions/Registry.lean`. `engineErrors`, run compiled by `lake test`, requires that
 PILean's engine finds no error in it, and
 show it with `:::figure TDCSGFigures.name (label := "…") (alt := "…")`. An animation that replaces
 a figure with a linked theorem keeps its name and label, ends on that figure, at its size (and

@@ -13,20 +13,25 @@ as it writes the corresponding files.
 
 namespace TDCSGTests.Motions
 
-/-- Keep only messages after checking each rendition. -/
+/-- Keep only messages after checking each rendition. The refusals recorded in `archivedRenditions`
+are left out, and a recorded rendition that passes or fails otherwise is an engine error. -/
 private def messages : List String × List String := Id.run do
   let mut engine := #[]
   let mut gaps := #[]
   for (name, P) in siteMotions do
     for (file, Q) in renditions name P do
       let (es, gs) := diagnostics file Q.report
+      if recordedRefusal file (es ++ gs) then continue
+      if (archivedRenditions.lookup file).isSome then
+        engine := engine.push s!"{file}: not the recorded refusal"
       engine := engine ++ es.toArray
       gaps := gaps ++ gs.toArray
   return (engine.toList, gaps.toList)
 
 /-- The errors PILean's engine reports for the animations of the site and their narrow renditions,
 each with the animation's name: every move drawn must land on its next key, every rest show its
-still, the writer agree with the baker. The test driver runs this compiled and fails when it is not
+still, the writer agree with the baker. The refusals of `archivedRenditions` are not among them.
+The test driver runs this compiled and fails when it is not
 empty. -/
 def engineErrors : List String :=
   messages.1

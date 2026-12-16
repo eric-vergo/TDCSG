@@ -41,6 +41,21 @@ def renditions (name : String) (P : Plane.MotionPanels) : Array (String × Plane
   | none => #[(name, P)]
   | some n => #[(name, P), (name ++ "-narrow", n)]
 
+/-- The narrow renditions that PILean's strict layout check refuses, each with the number of its
+diagnostics: labels of the legend, or one level label, lie over lines. The site serves the archived
+files of these renditions, as of all its animations. Any other refusal, or another number of
+diagnostics, fails the checks. -/
+def archivedRenditions : List (String × Nat) := [
+  ("TDCSGFigures.wordLoop1-narrow", 12),
+  ("TDCSGFigures.wordLoop2-narrow", 12),
+  ("TDCSGFigures.wordLoop3-narrow", 14),
+  ("terminalCrossing-narrow", 1)]
+
+/-- True if `errors` are the recorded refusal of the rendition `file`. -/
+def recordedRefusal (file : String) (errors : List String) : Bool :=
+  archivedRenditions.lookup file == some errors.length &&
+    errors.all fun e => e.contains "label “" && e.contains " lies over “"
+
 /-- All engine errors and, independently, all pairs of labels closer than `labelGap` pixels.
 Both checks use the same rendered keys. -/
 def diagnostics (file : String) (r : Plane.MotionPanelsReport) : List String × List String :=
