@@ -100,7 +100,7 @@ def archiveNote (commit : String) : Doc.Block Manual :=
     that revision and the line of the declaration there. Where they record a linked theorem, the \
     current PILean reads it as unchecked. The standing, the code and any theorem below are those \
     of the current declaration. The archived files are listed in ",
-    .link #[.text "the manifest they were published with"] "archived-animations.json",
+    .link #[.text "a manifest of their own"] "archived-animations.json",
     .text ", not in the manifest of the current figures. PILean's present layout checks refuse \
       the narrow versions of four animations, where labels lie over lines: the three words of \
       chapter 3 and the crossing of chapter 6."]
