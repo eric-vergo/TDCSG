@@ -169,6 +169,14 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 3, 10 and 11 ask which choices can be lost. The [cut bound](proofs/cut-discrepancy.md)
+allows the tensor term to depend on the placement. The [encoder
+classification](proofs/pattern-rigidity.md) fixes the dictionary and
+requires every single-site loss. The [sampling theorem](proofs/mahler-distance.md)
+allows an adversary to replace entire tuples. The [independent
+review](proofs/referee-report-menus.md) combines deletions with replacements
+and tests the quantifiers in the geometric and quantum statements.
+
 For 2, 3, 4 and 11 compare [four realizations of the table](proofs/cut-synthesis.md),
 [rank guarantees](proofs/cut-synthesis-rank.md) and the [five-site
 experiment](proofs/capacity-plate.md). Check the allowed partitions

@@ -141,7 +141,8 @@ theorem Supported.adjacent [Nontrivial L] (h : Supported V) (hm : 2 ≤ m)
   rw [hx, smul_smul] at hb
   exact ⟨_, hb⟩
 
-private theorem span_all [Finite L] [Nontrivial L] (h : Supported V) (hc : IsCode V)
+/-- The first rows span the logical coordinate space by orthonormality and antipodal pairing. -/
+theorem Supported.span_all [Finite L] [Nontrivial L] (h : Supported V) (hc : IsCode V)
     (hd : ∀ t, Detects V {t}) : Submodule.span ℂ (Set.range (amplitudes V)) = ⊤ := by
   let := Fintype.ofFinite L
   let S := Submodule.span ℂ (Set.range (amplitudes V))
@@ -203,7 +204,7 @@ theorem Supported.card_le [Fintype L] (h : Supported V) (hm : 2 ≤ m)
     let := Fintype.ofFinite ι
     have hdim : Fintype.card L ≤ Fintype.card ι := by
       have hle := finrank_range_le_card (R := ℂ) (amplitudes V ∘ f)
-      rw [Set.finrank, he, span_all h hc hd] at hle
+      rw [Set.finrank, he, h.span_all hc hd] at hle
       simpa using hle
     have hs := h.disjoint hm hd hl
     let g : ι × Bool → Fin m := fun p ↦ if p.2 then step (f p.1) else f p.1

@@ -769,6 +769,23 @@ are fatal. These [tests](../scripts/PatternCapacity.lean) use the
 column order of $B$. Transferring a claim about physical adjacency
 requires the actual geometry of those sites.
 
+For even $m\ge4$, [rigidity at maximum dimension](proofs/pattern-rigidity.md)
+holds for all complex amplitudes. Choose every other complementary
+pair, allow an arbitrary relative phase within each pair, then
+change the logical basis by a unitary matrix. These choices give
+every optimal encoder. Recoverable losses are precisely the empty
+set and all singletons. In the paired basis erasing both sites of
+a band exposes a logical off-diagonal entry. Erasing sites from two
+bands reveals a difference in basis probabilities. Both effects can
+occur together. A change of logical basis can change the signs and
+entries measured by either test. It leaves the correctable sets fixed.
+
+Five sites permit more freedom. Besides the four-row construction,
+[a six-row code](../scripts/PatternRigidity.lean) occupies classes
+$0,1,3$. Its first two classes share one logical direction and a
+negative sign cancels the two contributions at their common switch.
+The other class carries the second direction.
+
 The [paired diagram](proofs/capacity-plate.md) uses one legal path
 of 32 returns. At a spacing of five returns the ten rows all occur,
 including the four words carrying the qubit. When 0 and 1 are erased

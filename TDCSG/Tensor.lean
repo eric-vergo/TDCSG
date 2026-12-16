@@ -7,6 +7,7 @@ module
 public import TDCSG.Tensor.Code
 public import TDCSG.Tensor.CrossingPower
 public import TDCSG.Tensor.Cut
+public import TDCSG.Tensor.CutDiscrepancy
 public import TDCSG.Tensor.CutSynthesis
 public import TDCSG.Tensor.CutSynthesisRank
 public import TDCSG.Tensor.CutWidth

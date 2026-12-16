@@ -159,11 +159,10 @@ two-choice cuts. Adjacent ranks identify each bit of a labelled term.
 With sides exchangeable in each copy, [a new placement](proofs/cut-synthesis.md)
 realizes the [common table](proofs/pattern-synthesis.md) exactly.
 The [normalized rank guarantee](proofs/cut-synthesis-rank.md)
-is $1/4$ for even size and $1/2$ for odd size. Can any placement
-give a smaller guarantee within the same menu? Try ordering the
-directions of the two differences per copy and applying
-[balanced interval coloring](https://doi.org/10.4230/LIPIcs.STACS.2011.531)
-to the resulting pairs of sign switches. With one observation per
+is $1/4$ for even size and $1/2$ for odd size. This is [sharp over
+all placements](proofs/cut-discrepancy.md) for the specified partitions.
+A single choice after seeing the placement works across all admissible
+lines. Test which smaller menus still attain equality. With one observation per
 row, [forgetting labels](../scripts/CutReview.lean) makes complementary
 terms indistinguishable. Which other ambiguities persist?
 
@@ -309,9 +308,11 @@ For a [field embedded in the complex numbers](proofs/mahler-field.md),
 count the distinct conjugates of the phases over that field. With
 base 512, modes $1,10,19,28$ recover the chain totals through degree
 seven over $\mathbb Q(\zeta_3)$. An entire progression misses a
-degree-eight example. Test minimality of the four readings. Can the
-cost of losing a complete row be computed from its overlap with the
-remaining conjugacy classes? Hold the sample count per row fixed.
+degree-eight example. For the six primitive starts at stride nine,
+[whole-row distance](proofs/mahler-distance.md) is six at degree
+cap seven and three at cap eight. Each row has four readings at
+both caps. Test loss of individual readings and finite precision.
+Compare a missing measurement with a known missing progression.
 
 ## 11. Which erasures can a tiling code survive?
 
@@ -348,9 +349,10 @@ rotation orders.
 **How many logical states fit?** The [common table](proofs/pattern-synthesis.md)
 has $2m$ rows on $m$ sites. For $m\ge2$, the [exact maximum](proofs/pattern-capacity.md)
 under all single-site erasures is $\lfloor m/2\rfloor$ logical states.
-For even $m\ge4$, does equality force all occupied rows into one parity
-of antipodal classes, up to phases and changes of logical basis? Test
-other schedules with $2m$ readings and shortened tables. Specify site
+For even $m\ge4$, [every maximizer](proofs/pattern-rigidity.md)
+uses one parity of complementary pairs up to phases and changes of
+logical basis. Every loss of two or more sites defeats exact decoding.
+Test odd widths and other schedules with $2m$ rows. Specify site
 order and metric before transferring a connected-loss guarantee
 between a temporal observation and a spatial crop.
 

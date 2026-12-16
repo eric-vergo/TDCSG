@@ -198,6 +198,27 @@ admissible line exactly when the word $v$ is realizable. This
 [rank test](../scripts/CutReview.lean) checks the support of the
 encoder. Recovery after erasure also depends on its amplitudes.
 
+### A bound for all placements
+
+For arbitrary positions of the $4m$ sites, one term chosen after
+seeing the placement still guarantees at least
+$4^{\lfloor(m-1)/2\rfloor}$ on every admissible line. A word selects
+one partition per group. At most $2m$ such words occur, since they
+lie on a walk in which each bit switches twice. Pair successive
+switches and choose one switch per pair and one per bit. Such a
+choice exists because any $k$ pairs involve at least $k$ bits.
+The resulting signs keep the running sum within one of zero.
+This yields a term whose mismatch count never drops below
+$\lfloor(m-1)/2\rfloor$. The proof implements the two-color
+case of [balanced interval coloring](https://doi.org/10.4230/LIPIcs.STACS.2011.531)
+by Hall's theorem. [Sharp bounds and controls](proofs/cut-discrepancy.md)
+
+For a particular placement, one can beat this floor precisely
+when the realized words fail to cover the Boolean cube by Hamming
+balls of radius $\lfloor(m-1)/2\rfloor$. If there are no admissible
+cuts, every uniform lower bound holds vacuously. The sharp example
+above uses strict physical cuts at every row.
+
 ## Further questions
 
 - Relate the cut ranks of word balls to the lengths of crossing edges

@@ -79,6 +79,14 @@ These are the full matrix tests of
 For distance, the [sample bound](factor-leak.md) applies through the
 periodic realization of the table.
 
+### When does the construction describe all maximizers?
+
+The [normal form](pattern-rigidity.md) answers this at even $m\ge4$.
+One can change the parity of the selected classes, choose phases or
+apply a unitary change of logical basis. Every optimum still loses
+exact recovery with any pair of erasures. At five sites there is
+an optimum using three classes, two of them adjacent.
+
 ## Controls and scope
 
 Use the integer line in column order, with distance $|j-k|$ and

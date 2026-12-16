@@ -143,14 +143,11 @@ For the full table on seven copies the [independent test](../../scripts/CutRevie
 recovers the capacity bound of three logical states using this test.
 There is no assertion that ranks supply the amplitudes of the encoder.
 
-A separate question is whether another arrangement of the $4m$ sites
-could make the best simultaneous fraction smaller. As a normal turns
-through a half turn, each nonzero directed difference changes sign once.
-The partition bit records whether two such signs differ. This suggests
-balancing the intervening intervals by
-[the two-color method](https://doi.org/10.4230/LIPIcs.STACS.2011.531).
-To transfer a guarantee one must also handle tied directions, null
-differences and cuts through sites.
+The [placement-independent bound](cut-discrepancy.md) gives the
+same guaranteed floor for every arrangement of labelled sites. A
+smaller menu can allow a higher rank. The exact criterion asks
+whether every term lies within $\lfloor(m-1)/2\rfloor$ mismatches
+of some realized partition.
 
 ## What the nine turns measure
 

@@ -74,8 +74,9 @@ The rank calculation allows arbitrary flags algebraically. It gives no
 claim that all flags are geometrically available for a given word.
 
 The bounds concern the fixed expansion and the specified crossing
-partitions. Arbitrary placements and cuts outside the menu are separate
-questions. The rank test does not implement quantum erasure correction.
+partitions. The [universal bound](cut-discrepancy.md) covers arbitrary
+placements within this menu. Cuts outside it remain a separate question.
+The rank test does not implement quantum erasure correction.
 
     env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build +TDCSG.Tensor
     env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/CutSynthesisRank.lean

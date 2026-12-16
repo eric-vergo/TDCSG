@@ -85,6 +85,7 @@ The sample lengths suffice. Their minimality, noise tolerance and effective
 computation of minimal polynomials for an arbitrary embedding remain open
 here. These results concern chain totals only. The
 [value theorem](holonomy-mahler-value.md) retains its rational hypotheses.
-A test for arithmetic recovery and erasure studies is to remove entire
-rows and count the conjugacy classes lost. The rows at one and four above
-provide a control where losing either row preserves the count.
+For [whole-row distance](mahler-distance.md), removing an entire
+progression has a cost dictated by the remaining conjugacy classes.
+The rows at one and four above provide a control where losing either
+row preserves the count.
