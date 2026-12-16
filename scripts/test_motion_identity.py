@@ -160,7 +160,7 @@ class Identity(unittest.TestCase):
                             DIAGNOSTICS=motion.digest(diagnostics), SOURCE_INVENTORIES=inventories), \
                 patch.object(motion, "release_bytes") as compare:
             motion.archived_release("archive", "candidate", roots, evidence)
-            compare.assert_called_once_with("archive", "candidate")
+            compare.assert_called_once_with("archive", "candidate", archived=True)
             compare.reset_mock()
             for file in [projection, summary, diagnostics, *(r / "Motion.lean" for r in roots)]:
                 with self.subTest(file=file):
@@ -214,6 +214,18 @@ class Identity(unittest.TestCase):
                             ARCHIVE_MANIFEST=motion.digest(manifest),
                             MOTION_RECORDS=motion.record_digest(records)):
             motion.release_bytes(archive, candidate)
+            staged = candidate[2] / "manifest.json"
+            original = staged.read_bytes()
+            with patch.object(motion, "refusal"):
+                motion.archived_release(archive, candidate, (), ())
+                for changed, message in (
+                    (original.replace(b"manifest-4", b"manifest-9"), "require pilean-manifest-4"),
+                    (original + b"\n", "staged motion manifest differs"),
+                ):
+                    staged.write_bytes(changed)
+                    with self.assertRaisesRegex(ValueError, message):
+                        motion.archived_release(archive, candidate, (), ())
+                staged.write_bytes(original)
             for i, problem in enumerate(("standalone inventory", "raw inventory", "manifest hash")):
                 name = next(motion.names(i != 0))
                 paths = [triple[i] / name for triple in (archive, candidate)]

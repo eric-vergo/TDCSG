@@ -132,11 +132,12 @@ def record_digest(records):
     return hashlib.sha256(encoded.encode()).hexdigest()
 
 
-def published(root):
+def published(root, *, archived=False):
     """Check the entire figure directory against its manifest, pinning only motion bytes."""
     paths = {p.relative_to(root).as_posix() for p in files(root)}
     paths.remove("manifest.json")
-    manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=unique)
+    data = (root / "manifest.json").read_bytes()
+    manifest = json.loads(data, object_pairs_hook=unique)
     if (not isinstance(manifest, dict) or set(manifest) != {"format", "files"}
             or manifest["format"] not in MANIFEST_FORMATS or not isinstance(manifest["files"], list)):
         raise ValueError("unsupported PILean manifest format")
@@ -147,6 +148,11 @@ def published(root):
     require_names(paths, set(entries))
     motions = {p for p, r in entries.items() if r.get("kind") == "motion"}
     require_names(motions, set(names(True)))
+    if archived:
+        if manifest["format"] != "pilean-manifest-4":
+            raise ValueError("archived motion records require pilean-manifest-4")
+        if paths == motions and hashlib.sha256(data).hexdigest() != ARCHIVE_MANIFEST:
+            raise ValueError("staged motion manifest differs")
     motion_decls = {entries[p]["decl"] for p in motions}
     # Reserve outputs even when an extra key is relabeled as a different declaration.
     stems = {site_stem(module, stem).casefold() for module, stem, _ in MOTIONS}
@@ -212,7 +218,7 @@ def standalone(root, reference=None):
     print(f"{len(paths)} standalone files, structure only. No byte comparison.")
 
 
-def release_bytes(archive, candidate):
+def release_bytes(archive, candidate, *, archived=False):
     """Require the original archive, current raw and standalone files, and final site files."""
     original_out, original_raw, original_site = archive
     out, raw, site = candidate
@@ -221,7 +227,7 @@ def release_bytes(archive, candidate):
     published(original_site)
     if digest(original_site / "manifest.json") != ARCHIVE_MANIFEST:
         raise ValueError("historical motion manifest differs")
-    published(site)
+    published(site, archived=archived)
     for p in ["manifest.json", *names(True)]:
         require_independent(site / p, original_site / p)
     print("Release animation bytes match. Current renderer and proof evidence remain separate.")
@@ -262,7 +268,7 @@ def refusal(inputs, evidence):
 def archived_release(archive, candidate, inputs, evidence):
     """Check the archived originals while retaining the strict exporter's failure."""
     refusal(inputs, evidence)
-    release_bytes(archive, candidate)
+    release_bytes(archive, candidate, archived=True)
     print("Archived animations only. Strict export failed with 39 narrow-layout errors.")
 
 

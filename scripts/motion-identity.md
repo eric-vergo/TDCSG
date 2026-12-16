@@ -65,6 +65,10 @@ python3 -I -B scripts/motion_identity.py archived-release \
 Stage independent copies of the historical standalone and raw inventories as
 comparison material. Use the actual staged site for the third candidate directory.
 The command performs the full `release-bytes` comparison. It generates no files.
+The staged manifest must retain the historical `pilean-manifest-4` format. A
+motion-only manifest must match the archive byte for byte. If the manifest also
+lists static figures, the motion records still have to match the archive exactly.
+Do not put historical motion records under a `pilean-manifest-9` label.
 
 Supply the three source roots for the candidate. The pinned projection describes
 the exporter inputs at TDCSG `9d5f101e36053e9bcd2f323304883eec41ac07cc`,
