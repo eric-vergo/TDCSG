@@ -17,6 +17,13 @@ Here the quantum system is a **finite register**. No uniform state on
 the space of all translates or assumption of Penrose matching enters
 the proof.
 
+![Eight ideal physical offsets and three examples of known erasures for the nine-qubit register.](../figures/tiling/one-chart.svg)
+
+At radius three, the eight ideal offsets give all eight bit triples. The
+register panel shows why losing a whole class and losing one site in
+every class both fail, and counts correctable erasures by size.
+[Lean figure generator and checks](../../scripts/OneChartPlate.lean)
+
 ## Eight rows in one chart
 
 For $n\ge1$ label $3n$ addresses by $(k,j)$ with $0\le k<3$ and
@@ -148,9 +155,11 @@ Forgetting address order can also identify distinct readings, as the
 The gap between the selected family and the full language matters.
 The construction gives no intrinsic way to pick these shifts, no
 disk implementation of the coherent gates and no separation between
-crystallographic and non-crystallographic orders. A useful control is
-a periodic binary array with the same eight local rows, matched for
-address count, registration and access to translations.
+orders from these eight rows. The [physical orbit comparison](physical-support.md)
+distinguishes orders by asking for all copy counts at a fixed radius.
+It uses physical differences in place of internal coordinates.
+A periodic binary array with matched address count, registration and
+access to translations remains a separate control.
 
 ## Reproduction
 
@@ -158,4 +167,5 @@ address count, registration and access to translations.
 lake build TDCSG
 lake env lean scripts/OneChart.lean
 lake env lean scripts/TripleCode.lean
+lake env lean --run scripts/OneChartPlate.lean --check
 ```

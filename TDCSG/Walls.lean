@@ -50,6 +50,7 @@ public import TDCSG.Walls.Detour
 public import TDCSG.Walls.DiskExcitation
 public import TDCSG.Walls.DiskExcitationFidelity
 public import TDCSG.Walls.EdgeCrossover
+public import TDCSG.Walls.EdgeTranscriptAdaptive
 public import TDCSG.Walls.ErasureBoundSharp
 public import TDCSG.Walls.ErasureBoundWeight
 public import TDCSG.Walls.ErasureCodeQutrit
@@ -267,6 +268,7 @@ public import TDCSG.Walls.TargetTree
 public import TDCSG.Walls.ThreeEdges
 public import TDCSG.Walls.ThreeEdgesTable
 public import TDCSG.Walls.ThreeEdgesTail
+public import TDCSG.Walls.TranscriptTopology
 public import TDCSG.Walls.Transversal
 public import TDCSG.Walls.TransversalAreaOrbit
 public import TDCSG.Walls.Transverse

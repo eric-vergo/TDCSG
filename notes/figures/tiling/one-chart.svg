@@ -1,0 +1,139 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='908' viewBox='0 0 1600 908' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Eight ideal offsets and the erasures of the nine-qubit code</title>
+<desc id='desc'>At radius three, eight marked offsets are strictly inside the seed window and produce all eight ways to hit or miss three shifted disk unions. They are ideal witnesses in physical coordinates. The nine-qubit register uses three copies of each bit. Recovery requires an untouched class and a survivor in every class. Four losses across two classes can work. A complete class and one loss per class both fail. Of 512 erasures, 127 are correctable.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.2 Sol -->
+<rect width='1600' height='908' fill='white'/>
+<rect width='760' height='908' fill='#0b1d31'/>
+<text x='48' y='59' fill='#85e4d5' font-size='18' font-weight='700' text-anchor='start'>PHYSICAL OFFSET PLANE</text>
+<text x='48' y='105' fill='white' font-size='40' font-weight='700' text-anchor='start'>Eight rows, one chart</text>
+<text x='48' y='145' fill='#c4d7e5' font-size='23' font-weight='400' text-anchor='start'>Ideal offset witnesses at radius 3</text>
+<path transform='translate(510 432)' d='M0 -147.07821 A156 156 0 1 0 0 147.07821 A156 156 0 1 0 0 -147.07821 Z' stroke='#85e4d5' stroke-width='2' fill='#103b46' />
+<path d='M74 432H735 M510 166V701' fill='none' stroke='#49677d' stroke-width='1' stroke-dasharray='4 7'/>
+<text x='735' y='447' fill='#c4d7e5' font-size='16' font-weight='400' text-anchor='middle'>Re</text>
+<text x='520' y='165' fill='#c4d7e5' font-size='16' font-weight='400' text-anchor='start'>Im</text>
+<path transform='translate(302 432)' d='M0 -147.07821 A156 156 0 1 0 0 147.07821 A156 156 0 1 0 0 -147.07821 Z' stroke='#ffc882' stroke-width='2' fill='none' stroke-dasharray='10 7'/>
+<path transform='translate(510 328)' d='M0 -147.07821 A156 156 0 1 0 0 147.07821 A156 156 0 1 0 0 -147.07821 Z' stroke='#81c8ff' stroke-width='2' fill='none' stroke-dasharray='3 6'/>
+<path transform='translate(510 536)' d='M0 -147.07821 A156 156 0 1 0 0 147.07821 A156 156 0 1 0 0 -147.07821 Z' stroke='#d3adff' stroke-width='2' fill='none' stroke-dasharray='12 5 3 5'/>
+<circle cx='705' cy='432' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='705' y='417' fill='white' font-size='21' font-weight='700' text-anchor='middle'>000</text>
+</g>
+<circle cx='562' cy='536' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='583' y='562' fill='white' font-size='21' font-weight='700' text-anchor='middle'>001</text>
+</g>
+<circle cx='562' cy='328' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='583' y='314' fill='white' font-size='21' font-weight='700' text-anchor='middle'>010</text>
+</g>
+<circle cx='562' cy='432' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='575' y='457' fill='white' font-size='21' font-weight='700' text-anchor='middle'>011</text>
+</g>
+<circle cx='315' cy='432' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='307' y='418' fill='white' font-size='21' font-weight='700' text-anchor='middle'>100</text>
+</g>
+<circle cx='380' cy='510' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='348' y='534' fill='white' font-size='21' font-weight='700' text-anchor='middle'>101</text>
+</g>
+<circle cx='380' cy='354' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='348' y='341' fill='white' font-size='21' font-weight='700' text-anchor='middle'>110</text>
+</g>
+<circle cx='458' cy='432' r='7' fill='white' stroke='#0b1d31' stroke-width='3'/>
+<g style='paint-order:stroke' stroke='#0b1d31' stroke-width='5' stroke-linejoin='round'><text x='458' y='417' fill='white' font-size='21' font-weight='700' text-anchor='middle'>111</text>
+</g>
+<path d='M48 718H712' fill='none' stroke='#395770' stroke-width='1' />
+<rect x='48' y='742' width='40' height='19' rx='4' fill='#103b46' stroke='#85e4d5'/>
+<text x='100' y='758' fill='#c4d7e5' font-size='21' font-weight='600' text-anchor='start'>Strictly eligible seed offsets</text>
+<path d='M48 788h40' fill='none' stroke='#ffc882' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='100' y='795' fill='#c4d7e5' font-size='21' font-weight='600' text-anchor='start'>Bit A = 1</text>
+<path d='M272 788h40' fill='none' stroke='#81c8ff' stroke-width='3' stroke-dasharray='3 6'/>
+<text x='324' y='795' fill='#c4d7e5' font-size='21' font-weight='600' text-anchor='start'>Bit B = 1</text>
+<path d='M496 788h40' fill='none' stroke='#d3adff' stroke-width='3' stroke-dasharray='12 5 3 5'/>
+<text x='548' y='795' fill='#c4d7e5' font-size='21' font-weight='600' text-anchor='start'>Bit C = 1</text>
+<text x='48' y='840' fill='#c4d7e5' font-size='20' font-weight='400' text-anchor='start'>Each boundary is the disk union shifted by one ideal site.</text>
+<text x='48' y='871' fill='#c4d7e5' font-size='20' font-weight='400' text-anchor='start'>Membership in the three unions gives the bits A, B, C.</text>
+<text x='808' y='59' fill='#006d63' font-size='18' font-weight='700' text-anchor='start'>NINE-QUBIT REGISTER</text>
+<text x='808' y='105' fill='#193045' font-size='37' font-weight='700' text-anchor='start'>Which erasures can be corrected?</text>
+<text x='808' y='146' fill='#476075' font-size='21' font-weight='400' text-anchor='start'>An erasure is correctable exactly when an entire class is untouched</text>
+<text x='808' y='176' fill='#476075' font-size='21' font-weight='400' text-anchor='start'>and at least one copy survives in every class.</text>
+<path d='M808 201H1552' fill='none' stroke='#c8d8e2' stroke-width='1' />
+<text x='866' y='240' fill='#476075' font-size='20' font-weight='700' text-anchor='middle'>Class A</text>
+<text x='979' y='240' fill='#476075' font-size='20' font-weight='700' text-anchor='middle'>Class B</text>
+<text x='1092' y='240' fill='#476075' font-size='20' font-weight='700' text-anchor='middle'>Class C</text>
+<circle cx='1180' cy='232' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<text x='1200' y='239' fill='#476075' font-size='19' font-weight='400' text-anchor='start'>survives</text>
+<circle cx='1334' cy='232' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M1330 228l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<text x='1354' y='239' fill='#476075' font-size='19' font-weight='400' text-anchor='start'>erased</text>
+<circle cx='837' cy='307' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M833 303l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='866' cy='307' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M862 303l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='895' cy='307' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='950' cy='307' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M946 303l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='979' cy='307' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M975 303l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='1008' cy='307' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1063' cy='307' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1092' cy='307' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1121' cy='307' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<text x='1165' y='304' fill='#006d63' font-size='23' font-weight='700' text-anchor='start'>Four losses can work</text>
+<text x='1165' y='334' fill='#476075' font-size='20' font-weight='400' text-anchor='start'>Class C untouched. All classes survive.</text>
+<path d='M808 352H1552' fill='none' stroke='#c8d8e2' stroke-width='1' />
+<circle cx='837' cy='402' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M833 398l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='866' cy='402' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M862 398l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='895' cy='402' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M891 398l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='950' cy='402' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='979' cy='402' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1008' cy='402' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1063' cy='402' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1092' cy='402' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1121' cy='402' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<text x='1165' y='399' fill='#9e3f2c' font-size='23' font-weight='700' text-anchor='start'>Full class fails</text>
+<text x='1165' y='429' fill='#476075' font-size='20' font-weight='400' text-anchor='start'>No survivor in class A.</text>
+<path d='M808 447H1552' fill='none' stroke='#c8d8e2' stroke-width='1' />
+<circle cx='837' cy='497' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M833 493l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='866' cy='497' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='895' cy='497' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='950' cy='497' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M946 493l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='979' cy='497' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1008' cy='497' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1063' cy='497' r='12' fill='#faede7' stroke='#d5a89a' stroke-width='2'/>
+<path d='M1059 493l8 8m0 -8l-8 8' fill='none' stroke='#9e3f2c' stroke-width='2' stroke-linecap='round'/>
+<circle cx='1092' cy='497' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<circle cx='1121' cy='497' r='12' fill='#d9eee9' stroke='#006d63' stroke-width='2'/>
+<text x='1165' y='494' fill='#9e3f2c' font-size='23' font-weight='700' text-anchor='start'>One per class fails</text>
+<text x='1165' y='524' fill='#476075' font-size='20' font-weight='400' text-anchor='start'>Every class has a loss.</text>
+<path d='M808 542H1552' fill='none' stroke='#c8d8e2' stroke-width='1' />
+<text x='808' y='597' fill='#193045' font-size='27' font-weight='700' text-anchor='start'>127 of 512 erasures are correctable</text>
+<text x='808' y='636' fill='#476075' font-size='21' font-weight='400' text-anchor='start'>Correctable sets by number of lost sites</text>
+<path d='M809 822H1521' fill='none' stroke='#c8d8e2' stroke-width='1' />
+<rect x='815' y='819' width='32' height='2' rx='3' fill='#006d63'/>
+<text x='831' y='810' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>1</text>
+<text x='831' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>0</text>
+<rect x='888' y='803' width='32' height='18' rx='3' fill='#006d63'/>
+<text x='904' y='794' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>9</text>
+<text x='904' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>1</text>
+<rect x='961' y='749' width='32' height='72' rx='3' fill='#006d63'/>
+<text x='977' y='740' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>36</text>
+<text x='977' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>2</text>
+<rect x='1034' y='713' width='32' height='108' rx='3' fill='#006d63'/>
+<text x='1050' y='704' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>54</text>
+<text x='1050' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>3</text>
+<rect x='1107' y='767' width='32' height='54' rx='3' fill='#006d63'/>
+<text x='1123' y='758' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>27</text>
+<text x='1123' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>4</text>
+<text x='1196' y='812' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>0</text>
+<text x='1196' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>5</text>
+<text x='1269' y='812' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>0</text>
+<text x='1269' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>6</text>
+<text x='1342' y='812' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>0</text>
+<text x='1342' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>7</text>
+<text x='1415' y='812' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>0</text>
+<text x='1415' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>8</text>
+<text x='1488' y='812' fill='#193045' font-size='19' font-weight='700' text-anchor='middle'>0</text>
+<text x='1488' y='849' fill='#476075' font-size='19' font-weight='400' text-anchor='middle'>9</text>
+</svg>
