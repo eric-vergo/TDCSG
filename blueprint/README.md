@@ -95,6 +95,10 @@ the nodes whose declarations its Lean proof uses. Helper lemmas of a proof go in
 source view. The challenge and solution declare the same constants and must be
 elaborated separately. The verification chapter imports only the solution.
 
+`figures.css` gives the site its paper color and its text face, Georgia, for the prose and for the
+statements, proofs and captions of the nodes. The nodes lie on the same paper, without a surface
+of their own.
+
 ## Figures
 
 Every figure of the site comes from PILean: it is the value of a declaration with the attribute
@@ -104,8 +108,8 @@ and the orbit engine `TDCSGCompute` only: no Mathlib, no Verso. The generator re
 that are not animations into `-verso-data/pilean-figures` with a manifest, fingerprints and the
 source record of each file, and fails the build when a figure with `checks := .fail` has a layout
 problem (at its full and its narrow width, in both themes). The animations are archived files: the
-generator serves the files of `blueprint/animations/published` byte for byte, at the addresses
-they have always had, and publishes their manifest as `archived-animations.json`
+generator serves the files of `blueprint/animations/published` byte for byte, at fixed addresses
+below `-verso-data/pilean-figures/TDCSGFigures/`, and publishes their manifest as `archived-animations.json`
 (`TDCSGBlueprint.withArchive` in `blueprint/TDCSGBlueprint/ArchivedMotions.lean`, which follows
 PILean's `PILeanVerso.withFigures`). The page of each animation says so. `scripts/motion-identity.md`
 describes the archive and the comparisons. The generator runs interpreted, so it imports the table
@@ -125,13 +129,15 @@ as the Blueprint numbers its statements: "Figure 5.1" is the first figure of cha
 figures of the unnumbered pages (the front page and the two part pages) are numbered 1 to 4. Prose
 refers to a figure by its label, `{figref "lens-estimate"}[]`, which renders its current number.
 
-Under each figure the page shows its number and caption, then a source line: the declaration,
+Each figure has the width of the reading column , with its text below it, aligned to
+the left. First come its number and caption, then a source line: the declaration,
 its file and line linked to the repository at the build's commit, the fingerprint, and the
 theorem that states what it draws. Links to Lean declarations, in the source line and on the
 elements of an inline picture, lead into the site (`leanLinks := .site`): to the declaration's
 row in the Lean panel of the Blueprint entry that names it, or, for the theorems of the figures,
 to the inline Lean block that defines it. The build warns about a declaration with no such place.
-The page Figures lists every figure.
+The page Figures lists every figure. Of the 29 figures, 21 have the standing "linked" and eight, all
+of them animations, are illustrations.
 
 The theorems of the figures are stated and proved in Lean blocks of the page
 "Figures and their theorems", `TDCSGFigureTheorems.lean`, one section per page of the site. The

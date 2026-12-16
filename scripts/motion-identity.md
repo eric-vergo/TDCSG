@@ -1,7 +1,7 @@
 # The archived animations
 
 The sixteen animations of the site are archived files. The site serves them byte for byte, at the
-addresses they had when they were first published, below `-verso-data/pilean-figures`.
+addresses below `-verso-data/pilean-figures` that the manifest of the archive lists.
 
 | Folder | Contents |
 | --- | --- |
