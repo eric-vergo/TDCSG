@@ -8,9 +8,10 @@ narrow rendition, its animated SVG, the still of each key, the poster key's PNG 
 expectations (PILean's own writer). SHOTS, if given, is a folder for screenshots. `--workers N`
 checks N pages at a time, each in its own Chromium (PILean's `motion_browser.py --workers`).
 
-For publication pass --reference DIR or --reference=DIR with a trusted MotionOut directory from
-747b80e6acf17aa22c69e87e6f72fa33e91ef378. This requires both byte comparisons before starting
-the browser. Without it this is a local structure and browser check only. Use ./ for directory
+For byte checks pass --reference DIR or --reference=DIR with a trusted MotionOut directory from
+747b80e6acf17aa22c69e87e6f72fa33e91ef378. This checks standalone and published files. Run
+motion_identity.py release-bytes separately for the complete archive and raw comparison. Without
+--reference this is a local structure and browser check only. Use ./ for directory
 names that start with a dash. Each option can appear only once.
 
 The checks are PILean's, called on this site:
