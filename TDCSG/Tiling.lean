@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 module
 
+public import TDCSG.Tiling.ArcGridSquare
 public import TDCSG.Tiling.ArcTest
 public import TDCSG.Tiling.CirclePatterns
 public import TDCSG.Tiling.Distance
@@ -30,6 +31,7 @@ public import TDCSG.Tiling.Rhombs
 public import TDCSG.Tiling.SampleTable
 public import TDCSG.Tiling.Shatter
 public import TDCSG.Tiling.SpinFlip
+public import TDCSG.Tiling.SpinReference
 public import TDCSG.Tiling.StarCapacity
 public import TDCSG.Tiling.StarTable
 public import TDCSG.Tiling.SwitchCodeBound

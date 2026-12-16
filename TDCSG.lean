@@ -99,6 +99,7 @@ public import TDCSG.CriticalRadius.FrameShiftRank
 public import TDCSG.CriticalRadius.FrameThreshold
 public import TDCSG.CriticalRadius.FrameTile
 public import TDCSG.CriticalRadius.FrameTileConverse
+public import TDCSG.CriticalRadius.HalfWindowStability
 public import TDCSG.CriticalRadius.HeightDrift
 public import TDCSG.CriticalRadius.HeightField
 public import TDCSG.CriticalRadius.HeightPair

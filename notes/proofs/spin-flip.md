@@ -178,9 +178,11 @@ to each physical qubit. This comparison is algebraic context.
 [Lewis](https://arxiv.org/pdf/2611.05757) studies mean entropy across
 balanced cuts. The objective here is a guaranteed Bell test with a
 disclosed erasure. The proofs use no external entropy result.
-No priority claim is made. Classification of all optimal encoders,
-recovery without a location flag, and guarantees for other reference
-inputs remain open here.
+No priority claim is made. The [arbitrary-reference bounds](spin-reference.md)
+extend the optimum to all finite reference systems and compare two
+choices of phases in the written calculation for hidden cyclic losses.
+Classifying all optimal encoders and optimizing loss with survivors in
+increasing order remain open here.
 
 ## Reproduction
 
