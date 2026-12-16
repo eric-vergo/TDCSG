@@ -15,13 +15,13 @@ weak.linter.style.longLine = true
 weak.linter.style.header = false
 
 # The blueprint tool chain, from the eric-vergo forks of Verso Blueprint, Verso and SubVerso (all
-# for Lean v4.36.0), pinned to the revisions that Verso Blueprint itself pins. Verso and SubVerso
-# are required here, before Verso Blueprint, so that the workspace uses these revisions: a commit of
-# Verso's `release/v4.36.0` branch and one of SubVerso's `release/verso-v4.36.0` branch.
+# for Lean v4.36.0). Verso is at the revision that Verso Blueprint pins, SubVerso at a later one,
+# whose extractor links on Linux. Both are required here, before Verso Blueprint, so that the
+# workspace uses these revisions.
 [[require]]
 name = "subverso"
 git = "https://github.com/eric-vergo/subverso"
-rev = "81e03c895050c0db85c1931d5b783c08bc612ae7"
+rev = "a8378f20849c32687244f802c72311fc550df371"
 
 [[require]]
 name = "verso"
