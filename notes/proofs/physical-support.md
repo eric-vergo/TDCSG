@@ -53,7 +53,11 @@ See [`positions`](../../TDCSG/Tiling/PhysicalSupportGeometry.lean).
 ## What changes when the radius stays fixed?
 
 Fix $m,n\ge3$ and $r\ge680$. Put $L=\operatorname{lcm}(m,n)$.
-The following conditions are equivalent.
+The [original disk group theorem](https://archive.bridgesmathart.org/2023/bridges2023-29.pdf#page=3)
+uses the combined order to distinguish the pairs admitting an infinite
+group at some radius. Here we fix the radius and ask whether the
+orbit can realize the same prescribed readings on ever larger lists
+of sites. The following conditions are equivalent.
 
 1. $L\notin\{1,2,3,4,6\}$.
 2. For every positive copy count $c$, some addresses and shifts
@@ -124,6 +128,14 @@ or that the dynamics choose the rows, amplitudes or decoder.
 For positive $c$ the [distance](../../TDCSG/Tiling/TripleCode.lean) of that supplied
 encoder is $\min(c,3)$. Seeing the eight selected nine-site rows alone
 does not distinguish crystallographic from noncrystallographic orders.
+
+[Li and Boyle](https://arxiv.org/pdf/2311.13040#page=2) study how a
+tiling hides logical information from a spatial region and allows
+recovery from its complement. To make that comparison here, one must
+specify actual tile sites and a spatial loss. In the orbit model an
+erasure that removes all sites reading one on a selected shift
+destroys an entire class whenever it is nonempty.
+[Loss criterion](../../scripts/PhysicalSupportReview.lean)
 
 [Downstream checks](../../scripts/PhysicalSupport.lean) use
 `import TDCSG.Tiling`. Run `lake build TDCSG.Tiling` and

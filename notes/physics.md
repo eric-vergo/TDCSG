@@ -26,6 +26,7 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[When can disk readings certify a location?](proofs/registration-synthesis.md) ·
 [Which observations preserve the distinction?](proofs/correlation-synthesis.md) ·
 [A rare orbit marker and a narrow area test](proofs/correlation-plates.md) ·
 [A bound for rational exponential correlations](proofs/physics-exponential-gram.md) ·
@@ -197,6 +198,17 @@ word for each directed side works throughout the crop. The argument
 uses the bound $L+4$ on the original corners. The same construction
 works on all bounded subsets of $O$, so legality alone leaves the tile
 selection open.
+
+**Can a finite experiment certify an edge?** At $r=5/2$ choose an
+edge of a placed rhomb through zero in either one-sided tiling. After
+sufficient contraction, one all-active word takes its first endpoint
+to its second. Ask for disk membership after any signed word at
+either endpoint. Each question can depend on the preceding answers.
+Whenever a rule accepts this edge after finitely many questions,
+arbitrarily close pairs in the same orbit also pass. Both endpoints
+of each such pair miss the whole scaled vertex set. The displacement
+and the chosen transport word are unchanged. The competitor can
+depend on the questions asked. [Finite records and a rim control](proofs/walls-edge-transcripts.md)
 
 What if a **single word moves the whole tile**? Whenever all points
 of a rhomb agree on the next disk test after each prefix, deleting
@@ -424,6 +436,17 @@ and $r^2$ belong to $\mathbb Q(e^{2\pi i/n})$ by the
 Thus exact localization would settle algebraicity for that radius.
 Neither arbitrary precision nor a finite bank separating a fixed sample
 supplies that conclusion.
+
+**Which sets admit a finite test at each member?** At a seed with
+infinite orbit at the first critical radius, a returning word can
+certify membership in any neighborhood of that seed. If no signed word
+from the seed ever reaches a rim, every set it can certify contains
+such a neighborhood. The criterion recovers precisely the relatively
+open sets on the fivefold orbit of zero at criticality and again at
+four. At the first radius an entire ball elsewhere in the union gives
+identical readings at every depth. At four even a single point on the
+rim can change which sets admit certificates.
+[Proof and two controls](proofs/registration-synthesis.md)
 
 ### 2.2. Turning the strict exterior
 
@@ -705,7 +728,27 @@ optimal on the eight selected rows. All eight occur with bounded gaps
 as a fixed list of internal addresses moves through a single fivefold
 chart at or above the necklace radius. The physical seed remains in
 one orbit. Turning these readings into a coherent state requires an
-encoding operation.
+encoding operation. The [paired figure](figures/tiling/one-chart.svg)
+shows the witnesses at radius three and counts the 127 correctable
+losses among all 512 subsets of sites.
+
+**Can the same rows distinguish rotation orders?** Fix orders $m,n\ge3$
+and $r\ge680$. Let $O$ be the physical orbit of zero and read a bit at
+address $u\in O$ with shift $x\in O$ by testing $u-x\in O$. Every order
+pair supplies the eight rows for the nine-qubit register. Can we choose
+eight shifts together with three infinite lists of distinct addresses,
+one per bit, so that the same shifts give the corresponding repeated
+rows for every positive prefix length? This is possible exactly when
+$\operatorname{lcm}(m,n)\notin\{1,2,3,4,6\}$.
+
+The third rotation direction supplies bounded, distinct offsets through
+the fractional parts of multiples of an irrational number. Requiring
+positive minimum spacing even within the first list imposes a finite
+bound for all orders. The code distance stays three once each bit has
+at least three copies. The comparison measures how many distinct sites
+can carry the prescribed readings. It leaves the choice of shifts and
+the coherent gates to the encoder.
+[Construction and converse](proofs/physical-support.md)
 
 ### 4.2. The exact cost of widening an erasure
 

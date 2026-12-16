@@ -34,7 +34,7 @@ active direction one turn per authorized cycle.
 
 | ID | Active specialist | Decisive test |
 |---|---|---|
-| 1 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | Fix the calibration and edge rule first. Distinguish locally identical candidates by legal transport or exhibit a collision. Supply geometry to 11. |
+| 1 | [tdcsg_quasicrystals](../.codex/agents/tdcsg_quasicrystals.toml) | At fixed displacement and transport, test arrival cost or markings on the pairs that defeat finite disk queries. Supply geometry to 11. |
 | 2 | [tdcsg_boundary](../.codex/agents/tdcsg_boundary.toml) | Recover registration and radius from a noisy or erased crop. Find the least extra occurrence record that detects zero-frequency exceptions. |
 | 3 | [tdcsg_tensors](../.codex/agents/tdcsg_tensors.toml) | Identify the supplied coordinates and labels. Test simultaneous rank recovery on actual disk cuts against a crossing-cut obstruction. |
 | 4 | [tdcsg_quantum](../.codex/agents/tdcsg_quantum.toml) | Specify the loss channel, decoder and capacity for one fixed encoder. Test coherence as well as diagonal probabilities on the families from 11. |
@@ -169,8 +169,23 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+Use the [returning-word criterion](proofs/registration-synthesis.md)
+to distinguish certification member by member, uniform resolution
+and exact recognition of one point. The [integrated review](proofs/referee-report-registration-synthesis.md)
+links the library and script manifests and gives replay commands.
+
+For 1, use the [placed edge and its competitors](proofs/walls-edge-transcripts.md).
+The same transport word works for both pairs. To test a stronger
+observer, specify which additional data it can read.
+
 For 2, 4 and 11 compare the [count for every offset](proofs/two-disk-patterns.md)
 with [eight selected readings in one orbit](proofs/one-chart-code.md).
+Also test [physical shifts](proofs/physical-support.md) at one common
+radius. An unbounded number of distinct copies needs arbitrarily
+small spacings. The [physical checks](proofs/referee-report-physical-support.md)
+give unbounded separating depth. The [plate review](proofs/referee-report-edge-plate.md)
+tests both a four-site success and a four-site failure.
+Test word cost and resolution together.
 For 7, 8 and 9 compare the [power in a peak bound](proofs/three-translation-bound.md),
 the [length of a common word](proofs/smoothing-shared-cost.md) and the
 [signed blocks per chord step](proofs/critical-mixed-chord.md).

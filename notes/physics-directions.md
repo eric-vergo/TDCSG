@@ -72,9 +72,17 @@ fix the seed, scale, origin, signed word budget and selection rule before
 viewing the overlay. At criticality record weight-zero labels, internal
 radius, edge multiplicities and least strict cost on a specified word ball.
 Test whether the rule selects between overlapping A and B while rejecting
-the unmatched fan X. Seek a pair with the same local data requiring
-different decisions. Compare paths along genuine edges with unused pairs
-of equal displacement on [held-out patches](review/windows.md#verification-and-next-tests).
+the unmatched fan X.
+
+At $5/2$ even [adaptive finite disk queries](proofs/walls-edge-transcripts.md)
+accept unused pairs whenever they accept a sufficiently contracted
+side of the tested rhomb. Keep the shared displacement and transport
+word fixed. Test whether a bound on the cost of reaching the two
+endpoints from zero restores selection. Compare a shortest route with
+the supplied route and check [held-out patches](review/windows.md#verification-and-next-tests).
+For a related question about one forward itinerary see
+[Mendes on coding discontinuous maps](https://doi.org/10.3934/dcds.2010.27.369).
+Here a query can start a new signed word at either endpoint.
 
 For eight and twelve directions use the [finite-window bounds](proofs/physics-lattice.md)
 to identify the orbit lifts and translation ideals. At seven a single
@@ -252,6 +260,16 @@ offset. The [pattern count](proofs/two-disk-patterns.md) gives at most
 $d\le\operatorname{VCdim}(F)\le7$. Seek the largest shattered set
 and the largest attainable distance separately. Test what changes
 if the radius varies or the registration is hidden.
+
+**Compare orders at fixed resolution.** The [physical orbit test](proofs/physical-support.md)
+uses eight shifts for the three repeated bits. At common $r\ge680$,
+$(3,6)$ and $(3,4)$ both supply the nine-site support. Only the
+second pair supports arbitrarily many copies at this radius. Its
+combined order is twelve. Even a small positive minimum spacing
+bounds both lists. Compare the attainable copy count at spacing
+$\delta$ and signed word budget $L$ on both sides. Keep track of the
+cost of deciding orbit membership. Test whether a geometric erasure
+distinguishes the ordered lists after fixing the same code and scale.
 
 **Pair the bounds with a code or obstruction.** The
 [six-site comparison](proofs/support-menu.md#six-sites-one-encoder)
