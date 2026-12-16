@@ -50,6 +50,7 @@ public import TDCSG.Tensor.Perimeter
 public import TDCSG.Tensor.Phase
 public import TDCSG.Tensor.PhaseTaylor
 public import TDCSG.Tensor.PolygonCut
+public import TDCSG.Tensor.RankGapsDesign
 public import TDCSG.Tensor.RobustCut
 public import TDCSG.Tensor.RobustIdentity
 public import TDCSG.Tensor.RobustLimit

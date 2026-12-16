@@ -219,6 +219,46 @@ balls of radius $\lfloor(m-1)/2\rfloor$. If there are no admissible
 cuts, every uniform lower bound holds vacuously. The sharp example
 above uses strict physical cuts at every row.
 
+### Identifying a term from labelled ranks
+
+Fix one unknown binary term $w$. Choose all the lines in advance and
+retain their individual ranks. The rank $4^{d_H(w,u)}$ at partition
+$u$ gives its Hamming distance from $w$. On five copies one orbit
+admits two stable placements with ten distinct partitions each. The
+least numbers of measurements are **four and five**.
+
+For the cheaper placement the bits $a,b,c,d,\ell$ flip in the order
+$a,\ell,d,\ell,b,a,c,b,d,c$. Starting at the empty set, use the other three
+queries $\{a,d\},\{b,d\},\{c,d\}$. If two candidates agree, their
+coordinate differences satisfy
+$$
+y_a=y_b=y_c=-y_d,\qquad y_\ell=2y_d .
+$$
+The only solution with all entries in $\{-1,0,1\}$ is zero.
+Three queries would leave only two bits of variation per column
+after normalization. Among five columns two must coincide, making
+their exchange undetectable. The [proof](proofs/rank-gaps.md)
+realizes the four queries by actual lines. For the other placement
+the prefix and suffix order needs one read per boundary.
+
+At width $m$, one read per bit suffices on every stable switch table.
+For every $k>0$ with $2^k+2k\le m+1$, a placement with all $2m$
+rows distinct uses at most $m+1-k$ reads. The proof groups short
+intervals under long ones, so a collision would give a signed sum
+of increasing weights with each weight larger than the sum of
+its predecessors. The sharp saving when intervals overlap is open.
+[Construction](../TDCSG/Tensor/RankGapsDesign.lean) ·
+[Downstream checks](../scripts/RankGaps.lean)
+
+Can all five bits still carry quantum information? In a second
+four-read placement the rows before flips $1,6$ and $3,8$ form
+two complementary pairs. They have no single-bit neighbors among
+the four rows. Superpose each pair with equal amplitudes. Every
+bit varies, and losing any known bit leaves the qubit recoverable.
+The [joint example](proofs/referee-report-rank-code.md) and the
+[general dimension bound](proofs/switch-code.md) show that a qubit
+is optimal for this five-bit register.
+
 ## Further questions
 
 - Relate the cut ranks of word balls to the lengths of crossing edges

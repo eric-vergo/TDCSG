@@ -169,6 +169,14 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+At width five the [rank measurements](proofs/rank-gaps.md) separate a
+fixed unknown term in four reads on some stable menus and five on
+others. A [single menu](proofs/referee-report-rank-code.md) attains
+four while protecting a qubit active at all five bits against each
+known singleton erasure. [Every binary switch walk](proofs/switch-code.md)
+supporting logical dimension $k\ge3$ needs at least $2k$ bits.
+Test whether equality forces full rank read cost at even widths.
+
 For 1, 2, 3, 4 and 11 use the [switch correspondence](proofs/switch-synthesis.md).
 At the [first switch from zero](proofs/finite-switch.md) counting sites
 permits 17 copies while requiring every walk with centered witnesses
