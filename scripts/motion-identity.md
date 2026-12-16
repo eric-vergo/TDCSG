@@ -37,10 +37,21 @@ as a JSON array ordered by path, with sorted object keys, ASCII escapes and no w
 between tokens. This binds the path, declaration, key count, rendition, format, source
 revision and theorem associations without pinning static figures.
 
+The file check accepts the exact manifest labels `pilean-manifest-4` (archive) and
+`pilean-manifest-9` (PILean writer). The archive manifest must still match its pinned
+hash. The check reserves each motion stem and its hyphenated variants in the declaration's
+module directory, even when a record labels an extra file as a static picture. Other
+declarations can have distinct names that start with the same letters.
+
 ## Current evidence
 
 A successful byte comparison establishes file identity only. A copy can satisfy the same
-hashes as a fresh render. Independently verify a clean candidate build at its own revision
+hashes as a fresh render. A recognized format label alone says nothing about the validity
+of the entries. Require PILean to verify the complete staged manifest and embedded records.
+Compare the remaining static files with an independently generated inventory. A renamed
+file outside a motion's reserved names needs these separate checks.
+
+Independently verify a clean candidate build at its own revision
 and pins, PILean's source and manifest checks, current motion checks, theorem statements,
 links and replay. Require exact re-embedding of the candidate's own records into its raw
 outputs. Keep both sets of records and associate them by path, declaration, format, key

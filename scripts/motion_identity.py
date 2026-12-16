@@ -17,6 +17,9 @@ RAW = "9d4c339b85650a398b14ecc72fa54d596b4a7337561c0bab4a052d3366b7d1b8"
 ARCHIVE_MANIFEST = "7a8c97cb69ecaaec44d56cb6342d25f0783a966409055fe767986ebba33eded9"
 MOTION_RECORDS = "fb37b3ac4ebab4fe50d54a1738d38be6e34ac6499000b4855bafd2fa1662219d"
 
+# The archive and the PILean writer. Recognizing a label does not validate its schema.
+MANIFEST_FORMATS = ("pilean-manifest-4", "pilean-manifest-9")
+
 # Module, file stem and key count. MotionOut uses the same stems in a flat directory.
 MOTIONS = (
     ("Chord", "TDCSGFigures.wordLoop1", 6),
@@ -38,10 +41,15 @@ MOTIONS = (
 )
 
 
+def site_stem(module, stem):
+    """Return the registered motion stem in its PILean module directory."""
+    return f"TDCSGFigures/{module}/{stem}"
+
+
 def names(published):
     """Enumerate both renditions, with shared contact sheets and posters on the site."""
     for module, stem, keys in MOTIONS:
-        base = f"TDCSGFigures/{module}/{stem}" if published else stem
+        base = site_stem(module, stem) if published else stem
         if published:
             for suffix in ("-keys.svg", "-keys.png", "-keys.pdf", "-poster.png", "-poster.pdf"):
                 yield base + suffix
@@ -118,6 +126,9 @@ def published(root):
     paths = {p.relative_to(root).as_posix() for p in files(root)}
     paths.remove("manifest.json")
     manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=unique)
+    if (not isinstance(manifest, dict) or set(manifest) != {"format", "files"}
+            or manifest["format"] not in MANIFEST_FORMATS or not isinstance(manifest["files"], list)):
+        raise ValueError("unsupported PILean manifest format")
     records = manifest["files"]
     entries = {r["path"]: r for r in records}
     if len(entries) != len(records):
@@ -126,8 +137,13 @@ def published(root):
     motions = {p for p, r in entries.items() if r.get("kind") == "motion"}
     require_names(motions, set(names(True)))
     motion_decls = {entries[p]["decl"] for p in motions}
+    # Reserve outputs even when an extra key is relabeled as a different declaration.
+    stems = {site_stem(module, stem).casefold() for module, stem, _ in MOTIONS}
+    variants = tuple(stem + "-" for stem in stems)
     for p in paths - motions:
-        if entries[p]["decl"] in motion_decls:
+        path = p.casefold()
+        if (path.startswith(variants) or path.removesuffix(Path(path).suffix) in stems
+                or entries[p]["decl"] in motion_decls):
             raise ValueError(f"extra output of a motion: {p}")
     hashes = {}
     for p in sorted(motions):

@@ -136,7 +136,8 @@ class Identity(unittest.TestCase):
                     if base == site:
                         records.append(dict(path=p, kind="motion", decl="moving",
                                             sha256=motion.digest(file)))
-            (site / "manifest.json").write_text(json.dumps(dict(files=records)))
+            payload = {"format": "pilean-manifest-4", "files": records}
+            (site / "manifest.json").write_text(json.dumps(payload))
             return out, raw, site
 
         def pin(folder):
@@ -182,9 +183,9 @@ class Identity(unittest.TestCase):
             path.write_bytes(record["path"].encode())
         manifest = self.root / "manifest.json"
 
-        def save():
+        def save(fmt="pilean-manifest-4"):
             """Write the current inventory, including intentional mutations."""
-            manifest.write_text(json.dumps({"files": records}))
+            manifest.write_text(json.dumps({"format": fmt, "files": records}))
 
         save()
         self.assertIn("published motion bytes differ", self.command("published", self.root).stderr)
@@ -193,7 +194,29 @@ class Identity(unittest.TestCase):
         with patch.object(motion, "PUBLISHED", hashlib.sha256(lines.encode()).hexdigest()), \
                 patch.object(motion, "MOTION_RECORDS", expected_records):
             motion.published(self.root)
+            for fmt in ("invalid", 4, None, "pilean-manifest-3", "pilean-manifest-10"):
+                save(fmt)
+                with self.assertRaisesRegex(ValueError, "manifest format"):
+                    motion.published(self.root)
+            save("pilean-manifest-9")
             (self.root / "still.svg").write_bytes(b"another still")
+            motion.published(self.root)
+            stem = "TDCSGFigures/Chord/TDCSGFigures.chordOrbit"
+            key = self.root / (stem + "-key-0-dark.svg")
+            for suffix in ("-key-99.svg", "-narrow-key-0.pdf", "-poster.svg", ".png"):
+                name = stem + suffix
+                disguised = self.root / name
+                disguised.write_bytes(key.read_bytes() + b"\n")
+                records.append(dict(path=name, decl="other", sha256=motion.digest(disguised)))
+                save()
+                with self.assertRaisesRegex(ValueError, "extra output"):
+                    motion.published(self.root)
+                records.pop()
+                disguised.unlink()
+            note = stem + "Note.svg"
+            (self.root / note).write_bytes(b"unrelated static picture")
+            records.append(dict(path=note, decl="note"))
+            save()
             motion.published(self.root)
             records[0]["decl"] = "another"
             save()
