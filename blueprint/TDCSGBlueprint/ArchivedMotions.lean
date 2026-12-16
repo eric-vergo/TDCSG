@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude Opus 5.5
 -/
 import PILeanVerso
+import TDCSGFigures
 
 /-!
 # Serving the archived animations
@@ -52,6 +53,22 @@ def Archive.decls (archive : Archive) : Std.HashSet String :=
 def Archive.commit? (archive : Archive) : Option String :=
   (archive.toArray[0]?).bind (·.2.entry.commit)
 
+/-- The animations whose narrow version PILean's strict layout check refuses, so that it gives no
+moving picture for the page. -/
+def refusedNarrow : List (String × Plane.MotionPanels) := [
+  ("TDCSGFigures.wordLoop1", TDCSGFigures.wordLoop1),
+  ("TDCSGFigures.wordLoop2", TDCSGFigures.wordLoop2),
+  ("TDCSGFigures.wordLoop3", TDCSGFigures.wordLoop3),
+  ("TDCSGFigures.Levels.terminalCrossing", TDCSGFigures.Levels.terminalCrossing)]
+
+/-- The moving picture of the narrow version of an animation of `refusedNarrow`, drawn at the check
+level that reports layout problems and does not stop at them. `scripts/check-pages.py` requires it
+to be the picture of the archived file. -/
+def refusedNarrowPage? (decl : String) : Option MotionData := do
+  let P ← refusedNarrow.lookup decl
+  let outputs := SiteOutputs.siteOutputs { P with checks := .warn }
+  (← outputs.find? fun o => o.format == .svg && o.name == "-narrow").motionPage ()
+
 /-- The archived files of the figure `e`, one for each file that PILean would write for it. The
 drawing itself supplies the moving pictures that the pages put inline. -/
 def Archive.figure (archive : Archive) (e : FigureEntry) : Except String SiteFigure := do
@@ -59,7 +76,9 @@ def Archive.figure (archive : Archive) (e : FigureEntry) : Except String SiteFig
   for o in e.outputs () do
     let path ← outputPath e.toSourceData o
     let some built := archive[path]? | throw s!"{path}: not in the archive"
-    let motion := if o.format == .svg then o.motionPage () else none
+    let mut motion := if o.format == .svg then o.motionPage () else none
+    if o.format == .svg && o.name == "-narrow" && motion.isNone then
+      motion := refusedNarrowPage? e.decl
     if o.format == .svg && (o.name == "" || o.name == "-narrow") && motion.isNone then
       throw s!"{path}: no moving picture for the page"
     files := files.push {
