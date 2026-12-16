@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -28,9 +29,29 @@ def generator():
     if sys.argv[1:] == ["build", "ComparatorChallenge", "ComparatorSolution", "TDCSGBlueprint"]:
         Path("_out").mkdir()
         return
-    if sys.argv[1:] == ["exe", "vbp", "check"]:
-        assert (SITE / "replay-evidence.json").is_file()
-        print(json.dumps({"ok": case != "negative"}))
+    if sys.argv[1:5] == ["exe", "vbp", "check", "--site"]:
+        candidate = Path(sys.argv[5])
+        assert candidate.parent.parent.samefile(SITE.parent)
+        assert (candidate / "replay-evidence.json").is_file()
+        if case != "preview":
+            assert not SITE.exists()
+        if case == "corrupt":
+            sys.exit("staged evidence must be checked first")
+        if case == "tamper":
+            (candidate / "Comparator/index.html").write_text("edited")
+        if case == "relocate":
+            SITE.parent.rename("_out/moved")
+            SITE.parent.symlink_to(Path.cwd().parent / "outside")
+        if case == "late":
+            SITE.mkdir()
+        if case == "conflict":
+            print('{"ok":false,"errors":["failed"]}')
+        reports = {"negative": '{"ok":false,"errors":[]}',
+                   "repeated": '{"ok":false,"ok":true,"errors":[]}',
+                   "invalid": '{"ok":true,"errors":[],"value":NaN}',
+                   "numeric": '{"ok":1,"errors":[]}', "partial": '{"ok":true}',
+                   "errors": '{"ok":true,"errors":["failed"]}'}
+        print(reports.get(case, '{"ok":true,"errors":[]}'))
         if case == "check":
             sys.exit("check process failed")
         return
@@ -73,6 +94,11 @@ def generator():
         print("Replay evidence SHA-256:", sha(b"wrong" if case == "digest" else data))
     if case == "duplicate":
         print("Replay evidence SHA-256:", sha(data))
+    if case == "preview":
+        SITE.mkdir(parents=True)
+        (SITE / "preview").write_text("keep")
+    if case == "redirect":
+        Path("_out/site").symlink_to(Path.cwd().parent / "outside")
     if case == "build":
         sys.exit("generator failed")
 
@@ -86,6 +112,23 @@ def commit(path):
     git("add", ".")
     git("-c", "user.name=Fixture", "-c", "user.email=test@example.org", "commit", "-qm", "Fixture")
     return git("rev-parse", "HEAD")
+
+
+def transfer_fault():
+    """Inject damage after the real copy and before validation in the driver."""
+    copy = shutil.copytree
+
+    def damaged(source, target, *args, **kwargs):
+        """Change one transferred page or simulate a failed transfer."""
+        result = copy(source, target, *args, **kwargs)
+        if Path(target).name == SITE.name:
+            if os.environ["CASE"] == "interrupted":
+                raise OSError("copy failed")
+            (Path(target) / "Comparator/index.html").write_text("edited")
+        return result
+
+    shutil.copytree = damaged
+    runpy.run_path(str(ROOT / "scripts/publication.py"), run_name="__main__")
 
 
 def test(work, verifier):
@@ -120,16 +163,36 @@ def test(work, verifier):
 
     def run(case, error=None, command="build"):
         """Check both exit status and failure reason."""
-        result = subprocess.run([sys.executable, "-I", "-B", ROOT / "scripts/publication.py",
+        driver = __file__ if case in ("corrupt", "interrupted") else ROOT / "scripts/publication.py"
+        result = subprocess.run([sys.executable, "-I", "-B", driver,
                                  command, work / case], env={**os.environ, "CASE": case},
                                 capture_output=True, text=True)
         if error:
             assert result.returncode and error in result.stderr + result.stdout, result
             if command == "build":
-                assert not SITE.exists() and not (work / case / "record.json").exists()
+                assert not (work / case / "record.json").exists()
+                assert not list(SITE.parent.glob(".publication-*"))
+                if case in ("existing", "preview"):
+                    assert (SITE / "preview").read_text() == "keep"
+                    assert list(SITE.iterdir()) == [SITE / "preview"]
+                elif case == "late":
+                    assert SITE.is_dir() and not list(SITE.iterdir())
+                else:
+                    assert not SITE.exists()
         else:
             assert not result.returncode, result
 
+    if (work / "PROJECT").exists() and (work / "PROJECT").samefile(project):
+        run("PROJECT/job", "Keep job files outside")
+        assert not Path("job").exists()
+    (work / "outside").mkdir()
+    Path("_out").symlink_to(work / "outside")
+    run("linked", "Keep the site inside")
+    Path("_out").unlink()
+    SITE.mkdir(parents=True)
+    (SITE / "preview").write_text("keep")
+    run("existing", "fresh site directory")
+    shutil.rmtree("_out")
     checker.unlink()
     run("unsupported", "Missing replay evidence verifier")
     shutil.copy(verifier, checker)
@@ -140,6 +203,18 @@ def test(work, verifier):
                         ("binary", "missing acceptance"), ("tuple", "unexpected or duplicate")]:
         run(case, error)
         shutil.rmtree("_out")
+    for case in ["repeated", "conflict", "numeric", "errors", "partial", "invalid"]:
+        run(case, "Blueprint check failed")
+        shutil.rmtree("_out")
+    for case, error in [("preview", "File exists"), ("late", "File exists"),
+                        ("redirect", "Keep the site inside"), ("relocate", "Keep the site inside"),
+                        ("corrupt", "page changed"),
+                        ("tamper", "page changed"), ("interrupted", "copy failed")]:
+        run(case, error)
+        if case == "relocate":
+            assert not list(Path("_out/moved").iterdir())
+        shutil.rmtree("_out")
+    assert not list((work / "outside").iterdir())
     run("first")
     run("first", command="verify")
     for path in [folder / "Challenge.lean", folder / "comparator.json",
@@ -159,6 +234,8 @@ def test(work, verifier):
 if __name__ == "__main__":
     if Path(__file__).name == "lake":
         generator()
+    elif os.environ.get("CASE") in ("corrupt", "interrupted") and sys.argv[1:2] == ["build"]:
+        transfer_fault()
     else:
         verifier = Path(sys.argv[1]).resolve() if sys.argv[1:] else (
             ROOT / PACKAGE / "scripts/check_replay_evidence.py")
