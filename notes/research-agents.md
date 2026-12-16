@@ -169,6 +169,51 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+**Exact affine capacity.** See the [synthesis](proofs/capacity-synthesis.md)
+and [independent review](proofs/referee-report-capacity-synthesis.md).
+In [the Lean library](../TDCSG/Tensor/CapacitySynthesis.lean)
+`unlimited_iff` equates infinite orbit with unbounded logical
+dimension against one disclosed erasure, at the original two radii.
+In this model a binary register is supported on the partition words
+read by affine lines. Each bit uses four distinct sites, with no
+reuse across bits. For $k\ge2$ logical dimensions the exact minimum
+on any infinite orbit is $2k$ bits and $8k$ sites, the same as in
+the plane. The links may be chosen before the switch order or mask.
+Grouping, encoding amplitudes and recovery require additional choices.
+At zero at the [finite fivefold switch](proofs/movable-cut.md) the
+maximum is eight logical dimensions. The [paired plate](proofs/movable-plate.md)
+and [independent checks](proofs/referee-report-movable-cut.md)
+distinguish 32 distinct readings from 34 with repetitions.
+
+For a common radius and orders at least two, unbounded dimensions
+somewhere are possible exactly for a noncrystallographic least
+common multiple at or above the first radius. Changing the seed for
+each dimension never improves the threshold. At onset
+`first_measure` gives a positive Hausdorff measure bound for
+seeds with arbitrarily wide banks at width-dependent **smaller**
+radii and unlimited capacity under strict moves at the threshold.
+The bound survives deleting any prescribed countable family of circles.
+No one smaller radius suffices. Study the approach in word cost,
+geometric precision, rate of growth and seed selection.
+
+For $n\ge3$ noncrystallographic, [the half-turn reduction](../TDCSG/Tensor/CapacitySynthesisMixed.lean)
+gives $R_{2,n}=R_{n,2}=2R_{n,n}$. For a half-turn radius $h\ge0$
+and other radius $2s$, the group is infinite exactly when the
+equal-order group at $s$ is infinite if $4s^2\le h^2+4$.
+The forward implication holds at every $h$. The reverse lift uses
+the two signs at switches in the overlap. At every positive common
+radius some seeds still have finite orbits. Test what survives below
+the overlap-cover condition and when one keeps the signs as a
+physical label.
+
+At the [unequal fivefold endpoint](../scripts/CapacitySynthesisReview.lean),
+$h=2\sqrt{2+\varphi}$ and $2s=2\sqrt{3+\varphi}$ for the golden ratio
+$\varphi$, the signed lifts of zero attain the minimum width for each
+$k\ge2$. The lifts of some open ball in the lens have finite orbits.
+With both radii $2s$, the one-dimensional Hausdorff measure of regular
+seeds working arbitrarily close from below is at least $1/20$ even
+after any given countable collection of circles is removed.
+
 For 4 and 11, one logical qubit encoded in three physical qubits has
 optimal worst-site [Bell overlap](proofs/spin-flip.md) $(2+\sqrt3)/4$
 when the lost site is known. The [six-word construction](proofs/spin-flip-example.md)
@@ -197,7 +242,8 @@ with [intermediate resolution](proofs/rim-scale.md). On an installed
 table of $2m$ distinct rows, strictly positive row weights giving
 equal column means after a fixed mask characterize mechanical
 sampling with independent phases. Pair reversals alone fail at
-twelve rows. On the smooth two-sided rim with $0<h\le10^{-4}$ the
+twelve rows. On the smooth two-sided rim at common order
+$n>0$ with $0<h\le10^{-4}$ the
 strict count at $3h/4$ for $m>0$ known times in $c$ runs is
 $8^c7^{m-c}$. At $h/8$ it is $2^c9^m$. Test unknown omissions,
 the sharp scale endpoints and finite tap budgets. The [independent
@@ -225,8 +271,11 @@ Test whether equality forces full rank read cost at even widths.
 
 For 1, 2, 3, 4 and 11 use the [switch correspondence](proofs/switch-synthesis.md).
 At the [first switch from zero](proofs/finite-switch.md) counting sites
-permits 17 copies while requiring every walk with centered witnesses
-permits 13. The [paired figure](proofs/switch-plate.md) fixes all 16
+permits 17 copies. Every walk fits through width 13 with centered
+cuts, or 16 with [independent offsets](proofs/movable-cut.md). At
+width 17 a retraced walk gives 18 distinct readings and the
+[ray obstruction](proofs/movable-cut-bound.md) excludes 34.
+The [paired figure](proofs/switch-plate.md) fixes all 16
 sites and varies the grouping. Check [mechanical sampling](proofs/star-table.md),
 [logical dimension](proofs/star-capacity.md) and [distance](proofs/referee-report-star.md)
 separately. For a new experiment identify who supplies the labels.

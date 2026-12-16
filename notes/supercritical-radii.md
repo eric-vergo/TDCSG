@@ -274,6 +274,47 @@ diameter stays outside the other disk. This [obstructs universal infinitude](../
 even on the open union. For $L\in\{1,2,3,4,6\}$ the
 [group is finite](../TDCSG/Finiteness.lean#L325) at every radius.
 
+### One half-turn
+
+Take $n\ge3$ with $n\notin\{3,4,6\}$, and write $F_{a,b}$ for the first
+common radius with an infinite orbit of orders $a,b$. The [signed
+lift and projection](proofs/capacity-synthesis.md#a-half-turn-doubles-the-first-radius)
+give
+$$
+F_{2,n}=F_{n,2}=2F_{n,n}.
+$$
+All three endpoints work. For instance, for $(2,5)$ the left center
+has an infinite orbit at $2\sqrt{3+\varphi}$. The finite pair above
+still exists at this radius.
+
+There is also an unequal-radius criterion. Give the half-turn disk
+radius $h\ge0$ and the other disk radius $2s$ with $s>0$. Projection
+gives finiteness for every $h$ if $s<F_{n,n}$. When $h^2+4\ge4s^2$,
+infinitude holds exactly for $s\ge F_{n,n}$. The lift changes signs
+only where the two equal disks overlap, and the inequality makes
+these sign changes legal. Whether every one of these changes is
+necessary remains open. [Lean proof](../TDCSG/Tensor/CapacitySynthesisMixed.lean)
+· [Endpoint checks](../scripts/CapacitySynthesis.lean)
+
+At the [unequal fivefold endpoint](../scripts/CapacitySynthesisReview.lean),
+$h=2\sqrt{2+\varphi}$ and $2s=2\sqrt{3+\varphi}$ for the golden ratio
+$\varphi$, the signed lifts of zero attain the minimum width for each
+$k\ge2$. The lifts of some open ball in the lens have finite orbits.
+With both radii $2s$, the one-dimensional Hausdorff measure of regular
+seeds working arbitrarily close from below is at least $1/20$ even
+after any given countable collection of circles is removed.
+
+### A register interpretation
+
+For any orders and radii, a [single infinite orbit](proofs/capacity-synthesis.md)
+supplies the geometric support for every finite logical dimension with
+exact recovery from one known qubit loss. In the affine partition model
+the least cost for dimension $k\ge2$ is $2k$ qubits on $8k$ distinct
+orbit points. Finite orbits have bounded capacity. Thus the first
+and universal infinitude thresholds also govern whether one or every
+seed can supply arbitrarily large registers. The choice of grouping,
+encoding amplitudes and decoding operations is external.
+
 ## Approaching the first radius by finite frame counts
 
 For every admissible pair let $R_k$ be the least common closed radius

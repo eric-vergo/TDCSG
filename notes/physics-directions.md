@@ -134,10 +134,12 @@ equal to its reduced denominator.
 
 The [finite orbit](proofs/finite-switch.md) at $\sqrt{6-\sqrt5}$
 already supports the [two four-bit experiments](proofs/switch-plate.md).
-Counting sites allows 17 groups of four. Requiring every walk
-with centered witnesses permits 13. How much can a separate
-offset for each line buy? Test whether the geometry alone ever
-distinguishes a grouping that protects a qubit.
+With centered witnesses every walk fits through width 13.
+[Moving the lines independently](proofs/movable-cut.md) raises
+that limit to 16. At width 17 a retraced walk gives 18 different
+readings. [All 34 are impossible](proofs/movable-cut-bound.md).
+Determine the most that can coexist. Test how far a single
+displaced center lets every walk fit.
 
 In a separate [392-letter example](proofs/two-disk-patterns.md#a-decoder-that-needs-more-than-ten-sites)
 some finite list of tests suffices but ten fixed sites always fail.
@@ -160,6 +162,11 @@ The [hidden fan](proofs/physics-hidden.md) is a control. For interior
 motion use [three paths](proofs/physics-boundary.md) to bound the cost
 of localizing a returning word about a critical seed. A covering radius
 supplies an address. Test uniqueness and transport between neighbors.
+
+The [paired plate](proofs/movable-plate.md) draws all 71 sites, the
+two cuts exchanging one link and the collinear obstruction. Its
+[independent check](proofs/referee-report-movable-cut.md) includes
+a separate exact enumeration and direct comparison with the SVG.
 
 ## 3. How much placement is recoverable?
 
@@ -322,6 +329,15 @@ extrapolating beyond this layer.
 
 ## 9. What would certify the first radius?
 
+A half turn admits an [exact reduction](../TDCSG/Tensor/CapacitySynthesisMixed.lean).
+For $n\ge3$ noncrystallographic the first infinite radii obey
+$R_{2,n}=R_{n,2}=2R_{n,n}$. The sign of an unfolded point selects
+which of the two equal disks supplies the next rotation. A change of
+sign costs a half turn. At radii $h\ge0$ for the half turn and $2s$
+for the other turn, $4s^2\le h^2+4$ suffices for every switch in
+the overlap. Test the smaller central window below this bound and
+measure the number of switches needed for a finite certificate.
+
 At seven the [centered certificate](proofs/physics-seven.md) gives an
 upper bound. Seek three contacts on an infinite orbit at the actual
 first radius, or a limiting model disk of positive scale with legal
@@ -388,6 +404,16 @@ pattern. Test all twelve-survivor patterns meeting both phase classes
 and ask how much numerical precision their inversion requires.
 
 ## 11. Which erasures can a tiling code survive?
+
+**A control with unrestricted placement.** A logical space of dimension
+$k\ge2$ with exact recovery after one disclosed loss costs $8k$ distinct
+sites on [every infinite orbit](proofs/capacity-synthesis.md) in the
+binary affine model. The [two-copy construction](proofs/orbit-sweep.md)
+allows the grouping to encode a chosen order of bit changes. The
+mechanism uses neither substitution nor tile adjacency. To detect
+an advantage from a particular tiling, fix the placement rule, the
+labels visible to the decoder and the physical error model. Compare
+the allowed word lengths and precision at matched site counts.
 
 **Exact support bound.** Take a finite set of qubits and an isometric
 encoder $V$ of logical dimension at least two supported on computational

@@ -14,6 +14,9 @@ precision, and exact finite localization forces algebraicity. On a
 critical chord the order of six returns distinguishes two paths with
 identical total transport. Their records give a quantum memory with an
 exactly computable loss of coherence beyond its erasure threshold.
+In a separate register formed from affine partition words, every
+infinite orbit attains the whole plane's optimal number of sites
+for correcting one disclosed loss.
 For independent detector vectors, complementary recovery requires
 complete rectangles of occupied pairs and orthogonal spans between
 different rectangles on each bank.
@@ -26,6 +29,7 @@ triangle kernel with eigenvalues proportional to reciprocal odd
 integers.
 
 [Illustrated experiments](figures/physics/README.md) ·
+[How many logical dimensions fit on a disk orbit?](proofs/capacity-synthesis.md) ·
 [The same table in three experiments](proofs/pattern-synthesis.md) ·
 [Eight rows on one return path](proofs/sample-plate.md) ·
 [When can disk readings certify a location?](proofs/registration-synthesis.md) ·
@@ -695,6 +699,35 @@ concerns which encoders those tables permit. The grouping is supplied,
 and the disk words do not prepare the superpositions.
 [Exact paths and reproduction](proofs/switch-plate.md) ·
 [Independent distance check](proofs/referee-report-star.md)
+
+### 3.7. When can a single orbit support every register size?
+
+Allow each line its own offset. The orbit above has [32 links](proofs/movable-cut.md)
+on 64 of its 71 points. As the line moves, each link swaps which endpoint
+it contributes. Assign the two visits of each of sixteen bits to two
+links. The sites support every such order, with strict inequalities
+that survive sufficiently small perturbations. One retracing walk fits
+seventeen bits. The site histories rule out 34 distinct readings.
+
+[![Two cuts exchanging one link and the obstruction to 34 distinct readings](figures/tiling/movable-plate.svg)](proofs/movable-plate.md)
+
+Suppose an isometric encoder is supported on words read by lines with
+one common labelling. Every disclosed one-qubit loss must be correctable.
+For logical dimension $k\ge2$ the [sharp bound](proofs/capacity-synthesis.md)
+is $2k$ physical qubits, hence $8k$ distinct orbit points. For instance,
+at $\sqrt{6-\sqrt5}$ the zero orbit first supports dimension eight and
+cannot support nine. This counts sites, without charging for the
+motions to reach them or for the external quantum operations.
+
+**Every infinite orbit attains the planar optimum at every dimension.**
+An infinite orbit has infinitely many points in the overlap. One allowed
+nonreal turn supplies a second copy. In [the selection argument](proofs/orbit-sweep.md)
+the orientation of triples of points determines two ordered lists.
+Joining corresponding entries produces the links. No particular tiling
+or frequency law is needed. For the fivefold seed zero, unbounded
+capacity begins exactly at $\sqrt{3+\varphi}$. With a half turn on
+the left, the [first infinite radius doubles](supercritical-radii.md#one-half-turn)
+and the left center witnesses it.
 
 ## 4. A qubit in the order of six returns
 
