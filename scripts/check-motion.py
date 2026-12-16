@@ -8,9 +8,10 @@ narrow rendition, its animated SVG, the still of each key, the poster key's PNG 
 expectations (PILean's own writer). SHOTS, if given, is a folder for screenshots. `--workers N`
 checks N pages at a time, each in its own Chromium (PILean's `motion_browser.py --workers`).
 
-For publication pass --reference DIR with an independent, trusted MotionOut directory from
+For publication pass --reference DIR or --reference=DIR with a trusted MotionOut directory from
 747b80e6acf17aa22c69e87e6f72fa33e91ef378. This requires both byte comparisons before starting
-the browser. Without it this is a local structure and browser check only.
+the browser. Without it this is a local structure and browser check only. Use ./ for directory
+names that start with a dash. Each option can appear only once.
 
 The checks are PILean's, called on this site:
 
@@ -33,6 +34,7 @@ site's scripts are Verso's and Verso Blueprint's), no explorer on any page, and 
 refers to PILean's explorer script or stylesheet and no such file in the site (PILean's adapter
 adds them only to a site with an explorer).
 """
+import argparse
 import json
 import os
 import re
@@ -205,36 +207,48 @@ def formula_pass(site, engine, workers=1):
     return c.failed == 0
 
 
+def directory(value):
+    """Keep empty and option-like arguments out of directory slots. Use ./ for leading dashes."""
+    if not value.strip() or value.lstrip().startswith("-"):
+        raise argparse.ArgumentTypeError("expected a directory path")
+    return value
+
+
+def arguments(argv):
+    """Parse both option spellings exactly once, even among positional paths."""
+    parser = argparse.ArgumentParser(prog=argv[0], allow_abbrev=False, add_help=False)
+    parser.add_argument("site", type=directory)
+    parser.add_argument("expect", type=directory)
+    parser.add_argument("shots", type=directory, nargs="?")
+    parser.add_argument("--reference", type=directory, action="append", default=[])
+    parser.add_argument("--workers", type=int, action="append", default=[])
+    if "--" in argv[1:]:
+        parser.error("use ./ for directory names beginning with a dash")
+    args = parser.parse_intermixed_args(argv[1:])
+    if len(args.reference) > 1 or len(args.workers) > 1:
+        parser.error("each option can appear only once")
+    if args.workers and args.workers[0] < 1:
+        parser.error("--workers requires a positive number")
+    return args
+
+
 def main(argv):
-    argv = list(argv)
-    reference = None
-    if "--reference" in argv:
-        i = argv.index("--reference")
-        if i + 1 >= len(argv):
-            print(__doc__)
-            return 2
-        reference = Path(argv[i + 1])
-        del argv[i:i + 2]
-    workers = "1"
-    if "--workers" in argv:
-        i = argv.index("--workers")
-        if i + 1 >= len(argv):
-            print(__doc__)
-            return 2
-        workers = argv[i + 1]
-        del argv[i:i + 2]
-    if len(argv) not in (3, 4) or not workers.isdigit():
-        print(__doc__)
-        return 2
-    site, expect = Path(argv[1]).resolve(), Path(argv[2]).resolve()
+    """Check the requested outputs before launching any browser."""
     try:
-        motion_identity.standalone(Path(argv[2]), reference)
+        args = arguments(argv)
+    except SystemExit as error:
+        return error.code
+    site, expect = Path(args.site).resolve(), Path(args.expect).resolve()
+    reference = Path(args.reference[0]) if args.reference else None
+    workers = str(args.workers[0]) if args.workers else "1"
+    try:
+        motion_identity.standalone(Path(args.expect), reference)
         if reference:
             motion_identity.published(site / "-verso-data" / "pilean-figures")
     except (ValueError, KeyError, TypeError, OSError) as e:
         print(f"motion comparison failed: {e}", file=sys.stderr)
         return 1
-    shots = argv[3] if len(argv) == 4 else None
+    shots = args.shots
     c = site_browser.Checks()
     run(c, "PILean's check of the standalone animations",
         [sys.executable, "-I", str(pilean / "tools/motion-browser-check.py"), str(expect)])

@@ -32,23 +32,62 @@ class Identity(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", "-B", motion.__file__, *args],
                               capture_output=True, text=True)
 
-    def test_browser_entry(self):
-        """Both comparisons must stop the browser command before launch on a mismatch."""
+    def browser_script(self):
+        """Load the real browser command with external browser packages isolated."""
         mocks = {name: Mock() for name in ("motion_browser", "site_browser", "playwright.sync_api")}
         with patch.dict(sys.modules, mocks), patch.object(sys, "path", sys.path.copy()):
-            main = runpy.run_path(str(Path(__file__).with_name("check-motion.py")))["main"]
+            return runpy.run_path(str(Path(__file__).with_name("check-motion.py")))
+
+    def test_browser_entry(self):
+        """Both comparisons must stop the browser command before launch on a mismatch."""
+        script = self.browser_script()
+        main = script["main"]
+        script["site_browser"].Checks.side_effect = AssertionError("comparison bypassed")
         site = self.root / "site"
-        args = ["check-motion.py", str(site), "candidate", "--reference", "reference"]
+        args = ["check-motion.py", str(site), "candidate"]
         with patch.object(motion, "standalone") as standalone, \
                 patch.object(motion, "published", side_effect=ValueError("drift")) as published, \
                 redirect_stderr(io.StringIO()):
-            self.assertEqual(main(args), 1)
-            standalone.assert_called_once_with(Path("candidate"), Path("reference"))
-            published.assert_called_once_with(site.resolve() / "-verso-data" / "pilean-figures")
+            for option in (["--reference", "reference"], ["--reference=reference"]):
+                with self.subTest(option=option):
+                    standalone.reset_mock()
+                    published.reset_mock()
+                    self.assertEqual(main(args + option), 1)
+                    standalone.assert_called_once_with(Path("candidate"), Path("reference"))
+                    published.assert_called_once_with(site.resolve() / "-verso-data" / "pilean-figures")
             standalone.side_effect = ValueError("drift")
-            self.assertEqual(main(args), 1)
+            self.assertEqual(main(args + ["--reference=reference"]), 1)
             self.assertEqual(published.call_count, 1)
-        mocks["site_browser"].Checks.assert_not_called()
+        script["site_browser"].Checks.assert_not_called()
+
+    def test_browser_options(self):
+        """Bad flags cannot occupy the optional screenshot slot or disable comparisons."""
+        script = self.browser_script()
+        args = ["check-motion.py", "site", "candidate"]
+        with patch.object(motion, "standalone") as standalone, redirect_stderr(io.StringIO()):
+            for invalid in (
+                ["--reference"], ["--reference="], ["--reference", ""], ["--reference= "],
+                ["--ref=ref"], ["--referenc=ref"], ["--referance=ref"], ["--other"],
+                ["--reference", "--workers", "2"], ["--reference=--other"],
+                ["--reference=a", "--reference", "b"], ["--reference=a", "--reference=a"],
+                ["--workers=1", "--workers", "1"], ["--workers="], ["--workers"],
+                ["--workers=0"], ["--work=2"], ["--", "--reference=ref"], ["-r"], [""],
+            ):
+                with self.subTest(invalid=invalid):
+                    self.assertEqual(script["main"](args + invalid), 2)
+            standalone.assert_not_called()
+        script["site_browser"].Checks.assert_not_called()
+        main = script["main"]
+        with patch.object(motion, "standalone") as standalone, \
+                patch.object(motion, "published") as published, \
+                patch.object(subprocess, "run", side_effect=[Mock(stdout="", stderr="", returncode=0),
+                                                             StopIteration]) as run:
+            with self.assertRaises(StopIteration):
+                main(args + ["--workers", "2", "my shots"])
+            standalone.assert_called_once_with(Path("candidate"), None)
+            published.assert_not_called()
+            command = run.call_args.args[0]
+            self.assertEqual(command[-4:], ["--workers", "2", "--shots", "my shots"])
 
     def test_standalone(self):
         """Require both folders and check every file including JSON and poster bytes."""
