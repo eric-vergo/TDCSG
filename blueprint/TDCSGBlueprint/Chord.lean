@@ -134,6 +134,10 @@ forces $`k=l` because $`\varphi` is irrational. The points $`t_kE` are distinct 
 An infinite orbit forces an infinite group.
 :::
 
+The point starts at zero in row 0. Each hop represents one whole word. After 12 hops
+the point reaches row 12. The remaining rows appear together, so the final frame shows
+all 25 rows from row 0 through row 24.
+
 :::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_spec) (alt := "The orbit of zero along the chord: a point hops down 25 rows, one per return k from 0 to 24, each hop moving it along the parameter line from minus one to one and leaving a point in the row it leaves; three vertical bands mark the pieces of the three words.")
 The returns $`t_0E,t_1E,\ldots,t_{24}E` of the orbit of zero to the chord, one row per step $`k`
 from the top (the axis on the left), on the parameter line $`t\mapsto tE`, $`-1\le t<1`. A point
