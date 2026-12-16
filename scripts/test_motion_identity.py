@@ -122,6 +122,65 @@ class Identity(unittest.TestCase):
             with self.subTest(args=args):
                 self.assertEqual(self.command("release-bytes", *args).returncode, 2)
 
+    def test_archived_arguments(self):
+        """Do not fall back to an ordinary comparison on absent or repeated evidence."""
+        pair = ["--archive", "a", "b", "c", "--candidate", "d", "e", "f"]
+        inputs = ["--inputs", "sources", "pictures", "text"]
+        evidence = ["--evidence", "projection", "receipt", "summary", "errors"]
+        for args in (inputs, evidence, inputs + evidence * 2, inputs * 2 + evidence,
+                     inputs + evidence[:-1], inputs + ["--evid", *evidence[1:]]):
+            with self.subTest(args=args):
+                self.assertEqual(self.command("archived-release", *pair, *args).returncode, 2)
+        self.assertEqual(self.command("release-bytes", *pair, *inputs, *evidence).returncode, 2)
+
+    def test_archived_evidence(self):
+        """Tie the full comparison to one refusal and all three sets of source bytes."""
+        roots = []
+        pins = {}
+        inventories = {}
+        for package in motion.SOURCE_INVENTORIES:
+            root = self.root / package
+            roots.append(root)
+            root.mkdir()
+            source = root / "Motion.lean"
+            source.write_text(package)
+            pins[package] = dict(inputs={source.name: "selected"})
+            inventories[package] = motion.inventory_digest({source.name: motion.digest(source)})
+        evidence = [self.root / p for p in ("projection", "receipt", "summary", "diagnostics")]
+        projection, receipt, summary, diagnostics = evidence
+        projection.write_text(json.dumps(dict(pins=pins)))
+        summary.write_text("native exit 1")
+        diagnostics.write_text("strict refusal")
+        stamp = motion.digest(projection)
+        hashes = {"standalone.log": motion.digest(summary),
+                  "standalone.err": motion.digest(diagnostics)}
+        result = dict(stage="standalone", exit=1, stamp=stamp, hashes=hashes)
+        receipt.write_text(json.dumps(result))
+        with patch.multiple(motion, PROJECTION=stamp, SUMMARY=motion.digest(summary),
+                            DIAGNOSTICS=motion.digest(diagnostics), SOURCE_INVENTORIES=inventories), \
+                patch.object(motion, "release_bytes") as compare:
+            motion.archived_release("archive", "candidate", roots, evidence)
+            compare.assert_called_once_with("archive", "candidate")
+            compare.reset_mock()
+            for file in [projection, summary, diagnostics, *(r / "Motion.lean" for r in roots)]:
+                with self.subTest(file=file):
+                    data = file.read_bytes()
+                    file.write_bytes(data + b"!")
+                    with self.assertRaises(ValueError):
+                        motion.archived_release("archive", "candidate", roots, evidence)
+                    file.write_bytes(data)
+            for change in (dict(stage="build"), dict(exit=0), dict(exit=True), dict(stamp="other"),
+                           dict(hashes={}), dict(extra="unrelated error")):
+                with self.subTest(change=change):
+                    receipt.write_text(json.dumps(result | change))
+                    with self.assertRaises(ValueError):
+                        motion.archived_release("archive", "candidate", roots, evidence)
+            compare.assert_not_called()
+            receipt.write_text(json.dumps(result))
+            compare.side_effect = ValueError("changed inventory")
+            with self.assertRaisesRegex(ValueError, "changed inventory"):
+                motion.archived_release("archive", "candidate", roots, evidence)
+
     def test_release_bytes(self):
         """Reject matching mutations in archived and candidate raw images or motion files."""
         def fixture(folder):

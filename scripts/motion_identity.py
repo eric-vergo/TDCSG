@@ -17,6 +17,17 @@ RAW = "9d4c339b85650a398b14ecc72fa54d596b4a7337561c0bab4a052d3366b7d1b8"
 ARCHIVE_MANIFEST = "7a8c97cb69ecaaec44d56cb6342d25f0783a966409055fe767986ebba33eded9"
 MOTION_RECORDS = "fb37b3ac4ebab4fe50d54a1738d38be6e34ac6499000b4855bafd2fa1662219d"
 
+# The strict exporter refused the three narrow word loops and narrow terminal crossing.
+# Pin the complete transcript, including the other twelve summaries and the native exit.
+PROJECTION = "cdf2db069fb6535b2405af020f042d3bc4f03f3da344b64cb5adc1365515a4f2"
+SUMMARY = "1ae90be0222efeb807e0c2713c767961742f3f5d8a005e08c15ef75cec2380b7"
+DIAGNOSTICS = "ae7235162e87dda5193f0e5836f94a3185f21a1a8af0a9233ae60ee974275fb7"
+SOURCE_INVENTORIES = {
+    "TDCSG": "cb6d9b59a12b4faffbfbd2f54d00e9161b5ccc3a015cabbb5879262fe0d6c81d",
+    "PILean": "5fc34c2ca819ec3005a88a38cda2fb308a0e7c6ed4fa92207673b09f93ea8bc0",
+    "LeAnTeX": "3686785d541935eb4209df2c8b58031186959869ea999bbe12304842bdf89eee",
+}
+
 # The archive and the PILean writer. Recognizing a label does not validate its schema.
 MANIFEST_FORMATS = ("pilean-manifest-4", "pilean-manifest-9")
 
@@ -216,6 +227,45 @@ def release_bytes(archive, candidate):
     print("Release animation bytes match. Current renderer and proof evidence remain separate.")
 
 
+def regular(path):
+    """Reject aliases and special files before reading a source or evidence file."""
+    if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+        raise ValueError(f"expected an independent regular file: {path}")
+    return path
+
+
+def refusal(inputs, evidence):
+    """Require the exact scoped source inventory and the complete strict refusal."""
+    projection, receipt, summary, diagnostics = map(regular, evidence)
+    data = projection.read_bytes()
+    if hashlib.sha256(data).hexdigest() != PROJECTION:
+        raise ValueError("motion projection differs")
+    if digest(summary) != SUMMARY or digest(diagnostics) != DIAGNOSTICS:
+        raise ValueError("motion transcript differs")
+    expected = dict(stage="standalone", exit=1, stamp=PROJECTION,
+                    hashes={"standalone.log": SUMMARY, "standalone.err": DIAGNOSTICS})
+    result = json.loads(receipt.read_bytes(), object_pairs_hook=unique)
+    if result != expected or type(result["exit"]) is not int:
+        raise ValueError("expected the recorded strict refusal")
+    pins = json.loads(data, object_pairs_hook=unique)["pins"]
+    for (package, expected_hash), root in zip(SOURCE_INVENTORIES.items(), inputs, strict=True):
+        hashes = {}
+        for name in pins[package]["inputs"]:
+            path = root / name
+            if root.is_symlink() or any(p.is_symlink() for p in path.parents if root in p.parents):
+                raise ValueError(f"symbolic link in {package}: {name}")
+            hashes[name] = digest(regular(path))
+        if inventory_digest(hashes) != expected_hash:
+            raise ValueError(f"motion inputs differ: {package}")
+
+
+def archived_release(archive, candidate, inputs, evidence):
+    """Check the archived originals while retaining the strict exporter's failure."""
+    refusal(inputs, evidence)
+    release_bytes(archive, candidate)
+    print("Archived animations only. Strict export failed with 39 narrow-layout errors.")
+
+
 def directory(value):
     """An omitted directory must never become a reference to the working directory."""
     if not value.strip() or value.lstrip().startswith("-"):
@@ -231,10 +281,16 @@ def main():
     out = modes.add_parser("standalone")
     out.add_argument("candidate", type=directory)
     out.add_argument("reference", type=directory)
-    release = modes.add_parser("release-bytes", allow_abbrev=False, add_help=False)
-    for name in ("--archive", "--candidate"):
-        release.add_argument(name, required=True, nargs=3, action="append", type=directory,
-                             metavar=("STANDALONE", "RAW", "FIGURES"))
+    for mode in ("release-bytes", "archived-release"):
+        release = modes.add_parser(mode, allow_abbrev=False, add_help=False)
+        for name in ("--archive", "--candidate"):
+            release.add_argument(name, required=True, nargs=3, action="append", type=directory,
+                                 metavar=("STANDALONE", "RAW", "FIGURES"))
+        if mode == "archived-release":
+            release.add_argument("--inputs", required=True, nargs=3, action="append",
+                                 type=directory, metavar=("TDCSG", "PILEAN", "LEANTEX"))
+            release.add_argument("--evidence", required=True, nargs=4, action="append",
+                                 type=directory, metavar=("PROJECTION", "RECEIPT", "STDOUT", "STDERR"))
     args = parser.parse_args()
     try:
         if args.mode == "published":
@@ -244,7 +300,12 @@ def main():
         else:
             if len(args.archive) != 1 or len(args.candidate) != 1:
                 parser.error("supply each set of directories exactly once")
-            release_bytes(args.archive[0], args.candidate[0])
+            if args.mode == "archived-release":
+                if len(args.inputs) != 1 or len(args.evidence) != 1:
+                    parser.error("supply inputs and evidence exactly once")
+                archived_release(args.archive[0], args.candidate[0], args.inputs[0], args.evidence[0])
+            else:
+                release_bytes(args.archive[0], args.candidate[0])
     except (ValueError, KeyError, TypeError, OSError) as e:
         sys.exit(f"motion comparison failed: {e}")
 
