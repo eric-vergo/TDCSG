@@ -1,0 +1,134 @@
+# Released under Apache 2.0 license as described in the file LICENSE.
+# Authors: Eric Vergo, OpenAI GPT-6.3 Astra
+"""Exercise the motion checks with temporary files, without a browser or a site build."""
+
+from contextlib import redirect_stderr
+import hashlib
+import io
+import json
+import runpy
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import motion_identity as motion
+
+
+class Identity(unittest.TestCase):
+    """Use independent, small file contents for all wide, narrow and key paths."""
+
+    def setUp(self):
+        """Give each case its own directory."""
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+
+    def command(self, *args):
+        """Exercise the public command with its pinned digest intact."""
+        return subprocess.run([sys.executable, "-I", "-B", motion.__file__, *args],
+                              capture_output=True, text=True)
+
+    def test_browser_entry(self):
+        """Both comparisons must stop the browser command before launch on a mismatch."""
+        mocks = {name: Mock() for name in ("motion_browser", "site_browser", "playwright.sync_api")}
+        with patch.dict(sys.modules, mocks), patch.object(sys, "path", sys.path.copy()):
+            main = runpy.run_path(str(Path(__file__).with_name("check-motion.py")))["main"]
+        site = self.root / "site"
+        args = ["check-motion.py", str(site), "candidate", "--reference", "reference"]
+        with patch.object(motion, "standalone") as standalone, \
+                patch.object(motion, "published", side_effect=ValueError("drift")) as published, \
+                redirect_stderr(io.StringIO()):
+            self.assertEqual(main(args), 1)
+            standalone.assert_called_once_with(Path("candidate"), Path("reference"))
+            published.assert_called_once_with(site.resolve() / "-verso-data" / "pilean-figures")
+            standalone.side_effect = ValueError("drift")
+            self.assertEqual(main(args), 1)
+            self.assertEqual(published.call_count, 1)
+        mocks["site_browser"].Checks.assert_not_called()
+
+    def test_standalone(self):
+        """Require both folders and check every file including JSON and poster bytes."""
+        source, target = self.root / "source", self.root / "target"
+        paths = list(motion.names(False))
+        self.assertEqual(len(set(paths)), 325)
+        for folder in (source, target):
+            folder.mkdir()
+            for p in paths:
+                (folder / p).write_bytes(p.encode())
+        self.assertEqual(self.command("standalone", target, source).returncode, 0)
+        self.assertEqual(self.command("standalone", target).returncode, 2)
+        self.assertIn("shared reference", self.command("standalone", target, target).stderr)
+        for suffix in ("-poster.png", ".json", "-key0.svg", ".svg"):
+            name = "lensRadius-narrow" + suffix
+            file = target / name
+            file.write_bytes(name.encode() + b"\n")
+            self.assertIn(name, self.command("standalone", target, source).stderr)
+            file.write_bytes(name.encode())
+        file.rename(target / "unexpected.svg")
+        self.assertIn("unexpected.svg", self.command("standalone", target, source).stderr)
+
+    def test_published(self):
+        """A matching current manifest cannot authorize a byte change or a duplicate."""
+        paths = list(motion.names(True))
+        self.assertEqual(len(set(paths)), 815)
+        hashes = {p: hashlib.sha256(p.encode()).hexdigest() for p in paths}
+        records = [dict(path=p, kind="motion", decl="moving", sha256=h)
+                   for p, h in hashes.items()]
+        records.append(dict(path="still.svg", decl="still"))
+        for record in records:
+            path = self.root / record["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(record["path"].encode())
+        manifest = self.root / "manifest.json"
+
+        def save():
+            """Write the current inventory, including intentional mutations."""
+            manifest.write_text(json.dumps({"files": records}))
+
+        save()
+        self.assertIn("published motion bytes differ", self.command("published", self.root).stderr)
+        lines = "".join(f"{hashes[p]}  {p}\n" for p in sorted(paths))
+        with patch.object(motion, "PUBLISHED", hashlib.sha256(lines.encode()).hexdigest()):
+            motion.published(self.root)
+            (self.root / "still.svg").write_bytes(b"another still")
+            motion.published(self.root)
+            records.append(records[0])
+            save()
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                motion.published(self.root)
+            records.pop()
+            save()
+            path = self.root / paths[0]
+            extra = self.root / "extra.svg"
+            path.rename(extra)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                motion.published(self.root)
+            path.write_bytes(extra.read_bytes())
+            with self.assertRaisesRegex(ValueError, "extra.svg"):
+                motion.published(self.root)
+            records.append(dict(path="extra.svg", decl="extra", kind="motion"))
+            save()
+            with self.assertRaisesRegex(ValueError, "extra.svg"):
+                motion.published(self.root)
+            del records[-1]["kind"]
+            save()
+            with self.assertRaisesRegex(ValueError, "duplicate motion"):
+                motion.published(self.root)
+            records.pop()
+            extra.unlink()
+            save()
+            path.write_bytes(path.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "manifest hash mismatch"):
+                motion.published(self.root)
+            records[0]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+            save()
+            with self.assertRaisesRegex(ValueError, "published motion bytes differ"):
+                motion.published(self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()

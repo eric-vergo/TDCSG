@@ -1,12 +1,16 @@
 """Check the animations of the rendered blueprint in a headless Chromium.
 
-    python3 scripts/check-motion.py SITE EXPECT [SHOTS] [--workers N]
+    python3 scripts/check-motion.py SITE EXPECT [SHOTS] [--workers N] [--reference DIR]
 
 SITE is the generator's `html-multi` folder; EXPECT the folder that
 `lake exe tdcsg-motion-out EXPECT` writes from Lean: for each animation of the site, and for its
 narrow rendition, its animated SVG, the still of each key, the poster key's PNG and the exact
 expectations (PILean's own writer). SHOTS, if given, is a folder for screenshots. `--workers N`
 checks N pages at a time, each in its own Chromium (PILean's `motion_browser.py --workers`).
+
+For publication pass --reference DIR with an independent, trusted MotionOut directory from
+747b80e6acf17aa22c69e87e6f72fa33e91ef378. This requires both byte comparisons before starting
+the browser. Without it this is a local structure and browser check only.
 
 The checks are PILean's, called on this site:
 
@@ -40,6 +44,9 @@ repo_root = Path(__file__).resolve().parent.parent
 pilean = repo_root / ".lake/packages/pilean"
 tools = pilean / "tools/site"
 sys.path.insert(0, str(tools))
+sys.path.insert(0, str(repo_root / "scripts"))
+
+import motion_identity  # noqa: E402
 
 import motion_browser  # noqa: E402
 import site_browser  # noqa: E402
@@ -200,6 +207,14 @@ def formula_pass(site, engine, workers=1):
 
 def main(argv):
     argv = list(argv)
+    reference = None
+    if "--reference" in argv:
+        i = argv.index("--reference")
+        if i + 1 >= len(argv):
+            print(__doc__)
+            return 2
+        reference = Path(argv[i + 1])
+        del argv[i:i + 2]
     workers = "1"
     if "--workers" in argv:
         i = argv.index("--workers")
@@ -212,6 +227,13 @@ def main(argv):
         print(__doc__)
         return 2
     site, expect = Path(argv[1]).resolve(), Path(argv[2]).resolve()
+    try:
+        motion_identity.standalone(Path(argv[2]), reference)
+        if reference:
+            motion_identity.published(site / "-verso-data" / "pilean-figures")
+    except (ValueError, KeyError, TypeError, OSError) as e:
+        print(f"motion comparison failed: {e}", file=sys.stderr)
+        return 1
     shots = argv[3] if len(argv) == 4 else None
     c = site_browser.Checks()
     run(c, "PILean's check of the standalone animations",
