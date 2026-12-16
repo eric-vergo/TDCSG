@@ -169,6 +169,15 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+For 1 and 4 use the [record checks](proofs/referee-report-records.md).
+The [arrival probes](proofs/swap-transcript.md) can return every point
+to its starting site after learning which candidate was presented.
+At fivefold radius $5/2$, a test halting at the midpoint still admits
+competitors of unbounded arrival cost.
+The [golden encoder](proofs/golden-leak.md) hides the logical phase
+from each individual bit and exhibits an exact change between failure
+and recovery at a specified site index.
+
 For 8 and 9 the [itinerary checks](proofs/referee-report-itineraries.md)
 give a least physical period four, entropy under reflected rotation and
 a legal sevenfold cycle from a site admitting infinitely many returns.

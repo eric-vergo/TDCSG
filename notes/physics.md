@@ -778,6 +778,16 @@ untouched reference qubit. Every decoder in the finite model fails the
 test with probability at least $1/[n(n+1)]^2$. Both the pair and the
 site are chosen before the decoder.
 
+The [golden construction](proofs/golden-leak.md) matches the order
+of the probability gap for every $n\ge12$. Fix $m\ge1$ with
+$n\ge24m-12$. Every supported string occurs arbitrarily late on
+the same fivefold path. Varying the input over all superpositions
+and the observation over all sites gives maximum bit gap $1/m^2$.
+For this particular code each site with index $k<2m$ leaks the
+same absolute gap on the basis states. Every singleton erasure at
+$k\ge2m$ is exactly correctable. Matching the Bell failure bound
+on the leaking sites requires a decoder estimate.
+
 ### 4.1. A decoder and its two hypotheses
 
 Index rows by a logical symbol $b$ and a sample $i$ among $N$ possibilities.

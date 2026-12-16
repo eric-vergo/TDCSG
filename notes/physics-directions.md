@@ -77,9 +77,13 @@ the unmatched fan X.
 At $5/2$ even [adaptive finite disk queries](proofs/walls-edge-transcripts.md)
 accept unused pairs whenever they accept a sufficiently contracted
 side of the tested rhomb. Keep the shared displacement and transport
-word fixed. Test whether a bound on the cost of reaching the two
-endpoints from zero restores selection. Compare a shortest route with
-the supplied route and check [held-out patches](review/windows.md#verification-and-next-tests).
+word fixed. [Swapping the centers](proofs/swap-transcript.md)
+distinguishes any two midpoint arrivals within budget $L$ by depth
+$D=28L^2+5L$. One fixed experiment of length at most $2m^2D$
+identifies the starting site among $m$ candidates and undoes all
+motions. Can the cost be made linear in $m$ at fixed depth? Find a
+rule selecting which identified pairs are edges, and check it on
+[held-out patches](review/windows.md#verification-and-next-tests).
 For a related question about one forward itinerary see
 [Mendes on coding discontinuous maps](https://doi.org/10.3934/dcds.2010.27.369).
 Here a query can start a new signed word at either endpoint.
@@ -167,13 +171,13 @@ bound. Test logical coherences as well as basis probabilities. Copying
 region define different channels. Report [hit probability alongside
 conditional confidence](proofs/physics-lens-projector.md).
 
-For [consecutive returns](proofs/factor-quantitative.md), seek sharp
-rates for the observable probability gap and the failure of the
-reference-qubit test. Try slope $2/(4m+1)$ with $4m$ sites. Sort the
-period by phase, drop the last chronological position and place the
-two ones on adjacent positions in the resulting path. Test alternating
-edges with triangular weights in the two logical columns. Separately
-test the golden slope at lengths just below convergent denominators.
+For [consecutive returns](proofs/factor-quantitative.md), the
+[golden construction](proofs/golden-leak.md) matches the inverse-square
+order of the one-site probability gap on one fixed path. Try decoding
+the four orthogonal branches after losing any one site. Does the worst
+failure probability with a reference qubit have order $n^{-4}$? Test
+which slopes allow both probabilities at each site to stay bounded
+away from zero, including slopes approaching a rational limit.
 
 At nine sites the [three-class code](proofs/one-chart-code.md) attains
 the support bound. Its 127 correctable sets include some four-site
