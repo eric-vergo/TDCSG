@@ -98,7 +98,8 @@ class Identity(unittest.TestCase):
             folder.mkdir()
             for p in paths:
                 (folder / p).write_bytes(p.encode())
-        self.assertEqual(self.command("standalone", target, source).returncode, 0)
+        # Equal, independently written inputs can both be stale.
+        self.assertIn("inventory differs", self.command("standalone", target, source).stderr)
         self.assertEqual(self.command("standalone", target).returncode, 2)
         self.assertIn("shared reference", self.command("standalone", target, target).stderr)
         for suffix in ("-poster.png", ".json", "-key0.svg", ".svg"):
@@ -109,6 +110,63 @@ class Identity(unittest.TestCase):
             file.write_bytes(name.encode())
         file.rename(target / "unexpected.svg")
         self.assertIn("unexpected.svg", self.command("standalone", target, source).stderr)
+
+    def test_release_arguments(self):
+        """Require unambiguous, separate archive and candidate inputs."""
+        archive = ["--archive", "out", "raw", "published"]
+        candidate = ["--candidate", "new", "render", "served"]
+        for args in (archive, candidate, archive + candidate + archive,
+                     archive + candidate + candidate, ["--arc", *archive[1:], *candidate],
+                     archive + candidate[:-1], archive + candidate[:-1] + [""],
+                     archive + candidate[:-1] + ["--help"]):
+            with self.subTest(args=args):
+                self.assertEqual(self.command("release-bytes", *args).returncode, 2)
+
+    def test_release_bytes(self):
+        """Reject matching mutations in archived and candidate raw images or motion files."""
+        def fixture(folder):
+            """Write each of the three inventories under a separate root."""
+            out, raw, site = [self.root / folder / name for name in ("out", "raw", "site")]
+            records = []
+            for base in (out, raw, site):
+                for p in motion.names(base != out):
+                    file = base / p
+                    file.parent.mkdir(exist_ok=True, parents=True)
+                    file.write_bytes((base.name + p).encode())
+                    if base == site:
+                        records.append(dict(path=p, kind="motion", decl="moving",
+                                            sha256=motion.digest(file)))
+            (site / "manifest.json").write_text(json.dumps(dict(files=records)))
+            return out, raw, site
+
+        def pin(folder):
+            """Compute a small synthetic inventory with the same filenames."""
+            hashes = {f.relative_to(folder).as_posix(): motion.digest(f)
+                      for f in folder.rglob("*") if f.is_file() and f.name != "manifest.json"}
+            return motion.inventory_digest(hashes)
+
+        archive = fixture("archive")
+        candidate = fixture("candidate")
+        out, raw, site = archive
+        manifest = site / "manifest.json"
+        records = json.loads(manifest.read_text())["files"]
+        with patch.multiple(motion, STANDALONE=pin(out), RAW=pin(raw), PUBLISHED=pin(site),
+                            ARCHIVE_MANIFEST=motion.digest(manifest),
+                            MOTION_RECORDS=motion.record_digest(records)):
+            motion.release_bytes(archive, candidate)
+            for i, problem in enumerate(("standalone inventory", "raw inventory", "manifest hash")):
+                name = next(motion.names(i != 0))
+                paths = [triple[i] / name for triple in (archive, candidate)]
+                data = paths[0].read_bytes()
+                for file in paths:
+                    file.write_bytes(data + b"\n")
+                with self.assertRaisesRegex(ValueError, problem):
+                    motion.release_bytes(archive, candidate)
+                for file in paths:
+                    file.write_bytes(data)
+            manifest.write_bytes(manifest.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "historical motion manifest"):
+                motion.release_bytes(archive, candidate)
 
     def test_published(self):
         """A matching current manifest cannot authorize a byte change or a duplicate."""
@@ -131,10 +189,17 @@ class Identity(unittest.TestCase):
         save()
         self.assertIn("published motion bytes differ", self.command("published", self.root).stderr)
         lines = "".join(f"{hashes[p]}  {p}\n" for p in sorted(paths))
-        with patch.object(motion, "PUBLISHED", hashlib.sha256(lines.encode()).hexdigest()):
+        expected_records = motion.record_digest(records[:-1])
+        with patch.object(motion, "PUBLISHED", hashlib.sha256(lines.encode()).hexdigest()), \
+                patch.object(motion, "MOTION_RECORDS", expected_records):
             motion.published(self.root)
             (self.root / "still.svg").write_bytes(b"another still")
             motion.published(self.root)
+            records[0]["decl"] = "another"
+            save()
+            with self.assertRaisesRegex(ValueError, "historical associations"):
+                motion.published(self.root)
+            records[0]["decl"] = "moving"
             records.append(records[0])
             save()
             with self.assertRaisesRegex(ValueError, "duplicate"):

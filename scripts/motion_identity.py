@@ -1,6 +1,6 @@
 # Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Eric Vergo, OpenAI GPT-6.3 Astra
-"""Compare the published motion files or a standalone MotionOut directory byte for byte."""
+"""Check animation bytes and historical associations. No current proof status is inferred."""
 
 import argparse
 import hashlib
@@ -10,6 +10,12 @@ from pathlib import Path
 
 # TDCSG Pages, 747b80e6acf17aa22c69e87e6f72fa33e91ef378. See inventory_digest.
 PUBLISHED = "f7b2173b231f7ff6c036e36451507821b18401d0d97c42d4e8fb7ca65f40fea2"
+
+# Independent render at that same revision, including the site's dark key images.
+STANDALONE = "1b2dbdcaf73d17d094258863b0f7a430bef0d19016aba0ff47e0e88ae4e91feb"
+RAW = "9d4c339b85650a398b14ecc72fa54d596b4a7337561c0bab4a052d3366b7d1b8"
+ARCHIVE_MANIFEST = "7a8c97cb69ecaaec44d56cb6342d25f0783a966409055fe767986ebba33eded9"
+MOTION_RECORDS = "fb37b3ac4ebab4fe50d54a1738d38be6e34ac6499000b4855bafd2fa1662219d"
 
 # Module, file stem and key count. MotionOut uses the same stems in a flat directory.
 MOTIONS = (
@@ -100,11 +106,19 @@ def unique(pairs):
     return obj
 
 
+def record_digest(records):
+    """Bind each path to its complete historical source, motion, format and hash record."""
+    ordered = sorted(records, key=lambda row: row["path"])
+    encoded = json.dumps(ordered, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
 def published(root):
     """Check the entire figure directory against its manifest, pinning only motion bytes."""
     paths = {p.relative_to(root).as_posix() for p in files(root)}
     paths.remove("manifest.json")
-    records = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=unique)["files"]
+    manifest = json.loads((root / "manifest.json").read_bytes(), object_pairs_hook=unique)
+    records = manifest["files"]
     entries = {r["path"]: r for r in records}
     if len(entries) != len(records):
         raise ValueError("duplicate manifest path")
@@ -127,44 +141,93 @@ def published(root):
     actual = inventory_digest(hashes)
     if actual != PUBLISHED:
         raise ValueError(f"published motion bytes differ: {actual}")
-    print(f"{len(motions)} published motion files match {actual}")
+    if record_digest(entries[p] for p in motions) != MOTION_RECORDS:
+        raise ValueError("motion records differ from their historical associations")
+    print(f"{len(motions)} published motion files and historical records match {actual}")
+
+
+def require_independent(candidate, reference):
+    """Refuse aliases and linked files in the protected inputs."""
+    if candidate.samefile(reference):
+        raise ValueError(f"shared reference file: {candidate}")
+    for path in (candidate, reference):
+        if path.stat().st_nlink != 1:
+            raise ValueError(f"linked motion file: {path}")
+
+
+def compare(candidate, reference, paths, label, expected):
+    """Require distinct inputs and match each byte inventory to the same immutable digest."""
+    for folder in (candidate, reference):
+        require_names({p.relative_to(folder).as_posix() for p in files(folder)}, paths)
+    hashes = {}
+    for p in sorted(paths):
+        require_independent(candidate / p, reference / p)
+        hashes[p] = digest(candidate / p)
+        if hashes[p] != digest(reference / p):
+            raise ValueError(f"{label} bytes differ: {p}")
+    actual = inventory_digest(hashes)
+    if actual != expected:
+        raise ValueError(f"{label} inventory differs from historical bytes: {actual}")
+    print(f"{len(paths)} {label} files match {actual}")
 
 
 def standalone(root, reference=None):
     """Check MotionOut separately. A local browser run can check structure alone."""
     paths = set(names(False))
-    for folder in ([root, reference] if reference else [root]):
-        require_names({p.relative_to(folder).as_posix() for p in files(folder)}, paths)
-    for p in sorted(paths):
-        candidate = root / p
-        if reference:
-            source = reference / p
-            if candidate.samefile(source):
-                raise ValueError(f"shared reference file: {p}")
-            if digest(candidate) != digest(source):
-                raise ValueError(f"standalone bytes differ: {p}")
-        elif not candidate.stat().st_size:
+    if reference is not None:
+        compare(root, reference, paths, "standalone", STANDALONE)
+        return
+    require_names({p.relative_to(root).as_posix() for p in files(root)}, paths)
+    for p in paths:
+        if not (root / p).stat().st_size:
             raise ValueError(f"empty file: {p}")
-    if reference:
-        print(f"{len(paths)} standalone files match the supplied reference")
-    else:
-        print(f"{len(paths)} standalone files, structure only. No byte comparison.")
+    print(f"{len(paths)} standalone files, structure only. No byte comparison.")
+
+
+def release_bytes(archive, candidate):
+    """Require the original archive, current raw and standalone files, and final site files."""
+    original_out, original_raw, original_site = archive
+    out, raw, site = candidate
+    standalone(out, original_out)
+    compare(raw, original_raw, set(names(True)), "raw", RAW)
+    published(original_site)
+    if digest(original_site / "manifest.json") != ARCHIVE_MANIFEST:
+        raise ValueError("historical motion manifest differs")
+    published(site)
+    for p in ["manifest.json", *names(True)]:
+        require_independent(site / p, original_site / p)
+    print("Release animation bytes match. Current renderer and proof evidence remain separate.")
+
+
+def directory(value):
+    """An omitted directory must never become a reference to the working directory."""
+    if not value.strip() or value.lstrip().startswith("-"):
+        raise argparse.ArgumentTypeError("expected a directory")
+    return Path(value)
 
 
 def main():
     """Run one strict comparison without importing the browser or generating files."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     modes = parser.add_subparsers(required=True, dest="mode")
-    modes.add_parser("published").add_argument("figures", type=Path)
+    modes.add_parser("published").add_argument("figures", type=directory)
     out = modes.add_parser("standalone")
-    out.add_argument("candidate", type=Path)
-    out.add_argument("reference", type=Path)
+    out.add_argument("candidate", type=directory)
+    out.add_argument("reference", type=directory)
+    release = modes.add_parser("release-bytes", allow_abbrev=False, add_help=False)
+    for name in ("--archive", "--candidate"):
+        release.add_argument(name, required=True, nargs=3, action="append", type=directory,
+                             metavar=("STANDALONE", "RAW", "FIGURES"))
     args = parser.parse_args()
     try:
         if args.mode == "published":
             published(args.figures)
-        else:
+        elif args.mode == "standalone":
             standalone(args.candidate, args.reference)
+        else:
+            if len(args.archive) != 1 or len(args.candidate) != 1:
+                parser.error("supply each set of directories exactly once")
+            release_bytes(args.archive[0], args.candidate[0])
     except (ValueError, KeyError, TypeError, OSError) as e:
         sys.exit(f"motion comparison failed: {e}")
 
