@@ -169,6 +169,16 @@ question about the surviving algebra remains.
 
 ## Proof index
 
+**Timing information.** With independent phases, the [maximum row
+criterion](proofs/tap-domino.md) fixes the tap pattern at the first
+two possible denominators. For smooth rotations compare the
+[unknown position](proofs/rim-deletion.md) of a missing reading
+with a [hidden start](proofs/rim-shift.md). Require every rotation of
+the intact record to be legal before applying the
+[closed upper bound](proofs/rim-shift-upper.md). The
+[centered construction](proofs/rim-centered.md) realizes its order
+of growth at both calibrated resolutions.
+
 **Fixed translation patterns.** For a [sparse integer pattern](proofs/sparse-power.md)
 the number of distinct positions is the least natural power uniform
 over weights, offsets and nonzero steps. The constant can depend

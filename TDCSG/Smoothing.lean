@@ -26,10 +26,13 @@ public import TDCSG.Smoothing.RandomExtremes
 public import TDCSG.Smoothing.RandomTwistProfiles
 public import TDCSG.Smoothing.RandomTwistWords
 public import TDCSG.Smoothing.RegisteredPeriod
+public import TDCSG.Smoothing.RimCentered
 public import TDCSG.Smoothing.RimDeletion
 public import TDCSG.Smoothing.RimPeriodic
 public import TDCSG.Smoothing.RimResolution
 public import TDCSG.Smoothing.RimScale
+public import TDCSG.Smoothing.RimShift
+public import TDCSG.Smoothing.RimShiftUpper
 public import TDCSG.Smoothing.RimTraceEntropy
 public import TDCSG.Smoothing.SeparationProfiles
 public import TDCSG.Smoothing.SharedCost

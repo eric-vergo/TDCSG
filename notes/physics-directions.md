@@ -147,6 +147,18 @@ realizing tap residues. Even for the same two sensors, the four
 binary rows at slope $2/(2n+1)$ require span $n$ for every
 $n\ge2$. Test an ordered phase constraint with a fixed seam.
 
+For [the two smallest possible denominators](proofs/tap-domino.md),
+every realizable table of $2m$ different rows has least span $2m-2$.
+The $m$ pairs of consecutive integers formed by the tap times and
+their successors must be disjoint modulo $q$. At $q=2m+1$ put
+$a=\min(p,q-p)$. A full table exists exactly if $a=m$ or $a$
+divides neither $m$ nor $m+1$. For the twice-through walk with a
+mask, $a=m$ is required and the mask must itself be a row. At
+$3/17$ and width eight, the even taps recover 14 rows and the
+[optimal list](../scripts/TapDomino.lean) recovers 15. Determine
+the maximum below $2m$ for the other excluded slopes. Test how much
+of the slope and the mask can be recovered from the row set alone.
+
 The [finite orbit](proofs/finite-switch.md) at $\sqrt{6-\sqrt5}$
 already supports the [two four-bit experiments](proofs/switch-plate.md).
 With centered witnesses every walk fits through width 13.
@@ -378,6 +390,27 @@ records may lose different observations. For two original observations
 the exact maxima are eight and fourteen respectively. Test two
 unknown deletions and perturbed profiles before extrapolating
 beyond this layer.
+
+Now allow an [unknown cyclic shift](proofs/rim-shift.md) after
+one loss. Write $N$ for the original number of readings and let
+$d$ be seven or nine at the respective calibrated resolutions.
+For an unrestricted window the order $d^N/N$ holds in Lean when
+$N+1$ is prime. When $N+1$ is composite Lean gives a lower bound
+with an additional factor $N+1-\varphi(N+1)$ in the denominator.
+The all-length estimate uses a separate written argument. Two
+[physical records of length thirteen](../scripts/RimShift.lean)
+explain one difficulty. Their integer rise weights agree for
+every numbering of the alphabet, and they collide only when the
+survivors can rotate.
+
+If the intact record must be legal in **every** rotation, the
+[upper bound](proofs/rim-shift-upper.md) and the
+[centered construction](proofs/rim-centered.md) give order
+$d^N/N^2$. This closing condition on the observed symbols does
+not require the seed to be periodic. The construction uses a strict
+minimum of centered partial sums to mark the start after any one
+loss. Test how this choice of origin survives several losses and
+measurement error.
 
 ## 9. What would certify the first radius?
 

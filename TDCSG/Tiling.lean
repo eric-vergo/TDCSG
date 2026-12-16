@@ -35,6 +35,7 @@ public import TDCSG.Tiling.SpinReference
 public import TDCSG.Tiling.StarCapacity
 public import TDCSG.Tiling.StarTable
 public import TDCSG.Tiling.SwitchCodeBound
+public import TDCSG.Tiling.TapDomino
 public import TDCSG.Tiling.TripleCode
 
 /-!
