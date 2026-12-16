@@ -152,6 +152,19 @@ private theorem boxes_mass (n N : ℕ) (hN : 1 ≤ N) :
   rw [nsmul_eq_mul, pow_succ, mul_comm _ (N : ℝ), ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
 
+/-- A finite difference test with exact peak, uniform pointwise bound and
+an absolute mass budget at each length. -/
+public theorem box_signal (n N : ℕ) (hN : 1 ≤ N) :
+    ∃ f : ℂ → ℂ, (Function.support f).Finite ∧ Summable f ∧
+      (∑' z, ‖f z‖) ≤ (2 * n + 1 : ℝ) * N ^ (n + 1) ∧ ‖f 0‖ = (N : ℝ) ^ n ∧
+      (∀ z, ‖f z‖ ≤ (N : ℝ) ^ n) ∧
+      ∀ z, ‖mask (taps n) (weight n) f z‖ ≤ 2 ^ n := by
+  obtain ⟨hs, hf, hm⟩ := boxes_mass n N hN
+  refine ⟨_, hs, hf, hm, ?_, boxes_bound _ _ _, boxes_residual _ _ _⟩
+  have h₀ : boxes N (n * N) n 0 = (N : ℂ) ^ n := by
+    simpa only [Int.cast_zero] using plateau N (n * N) n 0 (by omega) le_rfl
+  rw [h₀, norm_pow, Complex.norm_natCast]
+
 /-- The same fixed difference mask of size `n + 1` defeats every natural
 exponent at most `n`, even on finite supports with mass at most one. -/
 public theorem lower {p n : ℕ} (hp : p ≤ n) {K : ℝ} (hK : 0 < K) :

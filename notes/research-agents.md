@@ -255,11 +255,20 @@ with [exact sample recovery](proofs/sample-distance.md). For three fixed
 magnitudes forming a strict triangle the sharp residual exponent at
 unit mass rises from $1/2$ uniformly over placements with two or more
 distinct sites to $2/3$ for each mask with independent integer addresses.
+When magnitudes can vary the [least uniform power](proofs/triangle-uniform.md)
+on three distinct taps is three. At fixed positions a quadratic
+bound uniform in the weights [requires and follows from](proofs/triangle-dependent.md)
+integer independence of the two displacements. For four taps compare
+powers four through six. Test how short relations affect stability.
 At base 512 and degree at most eight over $\mathbb Q(\zeta_3)$ with
 zero constant term, the 24 samples have distance twelve. Any thirteen
 suffice, and [five unknown replacements](proofs/referee-report-filter-sample.md)
 are correctable in the sense of uniqueness. Six can be ambiguous.
-Test the balanced six-plus-six patterns and finite precision.
+The [two entire classes](proofs/phase-distance.md) are the only
+ambiguous sets of twelve. Any ten meeting both classes recover
+the polynomial over this field. One such set has an inverse
+discontinuous at zero. Formalize the four-row stability criterion
+and test bounds on the heights of the coefficients.
 
 At width five the [rank measurements](proofs/rank-gaps.md) separate a
 fixed unknown term in four reads on some stable menus and five on
@@ -267,7 +276,12 @@ others. A [single menu](proofs/referee-report-rank-code.md) attains
 four while protecting a qubit active at all five bits against each
 known singleton erasure. [Every binary switch walk](proofs/switch-code.md)
 supporting logical dimension $k\ge3$ needs at least $2k$ bits.
-Test whether equality forces full rank read cost at even widths.
+At width $2k$ with $k\ge2$, [protecting dimension $k$](proofs/rank-qutrit.md)
+requires at least $2k$ labelled ranks to resolve an arbitrary hidden
+word by measurements chosen in advance. Complete walks attain that
+cost. At any width, [every line](proofs/off-line.md) misses at least
+$4k-2$ sites of the code. A strip two lattice rows high attains
+equality. Test one bit of slack and dependence on the grouping.
 
 For 1, 2, 3, 4 and 11 use the [switch correspondence](proofs/switch-synthesis.md).
 At the [first switch from zero](proofs/finite-switch.md) counting sites

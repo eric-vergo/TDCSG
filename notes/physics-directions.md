@@ -204,8 +204,13 @@ With the labels retained, [four or five lines](proofs/rank-gaps.md)
 can be optimal at width five, even at the same number of available
 partitions. Some placements save a logarithmic number of reads.
 Bound the saving for overlapping cycles in the graph of measurement
-gaps. Test whether every table of even width that maximizes quantum
-capacity also needs one classical rank measurement per bit.
+gaps. At minimum width $m=2k$, protecting dimension $k\ge2$ from
+each known single loss [forces at least $m$ rank measurements](proofs/rank-qutrit.md)
+for identification among all $2^m$ terms. A complete walk
+suffices. Even on a wider register, [at least $4k-2$ sites](proofs/off-line.md)
+must lie outside each line. Two rows of a square lattice attain
+this bound at width $2k$. How much does one additional bit
+change the cost of learning the hidden term?
 
 ## 4. How does the memory fail?
 
@@ -260,8 +265,12 @@ $$
 $$
 holds uniformly over $m$ distinct positions and complex weights. For
 [equally spaced positions](review/inversion.md) the sharp power is $m$.
-For [arbitrary masks](proofs/walls-mask-power.md) the known range is
-$m\le p\le 2^{m-1}$. The [cubic bound with sharp constant one](proofs/equal-walk.md)
+For [arbitrary masks](proofs/walls-mask-power.md) with $m\ge3$,
+the [three-tap estimate](proofs/triangle-uniform.md) and elimination
+give $m\le p\le3\cdot 2^{m-3}$. Thus $p=3$ at three taps, including
+when the weights vary through strict triangles. The first open case
+here is four taps, with $4\le p\le6$.
+The [cubic bound with sharp constant one](proofs/equal-walk.md)
 holds for any finite mask with one magnitude at least the sum of all
 the others. For three equal magnitudes, [keeping the complex phases](proofs/mask-variance.md)
 gives the sharp power two with constant 16. Determine the best constant.
@@ -273,10 +282,19 @@ is $1/2$ uniformly in positions and phases. It is $2/3$ for each
 individual mask whose two shifts from one site have no nonzero integer
 relation. For instance the line with positions $0,1,\sqrt2$ achieves
 the second exponent. [Two geometric sums](proofs/triangle-majorant.md)
-control the small values of the mask. Quantify the cost as their centers
-coalesce. A uniform cubic estimate must include near-degeneracy, where
-[smaller powers fail uniformly](proofs/three-translation-bound.md)
-even at $0,1,3$.
+control the small values of the mask. For normalized magnitudes
+$A\ge B\ge C>0$ and gap $g=B+C-A>0$, the quadratic estimate has a
+constant bounded by an absolute multiple of $\sqrt{C/g}$. The
+[family at $0,1,3$](../TDCSG/Walls/TriangleUniformAngle.lean) with
+weights $2,-3+\eta,1$ attains this order as $\eta$ tends to zero.
+
+Fix the three sites and allow the weights to vary. A quadratic bound
+with one constant for all weights [holds exactly when](proofs/triangle-dependent.md)
+the two displacements from the first site are independent over the
+integers. This equivalence survives restriction to strict triangles.
+Thus even on a single line the sites $0,1,\sqrt2$ and $0,1,3$
+give different answers. Test what finite precision can distinguish
+as the irrational displacement approaches a rational one.
 Padding a long progression with zeros makes its length part of the bound.
 Keep the exponent separate from the best constant and distinguish peak
 recovery from recovery in total variation. Compare the [small-value
@@ -400,8 +418,13 @@ degree-eight example. For the six primitive starts at stride nine,
 cap seven and three at cap eight. Each row has four readings at
 both caps. At cap eight the [individual sample distance](proofs/sample-distance.md)
 is twelve. Any thirteen readings suffice. Five suffice in a suitable
-pattern. Test all twelve-survivor patterns meeting both phase classes
-and ask how much numerical precision their inversion requires.
+pattern. Among twelve readings the [only ambiguous choices](proofs/phase-distance.md)
+are the two full phase classes modulo three. Any ten meeting both classes
+recover the polynomial over $\mathbb Q(\zeta_3)$. On one
+such choice a coefficient can stay equal to one while all readings
+approach zero. Formalize the written criterion for at least ten readings.
+Stable inversion is possible exactly when the readings meet at least
+four distinct residues modulo nine.
 
 ## 11. Which erasures can a tiling code survive?
 

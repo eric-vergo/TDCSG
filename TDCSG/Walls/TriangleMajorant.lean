@@ -49,7 +49,7 @@ theorem unit_root (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
   · change a ^ 2 + b ^ 2 + 2 * a * b * u = c ^ 2
     linarith
 
-private theorem real_part_bound (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+theorem real_part_bound (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hs : a + b + c = 1) (hq : a ^ 2 + b ^ 2 + 2 * a * b * q.re = c ^ 2)
     (hX : ‖X‖ = 1) (hY : ‖Y‖ = 1) :
     a * b * |2 * X.re - 2 * q.re| ≤ ‖(a : ℂ) + b * X + c * Y‖ := by
@@ -75,7 +75,7 @@ private theorem real_part_bound (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     abs_of_nonneg (by positivity : 0 ≤ ‖Z‖ + c)]
   exact (mul_le_of_le_one_left (abs_nonneg _) hZ).trans hdiff
 
-private theorem distance_product (hq : ‖q‖ = 1) (hX : ‖X‖ = 1) :
+theorem distance_product (hq : ‖q‖ = 1) (hX : ‖X‖ = 1) :
     ‖1 - q * X‖ * ‖1 - conj q * X‖ = |2 * X.re - 2 * q.re| := by
   have hprod : (1 - q * X) * (1 - conj q * X) =
       X * ((X + conj X) - (q + conj q)) := by
@@ -110,7 +110,7 @@ private theorem near_root (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hs : a + b + c
   linarith only [mul_le_mul_of_nonneg_left hp (mul_pos ha hb).le,
     real_part_bound ha hb hc hs heq hX hY]
 
-private theorem damping {n : ℕ} (hn : 0 < n) :
+theorem damping {n : ℕ} (hn : 0 < n) :
     ∃ r : ℝ, 0 ≤ r ∧ r ≤ 1 ∧ r ^ n ≤ 1 / 2 ∧ n * (1 - r) ≤ 1 := by
   have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
   refine ⟨n / ((n : ℝ) + 1), by positivity, ?_, ?_, ?_⟩
@@ -144,7 +144,7 @@ private theorem scalar_bound {n t D K S δ : ℝ} (hn : 0 ≤ n) (ht : 0 ≤ t) 
       mul_le_mul_of_nonneg_left h₂ (by positivity)
     _ = _ := by ring
 
-private theorem sum_bound {n : ℕ} {r t K D : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1)
+theorem sum_bound {n : ℕ} {r t K D : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1)
     (hrn : r ^ n ≤ 1 / 2) (hgap : n * (1 - r) ≤ 1)
     (hq : ‖q‖ = 1) (hX : ‖X‖ = 1) (hnear : ‖1 - q * X‖ ≤ K * D)
     (ht : 0 ≤ t) (ht' : t ≤ 1) (htD : (n : ℝ) ^ 2 * D ^ 2 * t ≤ 1) :

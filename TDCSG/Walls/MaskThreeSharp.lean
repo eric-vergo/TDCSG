@@ -28,7 +28,8 @@ private theorem second_difference (c : ℂ → ℂ) (z : ℂ) :
   norm_num [Nat.choose]
   ring
 
-private theorem skipped_residual {c : ℂ → ℂ} {ε : ℝ}
+/-- Factoring the mask on positions zero, one and three through a second difference. -/
+public theorem skipped_residual {c : ℂ → ℂ} {ε : ℝ}
     (he : ∀ z, ‖MaskPower.mask (MaskPower.taps 2) (MaskPower.weight 2) c z‖ ≤ ε) (z : ℂ) :
     ‖2 * c z - 3 * c (z - 1) + c (z - 3)‖ ≤ 3 * ε := by
   let D := MaskPower.mask (MaskPower.taps 2) (MaskPower.weight 2) c

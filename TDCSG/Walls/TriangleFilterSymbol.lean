@@ -39,11 +39,11 @@ theorem symbol_ev : ev X Y hX hY (symbol u v w) = u + v * X + w * Y := by simp [
 theorem dual_ev : ev X Y hX hY (dual u v w) = conj (ev X Y hX hY (symbol u v w)) := by
   simp [dual, symbol_ev, Complex.inv_eq_conj hX, Complex.inv_eq_conj hY]
 
-private theorem inside_symbol (u v w : ℂ) : Inside (symbol u v w) 1 :=
+theorem inside_symbol (u v w : ℂ) : Inside (symbol u v w) 1 :=
   ((inside_single (by simp [box])).add (inside_single (by simp [box]))).add
     (inside_single (by simp [box]))
 
-private theorem inside_dual (u v w : ℂ) : Inside (dual u v w) 1 :=
+theorem inside_dual (u v w : ℂ) : Inside (dual u v w) 1 :=
   ((inside_single (by simp [box])).add (inside_single (by simp [box]))).add
     (inside_single (by simp [box]))
 
@@ -54,7 +54,7 @@ theorem symbol_bound (hu : ‖u‖ = a) (hv : ‖v‖ = b) (hw : ‖w‖ = c)
   · rw [norm_mul, hu, hv, hX, mul_one]
   · rw [norm_mul, hw, hY, mul_one]
 
-private theorem phase (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+theorem phase (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hu : ‖u‖ = a) (hv : ‖v‖ = b) (hw : ‖w‖ = c) :
     ∃ α β : ℂ, ‖α‖ = 1 ∧ ‖β‖ = 1 ∧ ∀ X Y : ℂ,
       ‖u + v * X + w * Y‖ = ‖(a : ℂ) + b * (α * X) + c * (β * Y)‖ := by

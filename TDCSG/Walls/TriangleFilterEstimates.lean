@@ -87,10 +87,10 @@ def Axis (P : Poly) (A : ℝ) (flip : Bool) : Prop :=
         let V := if flip then Y else X
         (n : ℝ) ^ 2 * t ≤ A * (‖∑ k ∈ range n, (z * V) ^ k‖ ^ 2 + ‖∑ k ∈ range n, (w * V) ^ k‖ ^ 2)
 
-private def kernel (n L : ℕ) (A : ℝ) (z w : ℂ) (j : ℕ) :=
+def kernel (n L : ℕ) (A : ℝ) (z w : ℂ) (j : ℕ) :=
   A * (‖∑ k ∈ range n, (z * root L j) ^ k‖ ^ 2 + ‖∑ k ∈ range n, (w * root L j) ^ k‖ ^ 2)
 
-private theorem kernel_sum {n L : ℕ} (hn : n ≤ L) (hL : 0 < L)
+theorem kernel_sum {n L : ℕ} (hn : n ≤ L) (hL : 0 < L)
     {A : ℝ} (ha : 0 < A) {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1) :
     ∑ j ∈ range L, kernel n L A z w j ≤ A * (n * (L : ℝ) + n * (L : ℝ)) := by
   unfold kernel
