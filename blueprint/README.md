@@ -172,8 +172,12 @@ from the manifest with `TDCSGBlueprint.PinnedSource.treeUrl`
 
 `scripts/check-motion.py` calls PILean's browser checks of animations, on standalone files
 (`tools/motion-browser-check.py`) and on the site's pages (`tools/site/motion_browser.py`), with
-the exact expectations `lake exe tdcsg-motion-out` writes from Lean. It first compares these files
-and the animations of the site with the archived bytes. It adds the positions in the
+the exact expectations `lake exe tdcsg-motion-out` writes from Lean. The site's pages are checked
+through `scripts/site_motion.py`, which replaces one measurement: the clock and the positions of a
+picture that plays are read in the same frame, and a reading counts only if the clock stayed inside
+the rest, so that a busy machine does not read a picture that has moved on
+(`scripts/test_site_motion.py` tests it, a misplaced picture included). The script first compares
+these files and the animations of the site with the archived bytes. It adds the positions in the
 dark theme, the width against the text column, that the site has no script of its own for a
 figure, and that no page scrolls sideways at 1440, 1024, 768, 560, 390 and 320 px and every
 formula is drawn inside the block that holds it. It needs Playwright for Python with its Chromium:

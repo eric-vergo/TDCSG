@@ -113,6 +113,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/browser"
           "$RUNNER_TEMP/browser/bin/pip" install --quiet playwright==1.65.0
           "$RUNNER_TEMP/browser/bin/python" -m playwright install --with-deps chromium
+          "$RUNNER_TEMP/browser/bin/python" -I -B scripts/test_site_motion.py
           "$RUNNER_TEMP/browser/bin/python" scripts/check-motion.py _out/site/html-multi \
             "$RUNNER_TEMP/motion-out" --workers 4
 
