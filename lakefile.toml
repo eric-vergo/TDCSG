@@ -31,10 +31,11 @@ rev = "9d7378959389dd1c2b5af27c95ba552feba8c36d"
 [[require]]
 name = "VersoBlueprint"
 git = "https://github.com/eric-vergo/verso-blueprint.git"
-rev = "64883f4b36524513c71f903dfe117dab21ba7974"
+rev = "26359f4874a98115deb831e179ecd8e9d65b3e1e"
 
 # PILean includes LeAnTeX support. The figures import PILean directly at the revision
-# used by Verso Blueprint. The Verso adapter pins the matching Verso Blueprint revision.
+# used by Verso Blueprint. The Verso adapter is a later revision of the same repository; the
+# Verso Blueprint pin above takes precedence over the adapter's.
 [[require]]
 name = "pilean"
 git = "https://github.com/eric-vergo/PILean"
