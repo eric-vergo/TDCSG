@@ -51,7 +51,7 @@ The final command makes two changes to the challenge, each in its own disposable
 | `blueprint/animations/` | The files of the site's sixteen animations. The site serves them unchanged (`scripts/motion-identity.md`) |
 | `TDCSGCompute/` | The exact orbit engine and the `tdcsg-orbit` executable (core Lean, no Mathlib), including certificate generators and checkers; see [`notes/engine.md`](notes/engine.md) |
 | `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and kernel-checked pins of the figures' words and motions |
-| `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site and its animations (`check-pages.py`, `check-motion.py`, `check-engines.py`) |
+| `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site and its animations (`check-pages.py`, `check-motion.py`, `check-search.py`, `check-engines.py`) |
 | `certificates/` | Small finiteness certificates and relative certificates, with their SHA-256 sums; formats in [`notes/certificates.md`](notes/certificates.md) and [`notes/relative-certificates.md`](notes/relative-certificates.md) |
 | `notes/` | Research notes; start with [`overview.md`](notes/overview.md) and [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md) |
 | `notes/proofs/` | Written proofs and referee reports (`referee-report-*.md`) |

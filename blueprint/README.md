@@ -191,6 +191,14 @@ python3 scripts/check-motion.py _out/site/html-multi /tmp/motion-out [SHOTS] [--
 The release workflow runs both after the build, the browser checks with four workers (`--workers`,
 pages checked at a time, each in its own Chromium).
 
+`scripts/check-search.py` types a query in the site's search box in Chromium and in WebKit, the
+engine of Safari, and opens the first result. The release workflow runs it too; it needs
+Playwright's Chromium and WebKit:
+
+```sh
+python3 scripts/check-search.py _out/site/html-multi "critical radius"
+```
+
 `scripts/check-engines.py`, run by hand on a Mac, adds the same checks in Firefox (on the site, on
 the standalone files, and the formulas of every page) and in WebKit, the engine of Safari (on the
 standalone files, through PILean's `tools/webkit/webkit_check.py`, which needs a logged-in session
@@ -395,8 +403,8 @@ The repository pins the fork of Verso Blueprint, the forks of Verso and SubVerso
 PILean (`pilean`), its Verso adapter (`pilean-verso`), Mathlib and their dependencies in
 `lakefile.toml` and `lake-manifest.json`. PILean includes LeAnTeX support. The adapter
 has its own revision that pins the same Verso Blueprint commit as this project.
-Verso, SubVerso and PILean are pinned at the commits the fork itself pins; the root requires
-Verso and SubVerso before the fork so that the workspace uses these revisions, `pilean` because
+PILean is pinned at the commit the fork itself pins, Verso and SubVerso at later ones; the root
+requires Verso and SubVerso before the fork so that the workspace uses these revisions, `pilean` because
 `TDCSGFigures` imports PILean directly, and Mathlib last so that its revisions of the packages it
 shares with the fork (ProofWidgets, Plausible) win. When moving the fork, move these pins with it,
 one package at a time, and keep Mathlib's shared package revisions.
