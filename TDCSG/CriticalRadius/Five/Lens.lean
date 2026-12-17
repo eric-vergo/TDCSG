@@ -1,11 +1,10 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 module
 
-public import Mathlib.NumberTheory.Real.GoldenRatio
-public import Mathlib.Analysis.Complex.Basic
+public import TDCSG.CriticalRadius.Five.LensTip
 
 /-!
 # The lens estimate
@@ -41,32 +40,8 @@ theorem div_two_lt_norm_sub_of_le_re {r : ℝ} (hr : 0 ≤ r) (hc : r < √(3 + 
   have hφ2 := Real.goldenRatio_lt_two
   have hr2 := (Real.lt_sqrt hr).1 hc
   rcases hre with h | h
-  · -- The lens is symmetric about the bisector of `0` and `u`; compare with its tip
-    -- `1 + t u`, which has real part `(2φ + 1) / 4` and lies at distance `√(3 + φ) / 2`
-    -- from both `0` and `u`.
-    have hlen := sq_norm_sub_sq_re u
-    rw [hu, h] at hlen
-    have h₁ : v.re ^ 2 + v.im ^ 2 ≤ (r / 2) ^ 2 := by
-      linarith [sq_norm_sub_sq_re v, pow_le_pow_left₀ (norm_nonneg _) hv 2]
-    have h₂ : (v.re - u.re) ^ 2 + (v.im - u.im) ^ 2 ≤ (r / 2) ^ 2 := by
-      rw [← sub_re, ← sub_im]
-      linarith [sq_norm_sub_sq_re (v - u), pow_le_pow_left₀ (norm_nonneg _) hnear 2]
-    let t : ℝ := 1 / 2 - (φ - 1) / 2
-    have ht : 0 ≤ t := by simp only [t]; linarith
-    have ht' : 0 ≤ 1 - t := by simp only [t]; linarith
-    have hcomb := add_nonneg (mul_nonneg ht' (sub_nonneg.mpr h₁))
-      (mul_nonneg ht (sub_nonneg.mpr h₂))
-    have hsq := add_nonneg (sq_nonneg (v.re - (1 + t * u.re))) (sq_nonneg (v.im - t * u.im))
-    rw [h] at hcomb hsq
-    have heq : (1 - t) * ((r / 2) ^ 2 - (v.re ^ 2 + v.im ^ 2)) +
-        t * ((r / 2) ^ 2 - ((v.re - (φ - 1) / 2) ^ 2 + (v.im - u.im) ^ 2)) +
-        ((v.re - (1 + t * ((φ - 1) / 2))) ^ 2 + (v.im - t * u.im) ^ 2) =
-        (r / 2) ^ 2 - 2 * v.re + 1 + 2 * t * ((φ - 1) / 2) +
-          (t ^ 2 - t) * (((φ - 1) / 2) ^ 2 + u.im ^ 2) := by
-      ring
-    rw [show ((φ - 1) / 2) ^ 2 + u.im ^ 2 = 1 by linarith] at heq
-    simp only [t] at heq hcomb hsq
-    nlinarith only [heq, hcomb, hsq, hx, hφ, hr2]
+  · have htip := re_le_of_mem_lens hu h hv hnear
+    linarith only [htip, hx, hr2]
   · -- Points within `r / 2` of `u` have real part at most `r / 2 - φ / 2`.
     have hreal := (Complex.re_le_norm (v - u)).trans hnear
     rw [sub_re, h] at hreal

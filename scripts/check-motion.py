@@ -8,14 +8,18 @@ narrow rendition, its animated SVG, the still of each key, the poster key's PNG 
 expectations (PILean's own writer). SHOTS, if given, is a folder for screenshots. `--workers N`
 checks N pages at a time, each in its own Chromium (PILean's `motion_browser.py --workers`).
 
+Before a browser starts, the bytes of EXPECT and of the animations of SITE are compared with the
+archived ones (`scripts/motion_identity.py`).
+
 The checks are PILean's, called on this site:
 
 * `tools/motion-browser-check.py` of the `pilean` package on EXPECT: each animation as a
   standalone file, every rest against its key's still (pixels and every actor's anchor), true arcs
   at a quarter, a half and three quarters of every turn, labels and markers upright, the panels in
   phase, reduced motion, and that the picture plays;
-* `tools/site/motion_browser.py` on SITE with EXPECT: every page that shows an animation, served
-  under a strict content policy, every moving picture wide and narrow against Lean's
+* `tools/site/motion_browser.py` on SITE with EXPECT, through `scripts/site_motion.py`, which
+  reads a playing picture's clock and positions in one frame: every page that shows an animation,
+  served under a strict content policy, every moving picture wide and narrow against Lean's
   expectations, every way of turning motion off and hover, focus, click and tap, the picture
   following its clock afterwards (with its freeze control), the theme switched while it moves,
   ids, the accessibility tree, the caption's link and hint, no sideways scrolling, no console
@@ -40,6 +44,9 @@ repo_root = Path(__file__).resolve().parent.parent
 pilean = repo_root / ".lake/packages/pilean"
 tools = pilean / "tools/site"
 sys.path.insert(0, str(tools))
+sys.path.insert(0, str(repo_root / "scripts"))
+
+import motion_identity  # noqa: E402
 
 import motion_browser  # noqa: E402
 import site_browser  # noqa: E402
@@ -213,11 +220,17 @@ def main(argv):
         return 2
     site, expect = Path(argv[1]).resolve(), Path(argv[2]).resolve()
     shots = argv[3] if len(argv) == 4 else None
+    try:
+        motion_identity.standalone(expect)
+        motion_identity.site(site)
+    except (ValueError, KeyError, TypeError, OSError) as e:
+        print(f"animation comparison failed: {e}", file=sys.stderr)
+        return 1
     c = site_browser.Checks()
     run(c, "PILean's check of the standalone animations",
         [sys.executable, "-I", str(pilean / "tools/motion-browser-check.py"), str(expect)])
     run(c, "PILean's check of the animations in the site's pages",
-        [sys.executable, "-I", str(tools / "motion_browser.py"), str(site), "--expect",
+        [sys.executable, "-I", str(repo_root / "scripts/site_motion.py"), str(site), "--expect",
          str(expect), "--workers", workers] + (["--shots", shots] if shots else []))
     no_site_scripts(c, site)
     helpers = {"new_page": site_browser.new_page, "goto": site_browser.goto}

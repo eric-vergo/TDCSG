@@ -110,8 +110,8 @@ needed for any threshold; they ask how the finite groups below $\sqrt{3+\varphi}
 group at it are organized.
 
 1. **The sharp constant of the conjugate reach.** The pentagrid note gives
-   $M(r) \le (160\sqrt5 + 32 r_c^2)/\delta$ for the largest conjugate modulus $M(r)$ of a word-map
-   translation. The orbit of $0$ alone reaches order $1/\delta$ (the archived note
+   $M(r) \le (160\sqrt5 + 32 r_c^2)/\delta$ for the supremum of the conjugate modulus $M(r)$ of a word-map
+   translation. An archived argument reports that the orbit of $0$ alone reaches order $1/\delta$ (the archived note
    `sharp-bound-n5-conjugate.md`, Theorem 6). Determine $\liminf$ and $\limsup$ of $\delta M(r)$ as
    $r \uparrow r_c$. Data: at levels $0$–$4$ the orbit of $0$ meets $\mathbb RE$ in exactly the
    cut-and-project set $\{sE: s\in2\mathbb Z+\mathbb Z\varphi,\ sE\in D_1\cup D_2,\ |\sigma s|\le
@@ -158,12 +158,11 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 3. **The relative-certificate theorem in Lean.** Theorem 4.2 of `sharp-lower-bound-combined.md`
    (with Theorem H of `relative-certificates.md` as its window-free case), and the non-norm lemma
    (Lemma 2.2 of `sharp-lower-bound-n5.md`) in the form needed for $n = 8, 10, 12$.
-4. **The quantitative fivefold bounds.** The Lean proof of the fivefold threshold obtains its cut
-   spacing by density and compactness. Formalize the explicit spacing $N \le 16\sqrt5/\delta$ from
-   the Fibonacci return time and the conjugate bound $|\sigma(b)| \le 10N + 32$ (pentagrid note,
-   Lemma 4 and §4). The natural Lean form is a Fibonacci version of the good-level recurrence
-   `TDCSG.Five.exists_isGoodLevel`, with the explicit gap in place of the compactness bound; it
-   gives the $O(1/\delta)$ bound on the conjugate translations.
+4. **Sharpness of the fivefold bound.** Lean gives a uniform upper bound on the conjugate
+   translation of every signed word (`TDCSG.Five.exists_fib_norm_conjugate_le`). Formalize
+   a lower estimate of the same order by constructing signed words active along the chord
+   from zero. Distinguish a bound on a sequence of radii from a bound throughout a left
+   neighborhood of the threshold.
 5. **A ring structure on the model of $\mathbb Z[\zeta_5]$.** Give `TDCSG.Five.Cyc` a `CommRing`
    instance and make `embed` a ring homomorphism to $\mathbb C$, so that the `embed_*` lemmas become
    instances of `map_add`, `map_mul` and their companions. The same applies to the model

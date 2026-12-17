@@ -1,8 +1,11 @@
 """Verify the rendered blueprint using its GitHub Pages project URL.
 
-Every figure of the site is drawn by PILean (`TDCSGFigures`): a `figure.pilean-figure` block whose
-files are listed in the PILean manifest `-verso-data/pilean-figures/manifest.json`, which this
-check reads instead of a list of names. For each figure it requires a visible numbered caption and
+Every figure of the site is a `figure.pilean-figure` block. Its files are in
+`-verso-data/pilean-figures` and listed in a PILean manifest: in `manifest.json` there for the
+figures that PILean draws, in `archived-animations.json` for the animations, whose archived files
+must be those of `blueprint/animations/published`, byte for byte (`scripts/motion_identity.py`).
+PILean's checks run on the two sets apart, or on a copy of the folder with one combined list. For
+each figure it requires a visible numbered caption and
 an accessible name, no active markup, Lean links that land on an element of an existing page, and
 the Blueprint's numbering: "Figure k" on the unnumbered pages, "Figure c.k" in chapter c, each
 counter running 1, 2, … without gaps or repeats; no page may show any other image than a figure's
@@ -12,13 +15,13 @@ the `pilean` package): `pilean-verify` (the folder agrees with its manifest), th
 records, a moving picture element for element), the markup check (nothing active in a figure,
 nothing at all in an animation), the figures' pages against the manifest (with an animation's
 words, its table of steps, its stills and exactly the files of a motion), and a fresh render
-compared with the folder (`--check-figures`, through the site's generator). Every link to a
+and the archive compared with the folder (`--check-figures`, through the site's generator). Every link to a
 revision of a dependency names the commit `lake-manifest.json` pins, and the credits link Verso
 Blueprint's sources at it; `--self-test` checks that rule on known links alone (it also runs before
 every check of a site). Every animation must
 be recorded as checked strictly (`checks` `fail`, `errorsLeft` 0) and with a narrow rendition
-(except those of `NO_NARROW`); an animation linked to a theorem keeps it (`LINKED_MOTIONS`), every
-other one is an illustration. A link written as a
+(except those of `NO_NARROW`). Every figure has the standing and the theorem of `STANDINGS`; a
+figure not named there is an illustration. A link written as a
 fragment alone (`#…`) must name an element of the page it leads to under the page's `base`, except
 `#bp-motion`, the animations switch that Verso Blueprint's script puts in the menu.
 With `--release` it also checks the hosted verification record, the source links at the verified
@@ -32,6 +35,8 @@ import subprocess
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
+import shutil
+import tempfile
 from urllib.parse import unquote, urljoin, urlsplit
 
 # Links to the dependencies. A link from the site to a revision of a Git dependency on GitHub
@@ -439,47 +444,59 @@ for decl in ("FiveDisk.finite_iff",):
 assert not other_images, f"images outside PILean figures: {other_images}"
 
 # The figures drawn by PILean, against the manifest of the files the site build rendered.
+sys.path.insert(0, str(repo_root / "scripts"))
+import motion_identity  # noqa: E402
+
+animations = repo_root / "blueprint/animations/published"
+motion_identity.archive(animations)
+motion_identity.site(site)
 pilean_manifest = json.loads((pilean_dir / "manifest.json").read_text())
-assert pilean_manifest["format"] == "pilean-manifest-4", pilean_manifest["format"]
-manifest_decls = {entry["decl"] for entry in pilean_manifest["files"]}
-assert manifest_decls, "the PILean manifest lists no figure"
+assert pilean_manifest["format"] == "pilean-manifest-9", pilean_manifest["format"]
+assert pilean_manifest["files"], "the PILean manifest lists no figure"
+archived = json.loads((animations / "manifest.json").read_text())["files"]
 
 
-# Every animation is checked strictly and has one caption per key (that its files are exactly
-# those of a motion is PILean's page check, below). An animation linked to a theorem keeps it
-# (`LINKED_MOTIONS`); every other animation is an illustration.
-# Every animation has its narrow rendition except those of `NO_NARROW`, whose picture is scaled
-# down as a whole on a small screen.
-LINKED_MOTIONS = {
-    "TDCSGFigures.generatorStep": "TDCSGFigures.generatorStep_spec",
-    "TDCSGFigures.extensionJump": "TDCSGFigures.extensionJump_spec",
-    "TDCSGFigures.disjointDisks": "TDCSGFigures.disjointDisks_spec",
-    "TDCSGFigures.exchangedIntervals": "TDCSGFigures.exchangedIntervals_spec",
-    "TDCSGFigures.chordOrbit": "TDCSGFigures.chordOrbit_spec",
-    "TDCSGFigures.Lens.lensRadius": "TDCSGFigures.Lens.lensRadius_spec",
-    "TDCSGFigures.Levels.terminalCrossing": "TDCSGFigures.Levels.terminalCrossing_spec",
-    "TDCSGFigures.Confinement.componentOfZero": "TDCSGFigures.Confinement.componentOfZero_spec",
-}
+# The standing and the theorem of every figure that is not an illustration: PILean accepted the
+# theorem as one that states the figure's whole value.
+STANDINGS = {f"TDCSGFigures.{name}": ("linked", [f"TDCSGFigures.{name}_full"]) for name in [
+    "Confinement.componentOfZero", "Lens.lensEstimate", "Lens.lensRadius", "Levels.levelPhases",
+    "Levels.terminalCrossing", "Levels.terminalZoom", "Lift.unitSteps", "chordOrbit", "chordPieces",
+    "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
+    "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
+    "radiusLineInfinite", "radiusThreshold"]}
+
+
+def recorded_standing(entry):
+    """The standing and the theorems that the manifest's entry records."""
+    return entry.get("standing"), entry.get("theorems", [])
+
+
+def expected_standing(decl):
+    """The standing and the theorems that the figure has in this site."""
+    return STANDINGS.get(decl, ("illustration", []))
+
+
+for entry in pilean_manifest["files"]:
+    assert entry.get("kind") != "motion", f"an animation that is not archived: {entry}"
+    assert recorded_standing(entry) == expected_standing(entry["decl"]), entry
+
+# Every animation records a strict check at the revision of the archive and has one caption per key
+# and a narrow rendition, except those of `NO_NARROW`, whose picture is scaled down as a whole on a
+# small screen.
 NO_NARROW = {"TDCSGFigures.Confinement.walkToLeaf", "TDCSGFigures.orbitRadius"}
 motions = {}
-for entry in pilean_manifest["files"]:
-    if entry.get("kind") == "motion":
-        motions.setdefault(entry["decl"], []).append(entry)
-assert set(LINKED_MOTIONS) | NO_NARROW <= set(motions), \
-    f"animations named here but not in the site: {sorted(set(LINKED_MOTIONS) | NO_NARROW)}"
+for entry in archived:
+    motions.setdefault(entry["decl"], []).append(entry)
+assert len(motions) == len(motion_identity.MOTIONS), sorted(motions)
 for decl, entries in sorted(motions.items()):
     first = entries[0]
     assert all(e.get("checks") == "fail" and e.get("errorsLeft") == 0 for e in entries), \
         f"{decl}: an animation not checked strictly: {first}"
     assert all(e.get("narrow") is (decl not in NO_NARROW) for e in entries), \
         f"{decl}: a narrow rendition where none is expected, or none where one is: {first}"
-    if decl in LINKED_MOTIONS:
-        assert all(e.get("standing") == "linked" and e.get("theorems") == [LINKED_MOTIONS[decl]]
-                   for e in entries), f"{decl}: must keep its linked theorem: {first}"
-    else:
-        assert all(e.get("standing") == "illustration" for e in entries), \
-            f"{decl}: an animation must be an illustration"
     assert first["captions"] == first["keys"], f"{decl}: one caption per key"
+manifest_decls = {entry["decl"] for entry in pilean_manifest["files"]} | set(motions)
+assert set(STANDINGS) <= manifest_decls, sorted(set(STANDINGS) - manifest_decls)
 shown = [fig["decl"] for _, fig in pilean_figures]
 assert set(shown) == manifest_decls, \
     f"figures in the pages {sorted(set(shown))} differ from the manifest's {sorted(manifest_decls)}"
@@ -517,17 +534,43 @@ def run(what, command):
     return done.stdout
 
 
-run("pilean-verify", ["lake", "exe", "pilean-verify", str(pilean_dir)])
-out = run("the inline-picture check", ["python3", "-I", str(pilean_tests / "inline_check.py"),
-                                         str(site)])
-match = re.search(r"(\d+) of (\d+) inline pictures match", out)
-assert match and int(match.group(1)) == int(match.group(2)) == \
-    inline_pictures + len(figure_page_inline) and inline_pictures > 0, out
+run("pilean-verify of the archive", ["lake", "exe", "pilean-verify", str(animations)])
+with tempfile.TemporaryDirectory() as scratch:
+    # The folder without the archived files agrees with the manifest of the rendered figures.
+    figures = Path(scratch) / "figures"
+    archived_files = {figures / entry["path"] for entry in archived}
+    shutil.copytree(pilean_dir, figures)
+    for file in archived_files:
+        file.unlink()
+    run("pilean-verify", ["lake", "exe", "pilean-verify", str(figures)])
+    # One list of all files, for the checks of the pages. A page states the standing of the current
+    # declaration, so the entries of the archived files get that standing here.
+    for file in archived_files:
+        shutil.copyfile(pilean_dir / file.relative_to(figures), file)
+    entries = list(pilean_manifest["files"])
+    for entry in archived:
+        standing, theorems = expected_standing(entry["decl"])
+        entry = {k: v for k, v in entry.items() if k != "theorems"} | {"standing": standing}
+        entries.append(entry | ({"theorems": theorems} if theorems else {}))
+    (figures / "manifest.json").write_text(
+        json.dumps({"format": pilean_manifest["format"], "files": entries}))
+    out = run("the inline-picture check", ["python3", "-I", str(pilean_tests / "inline_check.py"),
+                                             str(site), "--figures", str(figures)])
+    match = re.search(r"(\d+) of (\d+) inline pictures match", out)
+    assert match and int(match.group(1)) == int(match.group(2)) == \
+        inline_pictures + len(figure_page_inline) and inline_pictures > 0, out
+    words = Path(scratch) / "words.json"
+    words.write_text(run("the words of the standings",
+                         ["lake", "exe", "pilean-info", "--standing-words"]))
+    run("the figures' pages", ["python3", "-I", str(pilean_tests / "page_check.py"), str(site),
+                               "--words", str(words), "--figures", str(figures)])
 out = run("the markup check", ["python3", "-I", str(pilean_tests / "markup_check.py"), str(site),
                                 "--min", str(len(pilean_figures))])
 match = re.search(r"(\d+) motions with nothing active", out)
 assert match and int(match.group(1)) >= len(motions), out
-run("the figures' pages", ["python3", "-I", str(pilean_tests / "page_check.py"), str(site)])
+for decl in motions:
+    page = (site / "Figures" / decl / "index.html").read_text(encoding="utf-8")
+    assert "This animation is an archived file." in page, f"{decl}: its page hides the archive"
 out = run("the fresh render (--check-figures)",
           ["lake", "lean", "BlueprintMain.lean", "--", "--run", "BlueprintMain.lean",
            "--check-figures", str(pilean_dir)])
@@ -575,29 +618,11 @@ assert not bare_references, "a figure's caption refers without words:\n" + \
     "\n".join(bare_references)
 
 # The code of a figure's own page is Lean, not the source of the document around it: no block of
-# code starts or ends with a fence. PILean's page writer at the revision below shows, for a theorem
-# declared in a code block of a document (the page of the figures' theorems), the whole block with
-# its fences, on exactly the pages of `FENCED_PAGES`, the figures linked to such a theorem; with
-# any other revision pinned the check holds every page to it.
-FENCES_SHOWN_BY = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
-FENCED_PAGES = {f"Figures/TDCSGFigures.{name}/index.html" for name in [
-    "Confinement.componentOfZero", "Lens.lensEstimate", "Lens.lensRadius", "Levels.levelPhases",
-    "Levels.terminalCrossing", "Levels.terminalZoom", "Lift.unitSteps", "chordOrbit", "chordPieces",
-    "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
-    "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
-    "radiusLineInfinite", "radiusThreshold"]}
-pinned_pilean = next(p["rev"] for p in json.loads((repo_root / "lake-manifest.json").read_text())
-                     ["packages"] if p["name"] == "pilean")
+# code starts or ends with a fence.
 fenced = sorted(str(page.relative_to(site)) for page in pages
                 if re.search(r'class="pilean-page-code".*?```',
                              page.read_text(encoding="utf-8"), re.S))
-if pinned_pilean == FENCES_SHOWN_BY:
-    assert set(fenced) == FENCED_PAGES, \
-        f"figure pages with a code fence other than the known ones: new " \
-        f"{sorted(set(fenced) - FENCED_PAGES)}, gone {sorted(FENCED_PAGES - set(fenced))}"
-    print(f"known, from the pinned PILean: {len(fenced)} figure pages show a code fence")
-else:
-    assert not fenced, f"figure pages whose code shows a fence: {fenced[:5]}"
+assert not fenced, f"figure pages whose code shows a fence: {fenced[:5]}"
 
 for name in ("blueprint-manifest.json", "blueprint-html-cache.json"):
     assert (site / "-verso-data" / name).is_file(), name

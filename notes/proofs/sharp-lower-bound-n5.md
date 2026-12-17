@@ -15,7 +15,7 @@ Authors: Eric Vergo, Claude
 
 Throughout, "verified exactly" means that equalities and signs in $\mathbb Q(\sqrt5)$ are decided with integers. The C programs of §5 also order distinct points along a circle in double precision, guarded at run time by a margin; that ordering is not certified (§5.1).
 
-**Review.** This note has been independently refereed; the report is [`referee-report-sharp-lower-bounds.md`](referee-report-sharp-lower-bounds.md). §10 records its verdicts and what it did not check.
+**Review.** Claude is listed as referee in [`referee-report-sharp-lower-bounds.md`](referee-report-sharp-lower-bounds.md). §10 records its verdicts and what it did not check.
 
 ---
 

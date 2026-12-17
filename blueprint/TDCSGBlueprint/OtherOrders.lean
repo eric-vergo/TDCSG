@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 import VersoManual
 import VersoBlueprint
@@ -24,7 +24,7 @@ open. None of it is used in the proof of the main theorem.
 The chord construction suggests searching for new infinite orbits when the disks rotate through
 an eighth, tenth or twelfth turn. All three orders have proved upper bounds. Finiteness on the
 whole range below each bound is open. Certificates prove finiteness on initial ranges through a
-written theorem, with an independent referee report in the repository, and a computer check,
+written theorem, with a report in the repository, and a computer check,
 neither of them in Lean, as described at the end of this chapter.
 
 :::theorem "other_upper" (lean := "TDCSG.CriticalRadius.criticalRadius_eight_le, TDCSG.CriticalRadius.criticalRadius_ten_le, TDCSG.CriticalRadius.criticalRadius_twelve_le, TDCSG.CriticalRadius.infinite_orbit_zero_ten, TDCSG.CriticalRadius.infinite_orbit_pStar_eight, TDCSG.CriticalRadius.infinite_orbit_pStar_twelve, TDCSG.CriticalRadius.pStar_eight_mem_sphere, TDCSG.CriticalRadius.pStar_twelve_mem_sphere") (uses := "critical_radius_def, infinite_of_orbit, generated_by_two")
@@ -44,7 +44,7 @@ infinite orbit forces an infinite group, and the critical radius is at most ever
 an infinite group.
 :::
 
-:::figure TDCSGFigures.orderEight (label := "order-eight") (inline := true) (links := TDCSGFigures.orderEight_spec) (alt := "Order eight: two closed disks about minus one and one, a critical point p-star on the left circle at the bottom of the lens, a vertical chord through it, and two orbit points q0 and q1 above it on the chord.")
+:::figure TDCSGFigures.orderEight (label := "order-eight") (inline := true) (links := TDCSGFigures.orderEight_full) (alt := "Order eight: two closed disks about minus one and one, a critical point p-star on the left circle at the bottom of the lens, a vertical chord through it, and two orbit points q0 and q1 above it on the chord.")
 Order 8, at the radius $`r_8=\sqrt{10-5\sqrt2}`: the closed disks about $`-1` and $`1`, their lens,
 and the critical point $`p^*=1-2\zeta+\zeta^2-\zeta^3`, $`\zeta=\exp(2\pi i/8)`, on the left circle
 and inside the right disk. On the vertical chord through $`p^*` lie the points
@@ -52,7 +52,7 @@ $`q_k=p^*+4i(\sqrt2-1)^{k+1}` of its orbit, drawn for $`k=0,1`; they accumulate 
 orbit is infinite.
 :::
 
-:::figure TDCSGFigures.orderTen (label := "order-ten") (inline := true) (links := TDCSGFigures.orderTen_spec) (alt := "Order ten: two closed disks about minus one and one and a chord through zero from minus W on the right circle to W on the left circle, cut into three pieces numbered 1, 2, 3; the three words are written below.")
+:::figure TDCSGFigures.orderTen (label := "order-ten") (inline := true) (links := TDCSGFigures.orderTen_full) (alt := "Order ten: two closed disks about minus one and one and a chord through zero from minus W on the right circle to W on the left circle, cut into three pieces numbered 1, 2, 3; the three words are written below.")
 Order 10, at the radius $`r_{10}=\sqrt{4-\varphi}`: the closed disks about $`-1` and $`1`, their
 lens, and the chord through $`0` from $`-W` on the right circle to $`W=\sqrt5\,u` on the left
 circle, $`u=\exp(4\pi i/5)`. The cuts $`-\varphi^{-1}u` and $`u` divide it into the pieces numbered
@@ -60,7 +60,7 @@ circle, $`u=\exp(4\pi i/5)`. The cuts $`-\varphi^{-1}u` and $`u` divide it into 
 chord by $`2\varphi^{-1}u` modulo $`2\sqrt5\,u`; the orbit of $`0` is infinite.
 :::
 
-:::figure TDCSGFigures.orderTwelve (label := "order-twelve") (inline := true) (links := TDCSGFigures.orderTwelve_spec) (alt := "Order twelve: two closed disks about minus one and one, a critical point p-star on the left circle at the lower right of the lens, the chord through it, and the orbit point q0 next to it on the chord.")
+:::figure TDCSGFigures.orderTwelve (label := "order-twelve") (inline := true) (links := TDCSGFigures.orderTwelve_full) (alt := "Order twelve: two closed disks about minus one and one, a critical point p-star on the left circle at the lower right of the lens, the chord through it, and the orbit point q0 next to it on the chord.")
 Order 12, at the radius $`r_{12}=\sqrt{40-22\sqrt3}`: the closed disks about $`-1` and $`1`, their
 lens, and the critical point $`p^*=-2\zeta+4\zeta^2-3\zeta^3`, $`\zeta=\exp(2\pi i/12)`, on the left
 circle and inside the right disk. The chord through $`p^*` runs in the direction
@@ -115,8 +115,9 @@ number := false
 The program `tdcsg-orbit` represents a cyclotomic integer by its coefficients in a power
 basis. Rotations operate on these integers and the disk test handles equality on the boundary.
 Breadth-first search starts from a specified point and applies both generators and their
-inverses. Exhausting the queue proves that this particular orbit has been fully enumerated
-by the algorithm. Reaching a search cap leaves its eventual size undetermined. Run
+inverses. An empty queue means that the search found no further points in this orbit.
+This is a computational result for one seed. Group finiteness requires a uniform bound
+over all seeds. Reaching a search cap leaves even this orbit’s eventual size undetermined. Run
 `lake test` to exercise the engine's self-tests. See the
 {repoFile "notes/engine.md"}[engine guide] for reproducible
 commands and exact radius syntax.
@@ -135,8 +136,8 @@ theorem says that such a certificate at radius $`r` makes the group finite at $`
 monotonicity at every smaller radius. It is Theorem 4.2, “finiteness certificate”, of the note
 {repoFile "notes/proofs/critical-radius-n5.md"}[Bounds on the critical radius of GG₅]
 (`notes/proofs/critical-radius-n5.md` in the repository), a written proof that is not part of
-this site. The theorem holds for every order, and the note has an independent referee report in
-the repository. It has no Lean counterpart: the library contains
+this site. The theorem holds for every order, and Claude is listed as referee in
+{repoFile "notes/proofs/referee-report-critical-radius-n5.md"}[the report on the note]. It has no Lean counterpart: the library contains
 neither the theorem nor a definition of a certificate.
 
 The search and verification programs are separate. The checker reads a finished certificate

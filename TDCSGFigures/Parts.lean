@@ -61,6 +61,7 @@ def radiusLineItems (infiniteFirst : Bool) (both := false) : Array Item :=
     Plane.Exact.label "GG₅(r) finite for r < R" (axisAt (.rat (4 / 5)) finiteRow) .above
       |>.role finiteRole,
     Plane.Exact.label "GG₅(r) infinite for r ≥ R" (axisAt (.rat (11 / 4)) infiniteRow) .above
+      (some 12)
       |>.role infiniteRole]
 
 /-- The line of radii r with the critical radius R = √(3 + φ): GG₅(r) is finite for r < R (an open

@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Archived animation files are compared byte for byte.
+/blueprint/animations/** -text -diff linguist-generated

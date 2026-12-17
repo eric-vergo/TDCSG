@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, OpenAI GPT-6.3 Astra
 -/
 import VersoManual
 import VersoBlueprint
@@ -22,7 +22,7 @@ depend on the starting point. With the description of orbit points by labels, th
 orbit by one number, and the orbit-bound lemma, in its two-disk form {bpref "two_disk_finite"}[],
 makes $`GG_5(r)` finite for every $`r<R`, where $`R=\sqrt{3+\varphi}`.
 
-:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_spec) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0: first 0, then the three labels joined to it, and so on, each new layer tinted with the edges that reach it, until eighteen labels joined by edges into a star-shaped pattern fill the window: dots for weight zero, squares for weight one; the labels 0 and e0 lie on the horizontal axis through the window center.")
+:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_full) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0: first 0, then the three labels joined to it, and so on, each new layer tinted with the edges that reach it, until eighteen labels joined by edges into a star-shaped pattern fill the window: dots for weight zero, squares for weight one; the labels 0 and e0 lie on the horizontal axis through the window center.")
 The component of the label $`0` in the center graph for $`x=1/2` and $`r=1.95`: 18 labels, each
 drawn at its projection $`P(n)` inside the window $`|w-x|\le r/2`, dots for weight zero (the left
 centers) and squares for weight one (the right centers), drawn layer by layer by their distance
@@ -54,12 +54,15 @@ from $`s` lies in $`S` or is adjacent to a vertex of $`S`.
 :::
 
 :::proof "one_step"
-Call a vertex of $`S` anchored if it is $`s` or has a neighbor in $`S`. Along a walk from $`s`,
-every vertex in $`S` is anchored, because the walk reached it from $`s` or from a neighbor in
-$`S`. Suppose the walk steps from an anchored $`u` to $`v\notin S`. Then $`u\ne s`, since all
-neighbors of $`s` lie in $`S`. So $`u` has a neighbor in $`S`, which differs from $`v`, and the
-hypothesis makes $`u` the only neighbor of $`v`. The next step returns to the anchored vertex
-$`u`. Hence every vertex of the walk lies in $`S` or is a leaf hanging off a vertex of $`S`.
+Call a vertex in $`S` anchored if it is $`s` or has a neighbor in $`S`. Start at $`s`.
+We show by induction that each step ends at an anchored vertex or at a leaf outside $`S`
+whose only neighbor is anchored.
+
+From an anchored $`u`, a step inside $`S` gives the next vertex a neighbor $`u` in $`S`.
+A step to $`v\notin S` requires $`u\ne s`, since every neighbor of $`s` lies in $`S`.
+Thus $`u` already has a neighbor in $`S` besides $`v`. Only $`v` can be the leaf.
+From such an exterior leaf the next step must return to its anchored neighbor. This covers
+both cases, including a walk that stops just after leaving $`S`.
 :::
 
 :::lemma_ "slab_crossing" (lean := "TDCSG.Five.leaf_of_crossing") (uses := "active_graph, good_level, terminal_crossing")
@@ -87,6 +90,7 @@ the slab $`lo<n_j\le hi`. By the two preceding lemmas, every reachable label lie
 next to it. Hence $`|n_j|\le 2K+4`, so $`D=2K+4` is a bound.
 :::
 
+The following component counts come from enumeration and illustrate the argument.
 In {figref "component-of-zero"}[] no edge crosses a good level, and the same holds for the
 component of $`0` at the window of {figref "terminal-crossing"}[] ($`r=2.12`, $`x=0.472`, 440 labels)
 and at the window of {figref "level-phases"}[] ($`r=1.8`, $`x=0.87`): there the walks from $`0` never
@@ -105,7 +109,7 @@ requires. The key frames are exact (`TDCSGFigures.Confinement.walkToLeaf_spec`);
 browser slides the circle along the edges.
 :::
 
-:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_spec) (alt := "Five horizontal rows, one per coordinate, with open rings for good levels and dots for the coordinate values reached by the component of zero.")
+:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_full) (alt := "Five horizontal rows, one per coordinate, with open rings for good levels and dots for the coordinate values reached by the component of zero.")
 Unpack a label into its five coordinates. In each row the rings mark two good levels for the window
 of {figref "component-of-zero"}[the component of zero]; every dot is at $`-1`, $`0` or $`1` in this
 example. Choosing one integer from each bounded range gives only finitely many possible labels. In

@@ -7,7 +7,8 @@ EXPECT` writes, as for `scripts/check-motion.py`, which is the gate and runs in 
 script runs PILean's checks in the other engines, each only where it can run, and says what it
 skipped and why:
 
-* Firefox, on the site: `tools/site/motion_browser.py SITE --expect EXPECT --engine firefox`;
+* Firefox, on the site: `tools/site/motion_browser.py SITE --expect EXPECT --engine firefox`,
+  through `scripts/site_motion.py`;
 * Firefox, on the standalone files: `tools/motion-browser-check.py EXPECT --engine firefox`;
 * Firefox, on every page of the site: the site's own checks of its formulas (`formula_checks` of
   `scripts/check-motion.py`: no sideways scrolling at 1440, 1024, 768, 560, 390 and 320 px,
@@ -99,7 +100,7 @@ def main(argv):
     ok, why = firefox_available()
     if ok:
         results["Firefox, site"] = run("Firefox, site", [
-            sys.executable, "-I", str(pilean / "tools/site/motion_browser.py"), site,
+            sys.executable, "-I", str(repo_root / "scripts/site_motion.py"), site,
             "--expect", expect, "--engine", "firefox"] + workers)
         results["Firefox, standalone"] = run("Firefox, standalone", [
             sys.executable, "-I", str(pilean / "tools/motion-browser-check.py"), expect,

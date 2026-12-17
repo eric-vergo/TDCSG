@@ -4,7 +4,7 @@ Authors: Eric Vergo, Claude
 
 **Status.** Let $r_c=\sqrt{40-22\sqrt3}\approx1.376547$. Infinitude of $GG_{12}(r)$ for $r\ge r_c$ is proved and Lean-checked (`critical-radius-n12.md`, Theorem A). **The converse (B₁₂), finiteness of $GG_{12}(r)$ for every $r<r_c$, is still open, so $r_{\rm crit}(12)=\sqrt{40-22\sqrt3}$ is not proved by this note.** Finiteness is certified for $r^2\le r_c^2-1/180$ (`../certificates.md`), which covers the levels $m=0,1,2$ defined below. The note does the following.
 
-The note has been independently refereed (`referee-report-sharp-lower-bound-n12.md` in this directory). The referee's verdicts are recorded in §9; material added after the report is marked "not yet refereed". The note does the following.
+Claude is listed as referee in `referee-report-sharp-lower-bound-n12.md` in this directory. The referee's verdicts are recorded in §9; material added after the report is marked "not yet refereed". The note does the following.
 
 1. **Proved, with exact finite computations: the set-up for $n=12$.**
    - There are exactly 24 lattice vectors of norm $r_c^2$ and 48 critical points in 12 classes. None lies on both circles, and tangencies occur only at critical points (Lemmas 2.1, 2.2).

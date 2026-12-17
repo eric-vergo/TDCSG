@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude Fable 5.2
+Authors: Eric Vergo, Claude Fable 5.2, OpenAI GPT-6.3 Astra
 -/
 import PILean
 
@@ -65,9 +65,13 @@ def roles : Array PlaneRole := #[
   ⟨pieceRole 3, ⟨145, 55, 107, 255⟩, ⟨236, 140, 200, 255⟩⟩]
 
 /-- The house style: PILean's light colours with the roles above, lines of 2 pixels, markers of
-radius 4 with a halo of 2, labels of 15 pixels. -/
+radius 4 with a halo of 2, and 15-pixel labels. The single-stroke lettering determines both the
+width of each label and its drawn shape. SVG uses paths so that a browser font cannot change
+the label geometry. -/
 def houseStyle : Style :=
-  { Style.light with plane := { PlaneStyle.light with
+  { Style.light with
+    text := { TextEngine.lettering with native := false }
+    plane := { PlaneStyle.light with
       lineWidth := 2, markerRadius := 4, markerRing := 2, labelSize := 15, roles } }
 
 /-- The width of a figure's page, in pixels: about the width of the text column. -/

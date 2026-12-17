@@ -6,6 +6,7 @@ import TDCSGCompute.SelfTest
 import TDCSGTests.FrameWords
 import TDCSGTests.FramePair
 import TDCSGTests.Motions
+import TDCSGTests.Motions.ExportTests
 import TDCSGTests.PinnedRevision
 
 /-!
@@ -14,15 +15,15 @@ import TDCSGTests.PinnedRevision
 `lake test` builds this executable, and with it the pins of `TDCSGTests.FrameWords`,
 `TDCSGTests.FramePair` and `TDCSGTests.Motions` (checked by the kernel, and the `#guard` lines by
 evaluation, when the modules are built) and the tests of `TDCSGTests.PinnedRevision`, and runs
-the self-tests of the orbit engine (`TDCSGCompute.runSelfTests`) and PILean's engine on every
-animation of the site (`TDCSGTests.Motions.engineErrors`), compiled, and that no two labels of any
-animation come closer than `TDCSGTests.Motions.labelGap` (`TDCSGTests.Motions.labelGapErrors`).
+the motion export checks and the orbit engine tests (`TDCSGCompute.runSelfTests`). It checks each
+animation with PILean's engine (`TDCSGTests.Motions.engineErrors`) and requires at least
+`TDCSGTests.Motions.labelGap` pixels between labels (`TDCSGTests.Motions.labelGapErrors`).
 -/
 
-/-- Runs the self-tests of the orbit engine and requires that PILean's engine finds no error in
-any animation of the site (`TDCSGTests.Motions.engineErrors`) and that the labels of every
-animation keep their gap (`TDCSGTests.Motions.labelGapErrors`). -/
+/-- Run the exporter and orbit tests. Require every animation to pass the engine and spacing
+checks. -/
 def main : IO UInt32 := do
+  TDCSGTests.Motions.ExportTests.run
   let code ← TDCSGCompute.runSelfTests
   let errors := TDCSGTests.Motions.engineErrors
   for e in errors do IO.eprintln e

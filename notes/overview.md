@@ -6,7 +6,7 @@ This note collects what is currently known or suspected about the two-disk syste
 *Two-Disk Compound Symmetry Groups* (Hearn, Kretschmer, Rokicki, Streeter, Vergo, arXiv:2302.12950)
 beyond the paper itself, and sets out a research program. The detailed material is in
 [`arithmetic.md`](arithmetic.md), [`analytic-continuation.md`](analytic-continuation.md) and
-[`experiments.md`](experiments.md). Written proofs, each with an independent referee report, are in
+[`experiments.md`](experiments.md). Written proofs and their referee reports are in
 [`proofs/`](proofs/). The current status of every result (proved in Lean, refereed, certified,
 computed, open) is summarized in the Results section of the [README](../README.md).
 
@@ -17,7 +17,7 @@ computed, open) is summarized in the Results section of the [README](../README.m
 Each claim carries one label:
 
 - **[proved]**: an argument has been written out. Where a full proof exists in [`proofs/`](proofs/)
-  it has been independently refereed, and the main ones are formalized in Lean (§2, §4); a bare
+  see the corresponding reports for their scope and §2 and §4 for Lean coverage. A bare
   [proved] in the exploratory notes marks a sketch;
 - **[computed]**: found by computation;
 - **[classical]**: a known theorem applied to this setting;
@@ -102,10 +102,12 @@ Details in [`arithmetic.md`](arithmetic.md).
   translation parts stay bounded. For the group, the set of word maps is finite if and only if
   the Galois conjugates of all their translation parts are bounded, and finiteness of the word maps
   implies finiteness of the group (refereed;
-  [`open-problem-critical-radius.md`](open-problem-critical-radius.md) §2). For n = 5 below √(3+φ)
+  [`open-problem-critical-radius.md`](open-problem-critical-radius.md) §2). For n = 5 and 0 ≤ r < √(3+φ)
   the written fivefold proof bounds them explicitly: |σ(t)| ≤ 10N + 32 with σ: ζ ↦ ζ² and
   N ≤ 16√5/(3 + φ − r²) ([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
-  §4; written proof only, not in Lean). The engine prints the exact conjugates of every orbit point
+  §4). Lean proves the bound on N (`TDCSG.Five.exists_fib_isGoodLevel`). It also proves the corresponding
+  orbit size bound 1 + 10(2N + 7)⁵ (`TDCSG.Five.exists_fib_encard_orbit_le`). The conjugate
+  estimate is `TDCSG.Five.exists_fib_norm_conjugate_le`. The engine prints the exact conjugates of every orbit point
   with `orbit --format lines --conj-points` ([`engine.md`](engine.md)).
 - **The omitted half of Theorem 1** [proved]. If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the ambient group is
   a discrete group of plane motions, so its cut-down to two disks is finite for every r. Refereed
@@ -248,8 +250,8 @@ Status of each item, as of the notes in this repository (details in the README's
   n = 79 and n = 100 by hand.
 - Orbit computations stored points exactly in ℤ[ζ_n] but tested disk membership in floating point;
   two independent scripts agree on the units. See "Preliminary numbers" above.
-- The proofs cited in §2 and §4 have been independently refereed
-  ([`proofs/referee-report-thread1.md`](proofs/referee-report-thread1.md)) and formalized in Lean;
+- Claude is listed as referee for the converse and boundary contact notes in
+  [`proofs/referee-report-thread1.md`](proofs/referee-report-thread1.md). See §§2 and 4 for Lean coverage;
   the sketches in [`analytic-continuation.md`](analytic-continuation.md) and
   [`arithmetic.md`](arithmetic.md) are not refereed as such.
 - Literature citations marked "from memory, to be checked" need checking before use.
