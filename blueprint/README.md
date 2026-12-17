@@ -192,7 +192,8 @@ The release workflow runs both after the build, the browser checks with four wor
 pages checked at a time, each in its own Chromium).
 
 `scripts/check-search.py` types a query in the site's search box in Chromium and in WebKit, the
-engine of Safari, and opens the first result. The release workflow runs it too; it needs
+engine of Safari, checks that the result list is inside the window at 1440, 900 and 390 px, and
+opens the first result. The release workflow runs it too; it needs
 Playwright's Chromium and WebKit:
 
 ```sh
@@ -402,7 +403,7 @@ the page `TDCSGFigureTheorems`, which needs Verso, and `lake build TDCSGBlueprin
 The repository pins the fork of Verso Blueprint, the forks of Verso and SubVerso it builds on,
 PILean (`pilean`), its Verso adapter (`pilean-verso`), Mathlib and their dependencies in
 `lakefile.toml` and `lake-manifest.json`. PILean includes LeAnTeX support. The adapter
-has its own revision that pins the same Verso Blueprint commit as this project.
+has its own revision; this project's pin of Verso Blueprint takes precedence over the adapter's.
 PILean is pinned at the commit the fork itself pins, Verso and SubVerso at later ones; the root
 requires Verso and SubVerso before the fork so that the workspace uses these revisions, `pilean` because
 `TDCSGFigures` imports PILean directly, and Mathlib last so that its revisions of the packages it

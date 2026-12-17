@@ -8,8 +8,10 @@ blueprint is usable.
 SITE is the generator's `html-multi` folder and QUERY a text that has a result. The site is served
 below a folder, as on GitHub Pages. On the front page the query is typed in the search box and the
 first result opened with the keyboard: its page must load and have the place that the link names,
-and the search box of that page must find results too. A script error of a page fails the check. It needs Playwright for Python with its Chromium and WebKit. Exit status 0 when the search
-is usable in both engines, 1 otherwise.
+and the search box of that page must find results too. At each width of `WIDTHS` the list of
+results must lie inside the window. A script error of a page fails the check. It needs Playwright
+for Python with its Chromium and WebKit. Exit status 0 when the search is usable in both engines, 1
+otherwise.
 """
 import functools
 import http.server
@@ -20,6 +22,8 @@ from pathlib import Path
 from playwright.sync_api import Error, sync_playwright
 
 ENGINES = ("chromium", "webkit")
+# The widths of the window (px) at which the place of the result list is checked.
+WIDTHS = (1440, 900, 390)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -53,6 +57,15 @@ def open_first(page):
         raise Error(f"{page.url}: no such place (the result's link is {target})")
 
 
+def list_inside(page):
+    """The list of results lies inside the window, from side to side and from its top."""
+    left, top, right, width = page.get_by_role("listbox", name="Results").evaluate("""e => {
+      const r = e.getBoundingClientRect();
+      return [r.left, r.top, r.right, document.documentElement.clientWidth]; }""")
+    if left < 0 or top < 0 or right > width:
+        raise Error(f"the result list spans {left:.0f} to {right:.0f} px in a window of {width} px")
+
+
 def check(browser, base, query):
     """Why the search is not usable in `browser`, `None` when it is."""
     page = browser.new_page()
@@ -60,8 +73,11 @@ def check(browser, base, query):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     try:
-        page.goto(base)
-        find(page, query)
+        for width in WIDTHS:
+            page.set_viewport_size({"width": width, "height": 850})
+            page.goto(base)
+            find(page, query)
+            list_inside(page)
         open_first(page)
         # A full-text result opens with the query in the box (`?terms=`).
         page.goto(page.url.split("?")[0].split("#")[0])
