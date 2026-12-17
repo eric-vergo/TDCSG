@@ -101,18 +101,19 @@ jobs:
           # compared with the site's figures folder.
           python3 scripts/check-pages.py _out/site/html-multi --release
 
-      - name: Restore the browser of the animation checks
+      - name: Restore the browsers of the page checks
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-1.65.0-chromium-${{ runner.os }}-${{ runner.arch }}
+          key: playwright-1.65.0-chromium-webkit-${{ runner.os }}-${{ runner.arch }}
 
-      - name: Check the animations in a browser against Lean's expectations
+      - name: Check the search and the animations in a browser
         run: |
           lake exe tdcsg-motion-out "$RUNNER_TEMP/motion-out"
           python3 -m venv "$RUNNER_TEMP/browser"
           "$RUNNER_TEMP/browser/bin/pip" install --quiet playwright==1.65.0
-          "$RUNNER_TEMP/browser/bin/python" -m playwright install --with-deps chromium
+          "$RUNNER_TEMP/browser/bin/python" -m playwright install --with-deps chromium webkit
+          "$RUNNER_TEMP/browser/bin/python" -I scripts/check-search.py _out/site/html-multi "critical radius"
           "$RUNNER_TEMP/browser/bin/python" -I -B scripts/test_site_motion.py
           "$RUNNER_TEMP/browser/bin/python" scripts/check-motion.py _out/site/html-multi \
             "$RUNNER_TEMP/motion-out" --workers 4
