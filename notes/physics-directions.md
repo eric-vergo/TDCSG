@@ -79,9 +79,61 @@ zero still has [unbounded affine capacity](proofs/censored-sweep.md)
 after removing a set whose closure has empty interior. Yet one
 infinite line section in that crop realizes both golden and integer
 displacements from one anchor and cannot carry even a qubit.
-The deletion test applies to the endpoints. Can one also protect
-the intermediate sites? How many points off the line are enough
-to restore capacity at a fixed dimension?
+How many points off the line suffice at a fixed dimension?
+
+Require a surviving path to every site, checking the starting
+point and every intermediate position. Above the fivefold
+threshold $R$, [a finite family of words](proofs/prefix-safe.md)
+still works at every width. Pick the words before the orbit or
+the forbidden set, then choose a common starting point in the
+orbit. The words allow a positive margin for activation. In a
+central crop of radius $0<\rho\le r-R$ the sharp feasibility test
+at dimension $k\ge2$ and positive clearance $\epsilon$ is still
+$\epsilon<\rho\sin(\pi/(4k))$.
+
+Can the starting point be fixed before choosing the width?
+[A single wall](proofs/thin-wall.md) can leave every component
+of a prescribed orbit finite, even while sparing any prescribed
+finite set. The construction handles countably many seeds and
+all radii at once. Yet any fixed nowhere dense wall leaves
+a dense set of other seeds whose orbits avoid it completely.
+The [projection test](proofs/line-safe.md) gives a positive
+answer for every closed forbidden set with zero length, measured
+by one-dimensional Hausdorff measure. In fact it suffices that
+the projections onto five prescribed axes all have empty interior.
+The orbit has a surviving anchor arbitrarily near zero whose
+component closure contains the common accumulation set of the
+infinite orbits. That anchor works for all crops, dimensions
+and admissible clearances in the central disk. Closedness matters.
+Intersect the negative example with the countable set of reachable
+sites and the wall still breaks the orbit, now with zero length.
+
+For any common order at least three, [a whole surviving component](proofs/wall-capacity.md)
+supports unbounded one-erasure dimension exactly when it is
+infinite. Given only $u$ points off a line, there are at most
+$5u+5$ points in the entire component. A last active step onto
+the line comes from one of those $u$ points or from the single
+possible intersection for that letter. This argument requires
+all intermediate sites. Finite additional deletion still leaves
+some component with unbounded capacity if one existed before.
+
+At five take the infimum of the lengths of **closed** walls that
+leave only finite components of a prescribed infinite orbit. This
+cost grows as $r^2$ for large $r$. Attainment is open. The [lower bound](proofs/wall-lower.md)
+counts shifted copies of a single critical chord. Its prefix
+motions encounter enough wall in each of many regions. For each
+fixed prefix those regions are disjoint. Overlap between different
+prefixes costs a factor equal to the number of prefixes.
+For the [upper bound](proofs/wall-price.md) keep a finite set of
+first exits for each of countably many anchors. Their limit
+points lie on regularly spaced parallel lines in finitely many
+directions. The resulting wall has length at most $1800(r+1)^2$
+inside the ball of radius $r+1$ and works for any prescribed
+countable family of seeds. What happens to the cost as $r$
+decreases to $R$? Above onset, no closed wall of finite length
+bounds component sizes uniformly on an infinite orbit. Allow
+positive area and ask how the best uniform size bound depends
+on the probability of deleting each site under a random thickening.
 
 At $5/2$ even [adaptive finite disk queries](proofs/walls-edge-transcripts.md)
 accept unused pairs whenever they accept a sufficiently contracted
@@ -570,10 +622,12 @@ in the common radius. With [two half turns](proofs/growth-half.md)
 the first radius for dimension $k\ge2$ has infimum $8k-2$ and no
 minimum. These comparisons allow arbitrary precision. Require each
 cut to clear every site by at least $\epsilon$. For available sites
-dense in a ball of radius $R>0$ and confined to it, formalize the
-[written criterion](proofs/referee-report-growth-synthesis.md#sharp-clearance-in-a-ball-written-proof)
-$\epsilon<R\sin(\pi/(4k))$ for $\epsilon>0$ and $k\ge2$. Compare angular
-resolution, minimum site spacing and orbit word length separately.
+dense in a ball of radius $R>0$ and confined to it, the
+[sharp criterion](proofs/clearance-lower.md) is
+$\epsilon<R\sin(\pi/(4k))$ for $\epsilon>0$ and $k\ge2$.
+Can one placement realize both the prescribed clearance and the
+full adaptive rank experiment? Compare angular resolution,
+minimum site spacing and orbit word length separately.
 
 **How many logical states fit?** The [common table](proofs/pattern-synthesis.md)
 has $2m$ rows on $m$ sites. For $m\ge2$, the [exact maximum](proofs/pattern-capacity.md)

@@ -120,6 +120,7 @@ public import TDCSG.Walls.IntrinsicCost
 public import TDCSG.Walls.JointGeometry
 public import TDCSG.Walls.JointNoise
 public import TDCSG.Walls.JointProbe
+public import TDCSG.Walls.LineSafe
 public import TDCSG.Walls.LinearCrop
 public import TDCSG.Walls.LinearCropLower
 public import TDCSG.Walls.LocalHaar
@@ -209,6 +210,8 @@ public import TDCSG.Walls.PlaneFoldLimits
 public import TDCSG.Walls.PlaneWave
 public import TDCSG.Walls.PortalBudgets
 public import TDCSG.Walls.PortalPenrose
+public import TDCSG.Walls.PrecisionSynthesis
+public import TDCSG.Walls.PrefixSafe
 public import TDCSG.Walls.PricedEdge
 public import TDCSG.Walls.PulseCutoff
 public import TDCSG.Walls.PulseDuration
@@ -278,6 +281,7 @@ public import TDCSG.Walls.SwitchMinimum
 public import TDCSG.Walls.SwitchTable
 public import TDCSG.Walls.SyndromeBall
 public import TDCSG.Walls.TargetTree
+public import TDCSG.Walls.ThinWall
 public import TDCSG.Walls.ThreeEdges
 public import TDCSG.Walls.ThreeEdgesTable
 public import TDCSG.Walls.ThreeEdgesTail
@@ -293,6 +297,10 @@ public import TDCSG.Walls.UniformAccess
 public import TDCSG.Walls.UniformAccessSeparation
 public import TDCSG.Walls.UniformSeparation
 public import TDCSG.Walls.Visible
+public import TDCSG.Walls.WallCapacity
+public import TDCSG.Walls.WallLower
+public import TDCSG.Walls.WallPrice
+public import TDCSG.Walls.WallPriceCompact
 public import TDCSG.Walls.WaveIntegrals
 public import TDCSG.Walls.WeakMixing
 public import TDCSG.Walls.WeakMixingSpan

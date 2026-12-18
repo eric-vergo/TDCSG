@@ -1,0 +1,1132 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1632' height='1050' viewBox='0 0 1632 1050' font-family='Helvetica,Arial,sans-serif' role='img' aria-labelledby='title desc'>
+<title id='title'>Eight projections of a fivefold wall</title>
+<desc id='desc'>Points in the orbit of zero at the critical radius appear behind the fourteen prefix images of the gold chord. Two images meet end to end. At radius one above criticality the pair gives a single shift reading. Eight projections must cover an interval of length two if a closed wall leaves only finite components.</desc>
+<!-- Apache 2.0 · Eric Vergo, OpenAI GPT-6.3 Astra -->
+<defs><radialGradient id='disk'><stop stop-color='#104260' stop-opacity='.50'/><stop offset='1' stop-color='#14334b' stop-opacity='.58'/></radialGradient></defs>
+<rect width='1632' height='1050' fill='white'/>
+<rect width='890' height='1050' fill='#081629'/>
+<text x='46' y='54' font-size='17' fill='#56ede2' font-weight='700' text-anchor='start'>FIVEFOLD ROTATIONS     /     CRITICAL RADIUS  R</text>
+<text x='44' y='109' font-size='44' fill='white' font-weight='700' text-anchor='start'>One chord, fourteen prefixes</text>
+<text x='46' y='148' font-size='21' fill='#c6d9ed' font-weight='400' text-anchor='start'>Each prefix acts on the gold chord without checking the disks.</text>
+<circle cx='329' cy='476' r='249.28' fill='url(#disk)' stroke='#6092b0' stroke-width='1.5'/>
+<path d='M322 476h14M329 469v14' fill='none' stroke='#c6d9ed' stroke-width='2' />
+<circle cx='561' cy='476' r='249.28' fill='url(#disk)' stroke='#6092b0' stroke-width='1.5'/>
+<path d='M554 476h14M561 469v14' fill='none' stroke='#c6d9ed' stroke-width='2' />
+<g opacity='.83'>
+<circle cx='445' cy='476' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='605' cy='697' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='605' cy='255' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='285' cy='255' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='285' cy='697' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='560' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='392' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='392' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='560' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='445' cy='645' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='605' cy='424' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='445' cy='307' r='2.3' fill='#bde4ff' />
+<circle cx='605' cy='528' r='2.3' fill='#bde4ff' />
+<circle cx='285' cy='528' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='285' cy='424' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='288' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='508' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='664' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='444' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='444' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='664' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='508' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='288' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='288' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='664' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='664' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='288' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='249' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='703' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='703' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='249' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='372' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='87' cy='424' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='229' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='580' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='723' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='87' cy='528' r='2.3' fill='#bde4ff' />
+<circle cx='803' cy='528' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='723' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='580' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='229' r='2.3' fill='#bde4ff' />
+<circle cx='803' cy='424' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='372' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='235' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='456' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='340' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='560' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='717' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='496' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='612' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='392' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='392' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='612' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='496' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='717' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='560' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='340' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='456' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='235' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='403' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='333' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='403' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='619' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='619' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='487' cy='314' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='333' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='487' cy='638' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='677' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='677' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='476' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='340' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='275' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='275' r='2.3' fill='#bde4ff' />
+<circle cx='235' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='612' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='612' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='476' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='275' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='275' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='340' r='2.3' fill='#bde4ff' />
+<circle cx='655' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='677' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='677' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='252' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='143' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='700' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='143' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='747' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='700' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='747' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='252' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='574' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='353' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='540' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='540' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='403' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='476' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='412' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='378' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='599' r='2.3' fill='#bde4ff' />
+<circle cx='403' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='412' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='476' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='412' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='487' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='599' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='356' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='378' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='412' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='487' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='540' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='540' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='596' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='353' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='574' r='2.3' fill='#bde4ff' />
+<circle cx='407' cy='320' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='693' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='625' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='252' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='404' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='693' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='333' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='404' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='259' r='2.3' fill='#bde4ff' />
+<circle cx='407' cy='632' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='619' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='259' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='700' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='327' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='548' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='548' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='327' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='548' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='548' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='700' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='259' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='619' r='2.3' fill='#bde4ff' />
+<circle cx='483' cy='632' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='259' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='625' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='404' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='333' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='693' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='404' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='252' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='693' r='2.3' fill='#bde4ff' />
+<circle cx='483' cy='320' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='353' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='574' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='268' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='407' cy='488' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='249' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='658' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='609' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='249' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='599' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='684' r='2.3' fill='#bde4ff' />
+<circle cx='407' cy='464' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='378' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='294' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='703' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='703' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='343' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='343' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='703' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='378' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='703' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='294' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='483' cy='464' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='684' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='599' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='574' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='249' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='609' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='658' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='249' r='2.3' fill='#bde4ff' />
+<circle cx='483' cy='488' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='268' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='353' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='540' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='556' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='556' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='626' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='625' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='710' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='87' cy='488' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='396' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='412' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='326' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='396' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='327' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='87' cy='464' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='242' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='242' r='2.3' fill='#bde4ff' />
+<circle cx='803' cy='464' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='327' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='396' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='326' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='398' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='412' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='396' r='2.3' fill='#bde4ff' />
+<circle cx='803' cy='488' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='710' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='625' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='626' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='554' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='556' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='556' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='540' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='641' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='420' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='723' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='269' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='419' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='709' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='420' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='268' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='709' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='336' r='2.3' fill='#bde4ff' />
+<circle cx='143' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='573' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='352' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='683' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='229' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='433' cy='311' r='2.3' fill='#bde4ff' />
+<circle cx='594' cy='532' r='2.3' fill='#bde4ff' />
+<circle cx='273' cy='532' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='684' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='243' r='2.3' fill='#bde4ff' />
+<circle cx='419' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='616' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='243' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='143' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='379' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='600' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='600' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='379' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='747' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='243' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='616' r='2.3' fill='#bde4ff' />
+<circle cx='471' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='243' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='684' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='311' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='532' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='532' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='229' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='683' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='352' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='573' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='747' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='336' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='709' r='2.3' fill='#bde4ff' />
+<circle cx='457' cy='641' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='268' r='2.3' fill='#bde4ff' />
+<circle cx='617' cy='420' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='709' r='2.3' fill='#bde4ff' />
+<circle cx='471' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='269' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='723' r='2.3' fill='#bde4ff' />
+<circle cx='296' cy='420' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='626' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='148' cy='404' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='728' cy='320' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='504' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='504' r='2.3' fill='#bde4ff' />
+<circle cx='181' cy='333' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='542' r='2.3' fill='#bde4ff' />
+<circle cx='761' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='82' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='419' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='605' cy='488' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='403' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='710' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='269' r='2.3' fill='#bde4ff' />
+<circle cx='419' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='606' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='269' r='2.3' fill='#bde4ff' />
+<circle cx='174' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='334' cy='448' r='2.3' fill='#bde4ff' />
+<circle cx='728' cy='632' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='148' cy='548' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='326' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='761' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='785' cy='410' r='2.3' fill='#bde4ff' />
+<circle cx='181' cy='619' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='448' r='2.3' fill='#bde4ff' />
+<circle cx='693' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='419' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='82' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='403' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='605' cy='464' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='419' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='683' r='2.3' fill='#bde4ff' />
+<circle cx='242' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='242' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='683' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='346' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='346' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='683' r='2.3' fill='#bde4ff' />
+<circle cx='487' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='242' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='683' r='2.3' fill='#bde4ff' />
+<circle cx='471' cy='324' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='285' cy='464' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='291' r='2.3' fill='#bde4ff' />
+<circle cx='808' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='471' cy='492' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='448' r='2.3' fill='#bde4ff' />
+<circle cx='709' cy='619' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='410' r='2.3' fill='#bde4ff' />
+<circle cx='129' cy='534' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='326' r='2.3' fill='#bde4ff' />
+<circle cx='742' cy='548' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='388' r='2.3' fill='#bde4ff' />
+<circle cx='162' cy='632' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='448' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='269' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='606' r='2.3' fill='#bde4ff' />
+<circle cx='471' cy='628' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='269' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='710' r='2.3' fill='#bde4ff' />
+<circle cx='487' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='648' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='661' r='2.3' fill='#bde4ff' />
+<circle cx='285' cy='488' r='2.3' fill='#bde4ff' />
+<circle cx='471' cy='460' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='808' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='626' r='2.3' fill='#bde4ff' />
+<circle cx='129' cy='418' r='2.3' fill='#bde4ff' />
+<circle cx='105' cy='542' r='2.3' fill='#bde4ff' />
+<circle cx='197' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='709' cy='333' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='504' r='2.3' fill='#bde4ff' />
+<circle cx='556' cy='504' r='2.3' fill='#bde4ff' />
+<circle cx='162' cy='320' r='2.3' fill='#bde4ff' />
+<circle cx='716' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='564' r='2.3' fill='#bde4ff' />
+<circle cx='742' cy='404' r='2.3' fill='#bde4ff' />
+<circle cx='761' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='700' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='678' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='458' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='148' cy='573' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='573' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='556' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='574' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='352' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='445' cy='268' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='436' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='609' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='658' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='252' r='2.3' fill='#bde4ff' />
+<circle cx='761' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='148' cy='379' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='274' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='494' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='396' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='379' r='2.3' fill='#bde4ff' />
+<circle cx='186' cy='600' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='378' r='2.3' fill='#bde4ff' />
+<circle cx='445' cy='684' r='2.3' fill='#bde4ff' />
+<circle cx='358' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='343' r='2.3' fill='#bde4ff' />
+<circle cx='662' cy='294' r='2.3' fill='#bde4ff' />
+<circle cx='766' cy='516' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='379' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='600' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='516' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='294' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='343' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='514' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='378' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='396' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='566' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='494' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='440' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='274' r='2.3' fill='#bde4ff' />
+<circle cx='742' cy='379' r='2.3' fill='#bde4ff' />
+<circle cx='129' cy='366' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='252' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='462' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='573' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='228' cy='658' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='438' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='609' r='2.3' fill='#bde4ff' />
+<circle cx='124' cy='436' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='704' cy='352' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='574' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='386' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='556' r='2.3' fill='#bde4ff' />
+<circle cx='742' cy='573' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='512' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='458' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='678' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='700' r='2.3' fill='#bde4ff' />
+<circle cx='532' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='490' r='2.3' fill='#bde4ff' />
+<circle cx='129' cy='586' r='2.3' fill='#bde4ff' />
+<circle cx='308' cy='456' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='407' cy='657' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='436' r='2.3' fill='#bde4ff' />
+<circle cx='601' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='542' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='321' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='436' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='301' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='300' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='520' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='502' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='495' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='308' cy='496' r='2.3' fill='#bde4ff' />
+<circle cx='601' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='407' cy='295' r='2.3' fill='#bde4ff' />
+<circle cx='567' cy='516' r='2.3' fill='#bde4ff' />
+<circle cx='247' cy='516' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='266' cy='410' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='426' cy='631' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='651' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='346' cy='652' r='2.3' fill='#bde4ff' />
+<circle cx='506' cy='432' r='2.3' fill='#bde4ff' />
+<circle cx='579' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='432' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='652' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='631' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='271' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='410' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='713' r='2.3' fill='#bde4ff' />
+<circle cx='483' cy='295' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='516' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='516' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='289' cy='482' r='2.3' fill='#bde4ff' />
+<circle cx='582' cy='496' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='668' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='502' r='2.3' fill='#bde4ff' />
+<circle cx='384' cy='520' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='544' cy='300' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='483' cy='657' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='239' r='2.3' fill='#bde4ff' />
+<circle cx='643' cy='436' r='2.3' fill='#bde4ff' />
+<circle cx='311' cy='681' r='2.3' fill='#bde4ff' />
+<circle cx='464' cy='321' r='2.3' fill='#bde4ff' />
+<circle cx='624' cy='542' r='2.3' fill='#bde4ff' />
+<circle cx='289' cy='470' r='2.3' fill='#bde4ff' />
+<circle cx='323' cy='436' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='388' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='395' cy='284' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='450' r='2.3' fill='#bde4ff' />
+<circle cx='582' cy='456' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='259' r='2.3' fill='#bde4ff' />
+<circle cx='468' cy='677' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='353' r='2.3' fill='#bde4ff' />
+<circle cx='728' cy='592' r='2.3' fill='#bde4ff' />
+<circle cx='181' cy='606' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='678' r='2.3' fill='#bde4ff' />
+<circle cx='159' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='441' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='237' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='336' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='300' r='2.3' fill='#bde4ff' />
+<circle cx='761' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='420' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='658' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='542' r='2.3' fill='#bde4ff' />
+<circle cx='468' cy='275' r='2.3' fill='#bde4ff' />
+<circle cx='518' cy='693' r='2.3' fill='#bde4ff' />
+<circle cx='728' cy='360' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='599' r='2.3' fill='#bde4ff' />
+<circle cx='159' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='181' cy='346' r='2.3' fill='#bde4ff' />
+<circle cx='685' cy='274' r='2.3' fill='#bde4ff' />
+<circle cx='365' cy='715' r='2.3' fill='#bde4ff' />
+<circle cx='441' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='792' cy='532' r='2.3' fill='#bde4ff' />
+<circle cx='761' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='212' cy='616' r='2.3' fill='#bde4ff' />
+<circle cx='667' cy='652' r='2.3' fill='#bde4ff' />
+<circle cx='341' cy='294' r='2.3' fill='#bde4ff' />
+<circle cx='586' cy='410' r='2.3' fill='#bde4ff' />
+<circle cx='631' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='480' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='410' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='294' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='652' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='616' r='2.3' fill='#bde4ff' />
+<circle cx='129' cy='430' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='532' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='274' r='2.3' fill='#bde4ff' />
+<circle cx='709' cy='346' r='2.3' fill='#bde4ff' />
+<circle cx='449' cy='262' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='715' r='2.3' fill='#bde4ff' />
+<circle cx='731' cy='576' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='599' r='2.3' fill='#bde4ff' />
+<circle cx='162' cy='360' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='693' r='2.3' fill='#bde4ff' />
+<circle cx='422' cy='275' r='2.3' fill='#bde4ff' />
+<circle cx='304' cy='542' r='2.3' fill='#bde4ff' />
+<circle cx='549' cy='658' r='2.3' fill='#bde4ff' />
+<circle cx='259' cy='472' r='2.3' fill='#bde4ff' />
+<circle cx='205' cy='678' r='2.3' fill='#bde4ff' />
+<circle cx='709' cy='606' r='2.3' fill='#bde4ff' />
+<circle cx='98' cy='420' r='2.3' fill='#bde4ff' />
+<circle cx='129' cy='522' r='2.3' fill='#bde4ff' />
+<circle cx='223' cy='300' r='2.3' fill='#bde4ff' />
+<circle cx='678' cy='336' r='2.3' fill='#bde4ff' />
+<circle cx='525' cy='237' r='2.3' fill='#bde4ff' />
+<circle cx='449' cy='690' r='2.3' fill='#bde4ff' />
+<circle cx='731' cy='376' r='2.3' fill='#bde4ff' />
+<circle cx='162' cy='592' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='353' r='2.3' fill='#bde4ff' />
+<circle cx='422' cy='677' r='2.3' fill='#bde4ff' />
+<circle cx='372' cy='259' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='368' r='2.3' fill='#bde4ff' />
+<circle cx='181' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='626' r='2.3' fill='#bde4ff' />
+<circle cx='159' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='320' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='728' cy='657' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='368' r='2.3' fill='#bde4ff' />
+<circle cx='159' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='563' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='181' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='723' cy='326' r='2.3' fill='#bde4ff' />
+<circle cx='754' cy='584' r='2.3' fill='#bde4ff' />
+<circle cx='113' cy='584' r='2.3' fill='#bde4ff' />
+<circle cx='159' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='728' cy='295' r='2.3' fill='#bde4ff' />
+<circle cx='320' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='159' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='731' cy='408' r='2.3' fill='#bde4ff' />
+<circle cx='570' cy='524' r='2.3' fill='#bde4ff' />
+<circle cx='162' cy='295' r='2.3' fill='#bde4ff' />
+<circle cx='731' cy='304' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='584' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='584' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='326' r='2.3' fill='#bde4ff' />
+<circle cx='709' cy='281' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='547' r='2.3' fill='#bde4ff' />
+<circle cx='731' cy='544' r='2.3' fill='#bde4ff' />
+<circle cx='777' cy='368' r='2.3' fill='#bde4ff' />
+<circle cx='162' cy='657' r='2.3' fill='#bde4ff' />
+<circle cx='570' cy='428' r='2.3' fill='#bde4ff' />
+<circle cx='731' cy='648' r='2.3' fill='#bde4ff' />
+<circle cx='167' cy='626' r='2.3' fill='#bde4ff' />
+<circle cx='327' cy='405' r='2.3' fill='#bde4ff' />
+<circle cx='709' cy='671' r='2.3' fill='#bde4ff' />
+<circle cx='136' cy='368' r='2.3' fill='#bde4ff' />
+</g>
+<path d='M315 518L575 434' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M365 502L365 229' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M365 450L105 366' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M476 655L315 875' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M544 392L704 612' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M476 466L735 382' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M285 476L445 697' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M476 213L315 434' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M624 534L365 450' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M525 554L525 281' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M476 466L735 382' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M636 434L476 655' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M384 171L544 392' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M216 550L476 466' fill='none' stroke='#82accc' stroke-width='2.6' stroke-dasharray='8 5'/>
+<path d='M315 518L575 434' fill='none' stroke='#081629' stroke-width='10' />
+<path d='M315 518L575 434' fill='none' stroke='#ffd26b' stroke-width='5' />
+<circle cx='575' cy='434' r='7' fill='#ffd26b' stroke='#081629' stroke-width='2.5'/>
+<circle cx='315' cy='518' r='7' fill='#ffd26b' stroke='#081629' stroke-width='2.5'/>
+<path d='M624 534L365 450' fill='none' stroke='#081629' stroke-width='10' />
+<path d='M365 450L105 366' fill='none' stroke='#081629' stroke-width='10' />
+<path d='M365 450L105 366' fill='none' stroke='#c2afff' stroke-width='5' />
+<path d='M624 534L365 450' fill='none' stroke='#56ede2' stroke-width='4' stroke-dasharray='8 5'/>
+<path d='M365 450L525 502' fill='none' stroke='#56ede2' stroke-width='6' />
+<circle cx='525' cy='502' r='6' fill='#56ede2' stroke='#081629' stroke-width='2.5'/>
+<circle cx='624' cy='534' r='5' fill='#081629' stroke='#56ede2' stroke-width='3'/>
+<circle cx='105' cy='366' r='5' fill='#081629' stroke='#c2afff' stroke-width='3'/>
+<circle cx='365' cy='450' r='7' fill='white' stroke='#081629' stroke-width='2.5'/>
+<circle cx='445' cy='476' r='4' fill='#ffd26b' stroke='#081629' stroke-width='2.5'/>
+<path d='M101 359l-32 -54h-26' fill='none' stroke='#c2afff' stroke-width='1.6' />
+<text x='46' y='295' font-size='23' fill='#c2afff' font-weight='700' text-anchor='start'>AA</text>
+<path d='M631 538l128 78h67' fill='none' stroke='#56ede2' stroke-width='1.6' />
+<text x='826' y='605' font-size='23' fill='#56ede2' font-weight='700' text-anchor='end'>aba</text>
+<path d='M580 428l139 -177h96' fill='none' stroke='#ffd26b' stroke-width='1.6' />
+<text x='814' y='244' font-size='22' fill='#ffd26b' font-weight='700' text-anchor='end'>Chord</text>
+<text x='474' y='804' font-size='19' fill='#c6d9ed' font-weight='400' text-anchor='start'>a and b turn the left and right disks.</text>
+<text x='474' y='834' font-size='19' fill='#c6d9ed' font-weight='400' text-anchor='start'>Capitals reverse the clockwise turns.</text>
+<path d='M46 908H844' fill='none' stroke='#375672' stroke-width='1.5' />
+<circle cx='60' cy='949' r='4' fill='#bde4ff' />
+<text x='91' y='956' font-size='20' fill='#c6d9ed' font-weight='400' text-anchor='start'>Orbit of zero · up to 24 turns</text>
+<path d='M46 997h30' fill='none' stroke='#82accc' stroke-width='3' stroke-dasharray='8 5'/>
+<text x='91' y='1004' font-size='20' fill='#c6d9ed' font-weight='400' text-anchor='start'>Other global images</text>
+<path d='M473 949h30' fill='none' stroke='#56ede2' stroke-width='5' />
+<text x='517' y='956' font-size='20' fill='#c6d9ed' font-weight='400' text-anchor='start'>aba on the legal third branch</text>
+<circle cx='488' cy='997' r='6' fill='white' />
+<text x='517' y='1004' font-size='20' fill='#c6d9ed' font-weight='400' text-anchor='start'>Shared endpoint of aba and AA</text>
+<text x='937' y='54' font-size='17' fill='#00796f' font-weight='700' text-anchor='start'>CLOSED WALLS     /     ONE UNIT ABOVE  R</text>
+<text x='935' y='109' font-size='44' fill='#13273e' font-weight='700' text-anchor='start'>Eight projections of a wall</text>
+<text x='937' y='148' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>Rotate the pair, then shift it along the perpendicular axis.</text>
+<text x='1169' y='216' font-size='24' fill='#00796f' font-weight='700' text-anchor='middle'>aba</text>
+<text x='1441' y='216' font-size='24' fill='#6245ae' font-weight='700' text-anchor='middle'>AA</text>
+<text x='959' y='216' font-size='19' fill='#13273e' font-weight='700' text-anchor='start'>Shift</text>
+<rect x='1033' y='238' width='272' height='232' fill='#eaf8f6'/>
+<rect x='1305' y='238' width='272' height='232' fill='#f3effd'/>
+<path d='M1004 238V470' fill='none' stroke='#41596e' stroke-width='1.7' />
+<path d='M1305 238V470' fill='none' stroke='#13273e' stroke-width='1.5' />
+<path d='M998 470h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 470h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 470h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='470' r='4.6' fill='#13273e' />
+<path d='M998 441h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 441h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 441h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='441' r='4.6' fill='#13273e' />
+<path d='M998 412h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 412h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 412h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='412' r='4.6' fill='#13273e' />
+<path d='M998 383h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 383h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 383h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='383' r='4.6' fill='#13273e' />
+<path d='M998 354h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 354h272' fill='none' stroke='#00796f' stroke-width='4' />
+<path d='M1305 354h272' fill='none' stroke='#6245ae' stroke-width='4' />
+<circle cx='1305' cy='354' r='4.6' fill='#13273e' />
+<path d='M998 325h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 325h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 325h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='325' r='4.6' fill='#13273e' />
+<path d='M998 296h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 296h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 296h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='296' r='4.6' fill='#13273e' />
+<path d='M998 267h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 267h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 267h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='267' r='4.6' fill='#13273e' />
+<path d='M998 238h12' fill='none' stroke='#41596e' stroke-width='1.5' />
+<path d='M1033 238h272' fill='none' stroke='#00796f' stroke-width='1.5' />
+<path d='M1305 238h272' fill='none' stroke='#6245ae' stroke-width='1.5' />
+<circle cx='1305' cy='238' r='4.6' fill='#13273e' />
+<text x='986' y='245' font-size='19' fill='#41596e' font-weight='400' text-anchor='end'>+1</text>
+<text x='986' y='361' font-size='19' fill='#41596e' font-weight='400' text-anchor='end'>0</text>
+<text x='986' y='477' font-size='19' fill='#41596e' font-weight='400' text-anchor='end'>−1</text>
+<path d='M1004 296H1475' fill='none' stroke='#c63f27' stroke-width='2.2' stroke-dasharray='5 5'/>
+<circle cx='1004' cy='296' r='5' fill='#c63f27' />
+<text x='986' y='302' font-size='20' fill='#c63f27' font-weight='700' text-anchor='end'>½</text>
+<circle cx='1475' cy='296' r='8' fill='#c63f27' stroke='white' stroke-width='2'/>
+<path d='M1475 307l38 188' fill='none' stroke='#c63f27' stroke-width='1.6' />
+<text x='1523' y='520' font-size='19' fill='#c63f27' font-weight='700' text-anchor='end'>Example hit</text>
+<text x='1033' y='520' font-size='19' fill='#41596e' font-weight='400' text-anchor='start'>Both segments give the same height.</text>
+<path d='M937 554H1584' fill='none' stroke='#cedae1' stroke-width='1.5' />
+<text x='937' y='600' font-size='27' fill='#13273e' font-weight='700' text-anchor='start'>Why every shift needs a hit</text>
+<text x='937' y='639' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>Assume a closed wall leaves only finite components in</text>
+<text x='937' y='669' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>the orbit of zero. If every prefix missed it at one shift,</text>
+<text x='937' y='699' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>a nearby orbit point could trace a dense walk on a chord.</text>
+<text x='937' y='757' font-size='27' fill='#13273e' font-weight='700' text-anchor='start'>Why fourteen becomes eight</text>
+<text x='937' y='795' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>A hit anywhere on a row projects to its shift height.</text>
+<text x='937' y='825' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>Three pairs share readings. All three complete returns</text>
+<text x='937' y='855' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>share a reading with the empty prefix. Projections</text>
+<text x='937' y='885' font-size='21' fill='#41596e' font-weight='400' text-anchor='start'>cannot add length. Together they cover [−1, 1].</text>
+<rect x='937' y='919' width='647' height='102' fill='#eaf8f6'/>
+<text x='959' y='961' font-size='30' fill='#00796f' font-weight='700' text-anchor='start'>8 × wall length ≥ 2</text>
+<text x='959' y='998' font-size='20' fill='#13273e' font-weight='400' text-anchor='start'>The countable orbit of zero forces at least ¼ unit of length.</text>
+</svg>

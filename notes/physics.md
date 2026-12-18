@@ -34,6 +34,7 @@ integers.
 [Illustrated experiments](figures/physics/README.md) ·
 [How many logical dimensions fit on a disk orbit?](proofs/capacity-synthesis.md) ·
 [Growth with radius](proofs/growth-synthesis.md) ·
+[The length needed to break an orbit](proofs/precision-synthesis.md) ·
 [Three strips with a shared qubit](proofs/strip-plate.md) ·
 [The same table in three experiments](proofs/pattern-synthesis.md) ·
 [Eight rows on one return path](proofs/sample-plate.md) ·
@@ -784,12 +785,13 @@ about zero on an infinite orbit, even after deleting a set whose
 closure has empty interior. This conclusion concerns the endpoints.
 An intervening turn could pass through a deleted site.
 
-A fixed safety margin changes these rates. In a [written extension](proofs/referee-report-growth-synthesis.md#sharp-clearance-in-a-ball-written-proof),
+A fixed safety margin changes these rates. In [the clearance test](proofs/clearance-lower.md),
 require a witness for every occupied word whose line stays at least
 $\epsilon>0$ from every selected site. If the available sites form
 a dense subset of a ball of radius $R>0$, dimension $k\ge2$ fits
 exactly when $\epsilon<R\sin(\pi/(4k))$. For an infinite fivefold
-orbit this gives largest dimension $\pi r/(4\epsilon)+O_\epsilon(1)$
+orbit the [growth estimate](proofs/referee-report-growth-synthesis.md#sharp-clearance-in-a-ball-written-proof)
+then gives largest dimension $\pi r/(4\epsilon)+O_\epsilon(1)$
 as $r$ grows. The argument uses distinct sites that may lie
 arbitrarily close together.
 
@@ -839,6 +841,18 @@ all eight basis words are allowed. The six words used by an
 optimizer occur in a fivefold experiment. Their amplitudes, phases
 and recovery operations are supplied separately.
 
+If the receiver does not learn the erased site, even the [order
+of the two survivors](proofs/hidden-spin.md) affects recovery.
+Suitable local phases make all three channels identical when
+the surviving registers arrive in cyclic order, starting just
+after the missing site. One decoder then achieves the disclosed
+optimum. With that same encoder in increasing order the best
+guarantee drops to $1/2$. The middle loss reverses the two
+registers. The [four-qubit calculation](proofs/spin-quartic.md)
+detects this reversal in the sign of one determinant while all
+three quartic moments stay fixed. The optimum over all encoders
+in increasing order remains open.
+
 ### 3.10. How far can the sites stay from every used cut?
 
 For a register of logical dimension $k\ge2$, require every occupied
@@ -869,6 +883,66 @@ radii, then perturb them into the dense subset without losing the
 margin. This allows the endpoints to be chosen independently. It
 gives no minimum separation between sites and no bound on how many
 disk rotations are needed to reach them.
+
+### 3.11. How much wall separates a fivefold orbit?
+
+Forbid a closed set $D$ of points and check the entire trip.
+A site survives from $a$ if some signed disk word from $a$
+reaches it without touching $D$, including at either endpoint.
+Call these sites the component of $a$. A finite component may
+still support an endless walk by retracing steps.
+
+For any common order at least three, [a component is infinite](proofs/wall-capacity.md)
+exactly when it carries arbitrarily large logical dimensions
+with one disclosed erasure. Indeed, suppose only $u$ sites lie
+off some line. For each of the four signed letters, a last active
+step from the line back to itself has at most one destination.
+The rotation carries the line to a nonparallel line. Counting
+the anchor, those four destinations, the $u$ exceptional sites
+and their possible images gives at most $5u+5$ sites in all.
+This proves the geometric hypothesis of the criterion in §3.8.
+The argument uses the whole component. A crop can remove the
+intermediate sites.
+
+Now take order five and write $R=\sqrt{3+\varphi}$. For a set
+of seeds $S$, let $C(r,S)$ be the infimum of the lengths
+$\mathcal H^1(D)$ over closed sets that leave only finite components
+on all the prescribed orbits. The [cost theorem](proofs/precision-synthesis.md)
+gives the following distinctions for $r>R$.
+
+* The cost vanishes exactly when every orbit in the family is finite.
+* One infinite orbit already forces a cost of at least $(r-R)/4$.
+  The three return words on the critical chord have fourteen
+  distinct prefixes, but [eight projections](proofs/precision-plate.md)
+  suffice to read every perpendicular shift. Their images of the
+  wall must cover $[-(r-R),r-R]$. No projection increases length.
+* For a countable family containing an infinite orbit the cost is
+  finite. At large $r$ it lies between $c r^2$ and $1800(r+1)^2$
+  for some $c>0$ independent of the family. The [lower estimate](proofs/wall-lower.md)
+  counts translates of a critical chord that the wall must meet.
+  The [upper estimate](proofs/wall-price.md) keeps finitely many
+  exits for each of countably many anchors and includes a collection
+  of lines containing their limit points.
+* If the subset of seeds with infinite orbits has Hausdorff
+  dimension greater than one, the cost is infinite. Each such
+  seed must lie in a copy of the wall under some unrestricted
+  word. Countably many isometries cannot raise its dimension.
+
+The order of choices matters. For a countable family we can
+fix a compact wall arbitrarily close to the infimum. No single
+surviving component on those orbits carries unbounded dimension.
+Yet in a prescribed infinite orbit one may subsequently choose
+**any finite dimension** and find a component that supports it.
+For a central crop of radius $0<\rho\le r-R$, even the sharp
+clearance interval from §3.10 is preserved. The [joint test](../scripts/PrecisionSynthesis.lean)
+locates a second placement in that same component for which
+$m$ adaptive rank queries are necessary and sufficient, and the
+same ordered table has minimum tap span $2m-2$ at slope
+$m/(2m+1)$ with independently chosen phases, for $m\ge2$.
+The two placements can share sites. The theorem does not
+require the words to have bounded lengths across all dimensions.
+
+[![Fivefold chord prefixes and the projected barrier length](figures/tiling/precision-plate.svg)](proofs/precision-plate.md)
 
 ## 4. A qubit in the order of six returns
 
