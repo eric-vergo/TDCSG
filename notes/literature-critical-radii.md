@@ -15,12 +15,15 @@ that a result is new; "not found" below means only that.
 | --- | --- | --- |
 | $r_c(5)\le\sqrt{3+\varphi}$ | 2023 paper, Theorem 2; Enright on the Twisty Puzzles forum before it; proved again by Wu and in a DeepMind formalization | Known |
 | $r_c(5)\ge\sqrt{3+\varphi}$ | Stated in the thesis with no proof of this half; numerical in 2023 | No proof found |
-| $r_c(8),r_c(10),r_c(12)$ | Closed forms in the 2023 paper, from constructions called unproved there; $r_c(10)$ earlier on the forum (Hearn) | Values known as conjectures, no proof found |
-| Infinite group iff infinite orbit; infinite at $r_c$ | Asked, respectively believed, in the 2023 paper | No proof found |
+| $r_c(8),r_c(12)$ | Closed forms posted by Streeter in 2022, then in the 2023 paper, called unproved there | Values known as conjectures, no proof found of either half |
+| $r_c(10)$ | Closed form by Hearn on the forum, then in the 2023 paper; Streeter announced in July 2023 a proof that the group is infinite there | Upper bound: an unpublished proof is claimed. Lower bound: no proof found |
+| Infinite group iff infinite orbit; infinite at $r_c$ | Called open on the forum in February 2022, with a suggested first step; asked, respectively believed, in the 2023 paper | No proof found |
+| At every infinite radius some boundary point has an infinite orbit | Asked by Kretschmer (Engel, page 155); his argument on Engel's pages 162–164 is one of two steps | No proof found |
 | Density thresholds | None | Not found |
-| $1.621<r_c(7)\le1.623576155884372$ | Numerical value 1.623574 in 2023; 1.6235789 earlier on the forum | No proved bounds found |
+| Gossow's Conjecture 7.2 on cut centres | Gossow proved the analogue for rotations of the whole plane (2020) | No proof found |
+| $1.621<r_c(7)\le1.623576155884372$ | Numerical value 1.623574 in 2023; other numerical values on the forum | No proved bounds found |
 | $(2,n)$ is twice $(n,n)$ | None | Not found |
-| $r_c(n)$ for large $n$ | Tables in 2023; a numerical estimator for odd $n$ by Enright | No proved asymptotics found |
+| $r_c(n)$ for large $n$ | Streeter announced in July 2023 asymptotic upper and lower bounds for all $n\ge7$, without stating them; tables in 2023; a numerical estimator for odd $n$ by Enright | Unpublished bounds are claimed. No written proof or statement found |
 
 ## The source paper and work that builds on it
 
@@ -28,26 +31,30 @@ that a result is new; "not found" below means only that.
 [arXiv 2302.12950](https://arxiv.org/abs/2302.12950), Bridges 2023, 29–36. *Opened.*
 It proves that $GG_5$ is infinite at $\sqrt{3+\varphi}$ (Theorem 2) and that $GG_{m,n}(r)$ is infinite for some $r$
 iff $\operatorname{lcm}(m,n)\notin\{2,3,4,6\}$ (Theorem 1, with the proof of one direction omitted). For
-8, 10 and 12 it gives closed forms and says that they "rely on the limit point lying on the disk
-boundary at the critical value, which has not been proven". Footnote 4 records the belief, without
+8, 10 and 12 it gives closed forms. Of those for 8 and 12 it says that they "rely on the limit point lying on the disk
+boundary at the critical value, which has not been proven". After Theorem 2 it says that a proof is omitted for space that the single generator $ab^{-1}$
+"produces the same behavior" at $n=5$. That announces an element of infinite order at the critical radius; no proof was found.
+Footnote 4 records the belief, without
 proof, that the group is infinite exactly at the critical radius. The conclusion asks whether an infinite
 group has a point with infinite orbit, whether it has an element of infinite order, whether $r_c$ is
 always algebraic and whether there is a general formula. Finiteness below $r_c$ is not proved
 for any order.
 
-**J. Wu**, *Compound Symmetry Groups*, BSc thesis, TU Delft, 2025,
+**Jinny Wu**, *Compound Symmetry Groups*, BSc thesis, TU Delft, 2025,
 [repository record](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948).
 *Opened* (Chapters 2–6). It proves both directions of Theorem 1 and the infinitude of $GG_5$ at $\sqrt{3+\varphi}$,
-identifies some finite groups, and estimates critical radii for three disks numerically. The sentence
+identifies some finite groups, and estimates critical radii numerically for three disks, for one four-disk example, and for
+two disks as a comparison (Table 5.1). The sentence
 "the critical radius of GG5 is exactly $\sqrt{3+\varphi}$" is attributed to the 2023 paper and
 comes with no lower-bound argument. It has nothing on attainment, density, order 7 bounds, mixed orders
 or large $n$. No other Delft thesis on the subject was found.
 
 **google-deepmind/formal-papers-2023**, directory for arXiv 2302.12950
 ([repository](https://github.com/google-deepmind/formal-papers-2023)). *README and theorem lists read, not
-built.* A Lean formalization of the 2023 paper: monotonicity in $r$, both directions
-of Theorem 1, $r_c(5)\le\sqrt{3+\varphi}$ with the infinite orbit of $0$, and the minimal polynomials of
-the four closed forms. It proves no lower bound, and no infinitude at orders 8, 10 or 12.
+built. Commit `09f408b0d687`.* A Lean formalization of the 2023 paper. It has monotonicity in $r$, finiteness when one radius is at most 1, both directions
+of Theorem 1, the minimal polynomials of the four closed forms, the distances of the constructed point for $n=10$ and of the limit points for
+$n=8,12$, and a three-disk example. On critical radii it states `infinite_twoDiskOrbitComplex_five_zero`,
+`infinite_twoDiskGroup_five_algRadiusFive` and `criticalRadius_five_le`. It proves no lower bound at any of the four orders, and no infinitude at orders 8, 10 or 12.
 Any claim to be the first formalization of the $n=5$ upper bound or of Theorem 1 should be avoided.
 
 **guillochon/circle-puzzle-cuts** and **guillochon/oeis-results**
@@ -58,25 +65,51 @@ radii just above $\sec(\pi/n)$. They use the 2023 table and prove nothing about 
 
 **Twisty Puzzles forum**, *Are the Gizmo Gears jumbling?*, thread 25752
 ([archived copy](http://web.archive.org/web/20230429102335/https://twistypuzzles.com/forum/viewtopic.php?t=25752)).
-*First page opened from the archive; the live site refused access.* Later pages were read as excerpted in
+*Pages 1 and 10–14 opened from the archive and read in part; the live site refused access.* Pages 2–9 were read only as excerpted in
 **D. Engel**, *Circle Puzzler's Manual, Part 2* (2019),
 [PDF](https://www.puzzleatomic.com/circlemanpart2.pdf). *Relevant pages opened.* The page numbers are Engel's.
 
+- Page 70: B. Cohen asks for the smallest radius at which the number of pieces is infinite. Page 72: Hearn asserts that a
+  puzzle with infinitely many pieces has a boundary point with infinite orbit. Page 106: his argument that an infinite orbit stays infinite at larger radii.
 - Page 98: Hearn's geometric derivation of $R=\sqrt{(7+\sqrt5)/2}$ for $n=5$ (equal to $\sqrt{3+\varphi}$). Page
   168: his value $\sqrt{14-2\sqrt5}/2$ for $n=10$ (equal to $\sqrt{4-\varphi}$).
 - Pages 141–144: Enright's argument that the $n=5$ group is infinite at that radius, by an irrational shift
   along line segments. For smaller radii he says that the evidence is a computer search, and
   that infinitude at every larger radius "is just a hypothesis".
-- Pages 153–156: a question by the user Will_57 on whether an infinite orbit at the critical radius can avoid both
-  circles, and how it relates to boundary points with infinite orbits. The Lean theorems
-  `exists_infinite_orbit_on_boundary_criticalRadius` and the module
-  [`BoundaryFreeOrbit`](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) bear on both questions.
+- Pages 153–155: Will_57 asks whether an infinite orbit at the critical radius can avoid both
+  circles, and whether an infinite orbit in the interior forces one on the boundary. This user is W. Kretschmer, by the web page in the profile.
+- Pages 157–158: his answer to the first question at $n=5$. Almost every point of the segment has an infinite orbit that never meets
+  the boundary. The module [`BoundaryFreeOrbit`](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) extends the existence part to every $n$ and every
+  infinite radius.
+- Pages 158–160: he asks how to exclude finite but unbounded orbits.
+- Pages 162–164: his proof that at any radius an infinite orbit that avoids the boundary comes arbitrarily close to it. With the fact that the points with infinite orbit
+  form a closed set (`lem:near` in the paper), this answers the second question at every radius. The paper gives a shorter direct proof
+  (`prop:boundary`). Lean has the case of the critical radius, `exists_infinite_orbit_on_boundary_criticalRadius`.
 - Page 153: Enright's estimator for odd $n$, the radius at which two particular circles touch, tabulated for
   $11\le n\le27$ and described as possibly a lower bound. It is a different quantity from $g(n)=|2-e^{-2\pi i/n}|$ (for
   $n=13$ it is 1.21321 against 1.20755), and no proof is given.
 
-The 2023 paper cites M. Kretschmer, *Groups in Circle Puzzles*, Game & Puzzle Design 3(2), 2017.
-It could not be accessed.
+Posts read directly in the archive, thread pages 11–14
+([11](http://web.archive.org/web/20230429111332/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=500),
+[12](http://web.archive.org/web/20230429111335/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=550),
+[13](http://web.archive.org/web/20240530071124/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=600),
+[14](http://web.archive.org/web/20240530071122/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=650)):
+
+- 2 February 2022, page 11: will_57 calls it open whether an infinite group has an infinite orbit, and suggests showing that the set of points with at most $k$ images
+  is open. `lem:near` is a form of this step, with a weaker bound that suffices.
+- 21 April 2022, page 12: benpuzzles (B. Streeter) says that $\sec(3\pi/n)$ looks to be an upper bound on $r_c(n)$ for $n>6$, without proof.
+- 15 May 2022, page 12, and 21 June 2022, page 13: his closed forms for $n=8$ and $n=12$, offered as candidates.
+- 22 June 2022, page 13: will_57 writes that finiteness below the radius cannot be proved, as far as he knows even for $n=5$.
+- 3 October 2022, page 13: Rokicki computes the orbit of $0$ for $n=7$. It is finite at 1.62357411063, with 37,238,893,877 points, and has more than
+  $2.5\cdot10^{11}$ points at 1.623575. This concerns one point, not the group. Hearn's interval 1.6235789–1.623579 for $r_c(7)$ lies above the proved upper bound.
+- 10 July 2023, page 14: benpuzzles writes that the group has "formally shown" that $n=10$ is infinite at the expected radius, "by proving the origin
+  produces an infinite image", has asymptotic upper and lower bounds for all $n\ge7$, has a proof that $n=12$ is infinite at $\sqrt2$, and hopes to submit to a
+  journal. The bounds are not stated in the text; they were in an attached plot that is not available. No paper was found.
+- 27 and 29 May 2024, page 14: Enright proposes a root 1.62357492… of a cubic for $n=7$, as a guess.
+
+**W. Kretschmer**, *Groups in Circle Puzzles*, Game & Puzzle Design 3(2), 2017, 15–26
+([first page](http://gapdjournal.com/issues/issue-3-2/gapd-3-2-03-groups-sample.pdf)). *First page opened; the rest was not available.* It is about classifying the groups that
+occur in circle puzzles. The 2023 paper cites it.
 
 ## Piecewise isometries
 
@@ -85,9 +118,11 @@ the iterates of one map, or groups of a different kind. None of it treats the ra
 from two disk rotations becomes infinite.
 
 - **Overlapping disk rotations.** M. Gossow, *Generalisations of the Cohan Circle Puzzle*, AMSI report, 2020
-  ([archived copy](http://web.archive.org/web/20230402042712/https://vrs.amsi.org.au/wp-content/uploads/sites/92/2020/01/gossow_martin_vrs-report.pdf)),
-  *opened to Section 7*: one composite of two rotations of radius-2 disks, its exceptional set and symmetries,
-  and an algorithm for the exceptional set of all words. No thresholds.
+  ([PDF](https://vrs.amsi.org.au/wp-content/uploads/sites/92/2020/01/gossow_martin_vrs-report.pdf)),
+  *opened*: one composite of two rotations of radius-2 disks, its exceptional set and symmetries, and in Section 7 the exceptional set of all words. That set is given by the
+  orbit of the two centres when each turn by $\theta=\pi m/n$ acts on points within 4 of its centre. Conjecture 7.2 says that this orbit is infinite exactly when $n>3$, for $m/n$ in lowest terms. Theorem 7.5 proves the analogue for
+  rotations of the whole plane, and Corollary 7.1.1 covers irrational $\theta/\pi$. The conjecture follows from the density thresholds (`cor:gossow` in the paper), because the condition $n>3$
+  means that the order of the rotation is 5 or at least 7, and the thresholds are below 4.
   Cutting and shuffling on a hemisphere: Lynn, Ottino, Umbanhowar, Lueptow and coauthors,
   [1810.05283](https://arxiv.org/abs/1810.05283), [1906.02807](https://arxiv.org/abs/1906.02807), *abstracts*.
 - **Renormalization in quadratic fields.** Kouptsov, Lowenstein and Vivaldi, *Quadratic rational
@@ -97,7 +132,7 @@ from two disk rotations becomes infinite.
   [1102.4310](https://arxiv.org/abs/1102.4310), *abstract*. The scaling by a unit of the
   field in these papers is the closest known technique to the self-similar proofs in
   [`critical-radius-n8.md`](proofs/critical-radius-n8.md) and [`critical-radius-n12.md`](proofs/critical-radius-n12.md).
-- **Outer billiards on regular polygons.** Bédaride and Cassaigne, [0912.5263](https://arxiv.org/abs/0912.5263) (3, 4, 5, 6 and
+- **Outer billiards on regular polygons.** Bédaride and Cassaigne, [0912.5263](https://arxiv.org/abs/0912.5263), J. London Math. Soc. 84 (2011), 303–324 (3, 4, 5, 6 and
   10 sides); Schwartz, [1006.2782](https://arxiv.org/abs/1006.2782) (octagon); Rukhovich,
   [1712.01130](https://arxiv.org/abs/1712.01130), [1812.01433](https://arxiv.org/abs/1812.01433),
   [1809.03791](https://arxiv.org/abs/1809.03791) (octagon, decagon, dodecagon), *abstracts*. The
@@ -114,17 +149,17 @@ from two disk rotations becomes infinite.
 - **Groups of piecewise isometries.** Bieri, Feingold and Studenmund, [2607.28893](https://arxiv.org/abs/2607.28893),
   *abstract*: all piecewise isometries of a tessellation, not a two-generator subgroup with a parameter.
 - **Barriers and closed loops.** Pete, [math/0507457](https://arxiv.org/abs/math/0507457), and Hooper,
-  [1103.6046](https://arxiv.org/abs/1103.6046), [1105.6137](https://arxiv.org/abs/1105.6137), *abstracts*:
-  corner percolation and Truchet tilings, where a height function controls whether curves close. The counter
-  in the finiteness proofs plays a similar role, but the models and statements differ.
+  [1103.6046](https://arxiv.org/abs/1103.6046), [1105.6137](https://arxiv.org/abs/1105.6137), *abstracts, and Hooper's
+  first paper in part*. In corner percolation a height function controls whether curves close, and the counter
+  in the finiteness proofs plays a similar role. Hooper treats Truchet tilings by renormalization and a drift argument. The models and statements differ from ours.
 
 Work on pseudogroups of isometries and on dense orbits is covered in
 [`supercritical-literature.md`](supercritical-literature.md).
 
 ## Limits of the search
 
-1. Kretschmer's 2017 article, the two $\pi/7$ papers and the later pages of the forum thread (outside Engel's
-   excerpts) were not accessed.
+1. Kretschmer's 2017 article beyond its first page, the two $\pi/7$ papers, images in forum posts, and forum posts after May 2024 were not accessed. Thread pages 2–9 were seen only in Engel's
+   excerpts. A forum post of February 2022 refers to a 1996 work of A. Goetz for the orders 3, 4 and 6; his thesis of that year was not accessed.
 2. OpenAlex lists no work citing the 2023 paper. Semantic Scholar refused the query, and Google Scholar and
    MathSciNet were not searched.
 3. Searches for cut-and-project or model-set treatments of these orbits returned nothing relevant.
