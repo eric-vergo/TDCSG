@@ -311,6 +311,7 @@ public import TDCSG.CriticalRadius.SturmianTwoRimsMixed
 public import TDCSG.CriticalRadius.SupercriticalCosets
 public import TDCSG.CriticalRadius.SupportedTriangle
 public import TDCSG.CriticalRadius.SwitchBridge
+public import TDCSG.CriticalRadius.SwitchGraph
 public import TDCSG.CriticalRadius.SwitchPrefix
 public import TDCSG.CriticalRadius.SwitchSubstitutionBoundary
 public import TDCSG.CriticalRadius.SwitchSubstitutionSeven
