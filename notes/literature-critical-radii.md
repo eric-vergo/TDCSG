@@ -20,7 +20,7 @@ that a result is new; "not found" below means only that.
 | Infinite group iff infinite orbit; infinite at $r_c$ | Called open on the forum in February 2022, with a suggested first step; asked, respectively believed, in the 2023 paper | No proof found |
 | At every infinite radius some boundary point has an infinite orbit | Asked by Kretschmer (Engel, page 155); his argument on Engel's pages 162–164 is one of two steps | No proof found |
 | Density thresholds | None | Not found |
-| Gossow's Conjecture 7.2 on cut centres | Gossow proved the analogue for rotations of the whole plane (2020) | No proof found |
+| Gossow's Conjecture 7.2 on cut centres | Gossow states that $n\le3$ is proved, and proves the analogue for rotations of the whole plane (2020); the 2023 paper indicates an infinite orbit of $0$ at radius 4 | No proof of the open direction $n>3$ found |
 | $1.621<r_c(7)\le1.623576155884372$ | Numerical value 1.623574 in 2023; other numerical values on the forum | No proved bounds found |
 | $(2,n)$ is twice $(n,n)$ | None | Not found |
 | $r_c(n)$ for large $n$ | Streeter announced in July 2023 asymptotic upper and lower bounds for all $n\ge7$, without stating them; tables in 2023; a numerical estimator for odd $n$ by Enright | Unpublished bounds are claimed. No written proof or statement found |
@@ -123,6 +123,10 @@ from two disk rotations becomes infinite.
   orbit of the two centres when each turn by $\theta=\pi m/n$ acts on points within 4 of its centre. Conjecture 7.2 says that this orbit is infinite exactly when $n>3$, for $m/n$ in lowest terms. Theorem 7.5 proves the analogue for
   rotations of the whole plane, and Corollary 7.1.1 covers irrational $\theta/\pi$. The conjecture follows from the density thresholds (`cor:gossow` in the paper), because the condition $n>3$
   means that the order of the rotation is 5 or at least 7, and the thresholds are below 4.
+  Three points about the report. The text uses the condition "within 4", closed, while its Figure 11 shows the sets for the strict condition; the equivalence holds for both. It states that the direction $n\le3$ is proved
+  by these explicit sets, so $n>3$ is the open part. Lemma 7.3 claims a symmetry by $\pi/n$ that fails for even $m$, for example $\theta=2\pi/5$; Theorem 7.5 needs only the symmetry by $\theta$.
+  The 2023 paper cites the report (as "M. Gassow") without mentioning the conjecture. Its proof of Theorem 1 says that radius 4 suffices for an infinite group and follows the images of $0$, not of the
+  centres $\pm1$. This is the closest prior result found.
   Cutting and shuffling on a hemisphere: Lynn, Ottino, Umbanhowar, Lueptow and coauthors,
   [1810.05283](https://arxiv.org/abs/1810.05283), [1906.02807](https://arxiv.org/abs/1906.02807), *abstracts*.
 - **Renormalization in quadratic fields.** Kouptsov, Lowenstein and Vivaldi, *Quadratic rational
@@ -155,6 +159,18 @@ from two disk rotations becomes infinite.
 
 Work on pseudogroups of isometries and on dense orbits is covered in
 [`supercritical-literature.md`](supercritical-literature.md).
+
+## Search for a proof of Gossow's conjecture
+
+Done on 21 December 2026, for work since 2020. No proof was found.
+
+- Web search: three queries on the report's title, its author with piecewise isometries, and overlapping disc rotations with cut centres.
+- Crossref, from 2020: "Gossow piecewise isometries", "overlapping disc rotations piecewise isometry exceptional set", "Cohan circle puzzle", and a query on two overlapping disks with rational angles. First six results of each, titles only.
+- OpenAlex: the same subjects. It has no entry for the report, so citing works cannot be listed there. It has one work under the author's name, on Kazhdan–Lusztig bases (2021), which is unrelated by title.
+- arXiv author search for "Gossow, Martin": no results, although OpenAlex gives an arXiv identifier for the 2021 work, so this search is not reliable.
+- Text search for the name in the saved forum pages (1 and 10–14), Engel's manual, Wu's thesis and the DeepMind files: no mention. The 2023 paper is the only citing work found.
+
+Not searched: Google Scholar, MathSciNet, zbMATH, Semantic Scholar, and forum posts after May 2024.
 
 ## Limits of the search
 

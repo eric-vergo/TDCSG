@@ -197,7 +197,7 @@ claimed here.}
 
 \section{Infinite groups and infinite orbits}\label{sec:attain}
 
-Fix $m,n$ and let $\Omega$ be the finite group of $\lcm(m,n)$-th roots of unity. We write
+Fix $m,n\ge2$ and let $\Omega$ be the finite group of $\lcm(m,n)$-th roots of unity. We write
 $c\in\{-1,1\}$ for a centre and $t_{-1},t_1$ for the radii of the disks about $-1$ and $1$.
 
 \begin{lemma}\label{lem:near}
@@ -264,8 +264,9 @@ At $r=r_c(n)$ some point of one of the two boundary circles has an infinite orbi
 The group is infinite at $r_c(n)$ by Theorem~\ref{thm:attain}(2).
 \end{proof}
 
-Several questions and arguments here go back to forum posts by Kretschmer, excerpted in \cite{engel}. He asked whether an infinite orbit in the interior forces
-one on the boundary \cite[p.~155]{engel}, and Proposition~\ref{prop:boundary} answers this at every radius. He proved that an infinite orbit that misses both circles
+Several questions and arguments here go back to forum posts by Kretschmer, excerpted in \cite{engel}. He asked how infinite orbits in the interior and on the boundary are related
+\cite[p.~155]{engel}, and how to rule out an infinite group for which every boundary point has a finite orbit \cite[p.~158]{engel}. Proposition~\ref{prop:boundary} rules this
+out at every radius. The circle cannot be prescribed: if one disk lies in the interior of the other, the points of the outer circle have finite orbits. Kretschmer proved that an infinite orbit that misses both circles
 comes arbitrarily close to them \cite[pp.~162--164]{engel}. As $I$ is closed, this gives a second proof of the proposition. He also proved that for
 $n=5$ at the critical radius almost every point of a certain segment has an infinite orbit that misses both circles
 \cite[pp.~157--158]{engel}. The Lean development extends the existence part: whenever $\GG_n(r)$ is infinite, uncountably many points have such an orbit.
@@ -628,9 +629,11 @@ contacts with the circles.
 \end{proof}
 The complete proofs are in the formalization and in its notes on supercritical radii \cite{tdcsg}.
 
-The theorem settles a conjecture of Gossow \cite[Conjecture 7.2]{gossow}. For two disks of radius $2$ about $\pm1$ and turns by $\theta$, he considers the centres of
+The theorem implies a conjecture of Gossow \cite[Conjecture 7.2]{gossow}. For two disks of radius $2$ about $\pm1$ and turns by $\theta$, he considers the centres of
 all circles of radius $2$ that contribute cuts. This is the set $S$ below: a circle of radius $2$ meets the disk about $\pm1$ when its centre is within $4$ of
-$\pm1$.
+$\pm1$. He writes the turn of a centre with the symbol used earlier for the turn of points, which acts only within distance $2$. We read it here as the
+turn that acts within distance $4$. His algorithm tests for that distance, his Lemma 7.1 says that $S$ is invariant under the turns on those larger disks, and his Figure 11 shows centres farther than $2$ from both
+$\pm1$. Gossow states that the finite direction is proved, by the explicit sets for $n\le3$. The infinite direction, $n>3$, is what he left open.
 
 \begin{corollary}\label{cor:gossow}
 Let $\theta=\pi m/n$ with $n\ge1$ and $\gcd(m,n)=1$. Let $S$ be the smallest set that contains $-1$ and $1$ and, for $c=\pm1$, contains $c+e^{i\theta}(s-c)$ whenever it
@@ -645,8 +648,12 @@ the orbits of $-1$ and $1$ under $\GG_N(4)$. If $n>3$, then $4>T(N)$, and both o
 $\Z[e^{i\theta}]$, which is $\Z$, $\Z[i]$ or $\Z[e^{2\pi i/3}]$ and has finitely many elements in any bounded set.
 \end{proof}
 
-Gossow proved the analogue for rotations of the whole plane, and showed that $S$ is infinite when $\theta\notin\pi\Q$ \cite[Theorem 7.5, Corollary 7.1.1]{gossow}. The
-finite sets for $n\le3$ are drawn there.
+The same equivalence holds with $|s-c|<4$ in place of $|s-c|\le4$. For $n\le3$ the set becomes smaller. For $n>3$ it still contains the orbits of $\pm1$ under $\GG_N(\rho)$
+for any $\rho$ with $T(N)\le\rho<4$. The sets drawn in \cite[Figure 11]{gossow} are those for the strict condition.
+
+Gossow proved the analogue for rotations of the whole plane, and showed that $S$ is infinite when $\theta\notin\pi\Q$ \cite[Theorem 7.5, Corollary 7.1.1]{gossow}.
+The proof of \cite[Theorem 1]{hkrsv} is close to the infinite direction: it indicates that $\GG_N(4)$ is infinite for $N=5$ and $N\ge7$, by following the
+images of $0$. It does not treat the orbits of the centres $\pm1$ or mention the conjecture. We found no proof of the conjecture in the literature.
 
 \section{Order seven}\label{sec:seven}
 
@@ -655,8 +662,8 @@ Let $r=1.621$. If $r_c(7)\le r$, Corollary~\ref{cor:boundary} gives an infinite 
 the circle of radius $r$. By symmetry, in the normalized coordinates of Section~\ref{sec:walk} the seed can be
 taken on the arc $|v|=r/2$ within angle $\pi/7$ of the positive real axis and above it. The arc is
 divided into $61$ pieces. For each piece a finite table lists affine maps $\pm z+\sum_jd_j\zeta_7^j$. The table is closed under all steps that any point of the piece
-could make, and one of its rows gives the seed. For $26$ pieces that row is the identity. The other $35$ use one of three shared tables, evaluated at a different point
-$w$ of which the seed is the image under another row. A step may be omitted only if an integer inequality shows that it leaves the disk for the whole piece. The tables have $21{,}027$ rows in total, and the Lean kernel checks every row. So all orbits from the arc are
+could make, and one of its rows gives the seed. For $26$ pieces the table is made for that piece and evaluated at the seed, which is the identity row. The other $35$ use one of three shared tables, evaluated at a point
+$w$ of which the seed is the image under some row of the table, usually not the identity. A step may be omitted only if an integer inequality shows that it leaves the disk for the whole piece. The tables have $21{,}027$ rows in total, and the Lean kernel checks every row. So all orbits from the arc are
 finite.
 \end{proof}
 
@@ -761,7 +768,7 @@ estimates critical radii numerically for three disks, for a four-disk example, a
 
 The closed forms for $n=5$ and $n=10$ go back to Hearn \cite[pp.~98, 168]{engel}. Those for $n=8$ and $n=12$ were posted by Streeter in May and June 2022, as conjectural values \cite[pp.~12--13]{forum}. For
 $n=5$ the group was known to be infinite at the critical radius. In July 2023 Streeter announced a proof that $\GG_{10}$ is infinite at the value given here,
-``by proving the origin produces an infinite image'', and also asymptotic upper and lower bounds on the critical radii for all $n\ge7$ \cite[p.~14]{forum}. The post does not state
+``by proving the origin produces an infinite image'', asymptotic upper and lower bounds on the critical radii for all $n\ge7$, and a proof that $\GG_{12}(\sqrt2)$ is infinite \cite[p.~14]{forum}. The post does not state
 the bounds, and we found no written proof. We found no earlier proof of infinitude for $n=8$ and $n=12$ at the values given here, and no earlier proof that any of these groups with $n=5$ or $n\ge7$ is
 finite up to its critical radius. In June 2022 Kretschmer wrote that the latter was not known even for $n=5$ \cite[p.~13]{forum}.
 
