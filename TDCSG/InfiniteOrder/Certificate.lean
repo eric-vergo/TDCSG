@@ -745,55 +745,58 @@ theorem Line.exists_pow_of_check (L : Line) (hN : L.N ≠ 0) {shift x₀ x₁ c�
     (Box.Mem.tighten ⟨hX₀, hX₁, hc₀, hc₁, by simp only [val_add]; linarith, by simp⟩) hg
     (by simp [MemOK, start])
 
-/-- **Exchange certificates give elements of infinite order.** If two certificates show that
-powers of the word exchange the two segments of the line adjacent to the cut, and the ratio of the
-lengths of the segments is irrational, then the word has infinite order. -/
+/-- **Exchange certificates give elements of infinite order.** Suppose two certificates show that
+powers of the word exchange the two segments of the line adjacent to `τ = c + d`, for all `c` in a
+range, and that the ratio of the lengths of the segments is irrational. Then the word has infinite
+order at every radius that belongs to a `c` in the range. -/
 theorem Line.orderOf_wordPerm (L : Line) (hN : L.N ≠ 0) (hU : embed L.U ≠ 0)
     (hfwd : 0 < val L.fwd) (hbwd : 0 < val L.bwd) (hirr : Irrational (val L.bwd / val L.fwd))
-    {c₀ : ℤ × ℤ} {c₁ : Option (ℤ × ℤ)} {t t' : Cert}
-    (h : L.check L.fwd t (Box.mk' (0 - L.bwd) 0 c₀ c₁) L.start = true)
-    (h' : L.check (0 - L.bwd) t' (Box.mk' 0 L.fwd c₀ c₁) L.start = true)
+    {d c₀ : ℤ × ℤ} {c₁ : Option (ℤ × ℤ)} {t t' : Cert}
+    (h : L.check L.fwd t (Box.mk' (d - L.bwd) d c₀ c₁) L.start = true)
+    (h' : L.check (-L.bwd) t' (Box.mk' d (d + L.fwd) c₀ c₁) L.start = true)
     {c : ℝ} (hc₀ : val c₀ ≤ c) (hc₁ : ∀ m ∈ c₁, c ≤ val m) :
     orderOf (wordPerm (L.radius c) L.word) = 0 := by
   have hN' : (L.N : ℂ) ≠ 0 := by exact_mod_cast hN
   have hfC : (val L.fwd : ℂ) ≠ 0 := by exact_mod_cast hfwd.ne'
-  have hpt (u : ℝ) : L.point L.P L.U c + u * (val L.fwd * embed L.U / L.N) =
-      L.point L.P L.U (c + u * val L.fwd) := by
+  have hpt (u : ℝ) : L.point L.P L.U (c + val d) + u * (val L.fwd * embed L.U / L.N) =
+      L.point L.P L.U (c + (val d + u * val L.fwd)) := by
     simp only [point]
     push_cast
     ring
-  have hbad : {u : ℝ | ¬Generic (u * val L.fwd) c}.Countable := by
-    have : {u : ℝ | ¬Generic (u * val L.fwd) c} ⊆
-        ⋃ m : ℤ × ℤ, {val m / val L.fwd, (val m - 2 * c) / val L.fwd} := by
+  have hbad : {u : ℝ | ¬Generic (val d + u * val L.fwd) c}.Countable := by
+    have : {u : ℝ | ¬Generic (val d + u * val L.fwd) c} ⊆
+        ⋃ m : ℤ × ℤ, {(val m - val d) / val L.fwd, (val m - val d - 2 * c) / val L.fwd} := by
       intro u hu
       simp only [Generic, Set.mem_ofPred_eq, not_forall, not_and_or, not_not] at hu
       obtain ⟨m, hm⟩ := hu
       refine Set.mem_iUnion.2 ⟨m, ?_⟩
       rcases hm with hm | hm
-      · exact Or.inl (by rw [eq_div_iff hfwd.ne', hm])
+      · exact Or.inl (by rw [eq_div_iff hfwd.ne']; linarith)
       · exact Or.inr (by rw [Set.mem_singleton_iff, eq_div_iff hfwd.ne']; linarith)
     exact (Set.countable_iUnion fun m ↦ (Set.toFinite _).countable).mono this
-  refine orderOf_eq_zero_of_exchange (p := L.point L.P L.U c)
+  refine orderOf_eq_zero_of_exchange (p := L.point L.P L.U (c + val d))
     (V := val L.fwd * embed L.U / L.N) (div_ne_zero (mul_ne_zero hfC hU) hN')
     (div_pos hbwd hfwd) hirr hbad ?_ ?_
   · intro u hu hgen
     have hX : -val L.bwd < u * val L.fwd := by
       have := hu.1
       rwa [← neg_div, div_lt_iff₀ hfwd] at this
-    obtain ⟨k, hk⟩ := L.exists_pow_of_check hN h (X := u * val L.fwd) (c := c)
-      (by simpa using hX) (by simpa using mul_neg_of_neg_of_pos hu.2 hfwd) hc₀ hc₁
-      (not_not.1 hgen)
+    have hX' : u * val L.fwd < 0 := mul_neg_of_neg_of_pos hu.2 hfwd
+    obtain ⟨k, hk⟩ := L.exists_pow_of_check hN h (X := val d + u * val L.fwd) (c := c)
+      (by rw [val_sub]; linarith) (by linarith) hc₀ hc₁ (not_not.1 hgen)
     refine ⟨k, ?_⟩
     rw [hpt, hpt, hk]
     congr 1
     ring
   · intro u hu hgen
-    obtain ⟨k, hk⟩ := L.exists_pow_of_check hN h' (X := u * val L.fwd) (c := c)
-      (by simpa using mul_pos hu.1 hfwd) (by nlinarith [hu.2]) hc₀ hc₁ (not_not.1 hgen)
+    have hX : 0 < u * val L.fwd := mul_pos hu.1 hfwd
+    have hX' : u * val L.fwd < val L.fwd := by nlinarith [hu.2]
+    obtain ⟨k, hk⟩ := L.exists_pow_of_check hN h' (X := val d + u * val L.fwd) (c := c)
+      (by linarith) (by rw [val_add]; linarith) hc₀ hc₁ (not_not.1 hgen)
     refine ⟨k, ?_⟩
     rw [hpt, hpt, hk]
     congr 1
-    rw [val_sub, val_zero, sub_mul, div_mul_cancel₀ _ hfwd.ne']
+    rw [val_neg, sub_mul, div_mul_cancel₀ _ hfwd.ne']
     ring
 
 /-! ### The radii on a line -/

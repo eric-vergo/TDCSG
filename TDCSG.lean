@@ -472,6 +472,9 @@ public import TDCSG.ForMathlib.SmallSubgroup
 public import TDCSG.ForMathlib.WidthProductPlace
 public import TDCSG.ForMathlib.WidthValuation
 public import TDCSG.Group
+public import TDCSG.InfiniteOrder.Certificate
+public import TDCSG.InfiniteOrder.Exchange
+public import TDCSG.InfiniteOrder.Five
 public import TDCSG.Monotonicity
 public import TDCSG.Physics
 public import TDCSG.SmallRadii
