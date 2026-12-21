@@ -167,7 +167,7 @@ Done on 21 December 2026, for work since 2020. No proof was found.
 - Web search: three queries on the report's title, its author with piecewise isometries, and overlapping disc rotations with cut centres.
 - Crossref, from 2020: "Gossow piecewise isometries", "overlapping disc rotations piecewise isometry exceptional set", "Cohan circle puzzle", and a query on two overlapping disks with rational angles. First six results of each, titles only.
 - OpenAlex: the same subjects. It has no entry for the report, so citing works cannot be listed there. It has one work under the author's name, on Kazhdan–Lusztig bases (2021), which is unrelated by title.
-- arXiv author search for "Gossow, Martin": no results, although OpenAlex gives an arXiv identifier for the 2021 work, so this search is not reliable.
+- arXiv author search for the surname "Gossow": five papers, the 2021 one among them. By title all are about algebra or combinatorics and none about piecewise isometries.
 - Text search for the name in the saved forum pages (1 and 10–14), Engel's manual, Wu's thesis and the DeepMind files: no mention. The 2023 paper is the only citing work found.
 
 Not searched: Google Scholar, MathSciNet, zbMATH, Semantic Scholar, and forum posts after May 2024.
