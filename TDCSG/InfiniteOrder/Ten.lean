@@ -83,10 +83,10 @@ theorem orderOf_permB_mul_permA_cube :
     check_lineTenCrit' (Real.sqrt_nonneg (4 - φ)) h0.le h0.ge
   simpa [lineTenCrit, wordPerm, sylPerm] using h
 
-/-! ### Three lines for larger radii -/
+/-! ### Lines for larger radii -/
 
 /-- A line and a word with `20` syllables for `1.7128 ≤ r ≤ 1.8014`. -/
-noncomputable def lineTenLow : Line modelTen where
+noncomputable def lineTen₁ : Line modelTen where
   P := ⟨0, -4, 2, -5⟩
   U := ⟨-1, 0, -1, -1⟩
   N := 1
@@ -97,8 +97,8 @@ noncomputable def lineTenLow : Line modelTen where
   fwd := (-6, 4)
   bwd := (-2, 2)
 
-/-- The certificate for the inner segment of `TDCSG.InfiniteOrder.lineTenLow`. -/
-def certTenLow : Cert :=
+/-- The certificate for the inner segment of `TDCSG.InfiniteOrder.lineTen₁`. -/
+def certTen₁ : Cert :=
   .cutX (1, -1)
     (.walk 20 .done)
     (.cutX (-2, 1)
@@ -107,20 +107,20 @@ def certTenLow : Cert :=
         (.walk 20 .done)
         (.walk 20 .done)))
 
-/-- The word of `TDCSG.InfiniteOrder.lineTenLow` moves the inner segment. -/
-theorem check_lineTenLow : lineTenLow.check lineTenLow.fwd certTenLow
-    (Box.mk' modelTen ((0, 0) - lineTenLow.bwd) (0, 0) (-17, 10) (some (-12, 7)))
-      lineTenLow.start = true := by
+/-- The word of `TDCSG.InfiniteOrder.lineTen₁` moves the inner segment. -/
+theorem check_lineTen₁ : lineTen₁.check lineTen₁.fwd certTen₁
+    (Box.mk' modelTen ((0, 0) - lineTen₁.bwd) (0, 0) (-17, 10) (some (-12, 7)))
+      lineTen₁.start = true := by
   decide +kernel
 
-/-- The word of `TDCSG.InfiniteOrder.lineTenLow` moves the outer segment. -/
-theorem check_lineTenLow' : lineTenLow.check (-lineTenLow.bwd) (.walk 20 .done)
-    (Box.mk' modelTen (0, 0) ((0, 0) + lineTenLow.fwd) (-17, 10) (some (-12, 7)))
-      lineTenLow.start = true := by
+/-- The word of `TDCSG.InfiniteOrder.lineTen₁` moves the outer segment. -/
+theorem check_lineTen₁' : lineTen₁.check (-lineTen₁.bwd) (.walk 20 .done)
+    (Box.mk' modelTen (0, 0) ((0, 0) + lineTen₁.fwd) (-17, 10) (some (-12, 7)))
+      lineTen₁.start = true := by
   decide +kernel
 
 /-- A line and a word with `28` syllables for `1.7946 ≤ r ≤ 2.7048`. -/
-noncomputable def lineTenMid : Line modelTen where
+noncomputable def lineTen₂ : Line modelTen where
   P := ⟨0, 0, 1, 0⟩
   U := ⟨1, 1, 0, 1⟩
   N := 1
@@ -132,28 +132,28 @@ noncomputable def lineTenMid : Line modelTen where
   fwd := (10, -6)
   bwd := (4, -2)
 
-/-- The certificate for the inner segment of `TDCSG.InfiniteOrder.lineTenMid`. -/
-def certTenMid : Cert :=
+/-- The certificate for the inner segment of `TDCSG.InfiniteOrder.lineTen₂`. -/
+def certTen₂ : Cert :=
   .cutX (-2, 1)
     (.cutX (1, -1)
       (.walk 28 .done)
       (.walk 28 .done))
     (.walk 28 .done)
 
-/-- The word of `TDCSG.InfiniteOrder.lineTenMid` moves the inner segment. -/
-theorem check_lineTenMid : lineTenMid.check lineTenMid.fwd certTenMid
-    (Box.mk' modelTen ((0, 0) - lineTenMid.bwd) (0, 0) (-19, 13) (some (10, -4)))
-      lineTenMid.start = true := by
+/-- The word of `TDCSG.InfiniteOrder.lineTen₂` moves the inner segment. -/
+theorem check_lineTen₂ : lineTen₂.check lineTen₂.fwd certTen₂
+    (Box.mk' modelTen ((0, 0) - lineTen₂.bwd) (0, 0) (-19, 13) (some (10, -4)))
+      lineTen₂.start = true := by
   decide +kernel
 
-/-- The word of `TDCSG.InfiniteOrder.lineTenMid` moves the outer segment. -/
-theorem check_lineTenMid' : lineTenMid.check (-lineTenMid.bwd) (.walk 28 .done)
-    (Box.mk' modelTen (0, 0) ((0, 0) + lineTenMid.fwd) (-19, 13) (some (10, -4)))
-      lineTenMid.start = true := by
+/-- The word of `TDCSG.InfiniteOrder.lineTen₂` moves the outer segment. -/
+theorem check_lineTen₂' : lineTen₂.check (-lineTen₂.bwd) (.walk 28 .done)
+    (Box.mk' modelTen (0, 0) ((0, 0) + lineTen₂.fwd) (-19, 13) (some (10, -4)))
+      lineTen₂.start = true := by
   decide +kernel
 
 /-- A line and a word with `26` syllables for `r ≥ 2.3630`. -/
-noncomputable def lineTenHigh : Line modelTen where
+noncomputable def lineTen₃ : Line modelTen where
   P := ⟨0, 0, 0, 0⟩
   U := ⟨1, 0, 1, 0⟩
   N := 1
@@ -165,14 +165,14 @@ noncomputable def lineTenHigh : Line modelTen where
   fwd := (4, -2)
   bwd := (-6, 4)
 
-/-- The word of `TDCSG.InfiniteOrder.lineTenHigh` moves the inner segment. -/
-theorem check_lineTenHigh : lineTenHigh.check lineTenHigh.fwd (.walk 26 .done)
-    (Box.mk' modelTen ((0, 0) - lineTenHigh.bwd) (0, 0) (3, 0) none) lineTenHigh.start = true := by
+/-- The word of `TDCSG.InfiniteOrder.lineTen₃` moves the inner segment. -/
+theorem check_lineTen₃ : lineTen₃.check lineTen₃.fwd (.walk 26 .done)
+    (Box.mk' modelTen ((0, 0) - lineTen₃.bwd) (0, 0) (3, 0) none) lineTen₃.start = true := by
   decide +kernel
 
-/-- The word of `TDCSG.InfiniteOrder.lineTenHigh` moves the outer segment. -/
-theorem check_lineTenHigh' : lineTenHigh.check (-lineTenHigh.bwd) (.walk 26 .done)
-    (Box.mk' modelTen (0, 0) ((0, 0) + lineTenHigh.fwd) (3, 0) none) lineTenHigh.start = true := by
+/-- The word of `TDCSG.InfiniteOrder.lineTen₃` moves the outer segment. -/
+theorem check_lineTen₃' : lineTen₃.check (-lineTen₃.bwd) (.walk 26 .done)
+    (Box.mk' modelTen (0, 0) ((0, 0) + lineTen₃.fwd) (3, 0) none) lineTen₃.start = true := by
   decide +kernel
 
 /-! ### Elements of infinite order for larger radii -/
@@ -181,33 +181,33 @@ theorem check_lineTenHigh' : lineTenHigh.check (-lineTenHigh.bwd) (.walk 26 .don
 theorem exists_orderOf_eq_zero_ten {r : ℝ} (hr : 43 / 25 ≤ r) :
     ∃ g ∈ GG 10 10 r r, orderOf g = 0 := by
   have hr0 : 0 ≤ r := le_trans (by norm_num) hr
-  have h₀ : modelTen.val (lineTenLow.radiusSq (-17, 10)) ≤ r ^ 2 := by
+  have h₀ : modelTen.val (lineTen₁.radiusSq (-17, 10)) ≤ r ^ 2 := by
     have h : (2236066 / 1000000 : ℝ) ≤ √5 := Real.le_sqrt_of_sq_le (by norm_num)
-    rw [show lineTenLow.radiusSq (-17, 10) = (1265, -780) by decide]
+    rw [show lineTen₁.radiusSq (-17, 10) = (1265, -780) by decide]
     have h' : modelTen.val (1265, -780) = 875 - 390 * √5 := by
       simp only [Model.val, modelTen, Model.golden, Real.goldenRatio]
       push_cast
       ring
     rw [h']
     nlinarith
-  rcases le_total (r ^ 2) (modelTen.val (lineTenLow.radiusSq (-12, 7))) with h | h
-  · exact ⟨_, wordPerm_mem_GG 10 r _, lineTenLow.orderOf_of_mem_range (by decide) (by decide)
-      check_lineTenLow check_lineTenLow' hr0
-      (by simpa [show lineTenLow.N = 1 from rfl] using h₀)
-      (by simpa [show lineTenLow.N = 1 from rfl] using h)⟩
-  replace h₀ := (modelTen.val_le_of_leB (show modelTen.leB (lineTenMid.radiusSq (-19, 13))
-    (lineTenLow.radiusSq (-12, 7)) = true by decide)).trans h
+  rcases le_total (r ^ 2) (modelTen.val (lineTen₁.radiusSq (-12, 7))) with h | h
+  · exact ⟨_, wordPerm_mem_GG 10 r _, lineTen₁.orderOf_of_mem_range (by decide) (by decide)
+      check_lineTen₁ check_lineTen₁' hr0
+      (by simpa [show lineTen₁.N = 1 from rfl] using h₀)
+      (by simpa [show lineTen₁.N = 1 from rfl] using h)⟩
+  replace h₀ := (modelTen.val_le_of_leB (show modelTen.leB (lineTen₂.radiusSq (-19, 13))
+    (lineTen₁.radiusSq (-12, 7)) = true by decide)).trans h
   clear h
-  rcases le_total (r ^ 2) (modelTen.val (lineTenMid.radiusSq (10, -4))) with h | h
-  · exact ⟨_, wordPerm_mem_GG 10 r _, lineTenMid.orderOf_of_mem_range (by decide) (by decide)
-      check_lineTenMid check_lineTenMid' hr0
-      (by simpa [show lineTenMid.N = 1 from rfl] using h₀)
-      (by simpa [show lineTenMid.N = 1 from rfl] using h)⟩
-  replace h₀ := (modelTen.val_le_of_leB (show modelTen.leB (lineTenHigh.radiusSq (3, 0))
-    (lineTenMid.radiusSq (10, -4)) = true by decide)).trans h
+  rcases le_total (r ^ 2) (modelTen.val (lineTen₂.radiusSq (10, -4))) with h | h
+  · exact ⟨_, wordPerm_mem_GG 10 r _, lineTen₂.orderOf_of_mem_range (by decide) (by decide)
+      check_lineTen₂ check_lineTen₂' hr0
+      (by simpa [show lineTen₂.N = 1 from rfl] using h₀)
+      (by simpa [show lineTen₂.N = 1 from rfl] using h)⟩
+  replace h₀ := (modelTen.val_le_of_leB (show modelTen.leB (lineTen₃.radiusSq (3, 0))
+    (lineTen₂.radiusSq (10, -4)) = true by decide)).trans h
   clear h
-  exact ⟨_, wordPerm_mem_GG 10 r _, lineTenHigh.orderOf_of_le (by decide) check_lineTenHigh
-    check_lineTenHigh' hr0 (by simpa [show lineTenHigh.N = 1 from rfl] using h₀)⟩
+  exact ⟨_, wordPerm_mem_GG 10 r _, lineTen₃.orderOf_of_le (by decide) check_lineTen₃
+    check_lineTen₃' hr0 (by simpa [show lineTen₃.N = 1 from rfl] using h₀)⟩
 
 end TDCSG.InfiniteOrder
 

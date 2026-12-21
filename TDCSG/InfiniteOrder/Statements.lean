@@ -29,7 +29,7 @@ positive power of `g` is the identity. The written account is `notes/proofs/infi
   infinite order.
 * `TDCSG.InfiniteOrder.Statements.exists_eight`, `TDCSG.InfiniteOrder.Statements.exists_ten`,
   `TDCSG.InfiniteOrder.Statements.exists_twelve`: elements of infinite order for `n = 8, 10, 12` and
-  all `r` at least `1.97`, `1.72` and `1.95`.
+  all `r` at least `1.91`, `1.72` and `1.7`.
 -/
 
 @[expose] public section
@@ -56,16 +56,16 @@ theorem exists_five_iff (r : ℝ) : (∃ g ∈ GG 5 5 r r, orderOf g = 0) ↔ �
 theorem orderOf_ten : orderOf (permB 10 √(4 - φ) * permA 10 √(4 - φ) ^ 3) = 0 :=
   orderOf_permB_mul_permA_cube
 
-/-- Elements of infinite order for order `8` and `r ≥ 1.97`. -/
-theorem exists_eight {r : ℝ} (hr : 197 / 100 ≤ r) : ∃ g ∈ GG 8 8 r r, orderOf g = 0 :=
+/-- Elements of infinite order for order `8` and `r ≥ 1.91`. -/
+theorem exists_eight {r : ℝ} (hr : 191 / 100 ≤ r) : ∃ g ∈ GG 8 8 r r, orderOf g = 0 :=
   exists_orderOf_eq_zero_eight hr
 
 /-- Elements of infinite order for order `10` and `r ≥ 1.72`. -/
 theorem exists_ten {r : ℝ} (hr : 43 / 25 ≤ r) : ∃ g ∈ GG 10 10 r r, orderOf g = 0 :=
   exists_orderOf_eq_zero_ten hr
 
-/-- Elements of infinite order for order `12` and `r ≥ 1.95`. -/
-theorem exists_twelve {r : ℝ} (hr : 39 / 20 ≤ r) : ∃ g ∈ GG 12 12 r r, orderOf g = 0 :=
+/-- Elements of infinite order for order `12` and `r ≥ 1.7`. -/
+theorem exists_twelve {r : ℝ} (hr : 17 / 10 ≤ r) : ∃ g ∈ GG 12 12 r r, orderOf g = 0 :=
   exists_orderOf_eq_zero_twelve hr
 
 end TDCSG.InfiniteOrder.Statements
