@@ -1,0 +1,139 @@
+
+## table, gap above 2e-6: 37 orders 7..44
+model (with log n)               R2  LOO rms  coefficients
+-                             0.806    1.492  [-5.6]
+phi                           0.913    1.021  [-5.73 -2.59]
+even                          0.886    1.167  [-5.72  1.81]
+even,4|n                      0.890    1.192  [-5.72  1.49  0.61]
+3|n                           0.834    1.429  [-5.59  1.17]
+even,4|n,3|n                  0.915    1.072  [-5.7   1.43  0.65  1.1 ]
+n mod 8=4                     0.853    1.305  [-5.73  2.05]
+sigma                         0.914    1.018  [-5.7  3.5]
+tau                           0.908    1.054  [-6.06  2.13]
+gpf                           0.860    1.313  [-4.96 -0.92]
+even,4|n,3|n + phi            0.920    1.084  [-5.71 -0.39  0.77  0.13 -2.54]
+even + phi                    0.913    1.047  [-5.73 -0.07 -2.66]
+sigma + phi                   0.915    1.047  [-5.71  2.14 -1.05]
+permutation p of phi given log n + nothing (shuffled inside its classes): 0.0002
+permutation p of phi given log n + ['even'] (shuffled inside its classes): 0.0022
+permutation p of phi given log n + ['even,4|n,3|n'] (shuffled inside its classes): 0.1530
+
+## own estimates: 38 orders 7..44
+model (with log n)               R2  LOO rms  coefficients
+-                             0.811    1.467  [-5.63]
+phi                           0.911    1.026  [-5.75 -2.53]
+even                          0.890    1.141  [-5.72  1.79]
+even,4|n                      0.894    1.165  [-5.71  1.47  0.62]
+3|n                           0.830    1.440  [-5.65  0.95]
+even,4|n,3|n                  0.914    1.073  [-5.73  1.45  0.65  0.96]
+n mod 8=4                     0.858    1.279  [-5.75  2.05]
+sigma                         0.913    1.020  [-5.72  3.43]
+tau                           0.906    1.062  [-6.08  2.07]
+gpf                           0.862    1.296  [-5.01 -0.9 ]
+even,4|n,3|n + phi            0.918    1.089  [-5.74 -0.15  0.75  0.11 -2.24]
+even + phi                    0.911    1.053  [-5.75  0.19 -2.32]
+sigma + phi                   0.913    1.049  [-5.73  2.28 -0.88]
+permutation p of phi given log n + nothing (shuffled inside its classes): 0.0002
+permutation p of phi given log n + ['even'] (shuffled inside its classes): 0.0060
+permutation p of phi given log n + ['even,4|n,3|n'] (shuffled inside its classes): 0.2080
+
+## own estimates: 94 orders 7..100
+model (with log n)               R2  LOO rms  coefficients
+-                             0.891    1.489  [-6.24]
+phi                           0.920    1.287  [-6.28 -1.9 ]
+even                          0.914    1.331  [-6.26  1.35]
+even,4|n                      0.919    1.311  [-6.25  0.93  0.83]
+3|n                           0.896    1.470  [-6.25  0.66]
+even,4|n,3|n                  0.924    1.281  [-6.26  0.95  0.81  0.68]
+n mod 8=4                     0.923    1.255  [-6.28  2.36]
+sigma                         0.920    1.294  [-6.28  2.46]
+tau                           0.916    1.326  [-6.5   1.33]
+gpf                           0.900    1.438  [-5.97 -0.44]
+even,4|n,3|n + phi            0.925    1.288  [-6.27  0.05  0.84  0.18 -1.29]
+even + phi                    0.920    1.298  [-6.28  0.24 -1.64]
+sigma + phi                   0.920    1.301  [-6.28  0.85 -1.27]
+permutation p of phi given log n + nothing (shuffled inside its classes): 0.0002
+permutation p of phi given log n + ['even'] (shuffled inside its classes): 0.0134
+permutation p of phi given log n + ['even,4|n,3|n'] (shuffled inside its classes): 0.3437
+
+## own estimates, no quadratic orders: 91 orders 7..100
+model (with log n)               R2  LOO rms  coefficients
+-                             0.870    1.493  [-6.11]
+phi                           0.903    1.306  [-6.24 -1.85]
+even                          0.897    1.345  [-6.23  1.33]
+even,4|n                      0.903    1.321  [-6.24  0.88  0.89]
+3|n                           0.876    1.478  [-6.12  0.64]
+even,4|n,3|n                  0.909    1.294  [-6.25  0.9   0.89  0.67]
+n mod 8=4                     0.907    1.267  [-6.22  2.39]
+sigma                         0.903    1.310  [-6.24  2.41]
+tau                           0.898    1.339  [-6.43  1.3 ]
+gpf                           0.881    1.445  [-5.88 -0.43]
+even,4|n,3|n + phi            0.909    1.304  [-6.26  0.15  0.9   0.25 -1.09]
+even + phi                    0.903    1.317  [-6.25  0.27 -1.57]
+sigma + phi                   0.903    1.320  [-6.25  1.03 -1.09]
+permutation p of phi given log n + nothing (shuffled inside its classes): 0.0002
+permutation p of phi given log n + ['even'] (shuffled inside its classes): 0.0182
+permutation p of phi given log n + ['even,4|n,3|n'] (shuffled inside its classes): 0.4309
+
+## own estimates, odd: 47 orders 7..99
+model (with log n)               R2  LOO rms  coefficients
+-                             0.912    1.308  [-5.94]
+phi                           0.915    1.309  [-5.95 -1.19]
+even                          0.912    1.308  [-5.94  0.  ]
+even,4|n                      0.912    1.308  [-5.94  0.    0.  ]
+3|n                           0.917    1.290  [-5.95  0.67]
+even,4|n,3|n                  0.917    1.290  [-5.95  0.    0.    0.67]
+n mod 8=4                     0.912    1.308  [-5.94  0.  ]
+sigma                         0.914    1.319  [-5.95  1.24]
+tau                           0.913    1.326  [-6.02  0.49]
+gpf                           0.912    1.335  [-5.88 -0.1 ]
+even,4|n,3|n + phi            0.917    1.318  [-5.95  0.    0.    0.86  0.49]
+even + phi                    0.915    1.309  [-5.95  0.   -1.19]
+sigma + phi                   0.919    1.304  [ -5.96 -10.2   -9.34]
+permutation p of phi given log n + nothing (shuffled inside its classes): 0.1820
+permutation p of phi given log n + ['even'] (shuffled inside its classes): 0.1878
+permutation p of phi given log n + ['even,4|n,3|n'] (shuffled inside its classes): 0.7970
+
+## own estimates, even: 47 orders 8..100
+model (with log n)               R2  LOO rms  coefficients
+-                             0.919    1.337  [-6.6]
+phi                           0.928    1.282  [-6.64 -2.19]
+even                          0.919    1.337  [-6.6   6.84]
+even,4|n                      0.927    1.300  [-6.59  6.61  0.82]
+3|n                           0.925    1.317  [-6.61  0.73]
+even,4|n,3|n                  0.932    1.282  [-6.6   6.53  0.8   0.7 ]
+n mod 8=4                     0.952    1.040  [-6.65  1.88]
+sigma                         0.929    1.277  [-6.63  2.58]
+tau                           0.929    1.284  [-6.88  1.31]
+gpf                           0.921    1.354  [-6.46 -0.24]
+even,4|n,3|n + phi            0.938    1.249  [-6.64  5.08  0.88 -0.74 -3.78]
+even + phi                    0.928    1.282  [-6.64  5.91 -2.19]
+sigma + phi                   0.930    1.301  [-6.64  1.78 -0.87]
+permutation p of phi given log n + nothing (shuffled inside its classes): 0.0216
+permutation p of phi given log n + ['even'] (shuffled inside its classes): 0.0180
+permutation p of phi given log n + ['even,4|n,3|n'] (shuffled inside its classes): 0.0492
+
+## train on n <= 44, predict 45..100 (own estimates): rms error of log gap
+-                            rms 1.756  mean -0.964  sd 1.467
+phi                          rms 1.666  mean -0.874  sd 1.418
+even                         rms 1.668  mean -0.865  sd 1.426
+even,4|n,3|n                 rms 1.631  mean -0.868  sd 1.381
+n mod 8=4                    rms 1.471  mean -0.819  sd 1.222
+sigma                        rms 1.707  mean -0.914  sd 1.442
+tau                          rms 1.755  mean -0.905  sd 1.504
+gpf                          rms 1.926  mean -1.105  sd 1.578
+
+## primes p and doubles 2p (same phi)
+5 2.09e-01 2.15e-01
+7 4.05e-02 1.50e-02
+11 1.19e-02 1.90e-04
+13 6.04e-03 4.39e-04
+17 5.18e-04 5.05e-06
+19 1.19e-03 4.25e-05
+23 4.09e-04 1.63e-06
+29 3.46e-05 3.84e-07
+31 2.38e-05 5.98e-07
+37 2.26e-06 7.54e-07
+41 3.33e-06 8.23e-08
+43 1.42e-05 6.73e-08
+47 3.51e-06 1.12e-08

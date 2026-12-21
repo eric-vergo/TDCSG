@@ -1,0 +1,35 @@
+n=10 r=1.5436619 tried=112 large=87 classes=1 lastmerge=184 total=184 top: 184
+n=10 r=1.5443619 tried=112 large=87 classes=1 lastmerge=184 total=184 top: 184
+n=10 r=1.5463619 tried=112 large=87 classes=1 lastmerge=184 total=184 top: 184
+n=10 r=1.5533619 tried=112 large=87 classes=1 lastmerge=184 total=184 top: 184
+n=10 r=1.5733619 tried=113 large=88 classes=1 lastmerge=187 total=187 top: 187
+n=12 r=1.3768472 tried=97 large=0 classes=0 lastmerge=0 total=0 top:
+n=12 r=1.3775472 tried=97 large=0 classes=0 lastmerge=0 total=0 top:
+n=12 r=1.3795472 tried=97 large=0 classes=0 lastmerge=0 total=0 top:
+n=12 r=1.3865472 tried=100 large=58 classes=1 lastmerge=128 total=128 top: 128
+n=12 r=1.4065472 tried=100 large=58 classes=1 lastmerge=128 total=128 top: 128
+n=5 r=2.1492611 tried=41 large=10 classes=1 lastmerge=22 total=22 top: 22
+n=5 r=2.1499611 tried=41 large=10 classes=1 lastmerge=22 total=22 top: 22
+n=5 r=2.1519611 tried=41 large=28 classes=1 lastmerge=575 total=575 top: 575
+n=5 r=2.1589611 tried=41 large=28 classes=1 lastmerge=113 total=113 top: 113
+n=5 r=2.1789611 tried=42 large=29 classes=1 lastmerge=62 total=63 top: 63
+n=7 r=1.6238762 tried=200 large=10 classes=1 lastmerge=1456 total=1456 top: 1456
+n=7 r=1.6245762 tried=200 large=10 classes=1 lastmerge=1556 total=1556 top: 1556
+n=7 r=1.6265762 tried=200 large=10 classes=1 lastmerge=1667 total=1667 top: 1667
+n=7 r=1.6335762 tried=200 large=21 classes=1 lastmerge=2944 total=2944 top: 2944
+n=7 r=1.6535762 tried=200 large=60 classes=1 lastmerge=1560 total=1560 top: 1560
+n=8 r=1.7117123 tried=40 large=35 classes=1 lastmerge=82 total=83 top: 83
+n=8 r=1.7124123 tried=40 large=35 classes=1 lastmerge=82 total=83 top: 83
+n=8 r=1.7144123 tried=40 large=35 classes=1 lastmerge=82 total=83 top: 83
+n=8 r=1.7214123 tried=41 large=36 classes=1 lastmerge=84 total=84 top: 84
+n=8 r=1.7414123 tried=44 large=39 classes=1 lastmerge=87 total=87 top: 87
+n=9 r=1.4087820 tried=200 large=0 classes=0 lastmerge=0 total=0 top:
+n=9 r=1.4094820 tried=200 large=1 classes=1 lastmerge=0 total=1 top: 1
+n=9 r=1.4114820 tried=200 large=16 classes=1 lastmerge=568 total=568 top: 568
+n=9 r=1.4184820 tried=200 large=24 classes=1 lastmerge=1397 total=1397 top: 1397
+n=9 r=1.4384820 tried=200 large=71 classes=1 lastmerge=1446 total=1446 top: 1446
+n=12 r=1.3865470 tried=600 large=247 classes=1 lastmerge=11088 total=11088 top: 11088
+n=5 r=2.1589610 tried=600 large=269 classes=1 lastmerge=3918 total=3918 top: 3918
+n=7 r=1.6335760 tried=600 large=148 classes=1 lastmerge=139148 total=139148 top: 139148
+n=8 r=1.7214120 tried=600 large=488 classes=1 lastmerge=2847 total=2847 top: 2847
+n=9 r=1.4184820 tried=600 large=101 classes=1 lastmerge=52578 total=52578 top: 52578

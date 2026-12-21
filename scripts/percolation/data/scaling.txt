@@ -1,0 +1,271 @@
+n=5 phi=4 rstar=2.148961142 planes: 2
+delta 5.7448e-02 size 380 capped 0 diam 42.19 logprod 3.742
+delta 4.0622e-02 size 438 capped 0 diam 44.09 logprod 3.786
+delta 2.8724e-02 size 1223 capped 0 diam 84.38 logprod 4.435
+delta 2.0311e-02 size 1465 capped 0 diam 97.42 logprod 4.579
+delta 1.4362e-02 size 4239 capped 0 diam 186.78 logprod 5.230
+delta 1.0155e-02 size 4987 capped 0 diam 186.78 logprod 5.230
+delta 7.1810e-03 size 14567 capped 0 diam 367.39 logprod 5.906
+delta 5.0777e-03 size 18002 capped 0 diam 421.90 logprod 6.045
+delta 3.5905e-03 size 50276 capped 0 diam 799.25 logprod 6.684
+delta 2.5389e-03 size 65154 capped 0 diam 800.20 logprod 6.685
+delta 1.7953e-03 size 122942 capped 0 diam 1524.88 logprod 7.330
+delta 1.2694e-03 size 235988 capped 0 diam 1790.25 logprod 7.490
+delta 8.9763e-04 size 383281 capped 0 diam 2467.38 logprod 7.811
+delta 6.3472e-04 size 775432 capped 0 diam 3393.73 logprod 8.130
+delta 4.4881e-04 size 878892 capped 0 diam 3393.73 logprod 8.130
+delta 3.1736e-04 size 1033891 capped 0 diam 4196.06 logprod 8.342
+delta 2.2441e-04 size 892364 capped 68 diam 3393.73 logprod 8.130
+n=7 phi=6 rstar=1.623576100 planes: 2 3
+delta 3.1179e-02 size 38 capped 0 diam 4.71 12.81 logprod 4.100
+delta 2.2047e-02 size 158 capped 0 diam 6.39 24.07 logprod 5.036
+delta 1.5589e-02 size 190 capped 0 diam 6.39 24.07 logprod 5.036
+delta 1.1023e-02 size 238 capped 0 diam 12.33 26.53 logprod 5.790
+delta 7.7947e-03 size 832 capped 0 diam 16.93 43.16 logprod 6.594
+delta 5.5117e-03 size 977 capped 0 diam 16.93 43.16 logprod 6.594
+delta 3.8974e-03 size 1460 capped 0 diam 22.66 48.94 logprod 7.011
+delta 2.7558e-03 size 3013 capped 0 diam 27.53 82.27 logprod 7.725
+delta 1.9487e-03 size 7543 capped 0 diam 27.78 98.13 logprod 7.911
+delta 1.3779e-03 size 7976 capped 0 diam 27.78 98.13 logprod 7.911
+delta 9.7434e-04 size 25609 capped 0 diam 44.75 163.34 logprod 8.897
+delta 6.8896e-04 size 27630 capped 0 diam 45.74 163.34 logprod 8.919
+delta 4.8717e-04 size 47847 capped 0 diam 61.35 186.36 logprod 9.344
+delta 3.4448e-04 size 49719 capped 0 diam 61.35 186.36 logprod 9.344
+delta 2.4358e-04 size 148545 capped 0 diam 74.26 358.22 logprod 10.189
+delta 1.7224e-04 size 254771 capped 0 diam 74.26 358.22 logprod 10.189
+delta 1.2179e-04 size 264563 capped 0 diam 95.84 416.51 logprod 10.595
+delta 8.6120e-05 size 907717 capped 0 diam 121.10 585.41 logprod 11.169
+delta 6.0896e-05 size 1052515 capped 0 diam 121.10 585.41 logprod 11.169
+delta 4.3060e-05 size 1607918 capped 0 diam 161.65 666.50 logprod 11.587
+delta 3.0448e-05 size 1686580 capped 0 diam 161.65 666.50 logprod 11.587
+delta 2.1530e-05 size 1771846 capped 0 diam 161.65 666.50 logprod 11.587
+delta 1.5224e-05 size 1781618 capped 71 diam 161.65 666.50 logprod 11.587
+n=8 phi=4 rstar=1.711412337 planes: 3
+delta 3.5571e-02 size 1258 capped 0 diam 56.28 logprod 4.030
+delta 2.5152e-02 size 1368 capped 0 diam 57.99 logprod 4.060
+delta 1.7785e-02 size 2414 capped 0 diam 113.57 logprod 4.732
+delta 1.2576e-02 size 7212 capped 0 diam 138.30 logprod 4.929
+delta 8.8927e-03 size 7671 capped 0 diam 168.15 logprod 5.125
+delta 6.2881e-03 size 35215 capped 0 diam 338.00 logprod 5.823
+delta 4.4463e-03 size 39374 capped 0 diam 339.71 logprod 5.828
+delta 3.1440e-03 size 69409 capped 0 diam 673.58 logprod 6.513
+delta 2.2232e-03 size 210971 capped 0 diam 817.71 logprod 6.707
+delta 1.5720e-03 size 220701 capped 0 diam 984.15 logprod 6.892
+delta 1.1116e-03 size 372754 capped 0 diam 1155.71 logprod 7.052
+delta 7.8601e-04 size 1138610 capped 0 diam 1971.71 logprod 7.587
+delta 5.5579e-04 size 1246021 capped 0 diam 2377.65 logprod 7.774
+delta 3.9300e-04 size 1307702 capped 19 diam 2782.59 logprod 7.931
+n=9 phi=6 rstar=1.408481876 planes: 2 4
+delta 2.0424e-02 size 45 capped 0 diam 3.70 7.64 logprod 3.342
+delta 1.4442e-02 size 62 capped 0 diam 4.91 14.64 logprod 4.275
+delta 1.0212e-02 size 74 capped 0 diam 4.91 14.82 logprod 4.288
+delta 7.2210e-03 size 160 capped 0 diam 9.26 20.37 logprod 5.239
+delta 5.1060e-03 size 174 capped 0 diam 9.26 23.33 logprod 5.375
+delta 3.6105e-03 size 287 capped 0 diam 13.26 30.17 logprod 5.992
+delta 2.5530e-03 size 289 capped 0 diam 13.47 30.17 logprod 6.007
+delta 1.8053e-03 size 362 capped 0 diam 13.47 30.17 logprod 6.007
+delta 1.2765e-03 size 655 capped 0 diam 24.10 52.69 logprod 7.147
+delta 9.0263e-04 size 671 capped 0 diam 24.10 52.69 logprod 7.147
+delta 6.3825e-04 size 2382 capped 0 diam 29.51 90.78 logprod 7.893
+delta 4.5131e-04 size 2763 capped 0 diam 37.36 91.31 logprod 8.135
+delta 3.1913e-04 size 5620 capped 0 diam 43.19 107.40 logprod 8.442
+delta 2.2566e-04 size 7424 capped 0 diam 45.37 129.87 logprod 8.681
+delta 1.5956e-04 size 12456 capped 0 diam 77.59 200.26 logprod 9.651
+delta 1.1283e-04 size 19891 capped 0 diam 104.74 260.94 logprod 10.216
+delta 7.9782e-05 size 20055 capped 0 diam 111.31 260.94 logprod 10.277
+delta 5.6414e-05 size 55829 capped 0 diam 111.31 408.63 logprod 10.725
+delta 3.9891e-05 size 88140 capped 0 diam 114.83 408.63 logprod 10.756
+delta 2.8207e-05 size 123839 capped 0 diam 168.74 499.07 logprod 11.341
+delta 1.9945e-05 size 174202 capped 0 diam 197.67 576.21 logprod 11.643
+delta 1.4104e-05 size 338458 capped 0 diam 339.50 856.88 logprod 12.581
+delta 9.9727e-06 size 895107 capped 0 diam 339.50 974.14 logprod 12.709
+delta 7.0518e-06 size 1154292 capped 0 diam 388.80 974.14 logprod 12.845
+delta 4.9864e-06 size 1736017 capped 0 diam 618.31 1160.57 logprod 13.484
+delta 3.5259e-06 size 1940899 capped 0 diam 709.99 1160.57 logprod 13.622
+n=10 phi=4 rstar=1.543361918 planes: 3
+delta 2.7168e-02 size 1602 capped 0 diam 56.77 logprod 4.039
+delta 1.9211e-02 size 2256 capped 0 diam 59.69 logprod 4.089
+delta 1.3584e-02 size 3044 capped 0 diam 87.46 logprod 4.471
+delta 9.6054e-03 size 10268 capped 0 diam 121.99 logprod 4.804
+delta 6.7920e-03 size 21106 capped 0 diam 220.69 logprod 5.397
+delta 4.8027e-03 size 30432 capped 0 diam 258.69 logprod 5.556
+delta 3.3960e-03 size 46746 capped 0 diam 376.63 logprod 5.931
+delta 2.4013e-03 size 157126 capped 0 diam 519.38 logprod 6.253
+delta 1.6980e-03 size 172776 capped 0 diam 580.69 logprod 6.364
+delta 1.2007e-03 size 467094 capped 0 diam 1101.69 logprod 7.005
+delta 8.4900e-04 size 654594 capped 0 diam 1601.58 logprod 7.379
+delta 6.0034e-04 size 1451612 capped 0 diam 2075.34 logprod 7.638
+delta 4.2450e-04 size 2640364 capped 0 diam 2335.54 logprod 7.756
+delta 3.0017e-04 size 2669024 capped 67 diam 2335.54 logprod 7.756
+n=11 phi=10 rstar=1.290604844 planes: 2 3 4 5
+delta 1.4530e-02 size 24 capped 0 diam 2.41 9.03 3.53 7.03 logprod 6.289
+delta 1.0274e-02 size 30 capped 0 diam 2.41 9.03 3.53 7.03 logprod 6.289
+delta 7.2651e-03 size 44 capped 0 diam 2.92 14.19 6.36 8.95 logprod 7.766
+delta 5.1372e-03 size 96 capped 0 diam 3.88 14.19 7.31 14.06 logprod 8.640
+delta 3.6326e-03 size 146 capped 0 diam 4.60 14.19 9.00 17.67 logprod 9.249
+delta 2.5686e-03 size 194 capped 0 diam 5.10 15.18 10.58 17.67 logprod 9.579
+delta 1.8163e-03 size 302 capped 0 diam 7.27 20.58 10.58 19.01 logprod 10.312
+delta 1.2843e-03 size 412 capped 0 diam 7.27 22.09 15.15 19.01 logprod 10.742
+delta 9.0814e-04 size 520 capped 0 diam 7.27 22.09 15.15 19.01 logprod 10.742
+delta 6.4215e-04 size 634 capped 0 diam 10.16 22.14 18.52 20.24 logprod 11.342
+delta 4.5407e-04 size 1752 capped 0 diam 11.98 22.55 18.52 21.07 logprod 11.566
+delta 3.2108e-04 size 1805 capped 0 diam 12.87 22.88 18.71 21.07 logprod 11.662
+delta 2.2704e-04 size 2852 capped 0 diam 15.85 22.95 20.62 21.22 logprod 11.978
+delta 1.6054e-04 size 3565 capped 0 diam 19.52 28.74 20.62 23.21 logprod 12.500
+delta 1.1352e-04 size 6423 capped 0 diam 25.38 33.87 26.16 26.10 logprod 13.283
+delta 8.0269e-05 size 8407 capped 0 diam 27.57 38.58 26.16 28.81 logprod 13.595
+delta 5.6759e-05 size 10955 capped 0 diam 28.22 38.58 34.77 28.81 logprod 13.902
+delta 4.0135e-05 size 11333 capped 0 diam 28.39 43.09 34.77 28.96 logprod 14.024
+delta 2.8379e-05 size 15258 capped 0 diam 33.92 45.51 36.99 31.19 logprod 14.393
+delta 2.0067e-05 size 20637 capped 0 diam 37.16 49.34 39.88 31.40 logprod 14.647
+delta 1.4190e-05 size 32726 capped 0 diam 37.16 59.09 58.71 38.18 logprod 15.409
+delta 1.0034e-05 size 72659 capped 0 diam 43.99 73.18 58.76 41.33 logprod 15.872
+delta 7.0948e-06 size 105836 capped 0 diam 50.13 79.14 58.76 45.05 logprod 16.167
+delta 5.0168e-06 size 215384 capped 0 diam 53.12 79.96 72.81 51.42 logprod 16.582
+delta 3.5474e-06 size 420686 capped 0 diam 60.12 95.72 73.88 61.81 logprod 17.084
+delta 2.5084e-06 size 434264 capped 0 diam 60.12 95.72 73.88 63.12 logprod 17.105
+n=12 phi=4 rstar=1.376547214 planes: 5
+delta 1.8827e-02 size 492 capped 0 diam 49.25 logprod 3.897
+delta 1.3313e-02 size 858 capped 0 diam 68.64 logprod 4.229
+delta 9.4137e-03 size 2106 capped 0 diam 69.64 logprod 4.243
+delta 6.6565e-03 size 2850 capped 0 diam 129.95 logprod 4.867
+delta 4.7068e-03 size 4474 capped 0 diam 191.26 logprod 5.254
+delta 3.3282e-03 size 15524 capped 0 diam 263.64 logprod 5.575
+delta 2.3534e-03 size 19340 capped 0 diam 263.64 logprod 5.575
+delta 1.6641e-03 size 29146 capped 0 diam 491.95 logprod 6.198
+delta 1.1767e-03 size 40820 capped 0 diam 721.27 logprod 6.581
+delta 8.3206e-04 size 168138 capped 0 diam 987.63 logprod 6.895
+delta 5.8836e-04 size 175988 capped 0 diam 987.63 logprod 6.895
+delta 4.1603e-04 size 263212 capped 0 diam 1842.95 logprod 7.519
+delta 2.9418e-04 size 368086 capped 0 diam 2699.27 logprod 7.901
+delta 2.0801e-04 size 642500 capped 0 diam 3688.63 logprod 8.213
+delta 1.4709e-04 size 1561804 capped 0 diam 3689.63 logprod 8.213
+delta 1.0401e-04 size 1600700 capped 30 diam 3689.63 logprod 8.213
+n=13 phi=12 rstar=1.214368121 planes: 2 3 4 5 6
+delta 1.0718e-02 size 32 capped 0 diam 1.76 8.30 4.82 3.34 4.71 logprod 7.009
+delta 7.5791e-03 size 32 capped 0 diam 1.78 8.30 5.31 4.68 4.99 logprod 7.515
+delta 5.3592e-03 size 44 capped 0 diam 1.81 8.44 5.31 5.29 7.76 logprod 8.111
+delta 3.7895e-03 size 44 capped 0 diam 1.81 8.44 5.31 5.29 7.76 logprod 8.111
+delta 2.6796e-03 size 134 capped 0 diam 2.95 10.88 12.10 6.86 16.43 logprod 10.688
+delta 1.8948e-03 size 146 capped 0 diam 2.95 10.88 12.10 7.92 16.43 logprod 10.831
+delta 1.3398e-03 size 172 capped 0 diam 2.95 10.88 12.10 7.92 16.43 logprod 10.831
+delta 9.4738e-04 size 420 capped 0 diam 4.11 12.25 18.63 9.12 24.50 logprod 12.253
+delta 6.6990e-04 size 420 capped 0 diam 4.11 12.25 18.63 9.12 24.50 logprod 12.253
+delta 4.7369e-04 size 420 capped 0 diam 4.11 12.25 18.63 9.12 24.50 logprod 12.253
+delta 3.3495e-04 size 460 capped 0 diam 4.11 12.25 18.63 9.12 24.50 logprod 12.253
+delta 2.3685e-04 size 500 capped 0 diam 4.11 12.25 18.63 9.12 24.50 logprod 12.253
+delta 1.6748e-04 size 500 capped 0 diam 4.11 12.25 18.63 9.12 24.50 logprod 12.253
+delta 1.1842e-04 size 582 capped 0 diam 5.01 12.40 18.63 9.12 24.50 logprod 12.464
+delta 8.3738e-05 size 1124 capped 0 diam 8.13 16.11 24.08 11.81 36.62 logprod 14.126
+delta 5.9211e-05 size 1124 capped 0 diam 8.13 16.11 24.08 11.81 36.62 logprod 14.126
+delta 4.1869e-05 size 1124 capped 0 diam 8.13 16.11 24.08 11.81 36.62 logprod 14.126
+delta 2.9606e-05 size 1124 capped 0 diam 8.13 16.11 24.08 11.81 36.62 logprod 14.126
+delta 2.0934e-05 size 1666 capped 0 diam 8.13 17.17 28.64 15.03 36.62 logprod 14.604
+delta 1.4803e-05 size 1666 capped 0 diam 8.13 17.17 28.64 15.03 36.62 logprod 14.604
+delta 1.0467e-05 size 2167 capped 0 diam 11.73 18.01 31.78 16.72 42.18 logprod 15.371
+delta 7.4014e-06 size 3834 capped 0 diam 11.97 21.44 38.42 22.29 45.48 logprod 16.118
+delta 5.2336e-06 size 5419 capped 0 diam 16.56 26.31 48.75 24.19 50.82 logprod 17.078
+delta 3.7007e-06 size 7004 capped 0 diam 21.43 27.43 54.91 26.24 57.83 logprod 17.707
+delta 2.6168e-06 size 8712 capped 0 diam 22.05 28.47 67.30 29.35 57.83 logprod 18.088
+delta 1.8504e-06 size 10880 capped 0 diam 32.72 30.65 67.30 29.35 75.35 logprod 18.821
+n=14 phi=6 rstar=1.196802483 planes: 3 5
+delta 9.8401e-03 size 82 capped 0 diam 8.64 14.78 logprod 4.850
+delta 6.9580e-03 size 278 capped 0 diam 9.72 15.46 logprod 5.012
+delta 4.9201e-03 size 372 capped 0 diam 12.23 19.16 logprod 5.456
+delta 3.4790e-03 size 818 capped 0 diam 20.77 24.07 logprod 6.215
+delta 2.4600e-03 size 1838 capped 0 diam 21.85 42.12 logprod 6.825
+delta 1.7395e-03 size 3076 capped 0 diam 24.59 42.38 logprod 6.949
+delta 1.2300e-03 size 3522 capped 0 diam 28.92 55.59 logprod 7.383
+delta 8.6975e-04 size 11984 capped 0 diam 30.87 83.86 logprod 7.859
+delta 6.1501e-04 size 16052 capped 0 diam 37.42 93.47 logprod 8.160
+delta 4.3488e-04 size 18120 capped 0 diam 37.94 93.67 logprod 8.176
+delta 3.0750e-04 size 38384 capped 0 diam 54.12 119.47 logprod 8.774
+delta 2.1744e-04 size 79328 capped 0 diam 54.80 119.47 logprod 8.787
+delta 1.5375e-04 size 105324 capped 0 diam 54.80 120.05 logprod 8.792
+delta 1.0872e-04 size 107476 capped 0 diam 54.80 120.05 logprod 8.792
+delta 7.6876e-05 size 111624 capped 0 diam 54.80 120.05 logprod 8.792
+delta 5.4360e-05 size 218764 capped 0 diam 80.34 189.74 logprod 9.632
+delta 3.8438e-05 size 225362 capped 0 diam 83.59 189.80 logprod 9.672
+delta 2.7180e-05 size 339434 capped 0 diam 112.35 231.24 logprod 10.165
+delta 1.9219e-05 size 342812 capped 0 diam 112.35 231.24 logprod 10.165
+delta 1.3590e-05 size 461062 capped 0 diam 128.58 301.52 logprod 10.565
+delta 9.6095e-06 size 917938 capped 0 diam 171.31 346.34 logprod 10.991
+delta 6.7949e-06 size 2075248 capped 0 diam 186.72 346.34 logprod 11.077
+delta 4.8047e-06 size 2075932 capped 0 diam 186.72 346.34 logprod 11.077
+delta 3.3975e-06 size 2077848 capped 0 diam 186.72 346.34 logprod 11.077
+delta 2.4024e-06 size 2080534 capped 0 diam 200.09 402.22 logprod 11.296
+delta 1.6987e-06 size 2198880 capped 0 diam 200.09 402.22 logprod 11.296
+n=15 phi=8 rstar=1.163277542 planes: 2 4 7
+delta 8.1639e-03 size 20 capped 0 diam 1.58 9.31 6.70 logprod 4.592
+delta 5.7727e-03 size 36 capped 0 diam 2.29 9.31 10.08 logprod 5.372
+delta 4.0819e-03 size 36 capped 0 diam 2.29 9.31 10.08 logprod 5.372
+delta 2.8864e-03 size 140 capped 0 diam 4.24 11.57 13.41 logprod 6.487
+delta 2.0410e-03 size 180 capped 0 diam 4.27 14.27 13.41 logprod 6.706
+delta 1.4432e-03 size 210 capped 0 diam 4.27 14.59 13.47 logprod 6.733
+delta 1.0205e-03 size 302 capped 0 diam 4.96 16.29 18.37 logprod 7.302
+delta 7.2159e-04 size 524 capped 0 diam 6.30 18.04 26.54 logprod 8.011
+delta 5.1024e-04 size 658 capped 0 diam 7.05 18.15 26.54 logprod 8.130
+delta 3.6080e-04 size 664 capped 0 diam 7.05 18.15 27.04 logprod 8.149
+delta 2.5512e-04 size 1058 capped 0 diam 8.33 20.54 37.51 logprod 8.767
+delta 1.8040e-04 size 1060 capped 0 diam 8.33 20.54 37.56 logprod 8.768
+delta 1.2756e-04 size 1362 capped 0 diam 8.33 22.01 37.56 logprod 8.838
+delta 9.0199e-05 size 2564 capped 0 diam 15.84 27.38 37.56 logprod 9.699
+delta 6.3780e-05 size 3480 capped 0 diam 15.84 29.24 51.53 logprod 10.081
+delta 4.5099e-05 size 7408 capped 0 diam 19.92 34.30 54.78 logprod 10.530
+delta 3.1890e-05 size 7812 capped 0 diam 19.92 34.30 54.78 logprod 10.530
+delta 2.2550e-05 size 17514 capped 0 diam 24.21 34.30 85.99 logprod 11.176
+delta 1.5945e-05 size 19812 capped 0 diam 24.21 34.86 86.94 logprod 11.203
+delta 1.1275e-05 size 54996 capped 0 diam 30.05 46.39 150.32 logprod 12.253
+delta 7.9725e-06 size 94000 capped 0 diam 30.22 46.39 157.32 logprod 12.304
+delta 5.6374e-06 size 175104 capped 0 diam 38.78 58.35 250.71 logprod 13.249
+delta 3.9863e-06 size 337910 capped 0 diam 53.87 70.67 289.38 logprod 13.912
+delta 2.8187e-06 size 2571696 capped 0 diam 66.62 100.62 1066.77 logprod 15.783
+delta 1.9931e-06 size 2473012 capped 38 diam 67.29 130.04 441.67 logprod 15.167
+n=16 phi=8 rstar=1.148471890 planes: 3 5 7
+delta 7.4236e-03 size 52 capped 0 diam 6.60 13.72 4.87 logprod 6.089
+delta 5.2493e-03 size 88 capped 0 diam 11.18 24.56 5.48 logprod 7.316
+delta 3.7118e-03 size 126 capped 0 diam 12.59 27.06 5.48 logprod 7.532
+delta 2.6246e-03 size 522 capped 0 diam 25.31 55.95 5.48 logprod 8.957
+delta 1.8559e-03 size 570 capped 0 diam 25.66 56.66 5.48 logprod 8.983
+delta 1.3123e-03 size 628 capped 0 diam 28.47 62.63 5.48 logprod 9.188
+delta 9.2795e-04 size 664 capped 0 diam 28.47 62.63 5.84 logprod 9.251
+delta 6.5616e-04 size 744 capped 0 diam 32.07 70.82 5.84 logprod 9.493
+delta 4.6397e-04 size 1962 capped 0 diam 38.70 156.84 9.29 logprod 10.940
+delta 3.2808e-04 size 3330 capped 0 diam 39.20 213.27 9.29 logprod 11.260
+delta 2.3199e-04 size 6594 capped 0 diam 56.69 246.18 9.29 logprod 11.773
+delta 1.6404e-04 size 24537 capped 0 diam 56.79 442.87 9.72 logprod 12.407
+delta 1.1599e-04 size 26347 capped 0 diam 56.79 442.87 9.72 logprod 12.407
+delta 8.2020e-05 size 28395 capped 0 diam 56.79 442.87 9.72 logprod 12.407
+delta 5.7997e-05 size 30235 capped 0 diam 75.52 442.87 11.53 logprod 12.862
+delta 4.1010e-05 size 56794 capped 0 diam 75.52 647.42 15.59 logprod 13.544
+delta 2.8998e-05 size 72887 capped 0 diam 75.52 786.05 15.59 logprod 13.738
+delta 2.0505e-05 size 82945 capped 0 diam 75.52 810.42 17.20 logprod 13.867
+delta 1.4499e-05 size 110966 capped 0 diam 75.52 973.43 17.20 logprod 14.050
+delta 1.0252e-05 size 311281 capped 0 diam 75.52 1506.56 17.20 logprod 14.487
+delta 7.2496e-06 size 454654 capped 0 diam 92.82 1506.56 24.52 logprod 15.048
+delta 5.1262e-06 size 647995 capped 0 diam 123.25 1506.56 29.40 logprod 15.513
+delta 3.6248e-06 size 648702 capped 0 diam 150.93 1506.56 29.40 logprod 15.716
+delta 2.5631e-06 size 747886 capped 0 diam 150.93 1506.56 31.69 logprod 15.790
+delta 1.8124e-06 size 857252 capped 0 diam 150.93 1905.49 31.69 logprod 16.025
+delta 1.2816e-06 size 985492 capped 0 diam 150.93 2031.87 31.69 logprod 16.089
+n=18 phi=6 rstar=1.121510131 planes: 5 7
+delta 6.0755e-03 size 44 capped 0 diam 11.52 6.96 logprod 4.384
+delta 4.2960e-03 size 68 capped 0 diam 15.05 9.94 logprod 5.008
+delta 3.0378e-03 size 146 capped 0 diam 15.05 12.70 logprod 5.253
+delta 2.1480e-03 size 196 capped 0 diam 28.28 13.35 logprod 5.934
+delta 1.5189e-03 size 342 capped 0 diam 29.64 19.05 logprod 6.336
+delta 1.0740e-03 size 710 capped 0 diam 48.81 21.57 logprod 6.959
+delta 7.5944e-04 size 1112 capped 0 diam 50.40 25.51 logprod 7.159
+delta 5.3700e-04 size 2672 capped 0 diam 92.04 28.73 logprod 7.880
+delta 3.7972e-04 size 3066 capped 0 diam 92.04 28.73 logprod 7.880
+delta 2.6850e-04 size 5460 capped 0 diam 133.81 35.95 logprod 8.479
+delta 1.8986e-04 size 9646 capped 0 diam 159.57 44.88 logprod 8.877
+delta 1.3425e-04 size 20032 capped 0 diam 269.26 50.22 logprod 9.512
+delta 9.4930e-05 size 32358 capped 0 diam 269.26 51.51 logprod 9.537
+delta 6.7125e-05 size 45986 capped 0 diam 388.95 60.46 logprod 10.065
+delta 4.7465e-05 size 131430 capped 0 diam 606.53 77.00 logprod 10.752
+delta 3.3563e-05 size 166084 capped 0 diam 635.06 77.00 logprod 10.798
+delta 2.3732e-05 size 291882 capped 0 diam 948.74 98.89 logprod 11.449
+delta 1.6781e-05 size 694970 capped 0 diam 1108.09 115.45 logprod 11.759
+delta 1.1866e-05 size 901040 capped 0 diam 1732.05 122.63 logprod 12.266
+delta 8.3907e-06 size 797806 capped 32 diam 1108.09 115.45 logprod 11.759
