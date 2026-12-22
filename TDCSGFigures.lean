@@ -6,6 +6,7 @@ import TDCSGFigures.Data
 import TDCSGFigures.Style
 import TDCSGFigures.Front
 import TDCSGFigures.Data.Early
+import TDCSGFigures.Data.RunningExamples
 import TDCSGFigures.Compound
 import TDCSGFigures.TwoDisks
 import TDCSGFigures.Parts
