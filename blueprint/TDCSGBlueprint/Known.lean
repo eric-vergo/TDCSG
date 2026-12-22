@@ -35,20 +35,10 @@ htmlSplit := .never
 
 _Four orders are settled. What about the others, and what happens beyond the critical radius?_
 
-The critical radius is known exactly for turns by a fifth, an eighth, a tenth and a twelfth. For the
-other orders we know bounds, computed values, and a few surprises. The sections below can be read in
-any order.
-
-Not everything here is proved, so watch the marks.
-
-* A numbered statement with a Lean panel is proved in Lean. In running text the Lean name is given.
-* _(Proved on paper.)_ There is a written proof, here or behind a link. No computer has checked it.
-* _(Numerical.)_ A computation suggests it. It is not a proof, and we say what it cannot show.
-* _(Known.)_ It is older than this work, and the source is linked.
-* _(Open.)_ Nobody has proved it, as far as we know.
-
-Throughout, $`n` is the order of the turns, both disks have radius $`r` unless we say otherwise, and
-$`r_c(n)` is the critical radius of order $`n`. Words are read from left to right.
+The critical radius $`r_c(n)` for turns of order $`n` is known exactly for $`n=5,8,10,12`. For the others
+there are bounds and computed values. A statement with a Lean panel is proved in Lean,
+_(Proved on paper.)_ is not checked by a computer, _(Numerical.)_ is only suggested by a computation,
+_(Known.)_ is older than this work.
 
 # The map of critical radii
 
@@ -57,13 +47,10 @@ tag := "known-map"
 number := false
 %%%
 
-For $`n=1,2,3,4,6` the group is finite at every radius ({bpref "crystallographic"}[]), so there is
-nothing to find. For every other $`n` it is infinite from some radius on
-(Lean: `TDCSG.CriticalRadius.infiniteRadii_nonempty_iff`; known from the 2023 paper linked below and
-from Jinny Wu's [thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948)).
-It is then already infinite at the critical radius itself
-({bpref "matching_order_attainment"}[]). So there is one number to find for $`n=5` and for each
-$`n\ge7`.
+For $`n=1,2,3,4,6` the group is finite at every radius ({bpref "crystallographic"}[]). For every other
+$`n` it is infinite from the critical radius on ({bpref "matching_order_attainment"}[]).
+That such radii exist is in the 2023 paper below and in Jinny Wu's
+[thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948). _(Known.)_
 
 :::table +header
 *
@@ -108,35 +95,18 @@ $`n\ge7`.
   * $`r_c(12)=\sqrt{40-22\sqrt3}\approx1.376547`
 :::
 
-*The last column* is proved in Lean. The exact values are {bpref "critical_radius_five"}[] and
-{bpref "other_exact"}[]. The four numbers themselves are older than this work: they go back to R. A.
-Hearn and to the forum member benpuzzles, and they are in the 2023 paper
-({ref "chord"}[Chapters 2] and {ref "infinite-orbits"}[6] have the details). New is the proof that
-they are the critical radii. The bounds for order 7 and the lower bound
-$`g(n)=\sqrt{5-4\cos(2\pi/n)}` have their own sections below.
+*The last column* is proved in Lean ({bpref "critical_radius_five"}[], {bpref "other_exact"}[] and
+below). The exact numbers go back to R. A. Hearn and to the forum member benpuzzles
+({ref "chord"}[Chapters 2] and {ref "infinite-orbits"}[6]); the proof that they are the critical radii is
+new. The lower bound is $`g(n)=\sqrt{5-4\cos(2\pi/n)}`.
 
-*The numerical column* is the table of the paper
+*The numerical column* is from the 2023 paper
 [Two-Disk Compound Symmetry Groups](https://arxiv.org/abs/2302.12950) by R. A. Hearn, W. Kretschmer,
-T. Rokicki, B. Streeter and E. Vergo. _(Known. Numerical.)_ The method is to follow the images of
-points for a very long time, at least $`10^{10}` images for each entry, and to see at which radius
-the count seems to stop ending. The authors expect about five correct decimals, and say that the
-values may be too low. The entries for 8 and 10 are in fact slightly below the exact values. Such a
-table proves nothing in either direction: a long orbit may still end, and a point that was not tried
-may already have an infinite one.
+T. Rokicki, B. Streeter and E. Vergo. _(Known. Numerical.)_ They followed at least $`10^{10}` images of a
+point for each entry and expect about five correct decimals.
 
-*A second computation*, made for this project, used a different search. From each of at least 100
-starting points it grew the set of places, always taking next the place that needs the smallest
-radius, for a million steps, and it went on to ten million steps from the five best. It gives about
-$`1.40848` for $`n=9`, and it agrees with the table to within $`4\cdot10^{-6}` for the orders from
-13 on that were compared. At orders 5, 8, 10 and 12, where the exact value is known, it comes out too
-low, by between $`1.3\cdot10^{-5}` and $`2.5\cdot10^{-4}`. In general its results are neither upper
-nor lower bounds: the search may stop too early, or miss the best region. The method and the data are
-in the {repoFile "notes/percolation.md"}[percolation note]. _(Numerical.)_ Two methods that agree
-are still not a proof.
-
-*What the table suggests.* The critical radius does not simply fall as $`n` grows: 8 lies above 7,
-and 10 and 12 lie above their neighbors. For large $`n` the values come down to $`1`, and they hug
-the curve $`g(n)`. That last part is a theorem, and it has its own section.
+For large $`n` the critical radius comes down to $`1` along the curve $`g(n)`
+({bpref "large_order_lower"}[], {bpref "large_order_upper"}[]).
 
 # One word, repeated for ever
 
@@ -148,21 +118,13 @@ number := false
 -- Until it exists the figure "exchanged-intervals" of Chapter 2 shows the same exchange.
 %%%
 
-An infinite group has infinitely many rearrangements. Does it contain a single one that already
-gives infinitely many when it is repeated? Take a word and play it again and again. If after some
-number of rounds every point of the plane is home, the rearrangement has _finite order_, and the
-smallest such number of rounds is its order. If this never happens, it has _infinite order_.
+A rearrangement has _infinite order_ if no number of repetitions brings every point home. Does every
+infinite two-disk group contain an element of infinite order? The 2023 paper asks this. Some infinite groups
+of box exchanges have none
+([Y. Cornulier and O. Lacourte](https://arxiv.org/abs/2209.02300)). For fifths the answer is yes.
 
-This does not follow from the group being infinite. There are infinite groups, generated by finitely
-many elements, in which every element has finite order; some of them even consist of exchanges of
-boxes in three-dimensional space ([Y. Cornulier and O. Lacourte](https://arxiv.org/abs/2209.02300)).
-The 2023 paper asks whether every infinite two-disk group has an element of infinite order.
-
-For fifths the answer is yes.
-
-*Reason.* On the chord of {ref "chord"}[Chapter 2] three words did the work, one for each piece. It
-turns out that all three are the same short word, $`ab^{-1}`, repeated 7, 7 or 9 times. Repeating
-one word is therefore enough to carry a point of the chord round the circle for ever.
+*Reason.* On the chord of {ref "chord"}[Chapter 2] three words did the work, one for each piece. On its
+piece, each acts like $`ab^{-1}` repeated 7, 7 or 9 times.
 
 :::theorem "infinite_order_five" (lean := "TDCSG.InfiniteOrder.Statements.orderOf_five, TDCSG.InfiniteOrder.Statements.infinite_five_iff, TDCSG.InfiniteOrder.Statements.exists_five_iff") (uses := "critical_radius_five, exchange_lemma")
 At the critical radius $`\sqrt{3+\varphi}` the elements $`ab^{-1}` and $`ab^2` of $`GG_5` have
@@ -170,10 +132,8 @@ infinite order. For every real $`r`, the group $`GG_5(r)` is infinite if and onl
 element of infinite order, and this happens exactly for $`r\ge\sqrt{3+\varphi}`.
 :::
 
-_(The case of_ $`ab^{-1}` _is known: the 2023 paper.)_ That paper says, just before its Theorem 2,
-that at order 5 and this radius the single generator $`ab^{-1}` behaves in the same way, and that
-the proof is omitted for space. So the statement is theirs. The proofs below and in Lean were made
-for this project, as was the extension to all larger radii.
+_(The case of_ $`ab^{-1}` _at this radius is known: the 2023 paper, which omits the proof.)_ Our proof is
+new, and so are the elements of infinite order at all larger radii.
 
 :::proof "infinite_order_five" (uses := "power_words")
 The case of $`ab^{-1}` at $`\sqrt{3+\varphi}` is {bpref "power_words"}[]. For $`r<\sqrt{3+\varphi}`
@@ -197,15 +157,11 @@ the range, both cases are followed. The tables are too long to print. They are i
 {repoFile "notes/proofs/infinite-order.md"}[written account] lists the words.
 :::
 
-The next two statements give the argument for $`ab^{-1}` in full. The first says when repeating one
-element cannot end.
-
-*Reason.* Walk on a line. Left of $`0` step right by $`1`; right of $`0` step left by $`\lambda`.
-You stay between $`-\lambda` and $`1`, and because $`\lambda` is irrational you never stand twice on
-the same spot. Every step is some number of rounds of $`g`, so $`g` never brings the starting point
-back for good. A few starting points may be exceptions. We allow a _countable_ set of them: a set
-whose members can be written in one list, which may be infinite. The points of an interval are too
-many for any list, so a good starting point always remains.
+*Why repeating one element may never end.* Walk on a line. Left of $`0` step right by $`1`; right of
+$`0` step left by an irrational $`\lambda`. You stay between $`-\lambda` and $`1` and never stand twice on
+the same spot. If every step is some number of repetitions of $`g`, then $`g` has infinite order. A few
+starting points may fail. A _countable_ set of them, one that fits in a single list, does no harm: an
+interval has more points.
 
 :::lemma_ "exchange_lemma" (lean := "TDCSG.orderOf_eq_zero_of_exchange") (uses := "disk_rotation")
 Let $`g` be a permutation of the plane, let $`p` and $`V\ne0` be complex numbers, and let
@@ -229,14 +185,12 @@ $`p+u_0V` has infinitely many images under the powers of $`g`. If $`g^m` were th
 $`m\ge1`, there would be at most $`m` images.
 :::
 
-Now use the chord. As in {ref "chord"}[Chapter 2] let $`\zeta=\exp(2\pi i/5)` and
-$`E=\zeta-\zeta^2`, so that $`|E|^2=3-\varphi` and the chord runs from $`-E` to $`E`. It is
-convenient to measure from the end $`-E`: the point with parameter $`s` is $`(s-1)E`, for
-$`0\le s\le2`. The two cuts are then at $`s=2-\varphi` and $`s=4-2\varphi`.
+On the chord let $`\zeta=\exp(2\pi i/5)` and $`E=\zeta-\zeta^2`. Its point with
+parameter $`s` is $`(s-1)E`, for $`0\le s\le2`, and the two cuts are at $`s=2-\varphi` and
+$`s=4-2\varphi`.
 
-*Reason.* Spell the three words with $`a` and $`b^{-1}` only, using that five turns undo themselves.
-Then compare with $`ab^{-1}ab^{-1}\ldots`. The long word contains some extra letters. Each extra
-letter meets the point while it is outside that letter's disk, so it does nothing.
+*Reason.* Spell the three words with $`a` and $`b^{-1}` only and compare them with
+$`ab^{-1}ab^{-1}\ldots`. Each extra letter finds the point outside its disk.
 
 :::lemma_ "power_words" (uses := "word_action, exchange_lemma")
 Let $`r=\sqrt{3+\varphi}` and $`g=ab^{-1}`. In the interiors of the three pieces of the chord, the
@@ -245,8 +199,7 @@ $`2\varphi-2` to $`s` when $`0<s<4-2\varphi` and $`s\ne2-\varphi`, and $`g^9` su
 $`4-2\varphi` from $`s` when $`4-2\varphi<s<2`. Hence $`ab^{-1}` has infinite order.
 :::
 
-_(Proved on paper.)_ The conclusion, that $`ab^{-1}` has infinite order, is also proved in Lean, as
-part of {bpref "infinite_order_five"}[].
+_(Proved on paper.)_ The last sentence is also in Lean, in {bpref "infinite_order_five"}[].
 
 ::::proof "power_words"
 Since $`a^5` and $`b^5` are the identity, the three words are
@@ -383,9 +336,7 @@ $`V=(2\varphi-2)E` and with $`\lambda=(4-2\varphi)/(2\varphi-2)=\varphi-1`, whic
 only exception is the point $`s=2-\varphi`.
 ::::
 
-*Other orders.* A turn by a fifth is two turns by a tenth. So the group of order 10 contains the
-group of order 5 with the same radius, and whatever has infinite order in the smaller group has it
-in the larger.
+*Other orders.* A turn by a fifth is two turns by a tenth.
 
 :::theorem "infinite_order_orders" (lean := "TDCSG.InfiniteOrder.Statements.GG_le_of_dvd, TDCSG.InfiniteOrder.Statements.exists_of_dvd, TDCSG.InfiniteOrder.Statements.orderOf_ten, TDCSG.InfiniteOrder.Statements.exists_eight, TDCSG.InfiniteOrder.Statements.exists_ten, TDCSG.InfiniteOrder.Statements.exists_twelve, TDCSG.InfiniteOrder.Statements.exists_of_five_dvd") (uses := "infinite_order_five, exchange_lemma, generated_by_two")
 If $`n\ge1` and $`m` divides $`n`, then $`GG_m(r)` is contained in $`GG_n(r)` for every $`r`. The
@@ -412,17 +363,9 @@ table as for order 5, with exact arithmetic in $`x+y\sqrt2`, $`x+y\varphi` and $
 words are listed in the {repoFile "notes/proofs/infinite-order.md"}[written account].
 :::
 
-The numbers $`1.91`, $`1.72` and $`1.7` are only as good as the words we found. Nothing special is
-known to happen there. The critical radii are smaller: about $`1.711`, $`1.543` and $`1.377`. So at
-the critical radius itself the question is settled for orders 5 and 10, and open for 8 and 12.
-
-For other orders we can do it when the disks are large enough.
-
-*Reason.* We need a word that shifts some points one way and other points the other way. Look at the
-rim of a very large disk from close by. It is almost a straight line. Far inside both disks, a
-suitable word shifts points by any small vector we like. Combine such shifts with a turn that a
-point feels only when it is on the inner side of the rim. The rim then decides which way the point
-is shifted, and this is again the exchange of two intervals.
+*Large disks.* From close by, the rim of a very large disk is almost a straight line. Combine small shifts with a
+turn that acts only on its inner side. Points then move one way inside and the other way outside: two
+intervals are exchanged.
 
 :::theorem "infinite_order_large" (lean := "TDCSG.InfiniteOrder.Statements.exists_radius_iff, TDCSG.InfiniteOrder.Statements.exists_radius_of_gcd") (uses := "exchange_lemma, crystallographic, infinite_order_five")
 Let $`n\ge1`. If $`n` is not $`1,2,3,4` or $`6`, there is a radius $`r_0` such that $`GG_n(r)`
@@ -430,8 +373,6 @@ contains an element of infinite order for every $`r\ge r_0`. If $`n` is one of t
 no radius has such an element. If the greatest common divisor of $`n_1,n_2\ge1` is not $`1,2,3,4` or
 $`6`, the same holds for $`GG_{n_1,n_2}(r,r)` with $`r` large.
 :::
-
-The proof gives no useful value for $`r_0`.
 
 :::proof "infinite_order_large"
 For $`n\in\{1,2,3,4,6\}` all groups are finite ({bpref "crystallographic"}[]). For $`n=5` use
@@ -519,22 +460,6 @@ a power of each of the two turns, so $`GG_d(r)` is contained in $`GG_{n_1,n_2}(r
 of equal orders applies to $`d`.
 :::
 
-*What is not known.* _(Open.)_ For an equal order $`n\ge7` there is a gap between $`r_c(n)` and the
-radii above, where the group is infinite and we know no element of infinite order. A word that works
-at one radius need not work at a larger one, since it then moves other points. In fact $`ab^2` at
-order 5 seems to have finite order at some larger radii. _(Numerical.)_ With starting points
-$`x_0+x_1\zeta+x_2\zeta^2+x_3\zeta^3`, $`|x_j|\le3`, every orbit that was tried closed up within
-$`3\cdot10^7` steps at the radii tested between $`2.65` and $`4`; starting points outside this list
-were not tried.
-
-*A candidate for order 12.* _(Numerical.)_ At the critical radius of order 12 follow the point
-$`-2\zeta+\zeta^3`, $`\zeta=\exp(\pi i/6)`, under $`ab^{-1}`. In exact integer arithmetic it does
-not come home in $`10^9` steps. Look at its returns to the line through this point in the direction
-$`\zeta`. They take $`91` steps, once $`112`, and otherwise one of the values $`361`, $`1265`,
-$`4881`, $`19345,\ldots`. From $`361` on, each value is four times the one before, minus $`179`, and
-it occurs about half as often. Such a pattern suggests that the orbit is infinite. It proves
-nothing, because all the evidence is finite.
-
 # Points that join up
 
 %%%
@@ -545,27 +470,18 @@ number := false
 -- with the radius. No existing figure shows this.
 %%%
 
-The whole question can be asked without any turning. Take the closed disk of radius $`r/2` about
-$`0`. This is the window of {ref "centers"}[Chapter 3], seen from the point. Join two of its points
-$`z` and $`w` when
+The whole question can be asked without any turning. Take the closed disk of radius $`r/2` about $`0`, the
+window of {ref "centers"}[Chapter 3] seen from the point. Join two of its points $`z` and $`w` when
 $$`(z+w)^n=1,`
-that is, when their sum is one of the $`n` corners of the regular $`n`-gon with center $`0` and one
-corner at $`1`. Start at one point, go along the joins as far as you can, and collect all points you
-reach. This collection is the _cluster_ of the starting point.
+that is, when their sum is a corner of the regular $`n`-gon with center $`0` and one corner at $`1`. All
+points that can be reached from a starting point along the joins form its _cluster_.
 
-*The small example.* Take $`n=5`, $`r=2.13` and the point $`0.93`. It is joined to $`1-0.93=0.07`
-and to nothing else, because the other four partners lie outside the disk of radius $`1.065`. The
-point $`0.07` is joined to five points: $`0.93` and four more. Those four have no other partners. So
-the cluster has six points. They are the six centers of {ref "centers"}[Chapter 3], seen from the
-point: a left center $`c` gives $`x-c`, and a right center $`c` gives $`c-x`. In the same way the
-point $`1/5` has a cluster of 131 points.
+*Example.* Take $`n=5`, $`r=2.13` and the point $`0.93`. It is joined only to $`1-0.93=0.07`, and that
+point to four more, which have no other partners. These six points are the six centers of
+{ref "centers"}[Chapter 3].
 
-The clusters decide the question: a point has infinitely many places exactly when its cluster is
-infinite.
-
-*Reason.* A turn of the disk that holds a point does not change the point's distance to the center.
-What changes is how the other disk sees it. Passing from the view of one disk to the view of the
-other is one join.
+*Reason.* A turn only changes how the other disk sees the point. Passing from one view to the other is one
+join.
 
 :::theorem "percolation" (lean := "TDCSG.CriticalRadius.SwitchAdj, TDCSG.CriticalRadius.switchCluster, TDCSG.CriticalRadius.infinite_orbit_physical_iff, TDCSG.CriticalRadius.infinite_GG_iff_exists_infinite_switchCluster") (uses := "group_orbit, matching_order_attainment")
 Let $`n\ge1`, let $`r` be real and $`|x|\le r/2`. The orbit of $`2x-1` under $`GG_n(r)` is infinite
@@ -596,19 +512,14 @@ orbit is. An infinite orbit starts in one of the two disks, and by the half-turn
 left one, whose points are the points $`2x-1` with $`|x|\le r/2`.
 :::
 
-So the critical radius is a threshold of a familiar kind. In a small disk every cluster is finite.
-As the disk grows, more points find partners, and at $`r=r_c(n)` the first infinite cluster appears.
-In physics the sudden appearance of an infinite connected cluster is called _percolation_, and we
-borrow the word. Usually the joins there are drawn at random. Here nothing is random.
+So at $`r=r_c(n)` the first infinite cluster appears. Physicists call this _percolation_. Their joins
+are usually random; ours are not.
 
-One may even choose the starting points in advance. A set of points is _dense_ in the plane if it has
-points in every disk, however small. An example is the set of all sums that can be made from the
-corners of the regular $`n`-gon above, where each corner may be added or subtracted as often as we
-like. This set is written $`\mathbb Z[\zeta]`, with $`\zeta=\exp(2\pi i/n)` for the corner next to
-$`1`. It is dense for $`n=5` and $`n\ge7`.
+A set is _dense_ in the plane if it has points in every
+disk, however small. For $`n=5` and $`n\ge7` an example is $`\mathbb Z[\zeta]`, $`\zeta=\exp(2\pi i/n)`,
+the set of all sums of corners of the $`n`-gon, each added or subtracted as often as we like.
 
-*Reason.* Give an infinite walk a little more room, and a nearby starting point can copy all its
-steps. A dense set has a starting point near enough.
+*Reason.* Give an infinite walk a little more room, and a nearby starting point can copy all its steps.
 
 :::theorem "percolation_everywhere" (lean := "TDCSG.CriticalRadius.finite_switchCluster_of_lt_criticalRadius, TDCSG.CriticalRadius.exists_mem_infinite_switchCluster_of_dense, TDCSG.CriticalRadius.exists_infinite_switchCluster_add_adjoin") (uses := "percolation, matching_order_attainment, critical_radius_def")
 Let $`n=5` or $`n\ge7`. If $`r<r_c(n)`, every cluster in the disk of radius $`r/2` is finite. If
@@ -633,10 +544,7 @@ $`n=5` or $`n\ge7`. So its closure contains a line through $`0`, and with it the
 under the rotation. Two different lines through $`0` span the plane.
 :::
 
-*Sums, not differences.* It matters that the rule asks for the sum. Join $`z` and $`w` instead when
-$`z-w` or $`w-z` is an $`n`th root of unity. For even $`n` nothing is lost, but for odd $`n` one
-gets the threshold of order $`2n`. So for order 5 and $`\sqrt{4-\varphi}\le r<\sqrt{3+\varphi}` this
-second rule has an infinite cluster although the group $`GG_5(r)` is finite.
+What if joins ask for differences instead?
 
 :::theorem "difference_rule" (lean := "TDCSG.CriticalRadius.exists_infinite_normalizedWalk_iff_even, TDCSG.CriticalRadius.exists_infinite_normalizedWalk_iff_odd, TDCSG.CriticalRadius.finite_GG_five_and_exists_infinite_normalizedWalk") (uses := "percolation, critical_radius_five, other_exact")
 Let $`n\ge1`, and join two points of the disk of radius $`r/2` when their difference, in one order
@@ -654,21 +562,6 @@ and their negatives together are the $`2n`th roots of unity, so the rule for $`n
 the even order $`2n`.
 :::
 
-*How many infinite clusters?* _(Open.)_ Two joins in a row change a point by the difference of two
-corners. So a cluster stays in a small family of points. Write $`(1-\zeta)\mathbb Z[\zeta]` for the
-set of all sums of such differences. The family of $`x` consists of the points $`x+v` with $`v` in
-this set, together with all points that are one join away from one of them. When $`n` is a power of a
-prime number $`p`, the points $`x+v` with $`v\in\mathbb Z[\zeta]` are divided among $`p` families of
-this kind, which for general $`x` are different: 5, 7, 2 and 3 of them for $`n=5,7,8,9`. For all
-other $`n`, such as 10 and 12, there is only one. By {bpref "percolation_everywhere"}[] each family
-has an infinite cluster once $`r>r_c(n)`, since $`(1-\zeta)\mathbb Z[\zeta]` is dense too.
-
-Our computations suggest that each family has exactly one. _(Numerical.)_ For $`n=5,7,8,9,10,12` we
-took up to 600 starting points within one family and kept those whose clusters reached a million
-points. Whenever there were at least two of them, they all turned out to be connected. This test
-cannot see an infinite cluster that visits only a small region which was not sampled, and it says
-nothing about radii that were not tried.
-
 # Turning by a seventh
 
 %%%
@@ -678,18 +571,15 @@ number := false
 -- records no forum name for him and no link to the single post; Eric to confirm.
 %%%
 
-Seven is the first order after 5 with an infinite group, and it is harder. We can only pin the
-critical radius down between two bounds.
+For order 7 we have only two bounds.
 
-*Reason for the lower bound.* If the group were infinite at radius $`1.621`, some point on a rim
-would have infinitely many places. By symmetry a short arc of the rim is enough. A computer cuts the
-arc into 61 pieces and, for each piece, lists all places that its points can reach. All the lists
-end.
+*Reason for the lower bound.* If the group were infinite at radius $`1.621`, some point on a rim would
+have infinitely many places. By symmetry a short arc suffices. A computer cuts it into 61 pieces and lists
+all places that each piece can reach. All the lists end.
 
-*Reason for the upper bound.* Look for a small copy of the whole game inside itself. At the radius
-$`1.623576\ldots` there is a word that moves the points of a tiny disk exactly as the turn $`b`
-moves the points of a full-size disk, only shrunk and turned. A finite orbit could not contain a
-smaller copy of itself.
+*Reason for the upper bound.* At radius $`1.623576\ldots` some word moves the points of a tiny disk as the
+turn $`b` moves a full-size disk, only shrunk and turned. A finite orbit could not contain a smaller copy
+of itself.
 
 :::theorem "seven_bounds" (lean := "TDCSG.Seven.frontier_lt_criticalRadius, TDCSG.CriticalRadius.RotationCentres.seven_upper, TDCSG.CriticalRadius.RotationCentres.seven_zero") (uses := "critical_radius_def, matching_order_attainment, infinite_of_orbit")
 The critical radius of order seven satisfies $`1.621<r_c(7)\le1.623576155884372`. At the upper end
@@ -729,22 +619,16 @@ $$`C\,O_{s_1}\subset O_{s_0}\subset O_{s_1}.`
 If $`O_{s_0}` were finite, then $`|O_{s_1}|\le|O_{s_0}|`, so the three sets would have the same
 size, and $`O_{s_1}=O_{s_0}=F` with $`CF=F`. As $`|C|<1`, a finite set $`F` with $`CF=F` is
 $`\{0\}`. But $`0` is moved. So $`O_{s_0}` is infinite.
-:::
 
 The accounts of the two computations are the notes
 {repoFile "notes/proofs/seven-frontier.md"}[on the lower bound] and
 {repoFile "notes/proofs/critical-rotation-centres.md"}[on the upper bound].
+:::
 
-*Where in the interval?* The numerical value $`1.623574` of the 2023 paper lies inside. On 3 October
-2022 T. Rokicki, a coauthor of that paper, posted a careful computation for the single point $`0`
+On 3 October 2022 T. Rokicki posted a computation for the point $`0`
 ([page 13 of the thread](http://web.archive.org/web/20240530071124/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=600)).
-_(Known. Numerical.)_ At radius $`1.62357411063` its orbit ends, with 37,238,893,877 points, and at
-$`1.623575` it had not ended after $`2.5\cdot10^{11}` points. The first number suggests that $`0`
-becomes infinite only later. It does not bound the critical radius from below, because another point
-may have an infinite orbit earlier.
-
-_(Open.)_ The exact value of $`r_c(7)` is not known. We do not even know whether it is an algebraic
-number, that is, a root of a polynomial with whole-number coefficients.
+_(Known. Numerical.)_ At radius $`1.62357411063` its orbit ends, with 37,238,893,877 points; at
+$`1.623575` it had not ended after $`2.5\cdot10^{11}`. Other points may be infinite earlier.
 
 # Why walls do not settle seven
 
@@ -753,30 +637,24 @@ tag := "known-barrier"
 number := false
 %%%
 
-For fifths, the finite half worked like this. The walk of the centers has counters. Each counter has
-walls, values that it cannot pass, and they come again and again. Below the critical radius the
-walls hold, however close the radius is to it. Orders 8, 10 and 12 allow the same plan
-({ref "walls-again"}[Chapter 7]). Why not order 7?
+For orders 5, 8, 10 and 12, counters have walls right up to the critical radius
+({ref "walls-again"}[Chapter 7]). Why not for order 7?
 
-Count the numbers from $`1` to $`n` that share no factor with $`n`, and call the count $`d(n)`. For
-$`n=5,8,10,12` it is $`4`. For $`n=7,9,14,18` it is $`6`, and for all other orders with infinite
-groups it is larger still. This count says how many independent whole numbers are needed to name a
-center. Two of the four are used up by the position in the plane when $`d(n)=4`, and what is left
-over is under control. With six or more there is too much freedom.
+Let $`d(n)` count the numbers from $`1` to $`n` that share no factor with $`n`. So many whole numbers are
+needed to name a center. For $`n=5,8,10,12` it is $`4`: the position in the plane uses up two and leaves
+two. For all other orders with infinite groups it is at least $`6`, too much freedom.
 
-To say this exactly, use an unfolded form of the graph in
-{ref "known-percolation"}[Points that join up]. Its vertices are the pairs $`(c,v)` with $`c=\pm1`
-and $`|v|\le R`, where $`R=r/2`. Join $`(-1,v)` to $`(1,v-\omega)` for every $`n`th root of unity
-$`\omega` for which both are vertices. Reading $`(-1,v)` as $`v` and $`(1,v)` as $`-v` gives back
-the clusters; each point is read from two vertices, so a component is infinite if and only if its
-cluster is. Write $`\zeta=\exp(2\pi i/n)`, and let $`L=\mathbb Z[\zeta]` be the set of all sums of
-corners of the $`n`-gon, each added or subtracted as often as we like. Along a walk $`v` changes by
-corners, so it stays in one class $`x+L`, the set of all $`x+w` with $`w\in L`. A _counter_ is a
-rule $`\ell` that gives every $`w\in L` a whole number, that turns sums into sums, so that
-$`\ell(w+w')=\ell(w)+\ell(w')`, and that takes every whole number as a value. A vertex $`(c,v)`
-with $`v\in x+L` has height $`\ell(v-x)`. A dead end is a vertex with at most one neighbor,
-as in {ref "walls"}[Chapter 4], where dead ends were allowed to touch a wall. One _round_ deletes
-all dead ends of the graph at once; new dead ends may then appear, and the next round deletes those.
+To be exact, unfold the graph of {ref "known-percolation"}[Points that join up]. Its vertices are the
+pairs $`(c,v)` with $`c=\pm1` and $`|v|\le R`, where $`R=r/2`. Join $`(-1,v)` to
+$`(1,v-\omega)` for every $`n`th root of unity $`\omega` for which both are vertices. Reading $`(-1,v)` as
+$`v` and $`(1,v)` as $`-v` gives back the clusters. Let $`L=\mathbb Z[\zeta]`. Along a walk $`v` stays in
+one class $`x+L`, all $`x+w` with $`w\in L`.
+
+* A _counter_ is a rule $`\ell` that gives every $`w\in L` a whole number, with
+  $`\ell(w+w')=\ell(w)+\ell(w')`, and takes every whole number as a value. A vertex $`(c,v)` with
+  $`v\in x+L` has height $`\ell(v-x)`.
+* A _dead end_ is a vertex with at most one neighbor. One _round_ deletes all dead ends of the graph at
+  once; the next deletes those that then appear.
 
 :::theorem "no_single_counter" (uses := "percolation, matching_order_attainment")
 Let $`d(n)\ge6`, let $`\ell` be a counter, and let $`m,M\ge0` be whole numbers. There is
@@ -786,11 +664,8 @@ $`v\in x+L`, some edge that survives $`m` rounds has $`\ell+f\le t` at one end a
 the other.
 :::
 
-_(Proved on paper.)_ The proof uses two theorems that are proved in Lean.
-
-*In words.* For order 7, close to the critical radius, one counter has no walls at all: every value
-is passed somewhere, even if we may adjust the counter by a bounded amount and ignore dead ends of
-bounded depth.
+_(Proved on paper.)_ So near the critical radius of order 7 one counter has no walls,
+even after a bounded adjustment and $`m` rounds. Several counters together are not excluded.
 
 :::proof "no_single_counter"
 *The points of one height are dense.* We show that the kernel of $`\ell`, the set of $`v\in L` with
@@ -809,7 +684,8 @@ in this disk, has its points in $`x+L`, and has a prescribed height at a prescri
 
 *Below the critical radius components have no common size bound.* Put $`R_c=r_c(n)/2`. At $`R_c`
 some component $`C` is infinite, by {bpref "matching_order_attainment"}[] and
-{bpref "percolation"}[]. Suppose that all components for all $`R<R_c` have at most $`N` vertices.
+{bpref "percolation"}[]: each point of the window is read from two vertices, so a component is
+infinite if and only if its cluster is. Suppose that all components for all $`R<R_c` have at most $`N` vertices.
 Let $`P` be a connected set of $`N+1` vertices of $`C`. The smallest disk that contains the points
 $`v` of $`P` has radius $`R_c`, since otherwise $`P` could be shifted into a smaller disk about
 $`0`. The smallest disk is unique, so its center is $`0`. So $`P` is determined by its shape up to
@@ -834,11 +710,6 @@ part begins at height $`h`. There $`\ell+f\le h+M\le t`, and at the other end $`
 So some edge in between has $`\ell+f\le t` at one end and $`\ell+f>t` at the other.
 :::
 
-This does not say that the group of order 7 is hard to understand by every method. It leaves open
-proofs that stop a definite distance below $`r_c(n)`; such proofs exist, and the bound $`1.621` is
-one. It leaves open adjustments that grow as the radius approaches the critical one, several
-counters used together, and walls that depend on the component one looks at.
-
 # Many small turns
 
 %%%
@@ -846,13 +717,11 @@ tag := "known-large"
 number := false
 %%%
 
-When $`n` is large, each turn moves points only a little. Then the critical radius comes close to
-$`1`, the radius at which the disks first touch. We know how close, with a bound from each side.
+At radius $`1` the disks first touch. How close to it does $`r_c(n)` come?
 
-*Reason.* The lower bound is $`g(n)=|2-\exp(-2\pi i/n)|`, the distance from $`a(0)` to the center
-$`1`. For a smaller radius, no point of the lens can be moved forward by both $`a` and $`b` and stay
-in the lens each time. So inside the lens there is no choice of route: the moves follow one another
-like beads on a string, and a string without branches in a bounded region must end or close up.
+*Reason for the lower bound.* The number $`g(n)` is the distance from $`a(0)` to the center $`1`. Below it,
+$`a` and $`b` cannot both keep a point of the lens in the lens. So the moves there follow one another like
+beads on a string, which must end or close.
 
 :::theorem "large_order_lower" (lean := "TDCSG.norm_two_sub_exp_le_criticalRadius, TDCSG.criticalRadius_eq_norm_two_sub_exp_iff") (uses := "critical_radius_def, matching_order_attainment")
 Put $`q=\exp(-2\pi i/n)` and $`g(n)=|2-q|=\sqrt{5-4\cos(2\pi/n)}`. For $`n=5` and every $`n\ge7` we
@@ -906,12 +775,8 @@ argument above applies with $`K` in place of $`\Lambda` in the definition of $`A
 gives a contradiction.
 :::
 
-_(Open.)_ We know no $`n` for which equality holds, and no proof that it never does.
-
-In the other direction, not much more than $`g(n)` is enough.
-
-*Reason.* Find two short words that shift the points near $`0` in the same direction, by two lengths
-whose ratio is irrational. Then a point can wander on a short segment for ever and never repeat.
+*Reason for the upper bound.* Two short words shift the points near $`0` along one line, by two lengths
+with an irrational ratio. So a point can wander on a short segment and never repeat.
 
 :::theorem "large_order_upper" (lean := "TDCSG.CriticalRadius.infinite_orbit_zero_norm_two_sub_exp_add, TDCSG.CriticalRadius.criticalRadius_le_norm_two_sub_exp_add") (uses := "critical_radius_def, infinite_of_orbit")
 Let $`n\ge25` and $`t=|1-q|=2\sin(\pi/n)`. At the radius $`g(n)+272\,t^4` the orbit of $`0` is
@@ -963,22 +828,15 @@ $`\lambda=i\tau-j` with $`i+j=N`, so no value repeats. Hence the orbit of $`0` i
 $`g(n)+115t^4`, and also at the larger radius $`g(n)+272t^4`.
 :::
 
-The theorem is proved in Lean with the constant $`272`. The smaller constant $`115` comes out of the
-written proof. _(Proved on paper.)_
-
-With a longer construction one gets the sixth power.
-
-*Reason.* Four blocks change the distances by an amount of the size of $`t^4`. Use instead returns
-to a neighborhood of $`0` that take a number of turns that grows with $`n`, and that come back with
-much smaller changes of the distances. In the statement $`O(\theta^6)` stands for a quantity that is
-at most a fixed multiple of $`\theta^6`, with the same multiple for all large $`n`.
+Longer words give the sixth power. Here $`O(\theta^6)` means at most a fixed multiple of $`\theta^6`, for
+all large $`n`.
 
 :::theorem "large_order_sixth" (uses := "large_order_lower, infinite_of_orbit")
 Let $`\theta=2\pi/n`. As $`n` grows,
 $$`0\le r_c(n)-g(n)=O(\theta^6)\qquad\text{and}\qquad r_c(n)=1+\theta^2-(7/12)\,\theta^4+O(\theta^6).`
 :::
 
-_(Proved on paper.)_ The proof gives no explicit constant.
+_(Proved on paper.)_
 
 :::proof "large_order_sixth"
 Put $`q=\exp(-i\theta)`, $`g=g(n)`, $`x=2\theta` and $`h=1/\cos\theta-1`. Estimates are for
@@ -1048,31 +906,15 @@ common $`D`, so one radius $`g+Kx^6` serves for all these moves.
 Start at $`L_k(0)`. If $`\lambda\le\tau` add $`1` to $`\lambda`, and otherwise subtract $`\tau`.
 Then $`\lambda` stays between $`0` and $`1+\tau`, and it never repeats because $`\tau` is
 irrational. Since $`L_k` is injective, the enlarged orbit is infinite, and so is the original one.
+
+The constant $`K` that this gives is large: about $`2.4\cdot10^5\,\theta^6` is added to $`g(n)` for
+$`n=1600`. _(Numerical.)_
 :::
 
-*How good is this?* The hidden constant is large. The radius that suffices for the orbit constructed
-in the proof exceeds $`g(n)` by about $`0.9\cdot10^5\,\theta^6` for $`n=120` and
-$`2.4\cdot10^5\,\theta^6` for $`n=1600` (computed with 60 digits). _(Numerical.)_ The true gap
-$`r_c(n)-g(n)` may be much smaller, or have another order.
-
-*Who else.* _(Announced; no proof found.)_ On 10 July 2023 the forum member benpuzzles announced
-asymptotic upper and lower bounds for all $`n\ge7`
+_(Announced; no proof found.)_ On 10 July 2023 the forum member benpuzzles announced asymptotic upper and
+lower bounds for all $`n\ge7`, and that the group of order 12 is infinite at the radius $`\sqrt2`
 ([page 14 of the thread](http://web.archive.org/web/20240530071122/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=650)).
-The text of the post does not state the bounds. They were in an attached plot that is no longer
-available, and we have found no written proof, so we cannot say how they compare with these. The
-same post says that the group of order 12 is infinite at the radius $`\sqrt2`, with a proof that we
-have not found either.
-
-*Large clusters near the table values.* _(Numerical.)_ For $`n=27,29,31,33,35,40,41,53,80,81` we
-tried between 100 and 500 random starting points for each order. For each order the search found one
-whose cluster reaches the size at which the computation was stopped, between $`2\cdot10^7` and
-$`10^8` points, at a radius at most $`5\cdot10^{-7}` above the value in the 2023 table; for
-$`n=31` this was seen only at a radius $`10^{-6}` above it. Such a run suggests that $`r_c(n)` is not
-above that radius. It does not prove it, because reaching the stop does not show that a cluster is
-infinite: for $`n=33` one cluster ends with 41,690,612 points at $`1.03551247` and passes $`10^8`
-points at $`1.0355125`. The search found nothing at a clearly smaller radius either, but that does
-not exclude a smaller $`r_c(n)`. Only for $`n=33,80,81` is this excluded, because there the lower
-bound $`g(n)` agrees with the table to within $`5\cdot10^{-7}`.
+The plot with the bounds is no longer available.
 
 # A second threshold
 
@@ -1084,11 +926,9 @@ number := false
 -- It stands under the first paragraph. No existing figure shows this.
 %%%
 
-At the critical radius _some_ point has infinitely many places. Many other points may still have
-only a few. For instance the center $`-1` stays where it is as long as the right disk does not reach
-it, that is for $`r<2`. When does _every_ point of the two disks have infinitely many places? There
-is a second radius at which this happens. At the same radius the places begin to fill the two disks:
-every orbit then comes arbitrarily close to every point. We say that the orbit is _dense_.
+At the critical radius _some_ point has infinitely many places. _Every_ point of the two disks has
+them from a second radius on. There every orbit is also _dense_ in the two disks: it comes arbitrarily
+close to each of their points.
 
 :::theorem "second_threshold" (lean := "TDCSG.Supercritical.superRadius_eq_of_admissible_equal, TDCSG.Supercritical.allInfinite_closedUnion_iff, TDCSG.Supercritical.density_iff_of_admissible_equal") (uses := "group_orbit, critical_radius_def")
 Let $`T(5)=2\sqrt{4-\sqrt5}\approx2.656`, let
@@ -1101,22 +941,10 @@ $`n=5` or $`n\ge7` and $`r>0` the following are equivalent:
 * every orbit of a point of the two disks is dense in them.
 :::
 
-So for fifths there are three ranges. Below $`2.149` every orbit is finite. From $`2.149` to
-$`2.656` finite and infinite orbits live side by side. From $`2.656` on every orbit is infinite, and
-dense.
+So for fifths finite and infinite orbits live side by side from $`2.149` to $`2.656`.
 
-All of this is proved in Lean. The proof folded below shows on paper which radii give only infinite
-orbits; for orders 8, 10 and 12 it names one step without carrying it out. For density it gives only
-an outline.
-
-*Reason for the lower half.* Below radius $`2` the center $`-1` never moves. For $`n=5` and $`n=7`
-something survives a little longer: a ring of points, two regular $`n`-gons that share two corners,
-which the moves only permute among themselves.
-
-*Reason for the upper half.* A few turns bring every point of the two disks close to a point that is
-already known to have infinitely many places. A nearby point can copy its steps, because the disks are
-a little larger than that point needs. For most orders $`n\ge8` there is another way: some counter
-can always be increased by a move, so the places cannot be finite in number.
+*Reason for the lower half.* Below radius $`2` the center $`-1` never moves. For $`n=5` and $`n=7` two
+regular $`n`-gons that share two corners survive a little longer: the moves only permute their corners.
 
 :::lemma_ "necklace" (uses := "group_orbit")
 Let $`n\ge5` and $`N_n=\sqrt{\cos(\pi/n)^{-2}+16\sin^2(\pi/n)}`. If $`0<r<\max(2,N_n)`, some point
@@ -1124,8 +952,7 @@ of the two disks has a finite orbit. If an orbit is dense in the two disks, ever
 disks has an infinite orbit.
 :::
 
-_(Proved on paper.)_ What the next statement needs from it is also proved in Lean, as part of that
-statement.
+_(Proved on paper. What_ {bpref "second_threshold"}[] _needs from it is also proved in Lean.)_
 
 :::proof "necklace"
 For $`r<2` the center $`-1` lies outside the right disk, and it is fixed. Let $`2\le r<N_n` and
@@ -1144,187 +971,84 @@ most $`N` places, for one number $`N` (`TDCSG.exists_pos_encard_orbit_le_of_fini
 is infinite and enters this neighborhood, a contradiction.
 :::
 
+*Reason for the upper half.* A few turns bring every point close to one with infinitely many places, and
+with a little extra room it can copy that point's steps. For most orders $`n\ge8` some counter can always
+be increased by a move, so the places cannot be finite in number.
+
 :::proof "second_threshold" (uses := "necklace")
+*This is a sketch.* The full proof is in Lean, in the three theorems that the statement names. The words
+for orders 5 and 7, the tables for orders 8, 10 and 12, the counter for the other orders and the density
+argument are also written out in the {repoFile "notes/supercritical-radii.md"}[note on supercritical radii] and the notes that it links.
+
 *Below* $`T(n)`. We have $`N_5=2\sqrt{4-\sqrt5}>2` and $`N_7>2`, while $`N_n<2` for $`n\ge8`. So
 $`\max(2,N_n)=T(n)`, and by {bpref "necklace"}[] each of the last three conditions fails for
 $`r<T(n)`.
 
-*All orbits are infinite from* $`T(n)` *on.* Larger disks keep every place, so it is enough to
-treat one radius for each $`n`. Three facts are used.
+*All orbits are infinite from* $`T(n)` *on.* Larger disks keep every place, so one radius for each
+$`n` is enough. Two facts are used.
 
-(i) _Copying._ If $`0` has an infinite orbit at radius $`r`, every $`z` has one at radius $`r+|z|`.
-Make the same moves, leaving out those that do not act on $`0`. The place of $`z` differs from the
-place of $`0` by $`uz` with $`u^n=1`, so each place of $`z` belongs to at most $`n` places of $`0`.
+(i) _Copying._ If $`0` has an infinite orbit at radius $`r`, every $`z` has one at radius $`r+|z|`. Make
+the same moves, leaving out those that do not act on $`0`. The place of $`z` differs from the place of
+$`0` by $`uz` with $`u^n=1`, so each place of $`z` belongs to at most $`n` places of $`0`.
 
-(ii) _Descent._ Let $`r\ge2`. If $`z` has distance $`d` from a center $`c` with $`0<d\le r`, some
-power of the turn about $`c` brings it to a point whose squared distance from $`-c` is at most
-$`d^2+4-4d\cos(\pi/n)`. For $`d>2` this is less than $`d^2-2`, so finitely many such steps, about the
-two centers in turn, bring every orbit into the two disks of radius $`2`. For $`d\le2` it is at most
-$`4`, so one more step brings the orbit to a point at distance at most $`2` from both centers.
+(ii) _Descent._ If $`r\ge2`, turning toward the other center, about the two centers in turn, brings every
+orbit to a point at distance at most $`2` from both.
 
-(iii) _Symmetry._ The maps $`z\mapsto-z` and $`z\mapsto\bar z` carry orbits to orbits. So we may use
-them freely when we bring a point close to $`0`.
+*Orders 5 and 7* (`TDCSG.Supercritical.superRadius_five`, `TDCSG.Supercritical.superRadius_seven`). The
+maps $`z\mapsto-z` and $`z\mapsto\bar z` carry orbits to orbits. Up to them, every orbit meets the triangle
+with corners $`-1`, $`0`, $`i\tan(\pi/5)` for order 5, and $`0`, $`1`, $`i\tan(\pi/7)` for order 7. Cut the
+triangle into four. At the radius $`T(n)` one word carries each part into the disk $`|z|\le1/2` for order
+5, and $`|z|\le0.43` for order 7. For order 5 the words are
 
-*Order 5.* By (ii) and (iii) we may start in the disk of radius $`2` about $`-1`. At radius $`2` all
-orbits are finite, because $`2<\sqrt{3+\varphi}` ({bpref "critical_radius_five"}[]). Among all points that can be reached from the start
-at this radius, symmetries included, take one that is nearest to $`-1`. Turn it about $`-1` until its
-direction from $`-1` is within $`\pi/5` of the direction to $`1`. Its real part is not positive,
-since otherwise its negative would be nearer to $`-1`. After a reflection it lies in the triangle with
-corners $`A=-1`, $`B=0` and $`C=i\tan(\pi/5)`. The midpoints of the sides cut this triangle into
-four. At the radius $`T(5)` one word carries each part into the disk $`|z|\le1/2`:
+* at $`-1`: $`b^{-1}a^{-1}b^{-1}aba`;
+* at $`0`: the empty word;
+* at $`i\tan(\pi/5)`: $`bab\,a^{-1}b^{-1}a^{-1}b^{-1}`;
+* in the middle: $`b^{-1}a^{-1}b^{-1}`.
 
-* the part at $`A`: $`b^{-1}a^{-1}b^{-1}aba`;
-* the part at $`B`: the empty word;
-* the part at $`C`: $`bab\,a^{-1}b^{-1}a^{-1}b^{-1}`;
-* the middle part: $`b^{-1}a^{-1}b^{-1}`.
-
-Only the corners of the four parts need checking. That each letter meets the point inside its disk, and
-that the last point lies in $`|z|\le1/2`, are conditions of the form “a rotated and shifted copy of
-the point lies in a given disk”. The points that satisfy such a condition form a convex set, so a
-triangle satisfies it when its corners do. On its way the corner $`C` lies exactly on a rim once;
-this is where the full radius $`T(5)` is needed. Now $`0` has an infinite orbit at
-$`\sqrt{3+\varphi}` ({bpref "threshold_infinite"}[]), and $`T(5)-\sqrt{3+\varphi}>1/2`. By (i)
-every point of $`|z|\le1/2` has an infinite orbit at $`T(5)`, and so has every point of the two
-disks.
-
-*Order 7.* Put $`\tau=\tan(\pi/7)`, $`c=\cos(2\pi/7)>1/2` and $`s=\sin(2\pi/7)`, and work at the
-radius $`T(7)`. By (iii) the orbit, symmetries included, has points in the left disk. Among these take
-one whose squared distance from $`-1` is less than $`1` above the greatest lower bound. Turn it about
-$`-1` and reflect it, so that it becomes $`x+iy` with $`0\le y\le(1+x)\tau`. Then $`x\le1/4`, since
-passing to the negative lowers the squared distance by $`4x`. If $`x\le0`, or if $`y\le(1-x)\tau`,
-the point or its mirror image in the imaginary axis lies in the triangle with corners $`0`, $`1`,
-$`i\tau`. Otherwise turn it once counterclockwise about $`1` and reflect it in the real axis. This
-gives $`x'+iy'` with $`x'=1+c(x-1)-sy` and $`y'=s(1-x)-cy`. From $`s=\tau(1+c)` and $`s\tau=1-c`
-one finds
-$$`x'\ge(2c-1)x\ge0,\qquad y'\ge\tau(1-3x)\ge0,\qquad y'-(1-x')\tau=(1-x)\tau-y<0,`
-so this point lies in the triangle. Write $`P=3/4`, $`M=(1+i\tau)/2` and $`L=(1+3i\tau)/4`. Four words
-carry the four parts of the triangle into $`|z|\le0.43`, and again only corners need checking:
-
-* corners $`0,P,M`: $`bab\,a^{-1}b^{-1}a^{-1}`;
-* corners $`1,M,P`: $`bab^2a`;
-* corners $`M,L,0`: $`bab`;
-* corners $`L,0,i\tau`: $`a^{-1}b^{-1}a^{-2}b^{-1}a^{-1}`.
-
-Here $`i\tau` lies exactly on a rim once. The orbit of $`0` is infinite at $`1.623576155884372`
+The points that satisfy one disk condition form a convex set, so only the corners need checking. Now $`0`
+has an infinite orbit at $`\sqrt{3+\varphi}` ({bpref "threshold_infinite"}[]) and
+$`T(5)-\sqrt{3+\varphi}>1/2`; for order 7 it has one at $`1.623576155884372`
 ({bpref "seven_bounds"}[]), and this number plus $`0.43` is less than $`T(7)`. Apply (i).
 
-*Into a smaller lens, for* $`n\ge8`. Let $`r=2`. Let $`d` be the distance of a point from a
-center $`c`. A turn about $`c` that leaves the point at an angle $`t` from the direction of $`-c`
-puts it at the squared distance
-$$`4+d^2-4d\cos t=(d-2\cos t)^2+4\sin^2t`
-from $`-c`. If $`0.05\le d\le2` and $`2^\circ\le|t|\le58^\circ`, this lies between $`0.05^2` and
-$`1.98^2`. As $`n\ge8`, some power of the turn has such an angle $`t`: the smallest possible angle is
-at most $`22.5^\circ`, and if it is less than $`2^\circ`, a neighboring one will do. By (ii) every
-orbit has a point at distance at most $`2` from both centers, and one of the two distances is at
-least $`0.05`. Two turns of this kind, about the one center and then about the other, bring it to a
-point at distance at most $`1.98` from both centers. So it is enough to show that _every orbit that
-meets both disks of radius_ $`1.98` _is infinite at the radius_ $`1.98`.
+*Orders* $`n\ge8` (`TDCSG.Supercritical.Height.overlap_le_of_eight_le`). Every orbit in question meets both
+disks of radius $`1.98`, by (ii) and two more turns. It is enough that such an orbit is infinite at the
+radius $`1.98`. For orders 8, 10 and 12 this follows as for orders 5 and 7, with points copied from the
+chords of {ref "infinite-orbits"}[Chapter 6]. For the others suppose that such an orbit is finite. Write
+its points in both disks as $`c(1-uy)` with a center $`c` and $`u^n=1`. A turn about $`c` changes only
+$`u`, and seen from the other center the same point has $`-c` and $`2u^{-1}-y` in place of $`c` and $`y`.
+Let $`F` be a map from $`\mathbb C` to $`\mathbb R` that turns sums into sums. Then
+$$`F(2u^{-1}-y)=2F(u^{-1})-F(y),`
+so $`|F|` increases when $`F(u^{-1})\ne0` and $`F(y)` does not have the same sign as $`F(u^{-1})`. For
+$`n\ge13` a map $`F` built from a field automorphism of $`\mathbb Q(\exp(2\pi i/n))`, and for $`n=9` and
+$`n=11` an explicit one, always allows finitely many steps after which $`|F|` has increased. This is
+impossible on a finite set. The full argument is in the notes
+{repoFile "notes/proofs/supercritical-height.md"}[on the counter] and
+{repoFile "notes/proofs/supercritical-height-small.md"}[on orders 9 and 11].
 
-*Orders 8, 10 and 12.* Here even smaller radii suffice, namely $`\sqrt{12-6\sqrt2}\approx1.875`,
-$`\sqrt{34-14\sqrt5}\approx1.642` and $`\sqrt{44-24\sqrt3}\approx1.559`. The plan is that of orders
-5 and 7. The points that are copied lie on the chords of {ref "infinite-orbits"}[Chapter 6], or are
-mirror images of such points, and the lens is cut into three strips, 13 triangles and 10 triangles.
-These tables are only in Lean and in the notes linked at the end.
-
-*A counter that always grows, for* $`n=9,11` *and* $`n\ge13`. Suppose that some orbit $`O` at
-radius $`1.98` is finite and has a point in both disks. Let $`Y` be the set of all $`y` with
-$`0.05\le|y|\le1.98` for which $`1-y` or $`-(1-y)` lies in $`O`. It is finite. It is not empty,
-because the two distances of a point from the centers add up to at least $`2`. Let $`u^n=1`. If
-$`y\in Y` belongs to the point $`c(1-y)`, turn this point about $`c` by the factor $`u^{-1}`, and
-then about $`-c` by the factor $`u`. If $`|2u-y|\le1.98`, both turns act, and the result is
-$`-c(1-(2u-y))`. So $`2u-y` lies in $`Y` as soon as its absolute value is between $`0.05` and
-$`1.98`. Let $`F` be a map from $`\mathbb C` to $`\mathbb R` that turns sums into sums. Then
-$$`F(2u-y)=2F(u)-F(y).`
-So $`|F|` does not decrease if $`F(u)` and $`F(y)` do not have the same sign, and it increases if in
-addition $`F(u)\ne0`. We choose $`F` such that for every $`y\in Y` a finite number of such steps
-increases $`|F|`. This is impossible, since $`|F|` has a largest value on the finite set $`Y`.
-
-*The case* $`n\ge13`. Let $`\omega=\exp(-2\pi i/n)`. For $`k` without common factor with $`n` the
-map $`\omega\mapsto\omega^k` extends to a field automorphism of $`\mathbb Q(\omega)`, and then to a
-$`\mathbb Q`-linear map on $`\mathbb C`. Let $`F` be its real part, so that
-$`F(\omega^j)=\operatorname{Re}(w^j)` with $`w=\omega^k`. Take $`k=(n-1)/2` for odd $`n`,
-$`k=n/2-1` if $`4` divides $`n`, $`k=n/2-2` for the other even $`n\ne14`, and $`k=3` for $`n=14`. If
-$`n\ne14`, then $`3n/8<k<n/2`, so $`\operatorname{Re}w<0<\operatorname{Re}w^2`. By the formula above
-it is enough to find, for each $`y`, directions $`u` at angles between $`2^\circ` and $`58^\circ`
-from $`y` among which $`F(u)` takes both signs. For $`z\ne0` we use
-$$`\operatorname{Re}(zw)+\operatorname{Re}(zw^{-1})=2\operatorname{Re}(w)\operatorname{Re}(z),`
-the same formula for $`w^2`, and that $`\operatorname{Re}(z)` and $`\operatorname{Re}(zw)` are not
-both $`0`, as $`w` is not real. Applied to $`z` and $`-z`, they give:
-
-* If $`\operatorname{Re}w<0`, both signs occur among any three consecutive powers.
-* If $`\operatorname{Re}w` and $`\operatorname{Re}w^2` have opposite signs, both signs occur among the
-  powers with indices $`j-2,j-1,j+1,j+2`.
-* If $`0<\operatorname{Re}w<1/2`, as for $`n=14`, both signs occur among any four consecutive
-  powers. If the real parts $`x_0,\ldots,x_3` were all at most $`0`, then
-  $`x_0+x_3=(2\operatorname{Re}w-1)(x_1+x_2)>0`.
-
-For $`n\ge20` take the power of $`\omega` nearest to the direction $`30^\circ` away from $`y`, and
-its two neighbors; the angles are between $`3^\circ` and $`57^\circ`. For $`13\le n\le19` let
-$`\omega^j` be nearest to $`y`. If its angle is less than $`2^\circ`, use the indices $`j\pm1` and
-$`j\pm2`. Otherwise use $`j-1,j,j+1`, and for $`n=14` also the next index on the side of $`y`. For
-$`n=14` we have $`\operatorname{Re}w^2<0<\operatorname{Re}w`, so one of the last two rules always
-applies.
-
-*The cases* $`n=9` *and* $`n=11`. Let $`F` be $`\mathbb Q`-linear with the values
-$$`(0,1,-1,1,-2,2,-1,1,-1)\quad\text{or}\quad(0,1,-1,-1,1,1,-1,-1,1,1,-1)`
-at $`1,\omega,\omega^2,\ldots`. This is possible, since the values respect the relations
-$`\omega^j(1+\omega^3+\omega^6)=0` for $`n=9` and $`1+\omega+\cdots+\omega^{10}=0` for $`n=11`, from
-which all others follow. Let $`\omega^j` be nearest to $`y`.
-
-* If $`|y|\le1.93`, use $`j-1,j,j+1`. The angles are at most $`60^\circ`, so
-  $`2-|y|\le|2u-y|\le\sqrt{3.9025}<1.98`. Among three consecutive values both signs occur, so
-  $`|F|` can be increased.
-* If $`|y|>1.93`, it is enough to reach a point with $`|y|\le1.93` without decreasing $`|F|`. A
-  step at an angle between $`2^\circ` and $`50^\circ` does reach one. For $`n=11` the indices
-  $`j\pm1` have such angles, and their values do not have the same sign. For $`n=9`, if the angle of
-  $`\omega^j` is at least $`2^\circ`, the same is true of the two powers on either side of $`y`.
-* The rest is $`n=9`, $`|y|>1.93` and an angle less than $`2^\circ`, so $`|y-2\omega^j|<0.15`. For
-  $`h=\pm1` make the step $`j+h`, and then either stop or make the step $`j+kh` with $`k=3` or $`4`.
-  From $`2\omega^j` itself these lead to points of absolute value about $`1.37`, $`0.69` and
-  $`1.53`, so from $`y` they stay between $`0.05` and $`1.93`. The effect on $`|F|` is that of one step
-  with the value $`F(\omega^{j+h})` or $`F(\omega^{j+h})-F(\omega^{j+kh})` in place of $`F(u)`. For
-  each $`j` these six numbers include one that is at least $`0` and one that is at most $`0`.
-
-*Density (outline).* When an orbit is infinite, two of its places reached with the same total angle
-can be as close together as we like. Their words then give, in slightly larger disks, shifts by
-arbitrarily short vectors near the starting point.
-
-For $`n=5` and $`7` let $`K` be the disk $`|z|\le1/2` or $`|z|\le0.43`. At the radius
-$`T=T(n)` there is room to spare in $`K`, and there are short shifts in two independent directions. So
-the orbit of every point of $`K` comes close to every point of $`K`. Let $`O` be the orbit of a point
-of the two disks and $`C` the set of all points that $`O` comes arbitrarily close to. As $`O` has a
-point in $`K`, the set $`C` contains $`K`. Suppose that $`C` misses some point inside the two disks of
-radius $`2`. Then it misses a small disk about that point. A path from this small disk into $`K` might
-touch a rim, and at a rim nearby points are treated differently, so it could not be reversed for
-points that are only near $`O`. But touching a rim after some word means lying on one of countably many
-circles of radius $`T` with algebraic centers. These circles do not cover the small disk. Take a point
-$`q` in it outside all of them. Its path into $`K` touches no rim, so it is also a path at some radius
-smaller than $`T`, and there nearby points follow the same steps. Reversing the path from its end in
-$`K`, which lies in $`C`, shows that $`q` lies in $`C`, a contradiction. So $`C` contains the two
-disks of radius $`2`, and by (ii) it contains the two disks of radius $`T`. The same descent carries
-density to all larger radii.
-
-For $`n\ge8` let $`r=2`. All orbits that meet the lens are infinite already at $`1.98`, so there are
-short shifts at radius $`2`. If the set $`C` of an orbit had an edge inside the two disks, these shifts
-would make the edge near each of its points a piece of a straight line, with all pieces near one
-another parallel. Such a line continues to a full chord of a disk, and a turn of the disk makes a
-second chord that crosses the first, a contradiction.
-
-The remaining details are in the {repoFile "notes/supercritical-radii.md"}[note on supercritical
-radii] and the notes that it links.
+*Density* (`TDCSG.Supercritical.density_iff_of_admissible_equal`). When an orbit is infinite, two of its
+places reached with the same total angle can be as close together as we like. Their words then give, in
+slightly larger disks, shifts by arbitrarily short vectors near the starting point. Let $`C` be the set of
+all points that an orbit comes arbitrarily close to. For $`n\ge8` there is room for such shifts at radius
+$`2`. If $`C` had an edge inside the two disks, they would make it a union of parallel straight pieces.
+Such a line continues to a full chord of a disk, and a turn of the disk makes a second chord that crosses
+the first, a contradiction. For $`n=5` and $`7` there is room only in the small disk about $`0`, so $`C`
+contains that disk. Almost every point of the two disks has a path into it that touches no rim, and such a
+path can be reversed for nearby points. So $`C` is everything.
 :::
 
-*A conjecture that follows.* M. Gossow studied composites of two disk rotations, and at the end of
-his
+*A conjecture.* M. Gossow's
 [2020 report](https://vrs.amsi.org.au/wp-content/uploads/sites/92/2020/01/gossow_martin_vrs-report.pdf)
-asked which cuts arise when all words are used. His Conjecture 7.2 follows from the second
-threshold, in the reading that we state here.
+asks which cuts arise when all words are used. This is his Conjecture 7.2, as we read it.
 
 :::corollary "gossow_conjecture" (uses := "second_threshold, crystallographic")
 Let $`\theta=\pi m/n` with $`n\ge1` and $`m` an integer without common factor with $`n`. Let $`S` be
 the smallest set that contains $`-1` and $`1` and, for $`c=\pm1`, contains $`c+e^{i\theta}(s-c)`
 whenever it contains $`s` and $`|s-c|\le4`. Then $`S` is infinite if and only if $`n>3`.
 :::
+
+_(Proved on paper, from a theorem that is proved in Lean.)_ Gossow has the case $`n\le3`; the infinite case
+he left open. The proof of Theorem 1 in the 2023 paper comes close to it: it follows the point $`0` instead
+of the two centers. Gossow writes the rule with radius $`2`; his algorithm and his figures use $`4`, as here.
 
 :::proof "gossow_conjecture"
 Let $`N` be the order of $`e^{i\theta}`. If $`m` is even, then $`n` is odd and $`N=n`. If $`m` is
@@ -1338,12 +1062,6 @@ $`\mathbb Z[e^{i\theta}]`, which is $`\mathbb Z`, $`\mathbb Z[i]` or $`\mathbb Z
 has finitely many elements in any bounded set.
 :::
 
-_(Proved on paper, from a theorem that is proved in Lean.)_ Gossow writes the rule with the disks of
-radius $`2`. We read it with the radius $`4`, as his algorithm and his figures do. He says that the
-case $`n\le3` is proved; the infinite case is what his conjecture adds. The infinite case is close
-to the proof of Theorem 1 in the 2023 paper, which follows the point $`0` instead of the two centers
-and does not mention the conjecture.
-
 # Two different turns
 
 %%%
@@ -1351,12 +1069,10 @@ tag := "known-mixed"
 number := false
 %%%
 
-Let the left disk turn by half a turn and the right one by $`1/n` of a turn. This case reduces
-completely to two equal turns.
+Let the left disk turn by half a turn and the right one by $`1/n` of a turn.
 
-*Reason.* The half-turn about the left center can play the part of a mirror. It turns the right disk
-into a left disk. One disk and its image under the half-turn are the two disks of the equal game, at
-half the size. So the critical radius doubles.
+*Reason.* The half-turn makes a left disk of the right one. Both together are the equal game at another
+size.
 
 :::theorem "half_turn" (lean := "TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.first_halfTurn, TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.halfTurn_groups, TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.halfTurn_lower") (uses := "group_orbit, critical_radius_def, matching_order_attainment")
 Let $`n\ge2` and $`s,h>0`. If $`GG_n(s)` is finite, so is $`GG_{2,n}(h,2s)`. If $`GG_n(s)` is
@@ -1388,13 +1104,10 @@ or $`-z` for each $`z` in an infinite set.
 *The critical radius.* Take $`h=2s=r`. Then $`4s^2\le h^2+4` holds, so the group with both radii
 $`r` is infinite exactly when $`GG_n(r/2)` is. By {bpref "matching_order_attainment"}[] this happens
 exactly for $`r/2\ge r_c(n)`. Exchanging the two centers gives the other order of $`2` and $`n`.
-:::
 
-For example, a half-turn and a fifth have the critical radius $`2\sqrt{3+\varphi}\approx4.298`. Take
-any two orders from 2 on and equal radii. If the group is infinite at some radius, there is a smallest
-such radius (`TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.infinite_group_iff`). For other pairs of
-different orders, and for disks of different size, we know no exact critical radius that does not
-come from a case of equal orders. _(Open.)_
+For any two orders from 2 on, a smallest radius with an infinite group exists if there is any
+(`TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.infinite_group_iff`).
+:::
 
 # Open problems
 
@@ -1403,31 +1116,25 @@ tag := "known-open"
 number := false
 %%%
 
-These questions are open as far as we know. Our searches of the literature are described in the
-{repoFile "notes/literature-critical-radii.md"}[literature note] and its
-{repoFile "notes/literature-check.md"}[independent check].
+_(Open, as far as we know.)_ See the {repoFile "notes/literature-critical-radii.md"}[literature note] and
+its {repoFile "notes/literature-check.md"}[check].
 
-1. What is $`r_c(7)`? Some point on a rim has an infinite orbit at the critical radius. Do finitely
-   many contacts with the rims determine the value?
-2. Is $`r_c(n)` an algebraic number for every $`n`, and is there one formula? The 2023 paper asks
-   this. It is algebraic for $`n=5,8,10,12`.
-3. Does every infinite two-disk group contain an element of infinite order? The 2023 paper asks this
-   too. It does for order 5 and equal radii. For equal orders $`n\ge7`, radii near the critical one
-   are open, in particular the critical radii of orders 8 and 12. Two different orders whose greatest
-   common divisor is 1, 2, 3, 4 or 6, such as 5 and 7, are open at every radius with an infinite
-   group; for other pairs the smaller radii are open. So are disks of different size.
-4. Is $`r_c(n)>g(n)` for every $`n`, and how large is $`r_c(n)-g(n)` really?
-5. Is there a proof that $`GG_7(r)` is finite all the way up to the critical radius, or $`GG_9(r)`,
-   or the group of any other order with $`d(n)\ge6`? One counter is not enough.
-6. Above the critical radius, does each family of {ref "known-percolation"}[Points that join up] have
-   exactly one infinite cluster? For $`n=5,7,8,9` the points $`x+v` with $`v\in\mathbb Z[\zeta]`
-   form several such families.
-7. For large $`n`, say $`n\ge31`, can one prove that some cluster is infinite at a radius close to
-   the value in the table?
+1. What is $`r_c(7)`? At the critical radius some point on a rim has an infinite orbit. Do finitely many
+   moments at which it lands exactly on a rim determine $`r_c(7)`?
+2. Is $`r_c(n)` always an algebraic number, a root of a polynomial with whole-number coefficients? Is there
+   one formula? The 2023 paper asks this.
+3. Do all infinite two-disk groups have an element of infinite order? Open are, for example, orders 8 and
+   12 at the critical radius, orders 5 and 7 together, and disks of different size.
+4. Is $`r_c(n)>g(n)` for every $`n`, and how large is the gap?
+5. If $`d(n)\ge6`, can one prove that the group is finite all the way up to the critical radius?
+6. How many infinite clusters are there above $`r_c(n)`? Call all points that joins could reach without the
+   window one _family_. Each family seems to have exactly one infinite cluster
+   ({repoFile "notes/percolation.md"}[note]). _(Numerical.)_
+7. The 2023 paper's table goes on beyond $`12`. For large $`n`, can one prove that some cluster is infinite
+   close to its value? Computations suggest it ({repoFile "notes/percolation.md"}[note]). _(Numerical.)_
+8. What is the critical radius for other pairs of orders, or for disks of different size?
 
-So the four exact values stand like posts in a landscape that is otherwise known from bounds and
-from computations. {ref "verification"}[Chapter 9] shows how the proofs in Lean are checked, and how
-you can check them yourself.
+{ref "verification"}[Chapter 9] shows how to check the Lean proofs.
 
 # Side remarks
 
@@ -1436,22 +1143,11 @@ tag := "known-remarks"
 number := false
 %%%
 
-*Earlier words for these ideas.* That an infinite orbit stays infinite when the radius grows, and
-the question for the smallest radius with infinitely many pieces, are older than the 2023 paper.
-They were discussed on the Twisty Puzzles forum from 2013 on, and D. Engel's
-[Circle Puzzler's Manual, Part 2](https://www.puzzleatomic.com/circlemanpart2.pdf) has long
-excerpts. On 22 June 2022 the forum member will\_57 wrote that finiteness below the expected radius
-was not known even for order 5
+*Earlier work.* From 2013 on the Twisty Puzzles forum discussed that infinite orbits stay infinite when
+the radius grows, and asked for the smallest radius with infinitely many pieces; excerpts are in D. Engel's
+[Circle Puzzler's Manual, Part 2](https://www.puzzleatomic.com/circlemanpart2.pdf). On 22 June 2022 the
+forum member will\_57 wrote that finiteness below the expected radius was unknown even for order 5
 ([page 13 of the thread](http://web.archive.org/web/20240530071124/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=600)).
 
-*Percolation in the literature.* Infinite clusters with a threshold are usually studied for random
-models. In two brief searches we found no earlier description of orbits of disk rotations as
-clusters whose threshold is the size of the disk.
-
-*Infinite order in Lean.* Lean defines the order of an element as a natural number and uses $`0` for
-infinite order. So `orderOf g = 0` in the panels says that $`g` has infinite order. The Lean words
-are products of functions, applied from right to left: `permB 5 r ^ 2 * permA 5 r` is our $`ab^2`.
-
-*Left out.* The library contains further results that this survey leaves out, on longest walks, on
-the number of places, and on tensors built from words. The {repoFile "README.md"}[README] and the
-folder {repoFile "notes"}[notes] list them.
+*Names in Lean.* Infinite order is `orderOf g = 0`, and products act from right to left:
+`permB 5 r ^ 2 * permA 5 r` is our $`ab^2`.

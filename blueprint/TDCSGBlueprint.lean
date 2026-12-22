@@ -34,178 +34,103 @@ authors := ["Eric Vergo", "OpenAI GPT-6.2 Astra", "Claude"]
 _Two overlapping disks can each be turned by a fifth of a full turn. Follow one point. Can it visit
 infinitely many places?_
 
-:::figure TDCSGFigures.orbitRadius (label := "orbit-radius") (alt := "Two closed disks about minus one and one whose radius grows from 1.5 to the critical radius, with the orbit of zero drawn as dots: 9 points at radii 1.5 and 1.9, then 71, 151 and 801 points, and at the critical radius its first 1000 points; each orbit keeps the points of the one before and gains new ones.")
-All the places the point $`0` can reach when the two disks have radius $`r`. There are 9 of them at
-$`r=1.5` and at $`r=1.9`, then 71 at $`r=1.95`, 151 at $`r=2.05` and 801 at $`r=2.1`. At
-$`r=\sqrt{3+\varphi}\approx2.149` there are infinitely many, of which 1000 are drawn, the 801 of
-$`r=2.1` among them. Larger disks keep every place that smaller ones reach.
+:::figure TDCSGFigures.orbitRadius (label := "orbit-radius") (alt := "Two closed disks grow from radius 1.5 to the critical radius. Dots mark the orbit of zero: 9 points, then 71, 151 and 801, and at the critical radius its first 1000; each orbit keeps the points of the one before.")
+All the places the point $`0` can reach when the two disks have radius $`r`: 9 at $`r=1.5` and at
+$`r=1.9`, then 71 at $`r=1.95`, 151 at $`r=2.05` and 801 at $`r=2.1`. At
+$`r=\sqrt{3+\varphi}\approx2.149` there are infinitely many, of which 1000 are drawn. Larger disks
+keep every place that smaller ones reach.
 :::
 
-The answer depends on the size of the disks, and it changes at one exact radius,
-$`\sqrt{3+\varphi}\approx2.149`, where $`\varphi=(1+\sqrt5)/2\approx1.618` is the golden ratio.
-Below this radius every point has finitely many places. From it on, some point has infinitely
-many. This site proves it, and every step of the proof has been checked by a computer.
+The answer changes at one exact radius, $`\sqrt{3+\varphi}`, where $`\varphi=(1+\sqrt5)/2\approx1.618`
+is the golden ratio. Below it every point has finitely many places. From it on, some point has
+infinitely many.
 
-The counts in the picture were computed in exact arithmetic, and they concern the one point $`0`.
-That $`0` has infinitely many places at the last radius is proved in Lean
-(`TDCSG.CriticalRadius.infinite_orbit_zero_five`), and so is the fact that larger disks keep every
-place (`TDCSG.orbit_mono`). The theorem below speaks of all points at once.
+*The puzzle.* Draw two closed disks of radius $`r` in the plane, one centered at $`-1` and one at
+$`1`. A _move_ turns everything inside one disk clockwise by a fifth of a full turn, and leaves the
+rest of the plane where it is. Where the disks overlap, a move of one disk brings new points into
+the other.
 
-*What a compound symmetry group is.* Draw two closed disks of radius $`r` in the plane, one centered
-at $`-1` and one at $`1`. A _move_ turns everything inside one of the disks clockwise by a fifth of
-a full turn, and leaves the rest of the plane where it is. A turn is a symmetry of the disk: it
-carries the disk onto itself. It is not a symmetry of the plane, because it tears the picture along
-the rim. Where the disks overlap, a move of one disk brings new points into the other, so the two
-turns mix.
+Make any number of moves, in any order, and look only at where each point has ended up. All these
+rearrangements form the _compound symmetry group_ of the two disks, written $`GG_5(r)`. When the
+turns are by an $`n`th of a full turn, we write $`GG_n(r)` and call $`n` the _order_.
 
-Do as many moves as you like, in any order, and look only at the result: where each point of the
-plane has ended up. All the rearrangements of the plane that can be made in this way form the
-_compound symmetry group_ of the two disks. “Group” means that doing one rearrangement after
-another gives one from the collection again, and that each can be undone. “Compound” means that it
-is put together from the symmetries of several pieces, here two disks. We write $`GG_5(r)` for this
-group, and $`GG_n(r)` when the turns are by an $`n`th of a full turn.
-
-Some of these groups are finite: however long you play, only finitely many rearrangements can
-occur. For small disks this is always so. Two disks of radius less than $`1` do not even meet. The
-_critical radius_ is where it ends: the greatest lower bound of the radii at which the group is
-infinite.
+For small disks the group is finite: only finitely many rearrangements occur. The _critical
+radius_ is where this ends: the greatest lower bound of the radii at which the group is infinite.
+(For orders 2, 3, 4 and 6 it never ends; known, see {ref "orders-always-finite"}[Chapter 6].)
 
 *Main theorem.* For every real number $`r`, the group $`GG_5(r)` is finite if and only if
-$`r<\sqrt{3+\varphi}`. In particular the critical radius of fivefold rotations is exactly
-$`\sqrt{3+\varphi}\approx2.149`, and at the critical radius itself the group is already infinite.
+$`r<\sqrt{3+\varphi}`. So the critical radius of fivefold rotations is exactly
+$`\sqrt{3+\varphi}\approx2.149`, and there the group is already infinite. Proved in Lean, a language
+in which a computer checks every step of a proof: `TDCSG.CriticalRadius.finite_GG_five_iff`,
+`TDCSG.CriticalRadius.criticalRadius_five`.
 
-The theorem is proved in Lean, a language in which a computer checks every step of a proof, with its
-mathematical library Mathlib. The Lean names are `TDCSG.CriticalRadius.finite_GG_five_iff` and
-`TDCSG.CriticalRadius.criticalRadius_five`. This site is a _blueprint_ of that proof: a written proof
-whose numbered statements are linked to the Lean declarations that prove them.
-
-*Why it is true.* The proof has two halves, which meet at the critical radius.
-
-*From the critical radius on, the group is infinite.* A chord through $`0`, cut into three pieces,
-just fits into the two disks when $`r=\sqrt{3+\varphi}`: its ends lie on the two rims. For each
-piece there is a fixed list of moves that slides it along the chord. Together the three slides fill
-the chord again, in a new order. Join the two ends of the chord, and this exchange is a turn of a
-circle by an irrational part of a full turn. Such a turn, repeated, never brings a point back. So
-$`0` reaches infinitely many places. In larger disks the same lists of moves still work. This is
-{ref "chord"}[Chapter 2].
-
-*Below the critical radius, the group is finite.* Instead of moving the point, hold it still and
-move the picture. Draw it at half its size, so that the two centers are $`1` apart. The centers of
-the disks then take a walk, in steps of length $`1`, inside a small circle around the point, of
-radius $`r/2` ({ref "centers"}[Chapter 3]). Each step goes along one of five directions, forward or
-backward, and five counters record the forward steps minus the backward steps in each direction;
-the five counts name the center. Below the critical radius each counter has _walls_, values that a
-walk can touch but not pass, unless it starts at the wall itself. The reason is again an overlap,
-but not that of the two puzzle disks. A center can take a given step only if it lies in the small
-circle and also in the same circle moved by that step. For a step that slants
-up or down, the overlap of these two circles ends in a corner, and the corner stays short of a certain
-line. A center beyond the line can only go back the way it came. In the half-size picture the
-corner is at least $`(3+\varphi-r^2)/16` away from the line, and this margin vanishes at the
-critical radius. Walls come again and again, above and below, because the golden ratio is
-irrational ({ref "walls"}[Chapter 4]). So all five counters stay in a box whose size does not
-depend on the point. Every point then has at most a certain number of places, the same number for
-all points, and this makes the group finite ({ref "boxed-in"}[Chapter 5]).
-
-:::figure TDCSGFigures.radiusLineInfinite (label := "radius-line-infinite") (inline := true) (links := TDCSGFigures.radiusLineInfinite_spec) (alt := "A line of radii with the critical radius R marked between 2 and 3. Above, the finite half ends in an open ring at R; below, the infinite half starts with a filled dot at R and is drawn thick.")
-The radii $`r`, with the critical radius $`R=\sqrt{3+\varphi}` marked. The group $`GG_5(r)` is finite
-for $`r<R`: the upper half-line ends in an open ring because $`R` does not belong to it. It is
-infinite for $`r\ge R`: the lower half-line, drawn thick, starts with a filled dot because $`R` does.
+:::figure TDCSGFigures.radiusLineInfinite (label := "radius-line-infinite") (inline := true) (links := TDCSGFigures.radiusLineInfinite_spec) (alt := "A line of radii with R marked between 2 and 3. Above it, the finite half ends in an open ring at R; below it, the thick infinite half starts with a filled dot at R.")
+With $`R=\sqrt{3+\varphi}`, the group $`GG_5(r)` is finite for $`r<R` (above; the open ring leaves
+$`R` out) and infinite for $`r\ge R` (below, thick; the filled dot includes $`R`).
 :::
 
-*What was known earlier.*
+*Why it is true.* The proof has two halves, infinite and finite.
 
-* The question comes from circle puzzles, and was discussed in the thread
-  [Are the Gizmo Gears jumbling?](http://web.archive.org/web/20230429102335/https://twistypuzzles.com/forum/viewtopic.php?t=25752)
-  of the Twisty Puzzles forum. The number $`\sqrt{3+\varphi}` for fifths is R. A. Hearn's, the
-  argument there that the group is infinite at this radius is Enright's, and the closed form for
-  order 10 is again Hearn's. All three are excerpted in D. Engel's
-  [Circle Puzzler's Manual, Part 2](https://www.puzzleatomic.com/circlemanpart2.pdf), on page 98,
-  pages 141 to 144 and page 168.
-* R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced the groups in
-  [Two-Disk Compound Symmetry Groups](https://arxiv.org/abs/2302.12950). The paper proves that
-  $`GG_5(r)` is infinite at $`r=\sqrt{3+\varphi}`, so the infinite half of the main theorem is
-  not new. It also states, with the proof omitted for space, that the single word $`ab^{-1}`
-  (turn the left disk, then turn the right disk back) behaves in the same way at this radius. It
-  gives closed forms for the critical radii of orders 8, 10 and 12, which it does not prove, and
-  numerical values for many other orders. A
-  [Lean formalization of that paper](https://github.com/google-deepmind/formal-papers-2023) by
-  others includes the infinite half for order 5.
-* The closed forms for orders 8 and 12 were posted as candidates by the forum member benpuzzles in
-  May and June 2022
-  ([page 12](http://web.archive.org/web/20230429111335/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=550)
-  and
-  [page 13](http://web.archive.org/web/20240530071124/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=600)
-  of the thread). In July 2023 benpuzzles also announced a proof that the group of order 10 is
-  infinite at the expected radius
-  ([page 14](http://web.archive.org/web/20240530071122/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=650)).
-  We have not found that proof in writing.
-* Whether an infinite group must have a point with infinitely many places was called open in
-  February 2022 by the forum member will\_57, who also suggested a first step
-  ([page 11](http://web.archive.org/web/20230429111332/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=500)).
-  The 2023 paper asks it too, and records the belief, without proof, that the group is infinite at
-  the critical radius itself.
-* For turns by a half, a third, a quarter or a sixth the group is finite at every radius. For fifths,
-  and for every order from 7 on, it is infinite at some radius. The 2023 paper states this, and
-  Jinny Wu's
-  [thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948) proves both
-  directions.
+*From the critical radius on, the group is infinite.* At $`r=\sqrt{3+\varphi}` a certain chord
+through $`0` just fits into the two disks. Cut it into three pieces. For each piece, a fixed list of
+moves slides it along the chord, and the three slides fill the chord again, in a new order. Join the
+two ends of the chord, and this exchange is a turn of a circle by an irrational part of a full turn.
+Repeated, it never brings a point back: $`0` reaches infinitely many places. In larger disks the
+same moves still work ({ref "chord"}[Chapter 2]).
 
-*What is new here.* All of it is proved in Lean, except where Chapter 8 says otherwise.
+*Below the critical radius, the group is finite.* Hold the point still and move the picture, drawn
+at half its size. The centers of the disks take a walk, in steps of length $`1`, inside a
+circle of radius $`r/2` around the point ({ref "centers"}[Chapter 3]). Each step goes forward or
+backward along one of five directions. For each direction a counter records the forward steps minus
+the backward steps; the five counters name the center. Below the critical radius each counter has
+_walls_: values that a walk can touch but not pass. A step past a wall, if there is one, has a _dead
+end_ on one side: a center whose only step goes back the way it came. Only a walk that starts there
+gets across ({ref "walls"}[Chapter 4]). Walls on both sides keep all five counters in a box of one
+size for all points. So one bound on the number of places holds for every point, and that makes the
+group finite ({ref "boxed-in"}[Chapter 5]).
 
-* The finite half for fifths: $`GG_5(r)` is finite for every $`r<\sqrt{3+\varphi}`. With the known
-  half this makes the critical radius exact.
+*What was known.* The question comes from circle puzzles. For fifths, the number $`\sqrt{3+\varphi}`
+is R. A. Hearn's, and an argument that the group is infinite there is Enright's, both from a
+[thread](http://web.archive.org/web/20230429102335/https://twistypuzzles.com/forum/viewtopic.php?t=25752)
+of the Twisty Puzzles forum, excerpted in D. Engel's
+[Circle Puzzler's Manual, Part 2](https://www.puzzleatomic.com/circlemanpart2.pdf). R. A. Hearn, W.
+Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced the groups in
+[Two-Disk Compound Symmetry Groups](https://arxiv.org/abs/2302.12950) (2023) and proved that
+$`GG_5(r)` is infinite at this radius. So the infinite half is not new. Jinny Wu's
+[thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948) and Google
+DeepMind's [Lean formalization](https://github.com/google-deepmind/formal-papers-2023) of the paper
+prove it too.
+
+The 2023 paper gives the values below for orders 8, 10 and 12, without proving that they are
+the critical radii. The one for order 10 is Hearn's. On the forum, benpuzzles posted the other two
+as candidates and announced a proof of the infinite half for order 10, which we have not found in
+writing; in 2022 will\_57 called it open whether an infinite group must have a point with infinitely
+many places. The side remarks of Chapters 2, 6 and 7 give details and links.
+
+*What is new.* Our search ({repoFile "notes/literature-critical-radii.md"}[literature note]) found no
+earlier written proof of these. All are proved in Lean unless Chapter 8 says otherwise.
+
+* The finite half for fifths, which makes the critical radius exact.
 * The exact critical radii of orders 8, 10 and 12: $`\sqrt{10-5\sqrt2}`, $`\sqrt{4-\varphi}` and
-  $`\sqrt{40-22\sqrt3}`, both halves for each
-  ({ref "infinite-orbits"}[Chapter 6] and {ref "walls-again"}[Chapter 7]).
-* For two equal disks turning by the same fraction, the group is infinite exactly when some point
-  has infinitely many places. If it is infinite at some radius, it is already infinite at the
-  critical radius.
-* Single lists of moves that never bring every point back, however often they are repeated. For
-  fifths at the critical radius the list $`ab^{-1}` is the one that the 2023 paper announced; there
-  the proof is new, not the statement.
-* Further results on other orders and on larger radii, listed with their status and with the open
-  problems in {ref "known"}[Chapter 8].
+  $`\sqrt{40-22\sqrt3}` ({ref "infinite-orbits"}[Chapter 6] and {ref "walls-again"}[Chapter 7]).
+* For two equal disks of the same order, the group is infinite exactly when some point has infinitely
+  many places. If it is infinite at some radius, it is so already at the critical radius (Chapter 7).
+* Single lists of moves that never bring every point back, however often repeated. For fifths at the
+  critical radius the 2023 paper announced one, with the proof omitted; there only the proof is new.
+* Further results on other orders and larger radii ({ref "known"}[Chapter 8], with open problems).
 
-“New” means that our search found no earlier proof. The
-{repoFile "notes/literature-critical-radii.md"}[literature note] says what was searched, what was
-read and what was not.
+*How to read this site.* Start with {ref "disks"}[Chapter 1]. No group theory is needed. Complete
+proofs are folded beneath the statements. Claims are marked _proved in Lean_, _proved on paper_ (not
+checked by computer), _numerical_ (computed, not proved) or _known_ (with a source).
+{ref "verification"}[Chapter 9] says what the computer has checked.
 
-*How to read this site.* No group theory is needed. Every term is explained before it is used, and
-every statement comes with a reason in plain words. The complete proof is folded beneath the
-statement; open it if you want it.
+At the end stand {ref "compound-symmetry"}[Compound symmetry in general],
+{ref "reading-lean"}[A short guide to the Lean] and
+{ref "figure-theorems"}[Figures and their theorems].
 
-* {ref "disks"}[Chapter 1, Two disks]: the moves, words, places and the critical radius.
-* {ref "chord"}[Chapter 2]: the chord that never repeats.
-* {ref "centers"}[Chapter 3]: following the centers.
-* {ref "walls"}[Chapter 4]: walls.
-* {ref "boxed-in"}[Chapter 5]: boxed in, and the end of the proof.
-* {ref "infinite-orbits"}[Chapter 6]: infinite orbits for orders 8, 10 and 12.
-* {ref "walls-again"}[Chapter 7]: walls again, for the same orders.
-* {ref "known"}[Chapter 8]: what else is known, and what is open.
-* {ref "verification"}[Chapter 9]: checking the proof.
-
-Two appendices follow. {ref "compound-symmetry"}[Compound symmetry in general] gives the general
-construction, for any family of balls in any space with a distance, as the Lean library defines it.
-{ref "reading-lean"}[A short guide to the Lean] explains the notation in the Lean panels to readers
-new to Lean. After them, {ref "figure-theorems"}[Figures and their theorems] gives, for each figure
-that has one, the Lean theorem that states what the figure draws. The dependency graph shows how the
-numbered statements depend on each other, the summary lists the statements and their status, and the
-page Figures lists every figure with its caption, the declaration that draws it and its theorem.
-
-*How sure is each claim?* Every claim is of one of four kinds, and the text says which.
-
-* *Proved in Lean.* The Lean name is given, or stands in the panel beside the numbered statement.
-* *Proved on paper.* There is a written proof, which no computer has checked.
-* *Numerical.* A computation in rounded numbers suggests it. It is not a proof.
-* *Known earlier.* The source is linked.
-
-*How to check it.* A short challenge file states the theorem using Mathlib alone, with its own
-definitions of the two moves and of the number $`\sqrt{3+(1+\sqrt5)/2}`. Lake Comparator checks
-that the library proves exactly this statement and replays the proof with the Lean kernel,
-allowing only the standard axioms. {ref "verification"}[Chapter 9] describes the check and how to
-run it, and every published version of this site links its commit to the run that checked it. The
-{repoFile "notes/proofs/sharp-lower-bound-n5-pentagrid.md"}[integer-coordinate proof] is the written
-proof of the finite half for fifths.
+*Side remark.* The counts in the first picture were computed in exact arithmetic. Proved in Lean:
+$`0` has infinitely many places at the critical radius, and larger disks keep every place
+(`TDCSG.CriticalRadius.infinite_orbit_zero_five`, `TDCSG.orbit_mono`).
 
 {include 0 TDCSGBlueprint.TwoDisks}
 {include 0 TDCSGBlueprint.Chord}
