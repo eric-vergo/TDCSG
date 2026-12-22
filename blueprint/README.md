@@ -33,19 +33,19 @@ The entry point is `BlueprintMain.lean`. The chapter sequence lives in
 
 | Chapter | Module |
 |---|---|
-| 1 Compound symmetry | `CompoundSymmetry` |
-| 2 Two disks and the critical radius (statement of the main theorem) | `TwoDisks` |
-| Part I, Infinite at the threshold | `PartOne` |
-| 3 The chord and its three words | `Chord` |
-| Part II, Finite below the threshold | `PartTwo` |
-| 4 Lift to integer labels | `Lift` |
-| 5 The lens estimate | `Lens` |
-| 6 Good levels | `Levels` |
-| 7 Confinement | `Confinement` |
-| 8 Proof of the main theorem | `MainTheorem` |
-| 9 Other orders | `OtherOrders` |
-| 10 Verification | `Verification` |
-| Figures and their theorems (unnumbered) | `TDCSGFigureTheorems`, at the repository root |
+| Front page: the puzzle, the answer, how to read the book | `TDCSGBlueprint` |
+| 1 Two disks (statement of the main theorem) | `TwoDisks` |
+| 2 The chord that never repeats (infinite from the critical radius on) | `Chord` |
+| 3 Following the centers | `Centers` |
+| 4 Walls | `Walls` |
+| 5 Boxed in (finite below the critical radius, proof of the main theorem) | `BoxedIn` |
+| 6 Infinite orbits for eighths, tenths and twelfths | `InfiniteOrbits` |
+| 7 Walls again (their critical radii) | `WallsAgain` |
+| 8 What else is known | `Known` |
+| 9 Checking the proof | `Verification` |
+| Appendix: Compound symmetry | `CompoundSymmetry` |
+| Appendix: Reading the Lean | `ReadingLean` |
+| Figures and their theorems | `TDCSGFigureTheorems`, at the repository root |
 
 Prose links to files of this repository use the role
 `{repoFile "notes/engine.md"}[engine guide]` of Verso Blueprint. It links to
@@ -53,10 +53,18 @@ the file at the commit the site is built from, as the Lean source links do, and 
 in `scripts/check-pages.py` rejects any other link into the repository except the repository home,
 the Actions history and the run that built the release.
 
-The two parts are unnumbered pages between the chapters, so the chapters keep
-one numbering throughout. The main theorem is stated in `TwoDisks`; its
-`:::proof` block is in `MainTheorem`, which imports `TwoDisks`, and Blueprint
-merges the two into one node.
+The main theorem is stated in `TwoDisks`; its `:::proof` block is in `BoxedIn`, which imports
+`TwoDisks`, and Blueprint merges the two into one node.
+
+Every chapter has one form: the opening question in italics on its own line; sections with one idea
+each; the plain reason directly before a statement, without a label; the proof folded beneath it
+(`set_option verso.blueprint.foldProofBlocks true` before `#doc`); side remarks at the end. A name
+in code type in the prose must exist, which this check requires after a build:
+
+```sh
+lake build TDCSGBlueprint TDCSGTests
+lake env lean --run scripts/CheckProseNames.lean
+```
 
 The graph uses the dependency labels of the chapter statements. Set
 `(lean := "...")` to the declaration being described and `(uses := "...")` to
@@ -68,7 +76,7 @@ elaborated separately. The verification chapter imports only the solution.
 ## Figures
 
 Every figure of the site is drawn by PILean: the value of a declaration with the attribute
-`@[figure]` in the library `TDCSGFigures` (`TDCSGFigures/`, one module per page or chapter, plus
+`@[figure]` in the library `TDCSGFigures` (`TDCSGFigures/`, one module per subject, plus
 `Data` and `Data/`, the exact objects, and `Style`, the house style). The library imports PILean
 and the orbit engine `TDCSGCompute` only: no Mathlib, no Verso. The generator renders the figures
 the pages use with `PILeanVerso.withFigures` into `-verso-data/pilean-figures` with a manifest,
@@ -85,7 +93,7 @@ loops on its own clock with no controls and no script, and shows its key frames 
 its caption, while it is hovered or focused, when the reader turns animations off with the switch
 beside the theme control or the system asks for reduced motion, and in print. Figures are numbered
 as the Blueprint numbers its statements: "Figure 5.1" is the first figure of chapter 5, and the
-figures of the unnumbered pages (the front page and the two part pages) are numbered 1 to 4. Prose
+figure of the front page is Figure 1. Prose
 refers to a figure by its label, `{figref "lens-estimate"}[]`, which renders its current number.
 
 Under each figure the page shows its number and caption, then a source line: the declaration,
@@ -97,9 +105,9 @@ to the inline Lean block that defines it. The build warns about a declaration wi
 The page Figures lists every figure.
 
 The theorems of the figures, `<name>_spec`, are stated and proved in Lean blocks of the page
-"Figures and their theorems", `TDCSGFigureTheorems.lean`, one section per page of the site, and
-attached to their figures there with `figure_links`. Each writes out the figure's items and proves
-the facts its caption uses. The page lives at the repository root, in a library of its own,
+"Figures and their theorems", `TDCSGFigureTheorems.lean`, one section per chapter that has figures,
+and attached to their figures there with `figure_links`. Each writes out the figure's items and
+proves the facts its caption uses. The page lives at the repository root, in a library of its own,
 because PILean derives a theorem's source link from its module name. The theorems are not
 Blueprint statements, so they add no node to the dependency graph and are not part of the kernel
 replay; `lake build TDCSGBlueprint` checks them.
@@ -107,10 +115,10 @@ replay; `lake build TDCSGBlueprint` checks them.
 `scripts/check-pages.py` reads the manifest, requires a visible numbered caption, an accessible
 name and gapless numbering, allows no other image in the pages, follows the Lean links and every
 link to a place in the same page, requires every animation to be recorded as checked strictly
-(`checks` `fail`, no error left), with its narrow rendition (except the walk of chapter 7, scaled
+(`checks` `fail`, no error left), with its narrow rendition (except the walk to a dead end, scaled
 down as a whole on a small screen), and as an illustration or, for an animation that stands in
-place of a figure with a linked theorem, with that theorem (`LINKED_MOTIONS` in the script), and calls
-PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
+place of a figure with a linked theorem, with that theorem (`LINKED_MOTIONS` in the script), and
+calls PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
 or an animation (`markup_check.py`), each figure's page against the manifest, with an animation's
 words, its table of steps, its stills and its files (`page_check.py`); and a fresh render of the
@@ -145,31 +153,29 @@ python3 scripts/check-engines.py _out/site/html-multi /tmp/motion-out [--workers
 ### Animations
 
 Sixteen figures are animations drawn by PILean from exact key frames: the turn of one disk and
-two disjoint disks of chapter 1 (`TDCSGFigures.extensionJump`, `disjointDisks` in
-`TDCSGFigures/Compound.lean`), one step of the left generator and a word letter by letter of
-chapter 2 (`generatorStep`, `wordSteps` in `TDCSGFigures/TwoDisks.lean`), the three words, the
-interval exchange and the orbit on the chord of chapter 3 (`wordLoop1`, `wordLoop2`, `wordLoop3`,
-`chordOrbit` in `TDCSGFigures/Chord.lean`, `exchangedIntervals` in
-`TDCSGFigures/ProofDiagrams.lean`), the frame pair of chapter 4 (`TDCSGFigures.Lift.framePair` in
-`TDCSGFigures/FramePairMotion.lean`), the crossing at a good level and the phases winding round of
-chapter 6 (`TDCSGFigures.Levels.terminalCrossing`, with the end of its edge enlarged in a second
-panel, and `levelWinding`, a circle above the plot of the phases) and the
-walk and the component of zero found layer by layer of chapter 7
-(`TDCSGFigures.Confinement.walkToLeaf`, `componentOfZero`). Each key is a `Plane.Figure` of exact data, and each step
-between two keys declares its moves: a turn of named items by a fifth of a full turn about an
-exact centre, a slide along an exact vector, or an item that appears or vanishes. The moves are
-declared once, exactly (`TDCSGFigures.ExactMove` in `TDCSGFigures/Data/Moves.lean`, or the frame
-pair's own steps), and read twice: by PILean's engine, which draws them, and by the exact arrival
-check (`TDCSGFigures.allArrive`), which applies each to the exact anchors of the actors of one key
-in `ℚ(ζ₅)` or `ℚ(√5)²` and requires those of the next. PILean checks, at the strict level, that each
+two disjoint disks (`TDCSGFigures.extensionJump`, `disjointDisks` in
+`TDCSGFigures/Compound.lean`), one step of the left generator and a word letter by letter
+(`generatorStep`, `wordSteps` in `TDCSGFigures/TwoDisks.lean`), the three words, the interval
+exchange and the orbit on the chord (`wordLoop1`, `wordLoop2`, `wordLoop3`, `chordOrbit` in
+`TDCSGFigures/Chord.lean`, `exchangedIntervals` in `TDCSGFigures/ProofDiagrams.lean`), the frame
+pair (`TDCSGFigures.Lift.framePair` in `TDCSGFigures/FramePairMotion.lean`), the crossing at a wall
+and the phases winding round (`TDCSGFigures.Levels.terminalCrossing`, with the end of its edge
+enlarged in a second panel, and `levelWinding`, a circle above the plot of the phases) and the walk
+and the component of zero found layer by layer (`TDCSGFigures.Confinement.walkToLeaf`,
+`componentOfZero`). Each key is a `Plane.Figure` of exact data, and each step between two keys
+declares its moves: a turn of named items by a fifth of a full turn about an exact centre, a slide
+along an exact vector, or an item that appears or vanishes. The moves are declared once, exactly
+(`TDCSGFigures.ExactMove` in `TDCSGFigures/Data/Moves.lean`, or the frame pair's own steps), and
+read twice: by PILean's engine, which draws them, and by the exact arrival check
+(`TDCSGFigures.allArrive`), which applies each to the exact anchors of the actors of one key in
+`ℚ(ζ₅)` or `ℚ(√5)²` and requires those of the next. PILean checks, at the strict level, that each
 declared move carries one key onto the next on the page, that every rest shows its key's still and
 that the written SVG draws what its plan says; the site build refuses an animation not checked
-strictly. The animations share one timing, `TDCSGFigures.motionPacing` in
-`TDCSGFigures/Style.lean` (the pieces of the interval exchange slide as long as a turn takes); the
-frame pair shows each turn with an arrow about its centre, which fades in during the rest before
-the turn and out during the rest after it, so that each key, one per state, shows the result of
-a letter with the arrows of the next turn, and its turns are shorter so that the loop keeps
-about the same length.
+strictly. The animations share one timing, `TDCSGFigures.motionPacing` in `TDCSGFigures/Style.lean`
+(the pieces of the interval exchange slide as long as a turn takes); the frame pair shows each turn
+with an arrow about its centre, which fades in during the rest before the turn and out during the
+rest after it, so that each key, one per state, shows the result of a letter with the arrows of the
+next turn, and its turns are shorter so that the loop keeps about the same length.
 
 Where an animation stands in place of a figure with a linked theorem (`generatorStep`,
 `extensionJump`, `disjointDisks`, `exchangedIntervals`, `chordOrbit`, `terminalCrossing`,
@@ -193,10 +199,11 @@ exact arrival checks refuse a wrong centre, fraction, vector or position.
 
 The site ships no script of its own for the animations: the moving pictures are SMIL in the page,
 and what hides them is the stylesheet of PILean's adapter and the motion switch of Verso Blueprint.
-Each animation keeps the label, and so the anchor, of the figure at its place (`#word-trace` for
-Figure 3.2, `#change-of-frame` for Figure 4.2, and so on), and the site build writes a page that
+Each animation keeps the label, and so the anchor, of the figure at its place (`#word-trace`,
+`#change-of-frame` and so on), and the site build writes a page that
 sends the reader on at the address of each figure page whose declaration has a new name
-(`movedFigures` in `BlueprintMain.lean`).
+(`movedFigures` in `BlueprintMain.lean`), and at the address of each chapter page of an earlier
+version (`movedChapters`).
 
 ### Adding a figure
 
@@ -204,11 +211,11 @@ sends the reader on at the address of each figure page whose declaration has a n
    `ℤ[ζ₅]` as `PILean.Exact.Zeta5`, reals of `ℚ(√5)` as `QSqrt5`, radii as `Rat` or
    `SqrtOf QSqrt5`, orbits through `TDCSGFigures.orbit`), with a `#guard` for every property its
    caption states.
-2. Draw it in the module of its chapter (`TDCSGFigures/<Chapter>.lean`, imported by
-   `TDCSGFigures.lean`) as a `Plane.Figure` in `houseStyle` (`partTwoStyle`, `radiusStyle` for their roles), with
-   `checks := .fail`, `width := figureWidth` and `narrowWidth := some narrowWidth`. Disks are
-   outlines (`noFill`), the lens a region of its own (`role lensRole`), the left disk and what
-   belongs to it `role leftRole`, the right `role rightRole`, the window `role windowRole`, good
+2. Draw it in the module of its subject (`TDCSGFigures/<Subject>.lean`, imported by
+   `TDCSGFigures.lean`) as a `Plane.Figure` in `houseStyle` (`partTwoStyle`, `radiusStyle` for their
+   roles), with `checks := .fail`, `width := figureWidth` and `narrowWidth := some narrowWidth`.
+   Disks are outlines (`noFill`), the lens a region of its own (`role lensRole`), the left disk and
+   what belongs to it `role leftRole`, the right `role rightRole`, the window `role windowRole`, good
    levels `role goodRole`; every point, disk, centre, radius and region has a title (`named`) and
    a label beside it; a point near a curve records where it is (`incident`), decided exactly. Link
    elements to the Lean declarations that state their facts with `declRef`, choosing declarations
@@ -249,7 +256,7 @@ panels side by side has one.
 
 ### The frame pair for other words
 
-The two frames of chapter 4 are computed by `TDCSGFigures.Lift.statesFor` in
+The two frames of the walk of the centers are computed by `TDCSGFigures.Lift.statesFor` in
 `TDCSGFigures/Data/Frames.lean` for any squared radius in `ℚ(√5)`, starting point of `ℤ[ζ₅]` and
 word in `a`, `b`, `a⁻¹`, `b⁻¹`. `stepsHold` checks the geometry of every step exactly; the general
 statements are `TDCSG.Five.framePicture_genA_genB`, `framePicture_symm`, `two_mul_sub_proj_genA`,
@@ -303,9 +310,9 @@ lake exe tdcsg-figure-preview --out out NAME     # every figure when no NAME is 
 ```
 
 The preview tool writes `out/NAME[-narrow][-dark].{svg,png}` (light, dark, narrow and narrow
-dark; for an animation its animated SVG and `NAME[-narrow]-key-K.{svg,png}`) and prints every layout problem of the figure at both
-widths, whatever its checks level; it exits with status 1 when there is one. The site build
-applies the same checks. `figures/lean-toolchain` must name the toolchain of
+dark; for an animation its animated SVG and `NAME[-narrow]-key-K.{svg,png}`) and prints every layout
+problem of the figure at both widths, whatever its checks level; it exits with status 1 when there
+is one. The site build applies the same checks. `figures/lean-toolchain` must name the toolchain of
 the root `lean-toolchain`. The specification theorems are not part of this workspace: they live on
 the page `TDCSGFigureTheorems`, which needs Verso, and `lake build TDCSGBlueprint` checks them.
 

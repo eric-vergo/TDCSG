@@ -29,8 +29,8 @@ _Do walls also explain where eighths, tenths and twelfths stop being finite?_
 
 In Chapter 6 some point has infinitely many places as soon as the radius reaches a certain value,
 $`\sqrt{10-5\sqrt2}\approx1.7114` for eighths. Below it every point has finitely many places. The reason
-is again a wall, a floor that a walk cannot pass. But in one tiny corner of the picture the argument of
-Chapter 4 fails, and we have to count more cleverly. Eighths are our example.
+is again a wall, a floor no walk can pass. But in one tiny corner of the picture the argument of
+Chapter 4 fails, and we have to count more cleverly. Eighths are the example.
 
 # One point at a time
 
@@ -39,15 +39,15 @@ tag := "one-point-at-a-time"
 number := false
 %%%
 
-For fifths we found one bound for the number of places of all points, and that made the group finite.
-Here we shall only show that each point has finitely many places. That is enough, because a nearby
-point can visit only nearby places.
+For fifths we found one bound for the places of all points, and that made the group finite. Here
+we only show that each point has finitely many places. That is enough, because a nearby point can
+visit only nearby places.
 
-Take a point $`p` with finitely many places. Those that miss a disk are all a little way off its rim.
-Now start at a point $`q` very close to $`p`, and make the disks a tiny bit larger. If a disk turns
+Take a point $`p` with finitely many places. Those outside a disk are a little way off its rim.
+Now start at a point $`q` very close to $`p`, and make the disks slightly larger. If a disk turns
 $`q`, it also turns $`p`. If it misses $`q`, then $`q` stays beside the same place of $`p`. So $`q`
-always keeps the same small distance from some place of $`p`, and the short line between them is only
-ever turned by $`n`ths of a full turn. It has at most $`n` directions, so $`q` has at most $`n` times as
+always keeps the same small distance from some place of $`p`, and the short line between them only
+turns by $`n`ths of a full turn. It has at most $`n` directions, so $`q` has at most $`n` times as
 many places as $`p`.
 
 :::lemma_ "nearby_orbits" (lean := "TDCSG.exists_pos_encard_orbit_le_of_finite, TDCSG.isClosed_setOf_infinite_orbit, TDCSG.exists_lt_finite_GG_of_forall_finite_orbit") (uses := "group_orbit, two_disk_support, two_disk_finite")
@@ -136,6 +136,8 @@ Let $`R` be a real number and $`n` an order. A _step_ joins two points $`v` and 
 $`|v|\le R`, $`|v'|\le R` and $`v'=v+u` or $`v'=v-u`, where $`u^n=1`. The _walk set_ of a point is the
 set of all points that can be reached from it by finitely many steps.
 :::
+
+The place of the walker, the disk and the turn together give the place of the point.
 
 :::lemma_ "walk_to_orbit" (lean := "TDCSG.CriticalRadius.finite_GG_of_finite_normalizedWalk") (uses := "normalized_walk, disk_rotation, generated_by_two, two_disk_support, matching_order_attainment")
 Let $`n\ge1`. If the walk set of every $`v` with $`|v|\le r/2` is finite, where steps are taken in the

@@ -82,9 +82,9 @@ A step from a left center to a right one goes forward along an arrow; a step fro
 
 :::figure TDCSGFigures.Lift.unitSteps (label := "unit-steps") (inline := true) (links := TDCSGFigures.Lift.unitSteps_spec) (alt := "A circular window about x = 1/2 and five unit steps from the point 0. The steps to 1, zeta and zeta to the fourth end inside the window as filled markers; the steps to zeta squared and zeta cubed are dashed and end outside it as open rings.")
 The five arrows from a left center at $`0`, with the window (shaded) about $`x=1/2` (the
-cross) at $`r=1.95`. The next section explains the labels $`e_j`. The steps to $`1`, $`\zeta` and $`\zeta^4` end in the window (solid, filled markers); those to
-$`\zeta^2` and $`\zeta^3` end outside it (dashed, open rings). The ends $`\zeta` and $`\zeta^4` are
-only just inside: about $`0.970` from $`x`, against $`r/2=0.975`.
+cross) at $`r=1.95`. The labels $`e_j` come next. The steps to $`1`, $`\zeta` and
+$`\zeta^4` end in the window (solid); those to $`\zeta^2` and $`\zeta^3` end outside (dashed). The
+ends $`\zeta` and $`\zeta^4` are only just inside: about $`0.970` from $`x`, against $`r/2=0.975`.
 :::
 
 # Five counters
@@ -98,7 +98,7 @@ number := false
 Give each arrow a counter: $`n_0`, $`n_1`, $`n_2`, $`n_3`, $`n_4`.
 Start with all five at $`0`, on the left center at $`0`. A forward
 step along $`\zeta^j` raises $`n_j` by one, and a backward step lowers it by one. Our
-place is the sum of all the arrows walked, so the five counters tell us where we are.
+place is the sum of the arrows walked, so the counters tell us where we are.
 
 :::definition "center_projection" (lean := "TDCSG.Five.dir, TDCSG.Five.Label, TDCSG.Five.Label.basis, TDCSG.Five.Label.proj, TDCSG.Five.Label.weight")
 A _label_ is a list of five whole numbers $`n=(n_0,\ldots,n_4)`. Its place in the
@@ -106,6 +106,8 @@ plane is
 $`P(n)=\sum_j n_j\zeta^j`, and its _weight_ is the sum $`\sum_j n_j`. Both are additive in $`n`. Write
 $`e_j` for the label with $`n_j=1` and all other counters $`0`.
 :::
+
+A label with a single $`1` is a single arrow.
 
 :::lemma_ "unit_step" (lean := "TDCSG.Five.Label.proj_basis, TDCSG.Five.Label.weight_basis") (uses := "center_projection")
 The label $`e_j` has the place $`\zeta^j` and the weight one. So adding $`e_j` to a label moves its

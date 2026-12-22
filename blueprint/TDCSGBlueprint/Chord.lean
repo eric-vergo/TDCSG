@@ -89,7 +89,7 @@ left to right.
 
 We number the pieces 1, 2, 3 from left to right, and the words with them.
 
-*Why a word can slide a segment.* Word 1 is five turns counterclockwise, word 2 is five turns
+A word can slide a segment. Word 1 is five turns counterclockwise, word 2 is five turns
 clockwise, and word 3 is three turns clockwise and three back. The turns add up to a full turn or to
 nothing, so after each word the segment points in its old direction again. But they were made about
 two different centers, so the segment has been slid. The words are chosen so that each piece slides
@@ -101,7 +101,7 @@ $`(2\varphi-2)E`. The piece stays on the chord, dashed, while a copy is turned. 
 the center of the last turn; a dot marks an end that lies on the rim of the disk that turns next.
 :::
 
-*Why the slides can be checked.* A disk has no dents: if both ends of a segment lie in it, the whole
+The slides are easy to check. A disk has no dents: if both ends of a segment lie in it, the whole
 segment does, and a turn carries it along as one rigid piece. So it is enough to check, before every
 letter, that both ends of the piece lie in that letter's disk. Checks that hold at $`R` hold in
 every larger disk.
@@ -317,10 +317,11 @@ the word of that piece; and so on. Call each such step a _return_ to the chord, 
 the place on the ruler after $`k` returns. The first places after $`t_0=0` are about $`-0.764`,
 $`0.472`, $`-0.292`, $`0.944` and $`0.180`.
 
-*Why no place comes twice.* Suppose the point came back to an earlier place. Between the two visits
+No place comes twice. Suppose the point came back to an earlier place. Between the two visits
 the circle was turned $`d` times, and the total would be a whole number $`e` of full turns. Then
 $`d/\varphi=e`, and $`1/\varphi=e/d` would be a fraction of whole numbers. It is not, because
-$`\sqrt5` is not. So all the places $`t_0,t_1,t_2,\ldots` are different. A group with finitely many elements can carry a point to finitely many places only, and every return is made of
+$`\sqrt5` is not. So all the places $`t_0,t_1,t_2,\ldots` are different. A group with
+finitely many elements can carry a point to finitely many places only, and every return is made of
 turns of the two disks, so the group is infinite.
 
 On the circle, $`k` returns are $`k` equal turns by $`2\varphi-2`; in symbols,

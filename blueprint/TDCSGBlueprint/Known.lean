@@ -123,7 +123,7 @@ infinite two-disk group contain an element of infinite order? The 2023 paper ask
 of box exchanges have none
 ([Y. Cornulier and O. Lacourte](https://arxiv.org/abs/2209.02300)). For fifths the answer is yes.
 
-*Reason.* On the chord of {ref "chord"}[Chapter 2] three words did the work, one for each piece. On its
+On the chord of {ref "chord"}[Chapter 2] three words did the work, one for each piece. On its
 piece, each acts like $`ab^{-1}` repeated 7, 7 or 9 times.
 
 :::theorem "infinite_order_five" (lean := "TDCSG.InfiniteOrder.Statements.orderOf_five, TDCSG.InfiniteOrder.Statements.infinite_five_iff, TDCSG.InfiniteOrder.Statements.exists_five_iff") (uses := "critical_radius_five, exchange_lemma")
@@ -157,7 +157,7 @@ the range, both cases are followed. The tables are too long to print. They are i
 {repoFile "notes/proofs/infinite-order.md"}[written account] lists the words.
 :::
 
-*Why repeating one element may never end.* Walk on a line. Left of $`0` step right by $`1`; right of
+Repeating one element may never end. Walk on a line. Left of $`0` step right by $`1`; right of
 $`0` step left by an irrational $`\lambda`. You stay between $`-\lambda` and $`1` and never stand twice on
 the same spot. If every step is some number of repetitions of $`g`, then $`g` has infinite order. A few
 starting points may fail. A _countable_ set of them, one that fits in a single list, does no harm: an
@@ -189,7 +189,7 @@ On the chord let $`\zeta=\exp(2\pi i/5)` and $`E=\zeta-\zeta^2`. Its point with
 parameter $`s` is $`(s-1)E`, for $`0\le s\le2`, and the two cuts are at $`s=2-\varphi` and
 $`s=4-2\varphi`.
 
-*Reason.* Spell the three words with $`a` and $`b^{-1}` only and compare them with
+Spell the three words with $`a` and $`b^{-1}` only and compare them with
 $`ab^{-1}ab^{-1}\ldots`. Each extra letter finds the point outside its disk.
 
 :::lemma_ "power_words" (uses := "word_action, exchange_lemma")
@@ -480,7 +480,7 @@ points that can be reached from a starting point along the joins form its _clust
 point to four more, which have no other partners. These six points are the six centers of
 {ref "centers"}[Chapter 3].
 
-*Reason.* A turn only changes how the other disk sees the point. Passing from one view to the other is one
+A turn only changes how the other disk sees the point. Passing from one view to the other is one
 join.
 
 :::theorem "percolation" (lean := "TDCSG.CriticalRadius.SwitchAdj, TDCSG.CriticalRadius.switchCluster, TDCSG.CriticalRadius.infinite_orbit_physical_iff, TDCSG.CriticalRadius.infinite_GG_iff_exists_infinite_switchCluster") (uses := "group_orbit, matching_order_attainment")
@@ -519,7 +519,7 @@ A set is _dense_ in the plane if it has points in every
 disk, however small. For $`n=5` and $`n\ge7` an example is $`\mathbb Z[\zeta]`, $`\zeta=\exp(2\pi i/n)`,
 the set of all sums of corners of the $`n`-gon, each added or subtracted as often as we like.
 
-*Reason.* Give an infinite walk a little more room, and a nearby starting point can copy all its steps.
+Give an infinite walk a little more room, and a nearby starting point can copy all its steps.
 
 :::theorem "percolation_everywhere" (lean := "TDCSG.CriticalRadius.finite_switchCluster_of_lt_criticalRadius, TDCSG.CriticalRadius.exists_mem_infinite_switchCluster_of_dense, TDCSG.CriticalRadius.exists_infinite_switchCluster_add_adjoin") (uses := "percolation, matching_order_attainment, critical_radius_def")
 Let $`n=5` or $`n\ge7`. If $`r<r_c(n)`, every cluster in the disk of radius $`r/2` is finite. If
@@ -573,11 +573,11 @@ number := false
 
 For order 7 we have only two bounds.
 
-*Reason for the lower bound.* If the group were infinite at radius $`1.621`, some point on a rim would
+First the lower bound. If the group were infinite at radius $`1.621`, some point on a rim would
 have infinitely many places. By symmetry a short arc suffices. A computer cuts it into 61 pieces and lists
 all places that each piece can reach. All the lists end.
 
-*Reason for the upper bound.* At radius $`1.623576\ldots` some word moves the points of a tiny disk as the
+Now the upper bound. At radius $`1.623576\ldots` some word moves the points of a tiny disk as the
 turn $`b` moves a full-size disk, only shrunk and turned. A finite orbit could not contain a smaller copy
 of itself.
 
@@ -719,7 +719,7 @@ number := false
 
 At radius $`1` the disks first touch. How close to it does $`r_c(n)` come?
 
-*Reason for the lower bound.* The number $`g(n)` is the distance from $`a(0)` to the center $`1`. Below it,
+The number $`g(n)` is the distance from $`a(0)` to the center $`1`. Below it,
 $`a` and $`b` cannot both keep a point of the lens in the lens. So the moves there follow one another like
 beads on a string, which must end or close.
 
@@ -775,8 +775,8 @@ argument above applies with $`K` in place of $`\Lambda` in the definition of $`A
 gives a contradiction.
 :::
 
-*Reason for the upper bound.* Two short words shift the points near $`0` along one line, by two lengths
-with an irrational ratio. So a point can wander on a short segment and never repeat.
+For large $`n` this bound is nearly reached. Two short words shift the points near $`0` along one
+line, by two lengths with an irrational ratio. So a point can wander on a short segment and never repeat.
 
 :::theorem "large_order_upper" (lean := "TDCSG.CriticalRadius.infinite_orbit_zero_norm_two_sub_exp_add, TDCSG.CriticalRadius.criticalRadius_le_norm_two_sub_exp_add") (uses := "critical_radius_def, infinite_of_orbit")
 Let $`n\ge25` and $`t=|1-q|=2\sin(\pi/n)`. At the radius $`g(n)+272\,t^4` the orbit of $`0` is
@@ -943,7 +943,7 @@ $`n=5` or $`n\ge7` and $`r>0` the following are equivalent:
 
 So for fifths finite and infinite orbits live side by side from $`2.149` to $`2.656`.
 
-*Reason for the lower half.* Below radius $`2` the center $`-1` never moves. For $`n=5` and $`n=7` two
+Below radius $`2` the center $`-1` never moves. For $`n=5` and $`n=7` two
 regular $`n`-gons that share two corners survive a little longer: the moves only permute their corners.
 
 :::lemma_ "necklace" (uses := "group_orbit")
@@ -971,7 +971,7 @@ most $`N` places, for one number $`N` (`TDCSG.exists_pos_encard_orbit_le_of_fini
 is infinite and enters this neighborhood, a contradiction.
 :::
 
-*Reason for the upper half.* A few turns bring every point close to one with infinitely many places, and
+From $`T(n)` on, a few turns bring every point close to one with infinitely many places, and
 with a little extra room it can copy that point's steps. For most orders $`n\ge8` some counter can always
 be increased by a move, so the places cannot be finite in number.
 
@@ -1071,7 +1071,7 @@ number := false
 
 Let the left disk turn by half a turn and the right one by $`1/n` of a turn.
 
-*Reason.* The half-turn makes a left disk of the right one. Both together are the equal game at another
+The half-turn makes a left disk of the right one. Both together are the equal game at another
 size.
 
 :::theorem "half_turn" (lean := "TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.first_halfTurn, TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.halfTurn_groups, TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.halfTurn_lower") (uses := "group_orbit, critical_radius_def, matching_order_attainment")

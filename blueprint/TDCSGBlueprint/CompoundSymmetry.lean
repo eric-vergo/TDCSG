@@ -105,16 +105,16 @@ of radius $`r` about $`c` is an isometry of the ball onto itself, because
 $`d(e(x),c)=d(e(x),e(c))=d(x,c)`.
 :::
 
-*Why permutations and not isometries.* A turned disk tears the plane along its
-rim, so the extension is no isometry, not even continuous. The only common home for the
-extensions of all the balls is the group of all permutations of $`X`.
+A turned disk tears the plane along its
+rim, so the extension is not even continuous. The only common home for the extensions of all
+the balls is the group of all permutations of $`X`.
 
 :::figure TDCSGFigures.extensionJump (label := "extension-jump") (links := TDCSGFigures.extensionJump_spec) (alt := "A closed disk B of radius 10 about c and a bar from 8 to 12 across its boundary circle, with p = 9 inside and q = 11 outside. The disk turns 72 degrees clockwise: the part of the bar inside B, with p, swings away; the part outside, with q, stays. Then the turn is drawn as an arc from p to its image, about 11.9 from q.")
 A closed disk $`B` of radius 10 about $`c=0`, turned clockwise through $`72^\circ` and extended by
 the identity. The bar from 8 to 12 is torn at the rim: the part in $`B`, with $`p=9`, turns, and the
 part outside, with $`q=11`, stays. With $`\zeta=e^{2\pi i/5}` the image is $`\hat h(p)=9\zeta^4`.
 Before the turn $`p` and $`q` are 2 apart; afterwards they are $`\sqrt{301-99\varphi}\approx11.9`
-apart, where $`\varphi=(1+\sqrt5)/2`. However close to the rim $`p` and $`q` are taken, a jump stays.
+apart, where $`\varphi=(1+\sqrt5)/2`. However close to the rim they are taken, a jump stays.
 :::
 
 # All the balls together
@@ -124,7 +124,7 @@ tag := "compound-all-balls"
 number := false
 %%%
 
-Now turn the balls, one at a time, in any order.
+Now turn the balls one at a time, in any order.
 
 :::definition "compound_group" (lean := "TDCSG.ballUnion, TDCSG.compoundSymmetryGroup") (uses := "ball_extension")
 The compound symmetry group of the balls $`B_i` with the isometry groups $`H_i` is the subgroup
@@ -133,7 +133,7 @@ $`i\in\iota`. The union of the balls is $`U=\bigcup_i B_i`.
 :::
 
 The radii are arbitrary real numbers. A ball of negative radius is empty and contributes only the
-identity. With no balls at all, $`\iota` empty, the group is trivial.
+identity. With no balls, $`\iota` empty, the group is trivial.
 
 In practice one names a few symmetries of each ball, such as one turn of each disk. If they
 generate $`H_i` for each ball, their extensions generate the whole compound symmetry group.
@@ -176,6 +176,8 @@ U` but $`g(x)\notin U`, then $`g` fixes $`g(x)`, so $`g(g(x))=g(x)`, and injecti
 $`g(x)=x\in U`, a contradiction. So $`g` maps $`U` into $`U`. The same holds for $`g^{-1}`, so
 every $`y\in U` is the image of the point $`g^{-1}(y)\in U`, and $`g` maps $`U` onto $`U`.
 :::
+
+So a point keeps all its places in the union, or never moves.
 
 :::lemma_ "compound_orbits" (lean := "TDCSG.orbit_subset_insert_ballUnion, TDCSG.orbit_eq_singleton_of_notMem_ballUnion") (uses := "compound_support")
 The orbit of a point $`x` under the compound symmetry group lies in $`U\cup\{x\}`. If
