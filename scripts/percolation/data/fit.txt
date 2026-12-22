@@ -1,0 +1,116 @@
+orders with noise above a third of the gap: [59, 61, 64, 67, 81, 83, 94, 95, 96]
+
+## table, gap above 2e-6: 37 orders 7..44
+with log n         R2    LOO
+-                   0.806  1.492
+phi                 0.913  1.021
+even                0.886  1.167
+3|n                 0.834  1.429
+even,4|n            0.890  1.192
+2,4,3|n             0.915  1.072
+n mod 8=4           0.853  1.305
+n mod 8=4 + phi     0.924  0.969
+sigma               0.914  1.018
+tau                 0.908  1.054
+gpf                 0.860  1.313
+phi given log n only: -2.59 +- 0.40 (t = -6.4)
+phi given even      : -2.66 +- 0.84 (t = -3.2)
+phi given 2,4,3|n   : -2.54 +- 1.82 (t = -1.4)
+phi given n mod 8=4 : -2.26 +- 0.41 (t = -5.5)
+
+## estimates: 38 orders 7..44
+with log n         R2    LOO
+-                   0.773  1.683
+phi                 0.873  1.275
+even                0.865  1.327
+3|n                 0.782  1.716
+even,4|n            0.869  1.348
+2,4,3|n             0.878  1.339
+n mod 8=4           0.823  1.496
+n mod 8=4 + phi     0.886  1.223
+sigma               0.875  1.269
+tau                 0.865  1.317
+gpf                 0.822  1.524
+phi given log n only: -2.65 +- 0.51 (t = -5.2)   t under noise, 5%..95%: -5.6..-5.2
+phi given even      : -1.80 +- 1.01 (t = -1.8)   t under noise, 5%..95%: -2.1..-1.8
+phi given 2,4,3|n   : -2.31 +- 2.31 (t = -1.0)   t under noise, 5%..95%: -1.1..-1.0
+phi given n mod 8=4 : -2.27 +- 0.52 (t = -4.3)   t under noise, 5%..95%: -4.7..-4.3
+
+## estimates: 94 orders 7..100
+with log n         R2    LOO
+-                   0.872  1.639
+phi                 0.902  1.447
+even                0.894  1.501
+3|n                 0.877  1.625
+even,4|n            0.897  1.497
+2,4,3|n             0.903  1.473
+n mod 8=4           0.907  1.399
+n mod 8=4 + phi     0.920  1.310
+sigma               0.900  1.464
+tau                 0.896  1.494
+gpf                 0.878  1.621
+phi given log n only: -1.95 +- 0.37 (t = -5.3)   t under noise, 5%..95%: -5.7..-4.3
+phi given even      : -1.85 +- 0.72 (t = -2.6)   t under noise, 5%..95%: -2.6..-1.5
+phi given 2,4,3|n   : -2.08 +- 1.52 (t = -1.4)   t under noise, 5%..95%: -1.7..-0.5
+phi given n mod 8=4 : -1.39 +- 0.36 (t = -3.9)   t under noise, 5%..95%: -4.4..-3.0
+
+## estimates, noisy orders left out: 85 orders 7..100
+with log n         R2    LOO
+-                   0.888  1.474
+phi                 0.913  1.307
+even                0.912  1.319
+3|n                 0.890  1.480
+even,4|n            0.918  1.294
+2,4,3|n             0.921  1.287
+n mod 8=4           0.922  1.236
+n mod 8=4 + phi     0.932  1.166
+sigma               0.913  1.311
+tau                 0.907  1.353
+gpf                 0.893  1.452
+phi given log n only: -1.75 +- 0.36 (t = -4.9)   t under noise, 5%..95%: -5.3..-4.1
+phi given even      : -1.07 +- 0.68 (t = -1.6)   t under noise, 5%..95%: -2.0..-1.2
+phi given 2,4,3|n   : -0.52 +- 1.42 (t = -0.4)   t under noise, 5%..95%: -1.1..-0.1
+phi given n mod 8=4 : -1.19 +- 0.34 (t = -3.5)   t under noise, 5%..95%: -4.0..-2.9
+
+## estimates, odd n: 47 orders 7..99
+with log n         R2    LOO
+-                   0.896  1.408
+phi                 0.898  1.429
+3|n                 0.899  1.423
+sigma               0.898  1.432
+tau                 0.898  1.435
+gpf                 0.897  1.435
+phi given log n only: -0.90 +- 0.95 (t = -0.9)   t under noise, 5%..95%: -1.1..+0.1
+
+## estimates, even n: 47 orders 8..100
+with log n         R2    LOO
+-                   0.897  1.555
+phi                 0.913  1.452
+3|n                 0.906  1.509
+n mod 8=4           0.934  1.251
+n mod 8=4 + phi     0.948  1.148
+sigma               0.909  1.481
+tau                 0.908  1.495
+gpf                 0.897  1.610
+phi given log n only: -2.99 +- 1.04 (t = -2.9)   t under noise, 5%..95%: -3.3..-2.2
+phi given n mod 8=4 : -2.73 +- 0.82 (t = -3.4)   t under noise, 5%..95%: -3.7..-2.3
+
+R2 of log(phi(n)/n) on log n and the flags 2, 4, 3: 0.940
+
+## fitted on n <= 44, error of log gap for n >= 45
+-                  rms 1.785   without noisy orders 1.356
+phi                rms 1.713   without noisy orders 1.459
+even               rms 1.778   without noisy orders 1.430
+2,4,3|n            rms 1.724   without noisy orders 1.376
+n mod 8=4          rms 1.483   without noisy orders 1.053
+n mod 8=4 + phi    rms 1.550   without noisy orders 1.284
+sigma              rms 1.771   without noisy orders 1.488
+
+## gap(p) / gap(2p), and the ratio predicted from log n alone and from log n + phi (all orders)
+predicted [] geometric mean 77
+predicted ['phi'] geometric mean 21
+observed geometric mean 32: 5:0.971 7:2.71 11:63.6 13:13.8 17:103 19:28 23:251 29:43.3 31:40.6 37:2.86 41:50.1 43:113 47:673
+
+## kappa(n)
+n = 4 mod 8: {12: 1.66, 20: 1.84, 28: 1.53, 36: 1.69, 44: 1.26, 52: 1.16, 60: 2.12, 68: 1.57, 76: 1.07, 84: 1.16, 92: 1.1, 100: 1.46}
+other n >= 16, largest: [(4.215, 24), (2.87, 30), (1.053, 42), (1.023, 18), (0.673, 66), (0.551, 26), (0.524, 74), (0.52, 38)] smallest: [(0.0014, 67), (0.0022, 33), (0.0029, 64), (0.0069, 49)]

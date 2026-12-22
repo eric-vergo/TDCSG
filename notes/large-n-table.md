@@ -4,21 +4,23 @@ Authors: Eric Vergo and Claude (Anthropic).
 
 **Question.** The paper's Appendix A gives r_c(33) = 1.035512, which equals the touching radius
 g(33) = |2 − ζ₃₃| = 1.035512053 to six decimals, and for n ≥ 79 every entry equals g(n) to rounding
-([`experiments.md`](experiments.md), E1b). The exact engine finds that at r = g(33) the orbits it has
-tested are finite and moderate in size, and that the first orbits reaching its cap appear only some
-4·10⁻⁵ above g ([`engine.md`](engine.md), results (iii)). This note looks for orbits that are large at
-or just above g(33), and compares with other n. The table is the work of the repository owner and
-coauthors; the aim is to record what the exact computation does and does not see.
+([`experiments.md`](experiments.md), E1b). At r = g(33) every orbit tested with the exact engine is finite.
+Are there starting points with very large orbits at the table radius? The table is the work of the
+repository owner and coauthors; the aim is to record what the exact computation does and does not see.
 
-**Status.** All numbers are **[computed]** with exact membership (commands at the end). "Finite"
-means an exhausted search; "cap" means the cap was reached and nothing is claimed about finiteness.
-The paper imaged points with at least 10¹⁰ images; the caps here are 2·10⁶ to 10⁸. The conclusion
-is "undetermined". This note was independently refereed; the report, with its verdicts,
-reproductions and the list of what the referee did not check, is
-[`referee-report-engine-campaign.md`](referee-report-engine-campaign.md). The referee reproduced the
-n = 33 origin, the four- and five-root scans, the sweep of the earliest-capping point and the
-n = 80, 81 rows; it did not check the n = 31, 35, 40, 41 rows, the near-point clouds, the axis grid
-or the odd-n table of r₁.
+**Answer.** Yes, for the ten orders tested (n = 27, 29, 31, 33, 35, 40, 41, 53, 80, 81), where for n = 31
+"at the table radius" means within 10⁻⁶ of it. They can be rare, and short sums of roots of unity do not find
+them for n = 31, 33, 35, 40, 41. A random search in ℤ[ζ_n] does ([`percolation.md`](percolation.md), Section 3).
+The computations support these entries to about 10⁻⁶, and to the printed precision except at n = 31. They
+prove no entry, because no finite search shows that an orbit is infinite.
+
+**Status.** All numbers are **[computed]** with exact or certified membership (commands at the end).
+"Finite" means an exhausted search; "cap" means the cap was reached and nothing is claimed about
+finiteness. The paper imaged points with at least 10¹⁰ images; the caps here are 2·10⁶ to 10⁸. The
+searches with short sums, near-point clouds and grids were independently refereed
+([`referee-report-engine-campaign.md`](referee-report-engine-campaign.md), which lists what was
+reproduced and what was not checked). The random search was refereed in
+[`referee-report-percolation.md`](proofs/referee-report-percolation.md), which found the low n = 33 region.
 
 ## Summary
 
@@ -34,7 +36,7 @@ or the odd-n table of r₁.
    orbit of 18 057 213 points; the others reach it between 4.0·10⁻⁵ and 1.5·10⁻⁴. All of this is far
    above the table's resolution of about 5·10⁻⁷. The earliest cap comes closer to g the more points
    are searched (r − g = 3.8·10⁻⁵ for the best four-root point, 1.37·10⁻⁵ for the best five-root
-   point), so points blowing up still closer to g may well exist.
+   point), and points that blow up still closer to g do exist (point 5).
 3. **The same picture for n = 31, 35, 40, 41**, where the table is above g by 3·10⁻⁶ to 2.5·10⁻⁵:
    at the table radius every orbit tested is finite and small (at most 16 400 points), and the
    origin's orbit reaches the cap only 7·10⁻⁵ to 3.7·10⁻⁴ above the table value (in r). So small finite
@@ -42,12 +44,43 @@ or the odd-n table of r₁.
 4. **n = 80, 81 are different**: the origin's orbit is already large at g (1 269 847 and 478 881
    points, finite) and reaches the cap of 2·10⁷ within r − g ≈ 1·10⁻⁷, below the table's rounding.
    There the data agree with the table.
-5. **Conclusion: undetermined.** For 31 ≤ n ≤ 41 the orbits that blow up near the table values are
-   not among those tested, so failing to find them at g(33) does not show that the n = 33 entry is
-   wrong. Neither do the data support it: no tested orbit is larger than 78 529 points within
-   4.8·10⁻⁶ of g(33), and none reaches a cap within 1.37·10⁻⁵ of it. If the seeds used here were the
-   relevant ones, the true r_c(33) would be about 1·10⁻⁵ or more above the table value; nothing here
-   shows that they are.
+5. **Random starting points reach the cap at or near the table radii.** For n = 33 a point of ℤ[ζ₃₃] has an orbit
+   of more than 8·10⁷ points (cap, exact engine) and a switch cluster of more than 10⁸ points (cap,
+   certified) at r = 1.0355125, which is 4.5·10⁻⁷ above g and at the upper edge of the rounding interval
+   of the entry 1.035512. The same happens for n = 35, 40, 41, 80, 81, and
+   for n = 31 at 1.040159, just above the interval (next section). For n = 27, 29, 53 see
+   [`percolation.md`](percolation.md), Section 3.
+6. **Conclusion: the table is supported numerically, not proved.** The seeds of points 1 to 3 have
+   thresholds above r_c(n) and say little about the table. The caps are evidence only that r_c(n) is not above
+   the entry. That it is not below the rounding interval is proved for n = 33, 80 and 81, because
+   r_c(n) ≥ g(n) ([Lean](../TDCSG/CriticalRadius/LensBranch.lean)) and g(n) lies in the interval. For the other
+   orders it rests on random searches, 100 to 500 seeds each, that found nothing lower. What remains open is whether the large orbits
+   are infinite. For n = 33 the cluster of the same point is finite with 41 690 612 points at
+   r = 1.03551247, so very large finite orbits do occur just below the radius where the cap is reached.
+
+## Random starting points
+
+The points come from invasion runs from 100 to 500 random seeds in ℤ[ζ_n]. For n = 33 only 6 of 500 seeds
+ended near the lowest value. The switch cluster C of a point is defined in
+[`percolation.md`](percolation.md), Section 1. The points found in the runs below contain no
+two rotates of each other and not 0. Then the orbit has at least n/2 times as many points as the part of the
+cluster that was explored (Proposition 8 there), so here a cap on the cluster is a stronger test than the same
+cap on the orbit. This is not true for every starting point. The starting points and the full output are in
+[`clusters.txt`](../scripts/percolation/data/clusters.txt).
+
+| n | table | r | orbit (exact engine) | switch cluster (certified) | finite cluster of the same point |
+|---|---|---|---|---|---|
+| 31 | 1.040158 | 1.040159 | – | ≥ 5·10⁷ (cap) | 11 273 576 at 1.0401585 |
+| 33 | 1.035512 | 1.0355125 | ≥ 8·10⁷ (cap) | ≥ 10⁸ (cap) | 41 690 612 at 1.03551247 |
+| 35 | 1.031647 | 1.0316475 | ≥ 10⁷ (cap) | ≥ 2·10⁷ (cap) | – |
+| 40 | 1.024352 | 1.0243525 | ≥ 10⁷ (cap) | ≥ 2·10⁷ (cap) | – |
+| 41 | 1.023174 | 1.0231745 | ≥ 10⁷ (cap) | ≥ 2·10⁷ (cap) | – |
+| 80 | 1.006146 | 1.0061465 | ≥ 10⁷ (cap) | ≥ 2·10⁷ (cap) | – |
+| 81 | 1.005996 | 1.0059965 | ≥ 10⁷ (cap) | ≥ 2·10⁷ (cap) | – |
+
+The radii are the upper ends of the rounding intervals of the entries, except for n = 31. There all five
+points tried are finite at 1.0401585, with 2.9·10⁶ to 1.1·10⁷ cluster points, and all five reach the
+cap at 1.040159. So for n = 31 the search supports the entry to 10⁻⁶ only.
 
 ## n = 33 at r = g and just above
 
@@ -125,13 +158,14 @@ orbits per n) at the table's radius. For n = 33, 80, 81 the table value is just 
 origin's orbit still has 2n − 1 points.
 
 For n = 31, 35, 40, 41 the table value lies strictly between g and the radius at which the origin's
-orbit reaches the cap, and at the table value no tested orbit is large. The paper's computation must
-therefore have used other seeds, or another criterion, for these n as well. For n = 80 and 81 the
-origin's orbit itself reaches the cap within 1.3·10⁻⁷ of g, which is the table's value to rounding.
+orbit reaches the cap, and none of the orbits in this table is large there. The points that are large there
+are those of "Random starting points". For n = 80 and 81 the origin's orbit itself reaches the cap
+within 1.3·10⁻⁷ of g, which is the table's value to rounding.
 
 ## Commands
 
-All runs used the engine at commit 4dd9017, `B=.lake/build/bin/tdcsg-orbit`, one heavy run at a
+The commands for the random starting points are in [`percolation.md`](percolation.md), Section 7. All
+other runs used the engine at commit 4dd9017, `B=.lake/build/bin/tdcsg-orbit`, one heavy run at a
 time with `gtimeout` limits of 30 to 50 minutes (none was reached).
 
 ```sh
@@ -156,13 +190,10 @@ $B thresholds -n N --from touch-1e-12 --max-steps 2 --cap 3000000 --rc touch --f
 
 ## What would settle it
 
+- **A proof that one orbit is infinite** at a radius within 10⁻⁶ of g(n) for some n ≥ 31. Deeper searches
+  can only add support.
 - **The paper's seeds and criterion.** Which starting point (or set of points) was followed, and
   whether the radius was found by bisection on the size of one orbit. With that, the exact engine
   can recompute the orbit at the table radius directly.
-- **A seed search at the table radius for n = 31, 35, 40, 41**, where the table is known to be
-  above g: finding the orbits that blow up there, and then the same family at g(33), would test the
-  n = 33 entry on equal terms. The generic-point search that located seeds for n = 9
-  ([`rank-conjecture.md`](rank-conjecture.md)) is the obvious tool; for n ≥ 30 it needs a finer grid
-  in the thin lens and more memory than was used here.
 - **A deeper engine.** Orbits of 10⁹–10¹⁰ points (the paper's scale) need the packed storage
   sketched in [`engine.md`](engine.md), "Possible next steps".

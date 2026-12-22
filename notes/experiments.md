@@ -75,8 +75,8 @@ about 2·10⁵·n⁻⁶.
 - The lens tips have small orbits (769 points).
 - 40 random lens points, and 8 generic points within 1e-5 of 0, all have orbits ≤ 5·10⁴ at g ± 1e-7.
 
-So either the infinite orbits at r ≈ g live on a thin set that was not sampled, or the paper's
-criterion (at least 10¹⁰ images) fires at the onset of very large finite orbits. Which one is open.
+The points with very large orbits at r ≈ g are rare and were not sampled here; a random search in ℤ[ζ₃₃]
+finds them. Whether their orbits are infinite, or only very large and finite, is open.
 These runs sit at an exact threshold, where the floating-point membership test matters most. The
 exact search is in [`large-n-table.md`](large-n-table.md).
 
@@ -299,8 +299,8 @@ All of these need the exact orbit engine; the first three also need a compiled o
    question of whether r_c is algebraic.
 3. **Locate the infinite orbits at r ≈ g for large n** (for example n = 33, 49). Search systematically
    over piece-boundary points (images of disk-boundary arcs) at r = g + 10⁻⁹. Also test whether the
-   paper's large-n values are really "onset of very large finite orbits". The exact scans so far are
-   in [`large-n-table.md`](large-n-table.md).
+   paper's large-n values are really "onset of very large finite orbits". The points with very
+   large orbits, and what they show, are in [`large-n-table.md`](large-n-table.md).
 4. **Prove r_c ≥ |2 − ζ_n|,** or find a counterexample, and prove the n ≡ 4 mod 8 count n² − 3n + 1
    and the r₁ formula. Look for analogous second-threshold families for the other anomalous classes
    (n = 38, 42, 32, 40; odd 39, 43, 51), using a seed point other than the origin.

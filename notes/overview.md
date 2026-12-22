@@ -201,8 +201,9 @@ exact engine's rechecks are in [`engine.md`](engine.md), and the large-n searche
   exhausts the origin's orbit at 65,089 points. The equality criterion then gives
   r_c(33) > g(33). At r > g(33), an exhausted orbit establishes finiteness for its seed,
   and a search that reaches its cap establishes a lower bound on orbit size. The group may
-  have infinite orbits at other seeds. Whether the printed entry agrees with the true critical
-  radius to its stated precision remains open. [Exact searches](large-n-table.md)
+  have infinite orbits at other seeds. At r = 1.0355125, the upper end of the entry's rounding interval,
+  one seed has a switch cluster of at least 10⁸ points. This is evidence that r_c(33) is not
+  above the printed entry, and not a proof. [Exact searches](large-n-table.md)
 - **No arithmetic residue** [computed, preliminary]. Residuals of the tabulated radii from the
   smooth curve do not correlate with h⁻, |L'/L(1, χ)|, φ(n)/n, the number of prime factors, or
   primality (all |ρ| ≤ 0.24). Nothing special appears at n = 23.
@@ -228,7 +229,9 @@ Status of each item, as of the notes in this repository (details in the README's
    engine exists (`TDCSGCompute/`, [`engine.md`](engine.md)); the numbers it has reproduced, and the
    one remark it corrected, are listed there. Numbers not listed remain preliminary.
 3. **Settle the large-n table question** (§5): find an infinite orbit at r ≈ g(n) for some n ≥ 30, or
-   revise what the table reports. Pursued in [`large-n-table.md`](large-n-table.md); undetermined.
+   revise what the table reports. Very large orbits within about 10⁻⁶ of the table radius are found for the ten
+   orders tested;
+   that one is infinite is not proved ([`large-n-table.md`](large-n-table.md)).
 4. **Test the rank conjecture** with deep exact orbits for n = 7, 9, 11, 13: do the scale ratios form a
    two-unit regulator lattice? Exact threshold data in [`rank-conjecture.md`](rank-conjecture.md);
    the conjecture is untested in that form.
