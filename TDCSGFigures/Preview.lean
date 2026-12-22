@@ -7,13 +7,14 @@ import TDCSGFigures
 /-!
 # Previews of the figures
 
-`tdcsg-figure-preview [--out DIR] [NAME …]` renders the figures named (all of `previews` when none
+`tdcsg-figure-preview [--still] [--out DIR] [NAME …]` renders the figures named (all of `previews` when none
 is named) to `DIR` (`out` by default) for an author to look at: for each figure an SVG and a PNG
 in the light style, in its dark twin, and at the narrow width in both, named
 `NAME[-narrow][-dark].{svg,png}` (a plot, which has no narrow rendition, in
 the light style and its dark twin). It prints every layout problem the figure's checks report
 (`PILean.Plane.Check`, `PILean.Plot.Check` for a plot) at both widths, whatever the figure's
-checks level, and exits with status 1 if there is one. The site build renders the same figures
+checks level, and exits with status 1 if there is one. `--still` leaves out the animations, which
+`lake test` checks: the narrow versions of four of them have recorded layout problems. The site build renders the same figures
 with the files, fingerprints and manifest of `PILeanVerso.withFigures`; these previews are only
 for looking.
 
@@ -175,7 +176,8 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"{stem}: {c.keyCount} keys, {errors.size} errors, exact arrival \
       {c.allArrive}; wrote {dir}"
     return if errors.isEmpty && c.allArrive then 0 else 1
-  let (dir, names) ← IO.ofExcept (parse args ("out", #[]))
+  let still := args.contains "--still"
+  let (dir, names) ← IO.ofExcept (parse (args.filter (· != "--still")) ("out", #[]))
   let unknown := names.filter fun n => !previews.any (·.1 == n)
   if !unknown.isEmpty then
     let known := ", ".intercalate (previews.map (·.1)).toList
@@ -192,6 +194,7 @@ def main (args : List String) : IO UInt32 := do
       problems := problems + ps.size
       continue
     if let .motion P := entry then
+      if still then continue
       let ps ← renderMotion dir name P
       IO.println s!"{name}: animation, {P.keyCount} keys, {ps.size} errors"
       for p in ps do IO.println s!"  {p}"

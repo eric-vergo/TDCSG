@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude Fable 5.2
+Authors: Eric Vergo, Claude Fable 5.2, OpenAI GPT-6.3 Astra
 -/
 import PILean
 

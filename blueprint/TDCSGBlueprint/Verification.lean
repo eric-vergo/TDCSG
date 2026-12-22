@@ -239,10 +239,9 @@ number := false
 `TDCSG.diskPerm_eq_one_of_nonpos` with `TDCSG.GG_eq_bot_of_eq_one`. The two walks are counted in
 `TDCSGExamples.short_ncard` and `TDCSGExamples.long_ncard`.
 
-*A bound with a number.* Below the critical radius Lean proves that some bound on the number of
-places exists. Only the
-{repoFile "notes/proofs/sharp-lower-bound-n5-pentagrid.md"}[written proof] gives its size.
-_(Proved on paper.)_
+*A bound with a number.* The proof of Chapter 5 shows that some bound on the number of places exists.
+The {repoFile "notes/proofs/sharp-lower-bound-n5-pentagrid.md"}[written proof] also gives its size, which
+Lean proves in `TDCSG.Five.exists_fib_encard_orbit_le`.
 
 # Software and typeface credits
 

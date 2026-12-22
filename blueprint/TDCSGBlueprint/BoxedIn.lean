@@ -266,7 +266,8 @@ $`440` labels from $`0`, and no edge between them is a stair at a wall. _(Numeri
 
 *The main theorem in Lean* is `TDCSG.CriticalRadius.finite_GG_five_iff`, with the critical radius in `TDCSG.CriticalRadius.criticalRadius_five`.
 
-*An explicit bound.* Lean obtains the bound from density and compactness, without a value. The note
+*An explicit bound.* The proof above obtains the bound from density and compactness, without a value. The note
 {repoFile "notes/proofs/sharp-lower-bound-n5-pentagrid.md"}[Integer coordinate barriers for the fivefold disk rotations]
-gives one: with $`\delta=R^2-r^2`, there is an $`M\le16\sqrt5/\delta` such that every $`M` consecutive floors contain a wall (Lemma 4), and every orbit has at
-most $`1+10(2M+7)^5` points (Section 4). _(Proved on paper.)_
+gives one: for $`0\le r<R` and $`\delta=R^2-r^2`, there is an $`M\le16\sqrt5/\delta` such that every $`M` consecutive floors contain a wall (Lemma 4), and every orbit has at
+most $`1+10(2M+7)^5` points (Section 4). In Lean: `TDCSG.Five.exists_fib_isGoodLevel` and
+`TDCSG.Five.exists_fib_encard_orbit_le`.

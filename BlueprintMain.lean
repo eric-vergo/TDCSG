@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI GPT-6.2 Astra
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude Opus 5.5
 -/
 import VersoBlueprint.PreviewManifest
 import PILeanVerso

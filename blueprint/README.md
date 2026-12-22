@@ -27,6 +27,36 @@ not run the checkers again. `lake exe vbp build --no-kernel-replay` skips the re
 then shows no green and no page says "proved". The release check
 (`scripts/check-pages.py --release`) requires an accepted replay that covers every node.
 
+## Publication
+
+The Pages job builds both Comparator modules in the checkout. It excludes them from
+the proof cache. It requires a clean project and a clean Verso Blueprint checkout at
+the revision in both Lake files, with the replay verifier. Use Python 3.11 or later
+and the pinned Lean installation under Elan. For a local replay check, start with
+no `_out/site/html-multi` and use a private temporary directory outside the project.
+
+```sh
+job=$(mktemp -d)
+python3 -I -B scripts/publication.py build "$job/evidence"
+python3 -I -B scripts/publication.py verify "$job/evidence"
+```
+
+The build requests current source checks and fresh acceptance by both kernels.
+Keep `$job/evidence/record.json` in the trusted job. It binds the generator's digest
+and fresh identifier to the checkout, manifest, toolchain, checker binaries and
+the comparison of `FiveDisk.finite_iff` in `Comparator.FiveDisk.Challenge` and
+`Comparator.FiveDisk.Solution`. Trust depends on the job and its inputs. A record
+from the site cannot establish this result.
+
+The job repeats verification on the upload directory after the page and animation
+checks. The receipt covers the comparison inputs and the judgment pages for
+Project Stats, Comparator and FiveDisk. The Linux sandbox comparison, its
+`verification.json` record and the asset checks are separate. To exercise the
+publication commands with synthetic pages and the pinned verifier, run
+`python3 -I -B scripts/test-publication.py`.
+
+## Blueprint modules
+
 The entry point is `BlueprintMain.lean`. The chapter sequence lives in
 `blueprint/TDCSGBlueprint.lean`, one module per chapter in
 `blueprint/TDCSGBlueprint/`:
@@ -93,6 +123,9 @@ and the orbit engine `TDCSGCompute` only: no Mathlib, no Verso. The generator re
 the pages use with `PILeanVerso.withFigures` into `-verso-data/pilean-figures` with a manifest,
 fingerprints and the source record of each file, and fails the build when a figure with
 `checks := .fail` has a layout problem (at its full and its narrow width, in both themes).
+The generator runs interpreted, so it imports the table of the figures from the compiled module
+`TDCSGBlueprint.Figures`. Without a registered table it has no code and no statements for the
+figures' pages, and the build fails.
 
 A chapter shows a figure with `:::figure` (inline, so that the picture follows the page's theme and
 its elements link to Lean), with a label, a text alternative, the theorem it proves and the caption
@@ -107,13 +140,15 @@ as the Blueprint numbers its statements: "Figure 5.1" is the first figure of cha
 figure of the front page is Figure 1. Prose
 refers to a figure by its label, `{figref "lens-estimate"}[]`, which renders its current number.
 
-Under each figure the page shows its number and caption, then a source line: the declaration,
+Each figure has the width of the reading column , with its text below it, aligned to
+the left. First come its number and caption, then a source line: the declaration,
 its file and line linked to the repository at the build's commit, the fingerprint, and the
 theorem that states what it draws. Links to Lean declarations, in the source line and on the
 elements of an inline picture, lead into the site (`leanLinks := .site`): to the declaration's
 row in the Lean panel of the Blueprint entry that names it, or, for the theorems of the figures,
 to the inline Lean block that defines it. The build warns about a declaration with no such place.
-The page Figures lists every figure.
+The page Figures lists every figure. Of the 29 figures, 21 have the standing "linked" and eight, all
+of them animations, are illustrations.
 
 The theorems of the figures are stated and proved in Lean blocks of the page "Figures and their
 theorems", `TDCSGFigureTheorems.lean`, one section per chapter that has figures. `<name>_spec` writes out
@@ -131,16 +166,27 @@ link to a place in the same page, requires every animation to be recorded as che
 (`checks` `fail`, no error left) and with its narrow rendition (except the orbit of the front page
 and the walk to a dead end, scaled down as a whole on a small screen), requires the standing and the
 theorem of every figure (`STANDINGS` in the script; a figure not named there is an illustration),
-requires every link to a revision of a dependency to name the commit `lake-manifest.json` pins,
 and calls PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
 or an animation (`markup_check.py`), each figure's page against the manifest, with an animation's
-words, its table of steps, its stills and its files (`page_check.py`); and a fresh render of the
-figures compared with the site's folder.
+words, its table of steps, its stills, its files and the source it shows (`page_check.py`); and a
+fresh render of the figures compared with the site's folder. It also requires every link to a
+revision of a dependency (`…/tree/<commit>`, `…/commit/<commit>`, a file on raw.githubusercontent.com and the
+like) to name the commit `lake-manifest.json` pins, and the credits of the Verification chapter to
+link Verso Blueprint's sources at that commit. Before it reads the site it checks that rule on a
+list of known good and bad links (`--self-test` runs that alone). The credits make the link with
+the role `pinnedSource` (`blueprint/TDCSGBlueprint/PinnedSource.lean`), which reads the commit
+from the manifest with `TDCSGBlueprint.PinnedSource.treeUrl`
+(`blueprint/TDCSGBlueprint/PinnedRevision.lean`, tested on crafted manifests by
+`TDCSGTests/PinnedRevision.lean` in `lake test`).
 
 `scripts/check-motion.py` calls PILean's browser checks of animations, on standalone files
 (`tools/motion-browser-check.py`) and on the site's pages (`tools/site/motion_browser.py`), with
-the exact expectations `lake exe tdcsg-motion-out` writes from Lean, and adds the positions in the
+the exact expectations `lake exe tdcsg-motion-out` writes from Lean. The site's pages are checked
+through `scripts/site_motion.py`, which replaces one measurement: the clock and the positions of a
+picture that plays are read in the same frame, and a reading counts only if the clock stayed inside
+the rest, so that a busy machine does not read a picture that has moved on
+(`scripts/test_site_motion.py` tests it, a misplaced picture included). The script adds the positions in the
 dark theme, the width against the text column, that the site has no script of its own for a
 figure, and that no page scrolls sideways at 1440, 1024, 768, 560, 390 and 320 px and every
 formula is drawn inside the block that holds it. It needs Playwright for Python with its Chromium:
@@ -152,8 +198,17 @@ python3 scripts/check-motion.py _out/site/html-multi /tmp/motion-out [SHOTS] [--
 python3 scripts/check-book.py _out/site/html-multi [SHOTS]
 ```
 
-The release workflow runs both after the build, the browser checks with four workers (`--workers`,
+The release workflow runs these after the build, the checks of the animations with four workers (`--workers`,
 pages checked at a time, each in its own Chromium).
+
+`scripts/check-search.py` types a query in the site's search box in Chromium and in WebKit, the
+engine of Safari, checks that the result list is inside the window at 1440, 900 and 390 px, and
+opens the first result. The release workflow runs it too; it needs
+Playwright's Chromium and WebKit:
+
+```sh
+python3 scripts/check-search.py _out/site/html-multi "critical radius"
+```
 
 `scripts/check-engines.py`, run by hand on a Mac, adds the same checks in Firefox (on the site, on
 the standalone files, and the formulas of every page) and in WebKit, the engine of Safari (on the
@@ -198,7 +253,7 @@ Where an animation stands in place of a figure with a linked theorem (`generator
 (`<name>Final`) and its poster, the still the figure page, the reduced-motion view and print show
 first, and the theorem `<name>_full` is linked: it contains `<name>_spec`, which states
 that the last key frame is the figure and what the figure draws. The other key frames, the moves
-and the captions are stated in a plain theorem `<name>_keys`. The other animations are
+and the captions are stated in a plain theorem `<name>_keys`. The remaining animations in this group are
 illustrations (`@[figure illustration]`): no theorem is linked to them, and the data of their key
 frames are stated in `wordLoop_keys`, `wordSteps_spec`, `framePair_keys`, `walkToLeaf_spec` and
 `levelWinding_keys`; the points on the circle of `levelWinding` are placed, in floating point,
@@ -256,7 +311,7 @@ theorem on the page of the figures' theorems that the figure is made of its keys
 (`by unfold name; with_reducible rfl`, which fails at once when they differ), what each key draws,
 the anchors, the declared moves, that they arrive exactly (`allArrive … = true`) and each caption as
 a function of its key's data; add it to `previews` and to `siteMotions` in
-`TDCSGTests/Motions.lean`, whose `engineErrors`, run compiled by `lake test`, requires that
+`TDCSGTests/Motions/Registry.lean`. `engineErrors`, run compiled by `lake test`, requires that
 PILean's engine finds no error in it, and
 show it with `:::figure TDCSGFigures.name (label := "…") (alt := "…")`. An animation that replaces
 a figure with a linked theorem keeps its name and label, ends on that figure, at its size (and

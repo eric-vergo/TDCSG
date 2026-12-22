@@ -16,8 +16,7 @@ Appendix A are numerical estimates (six decimals; the paper says they are good t
 decimal places and may be too low). For n = 7 the data show that the self-similarity at the
 origin's critical point is a single scaling by one Pisot unit, at a depth of one ratio per jump
 type; of the three jump types one ratio matches that unit closely and two do not (9.094, 7.379,
-8.254 against 9.098). They do not test whether the unit group of rank 2 acts. This note was
-independently refereed; the report, with its verdicts, reproductions and the list of what the
+8.254 against 9.098). They do not test whether the unit group of rank 2 acts. Claude is listed as referee. The report, with its verdicts, reproductions and the list of what the
 referee did not check, is [`referee-report-engine-campaign.md`](referee-report-engine-campaign.md).
 The referee reproduced the n = 7 data up to 5.4·10⁷ points but did not check the n = 9, 11 and 13
 sections.

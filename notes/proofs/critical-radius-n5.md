@@ -21,7 +21,7 @@ Together they give $r_{\rm crit}(5)=r_c$, the value conjectured in the paper fro
   - §6 records the renormalization data (the scale unit $\varphi^3$, the exact self-similarity of the critical chord, threshold ratios).
   - It states a certificate form of (B) (Corollary R$^\ast$, which follows from (B), see §6.4) and a structural Conjecture R describing the expected mechanism of the cut set.
   - §7 explains why the most direct routes to (B) through the cut set fail as stated.
-- **Review.** The note has been independently refereed: `referee-report-critical-radius-n5.md` in this directory. §8 lists the referee's verdicts and what the referee did not check.
+- **Review.** Claude is listed as referee in `referee-report-critical-radius-n5.md` in this directory. §8 lists the referee's verdicts and what the referee did not check.
 
 Throughout, "verified exactly" means:
 - equalities and the signs of elements of $\mathbb Q(\sqrt5)$ are decided by integer and rational arithmetic;
@@ -133,7 +133,7 @@ The trajectories (exact vectors in the basis $1,\zeta,\zeta^2,\zeta^3$):
 
 Each word fails already at $r^2=3+\varphi-10^{-6}$.
 
-The lens corners are $\pm i\sqrt{r^2-1}$. So **$r_c$ is exactly the radius at which the lens corners become the lattice points $\pm(\zeta-\zeta^{-1})$**: $r_c^2=1+|\zeta-\zeta^{-1}|^2=1+4\sin^2(2\pi/5)$. The same identity holds for $n=10$: $1+4\sin^2(2\pi/10)=4-\varphi=r_c(10)^2$. It does **not** hold for $n=8$ or $n=12$.
+The lens corners are $\pm i\sqrt{r^2-1}$. So **$r_c$ is exactly the radius at which the lens corners become the lattice points $\pm(\zeta-\zeta^{-1})$**: $r_c^2=1+|\zeta-\zeta^{-1}|^2=1+4\sin^2(2\pi/5)$. The same identity holds for $n=10$: $1+4\sin^2(2\pi/10)=4-\varphi=r_c(10)^2$ (here $r_c(10)$ denotes the proposed threshold, a proved upper bound). Equality with the critical radius is open for $n=10$. It does **not** hold for $n=8$ or $n=12$.
 
 ### 3.3 The interval exchange and the infinite orbit
 
@@ -141,8 +141,8 @@ Parametrize the chord by $t\mapsto tE$, $t\in[-1,1]$. Define $T\colon[-1,1)\to[-
 $$T(t)=\begin{cases}t+2\varphi^{-1}, & -1\le t<-\varphi^{-3},\\ t-2\varphi^{-2}, & -\varphi^{-3}\le t<1.\end{cases}$$
 
 **Realization by the words.**
-- On $[-1,-\varphi^{-1}]$ the map $T$ is realized by $w_1$, and on $[-\varphi^{-1},-\varphi^{-3}]$ by $w_2$.
-- On $[-\varphi^{-3},1]$ it is realized by $w_3$. The endpoint $-\varphi^{-3}$ is assigned to $w_3$.
+- On $[-1,-\varphi^{-1}]$ the map $T$ is realized by $w_1$, and on $[-\varphi^{-1},-\varphi^{-3})$ by $w_2$.
+- On $[-\varphi^{-3},1)$ it is realized by $w_3$. The closed-segment identities at the switch give $+1$ for $w_2$ and $-1$ for $w_3$. Only the latter belongs to the chosen fundamental domain.
 
 Since $2\varphi^{-1}+2\varphi^{-2}=2$, $T$ is the rotation $t\mapsto t+2\varphi^{-1}\pmod 2$ of the circle $\mathbb R/2\mathbb Z$, written on the fundamental domain $[-1,1)$.
 
@@ -156,7 +156,7 @@ Since $2\varphi^{-1}+2\varphi^{-2}=2$, $T$ is the rotation $t\mapsto t+2\varphi^
 5. An infinite orbit forces an infinite group. $\square$
 
 **Remarks.**
-- The whole chord $E'E$ is invariant under the three words, and $T$ is minimal (every $T$-orbit is dense). So every point of the chord has an infinite orbit at every $r\ge r_c$.
+- For $r\ge r_c$ the orbit of each point of $E'E$ contains a dense subset of the chord. Choose the word by the starting piece at each step. From $t=1$ first apply $w_3$, reaching $1-2\varphi^{-2}\in[-1,1)$. The resulting return is an irrational rotation, so its iterates are dense.
 - The closed-disk convention is used at the tight points $\pm E$, $\pm\bar E$ and $\pm(\zeta-\zeta^{-1})$. All of them lie on a boundary circle exactly at $r=r_c$, and the words visit them.
 
 ---

@@ -2,7 +2,7 @@
 
 Authors: Eric Vergo, Claude
 
-**Status.** Let $r_c=\sqrt{3+\varphi}$. Infiniteness of $GG_5(r)$ for $r\ge r_c$ is proved and Lean-checked (`critical-radius-n5.md`, Theorem A). **The converse, (B): $GG_5(r)$ finite for every $r<r_c$, is proved by a different argument in [`sharp-lower-bound-n5-pentagrid.md`](sharp-lower-bound-n5-pentagrid.md); this note does not prove it, and its results below do not depend on that proof. The corresponding equality for $n=8,10,12$ is open.** The note has been independently refereed: `referee-report-sharp-lower-bound-combined.md`. Its verdicts are recorded in §8. What the note adds:
+**Status.** Let $r_c=\sqrt{3+\varphi}$. Infiniteness of $GG_5(r)$ for $r\ge r_c$ is proved and Lean-checked (`critical-radius-n5.md`, Theorem A). **The converse, (B): $GG_5(r)$ finite for every $r<r_c$, is proved by a different argument in [`sharp-lower-bound-n5-pentagrid.md`](sharp-lower-bound-n5-pentagrid.md); this note does not prove it, and its results below do not depend on that proof. The corresponding equality for $n=8,10,12$ is open.** Claude is listed as referee in `referee-report-sharp-lower-bound-combined.md`. Its verdicts are recorded in §8. What the note adds:
 
 1. **A bound on excursions, uniform in $r$ (proved, conditional on computations).**
    - Let $W$ be a union of small closed windows about the 38 lattice points of $\partial D_1\cup\partial D_2$ at $r_c$, each bounded by four arcs of radius $r_c$.

@@ -110,7 +110,11 @@ lake test                       # the self-tests of `tdcsg-orbit --selftest`, th
 - `--r2 SPEC` gives r² exactly: `touch` (g(n)² = 5 − 4cos(2π/n)), `closed` (3 + φ, 10 − 5√2, 4 − φ,
   40 − 22√3 for n = 5, 8, 10, 12), `r1` (25 − 20cos θ − 16cos 2θ + 16cos 3θ − 4cos 4θ), `fund` (the
   fundamental unit), each optionally followed by `+q` or `-q`; `re:b0,b1,…`; `pow:c0,c1,…`; or a
-  rational (`7`, `-3/4`, `1.0362`, `2.5e-7`). `--r Q` gives a rational radius instead.
+  rational (`7`, `3/4`, `1.0362`, `2.5e-7`; a written exponent is at most 1000 in absolute
+  value). `--r Q` gives a rational radius instead. A disk's radius is nonnegative, so a negative
+  `Q` is an error, and so is a negative squared radius in `--r2` and in every other option that
+  takes one (`--lo`, `--hi`, `--from`, `--upto`, `--rc`); `0` is allowed (each disk is then its
+  center alone).
 - `--start P`: `0`, `a0`, `b0`, `zeta:k`, or `pow:c0,c1,…` (any length; reduced modulo Φ_n).
 - `orbit` options: `--cap`, `--threads`, `--no-conj`, `--width` (initial bytes per coefficient),
   `--format text|lines`.

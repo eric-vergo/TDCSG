@@ -14,8 +14,9 @@ The checks are PILean's, called on this site:
   standalone file, every rest against its key's still (pixels and every actor's anchor), true arcs
   at a quarter, a half and three quarters of every turn, labels and markers upright, the panels in
   phase, reduced motion, and that the picture plays;
-* `tools/site/motion_browser.py` on SITE with EXPECT: every page that shows an animation, served
-  under a strict content policy, every moving picture wide and narrow against Lean's
+* `tools/site/motion_browser.py` on SITE with EXPECT, through `scripts/site_motion.py`, which
+  reads a playing picture's clock and positions in one frame: every page that shows an animation,
+  served under a strict content policy, every moving picture wide and narrow against Lean's
   expectations, every way of turning motion off and hover, focus, click and tap, the picture
   following its clock afterwards (with its freeze control), the theme switched while it moves,
   ids, the accessibility tree, the caption's link and hint, no sideways scrolling, no console
@@ -217,7 +218,7 @@ def main(argv):
     run(c, "PILean's check of the standalone animations",
         [sys.executable, "-I", str(pilean / "tools/motion-browser-check.py"), str(expect)])
     run(c, "PILean's check of the animations in the site's pages",
-        [sys.executable, "-I", str(tools / "motion_browser.py"), str(site), "--expect",
+        [sys.executable, "-I", str(repo_root / "scripts/site_motion.py"), str(site), "--expect",
          str(expect), "--workers", workers] + (["--shots", shots] if shots else []))
     no_site_scripts(c, site)
     helpers = {"new_page": site_browser.new_page, "goto": site_browser.goto}

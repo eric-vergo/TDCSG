@@ -12,7 +12,7 @@ between.
 ([`engine.md`](engine.md), "The group as a permutation group"), with exact disk membership, except
 the two statements labelled **[proved]** (the change at r_A itself and the non-isomorphism just
 above it). The arguments behind the method are written out, and the sampling step is a computation,
-not a proof. This note was independently refereed; the report, with its verdicts, reproductions and
+not a proof. Claude is listed as referee. The report, with its verdicts, reproductions and
 the list of what the referee did not check, is
 [`referee-report-engine-campaign.md`](referee-report-engine-campaign.md).
 

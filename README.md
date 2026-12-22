@@ -11,7 +11,7 @@ theorem TDCSG.CriticalRadius.criticalRadius_five : criticalRadius 5 = √(3 + φ
 
 [Read the project-wide mathematics review](notes/mathematics-review.md) for the main results, connections to other fields, independent checks and open questions.
 
-Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. The formal proof establishes this qualitative classification. The written proof also bounds the growth of the conjugate translations as the threshold approaches. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
+Below the threshold, track which disk centers become active as a point moves. Each switch changes one integer coordinate. The disk geometry puts barriers on these coordinates, giving a uniform bound on the resulting orbits and hence a finite group. At the threshold a diagonal chord supports a sequence of distinct orbit points. Lean proves this classification and explicit bounds on orbit sizes and conjugate translations for nonnegative subcritical radii. [Written proof and quantitative bound](notes/proofs/sharp-lower-bound-n5-pentagrid.md)
 
 R. A. Hearn, W. Kretschmer, T. Rokicki, B. Streeter and E. Vergo introduced these groups in *Two-Disk Compound Symmetry Groups* and proposed closed forms for orders 5, 8, 10 and 12. Lean proves all four equalities. The critical radii for orders 8, 10 and 12 are √(10−5√2), √(4−φ) and √(40−22√3), respectively. The general construction permits different radii and rotation orders on the two disks. This repository includes the Lean proof library, an exact orbit engine, certificates and referee reports. [Original paper (arXiv:2302.12950)](https://arxiv.org/abs/2302.12950) · [Research results](#results)
 
@@ -110,14 +110,14 @@ The final command makes two changes to the challenge, each in its own disposable
 | `Comparator/FiveDisk/` | The challenge statement, its solution and the Comparator configuration |
 | `blueprint/` | The blueprint site: one chapter module per chapter in `blueprint/TDCSGBlueprint/`, build instructions in [`blueprint/README.md`](blueprint/README.md) |
 | `TDCSGFigures/` | The site's figures, drawn by [PILean](https://github.com/eric-vergo/PILean) from exact data (no Mathlib, no Verso); `figures/` is a small workspace that builds and previews them alone |
-| `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, the theorem that writes out what it draws |
+| `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, what it draws, stated as theorems. 21 of the 29 figures are linked to a theorem that states their whole value; the other eight are illustrations |
 | `TDCSGExamples/` | The running examples of the figures as instances of the proof: the figures' exact definitions agree with those of `TDCSG.Five` |
 | `TDCSGCompute/` | The exact orbit engine and the `tdcsg-orbit` executable (core Lean, no Mathlib), including certificate generators and checkers; see [`notes/engine.md`](notes/engine.md) |
 | `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and kernel-checked pins of the figures' words and motions |
-| `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site, its reading and its animations (`check-pages.py`, `check-book.py`, `check-motion.py`, `check-engines.py`) |
+| `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site, its reading and its animations (`check-pages.py`, `check-book.py`, `check-search.py`, `check-motion.py`, `check-engines.py`) |
 | `certificates/` | Small finiteness certificates and relative certificates, with their SHA-256 sums; formats in [`notes/certificates.md`](notes/certificates.md) and [`notes/relative-certificates.md`](notes/relative-certificates.md) |
 | `notes/` | Research notes; start with [`overview.md`](notes/overview.md) and [`open-problem-critical-radius.md`](notes/open-problem-critical-radius.md) |
-| `notes/proofs/` | Written proofs, each with an independent referee report (`referee-report-*.md`) |
+| `notes/proofs/` | Written proofs and referee reports (`referee-report-*.md`) |
 
 ## Building
 
@@ -128,8 +128,8 @@ figures also use these dependencies, each pinned to a commit in `lakefile.toml`:
 - [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint), a fork of Verso
   Blueprint, with the matching forks of [Verso](https://github.com/eric-vergo/verso) and
   [SubVerso](https://github.com/eric-vergo/subverso);
-- [PILean](https://github.com/eric-vergo/PILean), which draws the figures, and its Verso
-  adapter (`pilean-verso`).
+- [PILean](https://github.com/eric-vergo/PILean), which draws the figures and includes
+  LeAnTeX support, and its Verso adapter (`pilean-verso`).
 
 With [elan](https://github.com/leanprover/elan) installed:
 
@@ -156,8 +156,10 @@ the kernel replay that decides which nodes the site marks as proved.
 ## Results
 
 Every claim below has one of these statuses: **proved in Lean**; **refereed written proof** (a
-note in `notes/proofs/` with an independent referee report in the repository; "refereed" here
-does not mean journal peer review); **proved modulo a certified computation**; **computed, not
+note with a report in `notes/proofs/`, limited to the material the report covers. The reports
+name Claude or OpenAI GPT-6.2 Astra as model referee. This designation implies neither
+independent authorship nor human peer review);
+**proved modulo a certified computation**; **computed, not
 certified**; **conjecture**; **open**.
 
 In Lean there is no `sorry`, no `native_decide` and no extra axiom: every theorem of `TDCSG`
@@ -176,15 +178,29 @@ depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 Below the threshold, integer labels for the active disk centers meet coordinate levels whose
 crossing edges end at leaves; these levels confine every walk to a box and bound every orbit
-uniformly. Lean obtains the bound from density and compactness, without an explicit value.
+uniformly. The finiteness proof `TDCSG.Five.finite_GG_of_lt` uses density and compactness
+for its recurrence step and needs no explicit block length.
 
 **Refereed written proof**: [`sharp-lower-bound-n5-pentagrid.md`](notes/proofs/sharp-lower-bound-n5-pentagrid.md).
-Sections 1–3 and the confinement step are refereed in
-[`referee-report-sharp-lower-bound-n5-pentagrid.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid.md);
-the conclusion of §4 and §5 (what Lean proves) are refereed, correct after minor fixes, in
+The note and the report on Sections 1–3 and confinement both credit Eric Vergo and OpenAI
+GPT-6.2 Astra. The latter is listed as referee in
+[`referee-report-sharp-lower-bound-n5-pentagrid.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid.md).
+Claude is listed as referee for the conclusion of §4 and the Lean coverage described in §5
+at the revision specified by
 [`referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md`](notes/proofs/referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md).
-Only the written proof gives the explicit bound N ≤ 16√5/δ, δ = R² − r², and the growth
-O(1/(3+φ−r²)) of the Galois conjugates of the translations as r approaches the threshold.
+For 0 ≤ r < R = √(3+φ), Lean also proves the recurrence estimate of Lemma 4
+(`TDCSG.Five.exists_fib_isGoodLevel`). A single Fibonacci number N ≤ 16√5/(R² − r²)
+works for every window center and coordinate. Every block of N levels contains a good level.
+With that same N, `TDCSG.Five.exists_fib_encard_orbit_le` bounds the absolute value of
+every reachable label coordinate by N + 3 and every orbit size by 1 + 10(2N + 7)⁵.
+For every seed and signed word, `TDCSG.Five.exists_fib_norm_conjugate_le` bounds the
+conjugate translation by 10N + 32. The joint theorem `TDCSG.Five.exists_fib_bounds`
+uses a single N for all these estimates.
+The conjugation substitutes ζ² for ζ in the integer polynomials giving the selected
+affine coefficients (`TDCSG.Five.exists_polynomial_coefficients`). The supremum M(r)
+over all seeds and signed words satisfies 0 ≤ M(r) ≤ (160√5 + 32R²)/(R² − r²)
+(`TDCSG.Five.conjugateSup_bounds`). Lean proves M(r) = O(1/(R² − r²)) as r approaches
+R from below (`TDCSG.Five.conjugateSup_isBigO`).
 
 ### Other results proved in Lean
 
@@ -210,9 +226,10 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `natCard_compoundSymmetryGroup`).
 - **Monotonicity.** Orbits grow with the radii (`orbit_mono`); finiteness of the group passes to
   smaller radii (`finite_GG_of_le`); in `TDCSG/CriticalRadius/Basic.lean`, infinitude passes to
-  larger radii (`TDCSG.infinite_GG_of_le`) and the critical radius separates finite from
-  infinite groups (`TDCSG.finite_GG_of_lt_criticalRadius`,
-  `TDCSG.infinite_GG_of_criticalRadius_lt`).
+  larger radii (`TDCSG.infinite_GG_of_le`) and, when `infiniteRadii n` is nonempty, the critical radius
+  separates finite from infinite groups (`TDCSG.finite_GG_of_lt_criticalRadius`,
+  `TDCSG.infinite_GG_of_criticalRadius_lt`). For an empty set Lean returns zero as the
+  infimum even though the group is finite at every radius.
 - **The omitted half of Theorem 1.** If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the orbits are uniformly
   bounded (`exists_encard_orbit_le`) and the group is finite for all radii, equal or unequal
   (`finite_GG`). The bounds are stated as existing; the written proof gives them explicitly.
@@ -282,8 +299,8 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   [Certificate](TDCSG/CriticalRadius/FrameTile.lean) · [Converse and infimum](TDCSG/CriticalRadius/FrameTileConverse.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
-- **Disjoint disks.** For r₁ + r₂ < 2 the group is isomorphic to C_{n₁} × C_{n₂} and has order
-  n₁n₂ (`nonempty_mulEquiv_of_add_lt_two`, `card_GG_of_add_lt_two`).
+- **Disjoint disks.** For positive orders and positive radii with r₁ + r₂ < 2 the group is isomorphic
+  to C_{n₁} × C_{n₂} and has order n₁n₂ (`nonempty_mulEquiv_of_add_lt_two`, `card_GG_of_add_lt_two`).
 - **Exact critical radii at orders 8, 10 and 12.** The group is finite for every radius
   strictly below √(10−5√2), √(4−φ) or √(40−22√3), respectively, by the projected barriers
   argument. At and above the cutoff, the orbit of 0 is infinite for order 10, and the orbit
@@ -386,6 +403,25 @@ and checksum.
 | 8 | √(10−5√2) ≈ 1.711412 | 1.669154 (δ = 1/7) | 1.705008 (δ = 547/25000 = 0.02188) | symmetry-reduced window-free closure, (C1)–(C4) checked by `check-relative-certificate` (ordinary certificate at δ = 1/36, r_* = 1.703278) | 0.006404 |
 | 10 | √(4−φ) ≈ 1.543362 | 1.522979 (δ = 1/16) | 1.536454 (δ = 1/47); 1.536455 (r² < ρ₁, δ ≈ 0.0212735) by the interval of validity | ordinary cut-set certificate, extended by the interval of validity | 0.006908 |
 | 12 | √(40−22√3) ≈ 1.376547 | 1.358264 (δ = 1/20) | 1.374528 (δ = 1/180); r² < ρ₁, δ ≈ 0.0055543, by the interval of validity | ordinary cut-set certificate, extended by the interval of validity | 0.002019 |
+
+The certificates behind the "best certified" column are not stored in this repository or attached
+to a release of it: only the small certificates listed in
+[`notes/certificates.md`](notes/certificates.md) §6 are in [`certificates/`](certificates/). To
+check one of these entries, regenerate its certificate, compare its SHA-256 with the one below,
+then run the checker on it. The generators are deterministic: `lake test` regenerates every
+certificate in `certificates/` and requires it byte for byte, and the notes record the SHA-256 of
+each file below as it came out of a regeneration. `FILE` and `MOVED` are paths of your choice;
+`MOVED` is the file that `validity-interval` writes, the same arcs at the largest radius
+m/2¹⁰⁰ below ρ₁ ([`notes/relative-certificates.md`](notes/relative-certificates.md) §8).
+
+| entry | regenerate | SHA-256 of `FILE` (bytes) | check |
+|---|---|---|---|
+| n = 8, δ = 547/25000 | `tdcsg-orbit certify-relative -n 8 --r2 closed-547/25000 --window 0 --symmetric --out FILE` | `4a7c18de0d857da0adcf24a6fca2690eaa177666bad67bf5bb264c1787894b6a` (size not recorded) | `tdcsg-orbit check-relative-certificate FILE --threads 4` |
+| n = 8, δ = 1/36 (ordinary) | `tdcsg-orbit certify -n 8 --r2 closed-1/36 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `7d21caacb2399a8dab246c4f7888526a31497015165ccda43efe44300e523352` (323 722 644) | `tdcsg-orbit check-certificate FILE` |
+| n = 10, δ = 1/47 | `tdcsg-orbit certify -n 10 --r2 closed-1/47 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `cbc0cceb3aab719424a7266df8cb7989fb95c43fc33b3eeabf29110c5b8cd0cc` (196 650 832) | `tdcsg-orbit check-certificate FILE`; for ρ₁, `tdcsg-orbit validity-interval FILE --no-check --threads 4 --out MOVED` (SHA-256 of `MOVED`: `a4cb12fae4fd8d3e61d372476a01f948599a8dbe2686b3e6ab7c8cbe01162e29`), then `tdcsg-orbit check-certificate MOVED` |
+| n = 12, δ = 1/180 | `tdcsg-orbit certify -n 12 --r2 closed-1/180 --max-pieces 400000000 --max-circles 20000000 --out FILE` | `014d04ac8d566244bb13b2f6fbe1187dfac29efcf3e78adab47ca831e209617f` (323 794 654) | as for n = 10 (SHA-256 of `MOVED`: `84ac764d04bf76ef66e01b43421e8a4d7a06b8414974a0f032c6c5574f8da5d6`) |
+
+The resources each run used are recorded with it in the notes.
 
 "Refereed r_*" is the range whose computation was reproduced during refereeing by an
 independent implementation. The certificates describe cut sets at particular radii below
