@@ -85,13 +85,18 @@ name = "TDCSGFigures"
 name = "tdcsg-figure-preview"
 root = "TDCSGFigures.Preview"
 
+# Writes a page for each film, in the look of the site.
+[[lean_exe]]
+name = "tdcsg-film-preview"
+root = "TDCSGFilmPreview"
+
 # The test driver of `lake test`: the self-tests of the orbit engine, kernel-checked pins of
 # words for the figures that neither the figures library nor the blueprint builds, and the tests of
 # the pinned revisions that the blueprint's links to its dependencies read from the manifest.
 [[lean_lib]]
 name = "TDCSGTests"
-roots = ["TDCSGTests.FilmData", "TDCSGTests.FrameWords", "TDCSGTests.FramePair",
-  "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
+roots = ["TDCSGTests.FilmData", "TDCSGTests.Films", "TDCSGTests.FrameWords",
+  "TDCSGTests.FramePair", "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
 
 [[lean_exe]]
 name = "tdcsg-test"

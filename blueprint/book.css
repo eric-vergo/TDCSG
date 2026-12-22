@@ -244,6 +244,18 @@ main .pilean-figure-frame :is(svg.pilean-inline-svg, img) {
   mix-blend-mode: var(--td-blend);
 }
 
+/* Where scripts are off, a film has no controls: it shows its still, with the pictures of all
+   its steps below, and does not run. */
+@media (scripting: none) {
+  main .pilean-motion[data-pilean-scene] .pilean-motion-stage svg.pilean-motion-live {
+    visibility: hidden;
+  }
+
+  main .pilean-motion[data-pilean-scene] .pilean-motion-stage .pilean-motion-still {
+    opacity: 1;
+  }
+}
+
 /* A caption that fits on one line is centred; a longer one is set as a paragraph. */
 main .pilean-figure-caption {
   width: fit-content;
