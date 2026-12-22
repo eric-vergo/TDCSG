@@ -182,6 +182,11 @@ main .section-toc li {
   font-weight: 400;
 }
 
+/* The line above the results of the search page. */
+html:root .search-page-count.muted {
+  color: var(--td-muted);
+}
+
 /* Keyboard focus is always visible. */
 main :is(a, button, summary):focus-visible {
   outline: 2px solid var(--td-link);
@@ -409,7 +414,8 @@ main .td_source[open] > summary::before {
   content: "▾";
 }
 
-main .bp_sbs_run details.bp_kind_proof_wrapper .bp_heading_title_row::after {
+main .bp_sbs_run details.bp_kind_proof_wrapper .bp_heading_title_row::after,
+main .bp_sbs_run details.bp_kind_proof_wrapper[open]:not([data-bp-closing]) .bp_heading_title_row::after {
   content: none;
 }
 

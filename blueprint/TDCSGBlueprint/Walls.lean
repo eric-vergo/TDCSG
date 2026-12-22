@@ -233,9 +233,8 @@ strip. Not every comb.
 :::definition "good_level" (lean := "TDCSG.Five.IsGoodLevel") (uses := "center_projection")
 Fix the radius $`r`, the window center $`x` and a counter $`j`. Floor $`m` is a _wall_ when every line of
 its comb is farther than $`L/2-\eta` from the window's center:
-$$`\bigl|(1+\varphi/2)\,m+\tfrac12-\operatorname{Re}(x\zeta^{-j})+Lp\bigr|>\tfrac L2-\eta
-\quad\text{for every integer }p.`
-In Lean a floor is a _level_ and a wall is a _good level_.
+$$`\bigl|(1+\varphi/2)\,m+\tfrac12-\operatorname{Re}(x\zeta^{-j})+Lp\bigr|>\tfrac L2-\eta`
+for every integer $`p`. In Lean a floor is a _level_ and a wall is a _good level_.
 :::
 
 A wall may still have a stair, just outside the strip. If it stands to the right, its right end is beyond
@@ -314,8 +313,8 @@ that the first step of a walk crosses neither. In the range drawn these are $`lo
 The wall $`-2` is in the gap between the two searches (shaded column) and is not used.
 :::
 
-How long is the wait for the next wall? For one point that is not enough to know: the bound must be the
-same wherever the point is. The reason is that finitely many turns already reach every place. After enough
+How long is the wait for the next wall? The proof needs one bound that holds wherever the point is.
+There is one, because finitely many turns already come close to every place. After enough
 floors, the marks on the circle come within $`\eta` of every place. Start anywhere: that many floors
 are enough. In general terms:
 
