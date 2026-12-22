@@ -8,10 +8,11 @@ g(33) = |2 − ζ₃₃| = 1.035512053 to six decimals, and for n ≥ 79 every e
 Are there starting points with very large orbits at the table radius? The table is the work of the
 repository owner and coauthors; the aim is to record what the exact computation does and does not see.
 
-**Answer.** Yes, for n = 33 and for all the other orders tested. They are rare, and short sums of roots
-of unity do not find them. A random search in ℤ[ζ_n] does ([`percolation.md`](percolation.md), Section 3).
-The computations support the table to its printed precision. They do not prove any entry, because no
-finite search shows that an orbit is infinite.
+**Answer.** Yes, for the ten orders tested (n = 27, 29, 31, 33, 35, 40, 41, 53, 80, 81), where for n = 31
+"at the table radius" means within 10⁻⁶ of it. They can be rare, and short sums of roots of unity do not find
+them for n = 31, 33, 35, 40, 41. A random search in ℤ[ζ_n] does ([`percolation.md`](percolation.md), Section 3).
+The computations support these entries to about 10⁻⁶, and to the printed precision except at n = 31. They
+prove no entry, because no finite search shows that an orbit is infinite.
 
 **Status.** All numbers are **[computed]** with exact or certified membership (commands at the end).
 "Finite" means an exhausted search; "cap" means the cap was reached and nothing is claimed about
@@ -43,12 +44,17 @@ reproduced and what was not checked). The random search was refereed in
 4. **n = 80, 81 are different**: the origin's orbit is already large at g (1 269 847 and 478 881
    points, finite) and reaches the cap of 2·10⁷ within r − g ≈ 1·10⁻⁷, below the table's rounding.
    There the data agree with the table.
-5. **Random starting points reach the cap at the table radii.** For n = 33 a point of ℤ[ζ₃₃] has an orbit
+5. **Random starting points reach the cap at or near the table radii.** For n = 33 a point of ℤ[ζ₃₃] has an orbit
    of more than 8·10⁷ points (cap, exact engine) and a switch cluster of more than 10⁸ points (cap,
    certified) at r = 1.0355125, which is 4.5·10⁻⁷ above g and at the upper edge of the rounding interval
-   of the entry 1.035512. The same happens for n = 31, 35, 40, 41, 80, 81 (next section).
+   of the entry 1.035512. The same happens for n = 35, 40, 41, 80, 81, and
+   for n = 31 at 1.040159, just above the interval (next section). For n = 27, 29, 53 see
+   [`percolation.md`](percolation.md), Section 3.
 6. **Conclusion: the table is supported numerically, not proved.** The seeds of points 1 to 3 have
-   thresholds above r_c(n) and say little about the table. What remains open is whether the large orbits
+   thresholds above r_c(n) and say little about the table. The caps are evidence only that r_c(n) is not above
+   the entry. That it is not below the rounding interval is proved for n = 33, 80 and 81, because
+   r_c(n) ≥ g(n) ([Lean](../TDCSG/CriticalRadius/LensBranch.lean)) and g(n) lies in the interval. For the other
+   orders it rests on random searches, 100 to 500 seeds each, that found nothing lower. What remains open is whether the large orbits
    are infinite. For n = 33 the cluster of the same point is finite with 41 690 612 points at
    r = 1.03551247, so very large finite orbits do occur just below the radius where the cap is reached.
 
@@ -56,8 +62,10 @@ reproduced and what was not checked). The random search was refereed in
 
 The points come from invasion runs from 100 to 500 random seeds in ℤ[ζ_n]. For n = 33 only 6 of 500 seeds
 ended near the lowest value. The switch cluster C of a point is defined in
-[`percolation.md`](percolation.md), Section 1. An orbit has n|C| − |edges of C| points, checked exactly in four
-finite cases, so a cap on the cluster is a much stronger test than the same cap on the orbit. The starting points and the full output are in
+[`percolation.md`](percolation.md), Section 1. The points found in the runs below contain no
+two rotates of each other and not 0. Then the orbit has at least n/2 times as many points as the part of the
+cluster that was explored (Proposition 8 there), so here a cap on the cluster is a stronger test than the same
+cap on the orbit. This is not true for every starting point. The starting points and the full output are in
 [`clusters.txt`](../scripts/percolation/data/clusters.txt).
 
 | n | table | r | orbit (exact engine) | switch cluster (certified) | finite cluster of the same point |

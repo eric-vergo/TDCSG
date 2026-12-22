@@ -216,3 +216,155 @@ Proposition 6 is correct as stated, including limsup ≥ r_c(n), for n = 5 and n
 - For n = 12, 20, …, 100 only random seeds were used to look for clusters below r₁(n). There was no
   systematic search.
 - A uniqueness run for n = 5 at r_c + 3·10⁻⁴ did not finish and is not counted.
+
+# Review of the revision
+
+Reviewed: commit 6269585e, compared with 95b99025. Finding numbers refer to the list above. The
+invasion proposition called Proposition 6 above is Proposition 7 in the revised note.
+
+## Verdict
+
+All 17 findings are resolved. Two of them (1 and 15) leave small remarks. The new Proposition 6, the
+new shadow proof, the certified searches and the regression are correct. One new statement is
+**wrong as a general rule**: the orbit count n|C| − |edges of C| (R1). It is right in every case where the
+notes use a number from it. "Supported numerically, not proved" is a fair conclusion, but two sentences
+claim slightly more than the data for n = 31 (R2).
+
+## New findings
+
+**R1. "An orbit has n|C| − |edges of C| points". Wrong in general.** Location: `large-n-table.md`, "Random
+starting points"; `percolation.md`, Section 3, "Exact runs"; the header of `cluster.cpp`.
+*Counterexample* (exact arithmetic, both sides counted directly): n = 5, r = 2.05,
+x = 2 − ζ + 2ζ². The cluster has 20 vertices, 20 edges and no loop. The formula gives 80; the orbit of
+2x − 1 has 32 points. Similar failures: n = 8, r = 1.66 (formula 432, orbit 54) and n = 12, r = 1.36
+(132 and 22).
+
+*Reason.* If x′ and ωx′ with ωⁿ = 1 both lie in C, they give the same block of orbit points. If C has a
+closed walk of odd length, every vertex occurs on both layers. For r < 2 and x ≠ 0 the count is
+
+- (n|C| − |E|) / s, where s is the number of rotations ω that map the two-layer cluster to itself,
+- multiplied by 2 if C has an odd closed walk.
+
+So the formula holds if C is bipartite and contains no two points that differ by a root of unity. This
+is automatic for a finite tree and x ∈ ℤ[ζ_n]: a rotation of finite order preserving a tree fixes a vertex,
+which would be 0, or reverses an edge {x, −x}, whose sum is 0 and not a root of unity.
+
+*Consequences.*
+- The inference "so a cap on the cluster is a (much) stronger test than the same cap on the orbit" does
+  not follow in general. By the uniqueness conjecture an infinite cluster over ℤ[ζ_n] should even be
+  invariant under all rotations.
+- The numbers in the notes are not affected. I checked each point in the table with a hash that is
+  compatible with rotation (evaluation of the coordinates at an n-th root of unity modulo a 61-bit
+  prime). No two explored vertices are rotates of each other and no odd closed walk occurs in: the finite
+  clusters for n = 27, 29, 33 (including the one with 41 690 612 vertices), 53 and two of those for
+  n = 31; and the first 2·10⁷ or 3·10⁷ vertices of the capped ones for n = 27, 29, 31, 33, 53, 81. In
+  these cases the orbit does have about n − 1 times as many points as the explored part.
+- "Agree in all four finite cases" is true, but those cases have no such symmetry (three are trees).
+
+*Repair.* State the hypothesis, or have `cluster.cpp` test it.
+
+**R2. The n = 31 entry (minor).** `large-n-table.md`, "Answer", says the computations support the table "to
+its printed precision". The same note says, correctly, that for n = 31 all five points are finite at the
+upper end of the rounding interval and that support is to 10⁻⁶ only. The README sentence "at the table
+radii random starting points have orbits that reach every cap used" and the one in `ideas.md` have the
+same defect, and do not say that ten orders were searched this way (27, 29, 31, 33, 35, 40, 41, 53, 80,
+81). Suggested: "to about 10⁻⁶, for the ten orders tested".
+
+**R3. The caps bear on one side only (unclear).** A cap at the upper end of the rounding interval is
+evidence that r_c(n) is not above it. Evidence that r_c(n) is not below the interval comes from searches
+that found nothing lower, except for n = 33, where r_c(33) > g(33) = 1.0355120… is proved. The note could
+say this; it makes the n = 33 case stronger than the others.
+
+**R4. `cluster.cpp`, comment "1 + R < 2" (minor).** This needs r < 2. For n = 5 near r_c a coordinate can
+exceed the 64-bit range. The wrapped value still lies outside the disk for R < 1.5, so decisions would in
+practice stay right, but signed overflow is undefined in C++. All published runs have r < 1.06 and are
+not affected. A check r < 2 at the start would do.
+
+**R5. Proposition 6 (c), wording (minor).** "Corollary 5 (2), applied to the shortened path": the starting
+point must keep the whole path in the open disk, not only the shortened one, or the ends that protect
+it from leaf removal could be missing. The corollary gives this if it is applied to the whole path with
+the height prescribed at the first vertex of the shortened part. In (b), the condition that the new R is
+not the norm of a vertex is unnecessary: any larger R puts the path in the open disk.
+
+## What was checked
+
+**1. Proposition 6 and the shadow proof.** Reread for errors in my earlier argument; I found none beyond
+R5. In particular:
+- (a) uses attainment, which holds because φ(n) ≥ 6 implies n ≥ 7, and translation invariance, which holds
+  in the two-layer graph and not in the switch graph; the statement is made for the right graph. An
+  infinite switch cluster lifts to an infinite two-layer cluster.
+- (b): finitely many v have all |ℓ(ζ^k v)| ≤ B, without any bound on |v|, since these functionals span the
+  dual. A cluster with more points than twice that number has a suitable difference, and the rotated
+  cluster is again a cluster.
+- (c): deleting all vertices of degree at most 1 removes at most one vertex from each end per round. An
+  integer h with h + M < t < h + |ℓ| − M exists because the displacement exceeds 2M + 1 and ℓ is
+  surjective. The function c may depend on the vertex in any way.
+- The order of quantifiers is right: R′ depends on ℓ, m and M, not on c, the offset or t.
+- The list of what is not excluded is accurate.
+- Shadow proof: a ray without repeated points never reverses a step, as `shadow.cpp` requires; Re v and
+  Re ζ^jv are independent for ζ^j ≠ ±1; the projection of (1 − ζ)L is dense, so one offset is enough.
+
+**2. The rounding bound.** Valid for every decision in the published runs.
+- A point at depth D has coordinate error at most (D + 1)/2 units, so its norm error is at most
+  0.71(D + 1). A decision is made at most one level deeper than the printed depth, and the bound used,
+  depth + 3, covers this.
+- The printed margin |t|/(2R) is slightly larger than the true distance for points outside the circle.
+  Near the circle the relative difference is about margin/(2R), far inside the slack. The margin is
+  increasing in the true distance, so far points cannot hide a near one.
+- The rounding of r²/4 to 2⁻¹²⁴ is negligible. The 128-bit norms cannot overflow for r < 2.
+- A point exactly on the circle has margin 0 and is reported as not certified. No published run has this.
+- A hash collision can only lose vertices, so counts at a cap are true lower bounds, as the note says.
+
+*Independent programs.* (i) Exact coordinate tuples as keys and 300-bit positions: 468 vertices (n = 29),
+10 130 (n = 53), 72 794 (n = 27) and 154 438 (n = 33, r = 1.0355124), with the same numbers of edges. For
+n = 29 and 53 the orbit was also counted directly: 13 105 and 526 761. (ii) A second program with other
+units and the modular hash: 364 556 (n = 27), 2 886 634 and 11 273 576 (n = 31) and 41 690 612 (n = 33,
+r = 1.03551247), with the same depths and margins. (iii) The exact engine at n = 33, r = 1.0355124 made
+9 884 034 decisions, twice 4 942 017. (iv) `cluster.cpp` itself reproduces the cap of 10⁸ at n = 33,
+r = 1.0355125.
+
+**3. The four orders and the matching notes.** The table for n = 27, 29, 33, 53 agrees with the data file and
+with the reruns above. `overview.md`, `experiments.md` and `engine.md` say no more than "supported, not
+proved". For `README.md` and `ideas.md` see R2.
+
+**4. Regression.** `fit.py` reproduces `fit.txt` exactly, and the coefficients, t-values and ranges in the note
+agree with it. "Not separable from divisibility by 2, 3 and 4" is the right wording: given the flags the
+coefficient is −2.08 ± 1.52, or −0.52 ± 1.42 without the noisy orders, and the flags with log n determine
+log φ(n)/n to R² = 0.94. The note also reports that φ(n) stays significant given n ≡ 4 mod 8. The
+differences from the table, the comparison with r₁(n) and the values for n = 5, 8, 10, 12 were recomputed
+from `thresholds.tsv` and agree.
+
+**5. Lean.** `exists_infinite_switchCluster_add_adjoin` now assumes n = 5 or n ≥ 7. The file compiles and the
+theorem uses only the three standard axioms. Theorem 3 in the note states the same hypothesis and the
+same conclusion.
+
+## Status of the 17 findings
+
+| finding | status |
+|---|---|
+| 1 four orders | resolved; see R2 for n = 31 |
+| 2 "refuted" | resolved |
+| 3 shadows of infinite walks | resolved |
+| 4 1.6155 as a bound | resolved |
+| 5 Corollary 5 and claim B | resolved by Proposition 6 and the list after it |
+| 6 p and 2p | resolved |
+| 7 noisy gaps | resolved |
+| 8 hypothesis in Theorem 3 | resolved |
+| 9 offsets at n = 5 | resolved in Lean |
+| 10 offset at r_c(n) | resolved |
+| 11 surjective ℓ | resolved |
+| 12 finite orbits and finite group | resolved |
+| 13 n = 5 with Im | resolved |
+| 14 κ(n) cut-off | resolved |
+| 15 unrecorded runs | resolved: the two runs are no longer cited. The raw output of the new scans is not in the repository, and the seed numbers used for each order are not listed |
+| 16 "confirmed" | resolved |
+| 17 `perc.cpp` | resolved |
+
+## Not checked in this round
+
+- The new scans behind `thresholds.tsv` were not rerun. They agree with the scans made for the first report.
+- Of the engine's capped runs none was repeated; of its finite runs only n = 33.
+- The other `cluster.cpp` runs at a cap of 5·10⁷ or 10⁸ were repeated only up to 2·10⁷ or 3·10⁷ vertices, and
+  those for n = 35, 40, 41, 80 not at all.
+- The absence of rotates and odd closed walks beyond the explored part of the capped clusters.
+- The items listed under "Not checked" in the first report, unless named here.

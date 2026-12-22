@@ -19,6 +19,8 @@ def cos_sin(a):
 n, r, c = int(sys.argv[1]), D(sys.argv[2]), [int(t) for t in sys.argv[3].split(',')]
 w = [cos_sin(2 * PI * k / n) for k in range(n)]; q = lambda v: int((v * 2 ** 62).to_integral_value())
 M = int(r * r / 4 * 2 ** 124)
+if not 0 < r < 2: sys.exit('need 0 < r < 2')
+if sum(a * z[0] for a, z in zip(c, w)) ** 2 + sum(a * z[1] for a, z in zip(c, w)) ** 2 > r * r / 4: sys.exit('point outside the disk')
 print(n, len(c), M >> 64, M % 2 ** 64, sum(map(abs, c)))
 print(q(sum(a * z[0] for a, z in zip(c, w))), q(sum(a * z[1] for a, z in zip(c, w))))
 for z in w: print(q(z[0]), q(z[1]))

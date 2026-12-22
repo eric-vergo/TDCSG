@@ -140,13 +140,14 @@ is finite, a contradiction. Since degrees are at most n, geodesics become arbitr
 (b) *They spread along ℓ.* The functionals v ↦ ℓ(ζ^k v) span the dual space of K, because their span is
 a nonzero K-subspace of a one-dimensional K-space. So for every B only finitely many v ∈ L satisfy
 |ℓ(ζ^k v)| ≤ B for all k. By (a), for R < R_c close to R_c some cluster, after a rotation, contains two
-points with |ℓ(v − v')| > B. Raise R slightly, to a value below R_c that is not the norm of a vertex on
-the self-avoiding path that joins them. Then this path lies in the open disk.
+points with |ℓ(v − v')| > B. Raise R slightly, still below
+R_c. Then the self-avoiding path that joins them lies in the open disk.
 
 (c) *They survive leaf removal.* Delete the first and last m edges of the path. The rest survives m
 rounds, and its ℓ-displacement is more than B − 2m·max|ℓ(u)|, which exceeds 2M + 1 for B large. The path
-survives in every larger disk. Corollary 5 (2), applied to the shortened path, shows that every level is
-crossed. ∎
+survives in every larger disk. Now translate the whole path, so that it stays in the open disk and its ends
+still protect the shortened part, and prescribe the height at the first vertex of the shortened part
+(Corollary 5). The argument for Corollary 5 (2) then shows that the shortened part crosses every level. ∎
 
 **What this excludes and what it does not.** It excludes an argument that blocks the levels of one
 counter, with a fixed bounded correction and a fixed number of rounds of leaf removal, for all
@@ -218,10 +219,18 @@ because a lower region was not found.
 
 **Procedure** ([`search.cpp`](../scripts/percolation/search.cpp)). For every n ≤ 100 with an infinite
 group take 100 random seeds in ℤ[ζ_n] with 10⁶ steps each, and continue the five lowest runs for 10⁷
-more. The estimate is the least continued value. Orders where few seeds came near the minimum or
-the noise was large got 200 more seeds, and n = 27, 29, 33, 53 got 400 more. The results, with a late point
+more. The estimate is the least continued value. The results, with a late point
 of the best run in exact coordinates, are in
-[`thresholds.tsv`](../scripts/percolation/data/thresholds.tsv) [computed].
+[`thresholds.tsv`](../scripts/percolation/data/thresholds.tsv) [computed], and the raw output is in
+[`scans.txt`](../scripts/percolation/data/scans.txt). Each scan of 100 seeds is fixed by the number h given
+to the random generator:
+
+| orders | h | seeds |
+|---|---|---|
+| 27, 29, 33, 53 | 1 to 5 | 500 |
+| 11, 13, 17, 19, 21, 22, 23, 24, 32, 37, 38, 45, 47, 48, 49, 51, 52, 55, 59, 61, 63, 64, 65, 66, 67, 77, 81, 83, 93, 94, 95, 96, 98 (few seeds near the minimum, or large noise) | 1, 6, 7 | 300 |
+| all others | 1 | 100 |
+
 
 - **Known values.** For n = 5, 8, 10, 12 the estimates are 1.4·10⁻⁵ to 2.4·10⁻⁴ low. For n = 7 the estimate is
   1.623556, against the proved interval (1.621, 1.6235762).
@@ -246,10 +255,36 @@ of the best run in exact coordinates, are in
 first two columns come from `tdcsg-orbit`, which counts points of the physical orbit. The last comes
 from [`cluster.cpp`](../scripts/percolation/cluster.cpp), which counts points of the switch cluster C
 with integer positions in units of 2⁻⁶² and a rounding bound that certifies every decision
-([output and starting points](../scripts/percolation/data/clusters.txt)). A vertex of C is a block of n
-orbit points and an edge is a point shared by two blocks, so the orbit should have n|C| − |edges| points,
-which is (n − 1)|C| + 1 when C has no cycles. The two programs agree exactly with this in all four finite
-cases compared. So a cap on the cluster is a stronger test than the same cap on the orbit.
+([output and starting points](../scripts/percolation/data/clusters.txt)). The two counts are related as follows.
+
+**Proposition 8 [proved].** Let O be the orbit of 2x − 1, let C be the cluster of x, and let 0 ∉ C. Suppose
+that no two different points of C have a ratio ω with ωⁿ = 1 ("no rotates").
+
+1. If F is a finite connected subset of C that contains x, then O has at least n|F|/2 points.
+2. If C is finite and bipartite, then O has exactly n|C| − |edges of C| points.
+
+Both hypotheses of 2 hold when C is a finite tree.
+
+*Proof.* Give each x' ∈ F a sign ε(x') = ±1, the parity of a path in F from x to x', and call
+B(x') = {ε(x')(2ux' − 1) : uⁿ = 1} its block. As in Theorem 1, B(x') ⊆ O. It has n points, since x' ≠ 0, and
+lies in the left disk for ε = 1 and in the right disk for ε = −1. Two blocks of the same sign that meet
+belong to rotates, hence to the same vertex. So a point lies in at most two blocks, which gives 1.
+
+For 2 the parity is the colour, and the blocks of C cover O by the proof of Theorem 1. A point in two blocks
+has the form 2ux' − 1 = −(2u'w − 1), so ux' + u'w = 1. Then w̃ = u⁻¹u'w satisfies x' + w̃ = u⁻¹, so w̃ is a
+neighbour of x' and a rotate of w, and w̃ = w. Conversely an edge {x', w} with x' + w = u⁻¹ gives the common
+point 2ux' − 1, and only that one. So the shared points correspond to the edges.
+
+A finite tree is bipartite. If it contained x' and ωx' with ω ≠ 1, then multiplication by ω would map C to
+itself. An automorphism of finite order of a finite tree fixes a vertex or reverses an edge. The first gives
+0 ∈ C. The second gives an edge {v, −v}, whose sum 0 is not a root of unity. ∎
+
+The hypotheses are needed: for n = 5, r = 2.05 and x = 2 − ζ + 2ζ² the cluster has 20 vertices and 20 edges, but
+the orbit has 32 points and not 80. `cluster.cpp` tests them. In every run listed there for the ten orders
+27, 29, 31, 33, 35, 40, 41, 53, 80, 81 the points found contain no rotates and not 0, so the orbit has at
+least n/2 times as many points as the part of the cluster that was explored. In these cases a cap on the
+cluster is a stronger test than the same cap on the orbit. For general starting points this fails. In the four finite
+cases compared the two programs agree exactly with 2 (n = 27, 29, 33, 53).
 
 | n | exact engine, finite below | exact engine at | cluster search |
 |---|---|---|---|
@@ -263,6 +298,11 @@ the cap of 10⁸ is reached, the cluster is finite with more than 4·10⁷ point
 where all five clusters tried are finite at 1.0401585, with 2.9·10⁶ to 1.1·10⁷ points, and reach the cap
 of 5·10⁷ at 1.040159. The estimate from 10⁷ steps, 1.0401583, is therefore too low, by up to 7·10⁻⁷.
 The orders 35, 40, 41, 80, 81 are treated in [`large-n-table.md`](large-n-table.md).
+
+**What this says about the table.** A cap at the upper end of the rounding interval of an entry is evidence
+that r_c(n) is not above the interval. It says nothing about the lower side. That r_c(n) is not below the
+interval is proved for n = 33, 80 and 81, because r_c(n) ≥ g(n) and g(n) lies in the interval. For other
+orders it rests on searches that found nothing lower.
 
 ## 4. What sets the size of r_c(n) − g(n) (claim C)
 
@@ -392,9 +432,8 @@ was found in this brief search.
 ```sh
 cd scripts/percolation
 for f in search cluster invade shadow unique scaling; do clang++ -O3 -march=native -std=c++17 -o $f $f.cpp; done
-mkdir -p out                                                  # rmax = 1 + 1.1 (table value − 1); n = 12: 1.45, n = 5: 2.2
-./search scan 33 1.0390632 100 1e6 5 1e7 1 > out/33_1.txt     # 100 seeds; the last argument selects them
-python3 collect.py out data/paper-table.txt > thresholds.tsv
+./search scan 33 1.039063200 100 1e6 5 1e7 1                  # 100 seeds; the last argument is h
+python3 collect.py data/paper-table.txt data/scans.txt > thresholds.tsv
 python3 fit.py data/thresholds.tsv                            # needs numpy
 python3 cluster_input.py 33 1.0355125 -18,23,… | ./cluster 1e8     # points in data/clusters.txt
 tdcsg-orbit orbit -n 33 --r 1.0355125 --start pow:-37,46,… --cap 80000000   # physical point z = 2x − 1

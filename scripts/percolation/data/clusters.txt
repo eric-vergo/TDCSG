@@ -14,34 +14,32 @@ x 31 9,-5,9,11,-3,2,7,11,0,1,2,5,9,2,-5,16,6,-2,-3,17,6,-3,3,9,-2,9,8,-8,10,8
 x 31 -1,2,9,-2,-4,0,11,-2,-14,16,0,0,-5,-4,23,-12,-7,11,1,-9,0,17,3,-14,12,-1,-8,9,-6,5
 x 31 -8,-18,6,-5,-14,7,3,-16,3,0,-16,3,-11,-4,1,-12,2,-14,-2,-7,-2,3,-16,5,-5,-2,-6,-11,3,-9
 x 31 -7,-18,-9,-9,-12,-18,-15,-5,-18,-11,-16,1,-13,-25,-4,-4,-14,-20,-4,-2,-27,-15,-8,-8,-16,-18,-9,1,-17,-24
-n=27 r=1.052668000000 cluster finite 72794, depth 2886, least margin 2.68e-09, rounding bound 6.26e-16, decisions certified, cycle rank 329, n|C| - edges = 1892316
-n=27 r=1.052668100000 cluster finite 364556, depth 6478, least margin 2.02e-08, rounding bound 1.41e-15, decisions certified, cycle rank 1646, n|C| - edges = 9476811
-n=27 r=1.052668200000 cluster at least (cap reached) 100000001, depth 85865, least margin 2.98e-13, rounding bound 1.86e-14, decisions certified
-n=27 r=1.052668400000 cluster at least (cap reached) 100000001, depth 23620, least margin 5.41e-12, rounding bound 5.12e-15, decisions certified
-n=29 r=1.045730400000 cluster finite 468, depth 149, least margin 2.61e-08, rounding bound 3.30e-17, decisions certified, cycle rank 0, n|C| - edges = 13105
-n=29 r=1.045730600000 cluster at least (cap reached) 100000001, depth 275824, least margin 2.68e-11, rounding bound 5.98e-14, decisions certified
-n=29 r=1.045731000000 cluster at least (cap reached) 100000000, depth 56355, least margin 1.06e-11, rounding bound 1.22e-14, decisions certified
-n=31 r=1.040158500000 cluster finite 11273576, depth 131852, least margin 1.75e-10, rounding bound 2.86e-14, decisions certified
-n=31 r=1.040158500000 cluster finite 2883220, depth 89787, least margin 1.60e-09, rounding bound 1.95e-14, decisions certified
-n=31 r=1.040158500000 cluster finite 2883220, depth 90029, least margin 1.61e-09, rounding bound 1.95e-14, decisions certified
-n=31 r=1.040158500000 cluster finite 2883982, depth 89652, least margin 2.00e-10, rounding bound 1.94e-14, decisions certified
-n=31 r=1.040158500000 cluster finite 2886634, depth 89641, least margin 1.17e-09, rounding bound 1.94e-14, decisions certified
-n=31 r=1.040159000000 cluster at least (cap reached) 50000000, depth 36191, least margin 1.19e-11, rounding bound 7.85e-15, decisions certified
-n=31 r=1.040159000000 cluster at least (cap reached) 50000000, depth 38868, least margin 3.65e-13, rounding bound 8.43e-15, decisions certified
-n=31 r=1.040159000000 cluster at least (cap reached) 50000000, depth 48959, least margin 4.63e-11, rounding bound 1.06e-14, decisions certified
-n=31 r=1.040159000000 cluster at least (cap reached) 50000001, depth 46328, least margin 1.09e-11, rounding bound 1.00e-14, decisions certified
-n=31 r=1.040159000000 cluster at least (cap reached) 50000001, depth 46815, least margin 7.37e-11, rounding bound 1.02e-14, decisions certified
-n=33 r=1.035512400000 cluster finite 154438, depth 37848, least margin 2.23e-09, rounding bound 8.21e-15, decisions certified, cycle rank 0, n|C| - edges = 4942017
-n=33 r=1.035512460000 cluster finite 1917262, depth 131912, least margin 5.94e-11, rounding bound 2.86e-14, decisions certified, cycle rank 0, n|C| - edges = 61352385
-n=33 r=1.035512470000 cluster finite 41690612, depth 735871, least margin 1.83e-11, rounding bound 1.60e-13, decisions certified
-n=33 r=1.035512480000 cluster at least (cap reached) 100000001, depth 384398, least margin 1.10e-11, rounding bound 8.34e-14, decisions certified
-n=33 r=1.035512490000 cluster at least (cap reached) 100000001, depth 257405, least margin 3.93e-12, rounding bound 5.58e-14, decisions certified
-n=33 r=1.035512500000 cluster at least (cap reached) 100000001, depth 204497, least margin 9.94e-13, rounding bound 4.43e-14, decisions certified
-n=33 r=1.035512600000 cluster at least (cap reached) 100000000, depth 82212, least margin 2.57e-12, rounding bound 1.78e-14, decisions certified
-n=35 r=1.031647500000 cluster at least (cap reached) 20000000, depth 120663, least margin 9.66e-11, rounding bound 2.62e-14, decisions certified
-n=40 r=1.024352500000 cluster at least (cap reached) 20000000, depth 33497, least margin 1.30e-12, rounding bound 7.26e-15, decisions certified
-n=41 r=1.023174500000 cluster at least (cap reached) 20000001, depth 39406, least margin 1.13e-10, rounding bound 8.55e-15, decisions certified
-n=53 r=1.013942300000 cluster finite 10130, depth 3500, least margin 7.33e-09, rounding bound 7.60e-16, decisions certified, cycle rank 0, n|C| - edges = 526761
-n=53 r=1.013942400000 cluster at least (cap reached) 100000000, depth 83643, least margin 8.71e-14, rounding bound 1.81e-14, decisions certified
-n=80 r=1.006146500000 cluster at least (cap reached) 20000000, depth 51875, least margin 2.36e-12, rounding bound 1.12e-14, decisions certified
-n=81 r=1.005996500000 cluster at least (cap reached) 20000001, depth 17948, least margin 2.61e-11, rounding bound 3.89e-15, decisions certified
+n=27 r=1.052668100000 cluster finite 364556, depth 6478, least margin 2.02e-08, rounding bound 1.41e-15, decisions certified, edges 366201, bipartite, no rotates, orbit exactly 9476811
+n=27 r=1.052668200000 cluster at least (cap reached) 100000001, depth 85865, least margin 2.98e-13, rounding bound 1.86e-14, decisions certified, no rotates, orbit at least 1350000013
+n=27 r=1.052668400000 cluster at least (cap reached) 100000001, depth 23620, least margin 5.41e-12, rounding bound 5.12e-15, decisions certified, no rotates, orbit at least 1350000013
+n=27 r=1.052668000000 cluster finite 72794, depth 2886, least margin 2.68e-09, rounding bound 6.26e-16, decisions certified, edges 73122, bipartite, no rotates, orbit exactly 1892316
+n=29 r=1.045730400000 cluster finite 468, depth 149, least margin 2.61e-08, rounding bound 3.30e-17, decisions certified, edges 467, bipartite, no rotates, orbit exactly 13105
+n=29 r=1.045730600000 cluster at least (cap reached) 100000001, depth 275824, least margin 2.68e-11, rounding bound 5.98e-14, decisions certified, no rotates, orbit at least 1450000014
+n=29 r=1.045731000000 cluster at least (cap reached) 100000000, depth 56355, least margin 1.06e-11, rounding bound 1.22e-14, decisions certified, no rotates, orbit at least 1450000000
+n=31 r=1.040158500000 cluster finite 11273576, depth 131852, least margin 1.75e-10, rounding bound 2.86e-14, decisions certified, edges 11276479, bipartite, no rotates, orbit exactly 338204377
+n=31 r=1.040158500000 cluster finite 2886634, depth 89641, least margin 1.17e-09, rounding bound 1.94e-14, decisions certified, edges 2887850, bipartite, no rotates, orbit exactly 86597804
+n=31 r=1.040158500000 cluster finite 2883982, depth 89652, least margin 2.00e-10, rounding bound 1.94e-14, decisions certified, edges 2885196, bipartite, no rotates, orbit exactly 86518246
+n=31 r=1.040158500000 cluster finite 2883220, depth 90029, least margin 1.61e-09, rounding bound 1.95e-14, decisions certified, edges 2884434, bipartite, no rotates, orbit exactly 86495386
+n=31 r=1.040158500000 cluster finite 2883220, depth 89787, least margin 1.60e-09, rounding bound 1.95e-14, decisions certified, edges 2884434, bipartite, no rotates, orbit exactly 86495386
+n=31 r=1.040159000000 cluster at least (cap reached) 50000000, depth 36191, least margin 1.19e-11, rounding bound 7.85e-15, decisions certified, no rotates, orbit at least 775000000
+n=31 r=1.040159000000 cluster at least (cap reached) 50000000, depth 48959, least margin 4.63e-11, rounding bound 1.06e-14, decisions certified, no rotates, orbit at least 775000000
+n=31 r=1.040159000000 cluster at least (cap reached) 50000000, depth 38868, least margin 3.65e-13, rounding bound 8.43e-15, decisions certified, no rotates, orbit at least 775000000
+n=31 r=1.040159000000 cluster at least (cap reached) 50000001, depth 46815, least margin 7.37e-11, rounding bound 1.02e-14, decisions certified, no rotates, orbit at least 775000015
+n=31 r=1.040159000000 cluster at least (cap reached) 50000001, depth 46328, least margin 1.09e-11, rounding bound 1.00e-14, decisions certified, no rotates, orbit at least 775000015
+n=33 r=1.035512460000 cluster finite 1917262, depth 131912, least margin 5.94e-11, rounding bound 2.86e-14, decisions certified, edges 1917261, bipartite, no rotates, orbit exactly 61352385
+n=33 r=1.035512470000 cluster finite 41690612, depth 735871, least margin 1.83e-11, rounding bound 1.60e-13, decisions certified, edges 41690614, bipartite, no rotates, orbit exactly 1334099582
+n=33 r=1.035512480000 cluster at least (cap reached) 100000001, depth 384398, least margin 1.10e-11, rounding bound 8.34e-14, decisions certified, no rotates, orbit at least 1650000016
+n=33 r=1.035512400000 cluster finite 154438, depth 37848, least margin 2.23e-09, rounding bound 8.21e-15, decisions certified, edges 154437, bipartite, no rotates, orbit exactly 4942017
+n=33 r=1.035512500000 cluster at least (cap reached) 100000001, depth 204497, least margin 9.94e-13, rounding bound 4.43e-14, decisions certified, no rotates, orbit at least 1650000016
+n=35 r=1.031647500000 cluster at least (cap reached) 20000000, depth 120663, least margin 9.66e-11, rounding bound 2.62e-14, decisions certified, no rotates, orbit at least 350000000
+n=40 r=1.024352500000 cluster at least (cap reached) 20000000, depth 33497, least margin 1.30e-12, rounding bound 7.26e-15, decisions certified, no rotates, orbit at least 400000000
+n=41 r=1.023174500000 cluster at least (cap reached) 20000001, depth 39406, least margin 1.13e-10, rounding bound 8.55e-15, decisions certified, no rotates, orbit at least 410000020
+n=53 r=1.013942300000 cluster finite 10130, depth 3500, least margin 7.33e-09, rounding bound 7.60e-16, decisions certified, edges 10129, bipartite, no rotates, orbit exactly 526761
+n=53 r=1.013942400000 cluster at least (cap reached) 100000000, depth 83643, least margin 8.71e-14, rounding bound 1.81e-14, decisions certified, no rotates, orbit at least 2650000000
+n=80 r=1.006146500000 cluster at least (cap reached) 20000000, depth 51875, least margin 2.36e-12, rounding bound 1.12e-14, decisions certified, no rotates, orbit at least 800000000
+n=81 r=1.005996500000 cluster at least (cap reached) 20000001, depth 17948, least margin 2.61e-11, rounding bound 3.89e-15, decisions certified, no rotates, orbit at least 810000040
