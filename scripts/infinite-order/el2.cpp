@@ -1,3 +1,7 @@
+// The first starting point (coefficients at most 2) whose orbit under a^i b^j, n = 5, is open after
+// 200000 steps, followed for cap steps, with floating-point disk tests and counterclockwise turns.
+//   el2 r i j cap
+// It follows one starting point only; exact_orbit.cpp has exact tests and all starting points.
 #include <complex>
 #include <cstdio>
 #include <cmath>
