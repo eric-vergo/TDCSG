@@ -23,9 +23,8 @@
 \newcommand{\lean}[1]{\texttt{\small #1}}
 % Status line after a numbered statement.
 \newcommand{\status}[1]{\par\smallskip\noindent{\small\textsc{Status.} #1}\par\smallskip}
-% Visible flags for decisions and unfinished material.
+% Visible flag for decisions.
 \newcommand{\decision}[1]{\par\smallskip\noindent\fbox{\parbox{0.95\linewidth}{\small\textbf{For E.V. to decide.} #1}}\par\smallskip}
-\newcommand{\placeholder}[1]{\par\medskip\noindent\fbox{\parbox{0.95\linewidth}{\small\textbf{Placeholder.} #1}}\par\medskip}
 
 \title[Critical radii of two-disk groups]{Critical radii of two-disk compound symmetry groups}
 \author{Eric Vergo}
@@ -47,8 +46,8 @@ from geometric constructions. We prove that the group is infinite at each value 
 orbit, and that it is infinite at the critical radius itself. We determine the radius
 from which every orbit is dense in the union of the disks, for every $n$ with an infinite group; we
 bound $r_c(7)$ between $1.621$ and $1.623576155884372$; we show that the first infinite radius for orders $(2,n)$ is
-twice that for $(n,n)$; and we give the asymptotic expansion of $r_c(n)$ up to an error $O(n^{-6})$. All of these results
-except the last are checked in Lean~4.
+twice that for $(n,n)$; and we give the asymptotic expansion of $r_c(n)$ up to an error $O(n^{-6})$. For $n=5$ we show that the group is infinite exactly when it contains an element of infinite
+order; for every $n\ge7$ such elements exist at all sufficiently large radii. Finally we describe $r_c(n)$ as the threshold for an infinite cluster in a graph on a disk, and show that for orders such as $n=7$ a barrier of the kind used in our finiteness proofs cannot work up to the critical radius. All of these results are checked in Lean~4, except the asymptotic expansion and the last statement, which have written proofs.
 \end{abstract}
 
 \maketitle
@@ -60,8 +59,9 @@ credit moves to an acknowledgement. (3) Acknowledgements, including any to the c
 group, a proof that $\GG_{10}$ is infinite at $\sqrt{4-\ph}$ and asymptotic upper and lower bounds on the critical radii for all $n\ge7$, with a
 journal submission planned. Ask the coauthors of \cite{hkrsv} what was proved, and how to credit it, before any claim of
 priority on the bound $r_c(10)\le\sqrt{4-\ph}$ or on Theorems~\ref{thm:large} and~\ref{thm:sixth}. (5) Which commit to cite. The Lean names below are those of a
-commit on a public branch other than \texttt{main}. Those for Section~\ref{sec:perc} are on the branch \texttt{research/percolation}, commit
-\texttt{a97c1465}, which is not published. It must be published, or these statements relabelled as written proofs, before the paper is circulated.}
+commit on a public branch other than \texttt{main}. Those for Sections~\ref{sec:order} and~\ref{sec:perc} are on two further branches that are not published: \texttt{research/infinite-order}, commit
+\texttt{fbaac42b}, and \texttt{research/percolation}, commit \texttt{a97c1465}. Both must be published before the paper is circulated. Otherwise the statements in Section~\ref{sec:perc} and the parts of Section~\ref{sec:order} proved here must be relabelled as written proofs, and the
+parts that rest on certificates must be removed.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -80,7 +80,7 @@ These groups arose from circle puzzles, where the question is whether finitely m
 possible. Values of $r_c(n)$ were computed in \cite{hkrsv} for many $n$. That paper proved $r_c(5)\le\sqrt{3+\ph}$,
 with $\ph=(1+\sqrt5)/2$, and derived closed forms for $n=8,10,12$ from geometric constructions. Those for $n=8$ and $n=12$
 ``rely on the limit point lying on the disk boundary at the critical value, which has not been proven''. It
-asked whether an infinite group must have a point with infinite orbit and recorded the belief that the
+asked whether every infinite two-disk group has a point with infinite orbit, or an element of infinite order, and recorded the belief that the
 group is infinite at the critical radius.
 
 \begin{theorem}\label{thm:exact}
@@ -143,6 +143,23 @@ With $\theta=2\pi/n$,
 \end{theorem}
 \status{Written proof, not formalized. Complete proof in Appendix~\ref{app:sixth}.}
 
+The next two theorems concern single elements of the group. Words are read from left to right, so $ab^{-1}$ means first $a$, then $b^{-1}$.
+
+\begin{theorem}\label{thm:order5}
+For every $r>0$ the group $\GG_5(r)$ is infinite if and only if it contains an element of infinite order. At $r=\sqrt{3+\ph}$ the elements $ab^{-1}$ and $ab^2$ have infinite order.
+\end{theorem}
+\status{Lean-checked (on a branch that is not published). Complete proof for $ab^{-1}$ at $r=\sqrt{3+\ph}$ in Section~\ref{sec:order}. For $r>\sqrt{3+\ph}$ the proof uses certificates evaluated in the kernel, which are only described there.}
+
+\begin{theorem}\label{thm:orderlarge}
+Let $n\ge2$. There is a radius $\varrho_n$ such that $\GG_n(r)$ contains an element of infinite order for all $r\ge\varrho_n$, if and only if $n\notin\{2,3,4,6\}$. Such a radius, depending on both orders, also exists for the groups $\GG_{n_1,n_2}(r,r)$ whenever
+$\gcd(n_1,n_2)\notin\{1,2,3,4,6\}$.
+\end{theorem}
+\status{Lean-checked (on a branch that is not published). Complete proof for $n\ge7$ in Section~\ref{sec:order}; for $n=5$ it rests on Theorem~\ref{thm:order5}. No value of $\varrho_n$ is given.}
+
+The paper \cite{hkrsv} states that at $n=5$, $r=\sqrt{3+\ph}$ the single element $ab^{-1}$ ``produces the same behavior'' as the words in its proof, and omits the proof for space. So that part of Theorem~\ref{thm:order5} is due to its authors, and we supply a proof. The first half of
+their question, on infinite orbits, is answered by Theorem~\ref{thm:attain}(1) for all orders and radii. The second half is answered by Theorem~\ref{thm:order5} for order $5$ and equal radii, and by Theorem~\ref{thm:orderlarge} for large equal radii.
+Theorem~\ref{thm:multiples} gives explicit radii for multiples of $5$, $8$, $10$ and $12$. What stays open is listed in Question~\ref{q:order}.
+
 A 2023 announcement of bounds for large $n$, and of the infinite orbit at $n=10$, is described in Section~\ref{sec:related}.
 
 Table~\ref{tab:values} compares these results with the computations in \cite{hkrsv}.
@@ -182,16 +199,12 @@ incommensurable step lengths. For $n=7$ and $n=9$ it is cubic. By Theorem~\ref{t
 an argument of this kind with one counter and fixed bounds cannot work up to $r_c(n)$ there. We do not know a substitute.
 
 \subsection*{Formalization}
-The Lean development is \cite{tdcsg}, cited at a fixed commit, except for Section~\ref{sec:perc}, whose theorems are on an unpublished branch. Table~\ref{tab:lean} gives the theorem corresponding to each
+The Lean development is \cite{tdcsg}, cited at a fixed commit, except for Sections~\ref{sec:order} and~\ref{sec:perc}, whose theorems are on two unpublished branches. Table~\ref{tab:lean} gives the theorem corresponding to each
 statement. Every theorem listed was elaborated again for this paper; each depends only on Lean's three
 standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). In Lean the critical radius is $0$ by convention for an order at which no radius gives an infinite group, and several theorems
 therefore assume that such a radius exists.
 Statuses are given after each main theorem: \emph{Lean-checked}, \emph{written proof}, or
 \emph{numerical}. The human proofs below do not depend on the formal ones except where the text says so.
-
-\placeholder{Companion result A, in progress elsewhere: elements of infinite order in $\GG_5$ at the critical
-radius. The paper \cite{hkrsv} says that the single element $ab^{-1}$ ``produces the same behavior'' there and that a proof is omitted for space; no
-proof was found in print. Nothing is claimed here. See Question~\ref{q:order}.}
 
 \section{Infinite groups and infinite orbits}\label{sec:attain}
 
@@ -574,6 +587,174 @@ $|P_8+1|=\rho_8$ and $P_{12}$ satisfies $|P_{12}+1|=\rho_{12}$, so both lie on t
 Proposition~\ref{prop:chord}.}\label{fig:orbit}
 \end{figure}
 
+\section{Elements of infinite order}\label{sec:order}
+
+An infinite orbit of the group does not by itself give an infinite orbit of one element. Finitely generated infinite groups whose elements all have finite order exist even
+among groups of piecewise translations: \cite[Section 12]{cl} constructs one that acts by exchanges of boxes in dimension three. This section proves Theorem~\ref{thm:order5} at the critical radius and Theorem~\ref{thm:orderlarge} for $n\ge7$, and describes the certificates
+for the rest. As everywhere in the paper, $a$ and $b$ turn clockwise and the first letter of a word is applied first. The elements $ab^{-1}$ and $ab^2$ are not sensitive to these conventions: with counterclockwise turns
+they become $a^{-1}b$ and $a^{-1}b^{-2}$, whose inverses $b^{-1}a$ and $b^2a$ are conjugate to $ab^{-1}$ and $ab^2$.
+
+\begin{lemma}[Exchange lemma]\label{lem:exchange}
+Let $g$ be a permutation of $\C$, let $p,V\in\C$ with $V\ne0$, and let $\lambda>0$ be irrational. Suppose that for all but countably many $u$
+\begin{itemize}
+\item if $-\lambda<u<0$, some power $g^k$, $k\ge0$, maps $p+uV$ to $p+(u+1)V$;
+\item if $0<u<1$, some power $g^k$, $k\ge0$, maps $p+uV$ to $p+(u-\lambda)V$.
+\end{itemize}
+Then $g$ has infinite order. The power may depend on $u$.
+\end{lemma}
+\status{Lean-checked (on a branch that is not published).}
+\begin{proof}
+Let $E$ be the countable set of exceptions together with $0$. The numbers $u$ with $u+i-j\lambda\in E$ for some integers $i,j$ form a countable set. Choose $u_0\in(0,1)$ outside it. Starting from $u_0$, add $1$ to a
+negative number and subtract $\lambda$ from a positive one. Every number reached is in $(-\lambda,1)$ and not in $E$, so the process never stops, and each step is made by a power of $g$. After $N$ steps the number is
+$u_0+i-j\lambda$ with $i+j=N$. If two of these numbers were equal, irrationality of $\lambda$ would give the same $i$ and $j$, hence the same $N$. So $p+u_0V$ has infinitely many images under powers of $g$.
+\end{proof}
+
+\subsection*{Order five at the critical radius}
+Let $r=\sqrt{3+\ph}$ and take the segment $P_5+sV_5$, $0\le s\le2$, of Proposition~\ref{prop:chord}. In the coordinate $s$ the three words for $n=5$ in Table~\ref{tab:words} act by
+\[
+ s\mapsto\begin{cases}s+2\ph-2&0\le s\le2-\ph,\\s+2\ph-2&2-\ph\le s\le4-2\ph,\\s+2\ph-4&4-2\ph\le s\le2.\end{cases}
+\]
+
+\begin{proposition}\label{prop:powers}
+Let $g=ab^{-1}$ at $r=\sqrt{3+\ph}$. In the interiors of these three intervals the words $a^{-2}b^{-1}a^{-1}b^{-1}$, $abab^2$ and $abab^{-1}a^{-1}b^{-1}$ act as $g^7$, $g^7$ and $g^9$. Hence $ab^{-1}$ has infinite order.
+\end{proposition}
+\status{Written proof. That $ab^{-1}$ and $ab^2$ have infinite order at this radius is Lean-checked (on the same branch).}
+\begin{proof}
+Since $a^5=b^5=1$, the three words are
+\begin{equation}\label{eq:long5}
+ a^3\,b^{-1}\,a^4\,b^{-1},\qquad a\,b^{-4}\,a\,b^{-3},\qquad a\,b^{-4}\,a\,b^{-1}\,a^4\,b^{-1}.
+\end{equation}
+By Proposition~\ref{prop:chord} each of these letters is applied to a point of its own disk, since a turn does not change the distance to its centre.
+In the powers $g^7,g^7,g^9$ the letters $a$ and $b^{-1}$ alternate. They have the letters in \eqref{eq:long5}, in this order, and further letters: one $b^{-1}$ between any two consecutive letters $a$, and one $a$ between any two consecutive letters $b^{-1}$. We
+show that these further letters fix the point to which they are applied. That is, for $s$ inside the interval the point reached at that stage is outside the disk of the letter.
+
+Let $f(s)$ be the squared distance of the point to the centre of the letter, minus $r^2$. It is a quadratic polynomial with leading coefficient $|V_5|^2=3-\ph$. Table~\ref{tab:idle} gives its values at the ends of the interval. In four cases an end value is
+$0$, and there $f$ is, in the order of the table,
+\begin{gather*}
+ (3-\ph)(s-2+\ph)(s-2),\quad(3-\ph)\,s\,(s+\ph),\quad(3-\ph)(s-4+2\ph)(s-4+\ph),\\
+ (3-\ph)(s-2+\ph)(s-2+2\ph).
+\end{gather*}
+Each is positive inside its interval. In the other cases both end values are at least $6-2\ph>2.7$. On an interval of length $\ell$ the polynomial $f$ is at least the smaller end value minus $\frac14(3-\ph)\ell^2$. As $\ell\le2\ph-2$, this
+subtracts less than $0.6$, so $f>0$.
+
+So $g^7$ adds $2\ph-2$ to $s$ for $0<s<4-2\ph$, $s\ne2-\ph$, and $g^9$ subtracts $4-2\ph$ for $4-2\ph<s<2$. Lemma~\ref{lem:exchange} applies with $p=P_5+(4-2\ph)V_5$, $V=(2\ph-2)V_5$ and $\lambda=(4-2\ph)/(2\ph-2)=\ph-1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lllll}
+\toprule
+Interval & Power & Letters applied & Letter without effect & $f$ at the left and right end\\
+\midrule
+$(0,\,2-\ph)$ & $g^7$ & $a$ & $b^{-1}$ & $14-8\ph$,\quad $0$\\
+ & & $a^2$ & $b^{-1}$ & $0$,\quad $14-8\ph$\\
+ & & $a^3b^{-1}a$ & $b^{-1}$ & $40-20\ph$,\quad $10$\\
+ & & $a^3b^{-1}a^2$ & $b^{-1}$ & $24-8\ph$,\quad $2+6\ph$\\
+ & & $a^3b^{-1}a^3$ & $b^{-1}$ & $20-10\ph$,\quad $6-2\ph$\\
+\midrule
+$(2-\ph,\,4-2\ph)$ & $g^7$ & $ab^{-1}$ & $a$ & $6-2\ph$,\quad $20-10\ph$\\
+ & & $ab^{-2}$ & $a$ & $2+6\ph$,\quad $24-8\ph$\\
+ & & $ab^{-3}$ & $a$ & $10$,\quad $40-20\ph$\\
+ & & $ab^{-4}ab^{-1}$ & $a$ & $14-8\ph$,\quad $0$\\
+ & & $ab^{-4}ab^{-2}$ & $a$ & $0$,\quad $14-8\ph$\\
+\midrule
+$(4-2\ph,\,2)$ & $g^9$ & $ab^{-1}$ & $a$ & $20-10\ph$,\quad $10$\\
+ & & $ab^{-2}$ & $a$ & $24-8\ph$,\quad $2+6\ph$\\
+ & & $ab^{-3}$ & $a$ & $40-20\ph$,\quad $6-2\ph$\\
+ & & $ab^{-4}ab^{-1}a$ & $b^{-1}$ & $6-2\ph$,\quad $40-20\ph$\\
+ & & $ab^{-4}ab^{-1}a^2$ & $b^{-1}$ & $2+6\ph$,\quad $24-8\ph$\\
+ & & $ab^{-4}ab^{-1}a^3$ & $b^{-1}$ & $10$,\quad $20-10\ph$\\
+\bottomrule
+\end{tabular}
+\caption{The letters of the powers of $g=ab^{-1}$ that have no effect. The third column lists the letters that have acted before.}\label{tab:idle}
+\end{table}
+
+The same method applies to $g=ab^2$. Here $g^9$ and $g^4$ act as the first two words in \eqref{eq:long5} for $0<s<2-\ph$ and for $2-\ph<s<2$, and $g^6$ acts as $b^2a^{-1}b^{-1}$, which subtracts $2$, for $2<s<2\ph$. The lemma applies with $\lambda=2/(2\ph-2)=\ph$.
+
+\subsection*{Larger radii and other orders}
+For $r>\sqrt{3+\ph}$ the proof of Theorem~\ref{thm:order5} is by computer-generated certificates, which the Lean kernel evaluates. They are not reproduced here; the words and the full data are in the
+note \texttt{infinite-order.md} on the branch named in Appendix~\ref{app:lean}. Each certificate has a word $g$, a line $P+\tau U$ with $P,U\in\Z[e^{2\pi i/n}]$, and a range of $c\in\R$, and concerns the radii $r=|P+1+cU|$.
+On two adjacent intervals of $\tau$ that move with $c$, powers of $g$ act as in Lemma~\ref{lem:exchange}. Every disk test is the sign of a polynomial that is affine in $c$ and quadratic in $\tau$, and is decided for a whole box of values at once, by exact arithmetic in $\Z[\ph]$.
+For $n=5$ the word $ab^2$ serves for $\sqrt{3+\ph}\le r\le2.5539$, a word with $36$ syllables for $2.5534\le r\le3$ and one with $34$ syllables for all $r\ge2.9149$.
+The finite direction of Theorem~\ref{thm:order5} is Theorem~\ref{thm:exact}: for $r<\sqrt{3+\ph}$ the group is finite.
+
+\begin{theorem}\label{thm:multiples}
+If $m$ divides $n$, then $\GG_m(r)\subseteq\GG_n(r)$. The group $\GG_n(r)$ contains an element of infinite order if
+\begin{itemize}
+\item $5\mid n$ and $r\ge\sqrt{3+\ph}$, or $8\mid n$ and $r\ge1.91$, or $12\mid n$ and $r\ge1.7$, or
+\item $10\mid n$ and $r\ge1.72$ or $r=\sqrt{4-\ph}$.
+\end{itemize}
+At $r=\sqrt{4-\ph}$ the element $a^3b$ of $\GG_{10}(r)$ has infinite order. If $5$ divides both $n_1$ and $n_2$, then $\GG_{n_1,n_2}(r,r)$ contains an element of infinite order for every $r\ge\sqrt{3+\ph}$.
+\end{theorem}
+\status{Lean-checked (on the same branch). The first and last sentences are proved below; the certificates for $n=8,10,12$ are left to the note and to Lean.}
+\begin{proof}[Proof of the first and last sentences]
+A turn by $2\pi/m$ is a power of the turn by $2\pi/n$ of the same disk. In the same way $\GG_5(r)\subseteq\GG_{n_1,n_2}(r,r)$ if $5$ divides both orders, and Theorem~\ref{thm:order5} applies.
+\end{proof}
+
+So at the critical radius the question is settled for $n=5$ and $n=10$. The bounds $1.91$, $1.72$ and $1.7$ come from the words that were found, not from an obstruction. Existence of an element of infinite order at one radius does not formally imply it at a
+larger radius, since the same word acts differently there.
+
+\subsection*{Proof of Theorem~\ref{thm:orderlarge}}
+For $n\in\{2,3,4,6\}$ all groups are finite. For $n=5$ use Theorem~\ref{thm:order5}. Let $n\ge7$.
+
+Put $\zeta=e^{2\pi i/n}$, $\kappa=\cos(2\pi/n)$, $\delta=1-\kappa$ and $\lambda=2+2\kappa$. Then $\frac12<\kappa<1$ and $3<\lambda<4$. Since $2\kappa$ is an algebraic integer with $1<2\kappa<2$, it is irrational, and so is $\lambda$. Write the points of the
+plane as $-1+P$. Then $a$ is $P\mapsto\zeta^{-1}P$ if $|P|\le r$, and $b$ is $P\mapsto2+\zeta^{-1}(P-2)$ if $|P-2|\le r$. For $|e|=1$ and $|o|\le K$ the identity $|re+o|^2=r^2+2r\re(\bar eo)+|o|^2$ gives:
+\begin{enumerate}
+\item[(i)] if $\re(\bar eo)\le-(d+m)$ with $d\ge0$ and $m>0$, then $|re+o|\le r-d$ as soon as $r\ge d$ and $2mr\ge K^2$;
+\item[(ii)] if $\re(\bar eo)>0$, then $|re+o|>r$.
+\end{enumerate}
+
+\emph{Translations far inside.} Call $w\in\C$ \emph{deep} if there is $D$ such that for every $r$ some element of $\GG_n(r)$ maps $P$ to $P+w$ whenever $|P|\le r-D$. Sums and negatives of deep numbers are deep, and so are $\zeta^{\pm1}w$ if $w$ is, by conjugation with $a$; in each case $D$ is enlarged.
+The word $a^{-1}b$ shows that $2(1-\zeta^{-1})$ is deep. Hence $2(1-\zeta)x$ is deep for every $x\in\Z[\zeta]$.
+
+\emph{The inward step.} Let $\iota=b^3a^{-3}$ and $s=2(\zeta^3-1)$. If $|P-2|\le r$ and $|P+s|\le r$, then $b^3$ maps $P$ to $2+\zeta^{-3}(P-2)=\zeta^{-3}(P+s)$, and $\iota$ maps $P$ to $P+s$. For $e\in\{\zeta^{-1},1,\zeta\}$ the number $\re(\bar es)$ is respectively
+\[
+ -2\delta(8\kappa^3+8\kappa^2-1),\qquad-2\delta(1+2\kappa)^2,\qquad-2\delta(1+2\kappa),
+\]
+so it is at most $-2\delta$, and $\re e\ge\kappa>\delta$. Let $P=re+o$ with $|o|\le K$ and $\re(\bar eo)\le\delta$. Then $\re(\bar e(o-2))\le\delta-2\kappa<-\delta$ and $\re(\bar e(o+s))\le-\delta$. By (i), $\iota$ maps $P$ to $P+s$ if $2\delta r\ge(K+4)^2$. The offset $o+s$ satisfies the same condition on its real part. So
+$\iota^N$ maps $P$ to $P+Ns$ if $r$ is large, depending on $K$ and $N$.
+
+\emph{Translations at the rim.} Let $w$ be deep, with constant $D$, and let $K$ be given. We claim that for all large $r$ some element of $\GG_n(r)$ maps
+\begin{equation}\label{eq:rim}
+ re+o\mapsto re+o+w\quad\text{for }e\in\{\zeta^{-1},1,\zeta\},\ |o|,|o+w|\le K,\ \re(\bar eo)\le\delta,\ \re(\bar e(o+w))\le\delta .
+\end{equation}
+Choose $N$ with $2\delta N\ge\delta+D+1$. Then $\iota^N$ takes the point to $re+o+Ns$ with $\re(\bar e(o+Ns))\le-(D+1)$. By (i) this point has $|P|\le r-D$ for large $r$, so the element belonging to $w$ adds $w$. Finally $\iota^{-N}$ removes $Ns$, by the inward step for the offset $o+w$.
+
+\emph{The word.} Let $\eps=(2\kappa-1)^m$ with $m$ so large that $100\eps\le\delta$. As $2\kappa=\zeta+\zeta^{-1}$, this is a positive number in $\Z[\zeta]$. Put
+\[
+ V=2(1-\zeta)\eps(\zeta^2-\zeta),\quad u_1=-2(1-\zeta)\eps(\zeta^2+\lambda),\quad u_2=2(1-\zeta)\eps(\zeta+\lambda),\quad u_3=(1-\lambda)V-\zeta^2s .
+\]
+These numbers are deep, because $s=-2(1-\zeta)(1+\zeta+\zeta^2)$. Let $\tau_1,\tau_2,\tau_3$ be the elements in \eqref{eq:rim} for $u_1,u_2,u_3$, with $K=8$, and
+\[
+ g=a\,\tau_1\,a\,\tau_2\,a^2\,\iota\,a^{-2}\,\tau_3 .
+\]
+With $\gamma=\re(\zeta^{-1}V)$, direct computation gives
+\begin{equation}\label{eq:signs}
+\begin{gathered}
+ \zeta^{-1}u_1+u_2=\lambda\zeta^{-2}V,\qquad u_1+u_2=-V,\qquad\gamma=4\eps\kappa\delta>0,\\
+ \re u_1=-2\eps\delta(1+2\kappa)^2<0,\qquad\re(\zeta^{-1}u_1)=2\eps\delta>0 .
+\end{gathered}
+\end{equation}
+Moreover $|V|\le8\eps$ and $|u_1|\le20\eps$. All offsets below that do not contain $s$ have absolute value at most $52\eps<\delta$, so they satisfy the conditions in \eqref{eq:rim}.
+
+\emph{The exchange.} We show that for large $r$ the element $g$ maps $r\zeta+tV$ to $r\zeta+(t+1)V$ if $-\lambda<t<0$ and to $r\zeta+(t-\lambda)V$ if $0<t<1$. Lemma~\ref{lem:exchange} then finishes the proof.
+
+Let $-\lambda<t<0$. Then $|r\zeta+tV|^2-r^2=t(2r\gamma+t|V|^2)\le0$ if $2r\gamma\ge4|V|^2$. So the first $a$ acts, and gives $r+t\zeta^{-1}V$. Now $\tau_1$ gives $r+o$ with $o=t\zeta^{-1}V+u_1$, and $\re o\le\re u_1<0$, a bound that does not depend on $t$ or $r$. By (i) the second $a$ acts for
+large $r$, and gives $r\zeta^{-1}+\zeta^{-1}o$. By \eqref{eq:signs}, $\tau_2$ gives $r\zeta^{-1}+t'\zeta^{-2}V$ with $t'=t+\lambda>0$. Here $\re(\zeta t'\zeta^{-2}V)=t'\gamma>0$. By (ii) the point is outside, and $a^2$ fixes it.
+
+Let $0<t<1$. Since $\re(\zeta^{-1}tV)=t\gamma>0$, the first $a$ fixes the point. Now $\tau_1$ gives $r\zeta+tV+u_1$, and $\re(\zeta^{-1}(tV+u_1))>0$ by \eqref{eq:signs}, so the second $a$ also fixes it. By \eqref{eq:signs}, $\tau_2$ gives $r\zeta+t'V$ with $t'=t-1<0$. As in the first case this point is in the disk. So $a^2$ acts and
+gives $r\zeta^{-1}+t'\zeta^{-2}V$.
+
+In both cases we have reached $r\zeta^{-1}+t'\zeta^{-2}V$ with $|t'|\le4$. The inward step adds $s$. The result is $\zeta^{-2}Q$ with $Q=r\zeta+t'V+\zeta^2s$, and $\re(\zeta^{-1}(t'V+\zeta^2s))=t'\gamma+\re(\zeta s)\le\delta-2\delta$. So $|Q|\le r$ for large $r$, and $a^{-2}$ gives $Q$. Finally $\tau_3$ gives
+$r\zeta+(t'+1-\lambda)V$. This is $r\zeta+(t+1)V$ in the first case and $r\zeta+(t-\lambda)V$ in the second. The lower bounds on $r$ are finitely many.
+
+It remains to treat two orders $n_1,n_2$ with $d=\gcd(n_1,n_2)\notin\{1,2,3,4,6\}$. As in Theorem~\ref{thm:multiples}, $\GG_d(r)\subseteq\GG_{n_1,n_2}(r,r)$, and the case of equal orders applies to $d$.\qed
+
+\begin{remark}[Numerical]\label{rem:twelve}
+We have no element of infinite order for $n=12$ at the critical radius, where $r^2=40-22\sqrt3$. There is a candidate. In exact integer arithmetic the orbit of $-2\zeta+\zeta^3$, $\zeta=e^{\pi i/6}$, under $ab^{-1}$ did not close in $10^9$ steps. Its successive returns by a translation to the line
+through this point in the direction $\zeta$ take $91$ steps, once $112$, and otherwise $361,1265,4881,19345,\dots$ steps. The observed values follow $t'=4t-179$ over ten values, up to $78{,}992{,}785$. This suggests a renormalization, but it proves nothing.
+\end{remark}
+
 \section{The second threshold}\label{sec:second}
 
 We prove the lower bounds in Theorem~\ref{thm:second} and outline the rest. A dense orbit is in particular infinite.
@@ -854,7 +1035,8 @@ $n=8,10,12$.
 overlapping disks is treated in \cite{gossow}, whose last section concerns all words; see Corollary~\ref{cor:gossow}. Renormalization with a unit of a quadratic field as scale factor appears in
 \cite{lv14,lv15,ah}, and for outer billiards on regular polygons in \cite{bc,schwartz,ruk8,ruk10,ruk12}, where the orders with quadratic $\cos(2\pi/n)$ are again the tractable ones. In Proposition~\ref{prop:chord} an interval exchange sits inside the
 action of a group on the plane; embeddings of interval exchanges in single planar piecewise isometries are studied in \cite{agpr}. Groups of all piecewise isometries of a tessellation are
-studied in \cite{bfs}. We found no work on the threshold in $r$ for the group generated by two disk rotations.
+studied in \cite{bfs}, and groups of rectangle exchanges in \cite{cl}. We found no work on the threshold in $r$ for the group generated by two disk rotations, and, in a brief search,
+no earlier proof that a single element of a two-disk group has infinite order.
 
 \emph{Height functions.} A height function that controls whether curves close up is also used in corner percolation \cite{pete}. Truchet tilings
 \cite{hooper} are a related model, treated there by renormalization. Both models are random. A family of polygon exchange maps, which are piecewise isometries, is derived from
@@ -871,9 +1053,12 @@ What is $r_c(7)$? By Theorem~\ref{thm:attain} the infimum is attained, and by Co
 the boundary. Do finitely many boundary contacts determine the radius?
 \end{question}
 \begin{question}\label{q:order}
-Does an infinite group $\GG_n(r)$ always contain an element of infinite order? This was asked in \cite{hkrsv}. That paper also says, with the
-proof omitted for space, that $ab^{-1}$ alone shows the behaviour of the group at $r_c(5)$. Theorem~\ref{thm:attain}
-gives an infinite orbit of the group, not of one element.
+Does every infinite two-disk group contain an element of infinite order? This was asked in \cite{hkrsv}. By Theorem~\ref{thm:order5} the answer is yes for order $5$ and equal radii. The following cases are open.
+\begin{enumerate}
+\item Equal orders $n\ge7$ and equal radii: all $r\ge r_c(n)$ not covered by Theorems~\ref{thm:orderlarge} and~\ref{thm:multiples}. In particular the critical radii for $n=8$ and $n=12$ are open; see Remark~\ref{rem:twelve}.
+\item Unequal orders and equal radii: all radii with an infinite group if $\gcd(n_1,n_2)\in\{1,2,3,4,6\}$ and $\lcm(n_1,n_2)\notin\{1,2,3,4,6\}$, for example for orders $5$ and $7$. For other pairs, those radii that do not follow from the subgroup $\GG_d(r)$, $d=\gcd(n_1,n_2)$.
+\item Unequal radii.
+\end{enumerate}
 \end{question}
 \begin{question}
 Is $r_c(n)>g(n)$ for all $n$, and what is the true order of $r_c(n)-g(n)$?
@@ -955,11 +1140,16 @@ the original one.\qed
 
 \section{Lean names}\label{app:lean}
 
-Table~\ref{tab:lean} refers to commit \texttt{17506d2d12737de9071f151d30f35e7d5bd003af} of \cite{tdcsg}, on the branch \texttt{codex/holonomy}. Most of the theorems listed are not on the branch \texttt{main}. Names are relative to the namespace \lean{TDCSG}. The abbreviations are \lean{CR} for \lean{CriticalRadius}, \lean{SC} for
-\lean{Supercritical} and \lean{Cap} for \lean{Tensor.CrossingPower.CutSynthesis.Capacity}.
+Except for the rows marked $^*$ and $^\dagger$, Table~\ref{tab:lean} refers to the development \cite{tdcsg} on the branch \texttt{codex/holonomy}, at commit
+\begin{center}\texttt{17506d2d12737de9071f151d30f35e7d5bd003af}.\end{center}
+The marked rows refer to commit \texttt{a97c1465} on \texttt{research/percolation} ($^*$) and commit
+\texttt{fbaac42b} on \texttt{research/infinite-order} ($^\dagger$), which are not published. Most of the theorems listed are not on the branch \texttt{main}. 
+
+\begin{sloppypar}Names are relative to the namespace \lean{TDCSG}. The abbreviations are \lean{CR} for \lean{CriticalRadius}, \lean{SC} for
+\lean{Supercritical}, \lean{IO} for \lean{InfiniteOrder.Statements} and \lean{Cap} for \lean{Tensor.CrossingPower.CutSynthesis.Capacity}.\end{sloppypar}
 
 \begin{table}[ht]
-\centering\footnotesize
+\centering\footnotesize\renewcommand{\arraystretch}{0.96}
 \renewcommand{\lean}[1]{\texttt{\scriptsize #1}}\raggedright
 \begin{tabular}{p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
 \toprule
@@ -980,13 +1170,17 @@ Theorem~\ref{thm:half} & \lean{Cap.halfTurn\_groups}, \lean{Cap.halfTurn\_lower}
 Theorem~\ref{thm:large} & \lean{norm\_two\_sub\_exp\_le\_criticalRadius}, \lean{CR.criticalRadius\_le\_}\newline\lean{norm\_two\_sub\_exp\_add} & In full\\
 End of the lower bound in Section~\ref{sec:large} & \lean{criticalRadius\_eq\_norm\_two\_sub\_exp\_iff} & $r_c(n)=g(n)$ iff $0$ has an infinite orbit at $g(n)$\\
 Theorem~\ref{thm:sixth} & none & Written proof only\\
+Theorem~\ref{thm:order5}$^\dagger$ & \lean{IO.infinite\_five\_iff}, \lean{IO.exists\_five\_iff}, \lean{IO.orderOf\_five} & In full. The powers in Proposition~\ref{prop:powers} are not stated in Lean\\
+Theorem~\ref{thm:orderlarge}$^\dagger$ & \lean{IO.exists\_radius\_iff}, \lean{IO.exists\_radius\_of\_gcd} & In full\\
+Lemma~\ref{lem:exchange}$^\dagger$ & \lean{orderOf\_eq\_zero\_of\_exchange} & In full\\
+Theorem~\ref{thm:multiples}$^\dagger$ & \lean{IO.GG\_le\_of\_dvd}, \lean{IO.exists\_of\_dvd}, \lean{IO.orderOf\_ten}, \lean{IO.exists\_of\_five\_dvd} & In full\\
 Theorem~\ref{thm:perc}(1)$^*$ & \lean{CR.infinite\_orbit\_physical\_iff}, \lean{CR.infinite\_GG\_iff\_exists\_}\newline\lean{infinite\_switchCluster} & In full\\
 Theorem~\ref{thm:perc}(2)$^*$ & \lean{CR.exists\_mem\_infinite\_switchCluster\_}\newline\lean{of\_dense}, \lean{CR.exists\_infinite\_}\newline\lean{switchCluster\_add\_adjoin} & In full\\
 Differences in place of sums, Section~\ref{sec:perc}$^*$ & \lean{CR.exists\_infinite\_normalizedWalk\_}\newline\lean{iff\_even}, \lean{\_iff\_odd}, \lean{CR.finite\_GG\_five\_and\_}\newline\lean{exists\_infinite\_normalizedWalk} & In full\\
 Theorem~\ref{thm:nobarrier} & none & Written proof only\\
 \bottomrule
 \end{tabular}
-\caption{Statements and their formal counterparts. $^*$On the unpublished branch \texttt{research/percolation}, commit \texttt{a97c1465}.}\label{tab:lean}
+\caption{Statements and their formal counterparts. The rows marked $^*$ and $^\dagger$ are on unpublished branches.}\label{tab:lean}
 \end{table}
 
 \bibliographystyle{amsplain}
