@@ -7,7 +7,7 @@ import TDCSGFigures.Data.PartTwo
 import TDCSGFigures.Style
 
 /-!
-# The figures of chapter 5, the lens estimate
+# The figures of the lens estimate
 
 Two closed disks of radius `r/2` about `0` and `u = ζ`, their lens, and the half-planes
 `Re v ≥ κ - η` (the hypothesis of the estimate) and `Re v ≥ κ`, with `κ = (2φ + 1)/4` and
@@ -324,7 +324,7 @@ def tipReLe (ρ : Rat) : Bool :=
 
 /-! ### The lens as the radius grows to `R`
 
-`lensRadius`, a looping animation of the lens pictures of chapter 5 (`lensItems`) at increasing
+`lensRadius`, a looping animation of the lens pictures (`lensItems`) at increasing
 radii, ending at the critical radius `R = √(3 + φ)`, beside the neighbourhood of the tip enlarged
 (`zoomItems`), the two panels on one clock. Its keys are the exact pictures at the radii of
 `LensLoopConfig.radii`, then two at `R`: the first with the dashed edge `Re v = κ - η` where it

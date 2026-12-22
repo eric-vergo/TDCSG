@@ -42,7 +42,7 @@ theorem (`TDCSGFigures.wordLoop_keys`, `TDCSGFigures.Lift.framePair_keys`,
 `TDCSGFigures.generatorStep_keys` and the other `_keys` theorems, and for two illustrations
 `TDCSGFigures.wordSteps_spec` and `TDCSGFigures.Confinement.walkToLeaf_spec`, named `_spec`,
 though they are not linked).
-The phases winding round of chapter 6 are an exception to the exactness of the drawing: on its
+The phases winding round (`levelWinding`) are an exception to the exactness of the drawing: on its
 circle the points are placed, in floating point, from rationals within `2⁻⁶²` of the exact phases,
 and each turn is a rational within `2⁻⁶²` of `φ - 1`, which
 `TDCSGFigures.Levels.levelWinding_keys` states. Each actor an animation moves is
@@ -57,12 +57,11 @@ the animation: it states that the last key frame is the figure and what the figu
 (`TDCSGFigures.generatorStep_spec`, `TDCSGFigures.extensionJump_spec`,
 `TDCSGFigures.disjointDisks_spec`, `TDCSGFigures.exchangedIntervals_spec`,
 `TDCSGFigures.chordOrbit_spec`, `TDCSGFigures.Levels.terminalCrossing_spec`,
-`TDCSGFigures.Confinement.componentOfZero_spec`); the lens of chapter 5 is linked to its theorem
+`TDCSGFigures.Confinement.componentOfZero_spec`); the lens at growing radii is linked to its theorem
 `TDCSGFigures.Lens.lensRadius_spec`, which states its key frames and the pictures between them.
 The other animations (the
-orbit of zero on the front page, the word followed letter by letter and the three words of
-chapters 2 and 3, the frame pair of chapter 4, the phases winding round of chapter 6 and the walk
-of chapter 7) are illustrations: no
+orbit of zero on the front page, the word followed letter by letter and the three words
+of the chord, the frame pair, the phases winding round and the walk to a dead end) are illustrations: no
 theorem is linked to them. The orbits of zero are computed by the exact orbit engine, which the
 kernel does not run here; their sizes and how they contain one another are pinned by `#guard`
 lines in `TDCSGTests.Motions` (`TDCSGFigures.orbitRadius_keys`).
@@ -341,7 +340,7 @@ theorem orbitRadius_keys :
 end TDCSGFigures
 ```
 
-# The figures of chapter 1
+# The figures of Compound symmetry
 
 %%%
 tag := "theorems-compound"
@@ -801,7 +800,7 @@ if aFirst then 2 ≤ k else 1 ≤ k
 end TDCSGFigures
 ```
 
-# The figures of chapter 2
+# The figures of Two disks
 
 %%%
 tag := "theorems-disks"
@@ -1266,7 +1265,7 @@ figure_links radiusLineInfinite radiusLineInfinite_spec
 end TDCSGFigures
 ```
 
-# The figures of chapter 3
+# The figures of The chord
 
 %%%
 tag := "theorems-chord"
@@ -1919,7 +1918,7 @@ figure_links radiusLineFinite radiusLineFinite_spec
 end TDCSGFigures
 ```
 
-# The figures of chapter 4
+# The figures of Lift to integer labels
 
 %%%
 tag := "theorems-lift"
@@ -2206,7 +2205,7 @@ theorem framePair_keys :
 end TDCSGFigures.Lift
 ```
 
-# The figures of chapter 5
+# The figures of Walls: the lens
 
 %%%
 tag := "theorems-lens"
@@ -2658,7 +2657,7 @@ figure_links lensRadius lensRadius_spec
 end TDCSGFigures.Lens
 ```
 
-# The figures of chapter 6
+# The figures of Walls: the floors
 
 %%%
 tag := "theorems-levels"
@@ -3126,7 +3125,7 @@ theorem levelWinding_keys :
 end TDCSGFigures.Levels
 ```
 
-# The figures of chapter 7
+# The figures of Confinement
 
 %%%
 tag := "theorems-confinement"
@@ -3567,7 +3566,7 @@ figure_links coordinateBox coordinateBox_spec
 end TDCSGFigures
 ```
 
-# The figure of chapter 8
+# The figure of the main theorem
 
 %%%
 tag := "theorems-main"
@@ -3597,7 +3596,7 @@ figure_links radiusThreshold radiusThreshold_spec
 end TDCSGFigures
 ```
 
-# The figures of chapter 9
+# The figures of Other orders
 
 %%%
 tag := "theorems-other-orders"

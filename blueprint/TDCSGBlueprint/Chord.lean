@@ -140,5 +140,5 @@ browser slides the point.
 
 {figref "chord-orbit"}[] shows successive returns to the chord, one entire word per step.
 
-This proves the infinite half of the main theorem. Chapter 8 combines it with the finite half of
+This proves the infinite half of the main theorem. Chapter 7 combines it with the finite half of
 Part II.

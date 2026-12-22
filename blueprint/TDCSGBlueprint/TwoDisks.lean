@@ -19,7 +19,7 @@ tag := "disks"
 This chapter specializes the compound symmetry groups of Chapter 1 to two disks in the plane,
 defines the critical radius, and states the main theorem: for fivefold rotations the group is
 finite exactly when the radius is below $`\sqrt{3+\varphi}`. The rest of the text proves it, in
-two halves, and Chapter 8 joins them.
+two halves, and Chapter 7 joins them.
 
 *Lean objects in this chapter.* The plane is the type `ℂ` of complex numbers
 ([`Complex`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Complex/Basic.html#Complex)),
@@ -173,7 +173,7 @@ Consequently the critical radius of order five is exactly $`\sqrt{3+\varphi}`, a
 infinite at the critical radius itself.
 :::
 
-The theorem has two halves, proved independently and joined in Chapter 8.
+The theorem has two halves, proved independently and joined in Chapter 7.
 
 * *Infinite at the threshold* (Part I, Chapter 3). For every $`r\ge R`, three explicit words in
   $`a` and $`b` act on a chord through zero as an irrational rotation of a circle, so the orbit of

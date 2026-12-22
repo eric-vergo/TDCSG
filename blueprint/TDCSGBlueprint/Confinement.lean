@@ -16,7 +16,8 @@ open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
 tag := "confinement"
 %%%
 
-This chapter completes Part II. It combines the good levels of Chapter 6 with a lemma about
+This chapter completes Part II. It combines the walls of Chapter 5, the _good levels_
+of the coordinates, with a lemma about
 graphs to show that every walk of Chapter 4 stays in a box of integer labels whose size does not
 depend on the starting point. With the description of orbit points by labels, this bounds every
 orbit by one number, and the orbit-bound lemma, in its two-disk form {bpref "two_disk_finite"}[],
@@ -137,5 +138,5 @@ orbit inside the two disks, and the passage from words to walks writes each orbi
 whose label is reachable and hence lies in the box.
 :::
 
-This proves the finite half of the main theorem. Chapter 8 combines it with the infinite half of
+This proves the finite half of the main theorem. Chapter 7 combines it with the infinite half of
 Part I.

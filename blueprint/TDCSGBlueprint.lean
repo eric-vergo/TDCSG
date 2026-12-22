@@ -14,8 +14,7 @@ import TDCSGBlueprint.PartOne
 import TDCSGBlueprint.Chord
 import TDCSGBlueprint.PartTwo
 import TDCSGBlueprint.Lift
-import TDCSGBlueprint.Lens
-import TDCSGBlueprint.Levels
+import TDCSGBlueprint.Walls
 import TDCSGBlueprint.Confinement
 import TDCSGBlueprint.MainTheorem
 import TDCSGBlueprint.OtherOrders
@@ -92,16 +91,16 @@ the Lean notation for readers new to Lean.
 * {ref "part-infinite"}[Part I, Infinite at the threshold]: {ref "chord"}[Chapter 3, The chord
   and its three words].
 * {ref "part-finite"}[Part II, Finite below the threshold]: {ref "lift"}[Chapter 4, Lift to
-  integer labels], {ref "lens"}[Chapter 5, The lens estimate], {ref "levels"}[Chapter 6, Good
-  levels] and {ref "confinement"}[Chapter 7, Confinement].
-* {ref "main-theorem"}[Chapter 8, Proof of the main theorem]: the two halves joined.
-* {ref "other-orders"}[Chapter 9, Other orders]: orders 8, 10 and 12, what the library proves
+  integer labels], {ref "walls"}[Chapter 5, Walls] and
+  {ref "confinement"}[Chapter 6, Confinement].
+* {ref "main-theorem"}[Chapter 7, Proof of the main theorem]: the two halves joined.
+* {ref "other-orders"}[Chapter 8, Other orders]: orders 8, 10 and 12, what the library proves
   for them and what is open.
-* {ref "verification"}[Chapter 10, Verification]: the independent statement of the theorem and
+* {ref "verification"}[Chapter 9, Verification]: the independent statement of the theorem and
   how it is checked.
 
-Each numbered statement opens beside the Lean declarations it describes. After the chapters come
-four pages. {ref "figure-theorems"}[Figures and their theorems] gives, for each figure, the Lean
+Under each numbered statement, _Proof_ opens its written proof and _Lean_ the Lean declarations it
+describes. After the chapters come four pages. {ref "figure-theorems"}[Figures and their theorems] gives, for each figure, the Lean
 theorem that states what the figure draws; the dependency graph shows how the numbered statements
 depend on each other; the summary lists the statements and their status; and the page Figures
 lists every figure of the site with its caption, the declaration that draws it and its theorem.
@@ -109,7 +108,7 @@ lists every figure of the site with its caption, the declaration that draws it a
 *How to check it.* A short challenge file states the theorem using Mathlib alone, with its own
 definitions of the two moves and of the number $`\sqrt{3+(1+\sqrt5)/2}`. Lake Comparator checks
 that the library proves exactly this statement and replays the proof with the Lean kernel,
-allowing only the standard axioms. Chapter 10 describes the check and how to run it, and every
+allowing only the standard axioms. Chapter 9 describes the check and how to run it, and every
 published version of this site links its commit to the run that checked it.
 
 The groups were introduced, and the fivefold closed form proposed, in the
@@ -123,8 +122,7 @@ is the written proof of the finite half.
 {include 0 TDCSGBlueprint.Chord}
 {include 0 TDCSGBlueprint.PartTwo}
 {include 0 TDCSGBlueprint.Lift}
-{include 0 TDCSGBlueprint.Lens}
-{include 0 TDCSGBlueprint.Levels}
+{include 0 TDCSGBlueprint.Walls}
 {include 0 TDCSGBlueprint.Confinement}
 {include 0 TDCSGBlueprint.MainTheorem}
 {include 0 TDCSGBlueprint.OtherOrders}

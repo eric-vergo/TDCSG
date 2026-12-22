@@ -19,7 +19,7 @@ tag := "lift"
 This chapter opens Part II, the proof that $`GG_5(r)` is finite for every $`r<\sqrt{3+\varphi}`.
 It replaces the orbit of a point by a combinatorial object: walks in a graph on integer vectors.
 Its theorem writes every orbit point inside the two disks in terms of a reachable vertex of this graph, so that a bound
-on the reachable vertices, proved in Chapter 7, bounds the orbit.
+on the reachable vertices, proved in Chapter 6, bounds the orbit.
 
 :::figure TDCSGFigures.Lift.unitSteps (label := "unit-steps") (inline := true) (links := TDCSGFigures.Lift.unitSteps_spec) (alt := "A circular window about x = 1/2 and five unit steps from the point 0. The steps to 1, zeta and zeta to the fourth end inside the window as filled markers; the steps to zeta squared and zeta cubed are dashed and end outside it as open rings.")
 The window $`|w-x|\le r/2` (shaded) at $`x=1/2` (the cross), $`r=1.95`, and the five unit steps
@@ -149,4 +149,5 @@ different centers is decided by less than $`0.005` in the same units.
 For the window of {figref "unit-steps"}[], $`x=1/2` and $`r=1.95`, three of the five neighbors of
 zero are inside.
 The center graph keeps precisely these three edges at zero. Which other edges survive
-depends on their own centers. The next chapter studies a pair of simultaneous disk tests.
+depends on their own centers. The next chapter asks what keeps the integer
+coordinates from growing.

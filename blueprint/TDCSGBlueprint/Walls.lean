@@ -1,0 +1,411 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
+-/
+import VersoManual
+import VersoBlueprint
+import PILeanVerso
+import TDCSGFigureTheorems
+import TDCSG.CriticalRadius.Five
+import TDCSG.CriticalRadius.Five.LensTip
+
+open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
+
+set_option verso.blueprint.foldProofBlocks true
+
+#doc (Manual) "Walls" =>
+
+%%%
+tag := "walls"
+htmlSplit := .never
+-- Film 4.1, "A dead end" (notes/storyboards.md): the place of `terminal-crossing` below.
+%%%
+
+_Can a counter run away?_ In the last chapter the journey of a point became a walk from center to
+center, and each center got a label of five whole numbers $`n_0,\ldots,n_4`. Call them its
+_counters_. The centers of the walk never leave the window, a small circle around the point. The
+counters might: the label $`(10,-8,3,3,-8)` has large counters, and its center is only
+$`\sqrt5/\varphi^5\approx0.20` away from the start.
+
+If all five counters stay between fixed bounds, there are finitely many centers, and the point has
+finitely many places. So the finite half of the theorem comes down to one question. Below the
+critical radius $`R=\sqrt{3+\varphi}`, what stops a counter?
+
+:::figure TDCSGFigures.Levels.terminalCrossing (label := "terminal-crossing") (links := TDCSGFigures.Levels.terminalCrossing_spec) (alt := "Two panels. Above, a label n inside a circular window with four neighbors inside it and a thick edge to n plus e zero on the window's right edge, in a shaded half-plane; a circle walks from n along the thick edge to n plus e zero, four open rings appear outside the window joined to n plus e zero by dashed lines, and the circle walks back to n. Below, the end of the edge enlarged: the circle crosses the edge of the shaded half-plane and stops at n plus e zero, just inside the window's edge.")
+A step into a dead end, at $`r=2.12` and window center $`x=0.472`. From the left center
+$`n=(4,-3,1,1,-3)` (a dot), the thick step leads to the right center $`n+e_0` (a square) at the rim.
+The four other steps from there end outside the window (dashed, open rings), so the walk has to come
+back. The lower panel enlarges the end of the step. The shaded side is the subject of
+{ref "lens"}[Dead ends], and the counter $`n_0`, which goes from $`4` to $`5`, that of
+{ref "floors"}[Floors and stairs].
+:::
+
+One step in this picture leads from the middle of the window to its rim. Every other step from there
+leaves the window, so the only way on is back. Call a center with exactly one neighbor a _dead end_.
+Why is there a dead end here? The answer has two parts: where a step can stand, and which steps end
+badly.
+
+# Floors and stairs
+
+%%%
+tag := "floors"
+number := false
+-- Film 4.2, "Floors and stairs" (notes/storyboards.md): after the first paragraph.
+%%%
+
+Watch one counter and forget the others. Think of its value as a _floor_ of a building. A step of the
+walk changes exactly one counter, by one: up from a left center, down from a right center. So a step
+that changes the watched counter is a _stair_ between two neighboring floors, and every other step
+stays on its floor.
+
+In {figref "terminal-crossing"}[] the watched counter is $`n_0`. The dot $`n` and its four other
+neighbors are on floor $`4`. The dead end is on floor $`5`, and the thick step is the stair between
+them.
+
+To get from floor $`0` to floor $`9`, a walk must use a stair at every floor in between. One floor
+without a usable stair would stop it. This is what we look for.
+
+# Where the stairs stand
+
+%%%
+tag := "stairs"
+number := false
+-- Film 4.3, "Where the stairs stand" (notes/storyboards.md): before the statement.
+%%%
+
+Watch counter $`j`. The steps that change it follow one arrow, $`\zeta^j`. Turn the picture so that this
+arrow points to the right. A stair is
+then a horizontal step of length $`1`, from a left center to the right center beside it. Mark its
+midpoint. We only ask how far left or right of the window's center the midpoint is.
+
+The five counters of a left center add up to zero (its weight is zero), and this leaves little choice. A step along the
+watched arrow moves $`1` to the right. A step along either of the two neighboring arrows moves
+$`0.309` to the right, and a step along either of the two far arrows moves $`0.809` to the left. So
+only two sums matter: that of the two neighboring counters and that of the two far ones. On a given
+floor the first sum fixes the second. One whole number $`k` is left, the first sum. Raising it by one
+lowers the second by one and moves the stair by $`0.309+0.809=1.118` to the right.
+
+:::lemma_ "stair_places" (lean := "TDCSG.Five.re_proj_mul_conj_dir") (uses := "center_projection")
+Let $`L=\varphi-\tfrac12=\tfrac{\sqrt5}2`. Let $`n` be the label of a left center on floor $`m=n_j`, and
+put $`k=n_{j+1}+n_{j-1}`, where the numbering of the counters goes round from $`4` to $`0`. Then
+$`\operatorname{Re}(P(n)\zeta^{-j})=(1+\varphi/2)\,m+Lk`. So in a window with center $`x`, turned as
+above, the midpoint of the stair from $`n` to $`n+e_j` lies at
+$$`(1+\varphi/2)\,m+\tfrac12-\operatorname{Re}(x\zeta^{-j})+Lk`
+to the right of the window's center.
+:::
+
+:::proof "stair_places"
+Since $`P(n)\zeta^{-j}=\sum_i n_i\zeta^{i-j}`, the real part of $`P(n)\zeta^{-j}` is the sum of the
+$`n_i\operatorname{Re}\zeta^{i-j}`. The real part of $`\zeta^{i-j}` is $`1` for $`i=j`, it is
+$`c_1=(\varphi-1)/2\approx0.309` for $`i=j\pm1`, and $`c_2=-\varphi/2\approx-0.809` for $`i=j\pm2`. The
+label of a left center has weight zero, so the two far counters add up to $`-m-k`, and the real part is
+$`m+c_1k-c_2(m+k)=(1+\varphi/2)\,m+(c_1-c_2)\,k`. Here $`c_1-c_2=\varphi-\tfrac12=L`. The midpoint of
+the stair is $`\tfrac12` farther to the right, and subtracting
+$`\operatorname{Re}(x\zeta^{-j})` measures from the window's center.
+:::
+
+On one floor, then, the midpoints lie on evenly spaced vertical lines, like the teeth of a comb. The
+spacing is $`L\approx1.118`. One floor up, every line moves by $`1+\varphi/2=\varphi L`. This is one
+whole spacing and $`0.618` of another, so the comb looks as if it had slid by $`0.618` of its spacing.
+
+For the window of {figref "terminal-crossing"}[] and counter $`n_0`, the line nearest to the center is
+found at these places, rounded to three digits:
+
+:::table +header (align := center)
+*
+  * Floor
+  * 2
+  * 3
+  * 4
+  * 5
+  * 6
+*
+  * Nearest line
+  * 0.292
+  * −0.135
+  * 0.556
+  * 0.129
+  * −0.298
+:::
+
+Not every line carries a stair. Both ends of a stair must lie in the window, so its midpoint is at most
+$`r/2-1/2` from the vertical line through the window's center.
+
+# Dead ends
+
+%%%
+tag := "lens"
+number := false
+-- Film 4.4, "The tip and the line" (notes/storyboards.md): `lens-estimate` stands at its poster,
+-- `lens-radius` at its steps 6 and 7.
+%%%
+
+Put a right center far to the right in the window. A walk goes backward along the arrows from a right
+center, so the five steps from there are the five arrows reversed. One goes straight back to the
+left, by $`1`. Two go farther to the right, by $`0.809`, and leave the window at once. The last two pull
+back a little, by $`0.309`, and swing up or down. These two slanted steps decide whether the center is
+a dead end.
+
+Where can the center stand, so that a slanted step stays in the window? The step ends in the window
+exactly when it starts in the window moved back by the step. So the center must lie in two circles at
+once, and the part they share is a _lens_.
+
+:::figure TDCSGFigures.Lens.lensEstimate (label := "lens-estimate") (inline := true) (links := TDCSGFigures.Lens.lensEstimate_spec) (alt := "Two overlapping circles of radius 0.9 about 0 and u = zeta, their shaded lens, and two shaded vertical half-planes on the right, the lighter one with a dashed edge. The tip of the lens lies left of both half-planes; the point v-star lies on the edge of the darker one.")
+The lens at $`r=1.8`, with the window's center at $`0`. From a right center $`v`, the slanted step back
+along $`u=\zeta` ends at $`v-u`. It stays in the window only if $`v` lies in both circles, that is, in the
+shaded lens. The rightmost point of the lens is its tip. It lies left of the line
+$`\operatorname{Re}v=\kappa-\eta` (dashed edge) and of the line $`\operatorname{Re}v=\kappa`
+(darker edge); the light strip between them has width $`\eta`. The point $`v_*` on the second line
+is where the tip stands at the critical radius. The foot of $`u` on the axis is
+$`c_1=(\varphi-1)/2`.
+:::
+
+The lens ends at its tip. Farther to the right, the slanted step always fails. To say how far, we need
+two numbers:
+$$`\kappa=\frac{2\varphi+1}4\approx1.059,\qquad \eta=\frac{3+\varphi-r^2}{16}.`
+The first is a fixed place in the window. The second is the room to spare. It is positive below the
+critical radius and zero at it.
+
+:::lemma_ "lens_tip" (lean := "TDCSG.Five.re_le_of_mem_lens")
+Let $`u` be a unit vector with real part $`c_1=(\varphi-1)/2`. If $`|v|\le r/2` and $`|v-u|\le r/2`,
+then $`\operatorname{Re}(v)\le\kappa-2\eta`.
+:::
+
+:::proof "lens_tip"
+Put $`t=\tfrac12-c_1` and $`v_*=1+tu`. Then $`\operatorname{Re}(v_*)=\kappa` and
+$`|v_*|^2=|v_*-u|^2=(3+\varphi)/4`. Expanding about $`v_*` gives
+$$`(1-t)|v|^2+t|v-u|^2=\frac{3+\varphi}4+2(\operatorname{Re}(v)-\kappa)+|v-v_*|^2.`
+Here $`0<t<1`, and both moduli on the left are at most $`r/2`. So
+$`2(\operatorname{Re}(v)-\kappa)\le r^2/4-(3+\varphi)/4=-4\eta`.
+:::
+
+So the tip stays at least $`\eta` to the left of the line $`\kappa-\eta`. A right center on or beyond
+this line can take neither slanted step, and the two forward steps leave the window as well: it is a dead
+end if the straight step back stays in the window. A half turn exchanges the two kinds of centers and the
+two directions, so the same holds for a left center equally far to the _left_. The type matters. A left
+center far to the right need not be a dead end.
+
+:::lemma_ "sharp_lens" (lean := "TDCSG.Five.div_two_lt_norm_sub_of_le_re")
+Let $`0\le r<R`, and let $`u` be a unit vector with real part $`c_1=(\varphi-1)/2` or
+$`c_2=-\varphi/2`. If $`|v|\le r/2` and $`\operatorname{Re}(v)\ge\kappa-\eta`, then $`|v-u|>r/2`.
+:::
+
+:::proof "sharp_lens"
+Suppose that $`|v-u|\le r/2`. If $`u` has real part $`c_1`, then
+$`\operatorname{Re}(v)\le\kappa-2\eta` by {bpref "lens_tip"}[the bound on the tip]. Since $`r<R`, the
+number $`\eta` is positive, and this contradicts the hypothesis. If $`u` has real part $`c_2`, the second
+disk alone gives $`\operatorname{Re}(v)\le r/2+c_2`. It remains to see that this is less than
+$`\kappa-\eta`. The difference
+$`\kappa-\eta-r/2-c_2=\bigl(r^2-8r+15\varphi+1\bigr)/16=\bigl((r-4)^2+15(\varphi-1)\bigr)/16` is positive
+for every $`r`.
+:::
+
+The straight step back from a center at $`\kappa-\eta` has its midpoint $`\tfrac12` farther left. Since
+$`\kappa=(1+L)/2`, the line for centers becomes a line for midpoints:
+$$`\kappa-\eta-\tfrac12=\tfrac L2-\eta.`
+A stair whose midpoint is at least this far to the right or to the left has a dead end.
+
+:::figure TDCSGFigures.Lens.lensRadius (label := "lens-radius") (links := TDCSGFigures.Lens.lensRadius_spec) (alt := "Two panels. Left, the lens picture as r grows through 1.8, 2, 2.08 and 2.12 to R: the tip of the lens moves right towards the shaded half-planes and reaches the line Re v = kappa exactly at R. Right, the tip enlarged, with a bar above it spanning the margin eta between the two edges; the bar shrinks and at R the words eta = 0 replace it.")
+The tip and the line as the radius grows through $`1.8`, $`2`, $`2.08` and $`2.12` to
+$`R=\sqrt{3+\varphi}`; beside it, the tip enlarged. The bar shows the room to spare, $`\eta`. It shrinks as
+the tip moves right. At $`R` the bar is gone, and the tip meets the line at $`v_*`. At the first three
+radii the whole window (solid circle) lies left of the dashed line.
+:::
+
+Larger disks push the tip toward the line. At the critical radius they meet, and there is no room left.
+
+# Walls
+
+%%%
+tag := "levels"
+number := false
+-- Film 4.5, "The walk meets a wall" (notes/storyboards.md), the central film: before the
+-- definition. `terminal-zoom` stands at its inset, step 4.
+%%%
+
+Now put the two pictures together. Shade the middle of the turned window, as far as $`L/2-\eta` to each
+side of its center. A stair with its midpoint outside this strip has a dead end. The strip has width
+$`L-2\eta`, a little less than the spacing $`L` of the comb. So nearly every comb has a line in the
+strip. Not every comb.
+
+:::definition "good_level" (lean := "TDCSG.Five.IsGoodLevel") (uses := "center_projection")
+Fix the radius $`r`, the window center $`x` and a counter $`j`. Floor $`m` is a _wall_ when every line of
+its comb is farther than $`L/2-\eta` from the window's center:
+$$`\bigl|(1+\varphi/2)\,m+\tfrac12-\operatorname{Re}(x\zeta^{-j})+Lp\bigr|>\tfrac L2-\eta
+\quad\text{for every integer }p.`
+In Lean a floor is a _level_ and a wall is a _good level_.
+:::
+
+A wall may still have a stair, just outside the strip. If it stands to the right, its right end is beyond
+the line of the last section. That end is a right center, so it is a dead end. If the stair stands to the
+left, the same holds for its left end, which is a left center.
+
+:::lemma_ "terminal_crossing" (lean := "TDCSG.Five.IsGoodLevel.leaf") (uses := "good_level, active_graph, unit_step, sharp_lens, stair_places")
+Let $`0\le r<R`, and let floor $`m` of counter $`j` be a wall. Let a stair join a left center $`n` on floor
+$`m` to the right center $`n+e_j`, both in the window. Then one of its two ends has no other neighbor:
+either no $`n+e_k` with $`k\ne j` lies in the window, or no $`n+e_j-e_k` with $`k\ne j` does.
+:::
+
+:::proof "terminal_crossing"
+Turn the window: put $`q=(P(n)-x)\zeta^{-j}`, so that $`|q|\le r/2` and $`|q+1|\le r/2`. The midpoint of the
+stair is at $`\operatorname{Re}(q)+\tfrac12`. By {bpref "stair_places"}[the lemma on the places of stairs]
+it is on the comb of floor $`m`, and since the floor is a wall,
+$`|\operatorname{Re}(q)+\tfrac12|>L/2-\eta`.
+
+If $`\operatorname{Re}(q)+\tfrac12>L/2-\eta`, put $`v=q+1`, the turned position of $`n+e_j`. Its real part
+exceeds $`\kappa-\eta`. For $`k\ne j` the label $`n+e_j-e_k` is at $`v-\zeta^{k-j}`, and $`\zeta^{k-j}` has
+real part $`c_1` or $`c_2`. So {bpref "sharp_lens"}[the lens estimate] puts it outside the window.
+
+Otherwise $`\operatorname{Re}(q)+\tfrac12<-(L/2-\eta)`. Put $`v=-q`, the reflection of $`n` in the window's
+center. Its real part again exceeds $`\kappa-\eta`. For $`k\ne j` the label $`n+e_k` is at
+$`-(v-\zeta^{k-j})`, and the same estimate puts it outside the window.
+:::
+
+The dead end of {figref "terminal-crossing"}[] is such an end. The two lines of floor $`4` nearest to the
+center are at $`0.5559` and $`-0.5622`. The strip ends at $`\pm0.5513`, so it lies between them, and floor
+$`4` is a wall. A stair fits in the window up to $`r/2-1/2=0.56`. The line on the left is too far out for
+one. The line on the right is just close enough, and the thick step stands there.
+
+:::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_spec) (alt := "An enlargement near the leaf: the edge from n ends at the leaf, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
+The dead end $`n+e_0` of {figref "terminal-crossing"}[the first figure], enlarged; the bar has length
+$`0.005`. The dead end is at $`8-4\varphi\approx1.5279`. It lies between $`0.0045` and $`0.0046` to the right
+of the line $`\operatorname{Re}w=\operatorname{Re}x+\kappa-\eta` (the cut) and between $`0.0041` and
+$`0.0042` to the left of the window's edge. In the first figure both gaps are smaller than a pixel.
+:::
+
+A walk that takes such a stair arrives at the dead end and has to come back by the same stair. So it can
+touch a wall but not pass it. Only a walk that _starts_ at the dead end passes the wall, with its first
+step. The next chapter starts its walks well between two walls.
+
+# Walls keep coming
+
+%%%
+tag := "recurrence"
+number := false
+-- Film 4.6, "Walls keep coming" (notes/storyboards.md): `level-winding` stands in its place and
+-- `level-phases` stays beside it.
+%%%
+
+One wall stops one counter in one direction, for one point. The proof needs walls above and below, for
+all five counters, wherever the point is.
+
+Roll the comb up, so that all its lines become one point on a circle of circumference $`L`. The strip
+covers this circle except for a short arc of length $`2\eta`. A floor is a wall exactly when its point
+falls in the arc. One floor up, the point moves on by $`0.618` of the circle.
+
+:::figure TDCSGFigures.Levels.levelWinding (label := "level-winding") (alt := "Two panels. Above, a circle with a shaded arc at the top; a hand at its center turns counterclockwise by a little more than half a turn from each level to the next, and a point lands on the circle for each level from minus 13 to 9; the levels minus 10, minus 2 and 3 land in the shaded arc and are named. Below, the plot of the phases of the same levels filling in level by level, a ring sliding from each point to the next.")
+Floors $`-13` to $`9` of the counter $`n_0`, one after another, at $`r=1.8` and $`x=0.87`. Above, the
+comb of each floor as one point of a circle of circumference $`L`. The hand turns by $`\varphi-1` of the
+circle from floor to floor. The points of floors $`-10`, $`-2` and $`3` fall in the shaded arc: these
+floors are walls. Below, the same floors side by side. Which floors are walls is decided exactly; on
+the circle, the points are drawn at places rounded to within $`2^{-62}` of a turn.
+:::
+
+The amount $`\varphi-1` is irrational. So the points never repeat, and they come back to the arc again
+and again. {figref "level-phases"}[] shows the same floors all at once.
+
+:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_spec) (alt := "A plot of the phase of each level m from minus 13 to 9, in units of L, between minus one half and one half. The levels minus 10, minus 2 and 3 land in the shaded good bands next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
+The same floors in one picture. Each dot shows how far the nearest line of the comb is from the
+window's center, in units of $`L`. The floors in the two bands (large dots) are walls. The proof of the
+next chapter looks for a wall $`lo` on floor $`-3` or below and a wall $`hi` on floor $`3` or above, so
+that the first step of a walk crosses neither. In the range drawn these are $`lo=-10` and $`hi=3`.
+The wall $`-2` is in the gap between the two searches (shaded column) and is not used.
+:::
+
+How long is the wait for the next wall? For one point that is not enough to know: the bound must be the
+same wherever the point is. The reason is that finitely many turns already reach every place. After enough
+floors, the marks on the circle come within $`\eta` of every place. Start anywhere: that many floors
+are enough. In general terms:
+
+:::lemma_ "bounded_returns" (lean := "DenseRange.exists_natAbs_le_zsmul_add_mem, Irrational.exists_abs_le_lt_norm_zsmul_add")
+Let $`G` be an additive group with a compact topology in which addition is continuous, and let
+the integer multiples of $`g\in G` be dense. For each nonempty open set $`U` there is a bound
+$`K` such that every $`y` has a translate $`ig+y\in U` with $`|i|\le K`. In particular, for
+$`L>0`, $`\eta>0` and irrational $`\alpha/L`, every point of the
+circle $`\mathbb R/L\mathbb Z` has a translate by $`i\alpha`, with $`|i|\le K`, at distance more
+than $`L/2-\eta` from zero.
+:::
+
+:::proof "bounded_returns"
+By density, the open sets $`-ig+U` with $`i\in\mathbb Z` cover the group. Compactness gives a
+finite subcover, and $`K` is the largest $`|i|` that occurs. On the circle the multiples of
+$`\alpha` are dense because $`\alpha/L` is irrational. The points at distance more than
+$`L/2-\eta` from zero form an open set containing the half period.
+:::
+
+The same fact, said for floors instead of points of a circle:
+
+:::lemma_ "irrational_levels" (lean := "TDCSG.Five.exists_abs_le_forall_lt_abs_add_mul") (uses := "bounded_returns")
+For $`L>0`, $`\eta>0` and irrational $`\alpha/L` there is a bound $`K` with the following
+property. For every real number $`\beta` and every integer $`m_0`, some floor $`m_0+i` with
+$`|i|\le K` satisfies $`|\alpha(m_0+i)+\beta+Lp|>L/2-\eta` for every integer $`p`.
+:::
+
+:::proof "irrational_levels"
+Apply {bpref "bounded_returns"}[the bounded return time] to the point $`m_0\alpha+\beta` of the circle.
+The distance from $`\alpha(m_0+i)+\beta` to zero on the circle is at most
+$`|\alpha(m_0+i)+\beta+Lp|` for every $`p`.
+:::
+
+The point $`x` and the choice of the counter only turn the circle to a new starting place. So one bound
+serves them all.
+
+:::theorem "all_walls" (lean := "TDCSG.Five.exists_isGoodLevel") (uses := "good_level, irrational_levels")
+Let $`0\le r<R`. There is a bound $`K` such that, for every window center $`x`, every counter $`j` and
+every integer $`m_0`, one of the floors $`m_0-K,\ldots,m_0+K` is a wall.
+:::
+
+:::proof "all_walls"
+Take $`\alpha=1+\varphi/2`, $`L=\varphi-1/2` and $`\eta=(3+\varphi-r^2)/16`, which is positive
+below $`R`. The ratio $`\alpha/L=\varphi` is irrational, so
+{bpref "irrational_levels"}[the lemma on floors] applies. The number
+$`\beta=1/2-\operatorname{Re}(x\zeta^{-j})` is the only place where $`x` and $`j` enter, and the
+bound $`K` does not depend on it.
+:::
+
+# At the critical radius
+
+%%%
+tag := "no-walls"
+number := false
+-- Film 4.7, "No walls left" (notes/storyboards.md): after the first paragraph.
+%%%
+
+Larger disks have a shorter arc and fewer walls. For the floors $`-13` to $`9` of
+{figref "level-phases"}[] the walls are $`-10`, $`-2` and $`3` at $`r=1.8`. At $`r=1.9` floor $`-2` is a wall
+no longer, at $`r=2.1` only $`-10` is left, and at $`r=2.12` there is none in this range. There are
+still infinitely many, farther away: the nearest are $`-65` and $`24`. _(Numerical; the walls at
+$`r=1.8` are decided exactly.)_
+
+At the critical radius the arc closes to a point. The strip is as wide as the spacing, and lines spaced
+$`L` apart always leave one within $`L/2` of the center. No floor is a wall. _(Proved on paper, by the last
+two sentences.)_
+
+Below the critical radius, then, every counter has walls above and below. The next chapter uses them to
+close a box around the walk. At the critical radius this argument has nothing to hold on to, and
+{ref "chord"}[the chapter on the chord] shows that it could not: there the point $`0` does have
+infinitely many places.
+
+# Side remarks
+
+%%%
+tag := "walls-remarks"
+number := false
+%%%
+
+* *Walls without stairs.* For most radii no stair fits at a wall at all. Both ends of a stair lie in the
+  window, so its midpoint is at most $`r/2-1/2` from the center; at a wall it is more than $`L/2-\eta`
+  away. Both can hold only if $`r/2-1/2>L/2-\eta`, that is, $`r^2-8r+7\varphi+1<0`. For $`r<R` this means
+  $`r>4-\sqrt{15-7\varphi}\approx2.083`. Below that radius the line $`\kappa-\eta` lies outside the
+  window, or just touches it, and {bpref "sharp_lens"}[the lens estimate] speaks of no center inside it.
+  This is why {figref "terminal-crossing"}[] uses $`r=2.12`. _(Proved on paper, here.)_
+* *The estimate is sharp.* The bound $`\kappa-2\eta` on the tip is reached only at $`r=R`, where $`\eta=0` and
+  the tip is $`v_*`: equality in the proof forces $`v=v_*`, and this point lies in the lens only when
+  $`r\ge R`. _(Proved on paper, here.)_
+* *A wall is a floor, not a line in the window.* The same place in the window can be passed on one floor and
+  be a dead end on another.
+* *How many floors are walls.* The arc is $`2\eta` out of $`L`. In the long run that is the share of walls,
+  about one floor in $`6.5` at $`r=1.8` and one in $`72` at $`r=2.12`. _(Known: the multiples of an irrational
+  number are evenly spread on the circle, a theorem of Bohl, Sierpiński and Weyl.)_
+* *Names in Lean.* Floor $`m` of counter $`j` is a level `m` of the coordinate `j`; a wall is
+  `TDCSG.Five.IsGoodLevel`. A dead end is a leaf of the graph `TDCSG.Five.centerGraph`.

@@ -112,7 +112,7 @@ in anything they use, that they rest on no axiom beyond Lean's standard three, a
 kernel checked them again, with everything they depend on, when this site was built. The chip
 `✓ L∃∀N` at the right of the title row says that every declaration the statement names exists, and
 lists them on hover. The status legend at the foot of the sidebar explains the other marks. The
-main theorem is in addition checked against an independent statement of it (Chapter 10). The
+main theorem is in addition checked against an independent statement of it (Chapter 9). The
 figures are not statements and carry no mark: the source line under a figure names the Lean
 declaration that draws it and, when the figure has one, the theorem that states what it draws,
 which Lean checks when the site is built; the page {ref "figure-theorems"}[Figures and their
@@ -147,7 +147,7 @@ Later chapters add four more.
 * `Set.Icc a b` is the closed interval $`[a,b]` (Chapter 3).
 * `Pi.single j 1` is the function that is $`1` at `j` and $`0` elsewhere, the coordinate vector
   $`e_j` of Chapter 4.
-* `starRingEnd ℂ z` is the complex conjugate $`\bar z` of `z` (Chapter 6).
+* `starRingEnd ℂ z` is the complex conjugate $`\bar z` of `z` (Chapter 5).
 
 *The definition.* Fix a pseudometric space $`X`, an index set $`\iota`, and for each $`i\in\iota` a center
 $`c_i\in X` and a radius $`r_i\in\mathbb R`. Write $`B_i` for the closed ball of radius $`r_i`
@@ -253,7 +253,7 @@ last compares the orbits of two groups. Four of them are used later, for two dis
 lemma, {bpref "compound_support"}[], the product theorem for disjoint balls,
 {bpref "compound_disjoint"}[], and the orbit-bound lemma, {bpref "uniform_orbits"}[], take a
 two-disk form in Chapter 2 and enter the proof of the main theorem. The comparison of orbits,
-{bpref "compound_monotone"}[], gives monotonicity in the radii (Chapter 9). The finite half of the main theorem bounds every orbit by
+{bpref "compound_monotone"}[], gives monotonicity in the radii (Chapter 8). The finite half of the main theorem bounds every orbit by
 one number and concludes with the orbit-bound lemma. The orbit lemma, {bpref "compound_orbits"}[],
 and the finiteness theorem for compound symmetry groups, {bpref "compound_finite"}[], complete the
 general picture; no later statement depends on them.
