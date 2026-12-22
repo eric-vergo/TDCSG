@@ -90,7 +90,7 @@ size for all points. So one bound on the number of places holds for every point,
 group finite ({ref "boxed-in"}[Chapter 5]).
 
 *What was known.* The question comes from circle puzzles. For fifths, the number $`\sqrt{3+\varphi}`
-is R. A. Hearn's, and an argument that the group is infinite there is Enright's, both from a
+is R. A. Hearn's, and an argument that the group is infinite there is Brandon Enright's, both from a
 [thread](http://web.archive.org/web/20230429102335/https://twistypuzzles.com/forum/viewtopic.php?t=25752)
 of the Twisty Puzzles forum, excerpted in D. Engel's
 [Circle Puzzler's Manual, Part 2](https://www.puzzleatomic.com/circlemanpart2.pdf). R. A. Hearn, W.
