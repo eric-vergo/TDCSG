@@ -60,7 +60,8 @@ credit moves to an acknowledgement. (3) Acknowledgements, including any to the c
 group, a proof that $\GG_{10}$ is infinite at $\sqrt{4-\ph}$ and asymptotic upper and lower bounds on the critical radii for all $n\ge7$, with a
 journal submission planned. Ask the coauthors of \cite{hkrsv} what was proved, and how to credit it, before any claim of
 priority on the bound $r_c(10)\le\sqrt{4-\ph}$ or on Theorems~\ref{thm:large} and~\ref{thm:sixth}. (5) Which commit to cite. The Lean names below are those of a
-commit on a public branch other than \texttt{main}.}
+commit on a public branch other than \texttt{main}. Those for Section~\ref{sec:perc} are on the branch \texttt{research/percolation}, commit
+\texttt{a97c1465}, which is not published. It must be published, or these statements relabelled as written proofs, before the paper is circulated.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -177,11 +178,11 @@ that interval, and the argument works exactly up to the critical radius. The inf
 few explicit words act as an irrational rotation of a circle (Section~\ref{sec:upper}).
 
 In all four cases $\cos(2\pi/n)$ is quadratic, and the coordinate has just two
-incommensurable step lengths. For $n=7$ and $n=9$ it is cubic. We do not know a
-substitute for the argument there.
+incommensurable step lengths. For $n=7$ and $n=9$ it is cubic. By Theorem~\ref{thm:nobarrier},
+an argument of this kind with one counter and fixed bounds cannot work up to $r_c(n)$ there. We do not know a substitute.
 
 \subsection*{Formalization}
-The Lean development is \cite{tdcsg}, cited at a fixed commit. Table~\ref{tab:lean} gives the theorem corresponding to each
+The Lean development is \cite{tdcsg}, cited at a fixed commit, except for Section~\ref{sec:perc}, whose theorems are on an unpublished branch. Table~\ref{tab:lean} gives the theorem corresponding to each
 statement. Every theorem listed was elaborated again for this paper; each depends only on Lean's three
 standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). In Lean the critical radius is $0$ by convention for an order at which no radius gives an infinite group, and several theorems
 therefore assume that such a radius exists.
@@ -191,9 +192,6 @@ Statuses are given after each main theorem: \emph{Lean-checked}, \emph{written p
 \placeholder{Companion result A, in progress elsewhere: elements of infinite order in $\GG_5$ at the critical
 radius. The paper \cite{hkrsv} says that the single element $ab^{-1}$ ``produces the same behavior'' there and that a proof is omitted for space; no
 proof was found in print. Nothing is claimed here. See Question~\ref{q:order}.}
-
-\placeholder{Companion result B, in progress elsewhere: a percolation reformulation. Nothing is
-claimed here.}
 
 \section{Infinite groups and infinite orbits}\label{sec:attain}
 
@@ -759,6 +757,82 @@ Theorem~\ref{thm:sixth} replaces the four blocks by returns whose length grows w
 exceeds $g(n)$ by $\gamma_n\theta^6$ with $\gamma_n$ about $0.91\cdot10^5$ for $n=120$, $1.44\cdot10^5$ for $n=160$, $2.26\cdot10^5$ for $n=400$ and $2.44\cdot10^5$ for $n=1600$. (Numerical, 60 digits. The
 script and its output are in the folder \texttt{numerics} beside this source.)
 
+\section{A percolation formulation}\label{sec:perc}
+
+Let $R=r/2$ and let $\Sigma_n(R)$ be the graph on $D_R$ in which $z$ and $w$ are joined when $(z+w)^n=1$. It is $\Gamma_n(R)$ folded by inversion: the vertices
+$(-1,v)$ and $(1,-v)$ both become $v$. We call its components \emph{clusters}. The critical radius is the threshold at which an infinite cluster appears. There is no randomness.
+
+\begin{theorem}\label{thm:perc}
+Let $n\ge2$ and $r>0$.
+\begin{enumerate}
+\item For $|x|\le r/2$ the orbit of $2x-1$ under $\GG_n(r)$ is infinite if and only if the cluster of $x$ in $\Sigma_n(r/2)$ is infinite. Hence $\GG_n(r)$ is
+infinite if and only if $\Sigma_n(r/2)$ has an infinite cluster.
+\item Let $n=5$ or $n\ge7$, and $r>r_c(n)$. Every dense subset of $\C$ contains a point with an infinite cluster in $\Sigma_n(r/2)$. In particular every translate $x+\Z[e^{2\pi i/n}]$
+does.
+\end{enumerate}
+\end{theorem}
+\status{Lean-checked (on a branch that is not published).}
+\begin{proof}
+(1) Let $C$ be the cluster of $x$ and $O$ the orbit of $2x-1$. The set $\{\pm(2uy-1):u\in\mu_n,\ y\in C\}$ is invariant under both generators. Indeed $2uy-1$ is in the left disk, where a
+turn changes only $u$. It is in the right disk exactly when $y'=u^{-1}-y$ is in $D_R$. Then $y'$ is a neighbour of $y$ and $2uy-1=-(2uy'-1)$, where a turn about $1$ again changes only $u$. The points with
+the other sign follow by symmetry. So $|O|\le2n|C|$. Conversely, if $y+y'=\omega\in\mu_n$, a turn about $-1$ takes $2y-1$ to $2\omega^{-1}y-1=-(2\omega^{-1}y'-1)$, and a
+turn about $1$ takes this to $-(2y'-1)$. As $z\mapsto-z$ normalizes the group, $2y'-1$ is in $O\cup(-O)$ if $2y-1$ is. So $|C|\le2|O|$. By this symmetry, if some point has an infinite orbit, so does some point $2x-1$ of the left disk.
+The last claim follows from Theorem~\ref{thm:attain}(1).
+
+(2) By Theorem~\ref{thm:attain}(2) and part (1) some $x$ has an infinite cluster in $\Sigma_n(r_c(n)/2)$. Let $|y-x|\le(r-r_c(n))/2$. A walk $x,\omega_1-x,\dots$ in the smaller disk gives the walk
+$y,\omega_1-y,\dots$. Its points differ from those of the first by $\pm(y-x)$, so it stays in $D_{r/2}$. Infinitely many points are reached, so the cluster of $y$ is infinite. Finally, $\Z[e^{2\pi i/n}]$ is dense: it is a group invariant under a
+rotation of order $n$, so it is not discrete, by the crystallographic restriction. Its closure contains a line and the rotates of that line, so it is $\C$.
+\end{proof}
+
+The sum in $(z+w)^n=1$ matters when $n$ is odd. If $z$ and $w$ are joined when $z-w$ or $w-z$ is an $n$-th root of unity, an infinite cluster exists in $D_{r/2}$ if and only if $\GG_n(r)$ is infinite for even $n$, but if and only if $\GG_{2n}(r)$ is
+infinite for odd $n$. For $\sqrt{4-\ph}\le r<\sqrt{3+\ph}$ this graph has an infinite cluster for $n=5$, although $\GG_5(r)$ is finite. (Lean-checked, on the same branch.)
+
+\subsection*{Why one counter does not suffice for order seven}
+Let $\zeta=e^{2\pi i/n}$, $L=\Z[\zeta]$ and $\phi(n)$ Euler's function, the rank of $L$. A component of $\Gamma_n(R)$ has all its second coordinates in one coset $x+L$. Let $\Gamma_n^x(R)$ be the part of the graph over this coset. A
+surjective homomorphism $\ell:L\to\Z$ gives each vertex $(c,v)$ of it the height $\ell(v-x)$. The functions $H$ of Section~\ref{sec:lower} are, up to a constant factor, such heights plus a bounded function, and the proofs find levels that no edge crosses.
+For $n=8,10,12$ this is clear from $x=x_0+hA+kB$. For $n=5$ let $\lambda(\zeta^j)$ be $\frac45$ for $j=0$ and $-\frac15$ otherwise. This defines a homomorphism on $L$, and $\lambda(v-v_0)$ is $-h_0$ on the side $-1$ and $\frac15-h_0$ on the side $1$. A
+round of \emph{leaf removal} deletes all vertices of degree at most one.
+
+\begin{theorem}\label{thm:nobarrier}
+Let $\phi(n)\ge6$, let $\ell:L\to\Z$ be a surjective homomorphism, and let $m,M\ge0$ be integers. There is $R'<r_c(n)/2$ such that the following holds for $R'<R\le r_c(n)/2$, every $x\in\C$, every real function $f$ on the vertices with $|f|\le M$, and every $t\in\R$:
+some edge of $\Gamma_n^x(R)$ that survives $m$ rounds of leaf removal has $\ell+f\le t$ at one end and $\ell+f>t$ at the other. For $m=0$ and $f=0$ this holds for every $R>\frac12$.
+\end{theorem}
+\status{Written proof, not formalized. It uses the Lean-checked Theorem~\ref{thm:attain}(2).}
+
+\begin{lemma}\label{lem:kernel}
+If $\phi(n)\ge6$, the kernel of $\ell$ is dense in $\C$.
+\end{lemma}
+\begin{proof}
+Otherwise its closure is a proper closed subgroup of $\C$, and there is a nonzero $\R$-linear $f:\C\to\R$ with $f(\ker\ell)\subset\Z$. As $L/\ker\ell\cong\Z$, the group $f(L)$ has rank at most $2$. So the kernel $W$ of $f$ on the field
+$\Q(\zeta)$ has dimension at least $\phi(n)-2$ over $\Q$. Let $0\ne w\in W$. As $W$ lies on a real line through $0$, we have $w^{-1}W\subset\Q(\zeta)\cap\R$, which has dimension $\phi(n)/2$. Hence $\phi(n)-2\le\phi(n)/2$, that is $\phi(n)\le4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nobarrier}]
+By the lemma, the points of $x+L$ of any given height are dense in $\C$. So a path of $\Gamma_n$ inside the open disk of radius $R$ can be translated by an arbitrarily small amount, so that it stays in this disk, has its second coordinates in $x+L$, and has a prescribed height at a
+prescribed vertex. For the last claim apply this to the edge from $(-1,\omega/2)$ to $(1,-\omega/2)$, where $\omega\in\mu_n$ and $\ell(\omega)\ne0$. Now put $R_c=r_c(n)/2$.
+
+\emph{Components have unbounded size below $R_c$.} By Theorem~\ref{thm:attain}(2) and Lemma~\ref{lem:walk}, $\Gamma_n(R_c)$ has an infinite component $C$. Suppose that all components of $\Gamma_n(R)$, for all $R<R_c$, have at most $N$ vertices. Let $P\subset C$ be connected with
+$N+1$ vertices. The smallest disk that contains the second coordinates of $P$ has radius $R_c$, since otherwise $P$ could be translated into some $D_R$ with $R<R_c$. The smallest such disk is unique, so its centre is $0$. So $P$ is determined by its shape up to translation. There are
+finitely many shapes, hence finitely many $P$. But each vertex of $C$ is in some $P$, and $C$ is infinite.
+
+\emph{They spread in height.} The functionals $v\mapsto\ell(\zeta^kv)$ span the dual of $\Q(\zeta)$, because their span is a nonzero $\Q(\zeta)$-subspace of a space of dimension one over $\Q(\zeta)$. So for each $B$ only finitely many $v\in L$ have $|\ell(\zeta^kv)|\le B$ for all $k$. By the
+previous step some $\Gamma_n(R)$ with $R<R_c$ has a component with two vertices whose second coordinates differ by some $v$ not among these. After a rotation by a power of $\zeta$ their heights differ by more than $B$. Join them by a path without
+repeated vertices. Choose $R'$ with $R<R'<R_c$. The path lies in the open disk of radius $R'$.
+
+\emph{Crossing.} Take $B=2m\max_{\omega\in\mu_n}|\ell(\omega)|+2M+1$. Drop the first $m$ and the last $m$ vertices of the path. The remaining part survives $m$ rounds of leaf removal in any graph that contains the whole path, and the heights of its ends differ by an integer $D>2M+1$. Orient the path so
+that the height increases by $D$. Since $D-2M>1$ there is an integer $h$ with $t-D+M<h\le t-M$. Translate the whole path as above so that the shortened part begins at height $h$. There $\ell+f\le h+M\le t$, and at the other end $\ell+f\ge h+D-M>t$. So some edge between them is as claimed.
+\end{proof}
+
+Thus, for $n=7$, $9$ and every other order with $\phi(n)\ge6$, blocking the levels of one counter, with a fixed bound on the correction and a fixed number of rounds of leaf removal, cannot prove finiteness for all $r<r_c(n)$.
+The theorem does not exclude such a proof at a radius a definite distance below $r_c(n)$, which would still give a lower bound. It does not cover corrections or numbers of rounds that grow as $r\to r_c(n)$, several counters
+used together, real-valued functionals in place of $\ell$, or arguments that the components between levels are finite although the levels are crossed.
+
+\subsection*{Large clusters at the computed radii}
+This paragraph is numerical and proves nothing. In the table of \cite{hkrsv} the entries for large $n$ are close to $g(n)$. For ten orders, $n=27,29,31,33,35,40,41,53,80,81$, starting points in $\Z[\zeta]$ were found by random search whose clusters reach the cap
+of the computation, between $2\cdot10^7$ and $10^8$ points, at a radius not above the upper end of the rounding interval of the entry. The exception is $n=31$, where this was seen only at $1.040159$, about $10^{-6}$ above the entry $1.040158$. Such a cap supports only that $r_c(n)$ is not above that radius, and it does not show that the cluster is infinite: for $n=33$ a
+cluster is finite with $41{,}690{,}612$ points at $r=1.03551247$ and reaches the cap of $10^8$ points at $1.0355125$. That $r_c(n)$ is not below the rounding interval of the entry is proved for $n=33,80,81$, where $g(n)$ lies in the interval (Theorem~\ref{thm:large}). For the other seven orders it
+rests on searches from $100$ to $500$ random starting points each, which found nothing lower. In these data no effect of $\phi(n)$ on $r_c(n)-g(n)$ could be separated from divisibility of $n$ by $2$, $3$ and $4$. The programs and data are in the notes of the unpublished branch.
+
 \section{Related work}\label{sec:related}
 
 \emph{Compound symmetry groups.} Two-disk systems of this kind were discussed on a puzzle forum from 2013 on \cite{forum}, with long excerpts in \cite{engel}. There B.~Cohen asked for the smallest radius with
@@ -783,7 +857,9 @@ action of a group on the plane; embeddings of interval exchanges in single plana
 studied in \cite{bfs}. We found no work on the threshold in $r$ for the group generated by two disk rotations.
 
 \emph{Height functions.} A height function that controls whether curves close up is also used in corner percolation \cite{pete}. Truchet tilings
-\cite{hooper} are a related model, treated there by renormalization. Both models are random.
+\cite{hooper} are a related model, treated there by renormalization. Both models are random. A family of polygon exchange maps, which are piecewise isometries, is derived from
+corner percolation in \cite{hooperpet}. In two brief searches we found no earlier description of orbits of disk rotations, or of other piecewise isometries, as clusters
+with a threshold in the size of the domain.
 
 \section{Open problems}\label{sec:open}
 
@@ -904,9 +980,13 @@ Theorem~\ref{thm:half} & \lean{Cap.halfTurn\_groups}, \lean{Cap.halfTurn\_lower}
 Theorem~\ref{thm:large} & \lean{norm\_two\_sub\_exp\_le\_criticalRadius}, \lean{CR.criticalRadius\_le\_}\newline\lean{norm\_two\_sub\_exp\_add} & In full\\
 End of the lower bound in Section~\ref{sec:large} & \lean{criticalRadius\_eq\_norm\_two\_sub\_exp\_iff} & $r_c(n)=g(n)$ iff $0$ has an infinite orbit at $g(n)$\\
 Theorem~\ref{thm:sixth} & none & Written proof only\\
+Theorem~\ref{thm:perc}(1)$^*$ & \lean{CR.infinite\_orbit\_physical\_iff}, \lean{CR.infinite\_GG\_iff\_exists\_}\newline\lean{infinite\_switchCluster} & In full\\
+Theorem~\ref{thm:perc}(2)$^*$ & \lean{CR.exists\_mem\_infinite\_switchCluster\_}\newline\lean{of\_dense}, \lean{CR.exists\_infinite\_}\newline\lean{switchCluster\_add\_adjoin} & In full\\
+Differences in place of sums, Section~\ref{sec:perc}$^*$ & \lean{CR.exists\_infinite\_normalizedWalk\_}\newline\lean{iff\_even}, \lean{\_iff\_odd}, \lean{CR.finite\_GG\_five\_and\_}\newline\lean{exists\_infinite\_normalizedWalk} & In full\\
+Theorem~\ref{thm:nobarrier} & none & Written proof only\\
 \bottomrule
 \end{tabular}
-\caption{Statements and their formal counterparts.}\label{tab:lean}
+\caption{Statements and their formal counterparts. $^*$On the unpublished branch \texttt{research/percolation}, commit \texttt{a97c1465}.}\label{tab:lean}
 \end{table}
 
 \bibliographystyle{amsplain}
