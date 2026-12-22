@@ -8,11 +8,11 @@ import TDCSGFigures.Data.PartTwo
 /-!
 # The two frames of an orbit, for any radius and word
 
-Chapter 4 follows a word applied to a starting point `z` in two frames at once: the two disks
-halved by `w ↦ (w + 1)/2` (centres `0` and `1`, radius `r/2`, the point `(y + 1)/2` moving), and the
-moving frame of the proof (`TDCSG.Five.Framed`), in which the window of radius `r/2` about
-`x = (z + 1)/2` stays fixed and the left and right centres `P(n)` and `P(n + eⱼ)` move. This
-module computes the states of both frames exactly, for any squared radius `r² ∈ ℚ(√5)`, any
+The walk of the centers follows a word applied to a starting point `z` in two frames at once: the
+two disks halved by `w ↦ (w + 1)/2` (centres `0` and `1`, radius `r/2`, the point `(y + 1)/2`
+moving), and the moving frame of the proof (`TDCSG.Five.Framed`), in which the window of radius
+`r/2` about `x = (z + 1)/2` stays fixed and the left and right centres `P(n)` and `P(n + eⱼ)` move.
+This module computes the states of both frames exactly, for any squared radius `r² ∈ ℚ(√5)`, any
 starting point of `ℤ[ζ₅]` and any word in `a`, `b`, `a⁻¹`, `b⁻¹`.
 
 * `State`, `State.applyAt`, `statesFor`: the point `y`, the label `n` of the left centre, the

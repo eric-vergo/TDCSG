@@ -27,16 +27,18 @@ import TDCSGFigures.OrbitLoop
 Every figure of the site is the value of a declaration with the attribute `@[figure]`, drawn by
 PILean from exact data (`TDCSGFigures.Data`, `TDCSGFigures.Data.Early`,
 `TDCSGFigures.Data.PartTwo`, `TDCSGFigures.Data.Frames`) in the house style
-(`TDCSGFigures.Style`), organized by chapter:
-`TDCSGFigures.Front` for the front page, `TDCSGFigures.Compound` and `TDCSGFigures.TwoDisks` for
-chapters 1 and 2, `TDCSGFigures.Parts` for the two part dividers, `TDCSGFigures.Chord` for
-chapter 3, `TDCSGFigures.Lift`, `TDCSGFigures.Lens`, `TDCSGFigures.Levels` and
-`TDCSGFigures.Confinement` for chapters 4 to 7, and `TDCSGFigures.OtherOrders` for chapter 9.
+(`TDCSGFigures.Style`), one module per subject: `TDCSGFigures.OrbitLoop` for the orbit of zero as
+the radius grows, `TDCSGFigures.Compound` for one ball and for disjoint balls,
+`TDCSGFigures.TwoDisks` for the moves of the two disks, `TDCSGFigures.Parts` for the radius line,
+`TDCSGFigures.Front` and `TDCSGFigures.Chord` for the critical chord and its three words,
+`TDCSGFigures.Lift` for the walk of the centers, `TDCSGFigures.Lens` and `TDCSGFigures.Levels` for
+the walls, `TDCSGFigures.Confinement` for the box, and `TDCSGFigures.OtherOrders` for the orders
+8, 10 and 12.
 `TDCSGFigures.ProofDiagrams` draws the interval exchange, the coordinate bounds and the
 classification at the critical radius. `TDCSGFigures.FramePair` holds the key figures of the two
-frames of chapter 4, and `TDCSGFigures.FramePairMotion` animates them as two panels on one clock
-(`TDCSGFigures.Lift.framePair`, an animation of the site). `TDCSGFigures.Data.Moves` holds the
-exact moves of the other animations and their exact arrival check. An animation that replaced a
+frames of the walk of the centers, and `TDCSGFigures.FramePairMotion` animates them as two panels on
+one clock (`TDCSGFigures.Lift.framePair`, an animation of the site). `TDCSGFigures.Data.Moves` holds
+the exact moves of the other animations and their exact arrival check. An animation that replaced a
 figure with a linked theorem ends on that figure and keeps the theorem; the others are marked
 `@[figure illustration]`, and the data of the key frames of all of them are stated on the page of
 the figures' theorems. The library needs neither

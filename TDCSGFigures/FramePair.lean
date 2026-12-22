@@ -9,9 +9,9 @@ import TDCSGFigures.Data.Turns
 /-!
 # The key figures of the frame pair
 
-The two frames of chapter 4 as key figures, one per rest of a word, for an animation that turns
-the moving items between consecutive keys: for any rational radius and any word in `a`, `b`,
-`a⁻¹`, `b⁻¹` applied to `z = 0` (states `statesFor`), and each key,
+The two frames of the walk of the centers as key figures, one per rest of a word, for an animation
+that turns the moving items between consecutive keys: for any rational radius and any word in `a`,
+`b`, `a⁻¹`, `b⁻¹` applied to `z = 0` (states `statesFor`), and each key,
 
 * the left panel (`halvedKey`): the traditional view, halved: the disks of radius `r/2` about `0`
   and `1` (fixed), and the point `(y + 1)/2`, the actor `"point"`;

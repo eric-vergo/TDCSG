@@ -7,7 +7,7 @@ import TDCSGFigures
 /-!
 # The exact arrival checks of the animations refuse wrong moves
 
-The animations of chapters 1, 2, 3, 6 and 7 check every declared turn and slide exactly
+The animations of the site other than the frame pair check every declared turn and slide exactly
 (`TDCSGFigures.allArrive`): the move, applied in `ℚ(ζ₅)` or `ℚ(√5)²` to the anchors of the actors of
 one key, must give those of the next. Each theorem here changes one thing, a centre, a fraction of
 a turn, a vector of a slide or the place of an actor, and proves, by `decide +kernel`, that the
@@ -18,9 +18,10 @@ check then fails. The figures' own statements are on the page of the figures' th
 narrow; the test driver (`TDCSGTests.Main`, run by `lake test`) runs it compiled and fails when the
 list is not empty, so that a drawn move that misses its key stops the gate. A `#guard` line requires
 that every caption and title has all its characters in PILean's lettering, which draws them on the
-contact sheets and in print. The other `#guard` lines pin the captions of the animations whose captions are built from
-their data, word for word, by evaluation: the kernel does not reduce the string functions these
-captions are built with, so the theorems state the caption functions and these lines their texts. -/
+contact sheets and in print. The other `#guard` lines pin the captions of the animations whose
+captions are built from their data, word for word, by evaluation: the kernel does not reduce the
+string functions these captions are built with, so the theorems state the caption functions and
+these lines their texts. -/
 
 namespace TDCSGTests.Motions
 

@@ -7,7 +7,7 @@ import TDCSGFigures.Data.Frames
 import TDCSGFigures.Style
 
 /-!
-# The figures of chapter 4, the lift to integer labels
+# The figures of the walk of the centers
 
 * `unitSteps`: the window `|w - x| ≤ r/2` at `x = 1/2`, `r = 1.95`, the five unit steps from the
   current left centre `0` to the projections `ζʲ = P(eⱼ)` of the labels `eⱼ`, and which of them end

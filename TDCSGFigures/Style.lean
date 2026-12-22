@@ -22,13 +22,13 @@ follow the page's theme.
 
 Each object has one colour in every figure: the left disk and the weight-zero labels blue, the
 right disk and the weight-one labels vermilion, the lens violet, the window (the disk `|w - x| ≤
-r/2` of Part II and the window tests of the lens estimate) dark slate, the good levels bluish
-green.
+r/2` of the finite half and the window tests of the lens estimate) dark slate, the good levels
+bluish green.
 
 ## Main definitions
 
 * `houseStyle`, the role names `leftRole`, `rightRole`, `lensRole`, `pieceRole`.
-* `partTwoStyle`, with the roles `windowRole` and `goodRole` of the figures of Part II.
+* `partTwoStyle`, with the roles `windowRole` and `goodRole` of the figures of the finite half.
 * `radiusStyle`, with the roles `finiteRole` and `infiniteRole` of the radius line.
 * `figureWidth`, `narrowWidth`: the page widths of a figure and of its narrow rendition.
 * `motionPacing`: the timing of the animations.
@@ -83,7 +83,7 @@ def motionPacing : PILean.Anim.Pacing :=
   { turn := 1.6, fade := 0.4, hold := 0.9, firstHold := 2, lastHold := 2.5,
     easing := .spline 0.45 0 0.55 1, seam := .crossfade 0.4 }
 
-/-! ### Roles of the figures of Part II -/
+/-! ### Roles of the figures of the finite half -/
 
 /-- The role of the window, the closed disk of radius `r/2` about the window centre `x`, and of
 the window centre. -/
@@ -93,7 +93,7 @@ def windowRole : String := "window"
 uses. -/
 def goodRole : String := "good"
 
-/-- The roles of the figures of Part II with their light and dark colours. -/
+/-- The roles of the figures of the finite half with their light and dark colours. -/
 def partTwoRoles : Array PlaneRole := #[
   -- A dark slate for the window, apart from the grey of inactive elements (the style's faint
   -- colour); lightened on the dark page.
@@ -101,7 +101,7 @@ def partTwoRoles : Array PlaneRole := #[
   -- Okabe–Ito bluish green, darkened for labels on white; lightened on the dark page.
   ⟨goodRole, ⟨0, 116, 88, 255⟩, ⟨88, 212, 170, 255⟩⟩]
 
-/-- The house style with the roles of Part II added. -/
+/-- The house style with the roles of the finite half added. -/
 def partTwoStyle : Style :=
   { houseStyle with plane := { houseStyle.plane with roles := roles ++ partTwoRoles } }
 

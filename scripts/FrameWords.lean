@@ -5,11 +5,11 @@ Authors: Eric Vergo, Claude Opus 5.5
 import TDCSGFigures.Data.Frames
 
 /-!
-# Words for the frame pair of chapter 4
+# Words for the frame pair
 
 A search, by exact computation, over the words in `a` and `b` applied to `z = 0` at `r = 1.95`,
-for words to show in the two frames of chapter 4 (`TDCSGFigures.Lift.statesFor`). It is not part
-of any build; run it from the repository root with
+for words to show in the two frames of the walk of the centers (`TDCSGFigures.Lift.statesFor`). It
+is not part of any build; run it from the repository root with
 
 ```sh
 lake env lean scripts/FrameWords.lean

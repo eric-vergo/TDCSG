@@ -8,7 +8,7 @@ import TDCSGFigures.Data.Moves
 import TDCSGFigures.Style
 
 /-!
-# The figures of chapter 2, two disks and the critical radius
+# The figures of the two disks and the critical radius
 
 * `generatorStep`: an animation of one step of the left generator at radius `3/2`. The left disk
   turns a fifth of a turn clockwise about `-1`, carrying the points inside it (`turnedSamples`,

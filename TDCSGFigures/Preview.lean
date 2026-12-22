@@ -23,7 +23,7 @@ rendition (`NAME-narrow…`); its problems are those of its report (`MotionPanel
 its notes are printed but do not count.
 
 `tdcsg-figure-preview --frame-pair WORD [--radius P/Q] [--pivot] [--faint] [--out DIR]` writes the
-frame pair of chapter 4 for another word (letters `a`, `b`, `A = a⁻¹`, `B = b⁻¹`;
+frame pair for another word (letters `a`, `b`, `A = a⁻¹`, `B = b⁻¹`;
 `TDCSGFigures.Lift.FramePairConfig`, with the figure's arrows), radius, with the turn centres
 marked by rings (`pivotMark`) or the riding disks faint (`faintDisks`), as
 `DIR/framePair-WORD[-rP_Q][-pivot][-faint]…`, and prints

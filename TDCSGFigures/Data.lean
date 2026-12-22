@@ -15,8 +15,8 @@ PILean converts a decided point to page coordinates.
 
 * The chord: `ζ`, `E = ζ - ζ²`, the centres `∓1`, the crossing points `±(ζ - ζ⁴)` of the two
   circles of radius `R`, and the pieces of the three words, cut at `(1 - φ) E` and `(3 - 2φ) E`.
-* The constants of Part II: `φ`, the level period `L = φ - 1/2`, the cut `κ = (1 + L) / 2` and the
-  margin `η = (3 + φ - r²) / 16`.
+* The constants of the finite half: `φ`, the level period `L = φ - 1/2`, the cut `κ = (1 + L) / 2`
+  and the margin `η = (3 + φ - r²) / 16`.
 * Integer labels `n = (n₀, …, n₄)`, their projection `P(n) = ∑ nⱼ ζʲ`, their weight, the window
   test `|P(n) - x| ≤ r/2` (`TDCSG.Five.InWindow`) and the good-level test
   (`TDCSG.Five.IsGoodLevel`), for rational window centres `x` and radii with `r² ∈ ℚ(√5)`.
@@ -75,7 +75,7 @@ def secondCut : Zeta5 := -(phiInv * phiInv * phiInv * chordEnd)
 so `|spokeEnd + 1| = |E + 1| = R`. -/
 def spokeEnd : Zeta5 := leftCentre + (chordEnd - leftCentre) * zeta 2
 
-/-! ### The constants of Part II -/
+/-! ### The constants of the finite half -/
 
 /-- The rational `q` in `ℚ(√5)`. -/
 def rat (q : Rat) : QSqrt5 := ⟨q, 0⟩

@@ -214,13 +214,13 @@ def motion : MotionPanels :=
 
 end FramePairConfig
 
-/-- The frame pair of chapter 4: the word `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b` applied to `z = 0` at
+/-- The frame pair: the word `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b` applied to `z = 0` at
 `r = 2.12`, in the traditional view (the disks halved, the point turning) beside the moving frame
-of the chapter's proof (the window and the point fixed, the pair of centers turning about the
-active center), on one clock, each turn shown by an arrow about its centre; the letters 3 and 8 do
-not act and are marked by a ring. The word was chosen so that the centre of the turns alternates
-between the two centres at every turn except across a letter that does not act, where the same
-centre turns twice (`FramePairConfig.pivotsAlternate`). -/
+of the proof that words become walks (the window and the point fixed, the pair of centers turning
+about the active center), on one clock, each turn shown by an arrow about its centre; the letters 3
+and 8 do not act and are marked by a ring. The word was chosen so that the centre of the turns
+alternates between the two centres at every turn except across a letter that does not act, where the
+same centre turns twice (`FramePairConfig.pivotsAlternate`). -/
 @[figure illustration]
 def framePair : MotionPanels := ({} : FramePairConfig).motion
 

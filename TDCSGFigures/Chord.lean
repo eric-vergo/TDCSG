@@ -9,7 +9,7 @@ import TDCSGFigures.Data.Turns
 import TDCSGFigures.Data.Moves
 
 /-!
-# The figures of chapter 3, the chord and its three words
+# The figures of the chord and its three words
 
 * `chordPieces`: the two closed disks of radius `R = √(3 + φ)` about `∓1`, their lens, and the
   chord from `-E` to `E` (`E = ζ - ζ²`) cut at `(1 - φ) E` and `(3 - 2φ) E` into the pieces of

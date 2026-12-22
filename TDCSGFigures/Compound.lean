@@ -8,7 +8,7 @@ import TDCSGFigures.Data.Moves
 import TDCSGFigures.Style
 
 /-!
-# The figures of chapter 1, compound symmetry
+# The figures of compound symmetry in general
 
 * `extensionJump`: an animation of a turn of one closed disk `B`, extended by the identity. A bar
   from `8` to `12` crosses the boundary circle of `B` (radius `10` about `0`); the turn carries

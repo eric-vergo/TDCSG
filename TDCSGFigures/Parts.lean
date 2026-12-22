@@ -7,14 +7,14 @@ import TDCSGFigures.Data.Early
 import TDCSGFigures.Style
 
 /-!
-# The figures of the part dividers: the radius line
+# The figures of the radius line
 
-`radiusLineInfinite` (Part I) and `radiusLineFinite` (Part II) draw the same line of radii `r`
+`radiusLineInfinite` and `radiusLineFinite` draw the same line of radii `r`
 with the critical radius `R = √(3 + φ)` marked: above it the radii at which `GG₅(r)` is finite, the
 half-line `r < R`, ending in an open ring at `R`; below it the radii at which it is infinite, the
-closed half-line `r ≥ R`, starting with a filled dot at `R`. Each part's variant draws its own half
-thick and the other thin. `R` lies exactly between `2` and `3` (`4 < 3 + φ < 9`,
-`radiusLineInfinite_spec`, `radiusLineFinite_spec`).
+closed half-line `r ≥ R`, starting with a filled dot at `R`. The first draws the
+infinite half thick, the second the finite half. `R` lies exactly between `2` and `3` (`4 < 3 + φ <
+9`, `radiusLineInfinite_spec`, `radiusLineFinite_spec`).
 -/
 
 namespace TDCSGFigures
@@ -31,8 +31,8 @@ def infiniteRow : Rat := 1 / 4
 def axisTick (x : AxisValue) : Item :=
   Plane.Exact.tickAt (axisAt x 0) (axisAt (.rat 0) 0) (axisAt (.rat 1) 0)
 
-/-- The items of the radius line; `infiniteFirst` draws the infinite half thick (Part I), otherwise
-the finite half (Part II). With `both` the two halves have equal weight. -/
+/-- The items of the radius line; `infiniteFirst` draws the infinite half thick, otherwise
+the finite half. With `both` the two halves have equal weight. -/
 def radiusLineItems (infiniteFirst : Bool) (both := false) : Array Item :=
   let thick := fun (b : Bool) => if b || both then (6 : Float) else 2.5
   #[Plane.Exact.segment (axisAt (.rat (-1 / 2)) 0) (axisAt (.rat (33 / 10)) 0) |>.withArrow

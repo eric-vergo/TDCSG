@@ -7,7 +7,7 @@ import TDCSGFigures.Data.Early
 import TDCSGFigures.Style
 
 /-!
-# The figures of chapter 9, other orders
+# The figures of the chapter on other orders
 
 For each of the orders `n = 8, 10, 12`, the two closed disks about `∓1` at the radius `rₙ` from
 which the library proves the group infinite, with the points its proof uses:

@@ -11,7 +11,7 @@ import TDCSGFigures.Style
 
 `criticalChord`: the two closed disks of radius `R = √(3 + φ)` about `-1` and `1`, the lens they
 share, and the chord from `-E` to `E` (`E = ζ - ζ²`) through `0` in the three pieces that the
-three words of chapter 3 move. `E` lies on the left circle and `-E` on the right one; the circles
+three words of the chord move. `E` lies on the left circle and `-E` on the right one; the circles
 cross at `±(ζ - ζ⁴)`. Every point is exact in `ℤ[ζ₅]` and every incidence the figure records is
 decided exactly in `ℚ(√5)` (`criticalChord_spec`).
 -/

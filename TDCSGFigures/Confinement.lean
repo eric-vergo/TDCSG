@@ -8,7 +8,7 @@ import TDCSGFigures.Style
 import TDCSGFigures.Data.Moves
 
 /-!
-# The figures of chapter 7, confinement
+# The figures of confinement
 
 * `componentOfZeroFinal`: the 18 labels reachable from `0` in the center graph at `r = 1.95`,
   `x = 1/2`, each drawn at its projection `P(n)` (a dot for weight zero, a square for weight one),

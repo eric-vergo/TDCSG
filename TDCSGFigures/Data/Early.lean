@@ -7,7 +7,7 @@ import TDCSGCompute.Orbit
 import TDCSGFigures.Data
 
 /-!
-# The exact objects of the figures of chapters 1, 2, 3 and 9
+# The exact objects of the figures of the moves, the chord and the other orders
 
 Every point is exact: an element of `ℤ[ζ₅]` (`PILean.Exact.Zeta5`), a pair of numbers of `ℚ(√d)`,
 or an element of `ℤ[ζₙ]` of the orbit engine `TDCSGCompute` (`CycPt n`), drawn through its exact
@@ -16,7 +16,7 @@ coordinates. Every disk test is an exact comparison of a squared distance with a
 * The generators on `ℤ[ζ₅]`: `a z = -1 + ζ⁴ (z + 1)` turns the closed disk about `-1` clockwise
   through `72°`, `b z = 1 + ζ⁴ (z - 1)` the disk about `1` (`TDCSG.genA`, `TDCSG.genB`); a letter
   moves a point only when the point lies in the letter's closed disk. `Letter.act`, `trace`.
-* The three words of chapter 3 on the pieces of the chord, letter by letter (`wordPath`).
+* The three words on the pieces of the chord, letter by letter (`wordPath`).
 * `AxisPoint`, a point of the plane with an exact real abscissa (a square root, say) and a rational
   ordinate, for the radius line.
 * `CycPt n`, an element of `ℤ[ζₙ]` in the power basis of `TDCSGCompute.CycField.make n`, with a
@@ -99,9 +99,9 @@ right (`TDCSG.applyWord`). -/
 def trace (r2 : QSqrt5) (w : List Letter) (z : Zeta5) : List Zeta5 :=
   w.foldl (fun acc l => acc ++ [l.act r2 (acc.getLast?.getD z)]) [z]
 
-/-! ### Chapter 1: one disk turned, the identity outside -/
+/-! ### In general: one disk turned, the identity outside -/
 
-/-- The radius `10` of the disk `B` of chapter 1's first figure, about `0`. -/
+/-- The radius `10` of the disk `B` of `extensionJump`, about `0`. -/
 def ballRadius : Rat := 10
 
 /-- The point `p = 9`, just inside `B`. -/
@@ -113,7 +113,7 @@ def nearOutside : Zeta5 := Zeta5.ofInt 11
 /-- The image `ĥ(p) = 9 ζ⁴` of `p` under the turn of `B` through `72°` clockwise about `0`. -/
 def nearInsideImage : Zeta5 := nearInside * zeta 4
 
-/-! ### Chapter 1: two disjoint disks -/
+/-! ### In general: two disjoint disks -/
 
 /-- The radius `r₁ = 4/5` of the left disk of the product figure. -/
 def disjointLeft : Rat := 4 / 5
@@ -133,7 +133,7 @@ def phiInvReal : QSqrt5 := ⟨-1 / 2, 1 / 2⟩
 /-- The point `ζ²` times the radius `10` of the disk `B`: the end of its drawn radius. -/
 def ballSpoke : Zeta5 := Zeta5.ofInt 10 * zeta 2
 
-/-! ### Chapter 2: the generators at radius `3/2` and `21/10` -/
+/-! ### The two disks: the generators at radius `3/2` and `21/10` -/
 
 /-- `(3/2)²`, the squared radius of the generator figure. -/
 def r2ThreeHalves : QSqrt5 := rat (9 / 4)
@@ -150,7 +150,7 @@ def stepWord : List Letter := [.a, .b, .b, .a]
 /-- The points `z₀ = 0, z₁, …, z₄` of `0` under `a b b a` at radius `21/10`. -/
 def stepPoints : List Zeta5 := trace r2Step stepWord origin
 
-/-! ### Chapter 3: the three words on the chord -/
+/-! ### The three words on the chord -/
 
 /-- `(1 - φ) E`, where the first piece ends and the second begins (`firstCut`). -/
 def cutF : Zeta5 := firstCut
@@ -501,7 +501,7 @@ def piecesTen : List ((Zeta5 × Zeta5) × (Zeta5 × Zeta5)) :=
 -- The radius line: `2 < R < 3` (`4 < 3 + φ < 9`), so the ticks 0, 1, R, 3 are in this order.
 #guard QSqrt.lt (rat 4) threePlusPhi && QSqrt.lt threePlusPhi (rat 9)
 
--- Chapter 1: `p = 9` is inside the disk of radius 10 about 0 and `q = 11` outside, 2 apart; the
+-- One disk: `p = 9` is inside the disk of radius 10 about 0 and `q = 11` outside, 2 apart; the
 -- turn moves `p` to `9ζ⁴` and fixes `q`, and then `|ĥ(p) - ĥ(q)|² = 301 - 99φ`, more than 100.
 #guard QSqrt.lt nearInside.normSq (rat (ballRadius * ballRadius)) &&
   QSqrt.lt (rat (ballRadius * ballRadius)) nearOutside.normSq &&
@@ -509,7 +509,7 @@ def piecesTen : List ((Zeta5 × Zeta5) × (Zeta5 × Zeta5)) :=
   (nearInsideImage - nearOutside).normSq == rat 301 - phi * rat 99 &&
   QSqrt.lt (rat 100) (nearInsideImage - nearOutside).normSq
 
--- Chapter 1: the disks of radii 4/5 and 7/10 about ∓1 are disjoint (4/5 + 7/10 < 2); `x` lies in
+-- Two disks apart: radii 4/5 and 7/10 about ∓1 are disjoint (4/5 + 7/10 < 2); `x` lies in
 -- the left one, `y` in the right one, each at distance `φ⁻¹` from its centre; `a` turns `x` to
 -- `-1 + φ⁻¹ ζ` and fixes `y`, `b` turns `y` to `1 + φ⁻¹ ζ` and fixes `x`.
 #guard disjointLeft + disjointRight < 2 &&
@@ -522,21 +522,21 @@ def piecesTen : List ((Zeta5 × Zeta5) × (Zeta5 × Zeta5)) :=
   QSqrt.lt (leftSample - leftCentre).normSq (rat (disjointLeft * disjointLeft)) &&
   QSqrt.lt (rightSample - rightCentre).normSq (rat (disjointRight * disjointRight))
 
--- Chapter 2: at radius 3/2, `0` is in both disks, `a(0) = -1 + ζ⁴` is in the left disk and
+-- At radius 3/2, `0` is in both disks, `a(0) = -1 + ζ⁴` is in the left disk and
 -- outside the right one (`|a(0) - 1|² = 7 - 2φ`).
 #guard Letter.a.act r2ThreeHalves origin == aZero &&
   Letter.a.covers r2ThreeHalves origin && Letter.b.covers r2ThreeHalves origin &&
   Letter.a.covers r2ThreeHalves aZero && !Letter.b.covers r2ThreeHalves aZero &&
   (aZero - rightCentre).normSq == rat 7 - phi * rat 2
 
--- Chapter 2: at radius 21/10 the word `a b b a` moves `0` three times and leaves it fixed at the
+-- At radius 21/10 the word `a b b a` moves `0` three times and leaves it fixed at the
 -- last letter, the point being outside the left disk then; the five points are those listed.
 #guard stepPoints.length == 5 &&
   stepPoints == [origin, aZero, rightCentre + (aZero - rightCentre) * zeta 4,
     rightCentre + (aZero - rightCentre) * zeta 3, rightCentre + (aZero - rightCentre) * zeta 3] &&
   ((stepWord.zip stepPoints).map fun (l, z) => l.covers r2Step z) == [true, true, true, false]
 
--- Chapter 3: before every letter both ends of each piece lie in the letter's closed disk at the
+-- The chord: before every letter both ends of each piece lie in the letter's closed disk at the
 -- critical radius, and each word carries its piece onto the chord translated by `(2φ - 2) E`
 -- (words 1, 2) or `(2φ - 4) E` (word 3).
 #guard [1, 2, 3].all wordChecks &&
@@ -547,7 +547,7 @@ def piecesTen : List ((Zeta5 × Zeta5) × (Zeta5 × Zeta5)) :=
   (wordPath 3).getLast? == some (cutG + (phiInv + phiInv) * chordEnd - Zeta5.ofInt 2 * chordEnd,
     chordEnd + (phiInv + phiInv) * chordEnd - Zeta5.ofInt 2 * chordEnd)
 
--- Chapter 3: the first 24 returns stay in `[-1, 1)`, each has the word of its piece, and they are
+-- The chord: the first 24 returns stay in `[-1, 1)`, each has the word of its piece, and they are
 -- pairwise distinct; `t₁ = 2φ - 4`.
 #guard (chordRows 24).size == 25 &&
   (chordRows 24).all (fun (w, t) => QSqrt.le (rat (-1)) t && QSqrt.lt t (rat 1) &&
@@ -557,7 +557,7 @@ def piecesTen : List ((Zeta5 × Zeta5) × (Zeta5 × Zeta5)) :=
   ((chordRows 24).map (phiForm ·.2)).toList.eraseDups.length == 25 &&
   phiText ((chordRows 24)[1]!.2) == "2φ − 4"
 
--- Chapter 3: the disk tests that hold with equality (an end on the boundary circle).
+-- The chord: the disk tests that hold with equality (an end on the boundary circle).
 #guard (wordEqualities 1).map (·.1) == [2, 3] && (wordEqualities 2).map (·.1) == [1, 2] &&
   (wordEqualities 3).map (·.1) == [0, 1, 4, 5]
 

@@ -5,16 +5,17 @@ Authors: Eric Vergo, Claude Fable 5.2
 import TDCSGFigures.Data
 
 /-!
-# Exact points for the figures of Part II
+# Exact points for the figures of the finite half
 
-Two exact representations of points beyond `ℤ[ζ₅]`, for the figures of chapters 4 to 7:
+Two exact representations of points beyond `ℤ[ζ₅]`, for the figures of the finite
+half (the walk of the centers, the walls and the box):
 
 * `ZetaFrac`: an element of `ℤ[ζ₅]` over a positive integer denominator, such as the point
   `(y + 1) / 2` of the halved starting frame or a label's projection moved by a rational shift.
   Its real part and its squared modulus are exact in `ℚ(√5)`.
 * `Surd`: a real number `a + ∑ sᵢ √Qᵢ` with `a` and the radicands `Qᵢ ≥ 0` in `ℚ(√5)` and signs
-  `sᵢ = ±1`, and `SurdPoint`, a point with two such coordinates. The tip of the lens of chapter 5
-  at a rational radius is such a point. Its relations to the disks and cuts are decided in
+  `sᵢ = ±1`, and `SurdPoint`, a point with two such coordinates. The tip of the lens at a
+  rational radius is such a point. Its relations to the disks and cuts are decided in
   `ℚ(√5)` by squaring (`sqrtLt`, `sqrtEq`), from the radicands.
 
 Floating point enters only where PILean converts a point to page coordinates

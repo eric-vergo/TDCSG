@@ -5,7 +5,7 @@ Authors: Eric Vergo, Claude Opus 5.5
 import TDCSGFigures.Lift
 
 /-!
-# Words for the frame pair of chapter 4
+# Words for the frame pair
 
 Pins, by `decide +kernel`, of words, most with letters that do not act, at `r = 1.95` from `z = 0`
 (`TDCSGFigures.Lift.radiusSq`): for each word one summary (`TDCSGFigures.Lift.wordSummary`) of its

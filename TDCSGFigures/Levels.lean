@@ -8,7 +8,7 @@ import TDCSGFigures.Style
 import TDCSGFigures.Data.Moves
 
 /-!
-# The figures of chapter 6, good levels
+# The figures of the walls (good levels)
 
 * `levelPhases`: a plot of the phase of each level `m = -13, …, 9` of coordinate `0` at `r = 1.8`,
   `x = 0.87`, reduced modulo `L = φ - 1/2` to `[-L/2, L/2]` and drawn in units of `L`, with the good

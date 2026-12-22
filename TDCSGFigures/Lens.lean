@@ -7,7 +7,7 @@ import TDCSGFigures.Data.PartTwo
 import TDCSGFigures.Style
 
 /-!
-# The figures of chapter 5, the lens estimate
+# The figures of the lens estimate
 
 Two closed disks of radius `r/2` about `0` and `u = ζ`, their lens, and the half-planes
 `Re v ≥ κ - η` (the hypothesis of the estimate) and `Re v ≥ κ`, with `κ = (2φ + 1)/4` and
@@ -22,7 +22,7 @@ from `u` and has real part `κ`.
   `R = √(3 + φ)`, drawn from these pictures (`Setting.motion`); the tip moves towards the cuts and
   meets both at `R`, where `η = 0` and the tip is `v*`.
 
-The chapter's claim that the estimate is sharp exactly at `R` is checked exactly at the radii
+The claim that the estimate is sharp exactly at `R` is checked exactly at the radii
 drawn: the tip's real part is at most `κ - 2η` (`tipReLe`), so it lies left of `κ - η` below `R`,
 and at `R` it is `κ` (`vStar`). The disk `|v| ≤ r/2` reaches `Re v = κ - η` only when
 `r/2 ≥ κ - (R² - r²)/16`, that is `r² - 8r + 7φ + 1 ≤ 0` (as `16κ - R² = 7φ + 1`), so for
@@ -310,7 +310,7 @@ def lensEstimate : Plane.Figure := frameAt (9 / 10) "1.8" true true
   vStar.realPart == kappa &&
   (ZetaFrac.mk (zeta 1 + zeta 2 - Zeta5.ofInt 1) 2).normSq == criticalSq * rat (1 / 4)
 
-/-- The chapter's sharpness claim at the half radius `ρ`, exactly: the real part of `tip ρ` is at
+/-- The claim of sharpness at the half radius `ρ`, exactly: the real part of `tip ρ` is at
 most `κ - 2η`, so strictly below `κ - η` when `η > 0` (for every radius, every point of the lens:
 `TDCSG.Five.re_le_of_mem_lens`). -/
 def tipReLe (ρ : Rat) : Bool :=
@@ -324,7 +324,7 @@ def tipReLe (ρ : Rat) : Bool :=
 
 /-! ### The lens as the radius grows to `R`
 
-`lensRadius`, a looping animation of the lens pictures of chapter 5 (`lensItems`) at increasing
+`lensRadius`, a looping animation of the lens pictures (`lensItems`) at increasing
 radii, ending at the critical radius `R = √(3 + φ)`, beside the neighbourhood of the tip enlarged
 (`zoomItems`), the two panels on one clock. Its keys are the exact pictures at the radii of
 `LensLoopConfig.radii`, then two at `R`: the first with the dashed edge `Re v = κ - η` where it
