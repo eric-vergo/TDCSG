@@ -39,14 +39,11 @@ rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
 # local clone too, without a change here (`blueprint/README.md`, "Dependencies").
 [[require]]
 name = "pilean"
-git = "https://github.com/eric-vergo/PILean"
-rev = "0a5afceca1022e2355eb40443a91ea576d6537ea"
+path = ".lake/pilean-local"
 
 [[require]]
 name = "pilean-verso"
-git = "https://github.com/eric-vergo/PILean"
-rev = "0a5afceca1022e2355eb40443a91ea576d6537ea"
-subDir = "verso"
+path = ".lake/pilean-local/verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
 # take precedence over the blueprint tool chain's when Lake resolves the workspace.
