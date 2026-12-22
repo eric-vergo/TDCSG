@@ -65,6 +65,18 @@ the nodes whose declarations its Lean proof uses. Helper lemmas of a proof go in
 source view. The challenge and solution declare the same constants and must be
 elaborated separately. The verification chapter imports only the solution.
 
+### Folded proofs
+
+The proofs of the chapters are shown open. Verso Blueprint can close each `:::proof` block behind
+its heading, which the reader opens: add the line
+
+```toml
+weak.verso.blueprint.foldProofBlocks = true
+```
+
+to the `[lean_lib.leanOptions]` of `TDCSGBlueprint` in `lakefile.toml`, or `set_option
+verso.blueprint.foldProofBlocks true` before the `#doc` line of one chapter, and build the site.
+
 ## Figures
 
 Every figure of the site is drawn by PILean: the value of a declaration with the attribute
@@ -96,21 +108,24 @@ row in the Lean panel of the Blueprint entry that names it, or, for the theorems
 to the inline Lean block that defines it. The build warns about a declaration with no such place.
 The page Figures lists every figure.
 
-The theorems of the figures, `<name>_spec`, are stated and proved in Lean blocks of the page
-"Figures and their theorems", `TDCSGFigureTheorems.lean`, one section per page of the site, and
-attached to their figures there with `figure_links`. Each writes out the figure's items and proves
-the facts its caption uses. The page lives at the repository root, in a library of its own,
-because PILean derives a theorem's source link from its module name. The theorems are not
-Blueprint statements, so they add no node to the dependency graph and are not part of the kernel
-replay; `lake build TDCSGBlueprint` checks them.
+The theorems of the figures are stated and proved in Lean blocks of the page "Figures and their
+theorems", `TDCSGFigureTheorems.lean`, one section per page of the site. `<name>_spec` writes out
+the figure's items and proves the facts its caption uses. `<name>_full` states the whole value of
+the figure, the values of the definitions it is built from (`figure_pins%`) and the statement of
+`<name>_spec`; it is the theorem attached to the figure with `figure_links`, since PILean calls a
+figure linked only when the theorem determines all of it. The page lives at the repository root, in
+a library of its own, because PILean derives a theorem's source link from its module name. The
+theorems are not Blueprint statements, so they add no node to the dependency graph and are not part
+of the kernel replay; `lake build TDCSGBlueprint` checks them.
 
 `scripts/check-pages.py` reads the manifest, requires a visible numbered caption, an accessible
 name and gapless numbering, allows no other image in the pages, follows the Lean links and every
 link to a place in the same page, requires every animation to be recorded as checked strictly
-(`checks` `fail`, no error left), with its narrow rendition (except the walk of chapter 7, scaled
-down as a whole on a small screen), and as an illustration or, for an animation that stands in
-place of a figure with a linked theorem, with that theorem (`LINKED_MOTIONS` in the script), and calls
-PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
+(`checks` `fail`, no error left) and with its narrow rendition (except the orbit of the front page
+and the walk of chapter 7, scaled down as a whole on a small screen), requires the standing and the
+theorem of every figure (`STANDINGS` in the script; a figure not named there is an illustration),
+requires every link to a revision of a dependency to name the commit `lake-manifest.json` pins,
+and calls PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
 or an animation (`markup_check.py`), each figure's page against the manifest, with an animation's
 words, its table of steps, its stills and its files (`page_check.py`); and a fresh render of the
@@ -175,7 +190,7 @@ Where an animation stands in place of a figure with a linked theorem (`generator
 `extensionJump`, `disjointDisks`, `exchangedIntervals`, `chordOrbit`, `terminalCrossing`,
 `componentOfZero`), it keeps the figure's name, label and number, its last key frame is that figure
 (`<name>Final`) and its poster, the still the figure page, the reduced-motion view and print show
-first, and the theorem `<name>_spec` stays linked: it states
+first, and the theorem `<name>_full` is linked: it contains `<name>_spec`, which states
 that the last key frame is the figure and what the figure draws. The other key frames, the moves
 and the captions are stated in a plain theorem `<name>_keys`. The other animations are
 illustrations (`@[figure illustration]`): no theorem is linked to them, and the data of their key
@@ -217,9 +232,11 @@ sends the reader on at the address of each figure page whose declaration has a n
    previews (below).
 4. Write its specification theorem `<name>_spec` in a Lean block of its page's section of
    `TDCSGFigureTheorems.lean`, with the item list written out and the exact facts proved by `rfl`
-   and `decide +kernel` (see `TDCSGFigures.criticalChord_spec`), followed by `figure_links`.
+   and `decide +kernel` (see `TDCSGFigures.criticalChord_spec`), then the theorem `<name>_full`
+   of its whole value (see `TDCSGFigures.criticalChord_full`), followed by
+   `figure_links name name_full`; add the figure to `STANDINGS` in `scripts/check-pages.py`.
 5. Put it in its chapter with `:::figure TDCSGFigures.name (label := "…") (inline := true)
-   (links := TDCSGFigures.name_spec) (alt := "…")`, the caption as the body; the chapter imports
+   (links := TDCSGFigures.name_full) (alt := "…")`, the caption as the body; the chapter imports
    `TDCSGFigureTheorems`.
 
 An animation is a `Plane.MotionPanels` (one panel, or several on one clock) whose keys are drawn
@@ -287,7 +304,8 @@ fails.
 ### Drawing figures in a worktree
 
 The folder `figures/` is a small Lake workspace that builds `TDCSGFigures` and the preview tool
-without Mathlib and Verso, against the PILean package of the main checkout. In a git worktree,
+without Mathlib and Verso, against the PILean package of the main checkout (and LeAnTeX, at the
+revision PILean pins, which Lake fetches into `figures/.lake/packages`). In a git worktree,
 give it its own copy of that package first. On macOS `cp -c` makes an APFS clone: it takes no
 disk space and no time, nothing is downloaded, and builds in the worktree write only into the
 worktree's copy, so several worktrees can build at the same time without sharing a build folder.
@@ -312,13 +330,40 @@ the page `TDCSGFigureTheorems`, which needs Verso, and `lake build TDCSGBlueprin
 ## Dependencies
 
 The repository pins the fork of Verso Blueprint, the forks of Verso and SubVerso it builds on,
-PILean (`pilean`, and its Verso and LeAnTeX adapters `pilean-verso` and `pilean-leantex`, all at
-one PILean commit), Mathlib and their dependencies in `lakefile.toml` and `lake-manifest.json`.
-Verso, SubVerso and PILean are pinned at the commits the fork itself pins; the root requires
-Verso and SubVerso before the fork so that the workspace uses these revisions, `pilean` because
-`TDCSGFigures` imports PILean directly, and Mathlib last so that its revisions of the packages it
-shares with the fork (ProofWidgets, Plausible) win. When moving the fork, move these pins with it,
-one package at a time, and keep Mathlib's shared package revisions.
+PILean (`pilean`) and its Verso adapter (`pilean-verso`, a folder of the same repository, at the
+same commit), Mathlib and their dependencies in `lakefile.toml` and `lake-manifest.json`. LeAnTeX,
+which sets the formulas, comes with PILean and Verso Blueprint, which pin the same revision. Verso
+and SubVerso are at the commits the fork of Verso Blueprint pins; the root requires them before the
+fork so that the workspace uses these revisions, `pilean` because `TDCSGFigures` imports PILean
+directly, and Mathlib last so that its revisions of the packages it shares with the fork
+(ProofWidgets, Plausible) win.
+
+To move the pins, change the `rev` lines of `lakefile.toml` (both PILean lines together) and run
+
+```sh
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update pilean pilean-verso VersoBlueprint verso subverso
+```
+
+with the packages that moved, then check in the diff of `lake-manifest.json` that Mathlib and its
+packages stayed where they were. A site that others read must be built from the pins, whose commits
+are on GitHub.
+
+### Another commit of PILean, without a push
+
+The one place to change is `.lake/package-overrides.json`, whose entries Lake takes in place of
+those of the manifest. `scripts/UsePILean.lean` writes it, from the root of the repository:
+
+```sh
+lean --run scripts/UsePILean.lean ../PILean            # the current commit of a local clone
+lean --run scripts/UsePILean.lean ../PILean REVISION   # a branch, a tag or a commit of it
+lake build TDCSGBlueprint
+lean --run scripts/UsePILean.lean --pinned             # back to the pins
+```
+
+It takes `pilean` and `pilean-verso` from the clone and LeAnTeX at the revision that this commit of
+PILean pins. Lake fetches the commit into `.lake/packages` and builds it there; nothing is built or
+changed in the clone, and changes not committed there are not seen. The file is not tracked and
+belongs to one worktree.
 
 GitHub Actions supplies `verification.json` after its Linux comparator run succeeds. A local
 render remains usable without that file. See the
