@@ -5,6 +5,7 @@ Authors: Eric Vergo, Claude Opus 5.6
 import TDCSGFigures.Data.Early
 import TDCSGFigures.Data.PartTwo
 import TDCSGFigures.Data.Turns
+import TDCSGFigures.Data.Window
 
 /-!
 # The two running examples of the finite half
@@ -27,8 +28,12 @@ too little to draw.
 
 Everything is decided exactly in `ℚ(√5)` and `ℤ[ζ₅]`, with the definitions that the figures draw
 from (`TDCSGFigures.inWindow`, `TDCSGFigures.isGoodLevel`), and the kernel evaluates every
-statement (`decide +kernel`). These definitions are the exact forms, for a rational window centre,
-of `TDCSG.Five.InWindow` and `TDCSG.Five.IsGoodLevel`; that they agree with them is not a theorem.
+statement (`decide +kernel`). The longer searches are evaluated with the window test in integers
+(`TDCSGFigures.windowTest`), which `inWindow_radiusSq` proves equal to `inWindow`.
+
+This library does not import Mathlib. The library `TDCSGExamples` does, and proves there that these
+definitions agree with `TDCSG.Five.InWindow`, `TDCSG.Five.IsGoodLevel`, `TDCSG.Five.centerGraph` and
+`TDCSG.applyWord`, and states the examples in those terms.
 -/
 
 namespace TDCSGFigures.Examples
@@ -37,40 +42,47 @@ open PILean.Exact TDCSGFigures TDCSGFigures.Early
 
 /-! ### Walks in the center graph -/
 
-/-- The neighbours of the label `n` in the center graph at squared radius `r2` and window centre
-`x`: the labels `n + eⱼ` (weight zero) or `n - eⱼ` (weight one) in the window, if `n` is in it. -/
-def neighbours (r2 : QSqrt5) (x : Rat) (n : Label) : List Label :=
-  if inWindow r2 x n then
-    ((List.range 5).map fun j => shift n j (if weight n == 0 then 1 else -1)).filter (inWindow r2 x)
+/-- The neighbours of the label `n` in the graph with the window `win`: the labels `n + eⱼ` (weight
+zero) or `n - eⱼ` (weight one) in the window, if `n` is in it. -/
+def neighboursIn (win : Label → Bool) (n : Label) : List Label :=
+  if win n then
+    ((List.range 5).map fun j => shift n j (if weight n == 0 then 1 else -1)).filter win
   else []
+
+/-- The neighbours of the label `n` in the center graph at squared radius `r2` and window centre
+`x`. -/
+def neighbours (r2 : QSqrt5) (x : Rat) : Label → List Label := neighboursIn (inWindow r2 x)
 
 /-- The members of `ms` that are not in `seen`, each once, in order. -/
 def fresh (seen ms : List Label) : List Label :=
   ms.foldl (fun acc m => if seen.contains m || acc.contains m then acc else acc ++ [m]) []
 
-/-- The layers of a breadth-first search, from the layer `current` on, `previous` being the layer
-before it; `none` if `fuel` layers do not exhaust the search. A neighbour of a label at distance
+/-- The layers of a breadth-first search in the graph with the window `win`, from the layer
+`current` on, `previous` being the layer before it; `none` if `fuel` layers do not exhaust the search. A neighbour of a label at distance
 `d` is at distance `d - 1` or `d + 1`, since an edge changes the weight; so a neighbour that is
 not in the previous layer is new. -/
-def layersFrom (r2 : QSqrt5) (x : Rat) :
+def layersFrom (win : Label → Bool) :
     (fuel : Nat) → (previous current : List Label) → Option (List (List Label))
   | _, _, [] => some []
   | 0, _, _ :: _ => none
   | fuel + 1, previous, current =>
-    (layersFrom r2 x fuel current (fresh previous (current.flatMap (neighbours r2 x)))).map
+    (layersFrom win fuel current (fresh previous (current.flatMap (neighboursIn win)))).map
       (current :: ·)
 
 /-- The labels of the component of `0` in the center graph, by their distance from `0`. -/
 def layers (r2 : QSqrt5) (x : Rat) (fuel : Nat := 64) : Option (List (List Label)) :=
-  layersFrom r2 x fuel [] [zeroLabel]
+  layersFrom (inWindow r2 x) fuel [] [zeroLabel]
 
-/-- The edges of the center graph among `labels`, each as its end `n` of weight zero and the
-index `j` of its other end `n + eⱼ`. -/
-def edges (r2 : QSqrt5) (x : Rat) (labels : List Label) : List (Label × Nat) :=
+/-- The edges among `labels` in the graph with the window `win`, each as its end `n` of weight zero
+and the index `j` of its other end `n + eⱼ`. -/
+def edgesIn (win : Label → Bool) (labels : List Label) : List (Label × Nat) :=
   labels.flatMap fun n =>
-    if weight n == 0 && inWindow r2 x n then
-      ((List.range 5).filter fun j => inWindow r2 x (shift n j 1)).map (n, ·)
+    if weight n == 0 && win n then ((List.range 5).filter fun j => win (shift n j 1)).map (n, ·)
     else []
+
+/-- The edges of the center graph among `labels`. -/
+def edges (r2 : QSqrt5) (x : Rat) (labels : List Label) : List (Label × Nat) :=
+  edgesIn (inWindow r2 x) labels
 
 /-- The edges among `labels` that cross a good level: `n — n + eⱼ` with `nⱼ` a good level. -/
 def goodCrossings (r2 : QSqrt5) (x : Rat) (labels : List Label) : List (Label × Nat) :=
@@ -169,6 +181,13 @@ def radius : Rat := 213 / 100
 /-- `r²`. -/
 def radiusSq : QSqrt5 := rat (radius * radius)
 
+/-- The window test at this radius, in integers. -/
+theorem inWindow_radiusSq (x : Rat) :
+    inWindow radiusSq x = windowTest 45369 10000 x.num x.den := by
+  funext n
+  rw [show radiusSq = rat (((45369 : Int) : Rat) / ((10000 : Int) : Rat)) by decide +kernel]
+  exact inWindow_rat _ (by decide) x n
+
 /-- The radius lies between the least radius `4 - √(15 - 7φ) ≈ 2.083` at which an edge can cross a
 good level (`r² - 8r + 7φ + 1 < 0` and `r < 4`) and the critical radius (`r² < 3 + φ`). -/
 theorem radius_range :
@@ -200,11 +219,13 @@ theorem short_component :
     layers radiusSq shortX = some [[#[0, 0, 0, 0, 0]], [#[1, 0, 0, 0, 0]],
       [#[1, -1, 0, 0, 0], #[1, 0, -1, 0, 0], #[1, 0, 0, -1, 0], #[1, 0, 0, 0, -1]]] ∧
       (component radiusSq shortX).map (·.size) = some 6 := by
+  rw [layers, inWindow_radiusSq]
   decide +kernel
 
 /-- `e₀` is joined to the five other labels, and each of these is a leaf. -/
 theorem short_neighbours :
     shortLabels.map (fun n => (neighbours radiusSq shortX n).length) = [1, 5, 1, 1, 1, 1] := by
+  rw [neighbours, inWindow_radiusSq]
   decide +kernel
 
 /-- Two of the five edges cross a good level: those from `e₀ - e₂` and `e₀ - e₃` to `e₀`. -/
@@ -212,6 +233,7 @@ theorem short_goodCrossings :
     (edges radiusSq shortX shortLabels).length = 5 ∧
       goodCrossings radiusSq shortX shortLabels =
         [(#[1, 0, -1, 0, 0], 2), (#[1, 0, 0, -1, 0], 3)] := by
+  rw [goodCrossings, edges, inWindow_radiusSq]
   decide +kernel
 
 /-- The level `-1` of the coordinate `2` is good: the midpoint of the crossing edge is at
@@ -316,6 +338,51 @@ def longLayers : List (List Label) := (layers radiusSq longX).getD []
 /-- The labels of the long walk. -/
 def longLabels : List Label := longLayers.flatten
 
+/-- The search ends, and these are the labels it finds. The statements below about `longLayers` and
+`longLabels` are evaluated on this list. -/
+theorem long_layers_eq : layers radiusSq longX = some
+    [[#[0, 0, 0, 0, 0]],
+      [#[1, 0, 0, 0, 0], #[0, 1, 0, 0, 0], #[0, 0, 0, 0, 1]],
+      [#[0, 1, -1, 0, 0], #[0, 0, 0, -1, 1]],
+      [#[0, 1, -1, 1, 0], #[0, 0, 1, -1, 1]],
+      [#[-1, 1, -1, 1, 0], #[0, 1, -1, 1, -1], #[-1, 0, 1, -1, 1], #[0, -1, 1, -1, 1]],
+      [#[-1, 2, -1, 1, 0], #[0, 1, -1, 2, -1], #[-1, 0, 1, -1, 2], #[0, -1, 2, -1, 1]],
+      [#[-1, 2, -2, 1, 0], #[0, 1, -2, 2, -1], #[-1, 0, 1, -2, 2], #[0, -1, 2, -2, 1]],
+      [#[-1, 2, -2, 2, 0], #[-1, 2, -2, 1, 1], #[1, 1, -2, 2, -1], #[0, 2, -2, 2, -1],
+        #[-1, 1, 1, -2, 2], #[-1, 0, 2, -2, 2], #[1, -1, 2, -2, 1], #[0, -1, 2, -2, 2]],
+      [#[-1, 2, -3, 2, 0], #[-1, 2, -2, 2, -1], #[-2, 2, -2, 1, 1], #[1, 1, -2, 2, -2],
+        #[0, 2, -3, 2, -1], #[-2, 1, 1, -2, 2], #[-1, -1, 2, -2, 2], #[-1, 0, 2, -3, 2],
+        #[1, -2, 2, -2, 1], #[0, -1, 2, -3, 2]],
+      [#[-1, 3, -3, 2, 0], #[-2, 3, -2, 1, 1], #[1, 1, -2, 3, -2], #[0, 2, -3, 3, -1],
+        #[-2, 1, 1, -2, 3], #[-1, 0, 2, -3, 3], #[1, -2, 3, -2, 1], #[0, -1, 3, -3, 2]],
+      [#[-2, 3, -3, 2, 0], #[-1, 3, -3, 2, -1], #[-2, 3, -3, 1, 1], #[-2, 3, -2, 0, 1],
+        #[1, 1, -3, 3, -2], #[0, 2, -3, 3, -2], #[-2, 1, 0, -2, 3], #[-2, 1, 1, -3, 3],
+        #[-2, 0, 2, -3, 3], #[-1, -1, 2, -3, 3], #[1, -2, 3, -3, 1], #[0, -2, 3, -3, 2]],
+      [#[-2, 4, -3, 2, 0], #[-2, 3, -3, 2, 1], #[-1, 3, -3, 3, -1], #[-2, 3, -2, 0, 2],
+        #[1, 2, -3, 3, -2], #[0, 2, -3, 4, -2], #[-2, 2, 0, -2, 3], #[-2, 1, 2, -3, 3],
+        #[-2, 0, 2, -3, 4], #[-1, -1, 3, -3, 3], #[1, -2, 3, -3, 2], #[0, -2, 4, -3, 2]],
+      [#[-2, 4, -4, 2, 0], #[-1, 3, -4, 3, -1], #[-3, 3, -2, 0, 2], #[0, 2, -4, 4, -2],
+        #[-3, 2, 0, -2, 3], #[-2, 0, 2, -4, 4], #[-1, -1, 3, -4, 3], #[0, -2, 4, -4, 2]],
+      [#[-2, 4, -4, 3, 0], #[-1, 4, -4, 3, -1], #[-3, 4, -2, 0, 2], #[-3, 3, -1, 0, 2],
+        #[0, 3, -4, 4, -2], #[-3, 2, 0, -1, 3], #[-3, 2, 0, -2, 4], #[-2, 0, 3, -4, 4],
+        #[-1, -1, 3, -4, 4], #[0, -2, 4, -4, 3]],
+      [#[-2, 4, -4, 3, -1], #[-4, 4, -2, 0, 2], #[-3, 3, -1, -1, 2], #[-1, 3, -4, 4, -2],
+        #[0, 3, -5, 4, -2], #[0, 3, -4, 4, -3], #[-3, 2, -1, -1, 3], #[-4, 2, 0, -2, 4],
+        #[-2, -1, 3, -4, 4], #[-1, -2, 4, -4, 3], #[0, -3, 4, -4, 3], #[0, -2, 4, -5, 3]],
+      [#[-4, 4, -2, 0, 3], #[-3, 3, -1, -1, 3], #[-4, 3, 0, -2, 4]],
+      [#[-4, 4, -3, 0, 3], #[-4, 4, -2, -1, 3], #[-4, 3, -1, -1, 3], #[-4, 3, -1, -2, 4],
+        #[-4, 3, 0, -3, 4]],
+      [#[-4, 5, -3, 0, 3], #[-4, 4, -1, -1, 3], #[-4, 4, -2, -1, 4], #[-4, 3, -1, -1, 4],
+        #[-4, 4, -1, -2, 4], #[-4, 3, 0, -3, 5]],
+      [#[-5, 5, -3, 0, 3], #[-5, 4, -2, -1, 4], #[-5, 4, -1, -2, 4], #[-5, 3, 0, -3, 5]],
+      [#[-5, 5, -3, 0, 4], #[-5, 5, -2, -1, 4], #[-5, 4, -1, -2, 5], #[-5, 4, 0, -3, 5]],
+      [#[-5, 5, -3, -1, 4], #[-6, 5, -2, -1, 4], #[-6, 4, -1, -2, 5], #[-5, 4, -1, -3, 5]],
+      [#[-6, 5, -2, -1, 5], #[-6, 5, -1, -2, 5]],
+      [#[-6, 5, -2, -2, 5]],
+      [#[-6, 6, -2, -2, 5], #[-6, 5, -2, -2, 6]]] := by
+  rw [layers, inWindow_radiusSq]
+  decide +kernel
+
 /-- A shortest path from `0` to the leaf `(0, 3, -5, 4, -2)`. -/
 def longPath : List Label := [#[0, 0, 0, 0, 0], #[0, 1, 0, 0, 0], #[0, 1, -1, 0, 0],
   #[0, 1, -1, 1, 0], #[0, 1, -1, 1, -1], #[0, 1, -1, 2, -1], #[0, 1, -2, 2, -1],
@@ -330,6 +397,7 @@ distance `24`. -/
 theorem long_layers :
     (layers radiusSq longX).map (·.map List.length) =
       some [1, 3, 2, 2, 4, 4, 4, 8, 10, 8, 12, 12, 8, 10, 12, 3, 5, 6, 4, 4, 4, 2, 1, 2] := by
+  rw [long_layers_eq]
   decide +kernel
 
 /-- The component of `0` has 131 labels, 67 left centers and 64 right centers, and 144 edges. -/
@@ -337,6 +405,7 @@ theorem long_component :
     longLabels.length = 131 ∧ (longLabels.filter (weight · == 0)).length = 67 ∧
       (longLabels.filter (weight · == 1)).length = 64 ∧
       (edges radiusSq longX longLabels).length = 144 := by
+  rw [edges, inWindow_radiusSq, longLabels, longLayers, long_layers_eq]
   decide +kernel
 
 /-- The least and the greatest value of each coordinate on the component. -/
@@ -344,6 +413,7 @@ theorem long_extent :
     (List.range 5).map (fun j => longLabels.foldl
       (fun (lo, hi) n => (min lo (n.getD j 0), max hi (n.getD j 0))) ((0, 0) : Int × Int)) =
       [(-6, 1), (-3, 6), (-5, 4), (-5, 4), (-3, 6)] := by
+  rw [longLabels, longLayers, long_layers_eq]
   decide +kernel
 
 /-- Exactly two of the 144 edges cross a good level: the level `-5` of the coordinates `2`
@@ -351,6 +421,7 @@ and `3`. -/
 theorem long_goodCrossings :
     goodCrossings radiusSq longX longLabels =
       [(#[0, 3, -5, 4, -2], 2), (#[0, -2, 4, -5, 3], 3)] := by
+  rw [goodCrossings, edges, inWindow_radiusSq, longLabels, longLayers, long_layers_eq]
   decide +kernel
 
 /-- `longPath` is a path of the center graph from `0` to the leaf, and the leaf is 14 steps
@@ -360,12 +431,14 @@ theorem long_path :
       (longPath.zip longPath.tail).all
         (fun (n, m) => (neighbours radiusSq longX n).contains m) = true ∧
       longLayers.findIdx? (·.contains longLeaf) = some 14 := by
+  rw [neighbours, inWindow_radiusSq, longLayers, long_layers_eq]
   decide +kernel
 
 /-- The only neighbour of the leaf is `(0, 3, -4, 4, -2)`, which has four. -/
 theorem long_leaf :
     neighbours radiusSq longX longLeaf = [#[0, 3, -4, 4, -2]] ∧
       (neighbours radiusSq longX #[0, 3, -4, 4, -2]).length = 4 := by
+  rw [neighbours, inWindow_radiusSq]
   decide +kernel
 
 /-- The level `-5` of the coordinate `2` is good: the midpoint of the crossing edge is at
