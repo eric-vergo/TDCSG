@@ -80,7 +80,7 @@ right. And $`\zeta^5=1`.
 
 A step from a left center to a right one goes forward along an arrow; a step from right to left goes backward.
 
-:::figure TDCSGFigures.Lift.unitSteps (label := "unit-steps") (inline := true) (links := TDCSGFigures.Lift.unitSteps_spec) (alt := "A circular window about x = 1/2 and five unit steps from the point 0. The steps to 1, zeta and zeta to the fourth end inside the window as filled markers; the steps to zeta squared and zeta cubed are dashed and end outside it as open rings.")
+:::figure TDCSGFigures.Lift.unitSteps (label := "unit-steps") (inline := true) (links := TDCSGFigures.Lift.unitSteps_full) (alt := "A circular window about x = 1/2 and five unit steps from the point 0. The steps to 1, zeta and zeta to the fourth end inside the window as filled markers; the steps to zeta squared and zeta cubed are dashed and end outside it as open rings.")
 The five arrows from a left center at $`0`, with the window (shaded) about $`x=1/2` (the
 cross) at $`r=1.95`. The labels $`e_j` come next. The steps to $`1`, $`\zeta` and
 $`\zeta^4` end in the window (solid); those to $`\zeta^2` and $`\zeta^3` end outside (dashed). The

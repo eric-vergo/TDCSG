@@ -141,7 +141,7 @@ number := false
 For eighths the point to follow, called $`p^*`, lies on the rim of the left disk at the radius of the
 table. A chord goes straight up from it.
 
-:::figure TDCSGFigures.orderEight (label := "order-eight") (inline := true) (links := TDCSGFigures.orderEight_spec) (alt := "Order eight: two closed disks about minus one and one, a critical point p-star on the left circle at the bottom of the lens, a vertical chord through it, and two orbit points q0 and q1 above it on the chord.")
+:::figure TDCSGFigures.orderEight (label := "order-eight") (inline := true) (links := TDCSGFigures.orderEight_full) (alt := "Order eight: two closed disks about minus one and one, a critical point p-star on the left circle at the bottom of the lens, a vertical chord through it, and two orbit points q0 and q1 above it on the chord.")
 Order 8, at the radius $`r_8=\sqrt{10-5\sqrt2}`: the two closed disks, their lens, and
 the critical point $`p^*=1-2\zeta+\zeta^2-\zeta^3\approx0.293-1.121i`, $`\zeta=\exp(2\pi i/8)`, on
 the left circle. On the vertical chord through $`p^*` lie the points
@@ -159,7 +159,7 @@ For twelfths, four pieces are enough. The chord leaves $`p^*` at a slant, in the
 $`V=-1-\frac{\sqrt3}2+\frac i2`. The segment is $`14\sqrt3-24\approx0.249` times as long as $`V`, and
 the turn is $`\sqrt3/3\approx0.577` of the circle, irrational too.
 
-:::figure TDCSGFigures.orderTwelve (label := "order-twelve") (inline := true) (links := TDCSGFigures.orderTwelve_spec) (alt := "Order twelve: two closed disks about minus one and one, a critical point p-star on the left circle at the lower right of the lens, the chord through it, and the orbit point q0 next to it on the chord.")
+:::figure TDCSGFigures.orderTwelve (label := "order-twelve") (inline := true) (links := TDCSGFigures.orderTwelve_full) (alt := "Order twelve: two closed disks about minus one and one, a critical point p-star on the left circle at the lower right of the lens, the chord through it, and the orbit point q0 next to it on the chord.")
 Order 12, at the radius $`r_{12}=\sqrt{40-22\sqrt3}`: the two closed disks, their lens, and the
 critical point $`p^*=-2\zeta+4\zeta^2-3\zeta^3\approx0.268-0.536i`,
 $`\zeta=\exp(2\pi i/12)`, on the left circle. On the chord through $`p^*`, in
@@ -308,7 +308,7 @@ As for fifths, we follow the center $`0` of the overlap, and three words are eno
 order 5 lay in both disks, and this one sticks out of each at one end. Still, every letter
 finds the whole piece in its own disk.
 
-:::figure TDCSGFigures.orderTen (label := "order-ten") (inline := true) (links := TDCSGFigures.orderTen_spec) (alt := "Order ten: two closed disks about minus one and one and a chord through zero from minus W on the right circle to W on the left circle, cut into three pieces numbered 1, 2, 3; the three words are written below.")
+:::figure TDCSGFigures.orderTen (label := "order-ten") (inline := true) (links := TDCSGFigures.orderTen_full) (alt := "Order ten: two closed disks about minus one and one and a chord through zero from minus W on the right circle to W on the left circle, cut into three pieces numbered 1, 2, 3; the three words are written below.")
 Order 10, at the radius $`r_{10}=\sqrt{4-\varphi}`: the two closed disks, their lens, and the
 chord through $`0` from $`-W` on the right circle to $`W=\sqrt5\,u` on the left
 circle, $`u=\exp(4\pi i/5)`. The cuts $`-\varphi^{-1}u` and $`u` divide it into the pieces 1, 2 and 3,

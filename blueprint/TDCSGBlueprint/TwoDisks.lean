@@ -36,7 +36,7 @@ Turn the left disk clockwise by a fifth of a full turn. Every point inside it or
 carried along; every other point stays. Call this move $`a`. The move $`b` does the same with the
 right disk.
 
-:::figure TDCSGFigures.generatorStep (label := "generator-step") (links := TDCSGFigures.generatorStep_spec) (alt := "Two overlapping closed disks of radius 1.5 centered at minus one and one, with their lens. The left disk turns 72 degrees clockwise, carrying the points inside it; the points just outside stay. An arc shows the turn of the origin to a of zero.")
+:::figure TDCSGFigures.generatorStep (label := "generator-step") (links := TDCSGFigures.generatorStep_full) (alt := "Two overlapping closed disks of radius 1.5 centered at minus one and one, with their lens. The left disk turns 72 degrees clockwise, carrying the points inside it; the points just outside stay. An arc shows the turn of the origin to a of zero.")
 The move $`a` at radius $`1.5`. The point $`0` turns by $`72^\circ` about $`-1`, along the
 dashed arc, to $`a(0)=-1+\zeta^4`, where $`\zeta=e^{2\pi i/5}`.
 :::

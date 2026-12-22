@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra
 import VersoBlueprint.PreviewManifest
 import PILeanVerso
 import TDCSGBlueprint
+import TDCSGBlueprint.Figures
 
 open Verso Doc Verso.Genre.Manual
 
@@ -50,7 +51,7 @@ def main (args : List String) : IO UInt32 := do
     (".lake/packages/verso/static-web/search/licenses.md", "search-notices.txt"),
     (".lake/packages/leantex/fonts/newcomputermodern/License.txt", "NewCM-license.txt"),
     (".lake/packages/leantex/fonts/LPPL-1.3c.txt", "LPPL-1.3c.txt")]
-  let code ← PILeanVerso.withFigures (%doc TDCSGBlueprint) site_figures% args
+  let code ← PILeanVerso.withFigures (%doc TDCSGBlueprint) TDCSGBlueprint.figureTable args
     (options := { leanLinks := .site, repo := some "https://github.com/eric-vergo/TDCSG" })
     fun doc args =>
       Informal.PreviewManifest.blueprintMainWithPreviewData doc args

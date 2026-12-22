@@ -58,7 +58,7 @@ $$`E=\zeta-\zeta^2\approx1.118+0.363\,i.`
 We call it the _chord_. At the radius $`R` it just fits inside both disks: $`E` lies on the rim of
 the left disk and $`-E` on the rim of the right one, and the rest lies inside both.
 
-:::figure TDCSGFigures.criticalChord (label := "critical-chord") (inline := true) (links := TDCSGFigures.criticalChord_spec) (alt := "Two overlapping disks about minus one and one. The chord from minus E on the right circle to E on the left circle passes through zero in three colored pieces.")
+:::figure TDCSGFigures.criticalChord (label := "critical-chord") (inline := true) (links := TDCSGFigures.criticalChord_full) (alt := "Two overlapping disks about minus one and one. The chord from minus E on the right circle to E on the left circle passes through zero in three colored pieces.")
 The two disks at the critical radius $`R=\sqrt{3+\varphi}` and the lens they share. The chord from
 $`-E` to $`E` is drawn in three pieces, numbered 1, 2 and 3. The circles cross at
 $`\pm(\zeta-\zeta^4)`.
@@ -291,7 +291,7 @@ Now look only at the ruler. Pieces 1 and 2 both slide to the right by
 $`2\varphi-2\approx1.236`. Piece 3 slides to the left by $`4-2\varphi\approx0.764` and fills the gap
 they left. Together they cover the chord again, in the order 3, 1, 2.
 
-:::figure TDCSGFigures.exchangedIntervals (label := "exchanged-intervals") (links := TDCSGFigures.exchangedIntervals_spec) (alt := "The pieces read 1, 2, 3 in the top row and 3, 1, 2 in the bottom row, on the same interval.")
+:::figure TDCSGFigures.exchangedIntervals (label := "exchanged-intervals") (links := TDCSGFigures.exchangedIntervals_full) (alt := "The pieces read 1, 2, 3 in the top row and 3, 1, 2 in the bottom row, on the same interval.")
 The ruler from $`-1` to $`1` before the words are applied (top row) and after (bottom row).
 :::
 
@@ -348,7 +348,7 @@ irrational. So $`k=l`. The points $`t_kE` are therefore distinct, since $`E\ne0`
 zero is infinite. {bpref "infinite_of_orbit"}[An infinite orbit] forces an infinite group.
 :::
 
-:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_spec) (alt := "A point hops down 25 rows, each hop moving it along the ruler from minus one to one.")
+:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_full) (alt := "A point hops down 25 rows, each hop moving it along the ruler from minus one to one.")
 The places $`t_0,t_1,\ldots,t_{24}` of the point $`0` on the ruler, one row per return $`k` from the
 top. The bands mark the three pieces. Each point has the color of its band, whose word is applied
 next. The end $`t=-1` (filled) belongs to the range and the end $`t=1` (open ring) does not.
@@ -414,7 +414,7 @@ Word 2, $`ababb`, moves piece 2 by $`(2\varphi-2)E`.
 Word 3, $`abab^{-1}a^{-1}b^{-1}`, moves piece 3 by $`(2\varphi-4)E`, to the left end of the chord.
 :::
 
-:::figure TDCSGFigures.chordPieces (label := "chord-pieces") (inline := true) (links := TDCSGFigures.chordPieces_spec) (alt := "The chord in the lens of the two disks, cut into three numbered pieces; the three words are written below.")
+:::figure TDCSGFigures.chordPieces (label := "chord-pieces") (inline := true) (links := TDCSGFigures.chordPieces_full) (alt := "The chord in the lens of the two disks, cut into three numbered pieces; the three words are written below.")
 All three pieces, with the word that moves each, at the radius $`R`.
 :::
 

@@ -208,9 +208,9 @@ chord, the lens or the other circle at the narrow width. -/
 def wordOver (i : Nat) : Array Item :=
   #[Plane.Exact.point leftCentre |>.role leftRole |>.named "the center −1",
     Plane.Exact.point rightCentre |>.role rightRole |>.named "the center 1",
-    Plane.Exact.label "a, a⁻¹: about −1" ((-3 / 2 : Rat), (-23 / 10 : Rat)) |>.role leftRole,
-    Plane.Exact.label "b, b⁻¹: about +1" ((3 / 2 : Rat), (-23 / 10 : Rat)) |>.role rightRole,
-    Plane.Exact.label s!"word {i}: {wordText i}" ((0 : Rat), (-14 / 5 : Rat))
+    Plane.Exact.label "a, a⁻¹: about −1" ((-3 / 2 : Rat), (-12 / 5 : Rat)) |>.role leftRole,
+    Plane.Exact.label "b, b⁻¹: about +1" ((3 / 2 : Rat), (-12 / 5 : Rat)) |>.role rightRole,
+    Plane.Exact.label s!"word {i}: {wordText i}" ((0 : Rat), (-29 / 10 : Rat))
       |>.role (pieceRole i) |>.declRef (wordDecl i)]
 
 /-- The caption of key `k` of word `i`, without a counter (a page numbers the keys itself): the

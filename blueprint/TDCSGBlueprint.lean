@@ -64,7 +64,7 @@ $`\sqrt{3+\varphi}\approx2.149`, and there the group is already infinite. Proved
 in which a computer checks every step of a proof: `TDCSG.CriticalRadius.finite_GG_five_iff`,
 `TDCSG.CriticalRadius.criticalRadius_five`.
 
-:::figure TDCSGFigures.radiusLineInfinite (label := "radius-line-infinite") (inline := true) (links := TDCSGFigures.radiusLineInfinite_spec) (alt := "A line of radii with R marked between 2 and 3. Above it, the finite half ends in an open ring at R; below it, the thick infinite half starts with a filled dot at R.")
+:::figure TDCSGFigures.radiusLineInfinite (label := "radius-line-infinite") (inline := true) (links := TDCSGFigures.radiusLineInfinite_full) (alt := "A line of radii with R marked between 2 and 3. Above it, the finite half ends in an open ring at R; below it, the thick infinite half starts with a filled dot at R.")
 With $`R=\sqrt{3+\varphi}`, the group $`GG_5(r)` is finite for $`r<R` (above; the open ring leaves
 $`R` out) and infinite for $`r\ge R` (below, thick; the filled dot includes $`R`).
 :::

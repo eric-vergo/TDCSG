@@ -109,7 +109,7 @@ A turned disk tears the plane along its
 rim, so the extension is not even continuous. The only common home for the extensions of all
 the balls is the group of all permutations of $`X`.
 
-:::figure TDCSGFigures.extensionJump (label := "extension-jump") (links := TDCSGFigures.extensionJump_spec) (alt := "A closed disk B of radius 10 about c and a bar from 8 to 12 across its boundary circle, with p = 9 inside and q = 11 outside. The disk turns 72 degrees clockwise: the part of the bar inside B, with p, swings away; the part outside, with q, stays. Then the turn is drawn as an arc from p to its image, about 11.9 from q.")
+:::figure TDCSGFigures.extensionJump (label := "extension-jump") (links := TDCSGFigures.extensionJump_full) (alt := "A closed disk B of radius 10 about c and a bar from 8 to 12 across its boundary circle, with p = 9 inside and q = 11 outside. The disk turns 72 degrees clockwise: the part of the bar inside B, with p, swings away; the part outside, with q, stays. Then the turn is drawn as an arc from p to its image, about 11.9 from q.")
 A closed disk $`B` of radius 10 about $`c=0`, turned clockwise through $`72^\circ` and extended by
 the identity. The bar from 8 to 12 is torn at the rim: the part in $`B`, with $`p=9`, turns, and the
 part outside, with $`q=11`, stays. With $`\zeta=e^{2\pi i/5}` the image is $`\hat h(p)=9\zeta^4`.
@@ -223,7 +223,7 @@ Take two disjoint disks, each turned by fifths. Each has five positions, so the 
 $`5\cdot5=25` elements, and a pair of points, one in each disk and neither at a center, has 25
 positions.
 
-:::figure TDCSGFigures.disjointDisks (label := "disjoint-disks") (links := TDCSGFigures.disjointDisks_spec) (alt := "Two small copies of two disjoint closed disks, of radius 4/5 about minus one and 7/10 about one, each with a point in each disk. In the left copy the left point turns 72 degrees clockwise about minus one, then the right point about one; in the right copy the same two turns happen in the other order. Both copies end in the same picture, which gives way to the full-size figure with the arcs of the two turns.")
+:::figure TDCSGFigures.disjointDisks (label := "disjoint-disks") (links := TDCSGFigures.disjointDisks_full) (alt := "Two small copies of two disjoint closed disks, of radius 4/5 about minus one and 7/10 about one, each with a point in each disk. In the left copy the left point turns 72 degrees clockwise about minus one, then the right point about one; in the right copy the same two turns happen in the other order. Both copies end in the same picture, which gives way to the full-size figure with the arcs of the two turns.")
 Two disjoint closed disks, $`B_1` of radius $`4/5` about $`-1` and $`B_2` of radius $`7/10` about
 $`1`. Both turns are clockwise through $`72^\circ`. The turn $`a` moves the point $`x` of $`B_1` to
 $`a(x)` and fixes the point $`y` of $`B_2`; the turn $`b` moves $`y` to $`b(y)` and fixes $`x`. On

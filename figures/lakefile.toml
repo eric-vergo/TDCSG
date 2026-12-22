@@ -1,6 +1,6 @@
 # A small Lake workspace that builds and renders the figures library `TDCSGFigures` alone, without
-# Mathlib and Verso: it needs only PILean (from the main checkout's package folder) and the orbit
-# engine `TDCSGCompute`. See `blueprint/README.md`, "Drawing figures in a worktree".
+# Mathlib and Verso: it uses PILean from the parent workspace, its LeAnTeX dependency and
+# the orbit engine `TDCSGCompute`. See `blueprint/README.md`, "Drawing figures in a worktree".
 name = "tdcsg-figures"
 defaultTargets = ["TDCSGFigures"]
 

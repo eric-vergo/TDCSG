@@ -12,10 +12,13 @@ the `pilean` package): `pilean-verify` (the folder agrees with its manifest), th
 records, a moving picture element for element), the markup check (nothing active in a figure,
 nothing at all in an animation), the figures' pages against the manifest (with an animation's
 words, its table of steps, its stills and exactly the files of a motion), and a fresh render
-compared with the folder (`--check-figures`, through the site's generator). Every animation must
+compared with the folder (`--check-figures`, through the site's generator). Every link to a
+revision of a dependency names the commit `lake-manifest.json` pins, and the credits link Verso
+Blueprint's sources at it; `--self-test` checks that rule on known links alone (it also runs before
+every check of a site). Every animation must
 be recorded as checked strictly (`checks` `fail`, `errorsLeft` 0) and with a narrow rendition
-(except those of `NO_NARROW`); an animation linked to a theorem keeps it (`LINKED_MOTIONS`), every
-other one is an illustration. A link written as a
+(except those of `NO_NARROW`). Every figure has the standing and the theorem of `STANDINGS`; a
+figure not named there is an illustration. A link written as a
 fragment alone (`#…`) must name an element of the page it leads to under the page's `base`, except
 `#bp-motion`, the animations switch that Verso Blueprint's script puts in the menu.
 With `--release` it also checks the hosted verification record, the source links at the verified
@@ -29,7 +32,106 @@ import subprocess
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
+import tempfile
 from urllib.parse import unquote, urljoin, urlsplit
+
+# Links to the dependencies. A link from the site to a revision of a Git dependency on GitHub
+# (`…/tree/<commit>`, `…/blob/<commit>/…`, `…/commit/<commit>`, `…/commits/<commit>`,
+# `…/archive/<commit>.zip` and the like, or a file on raw.githubusercontent.com) must name the
+# commit that `lake-manifest.json` pins, so that it shows the sources, license headers included,
+# that the site is built with.
+REVISION_FORMS = ("blob", "tree", "raw", "blame", "commit", "commits", "archive")
+
+
+def pinned_dependencies(manifest):
+    """The Git dependencies on GitHub that `manifest` (a parsed `lake-manifest.json`) pins: their
+    repositories (`owner/name` in lower case, without `.git`) with the pinned commits."""
+    pinned = {}
+    for package in manifest["packages"]:
+        match = re.fullmatch(r"https://github\.com/([^/]+)/([^/]+?)(\.git)?/?",
+                             package.get("url") or "", re.I)
+        if match:
+            repo = f"{match.group(1)}/{match.group(2)}".lower()
+            pinned.setdefault(repo, set()).add(package["rev"])
+    return pinned
+
+
+def dependency_revision(href, pinned):
+    """`(repository, revision)` for a link to a revision of a repository of `pinned`, else
+    `None`. Host and repository are compared without regard to case, a trailing `.git` and empty
+    path segments (`//`) are ignored, and an archive's revision is its file name without the
+    extension."""
+    url = urlsplit(href)
+    host = (url.hostname or "").lower()
+    parts = [part for part in unquote(url.path).split("/") if part]
+    if host in ("github.com", "www.github.com"):
+        if len(parts) < 4 or parts[2].lower() not in REVISION_FORMS:
+            return None
+        rev = parts[3]
+        if parts[2].lower() == "archive":
+            rev = re.sub(r"\.(zip|tar\.gz)$", "", rev)
+    elif host == "raw.githubusercontent.com":
+        if len(parts) < 3:
+            return None
+        rev = parts[2]
+    else:
+        return None
+    name = parts[1][:-4] if parts[1].lower().endswith(".git") else parts[1]
+    repo = f"{parts[0]}/{name}".lower()
+    return (repo, rev) if repo in pinned else None
+
+
+def unpinned_dependency_links(links, pinned):
+    """The links of `links` (pairs of page and address) to a revision of a dependency of `pinned`
+    other than a pinned commit, as messages."""
+    failures = []
+    for page, href in sorted(links):
+        found = dependency_revision(href, pinned)
+        if found and found[1] not in pinned[found[0]]:
+            failures.append(f"{page}: {href} names {found[1]}, "
+                            f"not the pinned {', '.join(sorted(pinned[found[0]]))}")
+    return failures
+
+
+def check_dependency_rule():
+    """The link rule on known links: every one of `bad` is reported, none of `good`."""
+    pin, old, other = "11afe5e30105914a412551f4e0c042710345c459", \
+        "02159cd8cb5b69babf94817cdeabb93064d6f0e1", "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+    pinned = pinned_dependencies({"packages": [
+        {"name": "VersoBlueprint", "url": "https://github.com/eric-vergo/verso-blueprint.git",
+         "rev": pin, "inputRev": old},
+        {"name": "pilean", "url": "https://github.com/eric-vergo/PILean", "rev": other},
+        {"name": "local", "type": "path", "dir": "local"}]})
+    assert pinned == {"eric-vergo/verso-blueprint": {pin}, "eric-vergo/pilean": {other}}, pinned
+    vb = "https://github.com/eric-vergo/verso-blueprint"
+    bad = [f"{vb}/tree/{old}", f"{vb}/blob/{old}/LICENSE", f"{vb}/commit/{old}",
+           f"{vb}/commits/{old}", f"{vb}/archive/{old}.zip", f"{vb}/tree/main",
+           f"{vb}/tree/{pin[:7]}",
+           f"https://github.com/Eric-Vergo/Verso-Blueprint/tree/{old}",
+           f"https://GitHub.com/eric-vergo/verso-blueprint/tree/{old}",
+           f"https://github.com/eric-vergo/verso-blueprint.git/tree/{old}",
+           f"https://github.com//eric-vergo/verso-blueprint/tree/{old}",
+           f"https://github.com/eric-vergo//verso-blueprint/tree/{old}",
+           f"https://raw.githubusercontent.com/eric-vergo/verso-blueprint/{old}/LICENSE",
+           f"https://github.com/eric-vergo/PILean/tree/{pin}",
+           f"https://github.com/eric-vergo/pilean/blob/{pin}/README.md"]
+    good = [f"{vb}/tree/{pin}", f"{vb}/commit/{pin}", f"{vb}/blob/{pin}/src/Main.lean#L3",
+            f"{vb}/archive/{pin}.tar.gz", f"{vb}.git/tree/{pin}", f"{vb}", f"{vb}/issues",
+            f"https://raw.githubusercontent.com/eric-vergo/verso-blueprint/{pin}/LICENSE",
+            f"https://github.com/eric-vergo/PILean/tree/{other}/verso",
+            f"https://github.com/eric-vergo/TDCSG/tree/{old}",
+            f"https://github.com/leanprover/verso/tree/{old}",
+            f"https://example.com/a/b/tree/{old}"]
+    for href in bad:
+        assert unpinned_dependency_links([("page", href)], pinned), f"not reported: {href}"
+    for href in good:
+        assert not unpinned_dependency_links([("page", href)], pinned), f"reported: {href}"
+
+
+check_dependency_rule()
+if sys.argv[1:] == ["--self-test"]:
+    print("the rule for links to dependencies holds on its known links")
+    sys.exit(0)
 
 site = Path(sys.argv[1]).resolve()
 repo_root = Path(__file__).resolve().parent.parent
@@ -52,6 +154,9 @@ proof_declarations = set()
 attached_to_proof = set()
 source_links = set()
 repository_links = set()
+manifest = json.loads((repo_root / "lake-manifest.json").read_text())
+pinned = pinned_dependencies(manifest)
+github_links = set()
 verification_urls = set()
 pages = list(site.rglob("index.html"))
 assert site / "index.html" in pages
@@ -220,6 +325,7 @@ class Resources(HTMLParser):
                 owner_repo = "/".join(url.path.split("/")[1:3]).lower()
                 if owner_repo == repository.lower():
                     repository_links.add((page.relative_to(site).as_posix(), url.geturl()))
+                github_links.add((page.relative_to(site).as_posix(), url.geturl()))
             if url.scheme not in ("http", "https") or url.hostname != "eric-vergo.github.io":
                 continue
             assert url.path.startswith(prefix), (page, value, url.path)
@@ -313,6 +419,19 @@ for link_page, target, fragment in same_page_links:
         dead.append(f"{link_page.relative_to(site)}: #{fragment} in {target.relative_to(site)}")
 assert not dead, f"links to places that do not exist: {sorted(set(dead))[:10]}"
 
+unpinned = unpinned_dependency_links(github_links, pinned)
+assert not unpinned, "links to a dependency at a revision other than the pinned one:\n" + \
+    "\n".join(unpinned)
+dependency_links = [link for link in github_links if dependency_revision(link[1], pinned)]
+# The credits of the Verification chapter link to Verso Blueprint's sources at the pinned commit.
+blueprint = next(p for p in manifest["packages"] if p["name"] == "VersoBlueprint")
+blueprint_tree = re.sub(r"\.git$", "", blueprint["url"]) + "/tree/" + blueprint["rev"]
+credits = (site / "Verification/Software-and-typeface-credits/index.html").read_text()
+assert re.findall(r'<a href="([^"]*)">Blueprint source</a>', credits) == [blueprint_tree], \
+    f"the credits do not link the Blueprint source at {blueprint_tree}"
+print(f"links to dependencies: {len(dependency_links)}, all at the pinned revisions, "
+      f"the Blueprint source among them")
+
 missing = proof_declarations - linked_declarations - attached_to_proof
 assert not missing, f"declarations of a proof listed nowhere: {sorted(missing)}"
 
@@ -322,45 +441,42 @@ assert not other_images, f"images outside PILean figures: {other_images}"
 
 # The figures drawn by PILean, against the manifest of the files the site build rendered.
 pilean_manifest = json.loads((pilean_dir / "manifest.json").read_text())
-assert pilean_manifest["format"] == "pilean-manifest-4", pilean_manifest["format"]
+assert pilean_manifest["format"] == "pilean-manifest-9", pilean_manifest["format"]
 manifest_decls = {entry["decl"] for entry in pilean_manifest["files"]}
 assert manifest_decls, "the PILean manifest lists no figure"
 
 
+# The standing and the theorem of every figure that is not an illustration: PILean accepted the
+# theorem as one that states the figure's whole value.
+STANDINGS = {f"TDCSGFigures.{name}": ("linked", [f"TDCSGFigures.{name}_full"]) for name in [
+    "Confinement.componentOfZero", "Lens.lensEstimate", "Lens.lensRadius", "Levels.levelPhases",
+    "Levels.terminalCrossing", "Levels.terminalZoom", "Lift.unitSteps", "chordOrbit", "chordPieces",
+    "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
+    "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
+    "radiusLineInfinite", "radiusThreshold"]}
+
+assert set(STANDINGS) <= manifest_decls, \
+    f"figures named here but not in the site: {sorted(set(STANDINGS) - manifest_decls)}"
+for entry in pilean_manifest["files"]:
+    standing = entry.get("standing"), entry.get("theorems", [])
+    assert standing == STANDINGS.get(entry["decl"], ("illustration", [])), entry
+
 # Every animation is checked strictly and has one caption per key (that its files are exactly
-# those of a motion is PILean's page check, below). An animation linked to a theorem keeps it
-# (`LINKED_MOTIONS`); every other animation is an illustration.
-# Every animation has its narrow rendition except those of `NO_NARROW`, whose picture is scaled
-# down as a whole on a small screen.
-LINKED_MOTIONS = {
-    "TDCSGFigures.generatorStep": "TDCSGFigures.generatorStep_spec",
-    "TDCSGFigures.extensionJump": "TDCSGFigures.extensionJump_spec",
-    "TDCSGFigures.disjointDisks": "TDCSGFigures.disjointDisks_spec",
-    "TDCSGFigures.exchangedIntervals": "TDCSGFigures.exchangedIntervals_spec",
-    "TDCSGFigures.chordOrbit": "TDCSGFigures.chordOrbit_spec",
-    "TDCSGFigures.Lens.lensRadius": "TDCSGFigures.Lens.lensRadius_spec",
-    "TDCSGFigures.Levels.terminalCrossing": "TDCSGFigures.Levels.terminalCrossing_spec",
-    "TDCSGFigures.Confinement.componentOfZero": "TDCSGFigures.Confinement.componentOfZero_spec",
-}
+# those of a motion is PILean's page check, below), and has its narrow rendition except those of
+# `NO_NARROW`, whose picture is scaled down as a whole on a small screen.
 NO_NARROW = {"TDCSGFigures.Confinement.walkToLeaf", "TDCSGFigures.orbitRadius"}
 motions = {}
 for entry in pilean_manifest["files"]:
     if entry.get("kind") == "motion":
         motions.setdefault(entry["decl"], []).append(entry)
-assert set(LINKED_MOTIONS) | NO_NARROW <= set(motions), \
-    f"animations named here but not in the site: {sorted(set(LINKED_MOTIONS) | NO_NARROW)}"
+assert NO_NARROW <= set(motions), \
+    f"animations named here but not in the site: {sorted(NO_NARROW - set(motions))}"
 for decl, entries in sorted(motions.items()):
     first = entries[0]
     assert all(e.get("checks") == "fail" and e.get("errorsLeft") == 0 for e in entries), \
         f"{decl}: an animation not checked strictly: {first}"
     assert all(e.get("narrow") is (decl not in NO_NARROW) for e in entries), \
         f"{decl}: a narrow rendition where none is expected, or none where one is: {first}"
-    if decl in LINKED_MOTIONS:
-        assert all(e.get("standing") == "linked" and e.get("theorems") == [LINKED_MOTIONS[decl]]
-                   for e in entries), f"{decl}: must keep its linked theorem: {first}"
-    else:
-        assert all(e.get("standing") == "illustration" for e in entries), \
-            f"{decl}: an animation must be an illustration"
     assert first["captions"] == first["keys"], f"{decl}: one caption per key"
 shown = [fig["decl"] for _, fig in pilean_figures]
 assert set(shown) == manifest_decls, \
@@ -409,7 +525,12 @@ out = run("the markup check", ["python3", "-I", str(pilean_tests / "markup_check
                                 "--min", str(len(pilean_figures))])
 match = re.search(r"(\d+) motions with nothing active", out)
 assert match and int(match.group(1)) >= len(motions), out
-run("the figures' pages", ["python3", "-I", str(pilean_tests / "page_check.py"), str(site)])
+with tempfile.TemporaryDirectory() as scratch:
+    words = Path(scratch) / "words.json"
+    words.write_text(run("the words of the standings",
+                         ["lake", "exe", "pilean-info", "--standing-words"]))
+    run("the figures' pages", ["python3", "-I", str(pilean_tests / "page_check.py"), str(site),
+                               "--words", str(words)])
 out = run("the fresh render (--check-figures)",
           ["lake", "lean", "BlueprintMain.lean", "--", "--run", "BlueprintMain.lean",
            "--check-figures", str(pilean_dir)])
@@ -457,29 +578,11 @@ assert not bare_references, "a figure's caption refers without words:\n" + \
     "\n".join(bare_references)
 
 # The code of a figure's own page is Lean, not the source of the document around it: no block of
-# code starts or ends with a fence. PILean's page writer at the revision below shows, for a theorem
-# declared in a code block of a document (the page of the figures' theorems), the whole block with
-# its fences, on exactly the pages of `FENCED_PAGES`, the figures linked to such a theorem; with
-# any other revision pinned the check holds every page to it.
-FENCES_SHOWN_BY = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
-FENCED_PAGES = {f"Figures/TDCSGFigures.{name}/index.html" for name in [
-    "Confinement.componentOfZero", "Lens.lensEstimate", "Lens.lensRadius", "Levels.levelPhases",
-    "Levels.terminalCrossing", "Levels.terminalZoom", "Lift.unitSteps", "chordOrbit", "chordPieces",
-    "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
-    "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
-    "radiusLineInfinite", "radiusThreshold"]}
-pinned_pilean = next(p["rev"] for p in json.loads((repo_root / "lake-manifest.json").read_text())
-                     ["packages"] if p["name"] == "pilean")
+# code starts or ends with a fence.
 fenced = sorted(str(page.relative_to(site)) for page in pages
                 if re.search(r'class="pilean-page-code".*?```',
                              page.read_text(encoding="utf-8"), re.S))
-if pinned_pilean == FENCES_SHOWN_BY:
-    assert set(fenced) == FENCED_PAGES, \
-        f"figure pages with a code fence other than the known ones: new " \
-        f"{sorted(set(fenced) - FENCED_PAGES)}, gone {sorted(FENCED_PAGES - set(fenced))}"
-    print(f"known, from the pinned PILean: {len(fenced)} figure pages show a code fence")
-else:
-    assert not fenced, f"figure pages whose code shows a fence: {fenced[:5]}"
+assert not fenced, f"figure pages whose code shows a fence: {fenced[:5]}"
 
 for name in ("blueprint-manifest.json", "blueprint-html-cache.json"):
     assert (site / "-verso-data" / name).is_file(), name

@@ -134,14 +134,14 @@ next to it. Hence $`lo\le n_j\le hi+1`, so $`|n_j|\le 2K+4`, and $`D=2K+4` is a 
 
 Here is the box for a smaller example, the point $`z=0` at $`r=1.95`.
 
-:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_spec) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0, until eighteen labels, dots and squares, joined by edges into a star-shaped pattern fill the window.")
+:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_full) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0, until eighteen labels, dots and squares, joined by edges into a star-shaped pattern fill the window.")
 All $`18` labels that can be reached from $`0` for $`x=1/2` and $`r=1.95`, each
 at its place $`P(n)` in the window: dots for weight zero, squares for weight one. They appear by their distance
 from $`0` in the graph: 1, 3, 4, 4, 4 and 2 labels at distances 0 to 5.
 Segments that merely cross do not meet in the graph.
 :::
 
-:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_spec) (alt := "Five horizontal rows, one per counter, with open rings for walls and dots for the values reached by the component of zero.")
+:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_full) (alt := "Five horizontal rows, one per counter, with open rings for walls and dots for the values reached by the component of zero.")
 The same $`18` labels taken apart into their five counters. The rings mark the nearest walls $`lo\le-3` and $`hi\ge3`;
 every dot is at $`-1`, $`0` or $`1`.
 :::
@@ -188,7 +188,7 @@ whose label is reachable and hence lies in the box. So the orbit of every point 
 {bpref "box_finite"}[] applies.
 :::
 
-:::figure TDCSGFigures.radiusLineFinite (label := "radius-line-finite") (inline := true) (links := TDCSGFigures.radiusLineFinite_spec) (alt := "A line of radii. Above, the finite half, drawn thick, ends in an open ring at R; below, the infinite half starts with a filled dot at R.")
+:::figure TDCSGFigures.radiusLineFinite (label := "radius-line-finite") (inline := true) (links := TDCSGFigures.radiusLineFinite_full) (alt := "A line of radii. Above, the finite half, drawn thick, ends in an open ring at R; below, the infinite half starts with a filled dot at R.")
 The finite half $`r<R`, drawn thick, stops short of $`R` (open ring). The infinite half $`r\ge R`, below it, contains $`R` (filled dot).
 :::
 
@@ -212,7 +212,7 @@ radii with an infinite group are then exactly the closed half-line $`[R,\infty)`
 is $`R`, so the critical radius is $`R`.
 :::
 
-:::figure TDCSGFigures.radiusThreshold (label := "threshold-classification") (inline := true) (links := TDCSGFigures.radiusThreshold_spec) (alt := "Two half-lines meet at R, the finite one at an open ring, the infinite one at a filled dot.")
+:::figure TDCSGFigures.radiusThreshold (label := "threshold-classification") (inline := true) (links := TDCSGFigures.radiusThreshold_full) (alt := "Two half-lines meet at R, the finite one at an open ring, the infinite one at a filled dot.")
 For each $`r<R`, one box bounds the orbits of all points.
 At $`R`, three words already give the point $`0` an infinite orbit.
 :::

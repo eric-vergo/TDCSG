@@ -33,7 +33,7 @@ If all five counters stay between fixed bounds, there are finitely many centers,
 finitely many places. So the finite half of the theorem comes down to one question. Below the
 critical radius $`R=\sqrt{3+\varphi}`, what stops a counter?
 
-:::figure TDCSGFigures.Levels.terminalCrossing (label := "terminal-crossing") (links := TDCSGFigures.Levels.terminalCrossing_spec) (alt := "Two panels. Above, a label n inside a circular window with four neighbors inside it and a thick edge to n plus e zero on the window's right edge, in a shaded half-plane; a circle walks from n along the thick edge to n plus e zero, four open rings appear outside the window joined to n plus e zero by dashed lines, and the circle walks back to n. Below, the end of the edge enlarged: the circle crosses the edge of the shaded half-plane and stops at n plus e zero, just inside the window's edge.")
+:::figure TDCSGFigures.Levels.terminalCrossing (label := "terminal-crossing") (links := TDCSGFigures.Levels.terminalCrossing_full) (alt := "Two panels. Above, a label n inside a circular window with four neighbors inside it and a thick edge to n plus e zero on the window's right edge, in a shaded half-plane; a circle walks from n along the thick edge to n plus e zero, four open rings appear outside the window joined to n plus e zero by dashed lines, and the circle walks back to n. Below, the end of the edge enlarged: the circle crosses the edge of the shaded half-plane and stops at n plus e zero, just inside the window's edge.")
 A step into a dead end, at $`r=2.12` and window center $`x=0.472`. From the left center
 $`n=(4,-3,1,1,-3)` (a dot), the thick step leads to the right center $`n+e_0` (a square) at the rim.
 The four other steps from there end outside the window (dashed, open rings), so the walk has to come
@@ -152,7 +152,7 @@ Where can the center stand, so that a slanted step stays in the window? The step
 exactly when it starts in the window moved back by the step. So the center must lie in two circles at
 once, and the part they share is a _lens_.
 
-:::figure TDCSGFigures.Lens.lensEstimate (label := "lens-estimate") (inline := true) (links := TDCSGFigures.Lens.lensEstimate_spec) (alt := "Two overlapping circles of radius 0.9 about 0 and u = zeta, their shaded lens, and two shaded vertical half-planes on the right, the lighter one with a dashed edge. The tip of the lens lies left of both half-planes; the point v-star lies on the edge of the darker one.")
+:::figure TDCSGFigures.Lens.lensEstimate (label := "lens-estimate") (inline := true) (links := TDCSGFigures.Lens.lensEstimate_full) (alt := "Two overlapping circles of radius 0.9 about 0 and u = zeta, their shaded lens, and two shaded vertical half-planes on the right, the lighter one with a dashed edge. The tip of the lens lies left of both half-planes; the point v-star lies on the edge of the darker one.")
 The lens at $`r=1.8`, with the window's center at $`0`. From a right center $`v`, the slanted step back
 along $`u=\zeta` ends at $`v-u`. It stays in the window only if $`v` lies in both circles, that is, in the
 shaded lens. The rightmost point of the lens is its tip. It lies left of the line
@@ -207,7 +207,7 @@ $`\kappa=(1+L)/2`, the line for centers becomes a line for midpoints:
 $$`\kappa-\eta-\tfrac12=\tfrac L2-\eta.`
 A stair whose midpoint is at least this far to the right or to the left has a dead end.
 
-:::figure TDCSGFigures.Lens.lensRadius (label := "lens-radius") (links := TDCSGFigures.Lens.lensRadius_spec) (alt := "Two panels. Left, the lens picture as r grows through 1.8, 2, 2.08 and 2.12 to R: the tip of the lens moves right towards the shaded half-planes and reaches the line Re v = kappa exactly at R. Right, the tip enlarged, with a bar above it spanning the margin eta between the two edges; the bar shrinks and at R the words eta = 0 replace it.")
+:::figure TDCSGFigures.Lens.lensRadius (label := "lens-radius") (links := TDCSGFigures.Lens.lensRadius_full) (alt := "Two panels. Left, the lens picture as r grows through 1.8, 2, 2.08 and 2.12 to R: the tip of the lens moves right towards the shaded half-planes and reaches the line Re v = kappa exactly at R. Right, the tip enlarged, with a bar above it spanning the margin eta between the two edges; the bar shrinks and at R the words eta = 0 replace it.")
 The tip and the line as the radius grows through $`1.8`, $`2`, $`2.08` and $`2.12` to
 $`R=\sqrt{3+\varphi}`; beside it, the tip enlarged. The bar shows the room to spare, $`\eta`. It shrinks as
 the tip moves right. At $`R` the bar is gone, and the tip meets the line at $`v_*`. At the first three
@@ -268,7 +268,7 @@ center are at $`0.5559` and $`-0.5622`. The strip ends at $`\pm0.5513`, so it li
 $`4` is a wall. A stair fits in the window up to $`r/2-1/2=0.56`. The line on the left is too far out for
 one. The line on the right is just close enough, and the thick step stands there.
 
-:::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_spec) (alt := "An enlargement near the leaf: the edge from n ends at the leaf, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
+:::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_full) (alt := "An enlargement near the leaf: the edge from n ends at the leaf, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
 The dead end $`n+e_0` of {figref "terminal-crossing"}[the first figure], enlarged; the bar has length
 $`0.005`. The dead end is at $`8-4\varphi\approx1.5279`. It lies between $`0.0045` and $`0.0046` to the right
 of the line $`\operatorname{Re}w=\operatorname{Re}x+\kappa-\eta` (the cut) and between $`0.0041` and
@@ -306,7 +306,7 @@ the circle, the points are drawn at places rounded to within $`2^{-62}` of a tur
 The amount $`\varphi-1` is irrational. So the points never repeat, and they come back to the arc again
 and again. {figref "level-phases"}[] shows the same floors all at once.
 
-:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_spec) (alt := "A plot of the phase of each level m from minus 13 to 9, in units of L, between minus one half and one half. The levels minus 10, minus 2 and 3 land in the shaded good bands next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
+:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_full) (alt := "A plot of the phase of each level m from minus 13 to 9, in units of L, between minus one half and one half. The levels minus 10, minus 2 and 3 land in the shaded good bands next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
 The same floors in one picture. Each dot shows how far the nearest line of the comb is from the
 window's center, in units of $`L`. The floors in the two bands (large dots) are walls. The proof of the
 next chapter looks for a wall $`lo` on floor $`-3` or below and a wall $`hi` on floor $`3` or above, so

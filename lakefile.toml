@@ -15,43 +15,38 @@ weak.linter.style.longLine = true
 weak.linter.style.header = false
 
 # The blueprint tool chain, from the eric-vergo forks of Verso Blueprint, Verso and SubVerso (all
-# for Lean v4.36.0), pinned to the revisions that Verso Blueprint itself pins. Verso and SubVerso
-# are required here, before Verso Blueprint, so that the workspace uses these revisions: a commit of
-# Verso's `release/v4.36.0` branch and one of SubVerso's `release/verso-v4.36.0` branch.
+# for Lean v4.36.0), at the revisions that Verso Blueprint itself pins. Verso and SubVerso are
+# required here, before Verso Blueprint, so that the workspace uses these revisions: PILean's
+# Verso adapter pins others.
 [[require]]
 name = "subverso"
 git = "https://github.com/eric-vergo/subverso"
-rev = "4e04c61d96960d5a1461c6c870572ccb8b45a495"
+rev = "a8378f20849c32687244f802c72311fc550df371"
 
 [[require]]
 name = "verso"
 git = "https://github.com/eric-vergo/verso"
-rev = "94cea086b880f61f5b3847d30151b8e5f80e1259"
+rev = "9d7378959389dd1c2b5af27c95ba552feba8c36d"
 
 [[require]]
 name = "VersoBlueprint"
 git = "https://github.com/eric-vergo/verso-blueprint.git"
-rev = "11afe5e30105914a412551f4e0c042710345c459"
+rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
 
-# PILean draws the figures; the Verso adapter puts them in the site, the LeAnTeX adapter typesets
-# their labels. The figures library imports PILean directly, so `pilean` is required here rather
-# than reached only through Verso Blueprint; both pin the same revision.
+# PILean draws the figures and sets their labels; its Verso adapter puts them in the site. The two
+# packages are one repository at one commit, and this commit is the one the workspace uses,
+# whatever Verso Blueprint pins. `scripts/UsePILean.lean` builds against another commit, one of a
+# local clone too, without a change here (`blueprint/README.md`, "Dependencies").
 [[require]]
 name = "pilean"
 git = "https://github.com/eric-vergo/PILean"
-rev = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+rev = "0a5afceca1022e2355eb40443a91ea576d6537ea"
 
 [[require]]
 name = "pilean-verso"
 git = "https://github.com/eric-vergo/PILean"
-rev = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
+rev = "0a5afceca1022e2355eb40443a91ea576d6537ea"
 subDir = "verso"
-
-[[require]]
-name = "pilean-leantex"
-git = "https://github.com/eric-vergo/PILean"
-rev = "ece86c3e3a6ec182d4444c5b3fa1243601ea5bc9"
-subDir = "leantex"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
 # take precedence over the blueprint tool chain's when Lake resolves the workspace.
@@ -93,11 +88,13 @@ name = "TDCSGFigures"
 name = "tdcsg-figure-preview"
 root = "TDCSGFigures.Preview"
 
-# The test driver of `lake test`: the self-tests of the orbit engine, and kernel-checked pins of
-# words for the figures that neither the figures library nor the blueprint builds.
+# The test driver of `lake test`: the self-tests of the orbit engine, kernel-checked pins of
+# words for the figures that neither the figures library nor the blueprint builds, and the tests of
+# the pinned revisions that the blueprint's links to its dependencies read from the manifest.
 [[lean_lib]]
 name = "TDCSGTests"
-roots = ["TDCSGTests.FrameWords", "TDCSGTests.FramePair", "TDCSGTests.Motions"]
+roots = ["TDCSGTests.FrameWords", "TDCSGTests.FramePair", "TDCSGTests.Motions",
+  "TDCSGTests.PinnedRevision"]
 
 [[lean_exe]]
 name = "tdcsg-test"

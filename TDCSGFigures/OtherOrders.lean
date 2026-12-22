@@ -66,10 +66,10 @@ def orderEightItems : Array Item := #[
     |>.declRef `TDCSG.CriticalRadius.infinite_orbit_pStar_eight),
   Plane.Exact.label "−1" (centre8 (-1)) .auto |>.role leftRole,
   Plane.Exact.label "+1" (centre8 1) .auto |>.role rightRole,
-  Plane.Exact.label "p*" pStar8 .right |>.role leftRole,
+  Plane.Exact.label "p*" pStar8 .right (some 10) |>.role leftRole,
   Plane.Exact.label "q₀" q8₀ .auto,
   Plane.Exact.label "q₁" q8₁ .auto,
-  Plane.label "chord" ⟨(PlanePoint.toPoint pStar8).x, -37 / 20⟩ .right,
+  Plane.label "chord" ⟨(PlanePoint.toPoint pStar8).x, -37 / 20⟩ .left,
   Plane.Exact.label "left disk" ((-19 / 10 : Rat), (3 / 5 : Rat)) |>.role leftRole,
   Plane.Exact.label "right disk" ((19 / 10 : Rat), (3 / 5 : Rat)) |>.role rightRole]
 
@@ -194,7 +194,7 @@ def orderTwelveItems : Array Item := #[
   Plane.Exact.label "p*" pStar12 .auto |>.role leftRole,
   Plane.Exact.label "q₀" orbit12 .auto,
   Plane.label "chord" ((PlanePoint.toPoint pStar12).lerp (PlanePoint.toPoint orbit12) (-3.5))
-    .below,
+    .below (some 12),
   Plane.Exact.label "left disk" ((-8 / 5 : Rat), (-3 / 10 : Rat)) |>.role leftRole,
   Plane.Exact.label "right disk" ((8 / 5 : Rat), (3 / 10 : Rat)) |>.role rightRole]
 

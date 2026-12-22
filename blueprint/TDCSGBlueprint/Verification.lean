@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, Claude Opus 5.6
 import VersoManual
 import VersoBlueprint
 import Comparator.FiveDisk.Solution
+import TDCSGBlueprint.PinnedSource
 
 open Verso.Genre Verso.Genre.Manual Informal
 
@@ -251,7 +252,7 @@ number := false
 
 Verso and the cited Verso Blueprint modules credit Lean FRO LLC and their respective
 authors under the [Apache License 2.0](/Apache-2.0.txt). The
-[Blueprint source](https://github.com/eric-vergo/verso-blueprint/tree/11afe5e30105914a412551f4e0c042710345c459)
+{pinnedSource "VersoBlueprint"}[Blueprint source]
 includes the individual file credits. PILean draws the figures. LeAnTeX
 typesets the formulas with glyph outlines from Antonis Tsolomitis’s New Computer Modern.
 The selected fonts carry the GUST Font License. See the

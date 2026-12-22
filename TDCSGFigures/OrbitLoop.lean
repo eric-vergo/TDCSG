@@ -302,12 +302,16 @@ end GrowthConfig
 /-- The configuration of the figure: the defaults. -/
 def figureConfig : GrowthConfig := {}
 
+end TDCSGFigures.OrbitLoop
+
+namespace TDCSGFigures
+
 /-- The orbit of 0 under the two generators as the radius grows: one key at each of
 r = 1.5, 1.9, 1.95, 2.05 and 2.1 (9, 9, 71, 151 and 801 points) and one at the critical radius
 R = √(3 + φ), where the orbit is infinite and the first 1000 points that a breadth-first search
 from 0 finds are drawn. The points of each orbit stay at the next radius, and the new ones fade in;
 the circles and their lens grow between the keys. -/
 @[figure illustration]
-def _root_.TDCSGFigures.orbitRadius : MotionPanels := figureConfig.motion
+def orbitRadius : PILean.Plane.MotionPanels := OrbitLoop.figureConfig.motion
 
-end TDCSGFigures.OrbitLoop
+end TDCSGFigures
