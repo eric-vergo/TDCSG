@@ -39,7 +39,7 @@ def modules : Array Name :=
 
 /-- Spans that look like names and name something other than a declaration, a module or a file. -/
 def otherNames : List String :=
-  ["figure_links", "_keys", "_spec",  -- a command, and endings of names
+  ["figure_links", "_full", "_keys", "_spec",  -- a command, and endings of names
     "S.Infinite", "sInf",  -- a term with a variable, and an exported name of `InfSet`
     "Axioms.lean"]  -- a file that the reader is asked to write
 

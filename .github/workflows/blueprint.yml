@@ -87,9 +87,11 @@ jobs:
 
       - name: Build and check the illustrated blueprint
         env:
-          # The kernel replay runs the toolchain's con-leche and con-ron one after the other; each
-          # peaks near 3 GiB on this project, and the default cap is a quarter of the memory.
-          VERSO_BLUEPRINT_KERNEL_REPLAY_MEMORY_MB: "8192"
+          # The kernel replay runs the toolchain's con-leche and con-ron one after the other; the
+          # larger one peaks near 7 GiB on this project with the two threads it gets on this runner,
+          # and the default cap is a quarter of the memory. The time is for the whole replay.
+          VERSO_BLUEPRINT_KERNEL_REPLAY_MEMORY_MB: "12288"
+          VERSO_BLUEPRINT_KERNEL_REPLAY_SECONDS: "1800"
         run: |
           python3 -I -B scripts/publication.py build "$RUNNER_TEMP/fivefold-release"
           # Every name in code type in the prose is a declaration, a module or a file.

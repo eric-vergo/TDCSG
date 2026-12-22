@@ -133,20 +133,26 @@ theorem Verified.join {t n x y radius first mid last : ℕ}
   · exact h i hi hmid
   · exact h' i hmid hi'
 
+/-- What the test of one direction says when the successor is close enough: the reference is to a
+row of the table, and that row follows. -/
+private theorem destination {n m : ℕ} {a b : ℤ} {p : Bool}
+    (h : (if m == 0 then decide (a < b) else decide (m ≤ n) && p) = true) (hab : b ≤ a) :
+    m - 1 < n ∧ p = true := by
+  split at h
+  · exact absurd (of_decide_eq_true h) (not_lt.mpr hab)
+  · rename_i hm
+    have hm₀ : m ≠ 0 := mt beq_iff_eq.mpr hm
+    rw [Bool.and_eq_true, decide_eq_true_eq] at h
+    exact ⟨by omega, h.2⟩
+
 private theorem checked_step {t n x y δ r i k : ℕ}
     (h : checkOne t n x y (r + δ + 1000) i = true)
     {z : ℂ} (hz : ‖(scale : ℂ) * z - coord x y‖ ≤ δ) (hk : k < 7)
     (hs : scale * ‖zeta 7 ^ k - (decode (read t i)).eval z‖ ≤ (r : ℝ)) :
     ∃ j < n, (decode (read t j)).eval z = zeta 7 ^ k - (decode (read t i)).eval z := by
-  unfold checkOne at h
-  have h' := List.all_eq_true.mp h k (by interval_cases k <;> decide)
-  dsimp only at h'
-  split at h'
-  · exact ((not_lt.mpr (Vertex.near_of_step _ hk hz hs)) (of_decide_eq_true h')).elim
-  · rename_i he
-    have hne := mt beq_iff_eq.mpr he
-    rw [Bool.and_eq_true, decide_eq_true_eq] at h'
-    exact ⟨_, by omega, Vertex.eval_follows hk h'.2 z⟩
+  have hstep := List.all_eq_true.mp h k (by interval_cases k <;> decide)
+  obtain ⟨hj, hf⟩ := destination hstep (Vertex.near_of_step _ hk hz hs)
+  exact ⟨_, hj, Vertex.eval_follows hk hf z⟩
 
 /-- A verified switch table with its scaled centre and allowed displacement. -/
 structure Table (r : ℕ) where
