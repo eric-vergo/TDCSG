@@ -93,8 +93,8 @@ root = "TDCSGFigures.Preview"
 # the pinned revisions that the blueprint's links to its dependencies read from the manifest.
 [[lean_lib]]
 name = "TDCSGTests"
-roots = ["TDCSGTests.FrameWords", "TDCSGTests.FramePair", "TDCSGTests.Motions",
-  "TDCSGTests.PinnedRevision"]
+roots = ["TDCSGTests.FilmData", "TDCSGTests.FrameWords", "TDCSGTests.FramePair",
+  "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
 
 [[lean_exe]]
 name = "tdcsg-test"
