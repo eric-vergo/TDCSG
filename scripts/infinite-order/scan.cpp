@@ -1,6 +1,6 @@
 // Words a^i b^j with open orbits for n = 7, 8, 10, 12, with floating-point disk tests.
 //   scan n r      (counterclockwise turns)
-// At a critical radius orbits touch the rims, so r must be given to all 19 digits of a long double;
+// At a critical radius orbits touch the rims, so r must be given with at least 17 digits;
 // a rounded r gives different words. For n = 5, 8, 10, 12 use exact_orbit.cpp, whose tests are exact.
 // Starting points: coefficients at most 2 (n = 8, 10, 12) or 1 (n = 7). Step limit 60000.
 #include <vector>
