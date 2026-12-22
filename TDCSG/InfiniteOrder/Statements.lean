@@ -36,6 +36,10 @@ positive power of `g` is the identity. The written account is `notes/proofs/infi
   multiple of `5`, `8`, `10` and `12`.
 * `TDCSG.InfiniteOrder.Statements.exists_radius_iff`: for all large radii there is an element of
   infinite order exactly when `n ∉ {0, 1, 2, 3, 4, 6}`.
+* `TDCSG.InfiniteOrder.Statements.exists_radius_of_gcd`: the same for two nonzero orders with
+  `gcd n₁ n₂ ∉ {1, 2, 3, 4, 6}`.
+* `TDCSG.InfiniteOrder.Statements.exists_of_five_dvd`: for two nonzero multiples of `5` every
+  `r ≥ √(3 + φ)` suffices.
 -/
 
 @[expose] public section
@@ -96,6 +100,18 @@ theorem exists_radius_iff (n : ℕ) :
     (∃ R : ℝ, ∀ r ≥ R, ∃ g ∈ GG n n r r, orderOf g = 0) ↔
       n ∉ ({0, 1, 2, 3, 4, 6} : Finset ℕ) :=
   InfiniteOrder.exists_radius_iff n
+
+/-- **Large radii, two orders.** For nonzero `n₁, n₂` whose greatest common divisor is none of
+`1, 2, 3, 4, 6`, and all large radii, `GG n₁ n₂ r r` has an element of infinite order. -/
+theorem exists_radius_of_gcd {n₁ n₂ : ℕ} (hn₁ : n₁ ≠ 0) (hn₂ : n₂ ≠ 0)
+    (h : Nat.gcd n₁ n₂ ∉ ({1, 2, 3, 4, 6} : Finset ℕ)) :
+    ∃ R : ℝ, ∀ r ≥ R, ∃ g ∈ GG n₁ n₂ r r, orderOf g = 0 :=
+  InfiniteOrder.exists_radius_of_gcd hn₁ hn₂ h
+
+/-- Elements of infinite order for two nonzero multiples of `5` and `r ≥ √(3 + φ)`. -/
+theorem exists_of_five_dvd {n₁ n₂ : ℕ} (hn₁ : n₁ ≠ 0) (hn₂ : n₂ ≠ 0) (h₁ : 5 ∣ n₁) (h₂ : 5 ∣ n₂)
+    {r : ℝ} (hr : √(3 + φ) ≤ r) : ∃ g ∈ GG n₁ n₂ r r, orderOf g = 0 :=
+  exists_orderOf_eq_zero_of_five_dvd hn₁ hn₂ h₁ h₂ hr
 
 end TDCSG.InfiniteOrder.Statements
 

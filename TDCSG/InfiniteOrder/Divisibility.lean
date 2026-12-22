@@ -20,6 +20,8 @@ A turn by `2π / n` is the `k`-th power of a turn by `2π / (kn)`, so the group 
 ## Main statements
 
 * `TDCSG.GG_le_GG_mul`: `GG n₁ n₂ r₁ r₂ ≤ GG (k * n₁) (l * n₂) r₁ r₂` for `k, l ≠ 0`.
+* `TDCSG.InfiniteOrder.exists_radius_of_gcd`: for large radii `GG n₁ n₂ r r` has an element of
+  infinite order when `n₁, n₂ ≠ 0` and `gcd n₁ n₂ ∉ {1, 2, 3, 4, 6}`.
 * `TDCSG.InfiniteOrder.exists_radius_iff`: for large radii `GG n n r r` has an element of infinite
   order exactly when `n ∉ {0, 1, 2, 3, 4, 6}`.
 -/
@@ -65,6 +67,14 @@ theorem GG_le_GG_of_dvd {m n : ℕ} (h : m ∣ n) (hn : n ≠ 0) (r : ℝ) : GG 
   rw [mul_comm]
   exact GG_le_GG_mul hk hk m m r r
 
+/-- If `d` divides `n₁, n₂ ≠ 0`, then `GG d d r r ≤ GG n₁ n₂ r r`. -/
+theorem GG_le_GG_of_dvd_of_dvd {d n₁ n₂ : ℕ} (h₁ : d ∣ n₁) (h₂ : d ∣ n₂) (hn₁ : n₁ ≠ 0)
+    (hn₂ : n₂ ≠ 0) (r : ℝ) : GG d d r r ≤ GG n₁ n₂ r r := by
+  obtain ⟨k, rfl⟩ := h₁
+  obtain ⟨l, rfl⟩ := h₂
+  rw [mul_comm d k, mul_comm d l]
+  exact GG_le_GG_mul (right_ne_zero_of_mul hn₁) (right_ne_zero_of_mul hn₂) d d r r
+
 namespace InfiniteOrder
 
 /-- Elements of infinite order persist to nonzero multiples of the order. -/
@@ -105,6 +115,23 @@ theorem exists_radius_iff (n : ℕ) :
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
         omega
       exact ⟨√(3 + φ), fun r hr ↦ exists_orderOf_eq_zero_five hr⟩
+
+/-- For nonzero orders whose greatest common divisor is none of `1, 2, 3, 4, 6`, the groups
+`GG n₁ n₂ r r` with `r` large have elements of infinite order. -/
+theorem exists_radius_of_gcd {n₁ n₂ : ℕ} (hn₁ : n₁ ≠ 0) (hn₂ : n₂ ≠ 0)
+    (h : Nat.gcd n₁ n₂ ∉ ({1, 2, 3, 4, 6} : Finset ℕ)) :
+    ∃ R : ℝ, ∀ r ≥ R, ∃ g ∈ GG n₁ n₂ r r, orderOf g = 0 := by
+  have h0 : Nat.gcd n₁ n₂ ≠ 0 := Nat.gcd_ne_zero_left hn₁
+  obtain ⟨R, hR⟩ := (exists_radius_iff (Nat.gcd n₁ n₂)).2 (by simpa [h0] using h)
+  refine ⟨R, fun r hr ↦ (hR r hr).imp fun _ hg ↦ ⟨?_, hg.2⟩⟩
+  exact GG_le_GG_of_dvd_of_dvd (Nat.gcd_dvd_left ..) (Nat.gcd_dvd_right ..) hn₁ hn₂ r hg.1
+
+/-- For nonzero multiples `n₁, n₂` of `5` and `r ≥ √(3 + φ)` the group `GG n₁ n₂ r r` has an element
+of infinite order. -/
+theorem exists_orderOf_eq_zero_of_five_dvd {n₁ n₂ : ℕ} (hn₁ : n₁ ≠ 0) (hn₂ : n₂ ≠ 0) (h₁ : 5 ∣ n₁)
+    (h₂ : 5 ∣ n₂) {r : ℝ} (hr : √(3 + φ) ≤ r) : ∃ g ∈ GG n₁ n₂ r r, orderOf g = 0 :=
+  (exists_orderOf_eq_zero_five hr).imp fun _ hg ↦
+    ⟨GG_le_GG_of_dvd_of_dvd h₁ h₂ hn₁ hn₂ r hg.1, hg.2⟩
 
 end InfiniteOrder
 

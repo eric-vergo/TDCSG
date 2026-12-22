@@ -15,15 +15,16 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 For every `n ≥ 7` there is a radius `R` such that `GG n n r r` has an element of infinite order for
 all `r ≥ R`.
 
-Points are written `-1 + P`, and `z = exp (2πi / n)`, `c = cos (2π / n)`, `μ = 2 + 2c`.
+Words are read from left to right: the first letter is applied first. Points are written `-1 + P`,
+and `z = exp (2πi / n)`, `c = cos (2π / n)`, `μ = 2 + 2c`.
 
 * Far inside both disks every short word acts as a composition of rotations, so the group realises
   there every translation by an element of `2 (1 - z) ℤ[z]` (`TDCSG.Large.Deep`,
   `TDCSG.Large.multipliers`).
-* Near the three points `P = r z⁻¹, r, r z` of the left circle the word `a⁻³ b³` is a translation
+* Near the three points `P = r z⁻¹, r, r z` of the left circle the word `b³ a⁻³` is a translation
   that points into both disks (`TDCSG.Large.Inward`). Conjugation by a power of it moves the
   translations above to these points (`TDCSG.Large.Deep.exists_circle`).
-* The word `a`, translation by `u₁`, `a`, translation by `u₂`, `a²`, `a⁻³ b³`, `a⁻²`, translation by
+* The word `a`, translation by `u₁`, `a`, translation by `u₂`, `a²`, `b³ a⁻³`, `a⁻²`, translation by
   `u₃` then acts on the line `P = r z + s V` as `s ↦ s + 1` for `-μ < s < 0`, where the first two
   turns act and the third does not, and as `s ↦ s - μ` for `0 < s < 1`, where only the third acts
   (`TDCSG.Large.Data.exists_exchange`).
@@ -205,7 +206,7 @@ theorem deep_base (n : ℕ) : Deep n (2 * (1 - w n)) := by
 
 /-! ### Translations at the circle -/
 
-/-- The translation of `a⁻³ b³`. -/
+/-- The translation of the word `b³ a⁻³`, first `b³`, then `a⁻³`. -/
 noncomputable def step (n : ℕ) : ℂ := 2 * (conj (w n) ^ 3 - 1)
 
 theorem step_apply {P : ℂ} (h₁ : ‖P - 2‖ ≤ r) (h₂ : ‖P + step n‖ ≤ r) :
@@ -222,7 +223,7 @@ theorem norm_step_le (n : ℕ) : ‖step n‖ ≤ 4 := by
   norm_num
   linarith
 
-/-- The directions `e` in which `a⁻³ b³` moves inwards by at least `2δ`. -/
+/-- The directions `e` in which `b³ a⁻³` moves inwards by at least `2δ`. -/
 structure Inward (n : ℕ) (δ : ℝ) (e : ℂ) : Prop where
   norm_eq : ‖e‖ = 1
   re_gt : δ < e.re
