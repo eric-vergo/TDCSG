@@ -16,7 +16,7 @@ check then fails.
 namespace TDCSGTests.Films
 
 open PILean PILean.Exact PILean.Scene TDCSGFigures TDCSGFigures.Films TDCSGFigures.Films.Walls
-open PILean.Picture.Vec
+open PILean.Picture.Vec TDCSGFigures.Examples
 
 /-! ### The steps -/
 
@@ -64,7 +64,7 @@ def cornersFit (r : Rat) (copy : Pt) : Bool :=
 def gap (r : Rat) : Num := lineOf r - (corner r 1).1
 
 -- The tip is left of the line at every radius of the film, and nearer at each larger radius.
-#guard [9 / 5, 2, 21 / 10, 213 / 100].all fun r => klt (num 0) (gap r)
+#guard [9 / 5, 2, enterRadius, 21 / 10, 213 / 100].all fun r => klt (num 0) (gap r)
 #guard klt (gap 2) (gap (9 / 5)) && klt (gap (21 / 10)) (gap 2) &&
   klt (gap (213 / 100)) (gap (21 / 10)) && klt (gap lastRadius) (gap (213 / 100))
 -- At the last radius less than `10⁻⁶` is left. Altered: at 2.15 the tip has passed the line.
@@ -79,11 +79,35 @@ def gap (r : Rat) : Num := lineOf r - (corner r 1).1
 #guard (wander.map fun (p, q) =>
   isInside (213 / 100) (vsub (num p, num (2 * q) * (arrow5 1).2) (arrow5 1))).contains false
 
-/-! ### The walk meets a wall -/
+-- The line is outside the window at 2.083 and inside at 2.084, and these radii have a step.
+#guard klt (edgeOf enterRadius) (lineOf enterRadius)
+#guard klt (lineOf (2084 / 1000)) (edgeOf (2084 / 1000))
+#guard tipAndLine.pauses.map (·.1) ==
+  ["five", "wander", "lens", "tip", "line", "small", "enter", "grow", "touch"]
 
-/-- The horizontal place of the midpoint of the stair of the walk. -/
-def stairPlace : Num :=
-  num (1 / 2) * ((turnedPlace middleLabel).1 + (turnedPlace deadEnd).1)
+/-- Whether a right center at `p` is in the window beyond the line, and only its straight step
+stays. -/
+def isDeadBeyond (r : Rat) (p : Pt) : Bool :=
+  isInside r p && klt (lineOf r) p.1 &&
+    (List.range 5).filter (fun j => isInside r (vsub p (arrow5 j))) == [0]
+
+#guard isDeadBeyond radius beyondPlace
+-- Altered: a center at the same height, left of the line.
+#guard !isDeadBeyond radius (spot (105 / 100) (23 / 200))
+
+/-- Whether the inset at the radius `r` with the magnification `k` shows the place `p`. -/
+def isShown (r k : Rat) (p : Pt) : Bool :=
+  let m := tipMagnifier fun x => if x == "r" then r else k
+  klt (vnormSq (vsub p m.source)) (num ((m.radius / m.factor) ^ 2))
+
+-- The inset shows the tip and the center beyond the line together, and where the line enters.
+#guard isShown radius 18 (corner radius 1) && isShown radius 18 beyondPlace
+#guard isShown enterRadius 4 (edgeOf enterRadius, num 0) &&
+  isShown enterRadius 4 (corner enterRadius 1)
+-- Altered: at 25 times the center is outside the inset.
+#guard !isShown radius 25 beyondPlace
+
+/-! ### The walk meets a wall -/
 
 /-- Whether a line of the comb of the floor `u` is at `x`. -/
 def hasLine (u : Rat) (x : Num) : Bool :=
@@ -93,13 +117,13 @@ def hasLine (u : Rat) (x : Num) : Bool :=
 def inStrip (u : Rat) : Nat :=
   ((intsFrom (-3) 7).filter fun k => klt (combAt u k) stripHalf && klt (-combAt u k) stripHalf).length
 
-#guard hasLine (-1) stairPlace
+#guard hasLine (-1) stairMiddle
 -- Altered: the comb of the floor above has no line there.
-#guard !hasLine 0 stairPlace
+#guard !hasLine 0 stairMiddle
 #guard [2, 1, 0, -1].map inStrip == [1, 1, 1, 0]
 -- The stair is outside the strip, by less than 0.003, and inside the limit.
-#guard klt stairPlace (-stripHalf) && klt (-stripHalf - stairPlace) (num (3 / 1000)) &&
-  klt (-stairLimit) stairPlace
+#guard klt stairMiddle (-stripHalf) && klt (-stripHalf - stairMiddle) (num (3 / 1000)) &&
+  klt (-stairLimit) stairMiddle
 -- The dead end is in the window, and the ends of its four other steps are not.
 #guard isInside (213 / 100) (turnedPlace deadEnd) &&
   failedPlaces.all fun n => !isInside (213 / 100) (turnedPlace n)

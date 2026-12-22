@@ -39,11 +39,14 @@ rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
 # local clone too, without a change here (`blueprint/README.md`, "Dependencies").
 [[require]]
 name = "pilean"
-path = ".lake/pilean-local"
+git = "https://github.com/eric-vergo/PILean"
+rev = "08e06cebe3dbce66e53e7d205e71c0ab8a106ba8"
 
 [[require]]
 name = "pilean-verso"
-path = ".lake/pilean-local/verso"
+git = "https://github.com/eric-vergo/PILean"
+rev = "08e06cebe3dbce66e53e7d205e71c0ab8a106ba8"
+subDir = "verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
 # take precedence over the blueprint tool chain's when Lake resolves the workspace.
@@ -85,18 +88,13 @@ name = "TDCSGFigures"
 name = "tdcsg-figure-preview"
 root = "TDCSGFigures.Preview"
 
-# Writes a page for each film, in the look of the site.
-[[lean_exe]]
-name = "tdcsg-film-preview"
-root = "TDCSGFilmPreview"
-
 # The test driver of `lake test`: the self-tests of the orbit engine, kernel-checked pins of
 # words for the figures that neither the figures library nor the blueprint builds, and the tests of
 # the pinned revisions that the blueprint's links to its dependencies read from the manifest.
 [[lean_lib]]
 name = "TDCSGTests"
-roots = ["TDCSGTests.FilmData", "TDCSGTests.Films", "TDCSGTests.FrameWords",
-  "TDCSGTests.FramePair", "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
+roots = ["TDCSGTests.FilmData", "TDCSGTests.FrameWords", "TDCSGTests.FramePair",
+  "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
 
 [[lean_exe]]
 name = "tdcsg-test"

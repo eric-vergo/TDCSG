@@ -110,19 +110,29 @@ def edgeMagnifier : Magnifier :=
 /-- The side of the greatest place of a stair in the window, `r/2 - 1/2`. -/
 def stairLimit : Num := num (radius / 2 - 1 / 2)
 
-/-- The shelves of the floors `2` to `-2`, each with its name. -/
+/-- The shelves of the floors `2` to `-2`, each with its name, and a thick line `now…` for the shelf
+of the floor whose lines are in the window. -/
 def shelves : List (Elem Num) :=
   (intsFrom (-2) 5).flatMap fun (m : Int) =>
     let y := num (shelfHeight m)
     [ segment (.pt (-rim, y)) (.pt (rim, y)) |>.faint |>.width (6 / 5) |>.named s!"shelf{m}",
-      tag (-rim - num (1 / 5), y) (floorWord m) .east |>.named s!"name{m}" ]
+      tag (-rim - num (1 / 5), y) (floorWord m) .east |>.named s!"name{m}" ] ++
+    if m < -1 then [] else
+      [ segment (.pt (-rim, y)) (.pt (rim, y)) |>.stroke (if m < 0 then .ink else ink focusRole)
+          |>.width 3 |>.named s!"now{m}" ]
 
-/-- The upper panel: the window, the walk and the failed steps. -/
+/-- The horizontal place of the midpoint of the stair that the walk takes to the dead end. -/
+def stairMiddle : Num :=
+  num (1 / 2) * ((turnedPlace middleLabel).1 + (turnedPlace deadEnd).1)
+
+/-- The upper panel: the window, the walk with the stair and its midpoint, and the failed steps. -/
 def upperStage : List (Elem Num) :=
   let a := turnedPlace startLabel
   let b := turnedPlace middleLabel
   let c := turnedPlace deadEnd
-  [ stepLine a b |>.named "step1", stepLine b c |>.named "step2" ] ++
+  [ stepLine a b |>.named "step1", trail b c |>.named "step2",
+    tag (spot (-17 / 50) (1 / 12)) "stair" .center (ink focusRole) |>.named "stairWord",
+    marker (stairMiddle, b.2) .circle 7 (ink focusRole) |>.named "middle" ] ++
   failedPlaces.zipIdx.flatMap (fun (n, i) =>
     [ stepLine c (turnedPlace n) false |>.named s!"fail{i}",
       openEnd (turnedPlace n) |>.named s!"ring{i}" ]) ++
@@ -149,16 +159,22 @@ def wallDerived : List ((String → Rat) → Elem Num) :=
     fun v => showing (v "comb") (comb (v "u") (v "wall") (6 / 5))
       |>.clip (.disk (.pt middle) rim) |>.onLayer .background,
     fun v => showing (v "comb")
-      [tag (rim + num (1 / 10), num (9 / 10)) (floorWord (v "u" + 1 / 2).floor) .west],
+      [ tag (rim + num (1 / 10), num (9 / 10)) "lines of" .west,
+        tag (rim + num (1 / 10), num (37 / 50)) (floorWord (v "u" + 1 / 2).floor) .west ],
     fun v => showing (v "inset") [magnified edgeMagnifier
       [ stripBand 1 1,
-        upright (-stairLimit) 1 |>.stroke (ink windowRole) |>.dashed,
+        upright (-stairLimit) 1 |>.stroke (ink windowRole),
         combStroke (combAt (-1) 0) (v "wall") 1 ]
       [ tag (spot (-66 / 50) 0) "strip",
-        tag (spot (-213 / 100) 0) "limit", edgeMagnifier.words ]] ]
+        segment (.pt (edgeMagnifier.shown (-stairLimit), num (11 / 20)))
+          (.pt (edgeMagnifier.shown (-stairLimit), num (17 / 25)))
+          |>.stroke (ink windowRole) |>.width fineLine,
+        tag (spot (-91 / 50) (39 / 50)) "last stair that fits" .center (ink windowRole),
+        edgeMagnifier.words ]] ]
 
 /-- The names of the parts of the upper panel that the last step dims. -/
-def upperNames : List String := ["window", "step1", "step2", "c0", "c1", "c2", "walker"]
+def upperNames : List String :=
+  ["window", "step1", "step2", "stairWord", "middle", "c0", "c1", "c2", "walker"]
 
 /-- **The walk meets a wall.** -/
 def walkMeetsWall : Scene Num := withPoster (name := "deadEnd")
@@ -175,16 +191,13 @@ def walkMeetsWall : Scene Num := withPoster (name := "deadEnd")
     play :=
       [ beat "strip" "The strip where ordinary stairs stand."
           [ set "strip" 1 |>.during moveTime ],
-        beat "inside" "On these floors a line falls in the strip."
-          [ together [set "comb" 1, paint "shelf2" (.named focusRole)]
-              |>.during showTime, wait 1,
-            together [set "u" 1, paint "shelf2" .faint, paint "shelf1" (.named focusRole)]
-              |>.during moveTime, wait 1,
-            together [set "u" 0, paint "shelf1" .faint, paint "shelf0" (.named focusRole)]
-              |>.during moveTime ],
+        beat "inside" "The lines are where the midpoint of a stair can be. On these floors \
+            one falls in the strip."
+          [ together [set "comb" 1, fadeIn "now2"] |>.during showTime, wait 2,
+            together [set "u" 1, fadeOut "now2", fadeIn "now1"] |>.during moveTime, wait 1,
+            together [set "u" 0, fadeOut "now1", fadeIn "now0"] |>.during moveTime ],
         beat "missed" "On floor −1 the lines miss it on both sides."
-          [ together [set "u" (-1), paint "shelf0" .faint, paint "shelf-1" .ink]
-              |>.during moveTime ],
+          [ together [set "u" (-1), fadeOut "now0", fadeIn "now-1"] |>.during moveTime ],
         beat "close" "The line is outside the strip by less than 0.003. A stair still fits, but only \
             as a dead end."
           [allIn showTime [set "inset" 1]],
@@ -194,7 +207,8 @@ def walkMeetsWall : Scene Num := withPoster (name := "deadEnd")
           [ allIn showTime [set "inset" 0],
             together (["c0", "walker", "climber"].map fadeIn),
             walk startLabel middleLabel ["step1", "trail1"], fadeIn "c1",
-            walk middleLabel deadEnd ["step2", "trail2"], fadeIn "c2" ],
+            walk middleLabel deadEnd ["step2", "trail2"],
+            together (["c2", "stairWord", "middle"].map fadeIn) ],
         beat "deadEnd" "It arrives at a dead end."
           [ lagged (1 / 3) ((List.range 4).map fun i =>
               seq [create s!"fail{i}" |>.during (4 / 5), fadeIn s!"ring{i}"]) ],

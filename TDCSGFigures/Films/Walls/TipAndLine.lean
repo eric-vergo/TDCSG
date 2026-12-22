@@ -70,13 +70,28 @@ def beyond (r : Rat) : List (Elem Num) :=
       (ink goodRole) (3 / 10)]
   else []
 
+/-- The outline of the other lens inside the window: an arc of the window moved by `ζ⁴`. The rest of
+that circle reaches below the picture. -/
+def arcMirrored (r : Rat) : Elem Num :=
+  draw (Path.start (.pt (mirrored (corner r (-1))))
+    |>.arcTo (.pt (mirrored (arrow5 1))) (.pt (mirrored (corner r 1))) false)
+    |>.stroke (ink lensRole)
+
 /-- The line, from the height `lo` to the height `hi`. -/
 def lineAt (r lo hi : Rat) : Elem Num :=
   segment (.pt (lineOf r, num lo)) (.pt (lineOf r, num hi)) |>.stroke (ink goodRole)
     |>.width boldLine
 
-/-- The mark of a tip. -/
-def tipMark (p : Pt) : Elem Num := marker p .circle 7 (ink lensRole)
+/-- The mark of a tip, of the size `d`. -/
+def tipMark (p : Pt) (d : Rat := 5) : Elem Num := marker p .circle d (ink lensRole)
+
+/-- A place beyond the line at `r = 2.13`, near enough to the tip to be in the inset with it. -/
+def beyondPlace : Pt := spot (10563 / 10000) (23 / 200)
+
+/-- A right center at `beyondPlace` with its two slanted steps, which leave the window. -/
+def deadCenter : List (Elem Num) :=
+  let ends := [1, 4].map fun j => vsub beyondPlace (arrow5 j)
+  ends.map (stepLine beyondPlace · false) ++ ends.map openEnd ++ [rightCenter beyondPlace]
 
 /-- A rational number just below the critical radius `√(3 + φ)`. -/
 def lastRadius : Rat := 2148961141 / 1000000000
@@ -96,29 +111,35 @@ def wanderer (v : String → Rat) : Pt :=
 /-- The inset of the film: the tip of the lens stays at one place of it. -/
 def tipMagnifier (v : String → Rat) : Magnifier :=
   let k := v "factor"
-  { source := vadd (corner (v "r") 1) (spot (3 / 20 / k) (-3 / 20 / k))
-    factor := k, center := spot (39 / 20) (-3 / 10), radius := 7 / 10 }
+  { source := vadd (corner (v "r") 1) (spot (1 / 10 / k) (-31 / 50 / k))
+    factor := k, center := spot (203 / 100) (-7 / 20), radius := 4 / 5 }
 
-/-- The radii of the last two steps, each with its words and the magnification of the inset. -/
+/-- The radius at which the line enters the window, to three places (`cutLine_enters`). -/
+def enterRadius : Rat := 2083 / 1000
+
+/-- The radii of the last four steps, each with its words and the magnification of the inset. -/
 def radiusKeys : List (Rat × String × Rat) :=
-  [ (radius, "$r = 2.13$", 25), (9 / 5, "$r = 1.8$", 4), (2, "$r = 2$", 8),
-    (21 / 10, "$r = 2.1$", 16), (radius, "$r = 2.13$", 25), (lastRadius, "$r \\approx 2.149$", 25) ]
+  [ (radius, "$r = 2.13$", 18), (9 / 5, "$r = 1.8$", 4), (2, "$r = 2$", 4),
+    (enterRadius, "$r \\approx 2.083$", 4), (21 / 10, "$r = 2.1$", 10),
+    (radius, "$r = 2.13$", 18), (lastRadius, "$r \\approx 2.149$", 18) ]
 
 /-- The words for the key number `i`: the radius, as the object `radius-i`, and the magnification,
 as the object `factor-i`. -/
 def keyWords : List (Elem Num) :=
   radiusKeys.zipIdx.flatMap fun ((r, words, k), i) =>
-    [ tag (spot (39 / 20) (17 / 20)) words |>.named s!"radius{i}",
+    [ tag (spot (203 / 100) (17 / 20)) words |>.named s!"radius{i}",
       (tipMagnifier fun x => if x == "r" then r else k).words |>.named s!"factor{i}" ]
 
 /-- What follows the tracked values: the radius `r`, the place `p`, `q` of the center, the way `moved`
 of the second circle, the magnification `factor`, and the opacities of the parts: `copy` for the
 second circle, `lens`, `mirror` for the lens of the other slanted step, `tip`, `cut` for the line,
-`center` for the right center, `slanted` for its step, and `inset`. -/
+`center` for the right center, `slanted` for its step, `dead` for the center beyond the line, and
+`inset`. -/
 def tipDerived : List ((String → Rat) → Elem Num) :=
   [ fun v => showing (v "lens") [region (draw (lensShape (v "r"))) (ink lensRole) (1 / 5)],
     fun v => showing (v "mirror")
-      [region (draw (lensMirrored (v "r"))) (ink lensRole) (1 / 5)],
+      [ region (draw (lensMirrored (v "r"))) (ink lensRole) (1 / 5), arcMirrored (v "r"),
+        tag (spot (-1 / 5) (-21 / 50)) "other lens" .center (ink lensRole) ],
     fun v => showing (v "cut")
       (beyond (v "r") ++ [ lineAt (v "r") (-6 / 5) (6 / 5),
         tag (vadd (lineOf (v "r"), num (-11 / 10)) (spot (-3 / 50) 0)) "the line" .east
@@ -135,6 +156,7 @@ def tipDerived : List ((String → Rat) → Elem Num) :=
       let stays := isInside (v "r") b
       showing (v "slanted") [stepLine a b stays, if stays then leftCenter b else openEnd b],
     fun v => showing (v "center") [rightCenter (wanderer v)],
+    fun v => showing (v "dead") deadCenter,
     fun v =>
       let r := v "r"
       showing (v "inset") [magnified (tipMagnifier v)
@@ -142,7 +164,8 @@ def tipDerived : List ((String → Rat) → Elem Num) :=
           showing (v "cut") (beyond r ++ [lineAt r (-1) 1]),
           disk (.pt (arrow5 1)) (edgeOf r) |>.stroke (ink lensRole),
           windowCircle middle (edgeOf r),
-          tipMark (corner r 1) ] (notes := [])] ]
+          showing (v "dead") deadCenter,
+          tipMark (corner r 1) 7 ] (notes := [])] ]
 
 /-- The place `1.06` of the first step. -/
 def firstPlace : Pt := place farRight
@@ -178,13 +201,13 @@ def tipAndLine : Scene Num := withPoster (name := "line")
       tip on the right. A vertical line stands just right of the tip. As the disks grow the tip \
       moves to the line and touches it at the critical radius."
     width := filmWidth
-    frame := { center := (19 / 25, 23 / 50), height := 17 / 5, aspect := 39 / 34 }
-    trackers := [("r", radius), ("p", 53 / 50), ("q", 0), ("moved", 0), ("factor", 25),
+    frame := { center := (89 / 100, 63 / 200), height := 177 / 50, aspect := 200 / 177 }
+    trackers := [("r", radius), ("p", 53 / 50), ("q", 0), ("moved", 0), ("factor", 18),
       ("copy", 0), ("lens", 0), ("mirror", 0), ("tip", 0), ("cut", 0), ("center", 0),
-      ("slanted", 0), ("inset", 0)]
+      ("slanted", 0), ("dead", 0), ("inset", 0)]
     stage := [2, 3, 0, 4, 1].flatMap firstStep ++
-      [ tag (spot 0 (-4 / 5)) "window" .center (ink windowRole) |>.named "windowWord",
-        tag (spot (31 / 100) (8 / 5)) "window moved back" .center (ink lensRole)
+      [ tag (spot 0 (-7 / 10)) "window" .center (ink windowRole) |>.named "windowWord",
+        tag (spot (31 / 100) (3 / 2)) "window moved back" .center (ink lensRole)
           |>.named "copyWord",
         tag (spot (-1 / 5) (1 / 2)) "lens" .center (ink lensRole) |>.named "lensWord",
         disk (.pt (corner radius 1)) (num (3 / 20)) |>.stroke (ink lensRole) |>.named "ring" ] ++
@@ -211,12 +234,16 @@ def tipAndLine : Scene Num := withPoster (name := "line")
         beat "line" "Beyond this line, a right center is always a dead end. The other slanted step \
             gives the same line."
           [ allIn showTime [set "cut" 1], wait (4 / 5),
-            allIn showTime [set "copy" 0, set "mirror" 1, fadeOut "copyWord"], wait 1,
-            allIn showTime [set "copy" 1, set "mirror" 0, fadeIn "copyWord"] ],
-        beat "grow" "In small disks the line lies outside the window; it enters at about 2.083. \
-            Larger disks push the tip toward the line."
-          [growTo 1, wait 1, growTo 2, wait (3 / 5), growTo 3, wait (3 / 5), growTo 4],
+            allIn showTime [set "copy" (1 / 4), set "mirror" 1, fadeOut "copyWord"], wait 2,
+            allIn showTime [set "copy" 1, set "mirror" 0, fadeIn "copyWord"],
+            allIn showTime [set "dead" 1], wait 1 ],
+        beat "small" "In small disks the line lies outside the window."
+          [allIn showTime [set "dead" 0], growTo 1],
+        beat "enter" "At about 2.083 the line enters the window."
+          [growTo 2, wait (3 / 5), growTo 3],
+        beat "grow" "Larger disks push the tip toward the line."
+          [growTo 4, wait (3 / 5), growTo 5],
         beat "touch" "At the critical radius the tip touches the line. There is no room left."
-          [growTo 5 (12 / 5), wait 1] ] }
+          [growTo 6 (12 / 5), wait 1] ] }
 
 end TDCSGFigures.Films.Walls

@@ -256,6 +256,11 @@ main .pilean-figure-frame :is(svg.pilean-inline-svg, img) {
   }
 }
 
+/* The captions of the steps of a film are in the type of the figure's caption. */
+main :is(.pilean-player-caption, .pilean-motion-key-caption) {
+  font-family: var(--td-type);
+}
+
 /* A caption that fits on one line is centred; a longer one is set as a paragraph. */
 main .pilean-figure-caption {
   width: fit-content;

@@ -106,10 +106,15 @@ def showing (o : Rat) (es : List (Elem Num)) : Elem Num := scope es |>.groupOpac
 /-- The role of what the eye is to follow: a line in the strip, the trail of a walker. -/
 def focusRole : String := "focus"
 
-/-- The colors of the films with their light and dark values: those of the figures, and the color of
-`focusRole`. -/
+/-- The role of small words that only help. They are darker than the faint lines, so that their
+contrast to the page is more than 4.5. -/
+def quietRole : String := "quiet"
+
+/-- The colors of the films with their light and dark values: those of the figures, and the colors of
+`focusRole` and `quietRole`. -/
 def filmRoles : Array PlaneRole :=
-  roles ++ partTwoRoles ++ #[⟨focusRole, ⟨146, 98, 0, 255⟩, ⟨235, 190, 92, 255⟩⟩]
+  roles ++ partTwoRoles ++ #[⟨focusRole, ⟨146, 98, 0, 255⟩, ⟨235, 190, 92, 255⟩⟩,
+    ⟨quietRole, ⟨95, 88, 78, 255⟩, ⟨181, 173, 159, 255⟩⟩]
 
 /-- The ink of a named role. -/
 def ink (role : String) : Ink := .role (.named role)
@@ -214,10 +219,14 @@ def outerTangents (a b : Pt) (r s : Rat) : List (Elem Num) :=
       |>.faint |>.width fineLine
   [side 1, side (-1)]
 
+/-- The horizontal place in the inset of what has the horizontal place `x` in the picture. -/
+def Magnifier.shown (m : Magnifier) (x : Num) : Num :=
+  m.center.1 + num m.factor * (x - m.source.1)
+
 /-- The words under the inset of `m` that say how much it enlarges. -/
 def Magnifier.words (m : Magnifier) : Elem Num :=
   tag (vsub m.center (num 0, num (m.radius + 1 / 12))) s!"enlarged ${(m.factor + 1 / 2).floor}\\times$"
-    .north .faint
+    .north (ink quietRole)
 
 /-- The elements `body` of the picture as the inset `m` shows them, with the small circle around the
 part that is shown and two lines from there to the inset. The elements `notes` are over it, in the
