@@ -92,7 +92,7 @@ each; the plain reason directly before a statement, without a label; the proof f
 in code type in the prose must exist, which this check requires after a build:
 
 ```sh
-lake build TDCSGBlueprint TDCSGTests
+lake build TDCSGBlueprint TDCSGExamples TDCSGTests
 lake env lean --run scripts/CheckProseNames.lean
 ```
 

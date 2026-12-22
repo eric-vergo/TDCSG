@@ -143,8 +143,9 @@ lake test            # orbit engine self-test, figure pins, animation checks
 `lake build` builds the proof library, the engine and the running examples; `lake test` runs the
 engine's self-test (known finite cases, rows of the certificate tables, tangency and cap cases,
 tampered certificates), kernel-checks the pins of `TDCSGTests` (the words, frame pairs and motions
-that the figures draw), and runs PILean's engine on every animation of the site. The commands that
-generate and check certificates, and the caps the large runs need, are in
+that the figures draw), and runs PILean's engine on every animation of the site. The workflow that publishes the site builds the modules its
+pages import, not the research modules that the root `TDCSG` adds; check those with `lake build`. The
+commands that generate and check certificates, and the caps the large runs need, are in
 [`notes/certificates.md`](notes/certificates.md) and
 [`notes/relative-certificates.md`](notes/relative-certificates.md).
 

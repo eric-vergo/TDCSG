@@ -329,7 +329,7 @@ presented fairly. I found no overclaim beyond T1 and T2, and no underclaim.
 
 Engine binary `TDCSG/.lake/build/bin/tdcsg-orbit`. The 10:30 build was used for the first runs;
 later runs used a copy of the 11:50 build at
-`/private/tmp/claude-501/-Users-eric-Github-riemann-hypothesis/8e07d302-d180-4cc0-ac7d-117a36aae2f9/scratchpad/refcamp/tdcsg-orbit-snap`.
+`refcamp/tdcsg-orbit-snap`.
 Both builds agree on every overlapping run. Independent code and outputs are in that same
 directory (`tdcsg.py`, `check_reps.py`, `indep.py`, `atra.py`, `drop*.py`, `randsample.py`,
 `norms.py`).

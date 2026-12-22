@@ -260,7 +260,7 @@ These are suggestions, not verdicts.
 
 ## 7. Record of the referee's computations
 
-All files are in `/private/tmp/claude-501/-Users-eric-Github-riemann-hypothesis/8e07d302-d180-4cc0-ac7d-117a36aae2f9/scratchpad/refcomb/`.
+All files are in `refcomb/`.
 
 - `ref_zeta.py`: new exact $\mathbb Z[\zeta_5]$ / $\mathbb Z[\varphi]$ arithmetic.
 - `lemma21.py`: Lemma 2.1, Table 2.1, the tangency enumeration.

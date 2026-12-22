@@ -108,7 +108,7 @@ The bound $|G|\le\prod_{H\in\mathcal H_N}[F:H]$ is valid.
 
 ## Computational checks
 
-All checks used exact arithmetic in $\mathbb Q(\zeta_m)$ with `Fraction` coefficients, reduced modulo $\Phi_m$. Disk membership was decided by the exact sign of $r^2-|z-c|^2$. For $m=5$ that sign is computed in $\mathbb Q(\sqrt5)$ by integer comparisons. Scripts are in `/private/tmp/claude-501/-Users-eric-Github-riemann-hypothesis/8e07d302-d180-4cc0-ac7d-117a36aae2f9/scratchpad/ref1/` (`cyc.py`, `t1.py`–`t4.py`).
+All checks used exact arithmetic in $\mathbb Q(\zeta_m)$ with `Fraction` coefficients, reduced modulo $\Phi_m$. Disk membership was decided by the exact sign of $r^2-|z-c|^2$. For $m=5$ that sign is computed in $\mathbb Q(\sqrt5)$ by integer comparisons. Scripts are in `ref1/` (`cyc.py`, `t1.py`–`t4.py`).
 
 1. **Example 3.2:** all three values confirmed.
 2. **Theorem 5.1 orbit bound.**

@@ -48,7 +48,7 @@ No fatal issues. Nothing in Part A uses an identity letter (see §A.2 below), so
 
 ## What I recomputed, and what agreed
 
-All my programs are in `/private/tmp/claude-501/-Users-eric-Github-riemann-hypothesis/8e07d302-d180-4cc0-ac7d-117a36aae2f9/scratchpad/ref10/`: `zq.py`, `partA.py`, `partA_orbit.py`, `lat.py` and `rcut.py`. I wrote them from the note's statements, without importing or copying the author's code, and ran them with `python3 -I`. The run logs are `runs_a.log`, `runs_b.log` and `run_inf.log`.
+All my programs are in `ref10/`: `zq.py`, `partA.py`, `partA_orbit.py`, `lat.py` and `rcut.py`. I wrote them from the note's statements, without importing or copying the author's code, and ran them with `python3 -I`. The run logs are `runs_a.log`, `runs_b.log` and `run_inf.log`.
 
 ### A. Part A (own exact arithmetic: $\mathbb Q(\zeta_{10})$ as Fraction 4-vectors reduced by $\zeta^4=\zeta^3-\zeta^2+\zeta-1$; real numbers as $a+b\sqrt5$, with $\sqrt5$ realized as $2(\zeta+\zeta^{-1})-1$)
 

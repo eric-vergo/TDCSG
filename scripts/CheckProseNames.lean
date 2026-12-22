@@ -19,7 +19,7 @@ the figures' theorems, and requires each span that looks like a name to be
 A span looks like a name when it consists of identifier components and has a dot, an underscore or a
 capital letter after a small one. The few such spans that name something else are in `otherNames`.
 
-Run it from the repository root, after `lake build TDCSGBlueprint TDCSGTests`, with
+Run it from the repository root, after `lake build TDCSGBlueprint TDCSGExamples TDCSGTests`, with
 
 ```sh
 lake env lean --run scripts/CheckProseNames.lean
@@ -30,9 +30,11 @@ open Lean System
 
 namespace CheckProseNames
 
-/-- The modules whose declarations the prose may name. -/
+/-- The modules whose declarations the prose may name: what the chapters import, so that a name in
+the prose is a declaration checked with the site, the running examples, the figures and their
+tests. -/
 def modules : Array Name :=
-  #[`TDCSG, `TDCSGExamples, `TDCSGFigures, `TDCSGFigureTheorems, `TDCSGTests.Motions,
+  #[`TDCSGBlueprint, `TDCSGExamples, `TDCSGFigures, `TDCSGFigureTheorems, `TDCSGTests.Motions,
     `TDCSGTests.FramePair, `TDCSGTests.FrameWords, `Comparator.FiveDisk.Solution]
 
 /-- Spans that look like names and name something other than a declaration, a module or a file. -/

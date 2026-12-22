@@ -879,7 +879,7 @@ The model policy below is specific to this project’s research campaign,
 and all role files leave the choice of model open.
 
 ```text
-/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Follow AGENTS.md. Work in /Users/eric/Github/TDCSG-wt-continuation on codex/holonomy.
+/goal Discover what geometry, arithmetic and information two rotating disks generate, preserve and recover. Follow AGENTS.md. Work in the worktree of codex/holonomy.
 
 Work Lean-first. Read definitions, typecheck compact nonvacuous statements and test counterexamples in Lean before proofs. Check public imports, downstream examples and axioms before prose. Follow Mathlib style. No sorry, native_decide or new axioms. Check primary literature and prove required external results in Lean. Independent reviewers inspect definitions, types, hypotheses and proofs, rebuild and run fresh downstream tests before reading reports.
 
