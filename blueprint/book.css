@@ -414,7 +414,8 @@ main .td_source[open] > summary::before {
   content: "▾";
 }
 
-main .bp_sbs_run details.bp_kind_proof_wrapper .bp_heading_title_row::after {
+main .bp_sbs_run details.bp_kind_proof_wrapper .bp_heading_title_row::after,
+main .bp_sbs_run details.bp_kind_proof_wrapper[open]:not([data-bp-closing]) .bp_heading_title_row::after {
   content: none;
 }
 
