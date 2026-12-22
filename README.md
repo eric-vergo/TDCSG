@@ -111,6 +111,7 @@ The final command makes two changes to the challenge, each in its own disposable
 | `blueprint/` | The blueprint site: one chapter module per chapter in `blueprint/TDCSGBlueprint/`, build instructions in [`blueprint/README.md`](blueprint/README.md) |
 | `TDCSGFigures/` | The site's figures, drawn by [PILean](https://github.com/eric-vergo/PILean) from exact data (no Mathlib, no Verso); `figures/` is a small workspace that builds and previews them alone |
 | `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, the theorem that writes out what it draws |
+| `TDCSGExamples/` | The running examples of the figures as instances of the proof: the figures' exact definitions agree with those of `TDCSG.Five` |
 | `TDCSGCompute/` | The exact orbit engine and the `tdcsg-orbit` executable (core Lean, no Mathlib), including certificate generators and checkers; see [`notes/engine.md`](notes/engine.md) |
 | `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and kernel-checked pins of the figures' words and motions |
 | `scripts/` | The Mathlib cache helper, the Comparator negative check, and the checks of the rendered site and its animations (`check-pages.py`, `check-motion.py`, `check-engines.py`) |
@@ -139,10 +140,10 @@ lake test            # orbit engine self-test, figure pins, animation checks
 .lake/build/bin/tdcsg-orbit orbit -n 5 --r2 closed-1/100   # an exact orbit computation
 ```
 
-`lake build` builds the proof library and the engine; `lake test` runs the engine's self-test (known
-finite cases, rows of the certificate tables, tangency and cap cases, tampered certificates),
-kernel-checks the pins of `TDCSGTests` (the words, frame pairs and motions that the figures draw),
-and runs PILean's engine on every animation of the site. The commands that
+`lake build` builds the proof library, the engine and the running examples; `lake test` runs the
+engine's self-test (known finite cases, rows of the certificate tables, tangency and cap cases,
+tampered certificates), kernel-checks the pins of `TDCSGTests` (the words, frame pairs and motions
+that the figures draw), and runs PILean's engine on every animation of the site. The commands that
 generate and check certificates, and the caps the large runs need, are in
 [`notes/certificates.md`](notes/certificates.md) and
 [`notes/relative-certificates.md`](notes/relative-certificates.md).

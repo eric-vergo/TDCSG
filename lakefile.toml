@@ -1,7 +1,7 @@
 name = "TDCSG"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["TDCSG", "tdcsg-orbit", "ComparatorSolution"]
+defaultTargets = ["TDCSG", "tdcsg-orbit", "ComparatorSolution", "TDCSGExamples"]
 testDriver = "«tdcsg-test»"
 
 [leanOptions]
@@ -78,6 +78,11 @@ roots = ["Comparator.FiveDisk.Challenge"]
 [[lean_lib]]
 name = "ComparatorSolution"
 roots = ["Comparator.FiveDisk.Solution"]
+
+# The running examples of the figures as instances of the proof: the exact definitions of
+# `TDCSGFigures` agree with those of `TDCSG.Five`.
+[[lean_lib]]
+name = "TDCSGExamples"
 
 # The figures of the blueprint, drawn by PILean from exact data: no Mathlib, no Verso. The
 # workspace in `figures/` builds and previews them alone.
