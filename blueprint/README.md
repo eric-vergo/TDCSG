@@ -72,7 +72,8 @@ text is in the reader's own serif fonts, figures lie on the page without a box, 
 stands between two rules. `book.js` puts the Lean declarations of a statement and the source line of a
 figure behind native disclosures; without scripts they are shown in place. Proofs are disclosures of
 Verso Blueprint and need no script; they print open. `notes/chapter-style.md` gives the conventions of
-the chapters.
+the chapters. `scripts/check-book.py` checks in a browser that proofs open, print and work without
+scripts, and measures widths and contrast.
 
 ## Figures
 
@@ -136,6 +137,7 @@ formula is drawn inside the block that holds it. It needs Playwright for Python 
 lake exe tdcsg-motion-out /tmp/motion-out
 python3 scripts/check-pages.py _out/site/html-multi
 python3 scripts/check-motion.py _out/site/html-multi /tmp/motion-out [SHOTS] [--workers N]
+python3 scripts/check-book.py _out/site/html-multi [SHOTS]
 ```
 
 The release workflow runs both after the build, the browser checks with four workers (`--workers`,
