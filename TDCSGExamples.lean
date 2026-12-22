@@ -1,0 +1,17 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, Claude Opus 5.6
+-/
+import TDCSGExamples.Exact
+import TDCSGExamples.Reach
+import TDCSGExamples.Bridge
+import TDCSGExamples.Running
+
+/-!
+# The running examples as instances of the proof
+
+The figures compute with their own exact numbers, labels and searches, in a library that does not
+import Mathlib. This library proves that those definitions agree with the ones of the proof
+(`TDCSGExamples.Exact`, `TDCSGExamples.Bridge`) and states the running examples of the finite half
+for the center graph, the good levels and the words of the proof (`TDCSGExamples.Running`).
+-/
