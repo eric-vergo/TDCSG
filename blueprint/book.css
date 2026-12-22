@@ -1,0 +1,527 @@
+/* The look of the book: a classic mathematics textbook. Cream page, serif text, figures in ink on
+   the page itself, statements between thin rules, folded proofs. Every colour is a token of the
+   first two rules, each with a light and a dark value; the text colours keep a contrast of at
+   least 4.5 to the page and to the tint. The fonts are the reader's own, with KaTeX's text face,
+   which the site carries, before the generic one: nothing is loaded from elsewhere. */
+html {
+  --td-paper: #fdfbf6;
+  --td-tint: #f3efe4;
+  --td-ink: #26231f;
+  --td-muted: #5f584e;
+  --td-rule: #d8d2c6;
+  --td-line: #26231f;
+  --td-link: #2f6b4f;
+  --td-blend: multiply;
+  --td-type: Georgia, "Iowan Old Style", "Palatino Linotype", KaTeX_Main, "Times New Roman", serif;
+}
+
+html[data-theme="dark"] {
+  --td-paper: #1f1d1c;
+  --td-tint: #2a2723;
+  --td-ink: #ece6da;
+  --td-muted: #b5ad9f;
+  --td-rule: #4a453d;
+  --td-line: #a39b8d;
+  --td-link: #93c9ab;
+  --td-blend: lighten;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --td-paper: #1f1d1c;
+    --td-tint: #2a2723;
+    --td-ink: #ece6da;
+    --td-muted: #b5ad9f;
+    --td-rule: #4a453d;
+    --td-line: #a39b8d;
+    --td-link: #93c9ab;
+    --td-blend: lighten;
+  }
+}
+
+/* The tokens of Verso, of the Blueprint and of its sidebar take the book's values, so that the
+   graph, the summary and the panels sit on the same page. `:root:root` outweighs the light and
+   the dark values those stylesheets set. */
+html:root:root {
+  --bp-color-surface: var(--td-paper);
+  --bp-color-surface-muted: var(--td-tint);
+  --bp-color-surface-subtle: var(--td-tint);
+  --bp-color-border: var(--td-rule);
+  --bp-color-border-soft: var(--td-rule);
+  --bp-color-border-muted: var(--td-rule);
+  --bp-color-border-panel: var(--td-rule);
+  --bp-color-text-strong: var(--td-ink);
+  --bp-color-text: var(--td-ink);
+  --bp-color-text-muted: var(--td-muted);
+  --bp-color-text-subtle: var(--td-muted);
+  --bp-color-text-faint: var(--td-muted);
+  --bp-color-focus-surface: var(--td-tint);
+  --bp-color-link: var(--td-link);
+  --bp-color-graph-bg: var(--td-paper);
+  --verso-text-color: var(--td-ink);
+  --verso-structure-color: var(--td-ink);
+  --bp-sbs-text-font-family: var(--td-type);
+  --bp-sbs-measure: 42rem;
+  background: var(--td-paper);
+}
+
+html:root:root:has(meta[name="verso-blueprint-sidebar"]) {
+  --bp-sidebar-bg: var(--td-tint);
+  --bp-sidebar-fg: var(--td-ink);
+  --bp-sidebar-fg-muted: var(--td-muted);
+  --bp-sidebar-hover-bg: var(--td-paper);
+  --bp-sidebar-rule: var(--td-rule);
+  --bp-sidebar-switch-track: var(--td-muted);
+  --bp-sidebar-switch-knob: var(--td-paper);
+  --verso-toc-border-color: var(--td-rule);
+}
+
+body {
+  background: var(--td-paper);
+  color: var(--td-ink);
+}
+
+html:root #toc :is(h1, h2, a, td, span, input) {
+  font-family: var(--td-type);
+}
+
+/* The book has one look, so the choice between card styles has no place in it. */
+#bp-style-switcher {
+  display: none;
+}
+
+html:root:root body > header {
+  background: var(--td-tint);
+  color: var(--td-ink);
+  box-shadow: 0 1px 0 var(--td-rule);
+}
+
+html:root body > header .header-title {
+  color: var(--td-ink);
+  font-family: var(--td-type);
+}
+
+/* Text and headings. */
+main {
+  --bp-sbs-text-size: 1.0625rem;
+  color: var(--td-ink);
+}
+
+main :is(p, li, dd) {
+  hanging-punctuation: first allow-end last;
+}
+
+html:root:root main :is(section, .titlepage) > :is(p, ul, ol, dl, blockquote) {
+  max-width: var(--bp-sbs-measure);
+  margin-inline: auto;
+  font-family: var(--td-type);
+  font-size: var(--bp-sbs-text-size);
+  line-height: 1.6;
+}
+
+html:root:root main section > :is(p, ul, ol) p {
+  line-height: inherit;
+}
+
+html:root main section > :is(ul, ol) > li + li {
+  margin-top: 0.6rem;
+}
+
+main :is(section, .titlepage) > :is(h1, h2, h3, h4) {
+  max-width: var(--bp-sbs-measure);
+  margin-inline: auto;
+  font-family: var(--td-type);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: start;
+  text-wrap: balance;
+}
+
+main section > h1 {
+  margin-block: 2.5rem 1.75rem;
+  font-size: 2.3rem;
+}
+
+main section > h2 {
+  margin-block: 3.25rem 1rem;
+  font-size: 1.55rem;
+}
+
+main section > h3 {
+  margin-block: 2.25rem 0.75rem;
+  font-size: 1.25rem;
+}
+
+main .titlepage > h1 {
+  text-align: center;
+}
+
+main .prev-next-buttons {
+  max-width: var(--bp-sbs-measure);
+  margin-inline: auto;
+  font-family: var(--td-type);
+  font-weight: 400;
+}
+
+main .prev-next-buttons > * {
+  color: var(--td-muted);
+}
+
+html:root main :is(p, li, figcaption) a:not([class*="chip"]) {
+  color: var(--td-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+html:root main :is(p, li) code:not([class]) {
+  font-size: 0.86em;
+}
+
+main .section-toc li {
+  font-family: var(--td-type);
+  font-weight: 400;
+}
+
+/* Keyboard focus is always visible. */
+main :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--td-link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Tables: rules above, below and under the header row, as in print. A wide table scrolls inside
+   its own box. */
+main table.tabular {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  overflow-x: auto;
+  border-block: 1px solid var(--td-line);
+  border-spacing: 0;
+  font-family: var(--td-type);
+  font-size: 1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+main table.tabular :is(th, td) {
+  padding: 0.35rem 0.8rem;
+  font-weight: 400;
+  text-align: end;
+  white-space: nowrap;
+}
+
+main table.tabular :is(th, td):first-child {
+  text-align: start;
+}
+
+main table.tabular th {
+  border-bottom: 1px solid var(--td-rule);
+}
+
+main table.tabular :is(th, td) p {
+  margin: 0;
+}
+
+/* Figures lie on the page. The pictures are drawn on white, or on near black in the dark theme;
+   blending lets the page show through that ground, for moving pictures and stills alike. */
+main .pilean-figure {
+  max-width: var(--bp-sbs-measure);
+  margin: 2.25rem auto;
+}
+
+main .pilean-figure-frame {
+  isolation: isolate;
+  background: var(--td-paper);
+}
+
+main .pilean-figure-frame :is(svg.pilean-inline-svg, img) {
+  mix-blend-mode: var(--td-blend);
+}
+
+/* A caption that fits on one line is centred; a longer one is set as a paragraph. */
+main .pilean-figure-caption {
+  width: fit-content;
+  max-width: 38rem;
+  margin: 0.9rem auto 0;
+  color: var(--td-ink);
+  font: 0.9375rem/1.5 var(--td-type);
+  text-align: start;
+}
+
+main .pilean-figure-number {
+  margin-inline-end: 0.3em;
+  font-weight: 400;
+}
+
+main .pilean-figure-number::after {
+  content: ".";
+}
+
+main .pilean-figure-source {
+  justify-content: flex-start;
+  margin-top: 0.3rem;
+  color: var(--td-muted);
+  font-family: var(--verso-structure-font-family);
+  font-size: 0.75rem;
+}
+
+main .pilean-source-key {
+  color: inherit;
+}
+
+/* Statements: one column between two rules, "Lemma 5.1." running into the text. Below the text
+   one quiet line opens the proof and the Lean code; what it opens takes the full width. */
+main .bp_sbs_run {
+  max-width: var(--bp-sbs-measure);
+  margin: 1.75rem auto;
+}
+
+main .bp_sbs_run > .bp_sbs + .bp_sbs {
+  margin-top: 1.75rem;
+}
+
+main .bp_sbs_run > .bp_sbs > .bp_sbs_grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.4rem;
+  padding: 0.8rem 0 0.7rem;
+  border-block: 1px solid var(--td-line);
+}
+
+main .bp_sbs_run > .bp_sbs > .bp_sbs_grid::before {
+  display: none;
+}
+
+main .bp_sbs_run > .bp_sbs > .bp_sbs_grid > :is(.bp_sbs_informal, .bp_sbs_formal) {
+  display: contents;
+}
+
+main .bp_sbs_run > .bp_sbs > .bp_sbs_grid > * > * {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+main .bp_sbs_run > .bp_sbs > .bp_sbs_grid > * > :is(:not(details), details[open]) {
+  flex: 1 1 100%;
+}
+
+main .bp_sbs_run .bp_wrapper {
+  position: relative;
+  color: var(--td-ink);
+  line-height: 1.6;
+}
+
+main .bp_sbs_run div.bp_wrapper > :is(.bp_heading, .bp_content),
+main .bp_sbs_run div.bp_wrapper > .bp_content > p:first-child {
+  display: inline;
+}
+
+main .bp_sbs_run div.bp_wrapper .bp_heading_title_row {
+  display: inline;
+  margin-inline-end: 0.35em;
+}
+
+main .bp_sbs_run details.bp_wrapper .bp_heading_title_row {
+  gap: 0;
+}
+
+main .bp_sbs_run .bp_wrapper :is(.bp_caption, .bp_label) {
+  margin: 0;
+  font-weight: 400;
+}
+
+main .bp_sbs_run div.bp_wrapper .bp_label {
+  margin-inline-start: 0.3em;
+}
+
+main .bp_sbs_run .bp_wrapper .bp_content > :is(p, ul, ol) {
+  margin-block: 0.6rem 0;
+}
+
+main .bp_sbs_run .bp_wrapper .bp_content > p:first-child {
+  margin-top: 0;
+}
+
+/* Theorems, lemmas and corollaries are in italics, and emphasis in them is upright. A definition
+   is upright, with the word it defines in italics. */
+html:root:root:root main .bp_sbs_run div.bp_wrapper:not(.bp_kind_definition_wrapper) > .bp_content {
+  font-style: italic;
+}
+
+html:root:root:root main .bp_sbs_run div.bp_wrapper:not(.bp_kind_definition_wrapper) > .bp_content :is(em, code) {
+  font-style: normal;
+}
+
+/* The numbers of uses stand at the end of the line of Proof and Lean. */
+main .bp_sbs_run div.bp_wrapper .bp_extras {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.65rem);
+  inset-inline-end: 0;
+  width: auto;
+  font-style: normal;
+}
+
+main .bp_sbs_run details .bp_extras {
+  margin-inline-start: 1rem;
+}
+
+main .bp_sbs_run .bp_extras :is(.bp_relation_chip, .bp_code_link) {
+  color: var(--td-muted);
+}
+
+/* The three disclosures look alike: a small triangle and one word. */
+main .bp_sbs_run details.bp_kind_proof_wrapper > summary,
+main .bp_sbs_run details.td_lean > summary,
+main .td_source > summary {
+  display: block;
+  width: fit-content;
+  color: var(--td-muted);
+  cursor: pointer;
+  font: 0.9375rem/1.6 var(--td-type);
+  list-style: none;
+}
+
+main .bp_sbs_run details.bp_kind_proof_wrapper > summary .bp_caption {
+  font-style: normal;
+}
+
+main details:is(.bp_kind_proof_wrapper, .td_lean, .td_source) > summary::-webkit-details-marker {
+  display: none;
+}
+
+main .bp_sbs_run details:is(.bp_kind_proof_wrapper, .td_lean) > summary::before,
+main .td_source > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 0.95em;
+  color: var(--td-link);
+  font-family: var(--verso-structure-font-family);
+}
+
+main .bp_sbs_run details.bp_kind_proof_wrapper[open]:not([data-bp-closing]) > summary::before,
+main .bp_sbs_run details.td_lean[open] > summary::before,
+main .td_source[open] > summary::before {
+  content: "▾";
+}
+
+main .bp_sbs_run details.bp_kind_proof_wrapper .bp_heading_title_row::after {
+  content: none;
+}
+
+main details:is(.bp_kind_proof_wrapper, .td_lean, .td_source) > summary:hover {
+  color: var(--td-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+main .bp_sbs_run details.bp_kind_proof_wrapper > .bp_content {
+  margin-top: 0.35rem;
+  padding: 0 0 0.3rem;
+}
+
+main .bp_sbs_run details.bp_kind_proof_wrapper > .bp_content > p:last-child::after {
+  content: " □";
+  content: " □" / "";
+}
+
+main .td_source {
+  margin-top: 0.25rem;
+}
+
+main .td_source > summary {
+  font-size: 0.8125rem;
+}
+
+/* That no tool compared the two statements is said where the Lean statement is shown. */
+main .bp_sbs_run .bp_sbs_grid:has(> .bp_sbs_formal > .td_lean:not([open])) .bp_statement_source {
+  display: none;
+}
+
+/* A wide formula scrolls in its own box, never the page. `td_keep` holds a formula and the
+   punctuation that touches it. */
+main .bp_sbs_run .bp_content,
+main section > p {
+  overflow-wrap: break-word;
+}
+
+main .td_keep {
+  white-space: nowrap;
+}
+
+main .bp_math.display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  main {
+    --bp-sbs-text-size: 1rem;
+  }
+
+  main section > h1 {
+    margin-block: 1.5rem 1.25rem;
+    font-size: 1.9rem;
+  }
+
+  main section > h2 {
+    margin-top: 2.5rem;
+    font-size: 1.4rem;
+  }
+
+  /* No room for the numbers of uses beside Proof and Lean. */
+  main .bp_sbs_run div.bp_wrapper .bp_extras {
+    display: none;
+  }
+
+  /* Fingers need more room than a pointer. */
+  main .bp_sbs_run details:is(.bp_kind_proof_wrapper, .td_lean) > summary,
+  main .td_source > summary {
+    padding-block: 0.35rem;
+  }
+}
+
+/* On paper every proof is open, and the Lean code and the source lines are as the reader left
+   them. */
+@media print {
+  html:root:root {
+    --td-paper: #ffffff;
+    background: none;
+  }
+
+  body {
+    background: none;
+  }
+
+  main details.bp_kind_proof_wrapper::details-content {
+    display: block;
+    height: auto;
+    content-visibility: visible;
+  }
+
+  main .bp_sbs_run > .bp_sbs > .bp_sbs_grid > * > details.bp_kind_proof_wrapper {
+    flex: 1 1 100%;
+  }
+
+  main .bp_sbs_run > .bp_sbs > .bp_sbs_grid {
+    display: flex;
+  }
+
+  main .bp_sbs_run details.bp_kind_proof_wrapper > summary::before,
+  main .bp_sbs_run .bp_extras,
+  main details:is(.td_lean, .td_source):not([open]) {
+    display: none;
+  }
+
+  main .pilean-figure {
+    break-inside: avoid;
+  }
+}

@@ -14,20 +14,27 @@ def movedFigures : List (String × String) :=
   [("TDCSGFigures.wordTrace", "TDCSGFigures.wordLoop1"),
     ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.Lift.framePair")]
 
-/-- A page at `Figures/<old>/` that sends the reader to `Figures/<new>/`: a refresh without script
-and a link, so that addresses of earlier versions of the site keep working. -/
-def movedPage (old new : String) : String :=
+/-- Chapter pages of earlier versions of the site and the chapters that hold their statements:
+`(old folder, new folder)`. -/
+def movedChapters : List (String × String) :=
+  [("The-lens-estimate", "Walls"), ("Good-levels", "Walls")]
+
+/-- A page at `<old>/` that sends the reader to `<new>/` beside it: a refresh without script and a
+link, so that addresses of earlier versions of the site keep working. `what` names the kind of
+page. -/
+def movedPage (what old new : String) : String :=
   s!"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>{old}</title>" ++
     s!"<meta http-equiv=\"refresh\" content=\"0; url=../{new}/\">" ++
-    s!"<link rel=\"canonical\" href=\"../{new}/\"></head><body><p>This figure is now " ++
+    s!"<link rel=\"canonical\" href=\"../{new}/\"></head><body><p>This {what} is now " ++
     s!"<a href=\"../{new}/\">{new}</a>.</p></body></html>\n"
 
 /-- Generate the site: the figures of `TDCSGFigures` through PILean (`PILeanVerso.withFigures`,
 with links to Lean declarations into the site itself and source links to the repository), and the
-checked blueprint; then the pages of figures that moved (`movedFigures`). -/
+checked blueprint; then the pages of figures and chapters that moved (`movedFigures`,
+`movedChapters`). -/
 def main (args : List String) : IO UInt32 := do
-  let css ← IO.FS.readFile "blueprint/figures.css"
-  let js ← IO.FS.readFile "blueprint/verification.js"
+  let css := (← IO.FS.readFile "blueprint/figures.css") ++ (← IO.FS.readFile "blueprint/book.css")
+  let js := (← IO.FS.readFile "blueprint/verification.js") ++ (← IO.FS.readFile "blueprint/book.js")
   let files : List (System.FilePath × String) := [
     ("blueprint/notices", "notices"),
     (".lake/packages/verso/LICENSE", "Apache-2.0.txt"),
@@ -44,9 +51,11 @@ def main (args : List String) : IO UInt32 := do
         (sidebar? := some
           { links := #[{ label := "Source", href := "https://github.com/eric-vergo/TDCSG" }] })
   if code == 0 then
-    for (old, new) in movedFigures do
-      let dir := PILeanVerso.outputDir args / "html-multi" / "Figures" / old
-      if !(← System.FilePath.pathExists dir) then
-        IO.FS.createDirAll dir
-        IO.FS.writeFile (dir / "index.html") (movedPage old new)
+    let pages := PILeanVerso.outputDir args / "html-multi"
+    for (what, dir, moved) in
+        [("figure", pages / "Figures", movedFigures), ("chapter", pages, movedChapters)] do
+      for (old, new) in moved do
+        if !(← System.FilePath.pathExists (dir / old)) then
+          IO.FS.createDirAll (dir / old)
+          IO.FS.writeFile (dir / old / "index.html") (movedPage what old new)
   return code

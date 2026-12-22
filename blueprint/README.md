@@ -39,12 +39,11 @@ The entry point is `BlueprintMain.lean`. The chapter sequence lives in
 | 3 The chord and its three words | `Chord` |
 | Part II, Finite below the threshold | `PartTwo` |
 | 4 Lift to integer labels | `Lift` |
-| 5 The lens estimate | `Lens` |
-| 6 Good levels | `Levels` |
-| 7 Confinement | `Confinement` |
-| 8 Proof of the main theorem | `MainTheorem` |
-| 9 Other orders | `OtherOrders` |
-| 10 Verification | `Verification` |
+| 5 Walls | `Walls` |
+| 6 Confinement | `Confinement` |
+| 7 Proof of the main theorem | `MainTheorem` |
+| 8 Other orders | `OtherOrders` |
+| 9 Verification | `Verification` |
 | Figures and their theorems (unnumbered) | `TDCSGFigureTheorems`, at the repository root |
 
 Prose links to files of this repository use the role
@@ -62,8 +61,18 @@ The graph uses the dependency labels of the chapter statements. Set
 `(lean := "...")` to the declaration being described and `(uses := "...")` to
 the nodes whose declarations its Lean proof uses. Helper lemmas of a proof go in
 `(lean := "...")` on its `:::proof` block. The generator enables the fork's side-by-side
-source view. The challenge and solution declare the same constants and must be
+source view, which `book.css` sets as one column (see "The look" below). The challenge and solution declare the same constants and must be
 elaborated separately. The verification chapter imports only the solution.
+
+## The look
+
+The site is set like a classic mathematics textbook. `figures.css` holds fixes for long names and
+narrow screens. `book.css` holds the look: every colour is a token with a light and a dark value, the
+text is in the reader's own serif fonts, figures lie on the page without a box, and a statement
+stands between two rules. `book.js` puts the Lean declarations of a statement and the source line of a
+figure behind native disclosures; without scripts they are shown in place. Proofs are disclosures of
+Verso Blueprint and need no script; they print open. `notes/chapter-style.md` gives the conventions of
+the chapters.
 
 ## Figures
 
@@ -107,7 +116,7 @@ replay; `lake build TDCSGBlueprint` checks them.
 `scripts/check-pages.py` reads the manifest, requires a visible numbered caption, an accessible
 name and gapless numbering, allows no other image in the pages, follows the Lean links and every
 link to a place in the same page, requires every animation to be recorded as checked strictly
-(`checks` `fail`, no error left), with its narrow rendition (except the walk of chapter 7, scaled
+(`checks` `fail`, no error left), with its narrow rendition (except the walk of chapter 6, scaled
 down as a whole on a small screen), and as an illustration or, for an animation that stands in
 place of a figure with a linked theorem, with that theorem (`LINKED_MOTIONS` in the script), and calls
 PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
@@ -152,9 +161,9 @@ interval exchange and the orbit on the chord of chapter 3 (`wordLoop1`, `wordLoo
 `chordOrbit` in `TDCSGFigures/Chord.lean`, `exchangedIntervals` in
 `TDCSGFigures/ProofDiagrams.lean`), the frame pair of chapter 4 (`TDCSGFigures.Lift.framePair` in
 `TDCSGFigures/FramePairMotion.lean`), the crossing at a good level and the phases winding round of
-chapter 6 (`TDCSGFigures.Levels.terminalCrossing`, with the end of its edge enlarged in a second
+chapter 5 (`TDCSGFigures.Levels.terminalCrossing`, with the end of its edge enlarged in a second
 panel, and `levelWinding`, a circle above the plot of the phases) and the
-walk and the component of zero found layer by layer of chapter 7
+walk and the component of zero found layer by layer of chapter 6
 (`TDCSGFigures.Confinement.walkToLeaf`, `componentOfZero`). Each key is a `Plane.Figure` of exact data, and each step
 between two keys declares its moves: a turn of named items by a fifth of a full turn about an
 exact centre, a slide along an exact vector, or an item that appears or vanishes. The moves are
