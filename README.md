@@ -293,6 +293,16 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `isAlgebraic_criticalRadius_twelve`.
   [Barrier proof](notes/coordinate-barriers.md) · [Lean equalities](TDCSG/CriticalRadius/Statements.lean) · [Lean algebraicity proofs](TDCSG/CriticalRadius/Algebraicity.lean)
 
+### Refereed written proofs, also in Lean
+
+- **Elements of infinite order.** For n = 5 and equal radii, an infinite group contains an element
+  of infinite order. For equal orders n and all large radii such an element exists exactly when
+  n ∉ {0, 1, 2, 3, 4, 6}; it also exists for two nonzero orders whose greatest common divisor is
+  not in {1, 2, 3, 4, 6}. For multiples of 8, 10 and 12 there are explicit radii
+  ([`infinite-order.md`](notes/proofs/infinite-order.md); report
+  [`referee-report-infinite-order.md`](notes/proofs/referee-report-infinite-order.md); Lean
+  statements in [`TDCSG/InfiniteOrder/Statements.lean`](TDCSG/InfiniteOrder/Statements.lean)).
+
 ### Refereed written proofs, not in Lean
 
 - **Explicit bounds** behind the Lean statements: the orbit bound and group-order bound of the
