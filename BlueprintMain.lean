@@ -27,16 +27,26 @@ def movedChapters : List (String × String) :=
     ("Good-levels", "Walls"),
     ("Confinement", "Boxed-in"),
     ("Proof-of-the-main-theorem", "Boxed-in"),
-    ("Other-orders", "Infinite-orbits-for-eighths___-tenths-and-twelfths")]
+    ("Other-orders", "Infinite-orbits-for-eighths___-tenths-and-twelfths"),
+    ("Other-orders/Computing-a-single-orbit",
+      "Infinite-orbits-for-eighths___-tenths-and-twelfths"),
+    ("Other-orders/What-a-certificate-adds", "Walls-again"),
+    ("Verification/Software-and-typeface-credits", "Verification"),
+    ("Figures-and-their-theorems/Theorems-part-one", "Figures-and-their-theorems/Theorems-front"),
+    ("Figures-and-their-theorems/Theorems-part-two",
+      "Figures-and-their-theorems/Theorems-confinement"),
+    ("Figures-and-their-theorems/Theorems-main",
+      "Figures-and-their-theorems/Theorems-confinement")]
 
-/-- A page at `<old>/` that sends the reader to `<new>/` beside it: a refresh without script and a
-link, so that addresses of earlier versions of the site keep working. `what` names the kind of
-page. -/
+/-- A page at `<old>/` that sends the reader to `<new>/`, both relative to one folder: a refresh
+without script and a link, so that addresses of earlier versions of the site keep working. `what`
+names the kind of page. -/
 def movedPage (what old new : String) : String :=
+  let up := String.join ((old.splitOn "/").map fun _ => "../")
   s!"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>{old}</title>" ++
-    s!"<meta http-equiv=\"refresh\" content=\"0; url=../{new}/\">" ++
-    s!"<link rel=\"canonical\" href=\"../{new}/\"></head><body><p>This {what} is now " ++
-    s!"<a href=\"../{new}/\">{new}</a>.</p></body></html>\n"
+    s!"<meta http-equiv=\"refresh\" content=\"0; url={up}{new}/\">" ++
+    s!"<link rel=\"canonical\" href=\"{up}{new}/\"></head><body><p>This {what} is now " ++
+    s!"<a href=\"{up}{new}/\">{new}</a>.</p></body></html>\n"
 
 /-- Generate the site: the figures of `TDCSGFigures` through PILean (`PILeanVerso.withFigures`,
 with links to Lean declarations into the site itself and source links to the repository), and the
