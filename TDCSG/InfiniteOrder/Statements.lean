@@ -4,6 +4,7 @@ Authors: Eric Vergo, Claude
 -/
 module
 
+public import TDCSG.InfiniteOrder.Divisibility
 public import TDCSG.InfiniteOrder.Eight
 public import TDCSG.InfiniteOrder.Five
 public import TDCSG.InfiniteOrder.Ten
@@ -30,6 +31,11 @@ positive power of `g` is the identity. The written account is `notes/proofs/infi
 * `TDCSG.InfiniteOrder.Statements.exists_eight`, `TDCSG.InfiniteOrder.Statements.exists_ten`,
   `TDCSG.InfiniteOrder.Statements.exists_twelve`: elements of infinite order for `n = 8, 10, 12` and
   all `r` at least `1.91`, `1.72` and `1.7`.
+* `TDCSG.InfiniteOrder.Statements.GG_le_of_dvd`: `GG m m r r ≤ GG n n r r` when `m` divides `n ≠ 0`.
+* `TDCSG.InfiniteOrder.Statements.exists_of_dvd`: elements of infinite order for every nonzero
+  multiple of `5`, `8`, `10` and `12`.
+* `TDCSG.InfiniteOrder.Statements.exists_radius_iff`: for all large radii there is an element of
+  infinite order exactly when `n ∉ {0, 1, 2, 3, 4, 6}`.
 -/
 
 @[expose] public section
@@ -67,6 +73,29 @@ theorem exists_ten {r : ℝ} (hr : 43 / 25 ≤ r) : ∃ g ∈ GG 10 10 r r, orde
 /-- Elements of infinite order for order `12` and `r ≥ 1.7`. -/
 theorem exists_twelve {r : ℝ} (hr : 17 / 10 ≤ r) : ∃ g ∈ GG 12 12 r r, orderOf g = 0 :=
   exists_orderOf_eq_zero_twelve hr
+
+/-- The groups grow when the order is replaced by a multiple. -/
+theorem GG_le_of_dvd {m n : ℕ} (h : m ∣ n) (hn : n ≠ 0) (r : ℝ) : GG m m r r ≤ GG n n r r :=
+  GG_le_GG_of_dvd h hn r
+
+/-- Elements of infinite order for the nonzero multiples of `5`, `8`, `10` and `12`. -/
+theorem exists_of_dvd {n : ℕ} (hn : n ≠ 0) {r : ℝ}
+    (h : 5 ∣ n ∧ √(3 + φ) ≤ r ∨ 8 ∣ n ∧ 191 / 100 ≤ r ∨ 10 ∣ n ∧ (r = √(4 - φ) ∨ 43 / 25 ≤ r) ∨
+      12 ∣ n ∧ 17 / 10 ≤ r) : ∃ g ∈ GG n n r r, orderOf g = 0 := by
+  rcases h with ⟨h, hr⟩ | ⟨h, hr⟩ | ⟨h, rfl | hr⟩ | ⟨h, hr⟩
+  · exact exists_orderOf_eq_zero_of_dvd h hn (exists_orderOf_eq_zero_five hr)
+  · exact exists_orderOf_eq_zero_of_dvd h hn (exists_eight hr)
+  · exact exists_orderOf_eq_zero_of_dvd h hn
+      ⟨_, mul_mem (permB_mem_GG _ _ _ _) (pow_mem (permA_mem_GG _ _ _ _) 3), orderOf_ten⟩
+  · exact exists_orderOf_eq_zero_of_dvd h hn (exists_ten hr)
+  · exact exists_orderOf_eq_zero_of_dvd h hn (exists_twelve hr)
+
+/-- **Large radii.** For all large radii `GG n n r r` has an element of infinite order, exactly when
+`n` is none of `0, 1, 2, 3, 4, 6`. -/
+theorem exists_radius_iff (n : ℕ) :
+    (∃ R : ℝ, ∀ r ≥ R, ∃ g ∈ GG n n r r, orderOf g = 0) ↔
+      n ∉ ({0, 1, 2, 3, 4, 6} : Finset ℕ) :=
+  InfiniteOrder.exists_radius_iff n
 
 end TDCSG.InfiniteOrder.Statements
 

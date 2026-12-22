@@ -10,8 +10,9 @@ public import TDCSG.InfiniteOrder.Models
 # Elements of infinite order in `GG 10 10 r r`
 
 At the radius `r = √(4 - φ) = 1.5434…`, the least radius at which `GG 10 10 r r` is known to be
-infinite (`TDCSG.Ten.infinite_GG`), the element "`a³`, then `b`" has infinite order: its powers
-`37` and `56` exchange two adjacent segments of the critical chord whose lengths have ratio `φ`.
+infinite (`TDCSG.Ten.infinite_GG`), the element "`a³`, then `b`" has infinite order: its power
+`37` on one segment of the critical chord, and its powers `56` and `76` on parts of the adjacent
+one, exchange the two segments, whose lengths have ratio `φ`.
 For every `r ≥ 43 / 25 = 1.72` the group `GG 10 10 r r` contains an element of infinite order,
 given by one of three words. The claims about the disks are checked in integer arithmetic by
 `TDCSG.InfiniteOrder.Line.check`, for the model `TDCSG.InfiniteOrder.modelTen`. The radii strictly

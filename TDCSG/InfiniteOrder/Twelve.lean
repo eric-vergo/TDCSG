@@ -14,7 +14,7 @@ Two words suffice; each exchanges two adjacent segments of a line whose lengths 
 irrational ratio. The claims about the disks are checked in integer arithmetic by
 `TDCSG.InfiniteOrder.Line.check`, for the model `TDCSG.InfiniteOrder.modelTwelve`.
 
-The group is infinite for every `r ≥ √(40 - 22√3) = 1.3760…`; the radii between the two bounds are
+The group is infinite for every `r ≥ √(40 - 22√3) = 1.3765…`; the radii between the two bounds are
 not covered here.
 
 ## Main statements

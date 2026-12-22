@@ -473,9 +473,11 @@ public import TDCSG.ForMathlib.WidthProductPlace
 public import TDCSG.ForMathlib.WidthValuation
 public import TDCSG.Group
 public import TDCSG.InfiniteOrder.Certificate
+public import TDCSG.InfiniteOrder.Divisibility
 public import TDCSG.InfiniteOrder.Eight
 public import TDCSG.InfiniteOrder.Exchange
 public import TDCSG.InfiniteOrder.Five
+public import TDCSG.InfiniteOrder.Large
 public import TDCSG.InfiniteOrder.Models
 public import TDCSG.InfiniteOrder.Statements
 public import TDCSG.InfiniteOrder.Ten
