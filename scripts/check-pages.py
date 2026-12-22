@@ -229,7 +229,9 @@ class Resources(HTMLParser):
                 self.part = ("number", len(self.pilean_stack))
             elif tag == "span" and "pilean-figure-text" in classes:
                 self.part = ("text", len(self.pilean_stack))
-            if tag in ("svg", "math", "style", "title") or "bp_math_source" in classes:
+            # A formula is drawn, and written again for screen readers and as its source: the source
+            # is its text here.
+            if tag in ("svg", "math", "style", "title"):
                 hides = tag not in VOID
                 self.hidden += hides
             if tag == "svg" and "pilean-inline-svg" in classes:
@@ -426,7 +428,7 @@ dependency_links = [link for link in github_links if dependency_revision(link[1]
 # The credits of the Verification chapter link to Verso Blueprint's sources at the pinned commit.
 blueprint = next(p for p in manifest["packages"] if p["name"] == "VersoBlueprint")
 blueprint_tree = re.sub(r"\.git$", "", blueprint["url"]) + "/tree/" + blueprint["rev"]
-credits = (site / "Verification/Software-and-typeface-credits/index.html").read_text()
+credits = (site / "Verification/index.html").read_text()
 assert re.findall(r'<a href="([^"]*)">Blueprint source</a>', credits) == [blueprint_tree], \
     f"the credits do not link the Blueprint source at {blueprint_tree}"
 print(f"links to dependencies: {len(dependency_links)}, all at the pinned revisions, "
@@ -550,11 +552,12 @@ def visible_text(html):
 
 # A reference that rendered as nothing leaves a word before a mark ("…, in . The…") or a bare
 # "Figure"; an unexpanded role leaves its source. Checked on every page, the figures' own pages
-# and the list of figures included, where a figure's caption is shown without its chapter. This
+# and the list of figures included, where a figure's caption is shown without its chapter. It
+# leaves out the end of a hyphenated word, as in the link "Boxed-in" before a full stop. It
 # is a heuristic: an empty reference followed by a word ("The levels of arriving…") reads as
 # ordinary text once white space is collapsed, and only the check of the sources below finds it.
 EMPTY_REFERENCE = re.compile(
-    r"\b(?:in|of|see|from|by|and|with|to)\s+[.,;:)]|(?<![.\w])Figures?\s*[.,;:)]|"
+    r"(?<![\w-])(?:in|of|see|from|by|and|with|to)\s+[.,;:)]|(?<![.\w])Figures?\s*[.,;:)]|"
     r"\{(?:figref|bpref|ref)\b|\]\[\]")
 empty_references = []
 for page in pages:
