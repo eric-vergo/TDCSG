@@ -173,6 +173,12 @@ Done on 21 December 2026, for work since 2020. No proof was found.
 
 Not searched: Google Scholar, MathSciNet, zbMATH, Semantic Scholar, and forum posts after May 2024.
 
+## Elements of infinite order
+
+The searches recorded in the note `infinite-order.md` and its referee report (branch `research/infinite-order`) found no earlier proof that a single element of a two-disk group has infinite order.
+They were brief. The question is not automatic: Cornulier and Lacourte, [2209.02300](https://arxiv.org/abs/2209.02300), Section 12 (*opened*), construct an infinite finitely generated torsion group of
+rectangle exchanges in dimension three.
+
 ## Percolation or cluster descriptions of piecewise isometries
 
 Two web searches on 21 December 2026, read at the level of the result lists: one for infinite clusters, orbits of piecewise isometries and disk rotations, one for a deterministic threshold in the window size of a
