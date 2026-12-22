@@ -7,6 +7,18 @@ import TDCSGFigures.Style
 import TDCSGFigures.Front
 import TDCSGFigures.Data.Early
 import TDCSGFigures.Data.RunningExamples
+import TDCSGFigures.Data.Films.Appendix
+import TDCSGFigures.Data.Films.Box
+import TDCSGFigures.Data.Films.Centers
+import TDCSGFigures.Data.Films.Chord
+import TDCSGFigures.Data.Films.Common
+import TDCSGFigures.Data.Films.Front
+import TDCSGFigures.Data.Films.OtherChords
+import TDCSGFigures.Data.Films.OtherWalls
+import TDCSGFigures.Data.Films.Proof
+import TDCSGFigures.Data.Films.Survey
+import TDCSGFigures.Data.Films.TwoDisks
+import TDCSGFigures.Data.Films.Walls
 import TDCSGFigures.Compound
 import TDCSGFigures.TwoDisks
 import TDCSGFigures.Parts
@@ -39,8 +51,9 @@ frames of chapter 4, and `TDCSGFigures.FramePairMotion` animates them as two pan
 exact moves of the other animations and their exact arrival check. An animation that replaced a
 figure with a linked theorem ends on that figure and keeps the theorem; the others are marked
 `@[figure illustration]`, and the data of the key frames of all of them are stated on the page of
-the figures' theorems. The library needs neither
-Mathlib nor Verso. The specification theorem `<name>_spec` of each figure,
-which writes out what it draws, is stated and proved on the blueprint's page of the figures'
-theorems, `TDCSGFigureTheorems`, and attached to the figure there.
+the figures' theorems. The files `TDCSGFigures.Data.Films.*` hold the exact data of
+the films, one file for each chapter, with the facts of their captions as theorems. The library
+needs neither Mathlib nor Verso. The specification theorem `<name>_spec` of each figure, which
+writes out what it draws, is stated and proved on the blueprint's page of the figures' theorems,
+`TDCSGFigureTheorems`, and attached to the figure there.
 -/
