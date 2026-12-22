@@ -184,8 +184,9 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    of the origin's pattern; testing rank 2 needs deeper orbits (some $2 \cdot 10^9$ points) or a seed
    whose orbit grows through many thresholds ([`rank-conjecture.md`](rank-conjecture.md)).
 2. **The large-$n$ table.** Whether the paper's large-$n$ critical radii are true critical radii or the
-   onset of very large finite orbits is undetermined; orbits at the paper's scale need a deeper
-   engine ([`large-n-table.md`](large-n-table.md)).
+   onset of very large finite orbits is open. Orbits that reach every cap used exist at the table radii,
+   so the table is supported numerically. A proof needs an orbit shown to be infinite
+   ([`large-n-table.md`](large-n-table.md)).
 
 3. **Attainment for unequal rotation orders.** For matching orders and equal radii, a finite
    orbit bounds the sizes of nearby orbits uniformly for a small radius increase. Compactness gives

@@ -420,6 +420,8 @@ r² = g² + 7.936·10⁻⁵ and an orbit of at least 8·10⁷ at r² = g² + 7.9
 "cap reached" is all the engine can say. Whether these large orbits are infinite, and so whether the
 table's r_c(33) is a true critical radius, remains open; the exact data now show that very large
 orbits appear within about 4·10⁻⁵ of g for n = 33, from points other than the origin.
+A random search finds points whose orbits reach the cap within 4.5·10⁻⁷ of g
+([`large-n-table.md`](large-n-table.md)).
 
 ### (iv) Group computations and deep sweeps
 

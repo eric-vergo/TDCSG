@@ -1,3 +1,7 @@
+// Breadth-first cluster sizes of the origin at given radii, in exact coordinates.
+// Authors: Eric Vergo, Claude
+// Membership is tested in double precision with 1e-12 added to R = r/2, so that points
+// exactly on the circle count as inside. Do not use it within 1e-12 of a threshold.
 // Graph: v in Z[zeta_n] coset, |v|<=R=r/2, alternate steps +root / -root. Cluster size of the seed z=0 (v=1/2 offset).
 #include <array>
 #include <map>
