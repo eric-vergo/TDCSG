@@ -42,8 +42,9 @@ on screen from the step before.
 | the traveling point, or the walker | a filled point with a halo, and a fading trail |
 
 **One point through the whole finite half.** Chapters 1, 3 and 4 follow the same point, `z = 0.86`, at the
-same radius, `r = 2.13`, under the same word `b b a a a a a b b b`. In Chapter 1 it is ten turns; in Chapter 3
-it is a walk through six centers; in Chapter 4 the long pause in the middle is a dead end at a wall.
+same radius, `r = 2.13`, under the same word `b b a a a a a b b b`. The Chapter 1 film
+adds one letter that does nothing, a `b` tried while the point is outside the right disk, so it shows eleven letters, ten of which act. Chapter 3 drops that letter and tells the reader so; there the word
+is a walk through six centers; in Chapter 4 the long pause in the middle is a dead end at a wall.
 Chapter 5 keeps the radius and changes the point to `z = -0.6`, whose walk has 131 labels.
 
 **Playback.** Only the film in view plays. Every step ends in a named pause, so a reader can step
@@ -76,13 +77,14 @@ stops being finite at one exact radius, `√(3 + φ) ≈ 2.149`.
 | 2 | `turnAbout` the left center by a fifth, then the right. The point leaves a mark at each place. | Each disk can be turned by a fifth of a turn. A turn carries only what is inside the disk. |
 | 3 | The remaining places appear. The counter shows 9. | At this radius the point can reach 9 places and no more. |
 | 4 | Radius grows through the keys 1.95, 2.05, 2.1. Old points are held, new ones fade in. Counter: 71, 151, 801. | Larger disks give the point more places: 71, then 151, then 801. |
-| 5 | Radius reaches `R`. Points keep arriving in the order they are found. The counter becomes "no last one". | At radius √(3 + φ) the list never ends. |
+| 5 | Radius reaches `R`. Points keep arriving in the order they are found. The counter becomes "no last one". | At radius 2.149 the list never ends. |
 | 6 | Everything dims except the horizontal radius line, with finite on the left and infinite from `R` on. | Below this radius every point has finitely many places. From it on, some point has infinitely many. |
 
 **Exact.** The orbit at each key and its count (existing `#guard` checks of `orbitRadius`); the infinite orbit of
 `0` at `R` [Lean: `infinite_orbit_zero_five`]; the statement of step 6 [Lean: `finite_GG_five_iff`].
 **Illustration.** The circles between keys; the finitely many points drawn at `R`.
 **Data.** `orbit` at squared radii `1.5²`, `1.95²`, `2.05²`, `2.1²` and `3 + φ`, as in `TDCSGFigures/OrbitLoop.lean`.
+**Text under the film.** "The exact radius is √(3 + φ), where φ = (1 + √5)/2 ≈ 1.618 is the golden ratio." This is the first use of `φ`.
 **Care.** The film shows the orbit of one point. "Finite group" speaks of all points at once; the text under the film says so.
 
 **Existing figures.**
@@ -147,7 +149,7 @@ irrational amount, so the point `0` never returns.
 | 1 | The two disks at the critical radius. The chord is drawn from rim to rim. | At the critical radius, this chord just fits inside both disks. |
 | 2 | Two cuts mark the three pieces. | Cut it into three pieces. |
 | 3 | Word 1 is played on piece 1 as a chain of `turnAbout`, with the piece as a rigid segment. It lands on the chord, shifted. | A few turns carry piece 1 back onto the chord, shifted along it. |
-| 4 | Words 2 and 3, at double speed, each piece landing beside the last. | Two other words do the same for pieces 2 and 3. |
+| 4 | Words 2 and 3, at double speed. Piece 2 lands beside piece 1, at the end `E`; piece 3 fills the gap at the end `-E`. | Two other words do the same for pieces 2 and 3. Piece 3 goes back to the other end. |
 | 5 | Camera moves in on the chord. The three pieces lift, change places and settle. The disks fade. | Together the three pieces fill the chord again, in a new order. |
 | 6 | The chord bends into a circle (`morph`). The exchange becomes one turn of the circle. | Join the ends of the chord. The exchange is a single turn of a circle. |
 | 7 | The point `0` jumps on the circle and leaves a mark each time. Marks from the start are held. | Each turn is the same irrational part of the circle. No mark is ever hit twice. |
@@ -176,8 +178,10 @@ marks of step 7, the infinite orbit [Lean: `infinite_orbit_zero`]. **Illustratio
 
 ### Central film: "Hold the point, move the disks"
 
-**Claim.** Instead of moving the point, hold it still and move the picture. Then each turn moves one disk center, by
-steps of a fixed length, and the center always stays in one fixed circle.
+**Claim.** Instead of moving the point, hold it still and move the picture. Then the disk centers that do the turning
+form a walk: each step goes from one center to the other, always of length 1, and every center used lies in one fixed circle.
+
+**Text before it.** "This is the word of Chapter 1 without the one letter that did nothing: ten turns, and each of them moves the point."
 
 **Cast.** Left panel: the disks and the point `z = 0.86` at `r = 2.13`. Right panel: the held point `x`, the *window* (radius `r/2` about `x`), the two centers.
 The right panel is drawn at half scale, so the two centers are at distance 1.
@@ -190,8 +194,11 @@ The right panel is drawn at half scale, so the two centers are at distance 1.
 | 4 | Letter `b` again; the old left center stays as a dot, joined to the right center. | Keep every center we meet. |
 | 5 | Five `a`. Right: the right center swings round the left one; four of its five places are outside the window and flash as open rings. | Now the left center is the pivot. Four of the five places for the right center are outside the window. |
 | 6 | Three `b`. The remaining dots appear. The right panel is a star of six centers. | Ten turns of the puzzle have become a walk through six centers. |
-| 7 | Left panel fades. Edges get their directions: five arrows, `ζ⁰` to `ζ⁴`. | Every step has length 1 and one of five directions. |
-| 8 | Each center gets its label by counting: a row of five counters updates along the walk. | Count the steps in each direction. The five counts name the center. |
+| 7 | Left panel fades. A legend of five arrows of length 1 appears, named `ζ⁰` to `ζ⁴`. Each edge gets its arrow, pointing from the left center (dot) to the right center (square). | Every step has length 1 and follows one of five arrows, forward or backward. |
+| 8 | Each center gets its label by counting: a row of five counters, `n₀` to `n₄`, updates along the walk, up on a forward step and down on a backward one. | Count a forward step as +1 and a backward step as −1. The five counts name the center. |
+
+**Text after it.** "We call the five arrows ζ⁰, ζ¹, ζ², ζ³, ζ⁴: ζ⁰ points to the right, and each next one is turned by a fifth of a turn. The counters are numbered the same way, from 0 to 4, so the third counter is n₂. A step from a
+left center goes forward along an arrow; a step from a right center goes backward along one. The steps alternate between the two, so the five counters add up to 0 at every left center and to 1 at every right center."
 
 **Exact.** All keys and all turns [data: `short_frames`, `short_stepAgrees`, `short_component`]; the passage from words to
 walks in general [Lean: `framed_of_mem_orbit`, `exists_centerReach_of_mem_orbit`]. **Data.** `frames`, `pivot`, `pointOf`, `shortWord`.
@@ -202,7 +209,7 @@ walks in general [Lean: `framed_of_mem_orbit`, `exists_centerReach_of_mem_orbit`
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | The label `(0,1,-1,-1,1)` as five unit steps from the start, ending `2.236` away. | Five counts, one place. |
+| 1 | The label `(0,1,-1,-1,1)` as four unit steps from the start, alternately forward and backward, ending `2.236` away. | Five counts, one place. |
 | 2 | `(2,-1,0,0,-1)`, then `(-2,2,-1,-1,2)`, `(4,-3,1,1,-3)`, …: the end point slides toward the start while the counts are rewritten. | Larger counts, nearer places. Each place is 0.618 times as far as the one before. |
 | 3 | `(10,-8,3,3,-8)` is held at `0.20`. | A small circle has room for labels with counts as large as you like. |
 
@@ -211,7 +218,7 @@ This film hands over to Chapter 4: something other than room must stop the count
 
 **Other figures.**
 
-- `unitSteps`: **stays still**, relabeled with the five directions. It is a legend: the reader compares five arrows at once.
+- `unitSteps`: **stays still**, relabeled with the five arrows `ζ⁰` to `ζ⁴`. It is a legend: the reader compares five arrows at once.
 - `framePair`: **redone** as the central film, with the shorter word.
 - `radiusLineFinite`: **merges** into the front page's radius line.
 
@@ -223,7 +230,8 @@ This chapter is written out in full. Text in quotation marks is the wording for 
 
 ### The idea, from scratch
 
-- **Counter.** The label of a center has five counters, one per direction. A step changes exactly one counter, by one.
+- **Counter.** The label of a center has five counters, `n₀` to `n₄`, one per arrow. A step changes exactly one counter, by one: up from a left center, down from a right one.
+  So the counters add up to 0 at a left center and to 1 at a right one.
 - **Level** (say *floor* first). Watch one counter only. Its value is a floor of a building. A step in that
   direction is a stair to the next floor; every other step stays on the floor.
 - **Which stairs exist.** On a given floor the stairs can stand only at certain places across the window, evenly spaced, like the teeth of
@@ -281,7 +289,7 @@ This chapter is written out in full. Text in quotation marks is the wording for 
 
 | # | Moves | Caption |
 |---|---|---|
-| 1 | The star of six centers. Beside each, the value of `n₂` is written. | "The third counter, n₂, at each center." |
+| 1 | The star of six centers. Beside each, the value of `n₂` is written. | "The third counter, n₂, at each center. (We number them from 0.)" |
 | 2 | Each center slides sideways out of the window onto one of two shelves, floor `0` (five centers) and floor `-1` (one center). Edges are carried along. | "Sort the centers by this counter. Five are on floor 0, one is on floor −1." |
 | 3 | The one edge between the shelves is recolored. | "One edge joins the two floors. It is the stair between them." |
 
@@ -303,10 +311,12 @@ This chapter is written out in full. Text in quotation marks is the wording for 
 | 4 | Floor `-1 → 0`: the comb slides right by `0.618` of a spacing. Repeat for floors `1, 2, 3`. A small floor number changes with it. | line | "One floor up, the lines have slid by 0.618 of the spacing." |
 | 5 | Five combs stacked as rows, floor `-1` at the bottom. | | "Each floor has its own comb." |
 
-**Reason in plain words (under the film).** "Fix the counter we watch. The counters must add up to zero before a stair is climbed, and turning by
-fifths has a mirror symmetry, so the horizontal position depends on the other four counters only through one whole number. Changing that whole number by one moves the stair by L."
+**Reason in plain words (under the film).** "Fix the counter we watch. A stair goes up from a left center, and there the five counters add up to zero. Along the direction we watch, a step moves the center by 1.
+Steps along the two neighboring arrows both move it by 0.309 to the right, and steps along the two far arrows both by 0.809 to the left. So only two sums matter: that of the two neighboring counters and that of the two far ones. Since all five add up to zero, the first sum
+fixes the second. One whole number k is left, the sum of the two neighboring counters. Raising it by one lowers the far sum by one and moves the stair by 0.309 + 0.809 = 1.118. This is L."
 
-**Statement 4.3.** *For a center on floor `m` whose counters add up to zero, the midpoint of its stair lies at `(1 + φ/2) m + 1/2 - Re(x ζ⁻ʲ) + L k`, for a whole number `k`, measured from the window's center.* [Lean: `re_proj_mul_conj_dir`]
+**Statement 4.3.** *Watch counter `j`. Let `x` be the window's center and let `c` be its horizontal part after the picture is turned so that arrow `ζʲ` points right, that is `c = Re(x ζ⁻ʲ)`. For a left center on floor `m`, the midpoint of its stair lies at
+`(1 + φ/2) m + 1/2 - c + L k`, measured from the window's center. Here `φ = (1 + √5)/2`, `L = φ - 1/2 = √5/2`, and `k` is the whole number `n_{j+1} + n_{j-1}`, with the numbering of the counters going round from 4 to 0.* [Lean: `re_proj_mul_conj_dir`]
 
 **Exact.** Teeth at every key. For `r = 2.13`, `x = 0.93`, direction 2, the tooth nearest the center is at
 
@@ -318,34 +328,36 @@ fifths has a mirror symmetry, so the horizontal position depends on the other fo
 
 ### 4.4 Film: "The tip and the line" (the lens)
 
-**Claim.** From a center far enough to one side, every step except the straight one leaves the window; "far enough" is a line, and it holds exactly until `r = R`.
-**Text before it.** "Put a center far to the right in the window. Of its five steps, one goes straight back to the left, by 1. Two go forward, by 0.809: they
-leave the window at once. The last two pull back a little, by 0.309, and swing up or down. These two decide whether the center is a dead end."
+**Claim.** From a right center far enough to the right, every step except the straight one leaves the window; "far enough" is a line, and this holds exactly until `r = R`. For left centers the same is true on the left.
+**Text before it.** "Put a right center, a square, far to the right in the window. From a right center the walk goes backward along the arrows, so its five steps are the five arrows reversed. One goes straight back to the left, by 1. Two go farther to the right, by 0.809: they
+leave the window at once. The last two pull back a little, by 0.309, and swing up or down. These two decide whether the center is a dead end. A left center in the same place has the unreversed arrows, and it need not be a dead end: its side is the left."
 
-**Cast.** The window, radius `r/2`; the same circle shifted by one of the two slanted steps; the *lens* they share: the places from which this slanted step stays in the window; the lens's right-hand tip; the green line at `κ - η`.
+**Cast.** The window, radius `r/2`; the same circle moved by the reverse of one of the two slanted steps; the *lens* they share: the places from which this slanted step stays in the window; the lens's right-hand tip; the green line at `κ - η`, where `κ = (2φ + 1)/4 ≈ 1.059`. The center is a square throughout.
+**Radius.** Steps 1 to 5 are drawn at `r = 2.13`: the window's edge is at `1.0650`, the line at `1.0539`, the tip at `1.0488`. The line is 0.005 from the tip, under two pixels at page width, so steps 4 and 5 use an inset at 25 times.
 
 | # | Moves | Camera | Held | Caption |
 |---|---|---|---|---|
-| 1 | A center on the right; its five steps grow, dashed when they leave. | window | | "Five steps from a center on the right." |
+| 1 | A right center on the right; its five steps grow, dashed when they leave. | window | | "Five steps from a right center, on the right side." |
 | 2 | The two forward steps fade. One slanted step stays; the center wanders, and the step is solid or dashed as its end is in or out. | | window | "Where can this center stand, so that the slanted step stays in the window?" |
-| 3 | A second circle slides out of the window along the step (`slide`, exact). The overlap fills. | | center | "Exactly in this lens." |
-| 4 | The rightmost corner is marked. | moves toward the tip | lens | "The lens ends at a tip. Farther right, the slanted step always fails." |
-| 5 | The green line appears at `κ - η`, right of the tip. The mirror image of the lens shows briefly: same tip position. | | tip | "Right of this line there is nothing but dead ends. The other slanted step gives the same line." |
-| 6 | The radius grows from 1.8 through 2, 2.1, 2.13. Tip and line close in on each other; an inset around the tip keeps constant size and shows its magnification. | follows the tip | | "Larger disks push the tip toward the line." |
+| 3 | A second circle slides out of the window against the step (`slide`, exact). The overlap fills. | | center | "The step ends in the window exactly when it starts in the window moved back by the step. So: in this lens." |
+| 4 | The rightmost corner is marked. | moves toward the tip; inset opens | lens | "The lens ends at a tip. Farther right, the slanted step always fails." |
+| 5 | The green line appears at `κ - η`, right of the tip. The mirror image of the lens shows briefly: same tip position. | inset | tip | "Beyond this line, a right center is always a dead end. The other slanted step gives the same line." |
+| 6 | The radius goes back to 1.8 and grows through 2, 2.1, 2.13. At 1.8 and 2 the line lies outside the window. Tip and line close in on each other; an inset around the tip keeps constant size and shows its magnification. | follows the tip | | "In small disks the line lies outside the window; it enters at about 2.083. Larger disks push the tip toward the line." |
 | 7 | At `r = R` they meet at `κ ≈ 1.059`. | inset | | "At the critical radius the tip touches the line. There is no room left." |
 
-**Statement 4.4 (lens estimate).** *Let `r < √(3+φ)`. If a center stands at least `κ - η` to the right of the window's center, every step except the straight one leaves the window.* [Lean:
-`div_two_lt_norm_sub_of_le_re`; the position of the tip: `re_le_of_mem_lens`] The same holds on the left by symmetry.
+**Statement 4.4 (lens estimate).** *Let `0 ≤ r < √(3+φ)`, `κ = (2φ + 1)/4` and `η = (3 + φ - r²)/16`. If a right center in the window stands at least `κ - η` to the right of the window's center, or a left center at least that far to the left, every step except the straight one leaves the window.* [Lean:
+`div_two_lt_norm_sub_of_le_re`; the position of the tip: `re_le_of_mem_lens`] The left case is the right one after a half turn, which exchanges forward and backward steps. The type matters: at `r = 2.13` a left center `1.06` to the right has two more steps that stay in the window, both ending at `0.639` from its center.
+For `r` below `4 - √(15 - 7φ) ≈ 2.083` the line lies outside the window and the statement speaks of no center at all; the page says so.
 
 **Exact.** Circles, tip and line at each key. The tip has a coordinate in a square-root extension; the existing `lensRadius` keys handle it. Radius growth between keys is a morph. Values for checking the pictures [numerical]:
 
-| r | tip | line − tip |
-|---|---|---|
-| 1.8 | 0.8662 | 0.1067 |
-| 2 | 0.9782 | 0.0422 |
-| 2.1 | 1.0326 | 0.0134 |
-| 2.13 | 1.0488 | 0.0051 |
-| R | 1.0590 | 0 |
+| r | tip | line | line − tip | window's edge |
+|---|---|---|---|---|
+| 1.8 | 0.8662 | 0.9729 | 0.1067 | 0.9000 |
+| 2 | 0.9781 | 1.0204 | 0.0422 | 1.0000 |
+| 2.1 | 1.0326 | 1.0460 | 0.0134 | 1.0500 |
+| 2.13 | 1.0488 | 1.0539 | 0.0051 | 1.0650 |
+| R | 1.0590 | 1.0590 | 0 | 1.0745 |
 
 **Why κ.** A dead-end line for centers at `κ - η` is a line for midpoints at `κ - η - 1/2 = L/2 - η`. This one-line sum joins films 4.3 and 4.4 and must be on the page, next to the film, not only in the proof.
 
@@ -369,10 +381,11 @@ Its width is `L - 2η`, just less than the spacing of the comb. So nearly every 
 | 6 | The walker starts at `0`, goes to `e₀` (floor 0), then takes the stair to `e₀ - e₂` (floor −1). Both panels move together. | follows the walker | wall | "The walk may take the stair." |
 | 7 | Four spokes fail, as in film 4.1. | | walker | "It arrives at a dead end." |
 | 8 | The walker returns to `e₀`. | whole picture | | "It has to come back by the same stair. It never gets to floor −2." |
-| 9 | Lower panel only: walker's trail stays above floor −1 except for the one visit. | | | "A wall can be touched but not passed." |
+| 9 | Lower panel only: walker's trail stays above floor −1 except for the one visit. | | | "If the first step does not already cross it, a walk can touch a wall but never pass it." |
 
 **Statement 4.5 (crossings at a wall).** *Let `r < √(3+φ)`, let floor `m` of counter `j` be a wall, and let a stair join a center on floor `m` to one on floor `m+1`. Then one of its two ends has no other neighbor.* [Lean: `IsGoodLevel.leaf`]
-**Plain reason.** "The midpoint is outside the strip. If it is to the right, the right end is beyond the line of the last section, so it is a dead end. If it is to the left, the left end is."
+**Plain reason.** "The midpoint is outside the strip. If it is to the right, the right end is beyond the line of the last section. That end is a right center, so it is a dead end. If it is to the left, the same holds for the left end, which is a left center."
+**Why the first step matters.** A walk that starts at the dead end itself passes the wall at once: from `e₀ - e₂` on floor −1 it steps to `e₀` on floor 0 and goes on. The walk of the film starts at `0`, whose only step stays on floor 0.
 
 **Exact** [data: `short_goodCrossings`, `short_goodMargin`, `short_levels`, `short_windowMargin`]. Values: `η = √5/32 - 10369/160000 ≈ 0.00507`; strip edge `0.55395`; line `-207/400 - 7√5/400 ≈ -0.55663`; difference `72431/160000 - 161√5/800 ≈ 0.00268`; outer limit
 `r/2 - 1/2 = 0.565`.
@@ -380,7 +393,7 @@ Its width is `L - 2η`, just less than the spacing of the comb. So nearly every 
 **Data.** `shortLabels`, `goodCrossings`, `nearestPlace`, `goodMargin`.
 
 **For the three visual designs.** Films 4.4 and 4.5 are the pair to build. In 4.5 the essential difficulty is scale: the wall's margin is
-1/400 of the window's width. Two honest ways to show it: the inset of step 4, or a first run at `r = 1.8` for the same point. There floor −1 is a wall too, with its lines still at `-0.557` and `0.561` while the strip ends at `±0.473`, and the difference is plain. At `r = 1.8` no stair fits at a wall at all, so that run cannot
+about 1/800 of the window's width, under one pixel when the window is 700 pixels wide. Two honest ways to show it: the inset of step 4, at about 25 times, or a first run at `r = 1.8` for the same point. There floor −1 is a wall too, with its lines still at `-0.557` and `0.561` while the strip ends at `±0.473`, and the difference is plain. At `r = 1.8` no stair fits at a wall at all, so that run cannot
 show the dead end. The storyboard uses the inset; film 4.6 uses `r = 1.8`.
 
 ### 4.6 Film: "Walls keep coming"
@@ -415,7 +428,7 @@ show the dead end. The storyboard uses the inset; film 4.6 uses `r = 1.8`.
 | 4 | `r = 2.141`: none among these floors. The row zooms out to show that walls are still there, farther away. | "Now the nearest walls are farther off. There are still infinitely many." |
 | 5 | `r = R`: the arc closes to a point. | "At the critical radius the strip is as wide as the spacing. No floor is a wall." |
 
-**Exact** [data: `short_levels_of_radius`] for steps 1 to 4. In step 4, positions of the farther walls are to be computed when the film is built. Step 5: with `η = 0` a wall would need a line farther than `L/2` from every line of its own comb, which is impossible [paper, one line].
+**Exact** [data: `short_levels_of_radius`] for steps 1 to 4. In step 4, positions of the farther walls are to be computed when the film is built. Step 5: with `η = 0` a wall would need every line of its comb to be farther than `L/2` from the window's center, but lines spaced `L` apart always leave one within `L/2` [paper, one line].
 
 **Closing text.** "Below the critical radius, then, every counter has walls above and below. The next chapter uses them to close a box around the walk. At the critical radius this argument has nothing to hold on to, and Chapter 2 shows that it could not: there the point 0 does have infinitely many places."
 
@@ -463,11 +476,12 @@ show the dead end. The storyboard uses the inset; film 4.6 uses `r = 1.8`.
 | 4 | Last step, to `(0,3,-5,4,-2)` at the rim. Four spokes fail. Walker returns. | It touches the wall and has to turn back. |
 | 5 | The whole component grows from `0`, layer by layer, 23 layers. Rows fill with the values taken. | Now follow every possible walk. New centers appear for 23 steps, |
 | 6 | Layer 24 is empty. Counter: 131. | and then there are no more. There are 131 centers. |
-| 7 | Each row shows the range it used: `[-6,1]`, `[-3,6]`, `[-5,4]`, `[-5,4]`, `[-3,6]`, and its nearest walls. | Every counter stays within its walls. |
+| 7 | Each row shows the range it used: `[-6,1]`, `[-3,6]`, `[-5,4]`, `[-5,4]`, `[-3,6]`, and the nearest wall on each side of it: `-87` and `2`; `-16` and `128`; `-5` and `139`; `-5` and `139`; `-16` and `128`. | Every counter stays within its walls. |
 
 **Exact** [data: `long_path`, `long_layers`, `long_component`, `long_extent`, `long_goodCrossings`, `long_walls`].
-**Honesty.** For this point only two stairs, mirror images of each other, stand at a wall: floor `-5` of the third and of the fourth counter. The other walls near these ranges are far off, for example `-87` and `57` for the first counter; the walk
+**Honesty.** For this point only two stairs, mirror images of each other, stand at a wall: floor `-5` of the third and of the fourth counter. The first counter also has a wall close by, floor `2`, just above its range, but no walk gets to that floor. All other walls are far off, for example `-87` for the first counter; the walk
 stops long before them, because the window happens to have no more connected places. Step 7 must not say that the walls caused all of the limits. The walls matter because they give a bound that works for every point at once.
+**Walls in the data and in step 7.** `long_walls` lists the walls outside floors −2 to 2, which the proof can use whichever way the walk starts; for the first counter these are `-87` and `57`. The floor `2` of step 7 is [numerical]: its line is at `-0.55410`, outside the strip's edge `0.55395` by `0.00016`. It needs an exact check beside the film's data.
 
 ### Second film: "The box"
 
@@ -476,9 +490,11 @@ stops long before them, because the window happens to have no more connected pla
 | # | On screen | Caption |
 |---|---|---|
 | 1 | One counter as a vertical line; a wall below, a wall above; the walker between. | Take a wall below and a wall above. |
-| 2 | The walker goes to the lower wall, touches, returns; the same above. | A walk that starts between them can touch each but pass neither. |
+| 2 | The walker goes to the lower wall, touches, returns; the same above. | A walk that starts well between them, its first step included, can touch each but pass neither. |
 | 3 | Five such lines side by side. | Do this for all five counters. |
 | 4 | One value is picked in each line; the label is read off. | Each center is one choice in every row. There are finitely many choices. |
+
+**Text under it.** "The walk starts on floor 0 or 1. We take the lower wall at floor −3 or below and the upper wall at floor 3 or above, so the first step cannot cross either."
 
 **Exact** [Lean: `mem_or_exists_adj_of_leaf`, `exists_abs_le_of_centerReach`, `finite_GG_of_lt`]. One counter of `componentOfZero` serves as data.
 
@@ -530,21 +546,23 @@ Points `p + 4i(√2-1)^(k+1)` of one orbit approach the critical point `p`; the 
 ### Central film: "One wall per direction"
 
 **Claim.** Almost the same wall works, once the walk's counter is corrected near the top and bottom of the window.
-**Cast.** The window for order 8; the vertical position `x` of the walker; the steps by height: 0, `A = 0.707`, `B = 1`; a cap at the top; the counter `h` of `A`-steps.
+**Cast.** The window for order 8; the vertical position `x` of the walker; the steps by height: 0, `A = 0.707`, `B = 1`; a cap at the top and its copy one step of height 1 lower, with their mirror images at the bottom; the counter `h` of `A`-steps.
+**Scale.** At `r = 1.70` the cap is about 0.002 deep and 0.1 wide in a window 1.70 across: one pixel deep at page width. An inset that shows its whole width would still show a sliver, so the film draws the caps deeper than they are, as the paper's figure does, and the caption says so.
 
 | # | On screen | Caption |
 |---|---|---|
 | 1 | The window, eight steps, colored by height gained. | Now watch only how high each step climbs. |
 | 2 | Two counters: steps of height 0.707, steps of height 1. | Two kinds of climbing, two counters. |
 | 3 | The combs of Chapter 4 return, now horizontal lines. | As before, a stair on a given floor has its midpoint on evenly spaced lines. |
-| 4 | A walker enters the small cap at the top. A stair there would lie outside the strip and yet is no dead end. | In this small cap the old argument fails: the walk can go in one way and out another. |
-| 5 | The cap is marked. The step into it changes both counter and mark; the corrected counter `h - mark` does not move. | Mark the cap, and count a visit to it as no climb. |
+| 4 | A walker enters the small cap at the top, drawn deeper than it is. A stair there would lie outside the strip and yet is no dead end. | In this small cap the old argument fails: the walk can go in one way and out another. (The cap is drawn deeper than it is.) |
+| 5 | The cap and its lower copy are marked; the step of height 1 joins them. A step of height 0.707 into a marked place changes both counter and mark; the corrected counter `h - mark` does not move. | Mark the cap, and count a visit to it as no climb. |
 | 6 | The remaining stairs all lie in the strip. A floor whose lines miss the strip has no stair. | All other stairs stand in the strip. A floor whose lines miss it is again a wall. |
 | 7 | The picture turns by an eighth and repeats. | Do the same in a second direction. Two directions fix the place. |
-| 8 | The cap shrinks to nothing as `r` reaches the critical radius: its corner meets the forbidden circle. | At the critical radius the correction stops working. |
+| 8 | From the lower copy of the cap, a dotted step climbs by 0.707 and ends just outside the window: the forbidden step. As `r` grows to the critical radius, the rim comes up to its end (inset). The cap does not vanish. | At the critical radius the step that was forbidden just reaches the rim, and the correction stops working. |
 
-**Exact.** Step sizes, cap corners, and the finite half [Lean: `finite_GG_eight_of_lt`, `finite_GG_ten_of_lt`, `finite_GG_twelve_of_lt`, `finite_GG_of_cap_barriers`]. Step 8: "corner meets circle" is an exact equality of the paper; "stops working" is about this argument, not a new claim.
-**Running example.** Candidates in halved coordinates: order 8, `r = 1.70`, start `0.849 i`, 64 positions; order 10, `r = 1.54`, start `0.769 i`, 60 positions; order 12, `r = 1.37`, start `0.682 i`, 28 positions. Each starts in a cap. All [numerical]; the chosen one needs exact data in `ℚ(√2)`, `ℚ(√5)` or `ℚ(√3)`.
+**Exact.** Step sizes, cap corners, and the finite half [Lean: `finite_GG_eight_of_lt`, `finite_GG_ten_of_lt`, `finite_GG_twelve_of_lt`, `finite_GG_of_cap_barriers`]. Step 8: the dotted step goes from `(X-1, Y)` to `(X-1+A, Y-U)`, with height first, where `(X, Y) = (0.854, 0.061)` is the corner of the cap at the critical radius; its end is at distance exactly half the critical radius, `0.8557`, from the center, an equality of the paper
+(`notes/coordinate-barriers.md`). At `r = 1.70` it is outside the rim by `0.006`; "stops working" is about this argument, not a new claim. **Illustration.** The depth of the caps.
+**Running example.** Candidates in halved coordinates: order 8, `r = 1.70`, start `0.849 i`; order 10, `r = 1.54`, start `0.769 i`; order 12, `r = 1.37`, start `0.682 i`. Their walks have 64, 60 and 28 vertices (a vertex is a position together with the center in use) at 64, 30 and 14 different positions. The film uses order 8. Each starts in a cap. All [numerical]; order 8 needs exact data in `ℚ(√2)`.
 Order 12 is the smallest, but its two climbing heights are `√3/2` and `1/2` and its horizontal unit step counts twice; order 8 is easier to explain.
 
 **Other figures.** *The three caps* (new, still): orders 8, 10, 12 side by side with corners `(0.854, 0.061)`, `(0.769, 0.059)`, `(0.683, 0.085)`. A comparison at a glance; motion would show nothing.
@@ -607,7 +625,7 @@ for `n ≥ 25` [Lean: `criticalRadius_le_norm_two_sub_exp_add`]; the expansion `
 | Figure | Verdict |
 |---|---|
 | `extensionJump` | **stays a small film**, redone in the common look: a point crosses the rim, its image jumps. The jump is the content. |
-| `disjointDisks` | **redone** as a small film: two disks that do not meet turn independently; ten turns, 25 positions of a pair of points. |
+| `disjointDisks` | **redone** as a small film: two disks that do not meet turn independently. A pair of points, one in each disk, has 25 positions, shown as a 5 by 5 table; the 24 turns `aaaa b aaaa b aaaa b aaaa b aaaa` fill it one cell at a time. |
 | Lean guide, figures and their theorems | text and tables, no films. |
 
 ---
@@ -617,7 +635,7 @@ for `n ≥ 25` [Lean: `criticalRadius_le_norm_two_sub_exp_add`]; the expansion `
 | Figure | Reason |
 |---|---|
 | `criticalChord` | A map for looking up names. Everything on it is there at once. |
-| `unitSteps` | A legend of five directions, compared side by side. |
+| `unitSteps` | A legend of five arrows, compared side by side. |
 | `levelPhases` | A table in picture form. The film beside it shows the motion. |
 | `radiusThreshold` | One line that states the finished theorem. |
 | The three caps (Ch. 7) | A comparison of three shapes. |
