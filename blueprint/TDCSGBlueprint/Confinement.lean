@@ -22,7 +22,7 @@ depend on the starting point. With the description of orbit points by labels, th
 orbit by one number, and the orbit-bound lemma, in its two-disk form {bpref "two_disk_finite"}[],
 makes $`GG_5(r)` finite for every $`r<R`, where $`R=\sqrt{3+\varphi}`.
 
-:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_spec) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0: first 0, then the three labels joined to it, and so on, each new layer tinted with the edges that reach it, until eighteen labels joined by edges into a star-shaped pattern fill the window: dots for weight zero, squares for weight one; the labels 0 and e0 lie on the horizontal axis through the window center.")
+:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_full) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0: first 0, then the three labels joined to it, and so on, each new layer tinted with the edges that reach it, until eighteen labels joined by edges into a star-shaped pattern fill the window: dots for weight zero, squares for weight one; the labels 0 and e0 lie on the horizontal axis through the window center.")
 The component of the label $`0` in the center graph for $`x=1/2` and $`r=1.95`: 18 labels, each
 drawn at its projection $`P(n)` inside the window $`|w-x|\le r/2`, dots for weight zero (the left
 centers) and squares for weight one (the right centers), drawn layer by layer by their distance
@@ -105,7 +105,7 @@ requires. The key frames are exact (`TDCSGFigures.Confinement.walkToLeaf_spec`);
 browser slides the circle along the edges.
 :::
 
-:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_spec) (alt := "Five horizontal rows, one per coordinate, with open rings for good levels and dots for the coordinate values reached by the component of zero.")
+:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_full) (alt := "Five horizontal rows, one per coordinate, with open rings for good levels and dots for the coordinate values reached by the component of zero.")
 Unpack a label into its five coordinates. In each row the rings mark two good levels for the window
 of {figref "component-of-zero"}[the component of zero]; every dot is at $`-1`, $`0` or $`1` in this
 example. Choosing one integer from each bounded range gives only finitely many possible labels. In

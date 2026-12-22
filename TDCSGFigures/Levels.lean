@@ -103,6 +103,7 @@ def levelPhases : Plot.Figure where
   width := figureWidth
   height := 400
   title := "Phases of the levels of coordinate 0 at r = 1.8, x = 0.87"
+  style := houseStyle
   checks := .fail
   panels := #[{
     x := { label := "level m of the coordinate n₀", domain := some (-13.5, 9.5) }
@@ -200,10 +201,12 @@ def neighbourPoint (k : Nat) : Item :=
     |>.named s!"n + e{sub k} = {labelText (shift crossN k 1)}, weight 1, a neighbour of n"
     |>.incident (windowSide (shift crossN k 1)).incidence "the window" |>.withId s!"neighbour-{k}"
 
-/-- Where the label of the neighbour `n + eₖ` stands: left of `n + e₁` and `n + e₄`, right of
-`n + e₂`, above `n + e₃`, clear of the edges at each. -/
+/-- Where the label of the neighbour `n + eₖ` stands: left of `n + e₁` and `n + e₄` and a little
+towards `n`, right of `n + e₂`, above `n + e₃`, clear of the edges and of the window's circle at
+each, also at the narrow width. -/
 def neighbourPlace (k : Nat) : Placement × Float :=
-  #[(.left, 10), (.right, 17), (.above, 15), (.left, 10)].getD (k - 1) (.above, 10)
+  #[(.toward (Plane.deg 205), 12), (.right, 17), (.above, 20), (.toward (Plane.deg 155), 12)].getD
+    (k - 1) (.above, 10)
 
 /-- The label of the neighbour `n + eₖ`. -/
 def neighbourLabel (k : Nat) : Item :=
@@ -264,7 +267,7 @@ def terminalCrossingFinal : Plane.Figure where
       |>.incident .inside "the half-plane Re w ≥ Re x + κ − η" |>.withId "leaf",
     Plane.Exact.label "n" (proj crossN) (.toward (Plane.deg 100)) (some 10) |>.role leftRole
       |>.italic |>.withId "name-n",
-    Plane.Exact.label "n₀ = 4 → 5" ((rat (21 / 20), rat (2 / 25)) : QSqrt5 × QSqrt5)
+    Plane.Exact.label "n₀ = 4 → 5" ((rat (21 / 20), rat (1 / 10)) : QSqrt5 × QSqrt5)
       |>.withId "level-label",
     Plane.Exact.label "window" ((rat 0, rat (6 / 5)) : QSqrt5 × QSqrt5)
       |>.role windowRole |>.withId "window-label",
@@ -376,7 +379,7 @@ def walkerItems {α : Type} [PlanePoint α] (ρ : Rat) (ps : List α) : Array It
 /-- The name `n` while the circle of the walk is about `n`: left of it and a little up, between the
 edge to `n + e₂` and the drawn radius, clear of the circle and of the walk along the thick edge. -/
 def earlyName : Item :=
-  Plane.Exact.label "n" (proj crossN) (.toward (Plane.deg 168)) (some 16) |>.role leftRole
+  Plane.Exact.label "n" (proj crossN) (.toward (Plane.deg 176)) (some 18) |>.role leftRole
     |>.italic |>.withId "name-n-early"
 
 /-- Whether key `k < 5` of the crossing draws the item `id` of `terminalCrossingFinal`: the

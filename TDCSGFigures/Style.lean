@@ -65,9 +65,13 @@ def roles : Array PlaneRole := #[
   ⟨pieceRole 3, ⟨145, 55, 107, 255⟩, ⟨236, 140, 200, 255⟩⟩]
 
 /-- The house style: PILean's light colours with the roles above, lines of 2 pixels, markers of
-radius 4 with a halo of 2, labels of 15 pixels. -/
+radius 4 with a halo of 2, labels of 15 pixels in PILean's built-in lettering (SVG shows them in
+the page's sans-serif font). The labels are plain text with Unicode symbols, not LaTeX, which
+PILean's default engine would read. -/
 def houseStyle : Style :=
-  { Style.light with plane := { PlaneStyle.light with
+  { Style.light with
+    text := .lettering
+    plane := { PlaneStyle.light with
       lineWidth := 2, markerRadius := 4, markerRing := 2, labelSize := 15, roles } }
 
 /-- The width of a figure's page, in pixels: about the width of the text column. -/
