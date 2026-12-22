@@ -23,6 +23,7 @@ that a result is new; "not found" below means only that.
 | Gossow's Conjecture 7.2 on cut centres | Gossow states that $n\le3$ is proved, and proves the analogue for rotations of the whole plane (2020); the 2023 paper indicates an infinite orbit of $0$ at radius 4 | No proof of the open direction $n>3$ found |
 | $1.621<r_c(7)\le1.623576155884372$ | Numerical value 1.623574 in 2023; other numerical values on the forum | No proved bounds found |
 | $(2,n)$ is twice $(n,n)$ | None | Not found |
+| Orbits as clusters of a graph, with $r_c(n)$ as a percolation threshold | None for piecewise isometries | Not found |
 | $r_c(n)$ for large $n$ | Streeter announced in July 2023 asymptotic upper and lower bounds for all $n\ge7$, without stating them; tables in 2023; a numerical estimator for odd $n$ by Enright | Unpublished bounds are claimed. No written proof or statement found |
 
 ## The source paper and work that builds on it
@@ -171,6 +172,14 @@ Done on 21 December 2026, for work since 2020. No proof was found.
 - Text search for the name in the saved forum pages (1 and 10–14), Engel's manual, Wu's thesis and the DeepMind files: no mention. The 2023 paper is the only citing work found.
 
 Not searched: Google Scholar, MathSciNet, zbMATH, Semantic Scholar, and forum posts after May 2024.
+
+## Percolation or cluster descriptions of piecewise isometries
+
+Two web searches on 21 December 2026, read at the level of the result lists: one for infinite clusters, orbits of piecewise isometries and disk rotations, one for a deterministic threshold in the window size of a
+cut-and-project graph. Neither returned a graph or cluster description of the orbits of a piecewise isometry, or a threshold of this kind. The results were on random percolation of disks and on numerical thresholds
+for random percolation on aperiodic tilings, for example [cond-mat/9710138](https://arxiv.org/abs/cond-mat/9710138). The percolation note on the branch `research/percolation` lists the sources its authors opened,
+among them Hof on random percolation on Penrose tilings (1998), Maltsev on level lines of quasiperiodic functions (2025), and Hooper on polygon exchange maps from corner percolation
+([1105.6137](https://arxiv.org/abs/1105.6137)). The last connects corner percolation with piecewise isometries, but by renormalization of a different model.
 
 ## Limits of the search
 
