@@ -91,6 +91,8 @@ jobs:
           lake exe vbp build
           lake exe vbp check | tee "$RUNNER_TEMP/blueprint-check.log"
           tail -n 1 "$RUNNER_TEMP/blueprint-check.log" | jq -e '.ok == true'
+          # Every name in code type in the prose is a declaration, a module or a file.
+          lake env lean --run scripts/CheckProseNames.lean
 
       - name: Record the verified revision
         run: |

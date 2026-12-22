@@ -15,11 +15,11 @@ file := "Reading-the-Lean"
 htmlSplit := .never
 %%%
 
-_What do the panels beside the statements say, and how much of them must you read?_
+_What does the Lean under the statements say, and how much of them must you read?_
 
 Lean is a language for mathematics that a computer can check. A small program, its _kernel_, accepts
 or rejects each proof. You do not need Lean to follow this book. This appendix is for comparing a
-sentence on the page with the formal one beside it.
+sentence on the page with the formal one under it.
 
 # The main theorem, read aloud
 
@@ -63,7 +63,7 @@ Checking the proof is the computer's part. Reading the statement and definitions
 {bpref "challenge_finite"}[A second, independent statement] of the main theorem uses only definitions from
 _Mathlib_, the mathematical library of Lean.
 
-# The panel beside a statement
+# The panel under a statement
 
 %%%
 tag := "reading-panels"
@@ -77,7 +77,7 @@ built. {ref "verification"}[Checking the proof] has the details. The mark ○ me
 declaration is named. The legend at the foot of the sidebar explains the other marks. The
 chip `✓ L∃∀N` says that every declaration named exists, and lists them on hover.
 
-*What nobody checks for you* is the wording. No tool compares the English with the Lean beside it.
+*What nobody checks for you* is the wording. No tool compares the English with the Lean under it.
 
 *Figures* carry no mark. The source line under a figure names the Lean declaration that draws it
 and, when there is one, the {ref "figure-theorems"}[theorem that states what it draws].

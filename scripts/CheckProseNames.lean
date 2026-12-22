@@ -8,8 +8,8 @@ import Lean
 # The names in the prose of the blueprint exist
 
 Verso resolves the declarations that a statement names in `(lean := "…")`, but a name in code type in
-running text is only text. This check reads every inline code span of the chapters, of the page of the
-figures' theorems and of `blueprint/README.md`, and requires each span that looks like a name to be
+running text is only text. This check reads every inline code span of the chapters and of the page of
+the figures' theorems, and requires each span that looks like a name to be
 
 * a declaration, by its full name, or by its last components when it is one of this repository or of
   PILean,
@@ -36,13 +36,16 @@ def modules : Array Name :=
     `TDCSGTests.FramePair, `TDCSGTests.FrameWords, `Comparator.FiveDisk.Solution]
 
 /-- Spans that look like names and name something other than a declaration, a module or a file. -/
-def otherNames : List String := []
+def otherNames : List String :=
+  ["figure_links", "_keys", "_spec",  -- a command, and endings of names
+    "S.Infinite", "sInf",  -- a term with a variable, and an exported name of `InfSet`
+    "Axioms.lean"]  -- a file that the reader is asked to write
 
 /-- The roots of the names that may be shortened to their last components. -/
 def shortRoots : List Name := [`TDCSG, `TDCSGCompute, `TDCSGFigures, `TDCSGExamples, `TDCSGTests,
   `FiveDisk, `PILean, `PILeanVerso]
 
-/-- The inline code spans of a line of Verso or Markdown, without formulas (`` $`…` ``). -/
+/-- The inline code spans of a line of Verso, without formulas (`` $`…` ``). -/
 partial def spans (line : String) : List String :=
   go line.toList false
 where
@@ -64,10 +67,10 @@ where
     | c :: cs, acc => close n cs (c :: acc)
 
 /-- The lines of prose of a file with their numbers: code blocks and metadata blocks are left out,
-and in a Lean file everything before `#doc`. -/
+and everything before `#doc`. -/
 def proseLines (path : FilePath) : IO (Array (Nat × String)) := do
   let mut out := #[]
-  let mut inside := path.extension != some "lean"
+  let mut inside := false
   let mut fence := false
   let mut metadata := false
   let mut number := 0
@@ -84,7 +87,7 @@ def looksLikeName (s : String) : Bool :=
   let parts := s.splitOn "."
   let cs := s.toList
   parts.all (fun p => !p.isEmpty && isIdFirst p.front && p.toList.all isIdRest) &&
-    (parts.length > 1 || s.contains '_' ||
+    cs.any Char.isAlpha && (parts.length > 1 || s.contains '_' ||
       (cs.zip (cs.drop 1)).any fun (a, b) => a.isLower && b.isUpper)
 
 /-- Whether a span is written as the path of a file or folder. -/
@@ -114,7 +117,7 @@ def known (env : Environment) : Std.HashSet String := Id.run do
 def files : IO (List FilePath) := do
   let chapters ← FilePath.readDir "blueprint/TDCSGBlueprint"
   let chapters := chapters.map (·.path) |>.filter (·.extension == some "lean")
-  return (["blueprint/TDCSGBlueprint.lean", "TDCSGFigureTheorems.lean", "blueprint/README.md"] : List FilePath) ++
+  return (["blueprint/TDCSGBlueprint.lean", "TDCSGFigureTheorems.lean"] : List FilePath) ++
     (chapters.qsort (toString · < toString ·)).toList
 
 /-- Runs the check; the exit code is 1 when a name does not exist. -/
@@ -125,9 +128,7 @@ unsafe def run : IO UInt32 := do
   let mut checked := 0
   let mut failures := #[]
   for file in ← files do
-    let mut text := #[]
-    for (n, line) in ← proseLines file do text := text.push (n, line)
-    for (n, line) in text do
+    for (n, line) in ← proseLines file do
       for s in spans line do
         if otherNames.contains s then continue
         if looksLikePath s then

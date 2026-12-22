@@ -119,8 +119,8 @@ earlier written proof of these. All are proved in Lean unless Chapter 8 says oth
   critical radius the 2023 paper announced one, with the proof omitted; there only the proof is new.
 * Further results on other orders and larger radii ({ref "known"}[Chapter 8], with open problems).
 
-*How to read this site.* Start with {ref "disks"}[Chapter 1]. No group theory is needed. Complete
-proofs are folded beneath the statements. Claims are marked _proved in Lean_, _proved on paper_ (not
+*How to read this site.* Start with {ref "disks"}[Chapter 1]. No group theory is needed. Under a
+statement, _Proof_ opens its complete proof and _Lean_ the formal version. Claims are marked _proved in Lean_, _proved on paper_ (not
 checked by computer), _numerical_ (computed, not proved) or _known_ (with a source).
 {ref "verification"}[Chapter 9] says what the computer has checked.
 
