@@ -411,8 +411,8 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   orbits; that they are the orders depends on the sampling being complete
   ([`gap-structure.md`](notes/gap-structure.md)).
 - **Rank conjecture data** for n = 7, 9, 11, 13 ([`rank-conjecture.md`](notes/rank-conjecture.md)).
-- **The large-n table**: at r = g(33) the exact engine finds the tested orbits finite and moderate;
-  the question is undetermined ([`large-n-table.md`](notes/large-n-table.md)).
+- **The large-n table**: at the table radii random starting points have orbits that reach every cap used,
+  n = 33 included. This supports the table to about 10⁻⁶ and proves no entry ([`large-n-table.md`](notes/large-n-table.md)).
 - **Renormalization evidence**: sampled germ sets and zoomed induced partitions for n = 8
   (floating-point sampling, `sharp-lower-bound-n8.md` §6), and the exploratory numbers of
   [`experiments.md`](notes/experiments.md) and [`arithmetic.md`](notes/arithmetic.md), of which
