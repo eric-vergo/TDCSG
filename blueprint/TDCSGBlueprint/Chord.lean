@@ -377,7 +377,7 @@ Under repeated turns by an irrational fraction of a full turn, the places of a p
 arbitrarily close to every point of the circle.
 _(Known: Kronecker.)_ The failing points fill whole intervals, so sooner or later the returns of
 $`0` meet one of them, and the next word no longer does its work. _(Proved on paper. Known as a
-heuristic: Enright, on the Twisty Puzzles forum; see the side remarks.)_
+heuristic: Brandon Enright, on the Twisty Puzzles forum; see the side remarks.)_
 
 None of this shows that $`GG_5(r)` is finite for $`r<R`: there might be another way to infinity.
 The next chapters prove that there is none, the harder half of the theorem.
@@ -391,8 +391,8 @@ number := false
 
 *What was known.* The group was known to be infinite at $`R`. On the Twisty Puzzles forum, in
 [Are the Gizmo Gears jumbling?](http://web.archive.org/web/20230429102335/https://twistypuzzles.com/forum/viewtopic.php?t=25752),
-R. A. Hearn derived the value geometrically, and Enright argued, by an irrational shift along line
-segments, that the group is infinite there. Enright also observed that in a smaller disk the point
+R. A. Hearn derived the value geometrically, and Brandon Enright argued, by an irrational shift along
+line segments, that the group is infinite there. Enright also observed that in a smaller disk the point
 misses a move, a heuristic reason, not a proof, for finiteness below that radius. D. Engel's
 [Circle Puzzler's Manual, Part 2](https://www.puzzleatomic.com/circlemanpart2.pdf)
 excerpts these (Hearn on page 98, Enright on pages 141 to 144) and has Hearn's argument that an

@@ -567,8 +567,6 @@ the even order $`2n`.
 %%%
 tag := "known-seven"
 number := false
--- TODO(credit): the computation of 3 October 2022 is credited to T. Rokicki by his real name. The repository
--- records no forum name for him and no link to the single post; Eric to confirm.
 %%%
 
 For order 7 we have only two bounds.
