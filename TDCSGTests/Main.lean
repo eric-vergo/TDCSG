@@ -12,9 +12,9 @@ import TDCSGTests.Motions
 # The test driver
 
 `lake test` builds this executable, and with it the pins of `TDCSGTests.FilmData`,
-`TDCSGTests.FrameWords`, `TDCSGTests.FramePair` and `TDCSGTests.Motions` (checked by the kernel, and the `#guard` lines by
-evaluation, when the modules are built), and runs the self-tests of the orbit engine
-(`TDCSGCompute.runSelfTests`) and PILean's engine on every animation of the site
+`TDCSGTests.FrameWords`, `TDCSGTests.FramePair` and `TDCSGTests.Motions` (checked by the kernel, and
+the `#guard` lines by evaluation, when the modules are built), and runs the self-tests of the orbit
+engine (`TDCSGCompute.runSelfTests`) and PILean's engine on every animation of the site
 (`TDCSGTests.Motions.engineErrors`), compiled, and that no two labels of any animation come
 closer than `TDCSGTests.Motions.labelGap` (`TDCSGTests.Motions.labelGapErrors`).
 -/

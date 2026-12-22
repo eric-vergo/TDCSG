@@ -10,8 +10,9 @@ import Lean.Data.Name
 
 * *The map of critical radii*: `exactRadii` for the orders 5, 8, 10 and 12, `sevenInterval` for the
   order 7, `numericalRadii` for the others, and the curve `g(n) = |2 - e^{2πi/n}|` below them all
-  (`curveSq`, `curveSqBounds`). Each entry has a `Status`.
-* *Infinite order*: `segment`, `powers`, `returnPowers`: the word `a b⁻¹` played again and again
+  (`curveSq`, `curveSqBounds`), with the bound above it for large orders (`curveBounds`). Each entry
+  has a `Status`.
+* *Infinite order*: `segment`, `rounds`, `returnRounds`: the word `a b⁻¹` played again and again
   at the critical radius on a piece of the chord.
 * *Percolation*: `clusterLayers`: the cluster of the point `1/2` when `z` and `w` are joined if
   `(z + w)⁵ = 1`.
@@ -30,6 +31,8 @@ inductive Status where
   | proved (theoremName : Lean.Name)
   /-- A number found by computation; the source is given. -/
   | numerical (source : String)
+  /-- Proved on paper, not in Lean; the source is given. -/
+  | written (source : String)
   deriving Repr, Inhabited
 
 /-- An exact critical radius: the order, its square as `a + b √d`, and its status. -/
@@ -85,8 +88,10 @@ theorem sevenInterval_bounds :
       sevenInterval.2.1 - sevenInterval.1.1 < 258 / 100000 := by
   decide +kernel
 
-/-- *Illustration.* Numerical values of the critical radii for the orders whose value is not known
-exactly, in millionths, from the table of arXiv:2302.12950. No theorem stands behind them. -/
+/-- *Illustration.* Numerical values of the critical radii for the orders from `9` on whose value is
+not known exactly, in millionths, from the table of arXiv:2302.12950. No theorem stands behind them.
+From the order `33` on some of them are below the curve `g`, by less than the rounding of the
+table. -/
 def numericalRadii : List (Nat × Nat) :=
   [(9, 1408482), (11, 1290582), (13, 1213594), (14, 1196554), (15, 1163276), (16, 1148470), (17,
     1127509), (18, 1121505), (19, 1104246), (20, 1100581), (21, 1086016), (22, 1078162), (23,
@@ -156,6 +161,15 @@ theorem curveSqBounds_spec :
         decide ((g - 1 / 1000000) * (g - 1 / 1000000) < 5 - 4 * hi) &&
           decide (5 - 4 * lo < (g + 1 / 1000000) * (g + 1 / 1000000))) = true := by
   decide +kernel
+
+/-- What is known about the critical radius for large orders, for step 5 of the film, with
+`θ = 2π/n` and `q = e^{-iθ}`: it is at least `g(n) = |2 - q|`, at most `g(n) + 272 |1 - q|⁴` for
+`n ≥ 25`, and equal to `1 + θ² - (7/12) θ⁴ + O(θ⁶)`. -/
+def curveBounds : List (String × Status) :=
+  [("g(n) ≤ r_c(n)", .proved `TDCSG.norm_two_sub_exp_le_criticalRadius),
+    ("r_c(n) ≤ g(n) + 272 |1 - q|⁴ for n ≥ 25",
+      .proved `TDCSG.CriticalRadius.criticalRadius_le_norm_two_sub_exp_add),
+    ("r_c(n) = 1 + θ² - (7/12) θ⁴ + O(θ⁶)", .written "paper/critical-radii/critical-radii.tex")]
 
 /-- *Illustration.* The height of the curve `g` at the order `n`, for drawing. -/
 def curve (n : Float) : Float := Float.sqrt (5 - 4 * Float.cos (6.283185307179586 / n))

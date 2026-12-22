@@ -11,6 +11,13 @@ import TDCSG.CriticalRadius.LensBranch
 import TDCSG.CriticalRadius.RotationCentresSeven
 import TDCSG.CriticalRadius.SevenFrontier
 import TDCSG.CriticalRadius.Statements
+import TDCSG.CriticalRadius.SwitchGraph
+import TDCSG.CriticalRadius.Ten
+import TDCSG.CriticalRadius.UniformUpperBound
+import TDCSG.InfiniteOrder.Statements
+import TDCSG.Supercritical.Height
+import TDCSG.Suspension.Partial
+import TDCSG.Tensor.CapacitySynthesisMixed
 
 /-!
 # The proof tree of the film is that of the proof
@@ -24,7 +31,8 @@ of this file stops with an error unless
   reaches the proof of `j` through declarations of this repository that are not in the list;
 * the main theorem depends on the axioms of `axioms` and no others;
 * the definitions of this repository in its statement are those of `toTrust`;
-* every theorem that the map of critical radii names exists.
+* every theorem that the map of critical radii names exists, and so does every theorem of `cited`,
+  to which the data files of the other films refer.
 -/
 
 open Lean Elab Command TDCSGFigures.Films
@@ -64,6 +72,18 @@ def usesAmong (env : Environment) (ns : List Name) : List (Nat × Nat) :=
     (List.range ns.length).filterMap fun j =>
       if us.contains (ns.getD j .anonymous) then some (i, j) else none
 
+/-- The theorems of the proof to which the data files of the films refer for a statement that holds
+beyond the data. -/
+def cited : List Name :=
+  [`TDCSG.CriticalRadius.finite_GG_eight_of_lt,
+    `TDCSG.CriticalRadius.infinite_GG_iff_exists_infinite_switchCluster,
+    `TDCSG.CriticalRadius.infinite_orbit_zero_five, `TDCSG.CriticalRadius.infinite_orbit_zero_ten,
+    `TDCSG.CriticalRadius.mem_orbit_pStar_eight_pow, `TDCSG.InfiniteOrder.Statements.orderOf_five,
+    `TDCSG.Supercritical.superRadius_eq_of_admissible_equal,
+    `TDCSG.Suspension.Partial.eight_rotation, `TDCSG.Suspension.Partial.twelve_rotation,
+    `TDCSG.Ten.applyWord_word₁, `TDCSG.Ten.applyWord_word₂, `TDCSG.Ten.applyWord_word₃,
+    `TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.first_halfTurn]
+
 run_cmd do
   let env := (← getEnv).setExporting false
   let ns := Proof.nodes.map (·.decl)
@@ -87,6 +107,7 @@ run_cmd do
       ((env.find? n).bind (·.value? (allowOpaque := true))).elim #[] (·.getUsedConstants)
   unless trust.toList.toString == Proof.toTrust.toString do throwError "to read: {trust}"
   let named : List Survey.Status := (Survey.exactRadii ++ Survey.curveSq).map (·.status) ++
+    Survey.curveBounds.map (·.2) ++ cited.map .proved ++
     [Survey.sevenInterval.1.2, Survey.sevenInterval.2.2]
   for s in named do
     if let .proved n := s then

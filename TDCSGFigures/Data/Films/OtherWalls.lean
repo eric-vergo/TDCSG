@@ -117,6 +117,13 @@ theorem walk_spec :
       walk.length = 64 ∧ allDistinct (walk.map (·.c)) = true ∧ edges.length = 80 := by
   decide +kernel
 
+/-- The sideways part and the height of a position are the coordinates of
+`0.849 i + c₀ + c₁ ζ + c₂ ζ² + c₃ ζ³`, for the 64 vertices. -/
+theorem height_eq : walk.all (fun v =>
+    let z := combine basis8 v.c.toArray
+    v.side == z.1 && v.height == rat2 startHeight + z.2) = true := by
+  decide +kernel
+
 /-- The step number `j` changes the height by `±√2/2` when `j` is odd, by `±1` when `j` is `2` or
 `6`, and not at all when `j` is `0` or `4`: of the eight steps four are slanted, two are vertical
 and two horizontal. -/

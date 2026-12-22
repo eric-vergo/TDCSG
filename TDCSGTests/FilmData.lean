@@ -106,14 +106,45 @@ def engineCarries (F : TDCSGCompute.CycField) (r2 : TDCSGCompute.RadiusSq) (w : 
     (p q p' q' : TDCSGCompute.Elem) : Bool :=
   engineWord F r2 w p == some (true, p') && engineWord F r2 w q == some (true, q')
 
--- The first cut of the chord of order 8 is at `p + (3√2 - 4) i`; the first word moves the
--- piece before it by `α = 12 - 8√2`.
-#guard
-  let F := field8
-  let onChord := fun (a b : Int) => F.add pStar8.c (F.mul F.pows[2]! (F.add (F.smul a F.one)
-    (F.smul b sqrt2)))
-  engineCarries F r2Eight (OtherChords.eight.word 0) (onChord 0 0) (onChord (-4) 3)
-    (onChord 12 (-8)) (onChord 8 (-5))
+/-- Whether the engine confirms every word of the exchange, on both ends of its piece. The chord
+starts at `start` in the direction `dir`, and `root` is `√d`; the parameters are integers of
+`ℤ[√d]`. -/
+def engineExchange {d : Nat} [QSqrt.NonSquare d] (c : OtherChords.ChordExchange d)
+    (F : TDCSGCompute.CycField) (r2 : TDCSGCompute.RadiusSq)
+    (root start dir : TDCSGCompute.Elem) : Bool :=
+  let point := fun (s : QSqrt d) =>
+    F.add start (F.mul dir (F.add (F.ofInt s.a.num) (F.smul s.b.num root)))
+  (List.range c.pieces.length).all fun i =>
+    let (s, t) := c.ends i
+    let e := c.shiftOf i
+    [s, t, e].all (fun u => u.a.den == 1 && u.b.den == 1) &&
+      engineCarries F r2 (c.word i) (point s) (point t) (point (s + e)) (point (t + e))
+
+-- The five words of order 8, on the vertical chord from the critical point.
+#guard OtherChords.eight.pieces.length == 5 &&
+  engineExchange OtherChords.eight field8 r2Eight sqrt2 pStar8.c field8.pows[2]!
+
+-- The four words of order 12, on the chord from the critical point.
+#guard OtherChords.twelve.pieces.length == 4 &&
+  engineExchange OtherChords.twelve field12 r2Twelve sqrt3 pStar12.c chordDir12
+
+-- The walk of order 8: the engine decides for the end of each of the eight steps from each vertex
+-- whether it lies in the disk of radius `0.85`, as the exact test of the film does. The positions
+-- are multiplied by `1000`.
+#guard OtherWalls.walk.length == 64 && OtherWalls.walk.all fun v => (List.range 8).all fun j =>
+  let w := v.step j
+  let z := field8.add (field8.smul 849 field8.pows[2]!) (field8.smul 1000 w.c.toArray)
+  match field8.signReal (field8.sub (field8.ofInt (850 * 850)) (field8.normSq z)) with
+  | some t => w.inDisk == decide (0 ≤ t)
+  | none => false
+
+/-! ### The map of critical radii -/
+
+-- The numerical values lie on or above the curve `g`, up to the rounding of the table to six
+-- places, and those of the orders up to `32` lie above it by more than that. Floating point.
+#guard Survey.numericalRadii.all fun (n, m) =>
+  let gap := m.toFloat / 1000000 - Survey.curve n.toFloat
+  gap > -0.0000006 && (n > 32 || gap > 0.0000006)
 
 /-! ### Altered data -/
 
