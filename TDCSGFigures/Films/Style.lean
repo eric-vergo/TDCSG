@@ -193,9 +193,8 @@ structure SiteFilm where
 
 instance : Trust.ToOutputs SiteFilm := ⟨fun f => f.files.get⟩
 
-/-- The film `s` as a figure of the site, with the themes of the films. A page can show several films,
-and the ids of each begin with its own `idPrefix`. -/
-def filmFigure {K : Type} [Scalar K] [Approx K] [DecidableEq K] (idPrefix : String) (s : Scene K) :
+/-- The film `s` as a figure of the site, over any field. -/
+def siteFilm {K : Type} [Scalar K] [Approx K] [DecidableEq K] (idPrefix : String) (s : Scene K) :
     SiteFilm :=
   let options := filmOptions idPrefix s
   { pauses := s.pauses, dur := s.dur, loops := s.loop.isSome, poster := s.poster
@@ -203,6 +202,30 @@ def filmFigure {K : Type} [Scalar K] [Approx K] [DecidableEq K] (idPrefix : Stri
       { theme := if dark then options.dark else options.light, engine := options.engine }
     files := Thunk.mk fun _ =>
       Trust.ToOutputs.outputs ({ scene := s, options } : Trust.SceneFigure K) }
+
+/-- A field over which the site has films. An instance names a `noinline` function that is `siteFilm`
+over this field: Lean makes the code for a field where the field is known, and that must be in this
+library, which is compiled, and not in `TDCSGFigures.FilmFigures`, whose code the generator
+interprets. -/
+class FilmField (K : Type) where
+  /-- `siteFilm` over this field. -/
+  site : String → Scene K → SiteFilm
+
+/-- `siteFilm` over the field of the regular pentagon. -/
+@[noinline] def siteFilmNum (idPrefix : String) (s : Scene Num) : SiteFilm := siteFilm idPrefix s
+
+instance : FilmField Num := ⟨siteFilmNum⟩
+
+/-- `siteFilm` over `ℚ(√2)`, which holds the turns by an eighth. -/
+@[noinline] def siteFilmSqrtTwo (idPrefix : String) (s : Scene (QSqrt 2)) : SiteFilm :=
+  siteFilm idPrefix s
+
+instance : FilmField (QSqrt 2) := ⟨siteFilmSqrtTwo⟩
+
+/-- The film `s` as a figure of the site, with the themes of the films. A page can show several films,
+and the ids of each begin with its own `idPrefix`. -/
+def filmFigure {K : Type} [FilmField K] (idPrefix : String) (s : Scene K) : SiteFilm :=
+  FilmField.site idPrefix s
 
 /-- The width of a film, in points: 520 pixels. -/
 def filmWidth : Rat := 390

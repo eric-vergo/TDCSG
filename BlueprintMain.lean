@@ -7,6 +7,7 @@ import PILeanVerso
 import TDCSGBlueprint
 import TDCSGBlueprint.Figures
 import TDCSGBlueprint.FigureSource
+import TDCSGFigures.FilmFigures
 
 open Verso Doc Verso.Genre.Manual
 
@@ -75,6 +76,11 @@ checked blueprint, each figure with its source line folded (`TDCSGBlueprint.Figu
 the pages of figures and chapters that moved (`movedFigures`,
 `movedChapters`). -/
 def main (args : List String) : IO UInt32 := do
+  -- Draws the films side by side; the generator then finds their files (`SiteFilm.files`) drawn.
+  let drawn ← TDCSGFigures.FilmFigures.siteFilms.mapM fun (_, film) =>
+    IO.asTask (IO.lazyPure fun _ => film.files.get.size)
+  for task in drawn do
+    let _ ← IO.ofExcept task.get
   let css := (← IO.FS.readFile "blueprint/figures.css") ++ (← IO.FS.readFile "blueprint/book.css")
   let js := (← IO.FS.readFile "blueprint/verification.js") ++ (← IO.FS.readFile "blueprint/book.js")
   let files : List (System.FilePath × String) := [
