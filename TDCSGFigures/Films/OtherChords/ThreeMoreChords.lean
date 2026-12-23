@@ -170,6 +170,33 @@ def at8 (q : Rat) (out : Rat := 0) : Pt8 :=
 def bar (q : Rat) (h : Rat) : Elem Num8 :=
   Picture.segment (.pt (o.at8 q (-h))) (.pt (o.at8 q h))
 
+/-- The path `p` along the chord by the part `t`, from the part `q` on, as a cubic curve. It is less
+than a thousandth of the radius from the arc for a quarter turn, and has the same form at every
+`roll`, so that the picture between two times is close to the arc too. -/
+def curve (p : Path (Coord Num8)) (q t : Rat) : Path (Coord Num8) :=
+  let v := unitNear (o.roll * t / 4)
+  let k := 4 / 3 * v.2 / v.1 * o.radius
+  let handle := fun (q e : Rat) =>
+    let u := unitNear (1 / 2 - o.roll * q)
+    vadd (o.at8 q) (at_ (e * k * u.2) (-(e * k * u.1)))
+  p.cubicTo (.pt (handle q 1)) (.pt (handle (q + t) (-1))) (.pt (o.at8 (q + t)))
+
+/-- The pieces with the numbers `is`, which lie one after the other, in the color of the first: a line
+of two curves for each, and the bars at their ends. -/
+def run (x : Exchange) (is : List Nat) (h : Rat := 7 / 100) : List (Elem Num8) :=
+  let i₀ := is.headD 0
+  let cuts := (x.ends i₀).1 :: is.map fun i => (x.ends i).2
+  let line := is.foldl (init := Path.start (.pt (o.at8 ((x.ends i₀).1 + o.moved)))) fun p i =>
+    let (q, q') := x.ends i
+    let t := (q' - q) / 2
+    o.curve (o.curve p (q + o.moved) t) (q + t + o.moved) t
+  let bars := (cuts.drop 1).foldl
+    (fun p q => (p.moveTo (.pt (o.at8 (q + o.moved) (-h)))).lineTo (.pt (o.at8 (q + o.moved) h)))
+    (Path.segment (.pt (o.at8 (cuts.headD 0 + o.moved) (-h)))
+      (.pt (o.at8 (cuts.headD 0 + o.moved) h)))
+  [ draw line |>.stroke (pieceInk i₀) |>.width (7 / 2),
+    draw bars |>.stroke (pieceInk i₀) |>.width (6 / 5) ]
+
 /-- The number of the piece `i`, outside the loop. -/
 def number (x : Exchange) (i : Nat) : Elem Num8 :=
   let (q, q') := x.ends i
@@ -264,11 +291,12 @@ def between (t a b : Rat) : Rat := a + t * (b - a)
 def rolling (k : Nat) (up roll : Rat) : Loop :=
   let l₀ := largeLoop (k * aside)
   -- the enlarged chord
-  let l₁ : Loop := { base := ([-13 / 5, 9 / 20].getD k 0, -19 / 10), length := 19 / 5, roll := 1 }
+  let l₁ : Loop := { base := ([-59 / 20, 1 / 20].getD k 0, -19 / 10), length := 19 / 5, roll := 1 }
   let l₂ := bigLoops.getD k l₀
   { base := (between roll (between up l₀.base.1 l₁.base.1) l₂.base.1,
       between roll (between up l₀.base.2 l₁.base.2) l₂.base.2)
-    length := between roll (between up l₀.length l₁.length) l₂.length
+    -- the chord grows late, so that it stays in the picture
+    length := between (roll * roll * roll) (between up l₀.length l₁.length) l₂.length
     roll := between roll (1 / 1000) 1 }
 
 /-- The loop `o` with its pieces moved as the word of the piece `i` moves that piece: forward by the
@@ -347,15 +375,15 @@ def threeStage : List (Elem Num8) :=
       o.seam |>.named s!"seam{k}",
       scope [tag (vadd c (at_ 0 (3 / 100))) w .south,
         tag (vadd c (at_ 0 (-3 / 100))) v .north (ink quietRole)] |>.named s!"value{k}" ] ++
-    (x.marks.zipIdx.map fun (q, j) => o.bar q (2 / 25) |>.width (6 / 5) |>.stroke (ink focusRole)
-      |>.named s!"mark{k}n{j}") ++
-    [ point (o.at8 (x.marks.getD 0 0)) |>.named s!"jumper{k}" ])
+    [ point (o.at8 (x.marks.getD 0 0)) |>.named s!"jumper{k}" ]) ++
+  (List.range markCount).map fun j => scope ((three.zip loops).map fun (x, o) =>
+    o.bar (x.marks.getD j 0) (2 / 25) |>.width (6 / 5) |>.stroke (ink focusRole)) |>.named s!"mark{j}"
 
 /-- The two chords of order 8, on their way to the circles. -/
 def threeDerived : List ((String → Rat) → Elem Num8) :=
-  [ fun v => showing (v "loops") ((List.range 5).flatMap fun i =>
-      (rolling 0 (v "up") (v "roll")).piece eighths i ++
-        (turnedLoop (rolling 1 (v "up") (v "roll")) eighths i).piece eighths i) ]
+  [ fun v => showing (v "loops") ([[0], [1], [2, 3, 4]].flatMap fun is =>
+      (rolling 0 (v "up") (v "roll")).run eighths is ++
+        (turnedLoop (rolling 1 (v "up") (v "roll")) eighths (is.headD 0)).run eighths is) ]
 
 /-- The names of the objects of the enlarged disks of order 8. -/
 def largeNames : List String := ["diskA", "diskB", "turnA", "turnB"]
@@ -423,16 +451,15 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
             allIn showTime ((List.range 3).map fun k => fadeIn s!"value{k}") ],
         beat "marks" "Each of these parts is irrational. A point that jumps on and on never meets one \
             of its marks again."
-          ([ allIn showTime ((List.range 3).flatMap fun k =>
-              [fadeOut s!"loop{k}", fadeOut s!"seam{k}", fadeIn s!"circle{k}", fadeIn s!"jumper{k}",
-                fadeIn s!"mark{k}n0"]) ] ++
+          ([ allIn showTime (fadeIn "mark0" :: (List.range 3).flatMap fun k =>
+              [fadeOut s!"loop{k}", fadeOut s!"seam{k}", fadeIn s!"circle{k}", fadeIn s!"jumper{k}"]) ] ++
             (List.range 6).map (fun j =>
               seq [allIn (7 / 10) ((List.range 3).map fun k =>
                   turnAbout s!"jumper{k}" (at_ (columns.getD k 0) (-5 / 4))
                     (-(three.getD k eighths).turn)),
-                allIn (1 / 10) ((List.range 3).map fun k => fadeIn s!"mark{k}n{j + 1}")]) ++
+                fadeIn s!"mark{j + 1}" |>.during (1 / 10)]) ++
             [ allIn (3 / 10) ((List.range 3).map fun k => fadeOut s!"jumper{k}"),
               lagged (1 / 2) ((List.range (markCount - 7)).map fun j =>
-                allIn (1 / 5) ((List.range 3).map fun k => fadeIn s!"mark{k}n{j + 7}")) ]) ] }
+                fadeIn s!"mark{j + 7}" |>.during (1 / 5)) ]) ] }
 
 end TDCSGFigures.Films.OtherChords

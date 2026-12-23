@@ -151,6 +151,25 @@ def marksFit (x : Exchange) (τ : Rat) : Bool :=
 #guard bigLoops.all fun o => closePt (o.at8 0) (o.at8 1)
 #guard !closePt ((rolling 0 1 (1 / 2)).at8 0) ((rolling 0 1 (1 / 2)).at8 1)
 
+/-- Whether the curve along the part `t` of a circle of the radius `1` ends on it, and is less than
+`10⁻⁴` from it at its parameter `1/4`, near which it is farthest away. -/
+def curveFits (t : Rat) : Bool :=
+  let o := circleLoop (0, 0) 1
+  match o.curve (.start (.pt (o.at8 0))) 0 t with
+  | .segs [.move (.pt a), .cubic (.pt b) (.pt c) (.pt d)] _ =>
+    let p := vsmul (n8 (1 / 64)) (vadd (vadd (vsmul (n8 27) a) (vsmul (n8 27) b))
+      (vadd (vsmul (n8 9) c) d))
+    let miss := vnormSq p - n8 1
+    closePt d (o.at8 t) && QSqrt.lt miss (n8 (1 / 5000)) && QSqrt.lt (n8 (-1 / 5000)) miss
+  | _ => false
+
+-- The rolled chord is drawn on its circle: a piece is two curves, each at most a sixth of the
+-- circle. Altered: one curve for a third of the circle.
+#guard curveFits (1 / 6) && curveFits (1 / 100) && !curveFits (1 / 3)
+#guard (List.range 5).all fun i =>
+  let (q, q') := eighths.ends i
+  decide ((q' - q) / 2 ≤ 1 / 6)
+
 -- The first circle, turned, shows each piece where the second one shows it.
 #guard (List.range 5).all fun i =>
   let (q, _) := eighths.ends i
