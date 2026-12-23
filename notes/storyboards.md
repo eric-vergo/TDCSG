@@ -735,16 +735,26 @@ A survey: short sections, one picture each, no long proofs. The central film is 
 
 ### Central film: "The map of critical radii"
 
+Order to the right, radius upward from `r = 1`, where the disks touch. A filled point is exact, a flat bar is an
+interval between proved bounds, an open ring is computed. The still is step 5.
+
 | # | On screen | Caption |
 |---|---|---|
-| 1 | An axis of orders `n` and an axis of radii. Exact points at 5, 8, 10, 12. | Four critical radii are known exactly. |
-| 2 | At `n = 7` a short interval, magnified by an inset. | For sevenths it lies between 1.621 and 1.62358. |
-| 3 | Points for 9 and 11 as open circles. | For ninths and elevenths there are numerical values only. |
-| 4 | The curve `g(n) = \|2 - e^{2πi/n}\|` is drawn. All points lie on or above it. | No critical radius lies below this curve. |
-| 5 | Large `n`: points and curve merge toward 1. | For large orders the critical radius is squeezed onto it. |
+| 1 | One upright line at `n = 5`. Beside it two disks grow with the running radius; the line grows with them, thin and "finite" up to a point, thick and "infinite" above it. | One upright line for each order. For order 5, turns by fifths, the group is finite below the critical radius, and infinite from there on. |
+| 2 | Points with their formulas at 5, 8, 10, 12. "Always finite" over 6. | Four critical radii are known exactly. For order 6 there is none: that group is always finite. |
+| 3 | A bar at `n = 7`. A round inset, enlarged 80 times: a finite part from below up to 1.621, an infinite part from above down to 1.62358, a gap with a question mark. | For order 7 the critical radius lies between 1.621 and 1.62358. The exact value is not known. |
+| 4 | Open rings at 9 and 11 with rounded values. | For the orders 9 and 11 there are only computed values: open rings, no proof. |
+| 5 | The curve `g(n) = \|2 - e^{2πi/n}\|` is drawn from left to right; the region under it is shaded, "always finite". All points lie on or above it. Order 6 has the word "none". | Proved: no critical radius lies below this curve. |
+| 6 | The map is squeezed sideways. The orders 13 to 60 come in as small rings, down along the curve to 1. | Now the orders up to 60. The new points are computed, not proved. All points come down to the curve, and both go down to 1. |
+| 7 | From 25 on a second curve above, the proved upper bound; the band between the two closes toward 60. | From order 25 on this much is proved: the critical radius lies in the band. For large orders the band closes. |
+
+**Changes made after seeing the pictures.** Step 1 is new: without it nothing on screen says what a height means, or that a
+point separates finite from infinite. Order 6 has its word, because a reader sees the empty place. The old last step is
+two steps, the computed points and the proved band, so that the two kinds of knowledge are not mixed. The inset is a drawing
+of its own: a view of the map enlarged 80 times has no room for the two numbers.
 
 **Statuses.** Exact values [Lean]; `1.621 < r_c(7) ≤ 1.623576155884372` [Lean: `Seven.frontier_lt_criticalRadius`, `RotationCentres.seven_upper`]; `r_c(9) ≈ 1.408482`, `r_c(11) ≈ 1.290582` [numerical, known: arXiv 2302.12950]; lower bound `g(n)` [Lean: `norm_two_sub_exp_le_criticalRadius`]; upper bound `g(n) + 272|1-q|⁴`
-for `n ≥ 25` [Lean: `criticalRadius_le_norm_two_sub_exp_add`]; the expansion `1 + θ² - (7/12)θ⁴ + O(θ⁶)` [paper].
+for `n ≥ 25` [Lean: `criticalRadius_le_norm_two_sub_exp_add`]; the expansion `1 + θ² - (7/12)θ⁴ + O(θ⁶)` [paper], not in the film; the rings from 13 to 60 [numerical, same source]; order 6 [Lean: `finite_GG`].
 
 ### The sections
 
@@ -765,15 +775,26 @@ for `n ≥ 25` [Lean: `criticalRadius_le_norm_two_sub_exp_add`]; the expansion `
 
 ### Central film: "From a sentence to its proof"
 
+The still is step 8.
+
 | # | On screen | Caption |
 |---|---|---|
-| 1 | The main theorem in words. | The claim, in words. |
-| 2 | `matchTo`: words become the formal statement, piece by piece: "every radius", "finite", "if and only if". | The same claim, in a language a computer can check. |
-| 3 | From the statement grow the two halves, and from each its lemmas, with the chapter pictures as thumbnails. | It rests on smaller statements. You have seen each of them. |
-| 4 | The tree goes on to the library Mathlib and ends at three axioms. | At the bottom are the library Mathlib and three standard axioms. |
-| 5 | Everything fades except the statement and the definitions it uses. | To trust the result you need to read only this much. |
+| 1 | The main theorem in words, a line for each piece. | The claim, in words. |
+| 2 | The words go to the left. A dotted line leads from each piece to its symbols on the right, one after the other. Then the symbols light up one after the other, each as it comes into the statement below. | The same claim, piece by piece, in a language that a computer can check. |
+| 3 | The statement goes to the top. Under it two boxes, "finite below" and "infinite from there". | It has two halves: finite below the critical radius, infinite from there on. |
+| 4 | A box for Chapter 2 with the two disks and the chord in three pieces, and three statements as open rings. | The infinite half: three sequences of moves slide the three pieces of a chord, for ever. You have seen this in Chapter 2. |
+| 5 | A box for Chapter 3: the window with the six centers. | The finite half: a place is a center and a turn, and the centers stay in the window. |
+| 6 | Boxes for Chapter 5, a counter that goes to and fro between two walls, and Chapter 4, the lens and the line. | Walls keep the counters of the centers in a box. So there are finitely many places. |
+| 7 | Lines down from the lowest statements to a bar "the library Mathlib"; under it the three axioms. | At the bottom are the library Mathlib and three standard axioms. |
+| 8 | The rings are filled from the bottom up, each after those that it uses; at the end a check mark beside the statement. | A computer has checked every statement, from the axioms up. |
+| 9 | Everything fades but the statement. Above it come the two definitions, as they stand in the source. | To trust the result you need to read only this much: the claim and two definitions. |
 
-**Exact.** The dependency tree from Lean; the statement `FiveDisk.finite_iff`; axioms `propext`, `Quot.sound`, `Classical.choice`. **Illustration.** Matching of words and symbols.
+**Changes made after seeing the pictures.** Step 2 is a table and not a `matchTo`: words and symbols have no letters in common, so a
+change of shape showed only a blur across the other lines. The tree grows in four steps, one for each part, since sixteen
+statements at once cannot be read; they are rings without words, each lower than all that use it, and the pictures and captions say what they are about. Step 8
+is new: it answers the question of the chapter.
+
+**Exact.** The dependency tree from Lean; the statement `FiveDisk.finite_iff`; axioms `propext`, `Quot.sound`, `Classical.choice`. **Illustration.** Which words go with which symbols, the places of the rings, the lines to Mathlib. Step 8: the check is that of the Lean kernel; the order of the filling follows the uses, not the clock.
 **Text.** What the independent comparison checks, what it does not check, and that the *pictures* are checked separately: the data of a figure is exact, the drawing between keys is not.
 
 ---
