@@ -224,7 +224,7 @@ walks in general [Lean: `framed_of_mem_orbit`, `exists_centerReach_of_mem_orbit`
 | 5 | `twenty` | Twenty steps to `(-6,5,-2,-2,5)`. | Twenty steps, to a place at distance 0.326. |
 | 6 | `many` | Thirty-two steps to `(10,-8,3,3,-8)`. | Thirty-two steps. One counter is at 10, and the place is only 0.202 from the start. |
 | 7 | `row` (still) | The walks leave. The six places on one line, each with its counts on a stem. | The six places side by side. From right to left the counts grow. |
-| 8 | `circle` | A small circle about the start, and the next places as smaller dots. | This small circle about the start holds one of the six already. The smaller dots are the places that come next. |
+| 8 | `circle` | A small circle about the start, and the dots of the next three places in it. | This small circle about the start holds one of the six already. The dots still nearer are the places that come next. |
 | 9 | `closer` | The neighborhood of the start is enlarged by `φ⁵ ≈ 11`, the circle keeps its size on the screen. The dots are where they were, with the counts of the labels number 5 to 10. | Take a circle about eleven times smaller, and enlarge it. The picture is the same, with larger counts. |
 | 10 | `end` | Enlarged by `φ³` once more; the counts reach 466. | So a small circle has room for counts as large as you like. Nearness alone does not stop them. |
 

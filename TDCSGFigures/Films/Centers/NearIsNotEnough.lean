@@ -273,8 +273,8 @@ def nearIsNotEnough : Scene Num := withPoster (name := "row")
             allIn showTime ([fadeOut "axis", fadeOut "start"] ++ ["line", "tick", "tickWord"].map fadeIn),
             allIn showTime ((List.range 6).flatMap fun k =>
               [fadeIn s!"stem{k}", fadeIn s!"name{k}"]) ]),
-        beat "circle" "This small circle about the start holds one of the six already. The smaller dots are the places \
-            that come next."
+        beat "circle" "This small circle about the start holds one of the six already. The dots still nearer are the \
+            places that come next."
           [ allIn showTime ("circle" :: (List.range' 6 3).map (s!"place{·}") |>.map fadeIn) ],
         beat "closer" "Take a circle about eleven times smaller, and enlarge it. The picture is the same, \
             with larger counts."
