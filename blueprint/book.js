@@ -1,8 +1,8 @@
-/* Folds the Lean declarations of a statement behind "Lean", so that the text of a chapter page
-   reads like a book. It is a native disclosure, so keyboard, find in page and assistive technology
-   treat it as such. Without this script the declarations are shown in their place. The script also
-   keeps punctuation on the line of the formula it follows, and prints every page in its light
-   colours. */
+/* Where a statement and its Lean code share one column, folds the Lean code behind "Lean". It is a
+   native disclosure, so keyboard, find in page and assistive technology treat it as such. Where the
+   two stand side by side the code is always shown, as it is everywhere without this script. The
+   script also keeps punctuation on the line of the formula it follows and the title's hyphenated
+   words on one line, and prints every page in its light colours. */
 (function () {
   "use strict";
 
@@ -25,6 +25,54 @@
     // Declarations attached to a proof come in an open panel of their own.
     document.querySelectorAll(".bp_sbs_run details.bp_code_panel[open]").forEach((panel) => {
       panel.open = false;
+    });
+  }
+
+  // The stylesheet lays the columns out by the width of the statement and says so in `--td-pair`.
+  // Side by side, every Lean disclosure is open; in one column it is as the reader left it, or open
+  // when it holds the declaration a link landed on. The layout of a printed page changes nothing.
+  function followLayout() {
+    const opened = new WeakMap(); // what the reader opened, kept while the columns are side by side
+    let printing = false;
+    const apply = (details) => {
+      const grid = details.closest(".bp_sbs_grid");
+      const pair = getComputedStyle(grid).getPropertyValue("--td-pair").trim() === "1";
+      if (printing || pair === opened.has(details)) return;
+      if (pair) {
+        opened.set(details, details.open);
+        details.open = true;
+      } else {
+        details.open = opened.get(details) || details.querySelector(":target") !== null;
+        opened.delete(details);
+      }
+    };
+    const all = [...document.querySelectorAll("main .bp_sbs_run .td_lean")];
+    all.forEach(apply);
+    window.addEventListener("beforeprint", () => { printing = true; });
+    window.addEventListener("afterprint", () => {
+      printing = false;
+      all.forEach(apply);
+    });
+    if (!window.ResizeObserver) return;
+    // With the next frame: a change of height inside the callback would be reported as an error.
+    const observer = new ResizeObserver((entries) => requestAnimationFrame(() => {
+      entries.forEach((entry) => entry.target.querySelectorAll(".td_lean").forEach(apply));
+    }));
+    document.querySelectorAll("main .bp_sbs_run").forEach((run) => observer.observe(run));
+  }
+
+  // A line of the title does not break inside a word such as "Two-Disk".
+  function keepTitleWords() {
+    document.querySelectorAll("main .titlepage > h1").forEach((title) => {
+      [...title.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).forEach((node) => {
+        node.replaceWith(...node.data.split(/(\S+-\S+)/).map((words, i) => {
+          if (i % 2 === 0) return words;
+          const whole = document.createElement("span");
+          whole.className = "td_keep";
+          whole.textContent = words;
+          return whole;
+        }));
+      });
     });
   }
 
@@ -82,6 +130,8 @@
 
   function install() {
     foldLean();
+    followLayout();
+    keepTitleWords();
     keepPunctuation();
     openTarget();
     printLight();
