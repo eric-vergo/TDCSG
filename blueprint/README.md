@@ -100,7 +100,7 @@ The graph uses the dependency labels of the chapter statements. Set
 `(lean := "...")` to the declaration being described and `(uses := "...")` to
 the nodes whose declarations its Lean proof uses. Helper lemmas of a proof go in
 `(lean := "...")` on its `:::proof` block. The generator enables the fork's side-by-side
-source view, which `book.css` sets as one column (see "The look" below). The challenge and solution declare the same constants and must be
+source view, which `book.css` restyles (see "The look" below). The challenge and solution declare the same constants and must be
 elaborated separately. The verification chapter imports only the solution.
 
 ## The look
@@ -108,12 +108,16 @@ elaborated separately. The verification chapter imports only the solution.
 The site is set like a classic mathematics textbook. `figures.css` holds fixes for long names and
 narrow screens. `book.css` holds the look: every colour is a token with a light and a dark value, the
 text is in the reader's own serif fonts, figures lie on the page without a box, and a statement
-stands between two rules. `book.js` puts the Lean declarations of a statement behind a native
-disclosure; without scripts they are shown in place. It also prints a page in its light colours. The
+stands between two rules. Where a statement has at least 54rem (a window of about 1200 px beside the
+default sidebar), its words are on the left and its Lean declarations on the right, both always shown,
+and an opened proof goes on below each. In a narrower place there is one column, and `book.js` puts the
+Lean declarations behind a native disclosure; without scripts they are shown in place. The width is
+set once, in a container query of `book.css`, and `book.js` reads the result (`--td-pair`). The script
+also prints a page in its light colours. The
 source line of a figure is folded by the generator (`TDCSGBlueprint.FigureSource`). Proofs are disclosures of
 Verso Blueprint and need no script; they print open. `notes/chapter-style.md` gives the conventions of
-the chapters. `scripts/check-book.py` checks in a browser that proofs open, print and work without
-scripts, and measures widths and contrast.
+the chapters. `scripts/check-book.py` checks in a browser that the two layouts hold and
+change into each other with the window, that proofs open, print and work without scripts, and measures widths and contrast.
 
 ## Figures
 

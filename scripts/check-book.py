@@ -2,7 +2,9 @@
 
     python3 scripts/check-book.py _out/site/html-multi [SHOTS]
 
-On every chapter page: a proof opens and closes by click and by keyboard, a link into a proof or
+On every chapter page: in a wide window the Lean code of a statement is shown beside its words, first
+lines level and columns apart, and in a narrow one it is folded; the layout follows the window and
+what the reader opened stays open; the numbers of uses cover nothing. A proof opens and closes by click and by keyboard, a link into a proof or
 to a Lean declaration opens what holds it, every proof prints open, a page prints
 dark on white from either theme, with the steps of its animations side by side, and without scripts
 proofs still open and the Lean code is shown. No page scrolls sideways at desktop and phone width, a formula
@@ -62,6 +64,51 @@ STRAY = """() => [...document.querySelectorAll('main .bp_math.inline')].filter(m
     return range.getBoundingClientRect().left < last.getBoundingClientRect().left
   }).map(m => m.textContent.slice(-40))"""
 
+# Statements with Lean code that are not laid out as `pair` says (side by side, or in one column),
+# and numbers of uses that reach out of their statement or lie over text: [statement, what is wrong].
+LAYOUT = """pair => [...document.querySelectorAll('main .bp_sbs_run > .bp_sbs')].flatMap(node => {
+    const bad = [], name = node.querySelector('.bp_heading_title_row')?.textContent.trim()
+    const box = e => e.getBoundingClientRect(), grid = box(node.querySelector('.bp_sbs_grid'))
+    const line = e => { const texts = document.createTreeWalker(e, NodeFilter.SHOW_TEXT)
+      while (texts.nextNode()) if (texts.currentNode.data.trim()) {
+        const range = document.createRange(); range.selectNodeContents(texts.currentNode)
+        return range.getClientRects()[0] } }
+    const words = node.querySelector('.bp_sbs_informal > div.bp_wrapper')
+    const lean = node.querySelector('.bp_sbs_formal'), code = lean?.querySelector('code.hl')
+    if (words && code) {
+      const shown = code.checkVisibility({ contentVisibilityAuto: true }) && box(code).height > 0
+      if (shown !== pair) bad.push(shown ? 'the Lean code is not folded' : 'the Lean code is hidden')
+      if (pair && shown) {
+        if (box(words).right > box(code).left - 8) bad.push('the columns overlap')
+        const [a, b] = [line(words.querySelector('.bp_caption')), line(code)]
+        if (Math.abs(a.bottom - b.bottom) > 6) bad.push(`first lines at ${a.bottom} and ${b.bottom}`)
+        const column = box(lean).right
+        if ([...lean.querySelectorAll('code.hl')].some(c => c.checkVisibility() && c.scrollWidth > c.clientWidth + 1
+            || box(c).right > column + 1)) bad.push('Lean code reaches out of its column')
+      }
+    }
+    const uses = words?.querySelector('.bp_extras')
+    if (uses?.checkVisibility() && box(uses).height) {
+      const u = box(uses)
+      if (u.bottom > grid.bottom + 1 || u.right > grid.right + 1) bad.push('the numbers of uses reach out')
+      for (const e of node.querySelectorAll('.bp_content > *, summary > .bp_heading_title_row, .td_lean > summary, .hl')) {
+        const o = e.checkVisibility({ contentVisibilityAuto: true }) && box(e)
+        if (o && o.width && Math.min(o.right, u.right) - Math.max(o.left, u.left) > 1
+            && Math.min(o.bottom, u.bottom) - Math.max(o.top, u.top) > 3) { bad.push('the numbers of uses cover text'); break }
+      }
+    }
+    return bad.map(b => [name, b]) })"""
+
+# Whether the hyphenated words of the front page's title each stand on one line.
+TITLE = """() => { const title = document.querySelector('main .titlepage > h1')
+  const texts = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
+  while (texts.nextNode()) for (const word of texts.currentNode.data.matchAll(/[^\\s-]+-[^\\s-]+/g)) {
+    const range = document.createRange()
+    range.setStart(texts.currentNode, word.index); range.setEnd(texts.currentNode, word.index + word[0].length)
+    const tops = new Set([...range.getClientRects()].map(r => Math.round(r.top)))
+    if (tops.size > 1) return false }
+  return true }"""
+
 # The steps of the animations that take more than half the width of their figure.
 WIDE_STEPS = """() => [...document.querySelectorAll('main .pilean-motion-keys')].filter(keys =>
     [...keys.children].some(step => step.getBoundingClientRect().width > keys.clientWidth / 2))
@@ -99,6 +146,42 @@ def open_page(browser, page, **options):
     return context, tab
 
 
+def check_layout(browser, page):
+    """The two layouts of the statements of a chapter, and the change from one to the other."""
+    context, tab = open_page(browser, page, viewport={"width": 1440, "height": 900})
+
+    def layout(pair):
+        """What is wrong with the layout, once the script has followed the window."""
+        for _ in range(25):
+            tab.wait_for_timeout(200)
+            bad = tab.evaluate(LAYOUT, pair)
+            if not bad:
+                break
+        return bad
+
+    def resize(width):
+        tab.set_viewport_size({"width": width, "height": 900})
+        bad = layout(width >= 1280)
+        expect(not bad, f"{page} at {width} px: {bad[:3]}")
+
+    folded = tab.locator("main .td_lean")
+    for width in (1440, 1280, 1024, 390):
+        resize(width)
+    if folded.count():
+        folded.first.locator(":scope > summary").click()
+        opened = "d => d.open"
+        expect(folded.first.evaluate(opened), f"{page}: a click does not open the Lean code")
+        tab.set_viewport_size({"width": 1440, "height": 900})
+        bad = layout(True)
+        expect(not bad, f"{page} widened: {bad[:3]}")
+        tab.set_viewport_size({"width": 390, "height": 900})
+        tab.wait_for_timeout(1000)
+        expect(folded.first.evaluate(opened), f"{page}: resizing folds the Lean code the reader opened")
+        expect(tab.locator("main .td_lean[open]").count() == 1,
+               f"{page}: resizing opens Lean code the reader did not open")
+    context.close()
+
+
 def settled(proof, state):
     """Wait until the proof is open or closed and its animation has ended."""
     proof.page.wait_for_function(
@@ -109,6 +192,7 @@ def settled(proof, state):
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for page in chapters:
+        check_layout(browser, page)
         context, tab = open_page(browser, page)
         proofs = tab.locator(PROOF)
         expect(tab.locator(PROOF + "[open]").count() == 0, f"{page}: a proof is open at first")
@@ -140,7 +224,7 @@ with sync_playwright() as p:
                 problems.append(f"{page}: a link to {what} does not open it")
         context.close()
         declaration = None
-        context, tab = open_page(browser, page)
+        context, tab = open_page(browser, page, viewport={"width": 390, "height": 900})
         if tab.locator("main .td_lean .bp_decl_source[id]").count():
             declaration = tab.locator("main .td_lean .bp_decl_source[id]").first.get_attribute("id")
             expect(tab.locator("main .td_lean[open]").count() == 0, f"{page}: Lean is open at first")
@@ -204,6 +288,8 @@ with sync_playwright() as p:
                 expect(wide <= 0, f"{where}: {wide} px too wide")
                 cut = tab.evaluate(CUT_FORMULAS)
                 expect(not cut, f"{where}: formulas cut off: {cut[:3]}")
+                if page == "":
+                    expect(tab.evaluate(TITLE), f"{where}: the title breaks inside a hyphenated word")
                 stray = tab.evaluate(STRAY)
                 expect(not stray, f"{where}: punctuation parted from its formula: {stray[:3]}")
                 least = tab.evaluate(CONTRAST)
