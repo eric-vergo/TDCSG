@@ -78,6 +78,24 @@ def wheels : List (Letter × Nat) :=
   [(.b, 10), (.a, 0), (.b, 13), (.a, 16), (.b, 2),
     (.b, 10), (.a, 0), (.b, 2), (.a, 0), (.b, 18)]
 
+/-- The arc on which the letter `l` carries a point from `p`. Drawn at the rate of the turn it is the
+trail of the point: the length drawn grows as the angle does. The film draws these arcs one by one
+since the writer of the page follows a trail of the scene by samples, which takes far longer. -/
+def arcFrom (l : Letter) (p : Pt) : Elem Num :=
+  draw (.segs [.move (.pt p), .arcBy (.pt (discCentre l)) fifth]) |>.cap .round
+    |>.onLayer .background
+
+/-- The arcs of the followed point, as the objects `arc0`, `arc1`, … with the numbers of the letters. -/
+def walkerArcs : List (Elem Num) :=
+  (idleWalk.zipIdx.filter (·.1.2.2.2)).map fun ((l, z, _, _), i) =>
+    arcFrom l (place z) |>.stroke (ink focusRole) |>.width 3 |>.named s!"arc{i}"
+
+/-- The arcs of the point `0`, as the objects `otherArc0`, `otherArc1`, …. -/
+def otherArcs : List (Elem Num) :=
+  let path := trace radiusSq shortWordIdle origin
+  ((otherWalk.zip path).zipIdx.filter (·.1.1.2)).map fun (((l, _), z), i) =>
+    arcFrom l (place (.ofZeta z)) |>.width (8 / 5) |>.named s!"otherArc{i}"
+
 /-- The disk of the letter `l` turns by a fifth, shown by the wheel number `k`, and carries the
 objects `ns`. -/
 def turnDisk (k : Nat) (l : Letter) (ns : List String) (d : Rat) : Clip Num :=
@@ -88,7 +106,7 @@ the letter acts. The place it comes to is marked. -/
 def play (k i : Nat) (d : Rat) : Clip Num :=
   match idleWalk[i]? with
   | some (l, _, _, true) => together
-      [turnDisk k l ["walker"] d, fadeIn s!"letter{i}", seq [wait (d - 1 / 4), fadeIn s!"stop{i}"
+      [turnDisk k l ["walker"] d, create s!"arc{i}" |>.during d, fadeIn s!"letter{i}", seq [wait (d - 1 / 4), fadeIn s!"stop{i}"
         |>.during (1 / 4)]]
   | some (l, _, _, false) => together [turnDisk k l [] d, fadeIn s!"letter{i}"]
   | none => wait 0
@@ -105,8 +123,9 @@ def replayAll (k : Nat) (is : List Nat) : List (Clip Num) :=
       match otherWalk[i]? with
       | some (l, acts) =>
         let d : Rat := if acts then 7 / 10 else 1 / 2
-        [ together [turnDisk k l (if acts then ["other"] else []) d,
-            fadeIn s!"again{i}" |>.during (2 / 5)], wait (1 / 5) ]
+        [ together ([turnDisk k l (if acts then ["other"] else []) d,
+              fadeIn s!"again{i}" |>.during (2 / 5)] ++
+            if acts then [create s!"otherArc{i}" |>.during d] else []), wait (1 / 5) ]
       | none => []) ++
     [fadeOut s!"wheel{k}" |>.during (1 / 4)]
 
@@ -115,7 +134,8 @@ def replayAll (k : Nat) (is : List Nat) : List (Clip Num) :=
 /-- The frame of the film. -/
 def moveFrame : Scene.Frame := { center := (0, 17 / 20), height := 31 / 5, aspect := 67 / 62 }
 
-/-- An arrow around the disk of a letter, which shows the way it turns, with the letter. -/
+/-- An arrow around the disk of a letter, which shows the way it turns, with the letter. It fades in:
+a bent arrow that is drawn has a tip that turns, which the writer follows with great effort. -/
 def turnSign (l : Letter) : Elem Num :=
   let c := discCentre l
   let k := if l == .a then 9 else 3
@@ -148,6 +168,7 @@ def buildingAMove : Scene Num := withPoster (name := "word")
     frame := moveFrame
     stage :=
       wheels.zipIdx.map (fun ((l, k), i) => wheel l radius k |>.named s!"wheel{i}") ++
+      walkerArcs ++ otherArcs ++
       [ lensTint radius |>.named "lens",
         disk (.pt (discCentre .a)) (num radius) |>.stroke (ink leftRole) |>.width (8 / 5)
           |>.named "left",
@@ -175,23 +196,20 @@ def buildingAMove : Scene Num := withPoster (name := "word")
         tag (spot (-7 / 50) 0) "start" .east |>.named "startWord",
         tag (vadd (place (.ofZeta (rightCentre - zeta 4))) (spot (-1 / 10) (1 / 10))) "end"
           .southEast |>.named "endWord" ]
-    trails :=
-      [ trail "walker" ((trailStyle).over { layer := some .background }),
-        trail "other" { stroke := some .ink, width := some (8 / 5), layer := some .background } ]
     insets := [nearRight]
     play :=
       [ beat "start" "Two disks overlap. This point lies in both."
           [ together [fadeIn "lens", fadeIn "walker"], wait (4 / 5), fadeOut "lens" ],
         beat "turnB" "Turn the right disk clockwise by a fifth. Call this move $b$. The point is close \
             to the center, so it moves only a little."
-          ([together [fadeIn "glass", fadeIn "factor", create "signB"]] ++ playAll 0 [0] 2),
+          ([together [fadeIn "glass", fadeIn "factor", fadeIn "signB"]] ++ playAll 0 [0] 2),
         beat "again" "Turn it again. The point is still in both disks, just inside the left rim."
           (playAll 0 [1]),
         beat "turnA" "Turn the left disk by a fifth. Call this move $a$. The point swings out of the \
             right disk."
-          (create "signA" :: playAll 1 [2] 2),
+          (fadeIn "signA" :: playAll 1 [2] 2),
         beat "idle" "Now $b$ does nothing to the point: it lies outside the right disk."
-          (playAll 2 [3] 2 ++ [create "reach", pulse "walker" (7 / 5)]),
+          (playAll 2 [3] 2 ++ [create "reach"]),
         beat "around" "Four more turns of the left disk bring it back to where the first $a$ picked \
             it up."
           (fadeOut "reach" :: playAll 3 [4, 5, 6, 7] 1),
@@ -200,11 +218,12 @@ def buildingAMove : Scene Num := withPoster (name := "word")
           (playAll 4 [8, 9, 10] 1),
         beat "word" "Moves in a row, played from left to right, are a word. This word brings the point \
             home."
-          [together [create "brace", fadeIn "wordName"], pulse "walker" (7 / 5)],
+          [together [fadeIn "brace", fadeIn "wordName"]],
         beat "other" "The same word played on another point. Here every $a$ does nothing, and the point ends \
             somewhere else."
-          ([ allIn showTime (["glass", "factor", "brace", "wordName", "walker",
-              "walker-trail"].map fadeOut ++ acting.map fun i => fadeOut s!"stop{i}"),
+          ([ allIn showTime (["glass", "factor", "brace", "wordName",
+              "walker"].map fadeOut ++
+              acting.flatMap fun i => [fadeOut s!"stop{i}", fadeOut s!"arc{i}"]),
             together [fadeIn "otherStart", fadeIn "other", fadeIn "startWord",
               fadeIn "rowPoint", fadeIn "rowOther"], wait (1 / 2) ] ++
             replayAll 5 [0, 1] ++ replayAll 6 [2] ++ replayAll 7 [3] ++

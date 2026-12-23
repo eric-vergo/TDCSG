@@ -41,6 +41,26 @@ where
   /-- The vector `v` turned by the angle of the unit vector `u`. -/
   vrot (u v : Pt) : Pt := (u.1 * v.1 - u.2 * v.2, u.1 * v.2 + u.2 * v.1)
 
+/-! ### Fast floating-point values -/
+
+/-- All places of the film "One more place". -/
+def drawnPlaces : List Pt :=
+  (Front.places (3 / 2) ++ Front.parts.flatMap (·.2.2.1)).map fun z => place (.ofZeta z)
+
+/-- Whether the two floating-point values of a number differ by rounding alone. -/
+def agrees (x y : Num) : Bool :=
+  (instQuickNum.approx x - instApproxNum.approx y).abs < 1e-12
+
+#guard (drawnPlaces ++ [spot (-7 / 3) Walls.lastRadius, spot (1 / 3 ^ 60) (-(3 ^ 40) / 7 ^ 23)]).all
+  fun p => agrees p.1 p.1 && agrees p.2 p.2
+-- Altered: a number that is a millionth away.
+#guard !agrees root5 (root5 + num (1 / 10 ^ 6))
+
+-- The dots of the places are nearer than `2⁻¹⁵` to them.
+#guard drawnPlaces.all fun p => [p.1, p.2].all fun x =>
+  let d := x - num (shortened x)
+  klt d (num (1 / 2 ^ 15)) && klt (-d) (num (1 / 2 ^ 15))
+
 /-! ### One more place -/
 
 open Front in
@@ -110,6 +130,9 @@ def walksWell (w : List Letter) : Bool :=
 -- Altered: one turn earlier the point is in both disks, near the left rim.
 #guard isIn .b radius (TwoDisks.stops.getD 2 middle) && isIn .a radius (TwoDisks.stops.getD 2 middle) &&
   !isIn .a (211 / 100) (TwoDisks.stops.getD 2 middle)
+
+-- Each arc of the trail starts where the point is, and the arcs are those of the letters that act.
+#guard TwoDisks.walkerArcs.length == 10 && TwoDisks.otherArcs.length == 6
 
 /-- The dark sector of a wheel holds the point `p`, seen from the center of the disk: its angle to the
 middle of the sector is at most a tenth of a turn. -/

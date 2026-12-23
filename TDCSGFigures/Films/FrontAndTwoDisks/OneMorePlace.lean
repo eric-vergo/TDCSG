@@ -16,8 +16,7 @@ film adds the places of the infinite orbit at the critical radius, layer by laye
 center graph, up to the first 35 layers.
 
 New places come in parts, and the number above the disks is at each moment the number of places on
-screen. While the disks grow, no place comes; the radii between are those that the number by the
-line says.
+screen. While the disks grow, no place comes.
 
 ## Main definitions
 
@@ -67,10 +66,25 @@ def openingNew : List Nat := [0, 1, 2, 3, 5, 6, 7, 8]
 /-- The frame of the film. -/
 def placeFrame : Frame := { center := (0, -2 / 5), height := 61 / 10, aspect := 66 / 61 }
 
-/-- A part of the places: a dot of the radius `d` for each, in the color of what is new. -/
+/-- A part of the places as one line of the width `d` points in the color of what is new: for each place
+a stroke with round ends, shorter than a tenth of a pixel, which looks like a dot. Its start is less
+than `2⁻¹⁵` from the place. With thousands of places in every picture, this saves the writer much of
+its time. -/
 def cloud (zs : List Zeta5) (d : Rat) : Elem Num :=
-  scope (zs.map fun z => disk (.pt (place (.ofZeta z))) (num d))
-    |>.paint (.flat (ink focusRole) true) |>.noStroke
+  draw (.segs (zs.flatMap fun z =>
+      let p := place (.ofZeta z)
+      let x := shortened p.1
+      let y := shortened p.2
+      [.move (.pt (spot x y)), .line (.pt (spot (x + 1 / 1024) y))]))
+    |>.stroke (ink focusRole) |>.width d |>.cap .round
+
+/-- The point that is followed, in the look of `point`, drawn as disks of the plane. A disk of the plane
+turns with its center, which the writer follows as one turn; a mark of a fixed size only slides, and
+its way is followed by samples. -/
+def traveler : Elem Num :=
+  scope
+    [ region (disk (.pt middle) (num (9 / 64))) (ink focusRole) (3 / 10),
+      disk (.pt middle) (num (5 / 64)) |>.paint (.flat .ink true) |>.stroke .page |>.width 1 ]
 
 /-- The words with the number of places. -/
 def countWords (n : Nat) : Elem Num :=
@@ -82,16 +96,25 @@ def lineY : Rat := -14 / 5
 /-- The place of the radius `r` on the line of the radii. -/
 def onLine (r : Rat) : Pt := spot (-29 / 10 + (r - 7 / 5) * 23 / 5) lineY
 
+/-- The words with the radius at each rest. -/
+def radiusWords : List String :=
+  ["$r = 1.5$", "$r = 1.95$", "$r = 2.05$", "$r = 2.1$", "$r \\approx 2.149$"]
+
 /-- The radii at which the film rests, the last one just below the critical radius. -/
 def rests : List Rat := [3 / 2, 39 / 20, 41 / 20, 21 / 10, Walls.lastRadius]
 
-/-- The disks grow from the rest number `i` to the next one, and the mark on the line goes along. -/
+/-- The disks grow from the rest number `i` to the next one, and the mark on the line goes along. The
+words with the radius leave before and come after. A radius that runs would make the film
+far slower to write. -/
 def growFromRest (i : Nat) (d : Rat := 8 / 5) : Clip Num :=
   let r := rests.getD i 1
   let r' := rests.getD (i + 1) 1
-  together
-    [ scaleAbout "left" (discCentre .a) (r' / r), scaleAbout "right" (discCentre .b) (r' / r),
-      slide "radiusMark" (vsub (onLine r') (onLine r)), set "r" r' ] |>.during d
+  seq
+    [ fadeOut s!"radius{i}" |>.during (3 / 10),
+      together
+        [ scaleAbout "left" (discCentre .a) (r' / r), scaleAbout "right" (discCentre .b) (r' / r),
+          slide "radiusMark" (vsub (onLine r') (onLine r)) ] |>.during d,
+      fadeIn s!"radius{i + 1}" |>.during (3 / 10) ]
 
 /-- The parts of the step `s` come, one after the other, each with its number. -/
 def arrive (s : Nat) (d : Rat) : List (Clip Num) :=
@@ -128,7 +151,6 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
       where the finite part ends."
     width := filmWidth
     frame := placeFrame
-    trackers := [("r", 3 / 2), ("number", 0)]
     stage :=
       [ wheel .a (3 / 2) 0 |>.named "wheelA", wheel .b (3 / 2) 10 |>.named "wheelB",
         lensTint (3 / 2) |>.named "lens",
@@ -139,10 +161,10 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
         leftCenter (discCentre .a) |>.named "leftCenter",
         rightCenter (discCentre .b) |>.named "rightCenter" ] ++
       parts.zipIdx.map (fun ((s, _, zs, _), k) =>
-        cloud zs (if s < 2 then 1 / 32 else 1 / 45) |>.named s!"cloud{k}") ++
+        cloud zs (if s < 2 then 37 / 10 else 27 / 10) |>.named s!"cloud{k}") ++
       openingNew.map (fun i =>
         landing (openingPath.getD (i + 1) middle) |>.named s!"place{i}") ++
-      [ landing middle |>.named "place", point middle |>.named "walker",
+      [ landing middle |>.named "place", traveler |>.named "walker",
         countWords 9 |>.named "count0" ] ++
       parts.zipIdx.map (fun ((_, _, _, n), k) => countWords n |>.named s!"count{k + 1}") ++
       [ tag (spot 0 (47 / 20)) "infinitely many places" .base |>.textSize 17 |>.named "endless",
@@ -156,12 +178,9 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
           (ink finiteRole) |>.named "finiteWords",
         tag (vadd (onLine (241 / 100)) (spot 0 (-3 / 25))) "some point: infinite" .north
           (ink infiniteRole) |>.named "infiniteWords",
-        marker (onLine (3 / 2)) .circle 9 .ink |>.named "radiusMark",
-        tag (vadd (onLine Walls.lastRadius) (spot 0 (4 / 25))) "$r \\approx 2.149$" .base
-          |>.named "criticalWords" ]
-    derived :=
-      [ tracking fun v => showing (v "number")
-          [decimal "radius" "r" (vadd (onLine (v "r")) (spot (-2 / 5) (6 / 25))) 2 "$r = " "$" .ink v] ]
+        marker (onLine (3 / 2)) .circle 9 .ink |>.named "radiusMark" ] ++
+      (rests.zip radiusWords).zipIdx.map fun ((r, words), i) =>
+        tag (vadd (onLine r) (spot 0 (6 / 25))) words .base |>.named s!"radius{i}"
     play :=
       [ beat "start" "Two disks overlap. A point sits where both can reach it."
           [ together [create "left", create "right"],
@@ -174,7 +193,7 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
             and no more."
           (fiveTurns .b 5 (7 / 10) ++ [fadeIn "count0"]),
         beat "grow1" "Larger disks give the point more places: 71 at radius 1.95."
-          ([ fadeOut "walker", together [fadeIn "axis", fadeIn "radiusMark", set "number" 1]
+          ([ fadeOut "walker", together [fadeIn "axis", fadeIn "radiusMark", fadeIn "radius0"]
               |>.during showTime,
              together [settle firstMarks, growFromRest 0] ] ++ arrive 0 (3 / 5)),
         beat "grow2" "At radius 2.05 there are 151."
@@ -183,8 +202,7 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
           ([together [settle (cloudsOf 1), growFromRest 2]] ++ arrive 2 (3 / 5)),
         beat "critical" "At radius 2.149 the list never ends. However many places are found, there is \
             always one more."
-          ([ together [settle (cloudsOf 2), set "number" 0 |>.during (3 / 10)], growFromRest 3,
-             fadeIn "criticalWords" ] ++ arrive 3 (1 / 2) ++
+          ([together [settle (cloudsOf 2), growFromRest 3]] ++ arrive 3 (1 / 2) ++
             [together [fadeOut "count24", fadeIn "endless"]]),
         beat "line" "Below this radius every point has finitely many places. From it on, some point has \
             infinitely many."
@@ -193,6 +211,6 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
               (List.range parts.length).map (fun k => fade s!"cloud{k}" (3 / 10)) ++
               [fadeOut "endless"]),
             together [create "finite", fadeIn "finiteWords"],
-            together [create "infinite", fadeIn "infiniteWords"] ] ] }
+            together [fadeIn "infinite", fadeIn "infiniteWords"] ] ] }
 
 end TDCSGFigures.Films.Front

@@ -15,6 +15,7 @@ brings the dark sector to the place of the next one.
 
 * `unitAt`, `wheel`, `discRole`, `discCentre`, `fifth`: a disk with its spokes, and its turn.
 * `lensTint`: the part that two disks share.
+* `instQuickNum`: the floating-point values of the numbers.
 * `landing`: the mark of a place where the point has been.
 -/
 
@@ -22,6 +23,31 @@ namespace TDCSGFigures.Films
 
 open PILean PILean.Exact PILean.Picture PILean.Picture.Vec PILean.Scene
 open TDCSGFigures.Early
+
+/-! ### Fast floating-point values -/
+
+/-- The floating-point value of a rational number. Numbers with a numerator and a denominator less than
+`2⁵³` are divided by the processor. -/
+def quickFloat (q : Rat) : Float :=
+  if q.num.natAbs < 2 ^ 53 && q.den < 2 ^ 53 then
+    let x := q.num.natAbs.toUInt64.toFloat / q.den.toUInt64.toFloat
+    if q.num < 0 then -x else x
+  else toFloat q
+
+/-- The multiple of `2⁻¹⁶` next to the number: a number with few digits, less than `2⁻¹⁵` from it. -/
+def shortened (x : Num) : Rat := (x.near 24 * 2 ^ 16 + 1 / 2).floor / 2 ^ 16
+
+/-- The number `2 cos 18°` that generates the field, as a floating-point number. -/
+def generatorFloat : Float := toFloat generatorNear
+
+/-- The floating-point value of a number, for the writer of the pictures, with the operations of the
+processor. A picture with thousands of points is drawn several times faster than with
+`instApproxNum`; the two differ by rounding alone, which `TDCSGTests.Films.FrontAndTwoDisks`
+checks. -/
+instance (priority := high + 1) instQuickNum : Approx Num :=
+  ⟨fun x => x.coeffs.foldr (fun a v => quickFloat a + v * generatorFloat) 0⟩
+
+/-! ### The pieces -/
 
 /-- The unit vector at the multiple `k / 20` of a full turn. -/
 def unitAt (k : Nat) : Pt := unitVectors.getD (k % 20) (0, 0)
@@ -43,12 +69,13 @@ def wheel (l : Letter) (r : Rat) (k : Nat) : Elem Num :=
   let c := discCentre l
   let i := ink (discRole l)
   let rimAt := fun (m : Nat) => vadd c (vsmul (num r) (unitAt m))
-  scope <|
+  scope
     [ region (disk (.pt c) (num r)) i (7 / 100),
       region (draw (Path.start (.pt c) |>.lineTo (.pt (rimAt (k + 18)))
-        |>.arcTo (.pt c) (.pt (rimAt (k + 2))) |>.close)) i (17 / 100) ] ++
-    (List.range 5).map fun j =>
-      segment (.pt c) (.pt (rimAt (k + 2 + 4 * j))) |>.stroke i |>.width 1 |>.strokeOpacity (1 / 2)
+        |>.arcTo (.pt c) (.pt (rimAt (k + 2))) |>.close)) i (17 / 100),
+      draw (.segs ((List.range 5).flatMap fun j =>
+        [.move (.pt c), .line (.pt (rimAt (k + 2 + 4 * j)))]))
+        |>.stroke i |>.width 1 |>.strokeOpacity (1 / 2) ]
 
 /-- The part that the disks of the radius `r` about `-1` and `1` share. -/
 def lensTint (r : Rat) : Elem Num :=

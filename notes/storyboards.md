@@ -85,7 +85,8 @@ disks, a line of radii with a mark below them. New places are ochre, earlier one
 
 **Why it is so.** A turn of the right disk after one turn of the left one would do nothing at `r = 1.5`, because
 the point has left the right disk; so each disk turns five times (`opening`). Every radius a caption names is a
-step of its own, so that it can be looked at. While the disks grow no place comes. The number above the disks
+step of its own, so that it can be looked at. While the disks grow no place comes, and the words with the
+radius are away: a radius that runs makes the page far slower to write. The number above the disks
 counts the places on screen at each moment.
 
 **Exact.** The orbit at each radius and its count [data: `place_counts`, `places_nested`]; the infinite orbit of
@@ -121,7 +122,7 @@ an inset, four times larger, about the right center.
 | 2 `turnB` | The inset and an arrow with the letter `b` come. The right disk with five spokes turns clockwise by a fifth, carrying the point in its dark sector. The letter `b` is written. | Turn the right disk clockwise by a fifth. Call this move b. The point is close to the center, so it moves only a little. |
 | 3 `again` | Again. Second `b`. | Turn it again. The point is still in both disks, just inside the left rim. |
 | 4 `turnA` | The left disk turns. Letter `a`. The point leaves the right disk. | Turn the left disk by a fifth. Call this move a. The point swings out of the right disk. |
-| 5 `idle` | The right disk turns and the point stays. The letter is written `(b)`, in gray. A dashed line from the right center to the point crosses the rim; the point pulses. | Now b does nothing to the point: it lies outside the right disk. |
+| 5 `idle` | The right disk turns and the point stays. The letter is written `(b)`, in gray. A dashed line from the right center to the point crosses the rim. | Now b does nothing to the point: it lies outside the right disk. |
 | 6 `around` | Four more `a`. | Four more turns of the left disk bring it back to where the first a picked it up. |
 | 7 `home` | `b b b`. The trail closes. | Three more turns of the right disk, five in all that carried the point, and it is home. |
 | 8 `word` (still) | A brace under the letters: "a word". | Moves in a row, played from left to right, are a word. This word brings the point home. |
