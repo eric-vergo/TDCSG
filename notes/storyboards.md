@@ -523,8 +523,8 @@ to the upper edge of the upper band; this gives the numbers of choices in step 9
 **Other figures.**
 
 - `componentOfZero`: **redone** as data of "The box"; its 18 labels are a readable size.
-- `walkToLeaf`: **becomes** steps 1 to 4 of the central film.
-- `coordinateBox`: **becomes** steps 3 and 4 of "The box".
+- `walkToLeaf`: **becomes** steps 1 to 5 of the central film.
+- `coordinateBox`: **becomes** steps 6 to 8 of "The box".
 - `radiusThreshold`: **stays still**, at the end of the chapter: it states the finished theorem on one line, and nothing changes in it.
 - *Labels and places* (new, still): the 131 centers give 511 places of the point `z = -0.6`. Each label accounts for five places and each edge glues two: `5·131 - 144 = 511`. The count of 511 is [numerical]; for the short walk, `5·6 - 5 = 25` is [data: `short_orbit`]. The general formula is an idea in `notes/later.md`.
 
