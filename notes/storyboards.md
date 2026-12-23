@@ -333,7 +333,7 @@ fixes the second. One whole number k is left, the sum of the two neighboring cou
 leave the window at once. The last two pull back a little, by 0.309, and swing up or down. These two decide whether the center is a dead end. A left center in the same place has the unreversed arrows, and it need not be a dead end: its side is the left."
 
 **Cast.** The window, radius `r/2`; the same circle moved by the reverse of one of the two slanted steps; the *lens* they share: the places from which this slanted step stays in the window; the lens's right-hand tip; the green line at `κ - η`, where `κ = (2φ + 1)/4 ≈ 1.059`. The center is a square throughout.
-**Radius.** Steps 1 to 5 are drawn at `r = 2.13`: the window's edge is at `1.0650`, the line at `1.0539`, the tip at `1.0488`. The line is 0.005 from the tip, under two pixels at page width, so steps 4 and 5 use an inset at 25 times.
+**Radius.** Steps 1 to 5 are drawn at `r = 2.13`: the window's edge is at `1.0650`, the line at `1.0539`, the tip at `1.0488`. The line is 0.005 from the tip, under two pixels at page width, so steps 4 and 5 use an inset at 18 times, which holds the tip and a right center beyond the line together.
 
 | # | Moves | Camera | Held | Caption |
 |---|---|---|---|---|
@@ -341,9 +341,11 @@ leave the window at once. The last two pull back a little, by 0.309, and swing u
 | 2 | The two forward steps fade. One slanted step stays; the center wanders, and the step is solid or dashed as its end is in or out. | | window | "Where can this center stand, so that the slanted step stays in the window?" |
 | 3 | A second circle slides out of the window against the step (`slide`, exact). The overlap fills. | | center | "The step ends in the window exactly when it starts in the window moved back by the step. So: in this lens." |
 | 4 | The rightmost corner is marked. | moves toward the tip; inset opens | lens | "The lens ends at a tip. Farther right, the slanted step always fails." |
-| 5 | The green line appears at `κ - η`, right of the tip. The mirror image of the lens shows briefly: same tip position. | inset | tip | "Beyond this line, a right center is always a dead end. The other slanted step gives the same line." |
-| 6 | The radius goes back to 1.8 and grows through 2, 2.1, 2.13. At 1.8 and 2 the line lies outside the window. Tip and line close in on each other; an inset around the tip keeps constant size and shows its magnification. | follows the tip | | "In small disks the line lies outside the window; it enters at about 2.083. Larger disks push the tip toward the line." |
-| 7 | At `r = R` they meet at `κ ≈ 1.059`. | inset | | "At the critical radius the tip touches the line. There is no room left." |
+| 5 | The green line appears at `κ - η`, right of the tip. The mirror image of the lens shows for a while: same tip position. Then a right center beyond the line, with its two slanted steps failing. | inset | tip | "Beyond this line, a right center is always a dead end. The other slanted step gives the same line." |
+| 6 | The radius goes back to 1.8. An inset around the tip keeps constant size and shows its magnification. | follows the tip | | "In small disks the line lies outside the window." |
+| 7 | The radius grows through 2 to 2.083, where the line meets the window's edge at its rightmost point. | follows the tip | | "At about 2.083 the line enters the window." |
+| 8 | The radius grows through 2.1 to 2.13. Tip and line close in on each other. | follows the tip | | "Larger disks push the tip toward the line." |
+| 9 | At `r = R` they meet at `κ ≈ 1.059`. | inset | | "At the critical radius the tip touches the line. There is no room left." |
 
 **Statement 4.4 (lens estimate).** *Let `0 ≤ r < √(3+φ)`, `κ = (2φ + 1)/4` and `η = (3 + φ - r²)/16`. If a right center in the window stands at least `κ - η` to the right of the window's center, or a left center at least that far to the left, every step except the straight one leaves the window.* [Lean:
 `div_two_lt_norm_sub_of_le_re`; the position of the tip: `re_le_of_mem_lens`] The left case is the right one after a half turn, which exchanges forward and backward steps. The type matters: at `r = 2.13` a left center `1.06` to the right has two more steps that stay in the window, both ending at `0.639` from its center.
@@ -374,7 +376,7 @@ Its width is `L - 2η`, just less than the spacing of the comb. So nearly every 
 | # | Moves | Camera | Held | Caption |
 |---|---|---|---|---|
 | 1 | The strip fills in the window. | window | | "The strip where ordinary stairs stand." |
-| 2 | The combs of floors 2, 1, 0 pass, one after another, each with one line in the strip, which is highlighted. | | strip | "On these floors a line falls in the strip." |
+| 2 | The combs of floors 2, 1, 0 pass, one after another, each with one line in the strip, which is highlighted. | | strip | "The lines are where the midpoint of a stair can be. On these floors one falls in the strip." |
 | 3 | The comb of floor −1 slides in. No line in the strip: one just left of it, one just right. | | strip | "On floor −1 the lines miss it on both sides." |
 | 4 | The inset opens at the left edge of the strip: edge at `-0.5540`, line at `-0.5566`, outer limit at `-0.5650`. | inset | comb | "The line is outside the strip by less than 0.003. A stair still fits, but only as a dead end." |
 | 5 | Shelf `-1` turns green in the lower panel. | both panels | | "Floor −1 is a wall." |
@@ -393,7 +395,7 @@ Its width is `L - 2η`, just less than the spacing of the comb. So nearly every 
 **Data.** `shortLabels`, `goodCrossings`, `nearestPlace`, `goodMargin`.
 
 **For the three visual designs.** Films 4.4 and 4.5 are the pair to build. In 4.5 the essential difficulty is scale: the wall's margin is
-about 1/800 of the window's width, under one pixel when the window is 700 pixels wide. Two honest ways to show it: the inset of step 4, at about 25 times, or a first run at `r = 1.8` for the same point. There floor −1 is a wall too, with its lines still at `-0.557` and `0.561` while the strip ends at `±0.473`, and the difference is plain. At `r = 1.8` no stair fits at a wall at all, so that run cannot
+about 1/800 of the window's width, under one pixel when the window is 700 pixels wide. Two honest ways to show it: the inset of step 4, at 40 times, or a first run at `r = 1.8` for the same point. There floor −1 is a wall too, with its lines still at `-0.557` and `0.561` while the strip ends at `±0.473`, and the difference is plain. At `r = 1.8` no stair fits at a wall at all, so that run cannot
 show the dead end. The storyboard uses the inset; film 4.6 uses `r = 1.8`.
 
 ### 4.6 Film: "Walls keep coming"

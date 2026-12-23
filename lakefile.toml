@@ -40,12 +40,12 @@ rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
 [[require]]
 name = "pilean"
 git = "https://github.com/eric-vergo/PILean"
-rev = "0a5afceca1022e2355eb40443a91ea576d6537ea"
+rev = "08e06cebe3dbce66e53e7d205e71c0ab8a106ba8"
 
 [[require]]
 name = "pilean-verso"
 git = "https://github.com/eric-vergo/PILean"
-rev = "0a5afceca1022e2355eb40443a91ea576d6537ea"
+rev = "08e06cebe3dbce66e53e7d205e71c0ab8a106ba8"
 subDir = "verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
@@ -93,8 +93,8 @@ root = "TDCSGFigures.Preview"
 # the pinned revisions that the blueprint's links to its dependencies read from the manifest.
 [[lean_lib]]
 name = "TDCSGTests"
-roots = ["TDCSGTests.FrameWords", "TDCSGTests.FramePair", "TDCSGTests.Motions",
-  "TDCSGTests.PinnedRevision"]
+roots = ["TDCSGTests.FilmData", "TDCSGTests.FrameWords", "TDCSGTests.FramePair",
+  "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
 
 [[lean_exe]]
 name = "tdcsg-test"

@@ -364,6 +364,23 @@ writes its animated SVG (light and dark) and its key stills, wide and narrow, pr
 errors and notes and whether every declared move arrives exactly, and exits with status 1 if one
 fails.
 
+### Films
+
+A film is a scene of PILean (`PILean.Scene`): one module in `TDCSGFigures/Films/`, drawn from the
+exact data of `TDCSGFigures/Data/Films/` and listed in `TDCSGFigures/Films.lean`. The storyboards are
+in `notes/storyboards.md`. `TDCSGFigures/Films/Style.lean` holds what all films share: the numbers,
+the light and dark themes, the marks of centers, windows, steps and walkers, the round inset that
+enlarges a small part, and the timing of a step (`beat`). `TDCSGTests/Films.lean` checks the steps of
+every film and what the films draw against the facts. To look at a film:
+
+```sh
+lake exe tdcsg-film-preview --out DIR NAME        # every film when no NAME is given
+```
+
+writes `DIR/NAME.html`, a page that needs no other file, with the player and the look of the site, and
+`DIR/NAME.svg`, the film as one animated file. Where scripts are off or the reader asks for less
+motion, a page shows the still of the film, its most telling step.
+
 ### Drawing figures in a worktree
 
 The folder `figures/` is a small Lake workspace that builds `TDCSGFigures` and the preview tool
