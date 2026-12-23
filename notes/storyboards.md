@@ -237,19 +237,28 @@ form a walk: each step goes from one center to the other, always of length 1, an
 
 **Text before it.** "This is the word of Chapter 1 without the one letter that did nothing: ten turns, and each of them moves the point."
 
-**Cast.** Left panel: the disks and the point `z = 0.86` at `r = 2.13`. Right panel: the held point `x`, the *window* (radius `r/2` about `x`), the two centers.
-The right panel is drawn at half scale, so the two centers are at distance 1.
+**Cast.** Both pictures are at half scale, so that the two centers are at distance 1, and one stands under the other, so that the point
+is at the same place across in both. Above: the disks and the point `z = 0.86` at `r = 2.13`, its trail, and the ten letters in three rows with a bar under the one that is played.
+Below: the held point `x`, the *window* (radius `r/2` about `x`), the two centers. A line from the center of a disk to its edge shows how the disk
+turns, since the point is so near to the right center that its own turns about it are small.
 
-| # | On screen | Caption |
-|---|---|---|
-| 1 | Left: the disks and the point. Right: the same, at half scale. | The same picture twice. |
-| 2 | Letter `b`. Left: the point turns about the right center. Right: the point is held, and the left center turns the other way about the right center. | On the left the point turns. On the right we turn the picture back, so the point stays and the left center moves. |
-| 3 | On the right, `create` a circle of radius `r/2` about the held point. | A disk can turn the point only when its center lies within this circle around the point. Call the circle the window. |
-| 4 | Letter `b` again; the old left center stays as a dot, joined to the right center. | Keep every center we meet. |
-| 5 | Five `a`. Right: the right center swings round the left one; four of its five places are outside the window and flash as open rings. | Now the left center is the pivot. Four of the five places for the right center are outside the window. |
-| 6 | Three `b`. The remaining dots appear. The right panel is a star of six centers. | Ten turns of the puzzle have become a walk through six centers. |
-| 7 | Left panel fades. A legend of five arrows of length 1 appears, named `ζ⁰` to `ζ⁴`. Each edge gets its arrow, pointing from the left center (dot) to the right center (square). | Every step has length 1 and follows one of five arrows, forward or backward. |
-| 8 | Each center gets its label by counting: a row of five counters, `n₀` to `n₄`, updates along the walk, up on a forward step and down on a backward one. | Count a forward step as +1 and a backward step as −1. The five counts name the center. |
+| # | Step | On screen | Caption |
+|---|---|---|---|
+| 1 | `twice` | Above and below: the disks, their centers, the point. | Two disks and a point, drawn twice. |
+| 2 | `turn` | Letter `b` in both pictures. | The first move, `b`, turns the right disk by a fifth, clockwise. The point goes with it. |
+| 3 | `back` | Below, the whole picture turns back about the right center. | Below, turn the whole picture back. The point is where it was. The left center has moved instead. |
+| 4 | `window` | Below, `create` the circle of radius `r/2` about the held point; the disks leave. | A disk can turn the point only when its center lies in this circle around the point, which is as large as a disk. We call the circle the window. |
+| 5 | `keep` | Letter `b`, both pictures at once. The old left centers stay as dots, joined to the right center. | Now the same move again, in one go. Below, we keep every center that lies in the window. |
+| 6 | `swing` | Five `a`. The right center swings round the left one. Four of its five places are outside the window and stay as open rings with dashed lines. | Five moves `a` turn the left disk. Its center stays, and the right center swings once around it. Four of its five places are outside the window. The gold line is the path of the point. |
+| 7 | `star` (still) | Three `b`. The remaining dots appear. The picture below is a star of six centers. | Three more moves `b`. The ten turns above are a walk through six centers below. |
+| 8 | `arrows` | The picture above leaves. In its place five arrows of length 1 from a left center, named `ζ⁰` to `ζ⁴`. | Every step from a left center to a right one is one of these five arrows, all of length 1. |
+| 9 | `match` | A copy of each arrow slides, without turning, to its edge of the star. | Each edge of the star is one of the arrows, and each arrow occurs once. |
+| 10 | `count` | Five counters, `n₀` to `n₄`. A ring goes two steps along the star; a bar marks the counter that changes. The names of the three centers met so far. | Give each arrow a counter. A step forward along the arrow adds 1 to it, and a step backward takes 1 away. |
+| 11 | `names` | The ring goes through the rest of the walk, and each center gets its name. | The five counts are the name of a center. Back at the start, all of them are 0 again. |
+
+**Why it differs from the first plan.** Side by side the pictures were too small on a phone. The first turn is shown in two stages, as the text tells it: the same turn below, then the whole picture
+turned back. The point draws no tangle in this word, but one full circle and a small one; the trail above and the star below are the comparison of the still.
+The trail is drawn under the edge of the left disk, which it nearly touches, so that both lines are seen.
 
 **Text after it.** "We call the five arrows ζ⁰, ζ¹, ζ², ζ³, ζ⁴: ζ⁰ points to the right, and each next one is turned by a fifth of a turn. The counters are numbered the same way, from 0 to 4, so the third counter is n₂. A step from a
 left center goes forward along an arrow; a step from a right center goes backward along one. The steps alternate between the two, so the five counters add up to 0 at every left center and to 1 at every right center."
@@ -261,13 +270,21 @@ walks in general [Lean: `framed_of_mem_orbit`, `exists_centerReach_of_mem_orbit`
 
 **Claim.** The window is small, yet labels with huge counts can sit in it. So the window alone proves nothing.
 
-| # | On screen | Caption |
-|---|---|---|
-| 1 | The label `(0,1,-1,-1,1)` as four unit steps from the start, alternately forward and backward, ending `2.236` away. | Five counts, one place. |
-| 2 | `(2,-1,0,0,-1)`, then `(-2,2,-1,-1,2)`, `(4,-3,1,1,-3)`, …: the end point slides toward the start while the counts are rewritten. | Larger counts, nearer places. Each place is 0.618 times as far as the one before. |
-| 3 | `(10,-8,3,3,-8)` is held at `0.20`. | A small circle has room for labels with counts as large as you like. |
+| # | Step | On screen | Caption |
+|---|---|---|---|
+| 1 | `four` | A walk of four unit steps to `(0,1,-1,-1,1)`, forward and backward in turn, while the five counters and the number of steps run. Its end gets a ring. | Four steps from the start. The five counts say where we are: 2.236 away. |
+| 2 | `nearer` | The walk leaves, its end stays as a dot. A walk of four steps to `(2,-1,0,0,-1)`. | Other counts, a nearer place: 0.618 times as far as before. |
+| 3 | `eight` | Eight steps to `(-2,2,-1,-1,2)`. | Eight steps, larger counts, and again 0.618 times as far. |
+| 4 | `twelve` | Twelve steps to `(4,-3,1,1,-3)`. | Twelve steps. The counts grow, and the place comes nearer. |
+| 5 | `twenty` | Twenty steps to `(-6,5,-2,-2,5)`. | Twenty steps, to a place at distance 0.326. |
+| 6 | `many` | Thirty-two steps to `(10,-8,3,3,-8)`. | Thirty-two steps. One counter is at 10, and the place is only 0.202 from the start. |
+| 7 | `row` (still) | The walks leave. The six places on one line, each with its counts on a stem. | The six places side by side. From right to left the counts grow. |
+| 8 | `circle` | A small circle about the start, and the dots of the next three places in it. | This small circle about the start holds one of the six already. The dots still nearer are the places that come next. |
+| 9 | `closer` | The neighborhood of the start is enlarged by `φ⁵ ≈ 11`, and with it a circle that is as much smaller, until it is as large as the first one was. The dots are where they were, with the counts of the labels number 5 to 10. | Now a circle about eleven times smaller, enlarged with the picture until it is as large. The picture is the same, with larger counts. |
+| 10 | `end` | Enlarged by `φ³` once more, with a third circle; the counts reach 466. | So a small circle has room for counts as large as you like. Nearness alone does not stop them. |
 
-**Exact** [data: `near_labels`]. That this goes on for every `k` follows from the recurrence `n_{k+2} = n_k - n_{k+1}` in one line [paper].
+**Exact** [data: `near_labels`, `nearPaths_spec`, `near_distances`; `labelAt_spec` for the labels up to number 18]. That this goes on for every `k` follows from the recurrence `n_{k+2} = n_k - n_{k+1}` in one line [paper].
+The picture is enlarged by one factor `φ` at a time: then each place goes exactly to that of the label before it, and the stems stay. Steps 7 to 10 are added to the first plan: with the places side by side the reader sees the rule, and the enlargement shows why no circle is too small.
 This film hands over to Chapter 4: something other than room must stop the counts.
 
 **Other figures.**
