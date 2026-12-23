@@ -22,8 +22,8 @@ htmlSplit := .never
 
 _One wall can stop a walk. Can walls stop every walk?_
 
-Chapter 3 turned the journey of a point into a walk of centers, each with a label of five counters. {ref "walls"}[Chapter 4] found walls: floors
-of a counter where every stair going up, if there is any, has a dead end at one of its two ends. Below the critical radius
+Chapter 3 turned the journey of a point into a walk of centers, each with a label of five counters. {ref "walls"}[Chapter 4] found walls among the
+floors of a counter. On a wall every stair going up, if there is any, has a dead end at one of its two ends. Below the critical radius
 $`R=\sqrt{3+\varphi}\approx2.149` every counter has walls above and below.
 
 Now they close a box around the walk, the same box for every point, with finitely many labels in it.
@@ -259,7 +259,8 @@ $`[-3,6]`, $`[-5,4]`, $`[-5,4]`, $`[-3,6]` for $`n_0` to $`n_4` (`TDCSGFigures.E
 
 *Its walls.* The nearest walls at floor $`-3` or below and at floor $`3` or above are
 $`-87` and $`57` for $`n_0`, $`-16` and $`128` for $`n_1` and $`n_4`, and $`-5` and $`139` for $`n_2` and $`n_3`. Lean has proved that they are walls
-(`TDCSGExamples.long_isGoodLevel_walls`); that none is nearer is decided exactly (`TDCSGFigures.Examples.long_walls`). The counter $`n_0` has one more wall at floor $`2`. _(Numerical.)_
+(`TDCSGExamples.long_isGoodLevel_walls`); that none is nearer is decided exactly (`TDCSGFigures.Examples.long_walls`). The counter $`n_0` has one more wall at floor $`2`,
+the nearest one above the floors it takes; this too is decided exactly (`TDCSGFigures.Films.Box.floor_two_isWall`).
 
 *Walks that use no stair at a wall.* For $`r\le4-\sqrt{15-7\varphi}\approx2.083` no stair fits at a wall at all. _(Proved on paper: {ref "walls-remarks"}[Chapter 4].)_ Closer to $`R` there are examples too: at $`r=2.12`, $`x=0.472`, one can reach
 $`440` labels from $`0`, and no edge between them is a stair at a wall. _(Numerical.)_
