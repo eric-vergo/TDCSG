@@ -108,8 +108,9 @@ elaborated separately. The verification chapter imports only the solution.
 The site is set like a classic mathematics textbook. `figures.css` holds fixes for long names and
 narrow screens. `book.css` holds the look: every colour is a token with a light and a dark value, the
 text is in the reader's own serif fonts, figures lie on the page without a box, and a statement
-stands between two rules. `book.js` puts the Lean declarations of a statement and the source line of a
-figure behind native disclosures; without scripts they are shown in place. Proofs are disclosures of
+stands between two rules. `book.js` puts the Lean declarations of a statement behind a native
+disclosure; without scripts they are shown in place. It also prints a page in its light colours. The
+source line of a figure is folded by the generator (`TDCSGBlueprint.FigureSource`). Proofs are disclosures of
 Verso Blueprint and need no script; they print open. `notes/chapter-style.md` gives the conventions of
 the chapters. `scripts/check-book.py` checks in a browser that proofs open, print and work without
 scripts, and measures widths and contrast.

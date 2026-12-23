@@ -3,8 +3,9 @@
     python3 scripts/check-book.py _out/site/html-multi [SHOTS]
 
 On every chapter page: a proof opens and closes by click and by keyboard, a link into a proof or
-to a Lean declaration opens what holds it, every proof prints open, and without scripts proofs still
-open and the Lean code is shown. No page scrolls sideways at desktop and phone width, a formula
+to a Lean declaration opens what holds it, every proof prints open, a page prints
+dark on white from either theme, with the steps of its animations side by side, and without scripts
+proofs still open and the Lean code is shown. No page scrolls sideways at desktop and phone width, a formula
 wider than its column scrolls inside its own box, punctuation stays with its formula, the text
 colours have the contrast of WCAG AA in both themes, and no font is fetched from another host.
 SHOTS is a folder for screenshots of the pages named in `SHOWN`. Needs Playwright for Python with its Chromium.
@@ -60,6 +61,11 @@ STRAY = """() => [...document.querySelectorAll('main .bp_math.inline')].filter(m
     const range = document.createRange(); range.setStart(next, 0); range.setEnd(next, 1)
     return range.getBoundingClientRect().left < last.getBoundingClientRect().left
   }).map(m => m.textContent.slice(-40))"""
+
+# The steps of the animations that take more than half the width of their figure.
+WIDE_STEPS = """() => [...document.querySelectorAll('main .pilean-motion-keys')].filter(keys =>
+    [...keys.children].some(step => step.getBoundingClientRect().width > keys.clientWidth / 2))
+  .map(keys => keys.id)"""
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -152,6 +158,22 @@ with sync_playwright() as p:
             return !b.checkVisibility({contentVisibilityAuto: true}) || b.getBoundingClientRect().height < 10
           }).length""", PROOF)
         expect(hidden == 0, f"{page}: {hidden} proofs do not print")
+        context.close()
+        # From the dark theme too it prints dark on white, its figures with it, and the steps of an
+        # animation side by side; afterwards the reader's theme is back.
+        context, tab = open_page(browser, page, viewport={"width": 720, "height": 960})
+        theme = "document.documentElement.getAttribute('data-theme')"
+        tab.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
+        tab.evaluate("dispatchEvent(new Event('beforeprint'))")
+        tab.emulate_media(media="print")
+        tab.wait_for_timeout(200)
+        least = tab.evaluate(CONTRAST)
+        expect(least[0] >= 4.5, f"{page} printed from the dark theme: contrast {least}")
+        expect(tab.evaluate(theme) == "light", f"{page}: the dark theme prints dark figures")
+        wide = tab.evaluate(WIDE_STEPS)
+        expect(not wide, f"{page}: steps of animations print at full size: {wide}")
+        tab.evaluate("dispatchEvent(new Event('afterprint'))")
+        expect(tab.evaluate(theme) == "dark", f"{page}: printing changes the theme")
         context.close()
         # Without scripts.
         context, tab = open_page(browser, page, java_script_enabled=False)

@@ -580,6 +580,21 @@ for source in sorted((repo_root / "blueprint").rglob("*.lean")):
 assert not bare_references, "a figure's caption refers without words:\n" + \
     "\n".join(bare_references)
 
+# Under every figure of a chapter the source line is folded by the generator, in the page itself: no
+# script has a part in it.
+FOLDED = re.compile(r'<details class="td_source">\s*<summary[^>]*>Source</summary>\s*'
+                    r'<span class="pilean-figure-source">')
+folded = 0
+for page in pages:
+    if page.relative_to(site).parts[0] == "Figures":
+        continue
+    text = page.read_text(encoding="utf-8")
+    lines = text.count('<span class="pilean-figure-source">')
+    assert len(FOLDED.findall(text)) == lines, f"{page}: a source line is not folded"
+    folded += lines
+assert folded, "no page has the source line of a figure"
+print(f"source lines of figures: {folded}, all folded")
+
 # The code of a figure's own page is Lean, not the source of the document around it: no block of
 # code starts or ends with a fence.
 fenced = sorted(str(page.relative_to(site)) for page in pages
