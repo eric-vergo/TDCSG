@@ -184,7 +184,7 @@ def walkMeetsWall : Scene Num := withPoster (name := "deadEnd")
       falls in the strip. On floor -1 the lines miss it, and the shelf is a wall. A walker goes down \
       to floor -1, finds no other way on, and comes back up."
     width := filmWidth
-    frame := { center := (-1 / 4, -23 / 25), height := 107 / 25, aspect := 215 / 214 }
+    frame := filmFrame (-1 / 4, -23 / 25) (43 / 10) 518
     trackers := [("strip", 0), ("u", 2), ("upper", 1), ("comb", 0), ("wall", 0), ("inset", 0)]
     stage := [windowCircle middle rim |>.named "window"] ++ upperStage ++ lowerStage
     derived := wallDerived.map tracking

@@ -6,6 +6,7 @@ import VersoBlueprint.PreviewManifest
 import PILeanVerso
 import TDCSGBlueprint
 import TDCSGBlueprint.Figures
+import TDCSGBlueprint.FigureSource
 
 open Verso Doc Verso.Genre.Manual
 
@@ -13,7 +14,10 @@ open Verso Doc Verso.Genre.Manual
 `(old declaration, new declaration)`. -/
 def movedFigures : List (String × String) :=
   [("TDCSGFigures.wordTrace", "TDCSGFigures.wordLoop1"),
-    ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.Lift.framePair")]
+    ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.Lift.framePair"),
+    ("TDCSGFigures.Lens.lensEstimate", "TDCSGFigures.FilmFigures.tipAndLine"),
+    ("TDCSGFigures.Lens.lensRadius", "TDCSGFigures.FilmFigures.tipAndLine"),
+    ("TDCSGFigures.Levels.terminalZoom", "TDCSGFigures.FilmFigures.walkMeetsWall")]
 
 /-- Chapter pages of earlier versions of the site and the chapters that hold their statements:
 `(old folder, new folder)`. -/
@@ -36,7 +40,8 @@ def movedChapters : List (String × String) :=
     ("Figures-and-their-theorems/Theorems-part-two",
       "Figures-and-their-theorems/Theorems-confinement"),
     ("Figures-and-their-theorems/Theorems-main",
-      "Figures-and-their-theorems/Theorems-confinement")]
+      "Figures-and-their-theorems/Theorems-confinement"),
+    ("Figures-and-their-theorems/Theorems-lens", "Figures-and-their-theorems/Theorems-levels")]
 
 /-- A page at `<old>/` that sends the reader to `<new>/`, both relative to one folder: a refresh
 without script and a link, so that addresses of earlier versions of the site keep working. `what`
@@ -50,7 +55,8 @@ def movedPage (what old new : String) : String :=
 
 /-- Generate the site: the figures of `TDCSGFigures` through PILean (`PILeanVerso.withFigures`,
 with links to Lean declarations into the site itself and source links to the repository), and the
-checked blueprint; then the pages of figures and chapters that moved (`movedFigures`,
+checked blueprint, each figure with its source line folded (`TDCSGBlueprint.FigureSource`); then
+the pages of figures and chapters that moved (`movedFigures`,
 `movedChapters`). -/
 def main (args : List String) : IO UInt32 := do
   let css := (← IO.FS.readFile "blueprint/figures.css") ++ (← IO.FS.readFile "blueprint/book.css")
@@ -65,7 +71,7 @@ def main (args : List String) : IO UInt32 := do
     (options := { leanLinks := .site, repo := some "https://github.com/eric-vergo/TDCSG" })
     fun doc args =>
       Informal.PreviewManifest.blueprintMainWithPreviewData doc args
-        (extensionImpls := by exact extension_impls%)
+        (extensionImpls := TDCSGBlueprint.FigureSource.withFoldedSources extension_impls%)
         (config := { extraFilesHtml := files, extraCss := {⟨css⟩}, extraJs := {⟨js⟩} })
         (sideBySide := true)
         (sidebar? := some

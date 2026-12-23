@@ -67,8 +67,6 @@ def previews : Array (String × Entry) := #[
   ("orderTwelve", .plane orderTwelve),
   ("unitSteps", .plane Lift.unitSteps),
   ("framePair", .motion Lift.framePair),
-  ("lensEstimate", .plane Lens.lensEstimate),
-  ("lensRadius", .motion Lens.lensRadius),
   ("levelPhases", .plot Levels.levelPhases),
   ("levelWinding", .motion Levels.levelWinding),
   ("terminalCrossing", .motion Levels.terminalCrossing),

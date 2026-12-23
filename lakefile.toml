@@ -39,11 +39,14 @@ rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
 # local clone too, without a change here (`blueprint/README.md`, "Dependencies").
 [[require]]
 name = "pilean"
-path = ".lake/pilean-local"
+git = "https://github.com/eric-vergo/PILean"
+rev = "f0cfd7e78ef33e41a36d38fef18e3a73b7f1c4a3"
 
 [[require]]
 name = "pilean-verso"
-path = ".lake/pilean-local/verso"
+git = "https://github.com/eric-vergo/PILean"
+rev = "f0cfd7e78ef33e41a36d38fef18e3a73b7f1c4a3"
+subDir = "verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
 # take precedence over the blueprint tool chain's when Lake resolves the workspace.
@@ -81,6 +84,25 @@ name = "TDCSGExamples"
 [[lean_lib]]
 name = "TDCSGFigures"
 
+# The films and what they are drawn from, a part of `TDCSGFigures`. Drawing a film takes minutes of
+# processor time compiled and more interpreted, so the films are compiled to a shared library, which
+# Lake loads wherever a module that imports them is elaborated or run by the interpreter: in the
+# site's generator (`lake lean BlueprintMain.lean -- --run`) and in the tests. The data and the style
+# are libraries of their own, so that the shared library of the films needs theirs alone. Each of the
+# three has one root that names it, which Lake requires of a library that it loads with its
+# initializers. These entries stand after `TDCSGFigures`: a module belongs to the last library that has
+# it.
+[[lean_lib]]
+name = "TDCSGFigures.Data"
+globs = ["TDCSGFigures.Data.*"]
+
+[[lean_lib]]
+name = "TDCSGFigures.Style"
+
+[[lean_lib]]
+name = "TDCSGFigures.Films"
+precompileLibrary = true
+
 [[lean_exe]]
 name = "tdcsg-figure-preview"
 root = "TDCSGFigures.Preview"
@@ -95,14 +117,15 @@ root = "TDCSGFilmPreview"
 # the pinned revisions that the blueprint's links to its dependencies read from the manifest.
 [[lean_lib]]
 name = "TDCSGTests"
-roots = ["TDCSGTests.FilmData", "TDCSGTests.Films", "TDCSGTests.FrameWords",
-  "TDCSGTests.FramePair", "TDCSGTests.Motions", "TDCSGTests.PinnedRevision"]
+roots = ["TDCSGTests.FilmData", "TDCSGTests.Films", "TDCSGTests.FilmsOut",
+  "TDCSGTests.FrameWords", "TDCSGTests.FramePair", "TDCSGTests.Motions",
+  "TDCSGTests.PinnedRevision"]
 
 [[lean_exe]]
 name = "tdcsg-test"
 root = "TDCSGTests.Main"
 
-# Writes what the browser checks of the animations expect (`scripts/check-motion.py`).
+# Writes what the browser checks of the animations and the films expect (`scripts/check-motion.py`).
 [[lean_exe]]
 name = "tdcsg-motion-out"
 root = "TDCSGTests.MotionOut"

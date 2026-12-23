@@ -29,4 +29,12 @@ open TDCSGFigures.Films
 -- No two films have the same name, since the name is that of the files.
 #guard (films.map (·.name)).Nodup
 
+/-- Whether the picture of the film is as wide as the style says and a whole number of pixels high. -/
+def wholePixels {K : Type} (s : PILean.Scene K) : Bool :=
+  s.width == filmWidth && (520 / s.frame.aspect).den == 1
+
+#guard films.all fun f => wholePixels f.scene
+-- Altered: a frame that gives a height of 517.58 pixels.
+#guard !wholePixels { Walls.tipAndLine with frame := { height := 107 / 25, aspect := 215 / 214 } }
+
 end TDCSGTests.Films

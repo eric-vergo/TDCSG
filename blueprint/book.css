@@ -228,6 +228,16 @@ main table.tabular :is(th, td) p {
   margin: 0;
 }
 
+/* A formula in a table keeps its size and stays on one line, whatever the width of the page. */
+main table.tabular .bp_math {
+  white-space: nowrap;
+}
+
+main table.tabular .bp_math svg {
+  flex: none;
+  max-width: none;
+}
+
 /* Figures lie on the page. The pictures are drawn on white, or on near black in the dark theme;
    blending lets the page show through that ground, for moving pictures and stills alike. */
 main .pilean-figure {
@@ -517,6 +527,7 @@ main .bp_math.display {
 @media print {
   html:root:root {
     --td-paper: #ffffff;
+    --td-blend: multiply;
     background: none;
   }
 
@@ -545,6 +556,19 @@ main .bp_math.display {
   }
 
   main .pilean-figure {
+    break-inside: avoid;
+  }
+
+  /* The steps of an animation stand three to a row, and the rows may go on over the page. */
+  main .pilean-figure:has(.pilean-motion-keys) {
+    break-inside: auto;
+  }
+
+  html:root main .pilean-motion-keys {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  main .pilean-motion-key {
     break-inside: avoid;
   }
 }

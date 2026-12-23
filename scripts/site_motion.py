@@ -15,6 +15,9 @@ before, at this frame and after the positions were read. Which readings count is
 clock alone, never by the positions: the first one that counts, and the next one that counts at a
 rest whose picture certainly differs, are the two compared, with PILean's tolerance. A picture
 without two such readings within `PASSES` cycles of the page's slowest one fails the check.
+
+A film (a scene of PILean) is no motion of these checks: it plays once, under its own controls.
+`motion_ids` leaves it out, and `scripts/site_scenes.py` checks every film of the site.
 """
 import math
 import sys
@@ -67,6 +70,13 @@ SAMPLE = """([motions, seconds]) => new Promise(done => {
   };
   requestAnimationFrame(frame);
 })"""
+
+
+def motion_ids(page):
+    """The ids of the wide moving pictures of the page's motions, in order, without its films."""
+    return page.evaluate("""() => [...document.querySelectorAll('.pilean-motion')]
+      .filter(m => !m.hasAttribute('data-pilean-scene'))
+      .map(m => m.querySelector('svg.pilean-motion-wide').id)""")
 
 
 def misplaced(rest, actors):
@@ -125,6 +135,7 @@ def free_running(page, sids, specs, timeout=None):
 # At import, so that it holds too in the processes that `--workers` starts: each of them imports
 # this file before it runs a page's checks.
 motion_browser.free_running = free_running
+motion_browser.motion_ids = motion_ids
 
 if __name__ == "__main__":
     sys.exit(motion_browser.main(sys.argv[1:]))

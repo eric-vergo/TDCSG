@@ -20,6 +20,7 @@ The films of the blueprint, one module for each, in the common style `TDCSGFigur
 from the exact data of `TDCSGFigures.Data.Films`. Each part of the blueprint has a list of its films
 in a module of its own, and this module joins the lists. The storyboards are in
 `notes/storyboards.md`. `lake exe tdcsg-film-preview` writes a page for each film.
+`TDCSGFigures.FilmFigures` makes figures of the site of them.
 -/
 
 namespace TDCSGFigures.Films

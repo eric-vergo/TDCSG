@@ -19,6 +19,7 @@ import TDCSGFigures.Data.Films.Proof
 import TDCSGFigures.Data.Films.Survey
 import TDCSGFigures.Data.Films.TwoDisks
 import TDCSGFigures.Data.Films.Walls
+import TDCSGFigures.FilmFigures
 import TDCSGFigures.Films
 import TDCSGFigures.Compound
 import TDCSGFigures.TwoDisks
@@ -28,7 +29,6 @@ import TDCSGFigures.OtherOrders
 import TDCSGFigures.Lift
 import TDCSGFigures.FramePair
 import TDCSGFigures.FramePairMotion
-import TDCSGFigures.Lens
 import TDCSGFigures.Levels
 import TDCSGFigures.Confinement
 import TDCSGFigures.ProofDiagrams
@@ -44,8 +44,7 @@ PILean from exact data (`TDCSGFigures.Data`, `TDCSGFigures.Data.Early`,
 the radius grows, `TDCSGFigures.Compound` for one ball and for disjoint balls,
 `TDCSGFigures.TwoDisks` for the moves of the two disks, `TDCSGFigures.Parts` for the radius line,
 `TDCSGFigures.Front` and `TDCSGFigures.Chord` for the critical chord and its three words,
-`TDCSGFigures.Lift` for the walk of the centers, `TDCSGFigures.Lens` and `TDCSGFigures.Levels` for
-the walls, `TDCSGFigures.Confinement` for the box, and `TDCSGFigures.OtherOrders` for the orders
+`TDCSGFigures.Lift` for the walk of the centers, `TDCSGFigures.Levels` for the walls, `TDCSGFigures.Confinement` for the box, and `TDCSGFigures.OtherOrders` for the orders
 8, 10 and 12.
 `TDCSGFigures.ProofDiagrams` draws the interval exchange, the coordinate bounds and the
 classification at the critical radius. `TDCSGFigures.FramePair` holds the key figures of the two
@@ -55,7 +54,8 @@ the exact moves of the other animations and their exact arrival check. An animat
 figure with a linked theorem ends on that figure and keeps the theorem; the others are marked
 `@[figure illustration]`, and the data of the key frames of all of them are stated on the page of
 the figures' theorems. The files `TDCSGFigures.Data.Films.*` hold the exact data of
-the films, one file for each chapter, with the facts of their captions as theorems, and `TDCSGFigures.Films` the films. The library
+the films, one file for each chapter, with the facts of their captions as theorems, and
+`TDCSGFigures.Films` the films, which `TDCSGFigures.FilmFigures` makes figures of the site. The library
 needs neither Mathlib nor Verso. The specification theorem `<name>_spec` of each figure, which
 writes out what it draws, is stated and proved on the blueprint's page of the figures' theorems,
 `TDCSGFigureTheorems`, and attached to the figure there.

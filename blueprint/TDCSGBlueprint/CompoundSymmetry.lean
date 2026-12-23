@@ -26,9 +26,9 @@ something more general?_
 Quite a lot. Take any space in which distances make sense, any family of balls in it, and for each
 ball any collection of its symmetries. Each symmetry moves the points of its own ball and leaves
 the rest of the space alone. All the rearrangements that such moves produce together form a
-_compound symmetry group_. The two disks of this book are the case of two balls in the plane.
+_compound symmetry group_. The two disks of this site are the case of two balls in the plane.
 
-The main line of the book can be read by taking the facts below on trust. Every numbered statement
+The main line of the blueprint can be read by taking the facts below on trust. Every numbered statement
 here is proved in Lean; the {ref "reading-lean"}[guide to the Lean] explains the notation.
 
 # The words
@@ -342,7 +342,7 @@ tag := "compound-remarks"
 number := false
 %%%
 
-*What the book does not need.* No other statement depends on {bpref "compound_orbits"}[]
+*What the main theorem does not need.* No other statement depends on {bpref "compound_orbits"}[]
 or {bpref "compound_finite"}[].
 
 *The names in Lean.* The extension is `TDCSG.ballPerm c r`, of type

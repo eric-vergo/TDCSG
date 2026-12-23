@@ -34,8 +34,8 @@ namespace CheckProseNames
 the prose is a declaration checked with the site, the running examples, the figures and their
 tests. -/
 def modules : Array Name :=
-  #[`TDCSGBlueprint, `TDCSGExamples, `TDCSGFigures, `TDCSGFigureTheorems, `TDCSGTests.Motions,
-    `TDCSGTests.FramePair, `TDCSGTests.FrameWords, `Comparator.FiveDisk.Solution]
+  #[`TDCSGBlueprint, `TDCSGExamples, `TDCSGFigures, `TDCSGFigureTheorems, `TDCSGTests.Films,
+    `TDCSGTests.Motions, `TDCSGTests.FramePair, `TDCSGTests.FrameWords, `Comparator.FiveDisk.Solution]
 
 /-- Spans that look like names and name something other than a declaration, a module or a file. -/
 def otherNames : List String :=

@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude Opus 5.6
 -/
+import PILean.Trust.SceneFigure
 import TDCSGFigures.Style
 import TDCSGFigures.Data.Films.Common
 
@@ -19,8 +20,9 @@ the dark one. The site blends its pictures with its page (`blueprint/book.css`),
 on cream paper, or on its dark twin, without an edge.
 
 **The size.** A film is `filmWidth` points wide, which is 520 pixels, and is scaled down as a whole on
-a smaller screen. Its text is large enough to be read at 340 pixels. A picture has few words: what a
-step shows is said by its caption under the picture.
+a smaller screen. Its height is a whole number of pixels (`filmFrame`). Its text is large enough to be
+read at 340 pixels. A picture has few words: what a step shows is said by its caption under the
+picture.
 
 **The numbers.** `Num` is the real field of the regular pentagon. It holds `√5`, the coordinates of
 all points of `ℤ[ζ₅]` and all turns by fifths, so a film draws these exactly. A square root that
@@ -43,12 +45,14 @@ long as its caption takes to read.
 * `Num`, `num`, `ofSqrt5`, `arrow5`, `place`, `middle`, `sqrtNear`: numbers and points.
 * `tracking`, `showing`: elements that follow tracked values.
 * `filmLight`, `filmDark`, `filmOptions`: the two themes.
+* `SiteFilm`, `filmFigure`: a film as a figure of the site.
 * `windowCircle`, `leftCenter`, `rightCenter`, `openEnd`, `stepLine`, `region`, `point`, `tag`: the cast.
 * `Magnifier`, `magnified`: a part of the picture enlarged in a round inset.
 * `lookAt`, `lookBack`, `keepCentered`, `closeUp`, `followIn`: the views.
 * `keepTrail`, `fadeTrail`: the trail of an object.
 * `changeTo`, `changeBy`, `rewrite`: an object or a formula goes to another.
 * `counter`, `decimal`, `count`: numbers that run.
+* `filmWidth`, `filmFrame`: the size.
 * `beat`, `moveTime`, `showTime`, `withPoster`: the timing and the still.
 -/
 
@@ -169,8 +173,45 @@ def filmOptions {K : Type} (idPrefix : String) (s : Scene K) : WebOptions :=
   let unit := s.width / (s.frame.aspect * s.frame.height)
   { light := { filmLight with unit }, dark := { filmDark with unit }, idPrefix, tolerance := 0.05 }
 
+/-- A film as a figure of the site: its files, and what the checks of the site need of it. The files
+are those of PILean's `Trust.SceneFigure`, drawn once for a run of the generator: PILean asks a figure
+for its files again and again, also when it only wants to know its standing, and drawing a film takes
+minutes. The numbers of the film do not show here, so that the films over every field have one type. -/
+structure SiteFilm where
+  /-- The pause points: the name, the time and the caption of each. -/
+  pauses : List (String × Rat × String)
+  /-- The length in seconds. -/
+  dur : Rat
+  /-- Whether the film starts again at its end. -/
+  loops : Bool
+  /-- The time of the still. -/
+  poster : Option Rat
+  /-- The picture at a time as an SVG file, in the dark theme or not, without the animated file. -/
+  svgAt : Rat → Bool → Except String String
+  /-- Its files, drawn when they are first asked for. -/
+  files : Thunk (Array Trust.Output)
+
+instance : Trust.ToOutputs SiteFilm := ⟨fun f => f.files.get⟩
+
+/-- The film `s` as a figure of the site, with the themes of the films. A page can show several films,
+and the ids of each begin with its own `idPrefix`. -/
+def filmFigure {K : Type} [Scalar K] [Approx K] [DecidableEq K] (idPrefix : String) (s : Scene K) :
+    SiteFilm :=
+  let options := filmOptions idPrefix s
+  { pauses := s.pauses, dur := s.dur, loops := s.loop.isSome, poster := s.poster
+    svgAt := fun t dark => (s.at t).toSvg
+      { theme := if dark then options.dark else options.light, engine := options.engine }
+    files := Thunk.mk fun _ =>
+      Trust.ToOutputs.outputs ({ scene := s, options } : Trust.SceneFigure K) }
+
 /-- The width of a film, in points: 520 pixels. -/
 def filmWidth : Rat := 390
+
+/-- The frame of a film about `center` that is `width` units of its plane wide and `pixels` pixels
+high on the page. The height is a whole number of pixels because the page writes it as one: a still
+whose height had a fraction would move the text below it when its file loads. -/
+def filmFrame (center : Rat × Rat) (width : Rat) (pixels : Nat) : Scene.Frame :=
+  { center, height := width * pixels / 520, aspect := 520 / pixels }
 
 /-- The width of a line that carries the meaning of a step. -/
 def boldLine : Rat := 11 / 5

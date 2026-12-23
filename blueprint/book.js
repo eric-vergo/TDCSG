@@ -1,8 +1,8 @@
-/* Folds the reference matter of a chapter page, so that the text reads like a book: the Lean
-   declarations of a statement go behind "Lean", and the source line of a figure behind "Source".
-   Both are native disclosures, so keyboard, find in page and assistive technology treat them as
-   such. Without this script everything they hold is shown in its place. It also keeps
-   punctuation on the line of the formula it follows. */
+/* Folds the Lean declarations of a statement behind "Lean", so that the text of a chapter page
+   reads like a book. It is a native disclosure, so keyboard, find in page and assistive technology
+   treat it as such. Without this script the declarations are shown in their place. The script also
+   keeps punctuation on the line of the formula it follows, and prints every page in its light
+   colours. */
 (function () {
   "use strict";
 
@@ -25,14 +25,6 @@
     // Declarations attached to a proof come in an open panel of their own.
     document.querySelectorAll(".bp_sbs_run details.bp_code_panel[open]").forEach((panel) => {
       panel.open = false;
-    });
-  }
-
-  function foldSources() {
-    document.querySelectorAll("main .pilean-figure .pilean-figure-source").forEach((line) => {
-      const details = disclosure("td_source", "Source", "The code of this figure and its theorem");
-      line.before(details);
-      details.append(line);
     });
   }
 
@@ -72,11 +64,27 @@
     target.scrollIntoView();
   }
 
+  // Paper is white: a page printed from the dark theme takes the light one while it is printed.
+  function printLight() {
+    const root = document.documentElement;
+    let chosen;
+    window.addEventListener("beforeprint", () => {
+      chosen ??= { theme: root.getAttribute("data-theme") };
+      root.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", () => {
+      if (!chosen) return;
+      if (chosen.theme === null) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", chosen.theme);
+      chosen = undefined;
+    });
+  }
+
   function install() {
     foldLean();
-    foldSources();
     keepPunctuation();
     openTarget();
+    printLight();
     window.addEventListener("hashchange", openTarget);
   }
 

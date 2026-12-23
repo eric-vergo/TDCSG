@@ -200,25 +200,6 @@ end OrbitRadius
     breadth-first search from 0 finds are drawn; the 801 points of the orbit at r = 2.1 are \
     among them."]
 
-#guard Lens.lensRadius.captions == #[
-  "The lens of the closed disks |v| ≤ r/2 and |v − u| ≤ r/2 at r = 1.8, with the half-planes \
-    Re v ≥ κ − η (dashed edge) and Re v ≥ κ, η = (3 + φ − r²)/16, and v∗ on Re v = κ. The \
-    second panel shows the tip enlarged, and above it the margin η between the edges as a bar. \
-    The tip lies left of the dashed edge, at least η from it. The circle |v| = r/2 lies left of \
-    the dashed edge: no v meets the hypothesis of the lemma.",
-  "r = 2: the margin η is smaller, and the tip has moved right; it stays at least η left of the \
-    dashed edge. The circle |v| = r/2 lies left of the dashed edge: no v meets the hypothesis \
-    of the lemma.",
-  "r = 2.08: the margin η is smaller, and the tip has moved right; it stays at least η left of \
-    the dashed edge. The circle |v| = r/2 lies left of the dashed edge: no v meets the \
-    hypothesis of the lemma.",
-  "r = 2.12: the margin η is smaller, and the tip has moved right; it stays at least η left of \
-    the dashed edge. The circle |v| = r/2 crosses the dashed edge, and the lens does not.",
-  "r = R = √(3 + φ): η = 0, so the dashed edge has reached Re v = κ, and so has the tip: the \
-    tip is v∗.",
-  "At R the two half-planes are one, Re v ≥ κ, and the tip of the lens is v∗, on its edge. \
-    Below R it stays at least η left of the dashed edge."]
-
 #guard chordOrbit.captions == #[
   "The orbit of 0 along the chord at the critical radius: the parameter t of the point tE, \
     −1 ≤ t < 1, one row per return k, from the top. t₀ = 0 lies in piece 3: word 3 applies next.",
@@ -277,35 +258,35 @@ end OrbitRadius
     1, with the 19 edges of the graph among them. Every coordinate of every label is −1, 0 or 1."]
 
 #guard Levels.levelWinding.captions == #[
-  "The phase of each level m of coordinate 0 at r = 1.8, x = 0.87, reduced modulo L = φ − 1/2, on \
-    a circle of circumference L (phase 0 at the bottom, ±L/2 at the top) and along the levels in \
-    units of L. A level is good when its phase lies in the shaded part, farther than L/2 − η from \
-    L ℤ; this is decided exactly. On the circle each point is placed, in floating point, from a \
-    rational within 2⁻⁶² of its exact phase, and from one level to the next the hand turns by the \
-    difference of two such rationals, within 2⁻⁶² of φ − 1 of a turn; along the levels each point \
-    is at its exact phase. Level −13: not good.",
-  "Level −12: not good.",
-  "Level −11: not good.",
-  "Level −10: good: its phase lies in the shaded part, and it is the wall lo.",
-  "Level −9: not good.",
-  "Level −8: not good.",
-  "Level −7: not good.",
-  "Level −6: not good.",
-  "Level −5: not good.",
-  "Level −4: not good.",
-  "Level −3: not good.",
-  "Level −2: good, in the gap |m| ≤ 2 between the two search ranges.",
-  "Level −1: not good.",
-  "Level 0: not good.",
-  "Level 1: not good.",
-  "Level 2: not good.",
-  "Level 3: good: its phase lies in the shaded part, and it is the wall hi.",
-  "Level 4: not good.",
-  "Level 5: not good.",
-  "Level 6: not good.",
-  "Level 7: not good.",
-  "Level 8: not good.",
-  "Level 9: not good. Of the levels −13 to 9 the good ones are −10, −2 and 3; the walls are lo = \
-    −10 and hi = 3, and −2 lies in the gap between the search ranges."]
+  "Each floor m of the counter n₀ at r = 1.8, x = 0.87 as one point, its phase: the place of its \
+    comb modulo L = φ − 1/2, on a circle of circumference L (phase 0 at the bottom, ±L/2 at the \
+    top) and along the floors in units of L. A floor is a wall when its point lies in the shaded \
+    part, farther than L/2 − η from L ℤ; this is decided exactly. On the circle each point is \
+    placed, in floating point, from a rational within 2⁻⁶² of its exact phase, and from one floor \
+    to the next the hand turns by the difference of two such rationals, within 2⁻⁶² of φ − 1 of a \
+    turn; along the floors each point is at its exact phase. Floor −13: not a wall.",
+  "Floor −12: not a wall.",
+  "Floor −11: not a wall.",
+  "Floor −10: a wall, the one the proof uses as lo.",
+  "Floor −9: not a wall.",
+  "Floor −8: not a wall.",
+  "Floor −7: not a wall.",
+  "Floor −6: not a wall.",
+  "Floor −5: not a wall.",
+  "Floor −4: not a wall.",
+  "Floor −3: not a wall.",
+  "Floor −2: a wall, in the gap |m| ≤ 2 between the two searches, so not used.",
+  "Floor −1: not a wall.",
+  "Floor 0: not a wall.",
+  "Floor 1: not a wall.",
+  "Floor 2: not a wall.",
+  "Floor 3: a wall, the one the proof uses as hi.",
+  "Floor 4: not a wall.",
+  "Floor 5: not a wall.",
+  "Floor 6: not a wall.",
+  "Floor 7: not a wall.",
+  "Floor 8: not a wall.",
+  "Floor 9: not a wall. Of the floors −13 to 9 the walls are −10, −2 and 3. The proof uses lo = \
+    −10 and hi = 3; −2 lies in the gap between the two searches."]
 
 end TDCSGTests.Motions
