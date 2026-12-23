@@ -229,7 +229,7 @@ walks in general [Lean: `framed_of_mem_orbit`, `exists_centerReach_of_mem_orbit`
 | 10 | `end` | Enlarged by `φ³` once more; the counts reach 466. | So a small circle has room for counts as large as you like. Nearness alone does not stop them. |
 
 **Exact** [data: `near_labels`, `nearPaths_spec`, `near_distances`; `labelAt_spec` for the labels up to number 18]. That this goes on for every `k` follows from the recurrence `n_{k+2} = n_k - n_{k+1}` in one line [paper].
-How the enlargement runs between two powers of `φ` is illustration. Steps 7 to 10 are added to the first plan: with the places side by side the reader sees the rule, and the enlargement shows why no circle is too small.
+The picture is enlarged by one factor `φ` at a time: then each place goes exactly to that of the label before it, and the stems stay. Steps 7 to 10 are added to the first plan: with the places side by side the reader sees the rule, and the enlargement shows why no circle is too small.
 This film hands over to Chapter 4: something other than room must stop the counts.
 
 **Other figures.**

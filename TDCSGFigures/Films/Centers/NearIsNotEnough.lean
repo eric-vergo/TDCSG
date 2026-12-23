@@ -14,8 +14,8 @@ times as far as the one before. The last two steps put the six places and their 
 and enlarge the neighborhood of the start by `φ⁵ ≈ 11`: the picture is the same, with larger counts.
 
 The first six labels are `nearLabels`, and the rule `nₖ₊₂ = nₖ - nₖ₊₁` gives the others. All places and
-steps are exact. While the picture is enlarged, the factor between two powers of `φ` is a choice of the
-drawing.
+steps are exact. The picture is enlarged by one factor `φ` at a time. The place of each label then
+becomes the place that the label before it had, so the stems stay and the names move on.
 
 ## Main definitions
 
@@ -69,33 +69,27 @@ def smallCenter (n : Label) : Elem Num :=
   marker (proj n).toReal (if left then .circle else .rect) (11 / 2)
     (ink (if left then leftRole else rightRole))
 
-/-- The label that the walk number `k` has reached after `t` steps. -/
-def reached (k : Nat) (t : Rat) : Label :=
-  let w := nearWalk k
-  w.getD (min t.floor.toNat (w.length - 1)) zeroLabel
+/-- All the values that the counter number `j` takes on the six walks. -/
+def counterRange (j : Nat) : List Int :=
+  ((List.range 6).flatMap fun k => (nearWalk k).map (·.getD j 0)).eraseDups
 
-/-- The number of the walk that is shown, for the value `k` of its tracker. -/
-def walkNumber (k : Rat) : Nat := k.floor.toNat
+/-- The name of the number `v` of the counter `j`. -/
+def numberName (j : Nat) (v : Int) : String :=
+  s!"value{j}" ++ (if v < 0 then "m" else "p") ++ toString v.natAbs
 
-/-- The marks of the centers that the walk has met, and the counters there: `k` is the number of the
-walk, `t` the number of its steps so far, and `marks` and `counts` are opacities. -/
-def countersNow (v : String → Rat) : Elem Num :=
-  let n := reached (walkNumber (v "k")) (v "t")
-  showing (v "counts") ((List.range 5).map fun j =>
-    tag (nearCounter j) s!"${n.getD j 0}$" .base |>.textSize 17)
-
-/-- The words beside the counters: the number of steps so far. -/
-def stepsNow (v : String → Rat) : Elem Num :=
-  let t := v "t" |>.floor
-  showing (v "counts")
-    [tag (spot (33 / 20) (31 / 20)) (if t == 1 then "$1$ step" else s!"${t}$ steps") .baseWest]
+/-- The numbers of the counters, and the numbers of steps, each an object that comes and goes. -/
+def numberStage : List (Elem Num) :=
+  (List.range 5).flatMap (fun j => (counterRange j).map fun v =>
+    tag (nearCounter j) s!"${v}$" .base |>.textSize 17 |>.named (numberName j v)) ++
+  (List.range 33).map fun n =>
+    tag (spot (33 / 20) (31 / 20)) (if n == 1 then "$1$ step" else s!"${n}$ steps") .baseWest
+      |>.named s!"steps{n}"
 
 /-- The walk number `k` as one line, and its marks. -/
 def walkStage (k : Nat) : List (Elem Num) :=
   let w := nearWalk k
   [ polyline (w.map fun n => .pt (proj n).toReal) |>.width (8 / 5) |>.join .round
       |>.named s!"path{k}",
-    point middle |>.named s!"pen{k}",
     scope (w.tail.map smallCenter) |>.named s!"marks{k}" ]
 
 /-- The distances of the six places from the start, to three places. -/
@@ -104,89 +98,135 @@ def distanceWords : List String := ["2.236", "1.382", "0.854", "0.528", "0.326",
 /-- The end of the walk number `k`: a ring around its place, and the distance under it. -/
 def endStage (k : Nat) : List (Elem Num) :=
   let p := nearPlace k
-  [ leftCenter p |>.named s!"place{k}",
-    node s!"ring{k}" "" |>.pos (.pt p) |>.shape .circle |>.innerSep 0 |>.minSize 16 16
+  [ node s!"ring{k}" "" |>.pos (.pt p) |>.shape .circle |>.innerSep 0 |>.minSize 16 16
       |>.stroke (ink focusRole) |>.width (5 / 2),
     tag (spot (33 / 20) (127 / 100)) s!"distance ${distanceWords.getD k ""}$" .baseWest
       (ink focusRole) |>.named s!"distance{k}" ]
 
 /-! ### The places side by side -/
 
-/-- The place of the start while the places are shown side by side. It leaves room for the labels. -/
-def sideStart : Rat × Rat := (-17 / 20, -7 / 10)
+/-- The place of the start while the places are shown side by side. It leaves room for the names. -/
+def sideStart : Pt := spot (-17 / 20) (-7 / 10)
 
 /-- The golden ratio as a number of the film. -/
 def golden : Num := ofSqrt5 phi
 
-/-- `φᵏ` for a whole number `k`. Between two whole numbers a quadratic whose slope is
-nearly the same on both sides of a whole number. -/
-def goldenPower (k : Rat) : Num :=
-  let m := k.floor.toNat
-  let f := k - m
-  let p := (List.replicate m golden).foldl (· * ·) (num 1)
-  if f == 0 then p else
-    let g := golden - num 1
-    -- `1 + a f + b f²` has at `f = 1` the value `φ` and nearly `φ` times its slope at `0`
-    let a : Rat := (47214 : Rat) / 100000
-    p * (num 1 + num (a * f) + (g - num a) * num (f * f))
+/-- How often the picture is enlarged by `φ`. -/
+def enlargements : Nat := 8
 
-/-- The distance from the start to the place of the label number `k`, enlarged by `φᵘ`. -/
-def shownDistance (u : Rat) (k : Nat) : Num := goldenPower u * (nearPlace k).1
+/-- The distance from the start to the place in the row `i`: that of the label number `i`, and at each
+enlargement by `φ` a label goes to the row before its own. The label that leaves is in the row
+`-1`, which is given as `none`. -/
+def rowDistance : Option Nat → Num
+  | some i => (nearPlace i).1
+  | none => golden * (nearPlace 0).1
 
-/-- The part between `0` and `1` of the rational number. -/
-def unitPart (q : Rat) : Rat := max 0 (min 1 q)
+/-- The top of the stem in the row `i`, seen from the start. -/
+def stemTop (i : Option Nat) : Pt :=
+  (rowDistance i, num (match i with
+    | some i => 2 / 5 + i * 37 / 100
+    | none => 3 / 100))
+
+/-- The number of rows with a dot. -/
+def dotRows : Nat := 9
+
+/-- The number of rows with a stem and a name. -/
+def nameRows : Nat := 6
 
 /-- A label as a formula. -/
 def nearText (n : Label) : String := "$(" ++ ",".intercalate (n.toList.map toString) ++ ")$"
 
-/-- The label number `k` on its stem, when the picture is enlarged by `φᵘ` and the start is at `o`: the
-six labels from the number `u` on have a stem, of the opacity `stems`, and those beyond them are
-small dots, of the opacity `more`. -/
-def stem (o : Pt) (u stems more : Rat) (k : Nat) : List (Elem Num) :=
-  let row := (k : Rat) - u
-  if row ≤ -1 || 9 ≤ row then [] else
-    let p := vadd o (shownDistance u k, num 0)
-    let named := unitPart (6 - row)
-    let shown := stems * unitPart (row + 1) * named
-    let top := vadd p (spot 0 (2 / 5 + row * 37 / 100))
-    (if shown == 0 then [] else [ showing shown
-      [ segment (.pt p) (.pt top) |>.faint |>.width 1,
-        tag (vadd top (spot (1 / 25) 0)) (nearText (labelAt k)) .west ] ]) ++
-    [ showing (unitPart (row + 1) * unitPart (9 - row) * (named + (1 - named) * more))
-        [marker p .circle (4 + 4 * named) (ink leftRole)] ]
+/-- The row in which the label number `k` stands before the first enlargement: its own, or the first
+one that is not shown. -/
+def firstRow (rows k : Nat) : Nat := min k rows
 
-/-- The radius of the small circle about the start, as it is on the screen. -/
+/-- The radius of the small circle about the start. -/
 def smallRadius : Rat := 33 / 125
 
-/-- The places side by side, enlarged by `φᵘ` for the tracked value `u`. The tracked value `aside`
-takes the line from the place where the walks are drawn to `sideStart`. -/
-def sideBySide (v : String → Rat) : Elem Num :=
-  let o := spot (v "aside" * sideStart.1) (v "aside" * sideStart.2)
-  showing (v "row")
-    ([ segment (.pt (vadd o (spot (-1 / 4) 0))) (.pt (vadd o (spot 5 0))) |>.faint |>.width 1,
-      segment (.pt (vadd o (spot 0 (-1 / 10)))) (.pt (vadd o (spot 0 (1 / 10)))) |>.width (3 / 2),
-      tag (vadd o (spot 0 (-3 / 10))) "start" .north ] ++
-      ((List.range 18).reverse.flatMap (stem o (v "u") (v "stems") (v "circle"))) ++
-      [ showing (v "circle") [disk (.pt o) (num smallRadius)
-          |>.stroke (ink windowRole) |>.width 2] ])
+/-- The dots of the places, those nearer to the start under the others. The first six are at their
+place in the picture of the walks. -/
+def dotStage : List (Elem Num) :=
+  (List.range (dotRows + enlargements)).reverse.map fun k =>
+    let p : Pt := (rowDistance (some (firstRow dotRows k)), num 0)
+    marker (if k < 6 then p else vadd sideStart p) .circle 7 (ink leftRole) |>.named s!"place{k}"
+
+/-- The line of the places, the stems, which stay, and the names, which go from stem to stem. -/
+def sideStage : List (Elem Num) :=
+  [ segment (.pt (vadd sideStart (spot (-1 / 4) 0))) (.pt (vadd sideStart (spot 5 0)))
+      |>.faint |>.width 1 |>.named "line",
+    segment (.pt (vadd sideStart (spot 0 (-1 / 10)))) (.pt (vadd sideStart (spot 0 (1 / 10))))
+      |>.width (3 / 2) |>.named "tick",
+    tag (vadd sideStart (spot 0 (-3 / 10))) "start" .north |>.named "tickWord" ] ++
+  (List.range nameRows).map (fun i =>
+    segment (.pt (vadd sideStart (rowDistance (some i), num 0)))
+      (.pt (vadd sideStart (stemTop (some i)))) |>.faint |>.width 1 |>.named s!"stem{i}")
+
+/-- The names of the places. -/
+def nameStage : List (Elem Num) :=
+  (List.range (nameRows + enlargements)).map fun k =>
+    tag (vadd (vadd sideStart (stemTop (some (firstRow nameRows k)))) (spot (1 / 25) 0))
+      (nearText (labelAt k)) .west |>.named s!"name{k}"
+
+/-- The small circle about the start. -/
+def smallCircle : Elem Num :=
+  disk (.pt sideStart) (num smallRadius) |>.stroke (ink windowRole) |>.width 2 |>.named "circle"
+
+/-- The row before the row `i`. -/
+def rowBefore : Nat → Option Nat
+  | 0 => none
+  | i + 1 => some i
+
+/-- The enlargement number `u + 1`, by `φ` about the start: every dot and every name goes one row to the
+right. The first row leaves, and one comes in at the last. -/
+def enlarge (u : Nat) (d : Rat := 6 / 5) : Clip Num :=
+  allIn d <|
+    ((List.range (dotRows + 1)).flatMap fun i =>
+      let n := s!"place{u + i}"
+      if dotRows + enlargements ≤ u + i then [] else
+        comesOrGoes n i dotRows ++
+          [slide n (rowDistance (rowBefore i) - rowDistance (some i), num 0)]) ++
+    (List.range (nameRows + 1)).flatMap fun i =>
+      let n := s!"name{u + i}"
+      comesOrGoes n i nameRows ++ [slide n (vsub (stemTop (rowBefore i)) (stemTop (some i)))]
+where
+  /-- What is in the row `0` leaves, and what is in the row after the last one comes. -/
+  comesOrGoes (n : String) (i rows : Nat) : List (Clip Num) :=
+    if i = 0 then [fadeOut n] else if i = rows then [fadeIn n] else []
 
 /-! ### The film -/
+
+/-- The numbers of the counters and of the steps at the label `n` after `t` steps. -/
+def numbersAt (n : Label) (t : Nat) : List String :=
+  s!"steps{t}" :: (List.range 5).map fun j => numberName j (n.getD j 0)
+
+/-- The step number `t + 1` of the walk number `k`, in the time `d`: the walker goes to the next
+center, and there the numbers change. -/
+def walkStep (k t : Nat) (d : Rat) : Clip Num :=
+  let w := nearWalk k
+  let n := w.getD t zeroLabel
+  let m := w.getD (t + 1) zeroLabel
+  let old := numbersAt n t
+  let new := numbersAt m (t + 1)
+  seq ([slide "walker" (vsub (proj m).toReal (proj n).toReal) |>.during d |>.rate .linear] ++
+    (old.filter (!new.contains ·)).map vanish ++ (new.filter (!old.contains ·)).map appear)
 
 /-- The walk number `k`: it is drawn from the start while the counters run, and its end gets a
 ring. The walk before it leaves, and its end stays as a dot. -/
 def walkClip (k : Nat) : Clip Num :=
-  let steps : Rat := (nearWalk k).length - 1
+  let steps := (nearWalk k).length - 1
+  let d := walkTime k / steps
   seq ((if k = 0 then [] else
-      [ allIn (1 / 2) [fadeOut s!"path{k - 1}", fadeOut s!"marks{k - 1}", fadeOut s!"ring{k - 1}",
-          fadeOut s!"distance{k - 1}", set "counts" 0],
-        together [set "k" k, set "t" 0] |>.during (1 / 20),
-        allIn (3 / 10) [set "counts" 1] ]) ++
-    [ fadeIn s!"pen{k}" |>.during (3 / 10),
+      let last := nearWalk (k - 1)
+      (numbersAt (last.getLastD zeroLabel) (last.length - 1)).map vanish ++
+      [ allIn (1 / 2) ([s!"path{k - 1}", s!"marks{k - 1}", s!"ring{k - 1}",
+          s!"distance{k - 1}"].map fadeOut),
+        slide "walker" (vneg (nearPlace (k - 1))) |>.during 0 ]) ++
+    (numbersAt zeroLabel 0).map appear ++
+    [ fadeIn "walker" |>.during (3 / 10),
       together [ create s!"path{k}" |>.during (walkTime k) |>.rate .linear,
-        along s!"pen{k}" s!"path{k}" |>.during (walkTime k) |>.rate .linear,
-        set "t" steps |>.during (walkTime k) |>.rate .linear ],
-      allIn (2 / 5) [fadeOut s!"pen{k}", fadeIn s!"marks{k}", fadeIn s!"place{k}", fadeIn s!"ring{k}",
-        fadeIn s!"distance{k}"] ])
+        seq ((List.range steps).map fun t => walkStep k t d) ],
+      allIn (2 / 5) (fadeOut "walker" ::
+        [s!"marks{k}", s!"place{k}", s!"ring{k}", s!"distance{k}"].map fadeIn) ])
 
 /-- The frame of the film. -/
 def nearFrame : Scene.Frame := { center := (97 / 100, 2 / 5), height := 31 / 10, aspect := 43 / 31 }
@@ -201,21 +241,20 @@ def nearIsNotEnough : Scene Num := withPoster (name := "row")
       arrangement."
     width := filmWidth
     frame := nearFrame
-    trackers := [("k", 0), ("t", 0), ("counts", 0), ("row", 0), ("aside", 0), ("stems", 0),
-      ("u", 0), ("circle", 0)]
     stage :=
       [ segment (.pt (spot (-11 / 10) 0)) (.pt (spot 3 0)) |>.faint |>.width 1 |>.named "axis" ] ++
-      (List.range 6).flatMap walkStage ++ (List.range 6).flatMap endStage ++
+      (List.range 6).flatMap walkStage ++ sideStage ++ dotStage ++ (List.range 6).flatMap endStage ++
+      nameStage ++ [smallCircle] ++ numberStage ++
       [ leftCenter middle |>.named "start",
-        tag (spot 0 (-3 / 25)) "start" .north (ink leftRole) |>.halo |>.named "startWord" ] ++
+        tag (spot 0 (-3 / 25)) "start" .north (ink leftRole) |>.halo |>.named "startWord",
+        point middle |>.named "walker" ] ++
       (List.range 5).map fun j =>
         tag (vadd (nearCounter j) (spot 0 (1 / 4))) s!"$n_{j}$" .base (ink quietRole)
           |>.named s!"head{j}"
-    derived := [countersNow, stepsNow, sideBySide].map tracking
     play :=
       [ beat "four" "Four steps from the start. The five counts say where we are: 2.236 away."
           [ allIn showTime (["axis", "start", "startWord"].map fadeIn ++
-              (List.range 5).map (fun j => fadeIn s!"head{j}") ++ [set "counts" 1]),
+              (List.range 5).map (fun j => fadeIn s!"head{j}")),
             walkClip 0 ],
         beat "nearer" "Other counts, a nearer place: 0.618 times as far as before."
           [ fadeOut "startWord" |>.during (3 / 10), walkClip 1 ],
@@ -226,19 +265,22 @@ def nearIsNotEnough : Scene Num := withPoster (name := "row")
             start."
           [walkClip 5],
         beat "row" "The six places side by side. From right to left the counts grow."
-          [ allIn showTime (["path5", "marks5", "ring5", "distance5", "axis", "start"].map fadeOut ++
-              (List.range 6).map (fun k => fadeOut s!"place{k}") ++
-              (List.range 5).map (fun j => fadeOut s!"head{j}") ++
-              [set "counts" 0, set "row" 1]),
-            set "aside" 1 |>.during 1, allIn showTime [set "stems" 1] ],
+          ((numbersAt (labelAt 5) 32).map vanish ++
+          [ allIn showTime ((["path5", "marks5", "ring5", "distance5"] ++
+              (List.range 5).map fun j => s!"head{j}").map fadeOut),
+            together (["axis", "start"].map (slide · sideStart) ++
+              (List.range 6).map fun k => slide s!"place{k}" sideStart),
+            allIn showTime ([fadeOut "axis", fadeOut "start"] ++ ["line", "tick", "tickWord"].map fadeIn),
+            allIn showTime ((List.range 6).flatMap fun k =>
+              [fadeIn s!"stem{k}", fadeIn s!"name{k}"]) ]),
         beat "circle" "This small circle about the start holds one of the six already. The smaller dots are the places \
             that come next."
-          [allIn showTime [set "circle" 1]],
+          [ allIn showTime ("circle" :: (List.range' 6 3).map (s!"place{·}") |>.map fadeIn) ],
         beat "closer" "Take a circle about eleven times smaller, and enlarge it. The picture is the same, \
             with larger counts."
-          [set "u" 5 |>.during 6],
+          ((List.range 5).map enlarge),
         beat "end" "So a small circle has room for counts as large as you like. Nearness alone does \
             not stop them."
-          [set "u" 8 |>.during 4] ] }
+          ((List.range' 5 3).map enlarge) ] }
 
 end TDCSGFigures.Films.Centers

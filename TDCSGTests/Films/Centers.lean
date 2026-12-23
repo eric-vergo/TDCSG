@@ -147,22 +147,65 @@ def distancesFit (words : List Rat) (e : Rat) : Bool :=
 -- Altered: the place before it.
 #guard !standAt nearIsNotEnough "many" [("ring5", nearPlace 4)]
 
-/-- Whether the small circle holds the places from the number `k` on and none before it, when the
-picture is enlarged by `φᵘ`. -/
-def circleHolds (u : Rat) (k : Nat) : Bool :=
-  (List.range 18).all fun i => klt (shownDistance u i) (num smallRadius) == decide (k ≤ i)
+-- The walk and the counters: after the last step the numbers are those of the label.
+#guard numbersAt (labelAt 5) 32 == ["steps32", "value0p10", "value1m8", "value2p3", "value3p3",
+  "value4m8"]
+/-- The names of the objects that are seen at the time `t`, among `ns`. -/
+def seenAt (s : Scene Num) (t : Rat) (ns : List String) : List String :=
+  let objects := (s.stateAt t).objs
+  ns.filter fun n => ((objects.lookup n).getD {}).visible
 
-#guard circleHolds 0 5 && circleHolds 5 10 && circleHolds 8 13
--- Altered: one place more.
-#guard !circleHolds 0 4
+/-- Whether the numbers with the names `ns`, and no others of the counters and steps, are seen at the
+step `step`. -/
+def showsNumbers (step : String) (ns : List String) : Bool :=
+  let all := (List.range 33).map (s!"steps{·}") ++
+    (List.range 5).flatMap fun j => (counterRange j).map (numberName j)
+  match nearIsNotEnough.pauses.find? (·.1 == step) with
+  | none => false
+  | some (_, t, _) =>
+      let seen := seenAt nearIsNotEnough t all
+      seen.length == ns.length && ns.all seen.contains
 
--- The enlarged picture is the same: the place number `k + 5` is where the place number `k` was.
-#guard [5, 8].all fun u => (List.range 6).all fun k =>
-  shownDistance (u : Nat) (k + u) == shownDistance 0 k
--- Altered: one power of `φ` less.
-#guard (List.range 6).all fun k => shownDistance 4 (k + 5) != shownDistance 0 k
--- The two enlargements that the captions give: about 11 times, and then about 4 times.
-#guard klt (num 11) (goldenPower 5) && klt (goldenPower 5) (num (112 / 10))
-#guard klt (num (42 / 10)) (goldenPower 3) && klt (goldenPower 3) (num (43 / 10))
+#guard ["four", "nearer", "eight", "twelve", "twenty", "many"].zipIdx.all fun (step, k) =>
+  showsNumbers step (numbersAt (labelAt k) ((nearWalk k).length - 1))
+#guard showsNumbers "row" []
+-- Altered: the counts of the step before.
+#guard !showsNumbers "twelve" (numbersAt (labelAt 2) 8)
+
+-- The small circle holds the places from the sixth row on, and none before.
+#guard (List.range dotRows).all fun i =>
+  klt (rowDistance (some i)) (num smallRadius) == decide (5 ≤ i)
+-- Altered: a circle of the radius 1/3 holds one more.
+#guard klt (rowDistance (some 4)) (num (1 / 3))
+
+/-- Whether an enlargement by `φ` takes the place of each label to that of the label `d` rows before
+it. -/
+def movesRows (d : Nat) : Bool :=
+  (List.range 14).all fun k => golden * (nearPlace (k + d)).1 == (nearPlace k).1
+
+#guard movesRows 1
+-- Altered: two rows at once.
+#guard !movesRows 2
+
+/-- Whether at the step `step`, after `u` enlargements, each label from the number `u` on has its dot
+in its row, and the first six have their names there. -/
+def rowsStand (step : String) (u : Nat) : Bool :=
+  standAt nearIsNotEnough step ((List.range dotRows).map fun i =>
+    (s!"place{u + i}", vadd sideStart (rowDistance (some i), num 0))) &&
+  match nearIsNotEnough.pauses.find? (·.1 == step) with
+  | none => false
+  | some (_, t, _) =>
+      seenAt nearIsNotEnough t ((List.range (nameRows + enlargements)).map (s!"name{·}")) ==
+        (List.range' u nameRows).map (s!"name{·}")
+
+#guard rowsStand "circle" 0 && rowsStand "closer" 5 && rowsStand "end" 8
+-- Altered: one enlargement less.
+#guard !rowsStand "closer" 4
+
+-- The two enlargements that the caption gives: `φ⁵`, about 11, and `φ³`, about 4.
+#guard
+  let cube := golden * golden * golden
+  let fifth := cube * golden * golden
+  klt (num 11) fifth && klt fifth (num (112 / 10)) && klt (num 4) cube && klt cube (num (43 / 10))
 
 end TDCSGTests.Films.Centers

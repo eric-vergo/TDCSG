@@ -25,8 +25,8 @@ def films : List Film := [
   { name := "near-is-not-enough", scene := nearIsNotEnough
     caption := "Walks of steps of length 1, forward and backward in turn, each with its five \
       counters. A dot is a left center, a square a right one. The places at the steps are exact, and \
-      the distances are rounded. In the last two steps the picture is enlarged about 11 times, and \
-      then about 4 times more; how the enlargement runs in between is a choice of the drawing. That \
+      the distances are rounded. In the last two steps the picture \
+      is enlarged about 11 times, and then about 4 times more. That \
       the places go on in this way for ever is proved on paper, in the text." } ]
 
 end TDCSGFigures.Films.Centers
