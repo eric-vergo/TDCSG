@@ -61,9 +61,11 @@ walk changes exactly one counter, by one: up from a left center, down from a rig
 that changes the watched counter is a _stair_ between two neighboring floors, and every other step
 stays on its floor.
 
-In {figref "terminal-crossing"}[] the watched counter is $`n_0`. The dot $`n` and its four other
-neighbors are on floor $`4`. The dead end is on floor $`5`, and the thick step is the stair between
-them.
+Take the walk of {ref "centers-frames"}[Chapter 3], at $`r=2.13` and $`x=0.93`, and watch the counter $`n_2`. The
+walk has six centers. One of them, the dead end $`e_0-e_2`, is on floor $`-1`, and the five others are on
+floor $`0`. The step between $`e_0-e_2` and $`e_0` is the stair that joins the two floors. In
+{figref "terminal-crossing"}[], a second example with another window, the watched counter is $`n_0`, and
+the thick step is a stair from floor $`4` to floor $`5`.
 
 To get from floor $`0` to floor $`9`, a walk must use a stair at every floor in between. One floor
 without a usable stair would stop it. This is what we look for.
@@ -111,28 +113,28 @@ On one floor, then, the midpoints lie on evenly spaced vertical lines, like the 
 spacing is $`L\approx1.118`. One floor up, every line moves by $`1+\varphi/2=\varphi L`. This is one
 whole spacing and $`0.618` of another, so the comb looks as if it had slid by $`0.618` of its spacing.
 
-For the window of {figref "terminal-crossing"}[] and counter $`n_0`, the line nearest to the center is
+For the walk at $`r=2.13` and $`x=0.93` and its counter $`n_2`, the line nearest to the window's center is
 found at these places, rounded to three digits:
 
 :::table +header (align := center)
 *
   * Floor
+  * −1
+  * 0
+  * 1
   * 2
   * 3
-  * 4
-  * 5
-  * 6
 *
   * Nearest line
-  * 0.292
-  * −0.135
-  * 0.556
-  * 0.129
-  * −0.298
+  * −0.557
+  * 0.134
+  * −0.293
+  * 0.398
+  * −0.029
 :::
 
-Not every line carries a stair. Both ends of a stair must lie in the window, so its midpoint is at most
-$`r/2-1/2` from the vertical line through the window's center.
+The line at $`-0.557` carries the stair from $`e_0-e_2` to $`e_0`. Not every line carries a stair. Both
+ends of a stair must lie in the window, so its midpoint is at most $`r/2-1/2` from the vertical line through the window's center.
 
 # Dead ends
 
