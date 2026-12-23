@@ -59,6 +59,16 @@ def lastReach : Nat := 240
 def topMagnifier (k : Rat) : Magnifier :=
   { source := spot 0 ringRadius, factor := k, center := spot 0 (-1 / 20), radius := 37 / 50 }
 
+/-- The walls next to the floor `0` at `r = 2.141`. -/
+def nextWalls : List Int := [-234, 143]
+
+/-- The places on the circle of the floors `nextWalls`. -/
+def nextPlaces : List Rat := nextWalls.map (placeOn shortX 2)
+
+/-- How much of a far wall with the place `s` is drawn at the radius `r`: nothing outside the arc,
+and all of it from `1/2000` of the circumference inside. -/
+def nextShown (r s : Rat) : Rat := max 0 (min 1 (2000 * (Rat.abs s - (1 / 2 - arcOf r))))
+
 /-- The two magnifications of the inset. -/
 def topFactors : List Rat := [12, 40]
 
@@ -68,16 +78,21 @@ def arcEnds (a h w : Rat) : List (Elem Num) :=
     segment (.pt (onCircle s (ringRadius - h))) (.pt (onCircle s (ringRadius + h)))
       |>.stroke (ink goodRole) |>.width w
 
-/-- The top of the circle at the radius `r`, `k` times as large. -/
-def topInset (r k : Rat) : Elem Num :=
+/-- The top of the circle at the radius `r`, `k` times as large, with the marks of the floors
+`nextWalls` at the opacity `far`. -/
+def topInset (r k far : Rat) : Elem Num :=
   let a := arcOf r
+  let across := fun (s : Rat) => num k * (onCircle s).1
   magnified (topMagnifier k)
     ([ rolledPart 1 (47 / 100) (53 / 100) 4 |>.stroke (ink focusRole) |>.width 5, freeArc a ] ++
       arcEnds a (1 / 10 / k) 2 ++
       -- a marker keeps its size in the inset, unlike the outlines of `floorMark`
-      [ marker (onCircle (lastPlace (-1))) .circle 7 .ink ])
+      [ marker (onCircle (lastPlace (-1))) .circle 7 .ink,
+        shown far fun _ => nextPlaces.map fun s => marker (onCircle s) .circle 7 .ink ])
     (notes := [tag (vadd (topMagnifier k).center
-      (num k * (onCircle (lastPlace (-1))).1 - num (1 / 50), num (1 / 5))) "floor $-1$" .west])
+      (across (lastPlace (-1)) - num (1 / 50), num (1 / 5))) "floor $-1$" .west,
+      shown far fun _ => (nextWalls.zip nextPlaces).map fun (m, s) =>
+        tag (vadd (topMagnifier k).center (across s, num (-1 / 5))) (signed m)])
 
 /-! ### The unrolled line -/
 
@@ -110,7 +125,10 @@ def lastDerived : List ((String → Rat) → Elem Num) :=
     fun v => scope (fourWalls.map fun m => shown (v "walls" * wallShown (v "r") m) fun _ =>
       (wallBar reach m :: floorTag reach m (ink goodRole) (lastUp m) ::
         wallMark (lastPlace m) m (lastAside m))),
-    fun v => shown (v "inset") fun _ => [topInset (v "r") (v "k")],
+    fun v => shown (v "inset") fun _ => [topInset (v "r") (v "k") (v "far")],
+    fun v => scope ((nextWalls.zip nextPlaces).map fun (m, s) =>
+      shown (v "far" * nextShown (v "r") s) fun _ =>
+        [wallBar lastReach m, floorTag lastReach m (ink goodRole)]),
     fun v => shown (v "lines") fun _ =>
       [slidingLines (v "u"), tapePoints 0 (slideStart + v "u") (intsFrom (-3) 6)],
     fun v => shown (v "number") fun _ =>
@@ -118,9 +136,6 @@ def lastDerived : List ((String → Rat) → Elem Num) :=
 
 /-- The disks grow to the radius `r`. -/
 def grow (r : Rat) (d : Rat := moveTime) : Clip Num := set "r" r |>.during d
-
-/-- The walls next to the floor `0` at `r = 2.141`. -/
-def nextWalls : List Int := [-234, 143]
 
 /-- **No walls left.** -/
 def noWallsLeft : Scene Num := withPoster (name := "last")
@@ -132,15 +147,13 @@ def noWallsLeft : Scene Num := withPoster (name := "last")
     width := filmWidth
     frame := rollFrame
     trackers := [("r", 9 / 5), ("k", 12), ("b", 1), ("u", 0), ("line", 0), ("arc", 1),
-      ("inset", 0), ("lines", 0), ("walls", 0), ("number", 1)]
+      ("inset", 0), ("lines", 0), ("walls", 0), ("far", 0), ("number", 1)]
     stage :=
       [ ring |>.named "ring", scope towerFrame |>.named "frame",
         scope [towerShelves] |>.named "tower",
         scope ((intsFrom (-13) 27).map fun m => floorMark (lastPlace m)) |>.named "marks"
           |>.onLayer .foreground,
         scope [floorTag reach 13 .ink (1 / 25), floorTag reach (-13)] |>.named "ends13",
-        scope (nextWalls.flatMap fun m =>
-          [wallBar lastReach m, floorTag lastReach m (ink goodRole)]) |>.named "far",
         floorTag reach 0 .ink (1 / 40) |>.named "name0",
         tag (spot 0 (-1)) "strip" .center (ink focusRole) |>.named "insideWord",
         region (polygon [.pt (spot (-spacing / 2) (-6 / 5)), .pt (spot (spacing / 2) (-6 / 5)),
@@ -166,9 +179,9 @@ def noWallsLeft : Scene Num := withPoster (name := "last")
         beat "far" "The nearest walls are now the floors −234 and 143. Below the critical radius \
             there are always more."
           [ fadeOut "ends13", allIn moveTime [lowerTo "tower" lastReach, fadeOut "tower.shelves"],
-            fadeIn "far" ],
+            allIn showTime [set "far" 1] ],
         beat "closed" "At the critical radius the arc closes to a point. No floor is a wall."
-          [ grow lastRadius 2, fadeOut "far" ],
+          [ grow lastRadius 4 ],
         beat "flat" "Unroll the circle: the strip is exactly as wide as the spacing. However the \
             lines slide, one of them is in the strip."
           [ allIn showTime (set "inset" 0 :: set "arc" 0 :: set "number" 0 ::

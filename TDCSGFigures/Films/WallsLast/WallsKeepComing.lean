@@ -85,7 +85,8 @@ def rollDerived : List ((String → Rat) → Elem Num) :=
       |>.onLayer .background,
     fun v => shown (v "points") fun _ =>
       [tapePoints (v "b") firstPlaceOn [-2, -1, 0, 1, 2]],
-    fun v => showing (v "count") [decimal "floors" "n" (spot (-17 / 50) 0) 0 "" " floors" .ink v] ]
+    fun v => shown (v "count") fun _ =>
+      [decimal "floors" "n" (spot (-17 / 50) 0) 0 "" " floors" .ink v] ]
 
 /-- The floors that come together when the tower is lowered: `±14, ±15`, then `±16, …, ±18`, and so
 on by threes up to `±60`. -/
@@ -119,18 +120,31 @@ def rollTower : List (Elem Num) :=
   [ scope [floorTag reach 13, floorTag reach (-13)] |>.named "ends13",
     scope [floorTag farReach 60, floorTag farReach (-60)] |>.named "ends60",
     floorTag reach 0 |>.named "name0" ] ++
+  -- a bracket from wall to wall, with the seven floors between them as faint lines
   longGaps.zipIdx.map (fun ((lo, hi), i) =>
     let x := towerRight + 3 / 25
     let a := shelfAt farReach lo
     let b := shelfAt farReach hi
     scope [ polyline [.pt (spot (x - 3 / 50) a), .pt (spot x a), .pt (spot x b),
               .pt (spot (x - 3 / 50) b)] |>.width (6 / 5),
+            shelfLines farReach (intsFrom (lo + 1) 7) .faint (1 / 2),
             tag (spot (x + 2 / 25) ((a + b) / 2)) "8" .west ] |>.named s!"gap{i}")
 
-/-- The hand from the middle of the circle to the point of the floor `0`, with the point. -/
+/-- The point that goes around the circle, in the look of `point`, drawn as disks of the plane. Such
+a disk turns with its center, which the writer of the page follows as one turn; the way of a mark
+of a fixed size is followed by samples, which takes far longer. -/
+def traveler (p : Pt) : Elem Num :=
+  scope
+    [ region (disk (.pt p) (num (12 * pagePoint))) (ink focusRole) (3 / 10),
+      disk (.pt p) (num (32 / 5 * pagePoint)) |>.paint (.flat .ink true) |>.stroke .page
+        |>.width 1 ]
+
+/-- The hand from the middle of the circle to the point of the floor `0`, with the point, and the
+number of that floor beside it. -/
 def rollHand : List (Elem Num) :=
   [ segment (.pt middle) (.pt (onCircle (rollPlace 0))) |>.width (6 / 5) |>.named "hand",
-    point (onCircle (rollPlace 0)) |>.named "walker",
+    traveler (onCircle (rollPlace 0)) |>.named "walker",
+    tag (onCircle (rollPlace 0) (ringRadius + 1 / 4)) "0" |>.named "zero",
     point (spot ((towerLeft + towerRight) / 2) 0) |>.named "climber" ]
 
 /-! ### The moves -/
@@ -156,7 +170,8 @@ def goBack (m : Int) : Clip Num :=
 def startAt (i : Nat) (x y : Rat) (out : List String) : Clip Num :=
   let t := startTurn x y
   seq [ together ((s!"gap{i - 1}" :: out).map fadeOut),
-        allIn (8 / 5) [turnAbout "marks" middle t, turnAbout "walker" middle t],
+        allIn (8 / 5) [turnAbout "marks" middle t, turnAbout "walker" middle t,
+          turnAbout "zero" middle t],
         fadeIn s!"walls{i}", fadeIn s!"gap{i}", wait 1 ]
 
 /-- **Walls keep coming.** -/
@@ -212,13 +227,13 @@ def wallsKeepComing : Scene Num := withPoster (name := "floors")
             together (["hand", "climber", "ends13", "arcWord"].map fadeOut ++
               nearWalls.flatMap fun m => [fadeOut s!"name{m}", fadeOut s!"number{m}"]),
             allIn moveTime [lowerTo "tower" farReach, fadeOut "tower.shelves"],
-            allIn showTime [fadeIn "ends60", set "count" 1],
+            allIn showTime [fadeIn "ends60", fadeIn "zero", set "count" 1],
             together
               [ count "n" 121 (24 / 5),
                 seq ((List.range 16).map fun i =>
                   seq [wait (3 / 10), appear s!"marks.late{i}", appear s!"walls0.late{i}"]) ] ],
-        beat "start" "Start anywhere, and other floors are walls. But here, among any 8 \
-            floors in a row, one is a wall."
+        beat "start" "Start anywhere, and other floors are walls. But at $r = 1.8$, \
+            among any 8 floors in a row, one is a wall."
           [ allIn showTime [set "count" 0, fadeIn "gap0"], wait 1,
             startAt 1 rollX (1 / 2) ("walls0" :: nearWalls.map (s!"tower.wall{·}")),
             startAt 2 (1 / 2) 0 ["walls1"] ] ] }

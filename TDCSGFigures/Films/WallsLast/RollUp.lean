@@ -26,6 +26,7 @@ rational place less than `10⁻⁶` from its own.
 
 ## Main definitions
 
+* `instQuickNum`: the floating-point values of the numbers.
 * `rolled`, `rolledPart`, `rolledPoint`: the line on its way to the circle.
 * `placeOn`, `arcPart`, `onCircle`: the point of a floor, half of the free arc, the places on the
   circle.
@@ -36,6 +37,25 @@ namespace TDCSGFigures.Films.WallsLast
 
 open PILean PILean.Exact PILean.Picture PILean.Picture.Vec PILean.Scene
 open TDCSGFigures.Examples TDCSGFigures.Films.Walls
+
+/-! ### Fast floating-point values -/
+
+/-- The floating-point value of a rational number. Numbers with a numerator and a denominator less
+than `2⁵³` are divided by the processor. -/
+def quickFloat (q : Rat) : Float :=
+  if q.num.natAbs < 2 ^ 53 && q.den < 2 ^ 53 then
+    let x := q.num.natAbs.toUInt64.toFloat / q.den.toUInt64.toFloat
+    if q.num < 0 then -x else x
+  else toFloat q
+
+/-- The number `2 cos 18°` that generates the field, as a floating-point number. -/
+def generatorFloat : Float := toFloat generatorNear
+
+/-- The floating-point value of a number, for the writer of the pictures, with the operations of the
+processor. It differs from that of `instApproxNum` by rounding alone, which the tests check, and
+takes far less time. -/
+scoped instance (priority := high + 1) instQuickNum : Approx Num :=
+  ⟨fun x => x.coeffs.foldr (fun a v => quickFloat a + v * generatorFloat) 0⟩
 
 /-! ### The line that rolls up -/
 
@@ -168,12 +188,21 @@ def freeArc (a : Rat) (w : Rat := 7) : Elem Num :=
 /-- The mark of a floor on the circle, of the size `d`. -/
 def floorMark (s : Rat) (d : Rat := 8) : Elem Num := blackDisks [onCircle s] d
 
-/-- The marks of floors on the circle where many marks are: short lines across the circle, as one
-path. -/
+/-- The regions with the corners `cs`, filled with `i`, as one path. Many lines are drawn as thin
+regions, since the writer of the page makes a path with several lines a shape for each line, and
+draws all shapes again at every time at which it looks. -/
+def filled (cs : List (List Pt)) (i : Ink) : Elem Num :=
+  draw (.segs (cs.flatMap fun ps =>
+    ps.zipIdx.map (fun (p, k) => if k = 0 then .move (.pt p) else .line (.pt p)) ++ [.close]))
+    |>.paint (.flat i true) |>.noStroke
+
+/-- The marks of floors on the circle where many marks are: lines across the circle, one point of the page
+wide. -/
 def floorTicks (places : List Rat) : Elem Num :=
-  draw (.segs (places.flatMap fun s =>
-    [ .move (.pt (onCircle s (ringRadius - 7 / 100))),
-      .line (.pt (onCircle s (ringRadius + 7 / 100)))])) |>.width 1
+  let a := short (pagePoint / (2 * fullTurn * ringRadius))
+  filled (places.map fun s =>
+    [(s - a, -1), (s + a, -1), (s + a, 1), (s - a, 1)].map fun (t, e) =>
+      onCircle t (ringRadius + e * (7 / 100))) .ink
 
 /-- A floor as a word, with a true minus sign. -/
 def signed (m : Int) : String := toString m |>.replace "-" "$-$"
@@ -203,15 +232,17 @@ def reach : Rat := 13
 def shelfLine (reach : Rat) (m : Int) : Elem Num :=
   segment (.pt (spot towerLeft (shelfAt reach m))) (.pt (spot towerRight (shelfAt reach m)))
 
-/-- The horizontal lines of the floors `ms`, as one path. -/
-def shelfLines (reach : Rat) (ms : List Int) : Elem Num :=
-  draw (.segs (ms.flatMap fun (m : Int) =>
-    [.move (.pt (spot towerLeft (shelfAt reach m))),
-      .line (.pt (spot towerRight (shelfAt reach m)))]))
+/-- The horizontal lines of the floors `ms`, `w` points wide, in the ink `i`. -/
+def shelfLines (reach : Rat) (ms : List Int) (i : Ink) (w : Rat) : Elem Num :=
+  let h := w / 2 * pagePoint
+  filled (ms.map fun (m : Int) =>
+    let y := shelfAt reach m
+    [spot towerLeft (y - h), spot towerRight (y - h), spot towerRight (y + h),
+      spot towerLeft (y + h)]) i
 
 /-- The floors `ms` as walls, as one path. -/
 def wallBars (reach : Rat) (ms : List Int) : Elem Num :=
-  shelfLines reach ms |>.stroke (ink goodRole) |>.width 3
+  shelfLines reach ms (ink goodRole) 3
 
 /-- The floor `m` as a wall. -/
 def wallBar (reach : Rat) (m : Int) : Elem Num :=
@@ -230,7 +261,7 @@ def towerFrame : List (Elem Num) :=
 
 /-- The floors `-13, …, 13` as shelves, the object `shelves` of the tower. -/
 def towerShelves : Elem Num :=
-  shelfLines reach (intsFrom (-13) 27) |>.faint |>.width (6 / 5) |>.named "shelves"
+  shelfLines reach (intsFrom (-13) 27) .faint (6 / 5) |>.named "shelves"
 
 /-- The object `n` of the tower is lowered so that the floors from `-to` to `to` stand where those
 from `-13` to `13` stood. -/

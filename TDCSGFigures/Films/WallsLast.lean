@@ -21,7 +21,8 @@ def films : List Film := [
       window is rolled up on a circle that is one spacing around, and drawn larger. A floor is a \
       wall exactly when its mark is in the green arc. Which floors are walls is computed exactly; \
       the pictures while the line rolls up are an illustration. The bound of 8 floors is for \
-      $r = 1.8$. Every radius below the critical one has such a bound." },
+      $r = 1.8$ and is argued on paper, not in Lean. Every radius below the critical one has \
+      such a bound." },
   { name := "no-walls-left", scene := noWallsLeft
     caption := "The counter $n_2$ of the walk that met a wall, on the same circle. The marks of \
       the floors stay, and only the radius grows. The round inset enlarges the top of the circle. \

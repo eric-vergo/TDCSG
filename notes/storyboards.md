@@ -412,8 +412,8 @@ rolled up (circumference `L`, drawn larger); a green arc at the top, "outside th
 | 3 | `arc` | The green arc of length `2η` is drawn. | | "The strip is rolled up too. It covers the whole circle except this arc." |
 | 4 | `up` | The tower comes. A hand turns the point from floor 0 to 1, 2 and 3, and a second mark climbs the tower. Floor 3 becomes a wall. | moves to circle and tower | "One floor up, the point moves on by 0.618 of the circle. On floor 3 it lands in the arc: floor 3 is a wall." |
 | 5 | `floors` | On to floor 13, back to 0, down to −13. Each floor leaves a mark. The still. | | "Thirteen floors up and thirteen down. The walls are the floors −10, −2, 3 and 11." |
-| 6 | `many` | The tower is lowered to the floors −60 to 60. The marks of the others come by threes in each direction, their walls with them; a number counts to 121. | | "The part 0.618… is irrational. The point is never twice in one place, and it comes back to the arc again and again." |
-| 7 | `start` | All marks turn together, to `x = 0.5` and then to `x = 0`. The tower gets the walls of the new start. A bracket marks a gap of 8 floors each time. | | "Start anywhere, and other floors are walls. But here, among any 8 floors in a row, one is a wall." |
+| 6 | `many` | The tower is lowered to the floors −60 to 60. The marks of the others come by threes in each direction, their walls with them; a number counts to 121. The point stays at floor 0, with a 0 beside it. | | "The part 0.618… is irrational. The point is never twice in one place, and it comes back to the arc again and again." |
+| 7 | `start` | All marks turn together, to `x = 0.5` and then to `x = 0`. The tower gets the walls of the new start. A bracket marks a gap of 8 floors each time, with the seven floors between as faint lines. | | "Start anywhere, and other floors are walls. But at $r = 1.8$, among any 8 floors in a row, one is a wall." |
 
 **Changed from the first storyboard, with the reason.** The floors are a tower beside the circle and not a row, so that up is up as in film 4.5. The film
 starts at floor 0 and reaches the wall 3 after three slow turns; from −13 upward the first wall came late. The range is −13 to 13 as in film 4.7, which adds the wall 11.
@@ -440,8 +440,8 @@ inset inside the circle, which enlarges its top.
 | 2 | `fewer` | The radius grows and rests at 1.9 (walls −1, 7, 12), 1.95 (−1, 12) and 2 (−1). | "Larger disks leave a shorter arc, and fewer walls." |
 | 3 | `last` | `r = 2.13`. The inset opens, 12 times. The still. | "Now the arc is a sliver. One of these walls is left: floor −1, which stopped our walk." |
 | 4 | `none` | The inset goes to 40 times, and `r` to 2.141: the end of the arc passes the mark of floor −1. | "The disks grow a little more, and floor −1 is a wall no longer." |
-| 5 | `far` | The tower is lowered to the floors −240 to 240. | "The nearest walls are now the floors −234 and 143. Below the critical radius there are always more." |
-| 6 | `closed` | `r → R`: the arc closes to a point in the inset, and the two walls fade. | "At the critical radius the arc closes to a point. No floor is a wall." |
+| 5 | `far` | The tower is lowered to the floors −240 to 240. The two walls come in it, and their marks in the inset. | "The nearest walls are now the floors −234 and 143. Below the critical radius there are always more." |
+| 6 | `closed` | `r → R`: the arc closes to a point in the inset, and each of the two walls goes when the end of the arc passes its mark. | "At the critical radius the arc closes to a point. No floor is a wall." |
 | 7 | `flat` | The circle is unrolled to the line in the window. The lines slide by one and a half spacings and rest with one in the middle. | "Unroll the circle: the strip is exactly as wide as the spacing. However the lines slide, one of them is in the strip." |
 
 **Changed from the first storyboard, with the reason.** The inset is new: at `r = 2.13` the arc is five points long and lies under the mark of floor −1. Losing the

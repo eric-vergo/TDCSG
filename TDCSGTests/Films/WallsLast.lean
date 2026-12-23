@@ -21,6 +21,17 @@ open TDCSGFigures.Films.WallsLast TDCSGFigures.Examples
 
 #guard filmErrors WallsLast.films == []
 
+/-! ### Fast floating-point values -/
+
+/-- Whether the two floating-point values of a number differ by rounding alone. -/
+def agrees (x y : Num) : Bool :=
+  (instQuickNum.approx x - instApproxNum.approx y).abs < 1e-12
+
+#guard ((intsFrom (-60) 121).map (onCircle <| rollPlace ·) ++ [spot (-7 / 3) lastRadius,
+  spot (1 / 3 ^ 60) (-(3 ^ 40) / 7 ^ 23)]).all fun p => agrees p.1 p.1 && agrees p.2 p.2
+-- Altered: a number that is a millionth away.
+#guard !agrees root5 (root5 + num (1 / 10 ^ 6))
+
 /-! ### The line that rolls up -/
 
 /-- Whether two points of the picture are less than `10⁻⁶` apart in each direction. -/
@@ -133,6 +144,15 @@ def restRadii : List Rat := [9 / 5, 19 / 10, 39 / 20, 2, 213 / 100, 2141 / 1000]
 #guard depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 40 * (filmWidth * 10 / 46) < -7 / 2
 -- Altered: at the magnification 12 the mark would touch the arc.
 #guard -7 / 2 < depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 12 * (filmWidth * 10 / 46)
+
+-- The marks of the two far walls are in the arc at 2.141, and their bars are drawn whole. At the
+-- last radius both bars are gone. The marks are inside the inset.
+#guard nextPlaces.all fun s => nextShown (2141 / 1000) s == 1 && nextShown lastRadius s == 0 &&
+  Rat.abs (rolled 1 s).1.1 * 40 < (topMagnifier 40).radius
+-- Altered: floor `-1` would not be drawn as a far wall. At 2.1475 only the bar of `-234` is left.
+#guard nextShown (2141 / 1000) (lastPlace (-1)) == 0
+#guard nextPlaces.map (fun s => decide (nextShown (21475 / 10000) s > 0)) == [true, false]
+#guard wallsAmong (rat (21475 / 10000 * (21475 / 10000))) shortX 2 nextWalls == [-234]
 
 -- At the last radius the arc is a point.
 #guard Rat.abs (arcOf lastRadius) < 1 / 10 ^ 9 && arcOf lastRadius < 1 / 10 ^ 9
