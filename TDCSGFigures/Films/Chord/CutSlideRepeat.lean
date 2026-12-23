@@ -188,7 +188,7 @@ def jumps (lo hi : Nat) : Clip Num :=
 /-! ### The film -/
 
 /-- The frame of the film. -/
-def cutFrame : Frame := filmFrame (0, 0) (33 / 5) 371
+def cutFrame : Frame := filmFrame (0, 0) (33 / 5) 372
 
 /-- What stands on the stage. A later copy lies below the earlier ones, so that the pieces that have
 landed stay visible. -/

@@ -187,7 +187,8 @@ through `scripts/site_motion.py`, which replaces one measurement: the clock and 
 picture that plays are read in the same frame, and a reading counts only if the clock stayed inside
 the rest, so that a busy machine does not read a picture that has moved on
 (`scripts/test_site_motion.py` tests it, a misplaced picture included). Films are checked by
-`scripts/site_scenes.py`, in Chromium and in WebKit, on every page that shows one: at every step, at
+`scripts/site_scenes.py`, in Chromium on every page that shows one and in WebKit on those of the
+chapters: at every step, at
 the still and at the end the page's picture must be the one that Lean draws there without the
 animated file; the player's buttons and captions are used; without scripts, in print, with reduced
 motion and on a phone the page is looked at too; and planted defects must be noticed. The script adds the positions in the

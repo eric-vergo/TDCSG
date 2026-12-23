@@ -70,11 +70,39 @@ def movedPage (what old new : String) : String :=
     s!"<link rel=\"canonical\" href=\"{up}{new}/\"></head><body><p>This {what} is now " ++
     s!"<a href=\"{up}{new}/\">{new}</a>.</p></body></html>\n"
 
+/-- The selector with which Verso Blueprint's stylesheet asks, for many of its rules, whether a page
+has the side-by-side layout: whether anything in the page is this `meta` element. -/
+def layoutQuery : String :=
+  "html:has(meta[name=\"verso-blueprint-default-style\"][content=\"sbs\"])"
+
+/-- A selector for the same element, of the same weight, that needs no search: `html` is not a
+`meta` element. -/
+def layoutKnown : String :=
+  "html:not(meta[name=\"verso-blueprint-default-style\"][content=\"sbs\"])"
+
+/-- In every page under `dir` that has the side-by-side layout, `layoutQuery` becomes `layoutKnown`.
+One of the rules is a scope around the whole text; for it Chromium searches the page again for each
+element that it draws anew, and while a film plays, that is at every frame: a long page then shows a
+few frames in a second and hardly answers a click. The result is the number of pages changed. -/
+partial def settleLayout (dir : System.FilePath) : IO Nat := do
+  let mut n := 0
+  for entry in ← dir.readDir do
+    if ← entry.path.isDir then
+      n := n + (← settleLayout entry.path)
+    else if entry.path.extension == some "html" then
+      let text ← IO.FS.readFile entry.path
+      let parts := text.splitOn layoutQuery
+      let layout := "<meta name=\"verso-blueprint-default-style\" content=\"sbs\""
+      if parts.length > 1 && (text.splitOn layout).length > 1 then
+        IO.FS.writeFile entry.path (layoutKnown.intercalate parts)
+        n := n + 1
+  return n
+
 /-- Generate the site: the figures of `TDCSGFigures` through PILean (`PILeanVerso.withFigures`,
 with links to Lean declarations into the site itself and source links to the repository), and the
 checked blueprint, each figure with its source line folded (`TDCSGBlueprint.FigureSource`); then
-the pages of figures and chapters that moved (`movedFigures`,
-`movedChapters`). -/
+the selectors of the layout (`settleLayout`) and the pages of figures and chapters that moved
+(`movedFigures`, `movedChapters`). -/
 def main (args : List String) : IO UInt32 := do
   -- Draws the films side by side; the generator then finds their files (`SiteFilm.files`) drawn.
   let drawn ← TDCSGFigures.FilmFigures.siteFilms.mapM fun (_, film) =>
@@ -100,6 +128,9 @@ def main (args : List String) : IO UInt32 := do
           { links := #[{ label := "Source", href := "https://github.com/eric-vergo/TDCSG" }] })
   if code == 0 then
     let pages := PILeanVerso.outputDir args / "html-multi"
+    if (← settleLayout pages) == 0 then
+      throw <| IO.userError "no page has the layout selector of Verso Blueprint's stylesheet \
+        (`layoutQuery`): the pages would play their films slowly, or `settleLayout` is not needed"
     for (what, dir, moved) in
         [("figure", pages / "Figures", movedFigures), ("chapter", pages, movedChapters)] do
       for (old, new) in moved do

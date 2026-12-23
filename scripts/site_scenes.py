@@ -32,6 +32,7 @@ out the figures' own pages, which show the same files as the chapters with the s
 import base64
 import concurrent.futures
 import json
+import math
 import os
 import re
 import sys
@@ -67,7 +68,8 @@ ITEMS = "[id='{0}-motion'] .pilean-motion-key, " \
 # How many of the elements have a picture that shows and a caption that shows.
 LISTED = """items => { const shown = e => e.checkVisibility({visibilityProperty: true,
     opacityProperty: true}) && e.getBoundingClientRect().width > 2;
-  return items.filter(i => [...i.querySelectorAll('svg, img')].filter(shown).length === 1 &&
+  return items.filter(i => [...i.querySelectorAll('svg, img')].filter(e => shown(e) &&
+      !e.closest('.pilean-motion-key-caption')).length === 1 &&
     [...i.querySelectorAll('.pilean-motion-key-caption')].some(
       c => shown(c) && c.textContent.trim())).length; }"""
 
@@ -82,14 +84,69 @@ PLACE = """e => { const r = e.getBoundingClientRect(), y = r.top + window.scroll
     r.height]; }"""
 
 
+# PILean's state of a film, with one measure for each formula of a caption: the site cuts a formula at the
+# places where its line can break, and a root is a picture in the picture.
+scene_page_browser.STATE = scene_page_browser.STATE.replace(
+    ".bp_math_static svg", ".bp_math_static > svg:not(svg ~ svg)")
+assert "svg:not(svg ~ svg)" in scene_page_browser.STATE
+
+NEW_PAGE = site_browser.new_page
+
+
+def new_page(browser, **kw):
+    """A page as `site_browser.new_page` opens it. The chapter on the verification asks for a record
+    that only the published site has, so every page gets an empty one: the chapter then says that there
+    is none, without an error in the console."""
+    ctx, page = NEW_PAGE(browser, **kw)
+    ctx.route("**/verification.json",
+              lambda r: r.fulfill(body="{}", content_type="application/json"))
+    return ctx, page
+
+
+site_browser.new_page = new_page
+
+# Chromium moves parts of a playing film as finished images and smooths them where they lie at a
+# fraction of a pixel, which can change more pixels of small texts than `STRAY`. So a picture that
+# differs is compared again at `FINE` times the resolution, where it must agree. What is missing or
+# at another place differs at both.
+FINE = 2
+
+
 class SiteScenes(scene_page_browser.Scenes):
     """The scenes of a page of this site."""
 
     def differs(self, shot, name, theme, place=None):
         """How many pixels of `shot` are not those of the drawing `name`, shown as the page shows its
         picture: `place` is the element's tag, its left and top fractions of a pixel and its size;
-        without it, those of the moving picture of the film."""
-        tag, x, y, w, h = place or self.places[name.rsplit("-", 1)[0]]
+        without it, those of the moving picture of the film, which Chromium shows once more at `FINE`
+        times the resolution if they differ."""
+        film = name.rsplit("-", 1)[0]
+        off = self.differs_from(self.judge, shot, name, theme, place or self.places[film])
+        if place or 0 <= off <= scene_page_browser.STRAY or \
+                self.browser.browser_type.name != "chromium":
+            return off
+        page, live = self.lives[film]
+        size = page.viewport_size
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Emulation.setDeviceMetricsOverride", {**size, "deviceScaleFactor": FINE,
+                                                        "mobile": False})
+        page.wait_for_timeout(300)
+        box = live.evaluate("e => { const r = e.getBoundingClientRect(); return [r.left + scrollX, "
+                            "r.top + scrollY, r.width, r.height, devicePixelRatio]; }")
+        data = cdp.send("Page.captureScreenshot", {"captureBeyondViewport": False, "clip": {
+            "x": math.floor(box[0]), "y": math.floor(box[1] + 0.001), "width": math.ceil(box[2]),
+            "height": math.ceil(box[3]), "scale": 1}})["data"]
+        cdp.send("Emulation.setDeviceMetricsOverride", {**size, "deviceScaleFactor": 1,
+                                                        "mobile": False})
+        cdp.detach()
+        if self.fine is None:
+            self.fine = self.browser.new_page(viewport={"width": 1440, "height": 900},
+                                              device_scale_factor=FINE)
+        return self.differs_from(self.fine, base64.b64decode(data), name, theme, self.places[film])
+
+    def differs_from(self, judge, shot, name, theme, place):
+        """As `differs`, with the page `judge` for the drawing, whose resolution is that of `shot`."""
+        tag, x, y, w, h = place
         text = (Path(self.directory) / f"{name}-{theme}.svg").read_text(encoding="utf-8")
         style = f"position:absolute;display:block;left:{x}px;top:{y}px;width:{w}px;height:{h}px"
         if tag == "svg":
@@ -98,22 +155,25 @@ class SiteScenes(scene_page_browser.Scenes):
         else:
             data = base64.b64encode(text.encode()).decode()
             body = f'<img style="{style}" src="data:image/svg+xml;base64,{data}">'
-        self.judge.set_content(f'<body style="margin:0">{body}')
-        self.judge.evaluate("() => Promise.all([...document.images].map(i => i.decode()))")
-        size = self.judge.evaluate(
+        judge.set_content(f'<body style="margin:0">{body}')
+        judge.evaluate("() => Promise.all([...document.images].map(i => i.decode()))")
+        size = judge.evaluate(
             """async d => { const i = new Image(); i.src = 'data:image/png;base64,' + d;
               await i.decode(); return [i.width, i.height]; }""", base64.b64encode(shot).decode())
-        want = self.judge.screenshot(clip={"x": 0, "y": 0, "width": size[0], "height": size[1]})
-        return self.judge.evaluate(scene_page_browser.UNEXPLAINED, [
+        scale = judge.evaluate("() => devicePixelRatio")
+        want = judge.screenshot(clip={"x": 0, "y": 0, "width": size[0] / scale,
+                                      "height": size[1] / scale})
+        return judge.evaluate(scene_page_browser.UNEXPLAINED, [
             base64.b64encode(shot).decode(), base64.b64encode(want).decode()])
 
     def open(self, **kw):
         ctx, page = super().open(**kw)
-        self.places = {}
+        self.places, self.lives, self.fine = {}, {}, None
         for s in self.scenes:
             live = page.locator(f"[id='{self.prefixes[s['id']]}-motion'] svg.pilean-motion-live")
             live.evaluate(WHOLE)
             self.places[s["id"]] = live.evaluate(PLACE)
+            self.lives[s["id"]] = page, live
         # PILean's check starts a film a little before its end and looks after 900 ms whether it has
         # stopped. On a busy machine the clock of the page can take longer to get there.
         wait = page.wait_for_timeout

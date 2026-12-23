@@ -27,7 +27,7 @@ open TDCSGFigures.Films.Walls (startLabel middleLabel deadEnd failedPlaces rim)
 
 /-- The whole picture: the window and the ends of the four failed steps. -/
 def deadEndFrame : Scene.Frame :=
-  filmFrame (9 / 20, -27 / 100) (1357 / 400) 453
+  filmFrame (9 / 20, -27 / 100) (1357 / 400) 454
 
 /-- The inset at the center `e₀ - e₂`. -/
 def rimMagnifier : Magnifier :=

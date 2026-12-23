@@ -263,7 +263,7 @@ def walkClip (k : Nat) : Clip Num :=
         [s!"marks{k}", s!"place{k}", s!"ring{k}", s!"distance{k}"].map fadeIn) ])
 
 /-- The frame of the film. -/
-def nearFrame : Scene.Frame := filmFrame (97 / 100, 2 / 5) (43 / 10) 375
+def nearFrame : Scene.Frame := filmFrame (97 / 100, 2 / 5) (43 / 10) 376
 
 /-- **Near is not enough.** -/
 def nearIsNotEnough : Scene Num := withPoster (name := "row")

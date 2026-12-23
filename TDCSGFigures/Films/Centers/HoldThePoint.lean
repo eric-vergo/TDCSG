@@ -229,7 +229,7 @@ def upperNames : List String :=
 
 /-- The frame of the film. -/
 def holdFrame : Scene.Frame :=
-  filmFrame (111 / 100, 21 / 25) (864 / 175) 607
+  filmFrame (111 / 100, 21 / 25) (864 / 175) 608
 
 /-- **Hold the point, move the disks.** -/
 def holdThePoint : Scene Num := withPoster (name := "star")

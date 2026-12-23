@@ -65,19 +65,20 @@ def openingNew : List Nat := [0, 1, 2, 3, 5, 6, 7, 8]
 /-! ### The picture -/
 
 /-- The frame of the film. -/
-def placeFrame : Frame := filmFrame (0, -2 / 5) (33 / 5) 481
+def placeFrame : Frame := filmFrame (0, -2 / 5) (33 / 5) 482
 
-/-- A part of the places as one line of the width `d` points in the color of what is new: for each place
-a stroke with round ends, shorter than a tenth of a pixel, which looks like a dot. Its start is less
-than `2⁻¹⁵` from the place. With thousands of places in every picture, this saves the writer much of
-its time. -/
+/-- A part of the places as one region in the color of what is new: for each place a circle of the
+diameter `d` points. Its center is less than `2⁻¹⁵` from the place. The region is one shape of the
+file, which fades and is painted as a whole: a page cannot play thousands of shapes that fade each by
+itself. -/
 def cloud (zs : List Zeta5) (d : Rat) : Elem Num :=
-  draw (.segs (zs.flatMap fun z =>
+  let r := d / 2 * (placeFrame.aspect * placeFrame.height) / filmWidth
+  draw (.segs (zs.map fun z =>
       let p := place (.ofZeta z)
       let x := shortened p.1
       let y := shortened p.2
-      [.move (.pt (spot x y)), .line (.pt (spot (x + 1 / 1024) y))]))
-    |>.stroke (ink focusRole) |>.width d |>.cap .round
+      .circle (.pt (spot x y)) (.pt (spot (x + r) y))))
+    |>.paint (.flat (ink focusRole) true) |>.noStroke
 
 /-- The opacity of the picture in the last step, behind the line of the radii. -/
 def dimmed : Rat := 3 / 10
@@ -168,7 +169,7 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
         cloud zs (if s < 2 then 37 / 10 else 27 / 10) |>.named s!"cloud{k}") ++
       openingNew.map (fun i =>
         landing (openingPath.getD (i + 1) middle) |>.named s!"place{i}") ++
-      [ cloud (places (3 / 2)) (27 / 10) |>.stroke .ink |>.opacity dimmed |>.named "firstDots",
+      [ cloud (places (3 / 2)) (27 / 10) |>.paint (.flat .ink true) |>.opacity dimmed |>.named "firstDots",
         landing middle |>.named "place", traveler |>.named "walker",
         countWords 9 |>.named "count0" ] ++
       parts.zipIdx.map (fun ((_, _, _, n), k) => countWords n |>.named s!"count{k + 1}") ++

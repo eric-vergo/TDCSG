@@ -20,7 +20,7 @@ the dark one. The site blends its pictures with its page (`blueprint/book.css`),
 on cream paper, or on its dark twin, without an edge.
 
 **The size.** A film is `filmWidth` points wide, which is 520 pixels, and is scaled down as a whole on
-a smaller screen. Its height is a whole number of pixels (`filmFrame`). Its text is large enough to be
+a smaller screen. Its height is an even number of pixels (`filmFrame`). Its text is large enough to be
 read at 340 pixels. A picture has few words: what a step shows is said by its caption under the
 picture.
 
@@ -232,7 +232,9 @@ def filmWidth : Rat := 390
 
 /-- The frame of a film about `center` that is `width` units of its plane wide and `pixels` pixels
 high on the page. The height is a whole number of pixels because the page writes it as one: a still
-whose height had a fraction would move the text below it when its file loads. -/
+whose height had a fraction would move the text below it when its file loads. It is even because the
+moving picture places everything from its middle: at half a pixel, a browser that moves parts of the
+picture as finished images shows their texts blurred. -/
 def filmFrame (center : Rat × Rat) (width : Rat) (pixels : Nat) : Scene.Frame :=
   { center, height := width * pixels / 520, aspect := 520 / pixels }
 

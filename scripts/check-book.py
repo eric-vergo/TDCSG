@@ -45,7 +45,9 @@ CONTRAST = """() => {
 }"""
 
 # Formulas wider than the box around them that neither fit nor scroll.
+# Where a film plays, the list of its steps is there for screen readers only, one pixel wide.
 CUT_FORMULAS = """() => [...document.querySelectorAll('main .bp_math')].filter(m => {
+    if (m.closest('.pilean-motion-keys')?.getBoundingClientRect().width <= 2) return false
     const box = m.closest('p, li, td, th, .bp_content'); if (!box || !m.checkVisibility()) return false
     const inner = [...m.querySelectorAll('svg')].filter(s => !s.parentElement.closest('svg'))
     const right = Math.max(...inner.map(s => s.getBoundingClientRect().right))
