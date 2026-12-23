@@ -47,7 +47,7 @@ site identifies the ends of exactly its two edges among adjacent
 packets. It can also identify distant packets. See
 `Installed.collision_iff` and `Installed.adjacent_iff`.
 
-At $r=4$ the [six-packet test](../../scripts/SwitchTable.lean) uses
+At $r=4$ the [six-packet test](../../scripts/walls/SwitchTable.lean) uses
 switch order $012102$ and rows
 $000,100,110,111,101,001$. Losing coordinate two merges rows one and
 four as well as the wrap pair, with indices starting at zero. The

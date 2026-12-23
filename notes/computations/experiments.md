@@ -3,7 +3,7 @@
 Authors: Eric Vergo and Claude (Anthropic).
 
 Exploratory, data-driven work on GG_n(r). The aim is to find directions, not to prove anything.
-Labels, notation and the closed forms of r_c² follow [`overview.md`](overview.md).
+Labels, notation and the closed forms of r_c² follow [`overview.md`](../overview.md).
 
 **Every number in this note that comes from an orbit computation is preliminary.** The exploratory
 Python scripts behind them (not part of this repository) store points exactly, as integer vectors in
@@ -88,7 +88,7 @@ exact search is in [`large-n-table.md`](large-n-table.md).
 - It stays that size until a second threshold r₁(n). For n ≥ 44 it then jumps straight past 6·10⁴.
   **Contradicted by the exact engine:** at r = r₁ the orbit is finite for every n ≡ 4 (mod 8) up to
   100 except n = 84 (cap 2·10⁶ reached), and for n = 60 it has only 38 821 points. The count
-  n² − 3n + 1 and the threshold r₁ are confirmed exactly; see [`engine.md`](engine.md) (ii).
+  n² − 3n + 1 and the threshold r₁ are confirmed exactly; see [`engine.md`](../engine.md) (ii).
 - The point that triggers r₁ has a periodic coefficient pattern (1, −2, 2, 0, −2, 0, 2, …, 2, −1).
 - PSLQ on the 30-digit value of r₁² for n = 44 gives a relation that holds for **all** n = 20, …, 100
   in this class to 1e-30:
@@ -214,7 +214,7 @@ The orbit grows in big multiplicative jumps that recur with a fixed pattern. Sam
   at about 5·10⁵ zoom. The exact origin sweep to 10⁸ points finds one repeating pattern of three
   jump types, whose period matches the single Pisot unit θ⁻¹(1 + θ)³ in all three embeddings.
   Lean gives a group-wide upper bound below the extrapolated radius for that pattern.
-  [Origin sweep](rank-conjecture.md) · [Close-pair proof](seven-close-pair.md)
+  [Origin sweep](rank-conjecture.md) · [Close-pair proof](../order-seven/seven-close-pair.md)
 - **Aitken extrapolation** of same-type thresholds recovers the known r_c to about 1e-6 from runs of
   4–20 million points: n = 5 gives 2.1489621 against 2.1489611; n = 8 gives 1.7114167 against
   1.7114123. It also gives r_c(20) ≈ 1.100581–1.100583.

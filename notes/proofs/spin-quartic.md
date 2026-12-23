@@ -72,4 +72,4 @@ bounds.
 The public check imports `TDCSG` and checks the probe and theorem axiom
 sets. Further tests can instantiate the identities on the chiral encoder
 and relate the residual of the common-ratio equations to the score
-deficit. [Downstream Lean checks](../../scripts/SpinQuartic.lean)
+deficit. [Downstream Lean checks](../../scripts/walls/SpinQuartic.lean)

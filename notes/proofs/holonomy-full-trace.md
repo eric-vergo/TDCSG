@@ -80,7 +80,7 @@ In particular a tie always implies equal signs by `sign_eq`.
 For primitive $ζ$ of order five, **every good test at exponent 60**
 agrees on $ζ$ and $-ζ^2$. Their fourth powers separate and the trace
 half-difference fails integrality. This is a collision of individual
-projected digits. [Downstream checks](../../scripts/FullTrace.lean)
+projected digits. [Downstream checks](../../scripts/continuation/FullTrace.lean)
 also realize characters of orders 16 and 60 whose distinct inverses
 tie and whose squares differ, plus an opposite-sign comparison at level 11.
 
@@ -94,6 +94,6 @@ all inequivalent rows up to a level cap, allowing unrestricted orders.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Continuation
-LEAN_NUM_THREADS=2 lake env lean scripts/FullTrace.lean
-LEAN_NUM_THREADS=2 lake env lean scripts/OddTrace.lean
+LEAN_NUM_THREADS=2 lake env lean scripts/continuation/FullTrace.lean
+LEAN_NUM_THREADS=2 lake env lean scripts/continuation/OddTrace.lean
 ```

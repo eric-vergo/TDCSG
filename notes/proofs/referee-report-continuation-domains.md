@@ -117,7 +117,7 @@ critical, supercritical and analytic results and did not independently
 rebuild or replay the entire library.
 
 I compiled Ball and Field in an isolated directory, ran
-[the Lean runner](../../scripts/ContinuationExperiments.lean) and compared
+[the Lean runner](../../scripts/continuation/ContinuationExperiments.lean) and compared
 all 27 lines byte for byte with the [published table](continuation-experiments.md).
 The key combines endpoint and slope at a fixed seed. Updating a separate
 layer respects the length bound. A cheaper or equal earlier path dominates

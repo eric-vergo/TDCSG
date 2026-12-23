@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **All three results pass.** I checked the definitions and proofs, built the
-leaf targets and ran [eight independent tests](../../scripts/ModesReview.lean)
+leaf targets and ran [eight independent tests](../../scripts/reviews/ModesReview.lean)
 through `import TDCSG` before reading the author scripts and guides.
 The axiom checks found at most `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -54,13 +54,13 @@ q/14400\le e<L(q)<9q/50,
 $$
 With priors $9/25,16/25$ and inner product $-3i/5$,
 `imaginary_overlap` gives $9/10^6\le e<L(81/625)$.
-[`strict_rate`](../../scripts/Resolution.lean) correctly passes to the
+[`strict_rate`](../../scripts/continuation/Resolution.lean) correctly passes to the
 infimum using a lower bound and a feasible two-mode code.
 [`singleMode_optimal`](../../TDCSG/Physics/MarkerTilt.lean) fixes the
 measurement and decoder and varies one real unit pair. The second strict
-gain uses $0<q<1$. The [author controls](../../scripts/MarkerTilt.lean)
+gain uses $0<q<1$. The [author controls](../../scripts/physics/MarkerTilt.lean)
 check both endpoints and a middle row where the tail argument fails.
-[`FixedOptimum`](../../scripts/MarkerRate.lean) is a proposed joint-decoder
+[`FixedOptimum`](../../scripts/physics/MarkerRate.lean) is a proposed joint-decoder
 test for a fixed encoder. The sharp coefficient over all isometries
 remains open.
 
@@ -70,7 +70,7 @@ remains open.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.SingleRepeat TDCSG.Physics.MarkerRate TDCSG.Physics.MarkerTilt
 for f in TDCSG/Physics/{SingleRepeat,MarkerRate,MarkerTilt}*.lean \
-    scripts/{ModesReview,SingleRepeat,MarkerRate,MarkerTilt,Resolution}.lean; do
+    scripts/*/{ModesReview,SingleRepeat,MarkerRate,MarkerTilt,Resolution}.lean; do
   lake env lean -DwarningAsError=true "$f" || exit 1
 done
 ```

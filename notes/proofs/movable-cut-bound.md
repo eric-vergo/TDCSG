@@ -54,6 +54,6 @@ four sites of the orbit are omitted, leaving at most 67 for the 68
 labels. Width eighteen and above already fail by site count.
 [Affine cut count](../../TDCSG/Tensor/MovableCutBound.lean)
 
-The [downstream tests](../../scripts/MovableCutBound.lean) check
+The [downstream tests](../../scripts/tensor/MovableCutBound.lean) check
 site supply and menu failure at seventeen, and instantiate the
 separation theorem with strict witnesses at thirteen.

@@ -7,7 +7,7 @@ import Init
 /-!
 # Exact cycle search at the radius-two crossover
 
-Run with `lake env lean --run scripts/EdgeCrossover.lean`. A common shift gives
+Run with `lake env lean --run scripts/walls/EdgeCrossover.lean`. A common shift gives
 one representative for each relative phase modulo the gcd of the two periods.
 The search records the tick containing the first unaffordable disagreement.
 -/

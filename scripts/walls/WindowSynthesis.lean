@@ -7,7 +7,7 @@ import TDCSG
 /-!
 # Checks on strict transport and fivefold chart comparisons
 
-Run with `lake env lean scripts/WindowSynthesis.lean`.
+Run with `lake env lean scripts/walls/WindowSynthesis.lean`.
 -/
 
 open Filter Set Topology Metric TDCSG TDCSG.CriticalRadius TDCSG.Five TDCSG.Five.Label

@@ -72,6 +72,6 @@ returning schedule length for actual finite crops. A selection rule for
 Penrose incidences from the identified sites remains open.
 [Placed-edge construction](../../TDCSG/Walls/PricedEdge.lean)
 
-The [downstream script](../../scripts/SwapTranscript.lean) checks the order-two
+The [downstream script](../../scripts/walls/SwapTranscript.lean) checks the order-two
 tangent-disk control, a route with an idle turn, the prescribed pair of probes,
 and a returning experiment for $0$ and $\zeta-1$.

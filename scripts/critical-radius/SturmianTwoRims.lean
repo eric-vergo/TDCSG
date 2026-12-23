@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.SturmianTwoRimsMixed
 /-!
 # Testing the two-contact construction
 
-Run `lake env lean scripts/SturmianTwoRims.lean`.
+Run `lake env lean scripts/critical-radius/SturmianTwoRims.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian TDCSG.Continuation

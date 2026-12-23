@@ -7,7 +7,7 @@ import TDCSG.Smoothing.SlowResonance
 /-!
 # Exact phase sweeps, clearance checks and paired plate for the slow resonance
 
-Run with `lake env lean --run scripts/SlowResonance.lean [--check]`.
+Run with `lake env lean --run scripts/smoothing/SlowResonance.lean [--check]`.
 -/
 
 open TDCSG.Smoothing.SlowResonance TDCSG.Walls.PulseCutoff TDCSG.Walls.EdgeCrossover

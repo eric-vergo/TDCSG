@@ -273,6 +273,6 @@ number of cosets is $\Omega(\varphi(n))$. The constant subtraction
 is absorbed since $\varphi(n)\ge\sqrt{n/2}$ by the prime-power
 formula. Lean proves the coset rank bound given the progression
 of observed directions.
-[Switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean) ·
+[Switch walks](../../TDCSG/CriticalRadius/SwitchWalk.lean) ·
 [Proper integer heights](strip-persistence.md) ·
-[Lean direction rank bound](../TDCSG/CriticalRadius/DirectionRank.lean)
+[Lean direction rank bound](../../TDCSG/CriticalRadius/DirectionRank.lean)

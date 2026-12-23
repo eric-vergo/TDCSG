@@ -234,9 +234,9 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG TDCSG.Smoothing.OuterEntryCheck \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/SpinMask.lean
-caffeinate -i lake env lean scripts/StrideMellin.lean
-caffeinate -i lake env lean --run scripts/OuterEntry.lean
+caffeinate -i lake env lean --run scripts/physics/SpinMask.lean
+caffeinate -i lake env lean scripts/continuation/StrideMellin.lean
+caffeinate -i lake env lean --run scripts/smoothing/OuterEntry.lean
 ~~~
 
 The library, all 23 example modules and the extra check module

@@ -109,10 +109,10 @@ in this analysis.
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
-  -DwarningAsError=true scripts/GoldenBell.lean
+  -DwarningAsError=true scripts/tiling/GoldenBell.lean
 ```
 
-The [downstream script](../../scripts/GoldenBell.lean) imports the
+The [downstream script](../../scripts/tiling/GoldenBell.lean) imports the
 public tiling umbrella. It checks $m=6,n=132$, a longer register
 with the last affected and first blind sites, a converse with a
 one-label environment, a degenerate cut at $m=1$, and an

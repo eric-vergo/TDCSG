@@ -182,7 +182,7 @@ subsets possible.
 
 ## Lean verification
 
-The targeted and aggregate builds and `scripts/GoldenCrop.lean` passed.
+The targeted and aggregate builds and `scripts/walls/GoldenCrop.lean` passed.
 `lake test` passed all 4,654 self-tests and checked 16 PILean animations.
 Fresh examples importing only `TDCSG` derived the first-radius lower bound
 at $(3,4)$ with an arbitrary countable circle list, used the closure hypothesis

@@ -69,7 +69,7 @@ These finitely many new components cover $C\setminus F$, so one
 is infinite. See `exists_unlimited_after_finite` and the full-orbit
 specialization `exists_unlimited_of_finite`.
 
-The [public checks](../../scripts/WallCapacity.lean) exhibit both sides
+The [public checks](../../scripts/walls/WallCapacity.lean) exhibit both sides
 at order five. In `critical_neighbor`, remove zero from its own
 infinite orbit at $r=\operatorname{criticalRadius}(5)$. A single
 signed step from zero identifies a surviving anchor for all dimensions.

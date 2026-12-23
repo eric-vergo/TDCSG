@@ -367,7 +367,7 @@ grouped by type, are:
   fundamental unit and e = 1, …, 6 (checked exactly for every pair). The convergence of the ratios is
   asymptotic.
 
-These agree with the preliminary F3 in [`experiments.md`](experiments.md) to the digits quoted
+These agree with the preliminary F3 in [`experiments.md`](computations/experiments.md) to the digits quoted
 there (4.167, 4.220, 4.233 for n = 5; 2.410, 2.412 for n = 8; 3.690, 3.721 for n = 12), and extend
 each sequence by one or two periods.
 
@@ -425,16 +425,16 @@ r² = g² + 7.936·10⁻⁵ and an orbit of at least 8·10⁷ at r² = g² + 7.9
 table's r_c(33) is a true critical radius, remains open; the exact data now show that very large
 orbits appear within about 4·10⁻⁵ of g for n = 33, from points other than the origin.
 A random search finds points whose orbits reach the cap within 4.5·10⁻⁷ of g
-([`large-n-table.md`](large-n-table.md)).
+([`large-n-table.md`](computations/large-n-table.md)).
 
 ### (iv) Group computations and deep sweeps
 
 - The order of GG_n(r) across (r_A, r_c), its change at r_A and at g(5), and the events found by
-  `walk`: [`gap-structure.md`](gap-structure.md).
+  `walk`: [`gap-structure.md`](computations/gap-structure.md).
 - Threshold sequences to 10⁸ points for n = 7 (origin), 9, 11, 13 (origin and generic seeds), with
-  conjugate spreads and the unit analysis: [`rank-conjecture.md`](rank-conjecture.md).
+  conjugate spreads and the unit analysis: [`rank-conjecture.md`](computations/rank-conjecture.md).
 - Scans of about 8 000 starting points for n = 33 at and just above g, and the comparison with
-  n = 31, 35, 40, 41, 80, 81: [`large-n-table.md`](large-n-table.md).
+  n = 31, 35, 40, 41, 80, 81: [`large-n-table.md`](computations/large-n-table.md).
 
 ### Agreement with the preliminary numbers
 

@@ -52,7 +52,7 @@ In order $00,10,11,01$ the uniform weights work. Every irrational slope
 within $1/32$ of $1/2$ realizes that order. At $1/2$ itself, every word
 alternates. Two phases agreeing at one tap agree at all taps, precluding
 even the unordered square.
-[Downstream checks](../../scripts/ArcTest.lean) · `order_matters` ·
+[Downstream checks](../../scripts/tiling/ArcTest.lean) · `order_matters` ·
 `square` · `half_fails`
 
 ## Why the weights and the order are necessary
@@ -134,7 +134,7 @@ The same rows have a stable cut realization and six distinct surviving
 sensor sites after any allowed exclusion. Losing $A_0$ after installation
 hides the first switch throughout the two packets. For the tensor term
 indexed by the starting word the corresponding cuts have ranks one
-and four. [Checks](../../scripts/ArcTest.lean) · `physical_failure` · `hidden_rank`
+and four. [Checks](../../scripts/tiling/ArcTest.lean) · `physical_failure` · `hidden_rank`
 
 ## Limits and next tests
 

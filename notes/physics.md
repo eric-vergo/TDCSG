@@ -65,7 +65,7 @@ integers.
 [Review of the spin, clock and signed detector results](proofs/referee-report-signed-clock.md) ·
 [Exact error in the nine-row cell](proofs/physics-reflection-cost.md) ·
 [Registering the observations and counting the moves](proofs/registered-synthesis.md) ·
-[Questions and proposed tests](physics-directions.md) ·
+[Questions and proposed tests](planning/physics-directions.md) ·
 [Lean modules](../TDCSG/Physics)
 
 ## 1. Three different senses of quasicrystalline order
@@ -354,7 +354,7 @@ $$
 At this upper bound one orbit closure contains a ball of infinite-orbit
 seeds. At the unknown critical radius, a scaled right turn on a whole
 model disk of radius at least this bound would transport a
-[dense coset walk](dense-coset-walks.md) and force algebraicity.
+[dense coset walk](critical-radius/dense-coset-walks.md) and force algebraicity.
 There is no passage to that endpoint by rounding the bound.
 
 The [same pair of words](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
@@ -373,7 +373,7 @@ If we allow the endpoint to approach zero, every fourteenth root
 of unity occurs as a fixed spin along a sequence of returns.
 Both statements persist at larger radii.
 
-The [strict endpoint test](../scripts/StrictReturnEndpoint.lean)
+The [strict endpoint test](../scripts/continuation/StrictReturnEndpoint.lean)
 also allows a finite-precision experiment below $B$. For each
 $\varepsilon>0$ there is one $t\in(1,B)$ such that at every
 $r\ge t$ all fourteen phases occur at nonzero endpoints within
@@ -383,7 +383,7 @@ This result gives no single smaller radius with an infinite orbit.
 There is also a limit to what finite symbolic data can tell us.
 Fix any slope $0\le t<1$, a finite list of starting phases and a
 prefix length. At $1.6235761558844$, a [single larger irrational
-slope](../scripts/RotationCentres.lean) realized at zero matches
+slope](../scripts/critical-radius/RotationCentres.lean) realized at zero matches
 all those prefixes simultaneously. This applies even to the golden
 slope, for which no single pair of words at seven works for
 all phases and all times.
@@ -391,7 +391,7 @@ all phases and all times.
 What extra information would decide the slope? The first bit
 at phase $1-b$, with $0<b<1$, tells us whether $b\le t$.
 Allow all phases and this first bit already determines $t$.
-Alternatively, reveal the [two executing words](../scripts/RotationCentresReview.lean)
+Alternatively, reveal the [two executing words](../scripts/reviews/RotationCentresReview.lean)
 for a full irrational track. Their global translations are
 $v_0=td$ and $v_1=(t-1)d$ with $d\ne0$, so $t=v_0/(v_0-v_1)$.
 This works even if the radius, starting phase and base point
@@ -828,7 +828,7 @@ the first two switches of the second pass. All even rows still
 support the same qutrit. For any seed in the closed disk union at the fivefold necklace
 radius, there is a stable placement in its orbit on which six
 predetermined measurements are necessary to distinguish all 64 terms. The [explicit adaptive
-policy](../scripts/AdaptiveProfile.lean) does so in five. Here the
+policy](../scripts/tensor/AdaptiveProfile.lean) does so in five. Here the
 data are ranks of a single hidden term in a known placement. The
 policy has no access to the amplitudes of an encoded quantum state.
 
@@ -934,7 +934,7 @@ surviving component on those orbits carries unbounded dimension.
 Yet in a prescribed infinite orbit one may subsequently choose
 **any finite dimension** and find a component that supports it.
 For a central crop of radius $0<\rho\le r-R$, even the sharp
-clearance interval from §3.10 is preserved. The [joint test](../scripts/PrecisionSynthesis.lean)
+clearance interval from §3.10 is preserved. The [joint test](../scripts/walls/PrecisionSynthesis.lean)
 locates a second placement in that same component for which
 $m$ adaptive rank queries are necessary and sufficient, and the
 same ordered table has minimum tap span $2m-2$ at slope
@@ -1008,7 +1008,7 @@ two. This periodic control depends on $m$ and can use different
 starting times. For $m\ge2$, no periodic mechanical word with a
 shorter period realizes the full table at equally spaced taps.
 Here each bit records whether a step crosses an integer. For
-[unrestricted binary sequences](../scripts/PatternReview.lean),
+[unrestricted binary sequences](../scripts/reviews/PatternReview.lean),
 repeating $m$ zeros followed by $m$ ones already attains the counting
 bound $2m$. With four taps the respective minimum periods are nine
 and eight. The figure uses period thirteen to match even the
@@ -1043,7 +1043,7 @@ block and every block has a survivor. For example, at five sites
 the blocks are $\{0,1\}$ and $\{2,3,4\}$. Losing sites 2 and 4
 is correctable, while losing sites 0 and 2 at the same separation
 is fatal. For adjacent pairs, 2 and 3 are correctable while 0 and 1
-are fatal. These [tests](../scripts/PatternCapacity.lean) use the
+are fatal. These [tests](../scripts/tiling/PatternCapacity.lean) use the
 column order of $B$. Transferring a claim about physical adjacency
 requires the actual geometry of those sites.
 
@@ -1059,7 +1059,7 @@ occur together. A change of logical basis can change the signs and
 entries measured by either test. It leaves the correctable sets fixed.
 
 Five sites permit more freedom. Besides the four-row construction,
-[a six-row code](../scripts/PatternRigidity.lean) occupies classes
+[a six-row code](../scripts/tiling/PatternRigidity.lean) occupies classes
 $0,1,3$. Its first two classes share one logical direction and a
 negative sign cancels the two contributions at their common switch.
 The other class carries the second direction.
@@ -1420,7 +1420,7 @@ inputs would require a further argument.
 
 [Two cuts in Lean](../TDCSG/Physics/JointTail.lean) ·
 [Common purification](../TDCSG/Physics/JointTailPurify.lean) ·
-[Finite examples](../scripts/JointTail.lean)
+[Finite examples](../scripts/physics/JointTail.lean)
 
 ## 5. Which boundary registers recover a subspace?
 
@@ -1756,7 +1756,7 @@ are general. The [27-row model](../TDCSG/Physics/PairedLossExamples.lean)
 has sharp dimension nine in Lean. The [application to the full crop](proofs/physics-paired-loss.md)
 also uses
 [finite checks](proofs/walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing)
-and the [reflection replay](../scripts/PairedLoss.lean).
+and the [reflection replay](../scripts/physics/PairedLoss.lean).
 
 
 ### 5.12. How few outputs need to change?
@@ -1773,7 +1773,7 @@ amplitude $1/2$. This gives two more columns. With the exchange,
 the two $11$ rows instead serve a single column. The
 [sharp comparison](proofs/physics-single-swap.md) in Lean allows
 any normalized pair of nonzero route amplitudes on the 27 rows.
-The [full replay](../scripts/SingleSwap.lean) checks exactly two
+The [full replay](../scripts/physics/SingleSwap.lean) checks exactly two
 changed minus outputs out of 1,069 and both pruning certificates.
 The estimates on approximate recovery in the guide are written
 arguments.
@@ -1809,7 +1809,7 @@ inner products in each recovery equation. Any nonzero factor can be
 cancelled, however small. For orthogonal markers that equation drops
 out. Lean checks a two-row example where the maximum increases from
 one to two. On the reflected 27 rows the maximum increases from
-nine to ten with [two basis states](../scripts/OrbitFlagsReview.lean).
+nine to ten with [two basis states](../scripts/reviews/OrbitFlagsReview.lean).
 The receiver can undo the swap on just one route. For general
 orthogonal markers a [written argument](proofs/physics-orbit-attainment.md#orthogonal-endpoint-written-proof)
 counts individual diagonal rows in place of orbits.
@@ -1841,12 +1841,12 @@ This beats $9q/50$ for every positive $q$. Testing for the more
 probable marker gives $q=p_*h^2$. For $0<q<1$ we can do strictly
 better again by changing the sector amplitudes of the sum of the two
 modes. For equally likely routes and marker inner product $3i/5$, a
-[tilted measurement](../scripts/MarkerRate.lean) cuts the original
+[tilted measurement](../scripts/physics/MarkerRate.lean) cuts the original
 error from $81/2500$ to $9/500$. At that same measurement the
-[two adjustments](../scripts/MarkerTilt.lean) bring it below
+[two adjustments](../scripts/physics/MarkerTilt.lean) bring it below
 $9(1-\sqrt{41/50})/50$. The best leading coefficient as $h$ tends
 to zero remains open. For $q=p_*h^2>0$ the
-[combined bound](../scripts/Resolution.lean) gives
+[combined bound](../scripts/continuation/Resolution.lean) gives
 $q/14400\le\inf\delta<L(q)$. An [independent check](proofs/referee-report-modes.md)
 constructs an achievable error in this interval, including a test
 with unequal route probabilities and imaginary marker overlap.
@@ -1868,7 +1868,7 @@ over that family and all complete finite joint decoders. Allowing
 both modes improves it strictly whenever both routes occur and the
 overlap is positive. For each fixed pair of real amplitude pairs the
 best decoder can compensate the signs, so the four absolute values
-suffice for the [score](../scripts/MarkerOptimum.lean).
+suffice for the [score](../scripts/physics/MarkerOptimum.lean).
 
 The [optimal two-mode code](proofs/physics-mode-control.md) is
 determined up to the signs of these four amplitudes. Set
@@ -1883,7 +1883,7 @@ the distance to the maximizing pair by a factor of at most
 $(K-1)^{-2}$. The [finite-step certificate](../TDCSG/Physics/ModeControlIteration.lean)
 therefore controls the precision before taking a limit. With
 equal priors and marker overlap $3/5$ in absolute value, the
-[certified minimum](../scripts/ModeControl.lean) is between
+[certified minimum](../scripts/physics/ModeControl.lean) is between
 $0.016958223116560597$ and $0.016958223116560598$.
 
 Write $e$ for this loss at general priors and $s=p_0p_1h^2$.
@@ -1936,7 +1936,7 @@ the [swapped windows](../TDCSG/Physics/DiffuseWindowPair.lean)
 at radii $r<s$, and write $A_u$ for the area of $K_u$. The origin
 is occupied with probability $A_r/(A_r+A_s)$ for every logical
 state. For logical basis states, once the origin is occupied, the
-sector identifies the input letter exactly. The [joint test](../scripts/DiffuseWindow.lean)
+sector identifies the input letter exactly. The [joint test](../scripts/physics/DiffuseWindow.lean)
 therefore distinguishes states that neither separate reading can
 distinguish.
 
@@ -1972,7 +1972,7 @@ The basis and the hit rate matter. At two fixed radii, a code can
 correct every single-site bit and make every joint hit arbitrarily
 unlikely, uniformly over inputs and pairs. A different basis can even
 give identical joint probabilities at every pair.
-[Confidence controls](../scripts/LensProjector.lean)
+[Confidence controls](../scripts/physics/LensProjector.lean)
 
 The [quantum decoder](proofs/physics-site-decoder.md) restores the
 logical state after the environment copies one site bit, with the
@@ -1983,10 +1983,10 @@ the first sector defeats recovery. In counting space, every encoded
 qubit on distinct translated patterns has a site where deletion is
 uncorrectable, even when the receiver gets the full remaining pattern.
 For area measure, fix a radius and leave holes of arbitrarily large
-radius in the erased set. A [measurable inverse](../scripts/SiteDecoder.lean)
+radius in the erased set. A [measurable inverse](../scripts/physics/SiteDecoder.lean)
 recovers the physical offset from the surviving aligned row. Give
 the rows the measure obtained by mapping planar area onto them.
-[Pullback](../scripts/SiteWindowReview.lean) is then a unitary from
+[Pullback](../scripts/reviews/SiteWindowReview.lean) is then a unitary from
 the resulting $L^2$ space onto the original sector. In contrast, a
 classical observer who reads that whole row can identify a basis
 letter exactly. Tracing away independent spatial registers would
@@ -2008,13 +2008,13 @@ the resulting $md$ coordinates. The sites identify the coordinate
 and the rule keeps its first index $a$. The resulting logical effects
 are exactly $M_a$, including their off-diagonal matrix entries.
 Each individual site and the sector register separately remain
-private. The [qubit example](../scripts/ObservationMenu.lean) checks
+private. The [qubit example](../scripts/physics/ObservationMenu.lean) checks
 a pair of noncommuting effects and an imaginary off-diagonal
 entry. The input map is part of the encoder. Its dependence on the
 measurement matters when comparing experiments on one fixed state.
 
 **Which two measurements can share one encoder?** The exact condition
-is [joint measurability](../scripts/WindowReadoutReview.lean).
+is [joint measurability](../scripts/reviews/WindowReadoutReview.lean).
 There must be positive operators $J_{ab}$ summing to the identity
 whose row sums give the first measurement and column sums the second.
 Indeed, an observer can read both site lists together, so the two
@@ -2370,7 +2370,7 @@ make this spin action agree with the empty word.
 
 In this example we can transfer the [smooth square calculation](proofs/smoothing-square-lift.md).
 Send a smooth site $z$ to $2\overline z-1$. For any choice of smooth
-orientations the [full correspondence](../scripts/FramesCostReview.lean)
+orientations the [full correspondence](../scripts/reviews/FramesCostReview.lean)
 identifies the sets of realizable actions on the six sites. A smooth
 phase $s$ corresponds to the two diagonal entries $\overline s,s$ in
 the sharp affine frames. Restricting to the second entry gives the
@@ -2445,7 +2445,7 @@ A finite search finds 22 first attained at ten turns, 32 at twelve and
 seven at fourteen. It also checks all 5,040 position permutations.
 Among the 32 targets where shortest routes cover every sign pattern
 but none does so alone, all 32 require three distinct families.
-The two searches use [executable Lean](../scripts/SpinWordsReview.lean).
+The two searches use [executable Lean](../scripts/reviews/SpinWordsReview.lean).
 
 The [general test](../TDCSG/Physics/LiftSpanBasic.lean) asks which
 binary colourings have even sum on every set of inputs active at
@@ -2476,10 +2476,10 @@ exclude even a more economical menu of previously unlisted words.
 For a reflection on the first of two regular polygons of orders
 $2m,2m+2$, with even $m\ge2$, the same proof note gives written
 lower and upper bounds matching at $\binom{2m+1}{m}$ routes of
-$6m-1$ blocks. [Executable tests](../scripts/RouteSpectrum.lean)
+$6m-1$ blocks. [Executable tests](../scripts/physics/RouteSpectrum.lean)
 verify all the displayed choices for $m=2,4,6$. The
 [independent review](proofs/referee-report-route-spectrum.md)
-also tests $m=8$. The [nine-site search](../scripts/RouteReview.lean)
+also tests $m=8$. The [nine-site search](../scripts/reviews/RouteReview.lean)
 finds 45 normalized shortest spellings. In 20 of them, two distinct
 inputs on the right cycle reach the joint after right turns,
 excluding the input that started at the joint. The general
@@ -2618,7 +2618,7 @@ to primitive cycles. Dividing away the known elementary factors
 recovers the same continued scalar series from both bases. A signed
 modulus-three readout gives an off-line zero, and the operator kernel
 test depends on the sequence norm. The [written proof and controls](proofs/physics-orbit-determinants.md)
-and [exact finite experiment](../scripts/OrbitDeterminants.lean)
+and [exact finite experiment](../scripts/physics/OrbitDeterminants.lean)
 address different parts of that construction.
 
 ### 7.5. Which phase readings give one Dirichlet L-function?
@@ -2999,7 +2999,7 @@ separates them at every $R>1$. The first law also belongs to
 the [signed interpolation](proofs/holonomy-spin-germ.md) at
 $t=-5/2$ and gain $1/10$. The opposite time gives its reflection.
 [Pentagon proof](proofs/physics-blind-spectrum.md) ·
-[Joint Lean check](../scripts/SpinMeasurement.lean) ·
+[Joint Lean check](../scripts/continuation/SpinMeasurement.lean) ·
 [Independent review](proofs/referee-report-spin-blind-mark.md)
 
 ### 7.13. How much of a prime polygon can a single eigenvalue reveal?
@@ -3023,7 +3023,7 @@ test needs exact data. For a planar competitor the bounds and
 hypotheses change.
 
 [Classification and sampling](proofs/physics-prime-tensor.md) ·
-[Exact finite cases](../scripts/PrimeTensor.lean) ·
+[Exact finite cases](../scripts/physics/PrimeTensor.lean) ·
 [Independent review](proofs/referee-report-prime-clock-spectrum.md)
 
 ### 7.14. Arithmetic from one disk flag
@@ -3170,7 +3170,7 @@ powers. In the second, two seventeenth powers sum to a square.
 exclude both under the primitivity and nontriviality conditions
 proved here. Thus seventeen entries distinguish the reference
 from every different **unordered** zero-total rational triple.
-[Permuting the reference](../scripts/FibreCubicReview.lean) leaves
+[Permuting the reference](../scripts/reviews/FibreCubicReview.lean) leaves
 all these gaps unchanged. Lean proves the equivalence unconditionally
 and the separation result assuming the two exponent-seventeen cases
 of their theorem.
@@ -3211,7 +3211,7 @@ and the query cost for mixed entries remain open.
    channels, fermionic Hamiltonian, spectral comparisons with zeta and
    prime-sum boundaries are written arguments here or in the linked
    notes. External papers supply comparisons and stated inputs. The
-   [research questions](physics-directions.md) identify the remaining
+   [research questions](planning/physics-directions.md) identify the remaining
    obstacles, especially at order seven.
 4. **Tangency.** Run the standalone Lean experiment in the
    [plate 12 instructions](figures/physics/README.md#12-the-winding-triangle-at-tangency).

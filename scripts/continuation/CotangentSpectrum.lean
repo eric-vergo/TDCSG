@@ -7,7 +7,7 @@ import TDCSG.Continuation.CotangentSpectrumEquation
 /-!
 # Downstream checks of the paired spin spectrum
 
-Run `lake env lean scripts/CotangentSpectrum.lean` after building the imported module.
+Run `lake env lean scripts/continuation/CotangentSpectrum.lean` after building the imported module.
 -/
 
 open Complex Filter Finset TDCSG.Continuation.CotangentSpectrum

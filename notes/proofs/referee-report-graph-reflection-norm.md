@@ -117,9 +117,9 @@ formalization, especially the normalization after merging two vertices.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG
-lake env lean scripts/TorsionGraph.lean
-lake env lean scripts/ReflectionCost.lean
-lake env lean scripts/ReadingNorm.lean
+lake env lean scripts/physics/TorsionGraph.lean
+lake env lean scripts/physics/ReflectionCost.lean
+lake env lean scripts/continuation/ReadingNorm.lean
 ```
 
 The build and all three scripts succeeded. My 20 public axiom checks

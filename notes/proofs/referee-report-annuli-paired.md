@@ -79,11 +79,11 @@ observed reflection on the nine-row cell.
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/MarkerAnnuli.lean
+lake env lean --run scripts/walls/MarkerAnnuli.lean
 for arg in --training --ports --targets --prune; do
-  lake env lean --run scripts/MarkerAnnuli.lean "$arg"
+  lake env lean --run scripts/walls/MarkerAnnuli.lean "$arg"
 done
-lake env lean --run scripts/MarkerAnnuli.lean --rows 151 181 13 16
-lake env lean --run scripts/PairedLoss.lean
-lake env lean --run scripts/ObservationPlate.lean --check
+lake env lean --run scripts/walls/MarkerAnnuli.lean --rows 151 181 13 16
+lake env lean --run scripts/physics/PairedLoss.lean
+lake env lean --run scripts/plates/ObservationPlate.lean --check
 ```

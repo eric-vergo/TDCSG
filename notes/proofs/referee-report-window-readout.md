@@ -64,7 +64,7 @@ when it hits, and either basis letter can miss.
 ## Fresh controls through the public import
 
 All declarations below are in `TDCSG.WindowReadoutReview`.
-[Lean script](../../scripts/WindowReadoutReview.lean)
+[Lean script](../../scripts/reviews/WindowReadoutReview.lean)
 
 - `joint_measurement` concatenates menus from the same encoder
   and erasure. Compressing the simultaneous event gives positive
@@ -111,13 +111,13 @@ A checkout with current imports can reproduce the downstream checks.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
 for script in OrbitRow ObservationMenu AdaptiveReadout TwoSites WindowReadoutReview; do
-  caffeinate -i lake env lean "scripts/$script.lean"
+  caffeinate -i lake env lean scripts/*/"$script.lean"
 done
-caffeinate -i lake env lean --run scripts/WindowPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/WindowPlate.lean --check
 ```
 
 The [physics overview](../physics.md), [walls overview](../walls.md)
-and [routing guide](../research-agents.md) preserve the distinction
+and [routing guide](../planning/research-agents.md) preserve the distinction
 between erasing access to coordinates, coherently copying a flag,
 and reading a finite measurement. When describing the distant
 construction, the conclusive event is the double hit.

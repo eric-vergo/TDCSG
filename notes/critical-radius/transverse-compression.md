@@ -15,8 +15,8 @@ planar cover. It may choose a new phase and a new walk, and the new subgroup
 can be nondense. With joint density and positive auxiliary dimension, the
 original walk meets every coset of every planar proper-height subgroup in
 only finitely many distinct centres.
-[Lean compression](../TDCSG/CriticalRadius/TransverseCompression.lean) ·
-[Lean threshold equivalence](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean) ·
+[Lean compression](../../TDCSG/CriticalRadius/TransverseCompression.lean) ·
+[Lean threshold equivalence](../../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean) ·
 [Finite intersections](strip-persistence.md#finite-intersections-with-proper-height-cosets)
 
 ## A common set of sources
@@ -78,8 +78,8 @@ have source sets contained in $S$ for target $L$. Increasing the target
 can only remove sources. By the minimum, both operations preserve $S$
 as long as the phase stays in some $W$-ball of radius $2\varepsilon>0$
 about $q$. This proves the common-source property used below.
-[Lean source stability and last entrance](../TDCSG/CriticalRadius/Strip.lean) ·
-[Lean finite source bridges](../TDCSG/CriticalRadius/SourceBridges.lean)
+[Lean source stability and last entrance](../../TDCSG/CriticalRadius/Strip.lean) ·
+[Lean finite source bridges](../../TDCSG/CriticalRadius/SourceBridges.lean)
 
 ## Paths for small shifts
 
@@ -139,8 +139,8 @@ linear coordinate maps then bound $i$ and $j$, which proves properness.
 The shifts $-V,-W_0,d$ lie in $H'$. Each nonzero shift on this list has
 a small lift in $W$ and height at least $K$ in the original subgroup.
 The zero shift can use a trivial path.
-[Lean shift selection](../TDCSG/CriticalRadius/ShortHeightTile.lean) ·
-[Lean proper height](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+[Lean shift selection](../../TDCSG/CriticalRadius/ShortHeightTile.lean) ·
+[Lean proper height](../../TDCSG/CriticalRadius/FrameTileConverse.lean)
 
 ## Building an infinite walk in the plane
 
@@ -168,8 +168,8 @@ Apply `SwitchWalk.exists_injective_walk` to obtain an injective walk
 in the restricted graph. Its range of pulled-back centres is infinite,
 each pulled-back centre belongs to $H'+A'$, and every state is active
 at the original radius $r$.
-[Lean parallelogram iteration](../TDCSG/CriticalRadius/FrameTile.lean) ·
-[Lean compression](../TDCSG/CriticalRadius/TransverseCompression.lean)
+[Lean parallelogram iteration](../../TDCSG/CriticalRadius/FrameTile.lean) ·
+[Lean compression](../../TDCSG/CriticalRadius/TransverseCompression.lean)
 
 ## Equality of the radius sets
 
@@ -194,4 +194,4 @@ infimum $r_c(n)$. If either contains $r_c(n)$, that radius is algebraic
 over $\mathbb Q$. For $n>2$ its degree is then at most twice the degree
 of the rotation field. Endpoint membership at the unresolved orders
 remains open.
-[Lean equivalence and degree bound](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
+[Lean equivalence and degree bound](../../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)

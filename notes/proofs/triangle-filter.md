@@ -132,7 +132,7 @@ already rules out a uniform quadratic estimate for shifts $1,3$. A next
 test is a uniform cubic estimate $S|f(x)|^3\le C M^2\varepsilon$ through
 degeneracy. Another is the optimal dependence on the angle gap.
 
-[Public checks](../../scripts/TriangleFilter.lean) cover unequal sides
+[Public checks](../../scripts/walls/TriangleFilter.lean) cover unequal sides
 $2,3,4$, a repeated site, complete coincidence, a three-point finite mask,
 rational and irrational collinear shifts, nonreal phases, exact recovery,
 and both thresholds. The reported axioms are `propext`, `Classical.choice`
@@ -140,5 +140,5 @@ and `Quot.sound`.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/TriangleFilter.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/walls/TriangleFilter.lean
 ```

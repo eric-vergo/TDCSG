@@ -46,7 +46,7 @@ is absent from its first coordinates. This proves `cost_gap` and
 and their first coordinates are pairwise distinct. The physical count
 is `component_ncard`.
 
-The [executable](../../scripts/ActiveTrap.lean) checks the graph as one
+The [executable](../../scripts/walls/ActiveTrap.lean) checks the graph as one
 right pentagon with a left pentagon at each vertex except the one reached
 by two clockwise right turns. It also checks the one-based idle positions
 above. Lowercase `a,b` turn the left and right disks clockwise, uppercase
@@ -80,6 +80,6 @@ to piecewise length.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build +TDCSG.Walls.ActiveTrap
-lake env lean --run scripts/ActiveTrap.lean --check
-lake env lean scripts/TargetEdges.lean
+lake env lean --run scripts/walls/ActiveTrap.lean --check
+lake env lean scripts/walls/TargetEdges.lean
 ```

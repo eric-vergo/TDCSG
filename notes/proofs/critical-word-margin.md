@@ -35,7 +35,7 @@ Every prefix image stays exactly $|x-y|$ from its counterpart. Both next
 disk tests agree strictly. With $y=x$ the images agree. With $y$ moving,
 different images remain different (`word_ne`). Equal images can split
 immediately, as the identity and a left turn do at $x=-1$. At a rim tie
-even the first decision can change. The [checks](../../scripts/WordMargin.lean)
+even the first decision can change. The [checks](../../scripts/critical-radius/WordMargin.lean)
 include these controls and an inverse skipped at orders $(5,7)$ with
 both radii and the seed moving.
 
@@ -71,13 +71,13 @@ Use $a_L=1/(2\cdot10^{88}(L+1)^4)$. Then `seven_slack` gives clearance
 $a_L$ and `seven_orbit` guarantees more than $L$ points whenever
 $|y|+\max\{|r'-B|,|s'-B|\}<a_L$. The script carries each accepted
 affine frame to a strict motion at $B-a_L/2$ (`seven_motion`), quantifying
-the [strict-return argument](../../scripts/StrictReturnEndpoint.lean).
+the [strict-return argument](../../scripts/continuation/StrictReturnEndpoint.lean).
 There is no depth-independent conclusion here and equality of $B$ with
 the first radius remains open.
 
 ## A test allowing ties
 
-In [WordMarginChecks](../../scripts/WordMargin.lean), suppose orbit sizes
+In [WordMarginChecks](../../scripts/critical-radius/WordMargin.lean), suppose orbit sizes
 of $x$ are unbounded at common radii strictly below $r$. If the orbit at
 $t\ge0$ has at most $L$ points, a larger orbit below $r$ must use a new
 disk test. At its first exit the old point has a spelling of length at
@@ -96,4 +96,4 @@ close consecutive exit distances at a fixed seed come to its own
 threshold. Applying this to the first radius requires identifying a
 seed with unbounded sizes strictly below that radius.
 
-Replay with `lake build TDCSG` and `lake env lean scripts/WordMargin.lean`.
+Replay with `lake build TDCSG` and `lake env lean scripts/critical-radius/WordMargin.lean`.

@@ -7,7 +7,7 @@ proofs on `codex/holonomy`. The independent script imports only `TDCSG`.
 I built the umbrella library and ran that script before reading the author
 notes and checks. I then ran the three author scripts and checked the
 proof notes, directions 4 and 9, the proof index, and the quantum and
-algebraicity roles. [Independent Lean checks](../../scripts/FrameReview.lean)
+algebraicity roles. [Independent Lean checks](../../scripts/reviews/FrameReview.lean)
 
 ## Finite frames
 
@@ -110,8 +110,8 @@ proportionality factor. Direction 4 and the quantum role state these conditions.
 index links the identities and leaves their application to decoder
 equality open. Direction 9 and the algebraicity role
 preserve the distinction between finite-stage algebraicity and the
-open limit. [Research directions](../physics-directions.md)
-[Proof index](../research-agents.md#proof-index)
+open limit. [Research directions](../planning/physics-directions.md)
+[Proof index](../planning/research-agents.md#proof-index)
 [Quantum role](../../.codex/agents/tdcsg_quantum.toml)
 [Algebraicity role](../../.codex/agents/tdcsg_algebraicity.toml)
 
@@ -122,7 +122,7 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in FrameReview FiniteWindow HiddenSpin SpinQuartic; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$script.lean" || exit
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$script.lean" || exit
 done
 ```
 

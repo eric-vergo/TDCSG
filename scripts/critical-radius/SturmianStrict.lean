@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.SturmianPlacementMenu
 /-!
 # Strict orbits at attained mechanical minima
 
-Run `lake env lean scripts/SturmianStrict.lean`.
+Run `lake env lean scripts/critical-radius/SturmianStrict.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian TDCSG.Continuation

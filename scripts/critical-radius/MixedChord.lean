@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.MixedChordMinimum
 /-!
 # Mixed-order mechanical chord checks
 
-Run `lake env lean scripts/MixedChord.lean`.
+Run `lake env lean scripts/critical-radius/MixedChord.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian TDCSG.Supercritical

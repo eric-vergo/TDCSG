@@ -30,7 +30,7 @@ one half and show why an unknown modulus parity matters for the gate. The
 ungated one-half case with an odd level and quantitative separation at growing
 levels remain open here. An exact period comparison at one half tests whether
 the even-level condition can be weakened.
-[Lean controls](../../scripts/RealThermal.lean)
+[Lean controls](../../scripts/continuation/RealThermal.lean)
 
 ## Exact memory
 
@@ -60,7 +60,7 @@ theorems. Capacity for overlapping packed route images remains a separate
 question. A packing permutation creating one overlap in a fixed cell would
 test how the within-cell matching affects attainable dimension.
 [Tally proof](../../TDCSG/Physics/LossCirculationCertificate.lean) ·
-[Exact enumeration](../../scripts/LossCirculation.lean)
+[Exact enumeration](../../scripts/physics/LossCirculation.lean)
 
 ## Replay
 
@@ -69,11 +69,11 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/RealThermal.lean
-caffeinate -i lake env lean --run scripts/LossCirculation.lean
-caffeinate -i lake env lean --run scripts/LossCirculation.lean --certificate 84 12
-caffeinate -i lake env lean --run scripts/LossCirculation.lean --certificate 168 24
-caffeinate -i lake env lean --run scripts/LossCirculationPlate.lean --check
+caffeinate -i lake env lean scripts/continuation/RealThermal.lean
+caffeinate -i lake env lean --run scripts/physics/LossCirculation.lean
+caffeinate -i lake env lean --run scripts/physics/LossCirculation.lean --certificate 84 12
+caffeinate -i lake env lean --run scripts/physics/LossCirculation.lean --certificate 168 24
+caffeinate -i lake env lean --run scripts/plates/LossCirculationPlate.lean --check
 ```
 
 Fresh clients checked direct modules, both topics and the umbrella. The

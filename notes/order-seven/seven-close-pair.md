@@ -8,9 +8,9 @@ $$
 r_c(7)\le 1.623576492 < 1.6235766 < \texttt{Seven.candidate}
 = 1.62357803128285\ldots.
 $$
-[Centering the same words](proofs/physics-seven.md) gives the stronger bound
+[Centering the same words](../proofs/physics-seven.md) gives the stronger bound
 $r_c(7)\le 1.623576155885$.
-The [rotation-centre certificate](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
+The [rotation-centre certificate](../../TDCSG/CriticalRadius/RotationCentresSeven.lean)
 fits a model of radius $1.623576156$ at $B=1.623576155884372$.
 It proves infinitude at zero at $B$ and the all-phase placement
 result for irrational real field slopes in $(0,1)$ at every $s>B$.
@@ -21,9 +21,9 @@ walk gives a physical orbit closure containing an open ball of points
 with infinite orbits. The exact critical radius, its algebraicity,
 and the existence of either kind of walk there remain open. The
 published numerical estimate $1.623574$ is approximate.
-[Lean transfers and upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
-[Algebraic slice walks](interval-slices.md) ·
-[Dense coset walks and orbit closure](dense-coset-walks.md) ·
+[Lean transfers and upper bound](../../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Algebraic slice walks](../critical-radius/interval-slices.md) ·
+[Dense coset walks and orbit closure](../critical-radius/dense-coset-walks.md) ·
 [Origin thresholds and search estimates](seven-candidate.md)
 
 ## From two endpoints to a scaled orbit
@@ -33,7 +33,7 @@ $z$ to $\zeta^k-z$. A word is valid in a folded disk if the start, the end
 and every intermediate point lie in the disk. The conversion to physical
 coordinates on the left disk is $z\mapsto 2z-1$, so physical radius $r$
 gives folded radius $r/2$.
-[Folded walks](../TDCSG/CriticalRadius/FoldedWalk.lean)
+[Folded walks](../../TDCSG/CriticalRadius/FoldedWalk.lean)
 
 The two words start at $\zeta^6/2$ and $\zeta/2$ and have lengths $58{,}470$
 and $59{,}472$. Write $P$ and $Q$ for their exact folded endpoints.
@@ -65,7 +65,7 @@ coordinate $2x$, the permutation $g_V^{-1}g_W$ implements the displayed
 map on the scaled model's right disk. Its fourth power implements the
 right generator there, and conjugating by negation implements the left
 generator on the scaled left disk.
-[Fixed permutations for folded words](../TDCSG/CriticalRadius/FoldedChordCopy.lean)
+[Fixed permutations for folded words](../../TDCSG/CriticalRadius/FoldedChordCopy.lean)
 
 The two words are valid at folded radius $s=0.81178713$. A change
 of magnitude at most $r/2-s$ in the start preserves their validity at
@@ -88,9 +88,9 @@ $$
 =0.000001116 .
 \end{aligned}
 $$
-[Endpoint gap](../TDCSG/CriticalRadius/SevenClosePair.lean) ·
-[Rotation separation](../TDCSG/CriticalRadius/SevenLocalCopy.lean) ·
-[Two radius inequalities](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+[Endpoint gap](../../TDCSG/CriticalRadius/SevenClosePair.lean) ·
+[Rotation separation](../../TDCSG/CriticalRadius/SevenLocalCopy.lean) ·
+[Two radius inequalities](../../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 ## Transferring a chord with finitely many return words
 
@@ -112,9 +112,9 @@ reachable on the scaled chord using the target list. Starting with the
 order-seven chord at radius $29$, the two applications preserve
 infinitely many reachable parameters. The resulting chord gives a
 parallel slice walk at $1.623576492$ and at every larger radius.
-[Finite word simulation](../TDCSG/CriticalRadius/ChordCopy.lean) ·
-[Model chord and slice criterion](../TDCSG/CriticalRadius/SliceOrders.lean) ·
-[Order-seven chord construction](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+[Finite word simulation](../../TDCSG/CriticalRadius/ChordCopy.lean) ·
+[Model chord and slice criterion](../../TDCSG/CriticalRadius/SliceOrders.lean) ·
+[Order-seven chord construction](../../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 ## Transferring a finite dense coset cover
 
@@ -131,8 +131,8 @@ The first displayed margin still holds with $R=13$ in place of $29$.
 The second margin is the same, with $R=1.62361$, and gives a finite
 cover at $1.623576492$. The monotonicity of the witness gives one
 at the original candidate radius as well.
-[Scaled-copy theorem](../TDCSG/CriticalRadius/DenseCosetCopy.lean) ·
-[Lean order-seven transfers](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+[Scaled-copy theorem](../../TDCSG/CriticalRadius/DenseCosetCopy.lean) ·
+[Lean order-seven transfers](../../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 ## The orbit copy from the original candidate
 
@@ -150,8 +150,8 @@ seed and its negation, conjugate and negated conjugate along the
 embedded model orbit. This union is infinite, which forces an infinite
 physical group.
 [Model infinite orbit](seven-upper.md) ·
-[General orbit copy](../TDCSG/CriticalRadius/LocalCopy.lean) ·
-[Lean bound at $1.6235766$](../TDCSG/CriticalRadius/SevenClosePair.lean)
+[General orbit copy](../../TDCSG/CriticalRadius/LocalCopy.lean) ·
+[Lean bound at $1.6235766$](../../TDCSG/CriticalRadius/SevenClosePair.lean)
 
 ## How the kernel checks the words
 
@@ -163,7 +163,7 @@ truncation, and requires the final grid point of each block to match the
 start of the next. It checks the start, every intermediate grid point
 and the end of each word against the closed disk of radius $0.81178712$.
 Every block is checked by `decide +kernel`.
-[Grid and block checker](../TDCSG/CriticalRadius/SevenClosePair.lean)
+[Grid and block checker](../../TDCSG/CriticalRadius/SevenClosePair.lean)
 
 There are seven valid switch digits, $0$ through $6$, stored in three bits
 each. A `.block size (pack [...])` combines its hexadecimal limbs as a
@@ -173,7 +173,7 @@ then divide it by $8$. Repeat for exactly `size` digits, including any zeros
 in the high bits, and require the remaining integer to be zero. The
 chronological word of an `.append` is its left word followed by its right
 word. Each full block has $512$ digits.
-[Packed certificates](../TDCSG/CriticalRadius/SevenClosePair.lean)
+[Packed certificates](../../TDCSG/CriticalRadius/SevenClosePair.lean)
 
 The grid proof encloses the first root of unity using the real cyclotomic
 cubic and the positive imaginary part of the unit complex number. A power
@@ -190,7 +190,7 @@ Including the endpoint errors $58{,}471\varepsilon$ and
 $59{,}473\varepsilon$ proves the stated positive gap for the exact
 endpoints. All disk and gap bounds in the certificate are rational
 inequalities checked in Lean.
-[Root bounds, error propagation and endpoint check](../TDCSG/CriticalRadius/SevenClosePair.lean)
+[Root bounds, error propagation and endpoint check](../../TDCSG/CriticalRadius/SevenClosePair.lean)
 
 ## Consequences at the candidate radius
 
@@ -207,6 +207,6 @@ The conditional coset obstructions that assume equality with the candidate
 are vacuous. The contact obstruction at the candidate still holds, and
 the two-window descent assumptions cannot all hold there because they
 would imply equality.
-[Lean consequences](../TDCSG/CriticalRadius/SevenConsequences.lean) ·
+[Lean consequences](../../TDCSG/CriticalRadius/SevenConsequences.lean) ·
 [Candidate contacts](seven-candidate.md#boundary-contacts-at-the-candidate-radius) ·
 [First-return tests](seven-induction.md)

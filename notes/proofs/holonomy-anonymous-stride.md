@@ -235,7 +235,7 @@ factor reconstruction, the dilated signed cotangent correction, the
 finite-menu and derivative bounds and the small determinant examples.
 The replay checks exact finite coefficients, period controls and the
 level-66 alias. It also lists the axioms of the public proofs.
-[Lean replay](../../scripts/AnonymousStride.lean)
+[Lean replay](../../scripts/continuation/AnonymousStride.lean)
 
 A determinant-only inversion fails at the two ties. Internal rank alone
 fails too since the tied laws at each level have the same stride ranks.

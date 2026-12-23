@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.CubicRankExample
 /-!
 # Fixed rotations on tiny tiles
 
-Run `lake env lean -DwarningAsError=true scripts/CubicTorus.lean`.
+Run `lake env lean -DwarningAsError=true scripts/critical-radius/CubicTorus.lean`.
 -/
 
 open Set Submodule TDCSG TDCSG.CriticalRadius TDCSG.Physics.SpinMask TDCSG.Walls.MixedSpelling

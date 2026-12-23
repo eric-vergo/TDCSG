@@ -141,10 +141,10 @@ keeps the starting phases fixed.
 
 ![At budget three the order-three site misses tick 30 for negative drift. Seven mismatches require 32 ticks instead of 31.](../figures/smoothing/signed-cutoff.svg)
 
-The [plate](../../scripts/DriftIndicesPlate.lean) uses the displayed
+The [plate](../../scripts/plates/DriftIndicesPlate.lean) uses the displayed
 witness phases separately for each drift sign. The diagram includes
 tick 31 to show the extra observation. Reproduce the figure with
-`lake env lean --run scripts/DriftIndicesPlate.lean` and append
+`lake env lean --run scripts/plates/DriftIndicesPlate.lean` and append
 `--check` to verify the saved SVG.
 
 
@@ -158,7 +158,7 @@ index inclusion. For the nominal hard turns $1/n$ and $|d|\le1/2$,
 even at exact resonance, where `cutoff` proves discrimination.
 
 Use instead the resonant reference $3/(4n)$ at $x=y=9/10$, on 32 ticks.
-The [replay](../../scripts/SlowResonance.lean) gives the following indices.
+The [replay](../../scripts/smoothing/SlowResonance.lean) gives the following indices.
 The susceptible sets agree for the two signs.
 
 | Order | Susceptible | Flips at $d=1/16$ | Flips at $d=-1/16$ |
@@ -203,6 +203,6 @@ orders in ratio three at aperture $2/5$.
 
 ```sh
 lake build TDCSG.Smoothing.DriftIndices
-lake env lean scripts/DriftIndices.lean
-lake env lean --run scripts/SlowResonance.lean --check
+lake env lean scripts/smoothing/DriftIndices.lean
+lake env lean --run scripts/smoothing/SlowResonance.lean --check
 ```

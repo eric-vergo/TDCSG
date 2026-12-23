@@ -21,7 +21,7 @@ table. Within either half each column tests a threshold.
 
 **Theorem.** For each $m$ the following experiments give $B$ entry by
 entry. See [`common_table`](../../TDCSG/Tiling/PatternSynthesis.lean)
-and the [downstream statements](../../scripts/PatternSynthesis.lean).
+and the [downstream statements](../../scripts/tiling/PatternSynthesis.lean).
 
 1. Take the fivefold return path from phase zero at the first radius.
    Read whether a return has length six. There is a stride $k>0$ such
@@ -82,9 +82,9 @@ one, forcing alternation. For $m\ge2$ this contradicts the row count.
 Thus **$2m+1$ is the minimum** even allowing arbitrary intercept,
 slope in $[0,1]$, stride and starts.
 [`Reads.mechanical_period`](../../TDCSG/Tiling/PatternSynthesisPeriod.lean)
-and [`least_period`](../../scripts/PatternSynthesis.lean)
+and [`least_period`](../../scripts/tiling/PatternSynthesis.lean)
 
-The [independent tests](../../scripts/PatternReview.lean) attain
+The [independent tests](../../scripts/reviews/PatternReview.lean) attain
 $2m$ with $m$ zeros followed by $m$ ones, repeated indefinitely.
 Read consecutive bits starting at $2m-i$ for row $i$. This control
 allows an arbitrary binary source. Also, when $m=1$, the mechanical
@@ -168,5 +168,5 @@ budget fixed.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling.PatternSynthesis
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/PatternSynthesis.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/tiling/PatternSynthesis.lean
 ```

@@ -52,7 +52,7 @@ Through length four the intact word sets on both clocks are the same
 for all $|\delta|\le1/10$. At five ticks the short clock distinguishes
 $-1/10$ from zero. But every four-bit survivor possible at either
 drift is possible at the other, on each clock.
-[DriftFirstMerge.first_merge](../../scripts/DriftFirstMerge.lean)
+[DriftFirstMerge.first_merge](../../scripts/smoothing/DriftFirstMerge.lean)
 checks the four finite inclusions over representative phases and
 loss positions. The phase covering and realization lemmas transfer
 the checks to all real starting phases.
@@ -71,14 +71,14 @@ in each intervening interval. It finds 13 classes at length 41
 and 14 at 42, both before and after one loss. At 40 all 13 also
 survive two losses. The enumeration uses a written proof of coverage
 for the drift and phase intervals.
-[Lean length-42 checks](../../scripts/DriftSurvivors.lean)
+[Lean length-42 checks](../../scripts/smoothing/DriftSurvivors.lean)
 
 ## Replay
 
 ```sh
 LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake build TDCSG.Smoothing
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean --run scripts/DriftSurvivors.lean
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/DriftFirstMerge.lean
+LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean --run scripts/smoothing/DriftSurvivors.lean
+LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/smoothing/DriftFirstMerge.lean
 ```
 
 The replay checks the public import and theorems' axioms. It enumerates
@@ -86,7 +86,7 @@ phase cells and all forty deletions at the 25 rational cut values and
 midpoints. It finds thirteen pairs of survivor sets and symmetric
 differences of 36, 50 and 110 records across the three cuts that leave
 the substitution-budget threshold fixed.
-[Replay script](../../scripts/DriftSurvivors.lean)
+[Replay script](../../scripts/smoothing/DriftSurvivors.lean)
 
 Frid and Jamet count finite binary words of circle rotations. Chrisnata,
 Kiah and Yaakobi study reconstruction of a transmitted word from

@@ -21,7 +21,7 @@ and the [finite pulse replay and recovery implication](../../TDCSG/Smoothing/Out
 The [downstream checks](../../TDCSG/Smoothing/OuterEntryCheck.lean) include
 a guard and an inner false hit for the same parameters. The converse
 about components, entry estimates and exact angular pulse calculation
-are written proofs. The [walk replay](../../scripts/OuterEntry.lean)
+are written proofs. The [walk replay](../../scripts/smoothing/OuterEntry.lean)
 uses floating-point arithmetic and fixed pseudorandom seeds.
 
 ## 1. The guard and its failure
@@ -392,7 +392,7 @@ number of angularly sensitive ticks.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Smoothing.OuterEntryCheck
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/OuterEntry.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/smoothing/OuterEntry.lean
 ~~~
 
 The script uses $R=6$, $\alpha=2/3$, $\beta=1$, $\epsilon=.004$,

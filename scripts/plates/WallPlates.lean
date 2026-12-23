@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol, OpenAI GPT-6.3 Astra
 -/
 import Std
 
-/-! Generate the paired wall plates with `lean --run scripts/WallPlates.lean`.
+/-! Generate the paired wall plates with `lean --run scripts/plates/WallPlates.lean`.
 Penrose and wall checks use exact integer arithmetic. Smooth dynamics use numerical replay. -/
 
 namespace WallPlates

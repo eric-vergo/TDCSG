@@ -94,7 +94,7 @@ detection at unit scale with independently chosen physical radii.
 
 ## Plate reproduction
 
-I ran `lean --run scripts/WallPlates.lean` with the pinned toolchain
+I ran `lean --run scripts/plates/WallPlates.lean` with the pinned toolchain
 and compared all five regenerated SVGs against the tracked files.
 Each comparison was byte-identical. I rendered the regenerated fifth
 plate with `rsvg-convert` and checked all four fields, the witness table

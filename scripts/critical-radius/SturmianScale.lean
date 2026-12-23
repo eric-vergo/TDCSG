@@ -7,7 +7,7 @@ import TDCSG
 /-!
 # Checks on placement at fixed and varying slopes
 
-Run with `lake env lean scripts/SturmianScale.lean`.
+Run with `lake env lean scripts/critical-radius/SturmianScale.lean`.
 -/
 
 open Set Submodule TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian

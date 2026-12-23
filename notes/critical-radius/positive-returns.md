@@ -8,7 +8,7 @@ $h$ is strictly increased by every chosen return. If every point of a
 nonempty set has such an orbit move inside the set, each point has an
 infinite orbit. Otherwise $h$ has a maximum among the finitely many points
 of that orbit in the set, where another return would increase it.
-[Maximum argument](../TDCSG/CriticalRadius/PositiveReturns.lean)
+[Maximum argument](../../TDCSG/CriticalRadius/PositiveReturns.lean)
 
 ## Intervals and a single walk
 
@@ -19,7 +19,7 @@ Then the critical radius is algebraic over $\mathbb Q$. The height and all
 interval endpoints may be arbitrary reals. The theorem allows ordinary
 words with inactive letters. For a family of translating words there is
 also a direct criterion expressed as positivity of every displacement.
-[Interval theorems](../TDCSG/CriticalRadius/PositiveReturns.lean)
+[Interval theorems](../../TDCSG/CriticalRadius/PositiveReturns.lean)
 
 To reduce ordinary words to translations, keep the active sublist at each
 point. There are finitely many sublists and each acts as a global affine
@@ -33,7 +33,7 @@ positive increments with a fixed positive lower bound under $h$. Taking
 integer multiples makes $h$ arbitrarily large on every open subinterval.
 Only translations supply the increasing returns at those large values.
 Their finitely many closed validity sets then cover the open interval.
-[Active sublists and dense high values](../TDCSG/CriticalRadius/PositiveReturns.lean)
+[Active sublists and dense high values](../../TDCSG/CriticalRadius/PositiveReturns.lean)
 
 Each word's positive tests pull back to closed disks with algebraic
 centres. If the chart radius were transcendental, the line-motion theorem
@@ -43,8 +43,8 @@ between $[a,b]$ and $(A,B)$. The margin keeps every transported return
 inside the compact interval. Compactness gives a single moved line and a
 single smaller radius on which the positive returns work. The maximum
 argument then contradicts criticality.
-[Line motion](../TDCSG/CriticalRadius/LineContacts.lean) ·
-[Return cover persistence](../TDCSG/CriticalRadius/LineReturnMotion.lean)
+[Line motion](../../TDCSG/CriticalRadius/LineContacts.lean) ·
+[Return cover persistence](../../TDCSG/CriticalRadius/LineReturnMotion.lean)
 
 One walk with a finite word alphabet already supplies such a witness if
 its chart visits are dense in $(A,B)$ and each returns to $[a,b]$ in a
@@ -62,7 +62,7 @@ along the chart visits in $(A,B)$. Their high-value tails remain dense
 there, and the dense-high-values criterion applies. The physical
 evaluation of a switch walk has a finite word alphabet because each switch
 uses one exponent modulo $n$ and two disk labels.
-[Single-walk and switch-walk theorems](../TDCSG/CriticalRadius/PositiveWalk.lean)
+[Single-walk and switch-walk theorems](../../TDCSG/CriticalRadius/PositiveWalk.lean)
 
 ## One-sided germs
 
@@ -75,8 +75,8 @@ every starting phase forces critical-radius algebraicity. The two sides may
 use different words. More generally it suffices to cover a dense set with
 finitely many choices in each punctured neighborhood. Closed disk tests and
 compactness give a finite return cover on a smaller interval.
-[Germ paths](../TDCSG/CriticalRadius/IntervalGerm.lean) ·
-[Positive return criterion](../TDCSG/CriticalRadius/ReturnGerm.lean)
+[Germ paths](../../TDCSG/CriticalRadius/IntervalGerm.lean) ·
+[Positive return criterion](../../TDCSG/CriticalRadius/ReturnGerm.lean)
 
 Suppose an infinite switch walk at a transcendental critical radius lies on
 finitely many parallel slices with algebraic direction. Its interval system
@@ -91,8 +91,8 @@ supremum gives a germ with the same slice closures whose root maximizes the
 height across the component, even with a separate additive constant for each
 label. This maximizing root may belong to a different germ. The conclusion
 is conditional on the parallel slice walk and transcendence assumptions.
-[Uniform returns and maximizing germs](../TDCSG/CriticalRadius/IntervalGermReturns.lean) ·
-[Parallel slice theorem](../TDCSG/CriticalRadius/ParallelGerm.lean)
+[Uniform returns and maximizing germs](../../TDCSG/CriticalRadius/IntervalGermReturns.lean) ·
+[Parallel slice theorem](../../TDCSG/CriticalRadius/ParallelGerm.lean)
 
 ## Disks, isolation, and spin phases
 
@@ -105,8 +105,8 @@ nearby cover word transfer back with strict tests. The space between the
 two disks keeps the translated points within an intermediate disk.
 Compactness again supplies a common smaller radius, contradicting
 criticality. The disk criterion assumes global translating words.
-[Disk motion](../TDCSG/CriticalRadius/PlaneReturnMotion.lean) ·
-[Disk algebraicity](../TDCSG/CriticalRadius/PlaneReturns.lean)
+[Disk motion](../../TDCSG/CriticalRadius/PlaneReturnMotion.lean) ·
+[Disk algebraicity](../../TDCSG/CriticalRadius/PlaneReturns.lean)
 
 At the critical radius the disk cover also gives a finitely isolated seed
 with an infinite orbit. If every seed admitted arbitrarily close
@@ -117,7 +117,7 @@ seed passing all those tests would allow a small perturbation directly
 away from it, which would move outside every contact disk by strict
 convexity. Hence the tests isolate the original seed. This gives
 $r_c(n)\in J_n$, the infinite-orbit isolation radii.
-[Finite isolation](../TDCSG/Family/PlaneReturnIsolation.lean) ·
+[Finite isolation](../../TDCSG/Family/PlaneReturnIsolation.lean) ·
 [Isolation radii](isolation-radii.md)
 
 The proper-height criterion uses a finitely covered subgroup with an

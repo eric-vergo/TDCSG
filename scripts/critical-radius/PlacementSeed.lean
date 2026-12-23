@@ -8,7 +8,7 @@ import TDCSG.Supercritical.Thresholds
 /-!
 # Two contacts and the orbit of the starting point
 
-Run `lake env lean scripts/PlacementSeed.lean`.
+Run `lake env lean scripts/critical-radius/PlacementSeed.lean`.
 -/
 
 namespace PlacementSeedChecks

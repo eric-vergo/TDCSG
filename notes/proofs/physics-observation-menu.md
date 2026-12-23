@@ -82,7 +82,7 @@ on block representations. The result specifies effects, leaving the
 post-measurement channel open. The compactness proof gives no optimal
 menu size or algorithm for finding the sites.
 
-[Public tests](../../scripts/ObservationMenu.lean) use a qubit measurement
+[Public tests](../../scripts/physics/ObservationMenu.lean) use a qubit measurement
 with four nonzero effects and one unused outcome. Two effects fail to
 commute within this one POVM. The compressed phase effect has off-diagonal
 entry $-i/4$ even after erasing any centered closed ball. Other controls
@@ -91,5 +91,5 @@ check half-plane erasure and a logical flag that no single site can supply.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/ObservationMenu.lean
+caffeinate -i lake env lean scripts/physics/ObservationMenu.lean
 ~~~

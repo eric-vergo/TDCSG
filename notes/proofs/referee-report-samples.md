@@ -56,10 +56,10 @@ for file in TDCSG/Tiling/FactorLeak*.lean TDCSG/Tensor/CrossingPower*.lean \
   TDCSG/Continuation/MahlerPhase*.lean; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean "$file" || exit
 done
-for file in scripts/{SampleReview,FactorLeak,CrossingPower,MahlerPhase}.lean; do
+for file in scripts/*/{SampleReview,FactorLeak,CrossingPower,MahlerPhase}.lean; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false "$file" || exit
 done
 ```
 
 The fresh declarations are in `TDCSG.SampleReview` in
-[SampleReview.lean](../../scripts/SampleReview.lean).
+[SampleReview.lean](../../scripts/reviews/SampleReview.lean).

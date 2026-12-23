@@ -130,7 +130,7 @@ $$
 The lengths and rise counts of the two blocks agree for every numbering.
 Thus even the integer weights agree. Deleting the central $z$ and rotating
 by six identifies these distinct length-13 words. They have no common
-ordered deletion. The [public checks](../../scripts/RimShift.lean)
+ordered deletion. The [public checks](../../scripts/smoothing/RimShift.lean)
 `equal_weight`, `same_tag`, `rival_seams` and `physical` prove these
 claims, including the existence of actual seeds throughout the
 intermediate interval. A change of modulus by itself cannot fix this pair.
@@ -139,7 +139,7 @@ At $h=1/10000$, $n=7$ and $N=18$, the prime result certifies at least
 104,069,829 messages at $0.73h$ and 1,651,634,717 at $h/8$. For
 $N=15$ the totient bound gives at least 45,038 at $0.76h$. For
 $N=6$ the closed baseline gives at least 31 at $h/8$.
-Run `lake build TDCSG` and `lake env lean -DwarningAsError=true scripts/RimShift.lean`.
+Run `lake build TDCSG` and `lake env lean -DwarningAsError=true scripts/smoothing/RimShift.lean`.
 All 23 axiom checks use only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## All open lengths, written argument
@@ -192,7 +192,7 @@ then has the same probability and choices in distinct blocks are
 independent. Between any prescribed endpoints, use two edges to reach
 a fixed letter $c$, then $c,c,c$ or $c,e,c$ as the middle two edges,
 then two edges to the final endpoint. The two outer paths are held
-fixed. The [detours check](../../scripts/RimShift.lean) provides
+fixed. The [detours check](../../scripts/smoothing/RimShift.lean) provides
 $c\ne e$ with the necessary edges at each scale. The alternatives
 differ by exactly one rise.
 

@@ -73,10 +73,10 @@ schematic spacing.
 Run this command from the repository root.
 
 ```sh
-lean --run scripts/RadiusPlates.lean
+lean --run scripts/plates/RadiusPlates.lean
 ```
 
-The [Std-only generator](../../../scripts/RadiusPlates.lean) checks all
+The [Std-only generator](../../../scripts/plates/RadiusPlates.lean) checks all
 necklace vertices and opposite rim contacts, all test distances and endpoints
 of the twelve certificate paths, the triangle areas, and all $220$ points of
 the displayed finite cycle. The checks and plots use floating-point

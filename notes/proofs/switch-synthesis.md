@@ -31,7 +31,7 @@ forces such an enumeration. The [covering walk](cut-discrepancy.md)
 has only $2m$ slots, so assigning one slot to each distinct word gives
 a bijection. See `exists_walk_perm` and `installed_perm_iff`.
 
-Two [checks](../../scripts/SwitchSynthesis.lean) show what is forgotten.
+Two [checks](../../scripts/tensor/SwitchSynthesis.lean) show what is forgotten.
 The list $00,11,10,01$ gives the same affine menu as $00,10,11,01$,
 but its first edge changes two coordinates. Installation fails in that
 order. With switches $0011$ starting at $11$, both experiments read
@@ -90,7 +90,7 @@ allows an independent affine offset for every witness.
 
 For a fixed tensor term $w$, the rank at partition $u$ is
 $4^{d_H(w,u)}$, where $d_H$ counts unequal bits.
-[Downstream](../../scripts/SwitchSynthesis.lean), `rank_test` checks
+[Downstream](../../scripts/tensor/SwitchSynthesis.lean), `rank_test` checks
 any predicate on this rank for all admissible lines using just one
 representative per packet. In `physical_rank` choose one line per
 packet, then any term and any set of surviving sensors. **If the packet
@@ -137,7 +137,7 @@ The proposed tests remain separate questions.
   degree cap determine the minimum row distance for distinct chain messages.
   Under the stated stride hypotheses, known deletions $g$ and two
   replacement budgets $e,f$ allow universal agreement exactly for
-  $g+e+f<d_{\min}$ by [the mixed recovery test](../../scripts/MenuReview.lean),
+  $g+e+f<d_{\min}$ by [the mixed recovery test](../../scripts/reviews/MenuReview.lean),
   `MenuReview.Rows.mixed_iff`. Test finite observation costs for detecting the
   third displacement direction. Infinite persistence supplies no such bound.
 - **Resolution (7, 8).** For [three taps](mask-right.md) of magnitudes

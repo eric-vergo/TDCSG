@@ -8,7 +8,7 @@ import TDCSG.Continuation.PriceFloor
 /-!
 # Fivefold lens prices and principal tie floors
 
-Run `lake env lean --run scripts/ResolutionPlate.lean --plate` to draw both plates.
+Run `lake env lean --run scripts/plates/ResolutionPlate.lean --plate` to draw both plates.
 The `--check` mode replays the diagram data and compares both SVGs byte for byte.
 -/
 

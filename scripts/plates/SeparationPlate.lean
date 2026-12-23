@@ -9,7 +9,7 @@ import TDCSG.Continuation.ExceptionalReading
 /-!
 # Fivefold necklace exit and exceptional crossings
 
-Run `lake env lean --run scripts/SeparationPlate.lean --plate` to draw both plates.
+Run `lake env lean --run scripts/plates/SeparationPlate.lean --plate` to draw both plates.
 The `--check` mode replays the finite data and compares the SVGs byte for byte.
 -/
 

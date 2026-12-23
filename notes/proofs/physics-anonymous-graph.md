@@ -100,12 +100,12 @@ all-ones gap after removing the same-cell correction.
 
 ## Replay
 
-The [checks](../../scripts/AnonymousGraph.lean) include a collision,
+The [checks](../../scripts/physics/AnonymousGraph.lean) include a collision,
 a loop with parallel edges, replication, signed cancellation, an absent
 colour and an arbitrary adaptive branch.
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.AnonymousGraph
-lake env lean scripts/AnonymousGraph.lean
+lake env lean scripts/physics/AnonymousGraph.lean
 ```

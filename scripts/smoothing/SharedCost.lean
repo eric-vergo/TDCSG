@@ -8,7 +8,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # Costs for a tuned pair, a target grid and two limiting tests
 
-Run `lake env lean scripts/SharedCost.lean`.
+Run `lake env lean scripts/smoothing/SharedCost.lean`.
 -/
 
 open scoped Real

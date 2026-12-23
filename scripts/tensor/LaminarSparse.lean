@@ -7,7 +7,7 @@ import TDCSG.Tensor.LaminarSparse
 /-!
 # Downstream examples at modulus two
 
-Run `lake env lean scripts/LaminarSparse.lean` after building
+Run `lake env lean scripts/tensor/LaminarSparse.lean` after building
 `TDCSG.Tensor.LaminarSparse`.
 -/
 

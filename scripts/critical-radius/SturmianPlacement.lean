@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.SturmianPlacementMenu
 /-!
 # Fixed-word placement and mixed-order controls
 
-Run `lake env lean scripts/SturmianPlacement.lean`.
+Run `lake env lean scripts/critical-radius/SturmianPlacement.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian

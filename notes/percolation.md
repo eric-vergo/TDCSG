@@ -297,7 +297,7 @@ A cap says nothing about finiteness. The row n = 33 shows why this matters: 10�
 the cap of 10⁸ is reached, the cluster is finite with more than 4·10⁷ points. The same happens at n = 31,
 where all five clusters tried are finite at 1.0401585, with 2.9·10⁶ to 1.1·10⁷ points, and reach the cap
 of 5·10⁷ at 1.040159. The estimate from 10⁷ steps, 1.0401583, is therefore too low, by up to 7·10⁻⁷.
-The orders 35, 40, 41, 80, 81 are treated in [`large-n-table.md`](large-n-table.md).
+The orders 35, 40, 41, 80, 81 are treated in [`large-n-table.md`](computations/large-n-table.md).
 
 **What this says about the table.** A cap at the upper end of the rounding interval of an entry is evidence
 that r_c(n) is not above the interval. It says nothing about the lower side. That r_c(n) is not below the
@@ -356,7 +356,7 @@ leading term of the origin's second threshold r₁ for n ≡ 4 mod 8
 and 2.12. For the other n ≥ 31 it lies between 0.0014 and 1.06. The separation is narrow (1.053 at n = 42
 against 1.07 at n = 76), and it fails for smaller n: κ(24) = 4.2 and κ(30) = 2.9 exceed the whole
 family. With these exceptions, the proved bound O(n⁻⁶)
-([`long-lens-returns.md`](long-lens-returns.md)) appears to have the right order along n ≡ 4 mod 8.
+([`long-lens-returns.md`](critical-radius/long-lens-returns.md)) appears to have the right order along n ≡ 4 mod 8.
 **Conjecture:** r_c(n) ≥ r₁(n) for n ≡ 4 mod 8, so that r_c(n) − g(n) ≥ (256π⁶ + o(1)) n⁻⁶ there. One
 order n ≡ 4 mod 8 with an infinite orbit below r₁(n) would refute it. All twelve estimates are above
 r₁(n) = √(25 − 20cos θ − 16cos 2θ + 16cos 3θ − 4cos 4θ), θ = 2π/n, and some are very close: the
@@ -390,13 +390,13 @@ distance δ below the threshold.
 
 - *Extents.* The written proof for n = 5 gives D = O(1/δ). Sampled clusters give slopes 0.95, 0.94,
   0.97, 0.94 for n = 5, 8, 10, 12 [computed]. For n = 7, scaling by the unit u of
-  [`rank-conjecture.md`](rank-conjecture.md) predicts exponents 0.43 and 0.57 in the two planes, with
+  [`rank-conjecture.md`](computations/rank-conjecture.md) predicts exponents 0.43 and 0.57 in the two planes, with
   sum 1 because u has norm ±1. A fit over 4·10⁻⁵ ≤ δ ≤ 4·10⁻³ from random seeds gives 0.43 and 0.56.
   The guess that the product of all D_j grows like 1/δ for every n is not established: the slopes
   are 1.03 (n = 7), 1.17 (9), 1.19 (11), 1.17 (13), 0.74 (14), 1.16 (15), 1.11 (16), 1.23 (18),
   with visible steps. ([data](../scripts/percolation/data/scaling.txt))
 - *Sizes.* The orbit-size factors per period in [`engine.md`](engine.md) and
-  [`rank-conjecture.md`](rank-conjecture.md) give size exponents log(factor)/log(unit):
+  [`rank-conjecture.md`](computations/rank-conjecture.md) give size exponents log(factor)/log(unit):
 
 | n | 5 | 10 | 8 | 12 | 7 |
 |---|---|---|---|---|---|
@@ -447,7 +447,7 @@ tdcsg-orbit orbit -n 33 --r 1.0355125 --start pow:-37,46,… --cap 80000000   # 
 `scaling` measures δ from the estimate printed in its first line. For n = 11, 13 and 14 this is above
 the best estimate of r_c(n), so those rows describe the threshold of the region the seed found. As a
 check of the floating-point code, the invasion from the origin at n = 7 reproduces the exact threshold
-r² = 2.6359548470 of [`rank-conjecture.md`](rank-conjecture.md) to all ten decimals printed.
+r² = 2.6359548470 of [`rank-conjecture.md`](computations/rank-conjecture.md) to all ten decimals printed.
 
 ## 8. Next steps
 

@@ -9,7 +9,7 @@ an active word in at most 46 turns, but all three together need **183**.
 Allowing different sites to skip different turns reduces this to **52**.
 
 These minima and the tables below are exact finite searches in the
-[Lean executable](../../scripts/TargetEdges.lean). The two positive
+[Lean executable](../../scripts/walls/TargetEdges.lean). The two positive
 replays `TargetEdges.active_witness` and `TargetEdges.piecewise_witness`
 are kernel proofs on the cyclotomic addresses. They check the lengths and
 endpoints of explicit words. The physical theorems
@@ -151,5 +151,5 @@ Use `--data` for the words, column masks, covers and packings.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.TargetTree TDCSG.Walls.ActiveTrapReplay
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/TargetEdges.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/walls/TargetEdges.lean --check
 ```

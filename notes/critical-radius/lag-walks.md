@@ -28,8 +28,8 @@ infinite range satisfying these conditions. Such a walk exists exactly when
 `r ∈ boundedCosetRadii n`, equivalently when `r ∈ smallDifferenceRadii n`.
 Both radius sets and the lag criterion are empty at order zero. In that case
 the switch equation makes $a_i-c_i$ constant, leaving at most two centres.
-[Lean switch-walk criterion](../TDCSG/CriticalRadius/LagWalk.lean) ·
-[Lean threshold equivalence](../TDCSG/CriticalRadius/LagThreshold.lean)
+[Lean switch-walk criterion](../../TDCSG/CriticalRadius/LagWalk.lean) ·
+[Lean threshold equivalence](../../TDCSG/CriticalRadius/LagThreshold.lean)
 
 ## From positive upper density to all lags
 
@@ -66,7 +66,7 @@ $$
 $$
 a contradiction. Hence the counts are uniformly bounded. For the reverse
 implication, a bound at every lag gives $J=\{0,\ldots,N\}$ for each $N$.
-[Lean lag displacement theorem](../TDCSG/ForMathlib/LagDisplacements.lean)
+[Lean lag displacement theorem](../../TDCSG/ForMathlib/LagDisplacements.lean)
 
 To compare physical evaluations with pulled-back centres, put
 $F=\{-1,1\}$. The displacement of the evaluations at indices $i,i+j$ is
@@ -104,7 +104,7 @@ norm as well. Apply compression with the single representative $a_0$. It
 gives an injective switch walk at the same radius $r$ in a finite cover by
 cosets of one subgroup with a proper planar height. Its prefixes witness
 `r ∈ boundedCosetRadii n`.
-[Lean height projection](../TDCSG/CriticalRadius/SmallDifferenceWalk.lean) ·
+[Lean height projection](../../TDCSG/CriticalRadius/SmallDifferenceWalk.lean) ·
 [Transverse compression](transverse-compression.md)
 
 If $r=r_c(n)$, this implies that $r_c(n)$ is algebraic over
@@ -113,7 +113,7 @@ $2[\mathbb Q(q):\mathbb Q]$. In particular, if a critical radius is
 transcendental, then on every infinite-range walk at that radius and for
 every fixed $C$, the lags whose displacement counts are at most $C$
 have upper density zero. This applies to physical evaluations as well.
-[Lean degree bound from bounded cosets](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
+[Lean degree bound from bounded cosets](../../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
 
 ## From bounded coset radii to uniform lag counts
 
@@ -135,9 +135,9 @@ pairs of endpoints. Choose a path for each reachable pair in each active
 subset. Taking the maximum of their lengths and $1$ gives a common length $L$.
 Extend each chosen path to length $L$ by repeating its terminal state.
 Such repetitions satisfy the switch equation because both differences vanish.
-[Lean common-source shifts](../TDCSG/CriticalRadius/CommonSourceShifts.lean) ·
-[Lean tile data](../TDCSG/CriticalRadius/ShortHeightTile.lean) ·
-[Lean equal-length bridges](../TDCSG/CriticalRadius/LagBridges.lean)
+[Lean common-source shifts](../../TDCSG/CriticalRadius/CommonSourceShifts.lean) ·
+[Lean tile data](../../TDCSG/CriticalRadius/ShortHeightTile.lean) ·
+[Lean equal-length bridges](../../TDCSG/CriticalRadius/LagBridges.lean)
 
 Define the successive tile displacements by
 $$
@@ -177,8 +177,8 @@ $j$. The $z_i$ are pairwise distinct, since an equality would put a
 positive integer multiple of $d$ in the integer span of $V,W$.
 The finitely many values of $\operatorname{center}(u_i)$ then ensure
 that the markers have infinite range.
-[Lean tile sequence and lag bounds](../TDCSG/CriticalRadius/LagTile.lean) ·
-[Lean concatenation and converse](../TDCSG/CriticalRadius/LagThreshold.lean)
+[Lean tile sequence and lag bounds](../../TDCSG/CriticalRadius/LagTile.lean) ·
+[Lean concatenation and converse](../../TDCSG/CriticalRadius/LagThreshold.lean)
 
 ## Critical and supercritical radii
 
@@ -189,5 +189,5 @@ At orders $5,8,10,12$, the quartic chord returns attain these thresholds.
 At each of these orders a bounded lag walk exists exactly at the radii with an
 infinite group, namely $[r_c(n),\infty)$.
 [Bounded coset threshold](coset-threshold.md) ·
-[Lean quartic chord returns](../TDCSG/CriticalRadius/QuarticReturns.lean) ·
-[Lean lag threshold consequences](../TDCSG/CriticalRadius/LagThreshold.lean)
+[Lean quartic chord returns](../../TDCSG/CriticalRadius/QuarticReturns.lean) ·
+[Lean lag threshold consequences](../../TDCSG/CriticalRadius/LagThreshold.lean)

@@ -74,7 +74,7 @@ may use an unrelated infinite seed and index.
 The distinction between point error and squared-distance error
 matters. If every true site has a measured site within $\eta$ and
 conversely, pair lengths change by at most $2\eta$ under this
-matching. The [point_noise test](../../scripts/StarMeter.lean) gives
+matching. The [point_noise test](../../scripts/walls/StarMeter.lean) gives
 squared-distance error at most $8N\eta+4\eta^2$. For fixed point
 error this estimate deteriorates as the crop grows.
 
@@ -103,7 +103,7 @@ $s$, so the first absolute difference is at most $(1+s)^2$.
 Exchanging the two projections shows that even distinct internal
 squared distances, without a prior physical comparison, are
 separated by $5/(1+s)^2$ or more. This is `distinct_gap` in the
-[downstream checks](../../scripts/StarMeter.lean).
+[downstream checks](../../scripts/walls/StarMeter.lean).
 
 **Uniform rounding.** For arbitrary targets $p,z$ there is a
 weight-zero label with
@@ -152,7 +152,7 @@ record lying between $P_\infty(S_r)$ and $L(S_r)$ determines $r$,
 even if the observer discards an arbitrary selection of nonpersistent
 distances. See `radius_eq_of_common_record`.
 
-Two [Lean controls](../../scripts/StarMeter.lean) show what is lost.
+Two [Lean controls](../../scripts/walls/StarMeter.lean) show what is lost.
 
 1. At $r=4$, chart zero of seed five has internal sites $0,-5$
    corresponding to the physical tips $5,-5$. Squared distance 25
@@ -168,7 +168,7 @@ Two [Lean controls](../../scripts/StarMeter.lean) show what is lost.
    [exceptional radii](walls-star-exception.md) are countable and dense
    above $R$, with $r^2$ and every witnessing seed in $\mathbb Q(\zeta)$.
 
-The [independent controls](../../scripts/StarInverseReview.lean)
+The [independent controls](../../scripts/reviews/StarInverseReview.lean)
 sharpen both conclusions.
 
 * Under the noise inequality above, two compatible photographs have
@@ -226,7 +226,7 @@ from the size of the record.
   for a rational polynomial $q$. The dyadic crossing identity then
   makes the infimum transcendental. At that weight one real ordinary
   series reading identifies a Dirichlet character row up to global
-  conjugation. [Levels 5 and 25](../../scripts/MahlerValue.lean)
+  conjugation. [Levels 5 and 25](../../scripts/continuation/MahlerValue.lean)
   agree for principal rows, and distinct rows have no uniform
   positive gap across levels. The finite photograph instead has a
   common squared-distance tolerance under a bound on the disk radius.
@@ -318,9 +318,9 @@ caffeinate -i lake test
 for m in $(awk '!seen[$1]++ {print $1}' notes/proofs/inverse-synthesis-scripts.txt)
 do
   case "$m" in
-    SpinSection|RouteReview) caffeinate -i lake env lean --run "scripts/$m.lean" ;;
-    InversePlate) caffeinate -i lake env lean --run "scripts/$m.lean" --check ;;
-    *) caffeinate -i lake env lean "scripts/$m.lean" ;;
+    SpinSection|RouteReview) caffeinate -i lake env lean --run scripts/*/"$m.lean" ;;
+    InversePlate) caffeinate -i lake env lean --run scripts/*/"$m.lean" --check ;;
+    *) caffeinate -i lake env lean scripts/*/"$m.lean" ;;
   esac
 done
 ~~~

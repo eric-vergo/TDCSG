@@ -8,7 +8,7 @@ import Std.Data.HashSet
 /-!
 # Positive spin words on the triangle
 
-Run `lake env lean --run scripts/TriangleMemory.lean`.
+Run `lake env lean --run scripts/physics/TriangleMemory.lean`.
 Count the marks of actual chronological words and combine them in pairs.
 The checks use integer exponents and cardinalities, without evaluating
 the complex center phase.

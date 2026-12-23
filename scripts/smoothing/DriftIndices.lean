@@ -7,7 +7,7 @@ import TDCSG.Smoothing.DriftIndices
 /-!
 # Signed minima and registration controls on the actual logistic flags
 
-Check with `lake env lean scripts/DriftIndices.lean`.
+Check with `lake env lean scripts/smoothing/DriftIndices.lean`.
 -/
 
 open Finset TDCSG.Smoothing.DriftIndices TDCSG.Smoothing.SlowResonance

@@ -446,11 +446,11 @@ count in [Sontag's analytic identification theorem](https://arxiv.org/abs/math/0
 
 ## Checks and questions
 
-Run the [downstream client](../../scripts/PrimeTensor.lean) from the project root.
+Run the [downstream client](../../scripts/physics/PrimeTensor.lean) from the project root.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.PrimeTensorInverse TDCSG.Physics.PrimeTensorPolynomial TDCSG.Physics.BlindSpectrum
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/PrimeTensor.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/PrimeTensor.lean
 ```
 
 The client checks the actual pentagon cuts $\{0,1\}$ and $\{0,3\}$,

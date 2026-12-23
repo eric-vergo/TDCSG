@@ -47,7 +47,7 @@ Its product target has eigenvalues $3/8,3/8,1/8,1/8$. The rank-two
 tail is $1/4$, and an isometry with erased vector $(3/5,4/5)$ and
 the logical state in the survivor register attains trace norm $1/2$.
 A rank-two comparison of trace $3/4$ attains the single tail $1/4$
-against that same target. [Finite checks and axiom audit](../../scripts/MemoryTail.lean)
+against that same target. [Finite checks and axiom audit](../../scripts/physics/MemoryTail.lean)
 
 For the normalized approximation problem see [Ezzell, Holmes and
 Coles](https://arxiv.org/abs/2203.00811) and [Johnston and Li](https://arxiv.org/abs/2510.08463).

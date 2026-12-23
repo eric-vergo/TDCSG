@@ -102,7 +102,7 @@ mask. [Lean](../../TDCSG/Tiling/TapDominoTwice.lean) · `mass_iff` ·
 
 At $3/17$ with eight taps, the even progression gives 14 words.
 The taps $0,2,4,7,9,11,12,14$ give 15, optimal since the odd
-criterion rules out 16. [Public checks](../../scripts/TapDomino.lean) ·
+criterion rules out 16. [Public checks](../../scripts/tiling/TapDomino.lean) ·
 `boundaries` · `prescribed` · `bad_mask` · `twice_span` · `submaximal`
 
 The general optimum below $2m$ remains open here, as does the span

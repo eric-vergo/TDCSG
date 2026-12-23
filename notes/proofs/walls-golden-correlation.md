@@ -360,7 +360,7 @@ one-sided limits. The asymptotic density, finite-crop error and
 Poisson argument above are written proofs. In particular Lean starts from
 the compact window hypothesis and does not certify the local convergence
 of the endpoint zoom.
-[Downstream examples and axiom checks](../../scripts/GoldenCorrelation.lean)
+[Downstream examples and axiom checks](../../scripts/walls/GoldenCorrelation.lean)
 
 ## Reproducible controls for a paired plate
 

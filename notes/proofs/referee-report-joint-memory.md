@@ -65,7 +65,7 @@ crop and recovered the receiver permutation by matching survivor words.
 The pruning histories were $1069,223,47,27,27$ and $1069,187,9,0,0$.
 The first core has one fixed point. Each exchanged receiver word has
 exactly one minus preimage in the entire crop. The guarded
-[replay](../../scripts/SingleSwap.lean) also passed both split checks
+[replay](../../scripts/physics/SingleSwap.lean) also passed both split checks
 and both rational mass certificates. The crop data are executable
 evidence. The [stability estimates](physics-single-swap.md) are
 written proofs for isometric encoding and a complete decoder.
@@ -82,6 +82,6 @@ lake build TDCSG.Physics.QutritGap TDCSG.Physics.JointTail \
   TDCSG.Physics.SingleSwap TDCSG.Physics.SingleSwapRecovery \
   TDCSG.Physics.SingleSwapExamples TDCSG.Physics.LossCirculationData \
   TDCSG.Walls.MarkerAnnuli
-lake env lean scripts/QutritGap.lean
-lake env lean --run scripts/SingleSwap.lean
+lake env lean scripts/physics/QutritGap.lean
+lake env lean --run scripts/physics/SingleSwap.lean
 ~~~

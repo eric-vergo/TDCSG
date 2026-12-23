@@ -96,7 +96,7 @@ The first witness cancels by subtraction and the second by the finite
 geometric sum. In both cases the chain at one has total one. This also
 explains why coprimality of $b$ and $d$ gives the wrong test. Base two
 allows even strides. At base 64, stride nine fails and stride five works.
-[Checked examples](../../scripts/CorrelationSynthesis.lean)
+[Checked examples](../../scripts/continuation/CorrelationSynthesis.lean)
 
 ## Arithmetic dimension and sample cost
 
@@ -104,7 +104,7 @@ No input $x$ was needed above. For **real algebraic** $0<x<1$,
 the [value theorem](holonomy-mahler-value.md) identifies vanishing of
 all the totals with algebraicity of $S_p(x)$. The bad-stride example
 therefore hides a transcendental value simultaneously at every allowed
-input. At a [transcendental input](../../scripts/ScaleChainReview.lean)
+input. At a [transcendental input](../../scripts/reviews/ScaleChainReview.lean)
 one can have $S_X(x)=1/2$ at base two despite a pole at every mode,
 while $S_{X-X^2}(x)=x$ has every mode removable.
 
@@ -126,7 +126,7 @@ formal columns use unscaled residues, which have the same rational
 relations. The dimension is over $\mathbb Q$ even on the complex side.
 For $b=d=2$ and $D=100$, 26 nonnegative samples per polynomial suffice.
 [`chainTest_iff_half` and `finrank_weighted_eq_column`](../../TDCSG/Continuation/MahlerStride.lean),
-[`dyadic_rank`](../../scripts/CorrelationSynthesis.lean)
+[`dyadic_rank`](../../scripts/continuation/CorrelationSynthesis.lean)
 
 The centered bound is sharp **over varying bases with a positive upper
 bound on the number of heads**. For $N>0$ take $d=1$, $b=2^{2N}$ and
@@ -143,8 +143,8 @@ $M$ samples for a budget of $M$ heads.
 At base $2^M$ the sum of the $M$ monomials $X^{2^i}$ with positive
 unit coefficients vanishes at indices $1,\ldots,M-1$. These rational
 examples leave the shortest test at a prescribed base and degree open.
-[`sharp_centered`](../../scripts/CorrelationSynthesis.lean),
-[`sharp_blocks`](../../scripts/MahlerPoles.lean)
+[`sharp_centered`](../../scripts/continuation/CorrelationSynthesis.lean),
+[`sharp_blocks`](../../scripts/continuation/MahlerPoles.lean)
 
 **Written comparison for real weights.** Fix $h>0$ known heads with
 distinct sampled nodes, allowing arbitrary real chain totals. The
@@ -181,7 +181,7 @@ integers to obtain the same lower bound. Their log gap divided by
 $\log b$ is at most $1/2$. On this interval the chord of the unit
 circle for a fraction $t$ of one turn has length at least $4|t|$.
 Multiplication by $b^l$ does not move the node.
-[`node_gap`](../../scripts/CorrelationPrecision.lean)
+[`node_gap`](../../scripts/continuation/CorrelationPrecision.lean)
 
 Use $h\ge1$ candidate heads up to $D$. Each linear factor
 $(X-u_n^d)/(u_m^d-u_n^d)$ of $L_m$ has coefficient absolute sum at most
@@ -189,7 +189,7 @@ $A=(D^d+1)\log b/2$. The product has coefficient absolute sum at most
 $A^{h-1}$. Hence errors of at most $\varepsilon$ in each of $h$
 **scaled residues** give absolute errors at most $A^{h-1}\varepsilon$
 in every chain total, uniformly in the starting index.
-[`basis_bound` and `uniform_error`](../../scripts/CorrelationPrecision.lean) ·
+[`basis_bound` and `uniform_error`](../../scripts/continuation/CorrelationPrecision.lean) ·
 [`decode_error`](../../TDCSG/Continuation/MahlerStrideRecovery.lean)
 
 **Written consequence.** Suppose a known positive integer $Q$ clears
@@ -206,7 +206,7 @@ With unbounded degree, even coefficients $\pm1$ allow a failure of
 uniform precision. For $b=2$ take $X^{2n+1}-X^{2n+3}$. Its two heads
 are distinct and the value at $1/2$ is transcendental, but its residues
 become arbitrarily small on any fixed finite menu as $n$ grows.
-[`weak_residues`](../../scripts/MahlerPoles.lean)
+[`weak_residues`](../../scripts/continuation/MahlerPoles.lean)
 
 ## How an exponential obstruction gives simultaneous steering
 
@@ -276,7 +276,7 @@ eight readings bound the local test. Neither entry nor simultaneous
 steering comes with a length bound. The word maps are dense in the
 product topology on all maps, yet area preservation implies that a
 single sequence can converge to a prescribed constant only on a
-[set of area zero](../../scripts/SigmoidAccess.lean).
+[set of area zero](../../scripts/smoothing/SigmoidAccess.lean).
 
 ## What averaging and registration retain
 
@@ -309,13 +309,13 @@ $4\le r<5$ its acceptance body is the intersection of closed disks
 of radius $r$ about $1$ and $9$. At four this is the singleton
 $\{5\}$. The pair occurs just once in chart zero from seed five.
 Across all eligible charts at four its presence is
-[equivalent to membership in that orbit](../../scripts/CorrelationPlate.lean).
+[equivalent to membership in that orbit](../../scripts/plates/CorrelationPlate.lean).
 Its frequency is zero in every eligible chart at four and positive above four.
 More generally, the **support** of calibrated pair frequencies
 determines the radius above $R$, even though the whole collection of
 limiting finite-pattern frequencies cannot distinguish the exceptional
 chart from a repetitive one there.
-[Marker and comparison tests](../../scripts/PatchFrequency.lean)
+[Marker and comparison tests](../../scripts/walls/PatchFrequency.lean)
 
 A registered comparison retains more. Fix $R<a\le s\le r\le b$ and
 eligible $x,y$ at $r,s$ respectively. On any sufficiently large internal
@@ -339,7 +339,7 @@ observation radius and a motion radius strictly above both seed
 thresholds, one fixed translation working on arbitrarily large balls
 detects a strict motion of the indexed slope. A fresh translation per
 crop can match every crop exactly even when no slope works.
-[`motion_iff` and `varying_shift`](../../scripts/ChartMargin.lean)
+[`motion_iff` and `varying_shift`](../../scripts/walls/ChartMargin.lean)
 
 ## A joint occupation bit
 
@@ -403,7 +403,7 @@ at every pair. At any two fixed distinct above-critical radii, for
 every $\delta>0$ there exists a code correcting each single-site bit
 with **every** joint hit probability below $\delta$ on **every** unit
 input. The confidence supremum is still one for a suitable pair.
-[`blind_basis` and `no_uniform_floor`](../../scripts/LensProjector.lean)
+[`blind_basis` and `no_uniform_floor`](../../scripts/physics/LensProjector.lean)
 
 ## When a permutation forgets the available phases
 
@@ -431,7 +431,7 @@ diagonal rows of product one use respectively $\langle z^4\rangle$
 and $\langle z^2\rangle$, and exhaust the diagonal fibres. Thus there
 are $2^4=16$ and $4^4=256$ rows by choosing four entries freely.
 These counts are written consequences of the
-[checked classifications and separating word](../../scripts/PhaseFibre.lean).
+[checked classifications and separating word](../../scripts/physics/PhaseFibre.lean).
 Reversing the position alone differs from inverting the turn, which
 would also invert the phase. These [registered examples](physics-phase-fibre.md)
 require a separate geometric realization before use as disk motions.
@@ -460,7 +460,7 @@ $|c_i|^2\le2M\varepsilon$ whenever chart $i$ has radius at least the
 fivefold necklace radius, provided the whole occupation sum has
 uniform magnitude at most $\varepsilon$.
 [Mask proof and chart hypotheses](walls-mask-power.md) ·
-[Sharpness controls](../../scripts/MaskPower.lean)
+[Sharpness controls](../../scripts/walls/MaskPower.lean)
 
 For hard disk motion it is the input that moves. Write
 $N=\operatorname{lcm}(m,n)\ge3$ for the two orders. Assume the seed
@@ -486,7 +486,7 @@ letters with multiplicity.
 At order seven, start from zero with both radii $B=1.623576155884372$.
 Perturbations strictly below $1/(2\cdot10^{88}(L+1)^4)$ retain
 more than $L$ orbit points. This supplies no positive margin valid at
-every depth. [A separate transcendence test](../../scripts/WordMargin.lean)
+every depth. [A separate transcendence test](../../scripts/critical-radius/WordMargin.lean)
 requires a fixed cyclotomic integer seed with conjugate bound $H$ and
 unbounded orbit sizes at common radii below a candidate $r$. If, for
 every natural $e$ and every $C>0$, there are $L\in\mathbb N$ and
@@ -495,7 +495,7 @@ $C(r^2-t^2)(H+2L+1)^e<1$, then $r$ is transcendental. At $B$ the
 first hypothesis holds and the second fails. Equality of $B$ with the first radius remains open.
 
 For any motion radius strictly above $B$, the
-[sevenfold scale experiment](../../scripts/MahlerPoles.lean) realizes
+[sevenfold scale experiment](../../scripts/continuation/MahlerPoles.lean) realizes
 strict endpoints $c^{5\cdot7^j}(1-u)$ with fixed slope $u$ and an
 algebraic contraction $c$. Their normalized distances sum to
 $S_{X^5}(|c|)$, which is transcendental. Here $u$ is a primitive
@@ -530,10 +530,10 @@ covers the [library results](correlation-synthesis-roots.txt) and
 Two of the checks connect the experiments directly.
 For an anchored occupied pattern that fits at $s<r$, with $r$ above
 the first fivefold threshold,
-[`placement_lower_bound`](../../scripts/ChartPatchReview.lean) gives
+[`placement_lower_bound`](../../scripts/reviews/ChartPatchReview.lean) gives
 the lower bound $((r-s)/(r+1))^2$ for its window fraction.
 For a pair with a weight-zero offset,
-[`uniform_pair_read`](../../scripts/CorrelationSynthesisReview.lean)
+[`uniform_pair_read`](../../scripts/reviews/CorrelationSynthesisReview.lean)
 identifies the limiting pair frequency with a two-site reading for
 the uniform distribution on the anchor window. This calibration
 fixes the distribution. A freely chosen encoder need not have it.
@@ -547,6 +547,6 @@ The guide links each specialist theorem or control at its use.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/CorrelationSynthesis.lean
-caffeinate -i lake env lean scripts/CorrelationPrecision.lean
+caffeinate -i lake env lean scripts/continuation/CorrelationSynthesis.lean
+caffeinate -i lake env lean scripts/continuation/CorrelationPrecision.lean
 ~~~

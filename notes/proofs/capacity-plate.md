@@ -11,7 +11,7 @@ the starts below. Each small plot overlays its five tapped excursions in
 the same physical coordinates, joining successive turn endpoints with
 straight lines. Lean checks the disk word and every vertex in the exact
 cyclotomic embedding. The SVG rounds those coordinates for display.
-[`path_valid`, `actual_word`, `actual_vertex`, `golden_table`](../../scripts/CapacityPlate.lean)
+[`path_valid`, `actual_word`, `actual_vertex`, `golden_table`](../../scripts/plates/CapacityPlate.lean)
 
 | Logical input | Common-table rows | Starts | Sampled words |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Prepare each pair coherently with the same amplitude $1/\sqrt2$. The
 largest logical dimension on this common-table support with exact recovery
 of every known singleton loss is two. The path supplies the sampled words.
 The preparation and erasure act on a five-qubit register.
-[`encoder_data`, `optimal`](../../scripts/CapacityPlate.lean)
+[`encoder_data`, `optimal`](../../scripts/plates/CapacityPlate.lean)
 [Common table](pattern-synthesis.md) · [Capacity theorem](pattern-capacity.md)
 
 The recovering pairs $\{2,3\}$ and $\{2,4\}$ leave a site in each block and
@@ -32,7 +32,7 @@ matrix for both logical basis inputs, but its $00,11$ entry takes values
 $+1/2$ and $-1/2$ on the equal superpositions with opposite relative signs.
 Erasing $\{0,2\}$ reveals the basis input through parity. The lost words
 are $00,11$ for logical zero and $10,01$ for logical one.
-[`matched`, `displayed_projections`, `phase_01_basis`, `phase_01_signs`, `basis_02_parity`](../../scripts/CapacityPlate.lean)
+[`matched`, `displayed_projections`, `phase_01_basis`, `phase_01_signs`, `basis_02_parity`](../../scripts/plates/CapacityPlate.lean)
 
 Separation counts steps in the linear tap order. The comparisons match
 at one and two register steps respectively, equivalent to five and ten
@@ -45,6 +45,6 @@ From the repository root, regenerate the SVG and compare it byte for byte.
 Each run prints the axioms of the displayed certificates.
 
 ```sh
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/CapacityPlate.lean --plate
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/CapacityPlate.lean --check
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/CapacityPlate.lean --plate
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/CapacityPlate.lean --check
 ```

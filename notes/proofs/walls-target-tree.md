@@ -42,9 +42,9 @@ against `targetCrop 22` filtered outside the closed radius-13 chart disk,
 and checks the alphabet, word counts and replay. Crop enumeration is
 checked by the executable. The kernel checks the list properties and
 the reachability theorems for the stored data.
-[Lean executable](../../scripts/TargetTree.lean)
+[Lean executable](../../scripts/walls/TargetTree.lean)
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build +TDCSG.Walls.TargetTree
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/TargetTree.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/walls/TargetTree.lean --check
 ```

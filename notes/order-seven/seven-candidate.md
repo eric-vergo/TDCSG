@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 Let $\zeta=e^{2\pi i/7}$ and $\theta_j=\zeta^j+\zeta^{-j}$. The three large jumps
 of the origin's orbit at steps 6, 24 and 102 in the
-[threshold sweep](rank-conjecture.md#n--7-the-origins-orbit) fit an exact affine
+[threshold sweep](../computations/rank-conjecture.md#n--7-the-origins-orbit) fit an exact affine
 scaling of the displacements at the first two jumps. Extrapolating the fitted
 scaling gives the limiting squared displacement
 $$
@@ -16,7 +16,7 @@ $\sqrt A$ supplies the infinite model orbit for the separately checked
 bound $r_c(7)\le 1.6235766$. The candidate itself is algebraic.
 The conditional split theorem with premise $r_c(7)=\sqrt A$ is vacuous.
 [Close-pair proof](seven-close-pair.md) · [Four-word certificate](seven-upper.md) ·
-[Lean candidate and split condition](../TDCSG/CriticalRadius/SplitExamples.lean)
+[Lean candidate and split condition](../../TDCSG/CriticalRadius/SplitExamples.lean)
 
 ## The three thresholds
 
@@ -42,7 +42,7 @@ The identities $v_6=p+d$ and $v_{24}=p+ed$ follow by reducing products modulo
 $\Phi_7(X)=1+X+\cdots+X^6$. Equivalently, recover $p$ by
 $(v_{24}-ev_6)/(1-e)$ and take $d=v_6-p$. The factor $e$ is the reciprocal of
 the Pisot unit $\theta_1^{-1}(1+\theta_1)^3$ identified in the
-[earlier sweep analysis](rank-conjecture.md).
+[earlier sweep analysis](../computations/rank-conjecture.md).
 The same power-basis calculation gives
 $$
 |p+e^j d|^2=A+B e^j+C e^{2j},\quad
@@ -52,7 +52,7 @@ $$
 The squared norm of $p+e^2 d$ is the entry at step 102 in the table. Its
 physical value is $2.63595484699822401\ldots$ and its difference from $t_{24}$ has
 field norm $131768$, both agreeing with the
-[independently reproduced sweep](referee-report-engine-campaign.md#the-unit-for-n--7-claim-r).
+[independently reproduced sweep](../computations/referee-report-engine-campaign.md#the-unit-for-n--7-claim-r).
 
 The reproduced sweep determines the exact value of $t_{102}$ even from the
 rounded physical value. The orbit at that step has conjugate modulus maxima
@@ -79,7 +79,7 @@ scales remains open.
 
 ## Four scaled returns of the boundary seed
 
-Use the [normalized walk](coordinate-barriers.md#normalized-walk) at
+Use the [normalized walk](../coordinate-barriers.md#normalized-walk) at
 $R=\sqrt A/2$. Write $B_1=\sin(2\pi/7)$, $B_2=\sin(4\pi/7)$,
 $B_3=\sin(6\pi/7)$, and $u_*=\zeta^{-1}p/2$. The seed is on the left
 layer at $u_*$ with orientation $\zeta$. Even switches add a root
@@ -130,7 +130,7 @@ $\sqrt{t_{102}}$. The left disk admits it exactly at
 $\sqrt{t_{102}}$, so the point and the left disk form an entering pair.
 
 A numerical search for a family of partial translations closed under
-rescaling by $e$, as in the [order-eight proof](proofs/critical-radius-n8.md#23-the-renormalization-lemma),
+rescaling by $e$, as in the [order-eight proof](../proofs/critical-radius-n8.md#23-the-renormalization-lemma),
 used words of at most 384 switches and allowed the physical chord in
 either disk. Interval pruning with compositions of at most 65 maps
 left no family. The 1452-switch witness itself includes a section of
@@ -413,7 +413,7 @@ state.
 Lean proves that the origin orbit at $g(7)=|2-\zeta|$ is finite by enclosing it in
 rotation cycles from a regular polygon and its central reflection in the intersection
 of the disks. The branching-bound equality criterion then gives $g(7)<\mathrm{criticalRadius}(7)$.
-[Finite orbit and strict bound](../TDCSG/CriticalRadius/LensCycles.lean) · [Equality criterion](../TDCSG/CriticalRadius/LensBranch.lean)
+[Finite orbit and strict bound](../../TDCSG/CriticalRadius/LensCycles.lean) · [Equality criterion](../../TDCSG/CriticalRadius/LensBranch.lean)
 
 The exact orbit engine counts 155 points and 28 disk tests on the boundary.
 It gives $27-16\theta_1+10\theta_2$ as the next squared radius where the origin
@@ -422,9 +422,9 @@ orbit grows.
 A cut-set certificate gives an all-seed lower bound at
 $r=1.615$. The generator found 79,876 circles and 113,412 maximal arcs and
 the separate, float-free checker accepted the certificate. The
-[certificate theorem](certificates.md#1-the-statement-being-certified)
+[certificate theorem](../certificates.md#1-the-statement-being-certified)
 implies finiteness at this radius and below. Together with
-[attainment](../TDCSG/CriticalRadius/Attainment.lean), this gives
+[attainment](../../TDCSG/CriticalRadius/Attainment.lean), this gives
 $1.615<\mathrm{criticalRadius}(7)$. The certificate was checked outside the
 Lean kernel.
 
@@ -432,7 +432,7 @@ An exact integer-interval cover gives the stronger all-seed bound
 $1.62<\mathrm{criticalRadius}(7)$. The cover checks were run outside Lean.
 Lean proves the finite-set and ball-cover criteria that give finiteness
 and the strict lower bound. The exact critical radius remains open.
-[Cover computation](seven-induction.md#finite-covers-for-the-cutoff) · [Lean criteria](../TDCSG/CriticalRadius/BallCover.lean)
+[Cover computation](seven-induction.md#finite-covers-for-the-cutoff) · [Lean criteria](../../TDCSG/CriticalRadius/BallCover.lean)
 
 For the boundary seed $x$ above, the exact search exhausts the orbit at
 $r=1.623$ after 97,982 points. The same seed reaches the cap of 600,000 at
@@ -472,7 +472,7 @@ contains at most two points of any translate of $2O$. To obtain this
 consequence, translate one of three proposed points to zero. All three
 translated points now belong to $K$, so their circumcenter lies in $K$
 by the circumcenter formula and closure under complex conjugation.
-[Lean proof](../TDCSG/CriticalRadius/SevenContacts.lean)
+[Lean proof](../../TDCSG/CriticalRadius/SevenContacts.lean)
 
 For the double-contact proof, write $m=|a|^2$ and
 $f=4R^2=75\theta^2-57\theta-35$. Over both $\mathbb Z$ and
@@ -499,14 +499,14 @@ The arithmetic obstruction checks a finite box of integer coefficients
 of $m$ using exact interval bounds at the three roots. A square norm
 leaves a single triple of symmetric coefficients for the radicand, for
 which the trace equation has no solution modulo thirteen.
-[Arithmetic obstruction](../TDCSG/CriticalRadius/SevenBox.lean)
+[Arithmetic obstruction](../../TDCSG/CriticalRadius/SevenBox.lean)
 
 The candidate has $R^2\in K$ by the formula for $f$. If $R=r_c(7)$, a finite
 coset cover by any subgroup with a proper integer height would give
 two distinct contacts at radius $R$ with a center in $K$ after translating one contact
 to zero. This contradicts the double-contact obstruction. The result allows arbitrary
 complex coset representatives and subgroup elements.
-[Field-valued contacts](strip-persistence.md#two-critical-contacts-with-a-center-in-the-rotation-field)
+[Field-valued contacts](../critical-radius/strip-persistence.md#two-critical-contacts-with-a-center-in-the-rotation-field)
 
 An infinite-range normalized switch walk exists at $r_c(7)$ by attainment
 and the switch-walk equivalence. The conditional coset exclusions above are
@@ -514,8 +514,8 @@ vacuous because $r_c(7)<R$. At $R$ an injective normalized switch walk exists
 with its centers in finitely many cosets of a subgroup with a proper integer
 height. Its existence follows from the general theorem for radii above the
 critical radius, with subgroup density unspecified.
-[Lean contact obstruction](../TDCSG/CriticalRadius/SevenContacts.lean) ·
-[Lean consequences at the candidate](../TDCSG/CriticalRadius/SevenConsequences.lean)
+[Lean contact obstruction](../../TDCSG/CriticalRadius/SevenContacts.lean) ·
+[Lean consequences at the candidate](../../TDCSG/CriticalRadius/SevenConsequences.lean)
 
 The first-return tests reduce the full folded walk to three partial
 involutions on an intersection of disks and give exact failures of proposed

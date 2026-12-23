@@ -1,12 +1,12 @@
 # A sharp loss radius from a deleted decagon vertex
 
-Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Private working appendix to [§4](research-map.md). Use the full translated
 occupation strings there, crop radius $L$ around zero, sufficiently large
 fixed hardware factor $C$, fixed logical dimension $k\ge2$ and one
 known erased disk with arbitrary center. For the exact fivefold zoom
-at $r\ge200$ on the [class-preserving period](proofs/walls-zoom-boundary.md)
+at $r\ge200$ on the [class-preserving period](../proofs/walls-zoom-boundary.md)
 with $\lambda=2(2+\tau)/\sqrt5$, put
 $$
  s_*=\tau |D|,\qquad D=1-\zeta,\quad \tau=\varphi^{-1}.
@@ -173,8 +173,8 @@ smaller positive witness fails because $A$ is absent.
 Use the Lean release in the checkout with the two imported modules
 built. Extract the following block into a private Lean file and run it
 with `lake env lean --run` followed by that path. This uses the
-[cyclotomic integer tests](../TDCSG/CriticalRadius/Five/Cyclotomic.lean)
-and the class convention of [GoldenLocal](../scripts/GoldenLocal.lean).
+[cyclotomic integer tests](../../TDCSG/CriticalRadius/Five/Cyclotomic.lean)
+and the class convention of [GoldenLocal](../../scripts/walls/GoldenLocal.lean).
 The squared-distance tuple $(a,0,b,b)$ represents $a-b\varphi$.
 In particular the witness distances squared are $2-\varphi=\tau^2$,
 and the strict edge test removes equality at $8-4\varphi$.

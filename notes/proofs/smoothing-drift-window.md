@@ -58,7 +58,7 @@ the extreme separation by eight.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Smoothing.DriftWindowSharp
-LEAN_NUM_THREADS=2 lake env lean scripts/DriftWindow.lean
+LEAN_NUM_THREADS=2 lake env lean scripts/smoothing/DriftWindow.lean
 ```
 
 The public-import checks cover both old equality endpoints, both

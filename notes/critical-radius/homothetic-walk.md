@@ -34,7 +34,7 @@ than one. This proves that all contacts belong to $F$. For a positive-radius
 minimum enclosing disk, either two antipodal contacts or three distinct
 contacts determine the centre. If $F$ is closed under conjugation, the centre
 belongs to $F$ and the radius is the norm of a field element.
-[Lean contact and enclosing disk theorems](../TDCSG/CriticalRadius/HomotheticContacts.lean)
+[Lean contact and enclosing disk theorems](../../TDCSG/CriticalRadius/HomotheticContacts.lean)
 
 ## Critical-radius consequence
 
@@ -45,7 +45,7 @@ minimal, since a smaller enclosing disk would give an infinite group at a
 smaller radius. Applying the contact theorem with $F=\mathbb Q(q)$ shows that
 the relative phase $p-a_0$ and the squared radius lie in $F$. The radius is the
 norm of an element of $F$ and is algebraic over $\mathbb Q$.
-[Lean critical-radius theorem](../TDCSG/CriticalRadius/HomotheticWalk.lean)
+[Lean critical-radius theorem](../../TDCSG/CriticalRadius/HomotheticWalk.lean)
 
 ## Limitation at the critical radius
 
@@ -58,5 +58,5 @@ is a normalized infinite switch walk starting at a physical disk centre, and
 every infinite-range walk there with initial centre in the field fails the
 finite homothetic cover condition. An algebraicity proof through this
 criterion would need a walk chosen with the relative-phase constraint in mind.
-[Lean obstruction](../TDCSG/CriticalRadius/HomotheticWalk.lean) ·
-[Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+[Lean obstruction](../../TDCSG/CriticalRadius/HomotheticWalk.lean) ·
+[Boundary-free orbits](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)

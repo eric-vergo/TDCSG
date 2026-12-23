@@ -117,10 +117,10 @@ small-budget generation.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.CyclicSensor
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/CyclicSensor.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/CyclicSensor.lean
 ```
 
-The [downstream replay](../../scripts/CyclicSensor.lean) uses the public
+The [downstream replay](../../scripts/continuation/CyclicSensor.lean) uses the public
 `TDCSG.Continuation.CyclicSensor` import. The inspected declarations use
 `propext`, `Classical.choice` and `Quot.sound`.
 

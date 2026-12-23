@@ -230,7 +230,7 @@ hypotheses are written arguments.
 ## The mixed intervals have a common margin
 
 I enumerated divisor pairs and checked all seven mixed rows of the
-[integer replay](../../scripts/PlanarRank.lean). In the chart
+[integer replay](../../scripts/critical-radius/PlanarRank.lean). In the chart
 $p=c(1-z/v)$, switching to digit $j$ multiplies the displacement
 about $c$ by $v/e_j$. The divisibility test is for the current
 order, starting on the right. The last orientation permits every
@@ -330,8 +330,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG TDCSG.Smoothing.TwistCrossoverCheck \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/PlanarRank.lean
-caffeinate -i lake env lean --run scripts/TwistCrossover.lean
+caffeinate -i lake env lean scripts/critical-radius/PlanarRank.lean
+caffeinate -i lake env lean --run scripts/smoothing/TwistCrossover.lean
 ~~~
 
 The build included all 23 example modules. Existing unused-tactic
@@ -339,7 +339,7 @@ warnings came from the order-eight and order-twelve modules.
 All 4,654 self-tests and 16 animation checks passed, with no label
 spacing failures. The [native plate replay](../figures/physics/README.md)
 with separate sine and cosine calls matched plate 16 exactly.
-The [crossover script](../../scripts/TwistCrossover.lean) reproduced
+The [crossover script](../../scripts/smoothing/TwistCrossover.lean) reproduced
 the six integral clocks, both sign tests and the deterministic caps.
 Independently solving the angular level equation and using 2,048
 midpoint samples on the upper semicircle reproduced all 17 ratios

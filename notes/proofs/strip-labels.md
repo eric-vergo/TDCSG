@@ -28,7 +28,7 @@ A profile lists the flattening rank of a hidden binary term at each
 labelled admissible half-plane. Reads are fixed in advance. Identifying
 the term is possible exactly in the rows of this table with $4^k$
 profiles. The [geometry proofs](../../TDCSG/Tensor/StripLabelsGeometry.lean)
-lift the [reviewed strip results](../../scripts/LineRankReview.lean).
+lift the [reviewed strip results](../../scripts/reviews/LineRankReview.lean).
 The sharp bounds follow from the off-line code inequality and the
 bound of one more word than off-axis sites. The raised strip has
 strict witnesses for every row. The whole menu persists under small
@@ -72,7 +72,7 @@ See [strip_support, optimal_iff, optimal_losses and extra_code](../../TDCSG/Tens
 
 ## Checks and limits
 
-At width four the [public checks](../../scripts/StripLabels.lean)
+At width four the [public checks](../../scripts/tensor/StripLabels.lean)
 give sixteen, twelve and nine profiles with zero, one and two
 exchanges. The terms $1000$ and $0100$ collide after both exchanges.
 The columns pairing $0000$ with $1111$ and $1100$ with $0011$ work
@@ -90,4 +90,4 @@ The focused build of `TDCSG.Tensor.StripLabels` passed. On the public
 import all 36 axiom checks yielded only `propext`, `Classical.choice`
 and `Quot.sound`.
 
-    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/StripLabels.lean
+    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/tensor/StripLabels.lean

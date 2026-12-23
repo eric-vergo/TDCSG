@@ -44,7 +44,7 @@ colours. Arbitrary enlargements need not be legal photographs.
 At a retained centre, `persistence` gives the exact cost under
 site inclusion as the increase in key size.
 
-The [integer replay](../../scripts/GoldenAdditions.lean) finds
+The [integer replay](../../scripts/walls/GoldenAdditions.lean) finds
 1,051 compatible opposite-label training pairs. The minimum is
 two, attained at $(-3,-2,0,0)$ and $(-3,-4,-2,0)$ in the basis
 $1,\zeta,\zeta^2,\zeta^3$. Bare occupation has minimum zero.
@@ -178,11 +178,11 @@ fewer distinct words than centres on the two largest crops.
 
 ```sh
 lake build TDCSG.Walls.GoldenAdditions TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/GoldenAdditions.lean
-lake env lean --run scripts/GoldenAdditions.lean --rows 84 12
+lake env lean --run scripts/walls/GoldenAdditions.lean
+lake env lean --run scripts/walls/GoldenAdditions.lean --rows 84 12
 lake build TDCSG.Walls.EvenMarkersOrbit
-lake env lean --run scripts/EvenMarkers.lean
-lake env lean --run scripts/EvenMarkers.lean --rows 84 12
+lake env lean --run scripts/walls/EvenMarkers.lean
+lake env lean --run scripts/walls/EvenMarkers.lean --rows 84 12
 ```
 
 Both exports list absent targets first, then one tab-separated row

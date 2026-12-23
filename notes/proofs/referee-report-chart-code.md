@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The [record bound](two-disk-patterns.md) and [one-chart construction](one-chart-code.md)
 hold with the stated choices of sites, radius and decoder. The
-[public-import checks](../../scripts/ChartCodeReview.lean) give two
+[public-import checks](../../scripts/reviews/ChartCodeReview.lean) give two
 stronger conclusions. Registration still permits unwanted words.
 Allowing exceptions of area zero still leaves a decoding obstruction.
 
@@ -19,7 +19,7 @@ internal plane. The origin always reads occupied (`fixed_origin`).
 Both [physical](../../TDCSG/Physics/Lattice.lean) and
 [internal](../../TDCSG/Walls/StarModel.lean) projections distinguish
 labels of equal weight. Dropping the order of the addresses can still
-merge readings, as in the [six-site swap](../../scripts/OneChart.lean).
+merge readings, as in the [six-site swap](../../scripts/tiling/OneChart.lean).
 
 Suppose a registered shift hits $I(a)$ with $a$ of weight zero. The shifts
 hitting it with registration are stable under $b\mapsto a-b$ by `registered_sub`. If a distinct
@@ -53,7 +53,7 @@ the extra word.
   tests. If the alphabet exceeds $1+m+2m(2m-1)$, every deterministic
   decoder fails for some letter on a set of positive area where that
   letter has nonzero amplitude (`sector_error`). Otherwise positive mass for every letter
-  would force a separate record for each. The [392-letter example](../../scripts/CirclePatterns.lean)
+  would force a separate record for each. The [392-letter example](../../scripts/tiling/CirclePatterns.lean)
   supplies actual codes. The error probability and the effect of adaptive
   tests remain unquantified.
 
@@ -66,7 +66,7 @@ The [two tests](../../TDCSG/Tiling/TripleCode.lean) detect different
 leaks. On nine sites, losing one class and one copy of another leaves identical lost
 basis states, a nonzero cross term and no decoder on either side
 (`neither_side`). The [full isometry criterion](../../TDCSG/Tiling/DistanceRecovery.lean)
-covers all matrix units. At nine sites [127 of 512](../../scripts/TripleCode.lean)
+covers all matrix units. At nine sites [127 of 512](../../scripts/tiling/TripleCode.lean)
 loss sets work. The distance three attains the support bound on the
 selected rows. After the logical Hadamard, `shor_all` checks the signed
 repetition product at every word, including zeros. The chart supplies
@@ -85,7 +85,7 @@ do
 done
 for f in CirclePatterns OneChart TripleCode ChartCodeReview
 do
-  caffeinate -i lake env lean "scripts/$f.lean"
+  caffeinate -i lake env lean scripts/*/"$f.lean"
 done
 ```
 

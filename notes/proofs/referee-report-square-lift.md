@@ -167,7 +167,7 @@ modules passed individual Lean checks. The aggregate and 23 topic
 example modules built in 10,648 jobs. The aggregate replayed existing
 unused-tactic warnings in `CriticalRadius/Eight.lean` and
 `CriticalRadius/Twelve.lean`. The Fourier orbit and matching-code
-scripts passed alongside `scripts/SquareLift.lean --check`.
+scripts passed alongside `scripts/smoothing/SquareLift.lean --check`.
 `lake test` passed all 4,654 orbit tests and checked 16 animations
 with zero engine errors or label gaps below three pixels.
 

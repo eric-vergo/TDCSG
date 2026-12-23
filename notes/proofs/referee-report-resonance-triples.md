@@ -36,7 +36,7 @@ also pins both resonant rows used in the figure. I regenerated the
 plate in a separate directory, compared the SVG byte for byte and
 inspected an offline render. Its legend includes the observation
 at zero drift. [Moving windows](../../TDCSG/Smoothing/SlowResonanceWindow.lean) ·
-[Replay](../../scripts/SlowResonance.lean) ·
+[Replay](../../scripts/smoothing/SlowResonance.lean) ·
 [Plate](../figures/smoothing/slow-resonance.svg)
 
 ## Active triples
@@ -71,8 +71,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/SlowResonance.lean --check
-caffeinate -i lake env lean scripts/ActiveTriple.lean
+caffeinate -i lake env lean --run scripts/smoothing/SlowResonance.lean --check
+caffeinate -i lake env lean scripts/critical-radius/ActiveTriple.lean
 ```
 
 The library and all 23 example modules built in 11,954 jobs. Twenty

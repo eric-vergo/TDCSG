@@ -7,7 +7,7 @@ import TDCSG.Physics.SquareBoundary
 /-!
 # Signed square capacity, radial obstruction and inverse dimensions
 
-Run with `lake env lean scripts/SquareBoundary.lean`. The last block is an independent
+Run with `lake env lean scripts/physics/SquareBoundary.lean`. The last block is an independent
 finite experiment for the other erased subgroups.
 -/
 

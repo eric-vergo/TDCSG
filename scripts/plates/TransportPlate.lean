@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.SturmianRealizationCost
 /-!
 # Golden returns and their endpoint cost test
 
-Run `lake env lean --run scripts/TransportPlate.lean --plate` to draw the plate,
+Run `lake env lean --run scripts/plates/TransportPlate.lean --plate` to draw the plate,
 or pass `--check` to compare it to the checked-in SVG.
 -/
 

@@ -8,7 +8,7 @@ import Mathlib.Algebra.Order.Floor.BigOperators
 /-!
 # Independent checks of rotation centres and phase data
 
-Run with `lake env lean scripts/RotationCentresReview.lean`.
+Run with `lake env lean scripts/reviews/RotationCentresReview.lean`.
 -/
 
 namespace RotationCentresReview

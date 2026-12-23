@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.ReducedPairTriples
 /-!
 # Replaying the bridge and checking the pair and triple tests
 
-Run `lake env lean --run scripts/ReducedPair.lean` in the project root.
+Run `lake env lean --run scripts/critical-radius/ReducedPair.lean` in the project root.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.Supercritical

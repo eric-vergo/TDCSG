@@ -92,7 +92,7 @@ $a=R\sqrt{1-\sqrt{1-n/L}}$ and then
 $b=a+(2/5)/\sqrt{1+R-a}$. Evaluate $(L F(b)-n)/3$ at both
 endpoints using monotonicity of $F$. The floors agreed and matched
 all 203 counts printed by instrumenting the
-[script](../../scripts/PurityList.lean). The stop tests were
+[script](../../scripts/physics/PurityList.lean). The stop tests were
 unambiguous. The fourth column gives a lower bound on the distance
 from any floor argument to the nearest integer.
 
@@ -129,7 +129,7 @@ tests deals also with a compact source window that has a thick
 boundary. A point of the weight-zero layer cannot return to the
 selected set under a different label, since the weight is invariant
 modulo five. Nonzero multiplier is essential here. The
-[script](../../scripts/GoldenLocal.lean) constructs an actual
+[script](../../scripts/walls/GoldenLocal.lean) constructs an actual
 embedded example inside the radius-twenty disk window.
 
 The [radius theorem](../../TDCSG/Walls/GoldenLocalRadius.lean)
@@ -291,8 +291,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/PurityList.lean
-caffeinate -i lake env lean --run scripts/GoldenLocal.lean
+caffeinate -i lake env lean scripts/physics/PurityList.lean
+caffeinate -i lake env lean --run scripts/walls/GoldenLocal.lean
 ~~~
 
 The [umbrella](../../TDCSG.lean) and all 23 example modules built

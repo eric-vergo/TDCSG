@@ -95,7 +95,7 @@ with partner tolerance $|h|\eta-2m$. The triangle inequality pulls the match
 back to the original coordinates. A deletion refers to one original site
 even when several moved sites coincide. If the imaging system removes all
 sites landing in one pixel at once, count the original sites represented
-by that pixel. [Downstream examples and axiom checks](../../scripts/GoldenCrop.lean) ·
+by that pixel. [Downstream examples and axiom checks](../../scripts/walls/GoldenCrop.lean) ·
 [Independent review](referee-report-dimension-crop.md)
 
 A filter that erases or inserts a subquadratic number of original sites

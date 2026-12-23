@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Verdict.** The public Lean statements support both accounts within
 the hypotheses below. I inspected the definitions and proofs, rebuilt
-the seven modules and ran [independent checks](../../scripts/ScaleChainReview.lean)
+the seven modules and ran [independent checks](../../scripts/reviews/ScaleChainReview.lean)
 through `import TDCSG` before consulting the written arguments.
 
 ## Placement and returns
@@ -33,7 +33,7 @@ The guide's $n=5$ or $n\ge7$ agrees with `infiniteRadii_nonempty_iff`.
 
 ## Readings and algebraicity
 
-The [research guide](../research-agents.md) separates the transcendental
+The [research guide](../planning/research-agents.md) separates the transcendental
 principal threshold from the algebraic arguments of the [chain test](holonomy-mahler-chain.md).
 Use one integer base $b\ge2$, rational summands vanishing at zero,
 a common degree bound and a common algebraic $0<x<1$.
@@ -62,8 +62,8 @@ and the resulting transcendence-degree equality remain outside Lean.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build +TDCSG:olean
 for f in TDCSG/CriticalRadius/OrbitChain.lean TDCSG/CriticalRadius/SturmianScale*.lean \
-    TDCSG/Continuation/MahlerChain*.lean scripts/SturmianScale.lean \
-    scripts/MahlerChain.lean scripts/ScaleChainReview.lean
+    TDCSG/Continuation/MahlerChain*.lean scripts/critical-radius/SturmianScale.lean \
+    scripts/continuation/MahlerChain.lean scripts/reviews/ScaleChainReview.lean
 do
   caffeinate -i lake env lean -j2 "$f" || exit 1
 done

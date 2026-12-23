@@ -31,8 +31,8 @@ eight uniform lifts over four permutations. Both uniform lifts of $(01)(23)$ squ
 to minus one. The new downstream controls include a section on the even–even square
 and hexagon, and an identity-row fibre test in the different two-square action. One
 quarter turn at a single input fails that fibre test. Two opposite quarter turns
-at distinct inputs pass. [Spin replay](../../scripts/SpinSection.lean) ·
-[Downstream controls](../../scripts/RouteReview.lean)
+at distinct inputs pass. [Spin replay](../../scripts/physics/SpinSection.lean) ·
+[Downstream controls](../../scripts/reviews/RouteReview.lean)
 
 ## Nine-site route minimum
 
@@ -49,7 +49,7 @@ have two, and all ten possible arrival pairs occur. The spelling counts are exec
 evidence. The fresh kernel controls also exercise the odd-girth test with a repeated
 comparison and rule out every menu of nine shortest words.
 [Minimum and exclusive masks](../../TDCSG/Physics/RouteSpectrumTen.lean) ·
-[Search and downstream controls](../../scripts/RouteReview.lean)
+[Search and downstream controls](../../scripts/reviews/RouteReview.lean)
 
 ## General even size
 
@@ -104,9 +104,9 @@ re-elaboration and downstream behavior. The coordinator owns kernel replay.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build +TDCSG.Physics.SpinSection +TDCSG.Physics.RouteSpectrum +TDCSG
-caffeinate -i lake env lean --run scripts/SpinSection.lean
-caffeinate -i lake env lean scripts/RouteSpectrum.lean
-caffeinate -i lake env lean --run scripts/RouteReview.lean
+caffeinate -i lake env lean --run scripts/physics/SpinSection.lean
+caffeinate -i lake env lean scripts/physics/RouteSpectrum.lean
+caffeinate -i lake env lean --run scripts/reviews/RouteReview.lean
 ```
 
 The reflection argument extracts a route-cost bound from labels reaching the joint.

@@ -64,4 +64,4 @@ linear law starting at substitution budgets five and seven.
 [Finite one-loss test](walls-deleted-pulse.md)
 
 Replay the examples and axiom checks through the public import with
-`lake env lean scripts/DeletedThreshold.lean`.
+`lake env lean scripts/walls/DeletedThreshold.lean`.

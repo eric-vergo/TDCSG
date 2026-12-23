@@ -489,10 +489,10 @@ and nine receive the wrong label. The 117 absent targets supply no row.
 ## Reproduce and inspect
 
 Use the pinned Lean toolchain from the repository root. The
-[generator for plates 1–17](../../../scripts/WallPlates.lean) imports only `Std`.
+[generator for plates 1–17](../../../scripts/plates/WallPlates.lean) imports only `Std`.
 
 ```sh
-lake env lean --run scripts/WallPlates.lean
+lake env lean --run scripts/plates/WallPlates.lean
 git diff --exit-code -- 'notes/figures/walls/*.svg'
 ```
 
@@ -525,24 +525,24 @@ replays the four examples and reports periodic data for two widths.
 The clean diff checks regeneration on the same toolchain and platform.
 The linked proofs establish the global results.
 
-For plate 18 the [generator](../../../scripts/GoldenTransferPlate.lean)
-uses the public finite apparatus. Run the [census](../../../scripts/GoldenTransfer.lean)
+For plate 18 the [generator](../../../scripts/plates/GoldenTransferPlate.lean)
+uses the public finite apparatus. Run the [census](../../../scripts/walls/GoldenTransfer.lean)
 to reproduce the route and classification counts. Omit `--check` on
 the final command to write the plate.
 
 ```sh
 lake build TDCSG.Walls.GoldenTransfer TDCSG.Walls.GoldenTransferData
-lake env lean --run scripts/GoldenTransfer.lean
-lake env lean --run scripts/GoldenTransferPlate.lean --check
+lake env lean --run scripts/walls/GoldenTransfer.lean
+lake env lean --run scripts/plates/GoldenTransferPlate.lean --check
 ```
 
-For plate 19 the [census](../../../scripts/GoldenAdditions.lean) prints
+For plate 19 the [census](../../../scripts/walls/GoldenAdditions.lean) prints
 the occupied offsets and original key memberships for the left pane,
 and the score counts for the right pane. The SVG uses the complex
 embedding of the offsets.
 
 ```sh
 lake build TDCSG.Walls.GoldenAdditions TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/GoldenAdditions.lean
-lake env lean --run scripts/GoldenAdditions.lean --rows 84 12
+lake env lean --run scripts/walls/GoldenAdditions.lean
+lake env lean --run scripts/walls/GoldenAdditions.lean --rows 84 12
 ```

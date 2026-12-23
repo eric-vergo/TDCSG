@@ -485,10 +485,10 @@ From the repository root run
 
 ```sh
 lake build TDCSG.Continuation.ReciprocalGridArithmetic TDCSG.Continuation.ReciprocalGridNoise
-lake env lean scripts/ReciprocalGrid.lean
+lake env lean scripts/continuation/ReciprocalGrid.lean
 ```
 
-The [exact checks](../../scripts/ReciprocalGrid.lean) exercise the
+The [exact checks](../../scripts/continuation/ReciprocalGrid.lean) exercise the
 rational collision, the interpolated masses, the failed and successful
 six-bin sine tests and the different treatment of a midpoint for two
 and eight bins. The cost of clearing denominators grows with spacing.

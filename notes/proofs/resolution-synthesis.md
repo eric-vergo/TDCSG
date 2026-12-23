@@ -53,7 +53,7 @@ $\mathcal P$ has the following form in one of its two orientations.
 Either row of the table suffices. The ordering in $\mathcal P$ stays
 fixed. Only the comparison with the table allows exchange. For instance
 the first level in $\mathcal P$ can be fixed at two, as in
-[`reversed`](../../scripts/Resolution.lean). The theorem concerns a
+[`reversed`](../../scripts/continuation/Resolution.lean). The theorem concerns a
 family of pairs. It gives no upper cutoff on *all* ties of a matching pair.
 [Lean definitions and equivalences](../../TDCSG/Continuation/ResolutionFamilies.lean)
 are `Approaches`, `approaches_iff` and `approaches_iff_primes`.
@@ -95,7 +95,7 @@ Among ties below $0.758652$ the [sharp minima](continuation-price-floor.md)
 are $307\,444\,891\,294\,245\,705$ for the larger level and
 $85\,287\,729\,364\,992\,000$
 for the larger degree. The product of the odd primes through 47 paired
-with two attains both. A [finer bracket](../../scripts/ResolutionReview.lean)
+with two attains both. A [finer bracket](../../scripts/reviews/ResolutionReview.lean)
 is $0.7586512733<t<0.7586512734$.
 
 **Replacement principle.** For any tie $x\le19/25$, put the odd level
@@ -107,7 +107,7 @@ in exactly one odd support divides $L$. The first differing coefficient
 orders these two rows throughout this interval. Thus
 $P_L(x)\le P_n(x)=P_m(x)\le P_2(x)$, with strict first inequality
 for changed support. At $t$ we have $P_L(t)>P_2(t)$. See
-[`initial_primes` and `replacement`](../../scripts/ResolutionReview.lean),
+[`initial_primes` and `replacement`](../../scripts/reviews/ResolutionReview.lean),
 which allow any initial segment of at least $s$ odd primes.
 A further question is how fast the least possible level grows as the
 allowed gap above $t$ shrinks.
@@ -135,7 +135,7 @@ level.
 The two size minima above persist even for admissible disk systems.
 Put $L=307444891294245705$. The systems $(L,5)$ and $(8,8)$ have
 levels $L$ and eight. Level eight retains exactly the odd indices.
-[`sharp_admissible`](../../scripts/ResolutionReview.lean) gives a
+[`sharp_admissible`](../../scripts/reviews/ResolutionReview.lean) gives a
 tie below $0.758652$, opposite golden tests at every bound and
 residue counts five and four for every signed word.
 
@@ -168,7 +168,7 @@ early tie below $a$ gives at least $k+1$ distinct exceptional weights.
   the cofactor supplies the factor $p$ lost to $\Phi_{p^h}(1)$.
   This is why $2e$ suffices even if the second level stays a power of two.
 
-[Downstream checks](../../scripts/Resolution.lean) use $(d,e)=(15,4)$
+[Downstream checks](../../scripts/continuation/Resolution.lean) use $(d,e)=(15,4)$
 at degree ratio $3/2$, exclude $(1,3)$ even at $k=0$, and realize
 $(1,1)$ with equal degrees above any prescribed bound. Without the
 early tie, [the criterion](separation-synthesis.md) only requires
@@ -236,7 +236,7 @@ on the entire lens of possible starts. In crop coordinates, for crop
 radius $L$ and directed side $d$, this means all $p$ with
 $|p|,|p+d|\le L+4$. Then
 $A=O_r(x)\cap\{T<r\}$. Combining this with the strict component of an
-infinite closed orbit gives [`anchor_limits`](../../scripts/Resolution.lean).
+infinite closed orbit gives [`anchor_limits`](../../scripts/continuation/Resolution.lean).
 For $r>R$ and $O_r(x)$ infinite,
 $$
 O_r(x)\setminus A\text{ is finite},\qquad
@@ -275,7 +275,7 @@ one generator. Asking for spin adds a choice above each permutation.
   The chronological exchange `BABAA` has order two on sites. Its lifts have order
   four or eight, with counts 256 and 768. This rules out choosing one
   lift per permutation compatibly with composition. After squaring
-  phases, [the colour offsets](../../scripts/SquareExtension.lean)
+  phases, [the colour offsets](../../scripts/smoothing/SquareExtension.lean)
   give such a choice. A test beyond this example is to start with
   cycles joined one site at a time and check which obstructions
   appear when an extra joint closes a loop.
@@ -289,7 +289,7 @@ one generator. Asking for spin adds a choice above each permutation.
   finds the other 61 first appearing in groups of 22, 32 and seven at
   lengths ten, twelve and fourteen. The count of 61 is a Lean theorem.
   The breakdown by length is computational.
-  [`cost_units`](../../scripts/Resolution.lean) separates the two tests
+  [`cost_units`](../../scripts/continuation/Resolution.lean) separates the two tests
   by the mask $\{0,1\}$. It remains open whether the least number
   of shortest routes needed for all signs can grow without bound.
 * For a repeated [smooth twist](smoothing-tuple-torus.md), a simultaneous
@@ -300,7 +300,7 @@ one generator. Asking for spin adds a choice above each permutation.
   radii, choose seeds away from one centre. If their turns there
   together with one are rationally independent, common forward words
   give a dense set of tuples. The
-  [logistic example](../../scripts/TupleTorus.lean) realizes turns $\sqrt2/8,\sqrt3/8$. Density supplies no length bound. Even
+  [logistic example](../../scripts/smoothing/TupleTorus.lean) realizes turns $\sqrt2/8,\sqrt3/8$. Density supplies no length bound. Even
   initially resonant vectors at both centres can give density after a
   [change of tuple in the closure](referee-report-crossings.md).
   That example uses linear profiles. A test for bounded sigmoids is
@@ -318,7 +318,7 @@ $9q/50$ in entanglement infidelity on the maximally mixed input.
 
 Write $E$ for the infimum of that infidelity over all such isometries
 and all complete finite decoders acting jointly on the received registers.
-For $q>0$, [`strict_rate`](../../scripts/Resolution.lean) and
+For $q>0$, [`strict_rate`](../../scripts/continuation/Resolution.lean) and
 [`loss_lt`](../../TDCSG/Physics/MarkerTilt.lean) give
 $$
 \frac{q}{14400}\le E<L(q)
@@ -337,7 +337,7 @@ and compare the resulting error with the best joint decoder on the
 fixed original encoder.
 
 With route probabilities $9/25,16/25$ and marker inner product
-$-3i/5$, the [independent check](../../scripts/ModesReview.lean) gives
+$-3i/5$, the [independent check](../../scripts/reviews/ModesReview.lean) gives
 an attainable error in $[9/10^6,L(81/625))$.
 
 In the spin problem we choose a route for each requested mask. In the
@@ -370,10 +370,10 @@ from the repository root, run
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG
 lake test
-lake env lean scripts/Resolution.lean
-lake env lean scripts/ResolutionReview.lean
-lake env lean scripts/LiftSpan.lean
-lake env lean scripts/SpinWordsReview.lean
-lake env lean --run scripts/SquareExtension.lean
-lake env lean --run scripts/ResolutionPlate.lean --check
+lake env lean scripts/continuation/Resolution.lean
+lake env lean scripts/reviews/ResolutionReview.lean
+lake env lean scripts/physics/LiftSpan.lean
+lake env lean scripts/reviews/SpinWordsReview.lean
+lake env lean --run scripts/smoothing/SquareExtension.lean
+lake env lean --run scripts/plates/ResolutionPlate.lean --check
 ```

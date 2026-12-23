@@ -13,8 +13,8 @@ strict reverse inequality. In particular, for $s\le 1.7$ the closed ball
 of radius $0.01$ about either crossing misses every infinite orbit closure.
 At $s=R$, the bound $R\le 1.623576492$ puts every such limit point more
 than $0.086423508$ from each crossing.
-[Orbit exclusion](../TDCSG/CriticalRadius/SevenTipOrbit.lean) ·
-[Order-seven upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Orbit exclusion](../../TDCSG/CriticalRadius/SevenTipOrbit.lean) ·
+[Order-seven upper bound](../../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
 [Close-pair construction](seven-close-pair.md)
 
 ## Locating the two crossings
@@ -32,8 +32,8 @@ The certified bounds on $\operatorname{Re}\zeta$, together with
 $|\zeta|=1$ and $\operatorname{Im}\zeta>0$, give
 $1.249\le\operatorname{Im}T\le 1.251$. Thus the upper crossing is
 within $0.04$ of $T$ and the lower one within $0.04$ of $-T$.
-[Branching bound](../TDCSG/CriticalRadius/LensCycles.lean) ·
-[Seventh-root bounds](../TDCSG/CriticalRadius/SevenUpper.lean)
+[Branching bound](../../TDCSG/CriticalRadius/LensCycles.lean) ·
+[Seventh-root bounds](../../TDCSG/CriticalRadius/SevenUpper.lean)
 
 ## A finite set of switch states
 
@@ -46,7 +46,7 @@ $$
 $$
 At the lower crossing, negating both the pulled-back centres and the
 physical labels gives the same bound and preserves the switch equations.
-[Normalized switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean)
+[Normalized switch walks](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 A state records $c_i$ and the six integer coefficients of $5(a_i-T)$
 in the basis $\zeta,\ldots,\zeta^6$. The switch to a label $d$ in
@@ -60,13 +60,13 @@ $10000(5\cdot 7/4)^2=765625$. That successor cannot occur in the
 walk. Induction confines the walk to the list, contradicting infinite
 range. Closedness of the set of seeds with infinite orbit then gives
 the assertion for orbit closures.
-[Finite certificate](../TDCSG/CriticalRadius/SevenTip.lean) ·
-[Integer lower bounds](../TDCSG/CriticalRadius/SevenOffsetBounds.lean) ·
-[Closedness](../TDCSG/CriticalRadius/Attainment.lean)
+[Finite certificate](../../TDCSG/CriticalRadius/SevenTip.lean) ·
+[Integer lower bounds](../../TDCSG/CriticalRadius/SevenOffsetBounds.lean) ·
+[Closedness](../../TDCSG/CriticalRadius/Attainment.lean)
 
 ## Scope of the pair criterion
 
-The [algebraic pair criterion](width-contacts.md#pairs-of-circle-points-and-an-orbit-closure-application)
+The [algebraic pair criterion](../critical-radius/width-contacts.md#pairs-of-circle-points-and-an-orbit-closure-application)
 applies to a seed with infinite orbit at $R$ when the seed lacks a small
 frame basis at some $s\ge R$. For the two physical centres, the
 criterion also requires a critical crossing in that seed's orbit
@@ -74,4 +74,4 @@ closure at $s$. Infinitude persists as the radius increases, so the
 exclusion forces $s>1.71$ for any such witness. This rules out the
 critical orbit closure itself, independently of the small frame basis
 condition. The criterion still requires a witness at a larger radius.
-[Orbit-closure pair criterion](../TDCSG/Family/PairContacts.lean)
+[Orbit-closure pair criterion](../../TDCSG/Family/PairContacts.lean)

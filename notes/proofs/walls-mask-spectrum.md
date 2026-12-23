@@ -63,7 +63,7 @@ $R$. Uniform physical error $\epsilon$ against a continuous background
 gives mask error at most $2\epsilon$. The finite tests concern convolution
 values. Extracting a jump still uses dense observations.
 
-The [Lean controls](../../scripts/MaskSpectrum.lean) give a sharp bound
+The [Lean controls](../../scripts/walls/MaskSpectrum.lean) give a sharp bound
 for any two distinct centres. If $|B_Ac|\le\epsilon$, then
 $|c(x)|^2\le M\epsilon$ (`pair_bound`). Along their difference, adjacent
 magnitudes differ by at most $\epsilon$. Sum the resulting linear lower
@@ -74,6 +74,6 @@ error at most one (`sharp`). Normalizing leaves unit total variation
 with arbitrarily small error. The full alternating line is bounded,
 nonsummable and invisible.
 
-Run `lake build TDCSG.Walls` and `lake env lean scripts/MaskSpectrum.lean`.
+Run `lake build TDCSG.Walls` and `lake env lean scripts/walls/MaskSpectrum.lean`.
 The next test is an explicit tolerance for masks with three or more
 centres and its dependence on their additive relations.

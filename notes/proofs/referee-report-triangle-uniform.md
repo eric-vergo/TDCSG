@@ -12,7 +12,7 @@ orders of growth. The optimal numerical constants remain undetermined.
 1. The signal has counting mass at most $M$ and is summable. The residual
    bound holds at every complex argument. A finite set of taps assigns
    one weight per position. If coincident taps are counted separately,
-   the cancellation example in [the tests](../../scripts/TriangleUniform.lean)
+   the cancellation example in [the tests](../../scripts/walls/TriangleUniform.lean)
    defeats the cubic estimate with the original sum of magnitudes.
 2. At dyadic length $n$ the grid mean for $T_n^2$ costs
    $520\cdot16448$ for $L\ge8n$. The row centre may vary with the other
@@ -39,7 +39,7 @@ orders of growth. The optimal numerical constants remain undetermined.
 ## Independent Lean tests
 
 I read the definitions and proofs, built the public library and ran
-[fresh tests](../../scripts/TriangleUniformReview.lean) before consulting
+[fresh tests](../../scripts/reviews/TriangleUniformReview.lean) before consulting
 the accompanying scripts and notes. In `TDCSG.Walls.TriangleUniformReview`,
 `real_criterion` characterizes the existence of one quadratic constant
 for all strict masks with real shifts $1,r$ by irrationality of $r$.
@@ -108,7 +108,7 @@ this review.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-for f in scripts/TriangleUniform*.lean; do
+for f in scripts/*/TriangleUniform*.lean; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
     -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "$f" || exit 1

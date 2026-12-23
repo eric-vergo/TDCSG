@@ -103,7 +103,7 @@ smaller orbits by starting the estimate slightly below $t$.
   each fixed radius. The critical split excludes every budget at $R$,
   proving `exists_certified_five_iff` for positive prices.
 
-The [checks](../../scripts/CutDescent.lean) also test the forty-site
+The [checks](../../scripts/walls/CutDescent.lean) also test the forty-site
 pin obstruction and the formula
 $T(x)=\inf_w\max(\mathrm{price}(w,x),R+|w(x)|)$.
 When $T(x)>R$, words of price $T(x)$ land arbitrarily near zero.
@@ -118,5 +118,5 @@ axiom checks use only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 lake build TDCSG.Walls.CutDescent
-lake env lean scripts/CutDescent.lean
+lake env lean scripts/walls/CutDescent.lean
 ```

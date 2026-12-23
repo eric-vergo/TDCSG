@@ -62,10 +62,10 @@ The replay verifies the prime list and the attaining pair's algebraic
 irrational tie. The smaller pair $(111546435,2)$ has a tie in
 $(0.758652,19/25)$. The axiom checks report only `propext`,
 `Classical.choice` and `Quot.sound`.
-[Replay script](../../scripts/PriceFloor.lean)
+[Replay script](../../scripts/continuation/PriceFloor.lean)
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Continuation.PriceFloor
-lake env lean scripts/PriceFloor.lean
+lake env lean scripts/continuation/PriceFloor.lean
 ~~~

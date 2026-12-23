@@ -145,7 +145,7 @@ this excludes any isometric copy of a sevenfold critical limiting
 support in such a window on a mixed critical ray. See
 `no_seven_limit_in_bridge_window`.
 
-**Finite replay and written application.** The [bridge prefix](../../scripts/ReturnGap.lean)
+**Finite replay and written application.** The [bridge prefix](../../scripts/critical-radius/ReturnGap.lean)
 on the upper witness gives the same 53 centre symbols just after
 digits 5 and 11, counting from one. Write $A,B$ for elementary
 clockwise turns on the left and right. The first six runs form
@@ -185,14 +185,14 @@ positive result still needs a fit of the chosen state at $F$.
 ## Reproduction
 
 Run `lake build TDCSG.CriticalRadius.ReturnGapSeven TDCSG.CriticalRadius.ActiveTripleSeven` and
-`lake env lean --run scripts/ReturnGap.lean` for the return bounds.
+`lake env lean --run scripts/critical-radius/ReturnGap.lean` for the return bounds.
 The numerical moduli in the output are illustrative. The lower bound
 $23/50$ is proved using exact inequalities.
 
 Build `TDCSG.CriticalRadius.ActiveTripleSeven` and
 `TDCSG.CriticalRadius.ActiveTripleItinerary` with `lake build`.
-Run [the downstream checks](../../scripts/ActiveTriple.lean) with
-`lake env lean scripts/ActiveTriple.lean`. They cover disjoint
+Run [the downstream checks](../../scripts/critical-radius/ActiveTriple.lean) with
+`lake env lean scripts/critical-radius/ActiveTriple.lean`. They cover disjoint
 windows at $(7,14)$, the conditional field conclusion, a forbidden
 transfer, seed recovery and equality in the displacement estimate
 for padded antipodes. The axiom checks use only propositional

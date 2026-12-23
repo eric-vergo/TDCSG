@@ -9,7 +9,7 @@ import TDCSG.Physics.MemoryBudget
 /-!
 # Registered observations and common motion budgets
 
-Check with `lake env lean scripts/RegisteredSynthesis.lean`.
+Check with `lake env lean scripts/smoothing/RegisteredSynthesis.lean`.
 -/
 
 namespace TDCSG.RegisteredSynthesis

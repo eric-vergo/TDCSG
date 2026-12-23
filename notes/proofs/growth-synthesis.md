@@ -13,7 +13,7 @@ one protected qubit.
 
 [Fixed-seed constructions](../../TDCSG/Tensor/GrowthSynthesisSeed.lean) ·
 [Classification](../../TDCSG/Tensor/GrowthSynthesis.lean) ·
-[Public tests](../../scripts/GrowthSynthesis.lean)
+[Public tests](../../scripts/tensor/GrowthSynthesis.lean)
 
 ## What the degree measures
 
@@ -58,7 +58,7 @@ unbounded seed sets. The degree does not identify the orders.
 For example $(3,3)$ and $(4,4)$ both give two, while $(3,4)$
 admits no polynomial bound. Both lower limits on the orders matter.
 At $(1,3)$ the least common multiple is three but there are
-[at most three sites](../../scripts/GrowthBoundsReview.lean) at any radii.
+[at most three sites](../../scripts/reviews/GrowthBoundsReview.lean) at any radii.
 
 ## Proof of the classification
 
@@ -302,7 +302,7 @@ positions the receiver can compare. Two tests isolate the distinction.
    in addition to one loss and test whether the two checksums still
    separate the agreed messages.
 
-The [public script](../../scripts/GrowthSynthesis.lean) tests the real
+The [public script](../../scripts/tensor/GrowthSynthesis.lean) tests the real
 and nonreal seeds, radii 14 and 15, an off-origin square, the mixed
 orders three and four and a common radius for both orientations of
 orders two and five at a prescribed seed. Its ten library theorem
@@ -312,5 +312,5 @@ corollary above are written proofs.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/GrowthSynthesis.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/tensor/GrowthSynthesis.lean
 ```

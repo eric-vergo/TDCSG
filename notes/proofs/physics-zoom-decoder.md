@@ -241,9 +241,9 @@ geometric applications are written proofs.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.ZoomDecoderConverse TDCSG.Physics.ZoomDecoderLocation
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ZoomDecoder.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/ZoomDecoder.lean
 ```
 
-The [script](../../scripts/ZoomDecoder.lean) displays both sets of
+The [script](../../scripts/physics/ZoomDecoder.lean) displays both sets of
 words, checks retained injectivity and the tie-dependent Gram
 coefficients, and prints the main theorems' axioms.

@@ -62,15 +62,15 @@ for all sufficiently large $j$. The last inequality uses $R>0$ and $(R-t_j/2)^2=
 
 ## Application to translation words on three faces
 
-Fix a positive order $n$. Suppose that at $R=\operatorname{criticalRadius}(n)$ the following data exist. Take a base point $p$ and vectors $v,w,d\in\mathbb C$, with $d=av+bw$ for $a,b\in[0,1]$, such that $kd\notin\mathbb Zv+\mathbb Zw$ for every positive integer $k$. For the starting face spanned by each pair of vectors from $p$, assume that a finite family of words covers the face. Each word in that family acts globally as translation by the third vector, and each point of the face has a word in the family valid there at radius $R$. These are the three starting faces in the definition of `WordCube`, with the individual word for each face replaced by a finite cover. [WordCube definition](../TDCSG/Family/WordCube.lean)
+Fix a positive order $n$. Suppose that at $R=\operatorname{criticalRadius}(n)$ the following data exist. Take a base point $p$ and vectors $v,w,d\in\mathbb C$, with $d=av+bw$ for $a,b\in[0,1]$, such that $kd\notin\mathbb Zv+\mathbb Zw$ for every positive integer $k$. For the starting face spanned by each pair of vectors from $p$, assume that a finite family of words covers the face. Each word in that family acts globally as translation by the third vector, and each point of the face has a word in the family valid there at radius $R$. These are the three starting faces in the definition of `WordCube`, with the individual word for each face replaced by a finite cover. [WordCube definition](../../TDCSG/Family/WordCube.lean)
 
-Every global letter is a rotation with a root of unity for its linear coefficient and an algebraic center. Every global prefix thus has the form $z\mapsto\lambda z+b$ with algebraic coefficients and $|\lambda|=1$. Validity of a word at a seed requires that each prefix take the seed into the disk for the next letter. The inverse images of those disks are disks of radius $r$ with algebraic centers, since the inverse image of the center $c$ is $(c-b)/\lambda$. A nonempty word therefore gives exactly one intersection of the kind used in the theorem. If a cover contains the empty word, its translation is zero and the empty word serves that entire face at every radius. Such a face can be omitted from the persistence argument. Each displacement is algebraic because it is the value at zero of a global word translating by that displacement. The three faces are translates by $p$ of convex hulls with algebraic vertices, and all word families have fixed supports. [Finite supports in Lean](../TDCSG/CriticalRadius/IntervalOrbit.lean)
+Every global letter is a rotation with a root of unity for its linear coefficient and an algebraic center. Every global prefix thus has the form $z\mapsto\lambda z+b$ with algebraic coefficients and $|\lambda|=1$. Validity of a word at a seed requires that each prefix take the seed into the disk for the next letter. The inverse images of those disks are disks of radius $r$ with algebraic centers, since the inverse image of the center $c$ is $(c-b)/\lambda$. A nonempty word therefore gives exactly one intersection of the kind used in the theorem. If a cover contains the empty word, its translation is zero and the empty word serves that entire face at every radius. Such a face can be omitted from the persistence argument. Each displacement is algebraic because it is the value at zero of a global word translating by that displacement. The three faces are translates by $p$ of convex hulls with algebraic vertices, and all word families have fixed supports. [Finite supports in Lean](../../TDCSG/CriticalRadius/IntervalOrbit.lean)
 
 Pointwise choice of words gives the same orbit argument as a `WordCube`. At each point of a starting face, a valid word maps it to its translate on the opposite face. Membership in a given orbit is equivalent at these two points because the word is a permutation. The equivalence holds pointwise even when the chosen word varies over the face.
 
-For completeness, write $H=\mathbb Zv+\mathbb Zw$ and $T(x,y,z)=p+xv+yw+zd$ on $[0,1]^3$. If the orbit of $p$ were finite, the parameters whose points belong to that orbit and to a fixed coset $p+kd+H$ would form a compact set. Indeed, the intersection of the orbit and the coset is finite, and $T$ is continuous. Whenever this parameter set is nonempty, choose a triple minimizing $z$. If $z>0$, first replace any horizontal coefficient of $1$ by $0$ using the appropriate opposite-face orbit equivalence. The point stays in the same coset since it changes by $-v$ or $-w$. After both horizontal coefficients are below $1$, a sufficiently small $u>0$ gives parameters $(x+ua,y+ub,z-u)$ in the cube for the same point, using $d=av+bw$. This contradicts minimality. Thus each coset reached within the cube has an orbit point on the base face $z=0$. The orbit starts at $T(0,0,0)$ in $p+H$. The covered translation by $d$ sends a base-face point of the orbit in $p+kd+H$ to a point of the orbit in the cube in $p+(k+1)d+H$. These cosets are all distinct by the condition on positive multiples of $d$. The orbit is therefore infinite. This argument includes collinear and zero side vectors. [Single-word orbit proof in Lean](../TDCSG/Family/WordCubeOrbit.lean)
+For completeness, write $H=\mathbb Zv+\mathbb Zw$ and $T(x,y,z)=p+xv+yw+zd$ on $[0,1]^3$. If the orbit of $p$ were finite, the parameters whose points belong to that orbit and to a fixed coset $p+kd+H$ would form a compact set. Indeed, the intersection of the orbit and the coset is finite, and $T$ is continuous. Whenever this parameter set is nonempty, choose a triple minimizing $z$. If $z>0$, first replace any horizontal coefficient of $1$ by $0$ using the appropriate opposite-face orbit equivalence. The point stays in the same coset since it changes by $-v$ or $-w$. After both horizontal coefficients are below $1$, a sufficiently small $u>0$ gives parameters $(x+ua,y+ub,z-u)$ in the cube for the same point, using $d=av+bw$. This contradicts minimality. Thus each coset reached within the cube has an orbit point on the base face $z=0$. The orbit starts at $T(0,0,0)$ in $p+H$. The covered translation by $d$ sends a base-face point of the orbit in $p+kd+H$ to a point of the orbit in the cube in $p+(k+1)d+H$. These cosets are all distinct by the condition on positive multiples of $d$. The orbit is therefore infinite. This argument includes collinear and zero side vectors. [Single-word orbit proof in Lean](../../TDCSG/Family/WordCubeOrbit.lean)
 
-The hypothesized cover thus gives an infinite group at $R$, so $R\ge1$ by finiteness below radius $1$. If $R$ were transcendental, the persistence theorem would move the common seed and retain the same face covers at $R-t/2<R$. The three displacements and the relation between them are fixed. The orbit argument would give an infinite group below the critical radius, a contradiction. Hence an attained three-face cover of this form forces $\operatorname{criticalRadius}(n)$ to be algebraic. [Critical-radius bounds](../TDCSG/CriticalRadius/Basic.lean)
+The hypothesized cover thus gives an infinite group at $R$, so $R\ge1$ by finiteness below radius $1$. If $R$ were transcendental, the persistence theorem would move the common seed and retain the same face covers at $R-t/2<R$. The three displacements and the relation between them are fixed. The orbit argument would give an infinite group below the critical radius, a contradiction. Hence an attained three-face cover of this form forces $\operatorname{criticalRadius}(n)$ to be algebraic. [Critical-radius bounds](../../TDCSG/CriticalRadius/Basic.lean)
 
 ## Results formalized in Lean
 
@@ -81,8 +81,8 @@ contact calculation to the finite disk tests of each word.
 `SplitCube.eventually_descent` moves all three faces by the same vector
 with the same word bound. `SplitCube.isAlgebraic_criticalRadius` concludes
 algebraicity from a split cube at the critical radius.
-[Derivation](../TDCSG/Family/RealDerivation.lean) ·
-[Face descent and algebraicity](../TDCSG/Family/FaceDescent.lean)
+[Derivation](../../TDCSG/Family/RealDerivation.lean) ·
+[Face descent and algebraicity](../../TDCSG/Family/FaceDescent.lean)
 
 `SplitCube.infinite_orbit_at` gives an infinite orbit for every point
 parametrized by the coefficient cube. The singleton covers of a
@@ -92,9 +92,9 @@ necessary. Conversely, a split cube with collinear sides gives a split
 chord of at least half its width with the same word bound. Orders $5$,
 $8$, $10$, and $12$ have positive-width split cubes at their critical
 radii with at most four words on each face.
-[Definitions and singleton covers](../TDCSG/Family/SplitCube.lean) ·
-[Orbit argument](../TDCSG/Family/SplitCubeOrbit.lean) ·
-[Chord comparison and examples](../TDCSG/Family/SplitCubeChord.lean)
+[Definitions and singleton covers](../../TDCSG/Family/SplitCube.lean) ·
+[Orbit argument](../../TDCSG/Family/SplitCubeOrbit.lean) ·
+[Chord comparison and examples](../../TDCSG/Family/SplitCubeChord.lean)
 
 When some radius gives an infinite group, every supercritical radius has a
 positive-width split cube with one word per face. If for every radius
@@ -105,16 +105,16 @@ critical radius. The algebraicity criterion follows. At a transcendental
 critical radius, for every fixed $M>0$ and $\varepsilon>0$ there is an
 $s>R$ such that all radii $r\le s$ exclude split cubes of width at
 least $\varepsilon$ with at most $M$ words per face.
-[Bounded-cover limit](../TDCSG/Family/SplitCubeLimit.lean) ·
-[Supercritical criterion](../TDCSG/Family/SplitCubeThreshold.lean)
+[Bounded-cover limit](../../TDCSG/Family/SplitCubeLimit.lean) ·
+[Supercritical criterion](../../TDCSG/Family/SplitCubeThreshold.lean)
 
 If the positive width bound $\varepsilon$ is uniform and the word count
 may depend on the radius, a segment of infinite orbits of length at least
 $\varepsilon/2$ still exists at the critical radius. The longer base edge
 has that length bound, and a limit of those edges retains infinite orbits
 at all its points.
-[Split cube segment](../TDCSG/Family/SplitCubeSegment.lean) ·
-[Segment compactness](../TDCSG/CriticalRadius/SegmentAttainment.lean)
+[Split cube segment](../../TDCSG/Family/SplitCubeSegment.lean) ·
+[Segment compactness](../../TDCSG/CriticalRadius/SegmentAttainment.lean)
 
 A grid gives an explicit word bound when the word count may vary with the
 radius. Subdividing each face's parameter square into $k\times k$ cells
@@ -124,7 +124,7 @@ $\varepsilon$ exist with finite covers at all radii above $R$, then for
 every $r>R$ there is such a cube with at most
 $\bigl(\lfloor(R+1)/(r-R)\rfloor_{+}+1\bigr)^2$ words per face.
 Here $\lfloor\cdot\rfloor_{+}$ is the natural-number floor.
-[Mesh bound](../TDCSG/Family/SplitCubeMesh.lean)
+[Mesh bound](../../TDCSG/Family/SplitCubeMesh.lean)
 
 An orbit closure with nonempty interior at a radius $R$ gives a common
 positive width for split cubes at every $r>R$, with a word count that can
@@ -137,9 +137,9 @@ sufficiently close to the threshold for cubes of that width. The
 interior criterion applies to dense-coset walks, including the close-pair
 certificate giving positive-width split cubes at every radius above
 $1.623576492$ for order seven.
-[Scaling in a common ball](../TDCSG/Family/SplitCubeScale.lean) ·
-[Orbit closure with interior](../TDCSG/Family/OrbitBall.lean) ·
-[Dense-coset and order-seven applications](../TDCSG/Family/OrbitBallExamples.lean)
+[Scaling in a common ball](../../TDCSG/Family/SplitCubeScale.lean) ·
+[Orbit closure with interior](../../TDCSG/Family/OrbitBall.lean) ·
+[Dense-coset and order-seven applications](../../TDCSG/Family/OrbitBallExamples.lean)
 
 ## Derivation by formal smoothness
 
@@ -151,7 +151,7 @@ $R+\epsilon$ gives the dual numbers $\mathbb R[\epsilon]/(\epsilon^2)$
 their $\mathbb Q[X]$-algebra structure. Formal smoothness lifts the identity
 on $\mathbb R$ through reduction modulo $\epsilon$. The $\epsilon$
 coefficient of the lift is a derivation and sends $R$ to $1$.
-[Lean construction](../TDCSG/Family/RealDerivation.lean)
+[Lean construction](../../TDCSG/Family/RealDerivation.lean)
 
 ## Positive returns on compact polytopes (paper proof)
 

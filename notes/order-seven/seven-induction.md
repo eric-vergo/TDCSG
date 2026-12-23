@@ -15,7 +15,7 @@ including failures on the infinite component of the first contact.
 Lean checks the equivalence for every nonzero order and every physical radius.
 The theorem `ThreeReflections.infinite_GG_iff` uses disks of radius half the
 physical radius. Its four-move version is `ThreeReflections.infinite_GG_iff_fourStep`.
-[Three-reflection reduction](../TDCSG/CriticalRadius/ThreeReflections.lean)
+[Three-reflection reduction](../../TDCSG/CriticalRadius/ThreeReflections.lean)
 
 For a normalized radius $r$, write $D_r(c)=\{z:|z-c|\le r\}$,
 $\zeta=\exp(2\pi i/7)$, and $L_r=D_r(0)\cap D_r(1)$. The folded
@@ -96,7 +96,7 @@ $\alpha=0.786987118+0.199129812i$ and
 $\beta=0.646364399+0.491135898i$. Both are on the circle centered at
 zero. Lean proves that $\alpha$ belongs to $M$ and that its component
 under the four moves on $M$ is infinite.
-[`Seven.inductionContact_mem_region` and `Seven.infinite_reachOn_inductionContact`](../TDCSG/CriticalRadius/SevenUpper.lean)
+[`Seven.inductionContact_mem_region` and `Seven.infinite_reachOn_inductionContact`](../../TDCSG/CriticalRadius/SevenUpper.lean)
 
 The contact chart is
 $$
@@ -107,7 +107,7 @@ For a region $V\subset M$, stop a walk at visits to
 $W=M\cap(T(V)\cup BT(V))$. A hit in $T(V)$ gives $T^{-1}z$ in chart
 0. A hit in $BT(V)$ gives $T^{-1}Bz$ in chart 1. Lean permits a choice
 of preimage when the copies overlap and bounds each fiber by two.
-[`Seven.inductionChart` and `ThreeReflections.exists_windowRescale`](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
+[`Seven.inductionChart` and `ThreeReflections.exists_windowRescale`](../../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
 Lean's `ReachOn.finite_of_firstReturn` proves one descent step. The
 initial outside excursion reaches finitely many first gate hits because
@@ -117,7 +117,7 @@ All remaining vertices lie in outside components reached from neighbors
 of those preimages. `FirstReturnDescent.finite_reachOn` iterates this
 argument from height $t>0$ by $t\mapsto\min(\mu,\kappa t)$ with
 $\kappa>1$ until it reaches the cutoff.
-[First-return descent](../TDCSG/CriticalRadius/FirstReturn.lean)
+[First-return descent](../../TDCSG/CriticalRadius/FirstReturn.lean)
 
 Every vertex in $M_r$ for $r<R$ satisfies $d\ge R-r$ by the triangle
 inequality. In Lean, `region n s` takes the physical radius $s$, so
@@ -125,7 +125,7 @@ inequality. In Lean, `region n s` takes the physical radius $s$, so
 physical radius $s<r$. The general criterion
 `ThreeReflections.le_criticalRadius_of_firstReturn` also allows an
 outer polygon, provided every smaller disk region lies in a positive
-height subset. [Lower-bound criteria](../TDCSG/CriticalRadius/FirstReturn.lean)
+height subset. [Lower-bound criteria](../../TDCSG/CriticalRadius/FirstReturn.lean)
 
 For the order-seven chart above,
 `Seven.criticalRadius_eq_candidate_of_pruned_firstReturnWindow` proves
@@ -144,16 +144,16 @@ asks for all first returns with $\kappa=1/e$. The general pruned theorem
 also applies to $T^2(x)=\alpha+e^2(x-\alpha)$, with contraction $e^2$.
 For either scale, the strict upper bound forces at least one of the
 hypotheses of a descent proof up to $2R$ to fail.
-[`FirstReturnDescent.of_pruned` and the height iteration](../TDCSG/CriticalRadius/FirstReturn.lean) ·
-[Two-window criteria](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
+[`FirstReturnDescent.of_pruned` and the height iteration](../../TDCSG/CriticalRadius/FirstReturn.lean) ·
+[Two-window criteria](../../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
 Even a lift into the unrestricted graph on $M$ has a necessary
 condition. If $\alpha$ is a gate point and its descaling fixes it, every
 other gate point in its component must descale into the component of
 $\alpha$. Split a walk from $\alpha$ at consecutive gate visits and
 concatenate the lifts. Every segment lies in the infinite fine component.
-[`ReachOn.map_of_firstReturn`](../TDCSG/CriticalRadius/FirstReturn.lean) ·
-[`Seven.reachOn_inductionContact_of_firstReturn`](../TDCSG/CriticalRadius/FirstReturnWindow.lean)
+[`ReachOn.map_of_firstReturn`](../../TDCSG/CriticalRadius/FirstReturn.lean) ·
+[`Seven.reachOn_inductionContact_of_firstReturn`](../../TDCSG/CriticalRadius/FirstReturnWindow.lean)
 
 On a $12\times12$ grid the full shape $V=M$ gave five missed coarse
 endpoints among 118 nontrivial returned pairs. Four misses originate near
@@ -431,7 +431,7 @@ distance $\delta$ of $Q$. Lean proves finiteness from this condition
 by lifting paths from $z$ to that finite set. The displacement can
 only be conjugated and multiplied by a signed power of the rotation
 factor, so the lifted paths bound the set of possible endpoints.
-[`finite_reachOn_of_trap`](../TDCSG/CriticalRadius/BallCover.lean)
+[`finite_reachOn_of_trap`](../../TDCSG/CriticalRadius/BallCover.lean)
 
 Use closed square tiles of side $1/m$ in
 $[0,1]\times[-1/8,7/8]$, which contains the three-disk region.
@@ -475,7 +475,7 @@ makes boundary finiteness equivalent to a finite cover by open balls
 whose centers have finite reachable sets in the corresponding closed
 enlargements of $Q$. For a three-disk region, such a cover gives a strict
 lower bound for an attained critical radius.
-[`forall_finite_reachOn_iff_frontier`, `forall_finite_reachOn_iff_frontier_finiteBallCover`, and `lt_criticalRadius_of_frontier_finiteBallCover`](../TDCSG/CriticalRadius/BallCover.lean)
+[`forall_finite_reachOn_iff_frontier`, `forall_finite_reachOn_iff_frontier_finiteBallCover`, and `lt_criticalRadius_of_frontier_finiteBallCover`](../../TDCSG/CriticalRadius/BallCover.lean)
 
 ### Outside traps near the contacts
 
@@ -532,4 +532,4 @@ specified by its disk predicates. A lower-bound certificate at a smaller
 cutoff needs outside finiteness and lifting over the full domains, including
 window boundaries. The induced graph can also be used to search for upper
 bounds by recording when return paths become admissible.
-[Reduced graph directions](ideas.md#other-open-questions)
+[Reduced graph directions](../planning/ideas.md#other-open-questions)

@@ -365,7 +365,7 @@ caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s|/|.|g')
 caffeinate -i env LEAN_NUM_THREADS=2 lake test
 for file in TDCSG/Smoothing/RandomTwist*.lean TDCSG/CriticalRadius/StripMarker*.lean \
-  scripts/RandomTwist.lean scripts/StripMarker.lean
+  scripts/smoothing/RandomTwist.lean scripts/critical-radius/StripMarker.lean
 do
   caffeinate -i env LEAN_NUM_THREADS=2 lake env lean "$file"
 done

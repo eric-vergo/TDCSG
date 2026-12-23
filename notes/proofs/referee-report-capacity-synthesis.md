@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Pass.** The [synthesis](capacity-synthesis.md) matches the public
 statements. I checked the definitions and proofs, rebuilt `TDCSG` and
-froze [seven independent tests](../../scripts/CapacitySynthesisReview.lean)
+froze [seven independent tests](../../scripts/reviews/CapacitySynthesisReview.lean)
 through `import TDCSG` before reading the author checks or reports.
 The tests lie in `TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.Review`.
 
@@ -99,7 +99,7 @@ specialist reviews and the synthesis.
 
 The library build passed with existing unused-tactic warnings in
 `CriticalRadius.Eight` and `CriticalRadius.Twelve`. Both the independent
-and [author](../../scripts/CapacitySynthesis.lean) scripts passed strict
+and [author](../../scripts/tensor/CapacitySynthesis.lean) scripts passed strict
 elaboration. Their 15 and 14 axiom checks used only `propext`,
 `Classical.choice` and `Quot.sound`.
 
@@ -132,7 +132,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 for m in $(awk '{print $1}' "$scr" | sort -u)
 do
   caffeinate -i lake env lean -R scripts -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
 done
 awk '$1 !~ /^(CapacitySynthesis|CapacitySynthesisReview|MovablePlate)$/' "$scr" > "$d/Shared.txt"
 awk '$1 ~ /^(CapacitySynthesis|CapacitySynthesisReview)$/' "$scr" > "$d/Synthesis.txt"
@@ -148,7 +148,7 @@ do
     sh "$d" $imports -- $(awk '{print $2}' "$names") > "$d/$group.ndjson"
   caffeinate -i lake env leanchecker --from-export "$d/$group.ndjson"
 done
-caffeinate -i lake env lean --run scripts/MovablePlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/MovablePlate.lean --check
 caffeinate -i lake test
 BASH
 ```

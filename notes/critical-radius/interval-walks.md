@@ -7,7 +7,7 @@ joins two points of $[0,w]$ when their distance belongs to $S$. If there is an
 infinite component at some width, Lean proves that the infimum of such widths
 is positive, is in the rational span of $S$, and has an infinite component
 containing $0$. In particular, algebraic lengths give an algebraic critical
-width. [Lean critical-width theorem](../TDCSG/CriticalRadius/IntervalWidth.lean)
+width. [Lean critical-width theorem](../../TDCSG/CriticalRadius/IntervalWidth.lean)
 
 ## Subtracting a shortest length
 
@@ -27,7 +27,7 @@ in the original. Its largest point $z$ has an original edge to $z+m$, which
 lies outside the reduced component by maximality. Lengths greater than $w$
 can be dropped. A length equal to $w$ gives just the edge between the two
 endpoints, which can also be dropped when testing existence of an infinite
-component. [Lean reduction and reachability lemmas](../TDCSG/CriticalRadius/IntervalWalk.lean)
+component. [Lean reduction and reachability lemmas](../../TDCSG/CriticalRadius/IntervalWalk.lean)
 
 ## The minimal counterexample
 
@@ -61,7 +61,7 @@ $(w-\eta)-m$. Its component of $0$ is strictly smaller, a contradiction.
 Taking $K$ to be the rational span proves the claim for the critical width.
 The filtered length set is nonempty by the threshold property, so its
 positive minimum also bounds the critical width from below.
-[Lean minimal-counterexample proof](../TDCSG/CriticalRadius/IntervalWidth.lean)
+[Lean minimal-counterexample proof](../../TDCSG/CriticalRadius/IntervalWidth.lean)
 
 ## When a disk orbit realizes the walk
 
@@ -77,8 +77,8 @@ the starting range even if its successive phases are out of order. This
 lifts the infinite interval walk to an infinite disk orbit, using symmetry
 of orbit membership for decreasing steps. The step of length $w$ is
 dispensable by the endpoint-edge result.
-[Lean chains](../TDCSG/CriticalRadius/IntervalChain.lean) ·
-[Lean orbit realization](../TDCSG/CriticalRadius/IntervalOrbit.lean)
+[Lean chains](../../TDCSG/CriticalRadius/IntervalChain.lean) ·
+[Lean orbit realization](../../TDCSG/CriticalRadius/IntervalOrbit.lean)
 
 A word valid at two distinct endpoints and acting as the same translation
 at both gives one chain step. Its global affine map has linear factor $1$
@@ -86,7 +86,7 @@ because it translates two distinct points by the same amount. Pulling the
 disk centres back through its affine prefixes gives finitely many algebraic
 test centres that enforce all of its disk tests. The backward form checks
 a word at the translated endpoints and uses symmetry of the orbit relation.
-[Lean forward and backward word constructions](../TDCSG/CriticalRadius/IntervalOrbit.lean)
+[Lean forward and backward word constructions](../../TDCSG/CriticalRadius/IntervalOrbit.lean)
 
 At a transcendental radius, truncate each required chain to the algebraic
 critical width $t\le w$ and gather its finitely many endpoint tests. Every
@@ -106,9 +106,9 @@ convexity. A transported step with coincident endpoints can be dropped. If the i
 $r_c(n)$, the new cover would give an infinite group at a smaller
 physical radius. The norm of $V$ is algebraic, so transcendence of the
 physical radius would imply transcendence of the chart radius.
-[Lean line motion](../TDCSG/CriticalRadius/LineMotion.lean) ·
-[Lean chain persistence](../TDCSG/CriticalRadius/IntervalChain.lean) ·
-[Lean algebraicity criterion](../TDCSG/CriticalRadius/IntervalOrbit.lean)
+[Lean line motion](../../TDCSG/CriticalRadius/LineMotion.lean) ·
+[Lean chain persistence](../../TDCSG/CriticalRadius/IntervalChain.lean) ·
+[Lean algebraicity criterion](../../TDCSG/CriticalRadius/IntervalOrbit.lean)
 
 ## The exact covers at orders five and ten
 
@@ -127,7 +127,7 @@ $2\varphi-2$ by two segments meeting at $1-\varphi$. The third word
 covers the other starting range in the backward form. The checks use the
 known exact radii $\sqrt{3+\varphi}$ and $\sqrt{4-\varphi}$, respectively.
 Lean derives algebraicity at both orders through the general cover
-criterion. [Lean interval examples](../TDCSG/CriticalRadius/IntervalExamples.lean)
+criterion. [Lean interval examples](../../TDCSG/CriticalRadius/IntervalExamples.lean)
 
 ## Scope of the criterion
 
@@ -135,5 +135,5 @@ The argument needs finite chains covering every starting phase for each
 required length. An abstract interval threshold, isolated realizations of
 its translations, or a list of partial first-return intervals can leave
 gaps in that cover. The verified instances give no such cover at the
-unresolved orders. [Order-seven partial realizations](seven-candidate.md) ·
+unresolved orders. [Order-seven partial realizations](../order-seven/seven-candidate.md) ·
 [Finite translation graphs on parallel slices](interval-slices.md)

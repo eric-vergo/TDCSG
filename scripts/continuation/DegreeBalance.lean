@@ -7,7 +7,7 @@ import TDCSG.Continuation
 /-!
 # Downstream checks for degree balance
 
-Run `lake env lean scripts/DegreeBalance.lean` after building `TDCSG.Continuation`.
+Run `lake env lean scripts/continuation/DegreeBalance.lean` after building `TDCSG.Continuation`.
 -/
 
 open TDCSG.CriticalRadius TDCSG.Continuation

@@ -8,7 +8,7 @@ import Std.Data.HashMap
 /-!
 # Exact checks on the five- and six-slot tests
 
-Build TDCSG.Walls.MatchingCode and run `lake env lean scripts/MatchingCode.lean`.
+Build TDCSG.Walls.MatchingCode and run `lake env lean scripts/walls/MatchingCode.lean`.
 Gram entries are scaled by 18 and stored as pairs of integers for 1 and ω.
 All nullities use rational elimination.
 -/

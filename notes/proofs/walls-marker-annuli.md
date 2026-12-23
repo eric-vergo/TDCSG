@@ -180,7 +180,7 @@ register and permits additional unused loss labels.
 
 The [general upper bound](../../TDCSG/Physics/PairedLoss.lean)
 is in Lean as `card_le_of_core_reflection`. The
-[finite replay](../../scripts/PairedLoss.lean) checks its inputs on
+[finite replay](../../scripts/physics/PairedLoss.lean) checks its inputs on
 this orbit. For a logical
 dimension of at least ten, each tagged lost-label effect must
 compress to a scalar. In a fibre with fewer than ten active rows,
@@ -203,12 +203,12 @@ is nine.
 
 ```sh
 LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake build TDCSG.Walls.MarkerAnnuli TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/MarkerAnnuli.lean
-lake env lean --run scripts/MarkerAnnuli.lean --rows 151 181 13 16
-lake env lean --run scripts/MarkerAnnuli.lean --ports
-lake env lean --run scripts/MarkerAnnuli.lean --training
-lake env lean --run scripts/MarkerAnnuli.lean --targets
-lake env lean --run scripts/MarkerAnnuli.lean --prune
+lake env lean --run scripts/walls/MarkerAnnuli.lean
+lake env lean --run scripts/walls/MarkerAnnuli.lean --rows 151 181 13 16
+lake env lean --run scripts/walls/MarkerAnnuli.lean --ports
+lake env lean --run scripts/walls/MarkerAnnuli.lean --training
+lake env lean --run scripts/walls/MarkerAnnuli.lean --targets
+lake env lean --run scripts/walls/MarkerAnnuli.lean --prune
 ```
 
 The row export accepts any of the nine band specifications. Keep

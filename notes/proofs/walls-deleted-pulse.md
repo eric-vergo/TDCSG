@@ -78,8 +78,8 @@ run of distance $r$ has length at most $4r+12+3(r\bmod2)$ by the
 Summing with total distance at most $2t$ gives at most $8t+42$
 survivors (`eight_sufficient`).
 
-[Replay](../../scripts/DeletedPulse.lean) with
-`lake env lean --run scripts/DeletedPulse.lean`. Experiments checked
+[Replay](../../scripts/walls/DeletedPulse.lean) with
+`lake env lean --run scripts/walls/DeletedPulse.lean`. Experiments checked
 both sides of the adjacent lower bound at zero substitutions for
 $9\le K\le16$, and of $8t+13$ at cutoff eight for $4\le t\le20$.
 The [directed-edge proof](walls-three-edges.md) gives sharpness of the

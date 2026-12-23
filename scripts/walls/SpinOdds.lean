@@ -7,7 +7,7 @@ import TDCSG.Walls.SpinOdds
 /-!
 # Exterior spin odds, downstream checks
 
-Run `lake env lean scripts/SpinOdds.lean`.
+Run `lake env lean scripts/walls/SpinOdds.lean`.
 -/
 
 open TDCSG TDCSG.Exterior TDCSG.Exterior.SpinOdds TDCSG.Continuation.ThermalCover ZMod

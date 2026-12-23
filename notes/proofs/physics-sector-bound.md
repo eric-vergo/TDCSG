@@ -78,7 +78,7 @@ closed essential supports. This can defeat the injection at a shared
 extreme offset even when each offset belongs to at most one logical
 letter almost everywhere. The touching-packet control establishes
 the distinction between the support hypotheses.
-[`qubit_equal_diagonals_one_sector`, `touching_is_not_separated`](../../scripts/SectorBound.lean)
+[`qubit_equal_diagonals_one_sector`, `touching_is_not_separated`](../../scripts/physics/SectorBound.lean)
 
 The capacity question for arbitrary isometries with **full scalar
 compression** remains unresolved here, even with compact supports
@@ -104,7 +104,7 @@ test.
 
 ## Lean checks
 
-The [public script](../../scripts/SectorBound.lean) rules out three
+The [public script](../../scripts/physics/SectorBound.lean) rules out three
 separated logical letters in two sectors, instantiates a code at
 three distinct radii, checks arbitrary compact windows and the
 zero-area singleton, and tests the touching and equal-diagonal
@@ -114,5 +114,5 @@ examples. The axiom audit reports `propext`, `Classical.choice` and
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/SectorBound.lean
+caffeinate -i lake env lean scripts/physics/SectorBound.lean
 ~~~

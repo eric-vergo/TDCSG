@@ -200,7 +200,7 @@ export GIT_ALLOW_PROTOCOL=file
 caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG TDCSG.Smoothing.TangentRecords \
   TDCSG.CriticalRadius.FixedLensExamples TDCSG.CriticalRadius.FrameRateExamples
 caffeinate -i env LEAN_NUM_THREADS=2 lake test
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TangentSpectrum.lean --check
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/TangentSpectrum.lean --check
 ```
 
 The build repeated eight unused-tactic warnings in `Eight.lean` and

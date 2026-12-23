@@ -63,7 +63,7 @@ and [trace-norm duality, Eq. 1.182](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf
 
 ## Tests and open question
 
-The [Lean checks](../../scripts/QutritPerfect.lean) disprove choosing the
+The [Lean checks](../../scripts/physics/QutritPerfect.lean) disprove choosing the
 actual erased marginal as the optimal target. In the product example its
 first weight is $2/3$, strictly suboptimal. A nonreal pure competitor
 also fails. At $(3/5,4/5)$ the unique first weight is $106/175$.
@@ -88,8 +88,8 @@ in the interior. Test the effect of moving two columns together.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.QutritPerfect
-lake env lean scripts/QutritPerfect.lean
-lake env lean scripts/QutritBlocks.lean
+lake env lean scripts/physics/QutritPerfect.lean
+lake env lean scripts/physics/QutritBlocks.lean
 ~~~
 
 The audited theorems use only `propext`, `Classical.choice` and `Quot.sound`.

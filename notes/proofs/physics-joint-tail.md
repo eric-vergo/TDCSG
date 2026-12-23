@@ -130,11 +130,11 @@ exact minimum over qutrit encoders. For reflected routes, the
 physical environment must retain the route in a common isometric model
 before assigning a shared survivor dimension.
 
-The [checks](../../scripts/JointTail.lean) include a complex phase
+The [checks](../../scripts/physics/JointTail.lean) include a complex phase
 distinguishing transpose from adjoint, separate exact encoders,
 a simultaneous zero at the boundary and public axiom checks.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Physics.JointTail TDCSG.Physics.JointTailClip
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/JointTail.lean
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/physics/JointTail.lean
 ~~~

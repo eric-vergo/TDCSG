@@ -109,15 +109,15 @@ triple has the same sum, the total over all vertices.
 
 ## Replay and next test
 
-The [upper checks](../../scripts/DoublingTensor.lean) include a dihedral
+The [upper checks](../../scripts/physics/DoublingTensor.lean) include a dihedral
 group of order six, empty replicas and steps one through five.
-The [lower checks](../../scripts/DoublingMinor.lean) exhibit a sharp
+The [lower checks](../../scripts/physics/DoublingMinor.lean) exhibit a sharp
 nine-vertex obstruction. Both scripts inspect axioms.
 
 ```sh
 lake build TDCSG.Physics.DoublingChain TDCSG.Physics.DoublingMinorSeven
-lake env lean scripts/DoublingTensor.lean
-lake env lean scripts/DoublingMinor.lean
+lake env lean scripts/physics/DoublingTensor.lean
+lake env lean scripts/physics/DoublingMinor.lean
 ```
 
 At eleven, test whether fewer than 22 entries distinguish the

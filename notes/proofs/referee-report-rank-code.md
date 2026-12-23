@@ -7,7 +7,7 @@ and support a qubit active at every site. This holds on the fivefold necklace
 orbit through every seed in the closed union. Four reads identify a single
 unknown binary tensor term. The qubit admits an exact decoder for every
 known singleton erasure of the five-bit register. See
-[`RankCodeReview.fourReads_and_qubit`](../../scripts/RankCodeReview.lean).
+[`RankCodeReview.fourReads_and_qubit`](../../scripts/reviews/RankCodeReview.lean).
 
 Start from the all-zero word and flip bits in order
 `0, 1, 2, 0, 3, 4, 2, 1, 3, 4`. Number rows from zero, just before each
@@ -73,7 +73,7 @@ GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in RankCodeReview SwitchCode RankGaps; do
   GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$script.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$script.lean"
 done
 ```
 

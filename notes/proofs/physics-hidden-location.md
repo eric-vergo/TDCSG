@@ -166,7 +166,7 @@ At each occupied surviving port append the phase-one marker of the
 in the class $q=-1+2y$, with fixed registration at $-1$ and negative
 real tie convention. An unoccupied port has marker zero. The test
 uses marker residues $0,4$ in this class and the exact golden-integer
-cuts of the [registration experiment](../../scripts/GoldenRegistration.lean).
+cuts of the [registration experiment](../../scripts/walls/GoldenRegistration.lean).
 A physical realization through coherent control on these crops would
 require a separate construction.
 
@@ -245,8 +245,8 @@ common-image family.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.HiddenLocation TDCSG.Physics.HiddenLocationBounds TDCSG.Physics.HiddenLocationCrop
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocation.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/HiddenLocation.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/HiddenLocationPlate.lean --check
 ```
 
 Omitting `--check` regenerates the SVG. The geometric tables and

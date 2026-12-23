@@ -79,7 +79,7 @@ algebraicity.
 
 ## Sevenfold test and controls
 
-In [the Lean examples](../../scripts/IntervalTrap.lean) take $m=7$, $n>3$,
+In [the Lean examples](../../scripts/critical-radius/IntervalTrap.lean) take $m=7$, $n>3$,
 $\zeta=\exp(-2\pi i/7)$ and $v=-2(1-\zeta^3)(1-\exp(-6\pi i/n))$.
 On $[0,4],[4,5],[5,7]$ use the respective steps
 $$
@@ -113,5 +113,5 @@ certificate at sevenfold onset and algebraicity there remain open.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/IntervalTrap.lean
+lake env lean scripts/critical-radius/IntervalTrap.lean
 ```

@@ -362,7 +362,7 @@ Thus at most one layer can have such a path.
 ## Order seven
 
 Use $R_0=1.62358$, strictly above the
-[proved upper bound](seven-close-pair.md).
+[proved upper bound](../order-seven/seven-close-pair.md).
 Any finite path at a boundary point $Ru$, $|u|=1$, stays valid with
 the same displacements from $R_0u$. Indeed, $\lvert Ru+d\rvert\le R$
 is equivalent to $|d|^2+2R\operatorname{Re}(\bar u d)\le0$.
@@ -387,7 +387,7 @@ The checker uses units of $10^{-9}$ for coordinates and the seven
 integer pairs below for $2\zeta^k$. Their complex error in physical
 coordinates is less than $10^{-8}$ each. This follows by comparing the
 integers with twice the dyadic coordinates in
-[the seven-root table and its error bound](../TDCSG/CriticalRadius/SevenClosePair.lean),
+[the seven-root table and its error bound](../../TDCSG/CriticalRadius/SevenClosePair.lean),
 where the error per unit root is at most $8\cdot10^{-15}$. Each
 coordinate differs from twice the dyadic value by less than one unit
 of the integer grid.

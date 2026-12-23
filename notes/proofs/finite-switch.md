@@ -26,7 +26,7 @@ In each row, for every $m$ from three through the stated maximum, the
 least radius is $r_*$. In fact `menu_iff` gives this threshold for **each**
 walk at $3\le m\le13$, even with repeated rows. See
 [FiniteSwitch](../../TDCSG/Tensor/FiniteSwitch.lean) and the
-[downstream tests](../../scripts/FiniteSwitch.lean). The first radius
+[downstream tests](../../scripts/tensor/FiniteSwitch.lean). The first radius
 of an infinite orbit is larger, $\sqrt{3+\phi}$, with
 $\phi=(1+\sqrt5)/2$ (`subcritical`).
 
@@ -101,5 +101,5 @@ fit at widths 14 through 17.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tensor.FiniteSwitch
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/FiniteSwitch.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/tensor/FiniteSwitch.lean
 ```

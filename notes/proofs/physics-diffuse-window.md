@@ -94,12 +94,12 @@ dephased between the two outcomes. A spatial deletion model needs a
 separate identification of the surviving data and a recovery argument.
 Products of tests at different sites also need separate analysis.
 
-[Lean controls](../../scripts/DiffuseWindow.lean) check an explicit
+[Lean controls](../../scripts/physics/DiffuseWindow.lean) check an explicit
 three-radius family, strict fluctuation at the origin, joint leakage,
 the repeated-radius exclusion and the counting-space obstruction.
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/DiffuseWindow.lean
+caffeinate -i lake env lean scripts/physics/DiffuseWindow.lean
 ~~~

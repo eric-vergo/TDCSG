@@ -3,9 +3,9 @@
 Referee: Claude (independent of the authoring agent)
 
 Notes refereed: [`gap-structure.md`](gap-structure.md), [`rank-conjecture.md`](rank-conjecture.md),
-[`large-n-table.md`](large-n-table.md). Background used: [`engine.md`](engine.md),
+[`large-n-table.md`](large-n-table.md). Background used: [`engine.md`](../engine.md),
 `TDCSGCompute/Perm.lean`, `TDCSGCompute/Group.lean`, `TDCSGCompute/Main.lean`,
-[`proofs/analytic-radius.md`](proofs/analytic-radius.md) (Proposition 9.1), and the text of arXiv
+[`../proofs/analytic-radius.md`](../proofs/analytic-radius.md) (Proposition 9.1), and the text of arXiv
 2302.12950.
 
 ## Verdicts

@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The three proof chains hold with their stated hypotheses. The
-[independent controls](../../scripts/ArcRowsReview.lean) extend mixture
+[independent controls](../../scripts/reviews/ArcRowsReview.lean) extend mixture
 recovery through erasure and give a negative answer to the unrestricted
 finite-crop question in [arc tomography](walls-arc-tomography.md).
 
@@ -63,8 +63,8 @@ checkout with the public library already built, run
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG.Walls.OrbitRow TDCSG.Walls.ArcTomographyFinite TDCSG.Walls.MaskSpectrum
-caffeinate -i lake env lean scripts/ArcRowsReview.lean
-caffeinate -i lake env lean scripts/OrbitRow.lean
-caffeinate -i lake env lean scripts/ArcTomography.lean
-caffeinate -i lake env lean scripts/MaskSpectrum.lean
+caffeinate -i lake env lean scripts/reviews/ArcRowsReview.lean
+caffeinate -i lake env lean scripts/walls/OrbitRow.lean
+caffeinate -i lake env lean scripts/walls/ArcTomography.lean
+caffeinate -i lake env lean scripts/walls/MaskSpectrum.lean
 ```

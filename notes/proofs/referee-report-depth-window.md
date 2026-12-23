@@ -138,11 +138,11 @@ imaginary-part enclosure. Convexity in the initial $s$ extends the
 estimates from the four branch endpoints. The common margin permits
 a fixed strict translation from zero to a seed near $w$ and the
 reverse word on sufficiently close returns. I ran
-`GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/DepthDecagon.lean`
+`GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/critical-radius/DepthDecagon.lean`
 on the resulting script. This check concerns the finite inequalities.
 The connection from the interval trace to the disk words, the limiting
 argument and the shape theorems are written proofs.
-[Exact interval script](../../scripts/DepthDecagon.lean)
+[Exact interval script](../../scripts/critical-radius/DepthDecagon.lean)
 
 The outer bound follows from the two signed triples in the
 physical-kernel polytope. They project in the same ten directions,

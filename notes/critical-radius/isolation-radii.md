@@ -10,7 +10,7 @@ entire plane. Write $A_n$ for the set of positive radii with a finitely
 isolated point, and $J_n$ for the radii with a finitely isolated point whose
 orbit is infinite. The Lean names are **isolatedRadii** and
 **infiniteIsolationRadii**.
-[Finite tests](../TDCSG/Family/FiniteTests.lean) · [Isolation radii](../TDCSG/Family/IsolationSpectrum.lean) · [Isolation in infinite orbits](../TDCSG/Family/InfiniteIsolation.lean)
+[Finite tests](../../TDCSG/Family/FiniteTests.lean) · [Isolation radii](../../TDCSG/Family/IsolationSpectrum.lean) · [Isolation in infinite orbits](../../TDCSG/Family/InfiniteIsolation.lean)
 
 ## What the two sets say about the threshold
 
@@ -21,7 +21,7 @@ arbitrarily close to it. The set $J_n$ is contained in $[r_c,\infty)$, is
 dense in $(r_c,\infty)$, and has infimum $r_c$. Every member of $J_n$ is
 algebraic over $\mathbb Q$, so $J_n$ is countable. The algebraicity result
 also applies to $A_n$ at nonzero orders.
-[Finite cutoffs](../TDCSG/Family/FiniteIsolatedRadii.lean) · [One-sided accumulation](../TDCSG/Family/IsolationSpectrum.lean) · [Density and infimum](../TDCSG/Family/InfiniteIsolation.lean)
+[Finite cutoffs](../../TDCSG/Family/FiniteIsolatedRadii.lean) · [One-sided accumulation](../../TDCSG/Family/IsolationSpectrum.lean) · [Density and infimum](../../TDCSG/Family/InfiniteIsolation.lean)
 
 At orders $5,8,10,12$, the critical radius is the minimum of $J_n$.
 Membership of the critical radius in $J_n$ is open in the other orders
@@ -31,7 +31,7 @@ accumulation points. Orders zero and one act trivially. There the identity
 tests alone are available, and the disks meet in a unique point exactly
 at tangency, $r=1$. Every other nonempty answer class contains more than
 one point, so $A_n=\{1\}$ and $J_n$ is empty at these trivial orders.
-[Orders admitting infinitude](../TDCSG/CriticalRadius/Nonempty.lean) · [Critical isolation examples](../TDCSG/Family/IsolatedOrbits.lean)
+[Orders admitting infinitude](../../TDCSG/CriticalRadius/Nonempty.lean) · [Critical isolation examples](../../TDCSG/Family/IsolatedOrbits.lean)
 
 Pairwise separation at the critical radius says that for each infinite-orbit
 point $p$ and each $q\ne p$, some test distinguishes them. The test may depend
@@ -40,7 +40,7 @@ $q$ at once. At a transcendental radius any finite list of answers is shared
 by distinct points arbitrarily close to its seed, which explains why the
 finite condition can prove algebraicity and why the threshold descriptions
 above leave the general algebraicity question open.
-[Pairwise separation](../TDCSG/Family/Separation.lean) · [Finite isolation and algebraicity](../TDCSG/Family/FiniteTests.lean)
+[Pairwise separation](../../TDCSG/Family/Separation.lean) · [Finite isolation and algebraicity](../../TDCSG/Family/FiniteTests.lean)
 
 An infinite-range switch walk at the critical radius forces that radius
 to be the minimum of $J_n$ if finitely many translates of a dense subgroup
@@ -50,7 +50,7 @@ that determine its phase. The paths to those contacts supply the positive
 disk tests that isolate the corresponding physical point in its infinite
 orbit. Whether such a walk exists at the critical radius remains open
 at the orders admitting dense coset walks.
-[Reachable isolating contacts](../TDCSG/Family/StripIsolation.lean) · [Critical dense coset walks](../TDCSG/Family/DenseIsolation.lean) · [Order classification and obstructions](dense-coset-walks.md)
+[Reachable isolating contacts](../../TDCSG/Family/StripIsolation.lean) · [Critical dense coset walks](../../TDCSG/Family/DenseIsolation.lean) · [Order classification and obstructions](dense-coset-walks.md)
 
 A separate written proof outside Lean gives the same minimum when the
 positions on one layer of a minimal recurrent family of limits of strict
@@ -70,7 +70,7 @@ at $\sqrt{r^2-d^2/4}$, where $d$ is their separation. This follows from the
 parallelogram identity at each turn, since the previous turns preserve the
 separation. At a positive least feasible radius there is consequently a
 unique seed. The tests along the prefixes of the word isolate it.
-[Word validity and the midpoint inequality](../TDCSG/Family/WordIsolation.lean)
+[Word validity and the midpoint inequality](../../TDCSG/Family/WordIsolation.lean)
 
 When the group is finite, only finitely many affine frames are reachable
 across all seeds. For a fixed seed, the orbit is finite and hence separated
@@ -87,7 +87,7 @@ finitely many subsets and therefore only finitely many isolation radii
 up to the finite-group cutoff. Finite-group radii also have a finite
 group slightly to their right, giving a whole neighbourhood with no
 other isolation radius.
-[Reachable frames across all seeds](../TDCSG/Family/FrameSet.lean) · [Finite isolation radii](../TDCSG/Family/FiniteIsolatedRadii.lean) · [Local finiteness](../TDCSG/Family/IsolationSpectrum.lean)
+[Reachable frames across all seeds](../../TDCSG/Family/FrameSet.lean) · [Finite isolation radii](../../TDCSG/Family/FiniteIsolatedRadii.lean) · [Local finiteness](../../TDCSG/Family/IsolationSpectrum.lean)
 
 If a radius $r$ gives an infinite group, some seed has an infinite strict
 orbit, meaning the union of its orbits at radii $b<r$. Those smaller
@@ -96,7 +96,7 @@ radius $a<r$, choose one of those frames outside the finite frame set at
 $a$. A word realizing it is infeasible at every seed at $a$ but works at
 some $b<r$. Its least feasible radius gives a point of $A_n$ strictly
 between $a$ and $r$. This yields accumulation from below at $r_c$.
-[Infinite strict orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) · [A word between finite and infinite radii](../TDCSG/Family/FrameSet.lean)
+[Infinite strict orbits](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) · [A word between finite and infinite radii](../../TDCSG/Family/FrameSet.lean)
 
 For accumulation from above, two close reachable frames with the same
 rotation factor give a valid word whose global action is a small nonzero
@@ -107,7 +107,7 @@ translation length. A least feasible radius therefore gives an element
 of $A_n$ arbitrarily close above the original infinite-group radius.
 Together with accumulation from below at $r_c$, this gives both directions
 of accumulation on $[r_c,\infty)$.
-[Small translation words](../TDCSG/Family/ShiftWord.lean) · [Repetition](../TDCSG/Family/RepeatWord.lean) · [Accumulation](../TDCSG/Family/IsolationSpectrum.lean)
+[Small translation words](../../TDCSG/Family/ShiftWord.lean) · [Repetition](../../TDCSG/Family/RepeatWord.lean) · [Accumulation](../../TDCSG/Family/IsolationSpectrum.lean)
 
 ## Keeping an infinite orbit at the isolated seed
 
@@ -120,7 +120,7 @@ seed at which this word is active, its six paths realize the same tile.
 If the two side lengths are below $\varepsilon$, the tile forces an
 infinite orbit after increasing the radius by at most $4\varepsilon$.
 The full translation word is valid at $s=r_c+\varepsilon$.
-[Frame tiles](../TDCSG/CriticalRadius/FrameTile.lean) · [Translation word with a tile](../TDCSG/Family/TileWord.lean)
+[Frame tiles](../../TDCSG/CriticalRadius/FrameTile.lean) · [Translation word with a tile](../../TDCSG/Family/TileWord.lean)
 
 Given an interval $(a,b)$ strictly above $r_c$, choose $\varepsilon$
 small enough that $s<a$ and the translation length is smaller than $b-a$.
@@ -136,7 +136,7 @@ $\sqrt{t^2-(a-s)^2}$. For sufficiently small $\varepsilon$ the margin to
 $t$ is larger than $4\varepsilon$. The tile then gives an infinite orbit at
 $t$ itself. Thus $t\in J_n$, which proves density without requiring the
 critical radius itself to have a finitely isolated point.
-[Isolation along an orbit](../TDCSG/Family/IsolatedOrbits.lean) · [Middle-copy validity margin](../TDCSG/Family/RepeatCenter.lean) · [Density of infinite-orbit isolation radii](../TDCSG/Family/InfiniteIsolation.lean)
+[Isolation along an orbit](../../TDCSG/Family/IsolatedOrbits.lean) · [Middle-copy validity margin](../../TDCSG/Family/RepeatCenter.lean) · [Density of infinite-orbit isolation radii](../../TDCSG/Family/InfiniteIsolation.lean)
 
 ## Critical examples and a further question
 
@@ -149,7 +149,7 @@ OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol. The four certificates reduce
 uniqueness to two antipodal closed-disk tests, with the prefix
 tests keeping the words active. At every point of each resulting infinite
 orbit, transporting the finite tests gives finite isolation again.
-[Fivefold chord words](../TDCSG/CriticalRadius/Five/Chord.lean) · [Tenfold chord words](../TDCSG/CriticalRadius/Ten.lean) · [Eightfold seed](../TDCSG/CriticalRadius/Eight.lean) · [Twelvefold seed](../TDCSG/CriticalRadius/Twelve.lean) · [Exact isolation certificates](../TDCSG/Family/IsolatedExamples.lean)
+[Fivefold chord words](../../TDCSG/CriticalRadius/Five/Chord.lean) · [Tenfold chord words](../../TDCSG/CriticalRadius/Ten.lean) · [Eightfold seed](../../TDCSG/CriticalRadius/Eight.lean) · [Twelvefold seed](../../TDCSG/CriticalRadius/Twelve.lean) · [Exact isolation certificates](../../TDCSG/Family/IsolatedExamples.lean)
 
 If finite isolation fails at a critical radius, could the odd and even
 orders behave differently in the spin projection? The opposite choice
@@ -157,4 +157,4 @@ of determinant-one lift changes the order-$n$ return at odd orders and
 preserves its sign at even orders. Whether that distinction yields a
 different restriction on the projection kernel when every finite list
 leaves a seed ambiguous is open.
-[Continuous lifts and parity](../TDCSG/Family/SpinPath.lean) · [Spin-family context](spin-family.md)
+[Continuous lifts and parity](../../TDCSG/Family/SpinPath.lean) · [Spin-family context](spin-family.md)

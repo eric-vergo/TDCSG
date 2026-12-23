@@ -58,12 +58,12 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/PulseCutoff.lean --check
-caffeinate -i lake env lean --run scripts/HexagonTensor.lean --check
+caffeinate -i lake env lean --run scripts/walls/PulseCutoff.lean --check
+caffeinate -i lake env lean --run scripts/physics/HexagonTensor.lean --check
 ```
 
-[PulseCutoff](../../scripts/PulseCutoff.lean) gave identical output with
-and without `--check` and rejected an unknown flag. [HexagonTensor](../../scripts/HexagonTensor.lean)
+[PulseCutoff](../../scripts/walls/PulseCutoff.lean) gave identical output with
+and without `--check` and rejected an unknown flag. [HexagonTensor](../../scripts/physics/HexagonTensor.lean)
 reproduced the six and sixteen obstructions and both colouring sums.
 
 Fresh clients exercised the direct imports, both topics and `TDCSG`,

@@ -1,6 +1,6 @@
 # What geometry and information can two disk rotations carry?
 
-Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../LICENSE)
+Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 A point can have an infinite orbit without being able to carry a large
 grid through that orbit at bounded cost. Two points moved by the same
@@ -10,10 +10,10 @@ can cost one logical dimension. These distinctions lead to a common
 question. **Which structures survive when we replace a piece of the
 plane by legal motions in two disks?**
 
-The [radius theorems](supercritical-radii.md), [continuation theory](algebraic-continuation.md)
-and [suspensions](suspension.md) supply the foundations. Eleven research
-directions connect them to the [physics experiments](physics.md) and
-[exterior walls and encodings](walls.md). A result below refers to the
+The [radius theorems](../supercritical-radii.md), [continuation theory](../algebraic-continuation.md)
+and [suspensions](../suspension.md) supply the foundations. Eleven research
+directions connect them to the [physics experiments](../physics.md) and
+[exterior walls and encodings](../walls.md). A result below refers to the
 model in its linked proof guide. Written arguments, proposed tests and
 physical interpretations are identified separately.
 
@@ -22,19 +22,19 @@ physical interpretations are identified separately.
 **Cycle 29 active.** See the [ledger](agent-ledger.md) for launch order and completed turns.
 
 **Cycle 29 reviewed checkpoint at `270b790`.** The [adaptive profile,
-clearance and stability results](proofs/referee-report-precision.md)
-and [sparse powers](proofs/referee-report-sparse-power.md) passed
+clearance and stability results](../proofs/referee-report-precision.md)
+and [sparse powers](../proofs/referee-report-sparse-power.md) passed
 independent review. The kernel replayed 83 library and 49 downstream
 proofs. Eight scripts passed against the committed public imports,
 along with 4,654 tests and 16 animation checks. Only the holonomy
 branch was published. Turns 11, 10, 3 and 7 are complete.
 
-**Cycle 28 closed at `ef12536` on `codex/holonomy`.** Nine completed turns and the [synthesis](proofs/growth-synthesis.md) passed [independent review](proofs/referee-report-growth-synthesis.md). The default kernel replayed 354 library and 178 downstream proofs. All 4,654 tests and 16 animation checks passed.
+**Cycle 28 closed at `ef12536` on `codex/holonomy`.** Nine completed turns and the [synthesis](../proofs/growth-synthesis.md) passed [independent review](../proofs/referee-report-growth-synthesis.md). The default kernel replayed 354 library and 178 downstream proofs. All 4,654 tests and 16 animation checks passed.
 
 **Cycle 28 reviewed checkpoint at `41a0ee0`.** The
-[planar criterion](proofs/referee-report-censored-sweep.md),
-[taps and unknown deletion](proofs/referee-report-arc-deletion.md),
-[three-qubit and unequal-radius bounds](proofs/referee-report-reference-window.md)
+[planar criterion](../proofs/referee-report-censored-sweep.md),
+[taps and unknown deletion](../proofs/referee-report-arc-deletion.md),
+[three-qubit and unequal-radius bounds](../proofs/referee-report-reference-window.md)
 passed independent review and publication on the holonomy branch.
 The default kernel replayed 106 library and 47 downstream proofs.
 All eight downstream scripts passed against the committed public
@@ -43,26 +43,26 @@ hidden-loss comparison is a written calculation. All nine
 specialist turns are complete. Synthesis and review continue.
 
 **Cycle 28 reviewed checkpoint at `cb6a446`.** The
-[affine geometry and rank](proofs/referee-report-line-rank.md),
-[sample distance](proofs/referee-report-phase-distance.md) and
-[three-shift](proofs/referee-report-triangle-uniform.md) results
+[affine geometry and rank](../proofs/referee-report-line-rank.md),
+[sample distance](../proofs/referee-report-phase-distance.md) and
+[three-shift](../proofs/referee-report-triangle-uniform.md) results
 passed independent review, 176 library and 61 downstream root
 replays, 11 public script checks on the committed imports, 4,654
 self-tests and 16 animation checks. Only the holonomy branch was
 published. The four directions in this checkpoint are 3, 7, 10 and
 11. This is an intermediate checkpoint.
 
-**Cycle 27 closed at `f14c85e` on `codex/holonomy`.** Nine completed turns and the [synthesis](proofs/capacity-synthesis.md) passed [independent review](proofs/referee-report-capacity-synthesis.md). The default kernel replayed 298 library and 171 downstream proofs. All 4,654 tests and 16 animation checks passed.
+**Cycle 27 closed at `f14c85e` on `codex/holonomy`.** Nine completed turns and the [synthesis](../proofs/capacity-synthesis.md) passed [independent review](../proofs/referee-report-capacity-synthesis.md). The default kernel replayed 298 library and 171 downstream proofs. All 4,654 tests and 16 animation checks passed.
 
-**Cycle 26 closed at `913ec18` on `codex/holonomy`.** Nine completed turns and the [synthesis](proofs/switch-synthesis.md) passed [independent review](proofs/referee-report-switch-synthesis.md). The default kernel replayed 224 library and 152 downstream proofs. All 4,654 tests and 16 animation checks passed.
+**Cycle 26 closed at `913ec18` on `codex/holonomy`.** Nine completed turns and the [synthesis](../proofs/switch-synthesis.md) passed [independent review](../proofs/referee-report-switch-synthesis.md). The default kernel replayed 224 library and 152 downstream proofs. All 4,654 tests and 16 animation checks passed.
 
-**Cycle 25 closed at `79f04db` on `codex/holonomy`.** Nine completed turns and the [synthesis](proofs/cut-synthesis.md) passed [independent review](proofs/referee-report-cut-synthesis.md). The default kernel replayed 177 library and 123 downstream proofs. All 4,654 tests and 16 animation checks passed.
+**Cycle 25 closed at `79f04db` on `codex/holonomy`.** Nine completed turns and the [synthesis](../proofs/cut-synthesis.md) passed [independent review](../proofs/referee-report-cut-synthesis.md). The default kernel replayed 177 library and 123 downstream proofs. All 4,654 tests and 16 animation checks passed.
 
-**Cycle 24 closed at `e0f5f50` on `codex/holonomy`.** Nine completed turns and the [synthesis](proofs/pattern-synthesis.md) passed [independent review](proofs/referee-report-pattern-synthesis.md). The default kernel replayed 179 library and 86 downstream proofs. All 4,654 tests and 16 animation checks passed. The [project-wide review](mathematics-review.md) sets the baseline for the nine active tracks. [Step 0](proofs/tiling-foundation.md) passed [independent review](proofs/referee-report-tiling-foundation.md) at `5efbfae` outside the rotation.
+**Cycle 24 closed at `e0f5f50` on `codex/holonomy`.** Nine completed turns and the [synthesis](../proofs/pattern-synthesis.md) passed [independent review](../proofs/referee-report-pattern-synthesis.md). The default kernel replayed 179 library and 86 downstream proofs. All 4,654 tests and 16 animation checks passed. The [project-wide review](../mathematics-review.md) sets the baseline for the nine active tracks. [Step 0](../proofs/tiling-foundation.md) passed [independent review](../proofs/referee-report-tiling-foundation.md) at `5efbfae` outside the rotation.
 
 ### Step 0. A shared model of tiles
 
-[Mathlib placements](../TDCSG/Tiling.lean) transfer fivefold rhomb
+[Mathlib placements](../../TDCSG/Tiling.lean) transfer fivefold rhomb
 patches, including tiles crossing a crop. `Marking.equiv` identifies the
 fixed-type markings over one region with a coset space. A single
 contact can break closedness. Uniform tests suffice for rigid transport
@@ -100,16 +100,16 @@ idea, the current bottleneck and the next concrete test for each pass.
 After a major discovery, revisit the directions to check which earlier
 questions, reductions and examples now change.
 
-**Wider review.** See [the overview](mathematics-review.md), in particular the written consequences on mixing and Borel classification and the [read-only appendix](review/unfinished.md). The post-checkpoint mixed-order corollary and the two inverse estimates have 37 public and three downstream roots with checked exports. The partial Hat geometry and algebra and the interrupted initial analysis audit remain in the local scratch directories `.lake/own.ASKEHCgi`, `.lake/cap.C7zeuPRK`, `.lake/ref.3oUJkVKI` and `.lake/c22-wide.i7whkZ0g`. They are outside the reviewed results. Leave the separate height and contact work untouched. Only the cycle checkpoint was published.
+**Wider review.** See [the overview](../mathematics-review.md), in particular the written consequences on mixing and Borel classification and the [read-only appendix](../review/unfinished.md). The post-checkpoint mixed-order corollary and the two inverse estimates have 37 public and three downstream roots with checked exports. The partial Hat geometry and algebra and the interrupted initial analysis audit remain in the local scratch directories `.lake/own.ASKEHCgi`, `.lake/cap.C7zeuPRK`, `.lake/ref.3oUJkVKI` and `.lake/c22-wide.i7whkZ0g`. They are outside the reviewed results. Leave the separate height and contact work untouched. Only the cycle checkpoint was published.
 
 ### Cycle 29 results and checks
 
 **How precision and erased information change the nine questions.**
-The [synthesis](proofs/precision-synthesis.md) distinguishes a component
+The [synthesis](../proofs/precision-synthesis.md) distinguishes a component
 chosen for one experiment from a single component supporting every
 experiment. These are follow-up tests.
 
-1. At five, the [eight projections](proofs/precision-plate.md) give
+1. At five, the [eight projections](../proofs/precision-plate.md) give
    a lower bound $(r-R)/4$ for breaking even one infinite orbit.
    Can a closed wall concentrate near the four tips as $r$ approaches
    $R$? Test the limiting set itself on the entire critical orbit.
@@ -117,30 +117,30 @@ experiment. These are follow-up tests.
    identify the initial line, the family of prefix images or just
    a perpendicular coordinate? Compare transverse segments of
    prescribed seeds with countable dense subsets of those segments.
-3. The [quartic obstruction](proofs/spin-quartic.md) sees the order
+3. The [quartic obstruction](../proofs/spin-quartic.md) sees the order
    of two output factors. Derive the common nonzero ratio from
    polar factors and rank-one leakage projections.
-4. Use equality in [the hidden loss problem](proofs/hidden-spin.md)
+4. Use equality in [the hidden loss problem](../proofs/hidden-spin.md)
    to force the polar hypotheses. Track carefully whether a common
    decoder or merely three equally good decoders are available.
 7. Measure the per-site price of disconnecting an entire graph by
    randomizing translated level sets. Compare the upper and lower
    powers at fixed $r>R$. Relate the small divisors to those in
-   [the sparse translation problem](proofs/sparse-power.md).
-8. The [unknown cyclic origin](proofs/rim-centered.md) costs a
+   [the sparse translation problem](../proofs/sparse-power.md).
+8. The [unknown cyclic origin](../proofs/rim-centered.md) costs a
    further factor of word length for the closed language. Try
    recovering the seam in the open language. Require a physical
    realization when passing from strings to smooth rotations.
-9. The [one-free-radius tests](proofs/finite-window.md) converge
+9. The [one-free-radius tests](../proofs/finite-window.md) converge
    strictly from below. Look for a uniform geometric trap outside
    a shrinking neighborhood of the limiting contacts. Use exact
    fivefold lens estimates to calibrate the proposed trap.
-10. In [base-512 sampling](proofs/phase-stability.md), preserving
+10. In [base-512 sampling](../proofs/phase-stability.md), preserving
     exact uniqueness can coexist with complete instability of one
     coefficient. Bound height and ask how much noise suffices to
     confuse two such inputs. Keep fixed masks separate from hidden
     masks and from unknown cyclic phase.
-11. Can [the joint test](../scripts/PrecisionSynthesis.lean) be
+11. Can [the joint test](../../scripts/walls/PrecisionSynthesis.lean) be
     carried out on one placement? The proof currently uses two in
     a single component. Check whether splitting repeated directions
     preserves the prescribed clearance and excludes all extra rows.
@@ -152,7 +152,7 @@ when $\epsilon<R\sin(\pi/(4k))$. The lower bound works at width $2k$,
 and the upper bound holds at every width. The construction doubles
 each diameter direction and gives every endpoint a distinct radius.
 Strict clearance and injectivity let all endpoints move independently
-into the prescribed dense set. [Proof and public checks](proofs/clearance-lower.md)
+into the prescribed dense set. [Proof and public checks](../proofs/clearance-lower.md)
 
 **Stability and adaptive measurements.** Compare what the same number
 of binary or rank observations can identify when a later query is
@@ -161,7 +161,7 @@ known sample mask. A continuous inverse and a separation theorem over
 the coefficient field are distinct success criteria.
 
 **Maximum menus force disjoint pairs of tap times (2, 3, 11).**
-Proposed strengthening of [one menu, three costs](proofs/growth-synthesis.md#one-menu-three-different-costs).
+Proposed strengthening of [one menu, three costs](../proofs/growth-synthesis.md#one-menu-three-different-costs).
 For a width $w>0$ table of $2w$ distinct rows, independent phases
 and any real mechanical slope, the tap span is at least $2w-2$.
 This follows already by taking consecutive factors of length span
@@ -247,12 +247,12 @@ $\epsilon>0$ the resulting capacity at sufficiently large $r$ is
 asymptotic to $\pi r/(4\epsilon)$, irrespective of the pair and
 whether one order is two. The ball $r+1$ still contains the orbit.
 
-* In [TranslationContraction](../TDCSG/Supercritical/TranslationContraction.lean)
+* In [TranslationContraction](../../TDCSG/Supercritical/TranslationContraction.lean)
   the entire proof of `exists_small_translations` generalizes
   to $m,n\ge2$ by using `exists_local_translations_of_two_le`
   instead of `exists_local_translations`. Preserve the old public API.
   Use `contraction_spec` and the common order $L\ge5$.
-* Generalize [approach](../TDCSG/Supercritical/TranslationDensity.lean)
+* Generalize [approach](../../TDCSG/Supercritical/TranslationDensity.lean)
   by replacing 3, 6, 9 with $R,2,R+2$ where $R=r-D-2$.
   Any target $y$ in the ball within two of an actual orbit point
   is therefore in its closure. For each tolerance choose a nonzero
@@ -279,7 +279,7 @@ whether one order is two. The ball $r+1$ still contains the orbit.
 
 **Four adaptive distance queries cannot identify six hidden bits (3, 4, 11).**
 Proposed universal lower bound, even with all possible masks. Together
-with [the reversed pair](proofs/adaptive-profile.md) it would make
+with [the reversed pair](../proofs/adaptive-profile.md) it would make
 five reads sharp for that stable placement.
 
 * Fix the first query and XOR it into the unknown. Restrict to
@@ -315,7 +315,7 @@ five reads sharp for that stable placement.
 **An extensive adaptive gap from a single switch reversal (3, 4, 11).**
 Proposed scalable construction. For $t\ge1$ build a twice-through
 width $6t$ walk. Within each block of six, rotate the twelve-step
-schedule of [the five-query witness](../scripts/AdaptiveProfile.lean)
+schedule of [the five-query witness](../../scripts/tensor/AdaptiveProfile.lean)
 so old row four is the new zero. XOR its old value into every
 local query and hidden block. The two resulting halves have switch
 orders $4,5,1,0,2,3$ and $4,5,0,1,2,3$. Concatenate all first halves
@@ -348,7 +348,7 @@ weight-two subfamily already gives $4t$. Determine if the fixed
 extra cost of learning each weight can be amortized.
 
 **A lower bound of about three quarters of the width for all tight codes.**
-Written idea building on [the pairing theorem](proofs/rank-qutrit.md).
+Written idea building on [the pairing theorem](../proofs/rank-qutrit.md).
 At width $2k$ with $k\ge3$, the even rows of any complete covering
 walk containing a tight encoder have antipodal mates. Normalize the
 first even row to zero and label the coordinates by the first half
@@ -636,9 +636,9 @@ with the weaker requirement here to distinguish rotations of equal-length
 deletion outputs. Do not assume this constructs a mutually uncorrelated code.
 
 **A thin forbidden set that kills every infinite simple safe path (1, 2, 7, 11).**
-The [simultaneous theorem](proofs/thin-wall.md) proves a stronger
+The [simultaneous theorem](../proofs/thin-wall.md) proves a stronger
 result, with the finite bound per anchor uniform over all radii.
-The [length bounds](proofs/wall-price.md) use a thinning of these
+The [length bounds](../proofs/wall-price.md) use a thinning of these
 walls. Here is the initial single-seed construction. Fix ANY seed $z_0$ in the fivefold system, including one
 whose orbit is dense. There should be a closed nowhere dense set
 contained in a countable union of straight lines such that every
@@ -659,7 +659,7 @@ between an infinite simple path and an infinite walk with repeats.
    Each is $a+b\varphi$ with integers $a,b$. In either coordinate
    $b$ changes by at most two per letter, by the table
    $2\Re(\zeta^j)=2,\varphi-1,-\varphi,-\varphi,\varphi-1$.
-   Use [the fivefold lemmas](../TDCSG/CriticalRadius/Five/Cyclotomic.lean).
+   Use [the fivefold lemmas](../../TDCSG/CriticalRadius/Five/Cyclotomic.lean).
    These forms jointly determine $v$ since $\zeta$ is nonreal.
    No uniqueness of integer expansion is needed.
 3. Choose strictly increasing natural $n_i$ with
@@ -694,7 +694,7 @@ between an infinite simple path and an infinite walk with repeats.
    need not project to a nowhere dense set.
 
 **A finite algebraic certificate for the width of a mixed-order window (9).**
-New route beyond [the compactness window](proofs/half-window.md).
+New route beyond [the compactness window](../proofs/half-window.md).
 Allow the right rotation everywhere and use only the left closed
 guard of radius $h\ge0$. Any active left turn stays within $h+2$
 of the right center. The full right rotation preserves this larger
@@ -710,9 +710,9 @@ maps are pairwise distinct. At depth $D\ge n$ the finite alphabet of
 eligible words gives a finite family of nonempty test sets in the
 common cyclotomic field. The least enclosing radius over this finite
 list, $A_D$, is attained and algebraic with square in the cyclotomic
-field. Reuse the [enclosing proof](../TDCSG/CriticalRadius/ProjectionHeightThreshold.lean).
+field. Reuse the [enclosing proof](../../TDCSG/CriticalRadius/ProjectionHeightThreshold.lean).
 There are words of every depth if an infinite orbit exists anywhere
-by the [eventual infinitude theorem](../TDCSG/Tensor/GrowthSynthesis.lean).
+by the [eventual infinitude theorem](../../TDCSG/Tensor/GrowthSynthesis.lean).
 Removing a repeated affine prefix preserves all later tests.
 Alternatively, a shortest active path to a distant site has distinct
 prefix **sites**, so distinct frames. Use arbitrarily long paths
@@ -1001,8 +1001,8 @@ entropy question. Verify the identities from scratch.
   quantitative error across inputs and references.
 
 **Reviewed checkpoint [6e2f5c1](https://github.com/eric-vergo/TDCSG/commit/6e2f5c1717648ae2ba5601ad2d6bf84459e9b492)
-(2, 8).** The [independent tests](../scripts/ClockReview.lean)
-and [referee report](proofs/referee-report-clock-precision.md)
+(2, 8).** The [independent tests](../../scripts/reviews/ClockReview.lean)
+and [referee report](../proofs/referee-report-clock-precision.md)
 cover tap geometry and the hidden clock. Public builds, 4,654 tests,
 16 animations, axiom checks and kernel replay on 74 library and 42
 downstream roots passed. Six scripts also passed against the exact
@@ -1095,7 +1095,7 @@ capacity. The two prices might coincide.
    family transverse to the first. At radius $r$ one can realize
    translations by two sufficiently small vectors of opposite sign
    on that transverse line with irrational length ratio using
-   [the uniform lens](../TDCSG/Physics/SingleSeed.lean).
+   [the uniform lens](../../TDCSG/Physics/SingleSeed.lean).
    The golden lattice gives arbitrarily small lengths with ratio
    $\varphi$. Choose the central segments and shifts uniformly
    inside the crop. Along the first segment, the second finite
@@ -1134,7 +1134,7 @@ countable family simultaneously. The lower bound should hold even to
 eliminate components supporting unbounded code dimension.
 
 * **Upper via thinning.** Use the projective height $\pi_j(z)$ in
-  [ThinWallLift](../TDCSG/Walls/ThinWallLift.lean) and write $q$
+  [ThinWallLift](../../TDCSG/Walls/ThinWallLift.lean) and write $q$
   for the projection $\mathbb R\to\mathbb R/\mathbb Z$. Put
   $S=\{1,-1,\varphi-1,1-\varphi\}$ and
   $$f(z)=\min_{j<5,s\in S,0\le d\le4}
@@ -1217,7 +1217,7 @@ paths alternating a non-half-turn and a half turn need only have
 bounded runs of the half turn.
 
 **Cycle 29 reviewed checkpoint at `17506d2`.** Independent [frame
-and order review](proofs/referee-report-frame-order.md), 116 library
+and order review](../proofs/referee-report-frame-order.md), 116 library
 and 24 downstream named proofs replayed, four scripts checked
 against the committed imports, 4,654 tests and 16 animation checks
 passed. Only the holonomy branch was published. The free-right
@@ -1275,7 +1275,7 @@ Følner sets without proving that additional conclusion.
    actual component-size result, stronger than just finite.
 3. For the converse realize a product of two irrational rotations
    on a small central parallelogram in the orbit. Use
-   [the lens theorem](../TDCSG/Physics/SingleSeed.lean) on two
+   [the lens theorem](../../TDCSG/Physics/SingleSeed.lean) on two
    small independent directions in the golden module, with
    lengths on each axis in irrational ratio $\varphi$. They give
    four fixed translation words of maximum length $L(r)$.
@@ -1314,7 +1314,7 @@ Følner sets without proving that additional conclusion.
 zero at onset (1, 2, 3, 4, 9, 11).** This would sharpen the
 quadratic law to a two-sided estimate for the whole radius range.
 Let $R=\sqrt{3+\varphi}$ and $L=\varphi-1/2$. In the notation of
-[the portal proof](proofs/walls-portals.md), consider the graph
+[the portal proof](../proofs/walls-portals.md), consider the graph
 edge $n\to n+e_j$ of lifted disk centers. Put $x=(a+1)/2$ for
 the chosen anchor $a$. The actual site $y$ at the switch satisfies
 $$ 2(x-P(n))=\zeta^j(y+1),\qquad
@@ -1322,7 +1322,7 @@ $$ 2(x-P(n))=\zeta^j(y+1),\qquad
 Thus all five coordinate tests have the **same physical wall**.
 At widely spaced levels $n_j=m$ we can force $H$ arbitrarily close
 to $L(\mathbb Z+1/2)$ uniformly in the other coordinates. Use the
-recurrence at [criticality](../TDCSG/Walls/PortalLevel.lean), which
+recurrence at [criticality](../../TDCSG/Walls/PortalLevel.lean), which
 only needs changing the radius in the lens part of the argument.
 Choose one negative and one positive such level per coordinate
 around the starting centers.
@@ -1353,7 +1353,7 @@ around the starting centers.
   keeping **both** inequalities gives the first-order estimate.
 * For each chosen anchor and any tolerance, all components from it
   avoiding the open thickening of these four segments have bounded
-  labels. Adapt the [guarded frame](../TDCSG/Walls/PortalFrame.lean)
+  labels. Adapt the [guarded frame](../../TDCSG/Walls/PortalFrame.lean)
   argument to the graph deleting only the non-leaf edges at
   selected levels. In the proof of safe_adj every crossed edge,
   at every prefix including zero, has exactly the current $y$
@@ -1382,7 +1382,7 @@ around the starting centers.
   zero area. Correctness of this new route is still to be checked.
 
 **Which families of prescribed seeds have finite cost? (1, 2, 4, 7, 11).**
-The dimension bound in [PrecisionSynthesis](../TDCSG/Walls/PrecisionSynthesis.lean)
+The dimension bound in [PrecisionSynthesis](../../TDCSG/Walls/PrecisionSynthesis.lean)
 suggests two new tests. Work at $r>R$ and ignore the finite orbits.
 
 * **Upper.** Conjecture the same $1800(r+1)^2$ bound if the chosen
@@ -1449,34 +1449,34 @@ suggests two new tests. Work at $r>R$ and ignore the finite orbits.
 **What the new results change across the nine tracks.**
 These are tests, with proofs and scopes in the linked notes.
 
-1. The [two displacement controls](proofs/censored-sweep.md) can
+1. The [two displacement controls](../proofs/censored-sweep.md) can
    coexist on an infinite line in every surviving fivefold crop.
    Place an entire selected pattern with safe prefixes and price a
    common anchor. Presence of the golden ratio alone cannot select it.
-2. Transfer the [cyclic gap formula](proofs/arc-grid.md) to measured
+2. Transfer the [cyclic gap formula](../proofs/arc-grid.md) to measured
    phases with uncertain calibration. Check logical and spatial
    information after the same detector is displaced by $\epsilon$.
 3. Distinguish a full labelled distance profile from a hidden word.
    Test the sharp query cost when row decisions depend on the earlier
    ranks, especially on the same strip with changed pair labels.
-4. The [hidden cyclic deletion calculation](proofs/spin-reference.md)
+4. The [hidden cyclic deletion calculation](../proofs/spin-reference.md)
    changes drastically under a local rephasing without moving any
    sites. Formalize this and compare increasing order. A unitary
    on labelled factors need not be operationally invertible after
    the labels are erased.
-7. Use [quadratic versus cubic cost](proofs/triangle-dependent.md)
+7. Use [quadratic versus cubic cost](../proofs/triangle-dependent.md)
    on a fixed line to distinguish stable estimation from capacity.
    Match precisely which coefficients the receiver knows. Seek
    the four-shift exponent via one complex quadratic degeneracy.
-8. The [unknown deletion model](proofs/rim-deletion.md) assumes
+8. The [unknown deletion model](../proofs/rim-deletion.md) assumes
    ordered survivors. Compare a hidden cyclic shift and one loss
    on the same physical language. The checksum is not a two-loss
    guarantee. Test the guard band at the sharp crossover.
-9. Use the [strict unequal-radius window](proofs/half-window.md)
+9. Use the [strict unequal-radius window](../proofs/half-window.md)
    to test which margin witnesses remain algebraic on a finite
    chamber. Separate this from the cost of increasing finite
    dimensions at a crystallographic order.
-10. Use the [sampling counterexample](proofs/phase-distance.md)
+10. Use the [sampling counterexample](../proofs/phase-distance.md)
     to design a conditional estimate at controlled heights.
     The distinction between exact inversion and stability also
     affects how one uses the phase of a placement or a branch.
@@ -1647,9 +1647,9 @@ and the dense-ball construction improves it when $\epsilon r$ is
 small. Price the word length in the dilated grid separately.
 
 **Protecting every prefix (1, 2, 7, 11).** The finite-width
-question is settled by [safe paths](proofs/prefix-safe.md).
-See [the single-anchor counterexample](proofs/thin-wall.md)
-and [the projection theorem](proofs/line-safe.md) for the stronger
+question is settled by [safe paths](../proofs/prefix-safe.md).
+See [the single-anchor counterexample](../proofs/thin-wall.md)
+and [the projection theorem](../proofs/line-safe.md) for the stronger
 question. The following argument records the original test.
 
 Fix $r>R$ at five, any
@@ -1739,7 +1739,7 @@ case the convergence of all anchors toward one limit affects the
 margin for noisy observations even if the ideal code is exact.
 
 **An exact control for hidden losses (4, 8, 11).** In the
-[six-word encoder](proofs/spin-reference.md) let $\omega=e^{2\pi i/3}$.
+[six-word encoder](../proofs/spin-reference.md) let $\omega=e^{2\pi i/3}$.
 Give each physical qubit $j$ the diagonal unitary
 $\mathrm{diag}(1,\omega^{-j})$. Its product on a single-excitation
 word $e_j$ is $\omega^{-j}$. On the complement multiply
@@ -1794,14 +1794,14 @@ and every right turn preserves right distance. More generally in
 this containment regime conjugating the half turn by all powers
 of the right turn gives half turns on $n$ equal disks centered at
 regular polygon vertices. The tangent rule of
-[outer billiards](review/radii.md#outer-billiards-and-deterministic-returns)
+[outer billiards](../review/radii.md#outer-billiards-and-deterministic-returns)
 could select a subsystem. Test its cost by bounding distances to the
 active vertices before inferring any transfer.
 
 **Transfers after the fixed-triple stability test and the sampling gap.**
-The tests below follow the [uniform mask bounds](proofs/triangle-uniform.md),
-the [displacement criterion](proofs/triangle-dependent.md) and
-[the ten-mode example](proofs/phase-distance.md). Keep exact,
+The tests below follow the [uniform mask bounds](../proofs/triangle-uniform.md),
+the [displacement criterion](../proofs/triangle-dependent.md) and
+[the ten-mode example](../proofs/phase-distance.md). Keep exact,
 uniform, and finite-resolution predictions separate.
 
 1. A single line can support integer-independent displacements and
@@ -1841,7 +1841,7 @@ uniform, and finite-resolution predictions separate.
     nine-survivor split. Quantify which approximations to the
     complex nullspace are possible at bounded arithmetic height.
     The stability obstruction survives at every input by
-    `PhaseDistance.Review.arbitrary_jump` in the [independent tests](../scripts/PhaseDistanceReview.lean).
+    `PhaseDistance.Review.arbitrary_jump` in the [independent tests](../../scripts/reviews/PhaseDistanceReview.lean).
 11. Test which site permutations preserve a code but change all
     rank resolution. Measure robustness to perturbations of the
     actual sites. Compare exact grouping with choosing a local
@@ -1878,7 +1878,7 @@ change of the tap geometry from an approach to degenerate weights.
    neighborhood. Write $g_i=(P/Q_i)(T)f$ for the formal product
    of all other blocks at the unit translation $T$. Its mass is
    bounded by $C M$ and $Q_i(T)g_i$ is the residual. Each former
-   unit block satisfies the [progression estimate](review/inversion.md)
+   unit block satisfies the [progression estimate](../review/inversion.md)
    with at most $m$ slots and a coefficient uniformly bounded
    below. Thus $\|g_i\|_\infty^m\lesssim\varepsilon M^{m-1}$,
    using $\|g_i\|_\infty\lesssim M$ to raise smaller exponents.
@@ -1919,10 +1919,10 @@ optimality claim.
 
 Normalize the sum of the moduli to one and make a largest coefficient
 the variable of the first axis. Extend the finite dyadic filter
-in [TriangleFilter](proofs/triangle-filter.md) to the free group
+in [TriangleFilter](../proofs/triangle-filter.md) to the free group
 $\mathbb Z^d$. For every assignment of the other phases its degree-one
 symbol in the first phase has slope at least $1/m$. The one-variable
-geometric majorant already used in the [grid argument](../TDCSG/Walls/TriangleUniformGrid.lean)
+geometric majorant already used in the [grid argument](../../TDCSG/Walls/TriangleUniformGrid.lean)
 bounds the mean of the squared low pass by $C_m/n$. Thus the low
 pass squared has coefficients at most $C_m/n$. By independent
 addresses this bounds its action by $C_m M/n$. Parseval bounds the
@@ -1936,7 +1936,7 @@ independent shifts. Keep short relations of the geometry separate
 from the weight normalization.
 
 For a larger mask containing such a subset, test lifting by
-[one-tap elimination](../TDCSG/Walls/MaskPowerReduction.lean). With
+[one-tap elimination](../../TDCSG/Walls/MaskPowerReduction.lean). With
 $d$ independent differences and $m-d-1$ further taps it predicts
 the natural power $\lceil(d+3)/2\rceil 2^{m-d-1}$ or a fractional
 improvement. Require the distinguished tap to lie in the subset.
@@ -1949,7 +1949,7 @@ constant term. Conjecture that inversion is Lipschitz on the coefficients
 over $E=\mathbb Q(\zeta_3)$ exactly when at least four distinct residues
 modulo nine occur. This should also be the condition for injectivity
 over $\mathbb C$. On three rows meeting both phase classes the new
-[arithmetic theorem](proofs/phase-distance.md) gives exact injectivity
+[arithmetic theorem](../proofs/phase-distance.md) gives exact injectivity
 over $E$. A complex null vector should make this inverse discontinuous
 everywhere, because the embedded field contains all rational linear
 combinations of $1,\zeta_3$ and is dense. This would give an explicit
@@ -1980,7 +1980,7 @@ example of exact reconstruction without numerical stability.
   Separate arbitrary input coefficients from height-restricted inputs.
 
 **Adaptive strip readout (3, 11).** Extend the prefix adversary
-to the [partially exchanged strip](proofs/strip-labels.md). Treat a
+to the [partially exchanged strip](../proofs/strip-labels.md). Treat a
 swapped adjacent pair as one group of size two and each other bit as
 one group of size one. There are $b=2k-d$ groups in cyclic order.
 The hidden record at a group of size $s$ is its weight between
@@ -2026,7 +2026,7 @@ proof. Restrict the target to all hidden binary terms. Identification
 on the code support is a different task.
 
 **Three exact menus to compare on the strip (3, 4, 11).**
-The [strip review](../scripts/LineRankReview.lean) identifies
+The [strip review](../../scripts/reviews/LineRankReview.lean) identifies
 the first $2m-1$ rows and the full rank read cost $m$ when $m=2k$,
 $k\ge2$. For the paired permutation below, try swapping every
 consecutive pair of positive endpoints. The two final links remain
@@ -2049,7 +2049,7 @@ and this single-site move. Use exact cuts instead of rounded
 intersections for the tests.
 
 **A matched test at both sharp bounds (3, 4, 11).**
-On the lattice strip of [OffLineStrip](../TDCSG/Tensor/OffLineStrip.lean)
+On the lattice strip of [OffLineStrip](../../TDCSG/Tensor/OffLineStrip.lean)
 of width $m=2k$, $k\ge2$, use the ordinary grouping and compare
 a permutation of **the same sites**. The original strip realizes
 rows $0,\ldots,2m-2$. Apply `RankGaps.after_first_short`
@@ -2172,15 +2172,15 @@ seed free.
 **Synthesis target, arithmetic growth of physical capacity.**
 For $m,n\ge2$ allow the seed to vary, fix the common radius $r$
 and let $K_{m,n}(r)$ be the set of dimensions carried in the exact
-affine register model. Use [the existing definitions](../TDCSG/Tensor/CapacitySynthesisBasic.lean)
+affine register model. Use [the existing definitions](../../TDCSG/Tensor/CapacitySynthesisBasic.lean)
 without taking a supremum if convenient. Test a trichotomy.
 
 * At noncrystallographic orders $K_{m,n}(r)$ is unbounded exactly for
   $r$ at or above onset, including both half-turn placements, by
-  [the capacity theorem](proofs/capacity-synthesis.md).
+  [the capacity theorem](../proofs/capacity-synthesis.md).
 * At crystallographic orders with at least one order greater than
   two, expect quadratic growth in $r$ for large $r$. Use
-  [the lattice proof](../TDCSG/Finiteness.lean) for the upper bound.
+  [the lattice proof](../../TDCSG/Finiteness.lean) for the upper bound.
   At most $L$ linear parts occur for $L=\operatorname{lcm}(m,n)$.
   For a seed in the disks each translation has norm at most $2(r+1)$
   and integer coordinates bounded by a constant times $r+1$ in the
@@ -2212,7 +2212,7 @@ basis. At least $N^2/4$ survive. The union bound on common divisors
 removes at most $N^2\sum_{d=2}^N 1/d^2\le3N^2/4$, by telescoping
 $1/(d(d-1))$ for $d\ge3$. No two are parallel. Drop at most one
 vertical direction, choose signs so real parts are positive, then
-sort slopes. The [antipodal lemma](../TDCSG/Tensor/SwitchSynthesis.lean)
+sort slopes. The [antipodal lemma](../../TDCSG/Tensor/SwitchSynthesis.lean)
 gives stable tables of arbitrary order on $2m$ of these directions.
 Thus $4k$ primitive pairs suffice for one-erasure dimension $k$.
 The number of selected sites, word length per site, aggregate length,
@@ -2226,15 +2226,15 @@ See whether a thick enough search recovers the same rate in a finite
 internal crop. Keep this apart from growing the common radius.
 
 **Use the existing translation proof.** In
-[Translations](../TDCSG/Supercritical/Translations.lean) the proof of
+[Translations](../../TDCSG/Supercritical/Translations.lean) the proof of
 `exists_local_translations` seems already valid for $m,n\ge2$.
 Try extracting that general statement and leaving the old interface
 as its direct corollary. The steps $v$ and $\zeta_L v$ are legal
 when $\|z\|+20\le r$, have norm at most eight, and are independent
 for $L\ge3$. Use induction on the positive integer coordinates
 and both signs. Their entire $N$ by $N$ box fits at $16N+20$.
-See [physical support](proofs/physical-support.md) for related grid
-work. In [Finiteness](../TDCSG/Finiteness.lean) retain the explicit
+See [physical support](../proofs/physical-support.md) for related grid
+work. In [Finiteness](../../TDCSG/Finiteness.lean) retain the explicit
 translation bounds of `exists_encard_orbit_le_of_lattice` before
 estimating the two lattice-coordinate counts.
 
@@ -2246,7 +2246,7 @@ in a physical crop, even when the point labels lie in a higher-dimensional
 lattice. A disk analogue needs a word budget to get a finite
 set at a fixed supercritical radius. At five, test order $H^2$
 distinct directions accessible at word length $H$. Compare
-[the star lower bound](proofs/walls-star-lower.md) with a fixed-depth
+[the star lower bound](../proofs/walls-star-lower.md) with a fixed-depth
 star realization of an expanding symmetric crop. In the coordinate
 ring $\mathbb Z[\varphi]$ use a unit to balance the physical and
 internal widths, then seek a positive proportion of relatively
@@ -2366,9 +2366,9 @@ bounds. A mixed selection with a whole row is already resolved.
 
 ### Cycle 27 results and checks
 
-**Exact affine capacity.** See the [synthesis](proofs/capacity-synthesis.md)
-and [independent review](proofs/referee-report-capacity-synthesis.md).
-In [the Lean library](../TDCSG/Tensor/CapacitySynthesis.lean)
+**Exact affine capacity.** See the [synthesis](../proofs/capacity-synthesis.md)
+and [independent review](../proofs/referee-report-capacity-synthesis.md).
+In [the Lean library](../../TDCSG/Tensor/CapacitySynthesis.lean)
 `unlimited_iff` equates infinite orbit with unbounded logical
 dimension against one disclosed erasure, at the original two radii.
 In this model a binary register is supported on the partition words
@@ -2377,9 +2377,9 @@ reuse across bits. For $k\ge2$ logical dimensions the exact minimum
 on any infinite orbit is $2k$ bits and $8k$ sites, the same as in
 the plane. The links may be chosen before the switch order or mask.
 Grouping, encoding amplitudes and recovery require additional choices.
-At zero at the [finite fivefold switch](proofs/movable-cut.md) the
-maximum is eight logical dimensions. The [paired plate](proofs/movable-plate.md)
-and [independent checks](proofs/referee-report-movable-cut.md)
+At zero at the [finite fivefold switch](../proofs/movable-cut.md) the
+maximum is eight logical dimensions. The [paired plate](../proofs/movable-plate.md)
+and [independent checks](../proofs/referee-report-movable-cut.md)
 distinguish 32 distinct readings from 34 with repetitions.
 
 For a common radius and orders at least two, unbounded dimensions
@@ -2393,7 +2393,7 @@ The bound survives deleting any prescribed countable family of circles.
 No one smaller radius suffices. Study the approach in word cost,
 geometric precision, rate of growth and seed selection.
 
-For $n\ge3$ noncrystallographic, [the half-turn reduction](../TDCSG/Tensor/CapacitySynthesisMixed.lean)
+For $n\ge3$ noncrystallographic, [the half-turn reduction](../../TDCSG/Tensor/CapacitySynthesisMixed.lean)
 gives $R_{2,n}=R_{n,2}=2R_{n,n}$. For a half-turn radius $h\ge0$
 and other radius $2s$, the group is infinite exactly when the
 equal-order group at $s$ is infinite if $4s^2\le h^2+4$.
@@ -2403,7 +2403,7 @@ radius some seeds still have finite orbits. Test what survives below
 the overlap-cover condition and when one keeps the signs as a
 physical label.
 
-At the [unequal fivefold endpoint](../scripts/CapacitySynthesisReview.lean),
+At the [unequal fivefold endpoint](../../scripts/reviews/CapacitySynthesisReview.lean),
 $h=2\sqrt{2+\varphi}$ and $2s=2\sqrt{3+\varphi}$ for the golden ratio
 $\varphi$, the signed lifts of zero attain the minimum width for each
 $k\ge2$. The lifts of some open ball in the lens have finite orbits.
@@ -2412,30 +2412,30 @@ seeds working arbitrarily close from below is at least $1/20$ even
 after any given countable collection of circles is removed.
 
 For 4 and 11, one logical qubit encoded in three physical qubits has
-optimal worst-site [Bell overlap](proofs/spin-flip.md) $(2+\sqrt3)/4$
-when the lost site is known. The [six-word construction](proofs/spin-flip-example.md)
+optimal worst-site [Bell overlap](../proofs/spin-flip.md) $(2+\sqrt3)/4$
+when the lost site is known. The [six-word construction](../proofs/spin-flip-example.md)
 attains it at every site. Every optimizer has leakage $1/6$ at each
 site in the squared matrix test. Exact recovery on any switch table
 requires $m\ge2k$ for all logical dimensions $k\ge2$. The [independent
-matrix-unit calculation](proofs/referee-report-spin-flip.md) gives
+matrix-unit calculation](../proofs/referee-report-spin-flip.md) gives
 the depolarizing channel with multiplier $(1+\sqrt3)/3$ for the
 exhibited decoders. Test arbitrary references and hidden loss location.
 
-For 9 and 8, [four disk words](proofs/cubic-torus.md) at seven above
+For 9 and 8, [four disk words](../proofs/cubic-torus.md) at seven above
 $1.623576155884372$ realize the torus rotation $(a,a^2)$ on arbitrarily
 small tiles at zero for every irrational $a\in(0,1)$ in $\mathbb Q(\zeta_7)$.
 The forward marks are dense up to the four edges. On [every infinite
-subsequence](proofs/cubic-torus-rank.md) their jumps have rational
+subsequence](../proofs/cubic-torus-rank.md) their jumps have rational
 rank three. For $\varphi(n)=6$, nonalgebraicity of the first radius
 forces a segment itinerary or a planar exchange above onset at each
 infinite critical seed. Test whether the finite word menu can persist
-as the enlargement tends to zero. The [seam test](proofs/referee-report-cubic-torus.md)
+as the enlargement tends to zero. The [seam test](../proofs/referee-report-cubic-torus.md)
 finds two legal two-word routes with distinct intermediate endpoints
 and the same final point. A subsequence converging to the omitted
 corner still has rank three.
 
-For 2 and 8 compare the [mechanical test](proofs/arc-test.md)
-with [intermediate resolution](proofs/rim-scale.md). On an installed
+For 2 and 8 compare the [mechanical test](../proofs/arc-test.md)
+with [intermediate resolution](../proofs/rim-scale.md). On an installed
 table of $2m$ distinct rows, strictly positive row weights giving
 equal column means after a fixed mask characterize mechanical
 sampling with independent phases. Pair reversals alone fail at
@@ -2444,31 +2444,31 @@ $n>0$ with $0<h\le10^{-4}$ the
 strict count at $3h/4$ for $m>0$ known times in $c$ runs is
 $8^c7^{m-c}$. At $h/8$ it is $2^c9^m$. Test unknown omissions,
 the sharp scale endpoints and finite tap budgets. The [independent
-tests](proofs/referee-report-arc-rim.md) separate phase ordering,
+tests](../proofs/referee-report-arc-rim.md) separate phase ordering,
 prescribed slope and sensitivity to the incoming turn.
 
-For 7 and 10 compare [sharp peak stability](proofs/triangle-filter.md)
-with [exact sample recovery](proofs/sample-distance.md). For three fixed
+For 7 and 10 compare [sharp peak stability](../proofs/triangle-filter.md)
+with [exact sample recovery](../proofs/sample-distance.md). For three fixed
 magnitudes forming a strict triangle the sharp residual exponent at
 unit mass rises from $1/2$ uniformly over placements with two or more
 distinct sites to $2/3$ for each mask with independent integer addresses.
 At base 512 and degree at most eight over $\mathbb Q(\zeta_3)$ with
 zero constant term, the 24 samples have distance twelve. Any thirteen
-suffice, and [five unknown replacements](proofs/referee-report-filter-sample.md)
+suffice, and [five unknown replacements](../proofs/referee-report-filter-sample.md)
 are correctable in the sense of uniqueness. Six can be ambiguous.
 Test the balanced six-plus-six patterns and finite precision.
 
-At width five the [rank measurements](proofs/rank-gaps.md) separate a
+At width five the [rank measurements](../proofs/rank-gaps.md) separate a
 fixed unknown term in four reads on some stable menus and five on
-others. A [single menu](proofs/referee-report-rank-code.md) attains
+others. A [single menu](../proofs/referee-report-rank-code.md) attains
 four while protecting a qubit active at all five bits against each
-known singleton erasure. [Every binary switch walk](proofs/switch-code.md)
+known singleton erasure. [Every binary switch walk](../proofs/switch-code.md)
 supporting logical dimension $k\ge3$ needs at least $2k$ bits.
 Test whether equality forces full rank read cost at even widths.
 
 **Uniform cubic estimate by a tilted derivative (7, 8, 10).**
 Proposed Lean test for all three distinct positions. Keep the finite
-dyadic proof of [TriangleFilter](proofs/triangle-filter.md) and take a
+dyadic proof of [TriangleFilter](../proofs/triangle-filter.md) and take a
 higher fixed power of its low pass. This could settle the least uniform
 power for three taps. Test the identities before relying on the argument.
 The dominant case is already proved. Absorb phases in the variables,
@@ -2622,8 +2622,8 @@ recovery it gives $2k\le d$ for $k\ge2$. The two-parallel-line
 construction with $m=2k$ uses $4k$ off-line sites. Determine the
 optimal intermediate cost. A fixed word mask is allowed.
 
-**Two copies and Ramsey (1, 3, 9, 11).** The [construction](proofs/orbit-sweep.md)
-and [review](proofs/referee-report-orbit-sweep.md) cover any infinite
+**Two copies and Ramsey (1, 3, 9, 11).** The [construction](../proofs/orbit-sweep.md)
+and [review](../proofs/referee-report-orbit-sweep.md) cover any infinite
 set and its image by a similarity with a nonreal multiplier about a
 point. For $n$ links the proof selects $\max(6,4n+1)$ homogeneous
 indices. At positive width $m$ there are $n=2m$ links, hence $8m+1$
@@ -2661,7 +2661,7 @@ at least $L+1$ points, at least half in one disk. One more letter
 supplies their images. This would quantify the support cost in
 words. The crossing results are outside the current formal proof.
 
-**Half-turn transfer.** See the sharp lift and projection in [the mixed-order proof](../TDCSG/Tensor/CapacitySynthesisMixed.lean). Explore whether legal path lengths agree up to a bounded distortion. The half turn spends a letter for each sign change. Compare first arrival, all arrivals and specified word clocks.
+**Half-turn transfer.** See the sharp lift and projection in [the mixed-order proof](../../TDCSG/Tensor/CapacitySynthesisMixed.lean). Explore whether legal path lengths agree up to a bounded distortion. The half turn spends a letter for each sign change. Compare first arrival, all arrivals and specified word clocks.
 
 **Quantitative alternative for two copies.** Proposed elementary test
 for the next round. If a line contains many points, use it and its
@@ -2683,7 +2683,7 @@ and retain the costs in legal letters.
 
 **An alternative via limiting directions (1, 3, 4, 9, 11).**
 For orders at least three, one at least four, try this geometric
-proof of the [affine result](proofs/capacity-synthesis.md).
+proof of the [affine result](../proofs/capacity-synthesis.md).
 The extra target is to place the two blocks in prescribed
 small neighborhoods and control the margin by their spacing.
 
@@ -2936,7 +2936,7 @@ off-diagonal at $b$ now requires $X_8^*X_7$ scalar, so $X_7=0$.
 The diagonal at $b$ forces $X_6=0$. But the nonzero contribution
 at $d=1$ then consists solely of $X_3,X_4,X_8$, all collinear.
 This contradicts correction. This proposed calculation concerns this specific table. The
-[full activity example](../scripts/RankCodeReview.lean) refutes the
+[full activity example](../../scripts/reviews/RankCodeReview.lean) refutes the
 extension to every five-bit design of rank cost four. It uses the
 schedule $0,1,2,0,3,4,2,1,3,4$ with rank queries at $0,2,5,7$ and
 complementary pairs of rows $(1,6)$ and $(3,8)$.
@@ -3051,9 +3051,9 @@ containing no full cubic line. This should force a deterministic
 torus exchange of arbitrarily small diameter on one fixed critical
 seed at **every** strict enlargement. It would avoid choosing an
 external sparse schedule as in the one-dimensional theorem and
-strengthen the stable rank-four case. Compare [FrameTile](../TDCSG/CriticalRadius/FrameTile.lean),
-[CubicRankField](../TDCSG/CriticalRadius/CubicRankField.lean)
-and [the marked path](proofs/cubic-itinerary.md).
+strengthen the stable rank-four case. Compare [FrameTile](../../TDCSG/CriticalRadius/FrameTile.lean),
+[CubicRankField](../../TDCSG/CriticalRadius/CubicRankField.lean)
+and [the marked path](../proofs/cubic-itinerary.md).
 
 Choose any irrational real field element $a$. The space
 $V\cap a^{-1}V$ has rational dimension at least two inside the
@@ -3154,7 +3154,7 @@ or asymptotic integrals. The suprema $|f|$ and $\varepsilon$ here
 refer to amplitude and residual, with $M$ the signal mass.
 
 **Classifying sharp Mahler losses (10, 7).** After the
-[distance-twelve theorem](proofs/sample-distance.md), test whether
+[distance-twelve theorem](../proofs/sample-distance.md), test whether
 the *only* dozen survivors that fail are the two whole phase classes.
 The proof already handles a whole row plus any opposite reading and
 any split with at least seven in one class and a reading of the other.
@@ -3206,7 +3206,7 @@ geometric supports. The spin flip is an algebraic operation on the
 qubit register. No physical disk-word realization is assumed.
 
 **All inputs and all references for the Bell optimizer (4, 6, 11).**
-Test the following consequence of [the explicit images](proofs/spin-flip-example.md).
+Test the following consequence of [the explicit images](../proofs/spin-flip-example.md).
 With $q=1/\sqrt3$, $A=(1+q)/2$, $B=(1-q)/2$, the four Kraus maps
 for the realized decoder should be diagonal $(A,q)$, diagonal $(q,A)$,
 and the two off-diagonal units times phases of modulus $B$. The two
@@ -3308,7 +3308,7 @@ the orthogonal-environment branch affects the constructive decoder.
 of the unrestricted optimizer conjecture to the local case below.
 If $m=2k$ and $k\ge3$, no fixed bit can be discarded by the universal
 bound. The interval rank, separation by at least $k$ switches and
-zero-after lemmas of [SwitchCode](proofs/switch-code.md) use no strict
+zero-after lemmas of [SwitchCode](../proofs/switch-code.md) use no strict
 shortness, so generalize them to $m\le2k$. A repeated row needs
 shorter arc length at least $2k$ by the same forced central crossing.
 Thus it splits the walk into two halves of length $2k$ with disjoint
@@ -3438,7 +3438,7 @@ Together with deletion of constants, this could remove both extra
 hypotheses from the equality conjecture.
 
 **Reduction to an induced cycle (11, 4).** In the notation of
-[SwitchCodeBasic](../TDCSG/Tiling/SwitchCodeBasic.lean), start by
+[SwitchCodeBasic](../../TDCSG/Tiling/SwitchCodeBasic.lean), start by
 restricting to active columns of the walk, keeping the cyclic order of
 their switches. Pad a shorter word by the fixed values of the discarded
 bits. This injects the smaller register basis into the full one.
@@ -3478,7 +3478,7 @@ and a common power of ten, avoiding division inside the proof.
 
 ### Cycle 26 results and checks
 
-**Reviewed checkpoint at `28c1378`.** [Three loss tests](proofs/referee-report-menus.md)
+**Reviewed checkpoint at `28c1378`.** [Three loss tests](../proofs/referee-report-menus.md)
 cover optimal encoders at even width, one term against all affine cuts
 and whole-row recovery. At five sites `odd_slack` breaks the alternating
 pattern. With known deletions and two replacement budgets, the sum
@@ -3488,7 +3488,7 @@ and 35 downstream proofs, including the independent checks.
 
 **11. Full rigidity at even width.** At even $m\ge4$ the
 dimension-$m/2$ encoders on the common table correcting every
-known singleton loss have the [normal form](../TDCSG/Tiling/PatternRigidity.lean)
+known singleton loss have the [normal form](../../TDCSG/Tiling/PatternRigidity.lean)
 of alternating classes of complementary pairs with arbitrary relative
 phases and a unitary change of logical basis. All losses of two or
 more sites are fatal for the full logical state. In the pair basis,
@@ -3496,9 +3496,9 @@ missing a whole band exposes a logical off-diagonal, while meeting
 two bands exposes a difference in basis probabilities. Determine the
 odd case and compare other cyclic supports as below.
 
-**10. Distance between progressions.** For the [whole-row metric](../TDCSG/Continuation/MahlerDistance.lean)
+**10. Distance between progressions.** For the [whole-row metric](../../TDCSG/Continuation/MahlerDistance.lean)
 the proposed maximum-agreement formula below holds exactly. The
-[base-512 test](../scripts/MahlerDistance.lean) uses six primitive
+[base-512 test](../../scripts/continuation/MahlerDistance.lean) uses six primitive
 rows with four samples each and coefficients over $\mathbb Q(\zeta_3)$.
 At degree seven the distance is six, at eight it is three. The same
 sample count and row count can yield different survivor behavior.
@@ -3526,7 +3526,7 @@ by comparing the two single coefficients at 5 and 7, would sharpen
 the individual loss model. Keep K-linear uniqueness and robust
 recovery distinct.
 
-**3. All placements.** The [discrepancy theorem](../TDCSG/Tensor/CutDiscrepancy.lean)
+**3. All placements.** The [discrepancy theorem](../../TDCSG/Tensor/CutDiscrepancy.lean)
 proves the proposed universal placement bound below. Every physical
 menu lies on a double occurrence walk by sorting directed differences
 relative to a single admissible reference normal. The placement can
@@ -3536,20 +3536,20 @@ $4^{\lfloor(m-1)/2\rfloor}$. The C25 table attains it on every
 fivefold necklace orbit. Classify the sharp menus up to switching
 and investigate missing labels.
 
-**Reviewed checkpoint at `184a986`.** The [sensor checks](proofs/referee-report-sensors.md)
+**Reviewed checkpoint at `184a986`.** The [sensor checks](../proofs/referee-report-sensors.md)
 verify both the switch classification for maximal fivefold tables
 and quadratic stability at magnitudes in ratio $1,1,\sqrt2$.
 Reordering distinct rows can preclude installation. Coincident
 taps can cancel exactly. The kernel replayed 20 library and
 28 downstream proofs, including the independent tests.
 
-**2. All ordered tables.** [The switch classification](proofs/switch-table.md)
+**2. All ordered tables.** [The switch classification](../proofs/switch-table.md)
 proves the criterion below. Deleting a column identifies exactly the
 two adjacent pairs across its flips among adjacent pairs. At $r=4$
 the order $012102$ also loses a nonadjacent distinction. Test the
 minimal crop across all injective tables with the two optimal budgets.
 
-**7. Unequal magnitudes.** [The weighted walk](proofs/mask-right.md)
+**7. Unequal magnitudes.** [The weighted walk](../proofs/mask-right.md)
 proves quadratic stability with constant $32(2+\sqrt 2)$ in the right
 isosceles case below. A fixed example at $1,3,0$ rules out power one.
 For a general strict triangle the two torus zeros have phases
@@ -3561,14 +3561,14 @@ inequality. If both phases and $\pi$ are rationally independent
 the only step is zero. This obstructs a single such averaging
 identity. Try the finite inverse kernel below.
 
-**Reviewed checkpoint at `a375ee6`.** [Two sampling results](proofs/referee-report-paths.md)
+**Reviewed checkpoint at `a375ee6`.** [Two sampling results](../proofs/referee-report-paths.md)
 cover rank on every subsequence of marks and the 8 versus 1458
-observation count. [Two recovery results](proofs/referee-report-loss.md)
+observation count. [Two recovery results](../proofs/referee-report-loss.md)
 give the fourth-power Bell rate and linear pair depth. The kernel
 replayed 71 library and 30 downstream proofs. The limiting Bell
 constant and worst-case trace distance remain written arguments.
 
-**1. Joint returning tests.** [Linear depth and cost](proofs/joint-probe.md)
+**1. Joint returning tests.** [Linear depth and cost](../proofs/joint-probe.md)
 at order five, radius $5/2$. There is a uniform $C$ such that at most
 $m-1$ probes, each of depth at most $\min(CL,28L^2+5L)$, suffice
 on $m>0$ candidates within arrival depth $L$. Appending each inverse
@@ -3581,18 +3581,18 @@ test whether the arithmetic clearance is sharp for some fixed seed.
 
 **Which results require an infinite orbit? (1, 2, 3, 4, 11).**
 For the zero seed the first nonzero switch costs $r_*=\sqrt{6-\sqrt5}$,
-below fivefold onset. [Lean](../TDCSG/Tensor/FiniteSwitch.lean)
+below fivefold onset. [Lean](../../TDCSG/Tensor/FiniteSwitch.lean)
 gives 71 sites there and at most nine below. There are enough sites
 for 17 groups of four, but every walk is possible with strict centered
-witnesses exactly through width 13. The [plate](proofs/switch-plate.md)
+witnesses exactly through width 13. The [plate](../proofs/switch-plate.md)
 uses the same 16 sites to show a difference in both mechanical sampling
-and qubit protection. In [the transfer](proofs/switch-synthesis.md)
+and qubit protection. In [the transfer](../proofs/switch-synthesis.md)
 installation as sensors uses a separate experiment at a larger radius.
 
-**Movable cuts (1, 3).** At $r_*$ the [sharp result](proofs/movable-cut.md)
+**Movable cuts (1, 3).** At $r_*$ the [sharp result](../proofs/movable-cut.md)
 with independent offsets is 16 copies for every walk. One line with
-four points on each ray suffices for the [obstruction](proofs/movable-cut-bound.md).
-At width 17 the [retrace](../TDCSG/Tensor/MovableCutRetrace.lean) gives
+four points on each ray suffices for the [obstruction](../proofs/movable-cut-bound.md).
+At width 17 the [retrace](../../TDCSG/Tensor/MovableCutRetrace.lean) gives
 18 distinct rows. At most 33 are possible. Classify which adjacent
 or nested repeated blocks permit larger tables and price rank readout
 on those supports. The full 71-site orbit has 27 directions modulo
@@ -3615,7 +3615,7 @@ arbitrary repeated rows prove the full converse by ordering the
 directed link differences. The resulting lower bound of 15 would
 already separate centered and movable cuts.
 
-**Mechanical sampling (1, 2, 3, 11).** The [star test](proofs/star-table.md)
+**Mechanical sampling (1, 2, 3, 11).** The [star test](../proofs/star-table.md)
 excludes sampling from width four even with a fixed bit mask and fresh
 phases. Three columns with nested prefixes violate pair reversal.
 
@@ -3689,10 +3689,10 @@ whether there are arbitrarily wide injective two-switch tables
 of capacity one, or a universal minimum of two beyond some width.
 
 **Quantum capacity of a star (11, 3, 4).** The
-[capacity](proofs/star-capacity.md) equals one for $1\le m\le6$
+[capacity](../proofs/star-capacity.md) equals one for $1\le m\le6$
 and two for every larger width. The four separated fibers carry
 scaled Pauli matrices. Every correcting qubit has distance two by
-[the pair leakage proof](proofs/referee-report-star.md). Determine
+[the pair leakage proof](../proofs/referee-report-star.md). Determine
 the full family of correctable masks for these qubits. Is the
 linear rate of the antipodal table extremal over all switch tables?
 See the proposal on amplitude rays.
@@ -3764,7 +3764,7 @@ already dominant gain. Aim for $m-\Theta(\log m)$
 as the minimal number of nonadaptive reads among all injective walks,
 and compare with adaptive strategies.
 
-**8. Resolution.** [Exact trajectory counts](proofs/rim-resolution.md)
+**8. Resolution.** [Exact trajectory counts](../proofs/rim-resolution.md)
 on the two-sided logistic layer at width $h\le1/100$ are $2^m$ at
 $24h<\varepsilon\le7/10$ and $2\cdot9^m$ at
 $134h^2<\varepsilon\le h/8$ for $m>0$. Known future marks plus
@@ -3785,7 +3785,7 @@ the two retained runs. Test minimax sampling and unknown erasure
 locations separately.
 
 **A third entropy plateau (8, 7, 2).** Proposed Lean test after
-[the two extreme scales](proofs/rim-resolution.md). Expect the
+[the two extreme scales](../proofs/rim-resolution.md). Expect the
 maximum separated count at $\varepsilon=3h/4$ for all small $h$
 and $m\ge1$ to equal $8\cdot7^{m-1}$, rate $\log7$. At a fixed
 sign $s$ multiply the incoming and outgoing scaled coordinates by
@@ -3827,7 +3827,7 @@ and Hausdorff dimensions, using uniform cylinder masses or a
 direct finite subcover. Keep physical width $h$, resolution and
 time horizon distinct.
 
-**9. Cubic itineraries.** The [rank obstruction](proofs/cubic-itinerary.md)
+**9. Cubic itineraries.** The [rank obstruction](../proofs/cubic-itinerary.md)
 proves the proposal below even at signed-block boundaries. The
 physical construction uses the full cubic line in the rational
 span, simultaneous denominator clearing and legal short shifts.
@@ -3874,7 +3874,7 @@ basis classes alone are used, or $k+1$ classes with one adjacent
 pair spanning a common logical direction. In the latter case,
 normalization should leave one mixing angle, and the off-diagonal
 test across the short gap determines a relative phase. See
-[odd_slack](../scripts/PatternRigidity.lean). Test whether there
+[odd_slack](../../scripts/tiling/PatternRigidity.lean). Test whether there
 are precisely three safe two-site losses in the first case and
 none in the second. Equal diagonal statistics require equal parity
 on the chosen coordinate pair across all occupied classes since
@@ -4100,28 +4100,28 @@ the shorter $1,1,\sqrt2$ algebraic identity separately.
 
 ### Cycle 25 results and checks
 
-**Reviewed checkpoint at `32a8dad`.** The [three recovery bounds](proofs/referee-report-dimensions.md)
+**Reviewed checkpoint at `32a8dad`.** The [three recovery bounds](../proofs/referee-report-dimensions.md)
 for 11, 10 and 3 passed independent review, 55 library and 31 downstream
 proofs by kernel replay, and the integrated test suite (4,654 tests
 and 16 animations). The report includes a three-site exception to the
 loss description and a cut outside the supplied menu.
 
 **11. Exact logical dimension.** On the $2m$ rows of
-[the common table](proofs/pattern-synthesis.md),
-[capacity](proofs/pattern-capacity.md) is $\lfloor m/2\rfloor$ for
+[the common table](../proofs/pattern-synthesis.md),
+[capacity](../proofs/pattern-capacity.md) is $\lfloor m/2\rfloor$ for
 $m\ge2$ under every known singleton loss. A basis of amplitude
 directions occupies nonadjacent antipodal classes. Among nontrivial
 codes on this support correcting every singleton, distance equals
 two. For $m\ge4$, the explicit maximizer corrects a loss exactly when
 every block remains represented and the loss meets at most one block.
-At $m=3$ the one-dimensional code can recover even after total loss. The [five-site tests](../scripts/PatternCapacity.lean)
+At $m=3$ the one-dimensional code can recover even after total loss. The [five-site tests](../../scripts/tiling/PatternCapacity.lean)
 hold the encoder and separation fixed. Both a safe pair and a fatal
 pair exist at each of separations one and two. Erasing the first
 block in the five-site test reveals the relative sign on the lost
 sites. Neither side alone distinguishes the two logical basis states.
 
 **3. Reconstructing term labels from ranks.** Use
-[the prefix placement](proofs/separated-masks.md) on $4n$ distinct
+[the prefix placement](../proofs/separated-masks.md) on $4n$ distinct
 points of one necklace orbit. Within the two designated oriented masks
 per copy it realizes precisely $n+1$ prefixes. Labelled rank ratios
 recover each bit even though the best worst-case fraction remains
@@ -4130,7 +4130,7 @@ labels, arbitrary partitions and noise. See the geometry proposal below.
 
 **10. Relative phase closure.** For a field embedded in the complex
 numbers count distinct roots conjugate over that field to an observed
-phase. The [field criterion](proofs/mahler-field.md) proves the
+phase. The [field criterion](../proofs/mahler-field.md) proves the
 sharp threshold for positive chain totals with the stated stride
 condition, and `Relative.blind` gives an integral obstruction.
 At base 512, degree seven and coefficients in $\mathbb Q(\zeta_3)$,
@@ -4139,13 +4139,13 @@ and distinguish erasing an entire progression. Both `orbit_iff`
 and `integral_iff` pass the public import. The direct kernel accepted
 15 library and nine script proofs.
 
-**Reviewed checkpoint at `46c4cff`.** The [scale review](proofs/referee-report-scales.md)
+**Reviewed checkpoint at `46c4cff`.** The [scale review](../proofs/referee-report-scales.md)
 checks 2 and 7, including an exact contact, twelve distinct starts,
 a sharp primitive example and a fixed signed second difference.
 The default kernel replayed 24 library and 24 downstream proof roots.
 
 **7. The sharp natural power for equal triangles.** The [phased
-averaging argument](proofs/mask-variance.md) gives
+averaging argument](../proofs/mask-variance.md) gives
 $u |c(x)|^2\le16\varepsilon M$. The improvement uses a centered
 primitive on a nonzero step, bounded by $M/2$, and retention of the
 variance between a holding step and one phased neighbor. This gives
@@ -4153,7 +4153,7 @@ the reverse Poincaré estimate with coefficient eight. At least two
 locations suffice for the three-term upper bound. A unit point mass
 forces the constant to be at least one, and three equal locations
 can annihilate every signal. For distinct positions the existing
-lower obstruction excludes exponent one. The [tests](../scripts/MaskVariance.lean)
+lower obstruction excludes exponent one. The [tests](../../scripts/walls/MaskVariance.lean)
 include midpoint, zero and unequal-weight controls.
 
 **Possible fixed unequal family (7 and 10).** Normalize a right
@@ -4178,7 +4178,7 @@ Uniformity as the triangle degenerates is a separate question.
 
 **2. Crop and packet scales.** For $r$ fixed at or above the necklace
 radius and the half-length blocks of the common table, [a surviving
-closed ball of radius $C(r)m$](proofs/linear-crop.md) suffices. The
+closed ball of radius $C(r)m$](../proofs/linear-crop.md) suffices. The
 sites depend on the ball. Any ball containing all the sites needs radius
 at least $(2m+1)/6$ at $m\ge6$, even when only the packet centers must
 give the prescribed bits. The packet radius has optimal order $1/m$ by
@@ -4186,20 +4186,20 @@ overlap. At $r=4,m=196$ the common physical offset and the seed error
 can each reach $1/188640$. Test whether replacing the table can reduce
 the necessary radius at the same read and installation budgets.
 
-**Reviewed checkpoint at `8dd8f85`.** The [itinerary checks](proofs/referee-report-itineraries.md)
+**Reviewed checkpoint at `8dd8f85`.** The [itinerary checks](../proofs/referee-report-itineraries.md)
 extend the entropy proof to reflected rotation on the reflected set,
 give a physical cycle of least period four and distinguish cancellation
 in a graph from a legal cycle at a seam. The default kernel replayed
 43 library and 17 downstream proofs.
 
-**8. Two-sided layer.** The [physical count and entropy](proofs/rim-trace.md)
+**8. Two-sided layer.** The [physical count and entropy](../proofs/rim-trace.md)
 are $9^m+1$ and $\log 9$ per full word on the specified compact layer,
 for positive rotation and $0<h\le1/100$. The sign indicates the
 imaginary side of the starting point. An odd number of crossings
 can double the return period of the visible mark record. Test how
 the result changes when the width or signs differ between disks.
 
-**9. Directed returns.** The [tower](proofs/directed-trap.md)
+**9. Directed returns.** The [tower](../proofs/directed-trap.md)
 permits a legal zero walk and an infinite directed trajectory
 from the same coordinate. For admissible quartic pairs, a fixed
 irrational slope in the rotation field between zero and one, and
@@ -4210,13 +4210,13 @@ The golden slope never occurs at seven. Grouping four moves on
 the bottom level gives two ordinary returns at unchanged radius.
 Seek directed examples with no such common return level.
 
-**Reviewed checkpoint at `24518ba`.** The [record checks](proofs/referee-report-records.md)
+**Reviewed checkpoint at `24518ba`.** The [record checks](../proofs/referee-report-records.md)
 include a returning word after a finite adaptive test cannot tell
 two candidates apart. Different bases of the same two-dimensional
 code give distinguishable or identical site probabilities.
 The default kernel replayed 32 library and 18 downstream proofs.
 
-**1. Reconstructing arrivals.** [Two prescribed words](proofs/swap-transcript.md)
+**1. Reconstructing arrivals.** [Two prescribed words](../proofs/swap-transcript.md)
 separate any distinct arrivals from the midpoint at equal order
 and $r\ge1$. Undo the first route, then use a word sending $z$ to
 $-z$ or the word exchanging the two centers. Identical readings force
@@ -4235,18 +4235,18 @@ preselected list of tests and a single returning experiment.
 Test for a quantitative obstruction using real fivefold sites at
 a common budget.
 
-**4. Sharp leakage order at the golden slope.** The [construction](proofs/golden-leak.md)
+**4. Sharp leakage order at the golden slope.** The [construction](../proofs/golden-leak.md)
 at $n\ge24m-12$, $m\ge1$, uses the two neighboring length-$n$ words
 at each cut $x_t=\{-t\alpha\}$ with $1\le t<2m$. Every supported word
 occurs arbitrarily late on a single phase-zero path. A separating
 prefix suffices to rule out one-bit collisions. The maximum gap is
 exactly $1/m^2$ for the given code over all unit logical inputs and
-sites. The [script](../scripts/GoldenLeak.lean) proves that known
+sites. The [script](../../scripts/tiling/GoldenLeak.lean) proves that known
 singleton erasure at index $k$ is exactly correctable iff $2m\le k$.
 See the first proposal below for the distinction between constant
 weight on a prefix and on the entire register.
 
-**4. Matched Bell failure.** [Optimal recovery](proofs/golden-bell.md)
+**4. Matched Bell failure.** [Optimal recovery](../proofs/golden-bell.md)
 proves the proposed order below for the known-site golden decoder.
 The decoder matches an all-decoder lower bound exactly, including
 zero-probability branches. The recovered matrix unit identity even
@@ -4299,19 +4299,19 @@ constants, arbitrary input and reference, and a blind site as separate
 questions.
 
 **Four realizations of the same binary table (3, 11, 2).**
-The [synthesis](proofs/cut-synthesis.md) gives $4m$ distinct sites
+The [synthesis](../proofs/cut-synthesis.md) gives $4m$ distinct sites
 from any orbit in the closed union at the fivefold necklace radius.
 A common affine line realizes exactly the $2m$ table rows within
 the two allowed partitions per copy with sides reversible.
 The arrangement is stable. Admissible cuts give target rank $4^m$
-and summand rank $4^{d_H(w,v)}$. The [best simultaneous rank](proofs/cut-synthesis-rank.md)
+and summand rank $4^{d_H(w,v)}$. The [best simultaneous rank](../proofs/cut-synthesis-rank.md)
 is $4^{\lfloor(m-1)/2\rfloor}$. Normalizing the resulting fraction by
 $2^m$ gives $1/4$ for positive even $m$ and $1/2$ for odd $m$.
-[Independent tests](../scripts/CutReview.lean) identify the words of
+[Independent tests](../../scripts/reviews/CutReview.lean) identify the words of
 any placement by the existence of admissible rank-one cuts.
 At seven copies the sharp rank changes from 64 to 16384 if the
 term is chosen after seeing the cut. Seven copies still use fivefold
-disks. The [paired experiment](proofs/capacity-plate.md) draws four
+disks. The [paired experiment](../proofs/capacity-plate.md) draws four
 amplitude words from a length-32 legal return path and distinguishes
 phase and parity leakage. Geometry, sampling and state preparation
 each have different costs.
@@ -4379,7 +4379,7 @@ An individual sample is a smaller coordinate. Do not infer a sharp
 bound in samples from a sharp bound in rows.
 
 **Anonymous rank measurements (3, 7).** For one reading per table
-row, [anonymous_ranks](../scripts/CutReview.lean) shows that complementary
+row, [anonymous_ranks](../../scripts/reviews/CutReview.lean) shows that complementary
 terms give identical rank histograms for every choice of representatives.
 To study further collisions set $D_i=d_H(w,B_i)$ around the $2m$-cycle. Its jumps are
 $1-2w_i$ on the first half and the negatives on the second half.
@@ -4412,23 +4412,23 @@ adaptive measurement counts and bounded errors in log ranks.
 **Initial proofs.** A replay of the first three library imports accepted
 72 proof bodies, and 13 named downstream results passed separately.
 The crossing examples also passed elaboration with strict options.
-[Independent review](proofs/referee-report-samples.md) passed. The
+[Independent review](../proofs/referee-report-samples.md) passed. The
 four rows already occur at starts 0 through 3 of the same eleven
 returns from phase zero. On a bad stride even full nominal phase
 coverage misses an example.
 
-- **11.** [Distance one versus two](proofs/factor-leak.md).
+- **11.** [Distance one versus two](../proofs/factor-leak.md).
   `FactorLeak.record_distance` uses only the singleton sums on contiguous
   factors. `record_sample_distance_le_two` permits arbitrary common
   sample times. `Puncture.distance_eq` attains the bound. At $8/13$ all
   four length-eight records persist at the supplied phases. This is a
   control on the symbolic model. No disk realization at this slope follows.
-- **10.** [Mahler sampling](proofs/mahler-phase.md).
+- **10.** [Mahler sampling](../proofs/mahler-phase.md).
   `Phase.complex_iff` and `Phase.real_iff` count attained indices and
   their conjugate closure respectively. `Phase.blind` shows that
   algebraic integer coefficients suffice for failure. Test the Galois
   closure relative to a number field. Estimate conditioning separately.
-- **3.** [Replicated cuts](proofs/crossing-power.md).
+- **3.** [Replicated cuts](../proofs/crossing-power.md).
   `term_rank`, `mask_plane_iff` and `rank_bundle` compare the two
   realizable shared masks with the full menu at coincident positions.
   Try separated placements and determine how many independent choices
@@ -4439,13 +4439,13 @@ passed strict downstream checks, kernel replay of the eleven new review
 proofs, 4,654 tests and 16 animation checks. The 23 library and three
 downstream proof bodies below replayed. Independent review is pending.
 
-- **7.** [A sharp constant](proofs/equal-walk.md).
+- **7.** [A sharp constant](../proofs/equal-walk.md).
   `MaskEqual.pair_transfer` and `dominant_attained` give the optimal
   coefficient one for arbitrary finite dominant masks. Equal-modulus
   triples admit a cubic bound, with or without a midpoint. Is a quadratic
   estimate uniform in their shape? For unequal strict triangles the
   cubic upper bound is open.
-- **2.** [Registered packets](proofs/adaptive-rows.md).
+- **2.** [Registered packets](../proofs/adaptive-rows.md).
   `AdaptiveRow.budget_iff` gives the joint optimum for the total site
   list and per-path depth. The same eight-packet construction realizes
   the common table below. Quantify the required observation crop.
@@ -4457,7 +4457,7 @@ downstream proof bodies below replayed. Independent review is pending.
   length and query depth, giving an inverse square margin. Compare
   this with the inverse linear separation of endpoints at bounded cost.
 
-**8.** [Switching and separation](proofs/switch-growth.md).
+**8.** [Switching and separation](../proofs/switch-growth.md).
 The derivative of the eight-letter return in `derivative_coords`
 is the square of the Fibonacci matrix. `exists_logarithmic_escape`
 compared with `pure_length_le_of_separation` separates switching
@@ -4465,7 +4465,7 @@ from single-center runs. The 17 library and one script proofs
 replayed. Test whether this rate holds across profile perturbations
 and distinguish the prescribed targets of the earlier experiment.
 
-**9.** [Interval translations](proofs/interval-trap.md).
+**9.** [Interval translations](../proofs/interval-trap.md).
 `Certificate.isAlgebraic_firstRadius` needs only the finite cover,
 endpoint legality, translations into the segment and the absence of a
 nonempty zero sum. `Certificate.minimum` optimizes all cuts, base and
@@ -4474,15 +4474,15 @@ steps at seven have overlapping images. `exclusion` rules this scale
 out at onset. Test directed transitions and refinements to replace the
 formal zero-sum condition with a geometric one.
 
-**4.** [Loss in a single bit](proofs/factor-quantitative.md).
+**4.** [Loss in a single bit](../proofs/factor-quantitative.md).
 `FactorLeak.record_obstruction` puts the decoder after the choice
 of site and orthonormal basis of any specified logical coordinate
 plane. The gap is at least $2/[n(n+1)]$ and Bell failure at least
 $1/[n(n+1)]^2$. The signs example needs a change of basis for a diagonal
-witness. [Independent review](proofs/referee-report-geometry-cost.md)
+witness. [Independent review](../proofs/referee-report-geometry-cost.md)
 proves basis independence of the Bell test.
 
-**1.** [Placed edge with costs](proofs/priced-edge.md).
+**1.** [Placed edge with costs](../proofs/priced-edge.md).
 `same_of_depthImage` gives the inverse-square stability radius at
 $5/2$. The `placed_side_expensive_competitors` test works for each
 prescribed probe depth and lower bound on the two competitor costs.
@@ -4545,8 +4545,8 @@ language with a convergent's periodic language. Inspect precisely which
 pairs differ at a single bit before attempting the same construction.
 
 **One registration for every read budget (2, 4 and 11).** See
-[the general table](proofs/pattern-synthesis.md) and the
-[paired plate](proofs/sample-plate.md). On the golden phase-zero path,
+[the general table](../proofs/pattern-synthesis.md) and the
+[paired plate](../proofs/sample-plate.md). On the golden phase-zero path,
 use starts $0,5,2,7,1,6,3,8$ and taps $0,2,5,7$. This gives
 `0000 0001 0101 0111 1111 1110 1010 1000`. In tap order $7,2,5,0$
 each column hits four consecutive rows. The even rows support the
@@ -4566,7 +4566,7 @@ irrational slope in $(0,1)$. The periodic construction uses stride two
 and slope $m/(2m+1)$. `Reads.mechanical_period` forces every positive
 period of a mechanical realization with equally spaced taps to be
 at least $2m+1$ for $m\ge2$. For unrestricted binary sequences
-[the block control](../scripts/PatternReview.lean) attains $2m$ at
+[the block control](../../scripts/reviews/PatternReview.lean) attains $2m$ at
 stride one. Agreement at a single size gives no
 chronological or disk conjugacy. Compare
 [Kamae and Zamboni](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/abs/sequence-entropy-and-the-maximal-pattern-complexity-of-infinite-words/A5C670E61A2427693183C271CD22341D)
@@ -4638,19 +4638,19 @@ maximum table could have very different time and spatial diameters.
 
 ### Cycle 23 results and checks
 
-The [synthesis](proofs/registration-synthesis.md) compares positive
+The [synthesis](../proofs/registration-synthesis.md) compares positive
 certification, bounded depth and achievable resolution. The
-[physical test](proofs/referee-report-physical-support.md) also separates
+[physical test](../proofs/referee-report-physical-support.md) also separates
 every pair of copies by a suitable shift, while every fixed finite
 menu misses arbitrarily close pairs within each class. At five the
 word depth required to reach such shifts is unbounded. The
-[edge and plate checks](proofs/referee-report-edge-plate.md) include
+[edge and plate checks](../proofs/referee-report-edge-plate.md) include
 nonempty transport, distinct seeds and matched four-site losses.
 
-[Restricted readings](proofs/support-menu.md) connects the first three
+[Restricted readings](../proofs/support-menu.md) connects the first three
 specialist results. Public imports, axiom checks and kernel replay passed
 for the library and the two new proof scripts. The [independent
-review](proofs/referee-report-support-menu.md) tests the same results
+review](../proofs/referee-report-support-menu.md) tests the same results
 through the public library, including a failure at a nonprimitive base.
 
 - **11.** `IsCode.distance_le_vcDim` and `IsCode.distance_le_dsDim` bound
@@ -4668,58 +4668,58 @@ through the public library, including a failure at a nonprimitive base.
   two distinct full orbits are dense. `Realization.recovery_iff` gives
   a sharp simultaneous factor for the two specified summands. Test what
   persists when measuring several copies with a bounded number of terms.
-- **2.** [Two-disk patterns](proofs/two-disk-patterns.md) prove at most
+- **2.** [Two-disk patterns](../proofs/two-disk-patterns.md) prove at most
   $1+m+2m(2m-1)$ closed offset records, so a fixed common window has
   VC dimension at most seven. One fixed sector forces 392 logical
   letters to collide on ten sites even though a finite decoder exists.
   Seek a sharp lower construction and test adaptive observation.
-- **7.** [Three translations](proofs/three-translation-bound.md) give
+- **7.** [Three translations](../proofs/three-translation-bound.md) give
   the sharp natural exponent three in the dominant case via a binomial
   occupation estimate. Unequal spacing still forces at least three,
   even uniformly over strict triangles of magnitudes. Try a lazy walk
   with equal moduli, then a phase-localized approximate inverse.
-- **8.** [Shared steering](proofs/smoothing-shared-cost.md) bounds gain
+- **8.** [Shared steering](../proofs/smoothing-shared-cost.md) bounds gain
   by a product linear in each run. With $0<2ε≤2^{-d}$ some target tuple
   from any $m$ distinct inputs needs $2dm$ turns or more. Test whether
   switching beats linear cost on the explicit pair.
-- **9.** [Mixed chord](proofs/critical-mixed-chord.md) needs one
+- **9.** [Mixed chord](../proofs/critical-mixed-chord.md) needs one
   infinite record using a finite menu. Its least placement radius is
   algebraic. At the first radius a uniform bound on signed blocks per
   visit suffices. The existence of such a chord at seven remains open.
-- **4, 11.** [One chart](proofs/one-chart-code.md) of the orbit of
+- **4, 11.** [One chart](../proofs/one-chart-code.md) of the orbit of
   zero realizes all eight selected rows at common fivefold $r≥N_5$.
   With three copies per bit this supports the Shor code. Exactly 127
   known loss sets work, and no code confined to these rows has distance
   above three. Address order, row selection, amplitudes and decoder
   are supplied. Seek a periodic control and intrinsic selection rules.
 
-- **1.** [Finite transcripts](proofs/walls-edge-transcripts.md) preserve
+- **1.** [Finite transcripts](../proofs/walls-edge-transcripts.md) preserve
   the same active transport word and displacement for nearby competitors
   in one orbit, with both endpoints outside the scaled tiling. At $5/2$
   this includes a side of a placed rhomb through zero. A finite accepting
   run cannot certify it from the two disk records. Compare least arrival
   cost from zero with supplied paths and quantify positive spacing.
-  [Test and rim control](../scripts/EdgeTranscript.lean)
+  [Test and rim control](../../scripts/walls/EdgeTranscript.lean)
 
-- **2, 4, 11.** [Physical addresses](proofs/physical-support.md) and
-  [chart addresses](proofs/one-chart-code.md) provide the same eight
+- **2, 4, 11.** [Physical addresses](../proofs/physical-support.md) and
+  [chart addresses](../proofs/one-chart-code.md) provide the same eight
   selected nine-site rows under different observation rules. The
   physical test uses $u-x\in O(0)$. For $m,n\ge3$ at fixed $r\ge680$,
   one family of addresses and eight shifts work for every positive
   finite copy count exactly when the combined order is noncrystallographic.
   Positive minimum spacing bounds the copy count for all orders. The
   supplied encoder has distance three for $c\ge3$.
-- **1, 2, 9, 10.** [Returning records](../TDCSG/Walls/TranscriptTopology.lean)
+- **1, 2, 9, 10.** [Returning records](../../TDCSG/Walls/TranscriptTopology.lean)
   certify every neighborhood of an infinite-orbit critical seed. With
   no reachable contacts the converse holds. At five the zero orbit
   avoids both rims at the first radius and at four. Compare the
-  [critical blind ball and unbounded depth](../scripts/RegistrationSynthesis.lean)
+  [critical blind ball and unbounded depth](../../scripts/walls/RegistrationSynthesis.lean)
   with germ tests at an unknown base point.
 
 ### Cycle 22 results and checks
 
-Start from the [window and transport synthesis](proofs/window-synthesis.md)
-at `5e76c3a`. Its [review](proofs/referee-report-window-synthesis.md)
+Start from the [window and transport synthesis](../proofs/window-synthesis.md)
+at `5e76c3a`. Its [review](../proofs/referee-report-window-synthesis.md)
 checks 427 library theorems and 229 script theorems. Use the [ledger](agent-ledger.md)
 to distinguish launches from completions. Test the following transfers
 in Lean. The claims below are targets.
@@ -4747,12 +4747,12 @@ in Lean. The claims below are targets.
     removable singularities. Keep spectral sampling separate from
     arithmetic assumptions on the point of evaluation.
 
-**Synthesis and review.** [Which observations preserve the distinction?](proofs/correlation-synthesis.md)
-connects the ten results. [Two paired plates](proofs/correlation-plates.md)
+**Synthesis and review.** [Which observations preserve the distinction?](../proofs/correlation-synthesis.md)
+connects the ten results. [Two paired plates](../proofs/correlation-plates.md)
 show the unique hit and the shrinking lens. The kernel accepted
-all [251 public roots](proofs/correlation-synthesis-roots.txt) together.
-The [integrated independent review](proofs/referee-report-correlation-synthesis.md)
-checks these and the [168 downstream theorems](proofs/correlation-synthesis-scripts.txt).
+all [251 public roots](../proofs/correlation-synthesis-roots.txt) together.
+The [integrated independent review](../proofs/referee-report-correlation-synthesis.md)
+checks these and the [168 downstream theorems](../proofs/correlation-synthesis-scripts.txt).
 
 * At base b≥2, stride d≥1 detects all polynomial Mahler readings
   from any origin exactly when b is not a q-th power for any prime
@@ -4761,17 +4761,17 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   at every algebraic point in (0,1). At a good stride the first
   N+1 samples starting at zero determine rational rank modulo
   algebraic numbers if D−⌊D/b⌋≤2N+1 for degree bound D.
-  [Interpolation error](../scripts/CorrelationPrecision.lean) is
+  [Interpolation error](../../scripts/continuation/CorrelationPrecision.lean) is
   at most ((D^d+1) log b / 2)^(h−1) times scaled observation error
   for h known candidate heads. This quantitative estimate measures
   errors in the data. Arithmetic precision in an implementation
   remains a separate question.
-* [Independent checks](proofs/referee-report-gram-sweep.md) give
+* [Independent checks](../proofs/referee-report-gram-sweep.md) give
   five consecutive exponentials for the order-seven cubic trace
   with nonvanishing central increment, and exclude even an injective
   contraction from sequential limits. The global eight-reading
   statement after entry uses no cubic hypothesis.
-* A [written distribution argument](proofs/referee-report-mask-poles.md)
+* A [written distribution argument](../proofs/referee-report-mask-poles.md)
   derives Lawton's bounded constants from Nazarov's inequality.
   See “A distribution conjecture and the inverse mask problem” below.
   The separate progression estimate has a proposed direct proof
@@ -4779,7 +4779,7 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
 
 **Reviewed specialist results**
 
-* 10. [Polynomial Mahler readings](proofs/holonomy-mahler-poles.md).
+* 10. [Polynomial Mahler readings](../proofs/holonomy-mahler-poles.md).
   For integer b≥2 and rational p with p(0)=0, a block of consecutive
   residues recovers all chain coefficients given the heads. At an
   algebraic input in (0,1), the block decides algebraicity and
@@ -4788,36 +4788,36 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   bases. At base four even samples can miss every pole. At base two
   two odd exponents allow arbitrarily small residues in any fixed
   finite menu with a nonalgebraic reading. Mellin integrals and
-  [strict sevenfold samples](../scripts/MahlerPoles.lean) are included.
+  [strict sevenfold samples](../../scripts/continuation/MahlerPoles.lean) are included.
   Kernel replay covers 60 public theorems and 12 script theorems.
-* 3. [Exponential correlations](proofs/physics-exponential-gram.md).
+* 3. [Exponential correlations](../proofs/physics-exponential-gram.md).
   Distinct sites in [−1,1] with a common denominator
   D for all exp(T xᵢ xⱼ), T>0 and max(D,exp T)≤2^p, give at most
   56p sites. Two independent real lists of size three and two give
   the real irrationality case of six exponentials. For 1,u,u²
   independent over ℚ and any t>0 at least one exp(t u^j), 0≤j≤3,
   is irrational. Test this on a regular polygon of opposite distances.
-  Kernel replay covers 22 public theorems and eight [controls](../scripts/ExponentialGram.lean).
-* 5. [Extreme offsets](proofs/physics-sector-bound.md). In the area
+  Kernel replay covers 22 public theorems and eight [controls](../../scripts/physics/ExponentialGram.lean).
+* 5. [Extreme offsets](../proofs/physics-sector-bound.md). In the area
   representation, compact essential supports disjoint between logical
   letters in each sector bound single-site private dimension by sector
   count. Equality occurs at any list of distinct fivefold radii above R.
   Equal diagonal probabilities alone allow two orthogonal states in
   one sector with overlapping supports. Full privacy with overlaps
   remains open. Kernel replay covers 23 public theorems and six
-  [controls](../scripts/SectorBound.lean).
+  [controls](../../scripts/physics/SectorBound.lean).
 
-* 6. [Phase fibres](proofs/physics-phase-fibre.md). With full symmetric
+* 6. [Phase fibres](../proofs/physics-phase-fibre.md). With full symmetric
   positions and a site normalization giving the right subgroup, phase
   ratios and a single triple test decide every lift. At least five
   sites or a proper even turn suffice for that normalization.
-  [Two four-cycle registers](../scripts/PhaseFibre.lean) both split
+  [Two four-cycle registers](../../scripts/physics/PhaseFibre.lean) both split
   but their diagonal rows differ when only the second position cycle
   is reversed. The counts 16 and 256 are written consequences. Literal
   disk registration is a separate requirement. Kernel replay covers
   14 public theorems and eight downstream controls.
 
-* 7. [Sparse masks](proofs/walls-mask-power.md). For m weighted
+* 7. [Sparse masks](../proofs/walls-mask-power.md). For m weighted
   positions normalized to largest weight modulus one, a
   pointwise residual bound controls the 2^(m−1) power
   of each input coefficient under a mass bound. For two positions
@@ -4825,21 +4825,21 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   line. The normalized binomial examples exclude all natural powers
   below m. At or above the fivefold necklace radius the square of
   each contribution from a distinct translated chart is at most 2εM.
-  Kernel replay covers 20 public theorems and 11 [controls](../scripts/MaskPower.lean).
+  Kernel replay covers 20 public theorems and 11 [controls](../../scripts/walls/MaskPower.lean).
   See the progression test below.
-* 2. [Noisy chart alignment](proofs/walls-chart-margin.md). With
+* 2. [Noisy chart alignment](../proofs/walls-chart-margin.md). With
   r≥s in a fixed compact interval above R, one-sided agreement on
   one arbitrary ball of radius N and 2(r+s+2)ε<√5 forces exact
   agreement in that direction with a nearby shift. The radius gap
   plus physical registration error is at most C/N for sufficiently
   large N. At four, errors of order 1/N² can be invisible in all five
-  charts. [Varying the common shift](../scripts/ChartMargin.lean)
+  charts. [Varying the common shift](../../scripts/walls/ChartMargin.lean)
   separately on each crop invalidates motion recovery. Uniform
   occupancy as r decreases to R is equivalent to nonempty interior
   of the critical window. Kernel replay covers 11 public theorems
   and 11 downstream controls.
 
-* 8. [Simultaneous steering](proofs/smoothing-sigmoid-access.md).
+* 8. [Simultaneous steering](../proofs/smoothing-sigmoid-access.md).
   For independent signed squared-radius logistic profiles at 0 and 1
   with orders at least two and nonzero widths, every distinct finite
   tuple has dense forward orbit under shared words. The left profile
@@ -4850,15 +4850,15 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   has no word length bound. The closure in the product topology
   contains all maps, but by area preservation any sequence can take
   at most a null set to one prescribed limit. Kernel replay covers
-  eight public theorems and six [controls](../scripts/SigmoidAccess.lean).
+  eight public theorems and six [controls](../../scripts/smoothing/SigmoidAccess.lean).
 
-* 9. [Word stability](proofs/critical-word-margin.md). Changes to
+* 9. [Word stability](../proofs/critical-word-margin.md). Changes to
   both radii and seed preserve all decisions through a chosen length
   and cannot merge two different endpoints. Require a cyclotomic
   integral seed and nonintegral squared radii in the rotation field,
   with explicit bounds on the conjugates. At seven for B and zero
   the sufficient radius of perturbation is 1/(2·10^88·(L+1)^4).
-  In [WordMarginChecks](../scripts/WordMargin.lean), for a single
+  In [WordMarginChecks](../../scripts/critical-radius/WordMargin.lean), for a single
   such seed whose orbit sizes are unbounded below a candidate,
   algebraicity forces an inverse polynomial gap in any finite
   orbit size below it. This second test also covers integral
@@ -4867,7 +4867,7 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   certificate satisfies the first growth hypothesis and fails the
   second. The unknown critical value is a separate question.
 
-* 4. [Two-site confidence](proofs/physics-lens-projector.md).
+* 4. [Two-site confidence](../proofs/physics-lens-projector.md).
   Distinct fivefold radii above the first threshold allow recovery
   of the integrable complex densities in all finitely many area
   sectors, up to null sets, from joint probes separated by any
@@ -4875,13 +4875,13 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   some center with the entire disk free of erasures. Every encoded qubit has a fixed
   orthogonal pair whose equal-prior conditional confidence on a hit
   has supremum one. Even copying that one joint bit can prevent exact
-  recovery. For any two such radii [the controls](../scripts/LensProjector.lean)
+  recovery. For any two such radii [the controls](../../scripts/physics/LensProjector.lean)
   give codes that correct every one-site bit and have all joint hit
   probabilities as small as desired. A different basis can be blind.
   Test quantitative confidence at prescribed hit rate for fixed
   support, keeping the choice of basis outside the detector menu.
 
-* 1. [Uniform patch frequencies](proofs/walls-patch-frequency.md).
+* 1. [Uniform patch frequencies](../proofs/walls-patch-frequency.md).
   At each fixed r>R the fraction of occupied anchors with prescribed
   finite offsets, even including specified vacancies, tends uniformly
   to the acceptance area divided by window area. This includes all
@@ -4890,14 +4890,14 @@ checks these and the [168 downstream theorems](proofs/correlation-synthesis-scri
   At four the tip pair occurs once in chart zero of five and has
   frequency zero in every chart. Every enlargement gives positive
   frequency. More generally the support of calibrated pair frequencies
-  determines the radius. Compare [the finite tests](../scripts/PatchFrequency.lean)
+  determines the radius. Compare [the finite tests](../../scripts/walls/PatchFrequency.lean)
   and the one-sided crop bound in ChartMargin. Seek quantitative
   convergence and a stable rate for estimating frequency from one crop.
 
 ### Quantitative chart alignment (§2 ↔ 1, 3, 4, 10)
 
-**Proved in Lean.** [ChartMargin](proofs/walls-chart-margin.md)
-strengthens the exact [alignment theorem](../TDCSG/Continuation/ReturnGermLimitFive.lean)
+**Proved in Lean.** [ChartMargin](../proofs/walls-chart-margin.md)
+strengthens the exact [alignment theorem](../../TDCSG/Continuation/ReturnGermLimitFive.lean)
 by bounding errors in both radius and physical offset on one
 sufficiently large circular crop. The optimal exponent and
 uniform occupancy at criticality remain open. Assume the
@@ -4994,7 +4994,7 @@ absolute reading is bounded by $K A$ for every $p$. Compare
 for a different approach that might give an exponent linear in $m$.
 
 Use the half-sum modulation from
-[MaskSpectrumBasic](../TDCSG/Walls/MaskSpectrumBasic.lean) to kill one
+[MaskSpectrumBasic](../../TDCSG/Walls/MaskSpectrumBasic.lean) to kill one
 nonzero coefficient of $h$ at a time. At each step the new transform
 is an average of two translates, preserving this mean bound for all $p$.
 Stop once the remaining absolute mass off zero is below an arbitrary
@@ -5224,10 +5224,10 @@ end Probe
 
 ### Which arithmetic progressions detect all chains? (§10 ↔ 7, 3)
 
-**Proved in Lean.** [MahlerStride](proofs/correlation-synthesis.md)
+**Proved in Lean.** [MahlerStride](../proofs/correlation-synthesis.md)
 calls a positive stride d good for b when no prime divisor q of d
 makes b a perfect q-th power. This characterizes reliable sampling of the poles in
-[MahlerPoles](proofs/holonomy-mahler-poles.md), including arbitrary
+[MahlerPoles](../proofs/holonomy-mahler-poles.md), including arbitrary
 starting index k. This concerns uniform recovery over all polynomials.
 
 1. The new Vandermonde nodes are the old nodes raised to d. For
@@ -5286,7 +5286,7 @@ N=lcm(m,n) and H a conjugate bound for the seed, the predicted
 radius decays as a power of L with exponent φ(N)−2 for N≥3.
 
 1. Use `ProjectionHeight.word_bounds` from
-   [the signed word module](../TDCSG/CriticalRadius/ProjectionHeight.lean)
+   [the signed word module](../../TDCSG/CriticalRadius/ProjectionHeight.lean)
    for every prefix, including inactive steps. Subtract the center
    and multiply by the conjugate, making a real cyclotomic integer
    bounded at every conjugate by (H+2L+1)². Apply
@@ -5302,7 +5302,7 @@ radius decays as a power of L with exponent φ(N)−2 for N≥3.
    when the seed moves. Rotation stabilizers may split immediately.
 3. Apply the same bound to valid words with no skipped moves. Include
    the empty word via 1≤P. Test the sevenfold rational certificate at
-   zero in [StrictReturnEndpoint](../scripts/StrictReturnEndpoint.lean).
+   zero in [StrictReturnEndpoint](../../scripts/continuation/StrictReturnEndpoint.lean).
    This gives a common positive margin for a finite length bound,
    without asserting one margin across arbitrary length. For a seed
    with infinite orbit look for an explicit lower bound on the size
@@ -5343,9 +5343,9 @@ end WordMargin
 ### Eight tests once inside an open set (§8 ↔ 3, 7)
 
 **Lean targets, types checked.** Use
-[the four-power obstruction](proofs/physics-exponential-gram.md)
+[the four-power obstruction](../proofs/physics-exponential-gram.md)
 to sharpen the polygon step of
-[irrational access](proofs/smoothing-tuples.md). Put
+[irrational access](../proofs/smoothing-tuples.md). Put
 $a_j=(|ξ^{j+1}z-1|²-|ξ^j z-1|²)/h$. On a suitable nonempty open set,
 a rational left turn has trace u with 1,u,u² rationally independent.
 One may require $a_3≠0$ on this set. Given an eligible radius r, take
@@ -5507,7 +5507,7 @@ end Ellis
 
 ### Fewer readings with arithmetic data (§8 ↔ 3, 7)
 
-**Typed targets.** To reduce the [eight readings](proofs/smoothing-sigmoid-access.md),
+**Typed targets.** To reduce the [eight readings](../proofs/smoothing-sigmoid-access.md),
 write a for the consecutive scaled squared-distance increments. For six
 increments, if a₂ and a₃ are rationally independent, use these two
 against the triple 1, u, u² in real six exponentials. The products by
@@ -5914,8 +5914,8 @@ end MaskKernel
 
 ### Cycle 21 results and checks
 
-Begin from the [reviewed inverse synthesis](proofs/inverse-synthesis.md)
-at `b8c8152`. The [integrated review](proofs/referee-report-inverse-synthesis.md)
+Begin from the [reviewed inverse synthesis](../proofs/inverse-synthesis.md)
+at `b8c8152`. The [integrated review](../proofs/referee-report-inverse-synthesis.md)
 covers 452 library and 168 script proofs, both plates and all ten
 directions. The [ten transfer tests](#transfer-tests-after-the-fivefold-inverse)
 and [staged experiments](#local-lean-experiments-for-further-work)
@@ -5927,18 +5927,18 @@ dynamics and arithmetic dimension.
 
 **Ten specialist results and independent checks**
 
-- [Polynomial Mahler readings](proofs/holonomy-mahler-chain.md).
+- [Polynomial Mahler readings](../proofs/holonomy-mahler-chain.md).
   Chain sums give an algebraicity test at every allowed algebraic
   input, including composite bases. Column rank computes dimension
   modulo algebraic reals. Algebraic independence of a full column
   family is a separate, stronger question. These are series values.
-- [One-site privacy](proofs/physics-diffuse-window.md).
+- [One-site privacy](../proofs/physics-diffuse-window.md).
   For any finite number of distinct above-critical radii, one
   logical dimension per radius is attainable on the area Hilbert
   space. [The two-bit experiment](#private-separately-visible-together-2--3-4-5)
   and [finite observations](#how-many-sites-read-the-bit-2--3-4-5)
   ask which extra information makes the data visible.
-- [Arc tomography](proofs/walls-arc-tomography.md).
+- [Arc tomography](../proofs/walls-arc-tomography.md).
   At a radius carrying $m$ nonzero rows in a summable mixture
   of distinct translated charts, a uniform reading bound $ε$
   gives $2^m ε$ on each of these coefficients. A single finite
@@ -5947,31 +5947,31 @@ dynamics and arithmetic dimension.
   [a counting-space obstruction](#no-single-site-private-qubit-on-discrete-patterns-3--4-5-7)
   in a downstream Lean check. This is why the area and counting
   models deserve separate treatment.
-- [Finite quantum measurements](proofs/physics-observation-menu.md).
+- [Finite quantum measurements](../proofs/physics-observation-menu.md).
   Any $m$-outcome measurement on $d$ logical dimensions works on
   $md$ distinct above-critical radii. The finite site list and its
   decoder depend on the erasure. Only the input isometry depends
-  on the measurement. A [qubit example](../scripts/ObservationMenu.lean)
+  on the measurement. A [qubit example](../../scripts/physics/ObservationMenu.lean)
   checks an imaginary entry and noncommuting effects. Test
   [common encoders](#which-measurements-share-an-encoder-2--3-4-5-7),
   [site counts](#how-many-fixed-sites-does-a-hidden-letter-cost-2--1-3-4-5)
   and [two-site recovery](#recover-an-area-density-from-two-sites-1--2-3-4-5-7).
-- [Spin over all permutations](proofs/physics-spin-symmetric.md).
+- [Spin over all permutations](../proofs/physics-spin-symmetric.md).
   For at least two sites the lifted generators admit a section iff
   an even-length turn leaves a site fixed and either some turn has
   odd length or the number of sites is odd. See the [phase fibre
   problem](#computing-all-phase-fibres-from-transpositions-6--3-7-10)
   for two possible diagonal kernels over the same position group.
-- [Erased charts](proofs/walls-orbit-row.md) and [summable
-  mixtures](proofs/walls-mask-spectrum.md). Recovery survives an
+- [Erased charts](../proofs/walls-orbit-row.md) and [summable
+  mixtures](../proofs/walls-mask-spectrum.md). Recovery survives an
   erased half-plane for one chart and even for a summable mixture.
-  The [downstream extension](proofs/referee-report-arc-rows.md) gives
+  The [downstream extension](../proofs/referee-report-arc-rows.md) gives
   a uniform bound on each coefficient above a fixed cutoff under a
   mass bound. The two-term mask bound is sharp. Compare
   [a proposed quantitative extension](#a-power-bound-for-an-arbitrary-finite-mask-7--3-4-5)
   and [two adaptive observations](#six-translations-and-three-exact-labels-1--2-3-4-5-7)
   of six translations of one orbit.
-- [Return scales](proofs/critical-sturmian-scale.md). For every
+- [Return scales](../proofs/critical-sturmian-scale.md). For every
   fixed positive lower bound on displacement, sufficiently near
   first-radius placements persist at the first radius with the
   same slope and displacement. At orders 7, 9, 14 and 18, a
@@ -5980,28 +5980,28 @@ dynamics and arithmetic dimension.
   in a right neighbourhood, without assuming nonalgebraicity.
   Detect a nonidentity loop at arbitrarily small tolerances at
   seven, or derive an orientation independently.
-- [Unequal sigmoid sweeps](proofs/smoothing-sigmoid-sweep.md).
+- [Unequal sigmoid sweeps](../proofs/smoothing-sigmoid-sweep.md).
   Every finite tuple of distinct seeds has dense forward orbit
   for continuous injective left turns and a signed squared-radius
   logistic right turn given one-point irrational access. See
   [a two-polygon test](#two-sweeps-suffice-for-almost-every-width-8--10-7-9)
   and the finite exponential grid test below.
-- [One copied bit](proofs/physics-site-decoder.md). With area
+- [One copied bit](../proofs/physics-site-decoder.md). With area
   measure correct any specified site, or the sector register
   separately. For the two-radius swapped code even the conjunction
   can be uncorrectable. On distinct counting rows at least one site
   defeats exact recovery of any encoded qubit, even after literal
-  row deletion. The [receiver test](proofs/referee-report-site-window.md)
+  row deletion. The [receiver test](../proofs/referee-report-site-window.md)
   carries the dephased area register to the pushforward space of
   surviving rows by a unitary. An observer holding the whole row can
   identify the encoded basis letter in the area construction.
-- [Exceptional orbits](proofs/walls-star-exceptional-orbit.md).
+- [Exceptional orbits](../proofs/walls-star-exceptional-orbit.md).
   At each fixed radius above the first threshold only finitely
   many infinite physical orbits have a nonrepetitive chart. A
   positive marker determines that chart relative to the hit and
   the physical orbit. At four exactly the orbit of five fails,
   on every chart, detected by the ordered pair $t,t-5$.
-  [Independent controls](proofs/referee-report-exceptional-orbit.md)
+  [Independent controls](../proofs/referee-report-exceptional-orbit.md)
   prove attainment of every candidate direction, a real contact
   on the repetitive chart at three, and bounded gaps between the
   same pairs at every larger radius. There is no search bound
@@ -6009,18 +6009,18 @@ dynamics and arithmetic dimension.
   radii, every interval above threshold contains an algebraic
   radius where all charts repeat. Test enumeration at five and
   [patch frequencies](#one-visible-marker-and-undetectable-frequencies-1--2-3-4-5-7).
-- [Scale and series controls](proofs/referee-report-scale-chain.md)
+- [Scale and series controls](../proofs/referee-report-scale-chain.md)
   separate irrational field slopes from rational endpoints. They
   exhibit two failures of the chain test on a transcendental input.
-  [Spin and smooth controls](proofs/referee-report-spin-sweep.md)
+  [Spin and smooth controls](../proofs/referee-report-spin-sweep.md)
   determine the even sign masks over three stationary sites for
   two generating half-turns and test a
   genuine obstruction to the global access hypothesis.
-- [Six translations of one chart](proofs/walls-adaptive-readout.md).
+- [Six translations of one chart](../proofs/walls-adaptive-readout.md).
   Two adaptive site tests read parity, and the optimum with fixed
   sites is three. Any $m$ fixed probes see at most $2m$ adjacent
   changes along the specified short horizontal families.
-- [Two finite words](../TDCSG/CriticalRadius/RotationCentres.lean).
+- [Two finite words](../../TDCSG/CriticalRadius/RotationCentres.lean).
   For $n≠0$ and $u^{12}≠1$, the radii with infinitely many legal
   rotation centres of factor $u$ have exactly the same lower bounds
   as algebraic two-word prices with separation penalty eleven.
@@ -6028,21 +6028,21 @@ dynamics and arithmetic dimension.
   nonidentity centres in each enlargement would imply placement
   at every eligible field slope, as an infimum. Test
   [connected barriers](#a-barrier-test-for-persistent-holonomy-1--2-6-9-10).
-- [Sevenfold scaled copy](../TDCSG/CriticalRadius/RotationCentresSeven.lean).
+- [Sevenfold scaled copy](../../TDCSG/CriticalRadius/RotationCentresSeven.lean).
   At $B=1.623576155884372$ one nonzero algebraic contraction
   gives exact centres $C^k$ and an infinite orbit at zero.
-  At every $s\ge B$, [spin at zero](proofs/critical-rotation-centres.md)
+  At every $s\ge B$, [spin at zero](../proofs/critical-rotation-centres.md)
   has two exact return phases and fourteen limiting phases. Compare
   exact path independence, coefficient continuity at the base
   and a common analytic representative on the orbit.
   At $s>B$, each irrational real field slope in $(0,1)$ admits
   all-phase tracks anchored at zero with arbitrarily small nonzero
-  displacement. [Finite prefixes](../scripts/RotationCentres.lean)
+  displacement. [Finite prefixes](../../scripts/critical-radius/RotationCentres.lean)
   at $1.6235761558844$ agree with those of any specified slope
   in $[0,1)$ on any finite list of phases, using a single larger
   admissible slope for the whole list. Test the [split interval](#a-split-interval-of-all-phase-observations-1--2-7-9-10)
   of limits and the cost of a single later bit.
-- [Two sites](proofs/physics-two-sites.md). On the two-radius swapped
+- [Two sites](../proofs/physics-two-sites.md). On the two-radius swapped
   code at 4 and 5 the radius-four exceptional pair separates the
   basis letters with probabilities zero and at least $1/328$.
   For **all** $R<r<s$, there are pairs at arbitrarily large
@@ -6050,28 +6050,28 @@ dynamics and arithmetic dimension.
   Only the second site varies, and there is no lower bound on
   the probability asserted uniformly in the radii. Compare
   [arbitrary encoders](#recover-an-area-density-from-two-sites-1--2-3-4-5-7).
-- The [paired diagrams](proofs/window-plates.md) give an adaptive
+- The [paired diagrams](../proofs/window-plates.md) give an adaptive
   rule that always decides parity and a fixed two-site event that
   identifies a basis letter when it fires. The Lean generator
   reproduces both SVGs and checks six crops and two sector rows.
-- [Word and phase tests](proofs/referee-report-rotation-centres.md).
+- [Word and phase tests](../proofs/referee-report-rotation-centres.md).
   One executing pair determines the irrational slope even when
   phase and starting point are hidden. First bits at finitely many
   phases recover any specified later bit. Two distinct lifts at
   zero can both have phase $-1$.
-- [Shared private encoder](proofs/referee-report-window-readout.md).
+- [Shared private encoder](../proofs/referee-report-window-readout.md).
   A pair of finite measurements can share the encoder with the
   product number of sectors exactly when the pair admits a joint
   measurement. The same input map serves all allowed erasures.
   Test fewer sectors, more measurements and stochastic readouts.
-- [Germs at the origin](../TDCSG/Continuation/ReturnGermLimitSeven.lean).
+- [Germs at the origin](../../TDCSG/Continuation/ReturnGermLimitSeven.lean).
   At every $s\ge B$, strict loops place no condition on
   the germ at zero. Coefficient continuity requires precisely
   degrees divisible by seven. One analytic representative of the
   entire transported family near zero requires a constant germ.
-  [The general criterion](../TDCSG/Continuation/ReturnGermLimit.lean)
+  [The general criterion](../../TDCSG/Continuation/ReturnGermLimit.lean)
   distinguishes limiting slopes and isolation in the strict orbit.
-- [Strict endpoint](../scripts/StrictReturnEndpoint.lean).
+- [Strict endpoint](../../scripts/continuation/StrictReturnEndpoint.lean).
   At positive order, when the seed is an algebraic integer and
   the nonnegative radius is not, every closed frame is realized strictly.
   At $B$ the strict orbit of zero is infinite. For any prescribed
@@ -6080,7 +6080,7 @@ dynamics and arithmetic dimension.
   Test cost margins by word length and conjugate bounds. This
   proves neither a uniform reduction of $B$ nor placement of
   all mechanical phases at $B$.
-- [Fivefold motion from charts](../TDCSG/Continuation/ReturnGermLimitFive.lean).
+- [Fivefold motion from charts](../../TDCSG/Continuation/ReturnGermLimitFive.lean).
   Keep indices and a common ruler at observation radius $r>R$
   where both seeds have infinite orbit. If the motion radius $s$
   strictly exceeds both seed thresholds, aligning chart zero
@@ -6088,15 +6088,15 @@ dynamics and arithmetic dimension.
   detects a strict motion with rotation factor $\zeta^i$. Apply the
   erasure after alignment. Arbitrarily large disks must survive.
   At $r=4$ a single ordered pair suffices for target $5$ and $s>4$.
-  The [boundary controls](../scripts/WindowSynthesis.lean)
+  The [boundary controls](../../scripts/walls/WindowSynthesis.lean)
   exhibit failures at $s=4$ and at larger observation radii.
-- [Finite Taylor cutoff](../scripts/WindowSynthesis.lean).
+- [Finite Taylor cutoff](../../scripts/walls/WindowSynthesis.lean).
   Above $B$, the germs $0,z^{7(d+1)},z^{7(d+1)+1}$ at the
   sevenfold origin agree through order $d$ at every endpoint.
   They distinguish a common representative, continuity only
   and path independence only. Test known degree bounds, uniform
   analytic radii and stability in a norm on the infinite sequence.
-- [Arithmetic of the scale](../scripts/WindowScaleSum.lean).
+- [Arithmetic of the scale](../../scripts/continuation/WindowScaleSum.lean).
   At motion radius two, the normalized distances of the sevenfold
   returns sampled at levels $5\cdot7^j$ have transcendental sum by
   the chain test. The actual motion supplies the algebraic ratio.
@@ -6105,8 +6105,8 @@ dynamics and arithmetic dimension.
 - All ten assignments and their individual reviews are complete.
   Direct default-kernel replay covers 427 public library theorems
   and 229 downstream theorems across 26 scripts. See the
-  [synthesis](proofs/window-synthesis.md) and
-  [independent review](proofs/referee-report-window-synthesis.md).
+  [synthesis](../proofs/window-synthesis.md) and
+  [independent review](../proofs/referee-report-window-synthesis.md).
   Both test runs passed all 4,654 engine checks and 16 animations.
   Both plates replay identically. The reviewer independently
   enumerated the 1,772 plotted labels and checked the colors.
@@ -6439,7 +6439,7 @@ internal sites $0,5$. The first intersection consists of one
 point by the tip proof and has area zero. The second contains the
 radius-$1/2$ ball about $4.5$. The union bound
 $M\le2\pi(4^2+5^2)$ gives a gap at least $1/328$. This would
-turn the [exceptional pair](proofs/inverse-plates.md) into a
+turn the [exceptional pair](../proofs/inverse-plates.md) into a
 detector of a logical sector without reading the radius.
 At $r=4,s=14$ every $x\in K_4$ satisfies
 $|(10-x)-1|\le14$, so $J_1(10)$ should be the full occupied
@@ -6509,7 +6509,7 @@ end TwoSites
 ### Private separately, visible together (§2 ↔ 3, 4, 5)
 
 **Local Lean proof, pending integration and independent review.** Use
-the [two-radius construction](proofs/physics-diffuse-window.md).
+the [two-radius construction](../proofs/physics-diffuse-window.md).
 For a uniform classical logical bit, when the sector is visible alongside
 the occupied-origin bit, guess the sector for occupied and the other
 sector otherwise. Among all four-input Boolean decision tables this
@@ -6850,7 +6850,7 @@ end TestAtom
 
 ### Computing all phase fibres from transpositions (§6 ↔ 3, 7, 10)
 
-**Staged follow-up to [the section theorem](proofs/physics-spin-symmetric.md).**
+**Staged follow-up to [the section theorem](../proofs/physics-spin-symmetric.md).**
 Every multiplicative lift requires knowledge of the attainable phases.
 For full symmetric positions on at least five sites, try the following
 description of the *entire* phase extension. It proposes a small
@@ -7177,7 +7177,7 @@ decision rule is arbitrary.
 Use the paired diagram to draw the six actual internal crops on a
 dark field with A,B,C highlighted. Compare physical horizontal
 slices and the decision tree alongside. Local Lean proofs below
-use the exact signs and projection lemmas from scripts/InversePlate.lean.
+use the exact signs and projection lemmas from scripts/plates/InversePlate.lean.
 Factor out reusable lemmas for integration. All local declarations
 typecheck with standard axioms and no warnings. The proof currently
 lives in this local scratch transcript and awaits independent review.
@@ -7511,7 +7511,7 @@ end Average
 
 1. For H = 2^t, n ≤ H, take xᵢ in [−1,1], T>0 with exp(T) ≤ H. Assume exp(T xᵢ xⱼ) has common denominator D≤H. If n>72t then choose two distinct vectors in {0,…,H−1}ⁿ with the first 9t moments agreeing to H⁻⁴ by pigeonhole. For each moment M use the natural floor of (M + H²)H⁴, below H⁸. Their integer difference a has |aᵢ|≤H. The exponential quadratic form at a is a sum of squares of moments with weights Tᵏ/k!. It is strictly positive by Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero after reindexing with Fintype.equivFin. Bound **each squared moment** by H⁻⁸ + H⁴ 2ᵏ / H⁹ using the estimates below and above k=9t. Thus the form is ≤H⁻⁸exp(T) + H⁻⁵exp(2T) ≤ H⁻⁷ + H⁻³ < 1/H. But D times the form is a positive integer.
 2. Assume all exp(t vᵢ vⱼ) rational, t>0 and v a rationally independent triple. Let B be a common positive denominator of the nine entries. For m large use the m³ sums of v with coefficients in Fin m, scaled by 1/(mC), C=1+∑|vᵢ|. Use T=t(mC)². A common denominator is B^(9m²) by expanding the product and exponentiating. Choose K≥3 large enough to have B^9 and exp(t C²) ≤ 2^K. Take m=72K+1, use exponent K m² and m³≤2^(3m). Contradiction. For v=(1,u,u²) this needs just five values.
-3. Apply to the left polygon of a reachable point by the [recurrence](proofs/smoothing-tuples.md). Use TDCSG.CriticalRadius.four_lt_totient_iff to exclude all periods ≤12, e.g. by selecting an open set where every power 1,…,12 of the left phase differs from 1. A rational turn then has a primitive root ξ with degree >4, so 1,u,u² for u=ξ+ξ⁻¹ are rationally independent by multiplying a putative relation by ξ². A nonzero increment in opposite squared distance gives exponent t after absolute value and division by |h|. All right readings rational implies rationality at all five exponents via the recurrence. Apply denseRange_forwardWord_logistic_of_irrationalAccess.
+3. Apply to the left polygon of a reachable point by the [recurrence](../proofs/smoothing-tuples.md). Use TDCSG.CriticalRadius.four_lt_totient_iff to exclude all periods ≤12, e.g. by selecting an open set where every power 1,…,12 of the left phase differs from 1. A rational turn then has a primitive root ξ with degree >4, so 1,u,u² for u=ξ+ξ⁻¹ are rationally independent by multiplying a putative relation by ξ². A nonzero increment in opposite squared distance gives exponent t after absolute value and division by |h|. All right readings rational implies rationality at all five exponents via the recurrence. Apply denseRange_forwardWord_logistic_of_irrationalAccess.
 
 ~~~lean
 import TDCSG.Smoothing.SigmoidSweepDensity
@@ -7592,7 +7592,7 @@ end Centre
 
 ### Optimal recovery of a parity qubit (§1 ↔ 2, 3, 4, 5, 7)
 
-**Staged in Lean, proposed proof.** Combine the interval questions of [the parity problem](#an-exact-price-for-reading-parity-in-one-orbit-2--1-3-4-5) with [grouped decoding](../TDCSG/Physics/ZoomDecoderOptimal.lean). Compare [Bény and Oreshkov](https://arxiv.org/abs/0907.5391) on the environment in approximate recovery. Use uniform superpositions of even and odd rows as logical columns. Copy a full finite transcript f to the environment while retaining the row at the receiver. With predetermined erasure the remaining rows still identify the row exactly, hence give the same quantum channel up to an isometric relabeling. For an adaptive tree explicitly model transcript copying. Actually deleting selected sites could reveal the path through the shape of the deletion.
+**Staged in Lean, proposed proof.** Combine the interval questions of [the parity problem](#an-exact-price-for-reading-parity-in-one-orbit-2--1-3-4-5) with [grouped decoding](../../TDCSG/Physics/ZoomDecoderOptimal.lean). Compare [Bény and Oreshkov](https://arxiv.org/abs/0907.5391) on the environment in approximate recovery. Use uniform superpositions of even and odd rows as logical columns. Copy a full finite transcript f to the environment while retaining the row at the receiver. With predetermined erasure the remaining rows still identify the row exactly, hence give the same quantum channel up to an isometric relabeling. For an adaptive tree explicitly model transcript copying. Actually deleting selected sites could reveal the path through the shape of the deletion.
 
 For balanced reference input, optimal **squared** entanglement fidelity is
 $$
@@ -7840,7 +7840,7 @@ end Centre
 
 ### One visible marker and undetectable frequencies (§1 ↔ 2, 3, 4, 5, 7)
 
-**Proved in Lean.** [PatchFrequency](proofs/walls-patch-frequency.md)
+**Proved in Lean.** [PatchFrequency](../proofs/walls-patch-frequency.md)
 gives the same frequency of every finite marked pattern in all
 eligible charts for a fixed radius above R. At four this includes the
 exceptional orbit. Positive pair frequencies identify the radius.
@@ -7990,7 +7990,7 @@ end LensProjector
 
 ### Which measurements share an encoder? (§2 ↔ 3, 4, 5, 7)
 
-**Checked for a pair.** [The joint measurement test](../scripts/WindowReadoutReview.lean)
+**Checked for a pair.** [The joint measurement test](../../scripts/reviews/WindowReadoutReview.lean)
 proves this equivalence for two finite-outcome measurements with
 one code indexed by the pair of outcomes and input coordinate.
 The same input isometry works for every allowed erasure. On a
@@ -8088,7 +8088,7 @@ end TDCSG.Physics.ObservationMenu
 ### How many fixed sites does a hidden letter cost? (§2 ↔ 1, 3, 4, 5)
 
 **Counting test.** For $m$ fixed probes and $d>1$ private letters
-read exactly by a deterministic decoder, [the Lean bound](../scripts/WindowReadoutReview.lean)
+read exactly by a deterministic decoder, [the Lean bound](../../scripts/reviews/WindowReadoutReview.lean)
 is $2d≤2^m$ if the code profile at one probe lies strictly between
 zero and one. Deduce this hypothesis for a successful decoder.
 Test
@@ -8244,7 +8244,7 @@ slope**, distinguishable by exact tie tests. Compare the
 Here the slope itself varies, and the record keeps every initial phase.
 
 1. At phase $1-b$, $0<b<1$, the first bit asks if $b≤a$.
-[Lean controls](../scripts/RotationCentresReview.lean) prove
+[Lean controls](../../scripts/reviews/RotationCentresReview.lean) prove
 this test, pair separation, recovery of the irrational slope
 from the executing words and the sum identity below. Thus the
 first bits of a limit record specify an initial interval of cuts,
@@ -8334,8 +8334,8 @@ end SlopeLimit
 
 ### Cycle 20 results and checks
 
-Start at [the reviewed resolution synthesis](proofs/resolution-synthesis.md)
-on `codex/holonomy` at `3811f92`. Its [independent verification](proofs/referee-report-resolution-synthesis.md)
+Start at [the reviewed resolution synthesis](../proofs/resolution-synthesis.md)
+on `codex/holonomy` at `3811f92`. Its [independent verification](../proofs/referee-report-resolution-synthesis.md)
 covers the two figures, 502 proofs and all ten directions. Use the
 [ledger](agent-ledger.md) to distinguish launches and completed turns.
 The transfer table under cycle 19 gives a test for each direction.
@@ -8356,9 +8356,9 @@ proofs for this class and an effective finite test. Claims about
 algebraicity here concern values of series. Applying them to the
 infimum of weights uses the separate identity at that infimum.
 
-**Height bound, proved.** The [number-field argument](../TDCSG/Continuation/MahlerHeight.lean)
+**Height bound, proved.** The [number-field argument](../../TDCSG/Continuation/MahlerHeight.lean)
 works with arbitrary algebraic real $x,y$. Its six public proofs and
-[four downstream checks](../scripts/MahlerHeight.lean) passed replay.
+[four downstream checks](../../scripts/continuation/MahlerHeight.lean) passed replay.
 The tuple $(1,x,\ldots,x^d)$ has logarithmic height at most $d h(x)$
 by projection from the tensor of the previous tuple with $(x,1)$.
 The tensor of two power tuples feeds a linear map with output
@@ -8398,7 +8398,7 @@ alternatives in the cycle 19 modular test both lead to
 [Darmon–Merel, Main Theorem, parts 1 and 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf).
 In the first case $X^{17}+Y^{17}=2 Z^{17}$ is the first equation.
 In the second, add $(XY)^{17}$ to the norm equation to get
-$(XY)^{17}+B^{17}=(4374Z^{17})^2$. The [graph equivalence](proofs/physics-repeat-fibre.md)
+$(XY)^{17}+B^{17}=(4374Z^{17})^2$. The [graph equivalence](../proofs/physics-repeat-fibre.md)
 and all required primitivity and nontriviality checks passed Lean.
 Nineteen public proofs and six checks passed kernel replay.
 The graph reduction itself uses the separation of prime exponents
@@ -8440,7 +8440,7 @@ $(1,-1)$ in the second. The factorization and its connection to the
 filter remain written steps. Local tests alone cannot remove the
 diagonal solution and the zero-$Z$ solution.
 
-**Tail rigidity (§10).** [MahlerTail](proofs/holonomy-mahler-tail.md)
+**Tail rigidity (§10).** [MahlerTail](../proofs/holonomy-mahler-tail.md)
 classifies all cases in which a nonzero polynomial vanishes along the
 power orbit after finitely many exceptions. It also removes all the
 exceptions for that same polynomial. Thirteen library proofs and seven
@@ -8448,10 +8448,10 @@ script controls passed kernel replay, including the two constant
 orbits and the actual first-tie argument. No algebraicity assumption
 on $x$ is needed here. This is the rigidity step of the proposed proof.
 
-For $r(0)=0$ [MahlerValueSparse](../TDCSG/Continuation/MahlerValueSparse.lean)
+For $r(0)=0$ [MahlerValueSparse](../../TDCSG/Continuation/MahlerValueSparse.lean)
 proves that a polynomial hitting zero at infinitely many times
 vanishes at every time, using analytic uniqueness at zero. The
-[independent review](proofs/referee-report-mahler.md) includes
+[independent review](../proofs/referee-report-mahler.md) includes
 a base-three polynomial passing two necessary tests but failing
 the coboundary criterion, the exact singleton hit set for the
 threshold and finite hits at a transcendental offset.
@@ -8527,7 +8527,7 @@ character is the [transfer](https://www.matem.unam.mx/~javier/homologica/rotman.
 of some $\chi:H\to A$. In the converse take just the middle
 factor. Mathlib has `MonoidHom.transfer`. Verify it on the
 actual lifted action and compare the single-joint tree argument
-with the [two-joint exchange](proofs/smoothing-square-extension.md).
+with the [two-joint exchange](../proofs/smoothing-square-extension.md).
 For positions compare [rotating puzzles](https://www.sciencedirect.com/science/article/pii/S0012365X11001117).
 Keep the specified cycle generators in the hypothesis.
 
@@ -8537,25 +8537,25 @@ an irreducible algebraic curve under a polynomial map of the affine
 plane over the algebraic numbers, for algebraic input. The staged
 dichotomy for $(t,u)\mapsto(t^b,u-r(t))$ allows arbitrary real
 $0<t<1,u$ and asks for every time when there are infinitely many.
-[The Lean argument](../TDCSG/Continuation/MahlerValueSparse.lean)
+[The Lean argument](../../TDCSG/Continuation/MahlerValueSparse.lean)
 uses contraction of the first coordinate and assumes $r(0)=0$.
 It proves that infinitely many hits force every time to be a hit.
 
 **Sharp cancellation, proved (§10 ↔ 3, 7).** With
-$\deg_X,\deg_Y\le d$, [auxiliary](proofs/holonomy-mahler-height.md)
+$\deg_X,\deg_Y\le d$, [auxiliary](../proofs/holonomy-mahler-height.md)
 gives a nonzero polynomial vanishing to order $L$ after any polynomial
 substitution $Y=S(X)$ when $L<(d+1)^2$. At $S=X^{d+1}$ order
 $(d+1)^2$ forces the zero polynomial. Three proofs and four controls
 passed kernel replay. In combination, the [first three modules and
-checks](proofs/holonomy-mahler-tail.md) on the power orbit give
+checks](../proofs/holonomy-mahler-tail.md) on the power orbit give
 22 named theorems in the library and 15 in the scripts.
-The [series bound](proofs/holonomy-mahler-value.md) takes
+The [series bound](../proofs/holonomy-mahler-value.md) takes
 $L=d^2$ and $S=$ `partialSum b r L`. From the actual infinite
 series, the upper bound and `power_bound` force exact vanishing
 for every sufficiently late index if both arguments are algebraic.
 
 **The joint measurement question (§5 ↔ 4).** On the ten-column
-isometry the [minimum](proofs/physics-marker-optimum.md) over all
+isometry the [minimum](../proofs/physics-marker-optimum.md) over all
 complete finite joint decoders is exactly $9q/50$. Here $q$ is the
 least error for guessing the route from the pure marker alone.
 The proof uses the trace maps of the symmetric and antisymmetric
@@ -8566,7 +8566,7 @@ One adjustable mode lowers the minimum to
 $9(1-\sqrt{1-2q+2q^2})/50$ for $q>0$. The two-mode score in the
 unused-row test above at $j=0$ is now sharp over joint decoders
 for fixed nonnegative amplitudes. Take absolute values to include
-all real amplitudes. The [two-mode optimum](proofs/physics-mode-control.md)
+all real amplitudes. The [two-mode optimum](../proofs/physics-mode-control.md)
 settles the simultaneous adjustment at $j=0$. Compare with $j>0$.
 The full isometry problem remains open.
 
@@ -8594,7 +8594,7 @@ therefore constants in $Y$. Iterating on the grid of natural
 numbers, then using `MvPolynomial.funext_set`, makes this polynomial
 $A(X)+\sum a_i(X)Y_i$. The coefficients satisfy
 $ua_i(X^b)=u(X^b)a_i(X)$. The rational-function reduction in
-[MahlerTail](../TDCSG/Continuation/MahlerTail.lean) gives
+[MahlerTail](../../TDCSG/Continuation/MahlerTail.lean) gives
 $a_i=u w_i$ with $w_i$ rational. Apply it again to $-A/u$ to get
 the stated difference. Both of these last coefficient steps passed
 scratch Lean. The passage through the multivariate identity remains
@@ -8633,7 +8633,7 @@ $$
 \big|\|P^*(a)\|^2-\|P^*(b)\|^2\big|.
 $$
 For arbitrary labels the lower bound is one, by applying
-[the norm product](../TDCSG/Walls/GoldenPairBasic.lean) to the
+[the norm product](../../TDCSG/Walls/GoldenPairBasic.lean) to the
 difference of their convolutions with their reflections.
 Factor each weight-zero label as $(\zeta-1)d$ using the integral
 geometric steps in that file. The squared chord factors have product
@@ -8652,7 +8652,7 @@ rotation indices. Use the following three steps.
 
 1. Round any pair of physical and internal targets with errors
    $A/N$ on $2P$ and $N$ on $P^*$. Apply
-   [depth_rounding_pair](../TDCSG/Walls/DepthRounding.lean) with
+   [depth_rounding_pair](../../TDCSG/Walls/DepthRounding.lean) with
    fixed tolerance, exchanging the planes to fix internal error
    one. Rescale arbitrary target centres *before* rounding and
    apply the golden step $k$ times with $\varphi^k\le N<\varphi^{k+1}$.
@@ -8700,7 +8700,7 @@ the centres at $\pm1$. No bound for noisy similarities is claimed.
   finitely many exceptional sites. Take derived sets. These nonempty
   bounded sets are centrally symmetric, forcing zero translation.
 * Let $\lambda$ be physical magnification and $\mu$ internal.
-  Both charts have arbitrarily small physical [golden-root](../TDCSG/Walls/GoldenStep.lean)
+  Both charts have arbitrarily small physical [golden-root](../../TDCSG/Walls/GoldenStep.lean)
   displacements inside the open threshold region. The product of
   their two squared norms equals five. Applying the sharp bound with
   zero to the image gives $\lambda\mu\ge1$ and the inverse gives
@@ -8709,16 +8709,16 @@ the centres at $\pm1$. No bound for noisy similarities is claimed.
   $\lambda\ge\varphi$. That last implication passed Lean. This
   avoids any classification of cyclotomic units.
 * By the thickening result sought in §2, $r<s$ forces
-  $\lambda>1$. Take $E=\zeta-\zeta^2$ on the [critical chord](../TDCSG/Walls/GoldenDescentGeometry.lean).
+  $\lambda>1$. Take $E=\zeta-\zeta^2$ on the [critical chord](../../TDCSG/Walls/GoldenDescentGeometry.lean).
   Its left double turn $z=\zeta^2(1+E)-1$ has squared norm
   $3+4\varphi>9$, checked in Lean. Hence $s+1>3\lambda$.
-  Then $s$ is above the [fivefold supercritical radius](supercritical-radii.md),
+  Then $s$ is above the [fivefold supercritical radius](../supercritical-radii.md),
   so $H_s$ is the full disk union. It contains the ball of radius
   $s-1>\lambda$ around zero. Thus $H_r$ contains the unit ball,
-  including the [necklace point](../TDCSG/Supercritical/Necklace.lean)
+  including the [necklace point](../../TDCSG/Supercritical/Necklace.lean)
   of modulus $\tan(\pi/5)$. That forces $r$ itself to be at least
   the supercritical radius. At equality use the strict-density theorem
-  or [seed_limits](../TDCSG/Walls/CutDescentLimits.lean) and the
+  or [seed_limits](../../TDCSG/Walls/CutDescentLimits.lean) and the
   absence of isolated points in the disk union. But for two full
   disk unions the outer radii require $s+1=\lambda(r+1)$, and the
   minimum widths require $s=\lambda r$. This contradicts $\lambda>1$.
@@ -8730,10 +8730,10 @@ the centres at $\pm1$. No bound for noisy similarities is claimed.
   those scaled by powers of two and the golden unit.
 
 **Threshold observation and the ten directions.**
-[The value theorem](proofs/holonomy-mahler-value.md) makes the
+[The value theorem](../proofs/holonomy-mahler-value.md) makes the
 unattained tie infimum transcendental in Lean. It is a weight in
 the series. It is not known to be a critical radius of any TDCSG.
-The [ten controls](../scripts/MahlerValue.lean) include all character
+The [ten controls](../../scripts/continuation/MahlerValue.lean) include all character
 rows at once up to conjugation, indistinguishable levels five and
 twenty-five, and arbitrarily close but distinct readings.
 
@@ -8767,7 +8767,7 @@ Seek joint density for every such finite family, assuming either
 $A\ne0$ or no antipodal pair. Conjugate nonreal starting points
 then give the requested example with both left and right turns
 initially equal and both profiles bounded. Prescribe $r$ by the
-[logistic calibration](../scripts/TupleTorus.lean) if necessary.
+[logistic calibration](../../scripts/smoothing/TupleTorus.lean) if necessary.
 
 * For each $i$ find a complex zero of $D_i$ where the other
   denominators are nonzero. Choose $w=t+\theta_i$ with
@@ -8784,7 +8784,7 @@ initially equal and both profiles bounded. Prescribe $r$ by the
   at each exclusive zero to force its coefficient to vanish.
   Thus each nontrivial integer relation fails on a dense open set.
   Baire supplies one common phase, also avoiding the right centre.
-  Apply the [forward torus criterion](proofs/smoothing-tuple-torus.md).
+  Apply the [forward torus criterion](../proofs/smoothing-tuple-torus.md).
   This is an application of continuation to simultaneous control.
 * With $A=0$ opposite directions give $1/D_i+1/D_j=1$ identically.
   This defeats the one-phase proof. It need not preclude density
@@ -8794,7 +8794,7 @@ initially equal and both profiles bounded. Prescribe $r$ by the
 
 **Beyond trees when every permutation occurs (§6 ↔ 7).**
 I staged this statement and intermediate goals in Lean using
-[the actual turn and phase definitions](../TDCSG/Physics/SpinSectionBasic.lean).
+[the actual turn and phase definitions](../../TDCSG/Physics/SpinSectionBasic.lean).
 Let $n\ge5$ and suppose the position group is $S_n$. Conjecture
 that a multiplicative choice of attained lifts exists exactly when
 
@@ -8854,7 +8854,7 @@ $a$ in the real cubic subfield. At each strictly larger radius,
 can every nonempty open interval in $(0,1)$ supply a slope
 $b=(ia+j)/(ka+l)$ with $il-jk=1$ and a single pair of words for
 all phases? Conversely no such words could work at or below
-the first radius by [minimum_tracks](../TDCSG/CriticalRadius/SturmianPlacement.lean)
+the first radius by [minimum_tracks](../../TDCSG/CriticalRadius/SturmianPlacement.lean)
 and the infinite orbit lower bound. This would give a dense set
 in every one of these countable slope classes, even if a **fixed**
 slope fails the small-displacement test.
@@ -8877,7 +8877,7 @@ slope fails the small-displacement test.
   from $p/q$ is $1/(q(q(M+\eta/\beta)+d))$. Choose $M$ first,
   then make $\beta$ so small that the new denominator times
   $x$ meets the excursion budget. The row change has determinant
-  one. Apply [translate_span](../TDCSG/CriticalRadius/QuarticTracksShifts.lean)
+  one. Apply [translate_span](../../TDCSG/CriticalRadius/QuarticTracksShifts.lean)
   as in the quartic proof.
 * The allowed slope may vary with scale. An immediate test is
   to reproduce *any* finite lower mechanical prefix at its
@@ -8897,7 +8897,7 @@ proof. The geometric and arithmetic steps require verification.
    one quarter of a squared physical distance. By cross multiplication
    all matches rescale physical lengths by the same $\lambda$, and
    internal lengths by $\mu$. Supremal physical distances strictly
-   increase by [thickening](../TDCSG/Walls/OrbitMeter.lean), even
+   increase by [thickening](../../TDCSG/Walls/OrbitMeter.lean), even
    with exceptional sites. Thus $\lambda>1$. Match one sufficiently
    small $(\zeta-1)\varphi^m$ in each direction and apply the sharp
    product bound five. It gives $\lambda\mu=1$. Compare a matched
@@ -8956,7 +8956,7 @@ proof. The geometric and arithmetic steps require verification.
    one circle of radius $2s/\lambda$. This uses the outer disk in
    the difference of the two unions, with centre $2$ or $-2$.
    But the frontier at $r$ lies in finitely many circles of radii
-   $r,2r$ and finitely many points. Indeed the [finite tests](proofs/walls-cut-descent.md)
+   $r,2r$ and finitely many points. Indeed the [finite tests](../proofs/walls-cut-descent.md)
    write the open strict set as a finite union of intersections
    of open radius-$r$ disks. At a supporting direction a summand
    contributes a corner or a fixed centre plus $r$ times the unit
@@ -8968,7 +8968,7 @@ proof. The geometric and arithmetic steps require verification.
    finite-scale analogue remains open.
 
 **Finite observations and isolated sites (§2 ↔ 1, 5, 7).**
-[OrbitMeter](proofs/walls-orbit-meter.md) proves sharp inversion
+[OrbitMeter](../proofs/walls-orbit-meter.md) proves sharp inversion
 from one width, diameter or covered subcloud. For arbitrary
 infinite orbits at $r<s$, the closed $(s-r)$-neighbourhood of
 the first is in the derived set of the second. This includes $r=R$.
@@ -8987,7 +8987,7 @@ use a **word ball**, all endpoints of at most $N$ forward letters.
 * Fix $(r,x)$ with infinite orbit. First prove there is a depth
   giving a prescribed net of $H_r$ for every *nearby* pair
   $(s,y)$ with infinite orbit. At $(r,x)$ finitely many points
-  of the orbit have $T=r$ by [cofinite_strict](../TDCSG/Walls/CutDescentLimits.lean).
+  of the orbit have $T=r$ by [cofinite_strict](../../TDCSG/Walls/CutDescentLimits.lean).
   Let their number be $k$. At most $5k$ unrestricted affine
   motions take $x$ into these sites. Set $m=5k$. By closedness
   of the prefix tests and finiteness of the word menu, sufficiently
@@ -9000,8 +9000,8 @@ use a **word ball**, all endpoints of at most $N$ forward letters.
   approximating $H_r$. Their validity persists in a neighbourhood
   and their endpoints vary continuously. Use the largest depth
   among these finitely many continuations. See
-  [many_motions](../TDCSG/Walls/CutDescent.lean) and
-  [strictWordHits](../TDCSG/CriticalRadius/MinimalAvoidance.lean).
+  [many_motions](../../TDCSG/Walls/CutDescent.lean) and
+  [strictWordHits](../../TDCSG/CriticalRadius/MinimalAvoidance.lean).
 * Cover the compact set of infinite pairs by finitely many such
   neighbourhoods. For $|s-r|<\epsilon/2$ the same net covers
   $K_{s-\epsilon}$ up to the chosen accuracy. For diameter recovery
@@ -9025,7 +9025,7 @@ I staged the finite estimate, zero count, arithmetic consequences
 and irrational access for the right sigmoid in Lean. This is a
 proposed proof for real exponentials. Compare
 [Waldschmidt's elementary determinant proof](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SixExponentialsIrrationality.pdf)
-and [the previous symmetric determinant argument](proofs/smoothing-tuples.md).
+and [the previous symmetric determinant argument](../proofs/smoothing-tuples.md).
 The central test is independent of arithmetic assumptions.
 
 * Take $d$ distinct $u_i\in[-1,1]$ and $d$ distinct $v_j\in[-C,C]$.
@@ -9063,7 +9063,7 @@ The central test is independent of arithmetic assumptions.
   field degree times the height constant. Increase the bin
   precision and $L$ accordingly. Use a common denominator for the
   monomials, bound the other conjugates and take a norm, or use
-  [MahlerHeight.neg_log_le_logHeight](../TDCSG/Continuation/MahlerHeight.lean).
+  [MahlerHeight.neg_log_le_logHeight](../../TDCSG/Continuation/MahlerHeight.lean).
   Bound the **height of the whole sum** by a common denominator
   and a maximum over monomials at each place. Adding the separate
   heights of $d$ summands would lose the estimate.
@@ -9080,7 +9080,7 @@ The central test is independent of arithmetic assumptions.
   For general polynomial activations use the algebraic version.
 
 **From one circle to every finite configuration (§8 ↔ 10, 7).**
-The [common-circle theorem](../TDCSG/Smoothing/SigmoidPoles.lean)
+The [common-circle theorem](../../TDCSG/Smoothing/SigmoidPoles.lean)
 covers all distinct seeds on a positive left circle with irrational
 left turn, even centered antipodes. I staged a general local identity
 test and a density conjecture for arbitrary distinct tuples, with
@@ -9090,7 +9090,7 @@ of the local identity test requires no analyticity of the left
 profile. It combines with the preceding irrational-access test.
 
 1. If a chosen noncentral point has irrational left turn,
-   [the angular curve](../TDCSG/Smoothing/TupleTorusMotion.lean)
+   [the angular curve](../../TDCSG/Smoothing/TupleTorusMotion.lean)
    gives displacements by speeds $v_i$, with the chosen speed
    one. Equal radii have equal speeds. Omit fixed coordinates.
    A local affine relation among right logistic readings after
@@ -9117,10 +9117,10 @@ profile. It combines with the preceding irrational-access test.
    after excluding finitely many more exceptional choices of $t_0$.
    Thus $a_i e^{-A}=a_j e^A$ too. A tie survives only at $A=0$
    and $a_i=a_j$. Remove the constant contribution and repeat.
-3. Apply [displace_of_local](../TDCSG/Smoothing/SigmoidPolesMotion.lean)
+3. Apply [displace_of_local](../../TDCSG/Smoothing/SigmoidPolesMotion.lean)
    at a vertical position of the chosen point. This gives an
    individual right rotation, or the opposite rotations in the
-   centered antipodal case. Use the [pair release](../TDCSG/Smoothing/SigmoidPolesPair.lean)
+   centered antipodal case. Use the [pair release](../../TDCSG/Smoothing/SigmoidPolesPair.lean)
    and then perturb that point alone around the right circle.
    Its varying radius gives independent left rotations, and
    vice versa. From a whole circle propagate to the plane with
@@ -9171,14 +9171,14 @@ physical seed is isolated in $K_r$.
    $v$, translation by $v$ takes the entire physical component
    into its own closure. Boundedness forces $v=0$ by iteration.
    This proves the simultaneous strict perturbation criterion.
-3. Pick one [finite test](../TDCSG/Walls/CutDescent.lean) for
+3. Pick one [finite test](../../TDCSG/Walls/CutDescent.lean) for
    each of the finitely many contacts and collect its pulled-back
    centres, subtracting $2P(a)$ to express every test at the
    same base point. If their common enclosing radius could be
    smaller, interpolate towards a better centre and make all
    contacts strict. Thus failure makes the base a minimum
    enclosing centre of a finite set over the cyclotomic field.
-   Apply [the contact theorem](../TDCSG/CriticalRadius/ThresholdContacts.lean)
+   Apply [the contact theorem](../../TDCSG/CriticalRadius/ThresholdContacts.lean)
    and the squared distance formula. In particular any seed
    outside that countable field has repetitive charts.
 4. Given $R\le r<s$, the strict set at $s$ contains two points
@@ -9194,7 +9194,7 @@ physical seed is isolated in $K_r$.
    Test whether pairs realize **every** exceptional radius or
    whether some genuinely require three contacts.
 
-**Mixed-order chord, Lean.** See [the finite menu theorem](proofs/critical-mixed-chord.md).
+**Mixed-order chord, Lean.** See [the finite menu theorem](../proofs/critical-mixed-chord.md).
 The record $c+\{x+ia\}h$ may use a different active signed word
 from a fixed finite set at each visit. The proof discards wrong affine
 actions on a dense tail, transfers each spelling to the common order
@@ -9215,7 +9215,7 @@ against a certified upper bound for the first radius.
 
 ### Can every decoder share the same sharp leading error? (§4 ↔ 5)
 
-**Proved for two adjustable modes.** See [ModeControl](proofs/physics-mode-control.md).
+**Proved for two adjustable modes.** See [ModeControl](../proofs/physics-mode-control.md).
 The unique optimizer in absolute values exists, is computable by a
 contracting iteration, and beats the one-mode minimum by between
 $q^2/1000$ and $23q^2/100$. For route probabilities $p_i$, overlap
@@ -9291,10 +9291,10 @@ whether the spare-row mechanism realizes the sharp quartic term.
 
 ### How many sites certify failure? (§1 ↔ 2, 3, 5)
 
-**Proved consequences.** [Five charts](proofs/walls-star-model.md)
+**Proved consequences.** [Five charts](../proofs/walls-star-model.md)
 have the exact repetition dichotomy including absences. The strict
 component omits only finitely many sites. The
-[exceptional spectrum](proofs/walls-star-exception.md) above $R$
+[exceptional spectrum](../proofs/walls-star-exception.md) above $R$
 is exactly the set of minima of finite nonempty weight-zero patterns.
 Exceptionality forces $x,r^2\in\mathbb Q(\zeta_5)$. The set of
 exceptional pairs $(r,x)$ is countable. Even just the two-site
@@ -9488,14 +9488,14 @@ Keep this metric separate from infidelity after optimal recovery.
 Test sharp constants, exact prescribed erasures, and extension to
 the smaller radii where additional arcs can coincide.
 
-**Review and synthesis status.** The [spin composition criterion](proofs/physics-spin-section.md)
+**Review and synthesis status.** The [spin composition criterion](../proofs/physics-spin-section.md)
 covers a tree of at least two spanning cycles with additional turns.
 An odd cycle or odd register size suffices and is necessary.
-The [independent review](proofs/referee-report-route-spectrum.md)
+The [independent review](../proofs/referee-report-route-spectrum.md)
 rebuilt the 26 modules and exercised both types of register.
 The nine-site hinge requires ten routes of eleven signed blocks
 to cover all 256 lifts. The positional minimum in individual turns
-is twelve. The [second search](../scripts/RouteReview.lean) found
+is twelve. The [second search](../../scripts/reviews/RouteReview.lean) found
 45 normalized shortest spellings. Of them 25 take one distinct
 nonjoint right input to the joint and 20 take two, with all ten
 pairs represented. For general even $m$ the written lower and upper
@@ -9506,10 +9506,10 @@ but the physical construction pairs swaps. Formalize the signed
 totals, position action and joint passages of the six-column scheme.
 
 **A radius can be visible while an exception is invisible.** At
-$r=(18+\varphi)/4$ the [unique triangle](proofs/walls-star-triangle.md)
+$r=(18+\varphi)/4$ the [unique triangle](../proofs/walls-star-triangle.md)
 occurs only at its original translation although every occupied pair
 recurs with bounded gaps. Its squared radius is not an algebraic
-integer. [StarMeter](../TDCSG/Walls/StarMeter.lean) recovers the
+integer. [StarMeter](../../TDCSG/Walls/StarMeter.lean) recovers the
 radius including at criticality. A record between the persistent
 and full squared distance sets suffices. At this radius every
 infinite chart has the same distance set. At four, squared length
@@ -9517,7 +9517,7 @@ infinite chart has the same distance set. At four, squared length
 For two nonempty crops of radius $N\ge1$ compatible with one
 observation up to squared-distance Hausdorff error $\epsilon$,
 $2\epsilon(1+\max(r,s))^2<5$ implies $|r-s|\le C/N$.
-The [point noise control](../scripts/StarMeter.lean) gives
+The [point noise control](../../scripts/walls/StarMeter.lean) gives
 $\epsilon=8N\eta+4\eta^2$ for two-way matching within $\eta$.
 The theorem is an existence bound with a fixed ruler. Seek a
 numerical constant, a matching lower bound, and better tolerance
@@ -9576,7 +9576,7 @@ a coset distinct rows have different physical offsets. After aligning
 the labels, extend the coefficients by zero to a summable
 $c:\mathbb C\to\mathbb C$. The vanishing test is
 $\sum_x c(x)\mathbf 1_{K_r}(2P(a)-x)=0$ at every weight-zero label.
-* Use [finite min–max](../TDCSG/Walls/CutDescent.lean) with a cutoff
+* Use [finite min–max](../../TDCSG/Walls/CutDescent.lean) with a cutoff
 strictly between $R$ and $r$. Membership is a positive Boolean
 combination of finitely many radius-$r$ disk tests. At a point on
 only one distinct circle, the test is locally constant or agrees with
@@ -9719,7 +9719,7 @@ would be a different test from the occupation bit alone.
 
 ### Transfer tests after the fivefold inverse
 
-Read the [synthesis](proofs/inverse-synthesis.md). The verified controls
+Read the [synthesis](../proofs/inverse-synthesis.md). The verified controls
 separate radius identification from repetition even with all directed
 differences. In the table each last column is a research question.
 
@@ -9776,7 +9776,7 @@ internal distance record, with the error budget for each candidate
 included in `Fits`. The resulting bound is the minimum of the two
 individual bounds. The second observation of width still does not
 determine the three-site data, as `jointTie` shows for an existential
-triple. The [directed test](../scripts/StarInverseReview.lean) names
+triple. The [directed test](../../scripts/reviews/StarInverseReview.lean) names
 the particular triangle.
 
 <details>
@@ -10390,12 +10390,12 @@ Prove the required statement directly before any use.
 
 ### Cycle 19 results and checks
 
-Start at [the reviewed separation synthesis](proofs/separation-synthesis.md)
+Start at [the reviewed separation synthesis](../proofs/separation-synthesis.md)
 on `codex/holonomy` at `e2e2ed0`. Compare predictions from the exact
 classification with quantitative costs of distinguishing almost equal
 data. Check the [active questions](research-agents.md) and the
-[role ledger](agent-ledger.md). See the [resolution synthesis](proofs/resolution-synthesis.md)
-for the cross-track theorems and comparisons. The [direct script](../scripts/Resolution.lean)
+[role ledger](agent-ledger.md). See the [resolution synthesis](../proofs/resolution-synthesis.md)
+for the cross-track theorems and comparisons. The [direct script](../../scripts/continuation/Resolution.lean)
 has eleven checked results including cofinite anchors, an attained
 strict improvement in the error bound and an unbounded equal-degree
 family. All eleven passed kernel replay.
@@ -10449,7 +10449,7 @@ There is no such identification here. Prove the arithmetic lemma
 independently before applying it to any disk datum.
 
 **10 ↔ 9, 7. Rigidity near the first tie.** Write $t$ for the
-infimum of principal ties. The [family theorem](../TDCSG/Continuation/ResolutionFamilies.lean)
+infimum of principal ties. The [family theorem](../../TDCSG/Continuation/ResolutionFamilies.lean)
 proves the following equivalence for any family $P(N,M)$ of
 positive levels.
 
@@ -10475,7 +10475,7 @@ tie of a qualifying pair must be near the threshold.
 pairs of orders greater than one with prescribed residue counts $d,e$
 respectively. Require the golden two-contact test only at $N$, any
 positive rational degree ratio and also $k$ ties above any fixed
-$a\in(t,1)$. [The criterion](../TDCSG/Continuation/Resolution.lean) holds exactly for
+$a\in(t,1)$. [The criterion](../../TDCSG/Continuation/Resolution.lean) holds exactly for
 $d$ odd and $e$ a power of two including one. The index five forces
 the orientation for $B\ge5$. Residue counts divide the levels.
 To realize the predicates take the odd level divisible by $d$ and
@@ -10489,7 +10489,7 @@ passed replay. A tie up to $19/25$ and less than $t^B/9$ above
 $t$ forces agreement through $B$.
 
 **10 ↔ 3, 7. Why the smallest near-threshold examples can be huge.**
-[Exact minima](proofs/continuation-price-floor.md) below $u=0.758652$,
+[Exact minima](../proofs/continuation-price-floor.md) below $u=0.758652$,
 with $l=0.758651$, use $D(x)=x/(1-x^2)-F(x)$ and the dyadic sum $F$.
 The six-term enclosure proves $u^{53}/(1-u)<D(u)<l^{47}$. The first
 inequality gives a tie at the odd prime product through 52 against
@@ -10500,9 +10500,9 @@ $\varphi(L)=85287729364992000$. Nine library roots and three
 examples passed kernel replay, including a smaller pair whose
 tie is in $(u,19/25)$.
 
-**General price of proximity.** The [arithmetic review](proofs/referee-report-resolution.md)
+**General price of proximity.** The [arithmetic review](../proofs/referee-report-resolution.md)
 certifies $0.7586512733<t<0.7586512734$. Its
-[replacement theorem](../scripts/ResolutionReview.lean) sends each
+[replacement theorem](../../scripts/reviews/ResolutionReview.lean) sends each
 odd–even tie at $x\le19/25$ to a tie at $(L_s,2)$ no later than $x$,
 earlier for changed odd support. Here $L_s$ is the product of the first
 $s$ odd primes and $s$ counts the distinct prime divisors of the odd
@@ -10520,7 +10520,7 @@ grow like $\log(1/\epsilon)/|\log t|$ by the prime number theorem
 and geometric tails. This last asymptotic is conjectural here.
 Try Chebyshev bounds without the prime number theorem as a first test.
 
-**One scalar from every small graph (§3).** [SingleRepeat](proofs/physics-single-repeat.md)
+**One scalar from every small graph (§3).** [SingleRepeat](../proofs/physics-single-repeat.md)
 shows that no graph with at most seventeen entries improves on one
 column repeat at zero total, even if full states must be distinct.
 Prime exponents of the product and the norm distinguish classes of
@@ -10531,16 +10531,16 @@ whether the split fibre has any point beyond the repeated-weight
 triple. A certified second triple would force eighteen entries.
 
 **Sharp threshold for different principal rows (§10).**
-[PrincipalFloor](proofs/holonomy-principal-floor.md) proves the
+[PrincipalFloor](../proofs/holonomy-principal-floor.md) proves the
 unattained infimum and identifies every tie at and below the
 threshold as equality of prime supports. The 38 library roots and
 five example roots passed the Lean kernel replay. Compare
-[the bound on ties at bounded degree](../scripts/DegreeBoundReview.lean)
+[the bound on ties at bounded degree](../../scripts/reviews/DegreeBoundReview.lean)
 with the staged sharp level test above. None of these statements
 identify a critical radius.
 
 **A cheaper encoder at nonzero marker error (§§5, 4).** On the reflected
-27 rows, [the quadratic bounds](proofs/physics-marker-rate.md)
+27 rows, [the quadratic bounds](../proofs/physics-marker-rate.md)
 and the exact price $9q/50$ for guessing first with the explicit
 ten-column encoder passed replay. Here $q$ is guess error. The
 example with marker inner product $3i/5$ and equal probabilities
@@ -10559,7 +10559,7 @@ has $q=1/10$ for the rotated measurement. Try these two new tests.
   need the reduction from the actual decoder and an attaining
   marker measurement in general. Reflect in the bisector of the
   normalized $x+y$ and $x-y$ when neither vanishes.
-* [Changing the encoder](proofs/physics-marker-tilt.md) is proved
+* [Changing the encoder](../proofs/physics-marker-tilt.md) is proved
   on this channel. Keeping the same test, the best change to the
   antisymmetric mode alone costs $9(1-\sqrt{1-2q+2q^2})/50$, strictly
   below $9q/50$ for positive $q$. The symmetric update gives a second
@@ -10568,7 +10568,7 @@ has $q=1/10$ for the rotated measurement. Try these two new tests.
   admit a unique optimum, up to phases at the endpoints. Compare the
   leading coefficient with the joint-decoder problem above.
 
-**Two squares (§6 ↔ 8, 7).** [The full lift classification](proofs/smoothing-square-extension.md)
+**Two squares (§6 ↔ 8, 7).** [The full lift classification](../proofs/smoothing-square-extension.md)
 passed kernel replay for 26 library roots. The smooth phase
 classification and fibre count also passed the script replay.
 The direct enumeration from positive letters agrees on all 122,880
@@ -10577,14 +10577,14 @@ $(0,1,7,0,0,4)$ and $(2,5,3,2,4,4)$ of orders four and eight.
 Changing the last four to zero in the first vector preserves parity
 but violates the total, so the vector becomes unreachable. Try the
 written splitting test for a tree of single-site joins. The
-[script](../scripts/SquareExtension.lean) also proves that one can
+[script](../../scripts/smoothing/SquareExtension.lean) also proves that one can
 choose compatible representatives after keeping only the squares
 of the phases. The counts in that quotient remain written.
 
 **From one turn vector to all simultaneous positions (§8 ↔ 7).**
-The [written tuple proof](proofs/smoothing-tuples.md) uses a
+The [written tuple proof](../proofs/smoothing-tuples.md) uses a
 [torus approximation theorem](https://encyclopediaofmath.org/wiki/Kronecker_theorem).
-Both steps are [proved in Lean](proofs/smoothing-tuple-torus.md).
+Both steps are [proved in Lean](../proofs/smoothing-tuple-torus.md).
 First, a target $t$ is
 in the closure of the forward multiples of $a$ iff every integer
 Fourier character equal to one on $a$ is one on $t$. Use
@@ -10604,7 +10604,7 @@ distinct tuples. The same proof gives angular curves with prescribed
 fixed coordinates and inverse invariance of closed sets. Next, use
 those curves and the open projection argument to escape a countable
 set of resonances. Four script and fourteen public roots replayed.
-[The independent check](proofs/referee-report-crossings.md) proves
+[The independent check](../proofs/referee-report-crossings.md) proves
 that the seeds $-1,\sqrt2$ at centres $0,1$ with profiles $r,\sqrt2r$
 have dense common forward orbit despite relations for both initial
 turn vectors. Seek a bounded sigmoid pair by prescribing a rational
@@ -10632,12 +10632,12 @@ component.
 **How to identify the placement infimum (§9 ↔ 1, 2).**
 For every admissible pair with $\varphi(\operatorname{lcm}(m,n))=4$
 and each irrational field slope $0<a<1$, the placement infimum
-is the first infinite radius. See [the quartic proof](proofs/critical-quartic-tracks.md).
+is the first infinite radius. See [the quartic proof](../proofs/critical-quartic-tracks.md).
 The ideas below explain the construction and its obstruction at
 order seven. A different argument is needed for two return words
 at the endpoint itself.
 
-* At five [the small translation theorem](../TDCSG/Physics/SingleSeedPenrose.lean)
+* At five [the small translation theorem](../../TDCSG/Physics/SingleSeedPenrose.lean)
   should give this directly. Write $a=P/Q$ in the fraction field.
   Deflate all of $P,Q,P-Q$ together by the same chord scale. Their
   multiples needed for one segment of return sites stay in a fixed
@@ -10675,7 +10675,7 @@ at the endpoint itself.
   denominators. A full line over the real cubic field also suffices.
   Rank three or four without such a line needs a sharper argument.
   For the equal quartic orders one can start with the existing
-  [infinite chord](../TDCSG/CriticalRadius/QuarticReturns.lean) to
+  [infinite chord](../../TDCSG/CriticalRadius/QuarticReturns.lean) to
   force collinearity, avoiding the planar rank alternative. This
   route uses general field dimension in place of a search for a
   short return menu.
@@ -10715,8 +10715,8 @@ vertical coordinates. On the next edge the reverse comparison
 holds. Multiplying all four strict inequalities in a circulating
 square gives $P<P$ after reordering the factors. Two orthogonal
 unit segments bisecting one another realize equality. Both the
-[upper bound](proofs/walls-cut-descent.md) and the
-[equality control](../scripts/CrossingsReview.lean) are in Lean.
+[upper bound](../proofs/walls-cut-descent.md) and the
+[equality control](../../scripts/reviews/CrossingsReview.lean) are in Lean.
 
 **A finite description of infinite seeds (§2 ↔ 1, 9).** I
 typechecked a stronger consequence of the proposed uniform bound
@@ -10731,10 +10731,10 @@ If every finite orbit there has at most $N$ points, use $k=5N$.
 An orbit is infinite iff at least $k+1$ distinct affine frames
 are reachable. Each image of the seed supports at most five frames,
 by remembering the linear part. This avoids collisions at exceptional
-seeds. [ProjectionHeight.short_support](../TDCSG/CriticalRadius/ProjectionHeightPaths.lean)
+seeds. [ProjectionHeight.short_support](../../TDCSG/CriticalRadius/ProjectionHeightPaths.lean)
 gives a set of at most $k$ pulled-back tests of size at most $2k-1$
 in every embedding retaining $k+1$ frames. Take all such supports
-in [the finite list](../TDCSG/CriticalRadius/ProjectionHeightBasic.lean).
+in [the finite list](../../TDCSG/CriticalRadius/ProjectionHeightBasic.lean).
 An empty support reaches only the identity. Hence above $t$ every
 individual threshold is a distance to one of finitely many centres,
 with the same list for all seeds. The boundary is contained in
@@ -10742,7 +10742,7 @@ a finite union of circles. For strict moves replace closed balls by
 open balls and require $r>t$. The list can depend on the cutoff $t$.
 
 **A test of Hearn's observation for every seed (§1 ↔ 2).**
-[Full crop transport](proofs/walls-penrose-transport.md) is proved
+[Full crop transport](../proofs/walls-penrose-transport.md) is proved
 exactly for $R<r$ and $T(x)\le r$. A prescribed anchor $a$ must
 lie in the orbit and have $T(a)<r$. The shared extreme corner
 of a tile through zero recovers reachability from the crop alone.
@@ -10763,7 +10763,7 @@ the endpoint. Investigate the vertex-only criterion at
 $R$ and whether edge-restricted words separate competing crops.
 
 **A common set of limit points (§2 ↔ 1, 5, 9).**
-[The fivefold limit theorem](../TDCSG/Walls/CutDescentLimits.lean)
+[The fivefold limit theorem](../../TDCSG/Walls/CutDescentLimits.lean)
 shows for each $r>R$ and every infinite closed orbit $O$ that
 $$
 O' = \{T\le r\}'=\overline{\{T<r\}} .
@@ -10771,7 +10771,7 @@ $$
 One strict orbit accounts for all but finitely many points of $O$.
 One finite family of tests serves strict and closed infinitude for
 every $r\ge t>R$. Each test can witness at most one local minimum
-by strictness on open segments. [The downstream checks](../scripts/CrossingsReview.lean)
+by strictness on open segments. [The downstream checks](../../scripts/reviews/CrossingsReview.lean)
 identify local minima with isolated seeds of their own sublevel
 and give density in the whole sublevel outside finitely many radii
 per cutoff. The five library roots passed kernel replay. Seek actual
@@ -10794,7 +10794,7 @@ arbitrarily short *generating* sets valid on a common ball and
 invoke the rounding proof to control the prefixes.
 
 Let $W$ be the rational span of those $h$. By
-[span_gap](../TDCSG/CriticalRadius/FrameRateSeparation.lean)
+[span_gap](../../TDCSG/CriticalRadius/FrameRateSeparation.lean)
 either $\dim W\ge3$ or $W$ has dimension two and lies on
 one real line. In the first case $W$ and $aW$ have nonzero
 intersection inside $V$ unless $\dim V=6$, when $V=K$.
@@ -10804,7 +10804,7 @@ three. Thus in both cases $x,ax,a^2x\in V$ for some nonzero $x$.
 By the tower law $a$ generates the real cubic, proving $xF\le V$.
 In reverse, clear denominators for $x,ax,a^2x$ and use density
 of $\mathbb Z+a\mathbb Z$ as in
-[small_pair](../TDCSG/CriticalRadius/QuarticTracksRank.lean).
+[small_pair](../../TDCSG/CriticalRadius/QuarticTracksRank.lean).
 A rank-four space without a full line therefore obstructs each
 irrational slope even if its physical image is dense. For example
 take the span of $1,a,\zeta_N,a\zeta_N$ with $a$ integral. In each
@@ -10814,7 +10814,7 @@ $h$ into the discrete lattice generated by $1,\zeta_N$.
 **The complete orbit as a quasicrystal (§2 ↔ 1, 4, 6).**
 Typed a stronger test than extraction of a crop. It concerns
 the untruncated graph on a different plane from the physical
-endpoints. Use [exact affine attainment](../TDCSG/Walls/CutDescentAttainment.lean)
+endpoints. Use [exact affine attainment](../../TDCSG/Walls/CutDescentAttainment.lean)
 for every $r>R$ and seed $x$ of infinite orbit. Conjectured
 description of the complete physical orbit:
 $$
@@ -10829,7 +10829,7 @@ For each fixed $i$ plot the *internal* $P^*(a)$ of exactly those
 accepted labels. Test Meyer, Delone and aperiodic on this new pattern.
 The allowed physical displacements are bounded. The window includes
 an open ball since $T(0)=R$. Use
-[depth_rounding_pair](../TDCSG/Walls/DepthRounding.lean) for bounded
+[depth_rounding_pair](../../TDCSG/Walls/DepthRounding.lean) for bounded
 gaps. Projection separation in swapped coordinates gives uniform
 separation of differences. A period would move an accepted point
 arbitrarily far in the physical window as well.
@@ -10838,19 +10838,19 @@ There is a shortcut to the common limit-set claim for $O$.
 Two points of $O$ with $T<r$ are in the same strict orbit, by
 applying the affine theorem at a common smaller radius above
 both thresholds. Every infinite strict orbit is of this form.
-Use [the strict decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean)
+Use [the strict decomposition](../../TDCSG/CriticalRadius/StrictOrbit.lean)
 and its finite-complement theorem at a rim point of $O$, handling
-a rim-free orbit separately. [The cofinite strict component](../TDCSG/Walls/CutDescentLimits.lean)
+a rim-free orbit separately. [The cofinite strict component](../../TDCSG/Walls/CutDescentLimits.lean)
 is now proved. This also makes the boundary labels of
 each internal pattern finite. A further test is whether the complete
 window can be recovered from the disposition of internal differences,
 and if its correlations predict the physical disk geometry. Compare
-the separate [depth zoom calculation](proofs/walls-golden-correlation.md).
+the separate [depth zoom calculation](../proofs/walls-golden-correlation.md).
 
 **The fivefold crossing theorem (§2).** Lean checks
-[finite detection at every cutoff](../TDCSG/Walls/CutDescentBounds.lean),
-[attainment off the first radius](../TDCSG/Walls/CutDescentAttainment.lean)
-and [a finite formula for all seeds](../TDCSG/Walls/CutDescent.lean).
+[finite detection at every cutoff](../../TDCSG/Walls/CutDescentBounds.lean),
+[attainment off the first radius](../../TDCSG/Walls/CutDescentAttainment.lean)
+and [a finite formula for all seeds](../../TDCSG/Walls/CutDescent.lean).
 $T(x)$ is the infimum of the maximum of word cost and $R$ plus
 distance of the endpoint to zero. When $T(x)>R$ a minimizing word
 exists with endpoint arbitrarily close to zero. At $R$ this formula
@@ -10879,12 +10879,12 @@ At $b=c=d$ the optimal pair has $v=(1-2q)u$, $u>0$. Even this
 is strictly improvable when $0<q<1$. Keep $u,v$ fixed and take
 $(b,c)$ proportional to $(8d+u,8d+(1-2q)v)$. The two entries
 differ by $4q(1-q)u>0$ so normalization gives a strictly larger
-objective. The [full 27-row calculation](proofs/physics-marker-tilt.md)
+objective. The [full 27-row calculation](../proofs/physics-marker-tilt.md)
 has passed kernel replay. See the residual bound below for a proposed
 certificate across both modes.
 
 **The placement infimum in degree four (§9).** The
-[Lean results](proofs/critical-quartic-tracks.md) include all
+[Lean results](../proofs/critical-quartic-tracks.md) include all
 admissible pairs with lcm $5,8,10,12$. For every irrational
 field slope in $(0,1)$ the placement infimum equals the first
 infinite radius. The words work uniformly in phase at every
@@ -10892,7 +10892,7 @@ higher radius about each infinite seed for the smaller radius.
 The rounding argument bounds the excursion by the displacement
 length plus the *sum* of the lengths of a basis of shifts.
 All 24 public roots and nine downstream examples replayed.
-The [rank-five and real-line tests](../TDCSG/CriticalRadius/QuarticTracks.lean)
+The [rank-five and real-line tests](../../TDCSG/CriticalRadius/QuarticTracks.lean)
 remain hypotheses at seven. Test the cubic converse above.
 For any finite alphabet of field coefficients at quartic orders,
 clear all denominators together to try many translation rules
@@ -10901,7 +10901,7 @@ and the prefix proof should handle bounded sums along arbitrary
 symbolic sequences, including a hierarchy of substitutions.
 
 **A candidate solution of the endpoint problem at ten (§2 ↔ 1, 9).**
-At $U=\sqrt{34-14\sqrt5}$ the [axial witness](proofs/walls-cut-descent-ten.md)
+At $U=\sqrt{34-14\sqrt5}$ the [axial witness](../proofs/walls-cut-descent-ten.md)
 requires exactly 52 sites from $\sqrt5-2$ and has no reverse fence.
 All three results and both downstream tests passed kernel replay.
 The following is a proposed route to the upper bound. I staged the
@@ -10909,7 +10909,7 @@ six targets using the actual strict orbit, active core, strict domain
 and Certified. The rotation identity in step 2 is proved in scratch.
 
 1. Let $F=\sqrt{4-\phi}$, $\eta=e^{\pi i/5}$, $D=\zeta^2=\eta^4$.
-   The [tenfold chord](../TDCSG/CriticalRadius/Ten.lean) has interval
+   The [tenfold chord](../../TDCSG/CriticalRadius/Ten.lean) has interval
    $(-\sqrt5,\sqrt5)$ along $D$, with increments $2(\phi-1),-2\phi$.
    They form a basis of $2\mathbb Z[\phi]$ and differ by the length
    of the interval. Every pair of interior parameters differing by
@@ -10932,7 +10932,7 @@ and Certified. The rotation identity in step 2 is proved in scratch.
    at most nine times, then correct the small translation error
    from step 1. This tests the **whole affine germ** near zero.
 3. For any infinite strict component at $U$, use the
-   [sector triangles](../TDCSG/Supercritical/TenCover.lean) to
+   [sector triangles](../../TDCSG/Supercritical/TenCover.lean) to
    reach within $19/200$ of the critical chord or its conjugate.
    Use strict moves. Since $F+19/200<U$, this gives zero in
    the strict closure by following along the chord to near its
@@ -10968,12 +10968,12 @@ satisfy $\max(t,C(g,x))=\max(t,M)$. If $r\ge t$ and $g$ is active,
 either both endpoints have infinite orbit or the component is finite
 of size at most a uniform $N$. In the latter case at most $5N$ affine
 frames occur, so a simple path to $g$ takes fewer than $5N$ letters.
-Use [exists_short_frame_paths](../TDCSG/CriticalRadius/DepthHeightSupport.lean)
+Use [exists_short_frame_paths](../../TDCSG/CriticalRadius/DepthHeightSupport.lean)
 with $m+1$ the *full* count of reachable frames. The whole family
 returned must then exhaust the component, giving short support even
 for the prescribed map. Take $G$ to be all those short maps. Conversely
 if both endpoints have infinite orbit, the map is active by the
-[cut theorem](../TDCSG/Walls/CutDescentAttainment.lean). This predicts
+[cut theorem](../../TDCSG/Walls/CutDescentAttainment.lean). This predicts
 a finite matching rule for each clipped continuation radius, with
 uniformly many extra tests independent of $g$. For the price of an
 endpoint without prescribing its frame, test the corresponding
@@ -10981,7 +10981,7 @@ statement using the forward word ball of size parameter $N$.
 Keep the assumption of unrestricted affine relatedness.
 
 **A common word on a whole lens (§1 ↔ 2, 8, 10).** The
-[midpoint argument](proofs/walls-midpoint-lens.md) proves full
+[midpoint argument](../proofs/walls-midpoint-lens.md) proves full
 attainment. All eight public roots and three examples passed kernel
 replay. For critical seeds $x,y$, a represented $g$ with $g(x)\ne y$
 always has one word at $R+\rho$ throughout the closed lens of
@@ -10999,7 +10999,7 @@ points to rule that out.
 
 **A computable certificate for the two-mode optimum (§4 ↔ 5, 10).**
 The optimum, uniqueness and error bound are staged as Lean types
-on [MarkerTilt.rating](../TDCSG/Physics/MarkerTilt.lean). This is
+on [MarkerTilt.rating](../../TDCSG/Physics/MarkerTilt.lean). This is
 a written argument within the two-mode family only.
 
 Put $k=8/\sqrt2$, $s=1-2q$, $x=(u,v)$, $y=(b,c)$, both of norm
@@ -11039,7 +11039,7 @@ $$
 $$
 Indeed $T\le r$ on $\overline A$, by continuity. The open thickening
 has $T<s$ by the unit Lipschitz bound. Take closures and apply
-[common_limits](../TDCSG/Walls/CutDescentLimits.lean) to $B$.
+[common_limits](../../TDCSG/Walls/CutDescentLimits.lean) to $B$.
 Test these consequences.
 
 * The diameter increases by at least $2(s-r)$ by extending a
@@ -11076,7 +11076,7 @@ Test these consequences.
 **A modular test for the repeated weights (§3 ↔ 9, 10).** New
 Lean types and a finite check for the proposed $K=-192$ test.
 Write $P=ab(a+b)$, $Q=a^2+ab+b^2$ in the positive primitive
-presentation of [SingleRepeat](../TDCSG/Physics/SingleRepeatArithmetic.lean).
+presentation of [SingleRepeat](../../TDCSG/Physics/SingleRepeatArithmetic.lean).
 The following reduction is a written argument. A collision after
 rational rescaling with $(1,1)$ requires $P^5 Q=96u^{17}$ for a
 nonzero rational $u$. Since $\gcd(P,Q)=1$, $Q$ is odd and
@@ -11121,7 +11121,7 @@ where $X=-Y$ and $Z=0$.
 **Cross-check after the lens, accumulation and arithmetic results.**
 Use the following tests to separate a property of the observer from
 a property of the motion. Current proofs and estimates are in the
-[comparison paper](proofs/resolution-synthesis.md).
+[comparison paper](../proofs/resolution-synthesis.md).
 
 | Track | Incoming result | Consequence to test elsewhere | Obstacle and next test |
 |---|---|---|---|
@@ -11137,21 +11137,21 @@ a property of the motion. Current proofs and estimates are in the
 | 10 | Two-contact data from §9 force the orientation of the prime pattern. | Recover which multiplicities in §3 are compatible with a near tie. | A real tie need not be stably detectable. Test the finite-polynomial approach to the Mahler input and growth of the required precision. |
 
 **Spin, clocks and the cost of a common word (§6 ↔ §7).** The
-[review](proofs/referee-report-spin-words.md) checks `card_action`
+[review](../proofs/referee-report-spin-words.md) checks `card_action`
 (122,880 distinct actual actions on the tuned square profile for
 each pair of orientations) and `mask_gap` (61 masks missing at
 the minimum number of individual turns). Two executable searches in
-[SpinWordsReview](../scripts/SpinWordsReview.lean) find 3, 22, 32 and
+[SpinWordsReview](../../scripts/reviews/SpinWordsReview.lean) find 3, 22, 32 and
 7 first hits at 8, 10, 12 and 14 turns for the three-cycle. All 32
 permutations with full shortest coverage that require multiple
 families need three. Compare two-site gluing with the same search
-on longer cycles. [The two plates](../scripts/ResolutionPlate.lean)
+on longer cycles. [The two plates](../../scripts/plates/ResolutionPlate.lean)
 check the margin for the ten fivefold shifts and the near-tie price
 at the odd prime product through 47. Use the actual registered lens
 in boundary comparisons.
 
-**Integration evidence.** The [library manifest](proofs/resolution-synthesis-roots.txt)
-covers 351 public results across 62 new modules. The [script manifest](proofs/resolution-synthesis-scripts.txt)
+**Integration evidence.** The [library manifest](../proofs/resolution-synthesis-roots.txt)
+covers 351 public results across 62 new modules. The [script manifest](../proofs/resolution-synthesis-scripts.txt)
 adds 151 named proofs in 19 modules. Kernel replay retained every
 listed proof. The axiom inventories contain only `propext`,
 `Classical.choice` and `Quot.sound`. The 20 scripts, both plate
@@ -11159,29 +11159,29 @@ reproductions, 4,654 engine checks and 16 animations passed.
 The aggregate build surfaced 20 unused-tactic warnings in the unchanged
 critical-radius files for eight and twelve. All figures and computational
 counts are controls. For the limits of formal certification see the
-[arithmetic](proofs/referee-report-resolution.md),
-[spin](proofs/referee-report-spin-words.md),
-[code and graph](proofs/referee-report-modes.md),
-[crossing](proofs/referee-report-crossings.md) and
-[lens](proofs/referee-report-lenses.md) reviews.
+[arithmetic](../proofs/referee-report-resolution.md),
+[spin](../proofs/referee-report-spin-words.md),
+[code and graph](../proofs/referee-report-modes.md),
+[crossing](../proofs/referee-report-crossings.md) and
+[lens](../proofs/referee-report-lenses.md) reviews.
 
-The [integrated review](proofs/referee-report-resolution-synthesis.md) verifies
+The [integrated review](../proofs/referee-report-resolution-synthesis.md) verifies
 all ten directions, both figures and all 502 named proofs at this
 checkpoint. Published `3811f92` to `codex/holonomy`. The independent
 sample of twelve fresh examples and eight library roots passed replay.
 
 ### Cycle 18 results and checks
 
-Start at [the reviewed disk-record synthesis](proofs/opening-synthesis.md)
+Start at [the reviewed disk-record synthesis](../proofs/opening-synthesis.md)
 on `codex/holonomy` at `d051fe7`. Keep exact identification, the
 amount of data needed to distinguish two cases and the cost of a
 uniform decoder separate. Check the [active questions](research-agents.md)
 and [role ledger](agent-ledger.md).
 
-**Cycle 18 synthesis.** [Which disk records separate two explanations?](proofs/separation-synthesis.md)
-connects the following results. The [independent checks](proofs/referee-report-separation-synthesis.md)
+**Cycle 18 synthesis.** [Which disk records separate two explanations?](../proofs/separation-synthesis.md)
+connects the following results. The [independent checks](../proofs/referee-report-separation-synthesis.md)
 distinguish 362 public Lean results, 86 named script proofs, finite
-enumerations and written arguments. The [two figures](proofs/separation-plates.md)
+enumerations and written arguments. The [two figures](../proofs/separation-plates.md)
 show the fivefold exit and two exceptional readings.
 
 | Track | What the result establishes | What to test using it |
@@ -11306,7 +11306,7 @@ purposes. The former keeps a long prefix while changing the limit at
 one. The latter approaches one fixed nonperiodic infinite row.
 
 **3 ↔ 5, 10. Recovery by exact gaps, Lean.** See
-[MixtureRecovery](proofs/physics-mixture-recovery.md). Base, column
+[MixtureRecovery](../proofs/physics-mixture-recovery.md). Base, column
 and joint readings from two known order-49 tables determine unordered
 nonzero rational weights. The repeated-edge map may be any surjection.
 The original zero-total measurements retain exactly $p^5E$, with
@@ -11317,7 +11317,7 @@ Do not use that as a proof. Compare exact task-specific calibration with
 the real ordinary reading in §10, and a single unknown table with the
 two-table difference here.
 
-**10 ↔ 9. Finite exceptions, unbounded counts.** [ExceptionalReading](proofs/holonomy-exceptional-reading.md)
+**10 ↔ 9. Finite exceptions, unbounded counts.** [ExceptionalReading](../proofs/holonomy-exceptional-reading.md)
 gives the $N+M$ bound and `unbounded_prescribed`. The latter allows
 separate prescribed levels and a bound on unchanged divisibility
 and coprimality tests. The weights are existential. In a downstream
@@ -11331,16 +11331,16 @@ Ask whether local Taylor derivatives at an exceptional weight
 recover the row within a degree bound, and how stable that recovery
 is under perturbation of real observations.
 
-**5 ↔ 4, 3. Exact recovery with a route marker.** [Orbit counts](proofs/physics-orbit-attainment.md)
+**5 ↔ 4, 3. Exact recovery with a route marker.** [Orbit counts](../proofs/physics-orbit-attainment.md)
 give the maximum for aligned reflection with injective receiver packing
 on one route, two normalized nonzero amplitudes and nonempty finite
 input. A nonzero inner product between normalized pure route markers
 cancels in the cross Gram equation, even at complex phase. The exact
 answer remains unchanged. At zero overlap the two-row example jumps
-from one to two. [The 27-row Lean test](../scripts/OrbitFlagsReview.lean)
+from one to two. [The 27-row Lean test](../../scripts/reviews/OrbitFlagsReview.lean)
 jumps from nine to ten with two basis markers. A written proof replaces
 diagonal orbit counts with diagonal row counts for any orthonormal
-pair on an aligned table. The [rate proof](proofs/referee-report-cost-flags.md#error-at-dimension-ten)
+pair on an aligned table. The [rate proof](../proofs/referee-report-cost-flags.md#error-at-dimension-ten)
 is written. With $h$ the absolute inner product and $p_*$ the smaller
 route probability, the best error at dimension ten lies between
 $p_* h^2/64000$ and $p_* h^2$ for isometries on the 27 rows.
@@ -11363,10 +11363,10 @@ Hence the expression in parentheses decreases strictly through $19/25$.
 This avoids grouping powers of two with their odd neighbours.
 No differentiation of a series is necessary.
 
-**6 ↔ 8, 7. Two joints and a smooth square.** [Hinge frames](proofs/physics-hinge-frames.md)
+**6 ↔ 8, 7. Two joints and a smooth square.** [Hinge frames](../proofs/physics-hinge-frames.md)
 give the exact fibre over each permutation and a contrasting two-joint
 example with squared phase $-1$ everywhere on a return. The double
-quarter-turn chart is the [adjacent square](proofs/smoothing-square-lift.md)
+quarter-turn chart is the [adjacent square](../proofs/smoothing-square-lift.md)
 under $z\mapsto(1+\bar z)/2$ with the same labels. Conjugate the
 moving phase. Compare the two signed word conventions. The smooth
 pair loops and the written count $120\cdot1024$ already apply in that
@@ -11426,7 +11426,7 @@ irrationals. Here the *common* level varies with the interval.
    realize $c^q<1-\Re\chi(2)<2c^q$. The order of two at $d^s$
    goes to infinity because $d^s\mid 2^k-1$ implies $2^k\ge d^s+1$.
    Every root of that order occurs by the fibre count in
-   [StrideMellinLocal](../TDCSG/Continuation/StrideMellinLocal.lean).
+   [StrideMellinLocal](../../TDCSG/Continuation/StrideMellinLocal.lean).
    Approximate an interior point of the desired cosine interval by
    rounding its angle on a uniform grid. The same argument works
    at any fixed odd base $d>1$. The case $d=1$ fails.
@@ -11495,10 +11495,10 @@ finite collection of disjoint open intervals, far stronger than density.
   the very large sufficient bound, and test the corresponding result
   for Mellin weights on a real half-line of absolute convergence.
 
-**7 ↔ 6, 4. Full costs on the six-site clock.** [The census](../TDCSG/Physics/LiftCostCensus.lean)
+**7 ↔ 6, 4. Full costs on the six-site clock.** [The census](../../TDCSG/Physics/LiftCostCensus.lean)
 resolves both metrics. Distinct site images at labels 0,1,2 give
 the 120 possibilities. Five signs give 32 lifts. The six cases with
-24 cheapest lifts each are [two affine families](../TDCSG/Physics/LiftCostOverlap.lean)
+24 cheapest lifts each are [two affine families](../../TDCSG/Physics/LiftCostOverlap.lean)
 of sixteen intersecting on eight. The 24 cases with all lifts at
 the minimum have a single spanning word. Compare the resource cost
 of changing an observation under one word, or changing the word
@@ -11509,10 +11509,10 @@ The unique 14-turn lift negates exactly the two parking sites on
 the identity, also at block cost twelve.
 
 **2 ↔ 1, 9. A reduction to one descending step.** Lean now proves
-[the zero-approach criterion](../TDCSG/Walls/FiniteCutZero.lean)
-and the [sharp budget eight](../TDCSG/Walls/FiniteCutUpper.lean).
+[the zero-approach criterion](../../TDCSG/Walls/FiniteCutZero.lean)
+and the [sharp budget eight](../../TDCSG/Walls/FiniteCutUpper.lean).
 For one point $x$ set $K(r,x)=\bigcap_{s>r}\overline{O_s^<(x)}$.
-[Descent](../TDCSG/Walls/GoldenDescent.lean) proves the following equivalence.
+[Descent](../../TDCSG/Walls/GoldenDescent.lean) proves the following equivalence.
 To prove `FiniteCut.Exact 5` it suffices that, for each nonzero $x$,
 $K(T(x),x)$ contains even **one point strictly nearer to zero**.
 For $r\ge T(x)$ minimize norm on $K(r,x)$ at $z$, using closedness
@@ -11526,7 +11526,7 @@ itself. It would suffice to reach a strictly nearer point by closed
 moves at $T(x)$. Descent at each larger radius with *no* uniform
 improvement needs a separate argument.
 
-[The geometric restriction](../TDCSG/Walls/GoldenDescentGeometry.lean)
+[The geometric restriction](../../TDCSG/Walls/GoldenDescentGeometry.lean)
 puts any obstruction below the necklace threshold, in the triangle
 $u,v\ge0$, $v\le(1-u)\tan(\pi/5)$ after reflections.
 $K(T(z),z)$ stays strictly farther than $T(z)-R$ from $K(R,0)$,
@@ -11538,7 +11538,7 @@ $T(x)=\inf_w\max\{\operatorname{price}_x(w),R+|w(x)|\}$ with
 $R=\sqrt{3+\varphi}$. Keep exact equality of the suprema separate
 from the existence of a finite fence at the value.
 
-**8 ↔ 2, 4. Half the word.** [Survivor languages](../TDCSG/Smoothing/DriftTwoSharp.lean)
+**8 ↔ 2, 4. Half the word.** [Survivor languages](../../TDCSG/Smoothing/DriftTwoSharp.lean)
 of the calibrated logistic pair merge two drift classes first at
 twenty deletions out of forty. Nine subsequence tests of length at
 most 21 determine the old class from the two sets of possible
@@ -11553,7 +11553,7 @@ twenty does not give a code correcting nineteen adversarial losses.
 
 **8 ↔ 7. A new observable beyond forty.** At 42 ticks, the two
 original losses can be forced into separate gaps by six requested
-hits. [Window proof](../TDCSG/Smoothing/DriftTwoWindows.lean).
+hits. [Window proof](../../TDCSG/Smoothing/DriftTwoWindows.lean).
 The emerging cut $88/1025$ is closed on its lower side. This
 distinguishes intact-word classes beyond the old comparison list.
 At length five, six and seven two losses already merge classes.
@@ -11561,8 +11561,8 @@ For a pointwise decoder, compare sets by intersections rather than
 equality, and compare two calibrated clocks with one unknown order.
 
 **9 ↔ 7, 6. Exact number of residues over an affine frame.**
-[The kernel computation](../TDCSG/CriticalRadius/SpellingReductionKernel.lean)
-and [reduction with spin](proofs/critical-spelling-reduction.md)
+[The kernel computation](../../TDCSG/CriticalRadius/SpellingReductionKernel.lean)
+and [reduction with spin](../proofs/critical-spelling-reduction.md)
 are proved in Lean.
 Let $m,n>1$, $g=\gcd(m,n)$ and $\ell=\operatorname{lcm}(m,n)$.
 The exact number of distinct left phases
@@ -11590,7 +11590,7 @@ action. Test what can be read from character rows at levels $g$ and
 $\ell$, especially seven versus 49.
 
 **9 ↔ 1, 10. Algebraicity conditional on compactness.**
-[SpellingReductionMinimum](../TDCSG/CriticalRadius/SpellingReductionMinimum.lean)
+[SpellingReductionMinimum](../../TDCSG/CriticalRadius/SpellingReductionMinimum.lean)
 proves the iff on stable feasible families. Both signed totals are
 preserved despite erasing affine loops. Checked downstream that at
 seven the required bound can instead be on just the number of
@@ -11604,10 +11604,10 @@ attained fivefold price. The resources there count reachable sites,
 not conjugates along one realizing path.
 
 **4 ↔ 5. A linear stability test.** The sharp one-perfect-cut
-[envelope](../TDCSG/Physics/QutritPerfectBound.lean) and
-[attainment](../TDCSG/Physics/QutritPerfect.lean) passed a public
+[envelope](../../TDCSG/Physics/QutritPerfectBound.lean) and
+[attainment](../../TDCSG/Physics/QutritPerfect.lean) passed a public
 import and kernel replay. Even at the computational packing the actual
-marginal can be [strictly worse](../scripts/QutritPerfect.lean) than
+marginal can be [strictly worse](../../scripts/physics/QutritPerfect.lean) than
 the unique target. Try to prove
 $x+5y\ge(1+\sqrt5)/3$ for two arbitrary targets.
 The following argument is written. The target was staged against
@@ -11615,7 +11615,7 @@ The following argument is written. The target was staged against
 
 * Project the second qubit onto the larger eigenvector of its target.
   Let $q$ be the mass thrown away on the normalized reference input.
-  By [rank_min_bound and erased_ray_le](../TDCSG/Physics/QutritGap.lean)
+  By [rank_min_bound and erased_ray_le](../../TDCSG/Physics/QutritGap.lean)
   the smaller target eigenvalue is at most $3y/4$ and $q\le5y/4$.
 * Let $F$ denote the retained slice. Its three singular values $s_i$
   are in $[0,1]$ with $\sum(1-s_i^2)=3q$. Complete its polar factor
@@ -11637,7 +11637,7 @@ The following argument is written. The target was staged against
   of the middle column between the two packings.
 
 **1 ↔ 2, 4, 5, 6. Exact common entry, unspecified adjacency.**
-[The pin theorem](../TDCSG/Walls/GoldenDescentPenrose.lean) gives
+[The pin theorem](../../TDCSG/Walls/GoldenDescentPenrose.lean) gives
 $T(y+h)=|v+h|$ as the precise first price of all corners of both
 bounded Penrose crops, at each sufficiently small golden scale.
 Entry uses the contact word to $a=\zeta^4h$. The strict orbit
@@ -11649,10 +11649,10 @@ has the same first price. Access alone loses the tiling selection.
 On the critical chord there is a different phenomenon. The seed
 threshold can equal the word infimum for approach to zero while
 no finite word attains it and zero is unreachable at every radius.
-See [the obstruction triangle](../TDCSG/Walls/GoldenDescentGeometry.lean).
+See [the obstruction triangle](../../TDCSG/Walls/GoldenDescentGeometry.lean).
 
 **Uniform entrance and the next test.** Lean proves
-[`uniform_penrose` and `uniform_cyclotomic`](../TDCSG/Continuation/SeparationSynthesisPin.lean).
+[`uniform_penrose` and `uniform_cyclotomic`](../../TDCSG/Continuation/SeparationSynthesisPin.lean).
 At each sufficiently deep scale the same corner and displacement
 words work for every $h$ at radius $12/5$ after the 103-turn entrance
 at $t$. Even unused differences between competing sites get this
@@ -11667,13 +11667,13 @@ Collapsed differences, coincident syndromes and shared phases
 must be checked separately.
 
 **6 ↔ 8, 7, 4. A written obstruction to a section of the two-square action.**
-The [independent search](proofs/referee-report-frames-cost.md)
+The [independent search](../proofs/referee-report-frames-cost.md)
 on the two squares sharing an edge reports $120\cdot1024=122880$
-signed actions. The [written count](proofs/smoothing-square-lift.md#3-what-is-forgotten-with-the-phases)
-transfers by the exact [full-fibre correspondence](../scripts/FramesCostReview.lean).
+signed actions. The [written count](../proofs/smoothing-square-lift.md#3-what-is-forgotten-with-the-phases)
+transfers by the exact [full-fibre correspondence](../../scripts/reviews/FramesCostReview.lean).
 The five-register obstruction transfers to the second spin line.
 The kernel count and a new test for a group section are staged on
-[the actual eight-tick model](../TDCSG/Smoothing/SquareLiftWords.lean).
+[the actual eight-tick model](../../TDCSG/Smoothing/SquareLiftWords.lean).
 Use $A,B$ in the positive smooth orientation, with words read in time order.
 
 * Any lift over a given permutation has identical ticks modulo two
@@ -11685,7 +11685,7 @@ Use $A,B$ in the positive smooth orientation, with words read in time order.
   every letter is a four-cycle.
 * Conversely every such residue vector with the correct total is
   attainable. Starting from one realization, adjust the first five
-  sites using the [pair loop](../TDCSG/Smoothing/SquareLiftWords.lean)
+  sites using the [pair loop](../../TDCSG/Smoothing/SquareLiftWords.lean)
   which adds two ticks at one site and subtracts two at another.
   The last coordinate follows. The kernel is therefore a product of
   five cyclic groups of order four. A short check of the positional
@@ -11706,7 +11706,7 @@ Use $A,B$ in the positive smooth orientation, with words read in time order.
   and clock distortion of the two lifts of this positional group.
 
 **10 ↔ 9, 3, 7. Equal degrees and prescribed ratios.**
-[`DegreeBalance.factors`](../TDCSG/Continuation/DegreeBalanceArithmetic.lean)
+[`DegreeBalance.factors`](../../TDCSG/Continuation/DegreeBalanceArithmetic.lean)
 uses Lean's theorem on primes in arithmetic progressions. For any
 $x,y>0$ and any $B$, one can choose $u,v>0$
 with $\gcd(uv,B!)=1$ and $x\varphi(u)=y\varphi(v)$. Here $\varphi$
@@ -11728,7 +11728,7 @@ multiplicities of the *small* primes would fail the coprimality test.
    $x=X\varphi(a)$, $y=Y\varphi(b)$ and a cutoff containing $a,b$.
    The new levels $N=au,M=bv$ preserve all original small-index
    divisibility tests and satisfy $X\varphi(N)=Y\varphi(M)$.
-   [`contrast_ratio`](../TDCSG/Continuation/DegreeBalance.lean) allows
+   [`contrast_ratio`](../../TDCSG/Continuation/DegreeBalance.lean) allows
    arbitrarily many common exceptional weights with opposite golden
    contact tests, any degree ratio and prescribed positive residue counts
    $d,e$ with $5\nmid e$ on the negative side. This uses the strict
@@ -11743,7 +11743,7 @@ multiplicities of the *small* primes would fail the coprimality test.
    finite data. It does not constrain all preimages of a totient.
 
 **10 ↔ 3, 7. Degree ceiling and a sharper possible tie bound.**
-The [Lean review](../scripts/DegreeBoundReview.lean) proves $N\mid(2D)!$
+The [Lean review](../../scripts/reviews/DegreeBoundReview.lean) proves $N\mid(2D)!$
 and $N\le2D^2$ for positive levels of field degree at most $D$.
 Two inequivalent rows under this ceiling have fewer than $4D^2$ ties.
 The degree-48 specialization passed a downstream test. A bound on
@@ -11772,7 +11772,7 @@ Check the changes for opposite parity or a level one row.
 **4 ↔ 5. A candidate exact optimum for a fixed ten-column encoder.**
 In scratch Lean, using the actual `PairedLoss.Examples` definitions,
 I checked four finite controls. Reconstruct the columns of
-[`SingleSwap.exact_ten`](../TDCSG/Physics/SingleSwapExamples.lean).
+[`SingleSwap.exact_ten`](../../TDCSG/Physics/SingleSwapExamples.lean).
 Each column puts two quarters on each erased bit. The packed label
 identifies the erased bit even with the last transposition. Its column
 after packing is the same as the input column except when both route
@@ -11809,34 +11809,34 @@ the two-flag span. The predicted optimal infidelity for this **fixed**
 encoder is therefore $9q/50$. Test endpoint $h=1$ separately when
 the span is one-dimensional. Prove the reduction in Lean and test
 whether moving the encoder can lower the leading coefficient.
-This refines the upper test in the [rate review](proofs/referee-report-cost-flags.md#error-at-dimension-ten)
+This refines the upper test in the [rate review](../proofs/referee-report-cost-flags.md#error-at-dimension-ten)
 and is separate from its checked scope.
 
 ### Cycle 17 results and checks
 
-Base checkpoint [observation synthesis](proofs/observation-synthesis.md)
+Base checkpoint [observation synthesis](../proofs/observation-synthesis.md)
 at `bda45f2`. The following index gives the current proof status.
 The table and working notes below record the evidence and open tests
 at the close of cycle 17. Use the [active questions](research-agents.md)
 and [current results](#cycle-18-results-and-checks) for assignments. The
-[integrated report](proofs/referee-report-opening-synthesis.md)
+[integrated report](../proofs/referee-report-opening-synthesis.md)
 checks 280 public library results, 32 script theorems, 21 scripts,
-both paired plates and the ten tracks against the [synthesis](proofs/opening-synthesis.md).
+both paired plates and the ten tracks against the [synthesis](../proofs/opening-synthesis.md).
 It separates kernel replay from the finite enumerations and the written
 arguments on frame transport, the perfect cut and sets of recordings.
 
 | Track | Established in Lean | Remaining test |
 | --- | --- | --- |
-| 1 | [One local threshold](proofs/walls-pin-germ.md) gives exactly 40 strict sites and an infinite closed orbit on a two-dimensional family at equality. It also gives the [sharp radius for 312 targets](proofs/walls-target-tree.md) from zero. | Bound the cost of genuine tile edges and of a shared vocabulary. |
-| 2 | [Three directed edges](proofs/walls-three-edges.md) settle all clean cutoffs $K\ge6$ and every substitution budget through cutoff ten. | Compare larger cutoffs and finite orbit separators. |
-| 3 | [Anonymous queries](proofs/physics-anonymous-graph.md) and [repeated entries](proofs/physics-fixed-edge.md) separate the order-49 tables. | Recover the unordered weights by observing several gaps. |
-| 4 | [Qutrit purities](proofs/physics-qutrit-gap.md) force combined error at least $(\sqrt{401}-3)/21>0.81$. | [The perfect-cut result](proofs/physics-qutrit-perfect.md) covers arbitrary encoders. Test the sum at two positive errors. |
-| 5 | [One hidden swap](proofs/physics-single-swap.md) changes the exact optimum between 9 and 10 on the same 27 inputs. | Formalize approximate bounds and the full crop criterion. |
-| 6 | [Hinge cycles](proofs/physics-hinge-position.md) classify permutations and attainable relative sign masks. | Formalize the frame proof on a hinge. Find a non-sign obstruction with more than one joint. |
-| 7 | [Shared clock spin](proofs/physics-shared-clock-spin.md) achieves all 32 even masks at the ten-block minimum. | Compare shortest lifts for other permutations and clocks. |
-| 8 | [Drift bands](proofs/smoothing-drift-bands.md) classify exact duration. [Survivor sets](proofs/smoothing-drift-survivors.md) recover all thirteen classes at length 40 even after one unlocated loss. | Find the first window where an unknown loss merges classes, then test two losses. |
-| 9 | [Two rim contacts](proofs/critical-sturmian-two-rims.md) attain the upper bound even at optimal placement for arbitrary admissible mixed translations. | Bound lengths of optimal representatives or force escape in a conjugate coordinate. |
-| 10 | [One real rational reading](proofs/holonomy-full-trace.md) recovers any character row up to global conjugation. | Bound the exceptional algebraic weights and quantify precision. |
+| 1 | [One local threshold](../proofs/walls-pin-germ.md) gives exactly 40 strict sites and an infinite closed orbit on a two-dimensional family at equality. It also gives the [sharp radius for 312 targets](../proofs/walls-target-tree.md) from zero. | Bound the cost of genuine tile edges and of a shared vocabulary. |
+| 2 | [Three directed edges](../proofs/walls-three-edges.md) settle all clean cutoffs $K\ge6$ and every substitution budget through cutoff ten. | Compare larger cutoffs and finite orbit separators. |
+| 3 | [Anonymous queries](../proofs/physics-anonymous-graph.md) and [repeated entries](../proofs/physics-fixed-edge.md) separate the order-49 tables. | Recover the unordered weights by observing several gaps. |
+| 4 | [Qutrit purities](../proofs/physics-qutrit-gap.md) force combined error at least $(\sqrt{401}-3)/21>0.81$. | [The perfect-cut result](../proofs/physics-qutrit-perfect.md) covers arbitrary encoders. Test the sum at two positive errors. |
+| 5 | [One hidden swap](../proofs/physics-single-swap.md) changes the exact optimum between 9 and 10 on the same 27 inputs. | Formalize approximate bounds and the full crop criterion. |
+| 6 | [Hinge cycles](../proofs/physics-hinge-position.md) classify permutations and attainable relative sign masks. | Formalize the frame proof on a hinge. Find a non-sign obstruction with more than one joint. |
+| 7 | [Shared clock spin](../proofs/physics-shared-clock-spin.md) achieves all 32 even masks at the ten-block minimum. | Compare shortest lifts for other permutations and clocks. |
+| 8 | [Drift bands](../proofs/smoothing-drift-bands.md) classify exact duration. [Survivor sets](../proofs/smoothing-drift-survivors.md) recover all thirteen classes at length 40 even after one unlocated loss. | Find the first window where an unknown loss merges classes, then test two losses. |
+| 9 | [Two rim contacts](../proofs/critical-sturmian-two-rims.md) attain the upper bound even at optimal placement for arbitrary admissible mixed translations. | Bound lengths of optimal representatives or force escape in a conjugate coordinate. |
+| 10 | [One real rational reading](../proofs/holonomy-full-trace.md) recovers any character row up to global conjugation. | Bound the exceptional algebraic weights and quantify precision. |
 
 #### Proof search and further tests
 
@@ -11927,7 +11927,7 @@ Here the constraints are equality of labels along coloured edges,
 and the objective is the difference between the assignment counts
 for two specified groups.
 
-**5 ↔ 1, 4.** [The single transposition](../TDCSG/Physics/SingleSwapExamples.lean)
+**5 ↔ 1, 4.** [The single transposition](../../TDCSG/Physics/SingleSwapExamples.lean)
 has passed kernel replay. With both route amplitudes nonzero and
 normalized, `SingleSwap.kept_eq_swap` and `sharp_dimensions` show
 that one transposition on the minus receiver suffices to change
@@ -11937,27 +11937,27 @@ still have four reflected pairs and a fixed point. The two additional
 three-row columns each use amplitudes 1/2 on one reflected 00 pair
 and 1/√2 on one fixed 11 row, alongside eight two-row columns.
 The upper bound allows all finite families of encoder branches and
-a complete decoder. The [executable check](../scripts/SingleSwap.lean)
+a complete decoder. The [executable check](../../scripts/physics/SingleSwap.lean)
 confirms that only two minus labels in the full 1,069-row crop change.
 The general weighted recovery theorem also embeds these columns
 in a larger register. The geometry-to-register data remain finite
 checks.
 
-**10 ↔ 3.** [Primitive frequency tests](../TDCSG/Continuation/OddTraceModes.lean)
+**10 ↔ 3.** [Primitive frequency tests](../../TDCSG/Continuation/OddTraceModes.lean)
 multiply over coprime factors. For odd m,
-[exists_test](../TDCSG/Continuation/OddTraceSeparation.lean) separates
+[exists_test](../../TDCSG/Continuation/OddTraceSeparation.lean) separates
 each m-th root whose cube differs from 1 from another inverse pair
 using an integer-valued test bounded by one, with nonzero support
 disjoint from its inverse. The test has a finite expansion in
 positive powers prime to m. This covers composite orders, with
 the cubic remainder and carry interpretation checked separately.
 
-**3 → 6, 10.** At group order 49, [injective assignments](proofs/physics-anonymous-graph.md)
+**3 → 6, 10.** At group order 49, [injective assignments](../proofs/physics-anonymous-graph.md)
 need nine states even with unlimited degree. All invariant rational
 polynomials under simultaneous address permutation have the same
 minimum degree as the graph products. The minimum is sixteen with
 three nonzero weights of nonzero sum, seventeen at zero sum, and
-there is no separator with a missing colour. The [adaptive query law](../TDCSG/Physics/AnonymousGraphQuery.lean)
+there is no separator with a missing colour. The [adaptive query law](../../TDCSG/Physics/AnonymousGraphQuery.lean)
 ties through fifteen chosen-colour entries under one uniform hidden
 permutation. A fixed list at sixteen breaks the tie in probability.
 These results have passed public import and kernel replay. A decoder
@@ -11968,16 +11968,16 @@ distinctness. A term with at least one collapse then uses at most
 fifteen coloured entries. Check the nonzero indicator at sixteen,
 including at zero total weight. This remains a proposed extension.
 
-**10 → 7.** [OddTrace.odd_order_iff](proofs/holonomy-odd-trace.md)
+**10 → 7.** [OddTrace.odd_order_iff](../proofs/holonomy-odd-trace.md)
 and its series form passed kernel replay. A real ordinary generating
 value at one half determines any odd-order character row up to
 conjugation among all such rows, even at unequal levels. This is
 a statement about equality of exact readings.
 
-**All orders at half weight, proved.** [FullTrace](proofs/holonomy-full-trace.md)
+**All orders at half weight, proved.** [FullTrace](../proofs/holonomy-full-trace.md)
 uses a common multiple qb of the character orders and 12, with q a
 power of two and b odd. A single projected digit can miss a distinction
-even at order 60, as [the fifth-root example](../scripts/FullTrace.lean)
+even at order 60, as [the fifth-root example](../../scripts/continuation/FullTrace.lean)
 shows. For equal signs at −1, the carry argument gives equality of
 the tests at all indices. Compare i and i^q, since powering by q kills
 the entire two-primary component while acting bijectively on the odd
@@ -11990,9 +11990,9 @@ factor can be cancelled modulo two by a geometric sum. Cancelling
 both factors would make 1/2 integral. This gives the necessary odd
 orientation without assuming that the tests already agree at four.
 Use `mixed_four` at 2→4 and the carry induction to force all values
-into the twelfth-root alphabet or zero. The [small-alphabet proof](proofs/holonomy-twelfth-carry.md)
+into the twelfth-root alphabet or zero. The [small-alphabet proof](../proofs/holonomy-twelfth-carry.md)
 then applies. The index-four check here is separate from the equal-sign
-argument. The [gap theorem](proofs/holonomy-reading-norm.md) concerns
+argument. The [gap theorem](../proofs/holonomy-reading-norm.md) concerns
 exactly the pairs inequivalent under global conjugation.
 
 
@@ -12028,7 +12028,7 @@ as above. [Berstel and Boasson](https://www-igm.univ-mlv.fr/~berstel/Articles/19
 treat holes on a fixed index set. Here each explanation deletes a
 tick and closes the gap, independently of the other explanation.
 
-**6 → 7, 10.** [Hinge positions](proofs/physics-hinge-position.md)
+**6 → 7, 10.** [Hinge positions](../proofs/physics-hinge-position.md)
 passed public kernel replay. Two strict cycles meeting at exactly one
 site induce the alternating group on the union for two odd orders and
 the symmetric group when some order is even, for orders at least two.
@@ -12058,10 +12058,10 @@ two-cycle attached at each of two sites.
 **Power test for §10.** Use `Same.of_power` for equal signs.
 The earlier square-only trial need not kill a two-primary component
 of order above two. The full argument is in
-[FullTraceMixed](../TDCSG/Continuation/FullTraceMixed.lean).
+[FullTraceMixed](../../TDCSG/Continuation/FullTraceMixed.lean).
 
 
-**7 → 6, 8.** [Shared-clock lifts](proofs/physics-shared-clock-spin.md)
+**7 → 6, 8.** [Shared-clock lifts](../proofs/physics-shared-clock-spin.md)
 passed public import and independent kernel replay. `swaps_iff_run_ten`
 fixes even the two bay images. The same six-site permutation
 determines the spin action up to a unique even input sign mask,
@@ -12071,10 +12071,10 @@ uses all input vectors on each fibre. Test the other permutations
 for the first positive gap in minimum block count and compare
 letter counts. The five full-turn edits above need no extra blocks.
 
-**3 → 5, 10.** [FixedEdge](../TDCSG/Physics/FixedEdge.lean)
+**3 → 5, 10.** [FixedEdge](../../TDCSG/Physics/FixedEdge.lean)
 now proves the proposed six-colouring classification, the three
 moments and both doubled formulas above. All 24 declarations plus
-three named [script controls](../scripts/FixedEdge.lean) passed
+three named [script controls](../../scripts/physics/FixedEdge.lean) passed
 kernel replay. For arbitrary weights the only six positions that
 distinguish **every** nonzero-product mixture are the original column
 edges. Repeating any of the other ten can destroy an existing gap.
@@ -12169,12 +12169,12 @@ between erased-reference and target matrices has block
 [[0,1],[1,1]] at coordinates (0,0),(1,2), a separate −1 at (0,2)
 and zeros elsewhere. Its two quadratic roots give total unhalved
 error (1+√5)/3 by hand. Formalize this upper example alongside
-the [strict lower test](proofs/referee-report-joint-tail.md#stronger-qutrit-test-written-argument).
+the [strict lower test](../proofs/referee-report-joint-tail.md#stronger-qutrit-test-written-argument).
 Try perturbations on both cuts before conjecturing attainment.
 
 **1 ↔ 2, 9. Last Penrose target, executable Lean evidence.** Use the
 same golden chart and origin as the nine bands in
-[marker annuli](proofs/walls-marker-annuli.md). Of 312 prescribed targets
+[marker annuli](../proofs/walls-marker-annuli.md). Of 312 prescribed targets
 of `targetCrop 22` outside the closed ball of radius 13, the search reaches
 198 at r² = 3 + φ + 1/100. Reverse exploration from the remaining 114
 closes in 76 disjoint components totalling 5,321 addresses. The least
@@ -12198,10 +12198,10 @@ finite list independently of any cost of evaluating targetCrop in kernel.
 Try real open neighborhoods of starts with fixed legal itineraries and
 compare coverings of the plane with reachability in one orbit.
 
-**10 ↔ 9. Full trace and algebraic exceptions.** [FullTrace](proofs/holonomy-full-trace.md)
+**10 ↔ 9. Full trace and algebraic exceptions.** [FullTrace](../proofs/holonomy-full-trace.md)
 proves arbitrary positive levels and orders by a single real ordinary
 reading at every rational 0 < q < 1, up to one global conjugation.
-The [level 24 collision](proofs/holonomy-rational-row.md) prevents
+The [level 24 collision](../proofs/holonomy-rational-row.md) prevents
 extension to all algebraic arguments. Stage the finite set of bad
 weights by subtracting the two real common-period polynomials, ruling
 out zero polynomial by evaluation at 1/2. A further Lean experiment
@@ -12364,7 +12364,7 @@ then suffices to apply it to the observed pairs. A matching explicit
 legal path is needed for sharpness.
 
 **4. Exact optimum conditional on a perfect cut.**
-The [Lean theorem](proofs/physics-qutrit-perfect.md) includes arbitrary
+The [Lean theorem](../proofs/physics-qutrit-perfect.md) includes arbitrary
 encoders and both choices of perfect cut. Here is the shorter argument.
 Suppose the B error vanishes. Its target must have rank one since the
 erased-reference rank is ≤4 instead of 6 for rank two. The code lives
@@ -12383,9 +12383,9 @@ e_A≥(1+√5)/3 for any target σ including one with off-diagonal entries.
 At t=1, σ=|0⟩⟨0| attains this bound by a single 2×2 block. This is
 equivalent to the three-column packing by relabeling.
 `JointTail.qutrit_perfect_isLeast` gives full optimality in Lean.
-A sharper [two-block proof](proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
+A sharper [two-block proof](../proofs/physics-qutrit-gap.md#if-one-cut-is-perfect)
 gives $(1+\sqrt{5+8st})/3$ for each fixed missing vector, with a
-unique target identified by the commutator. [`Perfect.envelope`](../TDCSG/Physics/QutritPerfectBound.lean)
+unique target identified by the commutator. [`Perfect.envelope`](../../TDCSG/Physics/QutritPerfectBound.lean)
 proves the exact result, including the trace-norm optimization.
 For approximate B, project into the leading B ray and complete the
 resulting contraction to an isometry by polar decomposition. Test
@@ -12459,7 +12459,7 @@ All six are among the 312 (kernel-checked). For each pair of demands
 an all-active word sends the two sources to their destinations.
 Omitting demand 0, 1 and 2 gives lengths 45, 48 and 51, respectively.
 In a direct breadth-first search the component of the **source**
-triple closes on just 21 states. [ActiveTrap.separation](../TDCSG/Walls/ActiveTrap.lean)
+triple closes on just 21 states. [ActiveTrap.separation](../../TDCSG/Walls/ActiveTrap.lean)
 proves the full contrast in physical coordinates. No simultaneous
 all-active word reaches the destination triple at any $r<5/2$.
 A separate beam search found a **62**-turn piecewise word serving
@@ -12479,7 +12479,7 @@ skips turns 30 and 38 at both first sites and turns 28, 29, 31 and
 is a resource. Ask whether one can separate the two costs by an
 arbitrarily large *finite* factor on genuine edges at finer scales.
 
-**Three cross-checks.** [OpeningSynthesis](proofs/opening-synthesis.md)
+**Three cross-checks.** [OpeningSynthesis](../proofs/opening-synthesis.md)
 uses FullTrace to obtain a necessary and sufficient condition for every
 level statistic recoverable across all characters. It must depend only
 on the prime support. At the lcm level test index 5 for golden mechanics,
@@ -12524,7 +12524,7 @@ above 40 the comparison list must change. The short gate acquires
 a new weak cut at $88/1025$ from gap 41.
 
 **3 → 4. Distinguishing laws and guaranteeing success.** A
-[shared transcript](proofs/referee-report-tensor-cost.md) implies
+[shared transcript](../proofs/referee-report-tensor-cost.md) implies
 an error of at least $(1-t(49h-1)/(2401h-1))/2$ with equal priors
 for any adaptive procedure using $t$ coloured queries. This is a
 written argument. Staged its exact statement against `transcript`
@@ -12539,7 +12539,7 @@ $s,t$. At fixed line the optimal A target is diagonal in those bases,
 with first weight $u=(t^2+t/(s+t))/2$. The exact minimum of the
 unhalved trace error is $(1+\sqrt{5+8st})/3$. Commutation with the
 optimal trace test forces both this weight and the off-diagonal zero.
-[QutritBlocks](../scripts/QutritBlocks.lean) checks the commutators,
+[QutritBlocks](../../scripts/physics/QutritBlocks.lean) checks the commutators,
 trace pairing and scalar minimization. Present the remaining unitary
 and trace-norm reductions independently from the estimates for the
 same channel with two positive errors.
@@ -12555,14 +12555,14 @@ the stronger result for a tree of cycles using edge indices. Two
 distinct common sites in the same two cycles obstruct such frames.
 The two common labels of the square belong to different right cycles.
 
-**7 → 6.** The independent [signed search](proofs/referee-report-lifts.md)
+**7 → 6.** The independent [signed search](../proofs/referee-report-lifts.md)
 finds 24 of 120 permutations with all 32 lifts at minimum block cost,
 including both axes of cost nine. At cost seven the 24 permutations
 split as 6, 4 and 14 with 32, 24 and 16 shortest lifts respectively.
 The intermediate value 24 rules out a single affine subspace of masks.
 Compare unions from different positional words.
 
-**9 ↔ 1.** [PlacementSeed](../scripts/PlacementSeed.lean) gives an
+**9 ↔ 1.** [PlacementSeed](../../scripts/critical-radius/PlacementSeed.lean) gives an
 arbitrarily high placement minimum with both contacts, and a lower
 radius with an infinite orbit of the very same initial point. A second
 test at (2,5) has both signed left totals equal to two. Cancel affine
@@ -12755,15 +12755,15 @@ variable {n : ℕ} (hn : n ≠ 0) (h : (infiniteRadii n).Nonempty) {r : ℝ} {x 
 
 </details>
 
-**8 ↔ 2.** The [first merger](../scripts/DriftFirstMerge.lean)
+**8 ↔ 2.** The [first merger](../../scripts/smoothing/DriftFirstMerge.lean)
 is at length five, with drifts −1/10 and 0. The [integrated
-enumeration](proofs/referee-report-opening-synthesis.md) finds that
+enumeration](../proofs/referee-report-opening-synthesis.md) finds that
 among windows through forty ticks, one loss merges classes just
 at five, two losses at five, six and seven. At 40 the full thirteen
 classes survive both losses. Formal coverage of all drifts for intact
 words is available. A proof of the entire count table still requires
 finite certificates or a small set of probes for pairs of losses.
-At lengths 41 and 42 there are [13 and 14 classes](proofs/referee-report-survivor-probes.md)
+At lengths 41 and 42 there are [13 and 14 classes](../proofs/referee-report-survivor-probes.md)
 respectively for either intact or one-loss words, with the extra split
 at 88/1025 in the latter window. These extensions use exact arithmetic
 and a written coverage argument.
@@ -12775,21 +12775,21 @@ and the synthesis passed. The integrated kernel replay covered 262
 public results from 48 defining modules plus 12 script theorems.
 The crop data and the written qutrit refinement have separate evidence.
 
-[The order of observations](proofs/observation-synthesis.md) ·
-[Integrated verification](proofs/referee-report-observation-synthesis.md) ·
-[Independent orbit check](proofs/referee-report-annuli-paired.md) ·
-[Public theorems](proofs/observation-roots.txt) ·
-[Reflected recovery](proofs/physics-paired-loss.md) ·
-[Core and swap](figures/physics/paired-loss.svg) ·
-[Tick order](figures/physics/registered-period.svg)
+[The order of observations](../proofs/observation-synthesis.md) ·
+[Integrated verification](../proofs/referee-report-observation-synthesis.md) ·
+[Independent orbit check](../proofs/referee-report-annuli-paired.md) ·
+[Public theorems](../proofs/observation-roots.txt) ·
+[Reflected recovery](../proofs/physics-paired-loss.md) ·
+[Core and swap](../figures/physics/paired-loss.svg) ·
+[Tick order](../figures/physics/registered-period.svg)
 
 
-**10 → 7, 9.** The [norm gap](proofs/holonomy-reading-norm.md) for
+**10 → 7, 9.** The [norm gap](../proofs/holonomy-reading-norm.md) for
 unequal half-weight readings uses the degree of their difference
 (`reading_gap_minpoly`). It also works with a common digit field.
 For a fifth-root pair at level 11 the gap is 102√5/2047 with degree
 two. The principal levels 1 and 11 attain the degree-one bound.
-The [replay](../scripts/ReadingNorm.lean) uses the actual characters.
+The [replay](../../scripts/continuation/ReadingNorm.lean) uses the actual characters.
 Compare the cost of resolving the full spectrum of finite readings
 with the cost of identifying a single character against a reference.
 
@@ -12801,7 +12801,7 @@ First try prime m≥5. Over ℚ, use the basis of traces ζ^j+ζ^(−j),
 1≤j≤(m−1)/2. The rational trace 2 is minus twice their sum.
 Differences between two coordinates are integer tests with values
 in {−1,0,1}. Reuse the two-sided carry proof of
-[Twelfth.root_eq](../TDCSG/Continuation/Twelfth.lean) for each.
+[Twelfth.root_eq](../../TDCSG/Continuation/Twelfth.lean) for each.
 This would identify all nontrivial traces. A residual 0 versus 1
 in the real readings can then use binary uniqueness for periodic
 sequences with agreement at the first digit of every common period.
@@ -12824,17 +12824,17 @@ rational alphabet by the established sixth-root theorem. Each
 reduction needs verification. Preserve opposite parity as a
 separate problem for even orders.
 
-**5 → 4.** The [cell minimum](proofs/physics-reflection-cost.md)
+**5 → 4.** The [cell minimum](../proofs/physics-reflection-cost.md)
 uses a unitary measurement of the reference and the two route
 superpositions. The sharp unhalved trace error is
 4√(p(1−p)) max(0,K−5)/K for an isometry into this nine-row cell.
-[Phase test](../scripts/ReflectionCost.lean) checks the sign of
+[Phase test](../../scripts/physics/ReflectionCost.lean) checks the sign of
 the imaginary off-diagonal entry. A bound on leakage from the
 rest of the crop is still missing. Compare with
 [Hermitian compression, Theorem 2.4](https://arxiv.org/abs/math/0511278)
 for exact scalar compression.
 
-**4 ↔ 5.** [JointTail.measurement](../TDCSG/Physics/JointTailBasic.lean)
+**4 ↔ 5.** [JointTail.measurement](../../TDCSG/Physics/JointTailBasic.lean)
 passed public import and kernel replay. For one isometric encoder into
 A×B×C erase A and B separately, with the maximally entangled reference
 of dimension K. Let eA,eB be unhalved trace errors against product
@@ -12846,11 +12846,11 @@ remainder and measure B with `ReflectionCost.sum_abs_diag_le`.
 At K=3 and |A|=|B|=|C|=2 with prescribed basis states, E≥2/3.
 The separate tails vanish, and each cut individually admits its own
 exact encoder. With arbitrary normalized targets, m=2 gives E≥3/7.
-See [downstream tests](../scripts/JointTail.lean) and
-[the two-cut rank bound](../TDCSG/Physics/CollectiveMemorySingleton.lean).
+See [downstream tests](../../scripts/physics/JointTail.lean) and
+[the two-cut rank bound](../../TDCSG/Physics/CollectiveMemorySingleton.lean).
 
-**3 → 5, 7.** [Graph reduction](../TDCSG/Physics/TorsionGraphCost.lean)
-and [mixed detector](../TDCSG/Physics/TorsionGraph.lean) are in Lean.
+**3 → 5, 7.** [Graph reduction](../../TDCSG/Physics/TorsionGraphCost.lean)
+and [mixed detector](../../TDCSG/Physics/TorsionGraph.lean) are in Lean.
 The lower bound sixteen includes loops and repeated edges with
 coincident assignments allowed. The same wiring attains sixteen for
 any positive rational weights, including a uniform mixture taken
@@ -12870,7 +12870,7 @@ permutation. For a mixture, distinguish exact entry queries from
 probabilistic observations. A separating moment need not give a
 deterministic decoder.
 
-**The three-colour boundary.** [TorsionGraph.wiring_iff](../TDCSG/Physics/TorsionGraphPair.lean)
+**The three-colour boundary.** [TorsionGraph.wiring_iff](../../TDCSG/Physics/TorsionGraphPair.lean)
 proves separation on the 16-edge wiring at nonnegative rational weights
 exactly when all three are positive. With a weight zero, `pair_equiv`
 gives a common relabelling of the matrix for any two equal-order groups,
@@ -12881,7 +12881,7 @@ smallest weight. For example the indicated colouring contributes
 42 times the product of its 16 weights. Verify multiplicities and
 all other contributions before seeking a sharp lower estimate.
 
-**Signed detector (§3 → 4, 5).** [The signed proof](proofs/physics-torsion-signed.md)
+**Signed detector (§3 → 4, 5).** [The signed proof](../proofs/physics-torsion-signed.md)
 gives Δ(w)=Δ(1)(abc)^5(a+b+c)/3 for every 16-factor graph. If the
 weights are all nonzero and their sum vanishes, 17 is sharp by
 `sharp_seventeen`. A fixed repeated edge works for every such triple
@@ -12891,10 +12891,10 @@ same technique for anonymous assignments. Can we measure the all-ones
 coefficient with a smaller enumeration of colourings? Check support
 on all nine vertices. For a fixed positive sum compare the uniform
 detector with marginal weights near zero and quantify the precision
-needed to resolve the gap. The [independent check](proofs/referee-report-signed-clock.md)
+needed to resolve the gap. The [independent check](../proofs/referee-report-signed-clock.md)
 covers signed weights, the hinge and the square clock.
 
-**6 ↔ 7.** [HingeSpin.classification](proofs/physics-hinge-spin.md)
+**6 ↔ 7.** [HingeSpin.classification](../proofs/physics-hinge-spin.md)
 assumes two full strict cycles with exactly one common site. The masks
 are all signs if at least one order is odd and all even signs otherwise.
 At (4,3) and radius two the product B³A⁴B⁻¹A⁴B acts rightmost first and
@@ -12903,7 +12903,7 @@ Test positional three-cycles using commutators of left and right powers,
 then compile the desired permutation and sign jointly. Do not assume
 the geometry exists for all order pairs.
 
-[SharedClock.shared_cost](proofs/physics-shared-clock.md) confirms
+[SharedClock.shared_cost](../proofs/physics-shared-clock.md) confirms
 a common signed word swapping ticks 2 and 3 costs ten blocks at the
 opposite square registrations. Either alone costs seven. For changed
 separations e,f the two shift disjointness tests are necessary in general
@@ -12913,9 +12913,9 @@ the six labels are reachable. The forced completion exchanges both
 parked sites. Try all phase corrections among shortest spellings,
 compare with unrestricted sign masks on the same strict register and
 charge every signed block. This square has two right pairs. Use
-[ParkedSpin](proofs/physics-parked-spin.md) here.
+[ParkedSpin](../proofs/physics-parked-spin.md) here.
 
-**8 → 2, 7.** [Detuned loss](proofs/smoothing-detuned-loss.md) proves
+**8 → 2, 7.** [Detuned loss](../proofs/smoothing-detuned-loss.md) proves
 37 and 34 nominal ticks for the calibrated three/six logistic pair at
 −8/225 and 8/175 with t=3. At zero drift the answer is 37. The short
 and long clocks have periods four and eight at resonance. Each
@@ -12936,7 +12936,7 @@ interval and each endpoint itself. Test whether the threshold is locally
 constant at zero and the two nonzero drifts. This would also give a
 finite robust-decoding test if each candidate chose its own speed.
 
-**2 → 8, 7.** [DeletedPulse.eight_threshold_iff](proofs/walls-deleted-threshold.md)
+**2 → 8, 7.** [DeletedPulse.eight_threshold_iff](../proofs/walls-deleted-threshold.md)
 covers the full pulse class at radius two for orders three through
 eight. Nominal thresholds are 21,28,35,38 then 8t+13 for all t≥4.
 The four costs retain both original loss choices. Their potential
@@ -12960,19 +12960,19 @@ phase within each class. A sharper goal would recover phase up to
 the real interval of indistinguishable starts.
 
 **9 → 1, 10.** The fixed-spelling placement proof in
-[SturmianPlacement](../TDCSG/CriticalRadius/SturmianPlacement.lean)
+[SturmianPlacement](../../TDCSG/CriticalRadius/SturmianPlacement.lean)
 has an algebraic attained minimum. The word displacements determine h
 and the seam offset, so the base and squared radius belong to the
-rotation field. [MixedTracks](../TDCSG/CriticalRadius/SturmianPlacementMixed.lean)
+rotation field. [MixedTracks](../../TDCSG/CriticalRadius/SturmianPlacementMixed.lean)
 uses rightmost-first signed blocks at orders m,n>1 with every block
 active. Expansion at the lcm includes a full turn for exponent zero to
 retain its disk test. The field criterion holds both ways. A commutator
 gives the common step and both exponent sums can vanish. The
-[independent review](proofs/referee-report-sturmian-placement.md)
+[independent review](../proofs/referee-report-sturmian-placement.md)
 covers all five placement and strictness modules.
 
 **Strict contacts on a mechanical track (§9 → 6, 10).** The
-[strict theorem](proofs/critical-sturmian-strict.md) proves contacts
+[strict theorem](../proofs/critical-sturmian-strict.md) proves contacts
 occur only at phases zero and 1−a. At most two word indices qualify
 and if there are two they are consecutive. The assertion concerns
 word indices, allowing several rim letters in one word. Rephase to
@@ -12982,10 +12982,10 @@ uniform smaller bound. Test a reversible loop at the wrap to realize
 both contacts. For germ transport distinguish a neighbourhood for
 each finite prefix from a single neighbourhood for all prefixes.
 
-**4 → 5, 3.** [JointTail](../TDCSG/Physics/JointTailBasic.lean)
+**4 → 5, 3.** [JointTail](../../TDCSG/Physics/JointTailBasic.lean)
 builds the common-encoder measurement and ordered-spectrum tests.
 Writing E=eA+eB, K=|I| and q=|C|/K, the operator test gives
-E ≥ 2(1−q) max(‖σ‖,‖τ‖). [JointTailPower](../TDCSG/Physics/JointTailPower.lean)
+E ≥ 2(1−q) max(‖σ‖,‖τ‖). [JointTailPower](../../TDCSG/Physics/JointTailPower.lean)
 uses Fσ(s)=∑(λᵢ−s)₊ on a cut. Obtain Fτ(qs)≤Fσ(s)+E/2 by selecting
 the eigenvalues of τ above qs. Swap A and B on the same encoder.
 Iterate from the maximum operator norm to get
@@ -12995,10 +12995,10 @@ scale when q is fixed. A spectrum alone need not capture the common
 purification. Compare [majorization and embezzlement](https://arxiv.org/abs/2303.17749).
 
 **Quantum error and shared survivors (§4 → 5, 6).** The
-[common-encoder proof](proofs/physics-joint-tail.md) gives
+[common-encoder proof](../proofs/physics-joint-tail.md) gives
 E≥4−2√(2+2q) by the polar decomposition and finite Powers–Størmer
 inequality. A sharper target E≥3−√(1+8q) now builds in
-[JointTailClip](../TDCSG/Physics/JointTailClip.lean). Write D=XXᴴ
+[JointTailClip](../../TDCSG/Physics/JointTailClip.lean). Write D=XXᴴ
 for one reference marginal, T its product target and D−T=P−N for
 the positive and negative parts. Put U=T+P=D+N with generalized
 inverse G. Then Y=TGX satisfies Re⟨X,Y⟩=1−tr P and
@@ -13012,7 +13012,7 @@ Compare [entropic Singleton arguments](https://arxiv.org/abs/2010.07902),
 This is a direct estimate for decoupling in the maximally entangled
 test. No claim of priority, sharpness or worst-case recovery.
 
-**4 ↔ 5, written refinement.** The [qutrit argument](proofs/referee-report-joint-tail.md)
+**4 ↔ 5, written refinement.** The [qutrit argument](../proofs/referee-report-joint-tail.md)
 uses nullity on each of two cuts. At K=3 and |A|=|B|=|C|=2 choose a unit
 logical vector x whose image misses the two top target directions
 a,b jointly. Project on a⊗conj x and one orthogonal kernel direction of
@@ -13023,7 +13023,7 @@ Formalize the lower bound and its equality test. Compare an explicit
 upper construction with the dimension-free Lean inequality.
 
 
-**7 ↔ 8, 2.** [RegisteredPeriod](../TDCSG/Smoothing/RegisteredPeriod.lean)
+**7 ↔ 8, 2.** [RegisteredPeriod](../../TDCSG/Smoothing/RegisteredPeriod.lean)
 proves exact binary periods 225 at −8/225 and 175 at 8/175 for both
 calibrated orders at every real starting phase. The reduced rates are
 56/225 and 28/225, and 44/175 and 22/175. At matched angles
@@ -13041,7 +13041,7 @@ The polarity matters. A direct L+2-site membership test is impossible
 at radius two. Test the registered complement and gap as a single
 Lean theorem on actual placements.
 
-**1 → 4, 5.** [Nine exact first-arrival bands](proofs/walls-marker-annuli.md)
+**1 → 4, 5.** [Nine exact first-arrival bands](../proofs/walls-marker-annuli.md)
 in the order-five interior orbit yielded 7,130 negatives, including
 1,420 in the prescribed coarse cyclotomic class. None of the 294
 opposite-label pairs on 69 ports or four pairs on 71 ports cost 23–27.
@@ -13054,24 +13054,24 @@ At |q|≤22 the smaller squared distance from the physical point to
 a centre is at most 1+22²·(3/2)/17²<4. Thus exclusion from both disks
 is unlikely to explain even one hole. Confirm the scale in Lean.
 
-**5, 4 ↔ 1.** [Previous larger crop](proofs/walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing).
+**5, 4 ↔ 1.** [Previous larger crop](../proofs/walls-marker-annuli.md#earlier-crop-with-original-and-reversed-packing).
 The exact script returns pruning sizes 1069→223→47→27 with cells
 9,8,8,2. Original packing admits ten disjoint opposite-cell pairs
 and a checked upper deletion order of ten. Reversal swaps the last
 two rows. Eight symmetric off-diagonal pairs and two diagonal pairs
 combined into a ninth logical vector pass the Gram tests. In
-[PairedLoss.card_le_of_core_reflection](../TDCSG/Physics/PairedLoss.lean)
+[PairedLoss.card_le_of_core_reflection](../../TDCSG/Physics/PairedLoss.lean)
 both F+G and F−G lose one direction on the last pair. For every
 encoder branch and decoder branch, exact correction forces scalar
 composites. The resulting rank defect forces both maps to vanish
 on the code. The nine 00 rows left bound the dimension by nine.
-Keep the concrete [register tests](../scripts/PairedLoss.lean) distinct
+Keep the concrete [register tests](../../scripts/physics/PairedLoss.lean) distinct
 from the general Lean theorem on `CrossCell.Exact`.
-[PairedLossRecovery](../TDCSG/Physics/PairedLossRecovery.lean)
+[PairedLossRecovery](../../TDCSG/Physics/PairedLossRecovery.lean)
 gives an explicit decoder and embedding for balanced supports.
-The [27-row model](../TDCSG/Physics/PairedLossExamples.lean)
+The [27-row model](../../TDCSG/Physics/PairedLossExamples.lean)
 has maximum nine, but fixing both diagonal cells permits ten.
-The [figure check](proofs/referee-report-observation-plates.md) compares
+The [figure check](../proofs/referee-report-observation-plates.md) compares
 both signed ranks on the full crop (34 ordinary, 17 reversed) with
 the 27-row core (18 ordinary, nine reversed). Only the pruned
 reversed ranks rule out ten by this test.
@@ -13082,7 +13082,7 @@ per logical column. Prove the unequal row weights work before
 using this control. Compare approximate correction on the crop.
 
 **Sharpness of two rim uses, written proposal.** In the
-[review](proofs/referee-report-sturmian-placement.md) the reversible
+[review](../proofs/referee-report-sturmian-placement.md) the reversible
 loop at the wrap has a candidate proof. Let P be the old pulled-back
 tests, Q the prefix tests of a translation by −h. Insert k copies
 and undo them on both visits to the wrap. All new constraints lie
@@ -13095,42 +13095,42 @@ the exact placement of both inserted loops in chronological order.
 
 ### Cycle 15 synthesis
 
-The [independent review](proofs/referee-report-transport-synthesis.md) at
+The [independent review](../proofs/referee-report-transport-synthesis.md) at
 `45e910a` covers 163 library and 11 script theorems. It gives the exact
 export commands and the finite test for the 27-row problem below.
 
-**Where the evidence changed the program.** The [synthesis](proofs/transport-synthesis.md)
+**Where the evidence changed the program.** The [synthesis](../proofs/transport-synthesis.md)
 classifies the lower mechanical codings carried by two fixed words at
 some common radius, and reduces legality at a fixed placement to four
 endpoint costs. This is a practical test for proposed infinite orbits.
 It says nothing about a priori bounds on the number of words to try.
-The [paired diagram](figures/physics/transport.svg) keeps the actual
+The [paired diagram](../figures/physics/transport.svg) keeps the actual
 three-word chord at five separate from this two-word criterion.
 Test each of the two original length-five spellings at both ends
 of the entire nonwrapping branch at the first radius. A failed
 contact excludes that spelling at that placement only.
 Five and twelve have the same field degree but differ on the golden
-record. The field itself matters. The [negative control](../scripts/ReadingPrecisionControl.lean)
+record. The field itself matters. The [negative control](../../scripts/continuation/ReadingPrecisionControl.lean)
 on reference readings also shows that the simplest comparison can
 miss a closer pair.
 
 The clocks give a second reliable line of attack. In the smooth pair
 at resonance a missing tick costs five extra surviving observations
 at every budget. The hard pulse system and the smooth pair differ at
-one nominal length at budget three. The [fivefold holdout](proofs/walls-marker-holdout.md)
+one nominal length at budget three. The [fivefold holdout](../proofs/walls-marker-holdout.md)
 shows why a decline in conflicting labels cannot be assessed without
 the unmatched rate. Even the nine-row encoding needs a new support
 test when transported to another crop. The exact graph and channel
 reductions remain worthwhile. Do not pursue isolated numerical
 optimizations at the expense of the other tracks.
 
-**7 → 6, 5.** The [thick clock](proofs/physics-thick-clock.md) handles
+**7 → 6, 5.** The [thick clock](../proofs/physics-thick-clock.md) handles
 a single unknown angle on a common singleton window. Seven signed
 blocks always suffice for any given nonempty proper active set. The
 word can depend on that set. A pair of adjacent exterior ticks can
 require all seven blocks.
 
-The [six-point search](proofs/referee-report-clocks-loss-drift.md#experimental-check-of-a-word-shared-across-registrations)
+The [six-point search](../proofs/referee-report-clocks-loss-drift.md#experimental-check-of-a-word-shared-across-registrations)
 enumerated 120 permutations. For p=4, k=2, R=2, at phases −π/4 and
 3π/4, run one swap of 2 and 3. The individual minima in this
 experiment are seven, the simultaneous minimum ten. The ten-block
@@ -13151,7 +13151,7 @@ a−t ↦ c−t, b−t ↦ d−t for t in T. Its consistency and injectivity
 give the proposed necessary conditions. For sufficiency test the
 extension by unused parked labels. With k≥2 an odd permutation can
 be corrected off the main register. With k=1 the right generator is
-a single transposition. Use the [large-register argument](proofs/physics-spin-mask.md#larger-strict-registers-at-and-above-two),
+a single transposition. Use the [large-register argument](../proofs/physics-spin-mask.md#larger-strict-registers-at-and-above-two),
 checking the small orders and all widths. Conjugate one available
 three-cycle by left shifts to generate triples sharing the same
 parked point, then conjugate by the right letter. This may avoid
@@ -13165,10 +13165,10 @@ be consecutive. Test simultaneous realization across widths using
 the simple alternating quotients, charging the actual word length.
 
 **2 ↔ 8.** An unknown deletion changes the clock alignment. A
-[20-tick example](proofs/walls-deleted-pulse.md) uses actual disks
+[20-tick example](../proofs/walls-deleted-pulse.md) uses actual disks
 and disproves equivalence with indexed losses. A change of phase
 can also repair the apparent early breakdown in the smooth model.
-[Optimizing the long phase](proofs/smoothing-drift-window.md)
+[Optimizing the long phase](../proofs/smoothing-drift-window.md)
 works for every budget in a wider interval. At three substitutions
 the two new edge equalities shorten the required length by two.
 Try removing a full block between the extreme ticks and away from
@@ -13178,7 +13178,7 @@ all four suffix costs. The general lower and upper bounds differ
 by 31 ticks. Simple addition of independent phase costs discards
 information in both models.
 
-**One deletion at resonance.** [DeletedResonance.lost_iff](../TDCSG/Smoothing/DeletedResonance.lean)
+**One deletion at resonance.** [DeletedResonance.lost_iff](../../TDCSG/Smoothing/DeletedResonance.lean)
 proves the exact nominal threshold 8t+13 for the actual 3/6 pair
 at zero drift. This costs five extra surviving readings. At t=3
 the hard and smooth deleted experiments differ precisely at length
@@ -13191,16 +13191,16 @@ need direct evaluation using their excess over one quarter and
 the worst prefix shortage. For drift, crossings move on removal
 of a block. Treat the accumulated displacement as part of the data.
 
-**3 → 4, 5.** The [binary construction and paired minors](proofs/physics-doubling-tensor.md)
+**3 → 4, 5.** The [binary construction and paired minors](../proofs/physics-doubling-tensor.md)
 are in Lean. The logarithmic construction counts m-torsion in
 any finite group. Zero-step cycles are excluded. The minor estimate
 gives p ≤ 2^⌊e/3⌋ on a nonlifting relation. At seven the
-[sharp inequality](../TDCSG/Physics/DoublingMinorSeven.lean)
+[sharp inequality](../../TDCSG/Physics/DoublingMinorSeven.lean)
 costs sixteen edges on the support, and the
-[matching example](../scripts/DoublingMinor.lean) attains this cost.
+[matching example](../../scripts/physics/DoublingMinor.lean) attains this cost.
 It uses the same support as the closed chain for 1,2,4,8.
 The reduction from an arbitrary separating graph to a supported
-relation remains a [written proof](proofs/physics-hexagon-tensor.md#why-smaller-graphs-tie).
+relation remains a [written proof](../proofs/physics-hexagon-tensor.md#why-smaller-graphs-tie).
 Test it on two groups of order p² by comparing the two lifts of
 a mod-p kernel. Show the count gap forces a nonlifting left relation
 and restrict the three partitions to its mod-p support, charging
@@ -13220,10 +13220,10 @@ incidences in its overlap constraints. General complex Gram matrices
 need not admit this description.
 
 **1, 7 → 9. Raw Fibonacci moves are impossible.**
-[Sturmian flips](proofs/critical-sturmian.md) in Lean rule out
+[Sturmian flips](../proofs/critical-sturmian.md) in Lean rule out
 the raw centre sequence for every mixed order pair above one,
 every finite radius and both seam conventions. This includes the
-actual fivefold length record. The [finite estimate](../TDCSG/CriticalRadius/SturmianFlip.lean)
+actual fivefold length record. The [finite estimate](../../TDCSG/CriticalRadius/SturmianFlip.lean)
 charges D²/16 per nested flip on a nonempty word, allowing
 unrelated starting points at the leaves. The commutator distance
 D is 2|1−a||1−b| for rotations of slopes a,b at −1,1. The
@@ -13235,7 +13235,7 @@ different action. Neither a tiling nor algebraicity follows yet.
 **Field restriction in Lean.** With two fixed valid words in the lower
 coding, infinite endpoint range makes both global actions translations.
 The slope is v₀/(v₀−v₁). In the equal-order case it belongs to the
-[cyclotomic field](../TDCSG/CriticalRadius/SturmianSlope.lean).
+[cyclotomic field](../../TDCSG/CriticalRadius/SturmianSlope.lean).
 The golden slope belongs exactly at multiples of five. The proof
 compares the quadratic adjoining of a fifth root with the degree
 of the full field of 5n-th roots when 5 ∤ n. At seven even fixed
@@ -13244,19 +13244,19 @@ endpoint range. In the mixed case check the field hypotheses of
 `slope_mem` explicitly. Three valid paths for two labels call for
 tracking the global action separately from the spellings.
 
-**Converse and [review](proofs/referee-report-realization-tail.md).** For order n>1 a lower
+**Converse and [review](../proofs/referee-report-realization-tail.md).** For order n>1 a lower
 mechanical sequence with irrational 0<α<1 acts by two fixed valid
 words with infinite endpoint range at some radius iff α belongs
 to the cyclotomic field. A common multiplier h≠0 puts hα and
-h(α−1) in the translation group. [Realization](../TDCSG/CriticalRadius/SturmianRealization.lean)
+h(α−1) in the translation group. [Realization](../../TDCSG/CriticalRadius/SturmianRealization.lean)
 uses h times the fractional part of x+iα. This works for every
 phase once the two words clear their uniform cost. For a given
-track, [the selected-letter test](../TDCSG/CriticalRadius/SturmianRealizationCost.lean)
+track, [the selected-letter test](../../TDCSG/CriticalRadius/SturmianRealizationCost.lean)
 evaluates the first word at c and c+(1−α)h, the second at that
 seam and c+h. A single phase suffices to force all four tests
 by density and closedness. Changing phase keeps the same cost.
 
-**Fixed-word algebraicity.** The [placement theorem](proofs/critical-sturmian-placement.md)
+**Fixed-word algebraicity.** The [placement theorem](../proofs/critical-sturmian-placement.md)
 uses h=v₀−v₁ and seam offset −v₁. Pulling back all prefix tests gives
 a finite set of points in the rotation field. The smallest enclosing
 disk gives an attained algebraic optimum. At mixed orders a commutator
@@ -13307,12 +13307,12 @@ without interpreting the return length as a single motion.
 
 
 **10 → 7, 8. Resolution of real half readings.**
-[Twelfth-root recovery](proofs/holonomy-twelfth-carry.md) and
-[review](proofs/referee-report-twelfth-cells.md) cover arbitrary
+[Twelfth-root recovery](../proofs/holonomy-twelfth-carry.md) and
+[review](../proofs/referee-report-twelfth-cells.md) cover arbitrary
 positive moduli for those alphabets. Opposite signs have a verified
 exclusion at index 24 and a local witness through 23. Equal signs
 use two products with a radical trace witness and its fifth power.
-For rows distinct even after conjugation, [the precision theorem](proofs/holonomy-reading-precision.md)
+For rows distinct even after conjugation, [the precision theorem](../proofs/holonomy-reading-precision.md)
 gives separation at least 1/H² for H=lcm(2^N−1,2^M−1).
 The forced first digit and parity at the last digit improve the
 conjugate bound. At level cap B, error at most 2^(−4B−1)
@@ -13332,7 +13332,7 @@ nonzero numerical gaps from identification at exact equality, which
 remains open in Lean beyond the known alphabets and gates.
 Compare the [character period polynomial literature](https://arxiv.org/abs/2307.14896).
 
-**6 → 7, 4.** [Full spin masks](proofs/physics-parked-spin.md)
+**6 → 7, 4.** [Full spin masks](../proofs/physics-parked-spin.md)
 include all parked images on the strict half-turn register with one
 nonempty proper marked arc. The difference between two transported
 left full turns gives a main/parked pair. An odd main cycle supplies
@@ -13341,7 +13341,7 @@ enlarged register agrees with the positional permutation sign.
 Test a finite enlargement closed under a right turn of higher order,
 and track physical site registration separately from phase correction.
 
-**4 → 5, 1.** [Spectral tail bound](proofs/physics-memory-tail.md)
+**4 → 5, 1.** [Spectral tail bound](../proofs/physics-memory-tail.md)
 for PSD targets T and a Hermitian D of rank ≤ s. In unhalved trace
 norm the deficit is at least max(|Δ|,2τ+Δ) for Δ=tr D−tr T and
 τ the sum of T's eigenvalues past s. At equal trace this is 2τ.
@@ -13358,7 +13358,7 @@ and [Johnston and Li](https://arxiv.org/abs/2510.08463) on normalized
 targets. The prescribed-trace test retains the mass of the selected
 block. There is no claim of priority.
 
-**Joint test on the nine-row cell.** [Written proof](proofs/referee-report-realization-tail.md#nine-row-cell-calculation-in-writing)
+**Joint test on the nine-row cell.** [Written proof](../proofs/referee-report-realization-tail.md#nine-row-cell-calculation-in-writing)
 awaiting formalization. For 1 ≤ K ≤ 9 encode
 isometrically in this cell alone, take 0<p<1, q=1−p and use the
 Stinespring isometry √p |0⟩⊗I + √q |1⟩⊗J for the two hidden
@@ -13374,7 +13374,7 @@ trace and the transposition on the reference. This has no verified
 converse for encoders using rows outside the cell.
 
 **Another signal from the held-out crop.** At depth 93, radius 13,
-the [independent finite check](proofs/referee-report-transport-synthesis.md#what-survives-a-change-of-crop) found that removing rows iteratively when
+the [independent finite check](../proofs/referee-report-transport-synthesis.md#what-survives-a-change-of-crop) found that removing rows iteratively when
 either erased fibre has ≤9 rows leaves a 27-row subproblem with
 four cell counts 9,8,8,2. The original packing has disjoint
 survivor alphabets. Try a ten-dimensional encoder with equal
@@ -13389,10 +13389,10 @@ Try this as a Lean certificate, including the iterative pruning.
 Track the reversed packing separately. The dimension-ten idea is
 a proposal pending an actual model and proof.
 
-**1 → 2, 5.** The [six fixed comparisons](proofs/walls-marker-holdout.md)
+**1 → 2, 5.** The [six fixed comparisons](../proofs/walls-marker-holdout.md)
 all give fewer conflicts but also more unmatched rows at the least
 retention budgets. At depth 93 and radius 13 a net drop of 40
-hides two new conflicts. [Lean](../TDCSG/Walls/MarkerHoldout.lean)
+hides two new conflicts. [Lean](../../TDCSG/Walls/MarkerHoldout.lean)
 characterizes the extra label at budget k+1. It requires a compatible
 source with cost k+1 on old ports and zero on new ports. Compare
 recovery after erasing the added ports with recovery when the
@@ -13402,7 +13402,7 @@ infinite selector. Try the depth-93/radius-13 witness ±(5,8,4,0)
 against the same training register after splitting each old key
 into exposed and erased coordinates.
 
-**5 → 4, 1.** [Reflected cells](proofs/physics-cross-cell.md)
+**5 → 4, 1.** [Reflected cells](../proofs/physics-cross-cell.md)
 give the smaller erased-fibre test before attempting a decoder.
 With reversed packing, 178 of 191 ordered matches cross common cells,
 yet nonzero off-diagonal records survive. Compare the
@@ -13415,9 +13415,9 @@ from changes of the observable register when adding marker positions.
 
 ### Cycle 14 synthesis
 
-[Results and comparisons](proofs/registered-synthesis.md) ·
-[Integrated verification](proofs/referee-report-registered-synthesis.md) ·
-[The signed cutoff](figures/smoothing/signed-cutoff.svg).
+[Results and comparisons](../proofs/registered-synthesis.md) ·
+[Integrated verification](../proofs/referee-report-registered-synthesis.md) ·
+[The signed cutoff](../figures/smoothing/signed-cutoff.svg).
 Reviewed checkpoint `8ac79d1` includes all ten directions. The pulse
 and smooth experiments part company at exactly one length for negative
 drift and t≥3 in the proved regime. At order eight the geometric bound
@@ -13432,7 +13432,7 @@ recovery beyond the restricted alphabets.
 
 ### Cycle 14 working results
 
-- **3 → 4, 5.** [Seven-torsion](../TDCSG/Physics/TorsionCost.lean)
+- **3 → 4, 5.** [Seven-torsion](../../TDCSG/Physics/TorsionCost.lean)
   uses nine vertices and sixteen entries. Deleting the anchor diagonal
   from the doubling cycle cuts two entries. Compare this with hiding a
   route label, where deleting a register can instead destroy recovery.
@@ -13441,7 +13441,7 @@ recovery beyond the restricted alphabets.
   vertices via the hexagon reduction. At eight check the partial Latin
   square with three blocks per colour. At nine use a triple and three
   pairs per colour. At ten use pair graphs. Check smaller cases separately.
-- **10 → 7.** [Half-weight recovery](../TDCSG/Continuation/HalfCertificate.lean)
+- **10 → 7.** [Half-weight recovery](../../TDCSG/Continuation/HalfCertificate.lean)
   uses the first six trace constraints and carry laws for fourth- and
   sixth-root alphabets. The broader twelfth-root search gives (512, 0)
   by evaluation only. Determine how separation decays with modulus before
@@ -13483,12 +13483,12 @@ containing a cycle](https://arxiv.org/abs/1209.5169). Seek a direct
 constructive Lean proof of alternating containment without relying on
 classification. With odd n, right parity is (−1)^k. At k=1 use the
 conjugate star transpositions. Analyze k=2 separately. Compare with
-the [spin mask argument](proofs/physics-spin-mask.md). Keep the single
+the [spin mask argument](../proofs/physics-spin-mask.md). Keep the single
 finite orbit distinct from a presentation of the whole disk group.
 For the limiting plane action, seek a uniform word controlling several
 such registers at different angular phases at once.
 
-- **6 → 4, 9.** [Spin isolation](../TDCSG/Physics/SpinIsolation.lean)
+- **6 → 4, 9.** [Spin isolation](../../TDCSG/Physics/SpinIsolation.lean)
   compiles one branch-controlled correction while preserving each spinor.
   The cost contains the access and translation spellings. A uniform
   margin e forbids a displacement jump larger than twice the separation
@@ -13500,7 +13500,7 @@ such registers at different angular phases at once.
   uncompensated control are respectively (0.004288977,0.004288978)
   and (0.004079016,0.004079017), with the lower endpoints to be
   tested non-strictly. Save a replay before citing these estimates.
-- **2 → 8, 1.** [Indexed pulse windows](../TDCSG/Walls/IndexedPulse.lean)
+- **2 → 8, 1.** [Indexed pulse windows](../../TDCSG/Walls/IndexedPulse.lean)
   distinguish free changes per tick from coupled changes along a real
   phase. At cutoff eight the long regime starts at budget three. Compare
   4/8 hard mismatch ticks 6,7 modulo 8 to a drifting 3/6 smooth pair.
@@ -13508,17 +13508,17 @@ such registers at different angular phases at once.
   marker labels cannot be masked. The directed cost may differ on the
   two sides even where the count of changes is fixed.
 
-- **8 → 2, 7.** [Signed minimum](../TDCSG/Smoothing/DriftIndices.lean)
+- **8 → 2, 7.** [Signed minimum](../../TDCSG/Smoothing/DriftIndices.lean)
   peels complete eight-tick blocks from the side away from the unique
   possible switch. A negative drift costs one extra observation at
   every budget t within (8t+6)|d|/8 < 3/25. The same phases are a
-  witness across lengths up to the decision. The [referee](proofs/referee-report-indexed-drift.md)
+  witness across lengths up to the decision. The [referee](../proofs/referee-report-indexed-drift.md)
   has an equality argument. Test the onset of a new long hit, with
   free choice of both starting phases. A different question is one
   unlocated deletion in a periodic record. Compare [Best and Peres](https://arxiv.org/abs/2608.11763)
   and distinguish their fixed irrational speed from the paired varying
   speeds here.
-- **9 → 1, 7.** [Return cost and complexity](proofs/critical-active-triples.md#how-much-of-a-gap-does-a-return-force)
+- **9 → 1, 7.** [Return cost and complexity](../proofs/critical-active-triples.md#how-much-of-a-gap-does-a-return-force)
   controls the squared threshold gap from below with the number of
   centre switches between repeated equal-slope windows. In the real
   plane the closure of site positions is covered by one small closed
@@ -13530,14 +13530,14 @@ such registers at different angular phases at once.
   window. Test whether many such windows must occur. An upper-witness
   replay alone does not imply that.
 
-- **4 → 5, 6.** [Capped matching](proofs/physics-surplus-memory.md#what-changes-with-a-block-cap)
+- **4 → 5, 6.** [Capped matching](../proofs/physics-surplus-memory.md#what-changes-with-a-block-cap)
   costs at least 3D^k+4 ≤ 7^(B+1) at order eight, where k is the number
   of independently targeted letters and D the pool size. The conditional
   coherence has squared Frobenius norm 1/D. Test whether the rank
   obstruction survives a nonuniform erased target. The agreeing and
   swapping routes admit a common finite motion cap. Search for coherent
   recovery across all erased sets.
-- **1 → 5, 2.** [Two extra ports](proofs/walls-golden-additions.md#two-extra-ports-on-the-same-orbit)
+- **1 → 5, 2.** [Two extra ports](../proofs/walls-golden-additions.md#two-extra-ports-on-the-same-orbit)
   repair one exact collision in the zero-seed orbit. At depth 84 and
   radius 12 the same-sample classification error floor falls to zero,
   yet old labels do not transfer without error. The full bare register
@@ -13564,11 +13564,11 @@ transfer this round runs from geometry through spin to quantum memory.
 The same finite phase group that makes the memory construction work
 also limits the information available to an observer.
 
-[Finite freedom](proofs/physics-finite-freedom.md) counts actual signed
+[Finite freedom](../proofs/physics-finite-freedom.md) counts actual signed
 blocks, allowing arbitrary integer powers. For fixed orders with least common
 multiple $P=\operatorname{lcm}(m,n)\ge3$, put $d=\varphi(P)$. Through
 $B$ blocks a single seed gives $O((B+1)^{d-2})$ distinct planar endpoints
-at fixed positive radius. [Lean](../TDCSG/Physics/FiniteFreedomPacking.lean)
+at fixed positive radius. [Lean](../../TDCSG/Physics/FiniteFreedomPacking.lean)
 groups by slope to cancel even a transcendental seed. The cyclotomic
 norm reserves two embeddings for physical separation. Recording the
 entire moving-frame map costs at most a factor two in the bound.
@@ -13576,15 +13576,15 @@ With identity transport the slope label disappears. A written
 small-translation construction attains this exponent for separate words
 in any zero-class patch at admissible orders and radius above 25.
 
-At orders eight and eight and radius 128, [one common substitution](proofs/physics-spin-wrap.md)
+At orders eight and eight and radius 128, [one common substitution](../proofs/physics-spin-wrap.md)
 can separate the radius-20 free ball at one seed while preserving
-frames in the radius-$1/10$ patch. [Lean](../scripts/FiniteFreedom.lean)
+frames in the radius-$1/10$ patch. [Lean](../../scripts/physics/FiniteFreedom.lean)
 forces at least **2,610 blocks** for one generator. For fixed spelling
 and probe budgets even varying the sites and substitutions fails on
 large balls. At eight blocks per generator and depth 1,000 the integer
 test requires at least 32 planar or 31 signed probes. These are lower
 bounds. This leaves free subgroups, orbit entropy and the cost of the
-best common construction open. [Independent review](proofs/referee-report-finite-freedom.md)
+best common construction open. [Independent review](../proofs/referee-report-finite-freedom.md)
 
 **A return-time test for §§1 and 9.** On an injective critical frame
 ray let $p_k$ count distinct length-$(k+1)$ centre words, $T_k$ the
@@ -13593,10 +13593,10 @@ starts some two agree in word and initial slope. For their index gap $h$,
 $$
  1\le 2\sqrt{F^2-T_k^2}\,(2h)^{d/2-1},\qquad h\le Pp_k .
 $$
-The [Lean example](../scripts/FiniteFreedom.lean) checks the first
+The [Lean example](../../scripts/physics/FiniteFreedom.lean) checks the first
 inequality. The two first pulled-back tests differ by a nonzero rotated
 site difference. Apply the norm bound to that segment and
-[site_bound](../TDCSG/CriticalRadius/ActiveTripleItinerary.lean) to
+[site_bound](../../TDCSG/CriticalRadius/ActiveTripleItinerary.lean) to
 the match. The second inequality is pigeonhole counting. Test the
 actual gaps of the reduced sevenfold rule before inferring any
 complexity law. No convergence rate for $T_k$ is assumed here.
@@ -13609,56 +13609,56 @@ outputs at any fixed cost. Enlarging a frozen crop or tabulating more
 character levels without changing what can be observed looks less
 informative.
 
-1. **Quasicrystals.** [Added ports](proofs/walls-golden-additions.md)
+1. **Quasicrystals.** [Added ports](../proofs/walls-golden-additions.md)
    turn a failed transfer into a Lean obstruction at stages $4j+1$.
    The replay's safe one-addition rule misses 709 of 773 depth-84 rows.
    Six additions retain all old keys but nine old centres conflict.
    Test even offsets of half-weight $\pm2\bmod5$ on held-out crops,
    checking §5's whole input strings separately.
-2. **Boundary.** [Radius-two cutoffs](proofs/walls-pulse-cutoff.md)
+2. **Boundary.** [Radius-two cutoffs](../proofs/walls-pulse-cutoff.md)
    give $\max(A_K(2t)+1,8t+7)$ from $K=8$ with written and computational
    steps beyond the Lean reduction. Three switches at 26, 30 and every
    even cutoff from 34 defeat single-crossover extrapolation. Certify
    the remaining gap maxima and pass indexed mismatch sets to §8.
-3. **Tensors.** The [hexagon and ladder](proofs/physics-hexagon-tensor.md)
+3. **Tensors.** The [hexagon and ladder](../proofs/physics-hexagon-tensor.md)
    distinguish groups tied on all word traces. Lean counts cube and
    fifth roots. The graph minima 10 and 14 use written reductions.
    Degree three costs 12 and 18 with repetitions, while injective
    microscopic assignments remove that penalty. Test 17 edges at
    seven and the general lifting criterion before wider enumeration.
-4. **Quantum.** [Surplus memory](proofs/physics-surplus-memory.md)
+4. **Quantum.** [Surplus memory](../proofs/physics-surplus-memory.md)
    achieves the exponent $c=m-2e>0$ for fixed finite phases in the
-   [reviewed written argument](proofs/referee-report-surplus-channel.md).
+   [reviewed written argument](../proofs/referee-report-surplus-channel.md).
    Lean covers matching, moments and the two-cut inequality. Coherent
    recovery across missing names could close the logarithmic gap.
    The uniform-target rank test needs an isometric encoder.
-5. **Holography.** [Reflected losses](proofs/physics-loss-circulation.md)
+5. **Holography.** [Reflected losses](../proofs/physics-loss-circulation.md)
    attain bare dimensions $9,9,13,65,33,203,509$ with hidden or supplied
    flags. Lean proves the rank and recovery tests, with executable
    certificates for 28 cases. Counting addresses inflates the last
    value to 635. Force one cross-route overlap in a fixed cell.
-6. **Spin.** [Simultaneous matching](proofs/physics-spin-wrap.md)
+6. **Spin.** [Simultaneous matching](../proofs/physics-spin-wrap.md)
    gives every finite permutation at fixed even admissible orders.
    Wrong suffix compensation leaves idle drift. Next realize the
    floor corrections of the separate-word lower construction by
    common words, tracking the clearance and cost of isolation.
-7. **Spectra.** [Cyclic sensors](proofs/holonomy-cyclic-sensor.md)
+7. **Spectra.** [Cyclic sensors](../proofs/holonomy-cyclic-sensor.md)
    provably require three acquisitions at $31,43,71$ with budget
    105, yet two packed slots suffice. Price the common disk words
    for the marked comparisons. Packing outputs alone saves no
    acquisitions. Test registration noise separately from phase error.
-8. **Smoothing.** [Slow resonance](proofs/smoothing-slow-resonance.md)
+8. **Smoothing.** [Slow resonance](../proofs/smoothing-slow-resonance.md)
    proves $8t+7$ for the calibrated three/six pair. An arbitrarily
    small slowdown can break it. At 31 ticks the exact minima
    $6,7,7$ for drifts $-1/100,0,1/100$ retain a sign lost by the
    limiting curve. Compare §2's actual disagreement locations.
-9. **Algebraicity.** [Active triples](proofs/critical-active-triples.md)
+9. **Algebraicity.** [Active triples](../proofs/critical-active-triples.md)
    reduce the field test to one registered limiting support in a
    fitting discounted state. Large multiples $(182,189)$ rule out
    importing the whole sevenfold model. Compare surviving chord
    triples and the return gaps above at $(7,14)$. Optimality at
    seven remains open.
-10. **Continuation.** [One real sum](proofs/holonomy-real-thermal.md)
+10. **Continuation.** [One real sum](../proofs/holonomy-real-thermal.md)
     recovers a character row up to global conjugation at rational
     settings in $(0,1)$, with both levels even required by Lean
     at half. The unrestricted proof in §7 uses 512 remaining
@@ -13675,32 +13675,32 @@ be used at three matrix ports if the experiment carries its name
 through all three. The last distinction gives a quantitative test
 that joins §§3, 5, 6 and 7.
 
-In the [tetrahedron experiment](proofs/physics-tetrahedron.md)
+In the [tetrahedron experiment](../proofs/physics-tetrahedron.md)
 the marked strides at level $510510$ act on $92{,}160$ units.
 Observe just their twelfth powers. The two choices of subgroup
 averages have the same simultaneous spectrum even on all words,
 but copying four indices into six entries gives **two versus four**.
-[Lean](../TDCSG/Physics/Tetrahedron.lean) computes the normalized
+[Lean](../../TDCSG/Physics/Tetrahedron.lean) computes the normalized
 sum for any finite group with equally many replicas per cell,
 including noncommutative groups. It counts square roots of the
 identity. Lean also proves the trace formula for every word and
 rules out a common relabelling for the order-four pair. The joint
 eigenspaces and the sharp graph lower bound are written arguments.
-The [enumeration](../scripts/Tetrahedron.lean) checks all 4,096
+The [enumeration](../../scripts/physics/Tetrahedron.lean) checks all 4,096
 coloured graphs on four labelled vertices. Exactly the six proper
 colourings of the complete graph separate. Thus even the unlabelled
 mean of the three projections suffices as a single labelled-state
 kernel, with gap $4/243$. If the mixing law differs between models,
-that comparison no longer follows. [Plate 20](figures/physics/20-tetrahedron.svg)
+that comparison no longer follows. [Plate 20](../figures/physics/20-tetrahedron.svg)
 
-The [signed implementation](../TDCSG/Physics/TetrahedronDisk.lean)
+The [signed implementation](../../TDCSG/Physics/TetrahedronDisk.lean)
 gives one word per colour on a common strict contact. Its powers
 cycle each fibre with spinor unchanged in the transported frame.
 The left order is the state count plus one, with two spare sites.
 Uniform power selection and the eventual label comparisons remain
 external. This gives a second realization of the three kernels,
 without presuming coherent erasure of a power register. The
-[one-site theorem](proofs/walls-mixed-spelling.md) preserves two
+[one-site theorem](../proofs/walls-mixed-spelling.md) preserves two
 integer totals at closed radius at least 25, or strict radius
 greater than 25. It does not supply a common word on a prescribed
 list. Keep the separate written matching arguments in §6 for a
@@ -13708,11 +13708,11 @@ fixed order and growing register.
 
 **Tests for the next pass.**
 
-1. §1. Use the [frozen observer](proofs/walls-golden-transfer.md)
+1. §1. Use the [frozen observer](../proofs/walls-golden-transfer.md)
    at depths 67 and 84. Test a rule allowing additions to a
    recognized input. Count a missing target, an unseen key and a
    wrong match separately. Export the identical row set for §5.
-2. §2. Apply the [exact finite certificate](proofs/walls-edge-crossover.md)
+2. §2. Apply the [exact finite certificate](../proofs/walls-edge-crossover.md)
    at intermediate cutoffs outside the proved formula. Look for
    extra switches between the adjacent-order and four/eight bounds.
    Keep tick indices when handing over detuned records to §8.
@@ -13727,7 +13727,7 @@ fixed order and growing register.
    fixed $c>0$ and one infinite orbit. The upper bound
    $m^c/(1-2\epsilon)$ needs joint matching. Audit the positional
    marker extension and try to close the exponent gap at $c=1$.
-   [Approximate collective memory](proofs/physics-approximate-orbit.md)
+   [Approximate collective memory](../proofs/physics-approximate-orbit.md)
 5. §5. Apply “Flagged loss as a matrix circulation” to the
    **22-port** losses about $\pm\varphi^2\zeta^2$ in the relative
    chart with radius $\varphi-1$, on the 1,391 frozen ports of §1.
@@ -13735,7 +13735,7 @@ fixed order and growing register.
    erased-pair cell of size nine splits as $5+1+1+1+1$ at depth
    84. Compare the largest cell with the optimum using cycles and
    retest after announcing both marker strings. The [17-port
-   reflected pair](proofs/physics-hidden-location.md) uses other
+   reflected pair](../proofs/physics-hidden-location.md) uses other
    hardware and has its own recovery theorem.
 6. §6. Compare the sign-free cyclic powers above with a common
    word carrying a nontrivial wrap phase. Then formalize the
@@ -13753,24 +13753,24 @@ fixed order and growing register.
    and width. Probe a slowdown approaching the $c=3/4$ resonance
    as the window grows. At $w=9/25$, orders three and six give
    two disagreements in eight ticks there. Compare to the
-   [collar and detuning bounds](proofs/smoothing-collar-transport.md)
+   [collar and detuning bounds](../proofs/smoothing-collar-transport.md)
    on susceptible indices before inferring an order collision.
-9. §9. The [reduced sevenfold substitution](proofs/critical-reduced-pair.md)
+9. §9. The [reduced sevenfold substitution](../proofs/critical-reduced-pair.md)
    needs one lookahead bit. Test the mixed-order field criterion
    on limiting active triples from one family of walks. Each triple
    may have its own centre. A legal upper witness alone leaves
    equality with the first radius open.
-10. §10. Compare a [real jet](proofs/holonomy-real-jet.md) of one
+10. §10. Compare a [real jet](../proofs/holonomy-real-jet.md) of one
     calibrated entry with a joint spectrum of the restricted menu.
     The sharp positive-axis count is written. The Lean bounds are
     single-centre results. Test whether the [anonymous
-    entry](proofs/holonomy-anonymous-stride.md) plus one acquired
+    entry](../proofs/holonomy-anonymous-stride.md) plus one acquired
     unit label resolves the remaining odd doubling, recording
     which physical clock supplies the stride coefficients.
 
 ### Cycle 12 agenda
 
-**What a common word can do.** The [strict spin register](proofs/physics-spin-mask.md)
+**What a common word can do.** The [strict spin register](../proofs/physics-spin-mask.md)
 implements masks and, in its compiler regime, permutations with
 spares. The independent written audit at the end of §6 goes further.
 With orders $m,n\ge3$ and centre separation two, $r\ge26$ suffices
@@ -13784,25 +13784,25 @@ $\eta$. A prescribed rim frame says nothing about continuation along
 a prescribed path.
 
 On point registers, this gives the joint matching hypothesis in
-[collective memory](proofs/physics-collective-memory.md) in that
+[collective memory](../proofs/physics-collective-memory.md) in that
 regime. With $b$ available infinite orbits and $c=(m-2s-4t)_+$ for
-$m$ slots, the [weighted cuts](proofs/physics-weighted-orbit.md)
+$m$ slots, the [weighted cuts](../proofs/physics-weighted-orbit.md)
 give the conditional written rate
 $c\log_2(m/(1+\log_2(m/b)))+O(m)$. Lean checks $Kp\sqrt h\le |Z|$
 from two weighted operator bounds when a selected component of
 probability $p$ has $h$ orthonormal preimages per second-cut column.
 On a photograph the erased record is a string of occupancy bits.
-[Registration](proofs/walls-golden-registration.md) can reveal a
-previously hidden residue. The [decoder](proofs/physics-zoom-decoder.md)
+[Registration](../proofs/walls-golden-registration.md) can reveal a
+previously hidden residue. The [decoder](../proofs/physics-zoom-decoder.md)
 therefore needs the new erased histograms and the actual location
 information, even when all point labels admit simultaneous transport.
 
-**What a reading preserves.** A [noisy flag](proofs/walls-pulse-duration.md)
+**What a reading preserves.** A [noisy flag](../proofs/walls-pulse-duration.md)
 can identify the period. Unit strides give permutations on a chosen
 register. A nonunit stride can lose rank, so the choice of extension
-matters. At known level even an unordered [rational spectrum](proofs/holonomy-stable-stride.md)
-recovers it by [character row separation](proofs/holonomy-rational-row.md).
-In contrast the [matrix Mellin transform](proofs/holonomy-stride-mellin.md)
+matters. At known level even an unordered [rational spectrum](../proofs/holonomy-stable-stride.md)
+recovers it by [character row separation](../proofs/holonomy-rational-row.md).
+In contrast the [matrix Mellin transform](../proofs/holonomy-stride-mellin.md)
 has determinant collisions at 14 over the complex numbers and 24
 for stochastic matrices. At 24 the stride-three entry from one to
 five reads zero or $1/4$. The matrix resolves the individual Dirichlet
@@ -13862,12 +13862,12 @@ a difference of two matrix entries.
    Compare against the determinant ties at 14 and 24 and the least
    number of extra labelled stride entries separating them. Prove
    noncancellation at one independently of any zero conjecture.
-7. §8. For [outer entry](proofs/smoothing-outer-entry.md) from a fixed
+7. §8. For [outer entry](../proofs/smoothing-outer-entry.md) from a fixed
    compact law, bound transport across a collar of the cancellation
    circle before the first guarded hit. Count susceptible flag ticks
    beyond exact replay and compare with §2. Distinguish loss of the
    radial guard from merging of the angular maxima.
-8. §9. Erase the forced reversals in the [sevenfold palindrome](proofs/critical-restricted-cycle.md)
+8. §9. Erase the forced reversals in the [sevenfold palindrome](../proofs/critical-restricted-cycle.md)
    and test whether the remaining pairs admit a common substitution.
    In mixed orders try a discounted model on separately registered
    triples. An algebraic upper witness leaves optimality open.
@@ -14002,17 +14002,17 @@ Keep the statements in terms of actual disk actions.
 
 ### Cycle 10 synthesis
 
-The [single flag experiment](proofs/physics-pulse.md) starts from the
+The [single flag experiment](../proofs/physics-pulse.md) starts from the
 strict placement in §2. At every radius above one, a single rising
-edge under left turns suffices. The [Lean construction](../TDCSG/Physics/Pulse.lean)
+edge under left turns suffices. The [Lean construction](../../TDCSG/Physics/Pulse.lean)
 uses ordinary right membership even above two. Time of return gives
 the order. Matching the delayed columns gives multiplication on
 all residues, with zero strides and nonunits included. The output
-forgets phase, direction and width. At seven the [experiment](../scripts/Pulse.lean)
+forgets phase, direction and width. At seven the [experiment](../../scripts/physics/Pulse.lean)
 uses widths one, three and six below and above the §9 threshold,
 all with the same signs. A small constant rate loss keeps the first
 two plotted blocks but changes a later block, a control for §8.
-[Plate 18](figures/physics/18-pulse.svg)
+[Plate 18](../figures/physics/18-pulse.svg)
 
 At odd primes the determinant supplies the entire Legendre table.
 Lean proves the Vandermonde sign calculation, the subgroup and
@@ -14040,8 +14040,8 @@ a measured array by its external time labels.
 
 ### Cycle 10
 
-The cycle 9 [capacity and polygon review](proofs/referee-report-capacity-observer.md)
-and [heat synthesis](proofs/physics-heat-records.md) leave two distinct
+The cycle 9 [capacity and polygon review](../proofs/referee-report-capacity-observer.md)
+and [heat synthesis](../proofs/physics-heat-records.md) leave two distinct
 inverse problems. Can one recover geometry from a measurement, and
 can one approximate the inverse uniformly as histories grow? The
 prime-order classification and exceptional algebraic laws in §4
@@ -14087,9 +14087,9 @@ the results of all ten before opening the following cycle.
 
 ### Cycle 9
 
-Cycle 8 closed with the [random twist synthesis](proofs/smoothing-random-extremes.md),
-[plate 16](figures/physics/16-random-twist.svg) and
-[independent review](proofs/referee-report-random-extremes.md).
+Cycle 8 closed with the [random twist synthesis](../proofs/smoothing-random-extremes.md),
+[plate 16](../figures/physics/16-random-twist.svg) and
+[independent review](../proofs/referee-report-random-extremes.md).
 The discounted word identities and conditional Laplace limit are
 in Lean. Passage, Gumbel, cloud, spin and occupation conclusions use
 additional written estimates. The 1536 crossing records and 1366
@@ -14104,10 +14104,10 @@ it requires the specified thermal kernel and polynomial extension.
 Keep this distinct from geometric information inferred from orbit
 limits and from Euler products of arbitrary dynamical systems.
 
-The [logistic cover](proofs/holonomy-thermal-cover.md),
-[primitive detector](proofs/physics-primitive-readout.md)
-and [moving edge](proofs/smoothing-edge-recovery.md)
-passed [independent review](proofs/referee-report-cover-memory-edge.md).
+The [logistic cover](../proofs/holonomy-thermal-cover.md),
+[primitive detector](../proofs/physics-primitive-readout.md)
+and [moving edge](../proofs/smoothing-edge-recovery.md)
+passed [independent review](../proofs/referee-report-cover-memory-edge.md).
 Lean checks the sharp branch support, primitive memory capacity for
 all powers $5^{e+2}$ and finite edge estimates. The link from random
 trajectories to the estimates is written. On the full detector
@@ -14121,10 +14121,10 @@ between limiting identifiability and finite numerical resolution.
 
 **Where to apply the arithmetic results next.** Cycle 9 gives §7
 the finite complete multiplication test of §10 and §1 the distance
-and word geometry. Carry forward the [single-reading problem](proofs/holonomy-clock-classification.md)
+and word geometry. Carry forward the [single-reading problem](../proofs/holonomy-clock-classification.md)
 and the robust dual certificate in §7 as a separate test. In §3
 try the rank extension based on the independent $(k,k)$ monomials
-from the [chord grid proof](proofs/walls-chord-grid.md). In §4
+from the [chord grid proof](../proofs/walls-chord-grid.md). In §4
 check robustness of the three-coordinate obstruction in §5 and
 compare to higher-rank [numerical ranges](https://arxiv.org/abs/quant-ph/0608244).
 The model here requires two simultaneous orthogonality conditions.
@@ -14181,22 +14181,22 @@ line as a transition to another direction and a falsifiable next test.
 
 ### Cycle 7 synthesis
 
-[Six sites return and two phases change](proofs/smoothing-square-lift.md)
-and [plate 15](figures/physics/15-square-lift.svg) take the exact
+[Six sites return and two phases change](../proofs/smoothing-square-lift.md)
+and [plate 15](../figures/physics/15-square-lift.svg) take the exact
 two-harmonic Fourier charts (§8) through spin transport (§6) to
 the matching-code obstruction (§4). On the three-site triangle the
 planar identity generator has infinite spin order at its own center.
 The four-, five- and six-site systems give 12, 60 and 120 permutations
 with 432, 32 and 1024 diagonal returns. These sizes have written proofs
-and [exact enumerations](../scripts/SquareLift.lean).
+and [exact enumerations](../../scripts/smoothing/SquareLift.lean).
 
-[Lean](../TDCSG/Smoothing/SquareLift.lean) identifies the actual
+[Lean](../../TDCSG/Smoothing/SquareLift.lean) identifies the actual
 forward action on adjacent squares at orders three and four with
 the same signed word table for all four orientation choices. The
 ten-letter loop in chronological order
 $A,A,B,A,B^{-1},A^{-1},B^{-1},B^{-1},A^{-1},B$ has identity permutation
 and phases $(i,1,1,1,-i,1)$. Pair transport and three-transitivity
-supply the hypotheses of [the five-slot vanishing theorem](../TDCSG/Walls/MatchingCodeBridge.lean).
+supply the hypotheses of [the five-slot vanishing theorem](../../TDCSG/Walls/MatchingCodeBridge.lean).
 The six-slot matching code still works. The group identification and
 the reduction between two flagged losses and an independently moved
 slot have written arguments.
@@ -14215,10 +14215,10 @@ budget open.
 
 ### Cycle 5 synthesis
 
-[What a marked disk return can distinguish](proofs/physics-marked-returns.md)
+[What a marked disk return can distinguish](../proofs/physics-marked-returns.md)
 connects the radial scan (§2), signed saturation edges (§6), finite
 tangent substitution (§7) and periodic continuation (§10).
-[Plate 13](figures/physics/13-marked-returns.svg) gives two additions
+[Plate 13](../figures/physics/13-marked-returns.svg) gives two additions
 indistinguishable at every signed quarter period, separated by the
 second unsigned total. For one altered edge each signed prefix
 is exactly one comparison of its reflected depth. Binary search is
@@ -14231,7 +14231,7 @@ of odd symmetric shifts for uniformly bounded two-by-two conditioning,
 with achievable bound $1+\sqrt2$. For arbitrary rotation pairs the
 lower order persists at even size. At odd size angles zero and $\pi$
 give condition number one after clearing the denominators.
-The [experiment](../scripts/MarkedReturns.lean) checks 992 choices,
+The [experiment](../../scripts/physics/MarkedReturns.lean) checks 992 choices,
 exact tangent moments and the sharp anchor errors. Follow the guide
 for the Lean scope and tests across all ten tracks. Next, optimize
 the two-list inverse for noisy counts and test multiple changes
@@ -14240,7 +14240,7 @@ residue series remains open.
 
 ### Cycle 4 synthesis
 
-[Tangent disks and reciprocal odd integers](proofs/physics-tangent-spectrum.md)
+[Tangent disks and reciprocal odd integers](../proofs/physics-tangent-spectrum.md)
 connect the two-sided rim coding of §8 to the geometric transfer of §7,
 spin comparison of §6 and periodic continuation of §10. The written
 proof gives a finite subsystem at $h\le1/(4096N^3)$, a joint
@@ -14248,11 +14248,11 @@ record limit without a rate restriction and signed trace asymptotics
 at fixed even periods as well as a signed spectral radius. The
 physical word is the square of the auxiliary step. The upper bound
 for all isolated points still uses external uniform finiteness.
-[Plate 12](figures/physics/12-tangent-spectrum.svg) pairs computed
+[Plate 12](../figures/physics/12-tangent-spectrum.svg) pairs computed
 returns with a triangle of winding labels. The guide records tests
 for all ten tracks. Seek an elementary bound near the collar and
 measure which signs survive a coarse spatial reading. The
-[synthesis review](proofs/referee-report-tangent-spectrum.md)
+[synthesis review](../proofs/referee-report-tangent-spectrum.md)
 checked the written proofs, runtime experiment and rendered plate.
 
 ## A guide to the fivefold thresholds
@@ -14277,11 +14277,11 @@ for every edge of the infinite graph.
 | $R<r<S$ | One site suffices for an injective graph encoding with bounded edge cost. | A moving binary alphabet has less quantum capacity than the best stationary one in the erasure model below. |
 | $S$ | Every orbit with closed tests is dense. Overlapping middle-layer charts agree up to disk orbit. Normalized area becomes the unique invariant probability on the union. | Eight interior seeds still form a finite orbit under strict tests. Continuous invariant readout has become constant. |
 
-[Coverings and walks](proofs/walls-deep-cover.md) ·
-[Chart agreement](proofs/walls-fold-overlap.md) ·
-[One-site obstruction](proofs/walls-portals.md) ·
-[Two-site construction](proofs/walls-paired-penrose.md) ·
-[Illustrated examples](figures/walls/README.md)
+[Coverings and walks](../proofs/walls-deep-cover.md) ·
+[Chart agreement](../proofs/walls-fold-overlap.md) ·
+[One-site obstruction](../proofs/walls-portals.md) ·
+[Two-site construction](../proofs/walls-paired-penrose.md) ·
+[Illustrated examples](../figures/walls/README.md)
 
 ## Foundations and shared questions
 
@@ -14300,7 +14300,7 @@ alphabet gives countable orbits, so density is the relevant notion of
 reaching all parts of the disks. A half-turn permits persistent finite
 orbits. At order five the exact answers $F=R$ and $T=S$ include density
 at equality for the closed union, the open union and the overlap.
-[Radius theorems](supercritical-radii.md#different-orders)
+[Radius theorems](../supercritical-radii.md#different-orders)
 
 **The closed overlap threshold.** Let $U$ be the first radius with
 universal infinitude on the closed overlap. For every admissible pair,
@@ -14308,8 +14308,8 @@ all overlap seeds have infinite orbit exactly when $r\ge U$, and
 $T=\max(2,U)$. Persistence includes seeds newly entering the overlap.
 If $k=\min(m,n)\le6$, then $U=T$. If $k\ge7$, an axial finite-orbit
 obstruction gives $U\ge\sec(2\pi/k)$.
-[Exact overlap criterion](supercritical-radii.md#the-overlap-threshold-is-attained-and-persists) ·
-[Overlap proof guide](proofs/supercritical-overlap-mono.md)
+[Exact overlap criterion](../supercritical-radii.md#the-overlap-threshold-is-attained-and-persists) ·
+[Overlap proof guide](../proofs/supercritical-overlap-mono.md)
 
 **Large orders and the inverse-square rate.** For $k\ge110$, $T=2$.
 In each of the three seed domains, one dense orbit and universal density
@@ -14330,8 +14330,8 @@ two turns to reach a common region and four translations to show local
 density there. The linear margin gives a ball, and the quadratic margin
 gives a closed rectangle with real width of order $r^2-1$ and imaginary
 width of order $\sqrt{r^2-1}$.
-[Radius-two density](supercritical-radii.md#large-orders-separate-the-overlap-from-the-union) ·
-[Inverse-square bounds](supercritical-radii.md#the-thresholds-approach-tangency-at-an-inverse-square-rate)
+[Radius-two density](../supercritical-radii.md#large-orders-separate-the-overlap-from-the-union) ·
+[Inverse-square bounds](../supercritical-radii.md#the-thresholds-approach-tangency-at-an-inverse-square-rate)
 
 **Classification throughout the plane.** The active core is the union
 of the overlap and all of its images under powers of each rotation taken
@@ -14342,8 +14342,8 @@ seeds with infinite orbit. If $k\ge110$ and $r$ is at least either
 sufficient upper bound displayed above, every infinite orbit has closure
 exactly equal to the active core. This holds at equality in both bounds.
 The core is the closed union at $r\ge2$ for orders at least three.
-[Orbit classification](supercritical-radii.md#the-common-closure-of-the-infinite-orbits) ·
-[Integrated review and kernel replay](proofs/referee-report-supercritical-scale.md)
+[Orbit classification](../supercritical-radii.md#the-common-closure-of-the-infinite-orbits) ·
+[Integrated review and kernel replay](../proofs/referee-report-supercritical-scale.md)
 
 **Equal orders.** For equal orders $n\ge110$, $U_n-F_n>3/n^2$.
 For $n\ge111$ the strict chain is $1<F_n<U_n<2=T_n$. At $n\ge629$
@@ -14363,8 +14363,8 @@ finite orbit must lie close enough to zero to inherit the four-block
 infinite orbit by radius transport. The public build, downstream
 examples and default-kernel replay are recorded at the verified cutoff
 `1469cf7`.
-[Equal-order referee report](proofs/referee-report-supercritical-equal.md) ·
-[Exact threshold and limits](proofs/supercritical-sharp-overlap.md)
+[Equal-order referee report](../proofs/referee-report-supercritical-equal.md) ·
+[Exact threshold and limits](../proofs/supercritical-sharp-overlap.md)
 
 **Order seven.** The overlap and union thresholds, and both density
 thresholds, equal the algebraic polygon contact radius
@@ -14378,9 +14378,9 @@ the original lens corners. Seeds outside the open union are fixed under
 strict turns. The first radius satisfies $1.621<F_7\le1.623576155885<2$.
 The lower bound checks finite traps on 61 closed subarcs of the folded
 boundary. The exact value and algebraicity remain open.
-[Order-seven article](supercritical-radii.md#the-order-seven-endpoint) ·
-[Integrated referee report](proofs/referee-report-supercritical-seven.md) ·
-[Radius plates](figures/radii/README.md)
+[Order-seven article](../supercritical-radii.md#the-order-seven-endpoint) ·
+[Integrated referee report](../proofs/referee-report-supercritical-seven.md) ·
+[Radius plates](../figures/radii/README.md)
 
 **Exact overlap at eight, ten and twelve.** All three give $T=2$ and
 attained overlap thresholds below two. At eight,
@@ -14394,10 +14394,10 @@ $U_{12}=\sqrt{44-24\sqrt3}>N_{12}$: ten sector triangles route
 to a known infinite seed or a symmetry, at exactly the first escape
 radius of the three-polygon trap. All three orders have $F<U<T$ and
 five algebraic thresholds over $\mathbb Q$.
-[Eightfold proof](proofs/supercritical-eight-cover.md) ·
-[Tenfold referee report](proofs/referee-report-supercritical-ten-cover.md) ·
-[Twelvefold proof](proofs/supercritical-twelve-cover.md) ·
-[Small-order review](proofs/referee-report-supercritical-small-orders.md)
+[Eightfold proof](../proofs/supercritical-eight-cover.md) ·
+[Tenfold referee report](../proofs/referee-report-supercritical-ten-cover.md) ·
+[Twelvefold proof](../proofs/supercritical-twelve-cover.md) ·
+[Small-order review](../proofs/referee-report-supercritical-small-orders.md)
 
 **Golden bridge for the active core (proved).** Set
 $\eta=e^{i\pi/5}$, $D=2\varphi$ and $R_0=2\sqrt{4-\sqrt5}=\varphi U_{10}$.
@@ -14415,7 +14415,7 @@ Reflecting a neighbour of $1$ upward gives one of $B,C,G,K,L,M$.
 For $K$, if $C,H,L$ all fail, their circumcircle about
 $(\sqrt5-1,\tan(\pi/5))$ of radius $R_0$ gives the obstruction.
 For $G$, split at $x=\sqrt5-2+7y/(5h)$ to cover $B$ or $D'$.
-[Closed-ball proof and step counts](proofs/supercritical-golden-bridge.md)
+[Closed-ball proof and step counts](../proofs/supercritical-golden-bridge.md)
 
 **Reverse direction at every radius.** A long edge of direction
 $j$ is the sum of short steps in directions $j-1,j+1$. For its
@@ -14432,7 +14432,7 @@ $2,b,c$ by powers of $\eta$ is closed under all long steps landing
 strictly inside. The short edge $-b\to w$ has active endpoints even at
 $5/2$. Thus it has no long replacement in any closed ball about zero
 of radius $5/2\le R<R_0$, or at strict equality.
-[Sharpness argument](proofs/supercritical-golden-sharp.md)
+[Sharpness argument](../proofs/supercritical-golden-sharp.md)
 
 **Strict endpoint (proposed extension).** Let $W$ consist of the ten
 rotations of $w$. A numerical check of the 300 candidate short steps
@@ -14466,7 +14466,7 @@ Descend from the seed and an interior target to within $2t$ of zero.
 Translate the reversed second walk by at most $4t$ to join the first.
 The target's distance from the rim absorbs that translation. A closed
 lens argument recovers rim contacts. This avoids using fivefold orbit
-density. [Deflation proof](proofs/supercritical-golden-deflation.md)
+density. [Deflation proof](../proofs/supercritical-golden-deflation.md)
 
 **Exact components (proved).** For $R\ge R_0$ the component of an
 active $p$ consists precisely of the active vertices in $p+2\mathbb Z[\eta]$.
@@ -14477,7 +14477,7 @@ within $a^n C$ of its start. Once that fits the margin along the
 segment, recursively splitting $a^k d=a^{k+1}d+a^{k+2}d$ gives the
 exact displacement by concatenating small copies. All joins lie on
 the segment. The cycle extension converts this to long-edge transport.
-[Exact component proof](proofs/supercritical-golden-exact.md)
+[Exact component proof](../proofs/supercritical-golden-exact.md)
 
 **Order-ten frame stabilizers.** For $r\ge U_{10}$, six disjoint closed
 orbits with nonidentity affine returns are dense in the active core.
@@ -14502,8 +14502,8 @@ no strict classification at $U_{10}$. For the candidate five-necklace
 suborbit of a tenfold strict trap, test containment at the proposed
 inner radius and check the intermediate disk tests for two consecutive
 tenfold turns simulating a fivefold turn.
-[Classification](proofs/walls-golden-isotropy.md) ·
-[Independent review](proofs/referee-report-walls-golden-isotropy.md)
+[Classification](../proofs/walls-golden-isotropy.md) ·
+[Independent review](../proofs/referee-report-walls-golden-isotropy.md)
 
 **Eight and twelve (numerical evidence and proposed tests).** Set
 $R=\lambda U_n$, $D=2\lambda$, with $\lambda=1+\sqrt2$ for eight
@@ -14573,10 +14573,10 @@ numerical candidate of 52 strict exceptions needs verification.
 4. For mixed orders, how do the leading constants of $F-1$ and $U-1$
    depend on the relative growth of $m,n$?
 
-[Open radius questions](supercritical-radii.md#open-questions) ·
-[Polygon-contact descent](proofs/supercritical-sharp-overlap-geometry.md)
+[Open radius questions](../supercritical-radii.md#open-questions) ·
+[Polygon-contact descent](../proofs/supercritical-sharp-overlap-geometry.md)
 
-In the [universal family](spin-family.md) two radius ratios vary
+In the [universal family](../critical-radius/spin-family.md) two radius ratios vary
 continuously and two rotation orders are discrete. Changing center
 separation to $d$ scales common-radius thresholds by $d/2$. The
 representation on formal linear combinations of points distinguishes
@@ -14591,7 +14591,7 @@ For a prescribed affine motion, a word's cost is the largest distance
 to a turn center just before its letter along the unrestricted path. For a fixed motion $g$ and seed $z$, minimize this cost
 over words representing $g$. A loop can change the local motion while
 returning the seed to itself, so reaching an endpoint may cost less.
-The [radius calculus](proofs/continuation-radii.md) gives a maximum
+The [radius calculus](../proofs/continuation-radii.md) gives a maximum
 law for composition and a strong triangle inequality for endpoint cost.
 
 **Attainment.** An infimum can be missed even with two circular disks
@@ -14599,7 +14599,7 @@ when one turn has infinite order. For two finite orders the question
 remains open. In the fivefold case the search narrows to $[R,S)$.
 At order ten it narrows to $[F_{10},U_{10})$ by the exact frame criterion.
 Both endpoint orbits must be infinite at a missed infimum. A
-[reverse search](proofs/continuation-experiments.md) can certify a
+[reverse search](../proofs/continuation-experiments.md) can certify a
 minimum even when forward search keeps growing. Other tests compare
 the shrinking margin at each intermediate contact with the size of a
 near return, or cancel the displacements of long blocks while keeping
@@ -14612,15 +14612,15 @@ or $r>T$. Extending identities of analytic functions through connected
 overlaps defines a larger action, the analytic hull. Above $\sec(\pi/n)$
 it admits every generated motion with endpoints in the open union.
 Thus analytic rigidity can hold while all legal orbits are finite.
-At fivefold $S$ the [eight exceptional points](proofs/continuation-five.md)
+At fivefold $S$ the [eight exceptional points](../proofs/continuation-five.md)
 make the distinction visible. What replaces them at other orders?
 Can one recover the missing words from costs and stabilizers?
 
 A germ records a function on an arbitrarily small neighborhood.
-[Analytic continuation along a path](proofs/holonomy-bridge.md) gives
+[Analytic continuation along a path](../proofs/holonomy-bridge.md) gives
 an algebra isomorphism between the germs continuable along that path
 and those continuable along its reverse. Compatible
-[polynomial approximations](proofs/holonomy-polynomial.md) with rational
+[polynomial approximations](../proofs/holonomy-polynomial.md) with rational
 real and imaginary coefficients characterize existence at all precisions.
 This leaves open finite tests for special classes. Matching an entire
 final germ by disk words is stronger. A disk orbit has only countably
@@ -14631,7 +14631,7 @@ that ordinary continuation changes.
 following loops. For a family of based loops containing the constant
 loop and closed under reversal and concatenation, use the common
 algebra of germs continuable along every loop. A [finite set of returning
-germs](proofs/holonomy-finite.md) is equivalent to integrality over
+germs](../proofs/holonomy-finite.md) is equivalent to integrality over
 the fixed algebra. The least degree equals the number of distinct
 returning germs. The coefficient algebra here need not be $\mathbb C(z)$.
 How much branching or covering geometry do the fixed algebra and its
@@ -14644,7 +14644,7 @@ unramified projection of germs with the branched orbit quotient. Glue
 the two inverse charts through the lens, normalize a coordinate and
 locate the first failing continuation across a rim. Test cone-point
 regularity, shrinking periods, and what happens at $r=1$, $\sec(\pi/n)$
-and $T$. Along [parameter loops](proofs/continuation-parameters.md),
+and $T$. Along [parameter loops](../proofs/continuation-parameters.md),
 separate return of a fixed word from branch changes of a moving
 square root and from signs in a spin lift.
 
@@ -14652,14 +14652,14 @@ square root and from signs in a spin lift.
 
 An interval exchange cuts a segment into pieces and translates the pieces
 into a new order. Suspending the return rule glues rectangles into a
-surface with a flow. The [fivefold and tenfold tori](proofs/suspension-torus.md)
+surface with a flow. The [fivefold and tenfold tori](../proofs/suspension-torus.md)
 have rotation numbers $\alpha=1/\varphi$ and $\beta=1/(\varphi+2)$.
 The identity $\alpha+5\beta=2$ gives a five-sheeted circle map
 $x\mapsto-5x$ and a covering of the unit-time flows. The letter clocks,
 marked lifts and full disk actions impose different constraints.
 
 Two words giving the same translation can touch a rim at different
-letters. The [itinerary](proofs/suspension-itinerary.md) retains the
+letters. The [itinerary](../proofs/suspension-itinerary.md) retains the
 word, each intermediate point, contacts, cost, germ and spin transport.
 Compare one return as one unit of time with the number of actual turns.
 For an entire function, agreement of a translated germ with analytic
@@ -14669,7 +14669,7 @@ continued Taylor coefficients matter.
 At orders 5, 8, 10 and 12, the return rule of any prescribed nonempty
 square-tiled surface in a suitable irrational direction is realizable
 by finitely many disk words exactly from criticality onward. This gives
-[selected returns](proofs/suspension-threshold.md) of arbitrary positive
+[selected returns](../proofs/suspension-threshold.md) of arbitrary positive
 genus. A chosen word can visit the section earlier. The genus can depend
 on the choice of returns.
 
@@ -14678,7 +14678,7 @@ choices wherever two itineraries meet? Can one direction serve every
 degree? Minimize skipped visits and contacts, classify partial returns
 when a full exchange fails, and seek maps from these surfaces or their
 universal covers to surfaces of germs. Compare
-[golden induction](proofs/suspension-induction.md) with substitution
+[golden induction](../proofs/suspension-induction.md) with substitution
 while keeping the entire letter clock. See the
 [suspension tests](suspension-plan.md).
 
@@ -14686,13 +14686,13 @@ while keeping the entire letter clock. See the
 
 At any order, a finite collection of legal words realizing an irrational
 rotation on a straight chord at criticality implies algebraicity of the
-critical radius. The [split-chord criterion](proofs/suspension-split.md)
+critical radius. The [split-chord criterion](../proofs/suspension-split.md)
 recovers both endpoints even if the chosen words vary. Other routes use
 an algebraic slice walk or finite isolation by disk tests.
 
-At order seven the [centered disk certificate](proofs/physics-seven.md)
+At order seven the [centered disk certificate](../proofs/physics-seven.md)
 gives $r_c(7)\le1.623576155885$. There is a scaled copy supporting
-infinite dynamics at this bound. The [frontier certificate](proofs/seven-frontier.md)
+infinite dynamics at this bound. The [frontier certificate](../proofs/seven-frontier.md)
 gives $1.621<r_c(7)$ by trapping a complete folded boundary sector.
 Shared tables reuse exact affine states by pulling a subarc back through
 a row, with the displacement controlled by integer bounds. The exact radius and its algebraicity remain open. Can a sequence of better upper bounds retain a nonzero
@@ -14705,7 +14705,7 @@ or finite recovery forces any existing algebraicity criterion.
 
 ## Eleven research directions
 
-Use the [mathematics review](mathematics-review.md) and current
+Use the [mathematics review](../mathematics-review.md) and current
 [routing guide](research-agents.md) to select work from the sections
 below. Preserve inactive questions for comparison. Require a selection
 rule for new rhomb searches, a structural test for radius refinements
@@ -14727,9 +14727,9 @@ All corners of tiles crossing the crop boundary are included, and one
 word per directed side works across the crop. Every such rhomb whose
 corners belong to the orbit must have its edges in $2E\mathbb Z[\zeta]$,
 at any disk radius. This excludes the half-size golden side vectors.
-[Single-seed result and scale obstruction](proofs/physics-single-seed.md)
+[Single-seed result and scale obstruction](../proofs/physics-single-seed.md)
 
-The [interior experiments](proofs/physics-rhombs.md) give matched rhomb
+The [interior experiments](../proofs/physics-rhombs.md) give matched rhomb
 configurations at four scales and a reachable configuration that fails
 matching, already below $R$. At and above $R$ the orbit of zero escapes
 every fixed finite collection of bounded internal windows. Above $R$
@@ -14738,7 +14738,7 @@ and every bounded Penrose crop has finitely many vertices. The four-window
 rule selects the displayed tiling from the available sites.
 
 **Regular photographs and circular words.** The [finite chord
-observer](proofs/walls-chord-observer.md) recognizes five and seven
+observer](../proofs/walls-chord-observer.md) recognizes five and seven
 from normalized pair distances using the specified folded weights.
 At five, the second mode is the sum of squared-radius variance and
 squared second complex moment. At seven, one complex value gives two
@@ -14757,7 +14757,7 @@ full depth images. Test the finite coefficient gap at fixed common
 radius and compare it with the errors of the cropped observer.
 
 **Exterior walls.** A wall is a curve across which a disk word jumps.
-For equal orders at least three, [rerouting](proofs/walls-orbit.md)
+For equal orders at least three, [rerouting](../proofs/walls-orbit.md)
 realizes unrestricted affine motions between points outside the fixed
 lens. Mobile orbits are dense for noncrystallographic orders and locally
 finite for orders 3, 4 and 6. In the fivefold mobile region the walls
@@ -14765,12 +14765,12 @@ are dense and have zero area. Their complement has full area and is
 totally disconnected.
 
 An unbounded programmed walk forces [unbounded total exposed arc
-length](proofs/walls-growth.md) among its prefixes. A word followed
+length](../proofs/walls-growth.md) among its prefixes. A word followed
 by its inverse can erase all final jumps. At edge length two, a simple
 middle-layer walk exposes each new contact below $2/\varphi$, while
-an [18-site walk](proofs/walls-deep-ring.md) can hide its entire final
+an [18-site walk](../proofs/walls-deep-ring.md) can hide its entire final
 circle at equality. This obstruction concerns the history where every
-test fires. Classify [other activation histories](proofs/walls-branches.md),
+test fires. Classify [other activation histories](../proofs/walls-branches.md),
 persistence through later turns, infinite walks from one seed, and
 what survives a change of word representing the same action.
 
@@ -14780,14 +14780,14 @@ positions, for a primitive fifth root $\zeta$. A window in the internal
 plane selects physical vertices. At even switch budgets the observable
 circles come from two lattice families. The minimum displacement in one
 family changes at Fibonacci budgets. Golden rescaling gives a
-[decagonal window](proofs/walls-decagon.md) and four uncolored phases.
+[decagonal window](../proofs/walls-decagon.md) and four uncolored phases.
 For positive rational budget multipliers, bounded patches repeat with
 bounded gaps precisely at nonintegral multipliers. A fixed observer
 sees eventual cycles on bounded regions exactly in $\mathbb Q(\zeta)$.
 
-At observer $9$, [four consecutive observations](proofs/walls-observer-penrose.md)
+At observer $9$, [four consecutive observations](../proofs/walls-observer-penrose.md)
 recover Penrose vertices in every bounded region at sufficiently late
-stages. A four-corner test recovers the [unmarked rhomb tilings](proofs/walls-tiling.md).
+stages. A four-corner test recovers the [unmarked rhomb tilings](../proofs/walls-tiling.md).
 Parity resolves window ties in two different ways. Neither limit
 has a translational period. The odd limit contains $1$ and the even
 limit does not. Conjugating the supporting equations puts every
@@ -14796,7 +14796,7 @@ disk contains at most $40(\lfloor 2R/\delta\rfloor+1)$ differing
 vertices for a fixed $\delta>0$, independent of the centre. Arbitrarily
 large translated disks have identical vertex and rhomb patches, so
 anchored readout and readout from arbitrary patches behave differently.
-[Defect geometry and counting](proofs/walls-penrose-defect.md)
+[Defect geometry and counting](../proofs/walls-penrose-defect.md)
 
 **Twenty Fibonacci chains (written derivation awaiting verification).**
 Set $\tau=\varphi-1$, $b=2\sin(2\pi/5)$. At normal $j$ the endpoints
@@ -14973,7 +14973,7 @@ the number of observer histories distinguishable at finite precision.
 Study diffraction and frequency data. Compare order eight with
 Ammann–Beenker tilings, ten with decagonal order, twelve with dodecagonal
 order and seven with higher-dimensional internal projections. Use
-crystallographic orders as controls. See [wall questions](proofs/walls-next.md)
+crystallographic orders as controls. See [wall questions](../proofs/walls-next.md)
 and [comparative tests](physics-directions.md).
 
 **A seed-sensitive obstruction for actual rhombs (new written
@@ -15045,7 +15045,7 @@ above also passed independent written review. Lean covers the
 stated orbit of zero and the specified ten directions.
 
 **The actual depth image of a single point.**
-[Depth, coverage and count](proofs/walls-depth-window.md) concern every
+[Depth, coverage and count](../proofs/walls-depth-window.md) concern every
 endpoint of at most $N$ signed closed turns from zero. No tiling filter
 is applied. Lean proves, for every $0<\rho<r-R$ and every point in the
 five affine classes in the closed patch,
@@ -15081,7 +15081,7 @@ boundary rule. The connection to Hearn's tiling remains open.
 
 **No exceptional radii at or above the fivefold all-orbits threshold
 (independently checked written argument).** In the
-[depth-window theorem](proofs/walls-depth-window.md) the limiting
+[depth-window theorem](../proofs/walls-depth-window.md) the limiting
 body $K_r$ should actually be continuous from both sides at every
 $r\ge S$, including from below at $S$. Thus filling and Hausdorff
 convergence hold at every such radius. The mechanism is uniform
@@ -15128,7 +15128,7 @@ segments of length at most $2B+2$ between such good sites.
 isometry** at a single strictly smaller radius $r_0<r$, in at most
 $L$ letters. To see this, fix the segment word. Its two endpoint
 conditions at the fixed margin define a compact set of starts.
-The [strict endpoint theorem](../TDCSG/Continuation/AttainmentExact.lean)
+The [strict endpoint theorem](../../TDCSG/Continuation/AttainmentExact.lean)
 applies to each and gives open neighborhoods where the same spelling
 works with a smaller positive slack. Take a finite subcover, then
 maximize over the finitely many possible segment words. Choose
@@ -15207,7 +15207,7 @@ recognizing individual tiles.
 Consider a similarity image $a+d\mathcal P$ of either one-sided
 or generic four-window Penrose vertex set entirely contained in a
 zoom limit. Reflection is absorbed by conjugating the tiling. By
-the [single-seed rhomb obstruction](proofs/physics-single-seed.md)
+the [single-seed rhomb obstruction](../proofs/physics-single-seed.md)
 every edge lies in $M$ (units preserve $M$), hence $d\in M$,
 $a\in O$, and the whole tiling is in one class. Set
 $J=[M:dO]\ge1$. The four windows $P,-\varphi P,\varphi P,-P$
@@ -15225,7 +15225,7 @@ $$
 $$
 Indeed the area ratio of the sum of four pentagons to their convex
 hull is $\varphi(1+\varphi^2)/\varphi^2=\sqrt5$.
-For the window conventions see [four windows](proofs/walls-penrose-window.md)
+For the window conventions see [four windows](../proofs/walls-penrose-window.md)
 and [Mazáč](https://journals.iucr.org/a/issues/2023/05/00/nv5007/).
 
 **Exact supremum over depths and placements.** Let $h$ be the
@@ -15376,10 +15376,10 @@ exclude smaller regular decagons. The limiting shape changes even
 among radii where every individual orbit is already dense.
 
 **Exact boundary rule at large radii (written proof with Lean lower
-bounds).** See [exact shortest depth](proofs/walls-zoom-boundary.md)
-and [ZoomBoundary](../TDCSG/Walls/ZoomBoundary.lean). For
+bounds).** See [exact shortest depth](../proofs/walls-zoom-boundary.md)
+and [ZoomBoundary](../../TDCSG/Walls/ZoomBoundary.lean). For
 the unfiltered zero-seed zoom, write $W=\lambda K$ for the internal
-decagon with $K$ as in [the density theorem](proofs/walls-depth-decagon.md).
+decagon with $K$ as in [the density theorem](../proofs/walls-depth-decagon.md).
 Take $j\to\infty$ through multiples of the prescribed even period,
 $T=\varphi^j$ and depth $\lfloor\lambda T\rfloor$. The following
 claim gives uniqueness **even at exceptional scales** when $r\ge200$.
@@ -15494,7 +15494,7 @@ minimum and the strict actual-word obstruction at every radius.
 For counts $(0,2,-2,2,0)$ it proves depth seven at $r\ge15$.
 
 **Attainment and countable covering (written proof).**
-The [class translation argument](proofs/walls-zoom-boundary.md#attaining-the-one-tiling-optimum-without-using-the-boundary)
+The [class translation argument](../proofs/walls-zoom-boundary.md#attaining-the-one-tiling-optimum-without-using-the-boundary)
 attains the general $|H_0|/(5\sqrt5\,|K|)$ optimum at every
 left-continuity radius of the density theorem. Set $d=2E\varphi^k$
 and match $d^\star H=\lambda H_0\subseteq\lambda K$. Use
@@ -15543,9 +15543,9 @@ The interior covering in the following argument now extends to
 the entire countable zoom. A finite union remains impossible.
 
 **How many complete Penrose tilings reproduce the zoom?**
-See the [written covering proof](proofs/walls-zoom-boundary.md#sharp-rate-for-covering-with-complete-tilings).
+See the [written covering proof](../proofs/walls-zoom-boundary.md#sharp-rate-for-covering-with-complete-tilings).
 Fix $r\ge25/8$ and one infinite
-unfiltered golden zoom as in [the density theorem](proofs/walls-depth-decagon.md).
+unfiltered golden zoom as in [the density theorem](../proofs/walls-depth-decagon.md).
 Let $e_m$ be the infimum of the asymptotic fraction of zoom points
 missed by a union of at most $m$ complete four-window Penrose tilings
 whose vertices are all in the zoom. Allow arbitrary similarity,
@@ -15614,7 +15614,7 @@ would impose additional conditions.
 
 **Simultaneous zoom at the first fivefold radius.** Put
 $\epsilon=r-R$ and use the zero seed. The
-[uniform central construction](proofs/walls-zoom-scale.md#uniform-depth-on-the-shrinking-central-patch)
+[uniform central construction](../proofs/walls-zoom-scale.md#uniform-depth-on-the-shrinking-central-patch)
 gives
 $$
  L_{R+\epsilon}(x)\le C (|x^\star|+\epsilon^{-1})
@@ -15632,7 +15632,7 @@ depth, so the onset of nonzero sites there is $\Theta(\epsilon^{-1})$
 in every class. A prescribed bounded Penrose crop and its common
 directed edge words fit at comparable scales. The physical overlay
 and its extraction rule remain open.
-[Lean central singleton bound](../TDCSG/Walls/ZoomScale.lean)
+[Lean central singleton bound](../../TDCSG/Walls/ZoomScale.lean)
 
 **A changed test forces a genuinely new endpoint (§§1, 2 and 8).**
 At common radii $0<r<s$ and orders $m,n\ge3$, start anywhere in
@@ -15647,14 +15647,14 @@ step of the direction away from the other centre. Both distances
 then exceed $r$. The first endpoint missing from the old depth
 set or the entire old orbit lies between $J$ and $D$.
 For order five the depths differ by at most one.
-[Proof and explicit transverse AAB witness](proofs/walls-zoom-scale.md#a-new-test-and-a-genuinely-new-endpoint)
+[Proof and explicit transverse AAB witness](../proofs/walls-zoom-scale.md#a-new-test-and-a-genuinely-new-endpoint)
 
 **Tangent transport at the sharp global scale (§§1, 2, 6).**
-[Lean freezing](../TDCSG/Walls/ZoomScale.lean) keeps the whole
+[Lean freezing](../../TDCSG/Walls/ZoomScale.lean) keeps the whole
 depth-$N$ image and all its disk tests at the critical value for
 $\epsilon$ below a constant times $1/(N+1)^2$. Conversely, for
 $n=9,15,\dots$ the
-[shifted chord schedule](proofs/walls-zoom-scale.md#the-sharp-global-transition)
+[shifted chord schedule](../proofs/walls-zoom-scale.md#the-sharp-global-transition)
 at $R$ gives a site on the tangent to the right rim at $p=-E$,
 with displacement
 $-\tau^n(\varphi+\zeta^{-1})\zeta^{-1}E$, in $O(F_n)$ letters.
@@ -15665,7 +15665,7 @@ the first genuinely new endpoint occur at
 $\Theta(\epsilon^{-1/2})$. The shifted schedule has a written
 proof using Fibonacci best approximation and an exact table of
 the tight tests. A separate tangent and exit at depths 36 and
-37 have [Lean witnesses](../TDCSG/Walls/ZoomScaleWitness.lean).
+37 have [Lean witnesses](../../TDCSG/Walls/ZoomScaleWitness.lean).
 
 **Discrete global scales and oscillation.** If $G_N$ is the
 least strictly positive squared test excess by depth $N$, then
@@ -15679,7 +15679,7 @@ by at most one letter and has the same limit set. Test which
 thresholds actually govern the eventual records. Their norms
 are odd multiples of five and the constructed tangent family
 has norm 55.
-[Arithmetic and oscillation proof](proofs/walls-zoom-scale.md#discrete-thresholds-and-oscillation)
+[Arithmetic and oscillation proof](../proofs/walls-zoom-scale.md#discrete-thresholds-and-oscillation)
 
 **A two-point Penrose test at fixed magnification (new proposal for
 §§1, 2, 5 and 7, pending independent review).** Use exact displacement
@@ -15697,7 +15697,7 @@ It says nothing against an observer selecting a tiling within it.
 Put $O=\mathbb Z[\zeta]$, $E=\zeta-\zeta^2$, $\tau=1/\varphi$.
 For $j\ge0$ let $b_j=(\zeta^2-1)\tau^{3j}$. Modulo two,
 $\tau^3\equiv1$. Hence $b_j$ belongs to the affine class
-$\zeta^2-1+2EO$, and the [single seed theorem](proofs/physics-single-seed.md)
+$\zeta^2-1+2EO$, and the [single seed theorem](../proofs/physics-single-seed.md)
 puts $0,b_j$ in the orbit for all sufficiently large $j$. But
 $\varphi^4 b_j\equiv\varphi(\zeta^2-1)\equiv\zeta\bmod 2O$
 using $\varphi=-\zeta^2-\zeta^3$. Every pair difference in the
@@ -15732,7 +15732,7 @@ Here are two routes.
   $2|E|\varphi^4<17$ and the internal error at most
   $2|E^\star|\tau^4<\varphi/2-\tau^3$.
 * Alternatively take $a=E\varphi^4 y$ with $y$ any vertex in a
-  second [Penrose tiling](proofs/walls-tiling.md) within two units
+  second [Penrose tiling](../proofs/walls-tiling.md) within two units
   of the prescribed physical target divided by $E\varphi^4$.
   Choose its internal shift arbitrarily close to
   $(1-\tau^4)u/(E\varphi^4)^\star$ using generic displacements.
@@ -15769,7 +15769,7 @@ and missing window coefficients, exact nonoccurrence and the finite
 Penrose pair injection. The written proofs include a finite-crop error
 bound, noisy pair bins, a growing-crop limit for finite-depth images and
 controls for a paired plate.
-[Pair frequencies and diffraction](proofs/walls-golden-correlation.md)
+[Pair frequencies and diffraction](../proofs/walls-golden-correlation.md)
 
 **Noise margin for the missing enlarged pair (proposed proof).**
 Keep the finite depth $N$ image $D_N$ and a pair $0,b=b_j$ in it.
@@ -15813,7 +15813,7 @@ matches $D_N(z)$ in $B(z,C/N)$ to Hausdorff accuracy $c/N$ once
 $N\ge N_0$. Require both directions of matching, even allowing a
 matched point just beyond the crop. This is a statement about
 complete unfiltered photographs. Selected patches are compatible
-with the [single-seed construction](proofs/physics-single-seed.md).
+with the [single-seed construction](../proofs/physics-single-seed.md).
 
 Suppose otherwise. Take $N\to\infty$ with crop factors tending
 to infinity and normalized errors tending to zero. Rescale by
@@ -15825,7 +15825,7 @@ $$
  Lq_i(z+1)+Lm,\qquad m\in M.
 $$
 Indeed the active affine word has slope $\zeta^i$ and constant
-term $q_i+m$. The [depth bound](proofs/walls-depth-window.md)
+term $q_i+m$. The [depth bound](../proofs/walls-depth-window.md)
 gives $|(q_i+m)^\star|\le2N$ from the letters alone, regardless
 of legality at the origin. Reduce $(L(z+1),0)$ modulo $\Lambda$
 into a fixed bounded parallelepiped, and pass to a subsequence
@@ -16015,8 +16015,8 @@ so the full depth image lies in the enlarged depth budget from
 that point. Check explicit slack for this pair of budgets.
 This extension need not place the observer at the original seed.
 
-**[Independently reviewed finite tests](proofs/referee-report-pairs-flags.md).**
-The [nine-site and two-site tests](proofs/walls-golden-pair.md)
+**[Independently reviewed finite tests](../proofs/referee-report-pairs-flags.md).**
+The [nine-site and two-site tests](../proofs/walls-golden-pair.md)
 have Lean proofs. In `TDCSG.Five.GoldenPair`,
 `moving_exclusion` chooses the chord scale before the seed for
 $3\rho<r-R$. The normalized radius and tolerance are ten and
@@ -16049,7 +16049,7 @@ closed crop has no whole-set partner within $\eta$. One side has a bad
 fraction greater than $1/(2\cdot10^7B^2)$ of its original crop count.
 Translated witness centres cover the inner crop, and each centre gives a
 bad site within eleven units of its target. The [Lean proof and
-derivation](proofs/walls-golden-crop.md) use five-class packing for the
+derivation](../proofs/walls-golden-crop.md) use five-class packing for the
 photograph and rhomb coverage for the comparator.
 
 **Arbitrary insertions as well as deletions.** The same crop requires at
@@ -16067,12 +16067,12 @@ charge deletions in original coordinates. These are Lean theorems
 `photograph_bad_bounds` and `photograph_edit_lower_bound`. A filter that
 modifies subquadratically many points cannot pass this test. A deliberately
 selected tiling patch can still be carried by the underlying orbit.
-[Proof, physical coordinates and checks](proofs/walls-golden-crop.md)
+[Proof, physical coordinates and checks](../proofs/walls-golden-crop.md)
 
 **Can a local observer select the hidden Penrose vertices? (§§1,
 2, 4, 5, 7, 9, proposed for independent check.)** Fix an
 unfiltered golden zoom limit with internal decagon $W$, at any
-large radius covered by [the density theorem](proofs/walls-depth-decagon.md).
+large radius covered by [the density theorem](../proofs/walls-depth-decagon.md).
 Fix one complete Penrose tiling in it, of index $J=[M:dO]$.
 Allow any rule that labels each point using its exact oriented
 patch relative to itself in radius $r$, with arbitrary fixed
@@ -16140,7 +16140,7 @@ of a crop by their patches via algebraic separation and
 an effective internal net. This would give a sharp information
 scale for the hidden congruence.
 
-**[Local selection and one exterior phase](proofs/walls-golden-local.md).**
+**[Local selection and one exterior phase](../proofs/walls-golden-local.md).**
 On the five-class endpoint windows, Lean proves exact patch
 collisions for embedded closed and one-sided Penrose models, even
 with arbitrary source boundary choices. A fixed radius reveals
@@ -16162,7 +16162,7 @@ $L_r(x)=q(x^\star)+O(1)$ in writing, transferring the obstruction
 to finite signed depths whenever the enlarged crop fits. In the
 matched control at $T=\varphi^6$ the prescribed depth 67 has 639
 of the 643 limiting sites and 68 has all 643 plus 40 extras.
-[Exact script](../scripts/GoldenLocal.lean)
+[Exact script](../../scripts/walls/GoldenLocal.lean)
 
 Five centre-only residue colours or a binary singleton colour
 visible on neighbours suffice for vanishing error. For $u=0$
@@ -16175,7 +16175,7 @@ logarithm.
 
 **A sharp test for registered phase selection at index one
 (§§1, 2, 4, 5, written extension to referee).** In
-[the exterior phase construction](proofs/walls-golden-local.md)
+[the exterior phase construction](../proofs/walls-golden-local.md)
 keep $J=1$, a choice of one observer-9 phase, the fixed scale $-\varphi$
 in tiling coordinates and allow any registration $\ell\in O$.
 Suppose the target fits. A necessary condition even for
@@ -16268,7 +16268,7 @@ indistinguishable inputs with opposite labels. Conversely matching
 the five signs suffices for all facets and corners.
 
 **Registration at every index and a log-free disk count (§§1, 2, 4, 5, 6).**
-The [registration criterion](proofs/walls-golden-registration.md) uses
+The [registration criterion](../proofs/walls-golden-registration.md) uses
 the same relative patches and separately labelled coincidence bits.
 With nonparallel source edges a missing residue forces the shift to be
 an internal label with available residue. All four phases together
@@ -16285,7 +16285,7 @@ The written uniform discrepancy for a circular crop is $O((1+s)/L)$.
 Use disk Fourier decay and count a thin physical rim against each
 internal strip by spacing the conjugate normal traces. This controls
 all patch decisions at once, useful for the §4 erasure estimate.
-The [actual walk from zero](../scripts/GoldenRegistration.lean) at
+The [actual walk from zero](../../scripts/walls/GoldenRegistration.lean) at
 $r^2=R^2+1/100$ gives radius-one errors $1,0,1$ without marks, with
 the matched phase and with the other odd phase at signed depth 67.
 At 134 all three tables fit their training crop. The §6 simultaneous
@@ -16295,7 +16295,7 @@ missing target sites separately. The exact behaviour of a particular
 parallel source with nonuniform boundary data remains open.
 
 **Frozen finite phase and the first parallel tie (Cycle 12, §§1, 4, 5).**
-The [zero-seed transfer test](proofs/walls-golden-transfer.md) freezes the
+The [zero-seed transfer test](../proofs/walls-golden-transfer.md) freezes the
 finite exterior observer at 9, phase 1, stage 17, and a 69-port
 radius-one rule trained at depth 67 in the radius-eight crop. At radius
 12 and unchanged depth there are 168 rows with unseen keys, two
@@ -16326,13 +16326,13 @@ with two. Tangential registration uses side interiors in each case
 and supplies either target tie. The next finite test checks a fixed
 rule tolerant of additions against its wrong matches. The next
 parallel test lowers the radius at which both opposite relative
-facets are supplied. [Paired plate](figures/walls/18-golden-transfer.svg)
+facets are supplied. [Paired plate](../figures/walls/18-golden-transfer.svg)
 
 **Frozen rows under additions (§§1, 5, 13th cycle).**
-[Lean](../TDCSG/Walls/GoldenAdditions.lean) gives the sharp
+[Lean](../../TDCSG/Walls/GoldenAdditions.lean) gives the sharp
 compatible-pair criterion, the blind residue at all exterior
 stages $4j+1$, and a permanent conflict under support inclusion.
-[Replay and plate](proofs/walls-golden-additions.md) find a
+[Replay and plate](../proofs/walls-golden-additions.md) find a
 one-addition training guarantee. At depth 84, radius 12, six
 additions retain all 191 earlier keys but nine also match the
 opposite label. Of 773 rows, 122 are unseen, 25 conflict and nine
@@ -16344,7 +16344,7 @@ remain executable evidence. — Eric Vergo and OpenAI GPT-6.3 Astra
 
 ### 2. Boundary reconstruction and folding the plane
 
-**Eight-site obstruction for 2 and 11.** [Lean count](proofs/two-disk-patterns.md).
+**Eight-site obstruction for 2 and 11.** [Lean count](../proofs/two-disk-patterns.md).
 There are at most 249 closed records for any radius and any eight
 sites. At radius below one the bound is 241. Minimize in an auxiliary
 regular arrangement after making finite witnesses strict. The same
@@ -16359,7 +16359,7 @@ A spin lift makes the second observable concrete. A full turn is the
 identity on positions but changes the sign on the active disk.
 Conjugating it by a word reads that disk's membership after transport.
 
-The [fine radial inverse](proofs/smoothing-edge-recovery.md) applies to
+The [fine radial inverse](../proofs/smoothing-edge-recovery.md) applies to
 the unequal-rate random twist of §8. A single sequence of exact
 unordered prefix pictures with their horizons identifies both
 centers, both physical decay rates, the relative sign and the
@@ -16374,7 +16374,7 @@ radius. This obstruction concerns the edge instrument. On actual
 logistic words the finite replay resolves both signs at selected
 exterior starts and fails on the lower-radius plate-16 pictures.
 
-The [unknown-width marked exit inverse](proofs/holonomy-scale-recovery.md)
+The [unknown-width marked exit inverse](../proofs/holonomy-scale-recovery.md)
 uses the calibrated raw finite resolvent after choosing a common
 frequency unit. In Lean the readings at $p,2p,3p$ of one interior
 folded cut identify both its width and its folded probability law
@@ -16387,10 +16387,10 @@ triples, and stability in the width and folded law from absolute
 errors on the raw readings. The general finite-support design is in §10.
 
 At criticality the full signature of tests distinguishes every
-infinite-orbit seed. A [single returning word](proofs/physics-boundary.md)
+infinite-orbit seed. A [single returning word](../proofs/physics-boundary.md)
 can localize such a seed to arbitrary precision, with a word depending
 on the seed and precision. Bounded length across precisions forces
-algebraicity. A different [uniform test](proofs/walls-uniform-separation.md)
+algebraicity. A different [uniform test](../proofs/walls-uniform-separation.md)
 at fivefold $r\ge S$ uses one finite list of questions about which
 words fix the point, valid for the entire disk union at a given
 resolution. Below $S$ a segment of distinct points shares its stabilizer,
@@ -16437,16 +16437,16 @@ radius-two large-order endpoints, active cores and the extension to
 mixed finite orders, where the cycle length would be the order of the
 selected generator. The small displacement estimate is analogous to the
 paired closed-disk tests used for block motion.
-[Block motion](../TDCSG/Walls/BlockCone.lean)
+[Block motion](../../TDCSG/Walls/BlockCone.lean)
 
 **Sharp finite readout from one predetermined returning word
 (Lean and independently checked written arguments, links §§1, 4, 6).**
-The [scan guide](proofs/walls-scan.md) separates the checked results
+The [scan guide](../proofs/walls-scan.md) separates the checked results
 from the quantitative constructions. In Lean,
-[`finite_scan_iff`](../TDCSG/Walls/Scan.lean) gives the exact threshold
-for positive radii and [`lift_scan`](../TDCSG/Walls/ScanLift.lean)
+[`finite_scan_iff`](../../TDCSG/Walls/Scan.lean) gives the exact threshold
+for positive radii and [`lift_scan`](../../TDCSG/Walls/ScanLift.lean)
 extends any local Hamming estimate to the whole union at linear cost.
-At every common order [`constant_ball`](../TDCSG/Walls/ScanArea.lean)
+At every common order [`constant_ball`](../../TDCSG/Walls/ScanArea.lean)
 gives a closed ball of radius $r/(4N+2)$ inside the union with one
 record for any prescribed $N$-letter word. Antipodes give the same
 lower bound for worst decoder error. The local quantitative construction,
@@ -16475,10 +16475,10 @@ resolution $\eta>0$. This variant of the uniform fixed-point test
 is simpler with membership bits. Otherwise take two sequences
 separated by at least $\eta$ agreeing on all records through length
 $j\to\infty$, pass to an ultrafilter, use
-[uniform access](../TDCSG/Walls/UniformAccess.lean) on the first
+[uniform access](../../TDCSG/Walls/UniformAccess.lean) on the first
 and take the second limit after that same word. Each equal bit
 preserves distance, so the two limits are distinct. By
-[strict separation](../TDCSG/Walls/UniformSeparation.lean) some
+[strict separation](../../TDCSG/Walls/UniformSeparation.lean) some
 word is active with slack at the first limit and its unrestricted
 image of the second limit lies outside $D$. Eventual agreement on
 the extended input requires all these turns to act on the second
@@ -16486,7 +16486,7 @@ sequence too, a contradiction. Concatenate all finite tests with
 their inverses. This proof also works at the centers.
 
 Build the fine scan in a small open ball $V$ about $z=-E$ from the
-[cloud lemma](proofs/walls-star-code.md). All sufficiently small
+[cloud lemma](../proofs/walls-star-code.md). All sufficiently small
 module translations have a common spelling per displacement on $V$,
 strictly below the operating radius. Use one module direction $e$
 of norm one after normalization. Pick two points $P_i$ on an open
@@ -16678,7 +16678,7 @@ works on a fixed neighborhood of $Q_i$. To compare an unknown seed
 $x$ in a ball of radius $\delta$ about a current estimate $x_0$
 to the line $\nu_i\cdot(x-x_0)=s$ with $|s|=O(\delta)$, approximate
 $d=Q_i-x_0-s\nu_i$ by $v$ as above. First translate by $v$ using
-[the uniform depth theorem](../TDCSG/Walls/DepthWindow.lean)
+[the uniform depth theorem](../../TDCSG/Walls/DepthWindow.lean)
 at an intermediate smaller radius with common slack. Indeed the
 translation class of the endpoint forces slope one, and strict
 slack at zero replays on the whole patch. Choose $Q_i$, patch size
@@ -16820,27 +16820,27 @@ precision and sensitivity to errors in the tests. Quantify how these
 regions change under variations of the radius or the state.
 
 **Can two disks contain a faithful representation of the plane?**
-For Penrose rhombs of side $s$ the [sharp vertex covering radius](proofs/walls-rhomb-hole.md)
+For Penrose rhombs of side $s$ the [sharp vertex covering radius](../proofs/walls-rhomb-hole.md)
 is $s/\varphi$. The thick rhomb contains a largest hole. The two middle
 layers alone have radius $s$. Choosing a nearby vertex as an address
 and translating the local chart into a disk gives a fold. At scale
 two different addresses for the same point can send it to
 $p=i\tan(\pi/5)$ and $-\sqrt5\,p$. These lie in different orbits for
 $2\le r<S$. At $S$ every overlap agrees up to orbit, while every
-[continuous orbit invariant](proofs/walls-fold-stable.md) is constant.
+[continuous orbit invariant](../proofs/walls-fold-stable.md) is constant.
 Below $S$ one can read any finite classical alphabet with positive
 tolerance to coordinate error after arbitrary words.
 
 | What the encoding preserves | Construction and limitation |
 |---|---|
-| Vertex addresses and paths | For $r>R$ one [contracted internal coordinate](proofs/walls-star-code.md) places all vertices of either recovered graph in one orbit. A fixed word for each directed edge works throughout the graph. Disk word length and graph distance bound one another up to constant factors at fixed scale. |
-| One-site encoding of the whole plane | A [measurable choice of nearest vertex](proofs/walls-plane-fold.md) separates distinct displacements from that vertex into different orbits. Exact decoding is possible on the image, which has zero area. Aperiodicity rules out implementing a nonzero translation of the entire plane under this encoding. |
-| Precision in the displacement | An [affine pair](proofs/walls-plane-pair.md) stores the displacement in the difference and the address in the midpoint. The displacement has a uniform error bound. Recovering all vertex addresses still calls for exact data. |
-| Movement at $R$ | [Two critical chords](proofs/walls-paired-chord.md) let a common word advance one coordinate while fixing the other. Upper bounds are 24 turns for a grid edge and 288 for a Penrose edge. The [paired plane fold](proofs/walls-paired-plane-fold.md) separates displacements even under independent moves of the two sites. |
+| Vertex addresses and paths | For $r>R$ one [contracted internal coordinate](../proofs/walls-star-code.md) places all vertices of either recovered graph in one orbit. A fixed word for each directed edge works throughout the graph. Disk word length and graph distance bound one another up to constant factors at fixed scale. |
+| One-site encoding of the whole plane | A [measurable choice of nearest vertex](../proofs/walls-plane-fold.md) separates distinct displacements from that vertex into different orbits. Exact decoding is possible on the image, which has zero area. Aperiodicity rules out implementing a nonzero translation of the entire plane under this encoding. |
+| Precision in the displacement | An [affine pair](../proofs/walls-plane-pair.md) stores the displacement in the difference and the address in the midpoint. The displacement has a uniform error bound. Recovering all vertex addresses still calls for exact data. |
+| Movement at $R$ | [Two critical chords](../proofs/walls-paired-chord.md) let a common word advance one coordinate while fixing the other. Upper bounds are 24 turns for a grid edge and 288 for a Penrose edge. The [paired plane fold](../proofs/walls-paired-plane-fold.md) separates displacements even under independent moves of the two sites. |
 
 **Exact recovery forces zero area (Lean).** At $r\ge S$ every Borel
 one-site embedding into the closed union separating different
-nearest-vertex displacements has [null image](proofs/walls-transversal-area.md). More generally any
+nearest-vertex displacements has [null image](../proofs/walls-transversal-area.md). More generally any
 countably valued measurable address works, for any orders and radii,
 provided every encoded point has infinite orbit. At each address the
 image meets each orbit at most once. Integrating the orbit size over
@@ -16859,14 +16859,14 @@ the centre image up to the closest rim image. The radius is positive
 and sharp. The proof interpolates to a nonvanishing odd rim map, then
 uses its continuous square-root lift and the incompatible ratio at
 antipodes. This is the square-root holonomy mechanism from the
-[continuation example](holonomy.md#1-six-meanings-of-algebraic-continuation)
+[continuation example](../holonomy.md#1-six-meanings-of-algebraic-continuation)
 used as a topological test. Consequently every injective null-image
 one-site fold fails continuity on every nonempty open patch. The
 explicit fold has the obstruction even inside one nearest-vertex cell,
 and the seed map already has it before selecting an address. The
 general infinite-orbit result includes unequal orders and radii and
 the fivefold closed necklace endpoint.
-[Continuity and sharp radius](proofs/walls-fold-continuity.md)
+[Continuity and sharp radius](../proofs/walls-fold-continuity.md)
 
 For the finite-orbit question distinguish a translation-covariant tie
 rule from breaking ties by an arbitrary global enumeration. Repetition
@@ -16886,7 +16886,7 @@ the same endpoint. The exact frame criterion gives a Borel, null, dense
 saturation of regular sites, with a Borel readout of the residual and outgoing
 slope from its seed. The slope gives a gauge for all spin lifts. This exact-site
 construction and the countable-pixel obstruction in §6 have different domains
-and observations. [Proof and endpoint conditions](proofs/walls-ten-fold.md)
+and observations. [Proof and endpoint conditions](../proofs/walls-ten-fold.md)
 
 Above $U_{10}$, the contracted internal coordinate gives a certified finite
 menu with one spelling per directed coded Penrose displacement. The same
@@ -16900,13 +16900,13 @@ on the starting site. Lean certifies the fixed-depth edge signatures and
 individual endpoint translations. The uniform endpoint length count uses the
 written bridge routes. For directions 4 and 5, test which detector can identify
 the slope or its relative phase on the dense null saturation with a finite
-word budget. [Endpoint bound](proofs/walls-ten-fold.md#a-finite-closed-menu-at-the-endpoint)
+word budget. [Endpoint bound](../proofs/walls-ten-fold.md#a-finite-closed-menu-at-the-endpoint)
 
 **Open quantitative tests.** At $R$, how large a square can one site
 carry for a fixed edge budget and maximum multiplicity? How many extra
 address labels does a bounded patch require? At $r=2.2$ a depth-16
 unit edge costs between 4,414 and 5,545 turns. Count transitions among
-the five rotation phases to sharpen the [travel bounds](proofs/referee-report-walls-star.md).
+the five rotation phases to sharpen the [travel bounds](../proofs/referee-report-walls-star.md).
 How close in word distance is the encoded graph to the entire orbit?
 Which symmetries of the plane survive a different encoding?
 
@@ -16986,7 +16986,7 @@ the ten fixed edge vectors then give the menu without needing any
 connectivity assumption on the vertex graph for chart-to-seed
 words. The boundary pass checked the endpoint, finite-edge deletion and
 smaller-parallelogram arguments against the existing frame and bridge
-results. [Strict patch and common radius](proofs/walls-ten-fold.md#a-strict-patch-at-a-common-smaller-radius)
+results. [Strict patch and common radius](../proofs/walls-ten-fold.md#a-strict-patch-at-a-common-smaller-radius)
 
 **Finite strict exceptional set at the tenfold overlap threshold
 (written extension).** Let $\Omega$ be the union of all one-centre
@@ -17008,7 +17008,7 @@ from anywhere in $\Omega$ to a still smaller ball with closure
 inside $B_0$. First rotate into the overlap and take the right
 scaled offset $v=\varphi(z-1)$. Choose a fixed target $w$ near
 $-\varphi$ representing the centre of that smaller ball. In the
-[deflation construction](proofs/supercritical-golden-deflation.md)
+[deflation construction](../proofs/supercritical-golden-deflation.md)
 choose $t=2\tau^m$ small enough for the inward-walk error $4t$
 both to fit the target margin and to stay within $1/4$ of
 $-\varphi$. Each of two inward walks uses at most
@@ -17049,12 +17049,12 @@ the finite orbit list agrees with the observed 52 points.
 written argument).** Continue with $R_0=\varphi U$. Work on the scaled
 open offset ball, with long steps $2\varphi\eta^j$ and short steps
 $2\eta^j$. An active vertex has a long neighbour strictly inside.
-The [sharpness witness](proofs/supercritical-golden-sharp.md) is
+The [sharpness witness](../proofs/supercritical-golden-sharp.md) is
 $T=\{2\eta^j,b\eta^j,c\eta^j\}$ for $b=2\tau$, $c=b(1+\eta)$,
 $j=0,\ldots,9$. It is active and closed under strict long steps.
 We claim **every finite active component lies in $T$**.
 
-The six-route [bridge](proofs/supercritical-golden-bridge.md)
+The six-route [bridge](../proofs/supercritical-golden-bridge.md)
 with *open* tests works between active short neighbours unless at
 least one lies in $T$. Here are the equality checks. Use the same
 first-quadrant reduction. All comparisons with a strictly covered
@@ -17203,14 +17203,14 @@ $j$ by $4^j$. The resulting integer matrix has determinant of
 magnitude one by the exact determinant above. This proves the
 Smith form and quantifies bit loss with power-of-two arithmetic.
 
-**Cycle 5 result.** [RadialScan](../TDCSG/Physics/RadialScan.lean)
+**Cycle 5 result.** [RadialScan](../../TDCSG/Physics/RadialScan.lean)
 proves the finite $C$ kernel formula, the integer tridiagonal
 product $CQ=4I$ and exact recovery over any commutative ring with
-two invertible. [RadialScanRecords](../TDCSG/Physics/RadialScanRecords.lean)
+two invertible. [RadialScanRecords](../../TDCSG/Physics/RadialScanRecords.lean)
 identifies the matrix readings with literal decorated record counts.
 The proof transfers the first $M$ even observations
 to an upper triangular basis built from the first columns of $Q^k$.
-The [radial scan guide](proofs/physics-radial-scan.md) audits the
+The [radial scan guide](../proofs/physics-radial-scan.md) audits the
 determinant and Smith form, gives exact triangular inversion, and
 derives the sharp inverse norm $2\cdot4^{M-1}-1$ for uniform
 absolute errors on the raw counts. Reversing the rows of the
@@ -17227,7 +17227,7 @@ For other tracks, compare this exact stability with independently
 estimated or period-normalized counts, and test whether additional
 anchors can improve conditioning for the same number of readings.
 For §8 the shared saturated edge matrix and triangular reversal
-are in [RadialScanBasic](../TDCSG/Physics/RadialScanBasic.lean).
+are in [RadialScanBasic](../../TDCSG/Physics/RadialScanBasic.lean).
 For §§3 and 5 the first bin supplies a single accessible column
 whose power probes separate every diagonal profile. The continuum
 proof uses all anchored moments, so finite resolution for profiles
@@ -17331,15 +17331,15 @@ finish. At $L=0$ the two lists coincide. The converse follows
 because the extra measurement does not restrict predecessors on
 the asserted middle support.
 
-**Raw error with two gated lists.** The [gate recovery guide](proofs/physics-gate-recovery.md)
+**Raw error with two gated lists.** The [gate recovery guide](../proofs/physics-gate-recovery.md)
 uses the actual counts $Y_p(M),Y_p(b)$ with one uniform absolute
-error tolerance. [GateRecovery](../TDCSG/Physics/GateRecovery.lean)
+error tolerance. [GateRecovery](../../TDCSG/Physics/GateRecovery.lean)
 checks the literal counts of decorated returns and proves the
 necessary common period count $P\ge\max(\lceil M/2\rceil,b)$.
 The difference of the two lists only sees the first $M-b$
 bins. Exact rank tests attain this period bound at all 98
 injective apertures through $M=18$.
-[GateRecoveryFour](../TDCSG/Physics/GateRecoveryFour.lean)
+[GateRecoveryFour](../../TDCSG/Physics/GateRecoveryFour.lean)
 proves the sharp minimax amplification $125/18$ for aperture
 two at four bins using only the first two periods of both lists.
 At these same periods aperture one costs $181/5$. Exact primal
@@ -17367,7 +17367,7 @@ from integer data reduced modulo $2^b$, the necessary and sufficient
 condition is $b\ge a+2(M-1)$. The integral coordinate changes are
 invertible modulo every power of two. Real-valued noise in raw counts
 is a separate question with the exponential amplification constant
-in the [scan guide](proofs/physics-radial-scan.md).
+in the [scan guide](../proofs/physics-radial-scan.md).
 
 **A square design with uniformly bounded error using many
 apertures (proposed proof for §§2, 5, 10, pending review).**
@@ -17387,7 +17387,7 @@ $$
 $$
 To check it, difference the two gated sums at the second period.
 For $i+x\le M+1$ write $i'=i-1/2$, $x'=x-1/2$. The
-[Green identity](proofs/physics-gate-recovery.md) at first order,
+[Green identity](../proofs/physics-gate-recovery.md) at first order,
 or a direct integer sum, gives
 $(A^3)_{ix}=4(M^2-i'^2-x'^2)-2+[i+x=M+1]$.
 The coefficient in a second-period difference is $A_{ix}(A^3)_{ix}$.
@@ -17424,7 +17424,7 @@ design with a fixed number of apertures. Use physical raw noise,
 not independent errors on the first differences.
 
 **A minimal number of raw readings with a uniform noise bound
-([Lean proof](proofs/physics-square-gate.md), §§2, 5 and 10).**
+([Lean proof](../proofs/physics-square-gate.md), §§2, 5 and 10).**
 For $M\ge4$ use only $Y_1(1),\dots,Y_1(M-1)$ and $Y_2(1)$.
 This is exactly $M$ scalar measurements, the minimum for linear
 identification by dimension. Suppose each is observed with arbitrary
@@ -17475,7 +17475,7 @@ $4\cdot3^{M-1}-3$. Replacing a single observation reverses the
 unstable recurrence.
 
 **All widths at period three (written argument pending review).**
-The [third-period calculation](proofs/physics-square-gate.md#all-widths-at-period-three)
+The [third-period calculation](../proofs/physics-square-gate.md#all-widths-at-period-three)
 uses the Green formula to expand $A^5$. For the same number of
 readings, with unit absolute error on each, it gives vanishing
 amplification of order $\Theta((\log M)/M^2)$. After taking out the
@@ -17665,7 +17665,7 @@ from finitely many noisy real measurements to a continued
 function on an unbounded domain demands a separate analysis.
 
 **A strict marked orbit and the sharp inverse (§§2, 4, 7, 10).**
-[Reading an isospectral law](proofs/walls-marked-mean.md) proves
+[Reading an isospectral law](../proofs/walls-marked-mean.md) proves
 in Lean the all-radius placement, the two physical flags on one
 draw, the $N^{-3}$ probability gap and the translated-flag
 criterion on positive laws. At $R=2$ all shorter widths from
@@ -17677,7 +17677,7 @@ error amplification and fewest translates for one prescribed mass
 at fixed invertible width are both $\min(r,N-r)$ by a written
 argument. Even optimizing the width at radius two leaves this
 quantity unbounded along factorial orders. Two flags on the same
-draw still need just one probability per site. The [finite sweep](../scripts/MarkedMean.lean)
+draw still need just one probability per site. The [finite sweep](../../scripts/walls/MarkedMean.lean)
 checks the small exceptions and the separate one-flag bounds through
 order 320. Test the optimal single-flag resolution at half time and
 the tradeoff against clearance from the rims.
@@ -17711,7 +17711,7 @@ $L\ge5$. Use $t=\pm L/2$ with positive sine. Read the
 radius-two membership arc $\{2,\ldots,L-1\}$ and subtract
 its mass from one. Its width $k=L-2$ satisfies $0<k$,
 $2k\le2L$ and $2L<3(k+1)$ as required by
-[MarkedMean.two_placement](../TDCSG/Walls/MarkedMeanGeometry.lean).
+[MarkedMean.two_placement](../../TDCSG/Walls/MarkedMeanGeometry.lean).
 Register its first label at 2. The complementary reading sums
 $\{-L,\ldots,1\}$ modulo $2L$. This set has $L+2$ sites, too
 many for the membership arc itself. The involution
@@ -17728,18 +17728,18 @@ commuting with every multiplier since negation forces $2c=0$.
 Other placements may still succeed.
 
 **How long must one watch the flag? (§§2, 4, 7, 8).**
-The [pulse duration theorem](proofs/walls-pulse-duration.md)
+The [pulse duration theorem](../proofs/walls-pulse-duration.md)
 takes the rising-edge clock of §7 and the aperture of the
-[marked placement](proofs/walls-marked-mean.md).
+[marked placement](../proofs/walls-marked-mean.md).
 For unknown order $3\le n\le K$ with $K\ge6$, correct $t$
 arbitrary bit errors on consecutive ticks. With arbitrary unknown
 cyclic interval and phase the sharp period budget is $2K-2$ for
 clean data and $(2t+1)\,2\lfloor K/2\rfloor$ otherwise.
-[Lean](../TDCSG/Walls/PulseDuration.lean) proves both directions,
+[Lean](../../TDCSG/Walls/PulseDuration.lean) proves both directions,
 including the odd cutoff. Singleton placements or their complements
 give physical sharpness at each overlapping radius other than two.
 
-At two the [shift bound](../TDCSG/Walls/PulseDurationShift.lean)
+At two the [shift bound](../../TDCSG/Walls/PulseDurationShift.lean)
 in Lean gives a quadratic distance gain for wide intervals.
 The written results include an exact formula (2) for fixed $t$
 and large $K$, with a lost tick at certain multiples of three.
@@ -17751,7 +17751,7 @@ The period alone recovers the stride table. Hidden deletions
 cost order $(e+1)K$ for $e$ deletions without substitutions.
 Periodic losses can alias adjacent orders forever.
 
-[Finite sweep](../scripts/PulseDuration.lean). Test the conjectured
+[Finite sweep](../../scripts/walls/PulseDuration.lean). Test the conjectured
 maximum of the two integer formulas around $K=4\sqrt t$, especially
 when mismatches can swallow an entire short run. For smoothed turns
 compare isolated flag mistakes with cumulative clock drift. Only the
@@ -17759,7 +17759,7 @@ first can automatically be charged one-for-one as substitutions.
 
 **A possible complete proof of the radius-two envelope
 (§§2, 7, notes to challenge).** Use the notation of
-[duration](proofs/walls-pulse-duration.md). The common-cycle
+[duration](../proofs/walls-pulse-duration.md). The common-cycle
 referee check covers $8\le K\le55$. Seek induction on the
 larger period $m=K$, using monotonicity in $K$ of the predicted
 length, including the one-tick adjustment. The issue for long
@@ -17855,7 +17855,7 @@ enumerating all widths and phases. This is a proposed route,
 not yet a proof.
 
 **Exact radius-two crossover and finite bad-tick certificate
-(Cycle 12, §§2, 7, 8).** The [written proof](proofs/walls-edge-crossover.md)
+(Cycle 12, §§2, 7, 8).** The [written proof](../proofs/walls-edge-crossover.md)
 gives the proposed maximum of the adjacent formula plus one and
 $8t+7$ for $K\ge3000$, $1000t\ge59K^2$, including both sides of
 $K=4\sqrt t$. The same maximum holds for all budgets when
@@ -17865,10 +17865,10 @@ cover entire runs. Equality at the odd correction duplicates
 a zero and gives too few ones for the long aperture. Gap two
 uses disjoint pairs of long blocks. Larger gaps use the first
 short shift reaching one third of the long period. The
-[Lean certificate](../TDCSG/Walls/EdgeCrossover.lean) evaluates
+[Lean certificate](../../TDCSG/Walls/EdgeCrossover.lean) evaluates
 the exact order-recovery condition at any finite cutoff and
 length and proves the four/eight distance for all phases.
-The [cycle search](../scripts/EdgeCrossover.lean) checks
+The [cycle search](../../scripts/walls/EdgeCrossover.lean) checks
 additional smaller cutoffs near the crossover. The closed
 formula outside the written ranges still needs a proof or
 an exhaustive certificate.
@@ -17882,7 +17882,7 @@ require recovery of the tick index before this budget applies.
 
 **The integer crossover switches three times at even cutoffs and
 once at odd cutoffs (§§2,7,8, coordinator's proposed corollary).**
-Assume the [two-term envelope](proofs/walls-edge-crossover.md),
+Assume the [two-term envelope](../proofs/walls-edge-crossover.md),
 take $K\ge3000$ and assign ties to the adjacent term. The following
 calculation classifies the controlling expression. All switches are
 in the stated upper band $1000t\ge59K^2$, where the paper asserts the
@@ -17946,7 +17946,7 @@ which of the two expressions controls the answer, with the
 stated assignment of ties. Other pairs may also attain it.
 
 **All radius-two pulse cutoffs (cycle 13, §§2, 7, 8).** The
-[all-budget calculation](proofs/walls-pulse-cutoff.md) closes the
+[all-budget calculation](../proofs/walls-pulse-cutoff.md) closes the
 intermediate range by a written proof with a finite computation.
 For every $K\ge8$, the sharp length is $\max(A_K(2t)+1,8t+7)$.
 With ties assigned to the adjacent term there are three switches
@@ -17954,11 +17954,11 @@ at $K=26,30$ and all even $K\ge34$, one elsewhere. At 26 the
 last budgets before switching are 40, 41, 42. Thus a single switch
 at 28 or 32 does not predict the behaviour at the next even cutoff.
 
-[Lean](../TDCSG/Walls/PulseCutoff.lean) proves `reduction_iff` at
+[Lean](../../TDCSG/Walls/PulseCutoff.lean) proves `reduction_iff` at
 the actual proposed length. Only adjacent pairs and larger orders
 below 96 need checking. For gaps two and three, tile the prefix
 with disjoint comparisons using several allowed block separations.
-The [experiment](../scripts/PulseCutoff.lean) reduces exact gap tests
+The [experiment](../../scripts/walls/PulseCutoff.lean) reduces exact gap tests
 to 3,037 cycle representatives with larger order at most 38.
 The column argument from 39 upward, finite checks and switch count
 are outside the Lean theorem. Next formalize the cyclic gap maximum.
@@ -17974,21 +17974,21 @@ observable algebras. Compare the finite Taylor records below with
 information from a local branch survives a finite measurement.
 
 **Prime Fourier tensors and sparse spectral readings (§§2–5, 7, 10).**
-The [prime tensor proof](proofs/physics-prime-tensor.md) uses §4's
+The [prime tensor proof](../proofs/physics-prime-tensor.md) uses §4's
 constant triangles. For an odd prime $p\ge5$ a Hermitian circulant
 $H_{ij}=F_{i-j}$ has a rank-one cross block with at least two indices
 on each side iff $F_{ka}=cb^k$ for $1\le k<p$ and some nonzero step
 $a$, with $c\ne0$, $|b|=1$ and $cb^p=\bar c$. The
-[Lean criterion](../TDCSG/Physics/PrimeTensor.lean) includes arbitrary
-common diagonal weights. [Submodularity](../TDCSG/Physics/PrimeTensorCut.lean)
-and a [translation](../TDCSG/Physics/PrimeTensorPair.lean) force a
-two-site cut. The [exact client](../scripts/PrimeTensor.lean) checks
+[Lean criterion](../../TDCSG/Physics/PrimeTensor.lean) includes arbitrary
+common diagonal weights. [Submodularity](../../TDCSG/Physics/PrimeTensorCut.lean)
+and a [translation](../../TDCSG/Physics/PrimeTensorPair.lean) force a
+two-site cut. The [exact client](../../scripts/physics/PrimeTensor.lean) checks
 both pentagon laws, 810 band lists and a dense counterexample of
-order nine. The [generating determinant](../TDCSG/Physics/PrimeTensorPolynomial.lean)
+order nine. The [generating determinant](../../TDCSG/Physics/PrimeTensorPolynomial.lean)
 is irreducible for connected bidirectional support. In the no-cut
 argument pivot before specializing the diagonal and differentiate
 the cofactor identity. Lean proves [directed connectivity and the
-final character implication](../TDCSG/Physics/PrimeTensorInverse.lean).
+final character implication](../../TDCSG/Physics/PrimeTensorInverse.lean).
 Directed determinant irreducibility and the intervening cofactor and
 resolvent arguments remain written.
 
@@ -18009,7 +18009,7 @@ up to §4's ambiguity. Test smaller deterministic lists on the pentagon
 and use §2's marked observations to separate the exceptional classes.
 
 **Sharp order of a polynomial thermal detector (Lean, §§3, 8, 10).**
-The [thermal tensor proof](proofs/holonomy-thermal-tensor.md) treats
+The [thermal tensor proof](../proofs/holonomy-thermal-tensor.md) treats
 parallel copies of a common exterior measurement. For even $m\ge2$
 and $p(x)=\sum_{j=1}^{m-1}c_jx^j$ with nonnegative coefficients and
 $c_1>0$, the kernel $p(x)/(1+x^m)$ requires exactly $m$ factors at
@@ -18029,7 +18029,7 @@ a separate hypothesis from legal transport. Test whether near-optimal
 finite samples remain separated as the two slow poles approach each
 other. The odd-period polygon detectors require a different kernel.
 
-The [continuation tensor](continuation-tensors.md) attaches one shared
+The [continuation tensor](../continuation-tensors.md) attaches one shared
 bit to each observed orbit. At the fivefold necklace corner the germs
 $1$ and $(z-x)^5$ transport that bit. At $S$ the supremum of the
 half-perimeter over finite samples is $5-\sqrt5+4\tan(\pi/5)$ for
@@ -18037,10 +18037,10 @@ the strict orbit and $2+\pi S$ for the closed orbit and analytic hull.
 This observable distinguishes a hexagon from a stadium. It measures
 the geometry of the sample, independently of the number of turns.
 
-A different [orbit tensor](orbit-tensors.md) puts a bit on each
+A different [orbit tensor](../orbit-tensors.md) puts a bit on each
 directed wire. Across a cut its squared Schmidt coefficients are
 uniform on $2^c$ nonzero entries, where $c$ is the crossing count.
-[Single and pair entropies](proofs/physics-entropy.md) recover
+[Single and pair entropies](../proofs/physics-entropy.md) recover
 undirected multiplicities between distinct labels. All directions
 can be reversed with the same readings. Loops and absolute placement
 are invisible to these data.
@@ -18063,14 +18063,14 @@ simultaneous estimate for one summand. Can holonomy phases detect
 branching that a shared bit misses?
 
 **Order-ten Taylor tensor (Lean).** Sample finitely many marks from the
-[earlier cores](proofs/walls-golden-isotropy.md). The [record tensor](proofs/tensor-taylor.md)
+[earlier cores](../proofs/walls-golden-isotropy.md). The [record tensor](../proofs/tensor-taylor.md)
 uses **every** strict arrow between marks, including paths through
 unmarked sites. In each degree $1\le j\le D$ choose zero or a tenth
 root of unity, transported by $u^{-j}$ for slope $u$. Lists are
 orthogonal labels. A compatible assignment has amplitude one, and all
 other assignments have amplitude zero.
 
-The [Lean proof](../TDCSG/Tensor/Taylor.lean) identifies the component
+The [Lean proof](../../TDCSG/Tensor/Taylor.lean) identifies the component
 order $h_C$ from the strict return slopes. Loops force zero unless
 $h_C\mid j$. In the allowed degrees every choice at a base site extends
 uniquely, since two transports to a site differ by a loop. The local
@@ -18106,21 +18106,21 @@ positive differences reconstruct precisely the disjoint cycles of
 extreme vertices and isolated pair edges. Their weights give the
 return order at depth ten.
 
-The [inverse theorem](proofs/tensor-polygon-cut.md) gives an exact
+The [inverse theorem](../proofs/tensor-polygon-cut.md) gives an exact
 classification on this known sample. Two weighted partitions have the
 same half-plane readings iff their positive nonsingleton classes match
 by weight and convex hull. The pair differences alone are complete.
-In a [seven-mark example](../TDCSG/Tensor/PolygonCutExample.lean), the
+In a [seven-mark example](../../TDCSG/Tensor/PolygonCutExample.lean), the
 origin can move between two triangles without changing any half-plane
 reading. This is an ambiguity of weighted partitions. Realization by
 two disk systems remains a separate question.
 
 Arbitrary cuts recover all positive nonsingleton memberships by setting
-$A$ empty. Even [strips in one direction](../TDCSG/Tensor/PolygonCutStrip.lean)
+$A$ empty. Even [strips in one direction](../../TDCSG/Tensor/PolygonCutStrip.lean)
 with distinct projections suffice. Inserting a site raises a block's
 reading just when its positive nonsingleton class has no other member
 in the block. The first failure locates the next member. The
-[Taylor application](../TDCSG/Tensor/PolygonCut.lean) compares these
+[Taylor application](../../TDCSG/Tensor/PolygonCut.lean) compares these
 tests on actual ranks of one fixed sample.
 
 **A single strip direction recovers the entire partition (written
@@ -18147,7 +18147,7 @@ after subtracting singleton totals. Try binary search for each
 successive member via partial sums of the nonnegative differences.
 
 **Unlabelled sites and calibrated strips (Lean).** A
-[calibrated scan](proofs/tensor-strip-recovery.md) returns the actual
+[calibrated scan](../proofs/tensor-strip-recovery.md) returns the actual
 Taylor rank on every interval of a projected coordinate, including
 singletons. Its input contains no labels, sample size or mark positions.
 At depth ten in the earlier cores, with distinct projections,
@@ -18173,7 +18173,7 @@ separation. These bounds assume accurate detection of each mark.
 
 **Preset directions fail for actual disk samples (Lean).** At any
 $r>2$, for any $m$ preset angles and any ball about $+1$,
-[`preset_ambiguity`](../TDCSG/Tensor/StripRecovery.lean) gives
+[`preset_ambiguity`](../../TDCSG/Tensor/StripRecovery.lean) gives
 two samples inside the ball of $2^{m+1}$ distinct marks each.
 Every mark belongs to a regular half-turn pair, and no strict orbit
 meets both samples. The strip ranks agree in the prescribed directions
@@ -18256,7 +18256,7 @@ a known coset. A general full orbit includes rotated cosets and
 requires an extra injectivity analysis.
 
 **Which cyclic detector is optimal?** The [annular tensor
-guide](proofs/tensor-annulus-gram.md) links §§5 and 10. Read $d$
+guide](../proofs/tensor-annulus-gram.md) links §§5 and 10. Read $d$
 holomorphic columns $f(\xi^j w)$ on $R^{-1}<|w|<R$, $\xi=e^{2\pi i/d}$,
 and normalize them individually. All cuts of their tensor product have
 rank one. The squared norm of its alternating projection times $d!$
@@ -18264,12 +18264,12 @@ is the normalized Gram determinant $\Delta$. When $\Delta>0$, dividing
 each one-label deletion determinant by $\Delta$ recovers the squared
 norm of the corresponding oblique selector.
 
-For $d=2$ in two coordinates, [Lean](../TDCSG/Physics/AnnulusGram.lean)
+For $d=2$ in two coordinates, [Lean](../../TDCSG/Physics/AnnulusGram.lean)
 proves the largest guaranteed determinant is $(2R/(R^2+1))^2$ and
 the smallest guaranteed upper bound on squared overlap is its complement.
 The odd oblique reflection has squared Hilbert–Schmidt norm $4/\Delta-2$.
 Cauchy transport and Parseval give a sharp [two-circle
-inequality](../TDCSG/Physics/AnnulusGramEnergy.lean) without boundary
+inequality](../../TDCSG/Physics/AnnulusGramEnergy.lean) without boundary
 or growth assumptions.
 
 **Two different extremizers (written).** In dimension $d$, set $L=\log R$
@@ -18305,7 +18305,7 @@ side allows its full matrix algebra there.
 
 **The full joint optimum of branch volume and selector cost
 (independently checked written argument for §§3, 5, 10).** Use the notation and hypotheses of
-[the annular detector article](proofs/tensor-annulus-gram.md) with $N=d$.
+[the annular detector article](../proofs/tensor-annulus-gram.md) with $N=d$.
 There is no need to choose just two separate extrema. Every holomorphic
 detector with positive guaranteed determinant and bounded selector cost
 is weakly dominated for *both* goals by a symmetric weighted monomial
@@ -18470,7 +18470,7 @@ $\langle Y,Q_S Y\rangle\le\operatorname{rank}(Q_S)/D_S$ using
 the local rank. This proves the estimate without a bound on
 the norms or cancellations of summands.
 
-The [Lean proof](proofs/tensor-laminar.md) eliminates one term at
+The [Lean proof](../proofs/tensor-laminar.md) eliminates one term at
 a time. With $T$ the current term and $X$ the rest, project off the
 column space of $T$ on its assigned cut. The new residual is
 $QY+(I-Q)(Y-X-T)$ with orthogonal components. All remaining
@@ -18490,7 +18490,7 @@ point already on a line does not rule this out. For arbitrary
 planar placements test a nonexpanding tree metric that saturates
 the target's cost. The two independent grid errors and crossing
 cuts remain serious obstacles. Compare with the existing restricted
-[robust result](proofs/tensor-cuts.md).
+[robust result](../proofs/tensor-cuts.md).
 
 **Uncrossing gives the full planar price for a shared label
 (written proof).** Let all target labels have the same
@@ -18539,14 +18539,14 @@ every hull edge distance, so the four-point test excludes crossings.
 Keep $V$ as a demand to get total length $\Delta(V)$. Arbitrary
 extra sites fit in the same tree by intersection of metric balls.
 For a single arbitrary support the same loss coefficient follows by
-deleting cuts not splitting it. [Proof and interior-site control](proofs/tensor-laminar.md#uncrossing-and-an-exact-polygon-criterion-written)
+deleting cuts not splitting it. [Proof and interior-site control](../proofs/tensor-laminar.md#uncrossing-and-an-exact-polygon-criterion-written)
 
 **Crossing rank recovery fails even at zero error (Lean).**
 For binary labels and the alternating form $e_{01}=1=-e_{10}$,
 $\delta_{ij}\delta_{kl}=e_{ik}e_{jl}+\delta_{il}\delta_{jk}$.
 The target has rank four on both $ik|jl$ and $il|jk$, while each
 term has rank one on its own cut. The sum of minima is at most
-one half. [Checked example](../TDCSG/Tensor/LaminarCrossing.lean)
+one half. [Checked example](../../TDCSG/Tensor/LaminarCrossing.lean)
 This leaves weighted planar prices open. Test the tensor powers
 of this square with a subexponential number of terms. The direct
 expansion uses $2^n$. For §§4 and 5 this separates simultaneous
@@ -18554,8 +18554,8 @@ rank tests on overlapping regions from those on a tree.
 
 **Arithmetic laminar cuts via ordered boundary indices
 (written tree proof for §§3, 4, 5).** The projection proof for
-[laminar cuts](proofs/tensor-laminar.md) used complex norms.
-The [field proof in Lean](proofs/tensor-laminar-field.md) uses
+[laminar cuts](../proofs/tensor-laminar.md) used complex norms.
+The [field proof in Lean](../proofs/tensor-laminar-field.md) uses
 one order for all cuts, including arbitrarily large divisible
 error. Here is the alternative tree argument for exact identities.
 Compare [Derksen's G-stable rank](https://arxiv.org/abs/2002.08435)
@@ -18681,7 +18681,7 @@ are integral, and unit multipliers read from equal or higher
 weight. Hence positive weights still vanish on reduction. Only a
 tie can lose a unit at a shared address. A tie specifies all
 crossing labels, losing at most $1/D_S$ of assignments. This gives
-the [assigned inequality and simultaneous recovery](proofs/tensor-laminar-field.md)
+the [assigned inequality and simultaneous recovery](../proofs/tensor-laminar-field.md)
 in every characteristic, and modulo every integer $n\ge2$ in
 characteristic zero. Unused labels are ignored. Internal labels
 cause no loss here. The two-error estimate above is also in Lean,
@@ -18700,7 +18700,7 @@ $$
  \sum_j r_j/D_{S_j}\ge
  s^h\left((1-\epsilon^2)/(2^{b+1}-1)-s4^b\epsilon^2\right).
 $$
-[Proof and sampling choice](proofs/tensor-laminar-field.md#growing-grid-precision-by-sampling-alphabets-written)
+[Proof and sampling choice](../proofs/tensor-laminar-field.md#growing-grid-precision-by-sampling-alphabets-written)
 give the single-source tree price limit when $b=o(k)$ at power $k$,
 with vanishing relative error and subexponentially many terms.
 This includes a single planar support by uncrossing. The general
@@ -18711,7 +18711,7 @@ For §§4 and 5 the estimate constrains shared-label ranks on nested
 regions, without certifying coherent decoding.
 
 **Large congruence exponents via a tensor power projector (Lean).**
-The [two-error theorem](proofs/tensor-laminar-power.md) gives
+The [two-error theorem](../proofs/tensor-laminar-power.md) gives
 simultaneous fraction $2^{-16h}/m$ on any laminar family of $h\ge1$
 cuts if $\epsilon\le1/256$, $t=4h\ell$, $\ell\ge\max_S D_S^2$ and
 $2^q>4\cdot2^b t^{2h}\|Y\|_F^2$. Each divisible slot contributes
@@ -18720,17 +18720,17 @@ The rational character of the span of subgroup-fixed functions
 on the permutation group gives the integer coefficients. Color
 the designated slots by their left rank-one factor. Counting
 multisets of color-letter pairs bounds the exact lost dimension.
-The [price limit](../TDCSG/Tensor/LaminarPowerPrice.lean) allows
+The [price limit](../../TDCSG/Tensor/LaminarPowerPrice.lean) allows
 unrelated source restrictions and an eventual modulus hypothesis.
-On the [triangle](../TDCSG/Tensor/LaminarPowerTriangle.lean)
+On the [triangle](../../TDCSG/Tensor/LaminarPowerTriangle.lean)
 with three independent 28-bit wires, two summands, $b=100$,
 $q=882$, one term has all singleton ranks at least 128.
 Combining regimes with a common splitting cut remains a written
 argument. The bound gives no coherent recovery guarantee for §§4–5.
 
 **Alternative proof (independently checked on paper).**
-Compare the [two errors](proofs/tensor-cuts.md#research-target-for-different-wire-profiles),
-the [sampling proof](proofs/tensor-laminar-field.md), and the
+Compare the [two errors](../proofs/tensor-cuts.md#research-target-for-different-wire-profiles),
+the [sampling proof](../proofs/tensor-laminar-field.md), and the
 [Schur–Weyl centralizer viewpoint](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=148).
 The elementary argument below needs no choice of partitions,
 no external centralizer result, and no general spectral theorem.
@@ -18831,7 +18831,7 @@ factorial by a collection of smaller integer operators or using
 the pivot argument directly after sparse pruning.
 
 **Small moduli for the triangle (Lean).** The
-[sparse sampling argument](proofs/tensor-laminar-sparse.md) works for
+[sparse sampling argument](../proofs/tensor-laminar-sparse.md) works for
 arbitrary even $G$. For $n$ symbols per wire and dyadic error $E$
 of mesh $2^{-b}$ keep wire symbols consistently with probability $s$
 and local site pairs independently with probability $p$. If
@@ -18889,7 +18889,7 @@ bound on slice rank, and allows modified coordinates, cancellations
 or non-diagonal surviving targets to do better.
 
 **One mismatched wire (written).** The
-[slice argument](proofs/tensor-laminar-sparse.md#one-mismatched-wire-admits-a-stronger-test-written)
+[slice argument](../proofs/tensor-laminar-sparse.md#one-mismatched-wire-admits-a-stronger-test-written)
 reaches the full log rank coefficient even on these ceiling examples.
 With integral $E$ supported on $((i,j),(j,k),(k,i'))$ and arbitrary
 even $G$, keep weights just for $j,k$. At zero weight measure the
@@ -19064,7 +19064,7 @@ from recording the frequency and discarding the phases.
 
 **Which complex lines survive a stride?** From §7 take the
 single rising-edge table and the stable-image endpoint test.
-[StableStride](proofs/holonomy-stable-stride.md) proves in Lean
+[StableStride](../proofs/holonomy-stable-stride.md) proves in Lean
 that on every finite commutative ring there is a unique extension
 of the regular unit action maximizing all ranks. Equality at
 one stride forces its operator. The possible extra losses of
@@ -19084,7 +19084,7 @@ moduli the only possible collision is odd doubling, always
 realized for the maximal extension. Neither result locates
 physical labels. The stochastic classification and sharp
 affine versus arbitrary query counts are written proofs. The
-[replay](../scripts/StableStride.lean) includes an exact
+[replay](../../scripts/continuation/StableStride.lean) includes an exact
 permutation census through eight. At six the stride four
 already acts by the identity. The remaining obstacle is
 resolution of close eigenvalues. Test the smallest separation
@@ -19093,7 +19093,7 @@ with the finite block before geometric normalization.
 
 **Resolution with known character labels (§§3,7,10, written for review).**
 Use the normalized matrix $W_q$ from the
-[stable stride article](proofs/holonomy-stable-stride.md), with
+[stable stride article](../proofs/holonomy-stable-stride.md), with
 $0<q\le1/2$ real. On a fixed unit character line two different
 extensions first differ at a prime $p\mid N$. Indeed both extend
 the same primitive character, with possibly different additional
@@ -19127,8 +19127,8 @@ reading to a different character line. Determine whether there is
 a sharper uniform separation than the general power bounds of §7.
 
 **One fixed entry and the cost of forgetting the pairing (§§3,7,10).**
-[Calibrated collisions](proofs/holonomy-entry-collision.md) and
-[Lean](../TDCSG/Continuation/EntryCollision.lean) confirm the stochastic
+[Calibrated collisions](../proofs/holonomy-entry-collision.md) and
+[Lean](../../TDCSG/Continuation/EntryCollision.lean) confirm the stochastic
 examples in §7. At 2716 and 3783 the normalized dyadic entries
 at $(1,101)$ and $(1,2428)$ respectively agree across two different
 unital laws on the same unit labels. The law tensors translate retained
@@ -19138,7 +19138,7 @@ $q^k(r-1)=p-1$ and the two residue constraints. In a written argument
 the collision lifts to every multiple by averaging over reduction
 fibres at nonunits. Each displayed pair also has exactly one positive
 real **Dirichlet** collision, simple, in $(740,741)$ and $(1278,1279)$
-respectively. The [replay](../scripts/EntryCollision.lean) brackets
+respectively. The [replay](../../scripts/continuation/EntryCollision.lean) brackets
 them by integer inequalities. The determinant ties at 14 and 24 have
 different calibrated entries at the dyadic setting.
 
@@ -19155,7 +19155,7 @@ Seek an effective level-dependent estimate and test smaller collisions
 with subgroup averages mixing several coordinates.
 
 **The exact next tensor threshold is ten (§§3,5,6,7).**
-Written proposal. For [group tables](proofs/physics-tetrahedron.md)
+Written proposal. For [group tables](../proofs/physics-tetrahedron.md)
 on groups of order nine, any coloured graph with at most nine edges
 ties between $C_9$ and $C_3^2$. A ten-edge test distinguishes them.
 Use a hexagon with successive pairs of vertices
@@ -19250,12 +19250,12 @@ choices of cell with the required difference, independent of the
 other star, so the same distinction holds.
 
 **Ten and fourteen are sharp (cycle 13).**
-[Hexagon and ladder](proofs/physics-hexagon-tensor.md) proves the
+[Hexagon and ladder](../proofs/physics-hexagon-tensor.md) proves the
 ten-entry formula, with six and 24 separating colourings for adjacent
-and opposite centres in the [replay](../scripts/HexagonTensor.lean).
-[Integral lifting](../TDCSG/Physics/HexagonTensorLift.lean) gives the
+and opposite centres in the [replay](../../scripts/physics/HexagonTensor.lean).
+[Integral lifting](../../TDCSG/Physics/HexagonTensorLift.lean) gives the
 sharp three-partition budgets in Lean. At five the eight-vertex
-[ladder](../TDCSG/Physics/HexagonTensorFive.lean) uses fourteen entries
+[ladder](../../TDCSG/Physics/HexagonTensorFive.lean) uses fourteen entries
 for $5$ versus $25$, or eighteen with degree at most three. The written
 graph proof classifies both minimum shapes. Injective microscopic
 assignments remove the degree surcharge completely, even for a matching.
@@ -19271,11 +19271,11 @@ A classical label can survive even when its quantum superpositions lose
 their relative phase. The decisive test is recovery of every matrix
 entry, including the off-diagonal ones, with an entangled reference.
 
-**Memory from returns.** Two [Fibonacci records](proofs/physics-fibonacci.md)
+**Memory from returns.** Two [Fibonacci records](../proofs/physics-fibonacci.md)
 come from six legal returns each with 33 turns and the same total spin
-transport. The intermediate bits differ. The [ring code](proofs/physics-code.md)
+transport. The intermediate bits differ. The [ring code](../proofs/physics-code.md)
 on $12m$ qubits corrects every contiguous erasure of up to $2m+1$
-sites. Beyond that threshold the [constructed decoder](proofs/physics-approx.md)
+sites. Beyond that threshold the [constructed decoder](../proofs/physics-approx.md)
 has an exact error formula. Optimality over arbitrary decoders and the
 extension to Fibonacci inflation have written arguments. Further tests
 include two separated losses, coincident retained strings, periodic
@@ -19290,10 +19290,10 @@ orbit closures and holonomy classes. Finite approximations and
 infinite-volume states need separate normalization and recovery tests.
 
 **Unknown disk words.** For any fixed finite word budget there are
-[point codes](proofs/walls-finite-errors.md) of arbitrarily large
+[point codes](../proofs/walls-finite-errors.md) of arbitrarily large
 finite alphabet size. At $r\ge S$ their possible diameters shrink to
 zero as the budget grows. Below $S$ a fixed pair can resist every
-word. A [joint address-erasure code](proofs/walls-joint.md) tests
+word. A [joint address-erasure code](../proofs/walls-joint.md) tests
 both an erased chart address and unknown disk motion. At any common
 radius and common order at least two, three distinct sites with
 identical stabilizers have finite ordered orbit. At order five a
@@ -19301,8 +19301,8 @@ one-register point code with an infinite site orbit therefore has at
 most two symbols. For two distinct sites, at least one of which has an
 infinite orbit, the code conditions hold exactly when their stabilizers
 agree. The superposition problem in one register remains open.
-[Triple theorem and point codes](walls.md#29-three-sites-with-equal-stabilizers) ·
-[Proof guide](proofs/walls-triple.md)
+[Triple theorem and point codes](../walls.md#29-three-sites-with-equal-stabilizers) ·
+[Proof guide](../proofs/walls-triple.md)
 
 **Prescribed rotations and stabilizer separation.** Dense access to the
 left centre and its dense strict orbit give dense endpoints for each
@@ -19313,14 +19313,14 @@ fixing one and moving the other, in either prescribed direction. Any
 fixed one-register point alphabet with at least two symbols therefore
 fails the error equations for some finite word budget. Every budget
 chosen in advance still permits arbitrarily large finite alphabets.
-[Phase theorem](walls.md#30-prescribed-rotations-and-point-stabilizers) ·
-[Independent review](proofs/referee-report-walls-phase.md)
+[Phase theorem](../walls.md#30-prescribed-rotations-and-point-stabilizers) ·
+[Independent review](../proofs/referee-report-walls-phase.md)
 
 **Conjugated turns (proved in Lean).** In the separation range above, a
 single conjugate of a disk generator fixes $q$ and cycles $p$ through $n$
 sites. At order ten the same holds for $r\ge U_{10}$, every active $p$
 and every $q\ne p$ in the plane. At two the entire closed union is active.
-[Conjugates and the tenfold endpoint](proofs/walls-phase-ten.md)
+[Conjugates and the tenfold endpoint](../proofs/walls-phase-ten.md)
 
 **Finite support for superpositions (proved in Lean).**
 Take a one-register code of dimension $d\ge2$ supported on $k$ point
@@ -19333,8 +19333,8 @@ $\sum_{q\in F}s_q=d$. The strict bound is
 $$
 k(k-1)>n d(d-1).
 $$
-The [Lean proof](proofs/walls-suborbit.md) uses an
-[exact finite stabilizer average](proofs/walls-suborbit-average.md).
+The [Lean proof](../proofs/walls-suborbit.md) uses an
+[exact finite stabilizer average](../proofs/walls-suborbit-average.md).
 The following projection and approximate averaging arguments are
 alternative written approaches for extensions.
 
@@ -19375,7 +19375,7 @@ to zero. This approach uses finite sums for the estimates.
 **Next tests.** For approximate correction bound the deviation of
 $C A^* A C$ from scalars uniformly in the convex weights. For infinite
 supports truncate an orthonormal basis with an explicit error bound
-uniform in permutations. The [infinite suborbit conjecture](proofs/walls-next.md#8-how-close-to-the-density-threshold-are-stabilizer-suborbits-infinite)
+uniform in permutations. The [infinite suborbit conjecture](../proofs/walls-next.md#8-how-close-to-the-density-threshold-are-stabilizer-suborbits-infinite)
 is stronger and remains separate. It would give $P_q=E_q$ on the
 allowed invariant site space and rule out any nonzero scalar
 compression in dimension at least two at a site with $s_q>0$.
@@ -19429,7 +19429,7 @@ Fix one small attainable $t_0$. Compose the initial frame for $t_0$
 with the inverse for $t$ to represent the translation $t_0-t$.
 Conjugate by a rotation of slope $\zeta$ to represent
 $\zeta(t_0-t)$. The decisive step is to apply
-[supercritical continuation](../TDCSG/Continuation/AttainmentExact.lean)
+[supercritical continuation](../../TDCSG/Continuation/AttainmentExact.lean)
 at zero at radius $T+1$, since the translated origin has norm less
 than one. The resulting word then acts on the whole ball of radius
 $r-(T+1)$ at radius $r$. This corrects both sites. The first output
@@ -19439,11 +19439,11 @@ its input and preserves density on a subball where it is isometric.
 The actual stabilizer orbit closure therefore has interior, both here
 and in the tenfold theorem at forty. This excludes nontrivial
 phase-free permutation codes.
-[General suborbits](proofs/walls-pair-general.md)
+[General suborbits](../proofs/walls-pair-general.md)
 
 **Infinite suborbits at order ten.** At $r\ge40$ every distinct
 pair $p,q$ in the closed union satisfies $|H_q p|=\infty$.
-The [joint frame argument](proofs/walls-pair-frame.md) initializes
+The [joint frame argument](../proofs/walls-pair-frame.md) initializes
 the pair as $m\pm v$ at $r\ge10$ with $0<2|v|\le r+2$.
 A midpoint word at radius $r-|v|$ acts on the whole pair at radius
 $r$. Choose a power of $\eta=e^{2\pi i/10}$ to straddle the left rim.
@@ -19455,7 +19455,7 @@ with $t_0$ fixed. Thus the closure of the first outputs contains an
 open set. Postcomposing by a fixed inverse returns the second point to
 $q$ while preserving infinitude. Test how far the radius bound can
 be lowered and transfer the obstruction to phase-free correction.
-[Infinite suborbits](proofs/walls-pair-infinite.md)
+[Infinite suborbits](../proofs/walls-pair-infinite.md)
 
 **Spin phases on one register (proved threshold).** Use actual spin
 lifts on the first moving-frame line and arbitrary square-summable
@@ -19475,8 +19475,8 @@ Dominated convergence gives scalar compression on each signature class.
 A singleton class forces equal mass and zero cross term for any two
 logical columns, so both vanish there. The phase-free superposition
 problem above is a separate question.
-[Spin threshold](proofs/walls-spin-kl.md) ·
-[Independent review](proofs/referee-report-walls-spin-kl.md)
+[Spin threshold](../proofs/walls-spin-kl.md) ·
+[Independent review](../proofs/referee-report-walls-spin-kl.md)
 
 **Common syndrome and area.** For every admissible pair and positive
 radius, the closed union contains a measurable common-syndrome set of
@@ -19490,8 +19490,8 @@ images of a reference point in a common-syndrome set give disjoint
 images of the whole set. Area preservation and boundedness yield
 finiteness of the point orbits for any positive-area alphabet.
 This leaves sparse placements to be analyzed using other obstructions.
-[Syndrome ball theorem](proofs/walls-syndrome-ball.md) ·
-[Integrated review](proofs/referee-report-walls-disk-excitation.md)
+[Syndrome ball theorem](../proofs/walls-syndrome-ball.md) ·
+[Integrated review](../proofs/referee-report-walls-disk-excitation.md)
 
 **One known erasure and collective motion.** Take even $N\ge4$ ordered
 binary registers. Erase one known position and apply the same unknown
@@ -19505,9 +19505,9 @@ common word length per edge.
 | Maximum stationary logical dimension | $2^{N-2}$ | $2^{N-2}$ | $2^{N-2}-1$ |
 | Maximum moving logical dimension | No such transport | $2^{N-2}-1$ | $2^{N-2}-1$ |
 
-The [stationary bound](proofs/walls-erasure-bound.md) allows arbitrary
+The [stationary bound](../proofs/walls-erasure-bound.md) allows arbitrary
 complex amplitudes. A single amplitude matrix attains the
-[moving bound](proofs/walls-block.md) at every vertex. With four
+[moving bound](../proofs/walls-block.md) at every vertex. With four
 registers this gives three logical states, each a superposition of a
 balanced string and its complement. The three representatives are
 `0011`, `0101` and `0110` in logical order. Coherently separating the
@@ -19530,7 +19530,7 @@ logical matrix unit. A regional observer can therefore recover the
 logical state without identifying the original sites. For actual spin
 lifts, test the relative phases realized by words returning both sites
 in order. Finite phase sets may separate only residues of the weight.
-[Channel, bound and recovery](proofs/walls-collective-phase.md)
+[Channel, bound and recovery](../proofs/walls-collective-phase.md)
 
 **One independently moved slot on the two adjacent squares.** On
 the six sites of §8 use the signed half-angle lift of the actual
@@ -19541,27 +19541,27 @@ One flagged loss shifts these three bounds up one register. For two
 flagged losses or one unknown independent word the first qubit needs
 **six** registers. This permits arbitrary complex subspace encoders.
 
-The [five-slot obstruction](../TDCSG/Walls/MatchingCodeBridge.lean)
+The [five-slot obstruction](../../TDCSG/Walls/MatchingCodeBridge.lean)
 is proved in Lean for relative monomials separating triple multisets
 and realizing every name permutation on distinct triples. Opposite
 quarter phases suffice on six sites. The cyclic equations force
 double-swap symmetry on four distinct letters. On two pairs and
 a singleton, four scalar variances isolate rank-one forms. The
 square-group application and equivalence of the two error models
-are written arguments. The [six-slot construction](../TDCSG/Walls/MatchingCode.lean)
+are written arguments. The [six-slot construction](../../TDCSG/Walls/MatchingCode.lean)
 has Lean proofs of normalized columns, two-loss tests with arbitrary
 common monomial motion and the full test with one unflagged arbitrary
 local fault. Its coherent decoder uses exactly 1800 syndrome directions
-on the reachable span. The [exact script](../scripts/MatchingCode.lean)
+on the reachable span. The [exact script](../../scripts/walls/MatchingCode.lean)
 checks the block spectra, 7290 erasure tests, cyclic nullities and
 failure under a three-color Fourier mixer. The decoder and short-length
-capacity proofs are in the [guide](proofs/walls-matching-code.md).
+capacity proofs are in the [guide](../proofs/walls-matching-code.md).
 For binary inputs the seven-slot question in §8 remains open.
 
 **Exact capacity while reading the signed square action (Lean).**
 For one collective signed word without physical losses, keep its label
 modulo any allowed normal diagonal subgroup containing the scalars.
-[The capacity theorem](../TDCSG/Physics/SquareCensusCapacity.lean)
+[The capacity theorem](../../TDCSG/Physics/SquareCensusCapacity.lean)
 maximizes over restricted characters the minimum number of free strings
 in an extension divided by the planar stabilizer order, rounded down.
 All short strings disappear from the upper bound. Their reduced residues
@@ -19571,7 +19571,7 @@ preimage of this reference vanish on every short string by an odd
 conjugated turn with zero ticks there.
 
 For all 61440 projective labels the stabilizer factor is 120.
-[The arithmetic test](proofs/physics-square-census.md) uses sorted
+[The arithmetic test](../proofs/physics-square-census.md) uses sorted
 residues and a proved binomial recurrence. Nine slots are necessary
 and sufficient and carry 52 logical dimensions, including five whole
 qubits. At ten slots only 402 fit despite a total-rank bound of 404.
@@ -19594,9 +19594,9 @@ the construction works exactly for $r\ge R$. The original vertex
 address is ambiguous under the words. The syndrome trace discards
 coherence between different residuals and between different syndromes
 that share a residual.
-[Joint recovery theorem](walls.md#28-joint-recovery-of-the-residual-and-logical-state) ·
-[Decoder guide](proofs/walls-hybrid.md) ·
-[Independent review](proofs/referee-report-walls-hybrid.md)
+[Joint recovery theorem](../walls.md#28-joint-recovery-of-the-residual-and-logical-state) ·
+[Decoder guide](../proofs/walls-hybrid.md) ·
+[Independent review](../proofs/referee-report-walls-hybrid.md)
 
 **Sharp fidelity for one known erasure in infinite dimension.** For
 $N$ registers, an isometric encoder and fixed isometric decoders, the
@@ -19612,9 +19612,9 @@ single-excitation code attains it at every position and reference in the
 stated class. The successful environment vector is independent of the
 logical label, and a lost excitation is flagged. Generalizing the
 weighted bound to several known erased positions remains conjectural.
-[Sharp fidelity theorem](walls.md#31-sharp-fidelity-for-one-known-erasure-in-infinite-dimension) ·
-[Integrated review](proofs/referee-report-walls-infinite-erasure.md) ·
-[Several-loss conjecture](proofs/walls-next.md#19-how-much-information-can-infinitely-many-site-labels-carry)
+[Sharp fidelity theorem](../walls.md#31-sharp-fidelity-for-one-known-erasure-in-infinite-dimension) ·
+[Integrated review](../proofs/referee-report-walls-infinite-erasure.md) ·
+[Several-loss conjecture](../proofs/walls-next.md#19-how-much-information-can-infinitely-many-site-labels-carry)
 
 **Independent disk words on the registers.** For $0<r<T$, place the
 vacuum and countably many logical symbols in a common-syndrome ball.
@@ -19627,8 +19627,8 @@ the basis assignment remains injective and extends to an isometry.
 For every fixed tuple of independent register words, the fidelity
 in the finite-reference model is exactly $1-1/N$. The construction
 uses a countable point alphabet and exact labels.
-[Disk excitation theorem](walls.md#32-a-single-excitation-under-independent-disk-words) ·
-[Decoder guide](proofs/walls-disk-excitation.md)
+[Disk excitation theorem](../walls.md#32-a-single-excitation-under-independent-disk-words) ·
+[Decoder guide](../proofs/walls-disk-excitation.md)
 
 **Active questions.**
 
@@ -19638,13 +19638,13 @@ uses a countable point alphabet and exact labels.
   Can such a pair in the disk union have infinite orbit for $R<r<S$?
   The triple proof compares opposite cuts. How far does its argument
   extend to mixed orders or unequal radii?
-  [Synchronized-pair question](proofs/walls-next.md#18-can-a-moving-binary-alphabet-retain-the-full-erasure-dimension)
+  [Synchronized-pair question](../proofs/walls-next.md#18-can-a-moving-binary-alphabet-retain-the-full-erasure-dimension)
 - For $r\ge S$, can the stabilizer of any site in the disk union move
   every other site there through infinitely many positions? A positive
   answer suggests isolating a rank-one compression of a permutation to
   obstruct even finite-support superposed codes. Test approximation in the
   Hilbert space with orthonormal point basis separately.
-  [Superposition question](proofs/walls-next.md#9-can-superposed-codewords-evade-the-point-obstruction)
+  [Superposition question](../proofs/walls-next.md#9-can-superposed-codewords-evade-the-point-obstruction)
 - Can the exact decoder for the classical residual and logical state
   handle independent errors on the surviving registers, or imperfectly
   resolved labels? Which spatial coherences could a joint encoding
@@ -19715,8 +19715,8 @@ argument also applies to other complement-free binary supports with
 balanced pairwise-independent coordinates.
 
 **Nine reference spins restore the qubit (Lean, charge basis).**
-[Proof and scope](proofs/walls-spin-reference.md) ·
-[Public module](../TDCSG/Walls/SpinReference.lean).
+[Proof and scope](../proofs/walls-spin-reference.md) ·
+[Public module](../../TDCSG/Walls/SpinReference.lean).
 Use a known active seed at $r\ge U_{10}$ and one classical pixel with
 all ten slopes. The unencoded qubit and $m$ reference spins travel
 under the same lift at the same site. Independent of the data, the reference may be internally
@@ -19811,8 +19811,8 @@ error class. Formalize the derivative lemma and the Gram-space
 reduction separately.
 
 **Quantum codes for arithmetic phases (Lean).**
-[Proof and scope](proofs/physics-phase-code.md) ·
-[Public module](../TDCSG/Physics/PhaseCode.lean).
+[Proof and scope](../proofs/physics-phase-code.md) ·
+[Public module](../../TDCSG/Physics/PhaseCode.lean).
 Prepare the unit control uniformly and apply
 $V a=|U_q|^{-1/2}\sum_u|u\rangle\otimes R_u a$ where
 $(R_u a)(n)=a(un)$. Erase the entire control. One isometric decoder
@@ -19848,8 +19848,8 @@ Every nonzero superposition has both squared Schmidt weights $1/2$.
 The analytic implication for zeros in §7 remains external.
 
 **Repeating the readout or expanding the alphabet (written proof).**
-[Period lift and experiment](proofs/physics-period-lift.md) ·
-[Plate 11](figures/physics/11-period-lift.svg).
+[Period lift and experiment](../proofs/physics-period-lift.md) ·
+[Plate 11](../figures/physics/11-period-lift.svg).
 For $q\mid Q$ repeat residues and unit labels isometrically, with
 normalizations from the two different fibre sizes. The preparation
 commutes with these embeddings. Literal periodic repetition preserves
@@ -19939,8 +19939,8 @@ of the analytic continuation. The external zero theorem would then
 apply to **every** nonzero vector in a subspace of maximal dimension.
 
 **Polar decoder optimum (Lean).**
-[Fixed-encoding theorem and scope](proofs/physics-qubit-recovery.md) ·
-[Public module](../TDCSG/Physics/QubitRecovery.lean).
+[Fixed-encoding theorem and scope](../proofs/physics-qubit-recovery.md) ·
+[Public module](../../TDCSG/Physics/QubitRecovery.lean).
 For any positive logical dimension and fixed isometric encoding, the
 best maximally entangled fidelity after full unit-control erasure is
 the sum of the squared trace norms of the character blocks divided
@@ -20194,7 +20194,7 @@ $(b,\min(n,b))$ whenever $b\le n+W$. Thus feasibility is exact.
 The perfect regime follows from the weighted projection argument
 above. The best half-diamond loss is again $1-F$.
 
-[Period and boundary checks](proofs/physics-qubit-recovery.md#period-and-boundary-checks)
+[Period and boundary checks](../proofs/physics-qubit-recovery.md#period-and-boundary-checks)
 include explicit encoders for $3\to6$ and $5\to10$ and a missing-sector
 case where the trace constraint changes the proportional solution.
 A check of 24,000 feasible noncollinear effect lists found no violation
@@ -20204,7 +20204,7 @@ terms when the readout states overlap.
 
 **Exact half-diamond error for overlapping records (new written
 argument for review, §§4, 5 and 10).** In the commuting model of
-[record holonomy](proofs/physics-record-holonomy.md) put
+[record holonomy](../proofs/physics-record-holonomy.md) put
 $\rho_i=\sum_j x_{ij}|e_j\rangle\langle e_j|$ and write $f$ for
 root fidelity. Even for nonreal record overlaps, set
 $$
@@ -20376,7 +20376,7 @@ Seek direct disk-word realizations and compare with the sign of the
 spin lift. Distinguish this repetition code from the independent
 input family above.
 
-**[Record radius and flags](proofs/physics-record-radius.md).**
+**[Record radius and flags](../proofs/physics-record-radius.md).**
 For the optimal-error equality in full generality see
 [Picozzi](https://arxiv.org/abs/2611.07344). Here $-\log g$ is the
 sandwiched Rényi radius at order $1/2$. Equalize the complex overlaps
@@ -20396,10 +20396,10 @@ Next test how the readable success probability depends on a bound
 on the decoder ancilla, especially when a common positive part
 leaves failure marginals of unequal rank.
 
-**[A one-dimension threshold for readable success flags](proofs/physics-flag-budget.md)
+**[A one-dimension threshold for readable success flags](../proofs/physics-flag-budget.md)
 (Lean and independently reviewed written argument, §§4 and 5).**
 Work in the orthogonal visible
-block model of [record radius](proofs/physics-record-radius.md),
+block model of [record radius](../proofs/physics-record-radius.md),
 with $K$ logical letters and visible decoder input dimension $D$.
 Count the total dimension $b$ of a decoder ancilla split into
 orthogonal success and failure subspaces, with a logical output
@@ -20476,7 +20476,7 @@ Take $d\ge3$ visible orthogonal blocks of dimension $d$, each of
 which purifies the record
 $\rho_i=cI+(t-c)|\psi_i\rangle\langle\psi_i|$ in dimension $d$.
 Assume $0<c<t$ and $(d-1)c+t=1$. Use the Gram convention in
-[FlagBudget](../TDCSG/Physics/FlagBudget.lean), conjugating all
+[FlagBudget](../../TDCSG/Physics/FlagBudget.lean), conjugating all
 vectors if switching to the transposed density convention.
 Let the unit vectors form a basis, with column matrix $\Psi$
 and Gram matrix $G=\Psi^*\Psi$. At the minimal ancilla budget $d$
@@ -20697,8 +20697,8 @@ $m+l-1$ logical dimensions. Formalize without assuming the
 general numerical range theorem.
 
 **A natural boundary forced by the quantum capacity (§§4, 7, 10,
-proved in [Lean](../TDCSG/Physics/SquareBoundary.lean)).** Use the
-actual [projective joint capacity](proofs/physics-square-census.md)
+proved in [Lean](../../TDCSG/Physics/SquareBoundary.lean)).** Use the
+actual [projective joint capacity](../proofs/physics-square-census.md)
 $C_k$ of the signed square. The function
 $$
  \sum_{k\ge0} C_k z^k-\frac{1}{61440(1-6z)}
@@ -20805,12 +20805,12 @@ with a finite signal alphabet but no full-plane analytic continuation.
 It concerns the spectrum of transmission dimensions, not a claim
 that a Hamiltonian of the disks has these levels.
 
-The [proof guide](proofs/physics-square-boundary.md) connects both
+The [proof guide](../proofs/physics-square-boundary.md) connects both
 series to the all-length optimum. Lean bounds the absolute remainder
 in $C_k$ by $2\cdot4^k$ uniformly, proves the two triangle tests and
 uses geometric averages on the irrational rotation. This avoids
 assuming absolute summability of the angular Fourier series. The
-[downstream script](../scripts/SquareBoundary.lean) checks the public
+[downstream script](../../scripts/physics/SquareBoundary.lean) checks the public
 statements, pole residues and axiom dependencies.
 
 **Other signed-square readouts (written deductions and finite
@@ -20829,7 +20829,7 @@ have nonreal ratio except at a discrete set of heights. Planar
 readout has a single orbit of trivial-stabilizer characters
 per parity, so its ordinary series is rational and its inverse powers
 continue meromorphically to the whole plane. See the
-[restriction counts and cancellation tests](proofs/physics-square-boundary.md#other-erased-phase-groups).
+[restriction counts and cancellation tests](../proofs/physics-square-boundary.md#other-erased-phase-groups).
 
 **A general natural boundary for hard and smooth choices
 (§§3, 4, 6, 7, 8 and 10, proposed proof, independent review
@@ -21366,8 +21366,8 @@ the supercritical theory. An import check also confirmed the forward
 progression, purity and histogram reading lemmas. The endpoint for
 repeatable strict blocks remains separate. Pair equality here concerns
 distance-distribution readings with distance-dependent weights.
-[Forward progression](../TDCSG/Physics/HeatRecordWalk.lean) ·
-[Threshold equivalence](../TDCSG/Supercritical/FirstRadius.lean)
+[Forward progression](../../TDCSG/Physics/HeatRecordWalk.lean) ·
+[Threshold equivalence](../../TDCSG/Supercritical/FirstRadius.lean)
 
 The two-equation line reconstruction and both finite Taylor orders
 pass written review. At a newly detected odd index the system solves
@@ -22343,7 +22343,7 @@ give the planar theorem for a two-vertex antipodal reference.
 The existing BlindSpectrum Lean checks replayed with the standard
 axioms and cover the earlier five-site collision.
 
-The public-import check in [SpinMeasurement](../scripts/SpinMeasurement.lean)
+The public-import check in [SpinMeasurement](../../scripts/continuation/SpinMeasurement.lean)
 replayed with the standard axioms. The marked test uses strict
 left turns. The singleton placement uses right-disk membership
 for $1<R<2$, and its complement for $R>2$. At $R=2$ the
@@ -22795,13 +22795,13 @@ reference trial and quantum minimum agree in the $T^{-1}$ and
 $T^{-2}$ terms. The proof is for unrestricted planar amplitudes and
 for the order of the gap. It leaves open exact edge-constant matching
 at the same list sizes and quantitative realization by disk words.
-[Proof and scope](proofs/physics-purity-list.md) ·
-[Lean](../TDCSG/Physics/PurityList.lean) ·
-[Experiment](../scripts/PurityList.lean)
+[Proof and scope](../proofs/physics-purity-list.md) ·
+[Lean](../../TDCSG/Physics/PurityList.lean) ·
+[Experiment](../../scripts/physics/PurityList.lean)
 
 **A quantum memory in the unmarked zoom with a matching
 dimension bound (§§1, 2, 4, 5, 8, written proposal to referee).**
-Use the hypotheses of [local selection](proofs/walls-golden-local.md)
+Use the hypotheses of [local selection](../proofs/walls-golden-local.md)
 on a full golden zoom $X$ with regular decagon window $W$.
 For each $x\in X$ in a crop of radius $L$ use the translated
 occupation string of $X-x$ on the radius $CL$ disk. The hardware
@@ -22877,14 +22877,14 @@ Gram matrix of the residual vectors. It has trace zero and
 at most one positive eigenvalue by rank one minus positive.
 Its largest quadratic form is at most
 $\max_{ij}(1-H_{ij})$ by Cauchy–Schwarz. Use convexity or
-purification. Compare [record recovery](proofs/physics-record-radius.md).
+purification. Compare [record recovery](../proofs/physics-record-radius.md).
 Choosing $b$ a sufficiently small fixed multiple of
 $\sqrt{L/(1+s)}$, rounded down, proves the rate. If below one
 use a one-dimensional code. With a fixed five-letter choice
 all sublinear erasures have error tending to zero.
 For one prescribed disk one can also trim each erased pattern
 to the minimum count among letters and apply the exact
-[patch decoder](proofs/physics-code.md).
+[patch decoder](../proofs/physics-code.md).
 
 **Questions.** Can one attain the same order with zero error
 for *all* disks, not just one location? Test weighted exact
@@ -22982,7 +22982,7 @@ or the torus construction of [Li and Boyle, §§III, V](https://arxiv.org/pdf/23
 
 **Uniformity and the decoder.** Put $p=1+s$, $h=b^2p/L$.
 For $h$ sufficiently small the total variation error per letter
-is $O(h(1+\log(1/h)))$. In the [Fourier count](proofs/walls-golden-local.md#counting-all-decisions-uniformly-in-the-rule)
+is $O(h(1+\log(1/h)))$. In the [Fourier count](../proofs/walls-golden-local.md#counting-all-decisions-uniformly-in-the-rule)
 the covolume becomes $b^4 V_M$ and the dual product bound
 $c/b^2$. Halve internal scales $\delta$ from $1/p$ down to
 $\asymp b^2/L$, smoothing physically at $A=C' b^2/\delta$.
@@ -23082,7 +23082,7 @@ The fixed-$k,s$ cluster construction passes for the stated
 generic or common transverse convention. Finitely many relative
 arrangements suffice for uniform cones, whereas a pattern
 confined to a tie line would defeat that step. As an exact
-arithmetic control, use [GoldenLocal](../scripts/GoldenLocal.lean)
+arithmetic control, use [GoldenLocal](../../scripts/walls/GoldenLocal.lean)
 in its matched $q$ coordinates. Scan the 151 rows of radius
 four by decreasing real star coordinate. At hardware radii
 $2,4,8,12$ respectively, $92,143,151,151$ rows add a previously
@@ -23096,7 +23096,7 @@ encoders.
 **Opposite corners change the erasure exponent (§§1, 2, 4, 5,
 9, written proposal for independent challenge).** Work at actual
 fivefold radius $r\ge200$ in the limiting photograph of
-[exact depth](proofs/walls-zoom-boundary.md#exact-minimum-after-contraction),
+[exact depth](../proofs/walls-zoom-boundary.md#exact-minimum-after-contraction),
 on its stated period. Put
 $$
  v=2D,\quad \lambda=2(2+\tau)/\sqrt5,\quad s_0=|v|.
@@ -23265,7 +23265,7 @@ count formula for this before extrapolating.
 **Uniform finite photographs at quadratic scales (§§1, 4, 9,
 written extension to review).** In the same period and for
 $r\ge200$ the exact minimum formula in
-[zoom boundary](proofs/walls-zoom-boundary.md#scheduling-with-the-exact-budget)
+[zoom boundary](../proofs/walls-zoom-boundary.md#scheduling-with-the-exact-budget)
 is uniform over *all* candidates $x$ with $|x|\le cT$, for
 a sufficiently small absolute $c>0$. For the five numbers
 $b_l$ there, every nonzero difference belongs to a fixed
@@ -23487,7 +23487,7 @@ $E_{ia}:\mathbb C^k\to\mathbb C^2$, $D_{ib}:\mathbb C^2\to
 $\sum_b D_{ib}^*D_{ib}=I_2$ for each site. Refining the
 Kraus labels includes mixed encoders. The maximally entangled
 test gives error at least $1-2/k$ by the rank bound in
-[the finite decoder](proofs/physics-zoom-decoder.md).
+[the finite decoder](../proofs/physics-zoom-decoder.md).
 
 **Tight constructions.** For even $k$, split into orthogonal
 pairs. For odd $3\le k\le2N-3$ pair off $k-3$ dimensions,
@@ -23905,7 +23905,7 @@ Kraus map to an isometry and apply the preceding proof. This
 reduction does not hold for approximate correction.
 
 **Collective-memory checks and one-orbit codes.** The
-[proof note](proofs/physics-collective-memory.md) audits the conditional
+[proof note](../proofs/physics-collective-memory.md) audits the conditional
 rate with both erased lists reinserted. Lean checks finite probe interpolation,
 sector projection, the rank Singleton step, balanced diagonal features and
 the factorial estimate. The realization of signed finite matching and the
@@ -23926,7 +23926,7 @@ uniformly on one orbit. With simultaneous signed matching, the regular
 representation of site-label permutations also makes the zero-loss
 $m\log_2m-m\log_2\log_2m+O(m)$ estimate sharp on one orbit.
 
-The [script](../scripts/CollectiveMemory.lean) separately checks an exact
+The [script](../../scripts/physics/CollectiveMemory.lean) separately checks an exact
 fivefold occupation crop. In $q=x/(1-\zeta)$ coordinates the radius-three
 crop and radius-five hardware give 45 rows with the two deleted contacts
 and 47 one letter later. Every row has a triangular single-bit pivot in
@@ -23941,7 +23941,7 @@ The finite-photograph transfer uses the written exact budget schedule.
 coordinator's proposed written proof, to referee independently).**
 Use the same distinguishable counting-measure registers, common motion,
 flagged losses and arbitrary interleaved slot faults as in
-[Collective memory](proofs/physics-collective-memory.md). Require every
+[Collective memory](../proofs/physics-collective-memory.md). Require every
 input site to belong to **one** infinite orbit. Assume simultaneous
 signed matching there. In the unsigned case ordinary matching suffices.
 Write $e=s+2t$, $c=(m-2e)_+$ and use base-two logarithms. My claim is
@@ -24133,7 +24133,7 @@ Each affected coloured pattern can itself be named by a list of
 $j$ alphabet labels, using distinct names per colour in order of
 first appearance. Hence there are at most $2^{m'}k^e$ indicator
 features. Apply the disjoint convex combination certificate in
-[Collective memory](proofs/physics-collective-memory.md) to balance
+[Collective memory](../proofs/physics-collective-memory.md) to balance
 them. This gives at least $N/(2^{2m'+1} k^{2e})$ dimensions.
 Now $\sum_i\log_2(k_i!)\le k\log_2\lceil k/b\rceil
 \le k(1+\log_2(m/b))\le m$. Therefore
@@ -24182,7 +24182,7 @@ Frame phases $\eta_x$ chosen from one base **per orbit** give the
 implementing phase $\eta_{\pi x}\overline{\eta_x}$, so on $\eta_x|x\rangle$
 the permutation is literal. This step requires the simultaneous
 frame prescription in addition to the [finite diagonal
-test](../TDCSG/Physics/CollectiveMemorySector.lean). The implementing
+test](../../TDCSG/Physics/CollectiveMemorySector.lean). The implementing
 words need only compose as permutations on the selected alphabet.
 No parity test is needed for pure permutations. Arbitrary common
 unit phases preserving colour are allowed in the construction.
@@ -24377,7 +24377,7 @@ holds. In eigenbases of the two compressed matrices, with positive
 weights $s_x,t_y$, the first weighted column sum on each $y,z$
 is at most $1/K$ for the first vector. The second on each $x,z$
 is at most $1/(K f!)$ for the projected second vector, exactly as
-in [Weighted cuts](proofs/physics-weighted-orbit.md). The inner
+in [Weighted cuts](../proofs/physics-weighted-orbit.md). The inner
 product uses only the intersection of these positive eigenspaces.
 For each $z$, apply Cauchy–Schwarz to the first amplitudes with
 weights $t_y/s_x$ and the second with reciprocal weights. Summing
@@ -24845,8 +24845,8 @@ ordered point registers. For unknown faults that permit replacement
 by a fixed state after the motion, a flagged loss of $s+t$ positions
 can simulate that restricted attack and gives an upper bound. The
 $s+2t$ budget in the exact result comes from a relative error test.
-[Exact weighted cuts](proofs/physics-weighted-orbit.md) ·
-[Exact collective memory](proofs/physics-collective-memory.md)
+[Exact weighted cuts](../proofs/physics-weighted-orbit.md) ·
+[Exact collective memory](../proofs/physics-collective-memory.md)
 
 **The adversary average and the two cuts.** Compress a purification
 of the encoded state to a finite set of physical basis strings and
@@ -24995,7 +24995,7 @@ and the analogous approximate capacity for unflagged noise
 remain open here.
 
 **An additive two-cut test and a uniform rate (Cycle 12, §§4–6).**
-The [proof note](proofs/physics-approximate-orbit.md) gives
+The [proof note](../proofs/physics-approximate-orbit.md) gives
 $\log K=(m-2e)_+\log(m/Q_*)+O_{\epsilon_0}(m)$ for both error
 metrics above, including exact recovery, under joint finite matching
 in fixed phase gauges. It needs only matching with common phase on
@@ -25007,10 +25007,10 @@ $$
 $$
 by dropping $\|P(\Psi-u-v)\|^2$ in the expansion of the two errors.
 One can average this inequality directly even for exponentially rare
-cuts. In [Lean](../TDCSG/Physics/ApproximateOrbit.lean) see
+cuts. In [Lean](../../TDCSG/Physics/ApproximateOrbit.lean) see
 `testOverlap`, `crossSlice` and `crossOperator` with variable
-preimage counts. The [sign moments](../TDCSG/Physics/ApproximateOrbitSigns.lean)
-cover real and complex entries. The [script](../scripts/ApproximateOrbit.lean)
+preimage counts. The [sign moments](../../TDCSG/Physics/ApproximateOrbitSigns.lean)
+cover real and complex entries. The [script](../../scripts/physics/ApproximateOrbit.lean)
 checks 129,600 cut and partition matrix units. The channel reduction,
 purification, exact affine partition and uniform optimization remain
 written arguments.
@@ -25026,7 +25026,7 @@ open for approximate recovery. Disk applications still require
 matching for the chosen orbits, including the rim convention.
 
 **One more survivor than loss.** Proposed written argument for §§4 and 5,
-pending independent audit. In the [collective motion model](proofs/physics-approximate-orbit.md)
+pending independent audit. In the [collective motion model](../proofs/physics-approximate-orbit.md)
 let $m=2e+c$ with fixed integer $c>0$. Even one infinite orbit should
 admit $K=m^{c/2-o(1)}$ with vanishing worst half diamond error. This
 compares with $K\le m^c/(1-2\epsilon)$ under joint matching, by the
@@ -25396,7 +25396,7 @@ at every cut while preserving the two-decoder guarantee.
 
 **Cycle 13 — bounded spin phases close the surplus exponent.**
 Eric Vergo and OpenAI GPT-6.3 Astra.
-[One extra survivor](proofs/physics-surplus-memory.md) gives a written
+[One extra survivor](../proofs/physics-surplus-memory.md) gives a written
 proof for $m=2e+c$, fixed $c>0$, on a correction class intersected with
 the patch. SpinWrap matching suffices on the input list alone, with
 disjoint fresh pools in that same alphabet. The decoder is fixed per
@@ -25407,10 +25407,10 @@ $1\pmod{2\operatorname{lcm}(M,N)}$ and a single full-support
 comparison on both sides of each cut. Complete erased and survivor
 records remain correlated. For §5 measuring survivor sets can dephase
 entries between different supports. Bound failure on coherent inputs
-separately. [Lean](../TDCSG/Physics/SurplusMemory.lean) checks
+separately. [Lean](../../TDCSG/Physics/SurplusMemory.lean) checks
 the local matching, arbitrary word phase, Fourier completion formula,
 projected reference moment and final two-cut inequality. The
-[script](../scripts/SurplusMemory.lean) checks every positional
+[script](../../scripts/physics/SurplusMemory.lean) checks every positional
 case including zeros. Of 60,432 choices, 42 with $k=0$ already lack
 three available erased blocks. Omitting those yields the earlier
 60,390. Another 36 with $k=1$ fail after excluding the marker block.
@@ -25432,10 +25432,10 @@ A calibrated phase-sensitive matrix entry distinguishes the laws whenever
 the first two modes are present. The number-basis compression connects the
 finite matrix to the coherent mixtures of §4. Exact arithmetic tests
 include distinct mode weights and a zero mode weight.
-[Proof and optical model](proofs/physics-blind-spectrum.md) ·
-[Lean collision](../TDCSG/Physics/BlindSpectrum.lean)
+[Proof and optical model](../proofs/physics-blind-spectrum.md) ·
+[Lean collision](../../TDCSG/Physics/BlindSpectrum.lean)
 
-[Two disk detectors](proofs/physics-holography.md) reconstruct different
+[Two disk detectors](../proofs/physics-holography.md) reconstruct different
 logical subspaces from opposite observations. Changing the allowed
 states changes which region suffices. A sharper question asks which
 operators can be recovered when several sectors share one visible
@@ -25453,9 +25453,9 @@ separate inverse problem.
 
 **Which part of a continued coefficient period must a detector see?**
 For the primitive character space of §§4 and 10 at $N=5n=5^{e+2}$,
-put $m=\varphi(n)$. The [three-label proof](proofs/physics-primitive-readout.md)
-uses the [same coherent criterion](../TDCSG/Physics/ActionReadoutBasic.lean)
-for zero, one and two turns. The [Lean theorem](../TDCSG/Physics/PrimitiveReadout.lean)
+put $m=\varphi(n)$. The [three-label proof](../proofs/physics-primitive-readout.md)
+uses the [same coherent criterion](../../TDCSG/Physics/ActionReadoutBasic.lean)
+for zero, one and two turns. The [Lean theorem](../../TDCSG/Physics/PrimitiveReadout.lean)
 gives $3m/2-1$ logical dimensions for full output and $m$ for primitive
 output. The recursive lower bound starts with weights $3+2\Re z$
 on the four nontrivial fifth roots. On lifting the conductor by five,
@@ -25481,7 +25481,7 @@ semicircle the capacity remains $m$. The residues $1,6,12$ modulo
 25 give exactly twenty dimensions.
 Take the middle phase $\lambda$ in the containing arc and the
 two extreme phases $\mu,\nu$. Evaluate the same row polynomial
-as in the [guide](proofs/physics-primitive-readout.md) at
+as in the [guide](../proofs/physics-primitive-readout.md) at
 $z^5=\lambda$. Restrict $U=B_1$ and $V=\Omega B_4$ to the two
 extreme coordinates, so $X=UU^*$, $Y=VV^*$ have $X+Y\le I$
 by $Q_{11}$. Put $C=\operatorname{diag}(\lambda\bar\mu-1,
@@ -25524,18 +25524,18 @@ matrix polynomial factorization. This is a fixed detector claim
 about achieving any gain, not the optimum over all subspaces.
 
 **Keeping a message while reading the square motion.**
-The [joint readout guide](proofs/physics-action-readout.md) treats one
+The [joint readout guide](../proofs/physics-action-readout.md) treats one
 unknown signed word on all distinguishable slots. Erasing a normal subgroup
 of the action label changes the planar stabilizer of a restricted character.
 Its order multiplies the message dimension in both sector inequalities.
-The [Lean proofs](../TDCSG/Physics/ActionReadout.lean) cover the 120
+The [Lean proofs](../../TDCSG/Physics/ActionReadout.lean) cover the 120
 planar permutations, 61440 projective labels, lossless restriction to
 one character, coherent recovery, and the inequalities on the literal
 table. Three slots suffice for planar readout, four for that readout
 with six logical dimensions. At nine slots the sharp dimension 52 for
-projective readout now has a [targeted Lean build](../TDCSG/Physics/SquareCensus.lean).
+projective readout now has a [targeted Lean build](../../TDCSG/Physics/SquareCensus.lean).
 The 6300-string bound is formal for every frequency, closing the premise
-of the upper and lower bound comparison. The [independent review](proofs/referee-report-census-correlation.md)
+of the upper and lower bound comparison. The [independent review](../proofs/referee-report-census-correlation.md)
 checked the five-qubit corollary through the aggregate import and
 the all-length capacity criterion for every allowed erasure.
 The adaptive lower bound and eight-query optimum are written arguments.
@@ -25562,7 +25562,7 @@ fail the criterion, each adjacent two-input promise restores it, and
 the two endpoints give isolated singleton components. A compressed
 left-detector matrix unit gives the same expectations while leaking to
 the missing corner, so it cannot be strongly reconstructed by that
-detector. [Proof and detector tests](proofs/physics-rectangle.md)
+detector. [Proof and detector tests](../proofs/physics-rectangle.md)
 
 The [shared orbit and Taylor tensors](#3-geometry-from-tensor-correlations)
 supply product blocks on every cut, with split labels indexing the
@@ -25571,7 +25571,7 @@ The written entropy decomposition gives an entropy of sector weights
 plus a weighted internal entropy. In equal-amplitude records, flat
 nonzero Schmidt weights require complete rectangles of equal area.
 Thus complementary recovery permits unequal areas and spectra that
-distinguish them. [Entropy calculation](proofs/physics-rectangle.md#entropy-of-the-record-cut)
+distinguish them. [Entropy calculation](../proofs/physics-rectangle.md#entropy-of-the-record-cut)
 
 The next test is to preserve or quantify this algebra when sharp
 probes are replaced by finite-resolution or smooth observations.
@@ -25588,7 +25588,7 @@ The two algebras are mutual commutants exactly for complete rectangles
 with orthogonal local spans between distinct rectangles on *each* side.
 The prescribed product alphabet is an isometric preparation only if
 its products are orthonormal. The span has an orthonormal basis
-regardless. [Proof and detector tests](proofs/physics-oblique.md)
+regardless. [Proof and detector tests](../proofs/physics-oblique.md)
 
 The key input is the distinction between compression and restriction.
 A first-label test commutes with the right algebra. Strong reconstruction
@@ -25608,7 +25608,7 @@ can preserve both algebras while changing state spectra.
 For the isolated pair with orthogonal right vectors, the least simultaneous
 operator and adjoint error of a left realization of one sector projector
 is half the normalized left overlap magnitude, including leakage
-([written proof](proofs/physics-oblique.md#a-sharp-two-edge-error-bound-written-proof)).
+([written proof](../proofs/physics-oblique.md#a-sharp-two-edge-error-bound-written-proof)).
 Simultaneous approximation across all sectors introduces two constraints.
 Can individually optimal tests sum to identity? What does positivity cost?
 
@@ -25634,7 +25634,7 @@ $w_+=\operatorname{sgn}(r)\delta(u_2+u_3)/(4b)$ and
 $w_-=\operatorname{sgn}(r)\sqrt3\delta(u_2-u_3)/(4c)$.
 Check the equality case for these unrestricted operators.
 
-**Positive simultaneous tests ([Lean](proofs/physics-simplex-detector.md)).** Use $m\ge3$
+**Positive simultaneous tests ([Lean](../proofs/physics-simplex-detector.md)).** Use $m\ge3$
 labels with common real overlap $-1/(m-1)<r<1$. On the left write
 $u_i=\alpha v+\beta v_i$, where $v$ is a unit vector orthogonal to
 a regular unit simplex of $m$ vectors $v_i$ of dimension $k=m-1$.
@@ -25693,7 +25693,7 @@ Project each correct-label error on its two directions and average.
 
 For every nonsingular common real overlap the simplex frame comes from
 the normalized sum of the inputs. The explicit frame theorem includes
-the two singular endpoints. In the [three-label example](../TDCSG/Physics/SimplexDetectorThree.lean)
+the two singular endpoints. In the [three-label example](../../TDCSG/Physics/SimplexDetectorThree.lean)
 with $v=e_0$, the **squared** errors at $r=-1/2,-1/4,0,17/20,1$ are
 $1/9,1/36,0,13/45,4/9$. At $17/20$, symmetric operators with
 $(t,y)=(5/4,1)$ sum to identity and achieve $41/144<13/45$.
@@ -25702,7 +25702,7 @@ overlap magnitudes fixed and vary the phase of the cyclic product
 of the three inner products.
 
 **All simultaneous self-adjoint selectors without positivity
-([Lean](proofs/physics-simplex-adjoint.md)).** Use the same code,
+([Lean](../proofs/physics-simplex-adjoint.md)).** Use the same code,
 $m=k+1\ge3$, $u_i=a v+b w_i$ as above. Drop positivity while
 keeping self-adjointness and $\sum_i F_i=I$. For $b>0$, set
 $p=a/b$, $L=(p^2+1/k^2)^{1/2}$ and $D=kr/b$. The sharp
@@ -25763,16 +25763,16 @@ With no adjoint control a biorthogonal projection gives zero in
 the nonsingular range. When both operator and adjoint are tested
 symmetrization reduces the problem to this self-adjoint calculation.
 
-The [Lean lower bound](../TDCSG/Physics/SimplexAdjointLower.lean)
+The [Lean lower bound](../../TDCSG/Physics/SimplexAdjointLower.lean)
 uses a single shift. Put $S=\sum_i u_i$, $T=\|S-u_j\|=\sqrt{k+k(k-1)r}$
 and $s_j=(T-b)(S-u_j)/(kT)$. Pair the correct residual with
 $S-u_j+s_j$ and each wrong one with $u_i-s_j$. The shifts cancel by
 the identity sum. Symmetry makes the sum of real pairings $mkr$.
 The test lengths are $(mT-b)/k$ and $b$, giving the sharp bound directly.
 Both singular endpoints hold for all ambient spaces, including positive
-attainment. The [comparison](../TDCSG/Physics/SimplexAdjoint.lean)
+attainment. The [comparison](../../TDCSG/Physics/SimplexAdjoint.lean)
 proves the strict cost by scalar inequalities and constructs exact
-forward-only selectors. [Three labels](../TDCSG/Physics/SimplexAdjointThree.lean)
+forward-only selectors. [Three labels](../../TDCSG/Physics/SimplexAdjointThree.lean)
 give the exact comparison above. For the tensor cuts of §3, try several
 products per split assignment. The control case is a shared orthonormal
 ancilla on the left. Then vary its Gram matrix between sectors while
@@ -25780,7 +25780,7 @@ keeping the opposite labels orthogonal. The single-shift bound may still
 give a lower bound by restricting to one matched product per sector.
 
 **When erasure leaves nonorthogonal records (§§4, 5 and 10,
-[proof guide](proofs/physics-record-holonomy.md)).** Take an isometric encoding into the visible
+[proof guide](../proofs/physics-record-holonomy.md)).** Take an isometric encoding into the visible
 orthogonal sectors with environment vector $e_j$ of norm one for
 sector $j$. In a common eigenbasis of all logical sector effects
 write the image of basis letter $i$ as
@@ -25836,15 +25836,15 @@ off-diagonal $c$. At $0<c<1$ and three distinct angles in
 $(0,\pi/2)$ the polar angles fail additivity by the tangent
 addition formula.
 
-**Quantitative obstruction.** The [Lean operator optimum](../TDCSG/Physics/RecordHolonomy.lean)
+**Quantitative obstruction.** The [Lean operator optimum](../../TDCSG/Physics/RecordHolonomy.lean)
 includes singular qubits and contracts the correct columns on all real
-coordinates. In the [three-letter example](../TDCSG/Physics/RecordHolonomyThree.lean)
+coordinates. In the [three-letter example](../../TDCSG/Physics/RecordHolonomyThree.lean)
 use $c=7/18$ and probability rows $(49,1)/50,(1,1)/2,(1,49)/50$.
 The two short edges prescribe rotation $(24,7)/25$ and the long
 edge $(3,4)/5$. Their squared mismatch is $16/125$. Even allowing
 wrong outputs, the simultaneous fidelity is at most
 $109/135-154/455625$, strictly below the pairwise prediction.
-The [written argument](proofs/physics-record-holonomy.md) identifies
+The [written argument](../proofs/physics-record-holonomy.md) identifies
 the exact optimum with the square of the multivariate secrecy measure
 of the environment states. A one-variable reduction gives
 $0.80424759<F_*<0.80424761$. It also bounds the deficit using inverse
@@ -25856,8 +25856,8 @@ letters. For §10, compare finite Uhlmann transport to germ continuation
 by subdividing an edge, which can change the former.
 
 **Recover a loop phase from a simultaneous selector error
-([proof guide](proofs/physics-cyclic-selector.md), §§4–6).** Use the operator and adjoint
-tests in [simplex selectors](proofs/physics-simplex-adjoint.md).
+([proof guide](../proofs/physics-cyclic-selector.md), §§4–6).** Use the operator and adjoint
+tests in [simplex selectors](../proofs/physics-simplex-adjoint.md).
 For three complex unit vectors with equal absolute overlaps
 $0<u\le1/2$, rephase so the cyclic overlaps all equal
 $z=u e^{i\theta}$. The gauge-invariant triangle product is $z^3$.
@@ -25921,14 +25921,14 @@ At $b=1/2$ the value is $3u^2$, independent of the phase,
 and a maximizing $b=1/2$ requires $u=1/2$ and $\cos(3\theta)=1$.
 For any smaller cosine the derivative there is strictly negative,
 so the optimum is strictly above that value. This proves the
-claim. [Lean](../TDCSG/Physics/CyclicSelectorPhase.lean) checks both
+claim. [Lean](../../TDCSG/Physics/CyclicSelectorPhase.lean) checks both
 invariants, the actual complex columns, the exact optimum over symmetric
 real seeds and strict order through one half. Compression, rephasing
 and the two averages are written arguments. The determinant formula
 requires cancellation at $Q=0,b=1$. Then use
 $F=2(1+b)-4(1+b)^2P$. With two occupied modes,
 $9E=4-16P$ for $P\le1/8$ and $9E=1/(4P)$ otherwise.
-[The reduced problem](../TDCSG/Physics/CyclicSelector.lean) includes
+[The reduced problem](../../TDCSG/Physics/CyclicSelector.lean) includes
 both singular ranks. The disk trine has $E=1/9$ and $z=1/2$ gives
 $1/12$ at the same pair magnitude.
 
@@ -25965,7 +25965,7 @@ the two ambiguities, including sensitivity to errors in the pair
 magnitudes.
 
 **From selector errors to arbitrary loop products
-([Lean results and proof guide](proofs/physics-loop-selector.md)).**
+([Lean results and proof guide](../proofs/physics-loop-selector.md)).**
 For a tuple of unit labels take $\Psi$ equal to their tensor product,
 $U$ cyclically permuting its factors in the direction for which
 $B=\langle\Psi,U\Psi\rangle$ is the desired product of overlaps.
@@ -25986,7 +25986,7 @@ $$
 In the convention linear in the second argument the three oriented
 overlaps are $e^{i\delta}B/2,B/2,\bar B/2$. Their product is
 $e^{i\delta}|B|^2B/8$. All three magnitudes are at most one half.
-Thus if $|B|$ is known, [strict phase ordering](proofs/physics-cyclic-selector.md)
+Thus if $|B|$ is known, [strict phase ordering](../proofs/physics-cyclic-selector.md)
 at settings $0,-\pi/2$ recovers both components, even past the
 two ambiguity intervals of the original unassisted triangle.
 This uses the adjoint test without positivity. Conditioning can
@@ -26003,7 +26003,7 @@ $$
 $$
 These are unit even when one block vanishes. On the right keep
 separate coherent letter labels. For $p=(1+x)/2$ the common
-overlap is $-p/(m-1)$. The [positive detector formula](proofs/physics-simplex-detector.md)
+overlap is $-p/(m-1)$. The [positive detector formula](../proofs/physics-simplex-detector.md)
 including the singular simplex endpoint gives $E_\delta=p^2/m^2$ exactly. Importantly, $p$ need never
 be computed to prepare the code. A controlled unitary followed
 by interference supplies the two block amplitudes. Consequently
@@ -26068,7 +26068,7 @@ loss disks still gives the usual enlarged-disk bound. A closed
 square-window control tests a line-only lost pattern for which a common
 transverse convention changes the optimum from one half to zero.
 The anonymous optimum on a specific fivefold crop remains open.
-[Proof guide and replay](proofs/physics-zoom-decoder.md)
+[Proof guide and replay](../proofs/physics-zoom-decoder.md)
 
 **The reflected fivefold loss pair (Cycle 12).** On the 45- and 47-row
 crops, lexicographic packing leaves 90 and 94 distinct route–row
@@ -26094,7 +26094,7 @@ certified unit preimage count sees 45 or 47 common words, while the
 small-support cover controls the exact capacity. Pass the transfer
 test to §1 and the support cover to §4. The next test fixes a port
 order and compares predicted to actual finite-depth observations on
-held-out scales. [Proof, replay and paired plate](proofs/physics-hidden-location.md)
+held-out scales. [Proof, replay and paired plate](../proofs/physics-hidden-location.md)
 
 **Access to a projection changes the cost of recovering the hidden
 group (§§3–5,7, proposed written theorem).** Take the projection triple
@@ -26508,7 +26508,7 @@ actual common signed disk word.
 
 **Actual disk signs, and when one repeated word removes their cost
 (§§3–7, proposed written proof).** The same working register in
-[SpinMaskCompiler](../TDCSG/Physics/SpinMaskCompiler.lean) supports
+[SpinMaskCompiler](../../TDCSG/Physics/SpinMaskCompiler.lean) supports
 both sign extremes. For a group-table model on $m=n^2h$ microscopic
 states choose disk orders $N=m+1$, $M\ge2$ and any $1<r<2$.
 Use the $m$ nonzero left labels of one strict contact register with
@@ -26602,7 +26602,7 @@ supplies one disk word realizing them on the whole register.
 Use this separately for each colour and port, or once per colour
 when only coherent powers are required. This is pointwise on a
 finite list. The fivefold joint result is a written argument.
-The formal [single-site theorem](proofs/walls-mixed-spelling.md)
+The formal [single-site theorem](../proofs/walls-mixed-spelling.md)
 does not imply it. The explicit variable-order contact construction
 remains independent of that joint result. Neither realization gives
 a uniform cost per disk letter or uniform clearance as $m$ grows.
@@ -26675,7 +26675,7 @@ give no cost for the coherent apparatus or for physical disk words.
 — Eric Vergo and OpenAI GPT-6.2 Sol (`tdcsg_generalist`)
 
 **Flagged loss as a matrix circulation (§§1,3,4,5).**
-Proposed written argument. Use [two loss routes](proofs/physics-hidden-location.md)
+Proposed written argument. Use [two loss routes](../proofs/physics-hidden-location.md)
 of fixed positive probabilities with fixed, injective survivor
 strings per route, and an ordinary flag. For the hidden version
 also assume joint route and row injectivity. Build a simple
@@ -26746,7 +26746,7 @@ additional bits splits the tagged vertices and can destroy cycles.
 
 **Exact finite optimum from peeling.** Preliminary controls with
 the corrected loss centres $\pm\varphi^2\zeta^2$ and 22 erased
-addresses on each route. For the first five [transfer crops](proofs/walls-golden-transfer.md)
+addresses on each route. For the first five [transfer crops](../proofs/walls-golden-transfer.md)
 in order the weighted degeneracies are $9,9,13,65,33$, exactly
 the maximum edge capacities. Delete a current minimum weighted
 degree vertex at each step and all its incident edges. The maximum
@@ -26789,7 +26789,7 @@ These are therefore the exact logical dimensions for both hidden
 and flagged loss on these registers. For the coherent extension
 above, identifying vertices requires a permutation alignment of
 lost words. A general unitary is subject to the separate matching
-reduction in the [loss paper](proofs/physics-hidden-location.md).
+reduction in the [loss paper](../proofs/physics-hidden-location.md).
 
 **Exact hidden capacity within any one joint cell.** New proposed
 written lemma. Assume equal-length ordered deletion on either of
@@ -26836,19 +26836,19 @@ argument passed independent written review by OpenAI GPT-6.3 Astra.
 When all paths are isolated the spectral gap choice is vacuous.
 
 **Weighted deletion certificate for the transfer crops (Cycle 13).**
-The [checked upper bound](../TDCSG/Physics/LossCirculation.lean) takes
+The [checked upper bound](../../TDCSG/Physics/LossCirculation.lean) takes
 the earliest tagged vertex touched by a nonzero encoder branch and
 uses the rank of the remaining incident rows.
-[Channel identities](../TDCSG/Physics/LossCirculationChannel.lean)
+[Channel identities](../../TDCSG/Physics/LossCirculationChannel.lean)
 cover mixed encoders and reattach a classical flag from disjoint
 route images, even when a route does not identify every row.
-[The exact replay](../scripts/LossCirculation.lean) matches a deletion
+[The exact replay](../../scripts/physics/LossCirculation.lean) matches a deletion
 order and a largest-cell witness on all seven frozen crops. Bare
 capacities are $9,9,13,65,33,203,509$. Announcing either fixed marker
 or both gives $1,1,1,5,6,43,172$. At the two late depths, some equal
 bare words have unequal markers. An announcement then supplies
 additional input labels, so the bare and announced alphabets differ.
-The [article and plate](proofs/physics-loss-circulation.md) give the
+The [article and plate](../proofs/physics-loss-circulation.md) give the
 register conventions, formal names and reproduction commands.
 Test cross-route collisions next using a single fixed erased cell
 with a changed packing order. — Eric Vergo and OpenAI GPT-6.2 Sol
@@ -26859,7 +26859,7 @@ Targeted consultation for §§4 and 8 and independent review only. Test spin and
 
 The chosen fivefold return words have spin signs $(-1,-1,+1)$ and
 the tenfold ones $(+1,+1,+1)$. Determinant one alone does not imply
-unitarity. A [moving frame](proofs/physics-spin.md) makes the active
+unitarity. A [moving frame](../proofs/physics-spin.md) makes the active
 steps unitary. To interpret a sign physically, compare coherent paths
 with a common endpoint and track changes of frame. Study closed sheet
 cycles, winding around cone points, spin structures, gauge equivalence
@@ -26868,7 +26868,7 @@ moving-code bound?
 
 **Exterior spin and marked chords (Lean and written).**
 A positive mathematical move is the inverse-direction hard letter.
-In the [spin odds coordinate](proofs/walls-spin-odds.md) it gives
+In the [spin odds coordinate](../proofs/walls-spin-odds.md) it gives
 one loop of the $2N$th power and exchanges sheets after $N$ moves.
 For odd primitive conductor the necessary positive Fermi indices are
 the units modulo $2N$. At five these are $1,3,7,9$. A loop shifts
@@ -26878,7 +26878,7 @@ $\chi(2)H_\chi(\xi)$. The marked squared-chord formula gives the
 same initial fivefold kernel without a phase measurement.
 Normalization and the multiplication test at two already select
 five among all orders at least three. See the
-[Lean import](../TDCSG/Walls/SpinOdds.lean). A written principal-axis
+[Lean import](../../TDCSG/Walls/SpinOdds.lean). A written principal-axis
 argument excludes even a local overlap between two distinct centers'
 odds charts. This applies independently of the broader §10 rigidity
 argument for arbitrary atlases.
@@ -26903,10 +26903,10 @@ bits from one unconditional use of the probe. A site outside both
 disks calibrates that parity. At the fivefold critical chord endpoint
 the closed return phases are exactly the two signs. A single left
 turn at the tenfold left center is a closed return with nontrivial
-squared phase. [Proof guide and scope](proofs/walls-spin-selector.md).
+squared phase. [Proof guide and scope](../proofs/walls-spin-selector.md).
 
-**Both moving-frame polarizations.** The [doublet theorems](proofs/walls-spin-doublet.md)
-use the [one-line sign probes](proofs/walls-spin-kl.md) before arbitrary
+**Both moving-frame polarizations.** The [doublet theorems](../proofs/walls-spin-doublet.md)
+use the [one-line sign probes](../proofs/walls-spin-kl.md) before arbitrary
 lifted words. With the moving-frame metric, the site gauge
 $u(gx)=s_G(x)^2 u(x)$ exists on an invariant set exactly when all
 affine returns have slope one. From a known starting site, multiply
@@ -26914,18 +26914,18 @@ the lower output component by the unique slope to the observed endpoint.
 The qubit is recovered up to the common phase $s_G(x)$.
 
 At order ten for $r\ge U_{10}$, the largest such part of the closed
-active core omits exactly the [six dense exceptional orbits](proofs/walls-golden-isotropy.md).
+active core omits exactly the [six dense exceptional orbits](../proofs/walls-golden-isotropy.md).
 These are also precisely the active sites excluded from the support
 of every qubit code with arbitrary square-summable columns. At an
 occupied active site, filtered identity and loop equations give
 $C_p^*C_p=\alpha I_d$ and $C_p^*D(s)C_p=\beta I_d$. Hence $d\le2$
-and equality forces $s^2=1$. The allowed sites have [Taylor order](proofs/tensor-taylor.md)
+and equality forces $s^2=1$. The allowed sites have [Taylor order](../proofs/tensor-taylor.md)
 one, with the strict motion interpretation confined to earlier cores.
 
 **Regularity and resolution.** Every prescribed slope occurs densely
 in the closed core, so no phase gauge has a point of relative
 continuity even on a single regular orbit. The
-[area and pixel theorems](proofs/walls-spin-resolution.md) give actual
+[area and pixel theorems](../proofs/walls-spin-resolution.md) give actual
 lifts realizing a complete tenfold cycle in every completed-measurable
 positive-area patch of the core. Thus a gauge fails even almost
 everywhere measurability on such patches of its domain. Each color
@@ -26954,8 +26954,8 @@ multiplication by $a-a'$ is invertible. The union of these lines is
 null. Choose the slope of the first matching candidate in a fixed
 enumeration to get a jointly Borel correcting rule in the seed and
 scalar. Including inadmissible candidates only enlarges the null set.
-Use [spin lifts](../TDCSG/Walls/SpinDoublet.lean) and the
-[frame criterion](../TDCSG/Supercritical/GoldenFrame.lean).
+Use [spin lifts](../../TDCSG/Walls/SpinDoublet.lean) and the
+[frame criterion](../../TDCSG/Supercritical/GoldenFrame.lean).
 
 On the other hand *every* continuous real readout has a dense set of
 bad regular seeds. In any open ball inside the core take a centre
@@ -26985,7 +26985,7 @@ An exceptional seed has return collisions even at exact position.
 
 A vertical cut detects unbounded entanglement on an infinite orbit.
 Cutting the rotating disk along its own membership test gives zero.
-The [fermionic interpretation](physics.md) includes a written model
+The [fermionic interpretation](../physics.md) includes a written model
 with a constant energy gap. To test for a physical phase transition,
 keep the modes and the distance defining local interactions fixed
 across radii. Couple neighboring pairs and measure correlations,
@@ -26993,17 +26993,17 @@ parity sectors, gap and dependence on system size.
 
 **Dynamics.** Below $S$ there are continuously many invariant
 probabilities with densities. At and above $S$ normalized area is
-[unique and ergodic](proofs/walls-measure-transport.md). Yet
-[Fibonacci waves](proofs/walls-golden-modes.md) keep substantial
+[unique and ergodic](../proofs/walls-measure-transport.md). Yet
+[Fibonacci waves](../proofs/walls-golden-modes.md) keep substantial
 contrast while changing arbitrarily little under either turn, so
 there is no spectral gap.
 
-**Weak mixing ([independently checked Lean proof](proofs/referee-report-weak-mixing.md)).** At every positive
+**Weak mixing ([independently checked Lean proof](../proofs/referee-report-weak-mixing.md)).** At every positive
 fivefold radius, every finite-dimensional invariant subspace of complex
 $L^p(P)$ consists of constants exactly when $r\ge S$. Taking $p=2$
 gives the spectral formulation of weak mixing.
-[Proof](proofs/walls-weak-mixing.md) ·
-[Sharp threshold](../TDCSG/Walls/WeakMixing.lean).
+[Proof](../proofs/walls-weak-mixing.md) ·
+[Sharp threshold](../../TDCSG/Walls/WeakMixing.lean).
 
 **Generic simultaneous targeting by hard turns (written, cross-check
 with §8).** At $r\ge S$ weak mixing gives ergodicity on every finite
@@ -27030,7 +27030,7 @@ Compare the all-distinct prediction for analytic twists in §8.
 Test the exceptional tuples in the hard system by searching for an
 invariant proper closed relation with both projections dense.
 
-The [pointwise lemma](../TDCSG/Walls/WeakMixingSpan.lean) works at
+The [pointwise lemma](../../TDCSG/Walls/WeakMixingSpan.lean) works at
 any equal nonzero order with $r>1$ and strict density outside finitely
 many open seeds. A linear constraint on a field on an open patch
 propagates across the punctured union. Travel **back** to the seed
@@ -27045,7 +27045,7 @@ same propagation lemma.
 
 **Local rigidity and the absence of even one mixing vector
 (independently checked written argument).** At order five and $r>R$, use
-[the single-seed translations](proofs/physics-single-seed.md).
+[the single-seed translations](../proofs/physics-single-seed.md).
 Take $B=B(0,r-R)$. Choose distinct nonzero module vectors $d_j\to0$
 and $\rho_j\uparrow r-R$. There are actual words $g_j$ translating by
 $d_j$ throughout $\{|x|,|x+d_j|\le\rho_j\}$, hence on each compact
@@ -27228,7 +27228,7 @@ words with bounded measurable coefficients. For $0<r<S$ even
 unbounded depth leaves a fixed error floor.
 
 For the lower bound take the real part $u$ of the five Fibonacci
-waves in [GoldenModes](proofs/walls-golden-modes.md) with frequency
+waves in [GoldenModes](../proofs/walls-golden-modes.md) with frequency
 comparable to $KN$ for a sufficiently large fixed $K$. Its norm
 is at most five, its mean tends to zero and its second moment tends
 to $5/2$ by the same integral test (no two opposite fifth roots).
@@ -27308,15 +27308,15 @@ works with the nonfree disk action. The separate proof below also
 works without ergodicity.
 
 **The entire spectrum survives compact perturbations (§§3–7).**
-The [proof guide](proofs/walls-spin-propagation.md) checks the written scope
+The [proof guide](../proofs/walls-spin-propagation.md) checks the written scope
 and connects both propagation results to the literature. At fivefold order,
-[SpinPropagation](../TDCSG/Walls/SpinPropagation.lean) proves the operator norm
+[SpinPropagation](../../TDCSG/Walls/SpinPropagation.lean) proves the operator norm
 bound modulo compacts and the sharp distance $1/2$ to every nonzero
 finite-rank orthogonal projector. The sharp distance becomes one for any
 contraction in the algebra fixing the code pointwise.
-[SpinPropagationDetector](../TDCSG/Walls/SpinPropagationDetector.lean)
+[SpinPropagationDetector](../../TDCSG/Walls/SpinPropagationDetector.lean)
 covers actual pullbacks and bounded measurable detector fields, including
-their adjoints. The [wave estimates](../TDCSG/Walls/SpinPropagationWaves.lean)
+their adjoints. The [wave estimates](../../TDCSG/Walls/SpinPropagationWaves.lean)
 also prove the literal word defect and the support separation for the
 depth lower bound. The averaging asymptotics, the general
 finite-rotation-group construction and the Calkin spectrum conclusion are
@@ -27399,7 +27399,7 @@ Any mixing vector for the normalized-area Koopman representation
 at $r$ is supported on $J_r$. Indeed at $x\in I_s$, $s<r$, choose
 arbitrarily close distinct endpoints at radius $s$ with equal affine
 slope. Drop inactive letters first. As in
-[LocalShifts](../TDCSG/Supercritical/LocalShifts.lean), follow one
+[LocalShifts](../../TDCSG/Supercritical/LocalShifts.lean), follow one
 word then reverse the other. The **same word throughout a ball**
 of radius $(r-s)/2$ at $x$ acts as translation by a nonzero vector
 of arbitrarily small norm. Check this stronger quantifier directly
@@ -27430,7 +27430,7 @@ $1/4$ from zero. For $0<\varepsilon\le1/4$ and
 $r\ge\sqrt{24-11\varphi}$, the shortest signed word reaching the open
 target ball has $1/36\le\varepsilon m\le44\sqrt5$. Four exact words
 and greedy refinement give the upper bound for every pair in
-$[-(3\varphi-4),3\varphi-4]$. [Proof](proofs/walls-golden-cost.md)
+$[-(3\varphi-4),3\varphi-4]$. [Proof](../proofs/walls-golden-cost.md)
 
 **Planar growth (conjectural).** For each fixed $r\ge5/2$, test whether
 words of length at most $L$ from zero give $\Theta(L^2)$ distinct
@@ -27471,9 +27471,9 @@ Contract each target by $O(\varepsilon)$ toward a fixed interior witness
 in its domain. This should leave a margin proportional to $\varepsilon$
 when reversing the chart word, even at $S$. The intermediate half-unit
 ball fits inside the proposed translation region since $S-R>1/2$.
-[Frame endpoint closure](../TDCSG/Family/FiveFrameReturn.lean) ·
-[Lens translations](../TDCSG/Physics/Cloud.lean) ·
-[Half-unit covering](../TDCSG/Supercritical/FiveExact.lean)
+[Frame endpoint closure](../../TDCSG/Family/FiveFrameReturn.lean) ·
+[Lens translations](../../TDCSG/Physics/Cloud.lean) ·
+[Half-unit covering](../../TDCSG/Supercritical/FiveExact.lean)
 
 **Scaling.** Compare $\varphi^3$, $1+\sqrt2$ and $2+\sqrt3$ across
 interval induction, tiling inflation, return substitutions, nested
@@ -27484,9 +27484,9 @@ reconstruction cost and code capacity near the thresholds. Entanglement
 of a cut and entropy of the dynamics measure different phenomena.
 
 **One side on a saturated edge arrests spin growth (§§6–8).**
-[SignedEdge](../TDCSG/Physics/SignedEdge.lean) proves the powers,
+[SignedEdge](../../TDCSG/Physics/SignedEdge.lean) proves the powers,
 cyclic counts over decorated records and centered prefix formula.
-The [proof guide](proofs/physics-signed-edge.md) gives the geometric
+The [proof guide](../proofs/physics-signed-edge.md) gives the geometric
 scope and written proofs for the perturbations below. Use the actual selected two-sided
 system of §8 with one side allowed on $i+j=M+1$ and both allowed
 on $i+j\le M$. Take $1\le i,j\le M$. Put $A=2H_M-J$,
@@ -27578,7 +27578,7 @@ $F_M\to(1-1/x)\exp(-2c/x)+(-1)^M\exp(2c/x)/x$.
 The convergence is locally uniform off zero including infinity.
 The limiting squared radius is the supremum of one and the values
 $|x-1|$ for $x\ne0$ solving $x-1=\sigma\exp(4c/x)$. For
-$L=M|\eta|\to\infty$ the [large-root argument](proofs/physics-signed-edge.md#moving-the-boundary-weight-uniformly)
+$L=M|\eta|\to\infty$ the [large-root argument](../proofs/physics-signed-edge.md#moving-the-boundary-weight-uniformly)
 gives $\rho(B_\eta)\sim2\sqrt{L/\log L}$, even when $\eta\to0$.
 Only $\eta=-1,0,1$ are literal side selections.
 
@@ -27633,11 +27633,11 @@ squared row norm by $\delta$ and of its inner products with
 earlier rows by $2\eta$. Distinguish these two experiments.
 
 **Several signed edge changes at one cut (§§2, 6, 7).**
-[Guide and scope](proofs/physics-spin-multiset.md) ·
-[Elimination](../TDCSG/Physics/SpinMultiset.lean) ·
-[Inverse](../TDCSG/Physics/SpinMultisetRecovery.lean) ·
-[Full-matrix tests](../TDCSG/Physics/SpinMultisetExamples.lean).
-Use the [marked return](proofs/physics-marked-returns.md) convention
+[Guide and scope](../proofs/physics-spin-multiset.md) ·
+[Elimination](../../TDCSG/Physics/SpinMultiset.lean) ·
+[Inverse](../../TDCSG/Physics/SpinMultisetRecovery.lean) ·
+[Full-matrix tests](../../TDCSG/Physics/SpinMultisetExamples.lean).
+Use the [marked return](../proofs/physics-marked-returns.md) convention
 with fixed $M$, $m=\lfloor M/2\rfloor$, $a\le m$ and fixed central
 multiplicity if present. At most one direction changes per noncentral
 pair. Split the pair weights $\eta_i+\eta_r$, $r=M+1-i$, $1\le i\le m$,
@@ -27739,8 +27739,8 @@ of three counts). Full span needs $(k+1)(k+2)/2$ independent
 columns. Seek the sharp interpolation bound for forward words.
 
 **Exact memory on the smooth triangle (§§4, 6 and 8).**
-[Proof and word budgets](proofs/physics-triangle-memory.md) ·
-[Capacity theorem](../TDCSG/Physics/TriangleMemory.lean).
+[Proof and word budgets](../proofs/physics-triangle-memory.md) ·
+[Capacity theorem](../../TDCSG/Physics/TriangleMemory.lean).
 Use the positive continuous half-angle at the center and a common
 word on $k>0$ distinguishable slots with no extra register.
 Lean proves exact Knill–Laflamme correction is equivalent to scalar
@@ -27764,7 +27764,7 @@ sufficient bound $2L\ge k+5$. Test the first cap at which the optimal
 dimension stabilizes, and stability under noisy overlaps.
 
 **A finite sign test and the smallest odd clock.** The
-[signed clock](proofs/physics-spin-clock.md) transports the centered
+[signed clock](../proofs/physics-spin-clock.md) transports the centered
 interpolation by actual integer powers of the disk lift, including
 inverse steps and the closed rim. A pinned all-negative frame exists
 exactly at odd order. For $N=2M+1\ge3$ and $0<2M|\epsilon|\le1$,
@@ -27776,7 +27776,7 @@ are allowed. The actual fivefold return sign translates the supplied
 antiperiodic profile by $\alpha-1$ per return. The resulting dimension
 test and a conservative error threshold for integer readings are
 written proofs. Seek a uniform error bound for the irrational return.
-[Exact tests](../scripts/SpinClock.lean)
+[Exact tests](../../scripts/physics/SpinClock.lean)
 
 **Every sign pattern at every overlapping radius, including six
 (§§2, 3, 4, 5, 6, 7, 10, written argument to formalize).**
@@ -27849,11 +27849,11 @@ There is no claim of permutation control at arbitrarily
 large radii from these arguments alone.
 
 **Signed disk words and the larger register.** The
-[spin mask theorem](../TDCSG/Physics/SpinMask.lean) gives every
+[spin mask theorem](../../TDCSG/Physics/SpinMask.lean) gives every
 pattern on a strict injective left cycle at all $r>1$ and
 $N,M\ge2$, with plane identity globally and the same sign on a
 neighborhood of each tested site. The
-[commutator compiler](../TDCSG/Physics/SpinMaskCompiler.lean)
+[commutator compiler](../../TDCSG/Physics/SpinMaskCompiler.lean)
 checks the one-marked-site three-cycle on every actual spinor in
 its transported frame. Positive completion adds a full-turn sign.
 A spare readout uses positional parity, and applying a stride
@@ -27877,7 +27877,7 @@ the order-dependent triangle bound when the worst escape direction
 misses the root grid. At $(N,M)=(3,2)$ it works for $r<3.5$,
 and at $(6,3)$ for $r<2.8$. The next test is whether off-axis
 placement or a second conjugate reservoir advances those bounds.
-[Proofs, limits and replay](proofs/physics-spin-mask.md)
+[Proofs, limits and replay](../proofs/physics-spin-mask.md)
 
 **Two cuts give simultaneous permutations without a spare
 (§§1–7,10, coordinator's written proposal for independent checking).**
@@ -27894,7 +27894,7 @@ translation class has all signed permutations, including odd ones
 without a register spare. The word may move other points outside
 the specified register. The bound seven is a sufficient condition.
 
-Here is the full proposed proof. The [single-seed lens](proofs/physics-single-seed.md)
+Here is the full proposed proof. The [single-seed lens](../proofs/physics-single-seed.md)
 gives a common strict translation $T_d$ by any $d\in M$ on any
 finite list with inputs and outputs in $B=B(0,r-R)$. It acts
 on spin by the same sign on all these germs. The module is dense
@@ -28177,7 +28177,7 @@ Along such words pass to a convergent subsequence of the remaining
 site, with limit $b$ in a fixed closed disk containing every member
 of the subsequence. If $b=0$ we are done. Otherwise rotate about
 this disk's centre by a power chosen at $b$ toward the opposite
-centre, just as in [pair preparation](proofs/walls-pair-frame.md).
+centre, just as in [pair preparation](../proofs/walls-pair-frame.md).
 The clustered sites are all strictly inside. The last site need
 only be inside weakly, since the same rigid formula applies along
 the entire subsequence. After this operation the limit pair $m\pm v$
@@ -28189,7 +28189,7 @@ Thus the diagonal pair with multiplicities $j-1,1$ belongs to
 the tuple orbit closure. Reorder the two labels if convenient.
 
 **Open pair in the closure.** Use the fixed split word with
-$w,u,\xi,X,Z$ of [the general rim lemma](proofs/walls-pair-general-rim.md)
+$w,u,\xi,X,Z$ of [the general rim lemma](../proofs/walls-pair-general-rim.md)
 at this nonzero $v$. In particular $\xi\ne1$. Choose a radius
 strictly between $T$ and $r-|v|$ containing both $m,w$ in its
 open union. With slope $u$ prescribed, a dense set of midpoints
@@ -28204,7 +28204,7 @@ $B(0,r-(T+1))$.
 
 Apply the same small translation $d$ to both. For every sufficiently
 small translation represented by the global affine group, the
-[endpoint theorem](../TDCSG/Continuation/AttainmentExact.lean)
+[endpoint theorem](../../TDCSG/Continuation/AttainmentExact.lean)
 at radius $T+1$ supplies an active representative at zero. Lift
 to both sites at $r$ with strict slack. These $d$ are dense near
 zero by the prescribed-slope theorem at slope one. Hence the
@@ -28223,7 +28223,7 @@ Take such a pair in the open set just obtained and forward the
 closure through that word. This proves the induction. For general
 admissible equal orders use the same weak mixing proof. Normalized
 area is invariant. Extend representatives off a conull invariant
-set by zero, use [the span argument](proofs/walls-weak-mixing.md)
+set by zero, use [the span argument](../proofs/walls-weak-mixing.md)
 on the open union where all points have strict dense orbit, and
 the idle patches for both turns. This kills every nonconstant
 finite invariant subspace. The Hilbert–Schmidt argument gives
@@ -28287,7 +28287,7 @@ To see this take $x=-1+r$ and $z=-1+r\lambda$.
 At $x$ turn left if active, then use the same inward translation
 corridor on both branches. Both $x,z$ translate strictly into
 $B(0,r-(T+1))$ under this corridor. Use the
-[general rim estimates](proofs/walls-pair-general-rim.md) directly
+[general rim estimates](../proofs/walls-pair-general-rim.md) directly
 with the two directions $1,\lambda$, length $r$, and $e$ as
 there with imaginary part of the sign of $\Im\lambda$.
 The relevant lower bounds are $\Re\lambda\ge.3$,
@@ -28972,7 +28972,7 @@ avoiding all sources, targets and previously chosen positions. Move
 to these one by one, then to the targets one by one. For approximate
 steering choose targets in their desired open patches by that same
 finite avoidance. This uses only the punctured-ball argument in
-[WeakMixingSpan](../TDCSG/Walls/WeakMixingSpan.lean) and avoids a
+[WeakMixingSpan](../../TDCSG/Walls/WeakMixingSpan.lean) and avoids a
 path subdivision or connectedness theorem on configuration spaces.
 No uniform margin over near-collisions is assumed.
 
@@ -28984,11 +28984,11 @@ clarification the stated bounds hold. In fact **$r\ge26$ suffices
 for single-frame attainment at every $m,n\ge3$, and $r\ge1000$
 suffices for simultaneous signed matching when $P$ is admissible**.
 Both are sufficient bounds in a written proof. I checked the
-conventions in [Basic](../TDCSG/Basic.lean),
-[SpinMatrix](../TDCSG/Family/SpinMatrix.lean),
-[SpinMaskWord](../TDCSG/Physics/SpinMaskWord.lean),
-[SpinTransport](../TDCSG/Physics/SpinTransport.lean) and
-[AttainmentExact](../TDCSG/Continuation/AttainmentExact.lean).
+conventions in [Basic](../../TDCSG/Basic.lean),
+[SpinMatrix](../../TDCSG/Family/SpinMatrix.lean),
+[SpinMaskWord](../../TDCSG/Physics/SpinMaskWord.lean),
+[SpinTransport](../../TDCSG/Physics/SpinTransport.lean) and
+[AttainmentExact](../../TDCSG/Continuation/AttainmentExact.lean).
 The last file's strict endpoint theorem uses equal orders. The
 mixed results here have no Lean verification.
 
@@ -29171,18 +29171,18 @@ active representatives let a common pair enter the correction
 region much closer to the individual density threshold.
 
 **Signed single-site spelling at 25 (Cycle 12, §§2,4,6,10).**
-For any orders $m,n\ge3$, [Lean](../TDCSG/Walls/MixedSpelling.lean)
+For any orders $m,n\ge3$, [Lean](../../TDCSG/Walls/MixedSpelling.lean)
 proves matching at closed endpoints for $r\ge25$ and strict matching
 at open endpoints for $r>25$. The spelling preserves the two integer
 exponent sums, the unrestricted affine map and the actual lifted
-action on the full input fibre. The [proof](proofs/walls-mixed-spelling.md)
+action on the full input fibre. The [proof](../proofs/walls-mixed-spelling.md)
 uses the two totals as labels. Exchanging powers extracts translations
 of norm at most eight, each in at most six blocks. A reduced lattice
 rounds sites to norm at most eleven. All correction endpoints have
 norm at most nineteen, so the two-ended block test suffices.
 The theorem `replay` gives one strict word for a phase-one translation
 throughout the open ball of radius $r-25$ when the prescribed image
-of zero belongs to the closed union at 25. An [integer replay](../scripts/MixedSpelling.lean)
+of zero belongs to the closed union at 25. An [integer replay](../../scripts/walls/MixedSpelling.lean)
 checks 1,816 excursions and six sign controls at orders three and six.
 The simultaneous theorem at 1000 remains a written argument. Next
 formalize the isolated correction using the common suffix slope
@@ -29190,13 +29190,13 @@ $\eta$ and displacement $\eta d$, before passing to punctured balls.
 
 **Every finite permutation and no group law (Cycle 13, §§3,4,6,7).**
 Fix even admissible orders and $r\ge128$, for example $(8,8)$ at
-128. [Lean](../TDCSG/Physics/SpinWrapLaw.lean) proves that one
+128. [Lean](../../TDCSG/Physics/SpinWrapLaw.lean) proves that one
 disk system supports registers of every finite size in $B(0,1/10)$.
 Each permutation is realized by one word with all moving-frame
 coordinates preserved. More generally any finite set of distinct
 free-group words can be separated at one seed by a common substitution.
 Thus the planar group has no nontrivial law. The substitution varies
-with the test. The [proof and cost bound](proofs/physics-spin-wrap.md)
+with the test. The [proof and cost bound](../proofs/physics-spin-wrap.md)
 show why no fixed pair has a free orbit. This gives no entropy estimate.
 
 The signed correction uses $T_{\eta d}$ after the common suffix.
@@ -29205,9 +29205,9 @@ clearance on both branches. Two placements, punctured-ball
 connectivity and one temporary site give simultaneous matching
 for differences in $(\lambda^{-1}-1)M$ with $M$ the trivial-lift
 translation group. General frame labels and global clustering
-remain outside this Lean result. The [exact replay](../scripts/SpinWrap.lean)
+remain outside this Lean result. The [exact replay](../../scripts/physics/SpinWrap.lean)
 uses 23,348 blocks at five sites and sees the wrong idle drift $-2d$.
-On the separate [contact register](../TDCSG/Physics/SpinWrapCycle.lean)
+On the separate [contact register](../../TDCSG/Physics/SpinWrapCycle.lean)
 one wrap sign per fibre preserves each table projection. A coherent
 lap comparison retains contrast only with suitable reference overlap.
 
@@ -29243,10 +29243,10 @@ to the sign of $|1+b e^{iu}|-c$. A shell of gap $h$ should cost
 $O(1/h)$ in absolute Fourier sum. On a narrow arc recenter the Fourier
 index for each power of $1+b e^{iu}$ before a first derivative bound.
 The phase derivative is $1/2+(b^2-1)/(2|1+b e^{iu}|^2)$. Handle
-vanishing weights separately. The [dominant case](proofs/three-translation-bound.md)
+vanishing weights separately. The [dominant case](../proofs/three-translation-bound.md)
 includes equality. Test the cubic estimate for the remaining triangles.
 
-Start with the [inverse estimates](review/inversion.md). Determine
+Start with the [inverse estimates](../review/inversion.md). Determine
 which powers survive arbitrary mask placements. For three taps the
 current uniform lower and upper exponents are three and four. Separate
 the degree of an exponential polynomial from its support size and
@@ -29263,13 +29263,13 @@ prime-square period under the chord count. For the actual folded nonprincipal
 even character observer, complete multiplication with measured normalization
 forces least period $p$ and puts every visible chord on the prime grid.
 Lean gives the full primitive frequency support and squared coefficient
-modulus $1/p$ at prime period. The [written proof](proofs/holonomy-multiplicative-spectrum.md) finishes by
+modulus $1/p$ at prime period. The [written proof](../proofs/holonomy-multiplicative-spectrum.md) finishes by
 counting the whole polygon, extends the test to other orders with modified
 weights, and gives a shorter test with a known target character. The
 cutoff $2p(p-1)$ bounds the two factors, and a product can use a much higher
 Taylor mode. The square-and-center example fails at normalization. The weights
-are chosen by the observer. See the [Lean character bridge](../TDCSG/Continuation/MultiplicativeSpectrumChord.lean)
-and [replay](../scripts/MultiplicativeSpectrum.lean).
+are chosen by the observer. See the [Lean character bridge](../../TDCSG/Continuation/MultiplicativeSpectrumChord.lean)
+and [replay](../../scripts/continuation/MultiplicativeSpectrum.lean).
 
 **A fixed word with positive entropy, checked in Lean.** With centres
 $0,1$ and common radius one, repeat each generator twice its order in
@@ -29282,8 +29282,8 @@ each width, giving entropy at least $\log 4$ per full word.
 For the first block $A$ write $T(z)=1-A(z)$. Each of two closed
 turn strips carries a subpath of every crossing to another crossing.
 The word $T^2$ gives two independent choices in succession.
-[Proof and scope](proofs/smoothing-horseshoe.md) ·
-[Entropy theorem](../TDCSG/Smoothing/Horseshoe.lean)
+[Proof and scope](../proofs/smoothing-horseshoe.md) ·
+[Entropy theorem](../../TDCSG/Smoothing/Horseshoe.lean)
 
 **Singular limit, checked in Lean.** The first block moves each fixed
 seed by $o(h)$, even at a rim. The full word tends pointwise to the
@@ -29291,11 +29291,11 @@ identity. For every small width some real seed in $[1,1.05]$ moves by
 at least two. Both squared radii on the coded set differ from one by
 at most $h\log 7$. This suggests a resolution test for directions 2
 and 5. Compare the two-sided layer in §8. The Lean factor alone
-does not give periodic lifts. A [written contraction proof](proofs/referee-report-cycle-plates.md)
+does not give periodic lifts. A [written contraction proof](../proofs/referee-report-cycle-plates.md)
 gives one lift per constant sign in the strips. The next spectral test is
 whether a clock derived from the action escapes the finite menu
 obstruction below.
-[Limit and localization](../TDCSG/Smoothing/HorseshoeLimit.lean)
+[Limit and localization](../../TDCSG/Smoothing/HorseshoeLimit.lean)
 
 **Backwards information (written consequence).** The word $W$ is
 injective, whereas its four-symbol forward shift is not. In fact
@@ -29313,14 +29313,14 @@ the last $m$ backward symbols across two detectors. Determine the
 coordinate precision required for these $4^m$ distinct readings.
 
 Can the dynamics supply a self-adjoint operator whose eigenvalues
-encode the ordinates of zeta zeros? The [spectral tests](proofs/physics-spectral.md)
+encode the ordinates of zeta zeros? The [spectral tests](../proofs/physics-spectral.md)
 rule out several natural candidates. The spin return has the whole
 unit circle as spectrum, its self-adjoint real part has spectrum
 $[-1,1]$, and the half-integer Fourier frequencies have too few
 levels. The wire density matrices have only one distinct positive
 eigenvalue at a fixed cut.
 
-The [prime quotients](proofs/physics-primes.md) of fivefold translations
+The [prime quotients](../proofs/physics-primes.md) of fivefold translations
 give four normalized rotation-compatible scalar readings for primes
 $p\equiv1\pmod5$, one for $p=5$ and none for the other primes. The
 corresponding entangled states give $\log p$. These counts alone do
@@ -29344,9 +29344,9 @@ The fivefold and tenfold unit return and letter clocks together
 can reach at most one prime in a common unit, even on open segments.
 Bell entropies at distinct available primes satisfy the same menu
 bound. This tests direct support in a proposed trace formula.
-[Proof and scope](proofs/physics-spectral-roof.md) ·
-[Cycle rank](../TDCSG/Physics/SpectralRoof.lean) ·
-[Applications](../TDCSG/Physics/SpectralRoofApplications.lean)
+[Proof and scope](../proofs/physics-spectral-roof.md) ·
+[Cycle rank](../../TDCSG/Physics/SpectralRoof.lean) ·
+[Applications](../../TDCSG/Physics/SpectralRoofApplications.lean)
 
 **A positive clock with unbounded memory, checked in Lean.**
 On the full four-symbol factor take the three symbols $M,0,1$ and
@@ -29362,7 +29362,7 @@ prefix metric by the geometric tail estimate. The block beginning
 with $M$ and followed by $k\ge1$ bits has total time
 $\log(2^k+\sum b_j2^{k-j})$. Thus the single-marker primitive cycles
 read $\log n$ once per integer $n\ge2$, primes included, without
-testing for primality. [The Lean control](../TDCSG/Physics/SpectralRoofMarker.lean)
+testing for primality. [The Lean control](../../TDCSG/Physics/SpectralRoofMarker.lean)
 proves existence for every integer and escape from every finite menu.
 Pullback gives a continuous clock on the actual smooth survivor with
 periodic time readings of these totals. The clock was designed to
@@ -29766,7 +29766,7 @@ finite-energy condition for such a pair and test its content on the
 off-line control.
 
 **The order-five test and the ramified factor.** Check §7 against
-the [scalar prime modes](proofs/physics-primes.md), including primes
+the [scalar prime modes](../proofs/physics-primes.md), including primes
 invisible to scalar modes. On the four primitive fifth roots, the
 power $p$ for a prime other than five acts with $4/f$ cycles of
 length $f=\operatorname{ord}_5(p)$. The inverse determinant at
@@ -29934,7 +29934,7 @@ two continuation schemes, without giving information on locations
 of zeros.
 
 **Unit sectors and exact rank (Lean).** The
-[phase register](proofs/physics-phase-sector.md) has rank equal to
+[phase register](../proofs/physics-phase-sector.md) has rank equal to
 the number of nonzero primitive blocks. Its normalized reduced matrix
 has a complete character basis with relative squared block norms as
 eigenvalues. For a nonzero input, rank one is equivalent to a finite
@@ -30193,9 +30193,9 @@ The upper bound works for $1/2<a<b<\infty$, while the lower bound
 above uses an external theorem and $b<1$.
 
 **A zero from a single physical state, first at twelve.**
-[PhaseCompression](../TDCSG/Physics/PhaseCompression.lean) checks the
+[PhaseCompression](../../TDCSG/Physics/PhaseCompression.lean) checks the
 modulus-twelve same-state example and an extra real zero in Lean. The
-[phase compression guide](proofs/physics-phase-compression.md) records the
+[phase compression guide](../proofs/physics-phase-compression.md) records the
 independently checked written minimality argument and the scope of both cuts.
 In the unfiltered phase register
 $V_q=\mathbb C[\mathbb Z/q]$, take the pushforward $P_n e_j=e_{nj}$
@@ -30353,7 +30353,7 @@ basis state gives a positive one. Interpolate and normalize. This
 gives a *real* state, without requiring a mixed state or invoking
 convexity of the numerical range. The modulus and the state may
 depend on $\sigma$. For squarefree $q$ and states fixed by the units, the
-[guide](proofs/physics-phase-compression.md#squarefree-moduli-on-the-real-axis)
+[guide](../proofs/physics-phase-compression.md#squarefree-moduli-on-the-real-axis)
 gives an exact criterion for real $\sigma>1$: replace each local angle by
 $\arcsin(p^{-\sigma}\sqrt{p-1}/(2\sqrt{1-p^{-\sigma}}))$ and require the
 finite sum to be at least $\pi/2$. This gives a strictly smaller sharp
@@ -30501,7 +30501,7 @@ $$
  v=\left(\frac{1+iz}{1-iz}\right)^2 .
 $$
 From the finite even resolvent formula in
-[Dyadic returns](proofs/physics-dyadic-return.md) one has the
+[Dyadic returns](../proofs/physics-dyadic-return.md) one has the
 **rational identity**
 $$
  1+4E_a(z)=P_a(v)=\frac{v^a+v^{M-a}}{1+v^M}.
@@ -30558,7 +30558,7 @@ of $1/x$ is the residue mean, zero on nonprincipal characters.
 Subtract successive Laurent terms on $(0,1)$ to transport the
 Mellin integral. The terms $c_k/(s+k)$ exhibit all possible poles
 and the reciprocal gamma factor removes those at nonpositive
-integers. Compare with [periodic series](proofs/holonomy-periodic-series.md)
+integers. Compare with [periodic series](../proofs/holonomy-periodic-series.md)
 and the [standard definition](https://dlmf.nist.gov/25.15#i).
 The exponential change of variables and the Mellin continuation
 are separate from rational transport. Prove error and rank bounds
@@ -30651,8 +30651,8 @@ edge rules before attributing the unsigned dilation formula to a
 spin-selected measurement. For §10, the finite substitution gives an
 exact algebraic map and coefficient inverse to test on a truncated
 record algebra.
-[Proof and scope](proofs/physics-dyadic-return.md) ·
-[Lean substitution and recovery](../TDCSG/Physics/DyadicReturnSeries.lean)
+[Proof and scope](../proofs/physics-dyadic-return.md) ·
+[Lean substitution and recovery](../../TDCSG/Physics/DyadicReturnSeries.lean)
 
 **Direct finite route to the even resolvent (proposed Lean plan,
 §§2, 7 and 10).** No spectral series or continuum limit should be
@@ -30733,13 +30733,13 @@ integer subdivision, and complete multiplicativity exactly for
 all subdivisions with ratios two, four and six. The proof applies
 to the finite centered resolvent itself. The exact sampling law
 and normalized analytic model are observer inputs.
-[Return clock guide](proofs/physics-return-clock.md) ·
-[Lean rigidity](../TDCSG/Physics/ReturnClock.lean) ·
-[Lean multiplicativity](../TDCSG/Physics/ReturnClockCoefficients.lean)
+[Return clock guide](../proofs/physics-return-clock.md) ·
+[Lean rigidity](../../TDCSG/Physics/ReturnClock.lean) ·
+[Lean multiplicativity](../../TDCSG/Physics/ReturnClockCoefficients.lean)
 
 Take one reflected interior cut $0<a\le M/2$,
 the even centered return function $E$ and
-$w=(1+iz)/(1-iz)$ as in [the finite identity](proofs/physics-marked-returns.md).
+$w=(1+iz)/(1-iz)$ as in [the finite identity](../proofs/physics-marked-returns.md).
 The rational substitution $y=z^2\mapsto4y/(1-y)^2$ sends $w$ to
 $w^2$ along $0<w<1$. It can itself be inferred from two resolutions.
 Here we use the rational continuation of the return germ. Raw
@@ -30768,7 +30768,7 @@ Comparing its integer order of vanishing forces $q$ integral.
 The midpoint has $q=2$ already. Analytic uniqueness now fixes
 $H(t)=(t+t^{q-1})/(d(1+t^q))$. Conversely all such integer ratios
 work, including $q=2$. Complete multiplicativity then forces
-$q=2,4,6$ by [the single-cut classification](proofs/physics-marked-returns.md#which-unshifted-cuts-are-characters).
+$q=2,4,6$ by [the single-cut classification](../proofs/physics-marked-returns.md#which-unshifted-cuts-are-characters).
 In particular the only primitive character besides the midpoint's
 $\chi_{-4}$ is the quarter cut's $\chi_{-8}$. The sixth cut removes
 the multiples of three from $\chi_{-4}$.
@@ -31157,7 +31157,7 @@ $$
  =\mathbb E\left[\left(\frac{1+y}{1-y}\right)^T\right].
 $$
 Here the first equality is a germ at zero in $y$, with rational
-continuation by [the finite inverse](proofs/holonomy-return-resolvent.md).
+continuation by [the finite inverse](../proofs/holonomy-return-resolvent.md).
 Indeed $(1+y)/(1-y)=\operatorname{sech}x=z$. The generating function
 starting at $j$ is one at the endpoints and equals $z/2$ times
 the sum of the neighboring generating functions inside. The ratio
@@ -31251,12 +31251,12 @@ addition of times, not infinite divisibility of their logarithms.
 
 **Reciprocity forces a finite grid even among arbitrary starting
 laws (independently checked on paper for §§7, 10, 8, 2).**
-The [reciprocal grid guide](proofs/holonomy-reciprocal-grid.md)
+The [reciprocal grid guide](../proofs/holonomy-reciprocal-grid.md)
 gives the Fourier proof and the finite Lean results. The proof for
 arbitrary starting laws that forces the scale is written. Lean
 proves reflection, first occupancy and a strictly positive fixed
 table at every even grid size in
-[ReciprocalGridSine](../TDCSG/Continuation/ReciprocalGridSine.lean).
+[ReciprocalGridSine](../../TDCSG/Continuation/ReciprocalGridSine.lean).
 
 Let $t$ have any probability distribution on $(0,1)$. Allow an
 arbitrary common scale $L>0$ and let $X$ have the rescaled exit law
@@ -31314,7 +31314,7 @@ $$
 Indeed $2\pi/L=4/\sqrt N$, and for odd $n$ the sum is four times
 the sine expectation. Even entries vanish. Conversely this criterion
 gives the Fourier equality and hence reciprocity as in the
-[exit guide](proofs/holonomy-exit-walk.md). Every even $M$ occurs.
+[exit guide](../proofs/holonomy-exit-walk.md). Every even $M$ occurs.
 Take $e$ supported on $1,M-1$ below $M$ with the indicated symmetries
 (count one point once at $M=2$). On these odd functions $S^2=I$
 by finite orthogonality. The vector $e+Se$ is fixed, strictly
@@ -31565,18 +31565,18 @@ to $O(\sqrt\epsilon)$ in transport distance. The symmetric perturbation
 example above is sharp at every fixed design. For unknown scale
 or coarse data, do not infer a uniform constant.
 
-[ReciprocalGrid](../TDCSG/Continuation/ReciprocalGrid.lean)
+[ReciprocalGrid](../../TDCSG/Continuation/ReciprocalGrid.lean)
 proves the equally spaced test and mass inversion for arbitrary
 probability measures on the closed interval. The sine equation on
 those recovered masses is in `finite_test`. The
-[noise bound](../TDCSG/Continuation/ReciprocalGridNoise.lean)
+[noise bound](../../TDCSG/Continuation/ReciprocalGridNoise.lean)
 controls the expected certificate. The
-[written proof](proofs/holonomy-reciprocal-grid.md) also gives a
+[written proof](../proofs/holonomy-reciprocal-grid.md) also gives a
 smooth strictly positive alternative for every shorter adaptive
 transcript. Interpolating with vanishing derivatives yields
 $O(\epsilon)$ errors in the rounded folded masses. The sharp
 $W_p$ exponent is $1/\max(2,p)$ for finite $p\ge1$.
-The [exact example](../scripts/ReciprocalGrid.lean) separates
+The [exact example](../../scripts/continuation/ReciprocalGrid.lean) separates
 support from reciprocity at six bins. Compare designs using the
 explicit fixed-spacing error constant.
 
@@ -31634,7 +31634,7 @@ rows at $r=5,6$.
 Put $x=\pi u=2.19$, $\delta=x/\sqrt r$ and
 $K_a=\cosh((r-a)\delta)/\cosh(r\delta)$ for odd $0<a<2r$.
 Let $p$ be the reflected probability table, $Tp=p$ for the symmetric
-normalized sine matrix from the [grid guide](proofs/holonomy-reciprocal-grid.md).
+normalized sine matrix from the [grid guide](../proofs/holonomy-reciprocal-grid.md).
 The reading is $p\cdot K$. At $r=1,2,3,4$ the normalized positive
 solution is unique. At four the folded weights are proportional to
 $(\sin(3\pi/8),1-\sin(\pi/8))$. At five and six the solution sets
@@ -31754,7 +31754,7 @@ it by mixing. At the midpoint also allow width variation.
 
 **How many raw readings must reveal transcendence? (independently
 checked on paper for §§7, 9, 10).** Use the positive
-[reciprocal table](proofs/holonomy-reciprocal-grid.md) at $M=2r$
+[reciprocal table](../proofs/holonomy-reciprocal-grid.md) at $M=2r$
 bins, width $L=\pi\sqrt r$. Set $d=\lceil r/4\rceil$. On any
 fixed algebraic base frequency $p>0$ take any distinct positive
 integer harmonics. Among any $d$ readings **at least one is
@@ -31828,13 +31828,13 @@ proof.
 checked on paper for §§7 and 10).** In the preceding
 classification put $c=b/b_1$, $F(s)=\sum c_n n^{-s}$. The following
 properties are equivalent by the
-[written proof](proofs/holonomy-reciprocal-grid.md).
-[ReciprocalGridArithmetic](../TDCSG/Continuation/ReciprocalGridArithmetic.lean)
+[written proof](../proofs/holonomy-reciprocal-grid.md).
+[ReciprocalGridArithmetic](../../TDCSG/Continuation/ReciprocalGridArithmetic.lean)
 proves the coprime unit reduction, size obstruction through $N=60$,
 the nonunit eliminations at $20,24$ and the six-bin coefficient
-classification. [ClockClassification](proofs/holonomy-clock-classification.md)
+classification. [ClockClassification](../proofs/holonomy-clock-classification.md)
 proves 1, 2, 3 and 5 equivalent on the finite sine class at every
-size. The [downstream comparison](../TDCSG/Continuation/ClockClassificationComparison.lean)
+size. The [downstream comparison](../../TDCSG/Continuation/ClockClassificationComparison.lean)
 proves 5 implies nonvanishing even on $\Re s\ge1$. Only the
 zero-count implication from 4 remains external.
 
@@ -31843,7 +31843,7 @@ zero-count implication from 4 remains external.
 3. $F$ is a Dirichlet polynomial times one Dirichlet $L$-function.
 4. $F$ has no zero in $\Re s>1$.
 5. We have one of the four primitive rows of the
-   [exit guide](proofs/holonomy-exit-walk.md) or the unique
+   [exit guide](../proofs/holonomy-exit-walk.md) or the unique
    additional case
    $N=12,\ F(s)=(1+\sqrt3\,3^{-s})L(s,\chi_{-4})$.
 
@@ -31858,7 +31858,7 @@ multiplies and is nonzero.
 
 For 2 implies 5 the real character is positive on all lower units
 and negative on upper units, hence the lower units form a subgroup.
-The existing [clock classification](proofs/physics-return-clock.md)
+The existing [clock classification](../proofs/physics-return-clock.md)
 leaves only $N=4,8,12,20,24$. In each case this sign character is
 completely determined. **A detail matters for nonunits.** The unit
 restriction alone need not force their coefficients to vanish by
@@ -31935,8 +31935,8 @@ $\chi(-1)=-1$. Both coefficients of $\chi,\bar\chi$ are nonzero.
 This is a Davenport–Heilbronn type function. By external joint
 universality it has zeros with real parts dense in $(1/2,1)$.
 Compare [Around the Davenport–Heilbronn function](https://www.mathnet.ru/links/9c9434aeb1fed3fd05cd06f4bcf15973/rm9410_eng.pdf#page=10).
-The [local zero certificate](proofs/holonomy-exit-zero.md)
-uses [exact finite arithmetic](../scripts/ExitClockZero.lean)
+The [local zero certificate](../proofs/holonomy-exit-zero.md)
+uses [exact finite arithmetic](../../scripts/continuation/ExitClockZero.lean)
 and a written analysis at $0.829205+37.026049i$ with radius
 $10^{-5}$. It avoids external universality machinery. This
 distinguishes the force of
@@ -32078,7 +32078,7 @@ Write $s=4\operatorname{arcosh}(11/2)/\pi\in(3,3.1)$.
 In units of $\pi/16$ its numerator frequencies, i.e. zeros
 divided by $i$, are $r,r+is,r-is$ and their negatives for
 $r=4+8j$, $j\ge0$. Apply the shifted sine product to the
-conjugate pair as in the [zero example](proofs/holonomy-exit-zero.md).
+conjugate pair as in the [zero example](../proofs/holonomy-exit-zero.md).
 The denominator frequencies are $q=1+6j,3+6j,5+6j$ and their
 negatives. All squared frequencies have positive real part.
 Taking logarithms of conjugate pairs, the negative log of this
@@ -32122,7 +32122,7 @@ there is only one, remain open.
 replace the eight bins by $8l$, and the two cuts by $l,3l$
 for any integer $l\ge2$. Use $y$ for the square of the one-step
 generating variable. Let $G$ be the normalized generating function
-of the coarse $(T-2)/2$ from the [finite threshold review](proofs/referee-report-exit-walk.md).
+of the coarse $(T-2)/2$ from the [finite threshold review](../proofs/referee-report-exit-walk.md).
 Write $D_j=j[y^j]\log G$. At $u=13/16$,
 $D_6=-219/2048$ and $D_5,D_8>7/10$. All other $D_j$ are
 positive. Check through eleven by the recurrence for the two
@@ -32130,7 +32130,7 @@ roots and the denominator polynomial. From twelve on,
 $2(\sqrt{13/16}/0.96)^j<1$, so the largest denominator frequency
 dominates and the second pays for $2^{-j}$.
 
-By [the refinement identity](../TDCSG/Continuation/ExitWalkRefinement.lean)
+By [the refinement identity](../../TDCSG/Continuation/ExitWalkRefinement.lean)
 the generating function after removing the minimum $2l$ and
 halving the remaining time is proportional to
 $(P(y)/y^l)G(P(y))$, with
@@ -32206,7 +32206,7 @@ remain nondivisible at every refinement.
 
 **A shift expansion for finite clocks and splitting of the zeros
 (independently checked on paper for §§7, 8 and 10).**
-Use the [first-exit scaling](proofs/holonomy-exit-walk.md) with
+Use the [first-exit scaling](../proofs/holonomy-exit-walk.md) with
 $U_l=T_l/l^2$, $\tau$ in the same unscaled interval, and any fixed
 finite positive mixture of interior starts. Write
 $F_l(s)=\mathbb E U_l^{-s/2}$, $F(s)=\mathbb E\tau^{-s/2}$.
@@ -32269,9 +32269,9 @@ the shift expansion from the exact walk formula.
 analytic reduction are written proofs. Lean proves the real table
 sign rule, the finite rejection through modulus sixty, and the
 positive examples at twenty and twenty-four with proper-divisor
-conductor witnesses. See the [guide](proofs/physics-return-clock.md)
+conductor witnesses. See the [guide](../proofs/physics-return-clock.md)
 for the finite products and the Fermat CM comparison.
-[Lean table reduction](../TDCSG/Physics/ReturnClockMixtures.lean)
+[Lean table reduction](../../TDCSG/Physics/ReturnClockMixtures.lean)
 
 Allow a nonzero, nonnegative linear combination of the interior $P_a(v)$
 at fixed $M$, up to overall scaling, and combine reflected cuts.
@@ -32338,7 +32338,7 @@ part condition in [Jacobian of a cyclic quotient of a Fermat curve,
 p. 75](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FE2DD880F43EC60E59A5125CB081AAB3/S0027763000003901a.pdf/jacobian_of_a_cyclic_quotient_of_a_fermat_curve.pdf#page=3).
 In the subgroup cases it is its own stabilizer. The associated
 imaginary quadratic fields and the literature on simple factors
-are recorded in the [guide](proofs/physics-return-clock.md#fermat-cm-comparison).
+are recorded in the [guide](../proofs/physics-return-clock.md#fermat-cm-comparison).
 The elementary bound uses finite Fourier orthogonality and the
 prime-power product for the totient.
 
@@ -32355,8 +32355,8 @@ must be exactly one after normalization, with zero on nonunits.
 
 **An elementary unbounded size test for the arithmetic clock
 (Lean, §§7 and 10).** The lower-half unit test in
-[ReturnClock](proofs/physics-return-clock.md) and
-[ReciprocalGrid](proofs/holonomy-reciprocal-grid.md) needs no Fourier
+[ReturnClock](../proofs/physics-return-clock.md) and
+[ReciprocalGrid](../proofs/holonomy-reciprocal-grid.md) needs no Fourier
 analysis. Put $N=4m$, $m\ge1$. If $m>6$, here are two positive
 units less than $2m$ whose product modulo $4m$ exceeds $2m$.
 
@@ -32380,17 +32380,17 @@ Only multiplication of **residue classes of units** is used.
 For coprime multiplication on integers invoke the existing
 periodic lifting lemma before applying this argument. In particular
 the two integer representatives themselves need not be coprime.
-The [size theorem](../TDCSG/Continuation/ClockClassificationSize.lean)
+The [size theorem](../../TDCSG/Continuation/ClockClassificationSize.lean)
 removes the cutoff. The even half-period condition matters for coprime
 multiplication alone. For odd $q\ge5$, the unit $q-2$ squares to
 $q+4$ modulo $2q$. Its nonzero real value would have nonpositive
 square. At $q=3$ the single-cut sequence really does multiply on
 coprime pairs. Complete multiplication forces even $q$.
 
-The [classification](proofs/holonomy-clock-classification.md) proves
+The [classification](../proofs/holonomy-clock-classification.md) proves
 both directions for the explicit rows, with the proper conductor,
 phase rank, ordinary generating functions and entire factor at
-three. The [finite test](../TDCSG/Continuation/ClockClassificationData.lean)
+three. The [finite test](../../TDCSG/Continuation/ClockClassificationData.lean)
 checks the recovered masses against the five templates. The analytic
 reciprocity argument remains a written proof.
 
@@ -32671,7 +32671,7 @@ difference between *supplying* a character to a detector and
 diagonalizing a matrix made from ordinary site probabilities.
 Use an oriented marked orbit of order $N\ge3$, its primitive
 strides $U=(\mathbb Z/N)^\times$, known gain $\epsilon\ne0$
-and the [spin law](proofs/holonomy-spin-germ.md). Put
+and the [spin law](../proofs/holonomy-spin-germ.md). Put
 $$
  v_j(t)=\frac{p_j(t)-1/N}{\epsilon}+\frac{\cos\pi t}{N}
        =\frac{\sin\pi t}{N}\cot\frac{\pi(j+t)}N,\qquad
@@ -32737,7 +32737,7 @@ all terms after the constant. For odd characters the constant
 is $2L(1,\chi)$ by bounded periodic partial sums. The even
 slopes are $-2L(2,\chi)$. Thus the same site data give a
 matrix version of the classical cotangent formulas. The
-[periodic continuation](proofs/holonomy-spin-germ.md)
+[periodic continuation](../proofs/holonomy-spin-germ.md)
 applies once a line is normalized. Principal characters
 need their pole at one. Compare
 [Chowla and Maillet determinants](https://www.mdpi.com/2227-7390/11/3/655)
@@ -32886,7 +32886,7 @@ $f$ and on the complement it vanishes. This proves the factor
 $(1-p^{-fs})^{-\varphi(d)/f}$ directly. Only the last number
 field identification requires the classical
 [cyclotomic factorization](https://math.mit.edu/classes/18.785/2015fa/LectureNotes18.pdf).
-At five this recovers [the missing factor](proofs/physics-primes.md)
+At five this recovers [the missing factor](../proofs/physics-primes.md)
 without inserting it separately. At twelve the prime two gives
 $d=3$, $f=2$ and the prime three gives $d=4$, $f=2$.
 At every order the constant line gives the Riemann zeta function.
@@ -33000,7 +33000,7 @@ entire pole-cleared equations are in a separate module. At five,
 the quartic detector and its quadratic square check the two signs
 and convergence types. For a next test, use the imprimitive lift
 from three to six with its full Fourier table.
-[Proof, dependencies and downstream tests](proofs/holonomy-cotangent-spectrum.md)
+[Proof, dependencies and downstream tests](../proofs/holonomy-cotangent-spectrum.md)
 
 **Two square tests align an unmarked spin experiment (§§2–7, 10,
 written proposal for review).** Intrinsically $U$ is the torsor of
@@ -33260,13 +33260,13 @@ Take $z=-1+v$ with $v$ slightly larger than $2-r$ and
 $P_i=A^i z$ for residues $i$. All $N$ points are strictly
 inside the left disk. Exactly $z=P_0$ is inside the right
 disk, all others strictly outside, by the singleton placement
-argument in [marked means](proofs/walls-marked-mean.md).
+argument in [marked means](../proofs/walls-marked-mean.md).
 Put $k=\lfloor M/2\rfloor$, $y=B^k z$, $y'=B^{-k}z$.
 Both of these are strictly outside the left disk, since
 $\cos(2\pi k/M)\le0$ gives squared distance at least
 $4+(2-v)^2>r^2$. They may coincide. The rest of the
 right orbit can intersect the left disk arbitrarily. Unlike
-[the small lens orbit](proofs/analytic-radius.md), this is
+[the small lens orbit](../proofs/analytic-radius.md), this is
 not a claim that the whole orbit is finite.
 
 For $1\le i<N$, the commutator
@@ -33359,7 +33359,7 @@ priority for synthesis).** Use any left order $N\ge3$ and any
 overlap radius $r>1$, with centers at $\pm1$. Use a left orbit
 strictly inside the left disk, missing the opposite rim, that
 meets both the inside and outside of the right disk. This is
-always possible by [marked means](proofs/walls-marked-mean.md).
+always possible by [marked means](../proofs/walls-marked-mean.md).
 For $r<2$ take $\rho$
 slightly above $2-r$ with one site toward the other center,
 for $r>2$ take $\rho$ slightly above $r-2$ with one site directed
@@ -33741,7 +33741,7 @@ the sharp abstract bound for $6\le K\le21$ and $0\le t\le3$.
 The radius-two aperture can improve it. At $K=6$, the exact
 lengths for $t=0,1,2$ are 9, 15 and 19 using the admissible
 widths from marked means. [Fine–Wilf](https://doi.org/10.1090/S0002-9939-1965-0174934-9)
-· [Disk aperture](proofs/walls-marked-mean.md)
+· [Disk aperture](../proofs/walls-marked-mean.md)
 
 The signed commutator passed 100,224 site checks at four radii,
 with literal disk steps and exact rational checks of the angle
@@ -34136,7 +34136,7 @@ $L\ge4K$ positions. A shift $jn\le L/2$ fixes the short record.
 The other record differs from its shift on exactly
 $2\min(\|jn\|_m,w,m-w)$ slots per $m$-block, where the first
 quantity is distance to a multiple of $m$ and $w$ is its width.
-By [the aperture calculation](proofs/walls-marked-mean.md),
+By [the aperture calculation](../proofs/walls-marked-mean.md),
 both widths of the long record are at least $m/5$.
 For some $1\le j\le J=\lfloor L/(2n)\rfloor$ this minimum
 is $\gtrsim\min(J,m)$. Take the first crossing of $m/4$
@@ -34257,8 +34257,8 @@ The finite checks below also give smallest conductors for two and
 three crossings in the equal-conductor problem and settle the
 minimum size of a binary signing obstruction. The new results are
 written arguments and exact arithmetic checks. The existing Lean
-replays `lake env lean scripts/RationalRow.lean` and
-`lake env lean scripts/Pulse.lean` passed, including the rational
+replays `lake env lean scripts/continuation/RationalRow.lean` and
+`lake env lean scripts/physics/Pulse.lean` passed, including the rational
 injectivity and two real collision examples in the first replay.
 
 **Power readings and spectral identification.** In the nonzero
@@ -34478,8 +34478,8 @@ separate the exact least-generator decoder from stability of
 unordered spectra measured at finite precision.
 
 **Which stride determinants identify their extension? (§§3, 6, 7, 10.)**
-The [subtracted matrix proof](proofs/holonomy-stride-mellin.md)
-and [Lean suite](../TDCSG/Continuation/StrideMellin.lean) start
+The [subtracted matrix proof](../proofs/holonomy-stride-mellin.md)
+and [Lean suite](../../TDCSG/Continuation/StrideMellin.lean) start
 from the measured unit permutations. The lower imaginary spin
 calibration must retain the mean. After subtracting the pole and
 the regular constant at zero, every periodic row admits an absolutely
@@ -34514,7 +34514,7 @@ modulo four or the positive-discriminant quadratic sign modulo
 eight on odd multiples of three. Use $J$ on all even strides.
 Both signs give $-1$ at three, but the transition from one to five
 there has probability zero or a quarter. The
-[replay](../scripts/StrideMellin.lean) checks all 576 products for
+[replay](../../scripts/continuation/StrideMellin.lean) checks all 576 products for
 each of these laws and 78 numerical transform cases.
 
 A next test is a sharp bound on the number of extra labeled entries
@@ -34632,7 +34632,7 @@ information bounds for a finite search, not runtime estimates.
 
 For the stochastic order of magnitude take $N=3p$ with prime
 $p>3$. Fix $K_3=U$ and choose $K_p$ either $H_p$ or $U$ in
-[Stable stride](proofs/holonomy-stable-stride.md). At entry
+[Stable stride](../proofs/holonomy-stable-stride.md). At entry
 $(1,p\bmod 3)$ take the second coordinate to mean the unit
 congruent to $p$ modulo three and one modulo $p$. The first
 difference is at stride $p$, of size $1/(2(p-1))$. The full
@@ -34807,8 +34807,8 @@ finite jet argument.
 **Independent review of the anonymous entry (§§3, 7, 10).
 OpenAI GPT-6.3 Astra, generalist.** The normalized block, unit
 orientation and character hypotheses agree with the public imports
-[StableStride](../TDCSG/Continuation/StableStride.lean) and
-[StrideMellin](../TDCSG/Continuation/StrideMellin.lean).
+[StableStride](../../TDCSG/Continuation/StableStride.lean) and
+[StrideMellin](../../TDCSG/Continuation/StrideMellin.lean).
 I checked the imported declarations and axioms of
 `Extends.eigen_eq`, `Extends.dirichlet`, `spectrum_recovery`,
 `matrix_wave` and `matrix_mellin` (only propositional extensionality,
@@ -34916,7 +34916,7 @@ give scaled differences $1,-1$ and the unit positions give
 $-m,m$ in increasing order. Thus the scaled difference polynomial is
 $q^p(1-q^{2p})(1-mq^2)$. At twelve both readings are $353/1820$
 at one half. By contrast for the determinant ties in the
-[matrix calculation](proofs/holonomy-stride-mellin.md) the same
+[matrix calculation](../proofs/holonomy-stride-mellin.md) the same
 setting gives distinct values. At fourteen and $w=1$ the principal
 and quadratic choices give $3034/5461$ and $9010/16383$. At
 twenty-four and $w=5$ the signs modulo four and eight give
@@ -35145,7 +35145,7 @@ is $\Gamma(s)F(s)$; bounded coefficients give absolute convergence
 there. If $1\notin\Lambda$ the kernel is bounded at zero and
 the formula continues to $\Re s>0$. A nonzero real component
 of $P$ has at most $D-1$ interior zeros. Use the sign-switch
-Rolle argument in [Real jet](proofs/holonomy-real-jet.md).
+Rolle argument in [Real jet](../proofs/holonomy-real-jet.md).
 If $1\in\Lambda$ use $h(t)=-(t f(t))'$ as there, of transform
 $\Gamma(s)(s-1)F(s)$, also holomorphic for $\Re s>0$.
 The derivative is bounded near zero since $t/(e^t-1)$ is regular.
@@ -35411,7 +35411,7 @@ so the $D$-dimensional lower bound includes confluent observations.
 For different denominators, partial fractions show that the sum
 of the spaces has the dimension of their monic least common
 multiple. In particular the union for two periods has cardinality
-$N+M-\gcd(N,M)$ as in [Real jet](proofs/holonomy-real-jet.md).
+$N+M-\gcd(N,M)$ as in [Real jet](../proofs/holonomy-real-jet.md).
 
 At a nonzero root $\lambda$ the term $(x-\lambda)^{-j}$ has
 coefficient $\binom{n-1}{j-1}\lambda^{n-j}$ for $n\ge j$ and
@@ -35583,7 +35583,7 @@ the mixed endpoint argument and descent for general $A$.
 The real sign proof gives the sharp $D$ readings on $s>2$.
 
 **Checks and scope.** The checked Lean export
-[RealJet](../scripts/RealJet.lean) ran against the public import
+[RealJet](../../scripts/continuation/RealJet.lean) ran against the public import
 and printed the expected axioms and sixfold collision diagnostic.
 The stable rational and complex-centre bounds and the repeated
 root extensions here are written arguments. I independently
@@ -36296,12 +36296,12 @@ level-66 quadratic line with both optional primes deleted agrees
 at one with the line retaining both, while the first derivative
 separates them. The derivative bound from the finite Euler products
 and the signed cotangent correction are written arguments.
-[Proof and scope](proofs/holonomy-anonymous-stride.md) ·
-[Exact replay](../scripts/AnonymousStride.lean)
+[Proof and scope](../proofs/holonomy-anonymous-stride.md) ·
+[Exact replay](../../scripts/continuation/AnonymousStride.lean)
 
 **One universal ordinary Dirichlet centre for labelled extensions
 (§§3,7,10, written proposal).** In the [anonymous stride
-article](proofs/holonomy-anonymous-stride.md) the menu need not
+article](../proofs/holonomy-anonymous-stride.md) the menu need not
 be searched on **known character lines**. Choose $s=4/3$ once
 and for all. For any level and any character, this single value
 determines the whole set of extra primes killed on that line.
@@ -36685,7 +36685,7 @@ constructing a small modulus or adaptive instruments is intended.
 
 **One real thermal reading at every rational weight, even moduli
 (§§7,10, proposed written theorem).** In the notation of
-[one rational value](proofs/holonomy-rational-row.md), let both
+[one rational value](../proofs/holonomy-rational-row.md), let both
 Dirichlet characters have even modulus, possibly different.
 Then for *every* rational $0<t<1$,
 $$
@@ -36835,7 +36835,7 @@ Audit scope runs from “Which complex characters can a bounded cyclic
 sensor see?” through “First controls at the ungated half.” This checks
 the exact circle observation with supplied deck labels, the count for
 fixed cyclic registers, and the finite periodic coefficient sums. I
-replayed `lake env lean scripts/RationalRow.lean` for the underlying
+replayed `lake env lean scripts/continuation/RationalRow.lean` for the underlying
 complex theorem and its collision controls. Its reported axioms were
 `propext`, `Classical.choice` and `Quot.sound`. The new real recovery
 and detector counts have written proofs and exact finite controls.
@@ -37346,7 +37346,7 @@ with good constants and the trade between physical word length
 and number of acquired phases.
 
 **Cyclic sensor transfer and the prime triangle (cycle 13).**
-[Lean and replay](proofs/holonomy-cyclic-sensor.md) verify the marked
+[Lean and replay](../proofs/holonomy-cyclic-sensor.md) verify the marked
 transfer, its maximal deck and prime-order obstructions, and the squared
 chord quotient with the full-level early-repeat gate. At $31,43,71$ and
 budget 105, three physical acquisitions are necessary and sufficient.
@@ -37461,7 +37461,7 @@ the nonzero polynomials. Divide by one exponential, differentiate
 $\deg P_a+1$ times to kill its polynomial and apply Rolle. The
 remaining leading coefficients are multiplied by nonzero powers
 of differences of frequencies. Finish with the ordinary polynomial
-root bound. This extends the [clock argument](proofs/holonomy-finite-clock.md).
+root bound. This extends the [clock argument](../proofs/holonomy-finite-clock.md).
 
 All entries lie in one fixed number field. Choose an integer $B\ge1$
 clearing algebraic denominators of the three numbers $\lambda,e^t,
@@ -37588,9 +37588,9 @@ harmonics at equal orders (independently checked on paper, §§8, 1, 9).**
 Lean certifies the witnesses for the actual smooth forward action,
 all sign choices and starting sites, and gives the singleton criterion.
 The exhaustion and real logarithm obstruction are written proofs.
-[Proof guide](proofs/smoothing-fourier-orbit.md)
-· [Lean orbit theorems](../TDCSG/Smoothing/FourierOrbit.lean)
-· [Exact examples and square lift experiment](../scripts/FourierOrbit.lean)
+[Proof guide](../proofs/smoothing-fourier-orbit.md)
+· [Lean orbit theorems](../../TDCSG/Smoothing/FourierOrbit.lean)
+· [Exact examples and square lift experiment](../../scripts/smoothing/FourierOrbit.lean)
 
 Take both centers $0,1$, common order $n\ge3$, radius $R>0$ and
 width $h>0$ with either sign independently, and
@@ -37827,12 +37827,12 @@ one and two. No positive dimension follows from this argument alone.
 twists (written exterior construction and Lean cutoff argument).**
 The bounded drift tests rule out all stationary probabilities for
 two same-sign logistic twists of squared radius, including singular
-ones. The [proof guide](proofs/smoothing-random-twist.md) checks unequal
+ones. The [proof guide](../proofs/smoothing-random-twist.md) checks unequal
 decay rates, the flow pullback order, and the periodic angular correction.
-[Lean](../TDCSG/Smoothing/RandomTwist.lean) proves the finite-measure
+[Lean](../../TDCSG/Smoothing/RandomTwist.lean) proves the finite-measure
 conclusion from such tests and specializes it to the logistic maps.
 The widths and positive probabilities may differ arbitrarily. The
-[logistic potential and leading velocity coefficient](../TDCSG/Smoothing/RandomTwistProfiles.lean)
+[logistic potential and leading velocity coefficient](../../TDCSG/Smoothing/RandomTwistProfiles.lean)
 also have Lean proofs. More generally, use two twists that are time-one maps of the
 vector fields $X=\omega_0(t)Jz$, $Y=\omega_1(s)J(z-1)$, where
 $t=|z|^2$, $s=|z-1|^2$, $J$ turns by a positive quarter turn.
@@ -37982,7 +37982,7 @@ $\rho$ and $M$.
 
 **Recurrence, infinite mean and the logarithmic maximum (written
 argument with Lean finite-word estimates).** Use the preceding exterior
-hypotheses. [Lean](../TDCSG/Smoothing/RandomTwistWords.lean) proves the
+hypotheses. [Lean](../../TDCSG/Smoothing/RandomTwistWords.lean) proves the
 early and late hitting bounds from drift and overshoot tests, and the
 finite-word inner-hitting limit from the negative-drift test.
 Write $Z_j$ for the random position after $j$ independent choices.
@@ -38227,7 +38227,7 @@ positions and the normalized band count, with independent starts
 and a fixed-width control.
 
 **A full segment of subsequential occupation laws (§§8, 7, 2).**
-The [written proof](proofs/smoothing-random-extremes.md#all-subsequential-occupation-laws)
+The [written proof](../proofs/smoothing-random-extremes.md#all-subsequential-occupation-laws)
 retains the preceding hypotheses and assumes
 $\omega'_i/\omega_i\to-\alpha_i$ for the angular speeds as functions
 of squared radius, as for logistic and cubic. The complete almost-sure
@@ -38376,10 +38376,10 @@ radial second moment on a common compact support. All mixtures
 therefore occur.
 
 **Exponential passage times and Gumbel extremes for random twists
-(§§8, 7 and 2).** The [synthesis](proofs/smoothing-random-extremes.md#passage-and-the-maximum)
-gives the written probability argument. [Lean](../TDCSG/Smoothing/RandomExtremes.lean)
+(§§8, 7 and 2).** The [synthesis](../proofs/smoothing-random-extremes.md#passage-and-the-maximum)
+gives the written probability argument. [Lean](../../TDCSG/Smoothing/RandomExtremes.lean)
 proves the finite discounted stopping identity and the Laplace limit from
-separate terminal, starting, drift and occupation errors. [Plate 16](figures/physics/16-random-twist.svg)
+separate terminal, starting, drift and occupation errors. [Plate 16](../figures/physics/16-random-twist.svg)
 shows an actual simulated orbit and compares finite passage to the drift
 integral. The finite unequal-rate clock differs substantially from its
 fully asymptotic formula at the simulated levels.
@@ -38403,7 +38403,7 @@ In particular the law of the maximum includes a second scale that
 distinguishes equal from unequal rates.
 
 **Discounted drift proof.** Use the nonnegative corrected positive-part
-test $f$ for $g=u$ in the [random twist guide](proofs/smoothing-random-twist.md).
+test $f$ for $g=u$ in the [random twist guide](../proofs/smoothing-random-twist.md).
 Its drift is globally bounded and tends to $1/(2\pi)$ at infinity.
 Since $D'/D\to-2\beta$ the leading term is
 $f\sim u/(2\beta D(u))$ uniformly in angle, with the correctors
@@ -38485,7 +38485,7 @@ the level maximum. Recenter or rescale before comparing to the
 original $\pm1$ disks.
 
 **Recovering the centers from the moving edge (§§2, 8, 7, 6).**
-The [written proof](proofs/smoothing-random-extremes.md#the-point-cloud-and-the-centers)
+The [written proof](../proofs/smoothing-random-extremes.md#the-point-cloud-and-the-centers)
 uses actual completed level turns. The corresponding ordered spin
 reading, obtained by accumulating half the signed turn as in §6,
 converges to $-1$ on these high turns.
@@ -38573,12 +38573,12 @@ through the filled approximation above.
 
 **Two radii give a single integral through the transition
 (§§8, 2, 6, written proof with Lean steps, review pending).**
-The [proof and experiment](proofs/smoothing-twist-crossover.md)
+The [proof and experiment](../proofs/smoothing-twist-crossover.md)
 give a uniform crossover for positive exponential tails. The
-[Lean geometry](../TDCSG/Smoothing/TwistCrossover.lean) checks
+[Lean geometry](../../TDCSG/Smoothing/TwistCrossover.lean) checks
 the signed Jacobian, the angular integral substitution from the
 two fraction derivatives and signs, support and the geometric
-remainder. [Lean kernel bounds](../TDCSG/Smoothing/TwistCrossoverKernel.lean)
+remainder. [Lean kernel bounds](../../TDCSG/Smoothing/TwistCrossoverKernel.lean)
 give the Gaussian constant and a varying-rate limit.
 
 Write $H_i(t)=\int_t^\infty\omega_i(v)\,dv$,
@@ -38615,9 +38615,9 @@ second formula with relative error $O(R^{-3}+\eta)$ for uniform
 relative speed error $\eta$ above a fixed small multiple of $u$.
 At unequal plate rates and level 32 the flux divided by this
 estimate is $0.999655$ versus $0.413637$ for the shifted Gaussian.
-[Reproduction](../scripts/TwistCrossover.lean)
+[Reproduction](../../scripts/smoothing/TwistCrossover.lean)
 
-The [uniform passage proof](proofs/smoothing-twist-crossover.md#a-uniform-passage-clock)
+The [uniform passage proof](../proofs/smoothing-twist-crossover.md#a-uniform-passage-clock)
 adds uniform derivative hypotheses and joint continuity and
 minimality on a compact family, as for positive logistic turns.
 With $C(b)=\int^b S_{\rm area}(v)/D(v)\,dv$ using doubled enclosed
@@ -38631,7 +38631,7 @@ At $C(b_n)=n$ subtract $R_n$ from all cloud supports. In probability
 the uniform error tends to zero relative to the additive prediction
 $\max(\min(1,(1-\alpha/\beta)\sqrt{b_n}/2),\cos\theta)$ with origin
 at the slower center. Even when this prediction tends to a constant,
-a [narrow cap](proofs/smoothing-twist-crossover.md#the-forward-cap-at-tangency)
+a [narrow cap](../proofs/smoothing-twist-crossover.md#the-forward-cap-at-tangency)
 remains at $d(b_n)\to d_0$ finite, $\beta\to\gamma$. At angle
 $w/\sqrt R$ from the fast ray, the support excess over the minimum
 times $2R$ tends to $\log(1+e^{\gamma(d_0-w^2)})/\gamma$.
@@ -38641,7 +38641,7 @@ the exponentially finer unequal-rate resolution below as $d\to-\infty$.
 
 **A vanishing cap at coalescing rates (§§8 and 2, referee proposal,
 independent review needed).** Keep the same positive compact families
-and the known slow origin of [the tangency theorem](proofs/smoothing-twist-crossover.md#the-forward-cap-at-tangency).
+and the known slow origin of [the tangency theorem](../proofs/smoothing-twist-crossover.md#the-forward-cap-at-tangency).
 Assume $\beta\to\gamma>0$, $\beta-\alpha\to0$ and
 $d=d(b_n)\to-\infty$. Let $E=e^{\beta d}$, $R=\sqrt{b_n+a}$.
 Here $d$ is a signed squared-radius gap and center separation is one.
@@ -38659,7 +38659,7 @@ It uses the moving clock and rate parameters for its calibration.
 Indeed $2\beta b_n\sim\log n$, $d=o(b_n)$, so $E=n^{-o(1)}$.
 Localize the maximum $M_n$ to $[b_n-L,b_n+L]$ by the uniform Gumbel
 law, first fixing $L$ large. Apply the
-[completed-turn method](proofs/smoothing-edge-recovery.md) over blocks
+[completed-turn method](../proofs/smoothing-edge-recovery.md) over blocks
 of length $\lceil C_L e^{\alpha b_n}\rceil=n^{1/2+o(1)}$ starting
 at each deterministic index up to $n$. Extend the row by independent
 letters beyond $n$ for this estimate only. Condition on the starting
@@ -38799,7 +38799,7 @@ a deterministic family of return words.
 **Independent review notes on the four extensions above.** The
 arguments for cluster laws, passage times, physical maxima and the
 two center tests passed written review under their stated assumptions.
-The [public report](proofs/referee-report-random-strip.md) addresses
+The [public report](../proofs/referee-report-random-strip.md) addresses
 the underlying random twist estimates. For the local stay test,
 choose $F$ directly on a slightly larger collar, since the radial
 primitive is free up to a constant. Repeat the local Taylor
@@ -39130,7 +39130,7 @@ $b\le6m$, implying $b^2\le4320$ and in particular $b<90$.
 Taken together the claimed exact sequence starts
 $1,1,3,6,30,90,630,3360,20160,\ldots$ with the generating
 function above valid from eight onwards. The independent
-[exact experiment](../scripts/CollectiveRanks.lean) checks these
+[exact experiment](../../scripts/smoothing/CollectiveRanks.lean) checks these
 finite ranks, aliases and bounds. Formal proofs remain open.
 
 **Exact action identification in nine queries (independently
@@ -39384,7 +39384,7 @@ In the trivial class use 30 of the 35 copies to place the
 of this sum are vectorized permutation matrices of the pair
 action. Their Gram matrix has entries $f(f-1)$, where $f$ is
 the number of letters on which the two permutations agree.
-The [rank experiment](../scripts/CollectiveRanks.lean) gives
+The [rank experiment](../../scripts/smoothing/CollectiveRanks.lean) gives
 rank 119 modulo 101, hence at least 119 in characteristic zero.
 The sign argument gives the upper bound. Add this vector to the previous
 sum. Diagonal projection recovers the trivial component too.
@@ -39456,7 +39456,7 @@ of resolving the remaining signs in the nine-query theorem.
 
 **Other polygon lifts as quantum memories and probes (new
 written proposal for §§4, 5, 6 and 8).** Use the actual
-[finite configurations](proofs/smoothing-square-lift.md) with
+[finite configurations](../proofs/smoothing-square-lift.md) with
 continuous half-angle transport. The three-site center convention
 changes the asymptotics.
 
@@ -39538,7 +39538,7 @@ More sharply, if one unknown slot out of five may move independently
 of the common word, **there is no qubit code**. This also holds for
 any two flagged erasures followed by unknown common motion on the
 survivors. With just one flagged erasure the four-slot balanced
-binary code in [collective phases](proofs/walls-collective-phase.md)
+binary code in [collective phases](../proofs/walls-collective-phase.md)
 achieves dimension three, optimal even over this whole alphabet by
 conditioning on the erased symbol and applying the three-slot bound.
 Two or three slots after one erasure allow no qubit.
@@ -39724,7 +39724,7 @@ the larger noise model. Small coherent errors still allow
 approximate correction via operator norm continuity.
 
 **A structured decoder with 1800 syndrome directions (reviewed
-proof and [exact Gram checks](../scripts/MatchingCode.lean)
+proof and [exact Gram checks](../../scripts/walls/MatchingCode.lean)
 for §§4, 5, 6).** The
 three-color matching construction above has a concrete recovery
 on its error span. Under any common monomial motion the entire
@@ -39987,7 +39987,7 @@ additional hypothesis gives an exact finite-orbit classification.
 **Defective moment bound.** Suppose an infinite invariant set
 is locally finite. All exceptional circles contribute only a
 fixed finite set. Use the same $N(R),M(R)$ as in the
-[angular moment proof](proofs/smoothing-moments.md). Each radial
+[angular moment proof](../proofs/smoothing-moments.md). Each radial
 truncation is still permuted by its own turn. Away from the
 exceptional radii apply the vanishing first and second harmonics
 as before. The summed differences in opposite squared and fourth
@@ -40012,7 +40012,7 @@ its magnitude in one circle, contradicting the bound.
 
 **Propagation.** At an accumulation point distinct from both
 centers, use the varying-radius argument of
-[Density](../TDCSG/Smoothing/Density.lean). Local finiteness of
+[Density](../../TDCSG/Smoothing/Density.lean). Local finiteness of
 fibres isolates the limiting turn value, giving nonzero turn
 differences along a sequence. At a center accumulation point
 choose points approaching but different from that center and
@@ -40047,7 +40047,7 @@ same maximum, since one vertex always faces away.
 
 **Third harmonic, including large radii.** Affinely normalize
 the first two ordinary odd Fourier harmonics from
-[the escape article](proofs/smoothing-escape.md#fejér-and-fourier-choices-written-argument).
+[the escape article](../proofs/smoothing-escape.md#fejér-and-fourier-choices-written-argument).
 For $x=2s-1$ with $s$ squared-radius logistic, the profile before
 division by order is $P(x)=1/2+3x/2-x^3$. On $(-1,1)$ its
 absolute value is bounded by $(1+\sqrt2)/2$, and its unique
@@ -40076,8 +40076,8 @@ orbit is dense in the plane, including at both centres. The Lean statements
 use centres $0,1$ and allow both signs and nonzero limits at infinity. Logistic
 profiles in radius and squared radius satisfy the hypotheses for independent
 orders at least two and positive smoothing widths.
-[Article](smoothing.md) · [Density proof](proofs/smoothing-density.md) ·
-[Lean API](../TDCSG/Smoothing/Profiles.lean)
+[Article](../smoothing.md) · [Density proof](../proofs/smoothing-density.md) ·
+[Lean API](../../TDCSG/Smoothing/Profiles.lean)
 
 **Five already suffices, even with different reversal radii
 (independently checked on paper).** Suppose each center
@@ -40177,7 +40177,7 @@ Switching centres twice gives a shell with at least $K^2/4$ pairs. Missing
 the window would give a nonempty finite forward-invariant truncation,
 excluded by the second moment. There is also a separate theorem without
 continuity or injectivity if one turn magnitude is $o(1/r)$.
-[Moment estimates](proofs/smoothing-moments.md) · [Window proof](proofs/smoothing-windows.md)
+[Moment estimates](../proofs/smoothing-moments.md) · [Window proof](../proofs/smoothing-windows.md)
 
 **From accumulation to density.** Move a centre accumulation point off both
 centres with the opposite twist. At a noncentral accumulation point, at
@@ -40189,7 +40189,7 @@ contained circles of one fixed positive radius is therefore closed and
 invariant under all rotations about both twist centres. For a nonreal target,
 a closest point must lie on both lines from that target to the two centres,
 so the target is itself a centre. Closedness supplies the real axis.
-[Propagation](../TDCSG/Smoothing/Propagation.lean)
+[Propagation](../../TDCSG/Smoothing/Propagation.lean)
 
 **Simultaneous pair separation, checked in Lean.** For every distinct pair
 and every $B$ one common forward word separates the images by more than $B$.
@@ -40199,8 +40199,8 @@ would imply $N(|w-c|-B)\le 2|z-c|/|u/v-1|$ for every positive integer $N$
 by the finite geometric sum. Thus radii agree at both centres, making the
 points conjugate. A twist about zero has nonreal phase and breaks conjugacy.
 Signed logistic and cubic logistic profiles both satisfy the hypotheses.
-[Pair proof](proofs/smoothing-separation.md) ·
-[Profile results](../TDCSG/Smoothing/SeparationProfiles.lean)
+[Pair proof](../proofs/smoothing-separation.md) ·
+[Profile results](../../TDCSG/Smoothing/SeparationProfiles.lean)
 
 **Boundary observations, checked in Lean.** The uniformity question in
 direction 2 suggests covering pairs on a compact seed set at distance at
@@ -40209,7 +40209,7 @@ words. With $B=2E$ the same list localizes every seed to within $\delta$
 from endpoint measurements of error at most $E\ge0$, restarting each word
 from the same seed. This supplies a classical test for directions 2 and 5.
 Control of coherence under errors in direction 4 is a separate problem.
-[Readout theorem](../TDCSG/Smoothing/Separation.lean)
+[Readout theorem](../../TDCSG/Smoothing/Separation.lean)
 
 **An exact symbolic model for a shrinking rim layer, checked in Lean.**
 With positive rotation, $T(z)=1-\exp(2\pi iF(x))z$,
@@ -40218,23 +40218,23 @@ The full two-sided survivor $|x_j|\le3$ at every integer half step
 is compact and homeomorphic to the edge shift for
 $M=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$.
 The shift gives $T$, and a full word shifts twice.
-The [Lean proof](proofs/smoothing-rim.md) uses a uniform contraction
+The [Lean proof](../proofs/smoothing-rim.md) uses a uniform contraction
 of $1/18$ in scaled squared radii. Orbit coding is continuous on
 the compact trajectory space. Projecting to time zero gives the
-[conjugacy](../TDCSG/Smoothing/RimTopology.lean).
+[conjugacy](../../TDCSG/Smoothing/RimTopology.lean).
 
 **Four-symbol strip lifts, checked in Lean.**
-[The strip theorem](../TDCSG/Smoothing/RimStrips.lean) gives
+[The strip theorem](../../TDCSG/Smoothing/RimStrips.lean) gives
 windings $1,2$ for $++$, $0,1$ for $--$ in low and high strips
 respectively. A sign change has winding one and misses both strips.
 Each periodic sequence of the original four-symbol readings has
 exactly one periodic lift per initial sign in the forward survivor.
-For each $m>0$, [the periodic count](../TDCSG/Smoothing/RimPeriodic.lean)
+For each $m>0$, [the periodic count](../../TDCSG/Smoothing/RimPeriodic.lean)
 is $2\cdot4^m$ starting points fixed by the $m$th word iterate.
 This supplies physical lifts for the clock and spin tests in §7.
 
 **Full-layer consequences, written.**
-The [independent cycle argument](proofs/referee-report-cycle-plates.md#finite-cycles-by-contraction-a-written-proof)
+The [independent cycle argument](../proofs/referee-report-cycle-plates.md#finite-cycles-by-contraction-a-written-proof)
 gives $9^m+1$ fixed points on the larger layer. For a Lean count,
 let $a_k,b_k$ count paths of length $k$ ending at the initial or
 opposite sign. Start with $(1,0)$ and update by
@@ -41285,8 +41285,8 @@ exponent across coordinates to rotate the entire product independently
 in the closed orbit. The one-point propagation theorem fills each
 coordinate slice of its admissible centers. Apply Baire to the sets
 hitting open targets, since any open ball of tuples contains such a
-product. [Proof and scope](proofs/smoothing-tuples.md) ·
-[Lean statements](../TDCSG/Smoothing/Tuples.lean)
+product. [Proof and scope](../proofs/smoothing-tuples.md) ·
+[Lean statements](../../TDCSG/Smoothing/Tuples.lean)
 
 **Large blocks, new written argument.** Any two nonempty open sets of
 finite tuples communicate at every sufficiently large exact length
@@ -41298,12 +41298,12 @@ horizontal and vertical steps in the convex region of admissible radii.
 The starting tuple may vary with the lengths. Check the common thresholds
 and exact-length claim independently. Test this mechanism for the open
 sets used by §7 and finite binary readout in §4.
-[Large-block proof](proofs/smoothing-tuples.md#prescribing-large-block-lengths)
+[Large-block proof](../proofs/smoothing-tuples.md#prescribing-large-block-lengths)
 
 The all-distinct argument below has stronger hypotheses. Its remaining
 Lean steps are the access determinant, finite Fourier approximation,
 open projections, and removal of pair and higher resonances.
-[Topological proof and determinant](proofs/smoothing-tuples.md#from-arbitrary-distinct-seeds-to-a-product-of-circles)
+[Topological proof and determinant](../proofs/smoothing-tuples.md#from-arbitrary-distinct-seeds-to-a-product-of-circles)
 
 **Joint growth for direction 7, unverified lead.** For squared-radius
 logistic twists put $K=\overline B(0,5)$ and use the joint Bowen distance
@@ -41341,8 +41341,8 @@ rotating the resulting translation, and summing small shifts gives every
 translation. Additive Haar uniqueness gives the classification. Every
 Borel measurable radial profile preserves area. Logistic and cubic
 logistic corollaries allow independent parameters.
-[Proof guide](proofs/smoothing-invariant.md) ·
-[Lean classification](../TDCSG/Smoothing/Invariant.lean)
+[Proof guide](../proofs/smoothing-invariant.md) ·
+[Lean classification](../../TDCSG/Smoothing/Invariant.lean)
 
 A written consequence is ergodicity for the joint area action, by
 restricting area to a common invariant set. Compact symbolic subsystems
@@ -41643,23 +41643,23 @@ $$
 where $T$ is the Chebyshev polynomial of the first kind. Up to a positive
 factor, this is $(T_N(x)/x)^2$ for odd $N$ and
 $(1-x^2)(U_{N-1}(x)/x)^2$ for even $N$, with $U$ of the second kind and
-a removable value at zero. The [kernel difference](proofs/smoothing-escape.md#fejér-and-fourier-choices-written-argument)
+a removable value at zero. The [kernel difference](../proofs/smoothing-escape.md#fejér-and-fourier-choices-written-argument)
 gives strict increase and escape exponent $\delta$ for odd $N$ and
 $2\delta$ for even $N$. Ordinary Fourier truncation at the third
 harmonic has overshoot and reversed first-order endpoint errors.
 A separate counting lead for bounded accumulation with discontinuous
-injective profiles is in the [window guide](proofs/smoothing-windows.md#a-possible-extension-to-discontinuous-profiles).
+injective profiles is in the [window guide](../proofs/smoothing-windows.md#a-possible-extension-to-discontinuous-profiles).
 For a finite hard orbit, let $\delta>0$ be its minimum noncentral
 squared-radius test gap and $\ell_h$ the shortest forward word escaping a
-sufficiently small fixed neighbourhood. The [Lean laws](../TDCSG/Smoothing/EscapeProfiles.lean) are
+sufficiently small fixed neighbourhood. The [Lean laws](../../TDCSG/Smoothing/EscapeProfiles.lean) are
 $h\log\ell_h\to\delta$ for logistic activation and $2\delta$ for cubic.
 Exact plateaux can preserve the finite orbit. The symmetric profile's
 half activation at a noncentral rim is outside the theorem.
-[Hard-disk comparison](smoothing.md#the-hard-disk-limit)
+[Hard-disk comparison](../smoothing.md#the-hard-disk-limit)
 
 **Escape from a finite hard orbit (Lean).**
-[Proof and scope](proofs/smoothing-escape.md) ·
-[Replay, lower bound and escaping word](../TDCSG/Smoothing/Escape.lean)
+[Proof and scope](../proofs/smoothing-escape.md) ·
+[Replay, lower bound and escaping word](../../TDCSG/Smoothing/Escape.lean)
 
 The general theorem requires a locally uniform logarithmic rate
 with eventually fixed error sign at each noncentral test. It needs
@@ -41718,7 +41718,7 @@ the slower letter instead accumulates exponentially small angle
 on the fast time scale. The leading prefactor then comes from the
 single fast arc without the logarithmic improvement.
 
-The [two-term estimate and sign controls](proofs/smoothing-escape.md#a-tied-exterior-pair-written-proof)
+The [two-term estimate and sign controls](../proofs/smoothing-escape.md#a-tied-exterior-pair-written-proof)
 give more. Write $c=2my$, $\lambda=\omega e^{-mg/h}$ and
 $\theta_*=2\arcsin(\epsilon/(2|p|))$. Then
 $\lambda L_h=(h/c)(\log(c\theta_*/h)+1+o(1))$. If the zero letter
@@ -41763,7 +41763,7 @@ $g+\alpha$ for odd $N$, and $\max(g+\alpha,2g-\alpha)$ for even
 $N$. This holds jointly as the tested distance varies toward the
 site, since $h\log\theta\to-g/2$ jointly. Take the minimum over
 noncentral sites of a finite hard orbit without noncentral rim
-contacts and apply the [escape law](../TDCSG/Smoothing/Escape.lean).
+contacts and apply the [escape law](../../TDCSG/Smoothing/Escape.lean).
 The even sequence initially *speeds up* as bandwidth increases,
 then slows down after $\alpha=g/2$. Alternating parities give two
 subsequential limits when the minima differ. Without endpoint
@@ -41818,7 +41818,7 @@ Comparing squared heights bounds the argument changes, giving a
 contraction by $1/(8N)$ in the variables $e_i=12(Nx_i-j_i)$.
 The proof uses the principal arguments of the actual points, the
 same periods as the code, and the identity between $T^2$ and the
-physical two-block word. [Lean proof guide](proofs/smoothing-tangent.md)
+physical two-block word. [Lean proof guide](../proofs/smoothing-tangent.md)
 
 The marked observer keeps both source sides on strict edges and
 only the upper source side at equality. With bins starting at zero
@@ -41827,15 +41827,15 @@ and $n=N-3$, these are exactly the decorations of
 of positive even length to a marked fixed seed and separates
 distinct records at the same anchor. On odd half-steps the selected
 upper side is the physical lower side. This connects the physical
-word to the [marked return](proofs/physics-radial-scan.md) input of
-the [continued germ](proofs/holonomy-return-resolvent.md). Next,
+word to the [marked return](../proofs/physics-radial-scan.md) input of
+the [continued germ](../proofs/holonomy-return-resolvent.md). Next,
 formalize the compact conjugacy and periodic isolation, then compare
 the height margin with finite spatial errors in side readout (§2).
 The coupled Fejér parity question remains open.
 
 **A signed fold and a separate loss of forward support (new
 written proposal for §§8, 2, 6, to referee).** Keep the
-notation of the [rate crossover](proofs/smoothing-twist-crossover.md),
+notation of the [rate crossover](../proofs/smoothing-twist-crossover.md),
 with positive slow and negative fast velocity and center
 separation one. First use exact exponential potentials. Write
 $R^2=u+a$, $S=\alpha u/\beta+b$, $d=S-(R-1)^2$ and
@@ -41950,7 +41950,7 @@ $2wz-\gamma z^4$. Keep the exact finite test when the
 scaled gap equals either transition in the limit.
 
 **Vanishing-cap sampling and exact signed support (§§8 and 2).**
-[Proof, thresholds and numerical tests](proofs/smoothing-signed-cap.md).
+[Proof, thresholds and numerical tests](../proofs/smoothing-signed-cap.md).
 For matching signs under the uniform passage hypotheses the proposed
 Gaussian support law holds in probability. For either sign it follows
 from tightness of the largest physical squared radius around $R^2$,
@@ -41967,9 +41967,9 @@ term cancels exactly and the localized cap biases the fitted center
 by $o_{\mathbb P}(E/R)$. The signed largest absolute residual
 locates the ray to $o_{\mathbb P}(R^{-1/2})$. The ratio of magnitudes
 one scaled angular unit away and at the peak tends to $e^{-\gamma}$.
-[Finite frame bound](../TDCSG/Smoothing/SignedCapReadout.lean)
+[Finite frame bound](../../TDCSG/Smoothing/SignedCapReadout.lean)
 
-For opposing exponentials [Lean proves the finite split criterion](../TDCSG/Smoothing/SignedCapThreshold.lean)
+For opposing exponentials [Lean proves the finite split criterion](../../TDCSG/Smoothing/SignedCapThreshold.lean)
 for the full Cartesian level, including equality. In scaled variables
 $c=R(1-h)$, $m_R=R^2(1-\alpha/\beta)-2R$, the radial and support
 thresholds in $D_R$ are respectively
@@ -41984,11 +41984,11 @@ to the split gives fourth-order contact. A walk started on a
 regular outer graph with limiting $D>1$ samples its support to
 $o_{\mathbb P}(1/R)$ over a completed turn. Test a clipped angular
 window against the predicted two supporting ordinates. The limits
-and sampling results are written. [Replay](../scripts/SignedCap.lean)
+and sampling results are written. [Replay](../../scripts/smoothing/SignedCap.lean)
 
 
 **First outer entry and finite logistic support (§§8 and 2).**
-[Proof, Lean checks and walk replay](proofs/smoothing-outer-entry.md).
+[Proof, Lean checks and walk replay](../proofs/smoothing-outer-entry.md).
 The forward axis minimizes the signed potential on each circle. A
 strict guard beyond the zero circle separates its positive tube from
 the far exterior. If the maximum on that forward half-ray is at most
@@ -42029,20 +42029,20 @@ the exact pulse replay guarantee ends.
 For equal probabilities, $P=L(e^{-\alpha t})$, $Q=L(e^{-s})$
 with $L$ the identity or $\log(1+v)$, use $D_R\to D>1$,
 $\eta=e^{-\alpha R^2}$. The
-[written argument](proofs/smoothing-collar-transport.md) bounds
+[written argument](../proofs/smoothing-collar-transport.md) bounds
 entry by tick $N$ from any fixed compact by $O(R^3(\eta+N\eta^2))$.
 With bounded initial area density the bound is $O(NR^3\eta^2)$
 and the probability of fewer than $m$ robust crossings in either
 direction through the compact part of the cancellation collar
 before entry is $O(mR^3\eta^2)$. These are jumps between opposite
 sides. A sample in the shrinking near-zero band is a separate event.
-Lean checks the [finite discounted and early entry estimates](../TDCSG/Smoothing/CollarTransport.lean).
+Lean checks the [finite discounted and early entry estimates](../../TDCSG/Smoothing/CollarTransport.lean).
 The inverse drift calculation, compact transfer and correction
 for point masses are written. A matching passage upper bound is open.
 
-The [same-tick flag bounds](../TDCSG/Smoothing/CollarTransportPulse.lean)
+The [same-tick flag bounds](../../TDCSG/Smoothing/CollarTransportPulse.lean)
 use the finite radius-two certificate after detuning. The
-[rational replay](../scripts/CollarTransport.lean) separates loss
+[rational replay](../../scripts/smoothing/CollarTransport.lean) separates loss
 of the guard from merging of the support points. At order eight,
 tick 26 is the only susceptible tick in 31, leaving two more
 substitutions. Orders six and seven can also give the same entire
@@ -42131,7 +42131,7 @@ the endpoint estimates on a slightly shorter record.
 
 **Calibration.** For any fixed uncorrupted infinite record the
 density of rising indices is $1/p$. At unknown $c$ that number
-alone need not specify $n$. The [six/seven collision](proofs/smoothing-collar-transport.md)
+alone need not specify $n$. The [six/seven collision](../proofs/smoothing-collar-transport.md)
 illustrates why the known slowdown matters. The maximum drift
 in the comparison above may cover arbitrarily many turns.
 Investigate the sharp coefficient for $t=o(K^2)$, large-noise
@@ -42539,7 +42539,7 @@ These are finite controls for the written arguments.
 — Eric Vergo and OpenAI GPT-6.2 Sol (`tdcsg_generalist`)
 
 **Moving slowdown and the last tick (Lean, §§2,8).** The
-[calibrated pair](proofs/smoothing-slow-resonance.md) at orders three
+[calibrated pair](../proofs/smoothing-slow-resonance.md) at orders three
 and six has a uniform crossover for $1/3<w<1/2$. Write
 $d=8(4c/3-1)$, $D=N|d|$, $W=8w$ on $8N$ ticks. For $D>0$ the
 minimum mismatch fraction differs by at most $|d|+1/N$ from
@@ -42552,7 +42552,7 @@ at every sufficiently small negative drift with a tuned short phase.
 At $t=3,d=-1/100$ the last hit disappears with strict clearance.
 The nominal hard-reference susceptibility budget already fails at
 zero drift. Keep the actual changed indices, including simultaneous
-flips. The [plate](figures/smoothing/slow-resonance.svg) and replay
+flips. The [plate](../figures/smoothing/slow-resonance.svg) and replay
 show the difference. Next test the sharp positive-drift length
 through the plateau and compare the ratio-three pair at $w=2/5$.
 — Eric Vergo and OpenAI GPT-6.3 Astra (`tdcsg_smoothing`)
@@ -42562,7 +42562,7 @@ through the plateau and compare the ratio-three pair at $w=2/5$.
 **Mixed approximation and calibrated projection gaps (Lean).**
 For any admissible pair $m,n$ set $N=\operatorname{lcm}(m,n)$,
 $K=\mathbb Q(\exp(-2\pi i/N))$ and $d=\varphi(N)/2$.
-The [finite thresholds](proofs/critical-projection-height.md) for
+The [finite thresholds](../proofs/critical-projection-height.md) for
 $k+2$ distinct affine frames at one seed are attained and increase
 weakly to $F_{m,n}$. Each square lies in $K$. At most $k+1$
 pulled-back tests of conjugate bound $2k+1$ suffice. The finite height
@@ -42581,7 +42581,7 @@ of zero. For §1 test sharpness by counting distinct endpoints inside
 a fixed crop. For §2 test decoding at strictly less than half the gap.
 
 **Strict mixed frame gaps (Lean).** For every admissible pair the
-[active frame ray argument](proofs/critical-mixed-frame-gap.md) gives
+[active frame ray argument](../proofs/critical-mixed-frame-gap.md) gives
 $F_{m,n}-R_k\ge c_{m,n}(k+1)^{-4(d-1)}$ with an explicit positive
 constant. Here $R_k$ allows $k+2$ distinct frames and
 $d=\varphi(\operatorname{lcm}(m,n))/2$. Each $k+1$-turn block reaches
@@ -42595,26 +42595,26 @@ interval between near-rim tests for each threshold index.
 **Finite frame heights and the limit obstruction (Lean).**
 For equal orders admitting infinite groups put
 $X_k=\operatorname{frameThreshold}(n,k)^2$, $d=\varphi(n)/2$.
-At every attaining seed, [short paths](../TDCSG/CriticalRadius/DepthHeightSupport.lean)
+At every attaining seed, [short paths](../../TDCSG/CriticalRadius/DepthHeightSupport.lean)
 of depth at most $k+1$ reach $k+2$ distinct frames with at most $k+1$ shared
 tests. The pulled-back centres are cyclotomic integers of conjugate bound
 $2k+1$. Any enclosing disk replays the paths, so the given disk is minimal.
-The [squared threshold](../TDCSG/CriticalRadius/DepthHeight.lean) is a quotient
+The [squared threshold](../../TDCSG/CriticalRadius/DepthHeight.lean) is a quotient
 $A/B$ of real cyclotomic integers with conjugate bounds $H^6,4H^4$
 for $H=4(k+2)$ and physical denominator $0<B\le4(2F_n)^4$.
 
 The norm keeps both physical conjugates. Distinct squared thresholds
 are separated by at least $c_n(2+\max(k,l))^{-10(d-1)}$. For a fixed
 algebraic $\beta$ and $2e=[\mathbb Q(q,\beta):\mathbb Q]$ with rotation
-$q$, [candidate separation](../TDCSG/CriticalRadius/DepthHeightCandidate.lean)
+$q$, [candidate separation](../../TDCSG/CriticalRadius/DepthHeightCandidate.lean)
 gives $|X_k-\beta|\ge c_{n,\beta}(k+2)^{-6(e-1)}$ whenever unequal.
-The [overlapping annuli](../TDCSG/CriticalRadius/FrameGap.lean)
+The [overlapping annuli](../../TDCSG/CriticalRadius/FrameGap.lean)
 already give $F_n^2-X_k\ge c'_n(k+2)^{-4(d-1)}$ unconditionally. At
 seven these exponents are 20, 12 for a candidate in the rotation field,
 and 8. A subsequence converging faster than every inverse power of depth
 is impossible.
 
-[Height criterion](proofs/critical-depth-height.md). For any $m\ge0$
+[Height criterion](../proofs/critical-depth-height.md). For any $m\ge0$
 and $C>0$, seek a representation $X_k=A/B$ with actual common conjugate
 bound $L$, $B>0$ and $C(F_n^2-X_k)BL^m<1$. Success for all $m,C$ would
 prove transcendence. The hypothesis is open. Test how small $BL^m$ can
@@ -42641,7 +42641,7 @@ isolated boundary contacts or scaling arguments could identify the
 threshold. Revisit what mixed orders, singular smoothing limits,
 continuation and decoding recover about the radius, and record where
 each route stops.
-[Order-seven thresholds](supercritical-radii.md#the-order-seven-endpoint) ·
+[Order-seven thresholds](../supercritical-radii.md#the-order-seven-endpoint) ·
 [Algebraicity routes](#algebraicity-across-the-research-directions)
 
 **Annulus density (Lean).** For any admissible pair with $U<2$,
@@ -42650,8 +42650,8 @@ includes eight and twelve. At two strict orbits of all noncentral
 open-union points have closure the full closed union. The centres
 are strict singletons. For eight and twelve at $U<s\le2$, every
 active orbit and every infinite strict orbit has closure $K_s$.
-See [annulus density](proofs/supercritical-annulus-density.md)
-and [the geometric bounds](proofs/supercritical-annulus-bounds.md).
+See [annulus density](../proofs/supercritical-annulus-density.md)
+and [the geometric bounds](../proofs/supercritical-annulus-bounds.md).
 The common annuli allow holes at the centres and work for unequal
 orders. The geometric inequalities at eight and twelve include $U$.
 The infinitude argument needs a smaller radius, leaving active-core
@@ -42683,7 +42683,7 @@ finitely many oriented states. One switch suffices to get a state
 on the $m$ side if needed.
 
 For a joint unit $k$ modulo $L$, use
-[Height.exists_extension](../TDCSG/Supercritical/HeightEmbedding.lean)
+[Height.exists_extension](../../TDCSG/Supercritical/HeightEmbedding.lean)
 to choose an additive complex height $H$ taking roots to their
 $k$th powers. No semilinearity is needed. Define $g_j$ as the larger
 of the two maximum circular gaps, measured in turns, for $k$-images
@@ -42731,7 +42731,7 @@ $7\le m\le n$ and $n\ge36$. Verify the legal-window count, lift,
 finite certificates and two-switch argument in Lean.
 
 **Fixed second turn (Lean).** When one order $n\ge20$ and the other
-$m\ge7$, the [oriented chart argument](proofs/supercritical-height-mixed.md)
+$m\ge7$, the [oriented chart argument](../proofs/supercritical-height-mixed.md)
 gives $U\le1.98$ in both orders. The key input from quasicrystal heights
 is to fix $f/e=\exp(2\pi i\lfloor m/7\rfloor/m)$ and vary only $e$
 through three adjacent choices near a positive $30^\circ$ offset. All
@@ -42768,7 +42768,7 @@ norm and directional inequalities.
 
 **Sharp polygon thresholds (Lean).** For $3\le m\le6$ and $n\ge20$
 put $\beta=\pi/m$ and $R=4\sin\beta$. In either order $U=T=R$ by
-[the polygon argument](proofs/supercritical-height-polygon.md).
+[the polygon argument](../proofs/supercritical-height-polygon.md).
 The triple at target $60^\circ-\beta$ with $f/e=\exp(2i\beta)$ has
 $|\delta|\le57^\circ$ and $33^\circ\le\delta+\beta\le87^\circ$.
 The two squared distances are at most $R^2-0.08|z|$ and the final
@@ -42842,8 +42842,8 @@ with cyclic determinants above $0.005$. Recursive quartering on each
 side of $x=1$ gave $8,5,5$ leaves in floating arithmetic.
 
 **Polynomial upper modulus for the first radius (§§2, 3, 9).**
-The [proof guide](proofs/critical-frame-rate.md) separates the
-[Lean theorem](../TDCSG/CriticalRadius/FrameRate.lean) from the
+The [proof guide](../proofs/critical-frame-rate.md) separates the
+[Lean theorem](../../TDCSG/CriticalRadius/FrameRate.lean) from the
 sharper estimates on paper. For *every* admissible pair, put
 $N=\operatorname{lcm}(m,n)$, $d=\varphi(N)/2\ge2$, choose
 an explicit $B\ge\max(2,F)$ and put
@@ -42855,7 +42855,7 @@ Lean uses a second grid in place of area packing, with the larger
 coefficient $D_{\rm grid}=C(4H_0^2)^{2(d-1)}$. For $L\ge1$ and
 $r\le B$ it proves a bound of $D_{\rm grid}L^{8(d-1)}$ frames
 assuming only finiteness at that seed at $r+3/L$. The
-[equal-order identification](../TDCSG/CriticalRadius/FrameRateExamples.lean)
+[equal-order identification](../../TDCSG/CriticalRadius/FrameRateExamples.lean)
 keeps the same index in the original frame threshold. At a fixed
 seed and closed $0\le r<F$, the number of distinct active affine
 frames is at most $D\delta^{-8(d-1)}$ where
@@ -42881,7 +42881,7 @@ frames of the same slope are exactly the normalized shifts.
 All differences of norm at most $\delta$ between same-slope
 frames generate a group whose rational and real ranks agree and
 are at most two. For equal orders this is
-[finrank_of_small_frameShifts](../TDCSG/CriticalRadius/FrameShiftRank.lean).
+[finrank_of_small_frameShifts](../../TDCSG/CriticalRadius/FrameShiftRank.lean).
 Here is the mixed proof. If the ranks differ, take a real basis
 of at most two shifts and one more shift outside their rational
 span, giving at most three rationally independent shifts with a
@@ -42989,7 +42989,7 @@ cell. Parallel lines through the cell are separated by at least
 $1/(2\rho J)$ whenever both contain frame positions. Thus there
 are at most $(1+2\rho\delta J)(1+\delta/\rho)\le1+6\delta^2J$
 frames. In rank one take the exact rational span of small shifts
-in the [compression theorem](../TDCSG/CriticalRadius/FrameRateCompression.lean).
+in the [compression theorem](../../TDCSG/CriticalRadius/FrameRateCompression.lean).
 One short generator yields spacing $H^{-e}$ by rational scaling
 and integrality. The same count follows. Summing gives coefficient
 $C(1+6(2H_0^2)^e)$ at power $4e$, hence error exponent $1/8$ at
@@ -43041,7 +43041,7 @@ fixed field. This argument by itself needs no convergence rate.
 and let $f(p)$ be the least radius giving an infinite orbit at
 $p$. For admissible mixed or equal orders this exists, is attained
 and is 1-Lipschitz by replay and closedness, with the mixed replay
-in [OverlapReplay](../TDCSG/Supercritical/OverlapReplay.lean).
+in [OverlapReplay](../../TDCSG/Supercritical/OverlapReplay.lean).
 Consider the set
 $$
  E=\{p:\ell(q)\ge\ell(p)\text{ for every }q
@@ -43051,7 +43051,7 @@ This uses each seed's own first overlap radius and *closed* moves.
 The following reduction never requires an infinite orbit search to
 recognize $E$.
 
-The [three-block test](proofs/critical-fixed-lens.md) works for
+The [three-block test](../proofs/critical-fixed-lens.md) works for
 all positive orders. A block is a power of one rotation with exponent
 strictly below its order. Start at $p$ and each double-rim corner
 reached from $p$ in one block. From each start try two more blocks
@@ -43062,13 +43062,13 @@ starts as well. Conjugation reverses each block. A turn on a rim
 continues its cycle, changing rims at a corner starts another listed
 cycle, and an inner turn ending in the overlap can only return to its
 starting point or its conjugate. This traps the whole orbit in a finite
-set. [FixedLensRim](../TDCSG/CriticalRadius/FixedLensRim.lean) proves
+set. [FixedLensRim](../../TDCSG/CriticalRadius/FixedLensRim.lean) proves
 the test and finiteness, including all rim ties.
 
 Every $p\in E$ has $\ell(p)<U$ by attainment and persistence of
 universal overlap infinitude. In particular $E$ is bounded.
 It contains $0$. Put $A=\sup_E\ell$. Then $A\le U$.
-[FixedLens](../TDCSG/CriticalRadius/FixedLens.lean) proves the following
+[FixedLens](../../TDCSG/CriticalRadius/FixedLens.lean) proves the following
 two extrema on both domains.
 The possible failure of $E$ to be closed causes no problem.
 Let $K$ be either $\overline E$ or the entire closed lens at $A$.
@@ -43089,12 +43089,12 @@ orbit at $U$. Conversely at each $1\le r<U$ take a finite orbit
 in the radius-$r$ overlap and minimize $\ell$ on that finite orbit.
 The minimizing seed belongs to $E$ by the same replay, and its
 $f$ exceeds $r$. Pass to the supremum. The union identity is
-already formalized in [OverlapMono](../TDCSG/Supercritical/OverlapMono.lean).
+already formalized in [OverlapMono](../../TDCSG/Supercritical/OverlapMono.lean).
 In particular every admissible pair has a seed in $E$ attaining
 $F$ and $f(p)>\ell(p)$ there. The extremizer for $U$ may lie only
 in the closure.
 
-**Uniform approximation (Lean).** [FixedLensFrames](../TDCSG/CriticalRadius/FixedLensFrames.lean)
+**Uniform approximation (Lean).** [FixedLensFrames](../../TDCSG/CriticalRadius/FixedLensFrames.lean)
 proves simultaneous one-sided errors in $[0,3/L]$ for the minimum,
 maximum and maximum clamped below at two, on both domains, under the
 same frame cutoff $k+2>D L^{8(d-1)}$ with $L\ge1$ and $B\ge\max(2,U)$.
@@ -43111,7 +43111,7 @@ and largest of these results with the mesh and cutoff errors.
 With orders fixed, the field degrees stay bounded and grid samples
 can be chosen with logarithmic bit height (for the lens, use
 radial projection to either disk when feasible, else a corner).
-The [algorithm and error intervals](proofs/critical-frame-rate.md)
+The [algorithm and error intervals](../proofs/critical-frame-rate.md)
 give polynomial time in reciprocal tolerance for *all three*
 extremal infinitude thresholds on paper.
 
@@ -43124,22 +43124,22 @@ Convexity gives $A^2\in H^+$ at a vertex. On $\overline E$ the
 squares of both finite extrema also belong to $H^+$. Refine by
 bisectors of the short support centers, then maximize at vertices
 and minimize by also testing feasible centers and edge projections.
-See [the field argument](proofs/critical-fixed-lens.md).
+See [the field argument](../proofs/critical-fixed-lens.md).
 
 **Field test for both mixed and equal orders (Lean).**
-[OrbitDimensionLens](../TDCSG/CriticalRadius/OrbitDimensionLens.lean)
+[OrbitDimensionLens](../../TDCSG/CriticalRadius/OrbitDimensionLens.lean)
 proves $A^2\in H$ directly, without polygon decomposition. At every
 largest entry point of $\overline E$ three distinct centers with
 conjugate bound seven tie. Otherwise a small translation perpendicular
 to the difference of the only two possible tied centers preserves
 all test comparisons at nearby passing seeds while increasing entry
 above $A$. The maximizer belongs to $H$ as the circumcenter.
-[OrbitDimensionStrict](../TDCSG/CriticalRadius/OrbitDimensionStrict.lean)
+[OrbitDimensionStrict](../../TDCSG/CriticalRadius/OrbitDimensionStrict.lean)
 proves that at an interior seed of the infinite locus, finiteness
 of the strict orbit forces both the seed and the squared radius
 into $H$. Consequently $U^2\notin H$ implies $A<U$ and every
 maximizer with $\ell<U$ has infinite strict orbit. The
-[measure theorem](proofs/critical-orbit-dimension.md) below then
+[measure theorem](../proofs/critical-orbit-dimension.md) below then
 applies without a separate lens hypothesis.
 
 **Perfect set of maximizing seeds (independently checked on paper).**
@@ -43203,7 +43203,7 @@ open restrictions of fixed affine words. Delete the inactive
 letters before taking the open domain. Strict membership equals
 membership in some smaller closed orbit by a finite maximum.
 The constancy result is already available in
-[SeedThreshold](../TDCSG/CriticalRadius/SeedThreshold.lean).
+[SeedThreshold](../../TDCSG/CriticalRadius/SeedThreshold.lean).
 For equal order $n$ the conjugacy argument uses at most
 $8(n-1)+4$ candidate sites, hence more than $n(8(n-1)+4)$
 internal vertices suffice. Lift the minimal compact set $K$ above
@@ -43263,7 +43263,7 @@ translations and their domain endpoints. Do not assume that a
 perfect subset of a line must contain an interval.
 
 **Segments in the line case for $d=2$ (written proof).**
-The [quadratic lattice argument](proofs/critical-orbit-dimension.md#the-line-alternative-written-proof)
+The [quadratic lattice argument](../proofs/critical-orbit-dimension.md#the-line-alternative-written-proof)
 shows that the bounded-gap returns have unbounded conjugate coordinate
 with bounded steps after subtracting a fixed offset on each line.
 Every integer of the real quadratic field in a physical unit interval
@@ -43276,7 +43276,7 @@ The bounded steps matter. Test whether a smaller radius can still
 support infinite motion on these segments.
 
 **A positive Hausdorff measure forced by any infinite disk orbit
-(Lean for §§9, 1, 2).** [OrbitDimension](../TDCSG/CriticalRadius/OrbitDimension.lean)
+(Lean for §§9, 1, 2).** [OrbitDimension](../../TDCSG/CriticalRadius/OrbitDimension.lean)
 gives at least $1/(2N)$ units of Hausdorff measure with exponent
 $1/(d-1)$ inside the **open overlap** in the orbit closure, even
 after deleting any countable family of circles. This holds for
@@ -43286,7 +43286,7 @@ $F$ there is already this much measure of minimizing seeds with
 infinite strict orbit and no reachable rim hits. At $U$, if
 $U^2\notin H$, the same bound holds for local maxima in the closure
 of the strict orbit of each interior maximizer, for every admissible
-pair. See the [proof and exact applications](proofs/critical-orbit-dimension.md).
+pair. See the [proof and exact applications](../proofs/critical-orbit-dimension.md).
 The probability versions below are written arguments.
 
 Write
@@ -43438,7 +43438,7 @@ Do not infer a stationary probability for the smoothed twists.
 **A finite-width crossing criterion for the quadratic line case
 (independently checked on paper, §§1, 2, 9).** Assume $d=2$
 and $U^2\notin H$, and take the line alternative of the
-[dimension guide](proofs/critical-orbit-dimension.md). There are
+[dimension guide](../proofs/critical-orbit-dimension.md). There are
 two potential radius-$U$ tests with centers in $H$ tied on a
 common line with **opposite nonzero derivatives along the line**.
 The tests can come from different vertices or sheets. Simultaneous
@@ -43547,7 +43547,7 @@ horizontal and vertical separations, by expanding the quadratic.
 The component proof below controls the rare gaps simultaneously.
 
 **Exclude the quadratic line alternative by counting components
-(checked on paper, §§9, 1, 2).** See the [proof and Lean scope](proofs/critical-strip-marker.md).
+(checked on paper, §§9, 1, 2).** See the [proof and Lean scope](../proofs/critical-strip-marker.md).
 Suppose $P=H\cap\mathbb R$, $U^2\notin P$, and the minimal lifted
 set lies in finitely many parallel lines. If $d=2$ then $U^2$
 is quadratic over $P$, strictly smaller than its other conjugate.
@@ -43567,8 +43567,8 @@ bijections. Excursions avoiding marked crossings stay in finite
 neighboring gaps. More than $c$ missing outgoing edges force a
 finite component since distinct terminal labels of infinite
 components would require distinct labels at one common earlier
-marker. [Counting](../TDCSG/CriticalRadius/StripMarker.lean) and
-[finite excursions](../TDCSG/CriticalRadius/StripMarkerLift.lean)
+marker. [Counting](../../TDCSG/CriticalRadius/StripMarker.lean) and
+[finite excursions](../../TDCSG/CriticalRadius/StripMarkerLift.lean)
 have Lean proofs.
 
 Decrease the true radius at unchanged offset. Every component
@@ -43583,7 +43583,7 @@ with $Q(h)=U^2$ at the common perpendicular parameter $h$.
 
 If all derivatives have the same sign, move the lines in that
 direction and increase the squared radius by the squared physical
-displacement. The [opposing disks](../TDCSG/CriticalRadius/StripMarkerGap.lean)
+displacement. The [opposing disks](../../TDCSG/CriticalRadius/StripMarkerGap.lean)
 still cannot both pass, and both fail strictly near the shifted
 bisector. Every bounded slab of the perturbed graph embeds in
 a nearby regular base slab, including the source and target tests
@@ -43673,7 +43673,7 @@ For larger $d$, test higher-rank refinements via the transverse
 projection of core visits and the geometry of marker cuts.
 
 **Uniform rank obstruction and varying directions (new, §§9 and 1).**
-[Planar return rank](proofs/critical-planar-rank.md) gives the Lean
+[Planar return rank](../proofs/critical-planar-rank.md) gives the Lean
 rank gap from explicit recurrence, lifted return and relabelling
 hypotheses. The construction of those inputs above remains written.
 One patch on a maximizing sheet already implies $F=U$ via the fixed
@@ -43686,12 +43686,12 @@ table of (step, source label, target label) and choose a single
 realization per table. This applies to every dense finitely generated
 subgroup of rational rank three, even inside a higher-rank group.
 
-At the first minimum for equal orders $n>2$, [varying projections](../TDCSG/CriticalRadius/PlanarRankTubes.lean)
+At the first minimum for equal orders $n>2$, [varying projections](../../TDCSG/CriticalRadius/PlanarRankTubes.lean)
 on arbitrarily long injective switch prefixes approaching $F$ force
 algebraicity with degree at most $2\varphi(n)$ under the compact
 family and joint properness conditions. Minimize the number of
 colors. One color recurs with bounded gaps and compactness selects
-one projection for all its limiting differences. At [seven](../TDCSG/CriticalRadius/PlanarRankSeven.lean)
+one projection for all its limiting differences. At [seven](../../TDCSG/CriticalRadius/PlanarRankSeven.lean)
 use six integer coefficients in the doubled root basis. A bounded
 number of bounded-width tubes around arbitrary affine lines suffices
 for degree at most twelve. Directions, offsets and assignments may
@@ -43705,10 +43705,10 @@ finite certificates, independently replayed).** Here $N$ is
 $5,8,10,12$. Equal orders have the known gaps. For every admissible
 mixed pair, up to swapping sides, the following rows give
 $F<r<U$. They imply empty interior for the minimal set above.
-The [integer guards](../scripts/PlanarRank.lean) reproduce all 1,748
+The [integer guards](../../scripts/critical-radius/PlanarRank.lean) reproduce all 1,748
 cell-prefix checks and the three minimum slacks. Finitely many
 strict prefix tests on closed cells allow one fixed decrease in the
-physical radius with the original square unchanged. The [trap](../TDCSG/CriticalRadius/PlanarRankTrap.lean)
+physical radius with the original square unchanged. The [trap](../../TDCSG/CriticalRadius/PlanarRankTrap.lean)
 at $(3,4)$ gives the strict lower bound on $U$ in Lean. The word
 interpretation and remaining lower bounds are written.
 The seven certificates use the oriented chart with center $c=1$
@@ -43879,7 +43879,7 @@ belong to $\mathbb Q(\zeta_7)$ by taking both coordinate rows
 in the basis $1,\zeta_7$ and using complex conjugation for
 the norm. Hence $F_7^2$ lies in the real cubic and
 $[\mathbb Q(F_7):\mathbb Q]\le6$. This works even with
-several expanding internal directions. The [observed unit](rank-conjecture.md)
+several expanding internal directions. The [observed unit](../computations/rank-conjecture.md)
 at the origin suggests testing $\theta/(1+\theta)^3$,
 $\theta=2\cos(2\pi/7)$, for a scalar displacement rule.
 The orbit of the origin is not known to attain $F_7$.
@@ -43927,7 +43927,7 @@ first critical radius still needs a lower bound or criticality
 proved by another method.
 
 **Prime powers, boundary directions and escaping tubes (§§1, 7, 9).**
-The [switch substitution proof](proofs/critical-switch-substitution.md)
+The [switch substitution proof](../proofs/critical-switch-substitution.md)
 gives the exact unrestricted displacement criterion in Lean at every
 prime power. A scalar $P(\zeta)$ takes a block $s\to t$ to some
 block $u\to v$ iff $P(1)(t-s)=v-u$ modulo the prime, with labels
@@ -43953,13 +43953,13 @@ projections at every sixth level give $(a^i,b^i)$ with $4\le a$,
 $4a\le b$. Lean's `escape_strips` excludes even changing directions
 on $2M+1$ late samples for $M$ strips. The embedding transfer and
 the positive-rate policy argument are written. Other paths remain
-eligible for the degree theorem. Replay [the checks](../scripts/SwitchSubstitution.lean).
+eligible for the degree theorem. Replay [the checks](../../scripts/critical-radius/SwitchSubstitution.lean).
 
 **One common direction on both cycles (§§1, 2, 9, cycle 11).**
 Lean gives $1.621<F_7\le1.6235761558844$ with an infinite orbit
 of zero at the upper endpoint. See the
-[restricted cycle proof](proofs/critical-restricted-cycle.md) and
-[replay](../scripts/RestrictedCycle.lean). In the shifted pair let
+[restricted cycle proof](../proofs/critical-restricted-cycle.md) and
+[replay](../../scripts/critical-radius/RestrictedCycle.lean). In the shifted pair let
 $c=(P-Q)/(\zeta-\zeta^6)$, distinct from the unit above.
 Rotate the first word followed by the reverse of the second by
 $\zeta$. This even bridge takes $q=1/2+c$ to $\zeta^2q$ in
@@ -44098,8 +44098,8 @@ explain well-separated near-contact triangles. Small weights
 near an antipodal degeneration require separate treatment.
 
 **One bit for erased turns and discounted triples (§§1, 2, 9,
-cycle 12).** See the [proof](proofs/critical-reduced-pair.md)
-and [replay](../scripts/ReducedPair.lean). Mark the final edges of
+cycle 12).** See the [proof](../proofs/critical-reduced-pair.md)
+and [replay](../../scripts/critical-radius/ReducedPair.lean). Mark the final edges of
 the bridge prefixes of $7+3i$ copies. Between successive marks take
 the open gap, read in its direction, and retain the central digit
 exactly at turns. This is the complete free reduction. A lap of
@@ -44136,7 +44136,7 @@ Signed by OpenAI GPT-6.3 Astra (`tdcsg_generalist`).
 
 The written implication passes for an admissible order pair at its
 positive first radius, with one compact root and one field stable
-under conjugation. The [triple theorem](proofs/critical-reduced-pair.md)
+under conjugation. The [triple theorem](../proofs/critical-reduced-pair.md)
 supplies the field premise. The gluing, witness selection and
 quantitative estimate here are written arguments.
 
@@ -44175,7 +44175,7 @@ Countability of the field alone gives no finite bound this way.
 
 **Pruning and limits.** For precision $1/j$ take a finite test
 set supporting at least $j+2$ frames. Use
-[`short_support`](../TDCSG/CriticalRadius/ProjectionHeightPaths.lean)
+[`short_support`](../../TDCSG/CriticalRadius/ProjectionHeightPaths.lean)
 at $j+1$, or grow a rooted tree by adding the first exit of a
 path from the current tree each time. Keep its edge tests only.
 This preserves the registration requirement by inclusion. Every
@@ -44223,8 +44223,8 @@ this counting test. Seek such separated triples on every
 surviving large frame tree before claiming an obstruction.
 
 **One limiting support (§§1, 2, 9, cycle 13).**
-[Active triples](proofs/critical-active-triples.md) and
-[checks](../scripts/ActiveTriple.lean). Lean selects a rim triple in
+[Active triples](../proofs/critical-active-triples.md) and
+[checks](../../scripts/critical-radius/ActiveTriple.lean). Lean selects a rim triple in
 every window of an injective active frame ray. At the first radius
 any prescribed window starts give a subsequential support.
 One isometric registration in a compact discounted state fitting
@@ -44289,7 +44289,7 @@ dependency across the four applications. No assertion here about
 extracting an effective inverse on unbounded input classes.
 
 **An integer spin sample decides passage through one (§§4, 6, 7,
-10, Lean).** The [marked spin reading](proofs/holonomy-spin-germ.md)
+10, Lean).** The [marked spin reading](../proofs/holonomy-spin-germ.md)
 starts from the interpolated site law in §7. On every positive
 modulus $N$, the sites are entire with mass one, real on the
 real axis and strictly positive there exactly when
@@ -44307,13 +44307,13 @@ observation and, for known nonzero gain, the centered table.
 
 For every primitive $\chi$ of conductor $N>1$, the thermal table
 is $r_\chi(-1)\chi^{-1}$ with $r_\chi(-1)=N^{-1}\sum_j\chi(j)E(-j)$.
-The [finite cotangent identity](../TDCSG/Continuation/SpinGermCotangent.lean)
+The [finite cotangent identity](../../TDCSG/Continuation/SpinGermCotangent.lean)
 also holds at all nonintegral complex times. Both finite sides
 of §7's lower-ray formula are proved, including its exponential
 series. The Mellin derivation remains written. Next match the
 symmetric cutoffs across residue classes in Lean and control
 both families of partial sums uniformly for integration. Check
-the negative Gauss sign with the [quartic detector](../scripts/SpinGerm.lean).
+the negative Gauss sign with the [quartic detector](../../scripts/continuation/SpinGerm.lean).
 The input remains the chosen interpolation and marked reading.
 
 **From the actual two smooth disks to Dirichlet characters (new
@@ -44534,7 +44534,7 @@ field after clearing denominators. Two irrational widths miss
 all periodic poles.
 
 **A single real disk germ, all conductors by literal monodromy
-(Lean, §§10, 7, 8, 5).** The [thermal cover](proofs/holonomy-thermal-cover.md)
+(Lean, §§10, 7, 8, 5).** The [thermal cover](../proofs/holonomy-thermal-cover.md)
 proves transport on actual paths of inverse elements, synthesis,
 sharp polynomial branch counts and the minimum pure-loop degree.
 The proof guide indexes the negative logistic branches by their pole
@@ -44657,7 +44657,7 @@ units are then odd. A loop may carry the eigenline out of the
 primitive intersection, even though it preserves support in the
 Taylor coefficients. Compare this with the projected operator
 and its singular values. For the role of prime unitaries in the
-fivefold geometry see [prime modes](proofs/physics-primes.md).
+fivefold geometry see [prime modes](../proofs/physics-primes.md).
 The [finite Fourier and Gauss sum background](https://dlmf.nist.gov/27.10)
 and [analytic comparison](https://dlmf.nist.gov/25.15) should have
 self-contained proof routes in the formal library.
@@ -44698,11 +44698,11 @@ $L(-m)=(-1)^m m![u^m]H$ for integers $m\ge0$. In particular
 $\chi(-1)=(-1)^m$ forces a trivial zero. This does not assert
 simplicity. Real-width and monodromy arguments passed independent
 written review after the parity correction.
-[Loop residues and recovery](../TDCSG/Continuation/ThermalCover.lean)
+[Loop residues and recovery](../../TDCSG/Continuation/ThermalCover.lean)
 prove the two complex residue limits in Lean and connect directly
 to the existing periodic continuation. The Mellin integral identity
 and the special-value argument above remain written proofs.
-The [orbit calculation](../TDCSG/Continuation/ThermalCoverOrbit.lean)
+The [orbit calculation](../../TDCSG/Continuation/ThermalCoverOrbit.lean)
 distinguishes the dimension of the span of translates, counting
 nonzero Taylor classes, from the number of branches needed for
 synthesis, counting nonzero Fourier coefficients.
@@ -44742,7 +44742,7 @@ Check this directly by reduction. This gives a geometrically
 distinguished subspace on which to test the trace construction,
 without inserting a preferred individual character. At five these
 are indices $1,3,7,9$. Compare the four-cycle prime permutations
-in §7 and [prime modes](proofs/physics-primes.md).
+in §7 and [prime modes](../proofs/physics-primes.md).
 
 The spin lift and phase reference are genuine extra choices.
 In particular evenizing the two lifts gives
@@ -44805,11 +44805,11 @@ This puts a constraint on extending the spin-odds coordinate of
 the preceding proposal. It does not prohibit a complex structure
 on a germ space with several distinct sheets over a physical point.
 
-For equal orders, [active_word_of_mobile](../TDCSG/Walls/Orbit.lean)
+For equal orders, [active_word_of_mobile](../../TDCSG/Walls/Orbit.lean)
 keeps the affine formula including its slope. The strict inequalities
 give a whole open neighborhood on which that word realizes it.
 The orbit of the first center under unrestricted words is dense
-by [dense_globalWord](../TDCSG/Walls/OrbitDensity.lean). Each such
+by [dense_globalWord](../../TDCSG/Walls/OrbitDensity.lean). Each such
 endpoint can be realized by a translation by precomposing with the
 appropriate power of the first generator. Thus a dense subgroup of
 translations acts holomorphically wherever both endpoints are mobile.
@@ -45025,7 +45025,7 @@ ideal. Thus the center can move to the other exactly when NEITHER
 rotation order is a prime power. The norm of each factor is the
 corresponding cyclotomic value at one raised to the relative field
 degree. In this case all slopes between centers occur. At equal
-orders compare [center_eq_of_isPrimePow](../TDCSG/CriticalRadius/UniqueBoundary.lean).
+orders compare [center_eq_of_isPrimePow](../../TDCSG/CriticalRadius/UniqueBoundary.lean).
 
 **Independent ray choice.** If the input line is the first marking
 $z=c_0+d_0 r$ and the two readout axes are $d_i$ of unit modulus,
@@ -45686,8 +45686,8 @@ same RMS normalization. Changing to a normalization enforcing
 an additional moment is a different measurement.
 
 **A rigidity route at all remaining even orders (written proof
-for §§1, 2, 3, 10).** See the [stronger dimension bound](proofs/walls-chord-grid.md)
-and the [finite check](proofs/walls-chord-grid-finite.md). Given $N$
+for §§1, 2, 3, 10).** See the [stronger dimension bound](../proofs/walls-chord-grid.md)
+and the [finite check](../proofs/walls-chord-grid-finite.md). Given $N$
 distinct planar sites $X$ with mean ordered squared distance
 two, suppose each squared distance lies in the grid
 $d_j=2-2\cos(2\pi j/N)$. Here is an argument for all but a
@@ -46104,7 +46104,7 @@ This test may be easier to formalize than the arithmetic-only
 complete multiplication test, and the hypotheses separate them.
 
 **An explicit accuracy guarantee for the unlabeled grid (new
-proposal, §§1, 2, 3, 9).** The [grid theorem](proofs/walls-chord-grid.md)
+proposal, §§1, 2, 3, 9).** The [grid theorem](../proofs/walls-chord-grid.md)
 also gives a numerical inverse with a severe but explicit cutoff.
 Let $N\ge3$ and let the true sites be centered with RMS radius
 one. Suppose every off-diagonal squared distance is within
@@ -47408,7 +47408,7 @@ five readings gives sufficiency, not minimality.
 2, 3, 4, 7, 8, 10, proposed proof, pending review).** Fix the
 two closed fivefold disks already at their common necklace
 radius and any one seed in their union. By
-[the endpoint theorem](../TDCSG/Supercritical/FiveEndpoint.lean)
+[the endpoint theorem](../../TDCSG/Supercritical/FiveEndpoint.lean)
 its orbit is dense. For any $N\ge4$ and any smooth readings
 of the normalized distance histogram (in particular Gaussian
 samples), at most $d=2N-4$ scalar readings cannot have a
@@ -47615,7 +47615,7 @@ neighborhoods of $Z,W$. Start with representatives scaled
 into an interior ball of the necklace union.
 
 Use the left center as base seed. By
-[closed density at the endpoint](../TDCSG/Supercritical/FiveEndpoint.lean)
+[closed density at the endpoint](../../TDCSG/Supercritical/FiveEndpoint.lean)
 one can approximate each of these constant sites arbitrarily
 well by a word from the base at the necklace radius. Its active
 letters give a plane isometry. Prepend powers of the left
@@ -47838,10 +47838,10 @@ $M-1$, so the derivative cannot vanish at every sampled width.
 Compactness of the closed secants finishes the estimate.
 
 **What a finite disk record determines (cycle 9 synthesis, §§1–10).**
-[Proof and scope](proofs/physics-heat-records.md) ·
-[Lean](../TDCSG/Physics/HeatRecord.lean) ·
-[Replay](../scripts/HeatRecords.lean) ·
-[Plate 17](figures/physics/17-heat-records.svg)
+[Proof and scope](../proofs/physics-heat-records.md) ·
+[Lean](../../TDCSG/Physics/HeatRecord.lean) ·
+[Replay](../../scripts/physics/HeatRecords.lean) ·
+[Plate 17](../figures/physics/17-heat-records.svg)
 
 At fixed count $N$ put $M=\binom{N}{2}$. For normalized lists
 the first $M-1$ positive multiples of any inverse width recover
@@ -47889,7 +47889,7 @@ The natural boundary of the optimized projective capacity in
 ranks, outside the rational germ of a single histogram.
 
 **Five exact readings of a single-cut clock (§§7 and 10, Lean).**
-The [finite inverse](proofs/holonomy-finite-clock.md) applies directly
+The [finite inverse](../proofs/holonomy-finite-clock.md) applies directly
 to the marked matrix resolvent at any five distinct positive real
 exponents. The theorem `interior_readings_iff` allows different
 unknown grids, cuts, contracting bases, offsets and gains. Assume
@@ -48007,7 +48007,7 @@ a general classical continuation proof from the claim that actual
 disk-driven systems realize both determinants.
 
 **Scalar continuation and exact path domain (Lean).** The
-[periodic series proof](proofs/holonomy-periodic-series.md) verifies
+[periodic series proof](../proofs/holonomy-periodic-series.md) verifies
 the analytic step above for every positive period and every complex
 coefficient table. The derivative in the spatial variable shifts the
 argument by one. Two applications of the mean value theorem, first
@@ -48029,7 +48029,7 @@ step. Next certify the finite block trace and compare the truncation
 cost of each base near a zero of the other denominator.
 
 **Finite even returns and the coefficient map (Lean, §§2, 7 and 10).**
-The [resolvent proof](proofs/holonomy-return-resolvent.md) starts with
+The [resolvent proof](../proofs/holonomy-return-resolvent.md) starts with
 the actual side-decorated records of the selected tangent subsystem.
 In the variable $w=(1+iz)/(1-iz)$ put $v=w^2$. A reflected Green
 matrix with entries polynomial in $w$ gives
@@ -48054,7 +48054,7 @@ two different phases of a single cut.
 
 **Finite readings can conceal an entire natural boundary
 (independently checked on paper for §§10, 7 and 2).** Keep the
-[exit kernel](proofs/holonomy-reciprocal-grid.md) at any fixed
+[exit kernel](../proofs/holonomy-reciprocal-grid.md) at any fixed
 scale $L>0$. For every target law, any finite list of positive
 frequencies, any tolerance $\epsilon>0$ and **any** $\alpha\ge0$,
 there are two starting laws with these properties.
@@ -48219,7 +48219,7 @@ hence on the tail. Thus agreement of any finite jet alongside
 the readings still does not certify continuation. Exact infinite
 jets or a model restriction remain essential.
 
-**[Lean proof of the dyadic obstruction](proofs/holonomy-natural-boundary.md).**
+**[Lean proof of the dyadic obstruction](../proofs/holonomy-natural-boundary.md).**
 The normalized countable law has positive masses summing to one.
 Its endpoint moment has continuous extensions of every derivative
 and no meromorphic extension anywhere on the line. After $k$ terms
@@ -48242,7 +48242,7 @@ remainder uniformly as $d$ decreases to zero.
 
 **Finite positive replacement on the same dyadic cuts (written
 proposal for §§2, 7 and 10).** Fix the normalized law in
-[NaturalBoundary](../TDCSG/Continuation/NaturalBoundary.lean).
+[NaturalBoundary](../../TDCSG/Continuation/NaturalBoundary.lean).
 One can prescribe finitely many readings *at the obstruction law
 itself*, including boundary derivatives at arbitrary phases, and
 preserve every mass of a prescribed finite initial segment. There
@@ -48286,7 +48286,7 @@ their reflections, counting the midpoint only once. The least
 number of exact distinct positive raw kernel samples that certify
 entire continuation at this law, against arbitrary laws with the
 same known scale, is exactly $m$. For the four primitive completed
-quadratic examples in [the exit guide](proofs/holonomy-exit-walk.md)
+quadratic examples in [the exit guide](../proofs/holonomy-exit-walk.md)
 at $M=2,4,10,12$ this is respectively $1,2,4,4$. The three occupied
 cuts at $M=6$ require three. In particular, for the quarter cut
 even one exact positive reading can come from a germ with **any**
@@ -48294,7 +48294,7 @@ prescribed natural line $\Re s=\alpha\ge0$, and any two distinct
 positive readings force the whole completed function.
 
 For $s<m$ queries apply the supporting hyperplane argument of the
-[reciprocal grid guide](proofs/holonomy-reciprocal-grid.md#why-adaptation-cannot-shorten-the-test).
+[reciprocal grid guide](../proofs/holonomy-reciprocal-grid.md#why-adaptation-cannot-shorten-the-test).
 In fact a nonzero supporting function has at most $2s$ real zeros
 counting multiplicity by Rolle applied to $2s+1$ exponentials.
 It must vanish to order at least two at every reflected node. Thus
@@ -48666,7 +48666,7 @@ raw readings but let the competing scale vary. At a midpoint target
 two readings suffice to certify entire continuation and recover
 the transform. At any other single folded cut the minimum is three.
 Use $p,2p,3p$ or just the first two for the midpoint. The earlier
-[two-reading inverse](proofs/holonomy-finite-clock.md) assumes a
+[two-reading inverse](../proofs/holonomy-finite-clock.md) assumes a
 single cut on both sides.
 
 Write $C=\cosh(Lp)$ and $x=\cosh((1-2t)Lp)$ for the target.
@@ -48787,11 +48787,11 @@ Ask which other rules can share this growth and whether the
 relative spin parity forces the rank loss on a marker.
 
 **Reformulate analytic continuation as algebraic continuation.**
-The [path isomorphism](holonomy.md) preserves polynomial identities
+The [path isomorphism](../holonomy.md) preserves polynomial identities
 on the liftable subalgebra. Its domain is defined by analytic lifts.
-The [polynomial criterion](../TDCSG/Continuation/Polynomial.lean)
+The [polynomial criterion](../../TDCSG/Continuation/Polynomial.lean)
 eliminates the lift but asks for infinitely many approximation tests.
-The [residue criterion](proofs/holonomy-residue.md) recovers the whole
+The [residue criterion](../proofs/holonomy-residue.md) recovers the whole
 graph through the fibres of one coordinate per chart, with no polynomial
 approximation. Keep input motions, transformations of the value and
 continuation of a branch separate.
@@ -48819,25 +48819,25 @@ of functions analytic on a neighbourhood of a closed disk inside a
 representative's domain. The divided difference extends at the centre.
 The exceptional scalars are exactly the values on the closed disk by
 evaluation and inversion. Thus the coordinate recovers the closed disk
-itself. [Local proof](../TDCSG/Continuation/ResidueChart.lean)
+itself. [Local proof](../../TDCSG/Continuation/ResidueChart.lean)
 
-[Scalar agreement](../TDCSG/Continuation/Residue.lean) on disk
+[Scalar agreement](../../TDCSG/Continuation/Residue.lean) on disk
 intersections for simultaneous patches characterizes lifts, with a finite
 open time cover, disk containment and prescribed endpoint germs. The
-[jet version](../TDCSG/Continuation/ResidueJets.lean) uses a single point
+[jet version](../../TDCSG/Continuation/ResidueJets.lean) uses a single point
 $c$ per required overlap. For every $k$, require a common polynomial
 modulo $(Z-c)^k$ in the two rings. Test the prescribed Taylor jets at
 the ends, assuming analytic endpoint representatives. No analytic
 hypotheses on interior chart data enter either test. No finite algorithm
 or polynomial equation over $\mathbb C(z)$ is implied. A [square-root
-loop](../TDCSG/Continuation/ResidueExamples.lean) changes sign on revisiting
+loop](../../TDCSG/Continuation/ResidueExamples.lean) changes sign on revisiting
 one. A reciprocal cannot pass through zero.
 
-**Truncation and intrinsic geometry.** In [every chart](../TDCSG/Continuation/ResidueHolonomy.lean),
+**Truncation and intrinsic geometry.** In [every chart](../../TDCSG/Continuation/ResidueHolonomy.lean),
 $0,(Z-c)^k$ agree modulo the $k$th power but have different germs. For
 a germ integral over the fixed algebra of a loop family, some finite
 depth separates its returning germs in arbitrary charts. A [written
-bound](proofs/holonomy-residue.md#a-sharp-discriminant-bound-written-argument)
+bound](../proofs/holonomy-residue.md#a-sharp-discriminant-bound-written-argument)
 is one plus half the vanishing order of the discriminant of the orbit
 polynomial, by summing the pairwise orders. The two returns of
 $(z-1)^n\sqrt z$ based at one attain it at depth $n+1$. Test how to
@@ -48854,12 +48854,12 @@ The coordinate spectrum is unchanged. A comparison of chart algebras
 must address this ambiguity, which survives exact interior readout.
 
 **One algebra and two actual disks for every path (Lean).**
-The [word atlas theorem](proofs/holonomy-word-atlas.md) characterizes
+The [word atlas theorem](../proofs/holonomy-word-atlas.md) characterizes
 the whole graph of analytic continuation, including its domain.
-Fix a [closed unit disk algebra](../TDCSG/Continuation/ResidueChart.lean)
+Fix a [closed unit disk algebra](../../TDCSG/Continuation/ResidueChart.lean)
 of functions extending analytically across the disk, before choosing the
 path. Fix the two tenfold generators at $-1,1$ and strict radius $2$.
-By [dense translations](../TDCSG/Walls/PhaseSeparationTen.lean), words
+By [dense translations](../../TDCSG/Walls/PhaseSeparationTen.lean), words
 valid from zero at $7/4$ have translation endpoints dense throughout
 $B(0,1/2)$. Indeed the overlap threshold is below $1.7$, and that ball
 lies in the overlap. Every such translation $W_i(u)=u+c_i$ acts on
@@ -48882,10 +48882,10 @@ $$
 throughout the common lens, with the full prescribed endpoint germs.
 In physical local coordinates $u=\delta v$ this change is the actual
 strict word $W_j^{-1}W_i$ throughout that lens. The
-[physical permutations](../TDCSG/Continuation/WordAtlasBasic.lean)
+[physical permutations](../../TDCSG/Continuation/WordAtlasBasic.lean)
 telescope to the identity on any closed chain of frames. Each step
 has a strict guarantee on its own lens. If the endpoint germs differ,
-the closing lens fails agreement. A [square-root loop](../TDCSG/Continuation/WordAtlasExamples.lean)
+the closing lens fails agreement. A [square-root loop](../../TDCSG/Continuation/WordAtlasExamples.lean)
 shows this both for opposite signs at one and after multiplication
 by $z-1$, when both scalar readings vanish. The chain records
 connected overlaps and need not be chronological. The residual
@@ -49028,7 +49028,7 @@ an integer $N$ into $B(0,1/2)$. Take
 $t=2(\omega+\omega^{-1}-1)^j$, which tends to zero through positive
 elements of $2\mathbb Z[\omega]$. Every lattice centre is in the
 same module and lies inside $B(0,3/4)$ when $t\le1/16$.
-Use [tenfold frames](../TDCSG/Supercritical/GoldenFrame.lean)
+Use [tenfold frames](../../TDCSG/Supercritical/GoldenFrame.lean)
 at $7/4$ and the closed-lens word change at $15/8$. Distinguish the
 physical motions from the restriction $S$, which shrinks coordinates.
 Check whether the ring and these endomorphisms can also be specified
@@ -49224,14 +49224,14 @@ cannot establish that hypothesis. Check the following transfers.
     arbitrary infinite cycle product.
 
 **Finite loop obstruction to a differential equation (Lean).**
-The [jet test](proofs/holonomy-jet-obstruction.md) differentiates
+The [jet test](../proofs/holonomy-jet-obstruction.md) differentiates
 actual lifts and transports a polynomial differential relation along
 each witnessing loop. For $n$ jet coordinates and total degree $d$,
 take $d$ spanning blocks of jumps on a punctured neighbourhood.
 Realize one or no jump per block simultaneously. The polynomial must
 vanish coefficientwise. At most $(n+1)^d$ terminals suffice, and a
 nonzero minor selects $\binom{n+d}d$ identities in the written
-argument. The [square-root test](../TDCSG/Continuation/JetObstructionExamples.lean)
+argument. The [square-root test](../../TDCSG/Continuation/JetObstructionExamples.lean)
 works even when both values coincide at the marked point.
 
 **Joint detuned sums (written extension of §8).** At fixed nonintegral
@@ -49241,7 +49241,7 @@ disjoint pairs supply independent jumps. At nonzero integral $p$ and
 even period, any $r-1$ classes are independent by swapping fresh
 pairs with an omitted class. The signed total with weights $(-1)^{pj}$
 is D-finite, giving exactly $r-1$ independent sums. Take finite parts
-before multiplying by the fixed signs. The [proof and limits](proofs/holonomy-jet-obstruction.md#joint-obstruction-for-periodic-weights)
+before multiplying by the fixed signs. The [proof and limits](../proofs/holonomy-jet-obstruction.md#joint-obstruction-for-periodic-weights)
 distinguish dependence on detuning from recovery of weights at tangency.
 Next test whether the Wronskian minors can be certified at an explicit
 nearby parameter using the high-sheet expansion. The generic argument
@@ -49277,9 +49277,9 @@ where factoring the difference of two evaluations should suffice
 without choosing a derivation.
 
 **One-loop branch rigidity (Lean, directions 3, 4, 5 and 10).**
-[Proof guide](proofs/holonomy-branch-detector.md) ·
-[Theorem](../TDCSG/Continuation/BranchDetector.lean) ·
-[Square-root tests](../TDCSG/Continuation/BranchDetectorExamples.lean).
+[Proof guide](../proofs/holonomy-branch-detector.md) ·
+[Theorem](../../TDCSG/Continuation/BranchDetector.lean) ·
+[Square-root tests](../../TDCSG/Continuation/BranchDetectorExamples.lean).
 For a nonzero finite-dimensional vector germ continued along a single
 loop, constant Hermitian ray fidelity on a neighbourhood forces $c=1$
 and pointwise agreement of rays. A zero at the base is allowed in
@@ -49667,7 +49667,7 @@ verified charts and do not by themselves establish existence.
 
 **One rational point distinguishes all character rows (§§3, 7, 10,
 cycle 11, Lean).** The finite-block idea from §7 gives
-[`RationalRow.series_eq_iff`](proofs/holonomy-rational-row.md).
+[`RationalRow.series_eq_iff`](../proofs/holonomy-rational-row.md).
 At each rational $0<t<1$ the ordinary series agree exactly for the
 same coefficient sequence, including principal characters and
 different positive moduli. The thermal kernel gives the same test.
@@ -49675,7 +49675,7 @@ For a reduced denominator above two this works for arbitrary
 periodic rows of roots of unity and zeros. At a half, equal parities
 reflect a final difference of modulus two to the first difference,
 which would have smaller modulus. Opposite parities force the
-[sharp local bound](proofs/holonomy-digit-norm.md) $3/4$ against
+[sharp local bound](../proofs/holonomy-digit-norm.md) $3/4$ against
 a forward tail below $1/2$.
 
 This separates character lines at a fixed level once the regular
@@ -49690,7 +49690,7 @@ the multiple-weight alternatives of §7. A single Dirichlet
 $L$-value is a separate question.
 
 **Sharp positive real samples of periodic Dirichlet data (§§3, 7,
-10, cycle 12).** [Real jets](proofs/holonomy-real-jet.md) gives a
+10, cycle 12).** [Real jets](../proofs/holonomy-real-jet.md) gives a
 written proof for two arbitrary complex tables of periods $N,M$.
 Put $D=N+M-\gcd(N,M)$. Unless the positive coefficients coincide,
 the difference of the two functions $(s-1)L(s)$ has at most $D-1$
@@ -49711,12 +49711,12 @@ of $-(tf)'$ is $\Gamma(s)(s-1)L(s)$ for the difference. A switch
 at $t_0$ is removed by differentiating $t_0^{-s}$ times that
 integral. The zero bound follows with multiplicities.
 
-[Lean](../TDCSG/Continuation/RealJet.lean) checks the independent
+[Lean](../../TDCSG/Continuation/RealJet.lean) checks the independent
 single-centre sign-polynomial proof, all logarithmic moment orders,
 the bridge to actual continued germs, $N$ readings above one and
 at one, and $2N-1$ throughout the open strip. Equal means save a
 reading from $N$, equal final coefficients another. The
-[replay](../scripts/RealJet.lean) includes the exact $4/21$
+[replay](../../scripts/continuation/RealJet.lean) includes the exact $4/21$
 collision at six and the simple derivative test. The crossing
 is in $(2,3)$ by a written estimate and numerically near $2.604654$.
 The nonzero even parity bound sharpens to $h/2-1$ when the support
@@ -49726,16 +49726,16 @@ Next compare conditioning for distributed nodes and one repeated
 node, and formalize the sharper positive-axis argument.
 
 **One real thermal reading (§§7, 10, cycle 13).**
-[Lean](../TDCSG/Continuation/RealThermal.lean) proves the two
+[Lean](../../TDCSG/Continuation/RealThermal.lean) proves the two
 real-trace proposals in §7 for all positive moduli at reduced
 denominator at least three and for two even moduli at one half.
 The conclusion is global conjugation or equality of the full
 rows. The odd gate recovers all odd inputs at every rational
 weight in $(0,1)$ and the full rows for two odd moduli.
 The odd block needs only the products at 9, 15 and 27.
-[Checks](../scripts/RealThermal.lean) include the gated quartic
+[Checks](../../scripts/continuation/RealThermal.lean) include the gated quartic
 value $170/341$. The unrestricted ungated half is outside this
-[formal result](proofs/holonomy-real-thermal.md).
+[formal result](../proofs/holonomy-real-thermal.md).
 
 ### 11. Tiling codes and rotation orders
 
@@ -49769,7 +49769,7 @@ crystallographic divide. It would leave long-range frequency and
 transport costs open.
 
 **One-chart realization, 1, 2, 4 and 11.** See the
-[table, support, and exact erasures](proofs/one-chart-code.md).
+[table, support, and exact erasures](../proofs/one-chart-code.md).
 Every repeated triple appears with bounded gaps, even with a change of
 base registered in the same orbit. Each copy uses a distinct internal
 site. Test which row selections and physical translations can be read
@@ -49811,11 +49811,11 @@ graphs have the same threshold for an injective assignment with bounded
 turns per edge. One point requires $r>\sqrt{3+\varphi}$. Two points
 moved by a common word allow equality. Transport alone supplies neither
 tile labels nor a quantum decoder.
-[Order theorem](../TDCSG/CriticalRadius/Nonempty.lean#L211) ·
-[One point](proofs/walls-portal-penrose.md) ·
-[Two points](proofs/walls-paired-penrose.md)
+[Order theorem](../../TDCSG/CriticalRadius/Nonempty.lean#L211) ·
+[One point](../proofs/walls-portal-penrose.md) ·
+[Two points](../proofs/walls-paired-penrose.md)
 
-**Paired tests.** See the [finite bound and six-site example](proofs/support-menu.md).
+**Paired tests.** See the [finite bound and six-site example](../proofs/support-menu.md).
 Use these hypotheses when testing additional families.
 
 1. Let $F\subseteq\{0,1\}^m$ be the allowed binary configurations on a
@@ -49838,14 +49838,14 @@ Use these hypotheses when testing additional families.
 
 **Fivefold specialization.** At fixed $r\ge2\sqrt{4-\sqrt5}$ the
 closed window is the union of two disks. Use fixed internal addresses.
-[The sample theorem](proofs/two-disk-patterns.md) gives $d\le7$ for a
+[The sample theorem](../proofs/two-disk-patterns.md) gives $d\le7$ for a
 single eligible chart per row. Its seed and index may vary. The count
 $1+m+2m(2m-1)$ includes repeated addresses and contact. The sharper
 count $2m(2m-1)+2$ for $m\ge1$ remains a separate test. Recheck the
 hypotheses if radius, orientation, alphabet or registration varies.
-[Window](../TDCSG/Walls/OrbitMeterWindow.lean#L55) ·
-[Chart](../TDCSG/Walls/StarModel.lean#L39) ·
-[Finite decoder](proofs/physics-zoom-decoder.md)
+[Window](../../TDCSG/Walls/OrbitMeterWindow.lean#L55) ·
+[Chart](../../TDCSG/Walls/StarModel.lean#L39) ·
+[Finite decoder](../proofs/physics-zoom-decoder.md)
 
 **Order comparison.** Vary the tiling at fixed action and the action
 at fixed tiling. Start with a Wang system and the Penrose graphs as
@@ -49855,5 +49855,5 @@ and the available disk motions. Test interior and exterior actions
 separately. A finite crop needs a normalizable encoder. A limiting
 frequency alone cannot establish equality of erased density matrices.
 Look for bounded defects, phase leakage and collisions among survivors.
-[Code comparison](review/information.md#what-transfers-from-quasicrystal-codes) ·
-[Monotile questions](review/unfinished.md#can-a-monotile-hide-a-bounded-change)
+[Code comparison](../review/information.md#what-transfers-from-quasicrystal-codes) ·
+[Monotile questions](../review/unfinished.md#can-a-monotile-hide-a-bounded-change)

@@ -7,7 +7,7 @@ import Std
 /-!
 # Exact finite tests for signed orbit determinants
 
-Run with `lake env lean --run scripts/OrbitDeterminants.lean`.
+Run with `lake env lean --run scripts/physics/OrbitDeterminants.lean`.
 All comparisons use integers. The script checks finite examples, including
 the choice of observable. It proves no infinite determinant identity.
 -/

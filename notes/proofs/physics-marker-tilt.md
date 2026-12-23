@@ -53,7 +53,7 @@ markers with $q=0$ and $q=1$, and fair routes with the complex markers
 $(1,0)$ and $(3i/5,4/5)$. For the rotated ray the script gets $q=1/10$.
 The one-mode error is $9(1-\sqrt{41/50})/50$, below the original $9/500$.
 The two-mode isometry gives a further strict gain on that ray.
-[Executable examples](../../scripts/MarkerTilt.lean)
+[Executable examples](../../scripts/physics/MarkerTilt.lean)
 
 Testing the more probable marker gives $L(p_*h^2)$ as an attainable upper
 bound, where $p_*$ is the smaller route probability and $h$ is the absolute
@@ -76,5 +76,5 @@ decoder. [Schumacher](https://arxiv.org/abs/quant-ph/9604023)
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.MarkerTilt
-lake env lean scripts/MarkerTilt.lean
+lake env lean scripts/physics/MarkerTilt.lean
 ~~~

@@ -75,16 +75,16 @@ have area zero. In particular every constant map lies outside the
 sequential closure of the word maps and belongs to their
 closure in the pointwise topology.
 [Area invariance](../../TDCSG/Smoothing/Invariant.lean),
-[Sequential obstruction](../../scripts/SigmoidAccess.lean)
+[Sequential obstruction](../../scripts/smoothing/SigmoidAccess.lean)
 
 ## Replay
 
 Run `lake build TDCSG.Smoothing.SigmoidAccess TDCSG` and
-`lake env lean scripts/SigmoidAccess.lean`. The script imports `TDCSG`
+`lake env lean scripts/smoothing/SigmoidAccess.lean`. The script imports `TDCSG`
 and checks the eight-reading theorem at a primitive order-thirteen
 phase with rational multiplier $3/7$ and width $-\sqrt2$. It tests one
 word steering $(0,1,2)$ near $(10,-10,10i)$, the diagonal obstruction
 for repeated seeds, the constant reading at zero width, and the
 sequential obstruction. The axiom checks report only `propext`,
 `Classical.choice`, and `Quot.sound`.
-[Downstream checks](../../scripts/SigmoidAccess.lean)
+[Downstream checks](../../scripts/smoothing/SigmoidAccess.lean)

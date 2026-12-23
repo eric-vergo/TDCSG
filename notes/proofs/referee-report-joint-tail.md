@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **The [two-cut bounds](physics-joint-tail.md) pass.** I inspected the proofs,
 rebuilt all eight modules and tested fresh examples through `TDCSG.Physics`
-before reading the article. The [script](../../scripts/JointTail.lean) and
+before reading the article. The [script](../../scripts/physics/JointTail.lean) and
 the additional axiom checks reported only `propext`, `Classical.choice` and
 `Quot.sound`.
 
@@ -102,5 +102,5 @@ strictly above $2/3$. Its exact value remains open.
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Physics
 lake env sh -ec 'for f in TDCSG/Physics/JointTail*.lean; do lean "$f"; done'
-lake env lean scripts/JointTail.lean
+lake env lean scripts/physics/JointTail.lean
 ```

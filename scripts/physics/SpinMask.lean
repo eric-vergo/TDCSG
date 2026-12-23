@@ -8,7 +8,7 @@ import TDCSG.Physics.SpinMaskCompiler
 /-!
 # Numerical replay of the actual signed disk words
 
-Run `lake env lean --run scripts/SpinMask.lean`. The floating-point evaluator tests the
+Run `lake env lean --run scripts/physics/SpinMask.lean`. The floating-point evaluator tests the
 actual centres and disk memberships at every intermediate signed step. It rejects all
 rim tests in these strict examples and separately checks the finite permutation image.
 -/

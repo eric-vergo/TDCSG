@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.Sturmian
 /-!
 # Downstream checks for raw Sturmian turns
 
-Run `lake env lean scripts/Sturmian.lean`.
+Run `lake env lean scripts/critical-radius/Sturmian.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.Supercritical

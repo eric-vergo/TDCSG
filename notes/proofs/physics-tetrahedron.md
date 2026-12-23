@@ -11,8 +11,8 @@ mixture of all three randomizations, with a smaller gap.
 
 [Finite group theorem](../../TDCSG/Physics/Tetrahedron.lean) ·
 [Signed disk words](../../TDCSG/Physics/TetrahedronDisk.lean) ·
-[Replay](../../scripts/Tetrahedron.lean) ·
-[Plate generator](../../scripts/TetrahedronPlate.lean)
+[Replay](../../scripts/physics/Tetrahedron.lean) ·
+[Plate generator](../../scripts/plates/TetrahedronPlate.lean)
 
 ![Cyclic and Klein four tables, with the opposing pairs of edges in a tetrahedron.](../figures/physics/20-tetrahedron.svg)
 
@@ -246,6 +246,6 @@ edge tie, as do 723 of the complete colourings.
 
 ```sh
 lake build TDCSG.Physics.TetrahedronDisk
-lake env lean --run scripts/Tetrahedron.lean --check
-lake env lean --run scripts/TetrahedronPlate.lean --check
+lake env lean --run scripts/physics/Tetrahedron.lean --check
+lake env lean --run scripts/plates/TetrahedronPlate.lean --check
 ```

@@ -495,7 +495,7 @@ Within (4) that moment determines $\lambda$, so all mixtures occur.
 [The paired plate](../figures/physics/16-random-twist.svg) plots every
 29th point of one 39,611-letter path and compares the two passage
 experiments to the exponential survival at one clock unit.
-[The Lean script](../../scripts/RandomExtremes.lean) uses the positive
+[The Lean script](../../scripts/smoothing/RandomExtremes.lean) uses the positive
 logistic twists of orders 3 and 4, both with radius parameter $1.5$.
 It compares $(\alpha,\beta)=(1/2,1/2)$ with $(1/2,3/4)$.
 Each system uses the same 256 pseudorandom seeds and fair letter
@@ -572,12 +572,12 @@ sampling provide a finite experiment. The almost-sure shape and
 the occupation cluster set use the arguments above.
 
 The canonical replay is
-`lake env lean --run scripts/RandomExtremes.lean --check`.
+`lake env lean --run scripts/smoothing/RandomExtremes.lean --check`.
 For faster native replay use a scratch directory under `.lake`:
 
 ```sh
 mkdir -p .lake/random-extremes
-lake env lean -c .lake/random-extremes/Main.c scripts/RandomExtremes.lean
+lake env lean -c .lake/random-extremes/Main.c scripts/smoothing/RandomExtremes.lean
 lake env leanc -O3 -ffp-contract=off -fno-builtin-sin -fno-builtin-cos \
   -o .lake/random-extremes/run .lake/random-extremes/Main.c
 .lake/random-extremes/run --check

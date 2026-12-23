@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.ActiveTripleItinerary
 /-!
 # Downstream checks for supporting triples
 
-Run `lake env lean scripts/ActiveTriple.lean`.
+Run `lake env lean scripts/critical-radius/ActiveTriple.lean`.
 -/
 
 open Complex Metric Set TDCSG TDCSG.CriticalRadius TDCSG.Supercritical

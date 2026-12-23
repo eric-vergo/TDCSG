@@ -74,7 +74,7 @@ substitution on each raw basis vector. For the mixed list I expressed
 the anchor in the resulting raw coordinates and solved for the discarded
 full-width reading. The cubic column, quintic entries, both sharp
 norms and the one-coordinate control agreed throughout.
-`lake env lean --run scripts/SquareGate.lean` independently reproduced
+`lake env lean --run scripts/physics/SquareGate.lean` independently reproduced
 the third-period inverse norms rounded after multiplication by $10^9$.
 
 | Bins | First period | Mixed periods | Third period times $10^9$ |
@@ -229,7 +229,7 @@ GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 \
   lake build TDCSG TDCSG.Walls.SpinSelectorExamples
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake test
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 \
-  lake env lean --run scripts/SquareGate.lean
+  lake env lean --run scripts/physics/SquareGate.lean
 ```
 
 The aggregate build passed 10,408 jobs with the existing twenty

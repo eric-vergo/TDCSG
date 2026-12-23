@@ -8,7 +8,7 @@ test of the second disk separates them **at every common radius above
 one**, including two. The datum is a probability under repeated
 preparations. One draw need not distinguish the laws.
 
-The [joint Lean check](../../scripts/SpinMeasurement.lean) uses only
+The [joint Lean check](../../scripts/continuation/SpinMeasurement.lean) uses only
 `import TDCSG`. It identifies the [cotangent weights](walls-marked-mean.md)
 with the [entire interpolation](holonomy-spin-germ.md) at nonintegral real
 times, locates the [pentagon law](physics-blind-spectrum.md) in that
@@ -91,7 +91,7 @@ and zero rows in [the formal criterion](../../TDCSG/Physics/BlindSpectrumMatrix.
 In the physical application take nonnegative mode masses. Independently
 I used traces of powers and Newton's recurrence on $10DH$ for all
 four unit multipliers. The three arrays in the
-[script](../../scripts/BlindSpectrum.lean) gave its listed coefficients.
+[script](../../scripts/physics/BlindSpectrum.lean) gave its listed coefficients.
 For $D=\operatorname{diag}(2,0,7,0,0)$ I obtained
 $x^5-90x^4+1386x^3$, and the all-zero control gave $x^5$.
 
@@ -204,7 +204,7 @@ difference has coefficient of magnitude at most one. The derivative
 bound $4\pi N$ permits drift at most $\pi/(4N)$, giving the
 probability bound $\epsilon/(8N^4)$.
 
-The [experiment](../../scripts/MarkedMean.lean) checks full
+The [experiment](../../scripts/walls/MarkedMean.lean) checks full
 probabilities and computes the ratio to that bound from reduced
 sums. This avoids cancellation when subtracting close probabilities
 near a half. For an independent check use 60-digit decimal arithmetic,
@@ -251,10 +251,10 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/SpinGerm.lean
-caffeinate -i lake env lean scripts/BlindSpectrum.lean
-caffeinate -i lake env lean --run scripts/MarkedMean.lean
-caffeinate -i lake env lean scripts/SpinMeasurement.lean
+caffeinate -i lake env lean scripts/continuation/SpinGerm.lean
+caffeinate -i lake env lean scripts/physics/BlindSpectrum.lean
+caffeinate -i lake env lean --run scripts/walls/MarkedMean.lean
+caffeinate -i lake env lean scripts/continuation/SpinMeasurement.lean
 ~~~
 
 All 23 example modules built with the library in 10,998 jobs.

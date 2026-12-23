@@ -60,7 +60,7 @@ the difference of their word distributions. This proves `leakage`.
 Prepare $(|0\rangle u+|1\rangle v)/\sqrt2$ using a reference qubit
 and the chosen logical pair. Encode, erase, decode and project the
 reference and logical output onto the original state. Decoder failure
-also fails the test. The [downstream checks](../../scripts/FactorQuantitative.lean)
+also fails the test. The [downstream checks](../../scripts/tiling/FactorQuantitative.lean)
 prove normalization in `bell_unit` and expand the projection in
 `bell_test`, summing squared amplitudes over the lost bit and the
 discarded decoder label.
@@ -82,7 +82,7 @@ The orthonormal pair can matter for the observed bit. The Bell failure
 probability is independent of the chosen basis in the logical plane.
 For the same site and every decoder, the lower bound holds even for
 the original pair of columns. See the independent
-[`basis_independent` and `fixed_test` proofs](../../scripts/GeometryCostReview.lean).
+[`basis_independent` and `fixed_test` proofs](../../scripts/reviews/GeometryCostReview.lean).
 
 ## Checks and scope
 
@@ -106,7 +106,7 @@ largest bit gap over codes and compare their actual Bell test errors.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/FactorQuantitative.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/tiling/FactorQuantitative.lean
 ```
 
 The script imports the public module and prints the axiom dependencies.

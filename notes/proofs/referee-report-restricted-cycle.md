@@ -199,7 +199,7 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/RestrictedCycle.lean
+caffeinate -i lake env lean --run scripts/critical-radius/RestrictedCycle.lean
 ~~~
 
 The library and all 23 example modules built in 11,408 jobs.
@@ -207,7 +207,7 @@ The 20 unused-tactic warnings were in the existing critical-radius
 proofs at eight and twelve. I also elaborated each of the four new
 modules directly. All 4,654 self-tests passed. The engine checked
 16 animations with zero errors and no labels closer than three pixels.
-The [replay script](../../scripts/RestrictedCycle.lean) passed.
+The [replay script](../../scripts/critical-radius/RestrictedCycle.lean) passed.
 I checked the internal links and anchors, parsed all eleven role
 files and compared the portable goal byte for byte.
 

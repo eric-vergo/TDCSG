@@ -9,7 +9,7 @@ import Mathlib.Tactic.NormNum.Irrational
 /-!
 # Resonant turns and fixed logistic seeds
 
-Run `lake env lean scripts/TupleTorus.lean`.
+Run `lake env lean scripts/smoothing/TupleTorus.lean`.
 -/
 
 open TDCSG.Smoothing UnitAddTorus Set Metric

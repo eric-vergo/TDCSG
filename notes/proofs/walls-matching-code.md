@@ -17,7 +17,7 @@ monomial unitaries and any single local channel in the unflagged model.
 | Independent words everywhere | Maximum dimension 1 at every length |
 
 [Lean entry point](../../TDCSG/Walls/MatchingCode.lean) ·
-[Exact computations](../../scripts/MatchingCode.lean) ·
+[Exact computations](../../scripts/walls/MatchingCode.lean) ·
 [Square geometry](smoothing-fourier-orbit.md) ·
 [Actual lifted action](smoothing-square-lift.md) ·
 [Independent review](referee-report-fourier-matching.md)
@@ -110,7 +110,7 @@ so a path returning to its site has even exponent. Each generator is
 odd and contributes total exponent four modulo eight, forcing zero
 total for identity permutations. This gives the kernel of size
 $4^5$ and group order $120\cdot4^5$. The
-[exact lift enumeration](../../scripts/FourierOrbit.lean) checks
+[exact lift enumeration](../../scripts/smoothing/FourierOrbit.lean) checks
 both sizes, the kernel congruences and the two composite words.
 
 For $k\le3$, two occupancies $u,v$ have the same diagonal character
@@ -378,7 +378,7 @@ Build the entry point and run the executable checks from the checkout.
 
 ~~~sh
 lake build TDCSG.Walls.MatchingCode
-lake env lean scripts/MatchingCode.lean
+lake env lean scripts/walls/MatchingCode.lean
 ~~~
 
 The script uses rational elimination for the cyclic constraints on

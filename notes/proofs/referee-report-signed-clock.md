@@ -83,7 +83,7 @@ each edge would give a numerical calibration for that wiring.
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Physics.SharedClock TDCSG.Physics.HingeSpin TDCSG.Physics.TorsionSigned TDCSG.Physics
-lake env lean scripts/SharedClock.lean
-lake env lean --run scripts/HingeSpin.lean
-lake env lean scripts/TorsionSigned.lean
+lake env lean scripts/physics/SharedClock.lean
+lake env lean --run scripts/physics/HingeSpin.lean
+lake env lean scripts/physics/TorsionSigned.lean
 ```

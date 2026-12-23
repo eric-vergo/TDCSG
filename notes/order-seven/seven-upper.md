@@ -14,13 +14,13 @@ four polygons specifying where the words can be used. Lean checks the
 finite certificate in the kernel and proves that the explicit physical
 seed is algebraic. This orbit supplies the model for the scaled copy that
 proves $r_c(7)\le 1.6235766<2R$.
-[Lean proof of the infinite orbit](../TDCSG/CriticalRadius/SevenUpper.lean) ·
+[Lean proof of the infinite orbit](../../TDCSG/CriticalRadius/SevenUpper.lean) ·
 [Close-pair proof of the stricter bound](seven-close-pair.md)
 
 ## Normalized walk and chart symmetries
 
 Write $\zeta=\exp(2\pi i/7)$ and $e=2\theta^2-3$. Then $0<e<1$.
-In the [normalized walk](coordinate-barriers.md#normalized-walk),
+In the [normalized walk](../coordinate-barriers.md#normalized-walk),
 each layer is a copy of the closed disk of radius $R$. A switch of index
 $k$ subtracts $\zeta^k$ from a left-layer point or adds $\zeta^k$ to
 a right-layer point. A switch is allowed when its endpoint lies in the

@@ -291,7 +291,7 @@ area. Then there is an injective strict critical ray and an integer
 height $g$ on $\Lambda$ whose displacement along every prefix of $k$
 steps is at least $\eta k$ for some $\eta>0$. In particular the average
 height displacement stays bounded away from zero. Compare the
-[height drift criterion for walks in finitely many cosets](../TDCSG/CriticalRadius/HeightDrift.lean).
+[height drift criterion for walks in finitely many cosets](../../TDCSG/CriticalRadius/HeightDrift.lean).
 
 Choose $g$ to complete the list to a basis on $H$. This is possible
 since restrictions of integral coordinate forms of $\Lambda$ span

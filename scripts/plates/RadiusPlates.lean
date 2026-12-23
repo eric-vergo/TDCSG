@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Sol
 -/
 import Std
 
-/-! Generate the paired radius plates with `lean --run scripts/RadiusPlates.lean`.
+/-! Generate the paired radius plates with `lean --run scripts/plates/RadiusPlates.lean`.
 The diagrams use floating-point coordinates and run numerical consistency checks.
 The proof notes link to the exact calculations. -/
 

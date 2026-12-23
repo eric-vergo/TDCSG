@@ -135,7 +135,7 @@ determinant and 2,304, 1,728 and 324 first differ at weights 10, 11
 and 14 respectively. These are the classification of the written
 $q=1$ argument and the finite signed-count check.
 
-[Experiment](../../scripts/OrbitDeterminants.lean) · [Exact reproduction](physics-orbit-determinants.md#6-reproduction-and-next-tests)
+[Experiment](../../scripts/physics/OrbitDeterminants.lean) · [Exact reproduction](physics-orbit-determinants.md#6-reproduction-and-next-tests)
 
 ## Analytic bounds and operator scope
 

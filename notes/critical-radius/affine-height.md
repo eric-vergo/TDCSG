@@ -3,14 +3,14 @@
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 Let $K=\overline{\mathbb Q}\cap\mathbb R$ and $R=r_c(n)$ with $n>0$.
-Suppose a [switch walk](../TDCSG/CriticalRadius/SwitchWalk.lean) at $R$
+Suppose a [switch walk](../../TDCSG/CriticalRadius/SwitchWalk.lean) at $R$
 visits infinitely many distinct positions and has only finitely many
 signed heights in a unit direction $V$. If **one height is $AR+B$ with
 $A,B\in K$, then $R$ is algebraic**. This is
-[the affine height theorem](../TDCSG/CriticalRadius/AffineHeight.lean)
+[the affine height theorem](../../TDCSG/CriticalRadius/AffineHeight.lean)
 in Lean.
 
-The [odd-degree theorem in Lean](../TDCSG/CriticalRadius/OddHeight.lean)
+The [odd-degree theorem in Lean](../../TDCSG/CriticalRadius/OddHeight.lean)
 allows any odd degree over the field of rational functions in $R$ with
 coefficients in $K$. Its change of radius also gives an argument from
 the positive width relation. The
@@ -31,14 +31,14 @@ Their difference is a nonzero real multiple of $V$. It is algebraic
 since each switch displacement is algebraic. Its norm is algebraic too,
 so normalizing this difference gives $\pm V$. Thus $V$ is algebraic
 and the heights
-[have algebraic differences](../TDCSG/CriticalRadius/SliceRelation.lean).
+[have algebraic differences](../../TDCSG/CriticalRadius/SliceRelation.lean).
 If one is $AR+B$, every height is $AR+b_i$ with $b_i\in K$.
 
 When $A=0$ apply the
-[algebraic height criterion](../TDCSG/CriticalRadius/HeightField.lean).
+[algebraic height criterion](../../TDCSG/CriticalRadius/HeightField.lean).
 Otherwise change the signs of all heights if necessary to write them as
 $aR+b_i$ with $a>0$. The
-[signed width relation](../TDCSG/CriticalRadius/SliceRelation.lean)
+[signed width relation](../../TDCSG/CriticalRadius/SliceRelation.lean)
 gives finitely many distinct such heights strictly between $-R$ and $R$
 with
 $$
@@ -64,7 +64,7 @@ which every other $Q_i$ is positive.
 In either case the derivative of $Q_m$ at $u$ is $\pm2b_m\ne0$.
 On some open interval beside $u$, just $Q_m$ is negative. If $R$ were
 transcendental we could take $t$ transcendental in that interval.
-The [polynomial radical separator](../TDCSG/ForMathlib/RadicalVelocity.lean)
+The [polynomial radical separator](../../TDCSG/ForMathlib/RadicalVelocity.lean)
 gives a rational-linear map vanishing on $K$ whose value on $w_i$ is
 zero exactly when $Q_i(t)\ge0$. Applied to the relation it leaves
 one nonzero summand, a contradiction. The argument permits $u<0$
@@ -75,14 +75,14 @@ because $t$ is a field parameter, with no geometric radius constraint.
 Let $x$ have infinite orbit at $R$. Suppose it does not admit
 arbitrarily short independent frame shifts. All sufficiently short
 shifts then lie in a single direction $V$. The
-[finite height argument](../TDCSG/Family/SegmentLine.lean)
+[finite height argument](../../TDCSG/Family/SegmentLine.lean)
 applies to the normalized walk starting at a physical disk center $c$.
 Its first height is $\operatorname{Im}((c-x)/V)$, so it suffices that
 $\operatorname{Im}(x/V)$ be affine in $R$ over $K$. In particular this
 holds for $x=Ra+b$ with complex algebraic $a,b$. At a disk boundary
 it suffices that the radial direction $(x-c)/R$ be algebraic.
 
-These [frame consequences](../TDCSG/Family/FrameReturnTube.lean)
+These [frame consequences](../../TDCSG/Family/FrameReturnTube.lean)
 also give a statement for the
 [orbit limits](segment-chains.md#lines-and-tubes)
 $D_R(x)=\bigcap_{s>R}\overline{O_s(x)}$. If $R$ is transcendental
@@ -98,7 +98,7 @@ throughout the closed ball of radius $t-R$ about $y$.
 
 Let $x$ have infinite orbit at $R$ and suppose independent small
 shifts at $x$ fail at some $s\ge R$. The
-[single-closure theorem in Lean](../TDCSG/Family/OddFrameHeight.lean)
+[single-closure theorem in Lean](../../TDCSG/Family/OddFrameHeight.lean)
 states that **$R$ is algebraic** if the closure $\overline{O_s(x)}$
 contains a point $y$ whose two coordinates belong to one common real
 extension $F$ of odd finite degree over $K(R)$. This includes $y=x$,
@@ -121,7 +121,7 @@ $$
 is a real multiple of $V$. Thus, choosing one representative per
 group, the lines $\alpha(x+\mathbb R V)+d$ cover the orbit. Their
 finite union is closed, as in
-[the frame line cover](../TDCSG/Family/FrameReturnTube.lean).
+[the frame line cover](../../TDCSG/Family/FrameReturnTube.lean).
 
 Write $y=\alpha(x+tV)+d$ for some real $t$ on one of these lines.
 Both $\alpha$ and $d$ are algebraic. Taking imaginary parts eliminates
@@ -147,8 +147,8 @@ which also gives the affine frame height criterion directly.
 
 If one height $Y$ has odd degree over $K(R)$, then $R$ is algebraic.
 In particular this holds if $Y\in K(R)$.
-Both statements are formalized in [OddHeight](../TDCSG/CriticalRadius/OddHeight.lean).
-By the [height field theorem](../TDCSG/CriticalRadius/HeightField.lean),
+Both statements are formalized in [OddHeight](../../TDCSG/CriticalRadius/OddHeight.lean).
+By the [height field theorem](../../TDCSG/CriticalRadius/HeightField.lean),
 $Y$ is algebraic over $K(R)$, and all heights differ by elements of
 $K$, so the degree is finite and independent of the chosen height.
 
@@ -184,7 +184,7 @@ The turn by $\zeta^k$ about $c_i$ therefore sends the source evaluation
 to the same point as the turn by $\zeta^k$ about $c_j$ sends the target
 evaluation. Both turns are active, so an infinite component would give
 an infinite physical orbit below $R$. This is the
-[parallel slice construction](../TDCSG/CriticalRadius/ParallelSlices.lean).
+[parallel slice construction](../../TDCSG/CriticalRadius/ParallelSlices.lean).
 
 The graph is locally finite. An infinite component contains an
 injective ray, whose tail avoids the finitely many singleton vertices.
@@ -217,10 +217,10 @@ widths positive, choose $t<\min_i w_i$. The rational-linear map
 $D=\operatorname{Re}\sigma-\mathrm{id}$ annihilates the algebraic shifts
 and has $D(w_i)<0$ for every slice. Extend it to all real numbers by
 linearity on a complementary rational subspace. The
-[inward persistence theorem](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
+[inward persistence theorem](../../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
 gives an infinite component after a positive uniform erosion of the
 windows. Those windows fit in a smaller disk, contradicting criticality.
-[Radical velocities](../TDCSG/ForMathlib/OddRadicalVelocity.lean)
+[Radical velocities](../../TDCSG/ForMathlib/OddRadicalVelocity.lean)
 
 For the written proof with the positive relation, choose
 $t<C/\sum_i n_i$. Since $\sigma$ fixes $C$, taking real parts gives

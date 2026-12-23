@@ -199,7 +199,7 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/Pulse.lean --check
+caffeinate -i lake env lean --run scripts/physics/Pulse.lean --check
 ```
 
 The library and all 23 examples built in 11,282 jobs. The 20 unused

@@ -7,7 +7,7 @@ import TDCSG.Continuation.NaturalBoundary
 /-!
 # Downstream examples for the dyadic natural boundary
 
-Run `lake env lean scripts/NaturalBoundary.lean`.
+Run `lake env lean scripts/continuation/NaturalBoundary.lean`.
 -/
 
 open Filter Set Topology TDCSG.Continuation TDCSG.Continuation.AnalyticPath

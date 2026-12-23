@@ -16,7 +16,7 @@ idle turns. The next bit is locally constant away from its rim.
 `offRims_of_not_isIntegral` excludes every such rim in the zero orbit
 when the squared radius is algebraically nonintegral. Radius $5/2$
 satisfies that hypothesis. The radius-one control in
-[EdgeTranscript.lean](../../scripts/EdgeTranscript.lean) changes the
+[EdgeTranscript.lean](../../scripts/walls/EdgeTranscript.lean) changes the
 first bit with arbitrarily small positive shifts.
 
 `eventually_penrose_edge_transport` fixes the radius and crop, then
@@ -43,7 +43,7 @@ side of an actual placed rhomb and verifies that a nearby unused pair
 shares its nonempty transport word. `probeRule_rejects` checks the
 first-bit rejection branch.
 [Adaptive interface](../../TDCSG/Walls/EdgeTranscriptAdaptive.lean) ·
-[Independent checks](../../scripts/EdgePlateReview.lean)
+[Independent checks](../../scripts/reviews/EdgePlateReview.lean)
 
 ## One-chart plate
 
@@ -57,7 +57,7 @@ $-2P(b)$. `distinct_registered_seeds` verifies different physical
 seeds in the same orbit for the empty row and the middle-class-only
 row at those same addresses. The choice of rows and coherent
 amplitudes is external to the chart.
-[Plate generator](../../scripts/OneChartPlate.lean) ·
+[Plate generator](../../scripts/plates/OneChartPlate.lean) ·
 [Registered shifts](../../TDCSG/Tiling/OneChart.lean)
 
 `TripleCode.recoverable_iff` requires an untouched class and a
@@ -76,9 +76,9 @@ regenerated SVG matches the repository copy byte for byte.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/EdgeTranscript.lean
-caffeinate -i lake env lean scripts/EdgePlateReview.lean
-caffeinate -i lake env lean --run scripts/OneChartPlate.lean --check
+caffeinate -i lake env lean scripts/walls/EdgeTranscript.lean
+caffeinate -i lake env lean scripts/reviews/EdgePlateReview.lean
+caffeinate -i lake env lean --run scripts/plates/OneChartPlate.lean --check
 ```
 
 I also compiled the affected edge and chart modules and the Walls,

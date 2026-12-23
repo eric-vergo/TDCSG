@@ -73,7 +73,7 @@ $-3.750896\cdot10^{-6}$. A separate Cartesian solve gave absolute
 ordinates $0.678196167322$, $0.435529885595$ and $0$ at scaled gaps
 $0.85,1.12,1.5$. The first case misses the outer forward axis and
 the second retains it. The numerical comparison has no certified
-rounding bound. [Deterministic replay](../../scripts/SignedCap.lean)
+rounding bound. [Deterministic replay](../../scripts/smoothing/SignedCap.lean)
 
 ## Switch arithmetic, boundary directions and tubes
 
@@ -170,8 +170,8 @@ caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g') \
   TDCSG.Smoothing.SignedCapCheck
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/SignedCap.lean
-caffeinate -i lake env lean scripts/SwitchSubstitution.lean
+caffeinate -i lake env lean --run scripts/smoothing/SignedCap.lean
+caffeinate -i lake env lean scripts/critical-radius/SwitchSubstitution.lean
 ~~~
 
 The library, 23 example modules and separate signed cap check built
@@ -183,7 +183,7 @@ public declaration and printed its axioms through the
 [main umbrella](../../TDCSG.lean) and separately through the
 [Smoothing umbrella](../../TDCSG/Smoothing.lean) and the three
 SwitchSubstitution entry modules named in
-[the replay script](../../scripts/SwitchSubstitution.lean). The
+[the replay script](../../scripts/critical-radius/SwitchSubstitution.lean). The
 umbrella client also proved the one-point equality case at $R=4$,
 the two allowed odd orientations at order four, and a three-sample
 strip exclusion for $a=4,b=16,B=0$. The source hygiene check covered the

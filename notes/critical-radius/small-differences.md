@@ -24,8 +24,8 @@ The required finiteness condition is that bounding $|h(z)|$, $\|z\|$, and
 $\|w(z)\|$ bounds $z$ to a finite subset of $H$. The prefix construction
 in fact yields a single coset and a height and projection that jointly
 give finiteness on their own.
-[Lean prefix characterization](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
-[Single coset from prefixes](../TDCSG/CriticalRadius/SmallDifferencePrefix.lean)
+[Lean prefix characterization](../../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
+[Single coset from prefixes](../../TDCSG/CriticalRadius/SmallDifferencePrefix.lean)
 
 ## From prefixes to a bounded transverse projection
 
@@ -41,8 +41,8 @@ at radius $r$, since witness indices can be taken arbitrarily large. Each
 finite set of labelled vertices of the limit is contained in the normalized
 set of one full witness, which therefore supplies a finite extension with
 the same bound $C$.
-[Labelled prefix compactness](../TDCSG/CriticalRadius/SwitchPrefix.lean) ·
-[Finite extensions](../TDCSG/CriticalRadius/SmallDifferencePrefix.lean)
+[Labelled prefix compactness](../../TDCSG/CriticalRadius/SwitchPrefix.lean) ·
+[Finite extensions](../../TDCSG/CriticalRadius/SmallDifferencePrefix.lean)
 
 For a nonempty finite witness $T$, Plünnecke–Ruzsa bounds
 $|3T-2T|$ by $(|T-T|/|T|)^5|T|$. The bound on $|T-T|$ and
@@ -56,7 +56,7 @@ $C^5$ points. The finite extension property transfers the same bound to
 each fiber of the four-term differences of the limiting walk. Any finite
 collection of such differences uses finitely many vertices and fits in a
 common extension.
-[Lean difference-fiber bound](../TDCSG/ForMathlib/DifferenceFibers.lean)
+[Lean difference-fiber bound](../../TDCSG/ForMathlib/DifferenceFibers.lean)
 
 In particular, there are finitely many physical differences of two pair
 sums whose height sums differ by at most $3L$. They generate a finitely
@@ -67,8 +67,8 @@ height. Its linear direction is nonzero since the centres have infinite range.
 Project away that direction and take an integer coordinate nonzero on the
 direction as the new height. Bounding both coordinates bounds the full
 integer coordinate vector, giving finiteness.
-[Lean height projection](../TDCSG/CriticalRadius/SmallDifferenceWalk.lean) ·
-[Construction in integer coordinates](../TDCSG/ForMathlib/HeightProjection.lean)
+[Lean height projection](../../TDCSG/CriticalRadius/SmallDifferenceWalk.lean) ·
+[Construction in integer coordinates](../../TDCSG/ForMathlib/HeightProjection.lean)
 
 ## From a bounded transverse cover to prefixes
 
@@ -91,7 +91,7 @@ For a prefix through vertex $m$, injectivity with two disk labels gives
 $m+1\le 2|T|\le 2M|\pi(T)|$. The heights of $T-T$ lie in
 $[-2Lm,2Lm]$, so $|T-T|\le (4Lm+1)M$. These inequalities give a uniform
 constant $C=(4L+1)M(2M)$ at the exact radius.
-[Lean counting converse](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean)
+[Lean counting converse](../../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean)
 
 ## The threshold and its endpoint
 
@@ -102,7 +102,7 @@ implication. Thus `smallDifferenceRadii n = boundedCosetRadii n` at every
 order. At order zero both sets are empty because $a_i-c_i$ is constant
 and three states repeat one of the two labels.
 [Compression proof](transverse-compression.md) ·
-[Lean threshold equivalence](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
+[Lean threshold equivalence](../../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
 
 For orders with an infinite group at some radius, the finite coset cover
 theorem gives a walk with a proper integer height above $r_c(n)$.
@@ -114,7 +114,7 @@ $$
 The infimum is $r_c(n)$. If $r_c(n)$ belongs to the set, bounded transverse
 persistence gives algebraicity. For $n>2$, the degree over $\mathbb Q$ is at
 most twice the degree of the rotation field.
-[Lean threshold and endpoint](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
+[Lean threshold and endpoint](../../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
 [Bounded transverse persistence](strip-persistence.md#bounded-transverse-offsets)
 
 For $n=5,8,10,12$, the chord returns at $r_c(n)$ give an infinite-range walk
@@ -123,7 +123,7 @@ height. The counting converse with zero auxiliary dimension supplies the
 uniform bounds at the endpoint. Thus `smallDifferenceRadii n` equals the set of
 radii with an infinite group, $[r_c(n),\infty)$, for these four orders.
 [Quartic chord and cover construction](coset-threshold.md#attainment-at-quartic-orders) ·
-[Lean endpoint and equality](../TDCSG/CriticalRadius/QuarticReturns.lean)
+[Lean endpoint and equality](../../TDCSG/CriticalRadius/QuarticReturns.lean)
 
 The missing step at unresolved orders is a uniform bound on the height jumps
 and the ratio $|T-T|/|\pi(T)|$ at $r_c(n)$, or at the shrinking enlarged radii.

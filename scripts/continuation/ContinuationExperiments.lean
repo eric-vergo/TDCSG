@@ -8,7 +8,7 @@ import Std.Data.HashMap
 /-!
 # Exact continuation experiments
 
-Run `lake env lean --run scripts/ContinuationExperiments.lean` after building
+Run `lake env lean --run scripts/continuation/ContinuationExperiments.lean` after building
 `TDCSGCompute.Field`. A frame is a scaled endpoint and the exponent of
 the linear part in the common cyclotomic field. These determine the affine
 map since the seed is fixed. A complex scale allows necklace corners to be

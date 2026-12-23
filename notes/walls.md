@@ -906,7 +906,7 @@ fails, some finite pattern of occupied sites occurs just once in the
 source and is absent from every repetitive chart at that radius.
 
 At $r=4$, the seed $5$ in chart zero gives a
-[two-point witness](../scripts/StarModel.lean). An internal pair
+[two-point witness](../scripts/walls/StarModel.lean). An internal pair
 $t,t-5$ occurs precisely at $t=0$. Its endpoints in the physical
 plane have separation ten. The only way to achieve that displacement
 in the disk union is to use the opposite tips $5,-5$. At the same
@@ -928,7 +928,7 @@ cannot occur. Suppose $m(A)>R$. At $m(A)$ each occurrence needs
 a contact, so each chart contains only finitely many occurrences
 and some chart contains at least one. At any $r>m(A)$ a strict
 placement gives bounded gaps in every eligible chart.
-The endpoint matters. At $R$ the [zero-seed test](../scripts/StarInverseReview.lean)
+The endpoint matters. At $R$ the [zero-seed test](../scripts/reviews/StarInverseReview.lean)
 exhibits infinitely many threshold contacts in one chart.
 
 Every exceptional chart has $x,r^2\in\mathbb Q(\zeta)$.
@@ -1021,11 +1021,11 @@ centres shows that its squared minimum is
 But for $q=r^2$ one has $687q-16q^2=116281/16$, a rational
 noninteger. This rules out every pair. At this radius any two
 occupied sites have copies with bounded gaps in every eligible
-chart. [Three sites are necessary and sufficient](../scripts/StarTriangle.lean)
+chart. [Three sites are necessary and sufficient](../scripts/walls/StarTriangle.lean)
 to witness this particular threshold.
 
 The [paired diagrams](proofs/inverse-plates.md) compare the unique
-pair at four with this triangle. Even [all directed displacements](../scripts/StarInverseReview.lean)
+pair at four with this triangle. Even [all directed displacements](../scripts/reviews/StarInverseReview.lean)
 can agree with those of a repetitive chart missing the triangle.
 The [inverse problem](proofs/inverse-synthesis.md) explains what
 survives if we also forget directions.
@@ -1040,7 +1040,7 @@ including at $R$. It need not decide whether the chart is
 repetitive. At the triangle radius every chart has the very same
 distance set, including those missing the exceptional triangle.
 At four, squared distance $25$ distinguishes the chart of the two
-tips from every repetitive chart. [Both tests](../scripts/StarMeter.lean)
+tips from every repetitive chart. [Both tests](../scripts/walls/StarMeter.lean)
 use the full distance set. If we keep only distances whose starting
 sites have bounded gaps, strict inclusion of these sets agrees
 exactly with strict radius order for $r>R$.
@@ -1310,7 +1310,7 @@ already present by depth 151 and 114 remained absent at depth 361.
 The count alone cannot distinguish an unreachable site from a slow
 arrival. One of the missing targets supplies a sharp test of that distinction.
 [Earlier crops](proofs/walls-marker-holdout.md) ·
-[Exact register replay](../scripts/MarkerAnnuli.lean) ·
+[Exact register replay](../scripts/walls/MarkerAnnuli.lean) ·
 [How reversing one route costs a dimension](physics.md#511-can-the-order-of-the-surviving-ports-change-capacity)
 
 ### One opening changes forty sites into an infinite orbit
@@ -1414,7 +1414,7 @@ infinite-orbit radius. Write $T(x)$ for the first radius at which
 the orbit from $x$ is infinite. The pin calculation extends to
 [every starting point](proofs/walls-penrose-transport.md). Fix one
 anchor before choosing the size of the crop. In every infinite
-orbit at $r>F$ [all but finitely many points](../scripts/Resolution.lean)
+orbit at $r>F$ [all but finitely many points](../scripts/continuation/Resolution.lean)
 can serve as that anchor. Each directed side
 gets one word valid wherever **both endpoints** fit in the enlarged
 crop disk. The words can depend on scale and crop size.
@@ -1424,7 +1424,7 @@ crop disk. The words can depend on scale and crop size.
   transport test always fails.
 * A prescribed anchor $a$ works exactly when it belongs to the
   orbit from $x$ and $T(a)<r$. If some unrestricted word takes
-  $x$ to $a$, the [infimum](../scripts/PenroseWindow.lean) is
+  $x$ to $a$, the [infimum](../scripts/walls/PenroseWindow.lean) is
   $\max(T(x),T(a))$. It is attained precisely when $T(a)<T(x)$.
 * At $r=T(x)>F$ every corner in every sufficiently deflated crop
   at a witness anchor has that same first-access price. The
@@ -1437,7 +1437,7 @@ intersection of that disk with its translate by $-c_kd$. For the
 ten directed sides the infimal activation radius tends to
 $T(a)+\rho$ as $k$ grows. At this radius every scale works,
 including at critical centers. No smaller radius works at all
-sufficiently fine scales. [Fixed-disk test](../scripts/LensReview.lean) ·
+sufficiently fine scales. [Fixed-disk test](../scripts/reviews/LensReview.lean) ·
 [Independent checks](proofs/referee-report-lenses.md)
 For **all** differences
 $d\in\mathbb Z[\zeta]$ that price is a **minimum** at every $k$.
@@ -1576,7 +1576,7 @@ It follows that outside a finite list of possible exceptions above
 each cutoff, every infinite orbit is dense in $K_r$. We do not know
 whether the list ever needs to be nonempty. This density statement
 concerns the set of infinite-orbit seeds, which can be smaller than
-the disk union. [Tests and corollaries](../scripts/CrossingsReview.lean)
+the disk union. [Tests and corollaries](../scripts/reviews/CrossingsReview.lean)
 
 ### Reading the radius from one orbit
 
@@ -1604,7 +1604,7 @@ to the sample returns a value between $r-\varepsilon$ and $r$.
 Arbitrarily many points can be shared by orbits at different radii.
 Sample count alone cannot certify the covering error.
 [Proof and sharpness](proofs/walls-orbit-meter.md) ·
-[Endpoint and sampling tests](../scripts/OrbitMeter.lean)
+[Endpoint and sampling tests](../scripts/walls/OrbitMeter.lean)
 
 ### Recovering an orbit from the surviving bits
 
@@ -1620,7 +1620,7 @@ To see why, compare two explanations with radii $r\ge s>F$. Unless
 the explanations give the same chart and physical orbit at the same
 radius, the sites occupied only in the first chart have bounded gaps.
 One of them must survive. The order of the radii matters here.
-[The tests](../scripts/OrbitRow.lean) also check the opposite
+[The tests](../scripts/walls/OrbitRow.lean) also check the opposite
 inclusion for charts of the same seed at different radii.
 
 **How large a surviving disk suffices?** Fix $F<a\le s\le r\le b$.
@@ -1655,7 +1655,7 @@ a word with this particular affine action.
 At $r=4$ and $y=5$ we can replace the comparison by just one
 positive witness in the unerased chart. A pair $t,t-5$ occurs
 in $S_i(x,4)$ exactly when this motion exists at $s>4$.
-The [boundary tests](../scripts/WindowSynthesis.lean) explain both
+The [boundary tests](../scripts/walls/WindowSynthesis.lean) explain both
 radius restrictions. At $s=4$ even aligned charts can predict a
 rotation that fails the strict test. At $r>4$ the pair recurs
 in charts of zero, although no strict word takes zero to five.
@@ -1687,7 +1687,7 @@ checks the crops and every answer used by the decision tree.
 **What if each reading is a sum over many charts?** Assign complex
 coefficients $c_i$ to distinct translated charts $S_i$, with
 $\sum_i |c_i|<\infty$. Even after the same erasure as above, the
-[surviving values](../scripts/ArcRowsReview.lean)
+[surviving values](../scripts/reviews/ArcRowsReview.lean)
 $\sum_i c_i\mathbf 1_{S_i}(u)$ determine every coefficient. This holds
 even when infinitely many rows have the same radius. Surviving labels
 still sample a dense set of physical positions on every translated
@@ -1697,7 +1697,7 @@ isolate a short sum of coefficients at a single radius.
 [Cancellation of the translated sums](../TDCSG/Walls/MaskSpectrum.lean)
 then isolates each coefficient. Under a bound on total mass the
 individual estimates are uniform above any fixed cutoff larger than
-$F$. The [alternating examples](../scripts/MaskSpectrum.lean)
+$F$. The [alternating examples](../scripts/walls/MaskSpectrum.lean)
 show why inversion of the short sums in total variation is a
 stronger requirement. For any bounded crop and finitely many extra
 physical probes there is a pair of distinct radii whose readings agree
@@ -1734,7 +1734,7 @@ points the right side has no minimizing word. Their infinite orbits
 already exist at $F$. The quantity missing its minimum is the cost
 in the displayed formula.
 
-For $T(x)>F$ a [minimizing word](../scripts/CutDescent.lean)
+For $T(x)>F$ a [minimizing word](../scripts/walls/CutDescent.lean)
 can take $x$ arbitrarily close to zero. In fact the
 [finite search](../TDCSG/Walls/CutDescent.lean) gives a single
 finite family $\mathcal F$ of finite, nonempty word lists depending
@@ -3073,7 +3073,7 @@ finite search. The written proof uses an executable Lean computation
 with an independent enumeration. The theorem has no kernel proof here.
 [General argument](proofs/walls-chord-grid.md) ·
 [Finite graphs and character weights](proofs/walls-chord-grid-finite.md) ·
-[Replay](../scripts/ChordGrid.lean) ·
+[Replay](../scripts/critical-radius/ChordGrid.lean) ·
 [Independent review](proofs/referee-report-chord-grid.md)
 
 ### Short tests at five and seven

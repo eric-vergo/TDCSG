@@ -15,7 +15,7 @@ $$
 The binomial theorem gives $U_d v(y)=v(y+d)$. In particular
 $U_{-x}v(y)=v(y-x)$, so a sample of pairs can be expressed using
 the first point of each pair as the origin.
-[Lean translation identity](../TDCSG/CriticalRadius/LagRank.lean)
+[Lean translation identity](../../TDCSG/CriticalRadius/LagRank.lean)
 
 ## Sampling a single orbit
 
@@ -26,9 +26,9 @@ gives an invertible matrix exactly when the orbit contains at least
 $C+1$ points. The orbit of $p$ is infinite exactly when this holds
 for every $C$, with $p$ fixed throughout. This criterion applies to
 all $n,r,p$.
-[Lean orbit criterion](../TDCSG/CriticalRadius/LagRank.lean)
+[Lean orbit criterion](../../TDCSG/CriticalRadius/LagRank.lean)
 
-The [orbit cut tensor](orbit-tensors.md) encodes the generator edges
+The [orbit cut tensor](../orbit-tensors.md) encodes the generator edges
 of a finite window. Its cut rank measures how many independent
 crossing bits the selected edges carry. The monomial vectors give a
 second pointwise construction, with rank detecting the number of
@@ -43,7 +43,7 @@ $t_{s_i+j}-t_{s_i}$. A sample has nonzero determinant exactly when
 its $C+1$ displacements are distinct. All samples at lag $j$ have
 zero determinant exactly when that lag has at most $C$ distinct
 displacements.
-[Lean lag criterion](../TDCSG/CriticalRadius/LagRank.lean)
+[Lean lag criterion](../../TDCSG/CriticalRadius/LagRank.lean)
 
 For a switch walk, use its physical evaluations $y_i=c_i+p-a_i$,
 where $p$ is the phase, $a_i$ are the pulled-back centres, and $c_i$
@@ -53,7 +53,7 @@ to the orbit of $y_0$. For a walk normalized by $a_0=c_0$, this orbit is
 the orbit of $p$. The ranges of $(a_i)$ and $(y_i)$ are finite
 or infinite together. Each can be reconstructed from the other with
 the phase $p$ and the labels $c_i$, which take only two values.
-[Physical evaluations in Lean](../TDCSG/CriticalRadius/LagRank.lean)
+[Physical evaluations in Lean](../../TDCSG/CriticalRadius/LagRank.lean)
 
 The predicate `HasBoundedLagWalk n r` holds exactly when there is
 one infinite-range switch walk and one dimension $C+1$ in which
@@ -73,5 +73,5 @@ would witness `HasBoundedLagWalk n (criticalRadius n)` and force
 algebraicity. To obtain algebraicity by this route, one would need
 to establish the fixed-dimension rank deficiency condition for an
 infinite-range walk at the critical radius.
-[Lean density consequence](../TDCSG/CriticalRadius/LagRank.lean) ·
-[Algebraicity from bounded lag walks](../TDCSG/CriticalRadius/LagWalk.lean)
+[Lean density consequence](../../TDCSG/CriticalRadius/LagRank.lean) ·
+[Algebraicity from bounded lag walks](../../TDCSG/CriticalRadius/LagWalk.lean)

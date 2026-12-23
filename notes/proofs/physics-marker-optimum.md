@@ -70,7 +70,7 @@ $9s/50\le L(q)\le 9q/50$ and $q-s=q^2\le4s^2$. The fixed and one-mode minima
 share the coefficient $9p_0p_1/50$ of $h^2$. The optimum over arbitrary
 isometric encoders remains open.
 
-The [checks](../../scripts/MarkerOptimum.lean) include fair routes with
+The [checks](../../scripts/physics/MarkerOptimum.lean) include fair routes with
 marker inner product $3i/5$ giving minimum $9/500$, a one-dimensional
 register with a phase difference, and a signed code where omitting the
 absolute values gives the wrong joint optimum.
@@ -84,5 +84,5 @@ bound and attaining discrimination test here are proved in Lean.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG.Physics.MarkerOptimum
-caffeinate -i lake env lean scripts/MarkerOptimum.lean
+caffeinate -i lake env lean scripts/physics/MarkerOptimum.lean
 ~~~

@@ -86,7 +86,7 @@ caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake build TDCSG.CriticalRadius.ActiveTripleItinerary
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/FiniteFreedom.lean --check
+caffeinate -i lake env lean --run scripts/physics/FiniteFreedom.lean --check
 ```
 
 The library and 23 example modules built in 11,976 jobs with 20
@@ -102,7 +102,7 @@ words have identical planar actions. The clients also checked
 one-probe planar collisions and two-probe spin collisions with
 one exterior site.
 
-The [script](../../scripts/FiniteFreedom.lean) proved the depth-20
+The [script](../../scripts/physics/FiniteFreedom.lean) proved the depth-20
 block obstruction and the depth-100 three-probe obstruction. An
 independent integer search reproduced all six rows. At budget eight
 and depth 1,000 the bounds require at least 32 plane probes or 31 full

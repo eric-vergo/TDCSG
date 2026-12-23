@@ -55,7 +55,7 @@ The [chain test](holonomy-mahler-chain.md) supplies the normalized
 $q$ with $p=q-q(X^b)$, giving the extension $D_q$. The hypothesis on
 $x$ enters through the [value theorem](holonomy-mahler-value.md).
 At the transcendental input of
-[`transcendental_input`](../../scripts/ScaleChainReview.lean) with $b=2$,
+[`transcendental_input`](../../scripts/reviews/ScaleChainReview.lean) with $b=2$,
 $S_X(x)=1/2$ despite the poles at every index. The summand $X-X^2$
 has every index removable and gives the transcendental value $x$.
 
@@ -68,7 +68,7 @@ dimension of the readings modulo algebraic reals.
 
 ## Sharpness and precision
 
-The [Lean controls](../../scripts/MahlerPoles.lean) give three limits.
+The [Lean controls](../../scripts/continuation/MahlerPoles.lean) give three limits.
 
 - `sharp_blocks` uses $b=2^N$ and $p=\sum_{j<N}X^{2^j}$ for every
   $N>0$. The support has size $N$. Indices $1,\ldots,N-1$ are
@@ -84,7 +84,7 @@ The [Lean controls](../../scripts/MahlerPoles.lean) give three limits.
   For broader conditioning estimates see
   [Batenkov, Demanet, Goldman and Yomdin](https://arxiv.org/abs/1809.00658).
 
-The [sevenfold experiment](../../scripts/WindowScaleSum.lean) uses
+The [sevenfold experiment](../../scripts/continuation/WindowScaleSum.lean) uses
 strict motions at levels $5\cdot7^j$ chosen externally. `seven_readings`
 works at every radius strictly above $1.623576155884372$. The normalized
 distances sum to $S_{X^5}(\lVert c\rVert)$ for the algebraic contraction

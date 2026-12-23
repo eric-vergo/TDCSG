@@ -315,7 +315,7 @@ $33,89,149$ using horizons 39,611 and 36,637. Equality with the
 one-unit survival counts at the middle shift follows from rounding
 the horizon down and retaining the strict maximum convention.
 
-I checked the [script](../../scripts/RandomExtremes.lean) with the
+I checked the [script](../../scripts/smoothing/RandomExtremes.lean) with the
 [native flags](../figures/physics/README.md#reproduce-and-inspect)
 on arm64 macOS. The SVG matched byte for byte. At native size
 $1400\times776$ in `rsvg-convert` the chronology, contour, proof
@@ -372,7 +372,7 @@ in 10,812 jobs. The build replayed 20 unused-tactic warnings in
 `CriticalRadius/Eight.lean` and `CriticalRadius/Twelve.lean`.
 `lake test` passed all 4,654 orbit checks and ran all 16 animations
 with no engine errors and no label gaps below three pixels.
-The [earlier finite-word checks](../../scripts/RandomTwist.lean)
+The [earlier finite-word checks](../../scripts/smoothing/RandomTwist.lean)
 passed. The complete interpreted `--check` matched both the stored
 SVG and the full native standard output.
 

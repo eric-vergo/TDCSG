@@ -82,7 +82,7 @@ contributes the factor 49, giving $49\cdot42\cdot2=4116$.
 
 For $abc\ne0$, two repeated-edge gaps agree exactly when the
 positions belong to the same class or the weights are all equal.
-The [script](../../scripts/FixedEdge.lean) proves `same_gap_iff` using
+The [script](../../scripts/physics/FixedEdge.lean) proves `same_gap_iff` using
 $2(S-P)=(a-b)^2+(b-c)^2+(c-a)^2$. It also checks `positions`,
 `obstruction` and the distinct-state version at zero total.
 
@@ -101,5 +101,5 @@ other sixteen-edge wirings remains a separate question.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.FixedEdge
-lake env lean scripts/FixedEdge.lean
+lake env lean scripts/physics/FixedEdge.lean
 ```

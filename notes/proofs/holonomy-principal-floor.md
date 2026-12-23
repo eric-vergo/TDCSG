@@ -65,7 +65,7 @@ indices gives [`same_parity`](../../TDCSG/Continuation/PrincipalFloorParity.lean
 
 ## Checks and scope
 
-[The examples](../../scripts/PrincipalFloor.lean) put a tie of
+[The examples](../../scripts/continuation/PrincipalFloor.lean) put a tie of
 $58644190679703485491635$ and $2$ strictly between $a$ and $0.758652$.
 The pairs $385,3$ and $143,7$ tie above $19/25$. Levels $2,64$ agree
 at $a$ because they have the same support.
@@ -91,5 +91,5 @@ For the classical theorem including complex arguments see
 ~~~sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Continuation.PrincipalFloor TDCSG.Continuation
-lake env lean scripts/PrincipalFloor.lean
+lake env lean scripts/continuation/PrincipalFloor.lean
 ~~~

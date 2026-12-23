@@ -15,7 +15,7 @@ I inspected the production declarations and proofs, rebuilt `TDCSG`, and
 type-checked these four statements before proving them through
 `import TDCSG`. I then read the author script and proof note, the generalist
 and quasicrystal briefs, and the C28 entries in the research and physics
-indices. [Independent Lean checks](../../scripts/CensoredSweepReview.lean)
+indices. [Independent Lean checks](../../scripts/reviews/CensoredSweepReview.lean)
 
 1. `two_parallel_rows` proves all positive-width banks on two horizontal
    lines by checking the off-line condition directly, including zero
@@ -67,11 +67,11 @@ Both scripts passed with warnings treated as errors. The four independent
 declarations and all twenty declarations checked by the author script
 depend only on `propext`, `Classical.choice` and `Quot.sound`. The library build
 completed with replayed unused-tactic warnings in the existing order-eight
-and order-twelve files. [Author Lean checks](../../scripts/CensoredSweep.lean)
+and order-twelve files. [Author Lean checks](../../scripts/tensor/CensoredSweep.lean)
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-for script in scripts/CensoredSweepReview.lean scripts/CensoredSweep.lean; do
+for script in scripts/reviews/CensoredSweepReview.lean scripts/tensor/CensoredSweep.lean; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
     -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "$script" || exit 1

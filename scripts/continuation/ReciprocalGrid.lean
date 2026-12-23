@@ -8,7 +8,7 @@ import TDCSG.Continuation.ReciprocalGridNoise
 /-!
 # Exact checks for the raw exit test
 
-Run `lake env lean scripts/ReciprocalGrid.lean` after building the two imports.
+Run `lake env lean scripts/continuation/ReciprocalGrid.lean` after building the two imports.
 The collision concerns grid support. The equal-weight grid law itself fails
 the sine test. The six-bin reciprocal law has a different midpoint weight.
 -/

@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
-[Lean entry point](../../TDCSG/Physics/SpinSection.lean) · [Public replay](../../scripts/SpinSection.lean)
+[Lean entry point](../../TDCSG/Physics/SpinSection.lean) · [Public replay](../../scripts/physics/SpinSection.lean)
 
 **A spanning tree suffices.** Suppose the allowed turns include at least
 two full cycles covering the finite register, ordered so each cycle
@@ -112,7 +112,7 @@ exchange square to minus one. These counts are computational.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG.Physics.SpinSection
-caffeinate -i lake env lean --run scripts/SpinSection.lean
+caffeinate -i lake env lean --run scripts/physics/SpinSection.lean
 ```
 
 The replay checks the axioms of 50 public theorems and three applications.

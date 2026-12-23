@@ -6,7 +6,7 @@ The adaptive strip threshold, strict clearance bound, dense-disk converse
 and base-512 stability classification passed independent review. I read
 the Lean proofs, rebuilt `TDCSG` and proved and ran eight downstream
 checks before opening the author notes and scripts.
-[Independent Lean checks](../../scripts/PrecisionReview.lean)
+[Independent Lean checks](../../scripts/reviews/PrecisionReview.lean)
 
 ## Adaptive queries
 
@@ -33,7 +33,7 @@ queries that gave a single child. The reversed lower bound remains a
 finite computation outside Lean. The revised adaptive note and physics
 §3.9 correctly restrict the orbit construction to seeds in the closed
 disk union at the necklace radius.
-[Author script](../../scripts/AdaptiveProfile.lean) ·
+[Author script](../../scripts/tensor/AdaptiveProfile.lean) ·
 [Adaptive note](adaptive-profile.md) · [Physics](../physics.md)
 
 ## Affine clearance
@@ -52,8 +52,8 @@ leaves orbit word cost and minimum endpoint separation open. Physics
 §3.10 and the clearance proof index agree with these hypotheses and
 conclusions. [Upper bound](../../TDCSG/Tensor/Clearance.lean) ·
 [Dense-disk converse](../../TDCSG/Tensor/ClearanceLower.lean) ·
-[Public checks](../../scripts/Clearance.lean) ·
-[Dense-disk checks](../../scripts/ClearanceLower.lean)
+[Public checks](../../scripts/tensor/Clearance.lean) ·
+[Dense-disk checks](../../scripts/tensor/ClearanceLower.lean)
 
 ## Phase stability
 
@@ -70,8 +70,8 @@ below ten readings requiring separate analysis. The revised proof index
 states the window restriction. The continuation role points to the
 formal classification and the tensor and tiling roles distinguish the
 adaptive upper bound and the dense-site converse. [Stability theorems](../../TDCSG/Continuation/PhaseStability.lean) ·
-[Author script](../../scripts/PhaseStability.lean) ·
-[Proof index](../research-agents.md#proof-index)
+[Author script](../../scripts/continuation/PhaseStability.lean) ·
+[Proof index](../planning/research-agents.md#proof-index)
 
 ## Sources and verification
 
@@ -97,6 +97,6 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in PrecisionReview AdaptiveProfile Clearance ClearanceLower PhaseStability; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$script.lean" || exit $?
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$script.lean" || exit $?
 done
 ```

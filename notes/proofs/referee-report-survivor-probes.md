@@ -27,7 +27,7 @@ $0\le\delta\le1/10$. I checked the pattern at $88/1025$ and its
 failure at $43/500$. The four-hit test distinguishes those two drifts
 with one unknown deletion. The phase-zero witness uses
 original deletion index two throughout the smaller interval.
-[Length-42 checks](../../scripts/DriftSurvivors.lean)
+[Length-42 checks](../../scripts/smoothing/DriftSurvivors.lean)
 
 **New Lean result.** The first nominal length at which one deletion
 merges intact drift classes is five. At that length $-1/10$ and zero
@@ -39,7 +39,7 @@ check both directions of inclusion for both clocks. The exact lists
 show that the short intact language at $-1/10$ adds $00011$ and $11000$ to
 the language at zero. Their deletions give $0001,0011,1000,1100$,
 all already attainable at zero.
-[First merger proof](../../scripts/DriftFirstMerge.lean)
+[First merger proof](../../scripts/smoothing/DriftFirstMerge.lean)
 
 ### Exact enumeration beyond the Lean results
 
@@ -115,7 +115,7 @@ and the unused diagonal entries give the attained trace norm
 $1+L$ before division by three. The physical reduction and trace-norm
 interpretation remain written proofs. The unrestricted joint minimum
 remains open.
-[Block checks](../../scripts/QutritBlocks.lean),
+[Block checks](../../scripts/physics/QutritBlocks.lean),
 [perfect-cut proof](physics-qutrit-gap.md#if-one-cut-is-perfect)
 
 ## Scope and replay
@@ -138,9 +138,9 @@ describe the binary flags of the calibrated smooth-circle model.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Smoothing.DriftBandsWords TDCSG.Smoothing.DriftSurvivors \
   TDCSG.Smoothing TDCSG.Physics.QutritGap
-lake env lean --run scripts/DriftSurvivors.lean
-lake env lean scripts/DriftFirstMerge.lean
-lake env lean scripts/QutritBlocks.lean
+lake env lean --run scripts/smoothing/DriftSurvivors.lean
+lake env lean scripts/smoothing/DriftFirstMerge.lean
+lake env lean scripts/physics/QutritBlocks.lean
 ```
 
 The checked declarations, including the length-42 probe and

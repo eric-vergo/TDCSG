@@ -99,7 +99,7 @@ by the A displacement and adding two (`Tower.Placed.slope`).
   This includes the golden slope at $(5,10)$. Attainment is open here.
 * At $(7,7)$ every such field slope works at base zero and arbitrarily
   small scale for every $s>B=1.623576155884372$ (`Tower.seven`).
-  The [checks](../../scripts/DirectedTrap.lean) take the fractional part
+  The [checks](../../scripts/critical-radius/DirectedTrap.lean) take the fractional part
   of $2\cos(2\pi/7)$ at $s=1.623576155884373$ with $\|v\|<10^{-12}$.
   The golden slope fails at all radii. Neither tower placement at $B$
   nor algebraicity at sevenfold onset follows.
@@ -130,5 +130,5 @@ zero walks there.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.CriticalRadius.DirectedTrapTower
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/DirectedTrap.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/critical-radius/DirectedTrap.lean
 ```

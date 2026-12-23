@@ -33,7 +33,7 @@ any single sample from the opposite stride-three class suffices for
 exact recovery. Keeping all twelve samples in one stride-three class
 gives an ambiguity. [Whole-row dichotomy](../../TDCSG/Continuation/SampleDistance.lean) ·
 [Five-survivor theorem](../../TDCSG/Continuation/SampleDistanceCertified.lean) ·
-[Cap-eight examples](../../scripts/SampleDistance.lean)
+[Cap-eight examples](../../scripts/continuation/SampleDistance.lean)
 
 ## Seven agreements in one stride-three class
 
@@ -88,4 +88,4 @@ sample amplitudes would require bounds for the reconstruction maps.
 The public import and named downstream checks build with implicit
 arguments disabled for the downstream file. The checked declarations
 use only `propext`, `Classical.choice` and `Quot.sound`.
-[Downstream tests and axiom replay](../../scripts/SampleDistance.lean)
+[Downstream tests and axiom replay](../../scripts/continuation/SampleDistance.lean)

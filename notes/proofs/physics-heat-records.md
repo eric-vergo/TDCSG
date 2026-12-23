@@ -23,7 +23,7 @@ the oriented triple counts can agree. None of these measurements
 records the order of the visits.
 
 [Lean entry point](../../TDCSG/Physics/HeatRecord.lean) ·
-[Experiment](../../scripts/HeatRecords.lean) ·
+[Experiment](../../scripts/physics/HeatRecords.lean) ·
 [Plate 17](../figures/physics/17-heat-records.svg)
 
 ![A fivefold prefix orbit and two selections of a separate translation walk](../figures/physics/17-heat-records.svg)
@@ -730,7 +730,7 @@ From the project root run
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.HeatRecord
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HeatRecords.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/HeatRecords.lean --check
 ```
 
 Omit `--check` to regenerate the SVG. The script uses independent

@@ -45,7 +45,7 @@ along the candidate segment. A separate infinite-track check used a
 translation pair at order 15 and its exact selected radius for every
 real phase. Order 14 fails even at phase $-2$. The repository replay also
 tests the slope $\alpha/2$ at order ten.
-[Mechanical replay](../../scripts/SturmianRealization.lean)
+[Mechanical replay](../../scripts/critical-radius/SturmianRealization.lean)
 
 The minimum radius over all spellings remains open here. For fixed
 spellings, pull the four families of prefix tests back to disks in
@@ -87,7 +87,7 @@ four-dimensional target gives the positive rank-one lower bound $3/2$.
 The separate repository script checks a physical qubit isometry with
 a coherent, nonuniform product target. It attains $1/2$ at trace one,
 and an abstract rank-two comparison of mass $3/4$ attains $1/4$.
-[Memory replay](../../scripts/MemoryTail.lean)
+[Memory replay](../../scripts/physics/MemoryTail.lean)
 
 The [memory note](physics-memory-tail.md) agrees with these checks.
 I also checked the mechanical realization statements and the nine-row
@@ -127,7 +127,7 @@ contraction.
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.MemoryTailErasure TDCSG.CriticalRadius.SturmianRealizationCost \
   TDCSG.Smoothing.DeletedResonance TDCSG.Walls.DeletedPulseSharp TDCSG
-lake env lean scripts/MemoryTail.lean
-lake env lean scripts/SturmianRealization.lean
-lake env lean scripts/SturmianRealizationTransfer.lean
+lake env lean scripts/physics/MemoryTail.lean
+lake env lean scripts/critical-radius/SturmianRealization.lean
+lake env lean scripts/critical-radius/SturmianRealizationTransfer.lean
 ```

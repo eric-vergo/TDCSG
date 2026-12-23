@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 I compared the [synthesis](opening-synthesis.md), the topic reviews and
-the [research roles](../research-agents.md) with the public Lean artifacts.
+the [research roles](../planning/research-agents.md) with the public Lean artifacts.
 The library change from `bda45f2` through `02dbb07` has
 [280 newly public theorems](opening-synthesis-roots.txt) from 52 declaring
 modules. This includes `Twelfth.cast_sign` and `Twelfth.prefixAux`.
@@ -107,7 +107,7 @@ byte for byte. I also ran a fresh kernel replay of `level_invariant_iff`,
 Here a record is the **pair of complete word sets**, one per labelled
 clock, with no substitutions. I checked in Lean that `full_iff` and
 `deleted_iff` give the same equivalence at 40. `deleted_classes`
-gives 13 classes. [DriftFirstMerge.first_merge](../../scripts/DriftFirstMerge.lean)
+gives 13 classes. [DriftFirstMerge.first_merge](../../scripts/smoothing/DriftFirstMerge.lean)
 proves the first merger at five, witnessed by $-1/10$ and zero.
 
 I also computed all the following counts by exact rational enumeration.
@@ -184,7 +184,7 @@ done
 
 for m in $(awk '!seen[$1]++ {print $1}' "$scr")
 do
-  lake env lean -R scripts -o "$d/$m.olean" "scripts/$m.lean"
+  lake env lean -R scripts -o "$d/$m.olean" scripts/*/"$m.lean"
   awk -v m="$m" 'BEGIN {print "import " m} $1 == m {print "#print axioms " $2}' \
     "$scr" > "$d/Check.lean"
   lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$1/Check.lean"' sh "$d"
@@ -194,15 +194,15 @@ do
 done
 for m in AnonymousGraph FullTrace OddTrace QutritGap SharedClockSpin ThreeEdges
 do
-  lake env lean "scripts/$m.lean"
+  lake env lean scripts/*/"$m.lean"
 done
 for m in DriftBands DriftSurvivors HingePosition SingleSwap
 do
-  lake env lean --run "scripts/$m.lean"
+  lake env lean --run scripts/*/"$m.lean"
 done
 for m in ActiveTrap OpeningPlate TargetEdges TargetTree
 do
-  lake env lean --run "scripts/$m.lean" --check
+  lake env lean --run scripts/*/"$m.lean" --check
 done
 for plate in fivefold-opening drift-bands
 do

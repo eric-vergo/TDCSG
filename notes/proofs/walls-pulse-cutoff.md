@@ -17,7 +17,7 @@ from 34, and **once** otherwise, assigning ties to the adjacent term.
 
 [Lean reduction](../../TDCSG/Walls/PulseCutoff.lean) ·
 [Paired blocks](../../TDCSG/Walls/PulseCutoffBlocks.lean) ·
-[Finite check](../../scripts/PulseCutoff.lean)
+[Finite check](../../scripts/walls/PulseCutoff.lean)
 
 ## A finite test at each cutoff
 
@@ -163,7 +163,7 @@ Other pairs can tie the controlling expression.
 ## Evidence and scope
 
 Run `lake build TDCSG.Walls.IndexedPulse` then
-`lake env lean --run scripts/PulseCutoff.lean --check`.
+`lake env lean --run scripts/walls/PulseCutoff.lean --check`.
 The sweep passed with 2,759 period-pair and budget combinations below $T$
 sent to the gap check, 3,037 cycle representatives and 490,463 packed
 upper comparisons including tails. Public import tests covered $K=8,26,3000$,

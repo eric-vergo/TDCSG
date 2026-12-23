@@ -146,7 +146,7 @@ the SVG in a scratch directory and compared it byte for byte. The SVG
 parsed as XML and rendered at $1400\times804$. I inspected the full
 raster. The sign legend, two edge labels, phase angles, rank and
 amplification values are legible in the rendered figure.
-[Script](../../scripts/MarkedReturns.lean) ·
+[Script](../../scripts/physics/MarkedReturns.lean) ·
 [Reproduction instructions](physics-marked-returns.md#reproduce-the-experiment)
 
 An independent exact rational calculation checked the cosine fraction

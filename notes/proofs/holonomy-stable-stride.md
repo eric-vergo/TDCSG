@@ -325,10 +325,10 @@ From the repository root run
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.StableStride
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/StableStride.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/StableStride.lean
 ```
 
-The [script](../../scripts/StableStride.lean) checks examples at four,
+The [script](../../scripts/continuation/StableStride.lean) checks examples at four,
 twelve and the dyadic pair five and ten. It rejects six versus twelve
 at two thirds. The targeted axiom checks report only `propext`,
 `Classical.choice` and `Quot.sound`. Independent integer calculations

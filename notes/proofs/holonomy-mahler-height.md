@@ -31,7 +31,7 @@ cost at each step, giving $h(t_k)+h(u_k)\le b^k A$. Retaining the
 real embedding in the height of the reciprocal gives
 `neg_log_le_logHeight` and finishes the estimate.
 
-[Checked examples](../../scripts/MahlerHeight.lean) include a genuine
+[Checked examples](../../scripts/continuation/MahlerHeight.lean) include a genuine
 zero, a negative remainder and the exact exponent for $X^d$ at
 $x=1/2$. A sufficiently small positive rational constant defeats any
 fixed starting index shared by all polynomials. No convergence or
@@ -49,7 +49,7 @@ The bound is sharp for each $d$. When $S=X^{d+1}$, the term $X^iY^j$
 lands at the distinct index $i+(d+1)j$. Vanishing through all
 $(d+1)^2$ positions forces $P=0$ by `auxiliary_sharp`.
 
-[Lean checks](../../scripts/MahlerAuxiliary.lean) use the actual partial
+[Lean checks](../../scripts/continuation/MahlerAuxiliary.lean) use the actual partial
 sum with $L=d^2$. They also test $d=1$. At $S=X^2$, $XY$ achieves
 order three and no nonzero test reaches four. At $S=X$, $Y-X$ works
 at every order. For $r(0)=0$ the
@@ -64,6 +64,6 @@ at every sufficiently late sample.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Continuation.MahlerHeight TDCSG.Continuation.MahlerTail TDCSG.Continuation.MahlerAuxiliary
-lake env lean scripts/MahlerHeight.lean
-lake env lean scripts/MahlerAuxiliary.lean
+lake env lean scripts/continuation/MahlerHeight.lean
+lake env lean scripts/continuation/MahlerAuxiliary.lean
 ~~~

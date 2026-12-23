@@ -68,7 +68,7 @@ positive exit law follow from the local proof. [Bombieri and Ghosh, pp.
 The actual executable passed with the following command from the repository root.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitClockZero.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/continuation/ExitClockZero.lean --check
 ```
 
 It printed $(-134180,-689509)$, $(15238870,-1577836)$ and $(-15507368,198841)$ as the

@@ -20,7 +20,7 @@ For arbitrary orders, `Twelfth.cast_sign` and `Twelfth.prefixAux`
 give signed carries with strict forward bound two for projected rows.
 With equal signs, `Same.of_power` uses both $i$ and $i^q$, where $q$
 is the power of two in the common exponent. The
-[fifth-root example](../../scripts/FullTrace.lean) shows why one
+[fifth-root example](../../scripts/continuation/FullTrace.lean) shows why one
 projected digit can fail. With opposite signs, `integral_two` uses
 the unprojected reversed period. This supplies the congruence for
 `mixed_four` without assuming test agreement at four.
@@ -68,7 +68,7 @@ set -e
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Continuation
 for file in TDCSG/Continuation/{TwelfthCarry,OddTrace*,FullTrace*}.lean \
-    scripts/{OddTrace,FullTrace}.lean; do
+    scripts/*/{OddTrace,FullTrace}.lean; do
   lake env lean "$file"
 done
 ```

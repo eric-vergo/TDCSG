@@ -53,20 +53,20 @@ tests, and reverses concatenation because signed blocks act rightmost
 first. The loop with its reversal contributes zero to each literal
 exponent sum. Thus the two original totals for each word are preserved.
 
-The [checks](../../scripts/SturmianTwoRims.lean) use the golden slope.
+The [checks](../../scripts/critical-radius/SturmianTwoRims.lean) use the golden slope.
 At five the same words at the minimum also admit a strict track at
 phase $a$. At orders three and five both totals stay zero, and no
 smaller radius works uniformly from index two onwards.
 
 ```sh
 lake build TDCSG.CriticalRadius.SturmianTwoRimsMixed TDCSG.Supercritical.Thresholds
-lake env lean scripts/SturmianTwoRims.lean
-lake env lean scripts/PlacementSeed.lean
+lake env lean scripts/critical-radius/SturmianTwoRims.lean
+lake env lean scripts/critical-radius/PlacementSeed.lean
 ```
 
 ## A second radius for the very same point
 
-[PlacementSeedChecks.same_seed](../../scripts/PlacementSeed.lean)
+[PlacementSeedChecks.same_seed](../../scripts/critical-radius/PlacementSeed.lean)
 gives a fivefold example above any prescribed bound. Even though
 the two chosen words require radius $R$ at every phase, the initial
 point $z_0$ on the two-contact track already has an infinite orbit

@@ -148,7 +148,7 @@ can equalize the leakage on a three-dimensional logical space.
 From the repository root, run:
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/PeriodLift.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/PeriodLift.lean --check
 ```
 
 The general lift, leakage and approximate tradeoff are written

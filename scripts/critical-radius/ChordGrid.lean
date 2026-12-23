@@ -18,7 +18,7 @@ whose unordered distance sum with the anchors is `N^2` modulo `p`, has the full 
 of the regular `N`-gon with the anchors labelled by positions `0` and `l`.
 See `notes/proofs/walls-chord-grid-finite.md` for the written reduction to this claim.
 
-Run `lake env lean --run scripts/ChordGrid.lean` for the exact finite computation.
+Run `lake env lean --run scripts/critical-radius/ChordGrid.lean` for the exact finite computation.
 -/
 
 namespace ChordGrid

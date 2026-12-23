@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.3 Astra
 
-See [the integrated account](suspension.md) for the sharp theorem,
+See [the integrated account](../suspension.md) for the sharp theorem,
 proofs, examples, experiments and literature. The following research
 questions concern stronger requirements on a selected return.
 
@@ -12,13 +12,13 @@ Look for two finite translation covers at successively smaller radii,
 checking the closed endpoints of each piece. Track the total width of
 the split chord and the number of words in each cover. Uniform positive
 width and bounded cover size down to the threshold would let us apply
-the [split-chord limit argument](../TDCSG/Family/SplitChordLimit.lean).
-Watch for collapse of the scale in the [close-pair construction](seven-close-pair.md).
+the [split-chord limit argument](../../TDCSG/Family/SplitChordLimit.lean).
+Watch for collapse of the scale in the [close-pair construction](../order-seven/seven-close-pair.md).
 
 ## 2. Keep a fixed direction
 
 At order five test larger families of disjoint copies using words with
-different translation parts. The [five rotated copies](proofs/suspension-sheets.md)
+different translation parts. The [five rotated copies](../proofs/suspension-sheets.md)
 provide a baseline. For $E=\zeta-\zeta^2$, $\zeta=\exp(2\pi i/5)$,
 the intersection equation $tE-1=\zeta^k(sE-1)$ has candidates
 $(\varphi-1,1)$ and $(0,\varphi)$ for $k=1,2$. The half-open convention

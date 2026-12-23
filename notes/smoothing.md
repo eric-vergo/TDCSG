@@ -302,7 +302,7 @@ places apart on the short clock force the loss between them.
 Shorter windows can lose a distinction. At length five the intact
 words at drifts $-1/10$ and zero differ, but the sets of four-bit
 survivors agree for both clocks. Lean proves this is the
-[first such length](../scripts/DriftFirstMerge.lean).
+[first such length](../scripts/smoothing/DriftFirstMerge.lean).
 
 For forty scheduled ticks the [sharp cutoff](proofs/smoothing-drift-two.md)
 is **twenty deletions**. Keep the two clock labels, allow all phases
@@ -343,7 +343,7 @@ with three substitutions and one unlocated loss. At $-8/225$ the
 corresponding counts are 225 and 36.
 
 The [period theorem](../TDCSG/Smoothing/RegisteredPeriod.lean) covers
-odd reduced denominators. [Two counterexamples](../scripts/RegisteredPeriod.lean)
+odd reduced denominators. [Two counterexamples](../scripts/smoothing/RegisteredPeriod.lean)
 explain the hypotheses. At negative drift, independent phases can
 give 82 hits against 81. At zero drift and the same angle, doubling
 has only four distinct images among eight ticks.
@@ -412,7 +412,7 @@ the two positive real seeds $\sqrt{\log(4/u-1)}$ with $u=\sqrt2,\sqrt3$.
 Their turns about zero are $u/8$, which pass the test. In contrast,
 repetitions with turns $(\sqrt2,2\sqrt2)$ miss the phase target
 $(0,1/2)$ because of the relation $(-2,1)$. Lean checks both
-[examples](../scripts/TupleTorus.lean). Even with relations, a
+[examples](../scripts/smoothing/TupleTorus.lean). Even with relations, a
 coordinate whose turn lies outside the rational span of one and the
 turns at selected sites can trace its circle in the closure while
 those sites remain fixed. [Angular motion](../TDCSG/Smoothing/TupleTorusMotion.lean)
@@ -425,7 +425,7 @@ In the closure of the repeated left turns we can hold the first
 point fixed and turn the second by a quarter revolution. Now the
 right turns are $2\sqrt2,\sqrt6$, rationally independent together
 with one. This is enough for density.
-[Lean test](../scripts/CrossingsReview.lean)
+[Lean test](../scripts/reviews/CrossingsReview.lean)
 
 **Distinct points on a single circle.** Suppose $f$ is continuous,
 injective at positive radii, and $f(r)$ is irrational for some $r>0$.
@@ -439,7 +439,7 @@ sufficient. Equal inputs stay equal. Two different inputs can
 get arbitrarily close to any one common target, but injectivity
 prevents an exact collision. The irrationality hypothesis also
 has content. For $f(r)=r$ the right centre $1$ stays fixed under
-both generators. [Lean checks](../scripts/BoundaryPolesReview.lean)
+both generators. [Lean checks](../scripts/reviews/BoundaryPolesReview.lean)
 
 Here the initial left turns all agree. After a common left rotation
 the right turns are proportional to reciprocals of
@@ -456,7 +456,7 @@ This permits turning the pair together about zero at a new radius.
 There one can move either point independently. Taking limits gives
 that freedom at the original radius too.
 [Proof by analytic continuation](proofs/smoothing-sigmoid-poles.md) ·
-[Two and four resonant seeds](../scripts/SigmoidPoles.lean)
+[Two and four resonant seeds](../scripts/smoothing/SigmoidPoles.lean)
 
 The [unequal-speed theorem](proofs/smoothing-sigmoid-sweep.md) lets
 the points start on different circles. Assume a continuous left profile
@@ -467,7 +467,7 @@ Then one forward word approximates any
 prescribed targets for all distinct inputs simultaneously. Comparing
 decay along two vertical lines in the complex angle shows that the
 only persistent terms from moving points are centered opposite pairs
-with equal coefficients. The [three-point test](../scripts/SigmoidSweep.lean)
+with equal coefficients. The [three-point test](../scripts/smoothing/SigmoidSweep.lean)
 keeps two coordinates fixed while freeing the third in the orbit closure.
 
 ### Arbitrary starts and widths
@@ -505,7 +505,7 @@ density in the space of all maps from the plane to itself with the
 topology of pointwise convergence. This includes approximation to
 constant maps on arbitrary finite samples. Yet for **any sequence**
 of the words, the set of points that converge to a fixed destination
-has planar area zero. The [sequence test](../scripts/SigmoidAccess.lean)
+has planar area zero. The [sequence test](../scripts/smoothing/SigmoidAccess.lean)
 uses preservation of area. For an open neighborhood of the destination,
 the set eventually mapped into it has at most its area. Shrink the
 neighborhood to the destination.
@@ -666,7 +666,7 @@ The [sharp two-square system](proofs/physics-hinge-frames.md)
 has exactly the same set of spin actions on its six marked sites,
 under the coordinate map $z\mapsto 2\overline z-1$. A smooth phase
 $s$ acts by $\operatorname{diag}(\overline s,s)$ in the corresponding
-affine frames. [The Lean comparison](../scripts/FramesCostReview.lean)
+affine frames. [The Lean comparison](../scripts/reviews/FramesCostReview.lean)
 allows different words to represent the same action. It imposes no
 agreement away from these sites.
 
@@ -684,7 +684,7 @@ the second repetition as a nonidentity action. Of the 1,024 choices,
 256 return on the fourth repetition and the rest on the eighth.
 This rules out a choice of one lift per permutation that respects
 composition. If we keep only the square of each phase, a
-[consistent choice](../scripts/SquareExtension.lean) becomes possible.
+[consistent choice](../scripts/smoothing/SquareExtension.lean) becomes possible.
 Colour the squares like a checkerboard. The difference in colour
 between finish and start fixes a compatible squared phase
 at each site.

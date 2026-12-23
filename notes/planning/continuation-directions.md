@@ -2,8 +2,8 @@
 
 Eric Vergo and OpenAI GPT-6.3 Astra
 
-Use the notation of [Algebraic continuation of two disk rotations](algebraic-continuation.md).
-The [holonomy theorems](holonomy.md) characterize finite affine changes
+Use the notation of [Algebraic continuation of two disk rotations](../algebraic-continuation.md).
+The [holonomy theorems](../holonomy.md) characterize finite affine changes
 of branch and describe inverse germs of a single cyclic quotient.
 Whenever we invoke rigidity above $\alpha$, we assume equal orders
 $n=5$ or $n\ge7$.
@@ -14,7 +14,7 @@ computations and extensions are research questions.
 
 ## 1. Which Riemann surfaces does the puzzle select?
 
-**Starting point.** [`Element.surface_spec`](../TDCSG/Continuation/AnalyticSurface.lean)
+**Starting point.** [`Element.surface_spec`](../../TDCSG/Continuation/AnalyticSurface.lean)
 gives a connected Hausdorff second-countable Riemann surface $X_e$ for
 *every* holomorphic germ $e$. Projection $\pi_e$ is locally biholomorphic.
 Even a square root on the punctured plane has this property. A branch
@@ -27,7 +27,7 @@ Its section $x\mapsto[f]_x$ lies in one $X_e$, by connectedness, and
 is an open embedding since the projection inverts it. Its image is stable
 under strict transport by invariance. Conversely a section over the union
 stable under every strict arrow evaluates to a holomorphic invariant, by
-[`section_analytic`](../TDCSG/Continuation/AnalyticSection.lean).
+[`section_analytic`](../../TDCSG/Continuation/AnalyticSection.lean).
 Above $\alpha$ only the sections of constant functions qualify. In this case $X_e$ is
 itself the constant sheet over the plane, since that sheet is open,
 its complement is open by the identity theorem, and it is connected.
@@ -46,7 +46,7 @@ $\Omega_r$. Paths leaving that set may introduce additional branches.
 
 ### Two projections and the gluing problem
 
-The [written quotient proof, §5](proofs/analytic-radius.md) describes
+The [written quotient proof, §5](../proofs/analytic-radius.md) describes
 $Y_r$ for $1<r\le\alpha$ by gluing two rotation quotients along the lens.
 At a finite stabilizer of order $m$ the local quotient coordinate is
 $(z-p)^m$. Away from the marked value, choose a local inverse branch
@@ -108,7 +108,7 @@ points determine the normalized radius.
    makes the resulting monic polynomial constant in the base point.
    Each continuous local root is then locally constant.
 4. In varying families keep the disks labelled. First use the
-   [square root of a moving center](proofs/continuation-parameters.md)
+   [square root of a moving center](../proofs/continuation-parameters.md)
    as a known two-sheet test. For distinct moving centers $c_1,c_2$,
    compare the square root of $c_2-c_1$ along a loop with the normalized
    quotient coordinate. Test winding around coincidence separately from
@@ -119,10 +119,10 @@ points determine the normalized radius.
 ## 2. Can a pair of finite-order rotations miss its radius?
 
 A missed infimum requires infinite closed orbits at **both** ends.
-For the source this is the [finite gap](../TDCSG/Continuation/Attainment.lean).
+For the source this is the [finite gap](../../TDCSG/Continuation/Attainment.lean).
 For the target reverse every approximating word and use the same gap.
 In order five the interval left to study is $[R,S)$. The
-[tangency examples](proofs/continuation-tangency.md) use an infinite
+[tangency examples](../proofs/continuation-tangency.md) use an infinite
 group of linear parts even when each generator has finite order.
 With two finite-order rotations the slopes form a finite group.
 The source of accumulation would have to be translations.
@@ -131,7 +131,7 @@ A practical search should keep a fixed label, its two endpoint orbits
 and successively cheaper words. Each improvement gives a new strict
 reverse search from the target at the improved price. Exhaustion without
 the source proves optimality even among other slopes. This disposed of
-[all twenty twice-improving order-ten cases](proofs/continuation-experiments.md)
+[all twenty twice-improving order-ten cases](../proofs/continuation-experiments.md)
 by exact computation. A useful next certificate would contain a finite
 list closed under all strict edges and a forward witness, checked in Lean
 independently of the search. For a genuine counterexample one needs both
@@ -140,7 +140,7 @@ word at the limit.
 
 ### The critical chord
 
-The [fivefold chord calculation, §3](proofs/critical-radius-n5.md)
+The [fivefold chord calculation, §3](../proofs/critical-radius-n5.md)
 uses $\zeta=\exp(2\pi i/5)$, $E=\zeta-\zeta^2$ and $F=E/\varphi$.
 On $[-E,E]$ the two possible displacements $2F$ and $2F-2E$
 implement irrational rotation modulo $2E$. The orbit of zero is dense
@@ -168,7 +168,7 @@ a proof that the closed critical component excludes the target label.
 
 1. **Mixed orders.** For orders $m,n$, the possible slopes lie in the
    roots of unity of order $\operatorname{lcm}(m,n)$. The orbit
-   [supercritical results](supercritical-radii.md) suggest trying
+   [supercritical results](../supercritical-radii.md) suggest trying
    recentering with this finite set. Establish common translations
    in every needed direction. Powers fixing a single center now give
    only a subgroup. The small-radius lens bounds must be checked at
@@ -196,16 +196,16 @@ a proof that the closed critical component excludes the target label.
    the shapes of individual prefix intersections. A parallel question
    is whether smooth invariant solutions of a prescribed elliptic
    equation exist throughout the low-radius range. For the positive
-   Laplace eigenvalue problem see [the cone-point regularity question](proofs/analytic-radius.md).
+   Laplace eigenvalue problem see [the cone-point regularity question](../proofs/analytic-radius.md).
 
 ## 4. Measuring finite orbit samples
 
-The [tensor test](continuation-tensors.md) assigns a shared binary index
+The [tensor test](../continuation-tensors.md) assigns a shared binary index
 to each observed orbit. At the fivefold upper endpoint the resulting
-perimeter bound separates strict and closed transport. The [phase equations](../TDCSG/Tensor/PhaseTaylor.lean)
+perimeter bound separates strict and closed transport. The [phase equations](../../TDCSG/Tensor/PhaseTaylor.lean)
 detect a primitive loop as an inconsistency. When consistent, a change
 of basis removes the prescribed gains. One open question is how to
 retain the gains as variables and position them geometrically so that
 the resulting cut ranks detect further rotation data. Another is to
-prove the [unrestricted wire bound](proofs/tensor-cuts.md) in Lean when
+prove the [unrestricted wire bound](../proofs/tensor-cuts.md) in Lean when
 each summand may have a different wire product.

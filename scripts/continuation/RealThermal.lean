@@ -8,7 +8,7 @@ import TDCSG.Continuation.RealThermal
 /-!
 # Exact readings with and without the odd gate
 
-Run `lake env lean scripts/RealThermal.lean` after building
+Run `lake env lean scripts/continuation/RealThermal.lean` after building
 `TDCSG.Continuation.RealThermal`.
 -/
 

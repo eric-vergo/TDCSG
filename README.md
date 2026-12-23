@@ -37,7 +37,7 @@ $r\le\sec(\pi/n)$ or $r>T$, where $T$ is the first positive radius at which
 every orbit in the closed disks is infinite. At the fivefold upper endpoint,
 eight points account for every missing motion with interior endpoints.
 
-[Read the paper](notes/algebraic-continuation.md) · [Inspect the classification](TDCSG/Continuation/FullClassification.lean) · [Explore the open questions](notes/continuation-directions.md)
+[Read the paper](notes/algebraic-continuation.md) · [Inspect the classification](TDCSG/Continuation/FullClassification.lean) · [Explore the open questions](notes/planning/continuation-directions.md)
 
 ## What analytic continuation preserves
 
@@ -74,7 +74,7 @@ The [proof](notes/proofs/smoothing-sigmoid-access.md) uses a
 [real six exponentials argument](notes/proofs/physics-exponential-gram.md)
 to force an irrational turn in a short list of readings once a suitable
 region is reached. See the [Lean theorem](TDCSG/Smoothing/SigmoidAccess.lean)
-and [tests of the limiting cases](scripts/SigmoidAccess.lean).
+and [tests of the limiting cases](scripts/smoothing/SigmoidAccess.lean).
 
 ## Reproduce the independent check
 
@@ -248,7 +248,7 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **Group onset for mixed orders.** Let both orders be at least three and their least
   common multiple lie outside $\{1,2,3,4,6\}$. For a common closed radius, the group
   is infinite exactly when $r\geq\mathrm{firstRadius}(m,n)$. This includes the
-  endpoint. The [public import test](scripts/RadiiTransfer.lean) combines
+  endpoint. The [public import test](scripts/critical-radius/RadiiTransfer.lean) combines
   [local stability](TDCSG/Supercritical/Stability.lean) with the
   [first orbit theorem](TDCSG/Supercritical/FirstRadius.lean) and tests orders five and ten.
 - **A lower bound from turns in the lens.** For matching orders and equal radii, an infinite
@@ -263,7 +263,7 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   algebraic direction and offsets exist at some radius exactly at order 5 and at all orders
   at least 7. At orders 5, 8, 10 and 12 they exist exactly for r ≥ r_c(n). A walk of
   this form at the critical radius forces that radius to be algebraic.
-  [Slice theorems](notes/interval-slices.md)
+  [Slice theorems](notes/critical-radius/interval-slices.md)
 - **All starting phases at order seven.** At radius 1.623576155884372
   zero has an infinite orbit and infinitely many legal rotation centres
   accumulate there. At every larger radius, each irrational slope in
@@ -386,7 +386,7 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **A sixth-order bound for large orders.** Long returns in the intersection of the disks
   give $0\le r_c(n)-g(n)=O(n^{-6})$. For $\theta=2\pi/n$, this yields
   $r_c(n)=1+\theta^2-7\theta^4/12+O(\theta^6)$.
-  [Written proof](notes/long-lens-returns.md)
+  [Written proof](notes/critical-radius/long-lens-returns.md)
 
 ### Proved modulo a certified computation
 
@@ -457,14 +457,14 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   (`relative-certificates.md` §7). It lies between levels 2 and 3 of `sharp-lower-bound-n12.md`.
 - **Group orders inside the continuation gap** (r_A, r_c): certified lower bounds from generic
   orbits; that they are the orders depends on the sampling being complete
-  ([`gap-structure.md`](notes/gap-structure.md)).
-- **Rank conjecture data** for n = 7, 9, 11, 13 ([`rank-conjecture.md`](notes/rank-conjecture.md)).
+  ([`gap-structure.md`](notes/computations/gap-structure.md)).
+- **Rank conjecture data** for n = 7, 9, 11, 13 ([`rank-conjecture.md`](notes/computations/rank-conjecture.md)).
 - **The large-n table**: for the ten orders tested (27, 29, 31, 33, 35, 40, 41, 53, 80, 81) random
   starting points have orbits that reach every cap used within about 10⁻⁶ of the table radius. This is
-  evidence that these entries are not too low by more than that, and proves no entry ([`large-n-table.md`](notes/large-n-table.md)).
+  evidence that these entries are not too low by more than that, and proves no entry ([`large-n-table.md`](notes/computations/large-n-table.md)).
 - **Renormalization evidence**: sampled germ sets and zoomed induced partitions for n = 8
   (floating-point sampling, `sharp-lower-bound-n8.md` §6), and the exploratory numbers of
-  [`experiments.md`](notes/experiments.md) and [`arithmetic.md`](notes/arithmetic.md), of which
+  [`experiments.md`](notes/computations/experiments.md) and [`arithmetic.md`](notes/arithmetic.md), of which
   those listed in [`engine.md`](notes/engine.md) have been reproduced exactly.
 
 ### Open problems and conjectures
@@ -480,7 +480,7 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   of very large finite orbits.
 - Further conjectures (r_c(n)² ∈ ℚ(ζ_n)⁺ for all n, complex dimensions of the critical fractal) are
   in [`overview.md`](notes/overview.md); open directions are collected in
-  [`ideas.md`](notes/ideas.md).
+  [`ideas.md`](notes/planning/ideas.md).
 
 ### Findings about the paper
 

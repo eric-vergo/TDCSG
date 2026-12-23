@@ -7,7 +7,7 @@ import Init
 /-!
 # Exhaustive finite pulse observations
 
-Run with `lake env lean --run scripts/PulseDuration.lean`. Pack the initial bit at the
+Run with `lake env lean --run scripts/walls/PulseDuration.lean`. Pack the initial bit at the
 low end. The worst pair is the one whose (2t+1)st mismatch occurs last.
 -/
 

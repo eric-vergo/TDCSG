@@ -18,7 +18,7 @@ $$
 R-f_k \ge
 \frac{(k+2)^{-4(m-1)}}{96B^3(6\cdot24^4)^{m-1}}.
 $$
-Lean verifies [both lower bounds](../TDCSG/CriticalRadius/FrameGap.lean)
+Lean verifies [both lower bounds](../../TDCSG/CriticalRadius/FrameGap.lean)
 for every $B\ge R$. No algebraicity hypothesis on $R$ is needed.
 For the bound in the other direction see
 [Polynomial convergence](polynomial-convergence.md).
@@ -42,8 +42,8 @@ that $S$ lies on a circle whenever
 $$
 24B^2\delta(6H^4)^{m-1}<1. \tag{2}
 $$
-[Geometry in Lean](../TDCSG/CriticalRadius/ThinAnnulus.lean) ·
-[Cyclotomic bounds](../TDCSG/CriticalRadius/AnnulusSize.lean)
+[Geometry in Lean](../../TDCSG/CriticalRadius/ThinAnnulus.lean) ·
+[Cyclotomic bounds](../../TDCSG/CriticalRadius/AnnulusSize.lean)
 
 Choose distinct $a,b',c\in S$, set $u=b'-a$, $v=c-a$ and take
 $w=x-a$ for arbitrary $x\in S$. Write
@@ -91,8 +91,8 @@ $$
 q^{j_i}(a_{i+1}-a_i)=c_{i+1}-c_i
 $$
 for some integer $j_i$ at each step. The $a_i$ are pulled-back
-centres. Such an infinite walk exists by [critical attainment](../TDCSG/CriticalRadius/Attainment.lean)
-and the [switch walk and injective walk theorems](../TDCSG/CriticalRadius/SwitchWalk.lean).
+centres. Such an infinite walk exists by [critical attainment](../../TDCSG/CriticalRadius/Attainment.lean)
+and the [switch walk and injective walk theorems](../../TDCSG/CriticalRadius/SwitchWalk.lean).
 The same centre $a_i$ occurs at most twice because there are only two
 values of $c_i$.
 
@@ -108,10 +108,10 @@ $c_{i+1}$. Each $y_i$ occurs at most twice, since $y_i$ and $c_i$
 determine $a_i$. This gives at least $b/2=k+2$ orbit points. Each
 point is the evaluation at the same seed of a reachable frame, so at
 least $k+2$ frames are reachable. Hence $s\ge f_k$ by the
-[definition of the threshold](../TDCSG/CriticalRadius/FrameThreshold.lean).
+[definition of the threshold](../../TDCSG/CriticalRadius/FrameThreshold.lean).
 
 Suppose (1) fails. Set $\delta=2(R^2-f_k^2)>0$, using
-[strictness](../TDCSG/CriticalRadius/StrictThreshold.lean).
+[strictness](../../TDCSG/CriticalRadius/StrictThreshold.lean).
 For each integer $s\ge0$ select the centres
 $$
 S_s=\{a_i:s\le i\le s+L,\ |p-a_i|\ge f_k\}.
@@ -129,7 +129,7 @@ the circles in successive windows. Hence all selected centres lie on
 a single circle. There are infinitely many of them by the block
 property and the bound of two occurrences per centre. Subtracting
 $a_0$ gives infinitely many algebraic integers of $K$ on one circle,
-contradicting [finite intersection with a sphere](../TDCSG/CriticalRadius/OrbitSphere.lean).
+contradicting [finite intersection with a sphere](../../TDCSG/CriticalRadius/OrbitSphere.lean).
 This proves (1).
 
 ## Finite components after shrinking

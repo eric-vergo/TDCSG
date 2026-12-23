@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The [placement](cubic-torus.md) and [rank](cubic-torus-rank.md) claims
-hold with the stated hypotheses. The [independent checks](../../scripts/CubicTorusReview.lean)
+hold with the stated hypotheses. The [independent checks](../../scripts/reviews/CubicTorusReview.lean)
 import `TDCSG`. Names below are in `TDCSG.CriticalRadius.Sturmian.CubicTorus`.
 
 ## What the return test detects
@@ -43,6 +43,6 @@ hold the four words fixed as the radius decreases to onset and check
 their closed disk tests at the limiting radius.
 
 The public build and strict Lean checks passed for the independent
-script and both author scripts, [CubicTorus](../../scripts/CubicTorus.lean)
-and [CubicTorusRank](../../scripts/CubicTorusRank.lean). All printed
+script and both author scripts, [CubicTorus](../../scripts/critical-radius/CubicTorus.lean)
+and [CubicTorusRank](../../scripts/critical-radius/CubicTorusRank.lean). All printed
 axiom lists contained only `propext`, `Classical.choice` and `Quot.sound`.

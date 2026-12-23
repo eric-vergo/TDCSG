@@ -9,7 +9,8 @@ open TDCSG.Walls.PulseCutoff
 /-!
 # Radius-two cutoff checks
 
-Run with `lake env lean --run scripts/PulseCutoff.lean --check` to pin the scan and switch totals.
+Run with `lake env lean --run scripts/walls/PulseCutoff.lean --check` to pin the scan
+and switch totals.
 -/
 
 private def require (ok : Bool) (msg : String) : IO Unit := do

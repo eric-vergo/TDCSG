@@ -9,7 +9,7 @@ import Mathlib.Tactic
 /-!
 # Controls for approximate collective recovery
 
-Run with `lake env lean scripts/ApproximateOrbit.lean`.
+Run with `lake env lean scripts/physics/ApproximateOrbit.lean`.
 -/
 
 open TDCSG.Physics.ApproximateOrbit TDCSG.Physics.WeightedOrbit

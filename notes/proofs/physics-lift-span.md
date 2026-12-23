@@ -71,7 +71,7 @@ Two controls on the same register separate the costs.
   masks, $\varnothing$, $\{1,4,5,6\}$ and $\{3,4,5,6\}$. See
   [eight, eight_iff and letter_iff](../../TDCSG/Physics/LiftSpan.lean).
 
-The [script](../../scripts/LiftSpan.lean) checks that $W_1$ permits
+The [script](../../scripts/physics/LiftSpan.lean) checks that $W_1$ permits
 arbitrary signs on five sites if signs at zero and three are free.
 Leaving two and three free fails. All seven positional targets remain
 prescribed. A separate breadth-first experiment on all 5,040 permutations
@@ -83,5 +83,5 @@ other pairs of cycle lengths force a cover by several proper families.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.LiftSpan
-lake env lean scripts/LiftSpan.lean
+lake env lean scripts/physics/LiftSpan.lean
 ```

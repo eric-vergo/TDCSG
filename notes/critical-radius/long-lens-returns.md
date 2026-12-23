@@ -157,7 +157,7 @@ enlarged orbit and therefore an infinite original orbit. With $x=2\theta$ this i
 required upper bound.
 
 The branching bound gives $g(n)\le r_c(n)$.
-[Lean branching bound](../TDCSG/CriticalRadius/LensBranch.lean)
+[Lean branching bound](../../TDCSG/CriticalRadius/LensBranch.lean)
 
 Finally $g(n)^2=5-4\cos\theta=1+2\theta^2-\theta^4/6+O(\theta^6)$,
 and the square root gives $g(n)=1+\theta^2-7\theta^4/12+O(\theta^6)$.

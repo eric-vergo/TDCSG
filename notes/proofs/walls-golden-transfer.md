@@ -21,7 +21,7 @@ relative side interiors throughout.
 [Paired plate](../figures/walls/18-golden-transfer.svg) ·
 [Lean arithmetic](../../TDCSG/Walls/GoldenTransfer.lean) ·
 [Finite apparatus](../../TDCSG/Walls/GoldenTransferData.lean) ·
-[Replay and row export](../../scripts/GoldenTransfer.lean)
+[Replay and row export](../../scripts/walls/GoldenTransfer.lean)
 
 ## The finite apparatus
 
@@ -289,9 +289,9 @@ Run from the repository root.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Walls.GoldenTransfer TDCSG.Walls.GoldenTransferData
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/GoldenTransfer.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/GoldenTransfer.lean --rows 84 12
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/GoldenTransferPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/walls/GoldenTransfer.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/walls/GoldenTransfer.lean --rows 84 12
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/GoldenTransferPlate.lean --check
 ~~~
 
 Omit `--check` to regenerate the SVG. The row export emits both

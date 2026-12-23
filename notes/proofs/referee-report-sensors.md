@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-The quadratic estimate and the switch classification pass the Lean and written checks under their stated hypotheses. The [independent script](../../scripts/SensorReview.lean) uses the aggregate `TDCSG` import.
+The quadratic estimate and the switch classification pass the Lean and written checks under their stated hypotheses. The [independent script](../../scripts/reviews/SensorReview.lean) uses the aggregate `TDCSG` import.
 
 ## Three-tap masks
 
@@ -25,7 +25,7 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in MaskRight SwitchTable SensorReview; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    "scripts/$script.lean"
+    scripts/*/"$script.lean"
 done
 ```
 

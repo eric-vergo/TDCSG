@@ -7,7 +7,7 @@ import Std
 /-!
 # Disk experiments and paired diagrams
 
-Run `lean --run scripts/PhysicsPlates.lean` at the repository root.
+Run `lean --run scripts/plates/PhysicsPlates.lean` at the repository root.
 The discrete experiments use integers. Only the drawing layer uses floating point.
 -/
 

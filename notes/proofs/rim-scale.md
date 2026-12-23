@@ -67,7 +67,7 @@ $$
 It follows that $|a-b|\le |r|+|v|\le0.73h$.
 This direct estimate proves
 [`dist_le_iff_largeStay`](../../TDCSG/Smoothing/RimScaleGeometry.lean)
-without a limit in width. The [test](../../scripts/RimScale.lean)
+without a limit in width. The [test](../../scripts/smoothing/RimScale.lean)
 `merged_pair` realizes an incoming switch and a small stay at distance
 between $h/4$ and $3h/4$.
 
@@ -114,8 +114,8 @@ the next test is the decay of physical diameter as a known block of
 marks grows on both sides of a fixed point in time.
 
 Run `lake build TDCSG.Smoothing` and
-`lake env lean -DwarningAsError=true scripts/RimScale.lean`.
-The [public checks](../../scripts/RimScale.lean) include two separated
+`lake env lean -DwarningAsError=true scripts/smoothing/RimScale.lean`.
+The [public checks](../../scripts/smoothing/RimScale.lean) include two separated
 runs, the unequal five and four fillings, the numerical counts and
 the width-scaled rate. The fourteen axiom checks use only
 `propext`, `Classical.choice` and `Quot.sound`.

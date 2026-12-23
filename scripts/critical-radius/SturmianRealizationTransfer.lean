@@ -9,7 +9,7 @@ import TDCSG.CriticalRadius.SturmianRealizationCost
 /-!
 # Comparing clocks and comparing fields
 
-Run `lake env lean scripts/SturmianRealizationTransfer.lean`.
+Run `lake env lean scripts/critical-radius/SturmianRealizationTransfer.lean`.
 -/
 
 open TDCSG TDCSG.Smoothing TDCSG.Smoothing.DeletedResonance

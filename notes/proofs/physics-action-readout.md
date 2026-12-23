@@ -33,8 +33,8 @@ also gives a direct count. The census gives an exact formula for every
 allowed erased subgroup at every length. The numerical planar and
 sign-quotient specializations beyond the cited Lean results use the
 written counts below. The adaptive claims and optimal success at eight
-are written arguments with a finite rank calculation. The [readout experiment](../../scripts/ActionReadout.lean)
-and [collective ranks](../../scripts/CollectiveRanks.lean) give independent
+are written arguments with a finite rank calculation. The [readout experiment](../../scripts/physics/ActionReadout.lean)
+and [collective ranks](../../scripts/smoothing/CollectiveRanks.lean) give independent
 finite counts. Running an experiment supplies no Lean proof of its output.
 The [referee report](referee-report-sparse-readout.md) records the checks
 through `TDCSG.Physics` and `TDCSG` and the empty-kernel replay.
@@ -211,7 +211,7 @@ $(2,1,1,0,0,0)$, $(2,1,1,1,0,0)$, $(2,1,1,1,1,0)$,
 $(2,2,1,1,1,0)$ in the projective-line order $0,1,2,3,4,\infty$.
 The stabilizers have orders $2,2,4,2$ and all strings are free.
 At eight and nine take a class with trivial planar stabilizer.
-[CollectiveRanks](../../scripts/CollectiveRanks.lean) checks these
+[CollectiveRanks](../../scripts/smoothing/CollectiveRanks.lean) checks these
 witnesses and the maximum of the upper bound by finite enumeration.
 These planar bounds concern simultaneous readout. The transmission-only
 problem uses a different test inside the stabilizer.
@@ -376,7 +376,7 @@ In the trivial sector place each of the 30 ordered pairs in its own
 one of the 35 copies. The translates of their sum are vectorized pair
 permutation matrices. For two permutations agreeing on $f$ letters the
 Gram entry is $f(f-1)$. The finite row reduction in
-[CollectiveRanks](../../scripts/CollectiveRanks.lean) gives rank 119
+[CollectiveRanks](../../scripts/smoothing/CollectiveRanks.lean) gives rank 119
 modulo 101. A nonzero minor modulo 101 is nonzero over the complex
 numbers, and the sign argument supplies the other inequality. Add this
 vector to the previous sum. All components can still be extracted by
@@ -441,8 +441,8 @@ the changing stabilizer and the disappearing short strings.
 ## Checks and next question
 
     lake build TDCSG.Physics.SquareCensus
-    lake env lean --run scripts/ActionReadout.lean
-    lake env lean --run scripts/CollectiveRanks.lean
+    lake env lean --run scripts/physics/ActionReadout.lean
+    lake env lean --run scripts/smoothing/CollectiveRanks.lean
 
 The first script imports the result and lists the axiom dependencies.
 It recurses over residue-compatible placements of each letter in the
@@ -451,7 +451,7 @@ sectors, both sign-quotient bounds through nine and the six bottleneck
 sectors. The second script enumerates weak compositions independently
 and checks the pair-action Gram rank. The proof of the 6300 lower count
 above uses neither experiment. Use
-`lake env lean scripts/SquareCensus.lean` to check the unconditional
+`lake env lean scripts/physics/SquareCensus.lean` to check the unconditional
 capacity results.
 
 A next test is to erase one physical register while requiring a quotient

@@ -49,12 +49,12 @@ even when the targets share the offset. [Triangle proof](../../TDCSG/Physics/Sen
 ## Verification and limits
 
 `lake build TDCSG.Physics` passed. Run the two-site witness with
-`lake env lean scripts/SpinIsolation.lean`. Fresh clients checked the
+`lake env lean scripts/physics/SpinIsolation.lean`. Fresh clients checked the
 sensor controls with `lake env lean`. `#print axioms` on 16 public
 results, including `isolate_eight`, `correction_margin_bound`,
 `sharp`, `registration_failure`, `phase_error`, `triangle` and
 `reversal_cost`, reported only `propext`, `Classical.choice` and
-`Quot.sound`. [Two-site replay](../../scripts/SpinIsolation.lean)
+`Quot.sound`. [Two-site replay](../../scripts/physics/SpinIsolation.lean)
 
 Both experiments depend on relative rim decisions across a register.
 The sensor makes contact deliberately, and the spin construction needs

@@ -321,7 +321,7 @@ Rotating this test gives all sides. Transfer to a sufficiently late
 finite photograph uses the written exact budget schedule, without
 replaying a specific finite-depth word.
 [Exact depth schedule](walls-zoom-boundary.md#scheduling-with-the-exact-budget) ·
-[Lean experiment](../../scripts/CollectiveMemory.lean)
+[Lean experiment](../../scripts/physics/CollectiveMemory.lean)
 
 The two crops have 45 and 47 rows. The origin's four-bit pattern
 changes from $0111$ to $1111$, and its indicated fiber is a singleton

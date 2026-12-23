@@ -135,8 +135,8 @@ recovery from its complement. To make that comparison here, one must
 specify actual tile sites and a spatial loss. In the orbit model an
 erasure that removes all sites reading one on a selected shift
 destroys an entire class whenever it is nonempty.
-[Loss criterion](../../scripts/PhysicalSupportReview.lean)
+[Loss criterion](../../scripts/reviews/PhysicalSupportReview.lean)
 
-[Downstream checks](../../scripts/PhysicalSupport.lean) use
+[Downstream checks](../../scripts/tiling/PhysicalSupport.lean) use
 `import TDCSG.Tiling`. Run `lake build TDCSG.Tiling` and
-`lake env lean scripts/PhysicalSupport.lean`.
+`lake env lean scripts/tiling/PhysicalSupport.lean`.

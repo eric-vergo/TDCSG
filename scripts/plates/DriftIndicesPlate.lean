@@ -7,7 +7,7 @@ import TDCSG.Smoothing.DriftIndices
 /-!
 # Physical and indexed views of the signed cutoff
 
-Run `lake env lean --run scripts/DriftIndicesPlate.lean [--check]`.
+Run `lake env lean --run scripts/plates/DriftIndicesPlate.lean [--check]`.
 -/
 
 open TDCSG.Smoothing.DriftIndices TDCSG.Smoothing.SlowResonance
@@ -289,6 +289,6 @@ def main (args : List String) : IO Unit := do
   | [] => IO.FS.writeFile path plate
   | ["--check"] =>
     unless (← IO.FS.readFile path) == plate do
-      throw (IO.userError "Regenerate signed-cutoff.svg with scripts/DriftIndicesPlate.lean")
+      throw (IO.userError "Regenerate signed-cutoff.svg with scripts/plates/DriftIndicesPlate.lean")
     IO.println "Signed cutoff plate matches."
   | _ => throw (IO.userError "Use DriftIndicesPlate.lean [--check]")

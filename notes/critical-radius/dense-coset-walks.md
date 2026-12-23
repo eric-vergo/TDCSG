@@ -13,11 +13,11 @@ infinite orbit. At the critical radius, a dense coset walk would make
 that radius the minimum admitting a finitely isolated point in an
 infinite orbit, and hence algebraic. Existence at that endpoint remains
 open at the orders admitting dense coset walks.
-[Lean classification](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
-[Order-seven transfer](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
-[Exact order-seven two-coset threshold](seven-two-cosets.md) ·
-[Orbit closure theorem](../TDCSG/CriticalRadius/DenseCosetInterior.lean) ·
-[Critical finite isolation](../TDCSG/Family/DenseIsolation.lean)
+[Lean classification](../../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
+[Order-seven transfer](../../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Exact order-seven two-coset threshold](../order-seven/seven-two-cosets.md) ·
+[Orbit closure theorem](../../TDCSG/CriticalRadius/DenseCosetInterior.lean) ·
+[Critical finite isolation](../../TDCSG/Family/DenseIsolation.lean)
 
 ## The cover and its order classification
 
@@ -32,8 +32,8 @@ of one dense additive subgroup $H\le\mathbb C$ with a proper integer height.
 This means that there is a homomorphism $h:H\to\mathbb Z$ and that jointly
 bounding $|z|$ and $|h(z)|$ leaves only finitely many $z\in H$.
 The same walk and cover work at every larger radius.
-[Lean definition and monotonicity](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
-[Switch-walk equivalence](../TDCSG/CriticalRadius/SwitchWalk.lean)
+[Lean definition and monotonicity](../../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
+[Switch-walk equivalence](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 Orders $0,1,2,3,4,6$ have no infinite-range switch walk at any radius. At the four
 quartic orders $5,8,10,12$, a finite cover would put infinitely many bounded
@@ -48,9 +48,9 @@ $H$ after clearing denominators, which proper height and density forbid.
 This would make $[K:\mathbb Q]\ge6$. The construction below handles all
 orders with $[K:\mathbb Q]=\varphi(n)>4$, which are exactly $7,9,11$ and
 $13$ and higher.
-[Quartic obstruction](../TDCSG/CriticalRadius/QuarticCosets.lean) ·
-[Dense proper-height subgroups](../TDCSG/CriticalRadius/DenseHeight.lean) ·
-[Orders admitting infinite groups](../TDCSG/CriticalRadius/Nonempty.lean)
+[Quartic obstruction](../../TDCSG/CriticalRadius/QuarticCosets.lean) ·
+[Dense proper-height subgroups](../../TDCSG/CriticalRadius/DenseHeight.lean) ·
+[Orders admitting infinite groups](../../TDCSG/CriticalRadius/Nonempty.lean)
 
 ## Two distinct cosets at radius 13
 
@@ -85,8 +85,8 @@ The cosets $H$ and $2+H$ are distinct. If $2\in H$, the group would also
 contain $4-v-w=2\tau$, giving a pair with the irrational real ratio
 $\tau$. The same dense proper-height obstruction used at quartic orders
 excludes that ratio.
-[Rotation differences, density and height](../TDCSG/CriticalRadius/DenseGenerators.lean) ·
-[Distinct cosets](../TDCSG/CriticalRadius/DenseCosetOrders.lean)
+[Rotation differences, density and height](../../TDCSG/CriticalRadius/DenseGenerators.lean) ·
+[Distinct cosets](../../TDCSG/CriticalRadius/DenseCosetOrders.lean)
 
 For a displacement $u=2(1-q^k)$ among $v,w,d$, the switches through the
 two cosets are
@@ -111,8 +111,8 @@ distinct by the infinite order of $d$ modulo the two sides. Thus
 infinitely many left vertices are reachable. Finite branching gives an
 injective ray from $(0,-1)$, with the physical centre alternating and
 determining which coset holds the pulled-back centre.
-[Bounded rounding paths](../TDCSG/ForMathlib/BoundedSteps.lean) ·
-[Two-coset switch walk](../TDCSG/CriticalRadius/DenseCosetOrders.lean)
+[Bounded rounding paths](../../TDCSG/ForMathlib/BoundedSteps.lean) ·
+[Two-coset switch walk](../../TDCSG/CriticalRadius/DenseCosetOrders.lean)
 
 ## Restricted orbits and scaled copies
 
@@ -131,8 +131,8 @@ many affine images of $S$. The affine maps use the two disk centres and the
 finitely many rotation factors. The finite-family coset theorem extracts a
 walk at the same radius covered by finitely many translates of one of the
 subgroups in those images.
-[Equivalence with restricted orbits](../TDCSG/CriticalRadius/RestrictedCosets.lean) ·
-[Finite-family coset theorem](../TDCSG/CriticalRadius/FamilyCosetCover.lean)
+[Equivalence with restricted orbits](../../TDCSG/CriticalRadius/RestrictedCosets.lean) ·
+[Finite-family coset theorem](../../TDCSG/CriticalRadius/FamilyCosetCover.lean)
 
 Suppose $C\ne0$ and a permutation in the radius-$r$ group implements the
 model right disk generator at radius $R$ on the scaled model right disk.
@@ -145,7 +145,7 @@ each individual disk turn acts by a rotation or fixes the point. That union
 has a finite cover by dense proper-height cosets. The infinite restricted
 orbit thus gives a dense coset walk at $r$. The scale factor may be any
 nonzero complex number.
-[Scaled-copy theorem](../TDCSG/CriticalRadius/DenseCosetCopy.lean)
+[Scaled-copy theorem](../../TDCSG/CriticalRadius/DenseCosetCopy.lean)
 
 At order seven, the same pair of certified folded words implements these
 scaled generators in two transfers, from radius $13$ to $1.62361$ and
@@ -154,8 +154,8 @@ $(1+R)(0.000000665/1.5636)\le r/2-0.81178713$ in each transfer. The
 result at $1.623576492$ gives a finite cover. At the larger original
 candidate radius, $1.62357803128285\ldots$, the same witness works by
 monotonicity.
-[Close-pair certificate and margins](seven-close-pair.md) ·
-[Lean order-seven theorems](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+[Close-pair certificate and margins](../order-seven/seven-close-pair.md) ·
+[Lean order-seven theorems](../../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 ## Interior and the critical endpoint
 
@@ -188,8 +188,8 @@ open set. Every point in the closure of this infinite orbit therefore
 has an infinite orbit. In particular, at order seven and radius
 $1.623576492$ there is an open ball in the closure of one orbit, all
 of whose points have infinite orbits.
-[Interior and the order-seven ball](../TDCSG/CriticalRadius/DenseCosetInterior.lean) ·
-[Closedness of infinite-orbit seeds](../TDCSG/CriticalRadius/Attainment.lean)
+[Interior and the order-seven ball](../../TDCSG/CriticalRadius/DenseCosetInterior.lean) ·
+[Closedness of infinite-orbit seeds](../../TDCSG/CriticalRadius/Attainment.lean)
 
 At $r_c(n)$ the same interior conclusion would hold and strip
 persistence would force three contacts on one circle of radius $r_c(n)$.
@@ -202,9 +202,9 @@ unbounded reach.
 The corresponding physical point is finitely isolated and has an infinite
 orbit, so $r_c(n)$ is the minimum of $J_n$. Excluding interior for all
 critical orbit closures would exclude dense coset walks there.
-[Critical endpoint in Lean](../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
+[Critical endpoint in Lean](../../TDCSG/CriticalRadius/DenseCosetOrders.lean) ·
 [Strip contacts and degree](strip-persistence.md#three-critical-contacts-for-a-dense-subgroup) ·
-[Finite isolation from a dense walk](../TDCSG/Family/DenseIsolation.lean) ·
+[Finite isolation from a dense walk](../../TDCSG/Family/DenseIsolation.lean) ·
 [Isolation radii and the definition of $J_n$](isolation-radii.md)
 
 ## The exact order-seven two-coset threshold
@@ -215,8 +215,8 @@ cover of an infinite-range switch walk by cosets of such a subgroup below
 this radius requires at least three translates. The bound follows by
 normalizing the ray to four lattice directions and using the exact covering
 radius of the resulting lattice lens.
-[Proof and lattice construction](seven-two-cosets.md) ·
-[Lean threshold theorem](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean)
+[Proof and lattice construction](../order-seven/seven-two-cosets.md) ·
+[Lean threshold theorem](../../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean)
 
 ## Four cosets up to radius 1.7
 
@@ -227,16 +227,16 @@ switch walk in this radius range has at least four translates. This applies
 at $r_c(7)$, at the certified close-pair radius $1.623576492$, and at the
 original candidate radius. The close-pair construction supplies finite
 dense coset covers at the latter two radii.
-[Directions and the rank argument](seven-two-cosets.md#four-translates-and-all-seven-directions) ·
-[Lean four-coset theorem](../TDCSG/CriticalRadius/SevenThreeCosets.lean) ·
-[Finite covers at both certified radii](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+[Directions and the rank argument](../order-seven/seven-two-cosets.md#four-translates-and-all-seven-directions) ·
+[Lean four-coset theorem](../../TDCSG/CriticalRadius/SevenThreeCosets.lean) ·
+[Finite covers at both certified radii](../../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 ## The projection obstruction for two cosets
 
 Write $\zeta=\exp(2\pi i/7)$. A separate projection argument rules out
 a two-coset cover at every physical radius
 $r\le |1-\zeta^3|=2\sin(3\pi/7)$.
-[Lean projection obstruction](../TDCSG/CriticalRadius/SevenTwoCosets.lean)
+[Lean projection obstruction](../../TDCSG/CriticalRadius/SevenTwoCosets.lean)
 
 Suppose the walk is covered by $b_0+H$ and $b_1+H$. Extract an injective
 ray on its visited pairs $(a_i,c_i)$. Its evaluations $c_i+p-a_i$ belong to
@@ -256,8 +256,8 @@ real space $\mathbb C\times\mathbb R^2$. Properness makes the lifts in a
 bounded neighborhood of zero finite. Five distinct seventh roots would
 give five rationally independent lifts. This exceeds the rank bound for
 a discrete subgroup of that real space, so at most four directions occur.
-[Finite orbit intersections with circles](../TDCSG/CriticalRadius/OrbitSphere.lean) ·
-[Rank bound](../TDCSG/CriticalRadius/SevenDirections.lean)
+[Finite orbit intersections with circles](../../TDCSG/CriticalRadius/OrbitSphere.lean) ·
+[Rank bound](../../TDCSG/CriticalRadius/SevenDirections.lean)
 
 Successive indices are distinct because repeating one retraces an edge.
 Two switches with indices differing by $\pm3$ would displace the centres
@@ -269,7 +269,7 @@ alternating sum. Lean checks all subsets of at most four indices. In each
 case the indices that can appear as the middle of a permitted triple
 project onto at most two real values $s,t$ for a suitable nonzero
 projection $F(z)=\operatorname{Re}(Uz)$.
-[Direction geometry](../TDCSG/CriticalRadius/SevenDirectionGeometry.lean)
+[Direction geometry](../../TDCSG/CriticalRadius/SevenDirectionGeometry.lean)
 
 For $i\ge1$, the corrected projection $F(a_i)-s\operatorname{Re}(c_i)$
 changes at each step by an integer multiple of $t-s$. Thus $F(a_i)$
@@ -278,7 +278,7 @@ possibly adding one point. This is a closed countable subset of the real
 line. Since $F$ is continuous and open, the centre closure has empty
 interior. The ray retains the dense coset cover, whose interior theorem
 gives a contradiction.
-[Lean projection argument](../TDCSG/CriticalRadius/SevenTwoCosets.lean)
+[Lean projection argument](../../TDCSG/CriticalRadius/SevenTwoCosets.lean)
 
 ## Algebraic slice walks
 
@@ -294,4 +294,4 @@ Algebraic slice walks occur at the exact quartic critical radii and
 give open segments of infinite-orbit seeds there. Dense coset walks are
 excluded at those orders.
 [Algebraic slice walks](interval-slices.md) ·
-[Dense subgroup intersections](../TDCSG/CriticalRadius/DenseHeight.lean)
+[Dense subgroup intersections](../../TDCSG/CriticalRadius/DenseHeight.lean)

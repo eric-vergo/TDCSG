@@ -355,7 +355,7 @@ I checked the following points.
   the first three binomial moments are $12$, $142$ and $1720$.
   The diagonal vectors at lengths two, four and six are
   $(13,9,5,1)$, $(309,221,101,13)$ and $(7769,5581,2497,309)$.
-* The [script](../../scripts/ExitWalk.lean) tests through
+* The [script](../../scripts/continuation/ExitWalk.lean) tests through
   sixteen bins and period six. For the eight-bin test its
   normalized probabilities are affine in $b$ after removing
   the initial mass. The recursion for $yG'/G$ gives coefficients

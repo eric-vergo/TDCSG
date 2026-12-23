@@ -92,7 +92,7 @@ pair ties on the retained graph gaps and has different unordered weights.
 | Column and joint | $(1,2,3)$ and $(-1,-2,3)$ |
 | Base and joint | $(1,6,6)$ and $(2,2,9)$ |
 
-The [replay](../../scripts/MixtureRecovery.lean) checks these controls and
+The [replay](../../scripts/physics/MixtureRecovery.lean) checks these controls and
 the zero-total three-gap reading $(0,-790272,38723328)$ at $(1,1,-2)$
 with three replicas. The repetition proof uses the vertex bound from
 anonymous graph readings. For exact mixed-entry queries, the next test is
@@ -103,5 +103,5 @@ microscopic states when several replicas share a cell.
 export GIT_ALLOW_PROTOCOL=file
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.MixtureRecovery
-lake env lean scripts/MixtureRecovery.lean
+lake env lean scripts/physics/MixtureRecovery.lean
 ```

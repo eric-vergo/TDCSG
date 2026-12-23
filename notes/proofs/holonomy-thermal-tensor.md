@@ -197,11 +197,11 @@ when the complex table attains its optimum by cancellation.
 ## Checks and next test
 
 Build the [module](../../TDCSG/Continuation/ThermalTensor.lean) and
-run the [downstream examples](../../scripts/ThermalTensor.lean).
+run the [downstream examples](../../scripts/continuation/ThermalTensor.lean).
 
 ```sh
 lake build TDCSG.Continuation.ThermalTensor
-lake env lean scripts/ThermalTensor.lean
+lake env lean scripts/continuation/ThermalTensor.lean
 ```
 
 The examples check both optima at eight, exclude rate $24$ at the

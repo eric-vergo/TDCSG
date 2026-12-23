@@ -8,7 +8,7 @@ the four original scripts. I tested the public API through `import TDCSG`
 before comparing the results with the notes. The [chart](walls-star-model.md),
 [exceptional radius](walls-star-exception.md), [triangle](walls-star-triangle.md)
 and [finite inverse](inverse-synthesis.md) claims agree with their stated
-hypotheses. The [independent tests](../../scripts/StarInverseReview.lean)
+hypotheses. The [independent tests](../../scripts/reviews/StarInverseReview.lean)
 are in `TDCSG.StarInverseReview`.
 
 ## Which hypotheses matter?
@@ -68,7 +68,7 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build +TDCSG
 for name in StarModel StarException StarTriangle StarMeter StarInverseReview
 do
-  caffeinate -i lake env lean "scripts/$name.lean" || exit 1
+  caffeinate -i lake env lean scripts/*/"$name.lean" || exit 1
 done
 ~~~
 

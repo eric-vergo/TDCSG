@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-[Lean entry point](../../TDCSG/Physics/HingePosition.lean) · [Replay](../../scripts/HingePosition.lean)
+[Lean entry point](../../TDCSG/Physics/HingePosition.lean) · [Replay](../../scripts/physics/HingePosition.lean)
 
 A strict hinge register consists of two full disk cycles of orders $N,M$
 meeting only at the joint $j$. For $N,M\ge 2$,

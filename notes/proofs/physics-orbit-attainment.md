@@ -48,7 +48,7 @@ whole receiver space. `CrossCell.Exact` tests every logical matrix unit.
   `card_le_orbitBound` only needs injectivity of $(L_0,K_0)$ and
   allows arbitrary finite families of encoder and decoder branches.
 
-The [replay](../../scripts/OrbitAttainment.lean) recovers all three maxima.
+The [replay](../../scripts/physics/OrbitAttainment.lean) recovers all three maxima.
 
 | Packing on 27 rows | $m$ | $s_0$ | $s_1$ | $B$ |
 |---|---:|---:|---:|---:|
@@ -103,7 +103,7 @@ where $R'$ fixes all diagonal rows and agrees with $R$ off the diagonal.
 Leave unused receiver words unchanged. This changes the packing to
 $K_0(R'x)$ without changing the lost bit. The hidden-route construction
 for $R'$ attains the bound. On the 27 rows $d_0=9$ and $d_1=2$.
-For two basis states, [`OrbitFlagsReview.orthogonal`](../../scripts/OrbitFlagsReview.lean)
+For two basis states, [`OrbitFlagsReview.orthogonal`](../../scripts/reviews/OrbitFlagsReview.lean)
 proves the 27-row maximum ten. The receiver undoes the transposition
 conditional on the route. The upper bound `basis_bound` even allows
 several encoder branches. Passing between an arbitrary orthonormal
@@ -130,6 +130,6 @@ executable data. The proof gives no explicit lower constant there.
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Physics.OrbitAttainment TDCSG.Physics.SingleSwapExamples \
   TDCSG.Physics.CrossCellRecovery
-lake env lean scripts/OrbitAttainment.lean
-lake env lean scripts/OrbitFlagsReview.lean
+lake env lean scripts/physics/OrbitAttainment.lean
+lake env lean scripts/reviews/OrbitFlagsReview.lean
 ```

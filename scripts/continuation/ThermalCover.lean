@@ -7,7 +7,7 @@ import TDCSG.Continuation.ThermalCover
 /-!
 # Downstream tests of thermal monodromy
 
-Run `lake env lean scripts/ThermalCover.lean`.
+Run `lake env lean scripts/continuation/ThermalCover.lean`.
 -/
 
 open Filter Topology TDCSG.Continuation TDCSG.Continuation.ThermalCover

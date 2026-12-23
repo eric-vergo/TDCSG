@@ -7,7 +7,7 @@ import TDCSG
 /-!
 # Three independent sevenfold steps and cancellation controls
 
-Run `lake env lean scripts/IntervalTrap.lean`.
+Run `lake env lean scripts/critical-radius/IntervalTrap.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.IntervalTrap

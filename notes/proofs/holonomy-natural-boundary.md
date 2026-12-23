@@ -23,7 +23,7 @@ them and give finite positive replacements preserving prescribed data.
 
 Import [NaturalBoundary](../../TDCSG/Continuation/NaturalBoundary.lean)
 and open the namespace `TDCSG.Continuation.NaturalBoundary`.
-The [downstream checks](../../scripts/NaturalBoundary.lean) exercise
+The [downstream checks](../../scripts/continuation/NaturalBoundary.lean) exercise
 the public import, including a path from $-1$ back to $-1$ that touches
 the line $\Re s=0$ exactly once.
 

@@ -19,7 +19,7 @@ $$
 $$
 The infimum is therefore $r_c(n)$. If the infimum belongs to the set, $r_c(n)$
 is algebraic over $\mathbb Q$.
-[Lean threshold theorems](../TDCSG/CriticalRadius/CosetThreshold.lean)
+[Lean threshold theorems](../../TDCSG/CriticalRadius/CosetThreshold.lean)
 
 Membership is equivalent to the existence of an injective switch walk at
 the exact radius $r$ in finitely many cosets of one planar proper-height
@@ -28,7 +28,7 @@ small difference prefixes, so `boundedCosetRadii n = smallDifferenceRadii n`
 at every order. A critical radius that belongs to this set at order $n>2$
 has rational degree at most twice the degree of the rotation field.
 [Compression proof](transverse-compression.md) ·
-[Lean characterization and degree bound](../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
+[Lean characterization and degree bound](../../TDCSG/CriticalRadius/PrefixThresholdEquivalence.lean)
 
 The same radii admit an infinite-range switch walk with one uniform bound
 on the number of centre displacements at each lag. At nonzero order it
@@ -65,7 +65,7 @@ arbitrary subgroups.
 The infinite walk makes the group infinite at $r$, giving the closed-side
 inclusion. At the critical radius the cover also gives algebraicity through
 strip persistence and its line counterpart.
-[Lean prefix compactness](../TDCSG/CriticalRadius/BoundedCosets.lean) ·
+[Lean prefix compactness](../../TDCSG/CriticalRadius/BoundedCosets.lean) ·
 [Strip and line persistence](strip-persistence.md)
 
 ## Why every larger radius has a uniform bound
@@ -86,8 +86,8 @@ the sides gives infinitely many reachable states. The switch graph has finite
 degree, so these states give an infinite injective walk in the coset cover.
 Restricting this one walk to its first $m+1$ vertices gives all the required
 prefixes with the same bound.
-[Lean tile construction](../TDCSG/CriticalRadius/FrameTileConverse.lean) ·
-[Lean covered walks above the threshold](../TDCSG/CriticalRadius/SupercriticalCosets.lean)
+[Lean tile construction](../../TDCSG/CriticalRadius/FrameTileConverse.lean) ·
+[Lean covered walks above the threshold](../../TDCSG/CriticalRadius/SupercriticalCosets.lean)
 
 ## Dense subgroups and quartic orders
 
@@ -98,7 +98,7 @@ contains a nonzero-height vector and two noncollinear kernel vectors. In
 particular, such an infinite bounded intersection cannot lie on a real line.
 If $H$ contained two nonzero vectors with irrational real ratio, their
 integer combinations would give an infinite bounded intersection with that
-line. [Lean dense subgroup theorems](../TDCSG/CriticalRadius/DenseHeight.lean)
+line. [Lean dense subgroup theorems](../../TDCSG/CriticalRadius/DenseHeight.lean)
 
 Suppose a finite family of cosets of a single dense $H$ covers an infinite-range
 walk. Some coset contains infinitely many distinct centres. Translating those
@@ -113,7 +113,7 @@ contains the irrational real $q+q^{-1}$. Thus at these orders an infinite-range
 walk at any radius visits infinitely many cosets of each dense proper-height
 subgroup. In particular, the finite cover constructed above the threshold at
 these orders uses a nondense subgroup.
-[Lean quartic obstruction](../TDCSG/CriticalRadius/QuarticCosets.lean)
+[Lean quartic obstruction](../../TDCSG/CriticalRadius/QuarticCosets.lean)
 
 The other orders admitting infinite groups are $7,9,11$ and $n\ge13$. They
 all have dense coset walks at radius $13$, with one distinct coset for each
@@ -144,8 +144,8 @@ finitely many cosets of one of these line subgroups.
 Thus $r_c(n)$ belongs to `boundedCosetRadii n` and to
 `smallDifferenceRadii n`. Both sets equal $[r_c(n),\infty)$, the set of radii
 with an infinite group at these four orders.
-[Lean quartic chord returns](../TDCSG/CriticalRadius/QuarticReturns.lean) ·
-[Lean finite-line construction](../TDCSG/CriticalRadius/QuarticLines.lean) ·
+[Lean quartic chord returns](../../TDCSG/CriticalRadius/QuarticReturns.lean) ·
+[Lean finite-line construction](../../TDCSG/CriticalRadius/QuarticLines.lean) ·
 [Small difference threshold](small-differences.md#the-threshold-and-its-endpoint)
 
 ## Order seven
@@ -156,13 +156,13 @@ also works at $c$. An injective ray in the switch graph of that walk retains
 its finite cover by cosets of a dense subgroup with a proper integer height.
 Its prefixes already fit at $c$, so $c\in\texttt{boundedCosetRadii 7}$ with
 one finite coset bound for every prefix length.
-[Close-pair proof](seven-close-pair.md) ·
-[Lean dense witness at the candidate](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
-[Lean prefix consequences](../TDCSG/CriticalRadius/SevenConsequences.lean)
+[Close-pair proof](../order-seven/seven-close-pair.md) ·
+[Lean dense witness at the candidate](../../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Lean prefix consequences](../../TDCSG/CriticalRadius/SevenConsequences.lean)
 
 The equivalence between $r_c(7)=c$ and failure of every fixed coset bound
 has both sides false. The contact obstruction gives the conditional
 implication from equality. Whether $r_c(7)$ itself belongs to
 $\texttt{boundedCosetRadii 7}$ remains open.
-[Lean contact obstruction](../TDCSG/CriticalRadius/SevenContacts.lean) ·
-[Lean equivalence](../TDCSG/CriticalRadius/CosetThreshold.lean)
+[Lean contact obstruction](../../TDCSG/CriticalRadius/SevenContacts.lean) ·
+[Lean equivalence](../../TDCSG/CriticalRadius/CosetThreshold.lean)

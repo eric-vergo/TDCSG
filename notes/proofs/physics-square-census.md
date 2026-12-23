@@ -241,11 +241,11 @@ including the competition from the modulus-four terms at the boundaries.
 ## Replay
 
     lake build TDCSG.Physics.SquareCensus
-    lake env lean scripts/SquareCensus.lean
-    lake env lean --run scripts/ActionReadout.lean
-    lake env lean --run scripts/CollectiveRanks.lean
+    lake env lean scripts/physics/SquareCensus.lean
+    lake env lean --run scripts/physics/ActionReadout.lean
+    lake env lean --run scripts/smoothing/CollectiveRanks.lean
 
-The [downstream checks](../../scripts/SquareCensus.lean) exercise the
+The [downstream checks](../../scripts/physics/SquareCensus.lean) exercise the
 zero-slot case, both sides of the nine-slot cutoff, the ten-slot
 obstruction and the exceptional rank values. They also print axiom
 dependencies. The last two commands are independent finite experiments.

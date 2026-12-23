@@ -7,7 +7,7 @@ import Std
 /-!
 # What a marked return distinguishes
 
-Run `lake env lean --run scripts/MarkedReturns.lean --check` at the root.
+Run `lake env lean --run scripts/physics/MarkedReturns.lean --check` at the root.
 Omit the flag to write plate 13. We count selected records by integer matrix
 powers and use rational series and elimination. No orbit simulation is involved.
 -/

@@ -158,13 +158,13 @@ has rank at most $s$. For a uniform target of mass $p$ on that block,
 at least $(xK-s)_+$ eigenvalues vanish, contributing at least
 $(xK-s)_+p/(xK)$ absolute eigenvalue error for $xK>0$.
 [Rank and normalization](../../TDCSG/Physics/MemoryBudgetRank.lean).
-The [downstream test](../../scripts/MemoryBudget.lean) encodes three
+The [downstream test](../../scripts/physics/MemoryBudget.lean) encodes three
 basis states by 012, 021 and 102. Erasing the first slot and selecting
 zero leaves only the survivor strings 12 and 21. For a target of mass
 $2/3$ on the selected block the rank bound gives at least $2/9$.
 The actual diagonal is $(1/3,1/3,0)$, so the error is $4/9$.
 Run `lake build TDCSG.Physics.MemoryBudget` followed by
-`lake env lean scripts/MemoryBudget.lean`.
+`lake env lean scripts/physics/MemoryBudget.lean`.
 
 **Same outputs, different recovery.** In the
 [two-symbol experiment](../../TDCSG/Physics/MemoryBudgetRoutes.lean)
@@ -487,10 +487,10 @@ This leaves nonuniform targets and codes open for arbitrary phases.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.SurplusMemory
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/SurplusMemory.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/SurplusMemory.lean
 ~~~
 
-The [script](../../scripts/SurplusMemory.lean) checks the public
+The [script](../../scripts/physics/SurplusMemory.lean) checks the public
 declarations and axioms and instantiates the spin statements at
 $(8,8)$ and radius 128. For three names modulo 16 the maximum
 relative completion-count deviation over compatible residues is at

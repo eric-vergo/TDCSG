@@ -9,7 +9,7 @@ import TDCSG.CriticalRadius.SwitchSubstitutionTubes
 /-!
 # Replay the sevenfold substitution
 
-Run `lake env lean scripts/SwitchSubstitution.lean` after building the imports.
+Run `lake env lean scripts/critical-radius/SwitchSubstitution.lean` after building the imports.
 Count the two signed switches in each pair before any cyclotomic reduction.
 -/
 

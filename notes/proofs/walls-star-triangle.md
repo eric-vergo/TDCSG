@@ -53,8 +53,8 @@ number of labels realizing this [placement minimum](walls-star-exception.md).
 Each occupied pair therefore admits a cheaper placement. Its internal
 copies have bounded gaps in every chart of every infinite seed at $r$.
 
-Run `lake env lean scripts/StarTriangle.lean` for the
-[controls and axiom checks](../../scripts/StarTriangle.lean). Every
+Run `lake env lean scripts/walls/StarTriangle.lean` for the
+[controls and axiom checks](../../scripts/walls/StarTriangle.lean). Every
 proper subset of the displayed triple is strictly cheaper, and every
 larger radius gives bounded gaps for the full triple. At $r$ a single
 other seed has five repetitive charts, all missing the triple yet

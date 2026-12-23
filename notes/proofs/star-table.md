@@ -45,7 +45,7 @@ a mask. The two constructions share the table. They use different
 sites and different probes.
 [Stable realization](../../TDCSG/Tensor/SwitchSynthesis.lean)
 [Chart packets](switch-table.md)
-[Joint theorem common_star and four-site instance](../../scripts/StarTable.lean)
+[Joint theorem common_star and four-site instance](../../scripts/tiling/StarTable.lean)
 
 ## A reversal test at the maximal count
 
@@ -85,7 +85,7 @@ mask bit, reversal still fails. Hence the mask must be injective
 on the $d$ prefix sites, forcing $d\le2$. Taking limits of words
 cannot help. Projection to the taps is continuous and the finite
 set of readings is closed. See `mask_injective`, `not_in_closure`
-and the [permutation check](../../scripts/StarTable.lean).
+and the [permutation check](../../scripts/tiling/StarTable.lean).
 
 ## Sharpness
 
@@ -95,7 +95,7 @@ This gives $000,100,110,111,101,001$ on the
 [golden path and slope $8/13$](sample-plate.md). All tap times
 lie inside their shared sixteen-bit prefix. The middle complement
 distinguishes the first two mask bits as required. The
-[checks three_control and three_mask](../../scripts/StarTable.lean)
+[checks three_control and three_mask](../../scripts/tiling/StarTable.lean)
 verify both the readings and the necessity of opposite polarities.
 Theorems `small` and `mechanical_iff` include one and two sites.
 

@@ -14,7 +14,7 @@ For order seven, Lean proves $1.621<r_c(7)\le B=1.623576155884372$,
 strictly below the algebraic candidate from the origin-orbit sweep.
 The [lower bound](proofs/seven-frontier.md) uses a finite arc cover.
 At $B$ a [scaled model](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
-gives an infinite orbit at zero, even with [strict moves](../scripts/StrictReturnEndpoint.lean).
+gives an infinite orbit at zero, even with [strict moves](../scripts/continuation/StrictReturnEndpoint.lean).
 A nonzero algebraic contraction $C$
 gives distinct legal rotation centres $C^k$ accumulating at zero.
 For every $s>B$, every irrational slope in $(0,1)$ in the real
@@ -47,8 +47,8 @@ dense coset walk gives an orbit closure containing an open ball of
 infinite-orbit seeds. Both the exact critical radius and its algebraicity
 remain open. Either kind of walk at the exact critical radius would
 imply algebraicity.
-[Close-pair proof](seven-close-pair.md) · [Algebraic slice walks](interval-slices.md) ·
-[Dense coset walks](dense-coset-walks.md)
+[Close-pair proof](order-seven/seven-close-pair.md) · [Algebraic slice walks](critical-radius/interval-slices.md) ·
+[Dense coset walks](critical-radius/dense-coset-walks.md)
 
 Another sufficient test at seven allows the directions to change
 at each length. Write the pulled-back centers relative to the first

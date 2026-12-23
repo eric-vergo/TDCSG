@@ -8,7 +8,7 @@ import TDCSG.Smoothing.CollarTransportPulse
 /-!
 # Rational checks on opposing twists and a detuned radius-two flag
 
-Run with `lake env lean --run scripts/CollarTransport.lean`. The proof guide
+Run with `lake env lean --run scripts/smoothing/CollarTransport.lean`. The proof guide
 derives all interval errors. An unresolved comparison fails the run.
 -/
 

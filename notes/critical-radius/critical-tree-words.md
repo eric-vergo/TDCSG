@@ -22,7 +22,7 @@ The hypothesis concerns a minimal family of limits of **tree paths**.
 An open set of seeds with infinite orbits alone does not supply the
 hypothesis in this proof. There is no assumption on the rank of a subgroup
 covering the walk or on the growth of any integer coordinate along it.
-[Attainment](../TDCSG/CriticalRadius/Attainment.lean) ·
+[Attainment](../../TDCSG/CriticalRadius/Attainment.lean) ·
 [Isolation radii and $J_n$](isolation-radii.md) ·
 [Strip persistence](strip-persistence.md)
 
@@ -49,8 +49,8 @@ $c+q^kz$. A turn in the current disk changes $k$. A turn in the other disk
 first uses the indicated switch, which is strict since the orbit avoids
 the boundaries. A finite collection of states would yield only finitely
 many physical points.
-[Switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean) ·
-[Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+[Switch walks](../../TDCSG/CriticalRadius/SwitchWalk.lean) ·
+[Boundary-free orbits](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
 
 For a root $(z,c)$ in the closed graph at $R$, consider finitely many paths
 from the root. Each visited state has position $z+d$ for an offset
@@ -64,8 +64,8 @@ new disk after the first $k$ turns. If the previous tests succeeded, the
 point being tested is $c'+q^k(y+d')$ for the new offset $d'$. Undoing
 the $k$ turns about $c'$ then gives $c'+y+d'$. This also works at $k=0$.
 Use the union of these prefix tests for the chosen paths.
-[Prefix tests](../TDCSG/Family/WordIsolation.lean) ·
-[Finite isolation](../TDCSG/Family/FiniteTests.lean)
+[Prefix tests](../../TDCSG/Family/WordIsolation.lean) ·
+[Finite isolation](../../TDCSG/Family/FiniteTests.lean)
 
 Call a visited vector $v=z+d$ a contact if $|v|=R$. If zero lies in the
 convex hull of the contacts, the tests force $y=z$. For $h=y-z$, each
@@ -80,7 +80,7 @@ one of them translates the other two into $\Lambda$. Three distinct
 points of a circle are noncollinear, so its translated centre is in
 $\mathbb Q(q)$ by the perpendicular bisector equations and closure of that
 field under conjugation. Hence $R^2\in\mathbb Q(q)$.
-[Algebraic contacts](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+[Algebraic contacts](../../TDCSG/CriticalRadius/AlgebraicContacts.lean)
 
 ## The levels and the forest
 
@@ -103,7 +103,7 @@ each omitted edge has its endpoints joined by earlier kept edges, by
 induction. The trees at the different levels are therefore compatible.
 Their union is a forest spanning the strict components, since each finite
 strict path lies in some level.
-[Related ordered forest count for interval graphs](../TDCSG/CriticalRadius/IntervalForest.lean)
+[Related ordered forest count for interval graphs](../../TDCSG/CriticalRadius/IntervalForest.lean)
 
 **Finite comparison.** Fix $N$ and a level $k$. For all paths with at
 most $N$ edges from a given root, membership of their edges in the forest
@@ -153,8 +153,8 @@ layer $c$ at some index in $[-N,-1]$ and at some index in $[1,N]$.
 Indeed the forward and backward limit sets of each member are nonempty
 compact invariant subsets, hence equal to $X$. Each direction gives an
 open cover by the visit conditions, with a finite subcover by compactness.
-[Finite-word compactness](../TDCSG/ForMathlib/FiniteWord.lean) ·
-[Minimal compact sets for restricted orbits](../TDCSG/CriticalRadius/RestrictedOrbit.lean)
+[Finite-word compactness](../../TDCSG/ForMathlib/FiniteWord.lean) ·
+[Minimal compact sets for restricted orbits](../../TDCSG/CriticalRadius/RestrictedOrbit.lean)
 
 ## Which circles can meet?
 
@@ -261,7 +261,7 @@ Since $z\in K_c$, the seed $c+z$ has infinite orbit. The prefix tests
 for the paths to $C$ isolate it. This proves $R\in J_n$ and the field
 claim. Every member of $J_n$ gives an infinite group, so $R$ is its
 minimum.
-[Infinite-orbit isolation radii](../TDCSG/Family/InfiniteIsolation.lean)
+[Infinite-orbit isolation radii](../../TDCSG/Family/InfiniteIsolation.lean)
 
 ## What remains
 

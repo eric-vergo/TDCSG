@@ -70,7 +70,7 @@ can vary even for equal rows, as levels 5 and 25 illustrate. Across all
 levels the reading gap has infimum zero among distinct rows. The
 principal readings at growing prime levels approach the level-one
 reading, while the row at each prime level differs at that prime.
-[Downstream controls](../../scripts/MahlerValue.lean)
+[Downstream controls](../../scripts/continuation/MahlerValue.lean)
 
 A finite test of the polynomial difference condition would group the
 nonzero exponents into chains $m,mb,mb^2,\ldots$ with $b\nmid m$.
@@ -81,5 +81,5 @@ are follow-up questions.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/MahlerValue.lean
+caffeinate -i lake env lean scripts/continuation/MahlerValue.lean
 ~~~

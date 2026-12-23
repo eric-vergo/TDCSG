@@ -45,7 +45,7 @@ classification. [Encyclopedia of Mathematics](https://encyclopediaofmath.org/wik
 
 ```sh
 LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake build TDCSG.Smoothing.TupleTorusMotion
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/TupleTorus.lean
+LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/smoothing/TupleTorus.lean
 ```
 
 The script checks that the resonant vector $(\sqrt2,2\sqrt2)$ can approach

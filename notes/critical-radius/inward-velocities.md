@@ -2,13 +2,13 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-The [Lean persistence theorem](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
+The [Lean persistence theorem](../../TDCSG/CriticalRadius/IntervalInwardPersistence.lean)
 `exists_pos_infinite_component_of_weakInward` allows different speeds at
 every endpoint, including zero. It assumes algebraic shifts and a
-[rational-linear velocity map](../TDCSG/CriticalRadius/IntervalInward.lean)
+[rational-linear velocity map](../../TDCSG/CriticalRadius/IntervalInward.lean)
 that vanishes on all real algebraic numbers. The proof below also works
 for arbitrary real shifts when the map vanishes on those shifts.
-The [equal-speed theorem](../TDCSG/CriticalRadius/IntervalPersistence.lean)
+The [equal-speed theorem](../../TDCSG/CriticalRadius/IntervalPersistence.lean)
 is the case with lower velocities $1$ and upper velocities $-1$.
 
 Strict signs give a [positive width relation](#positive-width-relation)
@@ -79,10 +79,10 @@ loop at a single vertex. The kept edges form a spanning tree on each
 finite component. Such a component has finitely many occurrences by
 finite degree. Processing them in order preserves connectivity of
 each processed prefix and adds no cycle.
-[Forest count](../TDCSG/CriticalRadius/IntervalForest.lean)
+[Forest count](../../TDCSG/CriticalRadius/IntervalForest.lean)
 
-The [moving cutoff](../TDCSG/CriticalRadius/IntervalInwardCutoff.lean)
-and the [uniform cutoff](../TDCSG/CriticalRadius/IntervalCutoff.lean)
+The [moving cutoff](../../TDCSG/CriticalRadius/IntervalInwardCutoff.lean)
+and the [uniform cutoff](../../TDCSG/CriticalRadius/IntervalCutoff.lean)
 use the same reference component. For each
 type $e$, either there are no discards in any $G^t$ with $t>0$ or
 there is a number $c_e$, a lower endpoint minus a signed sum of shifts,
@@ -188,7 +188,7 @@ labels. Let $W(\tau)$ integrate the reciprocal of component size in
 $H_\tau$, using zero on infinite components and outside the windows.
 Let $T_N(\tau)$ impose the additional restriction to sizes at most $N$.
 
-We use the [fixed-window bound](../TDCSG/CriticalRadius/IntervalAnchors.lean)
+We use the [fixed-window bound](../../TDCSG/CriticalRadius/IntervalAnchors.lean)
 on sizes of finite components, even in the presence of infinite ones.
 It applies separately to each fixed system with arbitrary shifts.
 Indeed, only finitely many components contain endpoints. Translate any
@@ -214,7 +214,7 @@ each pair, translation of the coordinate equates the sent and received
 integrals. The connectivity and size tests use finitely many translated
 intervals. The tally uses (1) and the possible singleton test. These
 are bounded measurable functions of bounded support.
-[Mass transport](../TDCSG/CriticalRadius/IntervalTransport.lean)
+[Mass transport](../../TDCSG/CriticalRadius/IntervalTransport.lean)
 
 Thus $W(\tau)$ is total window length minus total kept length. For a
 type with a cutoff, its kept set is exactly
@@ -229,8 +229,8 @@ differences of consecutive moved endpoints, ignoring singleton cells.
 The same rational-linear rule holds for the signed sum. This uses the
 cutoff formula only at positive parameters and makes no assertion
 about a spanning forest at zero.
-[Moving intervals](../TDCSG/ForMathlib/MovingIntervals.lean) ·
-[Vertex weights](../TDCSG/CriticalRadius/IntervalWeights.lean)
+[Moving intervals](../../TDCSG/ForMathlib/MovingIntervals.lean) ·
+[Vertex weights](../../TDCSG/CriticalRadius/IntervalWeights.lean)
 
 For each fixed $N\ge1$, the truncated weight is determined by the ball
 of graph radius $N$ at the root. If it contains at most $N$ vertices it
@@ -246,7 +246,7 @@ $$
 $$
 for sufficiently small $\tau>0$, with the neighborhood allowed to depend
 on $N$.
-[Finite shape tests](../TDCSG/CriticalRadius/IntervalShape.lean)
+[Finite shape tests](../../TDCSG/CriticalRadius/IntervalShape.lean)
 
 All moved windows lie inside the original ones. Hence
 $$
@@ -258,7 +258,7 @@ for $a-T_N(0)$. At zero the fixed-window bound gives $N_0\ge1$ with
 $T_N(0)=T_{N_0}(0)$ for all $N\ge N_0$. Letting $N$ increase now gives
 $a=T_{N_0}(0)$. Both affine expressions therefore agree for all
 sufficiently small positive $\tau$.
-[Stabilization](../TDCSG/CriticalRadius/IntervalLimit.lean)
+[Stabilization](../../TDCSG/CriticalRadius/IntervalLimit.lean)
 
 We now choose the root **after** fixing $N_0$. In the infinite
 component at zero, at least one label $i$ occurs at infinitely many
@@ -277,7 +277,7 @@ same bound at $(i,x)$, a contradiction. That component is finite by
 assumption, so the omitted reciprocal weight is positive throughout
 the open interval and nonnegative everywhere. This contradicts
 $W(\tau)=T_{N_0}(\tau)$ and proves
-[persistence](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean).
+[persistence](../../TDCSG/CriticalRadius/IntervalInwardPersistence.lean).
 
 ## Positive width relation
 
@@ -298,7 +298,7 @@ degree leaves an infinite component, since only finitely many pieces
 can be adjacent to the deleted vertices.
 
 For algebraic shifts and strictly positive half-widths, the
-[Lean proof](../TDCSG/CriticalRadius/IntervalPositiveWidths.lean)
+[Lean proof](../../TDCSG/CriticalRadius/IntervalPositiveWidths.lean)
 gives the rational convex combination in
 `exists_pos_isAlgebraic_convex_combination_halfWidths` and the integer
 sum in `exists_pos_isAlgebraic_sum_halfWidths`. It separates the
@@ -351,7 +351,7 @@ fits in a smaller disk at the same heights. Each surviving slice has
 $x^2+y_i^2\le (b_i-t)^2+y_i^2<R^2$, and there are finitely many labels.
 Thus finiteness below the critical radius gives the erosion hypothesis.
 
-In [SliceRelation](../TDCSG/CriticalRadius/SliceRelation.lean),
+In [SliceRelation](../../TDCSG/CriticalRadius/SliceRelation.lean),
 `exists_pos_isAlgebraic_convex_boundary_slice_width_of_parallel_slices`
 gives a rational convex combination with positive algebraic value for
 an infinite critical switch walk on finitely many parallel slices.

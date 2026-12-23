@@ -2,7 +2,7 @@
 
 Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
-The [algebraic frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
+The [algebraic frame thresholds](../../TDCSG/CriticalRadius/FrameThreshold.lean)
 approach the critical radius strictly from below. Lean verifies strictness,
 a rank bound on small shifts, field membership at the thresholds and a
 quantitative bound from finite disk tests. The written proof below gives
@@ -16,8 +16,8 @@ Take $n=5$ or $n\ge7$, the matching orders admitting an infinite group.
 Put $R=r_c(n)$ and choose any upper bound $B\ge R$. We have $R>1$ and
 can always take $B=29$, including for $n=5$ where
 $R=\sqrt{3+(1+\sqrt5)/2}$.
-[Attainment](../TDCSG/CriticalRadius/Attainment.lean) ·
-[Orders and upper bounds](../TDCSG/CriticalRadius/Nonempty.lean)
+[Attainment](../../TDCSG/CriticalRadius/Attainment.lean) ·
+[Orders and upper bounds](../../TDCSG/CriticalRadius/Nonempty.lean)
 
 Write $2m=\varphi(n)$ for Euler's totient, so $m\ge2$. Use the constants
 $$
@@ -57,8 +57,8 @@ whenever both ends are present. The physical evaluation is $c+z$.
 Turning $j$ steps about $c$ and undoing the turn about $c'$ realizes
 the edge. Each physical evaluation has at most two preimages. Thus at
 any radius below $R$ every component is finite.
-[Switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean) ·
-[Subcritical finiteness](../TDCSG/CriticalRadius/Basic.lean)
+[Switch walks](../../TDCSG/CriticalRadius/SwitchWalk.lean) ·
+[Subcritical finiteness](../../TDCSG/CriticalRadius/Basic.lean)
 
 Fix a component $S$ at $r$. Partition $[-B,B]^2$ into $L^2$ equal
 squares with $L=\lceil10/\eta\rceil$, assigning each shared boundary
@@ -94,12 +94,12 @@ coefficient, making simultaneous changes one at a time. Each rounded
 coefficient is within one of the corresponding real coefficient, so
 every intermediate translation has norm at most $a$. The final translations
 are distinct for different $j$ by the condition on $d$.
-This is also the [bounded steps lemma](../TDCSG/ForMathlib/BoundedSteps.lean).
+This is also the [bounded steps lemma](../../TDCSG/ForMathlib/BoundedSteps.lean).
 Translating any fixed state gives infinitely many states in a subcritical
 component, a contradiction. This proves the rank equality. Since $D$ is
 finite, clearing denominators in the real basis gives discreteness.
 
-There is also a [Lean rank theorem for frame shifts](../TDCSG/CriticalRadius/FrameShiftRank.lean).
+There is also a [Lean rank theorem for frame shifts](../../TDCSG/CriticalRadius/FrameShiftRank.lean).
 For one seed, a frame shift $d$ is witnessed by reachable frames
 $(u,b)$ and $(u,b+ud)$. Any set of these shifts with $3|d|<R-r$
 has equal rational and real ranks, at most two, and its integer span
@@ -214,7 +214,7 @@ the reachable frames under evaluation at $x$.
 
 Lean proves $0\le f_k\le R$, attainment with at least $k+2$ frames,
 algebraicity of $f_k$, and monotone convergence to $R$.
-[Frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
+[Frame thresholds](../../TDCSG/CriticalRadius/FrameThreshold.lean)
 
 In fact $f_k<R$ for every $k$. Take a seed at $R$ with infinite orbit
 disjoint from both boundary circles. Choose $k+2$ distinct reachable
@@ -223,8 +223,8 @@ since it is made at an orbit point. Thus the same seed reaches all
 these frames at some common radius below $R$. This proves strictness
 and, by convergence, there must be a larger threshold after each index.
 Applying the frame count at $r=f_k$ gives (1), including when $f_k=0$.
-[Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) ·
-[Strict thresholds in Lean](../TDCSG/CriticalRadius/StrictThreshold.lean)
+[Boundary-free orbits](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean) ·
+[Strict thresholds in Lean](../../TDCSG/CriticalRadius/StrictThreshold.lean)
 
 ## A finite algorithm for each threshold
 
@@ -288,21 +288,21 @@ algebraicity of their limit.
 
 A disk test at $x$ asks whether $g(x)$ belongs to the closed disk
 about $c$, for a group element $g$ and $c\in\{-1,1\}$. For $r>0$,
-this is a sign measurement in the [spin lift](../TDCSG/Family/SpinLift.lean).
+this is a sign measurement in the [spin lift](../../TDCSG/Family/SpinLift.lean).
 Let $G$ lift $g$ and let $S_c$ be the lifted full turn about $c$.
 Then $G^{-1}S_cG$ fixes the base point and acts by $-1$ on the
 spin fibre precisely when the answer is yes.
 Thus a *positive disk test* corresponds to a *negative spin sign*.
 
 Suppose $x$ has at least $k+2$ reachable frames at radius $r$.
-[Lean proves](../TDCSG/CriticalRadius/ThresholdContacts.lean) that
+[Lean proves](../../TDCSG/CriticalRadius/ThresholdContacts.lean) that
 finitely many tests positive at $x$ suffice to ensure that every
 point $y$ passing them satisfies
 $$
 |x-y|^2\le 4(r^2-f_k^2).
 $$
 Choose words for $k+2$ distinct frames and take their
-[prefix tests](../TDCSG/Family/WordIsolation.lean). Include an
+[prefix tests](../../TDCSG/Family/WordIsolation.lean). Include an
 initial disk containing $x$, so $|x-y|\le 2r$ even when $f_k=0$.
 At the midpoint the same words remain valid at squared radius
 $r^2-|x-y|^2/4$ by the parallelogram law. This is at least $f_k^2$.
@@ -317,12 +317,12 @@ At $r=R$ every infinite-orbit seed admits this estimate for all $k$.
 Since $f_k\to R$, a finite set of tests locates the seed to any
 prescribed precision. The set can depend on the precision.
 Passing all positive tests forces equality. At each such order
-[uncountably many infinite-orbit seeds](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+[uncountably many infinite-orbit seeds](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
 avoid both boundary circles throughout their orbits. No fixed finite
 set of answers determines any of these seeds exactly, since
-[finite isolation requires a boundary hit](../TDCSG/Family/SpinIntegral.lean).
+[finite isolation requires a boundary hit](../../TDCSG/Family/SpinIntegral.lean).
 For
-[algebraicity via finite isolation](../TDCSG/Family/IsolatedOrbits.lean)
+[algebraicity via finite isolation](../../TDCSG/Family/IsolatedOrbits.lean)
 it would suffice to find even one critical infinite-orbit seed
 determined exactly by a fixed finite set of test answers.
 
@@ -338,7 +338,7 @@ otherwise the radius could be decreased. At such a test the physical
 point immediately before the turn is on a boundary circle. Thus the
 orbit of $x$ meets the boundary.
 
-[ThresholdContacts.lean](../TDCSG/CriticalRadius/ThresholdContacts.lean)
+[ThresholdContacts.lean](../../TDCSG/CriticalRadius/ThresholdContacts.lean)
 proves this boundary hit, $x\in K$ and $f_k^2\in K^+$.
 Its proof uses all active tests pulled back along reachable frames.
 Their centres are cyclotomic integers and form a finite set at $f_k$.
@@ -379,7 +379,7 @@ $$
 w=d(y-c)\quad\text{is integral in }K,\qquad w\bar w=N_k.
 $$
 This gives a quantitative version of the
-[finite intersection with a circle](../TDCSG/CriticalRadius/OrbitSphere.lean).
+[finite intersection with a circle](../../TDCSG/CriticalRadius/OrbitSphere.lean).
 We show the number of possible $w$ is $O_{n,\alpha}(l^\alpha)$
 for every $\alpha>0$. When $N_k=0$ only $w=0$ is possible.
 
@@ -413,7 +413,7 @@ maximum of their witnessing radii.
 
 Re-root the orbit at any of its boundary points. It is the union of
 the strict orbits of its boundary points by
-[the strict orbit decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean).
+[the strict orbit decomposition](../../TDCSG/CriticalRadius/StrictOrbit.lean).
 This bounds its size by $O_{n,\alpha}(l^{1+\alpha})$. A given orbit
 point admits at most $n$ frames, one per linear coefficient. Seeds
 with fewer than $l$ frames already satisfy the same bound. Therefore

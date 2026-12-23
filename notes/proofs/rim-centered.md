@@ -126,11 +126,11 @@ of one guarded symbolic payload, a cyclic loss collision whose
 specified linear survivors differ, and failure of strict positivity
 for a flat score. The two physical bounds and the centered-cut
 lemmas depend only on `propext`, `Classical.choice` and
-`Quot.sound`. [RimCentered.lean](../../scripts/RimCentered.lean)
+`Quot.sound`. [RimCentered.lean](../../scripts/smoothing/RimCentered.lean)
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/RimCentered.lean
+  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/smoothing/RimCentered.lean
 ```

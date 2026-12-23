@@ -32,7 +32,7 @@ Mark the last edge of each prefix of $l_i=7+3i$ copies for
 $i=0,\ldots,6$. Its digit is $a_i=-i$. Write $T_i$ for this
 prefix **excluding** the marked edge. A palindrome reduces first
 to $T_i\,[a_i]\,T_i^{\rm rev}$ by replacing three identical
-switches by one. The [replay](../../scripts/ReducedPair.lean)
+switches by one. The [replay](../../scripts/critical-radius/ReducedPair.lean)
 checks that $H$ has length $L=117942$, no adjacent equals, first
 digits $1,2$ and last digits $0,1,2$. There is no cancellation
 between consecutive copies on the line.
@@ -347,10 +347,10 @@ particular realization alone cannot exclude other witnesses.
 export GIT_ALLOW_PROTOCOL=file
 caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.CriticalRadius.ReducedPair \
   TDCSG.CriticalRadius.ReducedPairTriples
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ReducedPair.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/critical-radius/ReducedPair.lean
 ~~~
 
-The [script](../../scripts/ReducedPair.lean) also checks the conditional
+The [script](../../scripts/critical-radius/ReducedPair.lean) also checks the conditional
 mixed algebraicity implication at $(5,10)$, rejects a unit budget
 there and exercises a two-successor discount. The ten printed
 axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.

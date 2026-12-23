@@ -106,5 +106,5 @@ is a direct test of such a bound.
 From the repository root, run
 
 ~~~sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TangentSpectrum.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/TangentSpectrum.lean --check
 ~~~

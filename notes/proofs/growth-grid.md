@@ -62,7 +62,7 @@ The reverse width inequality is `Fits.width`.
 
 ## Scope and checks
 
-The [public tests](../../scripts/GrowthGrid.lean) exhibit a repeated
+The [public tests](../../scripts/tensor/GrowthGrid.lean) exhibit a repeated
 diagonal direction, both placements of a single half turn, and orders
 five and seven. At orders four and four, radius 148 supports dimension
 four at width eight and excludes width seven. The sufficient radius

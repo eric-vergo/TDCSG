@@ -113,7 +113,7 @@ margin across widths.
 
 ## Checks and further tests
 
-The [public checks](../../scripts/PrefixSafe.lean) take $r=R+1$,
+The [public checks](../../scripts/walls/PrefixSafe.lean) take $r=R+1$,
 $\rho=1$ and $D=\{0\}$ in the zero orbit. They verify minimum width,
 a qubit at clearance $\sin(\pi/8)/2$ and impossibility at
 $\sin(\pi/8)$ for every width. At radius four an inverse left turn

@@ -8,7 +8,7 @@ import TDCSG.Physics.SpinWrap
 /-!
 # An exact eightfold correction and wrap controls
 
-Run `lake env lean --run scripts/SpinWrap.lean`. The integer calculation below uses
+Run `lake env lean --run scripts/physics/SpinWrap.lean`. The integer calculation below uses
 chronological blocks. Each coordinate pair (a,b) denotes (a + b√2)/2.
 -/
 

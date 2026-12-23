@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-[Lean entry point](../../TDCSG/Physics/HingeSpin.lean) · [Replay](../../scripts/HingeSpin.lean)
+[Lean entry point](../../TDCSG/Physics/HingeSpin.lean) · [Replay](../../scripts/physics/HingeSpin.lean)
 
 `HingeSpin.classification` gives all sign masks when at least one
 order is odd, and exactly the even masks when both orders are even.

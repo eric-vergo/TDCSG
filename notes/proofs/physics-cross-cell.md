@@ -13,7 +13,7 @@ dimensions count arbitrary superpositions.
 | Original | 382 | 9 | 9 |
 | Reversed | 191 | 5 | 9 |
 
-The [byte replay](../../scripts/CrossCell.lean) rebuilds the depth-67,
+The [byte replay](../../scripts/physics/CrossCell.lean) rebuilds the depth-67,
 radius-8 crop from the frozen apparatus. It checks 22 erased and 1,369
 surviving addresses on each route, distinct whole words, injectivity
 within each route, and the pooled matches under both orders. Numbering
@@ -93,7 +93,7 @@ cells. A matrix unit connecting the two cells vanishes when both routes
 distinguish its endpoints by their erased words. These are separate
 effects. For the equal-amplitude encoding across corresponding rows
 of both cells, the decoder adds the two disjoint packed blocks. The
-[two-cell check](../../scripts/CrossCellCheck.lean) verifies every
+[two-cell check](../../scripts/physics/CrossCellCheck.lean) verifies every
 output entry on every logical matrix unit.
 
 The capacity comparison changes both within-cell and cross-cell
@@ -105,6 +105,6 @@ remaining multicell channel directly if several large cells survive.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.CrossCellRecovery
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/CrossCell.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/CrossCellCheck.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/CrossCell.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/CrossCellCheck.lean
 ~~~

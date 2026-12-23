@@ -238,10 +238,10 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/RealJet.lean
-caffeinate -i lake env lean --run scripts/HiddenLocation.lean
-caffeinate -i lake env lean --run scripts/HiddenLocationPlate.lean --check
-caffeinate -i lake env lean --run scripts/EdgeCrossover.lean
+caffeinate -i lake env lean scripts/continuation/RealJet.lean
+caffeinate -i lake env lean --run scripts/physics/HiddenLocation.lean
+caffeinate -i lake env lean --run scripts/plates/HiddenLocationPlate.lean --check
+caffeinate -i lake env lean --run scripts/walls/EdgeCrossover.lean
 ~~~
 
 Use the [empty-environment recipe](referee-report-physics-kernel.md#reproducing-the-replay)

@@ -77,7 +77,7 @@ The first budget with the linear duration is five at cutoff nine and seven
 at cutoff ten. The table gives the adjacent-pair duration and its witnesses
 one tick short, alongside the full cutoff duration. The full cutoff
 collision one tick short in both rows uses $(4,1,0,4)$ and $(8,2,1,7)$.
-[Replay of the pair checks](../../scripts/ThreeEdges.lean)
+[Replay of the pair checks](../../scripts/walls/ThreeEdges.lean)
 
 | Cutoff | $t$ | Adjacent-pair duration | Cutoff and four/eight duration | First adjacent candidate | Second adjacent candidate |
 |---:|---:|---:|---:|---|---|
@@ -99,4 +99,4 @@ whose maximum is nine are already covered by the order-nine certificate.
 [nine_tail_iff and ten_tail_iff](../../TDCSG/Walls/ThreeEdgesTail.lean)
 
 Replay the examples and axiom checks through the public import with
-`lake env lean scripts/ThreeEdges.lean`.
+`lake env lean scripts/walls/ThreeEdges.lean`.

@@ -7,7 +7,7 @@ import Std
 /-!
 # The eight-bin reciprocal law
 
-Run `lake env lean --run scripts/ExitClockZero.lean --check` at the project root.
+Run `lake env lean --run scripts/continuation/ExitClockZero.lean --check` at the project root.
 Check the integer enclosures for the three finite sums in
 `notes/proofs/holonomy-exit-zero.md`. The error bounds for truncation and rounding,
 and the argument counting zeros, are written proofs.

@@ -8,7 +8,7 @@ import TDCSG.Continuation.DigitNormMixed
 /-!
 # One rational observation and its controls
 
-Build the two imports and run `lake env lean scripts/RationalRow.lean`.
+Build the two imports and run `lake env lean scripts/continuation/RationalRow.lean`.
 -/
 
 open TDCSG.Continuation.DigitNorm TDCSG.Continuation.RationalRow

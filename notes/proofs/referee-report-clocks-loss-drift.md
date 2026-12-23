@@ -160,8 +160,8 @@ reported only `propext`, `Classical.choice` and `Quot.sound`.
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.ThickClockPhase TDCSG.Walls.DeletedPulseBounds \
   TDCSG.Walls.DeletedPulseSharp TDCSG.Smoothing.DriftWindowSharp TDCSG
-lake env lean scripts/ThickClock.lean
-lake env lean scripts/DeletedPulse.lean
-lake env lean --run scripts/DeletedPulse.lean
-lake env lean scripts/DriftWindow.lean
+lake env lean scripts/physics/ThickClock.lean
+lake env lean scripts/walls/DeletedPulse.lean
+lake env lean --run scripts/walls/DeletedPulse.lean
+lake env lean scripts/smoothing/DriftWindow.lean
 ```

@@ -75,7 +75,7 @@ $a/(b+1)$. At $k=3d$ the last unequal triple before equality is a
 permutation of $(d-1,d,d+1)$, with ratio $d/(d+1)$ to the balanced
 multinomial. This exceeds $1/3$ even at $d=1$. I compared the formula
 against every triple through $k=150$. The first nine values agree
-with the direct string counts in [the script](../../scripts/TriangleMemory.lean).
+with the direct string counts in [the script](../../scripts/physics/TriangleMemory.lean).
 A downstream client constructed a readable two-slot qubit with basis
 strings $02$ and $20$.
 
@@ -247,9 +247,9 @@ caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG \
   TDCSG.Continuation.ClockClassificationComparison \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s|/|.|g')
 caffeinate -i env LEAN_NUM_THREADS=2 lake test
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TriangleMemory.lean
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ClockClassification.lean
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ReciprocalGrid.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/TriangleMemory.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ClockClassification.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ReciprocalGrid.lean
 ```
 
 | Defining modules | Theorems | Definitions | Inductives | Constructors | Recursors |

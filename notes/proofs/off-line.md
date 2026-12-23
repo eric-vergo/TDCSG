@@ -11,7 +11,7 @@ This count is also sharp.
 
 [Main theorems](../../TDCSG/Tensor/OffLine.lean) ·
 [Construction](../../TDCSG/Tensor/OffLineStrip.lean) ·
-[Public tests](../../scripts/OffLine.lean)
+[Public tests](../../scripts/tensor/OffLine.lean)
 
 ## The register
 
@@ -99,7 +99,7 @@ For each $0\le j<k$ give amplitude $1/\sqrt2$ to cuts $2j$ and $2j+m$
 in column $j$, zero elsewhere. These complementary pairs give the
 [interval encoder](../../TDCSG/Tiling/PatternCapacityLower.lean).
 
-In the [public tests](../../scripts/OffLine.lean), `lattice_width` and
+In the [public tests](../../scripts/tensor/OffLine.lean), `lattice_width` and
 `small_registers` check attainment, `tilted` and `five_points` check
 obstructions, and `axis_only` and `trivial_message` separate the
 dimension-one case. `strip_losses` excludes every loss of two or more

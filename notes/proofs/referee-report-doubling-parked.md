@@ -93,9 +93,9 @@ fibre's sign to vary. The result leaves the permutation group itself open.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.DoublingChain TDCSG.Physics.DoublingMinorSeven TDCSG.Physics.ParkedSpin
-lake env lean scripts/DoublingTensor.lean
-lake env lean scripts/DoublingMinor.lean
-lake env lean scripts/ParkedSpin.lean
+lake env lean scripts/physics/DoublingTensor.lean
+lake env lean scripts/physics/DoublingMinor.lean
+lake env lean scripts/physics/ParkedSpin.lean
 ```
 
 All passed. A fresh scratch file importing `TDCSG.Physics` with Mathlib's

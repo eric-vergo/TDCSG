@@ -34,7 +34,7 @@ $K$ contains $(1,1,b)$ for every $b\in B$. The empty register has
 one row and the site tests are vacuous. On one site the scalar test
 forces the identity phase.
 [Full table test](../../TDCSG/Physics/PhaseFibre.lean) ·
-[Small-register and one-site checks](../../scripts/PhaseFibre.lean)
+[Small-register and one-site checks](../../scripts/physics/PhaseFibre.lean)
 
 On at least five sites, if every turn is proper, the diagonal fibre
 consists of the $B$-valued rows with product one. It also permits
@@ -116,12 +116,12 @@ shared vertices of two literal regular squares determine the same
 circumcircle and hence the same rotation centre. A transfer to a
 particular disk system requires an independent registration of its
 cycles and active phases.
-[Exact finite certificates and public replay](../../scripts/PhaseFibre.lean)
+[Exact finite certificates and public replay](../../scripts/physics/PhaseFibre.lean)
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/PhaseFibre.lean
+caffeinate -i lake env lean scripts/physics/PhaseFibre.lean
 ```
 
 The public replay also tests a full turn and checks the axioms of seven

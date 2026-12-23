@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The [phase table](physics-phase-fibre.md) and [word bounds](critical-word-margin.md)
 pass independent review under their stated hypotheses. Five additional
-[Lean tests](../../scripts/PhaseMarginReview.lean) use the public import
+[Lean tests](../../scripts/reviews/PhaseMarginReview.lean) use the public import
 in the namespace `TDCSG.PhaseMarginReview`.
 
 ## Phase fibres
@@ -22,7 +22,7 @@ symmetry. The following tests isolate the two assumptions.
   attainable diagonal entry squares to one. Normalization from a proper
   even edge rejects this row.
 
-The [original replay](../../scripts/PhaseFibre.lean) covers zero, one and
+The [original replay](../../scripts/physics/PhaseFibre.lean) covers zero, one and
 two sites. Its five-site controls reverse a position while keeping the
 active phase fixed. Their product-one fibres have $2^4$ and $4^4$ rows,
 giving $1{,}920$ and $30{,}720$ lifts over all $120$ positions by translation.
@@ -61,7 +61,7 @@ by the cyclotomic degree. `orbit_separation` uses that degree minus two
 as exponent, with one constant for all orbit bounds and nonnegative radii.
 
 The displayed inequality directly obstructs the small-error condition in
-[`transcendental_of_slow_growth`](../../scripts/WordMargin.lean), which
+[`transcendental_of_slow_growth`](../../scripts/critical-radius/WordMargin.lean), which
 requires a violation for **every** exponent and positive constant.
 `small_error_without_growth` gives the converse control at radius one.
 Every smaller radius fixes zero. The small-error condition holds, yet the
@@ -81,7 +81,7 @@ a standard checkout run
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/PhaseFibre.lean
-caffeinate -i lake env lean scripts/WordMargin.lean
-caffeinate -i lake env lean scripts/PhaseMarginReview.lean
+caffeinate -i lake env lean scripts/physics/PhaseFibre.lean
+caffeinate -i lake env lean scripts/critical-radius/WordMargin.lean
+caffeinate -i lake env lean scripts/reviews/PhaseMarginReview.lean
 ```

@@ -28,7 +28,7 @@ infinitely many roots. Before specializing the offset to $z$, at least
 one coefficient in $X$ is a nonzero polynomial in the offset, proving
 algebraicity. Conversely, substitute $Y-q(X)$ into a polynomial for $z$.
 
-[Lean checks](../../scripts/MahlerTail.lean) contrast $X-X^2$ with $X^2$
+[Lean checks](../../scripts/continuation/MahlerTail.lean) contrast $X-X^2$ with $X^2$
 at base two, vary the offset and test both endpoints. For $r=X$,
 `no_zeroTail_X` rules out every nonzero relation, including at the
 [principal threshold](holonomy-principal-floor.md).
@@ -42,5 +42,5 @@ relation from algebraicity of the value and starting point.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Continuation.MahlerTail
-lake env lean scripts/MahlerTail.lean
+lake env lean scripts/continuation/MahlerTail.lean
 ~~~

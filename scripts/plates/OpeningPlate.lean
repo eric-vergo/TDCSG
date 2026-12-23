@@ -8,7 +8,7 @@ import TDCSG.Smoothing.DriftBands
 /-!
 # Fivefold opening and smooth drift bands
 
-Run `lake env lean --run scripts/OpeningPlate.lean --plate` to draw both plates.
+Run `lake env lean --run scripts/plates/OpeningPlate.lean --plate` to draw both plates.
 The `--check` mode replays the finite data and compares the SVGs byte for byte.
 -/
 

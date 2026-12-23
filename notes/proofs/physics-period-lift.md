@@ -224,11 +224,11 @@ inequality. Induction from $[0,0]$ gives the formula.
 
 ## What the experiment checks
 
-From the repository root run the [integer experiment](../../scripts/PeriodLift.lean).
+From the repository root run the [integer experiment](../../scripts/physics/PeriodLift.lean).
 Omit `--check` to write the SVG instead of comparing it byte for byte.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/PeriodLift.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/PeriodLift.lean --check
 ```
 
 The script replays powers one through six in fifth-root coordinates,

@@ -11,7 +11,7 @@ import Mathlib.NumberTheory.Zsqrtd.ToReal
 /-!
 # Adaptive parity and joint occupation in fivefold windows
 
-Use `lake env lean --run scripts/WindowPlate.lean --plate` to draw both plates.
+Use `lake env lean --run scripts/plates/WindowPlate.lean --plate` to draw both plates.
 The `--check` mode repeats the finite tests and compares the SVGs byte for byte.
 -/
 
@@ -26,7 +26,7 @@ namespace WindowPlate
 /-! ## Complete circular crops
 
 The quadratic integer tests and the enumeration below adapt
-`scripts/InversePlate.lean` by Eric Vergo and OpenAI GPT-6.3 Astra.
+`scripts/plates/InversePlate.lean` by Eric Vergo and OpenAI GPT-6.3 Astra.
 -/
 
 private def entries (n : ℕ) : List ℤ := (List.range (2 * n + 1)).map fun (k : ℕ) ↦ (k : ℤ) - n

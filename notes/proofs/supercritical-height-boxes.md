@@ -80,10 +80,10 @@ Run these commands at the project root.
 
 ```sh
 lake build TDCSG.Supercritical.BoxHeight
-lake env lean --run scripts/HeightBoxes.lean
+lake env lean --run scripts/critical-radius/HeightBoxes.lean
 ```
 
-The [search](../../scripts/HeightBoxes.lean) prints the two tables in
+The [search](../../scripts/critical-radius/HeightBoxes.lean) prints the two tables in
 [BoxHeightData](../../TDCSG/Supercritical/BoxHeightData.lean).
 It uses Machin's formula and a Taylor series to suggest roots and tries
 two switches before extending the paths. When necessary it bisects both

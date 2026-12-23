@@ -7,7 +7,7 @@ import Std
 /-!
 # A periodic readout and the loss of its unit control
 
-Run `lake env lean --run scripts/PeriodLift.lean` from the repository root.
+Run `lake env lean --run scripts/physics/PeriodLift.lean` from the repository root.
 All tests use integers. Common normalization factors are cleared in each comparison.
 The optional `--check` compares the rendered SVG with the stored plate without writing.
 -/
@@ -278,7 +278,7 @@ end PeriodLift
 
 def main (args : List String) : IO Unit := do
   unless args.isEmpty || args == ["--check"] do
-    throw (IO.userError "Usage: lean --run scripts/PeriodLift.lean [--check]")
+    throw (IO.userError "Usage: lean --run scripts/physics/PeriodLift.lean [--check]")
   let file := "notes/figures/physics/11-period-lift.svg"
   let svg := PeriodLift.Plate.svg (← PeriodLift.experiment)
   if args.isEmpty then

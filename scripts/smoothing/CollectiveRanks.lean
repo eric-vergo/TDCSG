@@ -7,7 +7,7 @@ import Std.Data.HashSet
 /-!
 # Exact counts for collective six-site actions
 
-Run lake env lean --run scripts/CollectiveRanks.lean. The projective-line sites are
+Run lake env lean --run scripts/smoothing/CollectiveRanks.lean. The projective-line sites are
 0, 1, 2, 3, 4, ∞, with ∞ encoded as 5. A character of the diagonal kernel is a
 six-tuple of residues modulo four up to a common shift. We encode it with first
 residue zero.

@@ -13,7 +13,7 @@ There are two different minimality conditions.
 * A **minimal restriction** is compact, supports an infinite orbit using
   only active forward turns that stay in the set, and has no proper compact
   subset with this property. This is the condition in
-  [RestrictedOrbit.lean](../TDCSG/CriticalRadius/RestrictedOrbit.lean).
+  [RestrictedOrbit.lean](../../TDCSG/CriticalRadius/RestrictedOrbit.lean).
 * A **minimal strict set** is a minimal compact subset of the infinite
   full-orbit locus that is invariant under all strict turns and contains
   an infinite strict orbit. Here strict turns use the open disks. See
@@ -229,7 +229,7 @@ $\overline U$ with changes of layer.
 
 Fix $x\in M$. In its ambient full lifted orbit there are only finitely
 many states on the boundaries of their own disk tests, by
-[boundary finiteness](../TDCSG/CriticalRadius/StrictOrbit.lean) and the
+[boundary finiteness](../../TDCSG/CriticalRadius/StrictOrbit.lean) and the
 finite fibres. Thus in this full orbit there are only finitely many
 strict components. If there is no boundary test with equality, there
 is only one component. Otherwise each strict component meets a boundary

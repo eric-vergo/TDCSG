@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.DirectedTrapTower
 /-!
 # Closed seams and directed cancellation
 
-Run `lake env lean -DwarningAsError=true scripts/DirectedTrap.lean`.
+Run `lake env lean -DwarningAsError=true scripts/critical-radius/DirectedTrap.lean`.
 -/
 
 open Set TDCSG TDCSG.Supercritical TDCSG.CriticalRadius TDCSG.CriticalRadius.IntervalTrap

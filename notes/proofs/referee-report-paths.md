@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Independent review.** The [cubic itinerary](cubic-itinerary.md) and
 [logistic rim](rim-resolution.md) claims hold with the stated hypotheses.
-The [new tests](../../scripts/PathReview.lean) use `import TDCSG`.
+The [new tests](../../scripts/reviews/PathReview.lean) use `import TDCSG`.
 The source inspection, build, new tests and their axiom checks preceded
 comparison with the two guides and author scripts.
 
@@ -74,7 +74,7 @@ review_paths_lake() {
 review_paths_lake build TDCSG
 for name in CubicItinerary RimResolution PathReview
 do
-  review_paths_lake env lean -DwarningAsError=true "scripts/$name.lean"
+  review_paths_lake env lean -DwarningAsError=true scripts/*/"$name.lean"
 done
 {
   echo 'import TDCSG'
@@ -89,10 +89,10 @@ review_paths_axioms() {
     awk -v ns="$2" '/^theorem / {print "#print axioms " ns "." $2}' "$1"
   } | review_paths_lake env lean --stdin
 }
-review_paths_axioms scripts/CubicItinerary.lean CubicItineraryChecks
-review_paths_axioms scripts/PathReview.lean TDCSG.PathReview
+review_paths_axioms scripts/critical-radius/CubicItinerary.lean CubicItineraryChecks
+review_paths_axioms scripts/reviews/PathReview.lean TDCSG.PathReview
 ```
 
-[The rim script](../../scripts/RimResolution.lean) includes its axiom checks.
-[The cubic script](../../scripts/CubicItinerary.lean) also checks a separate
+[The rim script](../../scripts/smoothing/RimResolution.lean) includes its axiom checks.
+[The cubic script](../../scripts/critical-radius/CubicItinerary.lean) also checks a separate
 two-word path on the segment and the empty alphabet and zero-scale controls.

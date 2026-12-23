@@ -7,7 +7,7 @@ import Std
 /-!
 # Exact square gate comparisons
 
-Run `lake env lean --run scripts/SquareGate.lean` at the project root.
+Run `lake env lean --run scripts/physics/SquareGate.lean` at the project root.
 All counts and inverse row norms are exact. Only the display is rounded.
 -/
 

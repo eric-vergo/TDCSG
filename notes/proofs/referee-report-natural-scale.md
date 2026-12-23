@@ -214,8 +214,8 @@ GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build \
   TDCSG TDCSG.Continuation.ExitWalkExamples \
   TDCSG.Continuation.ReturnResolventExamples TDCSG.Physics.DyadicReturnExamples
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake test
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/NaturalBoundary.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ScaleRecovery.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/NaturalBoundary.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ScaleRecovery.lean
 ```
 
 | Defining module | Theorems | Definitions | Inductives | Constructors | Recursors |

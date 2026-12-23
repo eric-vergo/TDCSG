@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.QuarticTracks
 /-!
 # Checks on mixed and chronological placement infima
 
-Run `lake env lean scripts/QuarticTracks.lean`.
+Run `lake env lean scripts/critical-radius/QuarticTracks.lean`.
 -/
 
 open Set TDCSG TDCSG.Supercritical TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian

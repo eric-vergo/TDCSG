@@ -25,17 +25,17 @@ positive widths at heights in $Y+K$ has the same support and the same
 coefficients after division by its value. Apply the theorem to the
 union of the lists, extending each coefficient vector by zeros.
 
-[Linear independence and proportionality in Lean](../TDCSG/CriticalRadius/WidthIndependence.lean)
+[Linear independence and proportionality in Lean](../../TDCSG/CriticalRadius/WidthIndependence.lean)
 
 The proof uses the
 [valuation argument for circle equations](height-degree.md#a-single-valuation-for-all-the-slice-fields)
-and a [derivation of the real field](../TDCSG/Family/RealDerivation.lean).
+and a [derivation of the real field](../../TDCSG/Family/RealDerivation.lean).
 The key step turns a linear dependence among widths into a constant
 product of unit complex numbers. Differentiating both identities gives
 two independent equations in the reciprocal widths.
-[Circle products](../TDCSG/CriticalRadius/WidthProduct.lean) ·
-[Derivatives](../TDCSG/CriticalRadius/WidthDerivative.lean) ·
-[Reciprocal widths](../TDCSG/ForMathlib/InverseWidths.lean)
+[Circle products](../../TDCSG/CriticalRadius/WidthProduct.lean) ·
+[Derivatives](../../TDCSG/CriticalRadius/WidthDerivative.lean) ·
+[Reciprocal widths](../../TDCSG/ForMathlib/InverseWidths.lean)
 
 ## Signs at the zeros of the radius
 
@@ -48,7 +48,7 @@ $\mathfrak m$ be its maximal ideal. We identify $A$ with its image in
 the residue field, since every nonzero element of $A$ is a unit of $V$.
 A complex number belonging to every such $V$ lies in $A$. Indeed,
 if it were transcendental over $A$, a
-[valuation vanishing on its inverse](../TDCSG/ForMathlib/CirclePlace.lean)
+[valuation vanishing on its inverse](../../TDCSG/ForMathlib/CirclePlace.lean)
 would exclude the number. Here we use that $A$ is algebraically closed.
 
 First suppose $R\in\mathfrak m$. By
@@ -199,7 +199,7 @@ proportional to it, including relations from different walks or from
 subsets recurrent on a tail. In particular every such boundary list
 must contain the entire support of (1). Dividing the rational coefficients by
 their sum makes the resulting weights unique on that support.
-[Mandatory boundary heights in Lean](../TDCSG/CriticalRadius/MandatoryHeights.lean)
+[Mandatory boundary heights in Lean](../../TDCSG/CriticalRadius/MandatoryHeights.lean)
 
 Under the [boundary branch hypotheses](boundary-branches.md#result),
 the marked relation has total multiplicity at least eight and each

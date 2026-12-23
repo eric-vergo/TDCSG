@@ -108,8 +108,8 @@ is available, positive rotation and the two-sided layer.
 ## Verification
 
 Run `lake build TDCSG.Smoothing` and
-`lake env lean -DwarningAsError=true scripts/RimResolution.lean`.
-The [public tests](../../scripts/RimResolution.lean) check the two
+`lake env lean -DwarningAsError=true scripts/smoothing/RimResolution.lean`.
+The [public tests](../../scripts/smoothing/RimResolution.lean) check the two
 numerical counts, both growth rates, and the failure of the fine count
 with zero observations. The test `missing_incoming` realizes points on
 the same side with every mark except the incoming one identical and

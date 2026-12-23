@@ -138,8 +138,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.HingePosition TDCSG.Physics.SharedClockSpin
 lake env lean TDCSG/Physics/HingePosition.lean
 lake env lean TDCSG/Physics/SharedClockSpin.lean
-lake env lean --run scripts/HingePosition.lean
-lake env lean scripts/SharedClockSpin.lean
+lake env lean --run scripts/physics/HingePosition.lean
+lake env lean scripts/physics/SharedClockSpin.lean
 ```
 
 The graph search closes under a block because signed exponents reduce

@@ -89,7 +89,7 @@ failure. The three radius plates reproduced byte for byte.
 ## Radius plate checks
 
 The pinned Lean toolchain ran the Std-only
-[generator](../../scripts/RadiusPlates.lean) in a scratch directory.
+[generator](../../scripts/plates/RadiusPlates.lean) in a scratch directory.
 All three regenerated SVGs matched the checked-in bytes. I rendered
 them with `rsvg-convert` and inspected the three 1200 by 680 figures.
 An independent calculation of rotations and SVG coordinates checked

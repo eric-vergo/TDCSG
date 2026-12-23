@@ -77,7 +77,7 @@ is possible exactly when $5\mid N$. The words may change with the bound.
 $(5,5)$ with $(7,11)$. Their readings tie somewhere in $(0.90,0.95)$.
 For $(15,7)$ and $(2,11)$ both counts are one. Their levels 105 and 22
 give **exactly two** interior ties, one in $(0.88,0.89)$ and one in
-$(0.97,0.98)$. See [`two_weight_orders`](../../scripts/SeparationSynthesis.lean)
+$(0.97,0.98)$. See [`two_weight_orders`](../../scripts/continuation/SeparationSynthesis.lean)
 and the [independent polynomial proof](referee-report-prime-readings.md).
 In each comparison only the first experiment passes the golden test.
 
@@ -128,7 +128,7 @@ The [coefficient test](referee-report-degree-balance.md) for 105
 and 104 gives exactly one simple tie by a written application of
 Descartes' rule of signs. Lean verifies the coefficient signs.
 The equal degrees in the unbounded construction are free to grow.
-If both degrees are at most $D$, the [numerical bound](../../scripts/DegreeBoundReview.lean)
+If both degrees are at most $D$, the [numerical bound](../../scripts/reviews/DegreeBoundReview.lean)
 is **fewer than $4D^2$ ties**, even for inequivalent nonprincipal
 rows. Indeed $N\le 2\varphi(N)^2$ by Euler's product formula, so
 $N+M\le 4D^2$. Each allowed level also divides $(2D)!$.
@@ -250,7 +250,7 @@ $\max\{s_0,s_1,m+\min(s_0,s_1)\}$. Pure route flags with nonzero overlap
 preserve it (`PairedLoss.flagAttainable_iff_le_orbitBound`).
 On 27 rows, $(8,5,1)$ gives nine and fixing one diagonal pair gives
 ten. On the original reflected table, giving the receiver the two
-[basis markers](../../scripts/OrbitFlagsReview.lean) also gives ten.
+[basis markers](../../scripts/reviews/OrbitFlagsReview.lean) also gives ten.
 The decoder undoes the swap only when it sees the second marker.
 Extending this result to any orthonormal pair uses a written change
 of coordinates.
@@ -295,7 +295,7 @@ orbit exit from the two exceptional crossings.
 
 ## Replay
 
-The [public checks](../../scripts/SeparationSynthesis.lean) include
+The [public checks](../../scripts/continuation/SeparationSynthesis.lean) include
 level 25 with both counts, a forbidden prime at the level-five reading,
 three simultaneous ties at count seven, the forty-site budget and
 both 3,840-action totals. The audited declarations use only `propext`,
@@ -306,9 +306,9 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Continuation TDCSG.Physics.HingeFrames TDCSG.Physics.LiftCost \
   TDCSG.Physics.MixtureRecovery TDCSG.Physics.OrbitAttainment TDCSG.Physics.QutritPerfect \
   TDCSG.Physics.SingleSwapExamples TDCSG.Smoothing.DriftTwoSharp
-lake env lean scripts/SeparationSynthesis.lean
-lake env lean scripts/PrimeReadingsReview.lean
-lake env lean scripts/DegreeBalance.lean
-lake env lean scripts/DegreeBoundReview.lean
-lake env lean scripts/OrbitFlagsReview.lean
+lake env lean scripts/continuation/SeparationSynthesis.lean
+lake env lean scripts/reviews/PrimeReadingsReview.lean
+lake env lean scripts/continuation/DegreeBalance.lean
+lake env lean scripts/reviews/DegreeBoundReview.lean
+lake env lean scripts/reviews/OrbitFlagsReview.lean
 ~~~

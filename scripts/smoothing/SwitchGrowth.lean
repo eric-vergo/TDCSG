@@ -8,7 +8,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # Checks for the eight-letter logistic return and its separation cost
 
-Run `lake env lean scripts/SwitchGrowth.lean`.
+Run `lake env lean scripts/smoothing/SwitchGrowth.lean`.
 -/
 
 open scoped Real

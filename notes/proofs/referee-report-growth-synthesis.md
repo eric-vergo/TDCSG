@@ -11,7 +11,7 @@ are written mathematics.
 ## What Lean checks
 
 I inspected the definitions and proofs, built the library and froze
-[eight downstream tests](../../scripts/GrowthSynthesisReview.lean) through
+[eight downstream tests](../../scripts/reviews/GrowthSynthesisReview.lean) through
 `import TDCSG` before comparing the author material. The [register](../../TDCSG/Tensor/CapacitySynthesisBasic.lean)
 requires distinct endpoints, one orthonormal encoder supported on realizable
 words and exact recovery after every disclosed one-qubit loss. At dimension
@@ -154,14 +154,14 @@ clearance with a bound on the number of generator letters per endpoint.
 
 The library build passed with existing unused-tactic warnings in
 `CriticalRadius/Eight.lean` and `Twelve.lean`. The following strict checks
-passed. The [author](../../scripts/GrowthSynthesis.lean) and independent
+passed. The [author](../../scripts/tensor/GrowthSynthesis.lean) and independent
 scripts print axioms for ten public growth theorems and fourteen downstream
 tests between them. These and the eight strip probes report only
 `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-for f in TDCSG/Tensor/GrowthSynthesis{Seed,}.lean scripts/GrowthSynthesis{Review,}.lean scripts/StripLabelsReview.lean
+for f in TDCSG/Tensor/GrowthSynthesis{Seed,}.lean scripts/*/GrowthSynthesis{Review,}.lean scripts/reviews/StripLabelsReview.lean
 do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
@@ -207,7 +207,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 for m in $(awk '{print $1}' "$scr" | sort -u)
 do
   caffeinate -i lake env lean -R scripts -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
 done
 awk '$1 !~ /^(Growth[A-Za-z]+|StripLabels[A-Za-z]*|StripPlate)$/' "$scr" > "$d/Shared.txt"
 awk '$1 ~ /^(Growth[A-Za-z]+|StripLabels[A-Za-z]*)$/' "$scr" > "$d/Synthesis.txt"
@@ -223,7 +223,7 @@ do
     sh "$d" $imports -- $(awk '{print $2}' "$names") > "$d/$group.ndjson"
   caffeinate -i lake env leanchecker --from-export "$d/$group.ndjson"
 done
-caffeinate -i lake env lean --run scripts/StripPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/StripPlate.lean --check
 caffeinate -i lake test
 BASH
 ```

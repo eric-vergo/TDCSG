@@ -649,12 +649,12 @@ choices still hold. The main array can use $O(\log^2(K_0D))$
 seed bits. This is an existence proof and does not find a good
 seed efficiently.
 
-**Reproduction.** Run the [script](../../scripts/ApproximateOrbit.lean)
+**Reproduction.** Run the [script](../../scripts/physics/ApproximateOrbit.lean)
 from the repository root.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.ApproximateOrbit TDCSG.Physics.ApproximateOrbitSigns
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ApproximateOrbit.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/ApproximateOrbit.lean
 ~~~
 
 The script checks a negative overlap attaining the weighted bound,

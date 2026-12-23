@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.SturmianSlope
 /-!
 # Downstream checks for Sturmian slope rigidity
 
-Run `lake env lean scripts/SturmianSlope.lean`.
+Run `lake env lean scripts/critical-radius/SturmianSlope.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian

@@ -10,7 +10,7 @@ import Mathlib.NumberTheory.Zsqrtd.ToReal
 /-!
 # A unique pair and a unique triple in two internal charts
 
-Run `lake env lean --run scripts/InversePlate.lean --plate` to draw both plates.
+Run `lake env lean --run scripts/plates/InversePlate.lean --plate` to draw both plates.
 The `--check` mode replays the data and compares the SVGs byte for byte.
 -/
 

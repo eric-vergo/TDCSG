@@ -11,13 +11,13 @@ radii and interpretations differ.
 
 I read the definitions, hypotheses and proofs, rebuilt `TDCSG` and
 tested its public import before reading the authors' scripts and reports.
-The [fresh proofs](../../scripts/PatternReview.lean) include the following
+The [fresh proofs](../../scripts/reviews/PatternReview.lean) include the following
 checks.
 
 - **Which starts work?** In [`fivefold`](../../TDCSG/Tiling/PatternSynthesisStride.lean)
   choose the positive stride after fixing $m>0$ and before specifying
   a return cutoff. Only the starts need to change with the cutoff.
-  [`one_path`](../../scripts/PatternSynthesis.lean) bounds all tapped
+  [`one_path`](../../scripts/tiling/PatternSynthesis.lean) bounds all tapped
   indices by a single legal prefix length in returns. In
   `no_periodic_tail` choosing $m=p$ beyond a proposed transient would
   require $2p$ distinct starts modulo a positive period $p$.
@@ -75,7 +75,7 @@ tree can reveal the logical bit.
   [probability gap](factor-quantitative.md) is at least $2/[n(n+1)]$
   for a site and orthonormal pair chosen within the given logical
   coordinate plane before the decoder. The corresponding Bell failure
-  is at least $1/[n(n+1)]^2$. The [capacity question](../physics-directions.md)
+  is at least $1/[n(n+1)]^2$. The [capacity question](../planning/physics-directions.md)
   remains open here.
 - **3 and 10.** For a single term in the specified tensor expansion,
   the two shared cuts give optimal worst fraction
@@ -138,7 +138,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 for m in $(awk '{print $1}' "$scr" | sort -u) CrossingPower MaskEqual
 do
   caffeinate -i lake env lean -R scripts -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
 done
 awk '$1 !~ /^(PatternReview|PatternSynthesis|SamplePlate)$/' "$scr" > "$d/Shared.txt"
 awk '$1 == "PatternReview" || $1 == "PatternSynthesis"' "$scr" > "$d/Pattern.txt"
@@ -154,6 +154,6 @@ do
     sh "$d" $imports -- $(awk '{print $2}' "$names") > "$d/$group.ndjson"
   caffeinate -i lake env leanchecker --from-export "$d/$group.ndjson"
 done
-caffeinate -i lake env lean --run scripts/SamplePlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/SamplePlate.lean --check
 BASH
 ```

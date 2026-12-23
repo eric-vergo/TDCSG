@@ -7,7 +7,7 @@ import Std
 /-!
 # From tangent disk turns to cyclic triangle volumes
 
-Run `lake env lean --run scripts/TangentSpectrum.lean --check` at the project root.
+Run `lake env lean --run scripts/physics/TangentSpectrum.lean --check` at the project root.
 Omit the flag to regenerate plate 12. The integer tests use no floating point.
 The physical replay is numerical, with a fresh starting point for each two-block word.
 See `notes/proofs/physics-tangent-spectrum.md` for bounds and conventions.
@@ -328,7 +328,7 @@ end TangentSpectrum
 
 def main (args : List String) : IO Unit := do
   unless args.isEmpty || args == ["--check"] do
-    throw (IO.userError "Usage: lean --run scripts/TangentSpectrum.lean [--check]")
+    throw (IO.userError "Usage: lean --run scripts/physics/TangentSpectrum.lean [--check]")
   TangentSpectrum.exactTest
   let svg := TangentSpectrum.Plate.svg (← TangentSpectrum.physicalTest)
   let file := "notes/figures/physics/12-tangent-spectrum.svg"

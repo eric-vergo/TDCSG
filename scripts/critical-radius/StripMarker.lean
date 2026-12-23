@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.StripMarkerGap
 /-!
 # Endpoint checks for strip markers
 
-After building both imports, run `lake env lean scripts/StripMarker.lean`.
+After building both imports, run `lake env lean scripts/critical-radius/StripMarker.lean`.
 -/
 
 open TDCSG.CriticalRadius TDCSG.CriticalRadius.StripMarker

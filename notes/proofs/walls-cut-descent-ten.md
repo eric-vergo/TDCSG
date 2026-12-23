@@ -47,12 +47,12 @@ vertex where the 52-site orbit must be handled separately.
 
 ## Replay
 
-The [downstream checks](../../scripts/CutDescentTen.lean) verify
+The [downstream checks](../../scripts/walls/CutDescentTen.lean) verify
 success at 52 and failure at 51 for this pair, and compare the next
 interval. The axiom checks use only `propext`, `Classical.choice`
 and `Quot.sound`.
 
 ```sh
 lake build TDCSG.Walls.CutDescentTen
-lake env lean scripts/CutDescentTen.lean
+lake env lean scripts/walls/CutDescentTen.lean
 ```

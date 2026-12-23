@@ -49,7 +49,7 @@ $z+1$ (`minimizing_offset`). For the two projections compare
 [Baake et al., Definition 6](https://arxiv.org/pdf/math/0609393#page=14).
 Here the closed window retains boundary contacts.
 
-The [controls](../../scripts/StarExceptionalOrbit.lean) prove a dense
+The [controls](../../scripts/walls/StarExceptionalOrbit.lean) prove a dense
 algebraic family with no exceptions. For $r=\varphi^k/n$, $k\ge0$ and
 integer $n\ge2$, the product is $1/n^2$. In any interval $(a,b)$ above
 $R$, take $\varphi^k>\max(b,ab/(b-a))$ and $n=\lfloor\varphi^k/b\rfloor+1$
@@ -74,7 +74,7 @@ index, failure is equivalent to membership of the seed in the orbit of
 five and also to seeing an ordered pair $t,t-5$
 (`Four.not_repetitive_iff_orbit` and `Four.not_repetitive_iff_pair`).
 
-Run `lake env lean scripts/StarExceptionalOrbit.lean`. The proved bound
+Run `lake env lean scripts/walls/StarExceptionalOrbit.lean`. The proved bound
 on marker size is for a fixed radius. A [triangle](walls-star-triangle.md) can be
 necessary elsewhere. A single bound across radii and bounds for choosing
 sites from a prescribed pattern remain open.

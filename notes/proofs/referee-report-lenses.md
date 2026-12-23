@@ -23,7 +23,7 @@ $T(c)=\mathrm{seedThreshold}(5,c)$.
   accumulation set as all infinite seeds.
   [Limit proofs](../../TDCSG/Walls/CutDescentLimits.lean) ·
   [Crossings review](referee-report-crossings.md) ·
-  [Anchor check](../../scripts/Resolution.lean)
+  [Anchor check](../../scripts/continuation/Resolution.lean)
 - **Penrose transport and price.** The transport hypothesis fixes
   one anchor before the crop size and one word per direction after
   the scale. The two norm tests constrain both endpoints of the
@@ -70,7 +70,7 @@ give existence of words without a length bound.
 ## Replay
 
 Use the built public aggregate for
-[`scripts/LensReview.lean`](../../scripts/LensReview.lean). Its
+[`scripts/reviews/LensReview.lean`](../../scripts/reviews/LensReview.lean). Its
 named controls and the replayed scripts use only `propext`,
 `Classical.choice` and `Quot.sound`.
 
@@ -83,6 +83,6 @@ lake build TDCSG.Walls.CutDescentLimits \
   TDCSG.Walls.MidpointLens TDCSG.Walls.MidpointLensGlobal
 for test in LensReview CrossingsReview PenroseWindow MidpointLens Resolution
 do
-  lake env lean -j2 "scripts/$test.lean"
+  lake env lean -j2 scripts/*/"$test.lean"
 done
 ```

@@ -7,7 +7,7 @@ import Lean
 /-!
 # Cyclic observations from the second disk
 
-Run with `lake env lean --run scripts/MarkedMean.lean`. Interval checks use integers.
+Run with `lake env lean --run scripts/walls/MarkedMean.lean`. Interval checks use integers.
 The geometry, cotangent and probability checks use Float, including the order-twelve
 exception. See `notes/proofs/walls-marked-mean.md` for the proofs.
 -/

@@ -66,7 +66,7 @@ $z\mapsto z/2$ from sequential closure. These are area constraints on limits of 
 arbitrary finite target prescriptions are possible. [Pointwise
 theorem](../../TDCSG/Smoothing/SigmoidAccess.lean#L150) · [Area
 theorem](../../TDCSG/Smoothing/Invariant.lean#L121) · [Contraction
-control](../../scripts/GramSweepReview.lean#L227) · [Michor and
+control](../../scripts/reviews/GramSweepReview.lean#L227) · [Michor and
 Vizman](https://www.mat.univie.ac.at/~michor/n-trans.pdf)
 
 **Written consequence in topological dynamics.** Adjoin a point at infinity, which each
@@ -79,7 +79,7 @@ approximation theorem. The input at infinity is already fixed. This gives a conc
 case for the large enveloping semigroups studied by Glasner and Megrelishvili. The fixed point at
 infinity makes the whole compactified action nonminimal, and closure in the product topology supplies
 neither a sequence converging on the whole plane nor an entropy rate for repeatedly applying one word.
-[Finite prescriptions and limits of sequences](../../scripts/GramSweepReview.lean) ·
+[Finite prescriptions and limits of sequences](../../scripts/reviews/GramSweepReview.lean) ·
 [Glasner and Megrelishvili on compact semigroup actions](https://arxiv.org/abs/1204.0432)
 
 ## Width, time and random passage
@@ -315,11 +315,11 @@ retain the evidence levels recorded in their proof guides and independent report
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
-caffeinate -i lake env lean scripts/GramSweepReview.lean
-caffeinate -i lake env lean --run scripts/ExitClockZero.lean --check
-caffeinate -i lake env lean --run scripts/SquareExtension.lean
+caffeinate -i lake env lean scripts/reviews/GramSweepReview.lean
+caffeinate -i lake env lean --run scripts/continuation/ExitClockZero.lean --check
+caffeinate -i lake env lean --run scripts/smoothing/SquareExtension.lean
 ~~~
 
 Fresh executable replays reproduced the three exact finite-sum enclosures for the exit zero, and
 the enumeration of 122,880 square-register actions with 1,024 lifts per position permutation.
-[Exit arithmetic](../../scripts/ExitClockZero.lean) · [Square action replay](../../scripts/SquareExtension.lean)
+[Exit arithmetic](../../scripts/continuation/ExitClockZero.lean) · [Square action replay](../../scripts/smoothing/SquareExtension.lean)

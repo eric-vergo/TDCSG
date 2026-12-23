@@ -104,7 +104,7 @@ control gives arbitrarily small integral pairs at slope one in any
 dense integer span. Disk realization of the rank-four example
 remains open.
 [Dense example](../../TDCSG/CriticalRadius/CubicRankExample.lean) ·
-[Downstream controls](../../scripts/FibreCubicReview.lean)
+[Downstream controls](../../scripts/reviews/FibreCubicReview.lean)
 
 ## Replay
 
@@ -119,9 +119,9 @@ The coordinator owns independent kernel replay.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build +TDCSG.Physics.RepeatFibre +TDCSG.CriticalRadius.CubicRankCritical \
   +TDCSG.CriticalRadius.CubicRankExample +TDCSG
-caffeinate -i lake env lean -DwarningAsError=true scripts/RepeatFibre.lean
-caffeinate -i lake env lean -DwarningAsError=true scripts/CubicRank.lean
-caffeinate -i lake env lean -DwarningAsError=true scripts/FibreCubicReview.lean
+caffeinate -i lake env lean -DwarningAsError=true scripts/physics/RepeatFibre.lean
+caffeinate -i lake env lean -DwarningAsError=true scripts/critical-radius/CubicRank.lean
+caffeinate -i lake env lean -DwarningAsError=true scripts/reviews/FibreCubicReview.lean
 ```
 
 A graph tie supplies a solution of a restricted arithmetic problem,

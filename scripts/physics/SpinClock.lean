@@ -7,7 +7,7 @@ import TDCSG.Physics.SpinClock
 /-!
 # Downstream tests of the signed clock
 
-Run `lake env lean --run scripts/SpinClock.lean` after building the imported module.
+Run `lake env lean --run scripts/physics/SpinClock.lean` after building the imported module.
 The executable checks the exact modular labels independently of the complex proofs.
 -/
 

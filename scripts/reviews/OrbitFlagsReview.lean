@@ -8,7 +8,7 @@ import TDCSG.Physics.SingleSwapExamples
 /-!
 # The route flag on the closed 27-row table
 
-Run with `lake env lean scripts/OrbitFlagsReview.lean`. Basis flags let the
+Run with `lake env lean scripts/reviews/OrbitFlagsReview.lean`. Basis flags let the
 receiver undo the last transposition on the true route. The two rounds of
 peeling use only the erased labels and hence apply to that receiver too.
 -/

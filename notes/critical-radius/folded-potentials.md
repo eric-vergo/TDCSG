@@ -19,8 +19,8 @@ $f(1),f(\zeta),\ldots,f(\zeta^{n-1})$. Rational values on the right are
 viewed as real numbers. When the set of infinite-group radii is nonempty,
 attainment gives existence of an exact bounded solution precisely for
 $r<r_c(n)$.
-[Exact equivalence](../TDCSG/CriticalRadius/RationalPotential.lean) ·
-[Attainment](../TDCSG/CriticalRadius/Attainment.lean)
+[Exact equivalence](../../TDCSG/CriticalRadius/RationalPotential.lean) ·
+[Attainment](../../TDCSG/CriticalRadius/Attainment.lean)
 
 ## Why the exact equivalence holds
 
@@ -38,8 +38,8 @@ component to get a bounded $Q$ with the same edge differences. Since
 edges flip signs, $F(z)=(Q(z,1)-Q(z,-1))/2$ satisfies the equation.
 The same centering argument works for any weight with an unrestricted
 solution.
-[Centering proof](../TDCSG/CriticalRadius/CenteredPotential.lean) ·
-[Folded orbit correspondence](../TDCSG/CriticalRadius/FoldedWalk.lean)
+[Centering proof](../../TDCSG/CriticalRadius/CenteredPotential.lean) ·
+[Folded orbit correspondence](../../TDCSG/CriticalRadius/FoldedWalk.lean)
 
 **A bounded exact solution gives finiteness.** An infinite group gives
 a switch walk with infinitely many distinct pulled-back centers $a_i$.
@@ -60,8 +60,8 @@ Indeed, if all $f(\zeta^j x)$ vanish for $x\in K$, the root powers span
 $K$ over $\mathbb Q$, so $f(bx)=0$ for every $b\in K$. A nonzero $x$
 would give $f(1)=0$ by taking $b=x^{-1}$. The tuple therefore determines
 $a_m-a_0$, contradicting the infinitely many distinct centers.
-[Infinite switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean) ·
-[Rational coordinates](../TDCSG/CriticalRadius/RationalPotential.lean)
+[Infinite switch walks](../../TDCSG/CriticalRadius/SwitchWalk.lean) ·
+[Rational coordinates](../../TDCSG/CriticalRadius/RationalPotential.lean)
 
 ## The unit weight at prime orders
 
@@ -75,7 +75,7 @@ Its endpoint sum is $L((\zeta^k-\zeta)/(1-\zeta))$. This is $1$ for
 $k=0$, and for $1\le k<n$ the argument is
 $-\sum_{j=1}^{k-1}\zeta^j$, giving zero. Centering now gives a bounded
 solution whenever the group is finite.
-[Prime-order proof](../TDCSG/CriticalRadius/PrimePotential.lean)
+[Prime-order proof](../../TDCSG/CriticalRadius/PrimePotential.lean)
 
 At every nonzero order, an exact bounded unit-weight solution implies
 finiteness. Its rotations bound the signed integer count for each
@@ -87,8 +87,8 @@ endpoint sums around the cycle is zero. The alternating sum of unit
 weights is $-1$, so the switch equations are inconsistent. The order-four
 disk group is finite at all radii. The rational functional in the opening
 equation gives the equivalence for composite orders as well.
-[Exact unit-weight implication](../TDCSG/CriticalRadius/FoldedPotential.lean) ·
-[Orders with infinite-group radii](../TDCSG/CriticalRadius/Nonempty.lean)
+[Exact unit-weight implication](../../TDCSG/CriticalRadius/FoldedPotential.lean) ·
+[Orders with infinite-group radii](../../TDCSG/CriticalRadius/Nonempty.lean)
 
 ## Signed drift and approximate potentials
 
@@ -107,7 +107,7 @@ coset representatives contribute a bounded correction, so the map's
 average displacement fails to tend to zero. The supercritical coset
 cover supplies such a walk at every $r>r_c(n)$ when an infinite-group
 radius exists.
-[Height drift](../TDCSG/CriticalRadius/HeightDrift.lean) ·
+[Height drift](../../TDCSG/CriticalRadius/HeightDrift.lean) ·
 [Supercritical coset cover](coset-threshold.md)
 
 A signed unit switch counts $+2$ on a rightward switch and $-2$ on a
@@ -119,7 +119,7 @@ injective walk has a signed unit count per step that fails to tend to
 zero. Below $r_c(n)$ there are no injective infinite walks. For an order
 admitting an infinite group, $r_c(n)$ is the supremum of radii at which
 every injective walk has vanishing average signed unit count.
-[Signed switch balance](../TDCSG/CriticalRadius/SignedSwitch.lean)
+[Signed switch balance](../../TDCSG/CriticalRadius/SignedSwitch.lean)
 
 With edge error at most $\varepsilon$ and $|F|\le B$, the same signed
 telescoping argument gives, for a weight $w$,
@@ -135,8 +135,8 @@ potentials for every additive observable also imply $r\le r_c(n)$.
 Below $r_c(n)$ centering gives exact solutions for all additive
 observables, so the supremum of radii admitting those exact solutions
 is $r_c(n)$.
-[Approximation bounds](../TDCSG/CriticalRadius/FoldedPotential.lean) ·
-[Exact supremum](../TDCSG/CriticalRadius/CenteredPotential.lean)
+[Approximation bounds](../../TDCSG/CriticalRadius/FoldedPotential.lean) ·
+[Exact supremum](../../TDCSG/CriticalRadius/CenteredPotential.lean)
 
 ## Order seven
 
@@ -148,6 +148,6 @@ potential exists precisely at radii below $r_c(7)$. In particular it
 fails throughout $[1.6235766,r_*]$, so the condition requiring an exact
 potential at every radius below $r_*$ is false. The sharp lower bound
 and the algebraicity of $r_c(7)$ remain open.
-[Close-pair proof](seven-close-pair.md) ·
-[Lean exact criterion](../TDCSG/CriticalRadius/PrimePotential.lean) ·
-[Lean failure of balance and approximation](../TDCSG/CriticalRadius/SevenConsequences.lean)
+[Close-pair proof](../order-seven/seven-close-pair.md) ·
+[Lean exact criterion](../../TDCSG/CriticalRadius/PrimePotential.lean) ·
+[Lean failure of balance and approximation](../../TDCSG/CriticalRadius/SevenConsequences.lean)

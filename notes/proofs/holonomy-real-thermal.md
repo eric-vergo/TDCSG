@@ -69,11 +69,11 @@ the principal rows modulo one and two.
 
 ## Replay and limits
 
-Run the [tests](../../scripts/RealThermal.lean) from the repository root.
+Run the [tests](../../scripts/continuation/RealThermal.lean) from the repository root.
 
 ```sh
 lake build TDCSG.Continuation.RealThermal
-lake env lean scripts/RealThermal.lean
+lake env lean scripts/continuation/RealThermal.lean
 ```
 
 The quartic character modulo five taking $2$ to $i$ gives the gated

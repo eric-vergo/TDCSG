@@ -28,7 +28,7 @@ $a_i$, and physical disk centers $c_i\in\{-1,1\}$ satisfy
 ```
 for some integer $k_i\ge 0$ at each step. In the normalized coordinates $v_i=(p-a_i)/2$,
 the two conditions say $|v_i|\le r/2$ and $q^{k_i}(v_{i+1}-v_i)=(c_i-c_{i+1})/2$.
-[Normalized walk](coordinate-barriers.md#normalized-walk)
+[Normalized walk](../coordinate-barriers.md#normalized-walk)
 
 At any radius, the existence of such a walk with infinitely many distinct $a_i$ is
 equivalent to infinitude of the matching two-disk group. For the forward construction,
@@ -43,7 +43,7 @@ and hence infinitely many pulled-back centers. Consecutive states with the same 
 label would have the same center, so the labels alternate. Conversely, each switch preserves
 the orbit of the evaluation $c_i+p-a_i$, and each evaluation has at most two possible centers.
 Attainment gives such a walk at $r_c(n)$ whenever any radius admits an infinite group.
-[Lean switch-walk equivalence and attainment](../TDCSG/CriticalRadius/SwitchWalk.lean)
+[Lean switch-walk equivalence and attainment](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 Suppose the walk visits infinitely many distinct $a_i$ and every $a_i$ can be written $b_i+z_i$
 with $b_i$ in a finite set of representatives and $z_i$ in a dense additive subgroup
@@ -69,7 +69,7 @@ at most one offset for each representative and physical disk center. If both end
 an edge are active at radius $s$, the $k$ turns about their respective physical disk centers
 are valid. The edge equation says that these two iterates are equal, so the evaluations
 belong to the same orbit at $s$. Thus an unbounded active path gives an infinite orbit.
-[Lean coset-walk criterion](../TDCSG/CriticalRadius/CosetWalk.lean)
+[Lean coset-walk criterion](../../TDCSG/CriticalRadius/CosetWalk.lean)
 
 ## Persistence under phase perturbations
 
@@ -121,7 +121,7 @@ phase and source. Applying the accumulated translations to each continuation mak
 paths concatenate, raising the height by at least one each time. This gives unbounded
 active reach at $s$.
 
-[Lean strip-persistence theorem](../TDCSG/CriticalRadius/Strip.lean)
+[Lean strip-persistence theorem](../../TDCSG/CriticalRadius/Strip.lean)
 
 ## Three critical contacts for a dense subgroup
 
@@ -135,8 +135,8 @@ additive group. Translate the first contact to zero. The resulting circle of rad
 passes through three distinct algebraic points, so the circumcenter formula makes the radius
 algebraic. The representatives and subgroup elements in the coset cover may be arbitrary
 complex numbers.
-[Lean coset-walk and algebraicity theorems](../TDCSG/CriticalRadius/CosetWalk.lean) ·
-[Algebraic circumcenters](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+[Lean coset-walk and algebraicity theorems](../../TDCSG/CriticalRadius/CosetWalk.lean) ·
+[Algebraic circumcenters](../../TDCSG/CriticalRadius/AlgebraicContacts.lean)
 
 The same graph translations, applied to the original walk at any radius,
 give nonempty interior for the closure of its pulled-back centres and for
@@ -161,7 +161,7 @@ plane. The compression may change the phase and walk, and the new subgroup
 can be nondense. At the critical radius the hypotheses also force
 algebraicity.
 [Compression proof](transverse-compression.md) ·
-[Lean compression](../TDCSG/CriticalRadius/TransverseCompression.lean)
+[Lean compression](../../TDCSG/CriticalRadius/TransverseCompression.lean)
 
 To prove algebraicity, translate by $-a_0$ so all walk centers belong to
 $D=2\mathbb Z[q]$. Recenter each occupied coset at a walk point so its offsets lie in
@@ -172,7 +172,7 @@ lifted offsets by finitely many small balls. Offset differences inside each ball
 to $W$. The physical projection of $W$ is nonzero because the walk visits infinitely
 many distinct points. In coordinates on $W$, the refined cover has jointly dense
 offsets and a jointly proper height, with physical projection either the plane or a line.
-[Lean reduction to jointly dense covers](../TDCSG/CriticalRadius/TransverseReduction.lean)
+[Lean reduction to jointly dense covers](../../TDCSG/CriticalRadius/TransverseReduction.lean)
 
 In the plane case the product contact argument gives a circle of radius $r$ through
 three distinct points $0,2u,2v$ with $u,v\in\mathbb Z[q]$. In the line case divide by a
@@ -180,12 +180,12 @@ nonzero element of $D$ on the projected line, making the line horizontal. Produc
 persistence then forces a horizontal phase line with no common transverse direction
 of movement. The contact equations on that line give the degree and field results
 below. With $k=0$ this covers the original proper-height criterion in the plane.
-[Lean algebraicity from bounded transverse covers](../TDCSG/CriticalRadius/BoundedTransverseWalk.lean) ·
-[Lean product persistence for horizontal lines](../TDCSG/CriticalRadius/TransverseLineStrip.lean)
+[Lean algebraicity from bounded transverse covers](../../TDCSG/CriticalRadius/BoundedTransverseWalk.lean) ·
+[Lean product persistence for horizontal lines](../../TDCSG/CriticalRadius/TransverseLineStrip.lean)
 
 If the original range of $F$ is dense in $\mathbb C\times\mathbb R^k$, the plane
 case applies directly and gives three critical contacts.
-[Lean three-contact theorem under joint density](../TDCSG/CriticalRadius/TransverseWalk.lean)
+[Lean three-contact theorem under joint density](../../TDCSG/CriticalRadius/TransverseWalk.lean)
 
 The phase distance is the largest of the physical distance and the absolute differences
 in the auxiliary coordinates. Joint properness makes $H$ countable by covering it
@@ -206,8 +206,8 @@ translations approximating every joint shift at arbitrarily large positive heigh
 strip persistence proof applies because closed balls in this finite-dimensional phase
 space are compact. A smaller product radius gives a smaller physical radius, and evaluation
 at the physical phase gives an infinite orbit by the same finite-fiber and edge arguments.
-[Lean strip graph and translations](../TDCSG/CriticalRadius/CosetWalk.lean) ·
-[Lean persistence in proper phase spaces](../TDCSG/CriticalRadius/Strip.lean)
+[Lean strip graph and translations](../../TDCSG/CriticalRadius/CosetWalk.lean) ·
+[Lean persistence in proper phase spaces](../../TDCSG/CriticalRadius/Strip.lean)
 
 A product contact has distance $r$ in the physical factor or in an auxiliary
 coordinate. In each auxiliary coordinate at most one of the two opposing faces has
@@ -220,14 +220,14 @@ persistence would contradict criticality. Thus there are three distinct physical
 common source in the underlying graph. Their pairwise differences lie in $2\mathbb Z[q]$
 by the switch equations. Translation and the circumcenter formula give the claimed
 circle and algebraicity.
-[Lean rescaling and contact perturbations](../TDCSG/CriticalRadius/TransverseContacts.lean)
+[Lean rescaling and contact perturbations](../../TDCSG/CriticalRadius/TransverseContacts.lean)
 
 A circle of the order-seven candidate radius can contain at most two distinct
 points of a translate of $2\mathbb Z[q]$. The resulting conditional exclusion
 of jointly dense transverse covers assumes equality with $r_c(7)$. That premise is false
 by the strict upper bound.
-[Lean obstruction for transverse covers](../TDCSG/CriticalRadius/SevenContacts.lean) ·
-[Close-pair proof](seven-close-pair.md)
+[Lean obstruction for transverse covers](../../TDCSG/CriticalRadius/SevenContacts.lean) ·
+[Close-pair proof](../order-seven/seven-close-pair.md)
 
 ## Finite intersections with proper-height cosets
 
@@ -239,7 +239,7 @@ meets $x+D$ in finitely many distinct points. In particular, an infinite-range s
 of this kind visits infinitely many distinct cosets of every such $D$. The covering
 subgroup is $H$ and the separation statement applies to all such $D$, whether dense or
 nondense.
-[Lean finite intersections and infinite coset range](../TDCSG/CriticalRadius/TransverseCosets.lean)
+[Lean finite intersections and infinite coset range](../../TDCSG/CriticalRadius/TransverseCosets.lean)
 
 These intersections concern the original sequence. When it is an
 infinite-range switch walk, compression produces another walk at the
@@ -258,7 +258,7 @@ $f(a)$ and arbitrarily large $|g(a)|$. The height-zero elements $g(a)b-g(b)a$ sh
 division by $g(a)$ that $f(b)$ belongs to the subspace. Approximate $\ell f(b)$ by a
 height-zero image with uniform error and subtract the corresponding kernel element from
 $\ell b$. This gives the lifts with $m=g(b)$.
-[Lean bounded lifts](../TDCSG/ForMathlib/BoundedLifts.lean)
+[Lean bounded lifts](../../TDCSG/ForMathlib/BoundedLifts.lean)
 
 Suppose $J=H\cap D$ contains infinitely many points in a fixed joint ball. Joint
 properness makes their $|h|$ unbounded. Apply the bounded-lift result to $F$ and $h$
@@ -285,8 +285,8 @@ common range point with offset satisfying the auxiliary bound, subtract that poi
 from every other range point in $x+D$ represented by $b$. These differences lie in
 $H\cap D$ and are bounded in both physical and auxiliary coordinates. They form a finite
 set, and taking the union over the finitely many representatives proves the result.
-[Lean density of a subgroup with an infinite bounded window](../TDCSG/ForMathlib/BoundedLifts.lean) ·
-[Lean separation argument](../TDCSG/CriticalRadius/TransverseCosets.lean)
+[Lean density of a subgroup with an infinite bounded window](../../TDCSG/ForMathlib/BoundedLifts.lean) ·
+[Lean separation argument](../../TDCSG/CriticalRadius/TransverseCosets.lean)
 
 ## Shifts along a line for a nondense subgroup
 
@@ -306,7 +306,7 @@ To see this, cover the bounded set of offsets by finitely many short intervals a
 differences of offsets in one interval containing infinitely many of them. Small nonzero
 elements give density along the line, and properness supplies small corrections with
 arbitrarily large heights.
-[Lean reduction to line shifts](../TDCSG/CriticalRadius/SmallShifts.lean)
+[Lean reduction to line shifts](../../TDCSG/CriticalRadius/SmallShifts.lean)
 
 Divide the graph centers and phase by $w$. Its translations are now horizontal and the
 critical radius is rescaled to $r_c(n)/|w|$. If this rescaled radius is transcendental, no
@@ -319,20 +319,20 @@ for every opposing pair. For each phase and finite set of active centers, a near
 on the displaced line strictly activates the centers from that set that are weakly active
 at a suitable nearby phase on the old line. If there are no opposing pairs, horizontal
 perturbations suffice.
-[Lean contact transfer](../TDCSG/CriticalRadius/LineContacts.lean)
+[Lean contact transfer](../../TDCSG/CriticalRadius/LineContacts.lean)
 
 The strip construction on a compact phase interval gives a smaller rescaled radius and
 unbounded active reach. Multiplying the phase by $w$ and the radius by $|w|$ gives an
 infinite group below $r_c(n)$, a contradiction. Thus the rescaled radius is algebraic.
 So is $|w|$, and their product is $r_c(n)$.
-[Lean horizontal persistence](../TDCSG/CriticalRadius/LineStrip.lean) ·
-[Lean finite coset cover theorem](../TDCSG/CriticalRadius/LineWalk.lean)
+[Lean horizontal persistence](../../TDCSG/CriticalRadius/LineStrip.lean) ·
+[Lean finite coset cover theorem](../../TDCSG/CriticalRadius/LineWalk.lean)
 
 If $r_c(n)$ is nonalgebraic, the set of infinite-group radii is nonempty, since the
 empty-set value is zero. An infinite-range switch walk at $r_c(n)$ therefore exists.
 Every such walk visits infinitely many distinct cosets of every subgroup with a
 proper integer height.
-[Lean nonalgebraicity consequence](../TDCSG/CriticalRadius/SwitchWalk.lean)
+[Lean nonalgebraicity consequence](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 ## Covers by different subgroups
 
@@ -357,8 +357,8 @@ steps of a vertex with this label. There are only finitely many displacements ov
 many steps, so the new walk lies in finitely many cosets of this one subgroup. This
 reduction works for arbitrary additive subgroups. If each covering subgroup has a proper
 integer height, the degree bounds and algebraicity criterion apply at the critical radius.
-[Lean finite-word compactness](../TDCSG/ForMathlib/FiniteWord.lean) ·
-[Lean reduction and degree bounds](../TDCSG/CriticalRadius/FamilyCosetCover.lean)
+[Lean finite-word compactness](../../TDCSG/ForMathlib/FiniteWord.lean) ·
+[Lean reduction and degree bounds](../../TDCSG/CriticalRadius/FamilyCosetCover.lean)
 
 ## Degree over the rotation field
 
@@ -395,7 +395,7 @@ $[K(r_c(n)):K]\le 4$. In particular $[\mathbb Q(r_c(n)):\mathbb Q]\le 4[K:\mathb
 For $n>2$, the generator $q$ has nonzero imaginary part because
 $0<2\pi/n<\pi$. Since $\mathbb Q(r_c(n))$ is real, it is a proper subfield of
 $K(r_c(n))$. The degree formula then gives $[\mathbb Q(r_c(n)):\mathbb Q]\le 2[K:\mathbb Q]$.
-[Lean degree bounds for bounded transverse covers](../TDCSG/CriticalRadius/LineDegree.lean)
+[Lean degree bounds for bounded transverse covers](../../TDCSG/CriticalRadius/LineDegree.lean)
 
 ## Two critical contacts with a center in the rotation field
 
@@ -410,12 +410,12 @@ one contact to zero. In either case we obtain $p\in K$ and nonzero $a\in\mathbb 
 with $|p|=|p-2a|=r_c(n)$. The same proof works in any intermediate field
 of $\mathbb Q\subseteq\mathbb C$ closed under conjugation and containing
 $K$ and $r_c(n)^2$.
-[Lean field-valued contact theorem](../TDCSG/CriticalRadius/LineField.lean)
+[Lean field-valued contact theorem](../../TDCSG/CriticalRadius/LineField.lean)
 
 The order-seven candidate has its square in $K$, and the contact obstruction
 rules out this pair of contacts at that radius. Its conditional exclusion of
 proper-height coset covers is vacuous because the candidate exceeds $r_c(7)$.
 In fact, the theorem for radii above $r_c(7)$ produces a finite coset cover
 with a proper integer height at the candidate.
-[Candidate-radius contact obstruction](seven-candidate.md#boundary-contacts-at-the-candidate-radius) ·
-[Lean consequences at the candidate](../TDCSG/CriticalRadius/SevenConsequences.lean)
+[Candidate-radius contact obstruction](../order-seven/seven-candidate.md#boundary-contacts-at-the-candidate-radius) ·
+[Lean consequences at the candidate](../../TDCSG/CriticalRadius/SevenConsequences.lean)

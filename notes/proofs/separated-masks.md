@@ -72,7 +72,7 @@ factor four or decreases by the same factor. For two copies the words
 $10$ and $01$ both have rank four at the repeated cuts. At the middle
 prefix their ranks are one and sixteen. The shared prefix menu therefore
 distinguishes more words even though its optimal recovery factor agrees
-with the endpoint-only result. [Downstream examples and axiom checks](../../scripts/SeparatedMasks.lean)
+with the endpoint-only result. [Downstream examples and axiom checks](../../scripts/tensor/SeparatedMasks.lean)
 
 The site and copy labels are supplied to the observer, and the two bit
 registers in each copy are prepared independently in the tensor model.
@@ -82,4 +82,4 @@ with the prefix length supplied for each rank. The behavior of other
 affine cut patterns and of independent local side reversals is open here.
 
     env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build +TDCSG.Tensor
-    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/SeparatedMasks.lean
+    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/tensor/SeparatedMasks.lean

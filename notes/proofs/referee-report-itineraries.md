@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Pass for both directions.** I read the four Lean modules, rebuilt
 `TDCSG`, re-elaborated the modules and checked the
-[independent tests](../../scripts/ItineraryReview.lean) before reading
+[independent tests](../../scripts/reviews/ItineraryReview.lean) before reading
 the two reports and author scripts. The claims in
 [rim traces](rim-trace.md) and [directed returns](directed-trap.md)
 hold under the stated hypotheses.
@@ -23,7 +23,7 @@ $9^m+1$ counts sites for $m>0$, including shorter periods dividing $m$.
   winding two above and zero below on stays. Two full words exchange the lifts.
   The starting point has least word period four.
 * `boundary` checks order one at $h=1/100$, including 82 sites fixed
-  by the second iterate. The [author tests](../../scripts/RimTrace.lean)
+  by the second iterate. The [author tests](../../scripts/smoothing/RimTrace.lean)
   check 730 layer sites versus 128 strip sites at the third iterate.
   Repeating a periodic strip orbit supplies the past. An arbitrary
   forward strip itinerary alone gives no such argument.
@@ -67,7 +67,7 @@ requires a directed certificate there. It then implies algebraicity.
 * `mixed_limit` finds a placement for $(5,10)$ and $\cos(2\pi/10)$
   at some $r\in[F,F+\varepsilon)$ with $0<\|v\|<\varepsilon$ for
   every $\varepsilon>0$. Neither attainment at $F$ nor placement
-  at the sevenfold upper bound follows. The [author tests](../../scripts/DirectedTrap.lean)
+  at the sevenfold upper bound follows. The [author tests](../../scripts/critical-radius/DirectedTrap.lean)
   also exclude the golden slope at seven at every radius.
 
 The tower reblocks into two ordinary translations at the same radius.
@@ -85,7 +85,7 @@ warnings as errors. Their axiom checks printed only `propext`,
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
 for f in TDCSG/Smoothing/RimTrace*.lean TDCSG/CriticalRadius/DirectedTrap*.lean \
-    scripts/ItineraryReview.lean scripts/RimTrace.lean scripts/DirectedTrap.lean
+    scripts/reviews/ItineraryReview.lean scripts/smoothing/RimTrace.lean scripts/critical-radius/DirectedTrap.lean
 do
   caffeinate -i lake env lean -DwarningAsError=true "$f" || exit 1
 done

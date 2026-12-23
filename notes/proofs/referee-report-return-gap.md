@@ -11,7 +11,7 @@ an upper witness. Occurrence on a mixed critical ray remains open.
 
 [Frame injectivity](../../TDCSG/CriticalRadius/MixedFrameGapRay.lean)
 only separates sites here once the initial slopes agree. The control
-in [ReturnGap.lean](../../scripts/ReturnGap.lean) turns about the
+in [ReturnGap.lean](../../scripts/critical-radius/ReturnGap.lean) turns about the
 left centre and fixes that site while changing the frame.
 With equal slopes and the same initial centre, the distance of the
 sites is twice the modulus of the half-displacement $\Delta$ of the tests.
@@ -58,8 +58,8 @@ a critical ray. This would give a lower bound on $F^2-T_k^2$.
 
 ```sh
 lake build TDCSG.CriticalRadius.ReturnGapSeven TDCSG.CriticalRadius.ActiveTripleSeven
-lake env lean --run scripts/ReturnGap.lean
-lake env lean scripts/ActiveTriple.lean
+lake env lean --run scripts/critical-radius/ReturnGap.lean
+lake env lean scripts/critical-radius/ActiveTriple.lean
 ```
 
 All passed. I also checked the three return modules directly and

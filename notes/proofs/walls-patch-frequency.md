@@ -57,7 +57,7 @@ every radius above four. The support of the calibrated two-site
 frequencies distinguishes any two different radii above $R$. Each
 interval between them contains a two-site minimum, giving a pair with
 zero frequency at the lower radius and positive frequency at the upper
-radius. [Downstream tests](../../scripts/PatchFrequency.lean)
+radius. [Downstream tests](../../scripts/walls/PatchFrequency.lean)
 
 Schlottmann's density formula, as stated in Richard's Theorem 1, gives
 uniform densities for regular model sets, including the lattice

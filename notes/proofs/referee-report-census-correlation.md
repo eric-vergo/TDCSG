@@ -265,10 +265,10 @@ CriticalRadius/Eight and CriticalRadius/Twelve. Both example files
 passed under `lake env lean`, and both experiments passed under
 `lake env lean --run`.
 
-* [Golden correlation examples](../../scripts/GoldenCorrelation.lean)
-* [Square census examples](../../scripts/SquareCensus.lean)
-* [Action counts](../../scripts/ActionReadout.lean)
-* [Collective ranks](../../scripts/CollectiveRanks.lean)
+* [Golden correlation examples](../../scripts/walls/GoldenCorrelation.lean)
+* [Square census examples](../../scripts/physics/SquareCensus.lean)
+* [Action counts](../../scripts/physics/ActionReadout.lean)
+* [Collective ranks](../../scripts/smoothing/CollectiveRanks.lean)
 
 Fresh examples importing only `TDCSG` checked the initial multiplicities
 two and zero, an arbitrary bin on side one, absence of the enlarged

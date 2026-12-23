@@ -217,8 +217,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/RationalRow.lean
-caffeinate -i lake env lean scripts/ZoomDecoder.lean
+caffeinate -i lake env lean scripts/continuation/RationalRow.lean
+caffeinate -i lake env lean scripts/physics/ZoomDecoder.lean
 ```
 
 The library and all 23 examples built in 11,340 jobs. The 20

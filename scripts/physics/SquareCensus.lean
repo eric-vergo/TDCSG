@@ -7,7 +7,7 @@ import TDCSG.Physics.SquareCensus
 /-!
 # Downstream checks for all-length joint readout
 
-Run with lake env lean scripts/SquareCensus.lean.
+Run with lake env lean scripts/physics/SquareCensus.lean.
 -/
 
 open TDCSG.Physics.ActionReadout

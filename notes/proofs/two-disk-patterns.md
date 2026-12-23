@@ -94,7 +94,7 @@ positive mass in every sector. Pick a point of nonzero amplitude for
 each letter in **one** sector. A fixed list of tests that decodes all
 letters has to give distinct records on these representatives.
 
-[`CirclePatternsCheck.ten_fail`](../../scripts/CirclePatterns.lean)
+[`CirclePatternsCheck.ten_fail`](../../scripts/tiling/CirclePatterns.lean)
 uses $392$ letters and sectors with radii $2\sqrt{4-\sqrt5}+i$ for
 $0\le i<392$. Already in sector zero the bound for ten tests is
 $391$. Two distinct letters collide at nonzero amplitudes. Even
@@ -109,7 +109,7 @@ There is no assertion that eleven tests suffice.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/CirclePatterns.lean
+lake env lean scripts/tiling/CirclePatterns.lean
 ```
 
 The script also constructs a normalized two-word repetition code

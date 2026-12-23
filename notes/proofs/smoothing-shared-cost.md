@@ -89,8 +89,8 @@ exactly one unit from its target during the second.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/SharedCost.lean
+lake env lean scripts/smoothing/SharedCost.lean
 ```
 
-The [script](../../scripts/SharedCost.lean) checks the bounds, the
+The [script](../../scripts/smoothing/SharedCost.lean) checks the bounds, the
 explicit word, the empty optimum and a repeated-input obstruction.

@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.RestrictedCycleTranscript
 /-!
 # Restricted boundary and mixed transcript checks
 
-Run `lake env lean --run scripts/RestrictedCycle.lean` from the repository root.
+Run `lake env lean --run scripts/critical-radius/RestrictedCycle.lean` from the repository root.
 Read the existing octal certificate and check the actual chronological directions.
 -/
 

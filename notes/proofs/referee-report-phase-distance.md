@@ -11,7 +11,7 @@ complex counterexample shows why that step matters.
 
 ## Public-import controls
 
-The [review script](../../scripts/PhaseDistanceReview.lean) uses `import TDCSG`.
+The [review script](../../scripts/reviews/PhaseDistanceReview.lean) uses `import TDCSG`.
 
 - `Review.distance_gap` excludes distances 13 and 14. At least ten agreements
   between distinct inputs must all lie in one phase class. Ten positions in
@@ -84,7 +84,7 @@ belongs to integration.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-for f in scripts/PhaseDistance*.lean scripts/SampleDistance.lean scripts/SampleNodes.lean
+for f in scripts/*/PhaseDistance*.lean scripts/continuation/SampleDistance.lean scripts/continuation/SampleNodes.lean
 do
   caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false \
     -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "$f" || exit 1

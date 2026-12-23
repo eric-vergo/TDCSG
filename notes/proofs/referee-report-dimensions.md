@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **All three results passed.** I read the definitions and proofs, rebuilt
-`TDCSG` and proved [ten checks](../../scripts/DimensionReview.lean) through
+`TDCSG` and proved [ten checks](../../scripts/reviews/DimensionReview.lean) through
 `import TDCSG` before reading the specialist scripts and reports. I then
 checked the scripts and compared the reports with the theorem statements.
 The 55 public library theorems and ten review proofs use only
@@ -57,14 +57,14 @@ for the library and review declarations.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG || exit 1
 set -- TDCSG/Tiling/PatternCapacity*.lean TDCSG/Continuation/MahlerField*.lean \
-  TDCSG/Tensor/SeparatedMasks*.lean scripts/DimensionReview.lean
-for f in "$@" scripts/{PatternCapacity,MahlerField,SeparatedMasks}.lean
+  TDCSG/Tensor/SeparatedMasks*.lean scripts/reviews/DimensionReview.lean
+for f in "$@" scripts/*/{PatternCapacity,MahlerField,SeparatedMasks}.lean
 do
   caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false \
     -DwarningAsError=true "$f" || exit 1
 done
 {
-  cat scripts/DimensionReview.lean
+  cat scripts/reviews/DimensionReview.lean
   awk '/^namespace / {ns=$2} /^theorem / {print "#print axioms " ns "." $2}' "$@"
 } | caffeinate -i lake env lean --stdin
 ```

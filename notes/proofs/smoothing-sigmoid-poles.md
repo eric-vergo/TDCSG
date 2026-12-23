@@ -102,10 +102,10 @@ and permits collisions in the limit. Apply
 
 ```sh
 LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake build TDCSG.Smoothing
-LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/SigmoidPoles.lean
+LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file lake env lean scripts/smoothing/SigmoidPoles.lean
 ```
 
-The [checks](../../scripts/SigmoidPoles.lean) use order two and multiplier
+The [checks](../../scripts/smoothing/SigmoidPoles.lean) use order two and multiplier
 one on both sides. The left threshold is zero and the width is
 $1/\log\sqrt2$, giving $f(1)=(\sqrt2-1)/2$. The right threshold is
 $\sqrt2$ with width one. Both profiles satisfy `SmallTurns`.

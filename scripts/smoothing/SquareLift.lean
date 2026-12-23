@@ -8,7 +8,8 @@ import Std.Data.HashSet
 /-!
 # Orbit lifts and shortest phase pairs
 
-Run `lake env lean --run scripts/SquareLift.lean --check`. Omit the flag to regenerate plate 15.
+Run `lake env lean --run scripts/smoothing/SquareLift.lean --check`. Omit the flag to
+regenerate plate 15.
 Distances count letters in chronological order. The breadth-first search uses exact finite
 arithmetic. Floating point is used only for the coordinates in the drawing.
 -/

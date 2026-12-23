@@ -77,7 +77,7 @@ constant even with $P+1$ in the denominator.
 [WallLowerLocal](../../TDCSG/Walls/WallLowerLocal.lean) proves the
 coverage and projection estimates.
 [WallLower](../../TDCSG/Walls/WallLower.lean) proves the packing and
-quadratic estimates. [WallLower.lean](../../scripts/WallLower.lean)
+quadratic estimates. [WallLower.lean](../../scripts/walls/WallLower.lean)
 imports only `TDCSG` and checks the linear bound one unit above criticality,
 an infinite component after removing the origin, and the quadratic bound
 in an actual infinite zero orbit for every sufficiently large radius.

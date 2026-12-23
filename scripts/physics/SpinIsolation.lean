@@ -7,7 +7,7 @@ import TDCSG.Physics
 /-!
 # A two-site witness for the eightfold spin correction
 
-Run with `lake env lean scripts/SpinIsolation.lean`.
+Run with `lake env lean scripts/physics/SpinIsolation.lean`.
 -/
 
 open Equiv Metric Set TDCSG

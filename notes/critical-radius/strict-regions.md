@@ -7,8 +7,8 @@ A full move is a rotation by a power of the given root about either
 centre, starting in that centre's closed radius-$R$ disk. A strict move
 starts in its open disk. Their respective orbits are the full orbit and
 the strict orbit. Taking all powers permits reversal with the same disk test.
-[Attainment](../TDCSG/CriticalRadius/Attainment.lean) ·
-[Strict orbits](../TDCSG/CriticalRadius/StrictOrbit.lean)
+[Attainment](../../TDCSG/CriticalRadius/Attainment.lean) ·
+[Strict orbits](../../TDCSG/CriticalRadius/StrictOrbit.lean)
 
 Consider compact sets $K$ with the following properties.
 
@@ -26,11 +26,11 @@ A finite line cover gives a finite union of segments. In the other case
 every increase in radius gives an open neighbourhood of $K$ whose
 points share a strict orbit closure.
 
-Lean proves [existence and minimality](../TDCSG/CriticalRadius/MinimalStrict.lean),
-the [interior and full-orbit properties](../TDCSG/CriticalRadius/MinimalInterior.lean),
-the [bounds from below](../TDCSG/CriticalRadius/MinimalMoving.lean),
-[stability of the common-radius disk formula](../TDCSG/CriticalRadius/MovingSaturation.lean)
-and the [two-sided neighbourhood theorem](../TDCSG/CriticalRadius/MovingNeighborhood.lean).
+Lean proves [existence and minimality](../../TDCSG/CriticalRadius/MinimalStrict.lean),
+the [interior and full-orbit properties](../../TDCSG/CriticalRadius/MinimalInterior.lean),
+the [bounds from below](../../TDCSG/CriticalRadius/MinimalMoving.lean),
+[stability of the common-radius disk formula](../../TDCSG/CriticalRadius/MovingSaturation.lean)
+and the [two-sided neighbourhood theorem](../../TDCSG/CriticalRadius/MovingNeighborhood.lean).
 The description of the boundary by arcs and the extension of the pattern
 argument to mixed radii are written proofs outside Lean.
 
@@ -65,9 +65,9 @@ every boundary point has finite strict orbit.
 
 The full infinite-orbit locus is compact. It lies in the two disks and a
 finite orbit bounds nearby orbit sizes by the
-[local finiteness theorem](../TDCSG/CriticalRadius/Attainment.lean).
+[local finiteness theorem](../../TDCSG/CriticalRadius/Attainment.lean).
 The locus satisfies the three properties by the
-[existence of infinite strict orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean).
+[existence of infinite strict orbits](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean).
 
 For a decreasing chain take its intersection. Only the third property
 requires proof. For each positive integer $m$, each member contains
@@ -88,8 +88,8 @@ moves staying in the intersection is therefore infinite. It contains
 a simple ray. Each full orbit meets the two boundary circles in only
 finitely many points, so a tail is strict and gives the third property.
 This proves the claim about minimality by the chain principle.
-[Boundary finiteness](../TDCSG/CriticalRadius/StrictOrbit.lean) ·
-[Related restricted-orbit construction](../TDCSG/CriticalRadius/RestrictedOrbit.lean)
+[Boundary finiteness](../../TDCSG/CriticalRadius/StrictOrbit.lean) ·
+[Related restricted-orbit construction](../../TDCSG/CriticalRadius/RestrictedOrbit.lean)
 
 In a minimal $K$, each infinite strict orbit is dense there. Its closure
 has the three properties since strict moves persist on neighborhoods.
@@ -97,15 +97,15 @@ Strict moves also preserve interior in both directions. Thus if the
 interior is nonempty, every infinite strict orbit lies in it and $K$ is
 the closure of its interior. Every boundary point has finite strict orbit.
 
-For every $x\in K$, the [part of its full orbit inside $K$](../TDCSG/CriticalRadius/MinimalInteriorIsolation.lean)
+For every $x\in K$, the [part of its full orbit inside $K$](../../TDCSG/CriticalRadius/MinimalInteriorIsolation.lean)
 is dense in $K$. Indeed, the orbit restricted to $K$ is infinite and
 contains a point with infinite strict orbit. In the case of full
 invariance this says that the full orbit itself has closure $K$.
 
-There are [uncountably many distinct full orbits](../TDCSG/CriticalRadius/MinimalRay.lean)
+There are [uncountably many distinct full orbits](../../TDCSG/CriticalRadius/MinimalRay.lean)
 in $K$ that miss both disk boundaries. Each equals one infinite strict
 orbit and has closure exactly $K$. Indeed, the
-[boundary avoidance argument](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+[boundary avoidance argument](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
 inside $K$ allows us to exclude any countable set of seeds. Each full
 orbit is countable, so we can exclude the union of any countable list
 of orbits.
@@ -116,7 +116,7 @@ Let $U$ be any open set meeting $K$. There are $t<R$ and integers
 $j,M$ such that for every $t\le s\le R$, if a full orbit at $s$ is
 **contained in $K$** and has more than $M$ points, each of its points
 can reach $U$ in at most $j$ forward generator moves. This
-[uniform bound](../TDCSG/CriticalRadius/MinimalAvoidance.lean) holds
+[uniform bound](../../TDCSG/CriticalRadius/MinimalAvoidance.lean) holds
 even when $K$ has empty interior and needs no transcendence assumption.
 For $s<R$ the containment condition follows from starting in $K$,
 since every move at $s$ is strict at $R$.
@@ -139,7 +139,7 @@ radius, provided it is at least the chosen cutoff.
 
 Cover $K$ by finitely many balls of radius $\varepsilon/2$ centred in
 $K$. Taking maxima of the three bounds for those balls gives a
-[uniform length bound for $\varepsilon$-density](../TDCSG/CriticalRadius/MinimalMoving.lean).
+[uniform length bound for $\varepsilon$-density](../../TDCSG/CriticalRadius/MinimalMoving.lean).
 For every sufficiently large orbit contained in $K$ and every starting
 point on that orbit, the points reachable within this bound come within
 $\varepsilon$ of every point of $K$.
@@ -154,8 +154,8 @@ centre distance would be $2R$. Thus a point passing the tests admits
 arbitrarily small perturbations making all tests strict, by moving into
 the common inward sector. It also admits arbitrarily small perturbations
 making every equality fail, by moving into the opposite sector.
-[Contact arithmetic](../TDCSG/CriticalRadius/AlgebraicContacts.lean) ·
-[Strict perturbations](../TDCSG/CriticalRadius/DiskSigns.lean)
+[Contact arithmetic](../../TDCSG/CriticalRadius/AlgebraicContacts.lean) ·
+[Strict perturbations](../../TDCSG/CriticalRadius/DiskSigns.lean)
 
 If a point has finite strict orbit, list the affine maps obtained on
 strict paths from it. There are finitely many, again by the $n$ possible
@@ -163,7 +163,7 @@ linear factors. Test both disks at each of their values. Perturb to make
 all equalities fail, keeping all strict comparisons. Every new full path
 then stays among the listed maps by induction. Hence no such point is
 interior to the infinite-orbit locus.
-[Lean interior criterion](../TDCSG/Family/StrictInterior.lean)
+[Lean interior criterion](../../TDCSG/Family/StrictInterior.lean)
 
 Fix $x\in K$ and a closed disk $U$ of positive radius with algebraic
 centre and radius contained in $\operatorname{int}K$. In the full orbit
@@ -213,7 +213,7 @@ union of intersections of closed disks.
 
 ### Moving all disk radii together
 
-There is a [single finite family](../TDCSG/CriticalRadius/MinimalMoving.lean)
+There is a [single finite family](../../TDCSG/CriticalRadius/MinimalMoving.lean)
 $\mathcal T$ of finite sets of algebraic centres, an integer $m$ and
 a cutoff $t<R$ for which
 $$
@@ -227,7 +227,7 @@ because all full orbits from $K$ are infinite.
 For the proof, take a finite intersection $V_R$ of radius-$R$ disks
 with algebraic centres that has nonempty interior and lies in
 $\operatorname{int}K$. Such intersections can be fitted inside any
-open neighbourhood by [separating a point from the exterior](../TDCSG/CriticalRadius/MinimalInteriorWords.lean)
+open neighbourhood by [separating a point from the exterior](../../TDCSG/CriticalRadius/MinimalInteriorWords.lean)
 and taking a finite subcover. Let $V_s$ use the same centres at the
 smaller radius. Fix $v<R$ so a point interior to $V_R$ still passes
 all tests strictly at $v$. Thus for $v\le s\le R$ we have
@@ -237,7 +237,7 @@ Apply the uniform visit bound to $U_0$. Conversely, on the compact
 target $V_R$ every strict orbit is infinite. Any prescribed finite
 number of distinct strict images persists on a neighbourhood at some
 smaller radius. Compactness gives [uniform growth of the orbit
-sizes](../TDCSG/CriticalRadius/MinimalLargeOrbits.lean) throughout
+sizes](../../TDCSG/CriticalRadius/MinimalLargeOrbits.lean) throughout
 $V_R$ as $s$ increases to $R$. In particular all orbits reaching
 $V_s$ exceed the visit bound $m$ for $s$ sufficiently close to $R$.
 Full invariance at $R$ keeps them inside $K$. Thus $K_s$ consists
@@ -279,7 +279,7 @@ and the vertex is interior. The second case contradicts $K=\overline{\operatorna
 ## Extending above the critical radius
 
 Use the same formula for $K_s$ on both sides of $R$. For finitely many
-algebraic centres, the [set of patterns](../TDCSG/CriticalRadius/DiskStability.lean)
+algebraic centres, the [set of patterns](../../TDCSG/CriticalRadius/DiskStability.lean)
 of passes and failures of the closed disk tests is constant near $R$.
 For a pattern at $R$, first perturb a witness to make every comparison
 strict. It then works at all nearby radii. Conversely, take witnesses
@@ -319,7 +319,7 @@ perturb to make each passing test strict. Thus each interior point
 reaches $\operatorname{int}K$ by a **strict** path at $s$, by applying
 bounded reachability at a slightly smaller radius.
 
-These facts also give [Hausdorff convergence on both sides](../TDCSG/CriticalRadius/MovingNeighborhood.lean)
+These facts also give [Hausdorff convergence on both sides](../../TDCSG/CriticalRadius/MovingNeighborhood.lean)
 without using orbit density. Given $\varepsilon>0$, take the open
 $\varepsilon$-neighbourhood of $K$ to control distances from $K_s$
 to $K$. For the reverse direction, cover $K$ by finitely many balls
@@ -336,7 +336,7 @@ strict moves at $s$. Reversing the strict paths from the other interior
 points puts the whole interior of $K_s$ in the closure, hence all of
 $K_s$. Every infinite strict orbit in $K_s$ meets the interior since a
 full orbit meets each circle in only finitely many points. This proves
-[minimality and density](../TDCSG/CriticalRadius/MovingSaturation.lean).
+[minimality and density](../../TDCSG/CriticalRadius/MovingSaturation.lean).
 The full orbit of a boundary point is dense as well, by its path into
 $\operatorname{int}K$.
 
@@ -352,7 +352,7 @@ larger radii. The finitely many failed tests at its points still fail.
 At one such larger radius, the local bound for restricted orbit sizes
 therefore applies on a neighbourhood of the seed. A finite cover of
 $K$ and monotonicity in the radius give a
-[uniform size bound](../TDCSG/CriticalRadius/MovingExterior.lean) on
+[uniform size bound](../../TDCSG/CriticalRadius/MovingExterior.lean) on
 an open neighbourhood $W$ for all nearby radii. In particular any larger
 full orbit starting in $W$ meets $\operatorname{int}K$.
 
@@ -362,12 +362,12 @@ by uniform growth below and infinitude above. Conversely, a larger
 orbit from $W$ meets $\operatorname{int}K$. Its point there lies in
 $K_s$ by the formula from below when $s<R$, and by $K\subseteq K_s$
 otherwise. Invariance now puts the whole orbit in $K_s$. This gives
-[one bound on both sides](../TDCSG/CriticalRadius/MovingNeighborhood.lean).
+[one bound on both sides](../../TDCSG/CriticalRadius/MovingNeighborhood.lean).
 
 ## The threshold of an individual seed
 
 Write $f(x)$ for the least radius at which the full orbit from $x$ is
-infinite. This [seed threshold](../TDCSG/CriticalRadius/SeedThreshold.lean)
+infinite. This [seed threshold](../../TDCSG/CriticalRadius/SeedThreshold.lean)
 exists for every point and has minimum $R$. Increasing the radius by
 the distance between two seeds transports an infinite orbit to the
 second seed, so $f$ is $1$-Lipschitz. At $s=f(x)$ the strict orbit of
@@ -375,7 +375,7 @@ $x$ lies in the level set $f^{-1}(s)$, as does its closure. A strict
 path already works a little below $s$, and at every larger radius its
 two endpoints have the same full orbit.
 
-Two [contact tests](../TDCSG/CriticalRadius/SeedThreshold.lean) apply
+Two [contact tests](../../TDCSG/CriticalRadius/SeedThreshold.lean) apply
 without assuming that the seed lies near $K$. If its strict orbit at
 $f(x)$ is finite, a strict path must reach a disk boundary. Otherwise
 every full move from that strict orbit would be strict or fix its
@@ -383,7 +383,7 @@ starting point, contradicting infinitude of the full orbit. Pulling
 back the boundary gives $f(x)=|x-a|$ for an algebraic integer $a$ in
 the rotation field. At a local minimum of $f$, the disk of radius
 $f(x)$ about $x$ is a smallest enclosing disk for all
-[active test centres](../TDCSG/CriticalRadius/EnclosingDisk.lean),
+[active test centres](../../TDCSG/CriticalRadius/EnclosingDisk.lean),
 obtained by pulling back each available disk test to the seed. If a
 smaller disk enclosed them, interpolating between the two disks would
 transport infinitude to nearby seeds at smaller radii.
@@ -392,7 +392,7 @@ transcendental contact in the closure of the active test centres.
 
 Choose $b>R$ within the range of stability and shrink $W$ to
 $\operatorname{int}K_b$. This contains $K$, and $f\le b$ throughout it.
-The [local sublevel formula](../TDCSG/CriticalRadius/SeedNeighborhood.lean)
+The [local sublevel formula](../../TDCSG/CriticalRadius/SeedNeighborhood.lean)
 for $x\in W$ is
 $$
  f(x)\le s\quad\Longleftrightarrow\quad R\le s\text{ and }x\in K_s.

@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.CubicItinerary
 /-!
 # Selected paths versus other paths on the same segment
 
-Run `lake env lean -DwarningAsError=true scripts/CubicItinerary.lean`.
+Run `lake env lean -DwarningAsError=true scripts/critical-radius/CubicItinerary.lean`.
 -/
 
 open Set Submodule TDCSG TDCSG.CriticalRadius TDCSG.Physics.SpinMask TDCSG.Walls.MixedSpelling

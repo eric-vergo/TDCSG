@@ -12,7 +12,7 @@ radius to the crop radius, with no logarithm.
 including reconstruction, the strict gain from all residues, the lattice hit
 test and the spectrum of the five source classes. The local decoding,
 necessity, tie comparisons and discrepancy bounds below are written proofs.
-The [finite search](../../scripts/GoldenRegistration.lean) tests an actual
+The [finite search](../../scripts/walls/GoldenRegistration.lean) tests an actual
 orbit separately.
 
 ## The fixed observer
@@ -392,10 +392,10 @@ Run from the checkout root.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Walls.GoldenRegistration
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/GoldenRegistration.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/walls/GoldenRegistration.lean
 ~~~
 
-The [script](../../scripts/GoldenRegistration.lean) includes positive and
+The [script](../../scripts/walls/GoldenRegistration.lean) includes positive and
 negative examples through the public import. All nine axiom checks give
 only `propext`, `Classical.choice` and `Quot.sound`.
 

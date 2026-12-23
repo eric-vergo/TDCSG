@@ -86,10 +86,10 @@ persists. The rational test treats one rate at a time.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Smoothing TDCSG.Walls.DeletedPulseSharp
-LEAN_NUM_THREADS=2 lake env lean --run scripts/DetunedLoss.lean
+LEAN_NUM_THREADS=2 lake env lean --run scripts/smoothing/DetunedLoss.lean
 ```
 
-[The replay](../../scripts/DetunedLoss.lean) checks every edge and open
+[The replay](../../scripts/smoothing/DetunedLoss.lean) checks every edge and open
 cell at the last collision and the first sufficient length, including
 the zero control. The axiom checks report only `propext`,
 `Classical.choice` and `Quot.sound`.

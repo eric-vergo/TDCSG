@@ -10,8 +10,8 @@ of the height leave only finitely many subgroup elements. Below `2√2`,
 every such finite cover needs at least three translates. The unrestricted
 critical radius is still unknown and is strictly below `2√2` by the
 certified upper bound `1.623576492`.
-[Exact threshold and cover bound](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean) ·
-[Unrestricted upper bound](../TDCSG/CriticalRadius/SevenChordCopy.lean)
+[Exact threshold and cover bound](../../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean) ·
+[Unrestricted upper bound](../../TDCSG/CriticalRadius/SevenChordCopy.lean)
 
 Lean verifies the two lattice geometry statements in Section 3. Here
 `q = Letter.factor 7 .a`, `A = q`, `B = q⁻¹`, `C = q³`,
@@ -22,17 +22,17 @@ Lean verifies the two lattice geometry statements in Section 3. Here
 
 The statements are `TDCSG.Seven.LatticeWalk.exists_lens_translate` and
 `TDCSG.Seven.LatticeWalk.exists_lens_obstruction` in
-[SevenLatticeLens.lean](../TDCSG/CriticalRadius/SevenLatticeLens.lean).
+[SevenLatticeLens.lean](../../TDCSG/CriticalRadius/SevenLatticeLens.lean).
 Sections 2 and 4 are verified in
-[SevenLatticeHeight.lean](../TDCSG/CriticalRadius/SevenLatticeHeight.lean) and
-[SevenLatticeConnection.lean](../TDCSG/CriticalRadius/SevenLatticeConnection.lean),
+[SevenLatticeHeight.lean](../../TDCSG/CriticalRadius/SevenLatticeHeight.lean) and
+[SevenLatticeConnection.lean](../../TDCSG/CriticalRadius/SevenLatticeConnection.lean),
 respectively. The construction in Section 5 is
 `TDCSG.Seven.exists_two_coset_walk_at_two_mul_sqrt_two` in
-[SevenLatticeUpper.lean](../TDCSG/CriticalRadius/SevenLatticeUpper.lean).
+[SevenLatticeUpper.lean](../../TDCSG/CriticalRadius/SevenLatticeUpper.lean).
 The reduction in Section 1 and the final equivalence are
 `TDCSG.Seven.exists_lattice_step_walk_of_two_coset_cover` and
 `TDCSG.Seven.exists_two_coset_walk_iff` in
-[SevenTwoCosetThreshold.lean](../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean).
+[SevenTwoCosetThreshold.lean](../../TDCSG/CriticalRadius/SevenTwoCosetThreshold.lean).
 
 ## Four translates and all seven directions
 
@@ -40,7 +40,7 @@ At $r \le 1.6236$, the first 45 steps of every injective alternating
 order-seven switch path use all seven directions. An infinite-range
 alternating walk contains an injective path formed from edges of that walk,
 so it also uses all seven directions.
-[Finite paths and infinite walks](../TDCSG/CriticalRadius/SevenDirectionSearch.lean)
+[Finite paths and infinite walks](../../TDCSG/CriticalRadius/SevenDirectionSearch.lean)
 
 For the finite certificate, rotate the omitted direction to $1$, then record
 the offsets in integer coordinates for the six remaining roots. The physical
@@ -48,8 +48,8 @@ steps are twice the signed roots, so two normalized offsets must be at most
 $r$ apart. The exact pruning trace checks all six choices of the first step.
 It rejects a branch only when a vertex repeats or an integer lower bound
 certifies squared distance at least $2.6361$, above $(1.6236)^2$.
-[Pruning trace](../TDCSG/CriticalRadius/SevenDirectionCertificate.lean) ·
-[Squared-distance bounds](../TDCSG/CriticalRadius/SevenOffsetBounds.lean)
+[Pruning trace](../../TDCSG/CriticalRadius/SevenDirectionCertificate.lean) ·
+[Squared-distance bounds](../../TDCSG/CriticalRadius/SevenOffsetBounds.lean)
 
 A finite cover of an infinite-range switch walk at $r \le 1.6236$ by cosets
 of any subgroup with a proper integer height needs at least four
@@ -61,9 +61,9 @@ certified close-pair radius $1.623576492$, where a finite dense cover exists.
 Whether a finite dense cover with proper height exists at the critical
 radius remains open. Its existence would make that radius the least element
 of $J_7$.
-[Four-translate lower bound](../TDCSG/CriticalRadius/SevenThreeCosets.lean) ·
-[Certified close-pair cover](../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
-[Isolation radii](isolation-radii.md)
+[Four-translate lower bound](../../TDCSG/CriticalRadius/SevenThreeCosets.lean) ·
+[Certified close-pair cover](../../TDCSG/CriticalRadius/SevenChordCopy.lean) ·
+[Isolation radii](../critical-radius/isolation-radii.md)
 
 For dense subgroups with a proper integer height, the four-translate lower
 bound extends through $r = 1.7$. If a direction were missing, projection onto
@@ -71,8 +71,8 @@ its axis would leave three step sizes up to sign. Alternation and the
 radius bound force the projected range to be finite. A finite dense coset
 cover gives the walk closure nonempty interior, which is incompatible with
 a finite projection.
-[Missing-direction obstruction under density](../TDCSG/CriticalRadius/SevenMissingDirection.lean) ·
-[Interior from a dense cover](../TDCSG/CriticalRadius/DenseCosetInterior.lean)
+[Missing-direction obstruction under density](../../TDCSG/CriticalRadius/SevenMissingDirection.lean) ·
+[Interior from a dense cover](../../TDCSG/CriticalRadius/DenseCosetInterior.lean)
 
 ### Indicators of a four-coset cover
 
@@ -99,7 +99,7 @@ indicator of the vertex representative. The trace starts at zero and stays
 in $\{0,1\}$. Since every representative occurs, each of the seven traces
 is nonzero and the traces distinguish the subsets. The direction functions
 are therefore distinct as well.
-[Lean indicator extraction](../TDCSG/CriticalRadius/SevenCosetIndicators.lean)
+[Lean indicator extraction](../../TDCSG/CriticalRadius/SevenCosetIndicators.lean)
 
 ### Five translates through radius $1.6236$
 
@@ -112,8 +112,8 @@ according to whether the current indicator value is zero or one. Every
 branch is excluded by a repeated position and side, an exact squared
 distance bound, or fewer than seven functions surviving the indicator
 updates.
-[Indicator bit sets](../TDCSG/CriticalRadius/SevenIndicatorBits.lean) ·
-[19-step certificate](../TDCSG/CriticalRadius/SevenIndicatorCertificate.lean)
+[Indicator bit sets](../../TDCSG/CriticalRadius/SevenIndicatorBits.lean) ·
+[19-step certificate](../../TDCSG/CriticalRadius/SevenIndicatorCertificate.lean)
 
 An infinite-range walk has an injective alternating path. Its first 45
 steps use all seven directions, so any four-coset cover would supply the
@@ -121,12 +121,12 @@ seven indicator traces on its first 19 steps. Consequently every finite
 cover by cosets of a subgroup with a proper integer height needs at
 least five representatives at $r\le1.6236$. This includes the order-seven
 critical radius and the certified close-pair radius.
-[Five-translate lower bound](../TDCSG/CriticalRadius/SevenFourCosets.lean)
+[Five-translate lower bound](../../TDCSG/CriticalRadius/SevenFourCosets.lean)
 
 ## 1. Reduce to four directions
 
 Apply
-[`Seven.exists_nonprojecting_switch_ray`](../TDCSG/CriticalRadius/SevenTwoCosets.lean)
+[`Seven.exists_nonprojecting_switch_ray`](../../TDCSG/CriticalRadius/SevenTwoCosets.lean)
 to extract an injective sequence of position and side pairs. The sides
 alternate, the displacement from the left side is twice a seventh
 root, and the reverse displacement from the right side is minus twice a seventh
@@ -142,7 +142,7 @@ class has representative `min (j − m) (m − j)`, with differences in
 `Fin 7`. Multiplication by the root of index `−m` makes the real projection
 constant on each such class. The projection obstruction therefore forces
 the rotation or reflection into the four lattice directions.
-[Direction classification](../TDCSG/CriticalRadius/SevenDirectionGeometry.lean)
+[Direction classification](../../TDCSG/CriticalRadius/SevenDirectionGeometry.lean)
 
 Subtract the disk center from each position and divide by two. Apply the
 rotation or reflection to normalize the directions to `{A, B, C, 1}`
@@ -164,10 +164,10 @@ putative relation by `q` to obtain a relation among powers of degree at most
 four and use the degree-six minimal polynomial of `q`.
 Expose the coefficient height `k : H₀ →+ ℤ` with kernel `Λ` and
 `k(D) = 1`. The construction in
-[`FrameTileConverse`](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+[`FrameTileConverse`](../../TDCSG/CriticalRadius/FrameTileConverse.lean)
 provides the properness argument. Bounded norm and bounded height bound both
 integer coordinates in the real basis. The subgroup is dense by
-[`dense_of_mem_rotation_differences`](../TDCSG/CriticalRadius/DenseGenerators.lean),
+[`dense_of_mem_rotation_differences`](../../TDCSG/CriticalRadius/DenseGenerators.lean),
 since it contains twice each of `D`, `D − λ`, and `D + μ`.
 
 Starting at a left position `x₀`, the level `k` has left positions in
@@ -181,7 +181,7 @@ walk must have unbounded level in at least one sign. To cross between levels
 
 For `R < √2`, use the point `z` from Section 3 whose entire lattice coset
 misses the strict lens. By
-[`CosetWalk.exists_large_height_near`](../TDCSG/CriticalRadius/CosetWalk.lean),
+[`CosetWalk.exists_large_height_near`](../../TDCSG/CriticalRadius/CosetWalk.lean),
 applied to the height or its negative, there is a subgroup element `g`
 arbitrarily far in the appropriate tail with
 `‖x₀ + g − z‖ < √2 − R`. A crossing at its level has left endpoint
@@ -262,7 +262,7 @@ From the left position `y_k` take the edge labeled `1` to the right
 position `y_k + 1` in level `k+1`. Section 4 connects it in that
 level to `y_{k+1}` on the left. Arbitrarily high levels are reachable
 from `y_0`, so the finite-degree switch graph has an infinite reachable set.
-Apply [`SwitchWalk.exists_injective_walk`](../TDCSG/CriticalRadius/SwitchWalk.lean)
+Apply [`SwitchWalk.exists_injective_walk`](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 and double the positions to recover a walk of radius `2√2` with centers
 `−1,1`. An injective sequence of pairs has infinite spatial range because
 there are only two sides.
@@ -270,6 +270,6 @@ there are only two sides.
 The left positions after doubling are in `2H₀ ⊆ H₀` and the right
 positions are in `2A + 2H₀ = 2 + 2H₀ ⊆ 2 + H₀`. These cosets are
 distinct by
-[`two_notMem_of_rotation_differences`](../TDCSG/CriticalRadius/DenseGenerators.lean),
+[`two_notMem_of_rotation_differences`](../../TDCSG/CriticalRadius/DenseGenerators.lean),
 since `H₀` contains both `2(1 − A)` and `2(1 − B)`.
 The same walk satisfies every larger radius bound.

@@ -9,7 +9,7 @@ import TDCSG.Walls.DeletedPulseBounds
 /-!
 # Replay the one-loss thresholds and probe larger cutoffs and budgets
 
-Run `lake env lean --run scripts/DeletedPulse.lean`. Both sides of each proposed
+Run `lake env lean --run scripts/walls/DeletedPulse.lean`. Both sides of each proposed
 threshold are tested. The extended families are experiments.
 -/
 

@@ -7,7 +7,7 @@ import TDCSG.Physics.ActionReadout
 /-!
 # Joint action diagnostics
 
-Run with lake env lean --run scripts/ActionReadout.lean. The recursion
+Run with lake env lean --run scripts/physics/ActionReadout.lean. The recursion
 places each site's occurrences among the remaining positions, keeping
 total and free counts separate. These computations are independent of
 the kernel proofs checked through the public import.

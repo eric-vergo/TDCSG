@@ -58,7 +58,7 @@ relatively open target with uncertifiable members. Conversely, at
 four the left disk itself is certified within the union by the first
 bit and a return. The point $3$ belongs to this target, but arbitrarily
 small positive real shifts leave it while staying in the union.
-[Lean tests](../../scripts/RegistrationSynthesis.lean) ·
+[Lean tests](../../scripts/walls/RegistrationSynthesis.lean) ·
 `critical_contrast` and `rim_counterexample`
 
 ### Why neither zero orbit meets a rim
@@ -98,7 +98,7 @@ placed Penrose side with a shared transport word was tested at $5/2$.
 No coordinates, tile marks or paths from the origin are supplied.
 [Library](../../TDCSG/Walls/TranscriptTopology.lean) ·
 `Halts.eventually_off_target_four`, `no_certificate_four` ·
-[Tests](../../scripts/RegistrationSynthesis.lean) ·
+[Tests](../../scripts/walls/RegistrationSynthesis.lean) ·
 `localization_and_collision`, `fixed_pair`, `unbounded_depth`
 
 ## Which information survives registration?
@@ -186,10 +186,10 @@ Run from the project root.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DautoImplicit=false -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true \
-  scripts/RegistrationSynthesis.lean
+  scripts/walls/RegistrationSynthesis.lean
 ```
 
-The [script](../../scripts/RegistrationSynthesis.lean) imports `TDCSG`.
+The [script](../../scripts/walls/RegistrationSynthesis.lean) imports `TDCSG`.
 Its 22 axiom checks use only `propext`, `Classical.choice` and
 `Quot.sound`. The comparisons use the separate hypotheses of the linked
 proofs. The three proposed tests remain open.

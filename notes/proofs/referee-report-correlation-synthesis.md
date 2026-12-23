@@ -6,7 +6,7 @@ I checked the Lean changes from `5e76c3a` through `f909744`. I inspected
 definitions, hypotheses and proofs, rebuilt the affected library and ran
 downstream checks before comparing the [synthesis](correlation-synthesis.md)
 with the five specialist reviews. I found no remaining discrepancy in the
-claims checked below. The [seven independent tests](../../scripts/CorrelationSynthesisReview.lean)
+claims checked below. The [seven independent tests](../../scripts/reviews/CorrelationSynthesisReview.lean)
 use `import TDCSG` alone.
 
 ## What the arithmetic samples decide
@@ -32,9 +32,9 @@ a simple pole. The Mellin transform has a separate gamma factor.
   suffices.
 * For cancellation one needs a count bound. For the stated decoder one
   supplies the candidate set. The [centered test](../../TDCSG/Continuation/MahlerStride.lean)
-  uses index zero and conjugation. The [sharpness example](../../scripts/CorrelationSynthesis.lean)
+  uses index zero and conjugation. The [sharpness example](../../scripts/continuation/CorrelationSynthesis.lean)
   varies the base. Rational rank is computed modulo the algebraic reals.
-  The [error estimate](../../scripts/CorrelationPrecision.lean) uses
+  The [error estimate](../../scripts/continuation/CorrelationPrecision.lean) uses
   absolute errors in the scaled data. Nearest-integer reduction of
   $d\log_b(n/m)$ may produce $m^d b^l>D^d$, but the log-gap proof
   needs only the smaller integer bounded. The rounding consequence
@@ -167,7 +167,7 @@ mods=$(awk '{print $1}' "$scr" | sort -u)
 for m in $mods
 do
   caffeinate -i lake env lean -R scripts -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
   echo "import $m" >> "$d/Controls.lean"
 done
 awk '{print "#print axioms " $2}' "$scr" >> "$d/Controls.lean"
@@ -175,7 +175,7 @@ caffeinate -i lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$1/Co
 caffeinate -i lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec leanexport "$@"' \
   sh "$d" $mods -- $(awk '{print $2}' "$scr") > "$d/Scripts.ndjson"
 caffeinate -i lake env leanchecker --from-export "$d/Scripts.ndjson"
-caffeinate -i lake env lean --run scripts/CorrelationPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/CorrelationPlate.lean --check
 for plate in marker lens
 do
   rsvg-convert -w 1260 -o "$d/$plate.png" "notes/figures/physics/correlation-$plate.svg"

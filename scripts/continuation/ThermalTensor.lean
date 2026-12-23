@@ -7,7 +7,7 @@ import TDCSG.Continuation.ThermalTensor
 /-!
 # Downstream tests of thermal tensor order
 
-Run `lake env lean scripts/ThermalTensor.lean`.
+Run `lake env lean scripts/continuation/ThermalTensor.lean`.
 -/
 
 open TDCSG.Continuation.ThermalTensor Polynomial

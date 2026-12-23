@@ -13,7 +13,7 @@ and for $t\ge K^2$. An adjacent pair of orders controls the first regime.
 The small orders four and eight control the last.
 
 [Lean entry point](../../TDCSG/Walls/PulseDuration.lean) ·
-[Exhaustive calculation](../../scripts/PulseDuration.lean) ·
+[Exhaustive calculation](../../scripts/walls/PulseDuration.lean) ·
 [Arithmetic readout](physics-pulse.md) · [Physical aperture](walls-marked-mean.md)
 
 ## 1. Measurement and prior bounds
@@ -358,9 +358,9 @@ Indeed the worst observation begins immediately after a mismatch.
 Using the average rate alone would miss the last six ambiguous
 ticks of the small pair.
 
-The [Lean script](../../scripts/PulseDuration.lean) independently
+The [Lean script](../../scripts/walls/PulseDuration.lean) independently
 packs every phase as an integer and locates successive differing
-bits. Run `lake env lean --run scripts/PulseDuration.lean`.
+bits. Run `lake env lean --run scripts/walls/PulseDuration.lean`.
 Here are the exact critical lengths at radius two.
 
 | $K$ | $t=0$ | $1$ | $2$ | $3$ | $4$ |

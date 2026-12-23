@@ -7,7 +7,7 @@ import TDCSG
 /-!
 # Checks on exact rotation centres and all-phase placement
 
-Run with `lake env lean scripts/RotationCentres.lean`.
+Run with `lake env lean scripts/critical-radius/RotationCentres.lean`.
 -/
 
 open Set Metric TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.RotationCentres

@@ -20,7 +20,7 @@ common multiple, even when the lists can change with the count.
 
 ## Independent tests
 
-The [review script](../../scripts/PhysicalSupportReview.lean) uses
+The [review script](../../scripts/reviews/PhysicalSupportReview.lean) uses
 `import TDCSG.Tiling`. Its declarations are in `PhysicalSupportReview`.
 
 - `matched` checks four copies at radius 680 for both $(3,6)$ and $(3,4)$.
@@ -54,6 +54,6 @@ and `Quot.sound`. To reproduce the public checks, run
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/PhysicalSupport.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/PhysicalSupportReview.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/tiling/PhysicalSupport.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/reviews/PhysicalSupportReview.lean
 ```

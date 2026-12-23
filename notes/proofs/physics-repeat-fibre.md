@@ -104,12 +104,12 @@ the second-system zero-base point, the degree-seventeen separation
 from $(1,2,-3)$, and vanishing gaps through seventeen for the
 missing-colour triple $(1,0,-1)$. The earlier curve replay also
 checks a square discriminant with a cubic that does not split.
-[Replay](../../scripts/RepeatFibre.lean) ·
-[Curve contrast](../../scripts/SingleRepeat.lean)
+[Replay](../../scripts/physics/RepeatFibre.lean) ·
+[Curve contrast](../../scripts/physics/SingleRepeat.lean)
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.RepeatFibre
-lake env lean -DwarningAsError=true scripts/RepeatFibre.lean
+lake env lean -DwarningAsError=true scripts/physics/RepeatFibre.lean
 ```

@@ -13,7 +13,7 @@ give a Hausdorff dimension obstruction to choosing one wall for a
 larger family of seeds.
 
 [Public theorems](../../TDCSG/Walls/PrecisionSynthesis.lean) ·
-[Joint test and counterexamples](../../scripts/PrecisionSynthesis.lean)
+[Joint test and counterexamples](../../scripts/walls/PrecisionSynthesis.lean)
 
 ## 1. The experiment
 
@@ -64,7 +64,7 @@ $$
 
 If even one prescribed orbit is infinite, $W_r(S)\ge 2(r-R)/P$,
 where $P>0$ counts the distinct [critical chord prefixes](../../TDCSG/Walls/LineSafeChord.lean).
-Here $P=14$. The separate [projection test](../../scripts/PrecisionPlate.lean)
+Here $P=14$. The separate [projection test](../../scripts/plates/PrecisionPlate.lean)
 reduces those prefixes to eight transverse readings and strengthens
 the lower bound to $(r-R)/4$. This uses the fact that translating the
 input parallel to the chord leaves the transverse reading unchanged
@@ -146,7 +146,7 @@ $W_r(S)=\infty$. See `Suppresses.cover`, `Suppresses.dimH_le` and
 directly from the [uncut orbit theorem](../../TDCSG/Walls/ThinWallDual.lean)
 when $r>R$.
 
-Three [checks](../../scripts/PrecisionSynthesis.lean) locate the boundaries.
+Three [checks](../../scripts/walls/PrecisionSynthesis.lean) locate the boundaries.
 
 * At $R+1$ the open unit disk already costs infinity. Moving the
   critical zero seed by distance less than one preserves infinitude
@@ -214,7 +214,7 @@ would allow different anchors.
 The bank allows any switch order and initial mask. The
 [angular packing bound](clearance.md) excludes equality even at
 larger width. This gives `bank_and_clearance_iff` and `cost_lt_iff`.
-In [`PrecisionChecks.joint_budget`](../../scripts/PrecisionSynthesis.lean)
+In [`PrecisionChecks.joint_budget`](../../scripts/walls/PrecisionSynthesis.lean)
 specialize the bank to two ordinary passes. Its affine table is exact,
 so [`full_menu_extracts_iff`](adaptive-profile.md) applies to the
 actual cuts. Each tap and its successor supply at most two phase
@@ -339,7 +339,7 @@ Run from the repository root with the public imports built.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/PrecisionSynthesis.lean
+  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/walls/PrecisionSynthesis.lean
 ~~~
 
 The script uses only `import TDCSG`. All 27 printed axiom lists

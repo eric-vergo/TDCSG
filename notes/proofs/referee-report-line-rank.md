@@ -8,7 +8,7 @@ count and the exact read threshold. At logical dimension $k\ge2$ it
 uses $2k$ bits and $8k$ distinct planar sites, of which $4k-2$ are off
 the axis. It resolves the entire hidden-word register with $q$
 labelled rank queries exactly when $q\ge 2k$.
-[Independent Lean checks](../../scripts/LineRankReview.lean)
+[Independent Lean checks](../../scripts/reviews/LineRankReview.lean)
 
 ## What the bounds use
 
@@ -63,8 +63,8 @@ five-read menu and its qutrit menu use the same bank with two different
 groupings. The older five-bit control has every bit active and allows
 both a protected qubit and exactly four reads. The hypothesis $m=2k$
 in the rank bound is essential.
-[Six-bit control](../../scripts/RankQutrit.lean)
-[Five-bit control](../../scripts/RankCodeReview.lean)
+[Six-bit control](../../scripts/tensor/RankQutrit.lean)
+[Five-bit control](../../scripts/reviews/RankCodeReview.lean)
 
 The proof notes and the related entries in the physics directions,
 research agents and tensor and tiling role briefs agree with the
@@ -91,7 +91,7 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in LineRankReview OffLine RankQutrit RankCodeReview; do
   env LEAN_NUM_THREADS=2 lake env lean -DwarningAsError=true -DautoImplicit=false \
     -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true \
-    "scripts/$script.lean" || exit
+    scripts/*/"$script.lean" || exit
 done
 ```
 

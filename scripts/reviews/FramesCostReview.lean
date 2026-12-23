@@ -9,7 +9,7 @@ import TDCSG.Smoothing.SquareLift
 /-!
 # Two six-site registers at radius two
 
-Run with `lake env lean --run scripts/FramesCostReview.lean`. The theorems compare actual
+Run with `lake env lean --run scripts/reviews/FramesCostReview.lean`. The theorems compare actual
 fibre maps. The independent searches start from coordinates and retain six raw phases.
 Only the final cost comparison uses compressed labels and the distance tables.
 -/

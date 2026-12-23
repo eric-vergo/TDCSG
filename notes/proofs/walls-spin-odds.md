@@ -248,10 +248,10 @@ as the common complex coordinate already fails the local test.
 
 ```sh
 lake build TDCSG.Walls.SpinOdds
-lake env lean scripts/SpinOdds.lean
+lake env lean scripts/walls/SpinOdds.lean
 ```
 
-The [downstream checks](../../scripts/SpinOdds.lean) use the public
+The [downstream checks](../../scripts/walls/SpinOdds.lean) use the public
 import, including a rim start, a five-step exterior return, both
 winding signs, the four versus shifted branches, the chord formula,
 a nonprojective sheet exchange and a conditional check at seven.

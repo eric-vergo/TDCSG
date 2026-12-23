@@ -91,10 +91,10 @@ The word witnesses reachability without claiming shortest length.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Walls.PinGerm TDCSG.Continuation.RadiusEndpoint
-lake env lean scripts/PinGerm.lean
+lake env lean scripts/walls/PinGerm.lean
 ```
 
-The [downstream tests](../../scripts/PinGerm.lean) also prove
+The [downstream tests](../../scripts/walls/PinGerm.lean) also prove
 `PinGermChecks.endpoint`, identifying the infimum of the costs of all
 words between the moving endpoints. The kernel replay accepted this
 and all 24 public theorems, using only `propext`, `Classical.choice`

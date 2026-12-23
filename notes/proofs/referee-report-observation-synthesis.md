@@ -19,7 +19,7 @@ warnings in `CriticalRadius/Eight.lean` and `CriticalRadius/Twelve.lean`.
   closed gate on the calibrated orbit about 0 with the test disk of radius
   one about 1. Coprimality and the gate bounds give the exact flag period at
   every phase. Odd denominator and matched angles give the permutation.
-  The [registered checks](../../scripts/RegisteredPeriod.lean) cover
+  The [registered checks](../../scripts/smoothing/RegisteredPeriod.lean) cover
   unmatched phases, the even resonant period, and the failure of a common
   planar word at two adjacent registrations. Matching the published
   disagreement sets through 36 survivors uses those two particular loss
@@ -44,7 +44,7 @@ warnings in `CriticalRadius/Eight.lean` and `CriticalRadius/Twelve.lean`.
   uses one rational mixture on all factors, arbitrary summed assignments
   and a common nonempty replica set. A zero total with nonzero product
   raises the minimum degree to 17.
-- [Pooled motion](../../scripts/RegisteredSynthesis.lean) assumes a shared
+- [Pooled motion](../../scripts/smoothing/RegisteredSynthesis.lean) assumes a shared
   correction class and one word preserving every frame per assignment.
   The square's [common swap](../../TDCSG/Physics/SharedClock.lean) costs ten
   signed blocks. Either phase separately costs seven. The
@@ -68,7 +68,7 @@ warnings in `CriticalRadius/Eight.lean` and `CriticalRadius/Twelve.lean`.
   the sharp reflected dimension nine in Lean and attains ten when
   both diagonal cells stay fixed.
 
-The [plate replay](../../scripts/ObservationPlate.lean) matched both SVGs
+The [plate replay](../../scripts/plates/ObservationPlate.lean) matched both SVGs
 byte for byte. The displayed ten-pair code has 16 failing scalar Gram
 entries after reversal. The rank converse excludes every dimension-ten
 code under the reflected crop hypotheses. Visual design and independent
@@ -90,7 +90,7 @@ lake env leanchecker --from-export "$d/library.ndjson"
 replay_script () {
   file=$1
   shift
-  lake env lean -R scripts -o "$d/$file.olean" "scripts/$file.lean" || return
+  lake env lean -R scripts -o "$d/$file.olean" scripts/*/"$file.lean" || return
   lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec leanexport "$@"' \
     sh "$d" "$file" -- "$@" > "$d/$file.ndjson" || return
   lake env leanchecker --from-export "$d/$file.ndjson"
@@ -101,7 +101,7 @@ replay_script SturmianStrict SturmianStrictChecks.five SturmianStrictChecks.mixe
 replay_script RegisteredPeriod RegisteredPeriodChecks.unmatched RegisteredPeriodChecks.even \
   RegisteredPeriodChecks.same_changes RegisteredPeriodChecks.doubling
 replay_script ObservationPlate ObservationPlate.flags ObservationPlate.witness ObservationPlate.shared
-lake env lean --run scripts/ObservationPlate.lean --check
+lake env lean --run scripts/plates/ObservationPlate.lean --check
 ```
 
 The export check follows each `in` index through the `pre` of its

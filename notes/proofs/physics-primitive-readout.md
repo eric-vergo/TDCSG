@@ -382,8 +382,8 @@ outside the cluster test remains open.
 ## Replay
 
 Run `lake build TDCSG.Physics.PrimitiveReadout` and
-`lake env lean scripts/PrimitiveReadout.lean`. The
-[downstream checks](../../scripts/PrimitiveReadout.lean) cover the
+`lake env lean scripts/physics/PrimitiveReadout.lean`. The
+[downstream checks](../../scripts/physics/PrimitiveReadout.lean) cover the
 three displayed conductors, a compulsory one-turn loss, two-turn
 safety, failure of projected decoding at five dimensions, coherent
 amplitudes and an off-diagonal matrix unit. They also print the

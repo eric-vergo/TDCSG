@@ -8,7 +8,7 @@ author's synthesis or replay. The synthesis and the public test of the
 joint experiment agree with the stated hypotheses.
 [Library](../../TDCSG/Walls/PrecisionSynthesis.lean) ·
 [Synthesis](precision-synthesis.md) ·
-[Independent tests](../../scripts/PrecisionSynthesisReview.lean)
+[Independent tests](../../scripts/reviews/PrecisionSynthesisReview.lean)
 
 ## Wall cost and the experiment
 
@@ -30,7 +30,7 @@ dimension-one boundary, attainment in the positive finite regime
 and the upper rate near onset remain open in these artifacts.
 [Safe-component review](referee-report-survival.md) ·
 [Length review](referee-report-wall-length.md) ·
-[Author examples](../../scripts/PrecisionSynthesis.lean)
+[Author examples](../../scripts/walls/PrecisionSynthesis.lean)
 
 In `PrecisionChecks.joint_budget`, a strict budget gives a compact
 wall chosen before the seed and both requests. For each eligible
@@ -49,7 +49,7 @@ disk confinement even at other widths. The same wall can bound each
 component individually while giving arbitrarily many sites in a
 component chosen for each requested size. Physics §3.11 uses those
 quantifiers and the same resource counts.
-[Joint check](../../scripts/PrecisionSynthesis.lean) ·
+[Joint check](../../scripts/walls/PrecisionSynthesis.lean) ·
 [Adaptive profile](../../TDCSG/Tensor/AdaptiveProfile.lean) ·
 [Tap span](../../TDCSG/Tiling/TapDominoBasic.lean) ·
 [Physics](../physics.md)
@@ -75,8 +75,8 @@ word length. The generalist briefing and routing guide point to the
 new synthesis. Direction 11 links to the completed dense-disk proof.
 Direction 1 uses positive-area thickening for its proposed uniform
 size bound, a different model from the closed finite-length wall.
-[Research directions](../physics-directions.md) ·
-[Routing guide](../research-agents.md) ·
+[Research directions](../planning/physics-directions.md) ·
+[Routing guide](../planning/research-agents.md) ·
 [Generalist briefing](../../.codex/agents/tdcsg_generalist.toml)
 
 ## Chord and length plate
@@ -93,7 +93,7 @@ endpoint. In the common frame, the two full images occupy consecutive
 equal intervals at every shift height. The right panel shows that
 geometry at $r=R+1$ and marks one example hit.
 [Rendered SVG](../figures/tiling/precision-plate.svg) ·
-[Plate proof and generator](../../scripts/PrecisionPlate.lean)
+[Plate proof and generator](../../scripts/plates/PrecisionPlate.lean)
 
 The finite `table` certificate matches two inputs per prefix in
 cyclotomic coordinates. The affine formula extends each match to the
@@ -134,7 +134,7 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for name in PrecisionSynthesisReview PrecisionSynthesis; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$name.lean" || exit
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$name.lean" || exit
 done
 ~~~
 
@@ -146,5 +146,5 @@ produced identical SVG bytes.
 ~~~sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/PrecisionPlate.lean --check
+  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/plates/PrecisionPlate.lean --check
 ~~~

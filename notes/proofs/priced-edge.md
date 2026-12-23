@@ -85,10 +85,10 @@ edge-selection rule open.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 \
-  -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true scripts/PricedEdge.lean
+  -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true scripts/walls/PricedEdge.lean
 ```
 
-The [downstream script](../../scripts/PricedEdge.lean) imports `TDCSG.Walls`.
+The [downstream script](../../scripts/walls/PricedEdge.lean) imports `TDCSG.Walls`.
 It verifies the record `[true, true, false]` for `a⁻¹ a⁻¹ b` at
 a nonzero seed close to zero. It also verifies that the same genuine
 side and shared transport word admit competitors at arbitrary positive

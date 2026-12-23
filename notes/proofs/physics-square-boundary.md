@@ -175,7 +175,7 @@ classification](referee-report-census-correlation.md#four-allowed-label-resoluti
 describes the other readouts. The all-length census and uniform
 sector error apply in Lean. The subgroup specializations and analytic
 conclusions in this section are written arguments. The
-[script](../../scripts/SquareBoundary.lean) enumerates the actual
+[script](../../scripts/physics/SquareBoundary.lean) enumerates the actual
 planar permutations and normalized characters as a separate check.
 
 For every sufficiently large length, all compatible full characters
@@ -285,7 +285,7 @@ strip, and the continuations agree by uniqueness.
 ## Replay and next test
 
     lake build TDCSG.Physics.SquareBoundary
-    lake env lean scripts/SquareBoundary.lean
+    lake env lean scripts/physics/SquareBoundary.lean
 
 See the [independent review](referee-report-capacity-observer.md).
 The script uses the public import, checks the optimum at nine and the

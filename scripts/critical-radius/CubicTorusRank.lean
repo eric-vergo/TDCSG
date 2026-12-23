@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.CubicTorusRank
 /-!
 # Public checks for planar torus marks
 
-Run `lake env lean -DwarningAsError=true scripts/CubicTorusRank.lean`.
+Run `lake env lean -DwarningAsError=true scripts/critical-radius/CubicTorusRank.lean`.
 -/
 
 open Set Submodule TDCSG.CriticalRadius.Sturmian

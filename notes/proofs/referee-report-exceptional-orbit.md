@@ -27,7 +27,7 @@ the sole exception, and the test applies to all five chart indices.
   $-1+4\zeta^2$ in chart zero of the repetitive seed $3$. This checks that
   the common strict shift at the interior candidate addresses real contacts.
 
-[Lean controls](../../scripts/ExceptionalOrbitReview.lean)
+[Lean controls](../../scripts/reviews/ExceptionalOrbitReview.lean)
 
 ## Scope
 
@@ -56,6 +56,6 @@ the two scripts used only `propext`, `Classical.choice` and `Quot.sound`.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/ExceptionalOrbitReview.lean
-caffeinate -i lake env lean scripts/StarExceptionalOrbit.lean
+caffeinate -i lake env lean scripts/reviews/ExceptionalOrbitReview.lean
+caffeinate -i lake env lean scripts/walls/StarExceptionalOrbit.lean
 ```

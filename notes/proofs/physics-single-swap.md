@@ -108,7 +108,7 @@ $1069\to187\to9\to0$ for both channels. The replay also checks the
 actual four pairs and fixed row of $00$, both receiver alignments and
 the rational mass certificates for both codes. The orbit generation
 and byte comparisons are executable checks.
-[Finite replay](../../scripts/SingleSwap.lean) ·
+[Finite replay](../../scripts/physics/SingleSwap.lean) ·
 [Original crop and upper certificate](physics-paired-loss.md)
 
 ## A stability bound on the 27-row model
@@ -189,5 +189,5 @@ is a further question.
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Physics.SingleSwap TDCSG.Physics.SingleSwapExamples \
   TDCSG.Walls.MarkerAnnuli TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/SingleSwap.lean
+lake env lean --run scripts/physics/SingleSwap.lean
 ```

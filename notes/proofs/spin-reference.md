@@ -88,7 +88,7 @@ and decoder. Even if each site attains just one of the three thresholds,
 `rigidity` forces leakage $1/6$ at every site.
 
 For the reverse bounds, the [matrix-unit calculation](../../TDCSG/Tiling/SpinReferenceChannel.lean)
-uses the decoder from the [six-word channel check](../../scripts/SpinFlipReview.lean).
+uses the decoder from the [six-word channel check](../../scripts/reviews/SpinFlipReview.lean).
 It has zero failure on reachable branches. The logical map sends $X$ to
 $\lambda X+(1-\lambda)\operatorname{tr}(X)I/2$ with
 $\lambda=(1+\sqrt3)/3$. Let $w=(2-\sqrt3)/12$. On any joint matrix
@@ -167,12 +167,12 @@ remain open here.
 
 ## Reproduction
 
-The [downstream script](../../scripts/SpinReference.lean) checks the three
+The [downstream script](../../scripts/tiling/SpinReference.lean) checks the three
 extrema together, an exact Bell gap, arbitrary density matrices,
 off-diagonal dyads and an all-failure decoder. Its axiom checks report
 only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false scripts/SpinReference.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false scripts/tiling/SpinReference.lean
 ```

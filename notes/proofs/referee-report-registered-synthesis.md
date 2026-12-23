@@ -19,7 +19,7 @@ the review.
   at least three and length $8t+7$. `masked_iff` fixes the witness phases.
   At positive drift the single-tick masks at 30 and 29 give opposite results
   at budget three. The extension to equality in the sweep bound is a written
-  argument. [Lean comparisons](../../scripts/RegisteredSynthesis.lean)
+  argument. [Lean comparisons](../../scripts/smoothing/RegisteredSynthesis.lean)
 - **The registered letter.** `pooled_bounds` applies at order eight in the
   radius-$1/10$ patch, with a positive disk radius. It requires one word per
   assignment, simultaneously transporting the labelled probes and preserving
@@ -109,7 +109,7 @@ while IFS= read -r batch; do
 done < <(awk '!seen[$1]++ {print $1}' "$manifest")
 
 lake env lean --root=scripts -o "$run/RegisteredSynthesis.olean" \
-  scripts/RegisteredSynthesis.lean
+  scripts/smoothing/RegisteredSynthesis.lean
 lake env sh -c '
   export LEAN_PATH="$1:$LEAN_PATH"
   shift

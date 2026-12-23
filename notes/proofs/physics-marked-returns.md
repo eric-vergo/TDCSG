@@ -16,7 +16,7 @@ The arguments here are written proofs. Lean proves the underlying
 [unsigned doubling and formal inverse](physics-dyadic-return.md),
 [signed transfer powers](physics-signed-edge.md) and
 [continuation theorem for periodic series](holonomy-periodic-series.md).
-The [exact experiment](../../scripts/MarkedReturns.lean) checks finite
+The [exact experiment](../../scripts/physics/MarkedReturns.lean) checks finite
 examples. Lean also gives the [physical lifts](smoothing-tangent.md)
 of the selected positive even records in the unmodified observer.
 
@@ -509,10 +509,10 @@ The same distinctions suggest concrete tests across the disk models.
 From the repository root run
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/MarkedReturns.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/MarkedReturns.lean --check
 ```
 
-The [Std script](../../scripts/MarkedReturns.lean) uses integer matrix
+The [Std script](../../scripts/physics/MarkedReturns.lean) uses integer matrix
 powers, rational elimination and truncated series. It computes
 $\tan(ct)$ from $f'=c(1+f^2)$ and $\tan(c\arctan t)$ from
 $(1+t^2)f'=c(1+f^2)$, both with $f(0)=0$.

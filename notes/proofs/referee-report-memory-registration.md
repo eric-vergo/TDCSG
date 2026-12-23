@@ -62,7 +62,7 @@ $1/100$ give $1,0,1$ errors at 67 and $0,0,0$ at 134. These are best-table
 scores on the same photographed crop used for training. The complete
 limiting tiling and the held-out accuracy of a fixed table are separate
 questions. The data use supplied exterior limit markings.
-[Orbit replay](../../scripts/GoldenRegistration.lean)
+[Orbit replay](../../scripts/walls/GoldenRegistration.lean)
 
 ## Collective motion, erasures and local faults
 
@@ -123,7 +123,7 @@ patterns. A known joint loss therefore differs from correction against
 every individual offset loss, where the full-rank diagonal tests force
 dimension one. The exact-budget window schedule identifies the limiting
 occupation rows used by the script. It leaves preparation and uncomputation
-as separate requirements. [Memory replay](../../scripts/CollectiveMemory.lean)
+as separate requirements. [Memory replay](../../scripts/physics/CollectiveMemory.lean)
 
 ## Verification and replay
 
@@ -132,8 +132,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/GoldenRegistration.lean
-caffeinate -i lake env lean --run scripts/CollectiveMemory.lean
+caffeinate -i lake env lean --run scripts/walls/GoldenRegistration.lean
+caffeinate -i lake env lean --run scripts/physics/CollectiveMemory.lean
 ~~~
 
 The library and all 23 example modules built in 11,758 jobs. The 20

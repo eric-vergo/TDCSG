@@ -8,7 +8,7 @@ import TDCSG.Continuation.ReadingPrecision
 /-!
 # Two character readings closer than the best level-one comparison
 
-Run `lake env lean scripts/ReadingPrecisionControl.lean`.
+Run `lake env lean scripts/continuation/ReadingPrecisionControl.lean`.
 -/
 
 open TDCSG.Continuation.ThermalCover TDCSG.Continuation.RationalRow

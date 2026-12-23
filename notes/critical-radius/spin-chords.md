@@ -19,11 +19,11 @@ the affine map is $z\mapsto\alpha(z-x)+y$ and $\alpha^n=1$.
 
 ## Two certificates at radius $r$
 
-1. An [algebraic chord](../TDCSG/CriticalRadius/SliceOrders.lean)
+1. An [algebraic chord](../../TDCSG/CriticalRadius/SliceOrders.lean)
    has an algebraic seed and a nonzero algebraic direction. Starting at
    the seed, finitely many return words reach infinitely many parameters
    on this line by repeated application.
-2. A [split chord](../TDCSG/Family/WordCover.lean) has two translations
+2. A [split chord](../../TDCSG/Family/WordCover.lean) has two translations
    $u\ne0$ and $v=a u$, with $a>0$ irrational. For a common base point
    $p$, one word translates all of $[p,p+v]$ by $u$ and another translates
    all of $[p,p+u]$ by $v$. Here each cover uses just **one word**.
@@ -33,11 +33,11 @@ the affine map is $z\mapsto\alpha(z-x)+y$ and $\alpha^n=1$.
 Throughout, “both chords” means an algebraic chord and a split chord
 of positive width with one word per cover. The two certificates may
 use different seeds. The
-[density theorem](../TDCSG/Family/FiveChordDensity.lean) for a split
+[density theorem](../../TDCSG/Family/FiveChordDensity.lean) for a split
 chord works even with several words per cover. As soon as a frame lands
 on the chord, endpoints with that same linear factor are dense on it.
 
-The common tool is the [small shift theorem](../TDCSG/CriticalRadius/FrameChord.lean).
+The common tool is the [small shift theorem](../../TDCSG/CriticalRadius/FrameChord.lean).
 A frame shift $d$ at $x$ is the difference of endpoints of two frames
 with the same factor, divided by that factor. Suppose at radius $t<r$
 there are four shifts at one seed, each of norm less than $(r-t)/16$.
@@ -46,7 +46,7 @@ $b w$ for some irrational real $b$, both chords exist at $r$.
 
 ## Approximate spin returns
 
-An [approximate spin return](../TDCSG/Family/ApproximateSpinReturn.lean)
+An [approximate spin return](../../TDCSG/Family/ApproximateSpinReturn.lean)
 of phase $s$ means lifted words send $x$ arbitrarily close to itself
 with phase exactly $s$ at $x$. At a seed in the disks at positive
 radius $R$ this is equivalent to
@@ -65,7 +65,7 @@ every $r>R$. For a spin phase $s$, the quantity tested is
 $2\operatorname{Re}(s^2)$.
 
 Choose $R<t<r$ and a nonzero shift $d$ at $x$ at radius $R$ with
-$|d|<(r-t)/16$. Such [short shifts](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+$|d|<(r-t)/16$. Such [short shifts](../../TDCSG/CriticalRadius/FrameTileConverse.lean)
 exist at every infinite seed. Prepending an approximate return of factor
 $\alpha$ to the two frames witnessing $d$ divides their shift by
 $\alpha$. A small increase in radius covers the return error. Using
@@ -79,7 +79,7 @@ $$
  d+\alpha^{-2}d=(2\operatorname{Re}\alpha)\alpha^{-1}d.
 $$
 Repeat $d$ as the fourth shift. This is the
-[irrational trace argument](../TDCSG/Family/SpinReturnChord.lean).
+[irrational trace argument](../../TDCSG/Family/SpinReturnChord.lean).
 
 A sufficient test is $\alpha^{12}\ne1$. Indeed, if
 $k=\alpha+\alpha^{-1}$ is rational, it is a rational algebraic integer
@@ -91,7 +91,7 @@ for [independent shifts and orbit tubes](segment-chains.md#lines-and-tubes).
 
 ## Closed chains and consistent labels
 
-A [frame chain](../TDCSG/Family/FrameChain.lean) moves in $X_R$ by
+A [frame chain](../../TDCSG/Family/FrameChain.lean) moves in $X_R$ by
 active words and jumps of length strictly below $\delta$. Its factor
 is the product of the frame factors, with jumps counted as $1$.
 
@@ -103,14 +103,14 @@ sufficiently short shifts there are collinear. Fix one such nonzero
 shift $u$. All shifts are algebraic integers. A nonzero algebraic
 integer sufficiently short compared with this fixed $u$ cannot be a
 rational multiple of $u$, by the
-[integral displacement bound](../TDCSG/Family/SegmentCover.lean).
+[integral displacement bound](../../TDCSG/Family/SegmentCover.lean).
 Choosing $u$ and then the second shift below $(r-R)/16$ gives both
-chords directly by [collinearity](../TDCSG/Family/FrameLineChord.lean).
+chords directly by [collinearity](../../TDCSG/Family/FrameLineChord.lean).
 
 Otherwise every infinite seed has independent small shifts. The chain
 is finite and all jumps are strict, so choose a smaller positive jump
 bound $\eta<\delta$ for this chain. At $R+\eta<r$ the
-[chain approximation theorem](../TDCSG/Family/FrameChain.lean)
+[chain approximation theorem](../../TDCSG/Family/FrameChain.lean)
 puts the starting point in its own endpoint closure with factor
 $\alpha$. Apply the irrational trace argument.
 
@@ -126,7 +126,7 @@ $$
 In particular a change of color requires distance at least $r-R$.
 
 For any natural exponent $k$, the
-[label theorem](../TDCSG/Family/ChainChord.lean) says the local rules
+[label theorem](../../TDCSG/Family/ChainChord.lean) says the local rules
 with $k$ in place of $12$ hold exactly when every closed chain has
 factor with $k$th power one. Choose one representative in each chain
 class. Label a point by the $k$th power
@@ -145,15 +145,15 @@ $12$, formalized as
 ## Persistent phases at the critical radius
 
 Let $R=r_c(n)$ and $x,y\in X_R$. The
-[fixed-factor theorem](../TDCSG/CriticalRadius/ChainEquivalence.lean)
+[fixed-factor theorem](../../TDCSG/CriticalRadius/ChainEquivalence.lean)
 says that $y\in\overline{E_t(x,\alpha)}$ for every $t>R$ exactly when
 arbitrarily fine chains of factor $\alpha$ join $x$ to $y$ at $R$.
 
-[Approximating each turn](../TDCSG/CriticalRadius/OrbitChain.lean)
+[Approximating each turn](../../TDCSG/CriticalRadius/OrbitChain.lean)
 preserves its factor. For the converse, pair each seed with an $n$th
 root of unity. A frame multiplies this coordinate by its factor, and
 jumps leave it fixed. For $S>R$ the
-[lifted quotient](../TDCSG/CriticalRadius/FrameQuotient.lean) identifies
+[lifted quotient](../../TDCSG/CriticalRadius/FrameQuotient.lean) identifies
 $(x,a)$ and $(y,b)$ when $y\in\overline{E_t(x,b/a)}$ for every $t>S$.
 Each [unlabelled class](segment-chains.md#separating-the-classes)
 yields at most $n$ lifted classes. The quotient is again countable,
@@ -163,11 +163,11 @@ chains of factor $\alpha$.
 
 Call a spin phase $s$ **persistent** at $x$ if it gives an approximate
 spin return at every $t>R$. Taking $y=x$ and $\alpha=s^2$ proves the
-[spin criterion](../TDCSG/Family/ApproximateSpinReturn.lean). The phase
+[spin criterion](../../TDCSG/Family/ApproximateSpinReturn.lean). The phase
 is persistent exactly when closed chains at $x$ of factor $s^2$ exist
 for every positive jump bound.
 
-**[Global label theorem](../TDCSG/Family/SpinLabel.lean).** For any natural
+**[Global label theorem](../../TDCSG/Family/SpinLabel.lean).** For any natural
 $k$, the following are equivalent.
 
 1. At every $x\in X_R$, each persistent phase $s$ satisfies $(s^2)^k=1$.
@@ -184,7 +184,7 @@ and the finite number of factors give a common bound. Apply the label
 theorem at that bound. Conversely, a closed chain preserves its initial
 label, so the spin criterion gives the first condition.
 
-The [half-turn case](../TDCSG/Family/SpinHeight.lean) also controls the
+The [half-turn case](../../TDCSG/Family/SpinHeight.lean) also controls the
 critical radius. Suppose $x\in X_R$ and $x\in\overline{E_t(x,-1)}$ for
 some $t\ge R$. If all sufficiently short frame shifts at $x$ at radius
 $t$ lie in $\mathbb R V$ for an algebraic unit vector $V$, nearby half-turn
@@ -192,7 +192,7 @@ endpoints have the same transverse height as $x$. A half-turn
 $z\mapsto -z+b$ returning $x$ close enough to itself gives
 $2\operatorname{Im}(x/V)=\operatorname{Im}(b/V)$.
 Since $b$ is algebraic, the
-[height criterion](../TDCSG/Family/FrameReturnTube.lean)
+[height criterion](../../TDCSG/Family/FrameReturnTube.lean)
 makes $R$ algebraic. Together with the nonreal case this shows that a persistent
 phase $s$ with $s^2\ne1$ forces algebraicity or gives independent small
 shifts at $x$ at every larger radius.
@@ -201,7 +201,7 @@ shifts at $x$ at every larger radius.
 
 For $\sigma=1$ or $-1$, let $z=\sigma\bar x$ be the reflection of $x$
 in the real or imaginary axis. The
-[reflection theorem](../TDCSG/Family/ReflectionChord.lean) gives both
+[reflection theorem](../../TDCSG/Family/ReflectionChord.lean) gives both
 chords at $r$ if $x\in X_R$ and some $y\in E_R(x,\alpha)$ satisfies
 $$
  |y-z|<2(r-R).
@@ -230,9 +230,9 @@ at every larger radius by the empty word.
 
 ## What remains at the critical radius
 
-An [algebraic chord](../TDCSG/CriticalRadius/SliceOrders.lean) gives an
-[algebraic slice walk](../TDCSG/CriticalRadius/AlgebraicLines.lean).
-Such a walk or a [split chord](../TDCSG/Family/SplitChord.lean)
+An [algebraic chord](../../TDCSG/CriticalRadius/SliceOrders.lean) gives an
+[algebraic slice walk](../../TDCSG/CriticalRadius/AlgebraicLines.lean).
+Such a walk or a [split chord](../../TDCSG/Family/SplitChord.lean)
 **at** $R=r_c(n)$ forces $R$ to be algebraic. The constructions above
 require a positive radius margin. Their split widths may tend to zero and the words may
 vary as $r$ decreases to $R$. Under the irrational trace hypothesis at

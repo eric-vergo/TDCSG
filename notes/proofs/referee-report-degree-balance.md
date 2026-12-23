@@ -38,7 +38,7 @@ level $N$ and real weight $0<r<1$.
 
 ## Numerical bounds
 
-The [review script](../../scripts/DegreeBoundReview.lean) proves
+The [review script](../../scripts/reviews/DegreeBoundReview.lean) proves
 `level_dvd_factorial`, `level_le_two_mul_sq` and `ties_of_bounded_degree`.
 For $0<n$ with $\varphi(n)\le D$, every prime power dividing $n$ is at
 most $2D$, so $n\mid(2D)!$. Multiplying $p\le(p-1)^2$ over odd prime
@@ -69,7 +69,7 @@ The substitution maps the positive half-line bijectively onto $(0,1)$
 with nonzero derivative. [Exact signs](../../TDCSG/Continuation/DegreeBalanceExample.lean)
 at $4/5$ and $17/20$ give existence. Hence that tie is unique and simple.
 The polynomial identification and uniqueness argument here are written.
-For 105 and **22**, the [Lean certificate](../../scripts/PrimeReadingsReview.lean)
+For 105 and **22**, the [Lean certificate](../../scripts/reviews/PrimeReadingsReview.lean)
 proves exactly two distinct ties, in $(0.88,0.89)$ and $(0.97,0.98)$.
 
 ## Replay
@@ -83,7 +83,7 @@ Pin geometry and full integration have separate checks.
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Continuation.DegreeBalance TDCSG.Continuation.SeparationSynthesis
 for f in TDCSG/Continuation/{DegreeBalance,SeparationSynthesis}*.lean \
-         scripts/{ExceptionalReading,PrimeReadingsReview,SeparationSynthesis,DegreeBalance,DegreeBoundReview}.lean
+         scripts/*/{ExceptionalReading,PrimeReadingsReview,SeparationSynthesis,DegreeBalance,DegreeBoundReview}.lean
 do
   lake env lean "$f" || exit
 done

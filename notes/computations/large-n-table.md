@@ -10,7 +10,7 @@ repository owner and coauthors; the aim is to record what the exact computation 
 
 **Answer.** Yes, for the ten orders tested (n = 27, 29, 31, 33, 35, 40, 41, 53, 80, 81), where for n = 31
 "at the table radius" means within 10⁻⁶ of it. They can be rare, and short sums of roots of unity do not find
-them for n = 31, 33, 35, 40, 41. A random search in ℤ[ζ_n] does ([`percolation.md`](percolation.md), Section 3).
+them for n = 31, 33, 35, 40, 41. A random search in ℤ[ζ_n] does ([`percolation.md`](../percolation.md), Section 3).
 The computations support these entries to about 10⁻⁶, and to the printed precision except at n = 31. They
 prove no entry, because no finite search shows that an orbit is infinite.
 
@@ -20,7 +20,7 @@ finiteness. The paper imaged points with at least 10¹⁰ images; the caps here 
 searches with short sums, near-point clouds and grids were independently refereed
 ([`referee-report-engine-campaign.md`](referee-report-engine-campaign.md), which lists what was
 reproduced and what was not checked). The random search was refereed in
-[`referee-report-percolation.md`](proofs/referee-report-percolation.md), which found the low n = 33 region.
+[`referee-report-percolation.md`](../proofs/referee-report-percolation.md), which found the low n = 33 region.
 
 ## Summary
 
@@ -49,11 +49,11 @@ reproduced and what was not checked). The random search was refereed in
    certified) at r = 1.0355125, which is 4.5·10⁻⁷ above g and at the upper edge of the rounding interval
    of the entry 1.035512. The same happens for n = 35, 40, 41, 80, 81, and
    for n = 31 at 1.040159, just above the interval (next section). For n = 27, 29, 53 see
-   [`percolation.md`](percolation.md), Section 3.
+   [`percolation.md`](../percolation.md), Section 3.
 6. **Conclusion: the table is supported numerically, not proved.** The seeds of points 1 to 3 have
    thresholds above r_c(n) and say little about the table. The caps are evidence only that r_c(n) is not above
    the entry. That it is not below the rounding interval is proved for n = 33, 80 and 81, because
-   r_c(n) ≥ g(n) ([Lean](../TDCSG/CriticalRadius/LensBranch.lean)) and g(n) lies in the interval. For the other
+   r_c(n) ≥ g(n) ([Lean](../../TDCSG/CriticalRadius/LensBranch.lean)) and g(n) lies in the interval. For the other
    orders it rests on random searches, 100 to 500 seeds each, that found nothing lower. What remains open is whether the large orbits
    are infinite. For n = 33 the cluster of the same point is finite with 41 690 612 points at
    r = 1.03551247, so very large finite orbits do occur just below the radius where the cap is reached.
@@ -62,11 +62,11 @@ reproduced and what was not checked). The random search was refereed in
 
 The points come from invasion runs from 100 to 500 random seeds in ℤ[ζ_n]. For n = 33 only 6 of 500 seeds
 ended near the lowest value. The switch cluster C of a point is defined in
-[`percolation.md`](percolation.md), Section 1. The points found in the runs below contain no
+[`percolation.md`](../percolation.md), Section 1. The points found in the runs below contain no
 two rotates of each other and not 0. Then the orbit has at least n/2 times as many points as the part of the
 cluster that was explored (Proposition 8 there), so here a cap on the cluster is a stronger test than the same
 cap on the orbit. This is not true for every starting point. The starting points and the full output are in
-[`clusters.txt`](../scripts/percolation/data/clusters.txt).
+[`clusters.txt`](../../scripts/percolation/data/clusters.txt).
 
 | n | table | r | orbit (exact engine) | switch cluster (certified) | finite cluster of the same point |
 |---|---|---|---|---|---|
@@ -100,7 +100,7 @@ same 1 944 candidates at g² + 10⁻⁵, with the same maximum.
 
 All are finite. At g the five-root sums give orbits of 129 to 65 089 points, with the sizes 2 112,
 4 224, 8 448 and 10 560 the most frequent; the next largest after the origin's are 46 465, 34 241 and
-26 881. The lens corners are not in ℚ(ζ₃₃) ([`engine.md`](engine.md)); generic points within
+26 881. The lens corners are not in ℚ(ζ₃₃) ([`engine.md`](../engine.md)); generic points within
 3·10⁻⁷ of them have orbits of at most 769 points.
 
 ## The thresholds above g
@@ -164,7 +164,7 @@ within 1.3·10⁻⁷ of g, which is the table's value to rounding.
 
 ## Commands
 
-The commands for the random starting points are in [`percolation.md`](percolation.md), Section 7. All
+The commands for the random starting points are in [`percolation.md`](../percolation.md), Section 7. All
 other runs used the engine at commit 4dd9017, `B=.lake/build/bin/tdcsg-orbit`, one heavy run at a
 time with `gtimeout` limits of 30 to 50 minutes (none was reached).
 
@@ -196,4 +196,4 @@ $B thresholds -n N --from touch-1e-12 --max-steps 2 --cap 3000000 --rc touch --f
   whether the radius was found by bisection on the size of one orbit. With that, the exact engine
   can recompute the orbit at the table radius directly.
 - **A deeper engine.** Orbits of 10⁹–10¹⁰ points (the paper's scale) need the packed storage
-  sketched in [`engine.md`](engine.md), "Possible next steps".
+  sketched in [`engine.md`](../engine.md), "Possible next steps".

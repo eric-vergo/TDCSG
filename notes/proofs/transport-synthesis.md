@@ -20,7 +20,7 @@ On the left, three disk words produce two lengths on the original
 fivefold chord. The arrows join successive returns in phase coordinates.
 On the right, two fixed words must translate by the displayed vectors.
 The four endpoint costs test their legality along the whole track.
-[Lean checks and figure source](../../scripts/TransportPlate.lean)
+[Lean checks and figure source](../../scripts/plates/TransportPlate.lean)
 
 ## Which slopes occur?
 
@@ -135,7 +135,7 @@ At three substitutions the comparison is especially close.
 | Hard orders three through eight, one loss, radius two | 38 | 37 |
 
 At nominal length 37 the hard seven/eight pair can still collide.
-The smooth pair already separates. The [transfer checks](../../scripts/SturmianRealizationTransfer.lean)
+The smooth pair already separates. The [transfer checks](../../scripts/critical-radius/SturmianRealizationTransfer.lean)
 prove this is the only such positive length. At nonzero drift removing
 an eight-bit block changes the later phases. Even with no loss the
 thresholds at drifts $-8/225,8/175$ are 30 and 29, respectively.
@@ -183,10 +183,10 @@ ties up to global conjugation, for every rational setting in $(0,1)$.
 A different comparison fixes the reference at level one. Among **all**
 Dirichlet characters at levels 2 through 256, the least gap below the
 reference is $1/(2^{251}-1)$ by `prime_reference_min`. The principal
-character at 251 attains it. The [cap check](../../scripts/ReadingPrecision.lean)
+character at 251 attains it. The [cap check](../../scripts/continuation/ReadingPrecision.lean)
 also verifies that using the reciprocal $2^{251}-1$ as the exponent
 costs exactly 1,504 entries among closed star chains. Only the exponent transfers.
-At cap four [two nonprincipal rows](../../scripts/ReadingPrecisionControl.lean)
+At cap four [two nonprincipal rows](../../scripts/continuation/ReadingPrecisionControl.lean)
 have gap $4/35$, below the best reference comparison $1/7$.
 At a given level cap the sharp separation for arbitrary pairs remains
 open in general. The gap can tend to zero as levels grow.
@@ -241,7 +241,7 @@ word in the block and any reference index. The block has rank at most
 $|U|$. At equal trace the [unhalved trace norm of the difference](physics-memory-tail.md)
 is at least twice the target eigenvalue mass beyond $|U|$. Sharpness
 for arbitrary positive semidefinite matrices of bounded rank is an
-abstract result. A separate [qubit example](../../scripts/MemoryTail.lean)
+abstract result. A separate [qubit example](../../scripts/physics/MemoryTail.lean)
 attains distance $1/2$ by an actual isometry with two survivor labels
 and a target tail of $1/4$.
 
@@ -270,16 +270,16 @@ The [independent review](referee-report-transport-synthesis.md) records
 the integrated checks and kernel replay commands for the
 [163 library theorems](transport-roots.txt) and 11 script theorems.
 
-The [realization checks](../../scripts/SturmianRealization.lean) include
+The [realization checks](../../scripts/critical-radius/SturmianRealization.lean) include
 both sides of the fivefold divisibility test, half the golden slope at
 order ten, rephasing, and simultaneous legality at the seam.
-The [transfer checks](../../scripts/SturmianRealizationTransfer.lean)
+The [transfer checks](../../scripts/critical-radius/SturmianRealizationTransfer.lean)
 include both sides of the deletion threshold at budgets zero and 100.
 Both scripts print the theorem axioms.
 
 ```sh
 lake build TDCSG.CriticalRadius.SturmianRealizationCost TDCSG.Smoothing.DeletedResonance
-lake env lean scripts/SturmianRealization.lean
-lake env lean scripts/SturmianRealizationTransfer.lean
-lake env lean --run scripts/TransportPlate.lean --check
+lake env lean scripts/critical-radius/SturmianRealization.lean
+lake env lean scripts/critical-radius/SturmianRealizationTransfer.lean
+lake env lean --run scripts/plates/TransportPlate.lean --check
 ```

@@ -22,7 +22,7 @@ the proof.
 At radius three, the eight ideal offsets give all eight bit triples. The
 register panel shows why losing a whole class and losing one site in
 every class both fail, and counts correctable erasures by size.
-[Lean figure generator and checks](../../scripts/OneChartPlate.lean)
+[Lean figure generator and checks](../../scripts/plates/OneChartPlate.lean)
 
 ## Eight rows in one chart
 
@@ -132,7 +132,7 @@ At nine sites exactly $7^3-6^3=127$ of the $512$ known erasures are
 correctable. Each class permits seven proper loss sets. Subtract those
 in which all three loss sets are nonempty. Four lost sites can work,
 for instance two from each of two classes. A complete class of three
-already fails. The [kernel-checked count](../../scripts/TripleCode.lean)
+already fails. The [kernel-checked count](../../scripts/tiling/TripleCode.lean)
 also rules out every loss of five or more sites.
 
 ## What the geometry leaves undetermined
@@ -150,7 +150,7 @@ uses the all-ones word to ensure a hit. It gives no frequency or
 erasure guarantee for the extra word.
 
 Forgetting address order can also identify distinct readings, as the
-[six-site swap](../../scripts/OneChart.lean) shows.
+[six-site swap](../../scripts/tiling/OneChart.lean) shows.
 
 The gap between the selected family and the full language matters.
 The construction gives no intrinsic way to pick these shifts, no
@@ -165,7 +165,7 @@ access to translations remains a separate control.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/OneChart.lean
-lake env lean scripts/TripleCode.lean
-lake env lean --run scripts/OneChartPlate.lean --check
+lake env lean scripts/tiling/OneChart.lean
+lake env lean scripts/tiling/TripleCode.lean
+lake env lean --run scripts/plates/OneChartPlate.lean --check
 ```

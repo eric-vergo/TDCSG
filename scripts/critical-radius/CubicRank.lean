@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.CubicRankExample
 /-!
 # Checks on the sextic shift obstruction
 
-Run with lake env lean scripts/CubicRank.lean.
+Run with lake env lean scripts/critical-radius/CubicRank.lean.
 -/
 
 open Set Submodule TDCSG TDCSG.Supercritical TDCSG.CriticalRadius

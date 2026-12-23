@@ -7,7 +7,7 @@ import TDCSG.CriticalRadius.SturmianRealizationCost
 /-!
 # Tests for mechanical disk words
 
-Run `lake env lean scripts/SturmianRealization.lean`.
+Run `lake env lean scripts/critical-radius/SturmianRealization.lean`.
 -/
 
 open TDCSG TDCSG.CriticalRadius TDCSG.CriticalRadius.Sturmian

@@ -5,9 +5,9 @@ Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 Reviewed tracks 6 and 8 at `ab1478b` against `b8c8152`. The two main
 theorems passed a fresh build and downstream checks through `import TDCSG`.
 All printed axiom dependencies were `propext`, `Classical.choice` and
-`Quot.sound`. The [independent controls](../../scripts/SpinSweepReview.lean)
-and the original [spin](../../scripts/SpinSymmetric.lean) and
-[sweep](../../scripts/SigmoidSweep.lean) scripts passed.
+`Quot.sound`. The [independent controls](../../scripts/reviews/SpinSweepReview.lean)
+and the original [spin](../../scripts/physics/SpinSymmetric.lean) and
+[sweep](../../scripts/smoothing/SigmoidSweep.lean) scripts passed.
 
 ## Spin
 
@@ -72,7 +72,7 @@ average and applying it in the joint-density theorem.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
 for script in SpinSymmetric SigmoidSweep SpinSweepReview; do
-  caffeinate -i lake env lean -j2 -DautoImplicit=false "scripts/$script.lean"
+  caffeinate -i lake env lean -j2 -DautoImplicit=false scripts/*/"$script.lean"
 done
 ```
 

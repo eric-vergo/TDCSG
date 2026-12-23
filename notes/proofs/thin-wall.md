@@ -137,7 +137,7 @@ their countable union, hence nowhere density by closedness. See
   that union. See `countable_saturation` and `exists_countable_wall`.
 * **Repeats.** Finite components exclude an infinite simple path.
   Protect both endpoints of a turn to retain arbitrary repetitions of
-  that turn followed by its inverse. The [public checks](../../scripts/ThinWall.lean)
+  that turn followed by its inverse. The [public checks](../../scripts/walls/ThinWall.lean)
   prove `zero_banks`, `repeated_return` and `nearby`.
 
 ## Further questions

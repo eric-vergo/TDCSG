@@ -64,7 +64,7 @@ ambient channel. It injectively renames the binary erased alphabet via
 reflection invariance, label counts and receiver labels for the
 observed rows.
 [Recovery and extension](../../TDCSG/Physics/PairedLossRecovery.lean) ·
-[Finite crop replay](../../scripts/PairedLoss.lean)
+[Finite crop replay](../../scripts/physics/PairedLoss.lean)
 
 ## Checks and next test
 
@@ -83,8 +83,8 @@ generated crop remains open.
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Physics.PairedLossExamples TDCSG.Walls.MarkerAnnuli TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/PairedLoss.lean
-lake env lean --run scripts/MarkerAnnuli.lean --prune
+lake env lean --run scripts/physics/PairedLoss.lean
+lake env lean --run scripts/walls/MarkerAnnuli.lean --prune
 ```
 
 Next, keep the observed $00$ reflection and fix just the final $11$

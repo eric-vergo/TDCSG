@@ -7,7 +7,7 @@ import Std
 /-!
 # First hits and marked counts
 
-Run `lake env lean --run scripts/ExitWalk.lean --check` from the project root.
+Run `lake env lean --run scripts/continuation/ExitWalk.lean --check` from the project root.
 Omit the flag to regenerate plate 14. All numerical tests use integers or rationals.
 -/
 

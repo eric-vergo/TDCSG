@@ -66,7 +66,7 @@ the scaled product and energy recover the unordered weights.
 Independently the norm is always odd and its exponent at three is
 at most one. Prime three rules out a rational scaling collision between
 $(1,1,-2)$ and $(1,2,-3)$, whose residues are one and five.
-[Recovery proof](../../TDCSG/Physics/SingleRepeat.lean) · [Exact controls](../../scripts/SingleRepeat.lean)
+[Recovery proof](../../TDCSG/Physics/SingleRepeat.lean) · [Exact controls](../../scripts/physics/SingleRepeat.lean)
 
 ## A curve for each nonzero reading
 
@@ -83,7 +83,7 @@ Their roots give the weights. The two signs of $y$ correspond to the two
 orientations of the difference product when it is nonzero. The replay
 checks the split point $K=-192$, $x=-1/2$ from $(1,1,-2)$. It also checks
 $K=6$, $x=1$, $y=9$, where the cubic $T^3-3T-1$ has no rational root.
-[Curve reduction in Lean](../../TDCSG/Physics/SingleRepeat.lean) · [Exact controls](../../scripts/SingleRepeat.lean)
+[Curve reduction in Lean](../../TDCSG/Physics/SingleRepeat.lean) · [Exact controls](../../scripts/physics/SingleRepeat.lean)
 
 The degree-seventeen polynomial is squarefree for $C\ne 0$. Its derivative
 can vanish only at $x=0$, where the polynomial equals $-27$. The smooth
@@ -108,5 +108,5 @@ The general question for other nonzero levels remains open.
 export GIT_ALLOW_PROTOCOL=file
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.SingleRepeat
-lake env lean -DwarningAsError=true scripts/SingleRepeat.lean
+lake env lean -DwarningAsError=true scripts/physics/SingleRepeat.lean
 ```

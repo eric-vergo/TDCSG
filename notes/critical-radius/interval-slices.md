@@ -7,8 +7,8 @@ parallel lines, with an algebraic direction and algebraic signed offsets
 relative to its phase. For matching rotation orders, Lean proves that such a
 walk exists at some radius exactly when $n=5$ or $n\ge7$. If one exists at
 $r_c(n)$, then $r_c(n)$ is algebraic.
-[Order classification](../TDCSG/CriticalRadius/SliceOrders.lean) ·
-[Critical-radius implication](../TDCSG/CriticalRadius/AlgebraicLines.lean)
+[Order classification](../../TDCSG/CriticalRadius/SliceOrders.lean) ·
+[Critical-radius implication](../../TDCSG/CriticalRadius/AlgebraicLines.lean)
 
 ## Which orders have a walk?
 
@@ -26,9 +26,9 @@ and its activity condition is a closed disk test. The uniform radius $29$
 witness works for every $n\ge7$, including orders with better bounds in
 the table. The order-seven witness gives $r_c(7)\le 1.623576492$. Both the
 exact value and its algebraicity remain open.
-[Witness monotonicity and implication for the group](../TDCSG/CriticalRadius/AlgebraicLines.lean) ·
-[Order theorems](../TDCSG/CriticalRadius/SliceOrders.lean) ·
-[Order-seven close pair](seven-close-pair.md)
+[Witness monotonicity and implication for the group](../../TDCSG/CriticalRadius/AlgebraicLines.lean) ·
+[Order theorems](../../TDCSG/CriticalRadius/SliceOrders.lean) ·
+[Order-seven close pair](../order-seven/seven-close-pair.md)
 
 At $1.623576492$, order seven also admits a dense coset walk. Its
 pulled-back centre closure has nonempty interior, which rules out
@@ -52,9 +52,9 @@ finitely many rotated or translated copies of the original line, all
 with algebraic anchors and directions. That line cover gives an
 infinite restricted orbit, and the parallel-tail argument below produces
 an algebraic slice walk.
-[Chord reachability](../TDCSG/CriticalRadius/ChordReach.lean) ·
-[Restricted orbits](../TDCSG/CriticalRadius/RestrictedLines.lean) ·
-[Algebraic slice witness](../TDCSG/CriticalRadius/AlgebraicLines.lean)
+[Chord reachability](../../TDCSG/CriticalRadius/ChordReach.lean) ·
+[Restricted orbits](../../TDCSG/CriticalRadius/RestrictedLines.lean) ·
+[Algebraic slice witness](../../TDCSG/CriticalRadius/AlgebraicLines.lean)
 
 An infinite algebraic slice walk gives an open interval of starting
 coordinates on one label from which an injective walk returns to that
@@ -65,17 +65,17 @@ words for every seed in the interval. A rational coordinate inside the
 interval gives an algebraic seed and places the zero parameter in the
 interval. Every seed on the resulting segment has an infinite orbit at
 the given radius.
-[Bounded returns](../TDCSG/CriticalRadius/IntervalReturns.lean) ·
-[Chord equivalence and segment theorem](../TDCSG/CriticalRadius/SliceChord.lean)
+[Bounded returns](../../TDCSG/CriticalRadius/IntervalReturns.lean) ·
+[Chord equivalence and segment theorem](../../TDCSG/CriticalRadius/SliceChord.lean)
 
 At orders $5$ and $10$ the critical-radius chord passes through the origin.
 At orders $8$ and $12$ the chord uses the algebraic seed from the respective
 upper-bound certificate. The order-eight direction can be taken to be $i$.
 The uniform radius $29$ construction uses the origin and direction
 $2(1-q)$, where $q=\exp(-2\pi i/n)$ is the clockwise turn.
-[Critical-radius chord examples](../TDCSG/CriticalRadius/QuarticReturns.lean) ·
-[Uniform chord construction](../TDCSG/CriticalRadius/Nonempty.lean) ·
-[Algebraic chord parameters](../TDCSG/CriticalRadius/SliceOrders.lean)
+[Critical-radius chord examples](../../TDCSG/CriticalRadius/QuarticReturns.lean) ·
+[Uniform chord construction](../../TDCSG/CriticalRadius/Nonempty.lean) ·
+[Algebraic chord parameters](../../TDCSG/CriticalRadius/SliceOrders.lean)
 
 ## The interval graph
 
@@ -88,14 +88,14 @@ to $(v,x+d_e)$ whenever both vertices are present. Traversal is allowed
 in either direction. Each type is listed with one fixed orientation, and
 parallel edges and loops are allowed. Integrals use Lebesgue measure in
 the coordinate $x$, summed over the labels.
-[Interval system definitions](../TDCSG/CriticalRadius/IntervalSystem.lean)
+[Interval system definitions](../../TDCSG/CriticalRadius/IntervalSystem.lean)
 
 **Claim.** Suppose there is a $\mathbb Q$-linear map $D:\mathbb R\to\mathbb R$
 that vanishes on the real algebraic numbers and satisfies
 $D(a_i)=1$ and $D(b_i)=-1$ for every label. If $G_0$ has an infinite
 component, some $G_t$ with $t>0$ has an infinite component.
 Lean proves this as `IntervalSystem.exists_pos_infinite_component`.
-[Persistence theorem](../TDCSG/CriticalRadius/IntervalPersistence.lean)
+[Persistence theorem](../../TDCSG/CriticalRadius/IntervalPersistence.lean)
 
 The [covered interval-walk theorem](interval-walks.md) gives a separate
 criterion using chains along an interval.
@@ -129,7 +129,7 @@ shift from the finite edge list. There are only finitely many candidate
 anchor vertices of either kind. The sizes of their finite components in
 the half-open graph bound the sizes of the remaining finite components in
 the closed graph.
-[Uniform bound `exists_uniform_bound_finite_components`](../TDCSG/CriticalRadius/IntervalAnchors.lean)
+[Uniform bound `exists_uniform_bound_finite_components`](../../TDCSG/CriticalRadius/IntervalAnchors.lean)
 
 ## A spanning forest and its integral
 
@@ -175,8 +175,8 @@ witness, shorten that witness to a simple path. It would transport back to
 $(x_0,t_0)$ since $c_e\le x_0-t_0$. Its smaller maximum contradicts the
 choice of $c_e$. This proves the criterion even if the sizes of finite
 components grow without bound as $t$ decreases to zero.
-[Spanning forest count](../TDCSG/CriticalRadius/IntervalForest.lean) ·
-[Kept-edge cutoff](../TDCSG/CriticalRadius/IntervalCutoff.lean)
+[Spanning forest count](../../TDCSG/CriticalRadius/IntervalForest.lean) ·
+[Kept-edge cutoff](../../TDCSG/CriticalRadius/IntervalCutoff.lean)
 
 Let $\chi(t)$ for $t>0$ be the sum of vertex-window lengths minus the sum
 of the measures of the kept occurrences over all edge types. This equals
@@ -197,7 +197,7 @@ and received. The membership and size tests are finite combinations of
 interval tests. The kept-occurrence tests are intervals by the exclusion
 criterion. Thus these bounded functions are measurable and the sum of
 the changes of variables is finite.
-[Mass transport identity](../TDCSG/CriticalRadius/IntervalTransport.lean)
+[Mass transport identity](../../TDCSG/CriticalRadius/IntervalTransport.lean)
 
 For small $t>0$, $\chi(t)$ is affine of the form $A+tD(A)$. Indeed,
 vertex-window lengths and kept-edge lengths are lengths of intervals
@@ -209,8 +209,8 @@ so its slope is $D(c_e)=1$. All these intercepts have slopes given by
 $D$. Equal intercepts have equal slopes, so their order stabilizes near
 zero. Each length there is zero or a difference of two affine bounds,
 and taking the finite signed sum gives the stated form.
-[Moving integral rule](../TDCSG/ForMathlib/MovingIntervals.lean) ·
-[Forest tally](../TDCSG/CriticalRadius/IntervalWeights.lean)
+[Moving integral rule](../../TDCSG/ForMathlib/MovingIntervals.lean) ·
+[Forest tally](../../TDCSG/CriticalRadius/IntervalWeights.lean)
 
 ## The limit at zero
 
@@ -232,8 +232,8 @@ $$
 \chi_M(t)=A_M+tD(A_M),\qquad A_M=\chi_M(0)
 $$
 there, by $\mathbb Q$-linearity of $D$ and the rational weights.
-[Finite activity tests](../TDCSG/CriticalRadius/IntervalShape.lean) ·
-[Truncated reciprocal weight](../TDCSG/CriticalRadius/IntervalWeights.lean)
+[Finite activity tests](../../TDCSG/CriticalRadius/IntervalShape.lean) ·
+[Truncated reciprocal weight](../../TDCSG/CriticalRadius/IntervalWeights.lean)
 
 For $t>0$, the discarded integral satisfies
 $$
@@ -248,7 +248,7 @@ large $M$. For any one such $M$, the two affine functions have the same
 intercept and slope. Thus for small $t>0$ the vertices in components of
 size greater than $M$ have measure zero, since their reciprocal sizes
 are positive and measurable.
-[Stabilization of the integral](../TDCSG/CriticalRadius/IntervalLimit.lean)
+[Stabilization of the integral](../../TDCSG/CriticalRadius/IntervalLimit.lean)
 
 An infinite component of $G_0$ contains finite simple paths with more
 than $M$ vertices, since the degree is bounded and hence every ball of
@@ -265,7 +265,7 @@ in components of size greater than $M$, proving the claim by contradiction.
 Lean preserves the activity pattern of the whole finite test at the chosen
 root on an open interval after shrinking, which guarantees the same
 lower bound on component size.
-[Persistence from finite activity tests](../TDCSG/CriticalRadius/IntervalPersistence.lean)
+[Persistence from finite activity tests](../../TDCSG/CriticalRadius/IntervalPersistence.lean)
 
 ## Application to normalized two-disk switches
 
@@ -284,7 +284,7 @@ $$
 The set of possible displacements is finite and algebraic. An infinite-range
 switch walk is equivalent to an infinite group at the same physical radius.
 [Coset-walk coordinates](strip-persistence.md#the-coset-walk) ·
-[Switch-walk equivalence](../TDCSG/CriticalRadius/SwitchWalk.lean)
+[Switch-walk equivalence](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 Let $r=r_c(n)$ and suppose the walk has an algebraic $V$ and finitely many
 heights $h_i$. A label records a height and a physical centre. Each edge
@@ -313,7 +313,7 @@ The conclusion is `isAlgebraic_criticalRadius_over_of_parallel_slices`.
 Taking $K$ to be the real algebraic numbers gives
 `isAlgebraic_criticalRadius_of_parallel_slices` when the heights are
 algebraic.
-[Parallel-slice theorem and field version](../TDCSG/CriticalRadius/ParallelSlices.lean)
+[Parallel-slice theorem and field version](../../TDCSG/CriticalRadius/ParallelSlices.lean)
 
 ### A rational-linear map for the radical endpoints
 
@@ -336,7 +336,7 @@ Successively choose $u$ just below the next $\eta_j$ and above all
 earlier ones. A real multiple of the corresponding linear map corrects
 the value at $\sqrt{s-\eta_j}$ to $-1$ while keeping the values at the
 earlier roots. This constructs the required $D$ for the finite list.
-[Radical velocity theorem `exists_radical_velocity_over`](../TDCSG/ForMathlib/RadicalVelocity.lean)
+[Radical velocity theorem `exists_radical_velocity_over`](../../TDCSG/ForMathlib/RadicalVelocity.lean)
 
 ### Finitely many lines in several directions
 
@@ -356,4 +356,4 @@ rotations and disk centres gives a finite algebraic line cover relative
 to the phase. These constructions give an algebraicity criterion at
 the critical radius and can produce a slice witness at any radius from
 a suitable restricted orbit.
-[Parallel-tail and restricted-orbit theorems](../TDCSG/CriticalRadius/AlgebraicLines.lean)
+[Parallel-tail and restricted-orbit theorems](../../TDCSG/CriticalRadius/AlgebraicLines.lean)

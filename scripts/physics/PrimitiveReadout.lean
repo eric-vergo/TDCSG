@@ -7,7 +7,7 @@ import TDCSG.Physics.PrimitiveReadout
 /-!
 # Coherent three-label readout checks
 
-Run with `lake env lean scripts/PrimitiveReadout.lean`.
+Run with `lake env lean scripts/physics/PrimitiveReadout.lean`.
 The parameter in `Period n` is one fifth of the conductor.
 -/
 

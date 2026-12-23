@@ -12,7 +12,7 @@ At level cap four, the smallest gap from level one is $1/7$.
 The nonprincipal rows of periods three and four have respective blocks
 $(1,-1,0)$ and $(1,0,-1,0)$. Summing from index one gives $2/7$ and
 $2/5$. Their gap is **$4/35<1/7$**. The
-[control](../../scripts/ReadingPrecisionControl.lean) proves
+[control](../../scripts/continuation/ReadingPrecisionControl.lean) proves
 `reference_min` and `closer_pair`. This gives an upper bound on the
 minimum over arbitrary pairs.
 
@@ -80,7 +80,7 @@ checks for the reviewed results and script theorems used only
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG TDCSG.Continuation.ReadingPrecision TDCSG.Smoothing.DeletedResonance
-lake env lean scripts/ReadingPrecision.lean
-lake env lean scripts/ReadingPrecisionControl.lean
-lake env lean scripts/SturmianRealizationTransfer.lean
+lake env lean scripts/continuation/ReadingPrecision.lean
+lake env lean scripts/continuation/ReadingPrecisionControl.lean
+lake env lean scripts/critical-radius/SturmianRealizationTransfer.lean
 ```

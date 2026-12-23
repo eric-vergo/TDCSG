@@ -136,4 +136,4 @@ The fivefold contact separates even the two endpoint conventions for a
 single turn. The [classification](algebraic-continuation.md)
 determines the full range of uniform extension on the open union at
 equal orders five and at least seven. Smaller invariant regions and
-mixed orders remain [research directions](continuation-directions.md).
+mixed orders remain [research directions](planning/continuation-directions.md).

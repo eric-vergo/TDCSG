@@ -26,7 +26,7 @@ At $r=4$ and $x=5$, the label $(-4,1,1,1,1)$ displaces the internal
 point by $-5$ and the physical point by $-10$. Only the two tips of the
 union have this physical separation in that order. Thus $t$ and $t-5$
 both belong to the full chart exactly when $t=0$
-([InversePlate](../../scripts/InversePlate.lean), `forced_tips` and `pair_iff`).
+([InversePlate](../../scripts/plates/InversePlate.lean), `forced_tips` and `pair_iff`).
 
 ## A triangle whose pairs all recur
 
@@ -47,7 +47,7 @@ require this radius.
 ## What the replay checks
 
 The Lean theorem `crop_images` identifies both lists of internal points,
-as sets, with the exact circular crops. The [generator](../../scripts/InversePlate.lean)
+as sets, with the exact circular crops. The [generator](../../scripts/plates/InversePlate.lean)
 uses $|P(a)|\le6$ and Parseval’s identity to bound $\sum_j a_j^2\le54$.
 It searches $-7$ through $7$ in four coordinates and fixes the fifth by
 the zero sum. It tests squared distances in $\mathbb Z[\sqrt5]$ after
@@ -65,5 +65,5 @@ Run from the repository root. Replace `--check` with `--plate` to redraw
 both SVGs. The check compares the files byte for byte.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/InversePlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/InversePlate.lean --check
 ```

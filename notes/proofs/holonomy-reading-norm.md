@@ -40,7 +40,7 @@ two, and the bound is $2047^{-2}$. The principal characters at levels
 1 and 11 give degree one and gap $1/2047$, attaining the actual-degree
 bound. Across levels up to a cap, `prime_reference_min` still gives the
 exact nearest level-one comparison. The closest pair of distinct
-readings can occur away from that reference. [Downstream examples](../../scripts/ReadingNorm.lean)
+readings can occur away from that reference. [Downstream examples](../../scripts/continuation/ReadingNorm.lean)
 · [Reference minimum](holonomy-reading-precision.md)
 
 The [full trace theorem](holonomy-full-trace.md) identifies every
@@ -52,5 +52,5 @@ falls below that of the common digit field.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.ReadingNorm TDCSG.Continuation
-LEAN_NUM_THREADS=2 lake env lean scripts/ReadingNorm.lean
+LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ReadingNorm.lean
 ```

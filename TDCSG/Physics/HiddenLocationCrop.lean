@@ -10,9 +10,9 @@ public import Std.Data.HashSet
 /-!
 # Exact fivefold occupation crops for a reflected pair of disks
 
-The crop enumerator is the one used in `scripts/CollectiveMemory.lean`.
+The crop enumerator is the one used in `scripts/physics/CollectiveMemory.lean`.
 The registered phase test specializes the matched marker in
-`scripts/GoldenRegistration.lean`.
+`scripts/walls/GoldenRegistration.lean`.
 -/
 
 @[expose] public section

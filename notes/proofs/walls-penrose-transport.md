@@ -81,7 +81,7 @@ $B=\rho/|h_k|$, $\rho>0$, the infimum tends to $T(c)+\rho$
 ## Checks and limits
 
 Run `lake build TDCSG.Walls.PenroseWindowTransport` and
-[`lake env lean scripts/PenroseWindow.lean`](../../scripts/PenroseWindow.lean).
+[`lake env lean scripts/walls/PenroseWindow.lean`](../../scripts/walls/PenroseWindow.lean).
 The script checks an infinite orbit without transport at $R$, the
 [forty-site pin](walls-pin-germ.md), and finite matched and unmatched
 rhomb patches below $R$. Those finite patches do not certify full

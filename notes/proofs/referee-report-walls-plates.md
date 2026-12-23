@@ -2,7 +2,7 @@
 
 Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
-Plates 11–15 agree with the examples and theorem statements they illustrate. The pinned Lean generator reproduced all fifteen SVGs byte for byte. The five new plates were rendered at their native size and inspected. Plates 5–10 have separate mathematical reviews in the article's verification section. [Generator](../../scripts/WallPlates.lean) · [Plates and methods](../figures/walls/README.md) · [Article verification](../walls.md#28-verification)
+Plates 11–15 agree with the examples and theorem statements they illustrate. The pinned Lean generator reproduced all fifteen SVGs byte for byte. The five new plates were rendered at their native size and inspected. Plates 5–10 have separate mathematical reviews in the article's verification section. [Generator](../../scripts/plates/WallPlates.lean) · [Plates and methods](../figures/walls/README.md) · [Article verification](../walls.md#28-verification)
 
 ## Plates 11–15
 
@@ -37,7 +37,7 @@ The generator imports only `Std`. It creates the output directory and writes onl
 From the repository root, run
 
 ```sh
-lake env lean --run scripts/WallPlates.lean
+lake env lean --run scripts/plates/WallPlates.lean
 shasum -a 256 notes/figures/walls/*.svg
 git diff --exit-code -- 'notes/figures/walls/*.svg'
 ```

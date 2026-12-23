@@ -147,7 +147,7 @@ given path is another constraint. The sharp uniform radius is open.
 ## Reproducible checks
 
 Run `lake build TDCSG.Walls.MixedSpelling`, then
-[`lake env lean --run scripts/MixedSpelling.lean`](../../scripts/MixedSpelling.lean).
+[`lake env lean --run scripts/walls/MixedSpelling.lean`](../../scripts/walls/MixedSpelling.lean).
 The script checks theorem applications at $(3,7)$ and $(3,3)$ and
 prints the axioms of the main results. An independent integer
 calculation uses $\omega=\exp(-\pi i/3)$ and $\omega^2=\omega-1$ for orders $(3,6)$.

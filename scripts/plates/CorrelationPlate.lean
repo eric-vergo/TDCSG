@@ -322,7 +322,7 @@ theorem far_posterior :
 
 /-! ## Exact finite crops
 
-The enumeration and quadratic integer comparisons adapt `scripts/WindowPlate.lean`
+The enumeration and quadratic integer comparisons adapt `scripts/plates/WindowPlate.lean`
 by Eric Vergo and OpenAI GPT-6.3 Astra.
 -/
 

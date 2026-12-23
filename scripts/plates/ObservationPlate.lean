@@ -9,7 +9,7 @@ import TDCSG.Smoothing.RegisteredPeriod
 /-!
 # Paired loss and registered period
 
-Run `lake env lean --run scripts/ObservationPlate.lean --plate` to draw both plates,
+Run `lake env lean --run scripts/plates/ObservationPlate.lean --plate` to draw both plates,
 or use `--check` to verify the finite data and compare both SVG files byte for byte.
 -/
 

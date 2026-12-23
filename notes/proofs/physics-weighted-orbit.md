@@ -296,12 +296,12 @@ $O(m)$ and one dimension suffices for the lower estimate.
 
 ## Exact controls and limits
 
-Run the [downstream examples](../../scripts/WeightedOrbit.lean) from
+Run the [downstream examples](../../scripts/physics/WeightedOrbit.lean) from
 the repository root.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.WeightedOrbit
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/WeightedOrbit.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/WeightedOrbit.lean
 ~~~
 
 Two scalar slices with $K=2$, $p=1/2$, $h=4$ attain the scalar

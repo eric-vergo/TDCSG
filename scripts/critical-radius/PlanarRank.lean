@@ -9,7 +9,7 @@ import TDCSG.CriticalRadius.PlanarRankTrap
 /-!
 # Planar rank and mixed certificates
 
-Run `lake env lean scripts/PlanarRank.lean` after building the three imports.
+Run `lake env lean scripts/critical-radius/PlanarRank.lean` after building the three imports.
 The guards below replay exact integer inequalities. The proof linking the
 word data and the upper bounds on first radii is in the accompanying note.
 -/

@@ -40,7 +40,7 @@ coordinates. Corresponding endpoints differ by two. The six offsets
 span less than two, so each site can switch at most twice. Even a
 pair of sites anywhere in the internal plane misses at least one
 of the five parity changes. See the [general lower bound](walls-adaptive-readout.md)
-and `marked`, `tree`, `collision` in the [generator](../../scripts/WindowPlate.lean).
+and `marked`, `tree`, `collision` in the [generator](../../scripts/plates/WindowPlate.lean).
 
 ## Detecting a logical letter
 
@@ -75,7 +75,7 @@ See `tangent`, `lens`, `gap`, `can_miss` and the
 
 ## Exact tests and replay
 
-The [Lean script](../../scripts/WindowPlate.lean) proves that the
+The [Lean script](../../scripts/plates/WindowPlate.lean) proves that the
 enumerated labels project onto the exact circular crops (`first_image`,
 `second_image`). It searches the first four coordinates in $[-5,5]$
 or $[-6,6]$ respectively, fixing the fifth by the zero sum.
@@ -88,5 +88,5 @@ nesting and the marked bits. It checks every list for repeated labels.
 Replace `--check` with `--plate` to redraw both SVGs.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/WindowPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/WindowPlate.lean --check
 ```

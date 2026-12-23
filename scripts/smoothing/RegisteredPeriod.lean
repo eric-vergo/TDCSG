@@ -8,7 +8,7 @@ import TDCSG.Physics.SharedClock
 /-!
 # Registration, permutation and the first mismatch of two disagreement sets
 
-Run `lake env lean scripts/RegisteredPeriod.lean`.
+Run `lake env lean scripts/smoothing/RegisteredPeriod.lean`.
 -/
 
 open TDCSG TDCSG.Smoothing TDCSG.Smoothing.RegisteredPeriod

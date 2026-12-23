@@ -111,7 +111,7 @@ phase class. The instability check produces a normalized input with
 arbitrarily small readings and at least one nonzero reading. The focused
 and umbrella builds passed. The four linked scripts passed with warnings treated as errors and the axiom checks
 reported `propext`, `Classical.choice` and `Quot.sound`.
-[PhaseDistance](../../scripts/PhaseDistance.lean) ·
-[PhaseDistanceInstability](../../scripts/PhaseDistanceInstability.lean) ·
-[SampleDistance](../../scripts/SampleDistance.lean) ·
-[SampleNodes](../../scripts/SampleNodes.lean)
+[PhaseDistance](../../scripts/continuation/PhaseDistance.lean) ·
+[PhaseDistanceInstability](../../scripts/continuation/PhaseDistanceInstability.lean) ·
+[SampleDistance](../../scripts/continuation/SampleDistance.lean) ·
+[SampleNodes](../../scripts/continuation/SampleNodes.lean)

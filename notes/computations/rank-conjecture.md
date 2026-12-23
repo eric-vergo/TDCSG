@@ -2,9 +2,9 @@
 
 Authors: Eric Vergo and Claude (Anthropic).
 
-**Question** (thread 3 of [`overview.md`](overview.md)). For n = 5, 8, 10, 12 the growth of orbits
+**Question** (thread 3 of [`overview.md`](../overview.md)). For n = 5, 8, 10, 12 the growth of orbits
 as r ↑ r_c is log-periodic with one period, the logarithm of a unit of ℤ[ζ_n]⁺ (unit rank 1;
-[`engine.md`](engine.md), results (i)). The conjecture is that in general the self-similarity is
+[`engine.md`](../engine.md), results (i)). The conjecture is that in general the self-similarity is
 governed by the unit group of ℤ[ζ_n]⁺, of rank φ(n)/2 − 1: rank 2 for n = 7, 9, rank 4 for n = 11,
 rank 5 for n = 13. In rank 2, two independent scalings could compete; the paper reports that the
 n = 7 fractal changes pattern after a zoom of about 500,000.
@@ -95,7 +95,7 @@ jumps (orbit growing by at least 1.5 times at one threshold) are:
 | 160 | 2.6359821980229 | ≥ 10⁸ (cap) | | 1.034·10⁻⁵ |
 
 (r_c,tab = 1.623574 is the paper's value; the exact thresholds are listed by the command in
-[`engine.md`](engine.md) as elements re:b₀,b₁,b₂ of ℤ[ζ₇]⁺, for example t₂₄ = 4389 − 2514θ₁ + 2812θ₂.)
+[`engine.md`](../engine.md) as elements re:b₀,b₁,b₂ of ℤ[ζ₇]⁺, for example t₂₄ = 4389 − 2514θ₁ + 2812θ₂.)
 
 **One repeating pattern.** Over two complete periods of each type, the three jump types recur in the same order with nearly the same
 growth factors (×5.29, 5.34, 5.33; ×1.82, 1.81, 1.80; ×3.25, 3.15). Between equivalent points of
@@ -170,7 +170,7 @@ types is a modelling choice. All listed extrapolations exceed the proved group-w
 bound r_c(7) ≤ 1.6235766. The paper gives 1.623574 to "about 5 decimal places" and remarks
 that its estimates may be too low. The bracket "finite up to r = 1.6235708, cap from there"
 concerns the origin's orbit alone.
-[Close-pair proof](seven-close-pair.md)
+[Close-pair proof](../order-seven/seven-close-pair.md)
 
 ## n = 9
 

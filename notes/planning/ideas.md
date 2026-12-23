@@ -7,16 +7,16 @@ depends on.
 
 ## The continuation gap
 
-Depends on: [`proofs/analytic-radius.md`](proofs/analytic-radius.md) (the result $r_A(n) = \sec(\pi/n)$),
-[`proofs/regularity-scale.md`](proofs/regularity-scale.md) (thresholds of function classes) and
-[`gap-structure.md`](gap-structure.md) (the group on $[r_A, r_c)$, computed).
+Depends on: [`../proofs/analytic-radius.md`](../proofs/analytic-radius.md) (the result $r_A(n) = \sec(\pi/n)$),
+[`../proofs/regularity-scale.md`](../proofs/regularity-scale.md) (thresholds of function classes) and
+[`gap-structure.md`](../computations/gap-structure.md) (the group on $[r_A, r_c)$, computed).
 
 Functions on the union of the two open disks that are invariant under each disk's rotation are forced
 to be constant once $r > r_A(n)$, while the piecewise group $GG_n(r)$ stays finite up to $r_c(n)$. The
 piecewise group is what the two local symmetries generate when continuation across piece boundaries is
 not imposed. The interval $(r_A, r_c)$ measures that freedom.
 
-1. **Group structure inside the gap.** [`gap-structure.md`](gap-structure.md) computes where the group
+1. **Group structure inside the gap.** [`gap-structure.md`](../computations/gap-structure.md) computes where the group
    changes in $(r_A, r_c)$ and certified lower bounds for its order. What remains: proving that the
    sampled orders are the orders, and whether the change radii accumulate only at $r_c$.
 2. **Intermediate pseudogroups.** Allow continuation across some piece boundaries only (for example
@@ -25,25 +25,25 @@ not imposed. The interval $(r_A, r_c)$ measures that freedom.
 3. **The ratio.** Is $(r_c - 1)/(r_A - 1)$ governed by the units of $\mathbb{Z}[\zeta_n]$, or is it
    elementary geometry?
 4. **Laplace eigenfunctions.** Do invariant eigenfunctions survive at or below $r_A$? Relation to the
-   Euclidean Hecke-group picture in [`analytic-continuation.md`](analytic-continuation.md).
+   Euclidean Hecke-group picture in [`analytic-continuation.md`](../analytic-continuation.md).
 5. **Bump thresholds and the Hausdorff picture.** In
-   [§9 of the regularity scale](proofs/regularity-scale.md), is every bump-class threshold
+   [§9 of the regularity scale](../proofs/regularity-scale.md), is every bump-class threshold
    equal to $\max(2,d_n)$ (Conjecture 6.1)? Can $C^0$, $C^\infty$ and Gevrey rigidity differ
    below the ergodicity radius? The referee report leaves Lemma 1.3 and the full range
    of Proposition 8.2 for a further check.
 
 ## Renormalization at orders 8, 10, and 12
 
-Depends on: [`certificates.md`](certificates.md), [`relative-certificates.md`](relative-certificates.md),
-the sharp-lower-bound notes ([`proofs/sharp-lower-bound-n8.md`](proofs/sharp-lower-bound-n8.md),
-[`-n12`](proofs/sharp-lower-bound-n12.md), [`-combined`](proofs/sharp-lower-bound-combined.md),
-[`-limit-system`](proofs/sharp-lower-bound-limit-system.md)), the fivefold proof
-[`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md) and
-[`open-problem-critical-radius.md`](open-problem-critical-radius.md).
+Depends on: [`certificates.md`](../certificates.md), [`relative-certificates.md`](../relative-certificates.md),
+the sharp-lower-bound notes ([`../proofs/sharp-lower-bound-n8.md`](../proofs/sharp-lower-bound-n8.md),
+[`-n12`](../proofs/sharp-lower-bound-n12.md), [`-combined`](../proofs/sharp-lower-bound-combined.md),
+[`-limit-system`](../proofs/sharp-lower-bound-limit-system.md)), the fivefold proof
+[`../proofs/sharp-lower-bound-n5-pentagrid.md`](../proofs/sharp-lower-bound-n5-pentagrid.md) and
+[`open-problem-critical-radius.md`](../open-problem-critical-radius.md).
 
 The critical radii at orders 8, 10, and 12 follow from projected barriers. The nested-window
 problems below concern how the orbit structure changes near those radii.
-[Barrier proof](coordinate-barriers.md)
+[Barrier proof](../coordinate-barriers.md)
 
 1. **Coordinate barriers for other orders.** The fivefold proof confines integer coordinates by
    recurring levels where crossing edges have an endpoint of degree one. The proofs for orders 8,
@@ -97,7 +97,7 @@ problems below concern how the orbit structure changes near those radii.
 
 ## Fine structure of the fivefold system
 
-Depends on: [`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md).
+Depends on: [`../proofs/sharp-lower-bound-n5-pentagrid.md`](../proofs/sharp-lower-bound-n5-pentagrid.md).
 These questions are not
 needed for any threshold; they ask how the finite groups below $\sqrt{3+\varphi}$ and the infinite
 group at it are organized.
@@ -137,8 +137,8 @@ group at it are organized.
 
 ## Formalization
 
-Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md`](relative-certificates.md)
-§11 and [`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md) §5.
+Depends on: [`certificates.md`](../certificates.md) §7, [`relative-certificates.md`](../relative-certificates.md)
+§11 and [`../proofs/sharp-lower-bound-n5-pentagrid.md`](../proofs/sharp-lower-bound-n5-pentagrid.md) §5.
 
 1. **The certificate theorem in Lean.** The library has no Lean counterpart of the cut-set
    certificate: the certificate theorem is a refereed written result, and the certified ranges are
@@ -166,7 +166,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    can supply individual steps of the chain. The two-length irrational rotation
    and the three-word covers at orders $5$ and $10$ are verified. The remaining
    question is where restricted first returns give these chains at other orders.
-   [Covered interval walks](interval-walks.md#when-a-disk-orbit-realizes-the-walk)
+   [Covered interval walks](../critical-radius/interval-walks.md#when-a-disk-orbit-realizes-the-walk)
 7. **A scoped notation for $\zeta$.** `Five/Cyclotomic.lean`, `Five/Labels.lean`,
    `Five/Chord.lean` and `Ten.lean` each declare a local notation for $\zeta = \exp(2\pi i/5)$;
    one scoped notation in `TDCSG.Five` would replace them.
@@ -181,38 +181,38 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
 1. **The rank conjecture for $n = 7$.** The exact threshold data stop just short of a second period
    of the origin's pattern; testing rank 2 needs deeper orbits (some $2 \cdot 10^9$ points) or a seed
-   whose orbit grows through many thresholds ([`rank-conjecture.md`](rank-conjecture.md)).
+   whose orbit grows through many thresholds ([`rank-conjecture.md`](../computations/rank-conjecture.md)).
 2. **The large-$n$ table.** Whether the paper's large-$n$ critical radii are true critical radii or the
    onset of very large finite orbits is open. For ten orders between 27 and 81, orbits that
    reach every cap used exist within about $10^{-6}$ of the table radius. This supports those entries
    numerically. A proof needs an orbit shown to be infinite
-   ([`large-n-table.md`](large-n-table.md)).
+   ([`large-n-table.md`](../computations/large-n-table.md)).
 
 3. **Attainment for unequal rotation orders.** For matching orders and equal radii, a finite
    orbit bounds the sizes of nearby orbits uniformly for a small radius increase. Compactness gives
    a uniform bound if every orbit is finite. Consequently, whenever the set of infinite-group
    radii is nonempty, there is an infinite orbit at the group-level critical radius and a seed for
    such an orbit on a disk boundary. Extending the result to unequal orders would use the common
-   group of roots of unity generated by both rotation factors. [Lean proof for matching orders](../TDCSG/CriticalRadius/Attainment.lean)
+   group of roots of unity generated by both rotation factors. [Lean proof for matching orders](../../TDCSG/CriticalRadius/Attainment.lean)
 4. **Algebraicity from enclosing disks.** At an infinite-orbit seed, pull back the disk centers
    along the affine maps realizing active disk tests. The resulting centers are algebraic, and
    their least enclosing radius is the critical radius. The closure of the set of centers may
    contain transcendental points. Three distinct algebraic points on the boundary, or an
    antipodal algebraic pair, suffice to show that the radius is algebraic.
-   [Lean reduction to an enclosing disk](../TDCSG/CriticalRadius/EnclosingDisk.lean)
+   [Lean reduction to an enclosing disk](../../TDCSG/CriticalRadius/EnclosingDisk.lean)
 
    For orders admitting an infinite group, Lean proves algebraic bounds on both sides of the
    critical radius. The threshold for reaching more than $k+1$ affine frames is the least
    radius enclosing a finite set of algebraic points for a suitable choice of frames. These
    thresholds are algebraic and increase to $r_c(n)$.
-   [Frame thresholds](../TDCSG/CriticalRadius/FrameThreshold.lean)
+   [Frame thresholds](../../TDCSG/CriticalRadius/FrameThreshold.lean)
 
    Two reachable frames with the same rotation factor witness a translation. If side shifts
    $v,w$ span a parallelogram containing a shift $d$ of infinite order modulo
    $\mathbb Z v + \mathbb Z w$, then repeated addition of $d$, reducing by $v$ and $w$ after
    each step, gives infinitely many orbit points. For frame radius $s$, the added margin
    $2(|v|+|w|)$ keeps those steps active. The resulting radius is algebraic when $s$ is algebraic.
-   [Three-shift certificate](../TDCSG/CriticalRadius/FrameTile.lean)
+   [Three-shift certificate](../../TDCSG/CriticalRadius/FrameTile.lean)
 
    Conversely, compactness and the finite set of rotation factors give arbitrarily small
    nonzero shifts in any infinite orbit. The shifts are algebraic integers. Twice the real
@@ -224,7 +224,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    direction, and the certificate uses a zero second side. At $r_c(n)$ these certificates have
    arbitrarily short sides. Increasing the frame radius slightly to a rational number gives
    algebraic upper bounds arbitrarily close to $r_c(n)$.
-   [Converse and infimum](../TDCSG/CriticalRadius/FrameTileConverse.lean)
+   [Converse and infimum](../../TDCSG/CriticalRadius/FrameTileConverse.lean)
 
    The common limit still needs an algebraicity argument. One route is to seek an attained
    finite witness for the enclosing radius. Another is to bound the arithmetic height of
@@ -242,9 +242,9 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    infinite-group radii is nonempty. Equality holds exactly when the origin has an infinite
    orbit at $g(n)$. Since $g(n)$ is algebraic, only the remaining orders where this orbit is
    finite require an algebraicity proof.
-   [Lens turns](../TDCSG/CriticalRadius/LensTurns.lean) ·
-   [Lower bound and equality criterion](../TDCSG/CriticalRadius/LensBranch.lean) ·
-   [Remaining orders](../TDCSG/CriticalRadius/Nonempty.lean)
+   [Lens turns](../../TDCSG/CriticalRadius/LensTurns.lean) ·
+   [Lower bound and equality criterion](../../TDCSG/CriticalRadius/LensBranch.lean) ·
+   [Remaining orders](../../TDCSG/CriticalRadius/Nonempty.lean)
 
    At $g(n)$ only the origin can have both forward turns stay in the lens, and the same holds
    for inverse turns. A finite symmetric lens set with a forward and a backward neighbor at
@@ -258,7 +258,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    $u\mapsto -\zeta^2u$, and the polygon and its image under $A$ lie in the lens.
    In each case adding the negatives yields the symmetric set and its forward and backward
    turns. The origin orbit is therefore finite and $g(n)<r_c(n)$ at those orders.
-   [Finite lens cycles](../TDCSG/CriticalRadius/LensCycles.lean)
+   [Finite lens cycles](../../TDCSG/CriticalRadius/LensCycles.lean)
 
    **Quantitative gap for $n=4m$ with $m$ odd.** Seek a constant $c>0$
    with $r_c(n)^2-g(n)^2\ge c\theta^{10}$ for $\theta=2\pi/n$.
@@ -289,8 +289,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    base point $v=0$, the reflected candidates cover both turns.
    Checking the enclosure at the enlarged lens would give a
    candidate lower-gap theorem to formalize in Lean.
-   [Branching tests](../TDCSG/CriticalRadius/LensBranch.lean) ·
-   [Polygon enclosure](../TDCSG/CriticalRadius/LensCycles.lean)
+   [Branching tests](../../TDCSG/CriticalRadius/LensBranch.lean) ·
+   [Polygon enclosure](../../TDCSG/CriticalRadius/LensCycles.lean)
 
 6. **Asymptotic upper bounds.** For every order $n\ge25$, Lean proves
    $r_c(n)\le g(n)+272t^4$ and the algebraicity of the upper bound, where
@@ -307,14 +307,14 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    $P(Z)=(Z-1)(Z^2+1)$ and $Q(Z)=Z(Z-1)$. The ratio $Z+Z^{-1}=2\cos(8\pi/n)$ is an
    algebraic integer strictly between one and two, hence irrational. The shifts give a
    frame tile with a zero second side. The tile adds at most $64t^4$ to the radius.
-   [Uniform upper bound](../TDCSG/CriticalRadius/UniformUpperBound.lean)
+   [Uniform upper bound](../../TDCSG/CriticalRadius/UniformUpperBound.lean)
 
    A written proof uses three long returns joined by two-step connections to obtain
    $0\le r_c(n)-g(n)=O(n^{-6})$. The returns give two irrationally related translations
    on a bounded segment, with a sixth-order margin in every disk test. Thus for
    $\theta=2\pi/n$, $r_c(n)=1+\theta^2-7\theta^4/12+O(\theta^6)$. Formalize the long
    return construction in Lean.
-   [Written proof](long-lens-returns.md)
+   [Written proof](../critical-radius/long-lens-returns.md)
 
 7. **Strict orbits and splitting at the critical radius.** A strict orbit uses only
    turns at points strictly inside their disks. Lean proves that an infinite equal-order,
@@ -322,8 +322,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    circles. In particular it has infinite strict orbits, including at the critical radius
    when the group there is infinite. The proof uses an inclusion-minimal compact set with
    infinite restricted orbits and a Baire category argument on that set.
-   [Restricted orbits](../TDCSG/CriticalRadius/RestrictedOrbit.lean) ·
-   [Boundary-free orbits](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
+   [Restricted orbits](../../TDCSG/CriticalRadius/RestrictedOrbit.lean) ·
+   [Boundary-free orbits](../../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
 
    A full orbit meeting the boundary is a union of strict orbits rooted at its finitely
    many boundary points.
@@ -333,9 +333,9 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    contact that the displacement moves to or beyond its disk boundary. The contact's
    full orbit contains two disjoint infinite strict orbits rooted on the boundary.
    Ruling out such a split at the critical radius would imply algebraicity.
-   [Strict orbit decomposition](../TDCSG/CriticalRadius/StrictOrbit.lean) ·
-   [Orbit transport](../TDCSG/CriticalRadius/OrbitTransport.lean) ·
-   [Directional split contacts](../TDCSG/CriticalRadius/StrictSplit.lean)
+   [Strict orbit decomposition](../../TDCSG/CriticalRadius/StrictOrbit.lean) ·
+   [Orbit transport](../../TDCSG/CriticalRadius/OrbitTransport.lean) ·
+   [Directional split contacts](../../TDCSG/CriticalRadius/StrictSplit.lean)
 
    At every critical radius with an infinite strict orbit, the directional contact has an
    infinite full orbit and either a strict split or a frame collision, where two distinct
@@ -343,8 +343,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    $n r_c(n)/2$ to be an algebraic integer and $r_c(n)^2$ to lie in the cyclotomic field.
    The fivefold critical radius is algebraic and has a strict split, so ruling out strict
    splits as a general route to algebraicity fails already at order five.
-   [Frame collision arithmetic](../TDCSG/CriticalRadius/FrameCollision.lean) ·
-   [Fivefold split](../TDCSG/CriticalRadius/SplitExamples.lean)
+   [Frame collision arithmetic](../../TDCSG/CriticalRadius/FrameCollision.lean) ·
+   [Fivefold split](../../TDCSG/CriticalRadius/SplitExamples.lean)
 
    Pulling the disk centers back through the limiting frames gives offsets on the circle of
    radius $r_c(n)$ about zero. If the radius is transcendental, the directional result says
@@ -352,8 +352,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    offsets have a transcendental chord length. To prove the radius algebraic, it suffices
    to show that all such chord lengths for one infinite strict-orbit seed are algebraic.
    Establishing this for the remaining orders would prove universal algebraicity.
-   [Chord criterion](../TDCSG/CriticalRadius/SplitContacts.lean) ·
-   [Algebraicity statement](../TDCSG/CriticalRadius/AlgebraicityStatement.lean)
+   [Chord criterion](../../TDCSG/CriticalRadius/SplitContacts.lean) ·
+   [Algebraicity statement](../../TDCSG/CriticalRadius/AlgebraicityStatement.lean)
 
    For $n=7$, sine-coefficient corrections of size at most four place each of several complete
    finite physical components in one component of the first three-length interval walk
@@ -364,7 +364,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    the transverse coordinate or additional state could give a lower bound when applied
    in two rotated coordinates. The cutoff would have to be below the candidate because
    an infinite orbit already occurs below it.
-   [Close-pair proof](seven-close-pair.md) · [Projected correction tests](seven-candidate.md#projected-corrections-below-the-candidate-radius)
+   [Close-pair proof](../order-seven/seven-close-pair.md) · [Projected correction tests](../order-seven/seven-candidate.md#projected-corrections-below-the-candidate-radius)
 
 8. **Coset covers of critical switch walks.** A finite coset cover of an infinite-range
    switch walk at the critical radius gives a monic quadratic for its squared radius
@@ -378,8 +378,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    at the unresolved orders be constructed with either type of cover? For a lifted lattice
    walk confined to a bounded tube around an irrational line, seek the coordinate maps
    in the smallest subspace spanned by rational vectors that contains the line.
-   [Coset threshold and order-seven consequences](coset-threshold.md) ·
-   [Bounded transverse offsets](strip-persistence.md#bounded-transverse-offsets)
+   [Coset threshold and order-seven consequences](../critical-radius/coset-threshold.md) ·
+   [Bounded transverse offsets](../critical-radius/strip-persistence.md#bounded-transverse-offsets)
 
    **The small difference threshold.** Uniformly bounded height steps and
    $|T-T|\le C|\pi(T)|$ for arbitrary prefix lengths are equivalent to a bounded
@@ -387,8 +387,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    existence of an injective walk with a finite planar proper-height cover. The
    remaining question is whether any of these conditions holds at $r_c(n)$ for
    the unresolved orders.
-   [Small difference threshold and proofs](small-differences.md) ·
-   [Transverse compression](transverse-compression.md)
+   [Small difference threshold and proofs](../critical-radius/small-differences.md) ·
+   [Transverse compression](../critical-radius/transverse-compression.md)
 
    **Displacements along critical walks.** For an injective critical switch walk,
    let $D_j(m)=\{a_{i+j}-a_i:0\le i\le m-j\}$ be its displacements along
@@ -406,8 +406,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    finite prefixes, ask whether a fixed positive proportion of lengths $j\le m$
    with bounded $|D_j(m)|$ suffices to construct a limit walk with the same
    property.
-   [Lean prefix criterion](../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
-   [Lag displacement criterion and proof](lag-walks.md)
+   [Lean prefix criterion](../../TDCSG/CriticalRadius/SmallDifferenceThreshold.lean) ·
+   [Lag displacement criterion and proof](../critical-radius/lag-walks.md)
 
    **Endpoint membership at quartic orders.** The finite lists of return words
    at orders $5,8,10,12$ give infinitely many chord parameters at the exact
@@ -416,8 +416,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    height, so the finite-family cover theorem gives a walk covered by finitely
    many cosets of a single nondense subgroup. Both prefix thresholds are
    attained at these four orders.
-   [Quartic cover construction](coset-threshold.md#attainment-at-quartic-orders) ·
-   [Lean endpoint theorems](../TDCSG/CriticalRadius/QuarticReturns.lean)
+   [Quartic cover construction](../critical-radius/coset-threshold.md#attainment-at-quartic-orders) ·
+   [Lean endpoint theorems](../../TDCSG/CriticalRadius/QuarticReturns.lean)
 
    **Intervals of infinite-orbit seeds at a fixed radius.** At any matching
    order and radius, an algebraic slice walk gives an open segment of seeds
@@ -426,8 +426,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    radius, such walks are known for the four quartic orders. For order seven,
    excluding such segments at $r_c(7)$ would exclude algebraic slice walks
    there.
-   [Chord equivalence and segment theorem](../TDCSG/CriticalRadius/SliceChord.lean) ·
-   [Interval-slice proof and order classification](interval-slices.md)
+   [Chord equivalence and segment theorem](../../TDCSG/CriticalRadius/SliceChord.lean) ·
+   [Interval-slice proof and order classification](../critical-radius/interval-slices.md)
 
    With arbitrary real shifts, the fixed-window bound $M$ on finite component
    sizes also gives an open interval of roots in infinite components. An
@@ -435,7 +435,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    than $M$ vertices from its tail lies strictly inside the windows and
    survives all sufficiently small translations. The bounded-return theorem
    strengthens this conclusion for the switch graph's algebraic shifts.
-   [Uniform bound on finite components](../TDCSG/CriticalRadius/IntervalAnchors.lean)
+   [Uniform bound on finite components](../../TDCSG/CriticalRadius/IntervalAnchors.lean)
 
    A question about cycles in these graphs is whether a cycle with zero signed
    traversal count for each edge type decomposes into cycles already present
@@ -455,7 +455,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    covering the entire starting range for each length shorter than the width.
    Whether restricted first-return domains supply those chains at unresolved
    orders remains open.
-   [Critical widths and covered interval walks](interval-walks.md)
+   [Critical widths and covered interval walks](../critical-radius/interval-walks.md)
 
 9. **Renormalization by the axes of two reflections.** Let $n\ge5$, $t=\tan(\pi/n)$
    and $\zeta=\exp(2\pi i/n)$. In the physical coordinate $p=2z-1$ the axes of
@@ -479,8 +479,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    The latter equality follows from the sum of the seventh roots of unity.
    This algebraic identity gives the scale $e$ in the four-word certificate.
    Admissibility of the induced words remains open.
-   [Three-reflection reduction](../TDCSG/CriticalRadius/ThreeReflections.lean) ·
-   [Four-word certificate](seven-upper.md)
+   [Three-reflection reduction](../../TDCSG/CriticalRadius/ThreeReflections.lean) ·
+   [Four-word certificate](../order-seven/seven-upper.md)
 
 10. **Homothetic covers from substitution blocks.** Suppose a labelled infinite walk
     reproduces itself by expanding each occurrence of a label $k$ into a fixed block
@@ -497,8 +497,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     expanded paths give one compatible labelled infinite switch walk whose block
     positions satisfy the required rule. Applying the critical-radius theorem
     would additionally require a walk at the critical radius.
-    [Four-word certificate](seven-upper.md#domains-and-induction) ·
-    [Homothetic cover criterion](homothetic-walk.md)
+    [Four-word certificate](../order-seven/seven-upper.md#domains-and-induction) ·
+    [Homothetic cover criterion](../critical-radius/homothetic-walk.md)
 
 11. **Collinear sequences inside homothetic covers.** In a finite homothetic cover
     of an infinite set, start with an infinite member and follow incoming maps
@@ -511,8 +511,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     many of the points. Subtract one of them to obtain an infinite bounded
     intersection of its subgroup with a line through zero, which the dense
     subgroup theorem excludes. Explore this compatibility obstruction in Lean.
-    [Dense subgroup theorem](../TDCSG/CriticalRadius/DenseHeight.lean) ·
-    [Homothetic cover criterion](homothetic-walk.md)
+    [Dense subgroup theorem](../../TDCSG/CriticalRadius/DenseHeight.lean) ·
+    [Homothetic cover criterion](../critical-radius/homothetic-walk.md)
 
 12. **Folded potentials and average signed switches.** For matching orders, a
     single bounded folded potential for the weights of any fixed rational linear
@@ -520,7 +520,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     weight also gives this equivalence. At the order-seven candidate an injective walk
     violates signed switch balance, so a sufficiently small positive error tolerance
     excludes bounded unit-weight potentials there.
-    [Folded potentials](folded-potentials.md) · [Supercritical coset cover](coset-threshold.md)
+    [Folded potentials](../critical-radius/folded-potentials.md) · [Supercritical coset cover](../critical-radius/coset-threshold.md)
 
     - **Smoothing on a smaller disk.** If a bounded measurable exact potential
       exists at a radius $s>r$, extend it by zero and convolve with an even smooth
@@ -533,7 +533,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
       measurability, try expressing the centered value as a maximum of signed
       weight sums over admissible words of bounded length. Each word has a
       closed disk-test domain.
-      [Centering proof](../TDCSG/CriticalRadius/CenteredPotential.lean)
+      [Centering proof](../../TDCSG/CriticalRadius/CenteredPotential.lean)
 
 13. **Reduced graph on the order-seven contact neighborhoods.** Take two
     neighborhoods exchanged by $B$ and identify their copies by $B$. For instance,
@@ -553,8 +553,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     boundaries. At the candidate the strict upper bound rules out simultaneous
     satisfaction of the descent hypotheses. Exact misses from the infinite contact
     component give tests for the first enlargements.
-    [Infinite contact obstructions](seven-induction.md#exact-obstructions-on-the-infinite-contact-component) ·
-    [Cutoff covers](seven-induction.md#finite-covers-for-the-cutoff)
+    [Infinite contact obstructions](../order-seven/seven-induction.md#exact-obstructions-on-the-infinite-contact-component) ·
+    [Cutoff covers](../order-seven/seven-induction.md#finite-covers-for-the-cutoff)
 
 14. **First returns with radius weights at high orders.** Fix a gate independently
     of the radius and enumerate a finite collection of reversible first-return
@@ -576,8 +576,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
     The current close-pair theorem uses matching rotation orders. For each order
     $n$, check that the exponent of the relative rotation is coprime to $n$.
     Unequal orders require a separate argument.
-    [Lean close-pair criterion](../TDCSG/CriticalRadius/LocalCopy.lean) ·
-    [Order-seven application](seven-close-pair.md)
+    [Lean close-pair criterion](../../TDCSG/CriticalRadius/LocalCopy.lean) ·
+    [Order-seven application](../order-seven/seven-close-pair.md)
 
 ## Ideas about dense coset walks and critical contacts
 
@@ -591,24 +591,24 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    gives a perfect set of limiting evaluations, but a perfect set can have zero area.
 
    **At the threshold itself.** The
-   [lines and tubes theorem](../TDCSG/Family/FrameReturnTube.lean)
+   [lines and tubes theorem](../../TDCSG/Family/FrameReturnTube.lean)
    gives a finite line cover when independent small shifts fail at an
    infinite seed. Independent small shifts at all larger radii give
    closed balls in the larger **full** orbit closures. The
-   [strict closure theorem](strict-thickening.md) identifies a common
+   [strict closure theorem](../critical-radius/strict-thickening.md) identifies a common
    **strict** orbit closure throughout the open neighbourhood of a
    minimal strict set $K$ without a finite line cover. Its radius is the
    increase in disk radius. When finitely many lines cover $K$, the
    set itself is a finite union of segments. Which properties of the
    open classes persist at the critical radius in the case without a
    finite line cover? In the segment case, can one force a point
-   satisfying the [odd-degree criterion](strict-thickening.md#algebraicity-in-the-segment-case)?
-   [Orbit closures](../TDCSG/CriticalRadius/RayOrbitClosure.lean) ·
-   [Separation theorem](../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
-   [Regularity scale, §8](proofs/regularity-scale.md)
+   satisfying the [odd-degree criterion](../critical-radius/strict-thickening.md#algebraicity-in-the-segment-case)?
+   [Orbit closures](../../TDCSG/CriticalRadius/RayOrbitClosure.lean) ·
+   [Separation theorem](../../TDCSG/CriticalRadius/InvariantSeparation.lean) ·
+   [Regularity scale, §8](../proofs/regularity-scale.md)
 
    **Crossings in a finite union of segments.** The
-   [crossing and contact theorems](segment-crossings.md) in Lean show
+   [crossing and contact theorems](../critical-radius/segment-crossings.md) in Lean show
    that a minimal strict set $K$ covered by finitely many lines at a
    transcendental critical radius $R$ has at most two arms at each point.
    All bends have the same unoriented angle. A bend forces a pair of
@@ -617,7 +617,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
 
    **The angle between the arms and the distance between contacts.**
    This argument is unformalized. Fix a seed $p$ as in the
-   [crossing theorem](segment-crossings.md#limiting-frames-and-the-critical-radius),
+   [crossing theorem](../critical-radius/segment-crossings.md#limiting-frames-and-the-critical-radius),
    with unit direction $V$ for its short shifts. At a bend $z$ take
    frame directions $A=\alpha V$, $B=\beta V$ parallel to the arms and
    algebraic contact centres $c,d$, each entered by just one arm.
@@ -644,7 +644,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    short shifts lie along a unit vector $V$ and whose full orbit
    is dense in $K$. Suppose a normalized width support in the class of
    $-\operatorname{Im}(p/V)$ has at least three heights. Lean gives
-   [no overlaps and at most one algebraic contact at each point](segment-crossings.md#three-or-more-supported-heights).
+   [no overlaps and at most one algebraic contact at each point](../critical-radius/segment-crossings.md#three-or-more-supported-heights).
    Thus the segments have no bends. Merge collinear segments that meet.
    No isolated point can occur. A dense infinite strict orbit would
    have to visit it and then consist entirely of isolated points by
@@ -657,11 +657,11 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    segment cannot be tangent to the circle. Its direction is parallel
    to $\alpha V$ for a limiting multiplier $\alpha$, so tangency would
    give $z=c\pm iR\alpha V$, contradicting the
-   [affine criterion](strict-thickening.md#algebraicity-in-the-segment-case).
+   [affine criterion](../critical-radius/strict-thickening.md#algebraicity-in-the-segment-case).
    One side therefore enters the disk. At an endpoint, strict rotations
    and their local inverses preserve the property of being an endpoint.
    There are only finitely many endpoints, so the strict orbit is finite.
-   The [nearby contact theorem](../TDCSG/Family/StrictInterior.lean)
+   The [nearby contact theorem](../../TDCSG/Family/StrictInterior.lean)
    places the adjacent segment in the unique closed contact disk near
    the endpoint. Strict convexity puts its short open part inside.
 
@@ -675,12 +675,12 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    restrictions would this impose on the collection of segments?
 
    **Polynomial zero sets on minimal strict sets.** Try to extend the
-   [polynomial patch theorem](../TDCSG/CriticalRadius/PolynomialPatch.lean)
+   [polynomial patch theorem](../../TDCSG/CriticalRadius/PolynomialPatch.lean)
    from minimal compact restrictions to minimal strict sets. The
    following argument for strict sets remains to be formalized.
 
    First suppose a nonempty relatively open patch of $K$ lies on
-   finitely many lines. By the [uniform visit bound](../TDCSG/CriticalRadius/MinimalAvoidance.lean),
+   finitely many lines. By the [uniform visit bound](../../TDCSG/CriticalRadius/MinimalAvoidance.lean),
    every point of a dense infinite strict orbit can reach the patch
    by a strict word of bounded length. Pull back the lines by the
    finitely many possible affine maps. Their union is closed and covers
@@ -715,7 +715,7 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    radius $1.7$. Can the five-translate lower bound be extended to larger
    radii? Can five translates cover an infinite-range switch walk at the
    certified upper bound $1.623576492$?
-   [Exact traces and coset bounds](seven-two-cosets.md)
+   [Exact traces and coset bounds](../order-seven/seven-two-cosets.md)
 
    **Parallel line covers.** At order seven and radius at most $1.6236$,
    including the critical radius, an infinite-range switch walk visits at
@@ -729,8 +729,8 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    the seven indicators used by the four-coset certificate. For a finite
    cover by arbitrary lines, a tail of an injective subwalk uses parallel
    lines from the cover, so the cover contains five distinct parallel lines.
-   [Five-line bound](../TDCSG/CriticalRadius/SevenLines.lean) ·
-   [Indicator construction](../TDCSG/CriticalRadius/SevenCosetIndicators.lean)
+   [Five-line bound](../../TDCSG/CriticalRadius/SevenLines.lean) ·
+   [Indicator construction](../../TDCSG/CriticalRadius/SevenCosetIndicators.lean)
 
 3. **Critical contacts beyond strip persistence.** A dense coset walk
    at the critical radius yields finitely many reachable contacts that
@@ -738,9 +738,9 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    has the same conclusion under an interior condition on recurrent
    position sets. Which recurrent families at unresolved orders meet
    this condition?
-   [Lean strip isolation](../TDCSG/Family/StripIsolation.lean) ·
-   [Critical dense coset walks](../TDCSG/Family/DenseIsolation.lean) ·
-   [Written switch-tree argument](critical-tree-words.md)
+   [Lean strip isolation](../../TDCSG/Family/StripIsolation.lean) ·
+   [Critical dense coset walks](../../TDCSG/Family/DenseIsolation.lean) ·
+   [Written switch-tree argument](../critical-radius/critical-tree-words.md)
 
 4. **Long runs of one outer sign near the large-order threshold.** At
    $r\le|2-q|+C\theta^6$, every infinite injective folded ray has runs of
@@ -751,16 +751,16 @@ Depends on: [`certificates.md`](certificates.md) §7, [`relative-certificates.md
    with a proper integer height. Can the local equations at the ends of
    the long runs constrain the critical radius, or yield return words
    that certify its algebraicity? Can the run length and cover bounds be
-   made sharp? [Long direction runs](long-direction-runs.md) ·
-   [Folded coordinates](angular-localization.md) ·
-   [Positive returns](positive-returns.md)
+   made sharp? [Long direction runs](../critical-radius/long-direction-runs.md) ·
+   [Folded coordinates](../critical-radius/angular-localization.md) ·
+   [Positive returns](../critical-radius/positive-returns.md)
 
 5. **Allow fixed radii alongside moving disks.** Lean proves
-   [stability of finite disk patterns](../TDCSG/CriticalRadius/DiskStability.lean)
+   [stability of finite disk patterns](../../TDCSG/CriticalRadius/DiskStability.lean)
    for a common radius near a transcendental value. This gives
-   [full invariance and density above the critical radius](strict-regions.md#extending-above-the-critical-radius)
-   and a [uniform exterior bound](../TDCSG/CriticalRadius/MovingNeighborhood.lean)
-   on both sides. The [mixed-radius argument](strict-regions.md#fixed-and-moving-tests)
+   [full invariance and density above the critical radius](../critical-radius/strict-regions.md#extending-above-the-critical-radius)
+   and a [uniform exterior bound](../../TDCSG/CriticalRadius/MovingNeighborhood.lean)
+   on both sides. The [mixed-radius argument](../critical-radius/strict-regions.md#fixed-and-moving-tests)
    also allows disks with fixed algebraic radii and equality tests at
    algebraic points. Formalizing this extension would allow a fixed
    target disk or a fixed observation region in the same pattern theorem.

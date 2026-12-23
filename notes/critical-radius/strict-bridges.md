@@ -6,7 +6,7 @@ Fix a matching order $n$ admitting an infinite group, put $R=r_c(n)$
 and let $q=\exp(-2\pi i/n)$. Write $J_n$ for the positive radii with
 a finitely isolated seed of infinite orbit. Each member of $J_n$ is
 algebraic.
-[Attainment](../TDCSG/CriticalRadius/Attainment.lean) ·
+[Attainment](../../TDCSG/CriticalRadius/Attainment.lean) ·
 [Isolation radii](isolation-radii.md)
 
 A state is $(z,c)$ with $c\in\{-1,1\}$. The closed switch graph at
@@ -22,8 +22,8 @@ the turns about $c'$ connects the evaluations. This works with strict
 moves on a strict edge. A strict physical orbit consists of all points
 reachable by finite paths of turns in open disks at $R$, equivalently
 the union of the physical orbits at smaller radii.
-[Switch walks](../TDCSG/CriticalRadius/SwitchWalk.lean) ·
-[Strict orbits](../TDCSG/CriticalRadius/StrictOrbit.lean)
+[Switch walks](../../TDCSG/CriticalRadius/SwitchWalk.lean) ·
+[Strict orbits](../../TDCSG/CriticalRadius/StrictOrbit.lean)
 
 ## Result
 
@@ -53,7 +53,7 @@ At prime $n$ this forces $z_0\in2\mathbb Z[q]$ and $R/2$ integral.
 
 Thus at a critical radius outside $J_n$ both tails give distinct
 infinite strict physical orbits in one full orbit, in every prescribed
-ray's family of limits. The [directional split theorem in Lean](../TDCSG/CriticalRadius/StrictSplit.lean)
+ray's family of limits. The [directional split theorem in Lean](../../TDCSG/CriticalRadius/StrictSplit.lean)
 gives limiting contacts with either a split or a collision of affine
 frames in the orbit of a given seed. Here the contact is on a two-sided
 limit of the chosen path, with the split witnessed by its two tails
@@ -61,7 +61,7 @@ unless the isolation conclusion holds.
 
 ### Scope of the Lean results
 
-[The directional bridge theorem](../TDCSG/CriticalRadius/SwitchBridge.lean)
+[The directional bridge theorem](../../TDCSG/CriticalRadius/SwitchBridge.lean)
 proves (1) and separation of the two tails in the strict switch graph
 for every critical ray. Lean records the position $z$ as $p-b$, where
 $p$ is the phase and $b$ the pulled-back centre. Each forward tail of
@@ -69,7 +69,7 @@ the bridge is a limit of arbitrarily late shifts. In the closed graph
 removing both labels at each boundary centre of the root component
 separates the same tails. This set of centres is finite. For
 transcendental $R$ it has at most two elements, and Lean proves
-[disjointness of the strict physical orbits](../TDCSG/CriticalRadius/BridgeOrbit.lean)
+[disjointness of the strict physical orbits](../../TDCSG/CriticalRadius/BridgeOrbit.lean)
 of sufficiently distant opposite states. For a recurrent ray both
 tails have its full [labelled closure](recurrent-rays.md).
 
@@ -87,8 +87,8 @@ positive barycentric weights.
 When the ray visits finitely many parallel lines, the split-contact set
 is finite, and an antipodal pair or a set of at most two split offsets
 forces $R$ to be algebraic.
-[Compact ray split contacts](../TDCSG/CriticalRadius/RaySplit.lean) ·
-[Split triangles](../TDCSG/CriticalRadius/SplitTriangle.lean)
+[Compact ray split contacts](../../TDCSG/CriticalRadius/RaySplit.lean) ·
+[Split triangles](../../TDCSG/CriticalRadius/SplitTriangle.lean)
 
 ## Why a maximizing cut works
 
@@ -97,7 +97,7 @@ finite orbit, and an evaluation has at most two preimages. At $R$ an
 injective ray exists by the switch walk theorem. In any one component
 all positions differ from a fixed position by elements of
 $2\mathbb Z[q]$. Its circle of radius $R$ therefore contains only
-finitely many positions, by [finite intersection with a sphere](../TDCSG/CriticalRadius/OrbitSphere.lean)
+finitely many positions, by [finite intersection with a sphere](../../TDCSG/CriticalRadius/OrbitSphere.lean)
 after a translation. There are only two layers, so an injective walk
 visits the boundary at finitely many indices. This applies to both
 one-sided and two-sided walks.
@@ -161,14 +161,14 @@ tail has sign $+1$ and the positive tail sign $-1$. Each tail is strict
 and they cannot be joined by a strict path. This proves the bridge
 claim without a uniform bound on the numbers of boundary visits.
 
-The [formal cut](../TDCSG/CriticalRadius/RaySplit.lean) tests activity
+The [formal cut](../../TDCSG/CriticalRadius/RaySplit.lean) tests activity
 and membership of the evaluation in the initial physical orbit. Both
 tests hold throughout the translated prefix. A switch between active
 states preserves membership in that orbit. The
-[window argument](../TDCSG/CriticalRadius/CutWindow.lean) uses the
+[window argument](../../TDCSG/CriticalRadius/CutWindow.lean) uses the
 counts underlying (2) to find a pair of fixed indices beyond
 any prescribed central block where opposite signs recur together.
-The [strict path argument](../TDCSG/CriticalRadius/CutPath.lean)
+The [strict path argument](../../TDCSG/CriticalRadius/CutPath.lean)
 rules out a connection for each such pair, which suffices because
 each tail is connected.
 
@@ -212,8 +212,8 @@ turns give a displacement of $u$ again after each switch. Thus the tests
 imply $|\lambda^\ell z_0+u|\le R$ for every $\ell$. Summing the squared
 inequalities and using $\sum_{\ell<h}\lambda^\ell=0$ gives
 $h|u|^2\le0$. The root evaluation has infinite orbit, so $R\in J_n$.
-[Prefix tests](../TDCSG/Family/WordIsolation.lean) ·
-[Contact criterion](../TDCSG/Family/IsolationContacts.lean)
+[Prefix tests](../../TDCSG/Family/WordIsolation.lean) ·
+[Contact criterion](../../TDCSG/Family/IsolationContacts.lean)
 
 A path between two states on the same layer has even length. The
 coefficients of its successive signed doubles of powers of $q$ alternate
@@ -227,7 +227,7 @@ $(hR/2)^2$ and $hR/2$ are algebraic integers, as is $nR/2$ since
 $h$ divides $n$. If $\lambda$ is a primitive $n$th root, then $q$ is
 a power of $\lambda$ and $1-\lambda$ divides $1-q$. Cancelling gives
 $z_0\in2\mathbb Z[q]$. This applies to every nonidentity power at prime
-order. [Related frame arithmetic](../TDCSG/CriticalRadius/FrameCollision.lean)
+order. [Related frame arithmetic](../../TDCSG/CriticalRadius/FrameCollision.lean)
 
 ## Consequences for a family of walks
 
@@ -271,10 +271,10 @@ family. At transcendental $R$ at least one distance between the chosen
 contacts is transcendental. Two antipodes give distance $2R$, and for
 three distinct contacts the three side lengths determine $R$ by the
 circumradius formula.
-[Algebraic distances and radii](../TDCSG/CriticalRadius/AlgebraicContacts.lean)
+[Algebraic distances and radii](../../TDCSG/CriticalRadius/AlgebraicContacts.lean)
 
 The argument does not put the selected contacts in the same component.
 Density of both tails of a minimal walk gives approximation, which does
 not establish a finite path between exact contacts. Also, a physical
 split alone is compatible with algebraicity, as the
-[fivefold example](../TDCSG/CriticalRadius/SplitExamples.lean) shows.
+[fivefold example](../../TDCSG/CriticalRadius/SplitExamples.lean) shows.

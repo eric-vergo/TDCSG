@@ -12,7 +12,7 @@ $$
 If $E\le V+1$, the critical radius is algebraic. If $E\le V+2$ and the
 radius is transcendental, then $E=V+2$ and the centres with each given
 label lie on a single line, with a common direction for all labels.
-[Lean statements and proofs](../TDCSG/CriticalRadius/SparseLabels.lean)
+[Lean statements and proofs](../../TDCSG/CriticalRadius/SparseLabels.lean)
 
 ## Counting generators
 
@@ -28,7 +28,7 @@ $V-1$ distinct transitions with zero discrepancy. Summing discrepancies
 along a prefix gives $a_i-b_{\ell_i}$, so all centres lie in $V$ cosets
 of a subgroup with at most $E+1-V$ generators. This argument works for
 finite prefixes as well.
-[Lean generator count](../TDCSG/ForMathlib/LabelDisplacements.lean)
+[Lean generator count](../../TDCSG/ForMathlib/LabelDisplacements.lean)
 
 Any two generators lie in a subgroup with an integer height such that
 bounding both the absolute height and the norm leaves only finitely
@@ -38,12 +38,12 @@ multiple of the third belongs to that lattice, dividing the lattice basis
 by the multiplier accommodates all three. Otherwise the coefficient of
 the third generator gives the height. For two collinear generators, adjoin
 a perpendicular vector to apply the three-vector argument.
-[Lean height construction](../TDCSG/CriticalRadius/SmallGenerators.lean)
+[Lean height construction](../../TDCSG/CriticalRadius/SmallGenerators.lean)
 
-The [finite coset cover theorem](../TDCSG/CriticalRadius/LineWalk.lean)
+The [finite coset cover theorem](../../TDCSG/CriticalRadius/LineWalk.lean)
 then gives algebraicity. In the remaining case all discrepancies are
 parallel, so the cosets lie on parallel lines. The finite prefix argument
-also combines with [local escape](../TDCSG/CriticalRadius/LocalEscape.lean).
+also combines with [local escape](../../TDCSG/CriticalRadius/LocalEscape.lean).
 At a transcendental critical radius, for any fixed finite alphabet there
 is a single window length such that every labelling of every window of
 that length on every injective critical ray has $E\ge V+2$.

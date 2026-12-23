@@ -78,7 +78,7 @@ tables can produce it. A difference in law at 16 cannot give perfect
 identification. The minimum for perfect identification remains
 undetermined here.
 
-The [tensor research questions](../research-agents.md) correctly
+The [tensor research questions](../planning/research-agents.md) correctly
 separate weight recovery from table identification. A useful next
 test for exact mixed queries is whether the same-cell term in a
 response indicator can be collapsed while preserving free replica
@@ -93,6 +93,6 @@ for source in TDCSG/Physics/AnonymousGraph*.lean TDCSG/Physics/FixedEdge*.lean
 do
   lake env lean "$source" || exit 1
 done
-lake env lean scripts/AnonymousGraph.lean
-lake env lean scripts/FixedEdge.lean
+lake env lean scripts/physics/AnonymousGraph.lean
+lake env lean scripts/physics/FixedEdge.lean
 ```

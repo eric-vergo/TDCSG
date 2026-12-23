@@ -102,7 +102,7 @@ the five singletons and precisely three pairs.
 
 Losing $\{0,1\}$ gives identical outcome probabilities but leaks a
 coherence. At $\{1,2\}$ the outcome 00 has probability $1/2$ versus
-zero. The [downstream checks](../../scripts/PatternCapacity.lean)
+zero. The [downstream checks](../../scripts/tiling/PatternCapacity.lean)
 also show that the four-site columns agree on every word with the
 [earlier code](factor-leak.md) after permuting the taps by
 $[3,1,2,0]$. At two sites the normalized even and odd parity sums

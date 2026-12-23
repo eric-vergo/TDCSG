@@ -210,8 +210,8 @@ Proposition 6 is correct as stated, including limsup ≥ r_c(n), for n = 5 and n
   and n = 5 with k = 1 (Re) and k = 1, 2, 3 (Im) were rerun, with the authors' program.
 - The permutation tests and leave-one-out errors were read in the output file, not recomputed.
 - Exact arithmetic was not used. Points within rounding of the circle could be misjudged.
-- The orbit-size factors and the constant u taken from `engine.md` and `rank-conjecture.md`; the proved
-  interval for r_c(7); the proof of O(n⁻⁶) in `long-lens-returns.md`.
+- The orbit-size factors and the constant u taken from `engine.md` and `../computations/rank-conjecture.md`; the proved
+  interval for r_c(7); the proof of O(n⁻⁶) in `../critical-radius/long-lens-returns.md`.
 - The cited papers in Section 6 were not opened, nor was the claim that no earlier treatment exists.
 - For n = 12, 20, …, 100 only random seeds were used to look for clusters below r₁(n). There was no
   systematic search.
@@ -232,7 +232,7 @@ claim slightly more than the data for n = 31 (R2).
 
 ## New findings
 
-**R1. "An orbit has n|C| − |edges of C| points". Wrong in general.** Location: `large-n-table.md`, "Random
+**R1. "An orbit has n|C| − |edges of C| points". Wrong in general.** Location: `../computations/large-n-table.md`, "Random
 starting points"; `percolation.md`, Section 3, "Exact runs"; the header of `cluster.cpp`.
 *Counterexample* (exact arithmetic, both sides counted directly): n = 5, r = 2.05,
 x = 2 − ζ + 2ζ². The cluster has 20 vertices, 20 edges and no loop. The formula gives 80; the orbit of
@@ -263,10 +263,10 @@ which would be 0, or reverses an edge {x, −x}, whose sum is 0 and not a root o
 
 *Repair.* State the hypothesis, or have `cluster.cpp` test it.
 
-**R2. The n = 31 entry (minor).** `large-n-table.md`, "Answer", says the computations support the table "to
+**R2. The n = 31 entry (minor).** `../computations/large-n-table.md`, "Answer", says the computations support the table "to
 its printed precision". The same note says, correctly, that for n = 31 all five points are finite at the
 upper end of the rounding interval and that support is to 10⁻⁶ only. The README sentence "at the table
-radii random starting points have orbits that reach every cap used" and the one in `ideas.md` have the
+radii random starting points have orbits that reach every cap used" and the one in `../planning/ideas.md` have the
 same defect, and do not say that ten orders were searched this way (27, 29, 31, 33, 35, 40, 41, 53, 80,
 81). Suggested: "to about 10⁻⁶, for the ten orders tested".
 
@@ -324,8 +324,8 @@ r = 1.03551247), with the same depths and margins. (iii) The exact engine at n =
 r = 1.0355125.
 
 **3. The four orders and the matching notes.** The table for n = 27, 29, 33, 53 agrees with the data file and
-with the reruns above. `overview.md`, `experiments.md` and `engine.md` say no more than "supported, not
-proved". For `README.md` and `ideas.md` see R2.
+with the reruns above. `overview.md`, `../computations/experiments.md` and `engine.md` say no more than "supported, not
+proved". For `README.md` and `../planning/ideas.md` see R2.
 
 **4. Regression.** `fit.py` reproduces `fit.txt` exactly, and the coefficients, t-values and ranges in the note
 agree with it. "Not separable from divisibility by 2, 3 and 4" is the right wording: given the flags the

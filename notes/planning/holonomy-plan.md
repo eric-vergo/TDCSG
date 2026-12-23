@@ -25,7 +25,7 @@ path or only after returning to its starting point.
    (the change of branch around a loop) comes from algebraic transport.
    Investigate descent through a cyclic quotient and separate equality of
    values from equality of germs.
-3. Extend the [tensor test](continuation-tensors.md) to phases, derive
+3. Extend the [tensor test](../continuation-tensors.md) to phases, derive
    the finite sample cut formula and check the fivefold perimeter tests.
    Pursue self-contained Lean proofs of the external spectral weight,
    the two-error bound and Gaussian cut theorems, including the full sum
@@ -41,33 +41,33 @@ model selection and concurrency limits.
 
 ## Mathematical status
 
-1. [Path continuation](proofs/holonomy-bridge.md) gives an isomorphism
+1. [Path continuation](../proofs/holonomy-bridge.md) gives an isomorphism
    between the two algebras of liftable germs. For the motions themselves,
    strict continuation along every eligible path is equivalent to fullness.
    The fivefold contact supplies a counterexample at the upper endpoint.
-   [Polynomial approximation](proofs/holonomy-polynomial.md) characterizes
+   [Polynomial approximation](../proofs/holonomy-polynomial.md) characterizes
    every lift with infinitely many precision conditions. [Scalar residues
-   and jets](proofs/holonomy-residue.md) characterize the same graph using
+   and jets](../proofs/holonomy-residue.md) characterize the same graph using
    finitely many algebraic charts, including for nonpolynomial functions.
-   [Residue review](proofs/referee-report-holonomy-residue.md).
-   The [word atlas](proofs/holonomy-word-atlas.md) uses one closed-disk
+   [Residue review](../proofs/referee-report-holonomy-residue.md).
+   The [word atlas](../proofs/holonomy-word-atlas.md) uses one closed-disk
    algebra for all paths and two fixed tenfold turns to change coordinates.
    One integer scales the path before the endpoint germs are chosen.
    Each lift admits all sufficiently small common patch radii.
    A loop of frames acts trivially on the plane even when the germ changes.
    Effective finite tests and bounds on word length remain open.
-   [Word atlas review](proofs/referee-report-atlas-oblique.md)
-2. [Holonomy](holonomy.md) gives the exact least exponent for finite
+   [Word atlas review](../proofs/referee-report-atlas-oblique.md)
+2. [Holonomy](../holonomy.md) gives the exact least exponent for finite
    affine returns, realizes every branch of a cyclic inverse by output
    rotation and treats observables on that disk.
    On the common domain of a loop family containing the constant loop
-   and closed under reversal and concatenation, [finite orbits](proofs/holonomy-finite.md)
+   and closed under reversal and concatenation, [finite orbits](../proofs/holonomy-finite.md)
    correspond exactly to integral dependence over the fixed germs.
    Each such finite orbit admits a separating jet depth. Determining a
    depth from a supplied relation with repeated factors remains open here.
    Gluing two inverse charts with their full domains remains a
    separate problem.
-3. The [tensor proofs](continuation-tensors.md) cover shared labels,
+3. The [tensor proofs](../continuation-tensors.md) cover shared labels,
    phases, abelian code ranks, planar Gaussian integration and the
    fivefold perimeter formulas. The two-error rank estimate gives
    a wire bound for two sites and for a common upper profile at many

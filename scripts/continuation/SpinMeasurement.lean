@@ -7,7 +7,7 @@ import TDCSG
 /-!
 # Comparing three observations of a cyclic law
 
-Run `lake env lean scripts/SpinMeasurement.lean` after `lake build TDCSG`.
+Run `lake env lean scripts/continuation/SpinMeasurement.lean` after `lake build TDCSG`.
 
 The signed interpolation uses positive-exponent modes. The pentagon Gram matrix
 uses the opposite sign. The calibrated interval test converts counterclockwise

@@ -4,7 +4,7 @@ Authors — Eric Vergo, OpenAI GPT-6.3 Astra, and OpenAI GPT-6.2 Sol
 
 This is a written proof outside Lean. Fix a matching order admitting
 an infinite group, write $q=\exp(-2\pi i/n)$, $2m=\varphi(n)$,
-$L=\mathbb Q(q)$ and $R=r_c(n)$. An [algebraic chord](../TDCSG/CriticalRadius/SliceOrders.lean)
+$L=\mathbb Q(q)$ and $R=r_c(n)$. An [algebraic chord](../../TDCSG/CriticalRadius/SliceOrders.lean)
 uses an algebraic seed and a nonzero algebraic direction. A finite
 list of words reaches infinitely many points by successive returns
 to that line. The construction below uses just two words.
@@ -30,7 +30,7 @@ to that line. The construction below uses just two words.
 In particular at orders **7, 9, 14 and 18**, either $R^2\in L$ or
 every $s>R$ has an algebraic chord. In the second alternative the
 chord radii have infimum $R$, by the infinite-orbit implication in
-[SliceOrders.lean](../TDCSG/CriticalRadius/SliceOrders.lean). In any
+[SliceOrders.lean](../../TDCSG/CriticalRadius/SliceOrders.lean). In any
 order, an infinite component whose folded closure meets its mirror
 image gives algebraic chords at every larger radius.
 
@@ -39,8 +39,8 @@ image gives algebraic chords at every larger radius.
 Use the [switch graph](strict-bridges.md). Its vertices $(z,c)$ have
 $|z|\le R$ and $c=\pm1$. A step adds $2cq^k$ to $z$ and negates $c$.
 The physical point is $c+z$. At least one infinite component exists
-by [attainment](../TDCSG/CriticalRadius/Attainment.lean) and
-[the switch criterion](../TDCSG/CriticalRadius/SwitchWalk.lean).
+by [attainment](../../TDCSG/CriticalRadius/Attainment.lean) and
+[the switch criterion](../../TDCSG/CriticalRadius/SwitchWalk.lean).
 Let $C$ be any infinite connected set of states. We can use the
 whole component, the vertices of a walk, or a connected subgraph.
 

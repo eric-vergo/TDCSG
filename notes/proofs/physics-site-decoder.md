@@ -52,7 +52,7 @@ arbitrary trace-class reference states is outside these statements.
 For context see [Knill and Laflamme, Theorems 3.2 and 3.5](https://arxiv.org/pdf/quant-ph/9604034#page=13)
 and the [infinite-dimensional example of Bény, Kempf and Kribs](https://arxiv.org/pdf/0811.0421#page=25).
 The orthogonal-slot requirement is specific to exclusive outcomes.
-The [flip control](../../scripts/SiteDecoder.lean) mixes identity and bit
+The [flip control](../../scripts/physics/SiteDecoder.lean) mixes identity and bit
 flip equally. Both branch probabilities are input-independent, yet a
 cross term precludes recovery.
 
@@ -90,7 +90,7 @@ with the deleted bit in the environment. `erase_channel` and
 
 For aligned area rows, `exists_read` measurably recovers the radius
 and offset from surviving internal occupation coordinates.
-[read_site](../../scripts/SiteDecoder.lean) recovers the multiplier at
+[read_site](../../scripts/physics/SiteDecoder.lean) recovers the multiplier at
 any physical input from those data outside a bounded crop.
 This is classical reconstruction. The diffuse quantum theorem assumes
 the receiver keeps the dephased area register. A spatial tensor

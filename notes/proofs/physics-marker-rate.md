@@ -16,7 +16,7 @@ $$
 $$
 Both bounds include zero route probabilities and $h=0,1$.
 With both routes present, `zero_iff` characterizes vanishing infimum
-by orthogonality. The [script](../../scripts/MarkerRate.lean) also checks
+by orthogonality. The [script](../../scripts/physics/MarkerRate.lean) also checks
 the [earlier bounds](referee-report-cost-flags.md#error-at-dimension-ten).
 
 ## Lower bound
@@ -69,7 +69,7 @@ measure the marker first.
 
 ## Next test for the fixed encoder
 
-`SignTest` and `FixedOptimum` in the [script](../../scripts/MarkerRate.lean)
+`SignTest` and `FixedOptimum` in the [script](../../scripts/physics/MarkerRate.lean)
 are staged propositions. `rotated_sign` checks the first on the complex
 pair. Write $H=p_0v_0v_0^*-p_1v_1v_1^*$ and
 $t=\sqrt{1-4p_0p_1h^2}$. For $t>0$ test the self-adjoint involution
@@ -94,5 +94,5 @@ and [Herzog and Bergou, Eq. 3, on binary discrimination](https://arxiv.org/pdf/q
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.MarkerRate
-lake env lean scripts/MarkerRate.lean
+lake env lean scripts/physics/MarkerRate.lean
 ~~~

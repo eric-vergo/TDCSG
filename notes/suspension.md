@@ -185,7 +185,7 @@ the split chord and the [algebraicity corollary](../TDCSG/Suspension/Split.lean)
 The [quartic split chords](../TDCSG/Family/SplitChordOrders.lean) were
 used to establish algebraicity. The proof of Theorem 1 uses explicit
 charts, so it also retains the chosen coordinates and words. A general
-[algebraic slice walk](interval-slices.md) only has to visit infinitely
+[algebraic slice walk](critical-radius/interval-slices.md) only has to visit infinitely
 many parameters. Realization requires a rule at every phase.
 
 **Strictness.** Above $r_c$ all selected words from the critical
@@ -213,7 +213,7 @@ Write $c=2\cos(2\pi/n)$ and $v=2(1-\exp(-2\pi i/n))$. At radius 29
 the words `Ab` and `ABaaaB` translate by $v$ and $-cv$ on the segment
 $t(1+c)v$, $0\le t<1$. The algebraic integer $c$ lies strictly between
 1 and 2, so the resulting rotation by $1/(1+c)$ is irrational.
-At seven the [close pair](seven-close-pair.md) allows two successive
+At seven the [close pair](order-seven/seven-close-pair.md) allows two successive
 scaled copies of the action, first to radius $1.62361$ and then to
 $1.623576492$. A finite list of words simulates each model word,
 with the choice depending on the point. The scale multiplies the
@@ -407,4 +407,4 @@ Three extensions would clarify the scope of the threshold. Can the
 order-seven chord reach the exact critical radius? Can one preserve a
 prescribed irrational direction for unbounded degree? Can one impose
 avoidance of the section at every proper nonempty word prefix? The
-[research directions](suspension-plan.md) give concrete tests for each.
+[research directions](planning/suspension-plan.md) give concrete tests for each.

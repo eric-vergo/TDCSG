@@ -18,7 +18,7 @@ It also proves that the three-site system has a spin phase of infinite
 order. The [six-site count](smoothing-square-extension.md) is proved
 in Lean. The other finite group sizes have written proofs. Independent
 finite calculations check the counts. The shortest lengths are
-[exact search results](../../scripts/SquareLift.lean). The capacity
+[exact search results](../../scripts/smoothing/SquareLift.lean). The capacity
 interpretation and the response to changing radius are written arguments.
 [Independent review](referee-report-square-lift.md)
 
@@ -142,7 +142,7 @@ fourth roots on five chosen sites, using the sixth to compensate.
 The kernel is precisely this $4^5$-element group. Only $1,-1$ occur
 as scalar phases. In Lean, [the two congruences](../../TDCSG/Smoothing/SquareExtensionBasic.lean)
 characterize all rows over any reached permutation. The [count](../../TDCSG/Smoothing/SquareExtensionAction.lean)
-gives 122,880 rows. The [replay](../../scripts/SquareExtension.lean)
+gives 122,880 rows. The [replay](../../scripts/smoothing/SquareExtension.lean)
 also transfers the count per permutation to the smooth phases.
 
 **Four sites.** Both cycles are even. Transitivity and a three-cycle
@@ -253,12 +253,12 @@ the actual intermediate sites drift.
 ## Reproduction
 
     lake build TDCSG.Smoothing.SquareLift
-    lake env lean scripts/FourierOrbit.lean
-    lake env lean --run scripts/SquareLift.lean --check
+    lake env lean scripts/smoothing/FourierOrbit.lean
+    lake env lean --run scripts/smoothing/SquareLift.lean --check
 
-The [Fourier experiment](../../scripts/FourierOrbit.lean) uses the
+The [Fourier experiment](../../scripts/smoothing/FourierOrbit.lean) uses the
 two positive generators and a separate pair of words with the same
-permutation. The [plate generator](../../scripts/SquareLift.lean) checks
+permutation. The [plate generator](../../scripts/smoothing/SquareLift.lean) checks
 concrete examples through the public import and rebuilds the finite
 groups from the charts. Omit `--check` to write the SVG. Only the
 drawing uses floating point.

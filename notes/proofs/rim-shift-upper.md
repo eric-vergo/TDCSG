@@ -51,4 +51,4 @@ substring, two nonempty calibrated families and the two exceptional ratios.
 They print the axiom dependencies of the principal results. The
 [matching lower bound](rim-centered.md) uses centered partial sums to
 locate the beginning of a damaged record.
-[Public checks](../../scripts/RimShiftUpper.lean)
+[Public checks](../../scripts/smoothing/RimShiftUpper.lean)

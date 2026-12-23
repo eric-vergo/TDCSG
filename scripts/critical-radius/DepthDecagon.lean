@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Exact interval checks for the fivefold depth decagon
 
-Run this script with `lake env lean scripts/DepthDecagon.lean`.
+Run this script with `lake env lean scripts/critical-radius/DepthDecagon.lean`.
 The root enclosures are proved over the reals. The four endpoint traces
 are checked by exact rational interval arithmetic.
 -/

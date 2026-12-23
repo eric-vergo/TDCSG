@@ -375,7 +375,7 @@ additional input to continuation.
   `Placement.both_iff`, `Placement.shift_iff`, `reading_eq`,
   `weight_gap`, `half_mem_laws`, `reading_gap` and `exists_reading`.
   The cotangent array is the starting definition here. The
-  [joint check](../../scripts/SpinMeasurement.lean) identifies it
+  [joint check](../../scripts/continuation/SpinMeasurement.lean) identifies it
   with the [signed interpolation](holonomy-spin-germ.md) at
   nonintegral real times, so its general normalization and positivity
   in §2 also follow from Lean results. The general optical model,
@@ -387,12 +387,12 @@ additional input to continuation.
   factorial obstruction, marked chord bounds and character consequences
   are written proofs.
 
-Run the targeted build and [finite experiment](../../scripts/MarkedMean.lean)
+Run the targeted build and [finite experiment](../../scripts/walls/MarkedMean.lean)
 from the repository root.
 
 ```sh
 lake build TDCSG.Walls.MarkedMean
-lake env lean --run scripts/MarkedMean.lean
+lake env lean --run scripts/walls/MarkedMean.lean
 ```
 
 The integer sweep checks the overlap formula, the chosen interval's

@@ -225,7 +225,7 @@ properties. The binomial count is unbounded by `majority_unbounded`.
 
 ## Checks
 
-The [script](../../scripts/RouteSpectrum.lean) tests a missing
+The [script](../../scripts/physics/RouteSpectrum.lean) tests a missing
 pentagon edge, the even hexagon, parallel affine tests, the two-square
 triangle and the physical nine-site certificates. Its separate
 executable check verifies all 10, 126 and 1,716 selected subsets
@@ -236,7 +236,7 @@ the construction. They do not exhaust shortest words at 17 or 25 sites.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.RouteSpectrum
-lake env lean scripts/RouteSpectrum.lean
+lake env lean scripts/physics/RouteSpectrum.lean
 ```
 
 The next test is to assemble the general placement and six-step

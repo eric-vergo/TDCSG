@@ -34,7 +34,7 @@ See `comparison_eq_zero`, `comparison_ne_zero`, `finite_ties` and
 In particular, one transcendental interior weight separates all rows
 up to global conjugation. The union of the exceptional sets is
 countable and has infinitely many points in every $(a,1)$.
-The [public checks](../../scripts/ExceptionalReading.lean) prove
+The [public checks](../../scripts/continuation/ExceptionalReading.lean) prove
 `transcendental_reading_iff` and `global_size` and verify a
 [fixed-level collision](holonomy-rational-row.md) at level 24.
 
@@ -75,10 +75,10 @@ and $\gcd(i,u)=1$ as truth values, and likewise for $v$.
 For $g_d(r)=r^d/(1-r^d)$, [inclusion-exclusion](../../TDCSG/Continuation/ExceptionalReadingExample.lean)
 gives $P_5-P_{77}=g_7+g_{11}-g_{77}-g_5$. The signs at $9/10$ and
 $19/20$ are negative and positive. For $P_{105}-P_{22}$ the signs
-at $0.88,0.90,0.97,0.98$ are $+,-,-,+$. The [checks](../../scripts/ExceptionalReading.lean)
+at $0.88,0.90,0.97,0.98$ are $+,-,-,+$. The [checks](../../scripts/continuation/ExceptionalReading.lean)
 use the identity $P_{pn}(r)=P_n(r)-P_n(r^p)$ for a prime $p$ coprime
 to $n$. These two sign changes give existence. The
-[independent coefficient proof](../../scripts/PrimeReadingsReview.lean)
+[independent coefficient proof](../../scripts/reviews/PrimeReadingsReview.lean)
 gives **exactly two** ties for $105$ versus $22$ in $(0,1)$,
 one in $(0.88,0.89)$ and one in $(0.97,0.98)$. After clearing the
 denominators and putting $r=1/(1+t)$, the coefficient sequence
@@ -112,7 +112,7 @@ two complete periodic readings.
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Continuation.ExceptionalReading TDCSG.Continuation
-lake env lean scripts/ExceptionalReading.lean
+lake env lean scripts/continuation/ExceptionalReading.lean
 ```
 
 The checks use only `propext`, `Classical.choice` and `Quot.sound`.

@@ -8,7 +8,7 @@ import TDCSG.CriticalRadius.ActiveTripleSeven
 /-!
 # Downstream checks and bridge replay
 
-Run `lake env lean --run scripts/ReturnGap.lean`.
+Run `lake env lean --run scripts/critical-radius/ReturnGap.lean`.
 -/
 
 open Complex Metric Set TDCSG TDCSG.CriticalRadius TDCSG.Supercritical

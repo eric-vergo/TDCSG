@@ -109,7 +109,7 @@ over its component. The total assigned value in each component is $1$.
 Uniform boundedness and finite degree mean that only finitely many label
 and offset pairs enter the transport. Changing variables by each offset
 preserves the integrals of the amounts sent and received.
-[Forest integral in Lean](../TDCSG/CriticalRadius/IntervalTransport.lean)
+[Forest integral in Lean](../../TDCSG/CriticalRadius/IntervalTransport.lean)
 
 For a type $e$, normalize its occurrence in a fundamental cycle to have
 source coordinate $0$. An earlier path joining its endpoints uses oriented
@@ -534,7 +534,7 @@ basis that are real-linearly independent and take the height to be
 the remaining integer coordinate. Its kernel is the rank-two lattice
 spanned by the independent pair, giving the same properness. In these
 cases the existing finite coset cover theorem gives algebraicity.
-[Finite coset cover theorem](../TDCSG/CriticalRadius/LineWalk.lean)
+[Finite coset cover theorem](../../TDCSG/CriticalRadius/LineWalk.lean)
 
 If $J$ is collinear and nonzero, choose an algebraic unit direction $U$
 along its line. For label $i$ take $h_i=\operatorname{Im}(z_i/U)$ and let
@@ -557,7 +557,7 @@ label is visited infinitely often by the injective ray, so has positive
 critical window width. The rational kernel of longitudinal displacement
 has dimension $d=m-\rho$, because longitudinal and complex displacement
 have the same kernel on circulations.
-[Switch-walk equivalence](../TDCSG/CriticalRadius/SwitchWalk.lean)
+[Switch-walk equivalence](../../TDCSG/CriticalRadius/SwitchWalk.lean)
 
 If $p(k+1)-p(k)\le2$ at some $k\ge1$, then $m\le3$. The only case outside
 the proper-height argument is collinear $\rho=3$, for which $d=0$.

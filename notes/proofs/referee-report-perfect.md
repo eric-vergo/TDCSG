@@ -36,8 +36,8 @@ $(s,t)=(3/5,4/5)$. The listed core declarations and block checks use only
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build +TDCSG.Physics.QutritPerfect
 lake env lean TDCSG/Physics/QutritPerfect.lean
-lake env lean scripts/QutritBlocks.lean
-lake env lean scripts/QutritPerfect.lean
+lake env lean scripts/physics/QutritBlocks.lean
+lake env lean scripts/physics/QutritPerfect.lean
 ```
 
 The current routing distinguishes the exact boundary from the open
@@ -47,7 +47,7 @@ the older map discussion points to the full proof. The sharp pure-cut
 result also supplies an endpoint for the proposed linear stability
 bound. Exact hidden-route recovery concerns every logical matrix unit,
 so its dimension counts require separate estimates.
-[Routing](../research-agents.md) · [Synthesis](separation-synthesis.md)
+[Routing](../planning/research-agents.md) · [Synthesis](separation-synthesis.md)
 
 ## Check of the proposed split family
 

@@ -87,6 +87,6 @@ This review used the built library. It did not rebuild the project, replay
 all kernels, rerun the experimental searches or independently rederive the
 supercritical orbit theorems. The low-radius quotient argument remains a
 written proof. Its inverse roots are local on chart overlaps. The
-[research questions](../continuation-directions.md) about which marked
+[research questions](../planning/continuation-directions.md) about which marked
 surfaces arise from invariants, continuation within the open disk union,
 and monodromy of varying quotient coordinates remain open here.

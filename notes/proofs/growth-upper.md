@@ -61,7 +61,7 @@ dimension bound.
 
 ## Tests and limits
 
-The [public tests](../../scripts/GrowthUpper.lean) give at most
+The [public tests](../../scripts/tensor/GrowthUpper.lean) give at most
 384 sites at orders two and three with radius two. Dimension 49 would
 need at least 392. At orders four and four with radius one half the
 integer bound gives $k\le12$. The script also tests unequal radii

@@ -8,7 +8,7 @@ import TDCSG.Walls.MixedSpelling
 /-!
 # Exact mixed-order tests
 
-Run `lake env lean --run scripts/MixedSpelling.lean`. The independent integer replay
+Run `lake env lean --run scripts/walls/MixedSpelling.lean`. The independent integer replay
 uses the Eisenstein plane with ω = exp(−πi/3). It evaluates signed disk powers
 at radius 25, their unrestricted versions and both exponent sums.
 -/

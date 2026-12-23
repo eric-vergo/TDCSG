@@ -6,7 +6,7 @@ Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 [Strict geometry](../../TDCSG/Physics/SpinMaskGeometry.lean) ·
 [All-radius spin masks](../../TDCSG/Physics/SpinMask.lean) ·
 [One-contact compiler](../../TDCSG/Physics/SpinMaskCompiler.lean) ·
-[Actual disk replay](../../scripts/SpinMask.lean)
+[Actual disk replay](../../scripts/physics/SpinMask.lean)
 
 Let $A,B$ have orders $N,M\ge2$, common radius $r$, and centres
 $-1,1$. Products act rightmost first. Positive lifts use the
@@ -201,7 +201,7 @@ this radial contact and its one conjugate reservoir.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.SpinMaskCompiler
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/SpinMask.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/SpinMask.lean
 ~~~
 
 The script checks exact downstream instances for the sixfold mask,

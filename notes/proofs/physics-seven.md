@@ -13,7 +13,7 @@ bound and algebraicity of $r_c(7)$ remain open.
 
 ## Why the shift helps
 
-Use the [same packed words](../seven-close-pair.md#how-the-kernel-checks-the-words)
+Use the [same packed words](../order-seven/seven-close-pair.md#how-the-kernel-checks-the-words)
 of lengths $58{,}470$ and $59{,}472$. Write $\zeta=\exp(2\pi i/7)$,
 and denote the folded points after $m$ switches by $p_m,q_m$ with
 $p_0=\zeta^6/2$ and $q_0=\zeta/2$. Write $P,Q$ for the final points.

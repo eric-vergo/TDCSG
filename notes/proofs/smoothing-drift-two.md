@@ -48,7 +48,7 @@ $(10)^{10}1$ is attainable on the short clock at $-88/975$ and absent at
 $-1/10$. `merger_forty_iff` proves the first merging budget, and
 `twenty_deletion_witness` specifies the drifts.
 [Mixed-pair proof](../../TDCSG/Smoothing/DriftTwoSharp.lean),
-[alternating-word check](../../scripts/DriftTwoChecks.lean)
+[alternating-word check](../../scripts/smoothing/DriftTwoChecks.lean)
 
 ## Other scheduled lengths
 
@@ -84,7 +84,7 @@ An independent integer enumeration agrees on the merger lengths
 and the count at 64.
 The census uses the written coverage argument below. The Lean
 theorems certify the specific windows and tests stated above.
-[Exact census](../../scripts/DriftTwoSweep.lean),
+[Exact census](../../scripts/smoothing/DriftTwoSweep.lean),
 [earlier enumeration](referee-report-opening-synthesis.md#how-long-does-a-deletion-hide-a-drift-class)
 
 To cover all real drifts in the census, note that the labelled rise and
@@ -111,8 +111,8 @@ elementary case of opposite binary pairs.
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Smoothing
-lake env lean scripts/DriftTwoChecks.lean
-lake env lean --run scripts/DriftTwoSweep.lean 64
+lake env lean scripts/smoothing/DriftTwoChecks.lean
+lake env lean --run scripts/smoothing/DriftTwoSweep.lean 64
 ```
 
 The downstream examples use the public smoothing import. The checked

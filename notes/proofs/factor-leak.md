@@ -81,7 +81,7 @@ One legal path suffices to supply all four rows. Start on the
 fivefold chord at phase zero and take eleven returns at the first
 critical radius. Starting at offsets 0, 1, 2 and 3 in that path, read
 the same four times relative to each start. The resulting rows appear
-in table order. The [independent checks](../../scripts/SampleReview.lean)
+in table order. The [independent checks](../../scripts/reviews/SampleReview.lean)
 prove `zero_orbit_valid`, `zero_orbit_row` and `zero_orbit_support`.
 These starts give another choice of phases for the sampled bits.
 
@@ -98,7 +98,7 @@ eight-site word would define a different channel.
 
 ## Controls and scope
 
-The [downstream tests](../../scripts/FactorLeak.lean) check an
+The [downstream tests](../../scripts/tiling/FactorLeak.lean) check an
 isometry using the two six-return seeds and show that sites 0 and 2
 already realize every pair in the contiguous language. Thus the
 shattering bound alone misses the distance-one obstruction.
@@ -134,7 +134,7 @@ From the repository root, run
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/FactorLeak.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/tiling/FactorLeak.lean
 ```
 
 The script checks the public import and prints the axiom dependencies.

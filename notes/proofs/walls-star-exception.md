@@ -55,7 +55,7 @@ preserving the gap. The minimum for $\{0,a\}$ then lies in $(r,s)$.
 Its minimizing seed in chart zero exhibits the pair. The pair is
 absent from every repetitive chart at that radius.
 
-Run `lake env lean scripts/StarException.lean` for the
-[controls](../../scripts/StarException.lean), including the opposite
+Run `lake env lean scripts/walls/StarException.lean` for the
+[controls](../../scripts/walls/StarException.lean), including the opposite
 tips at radius four, and the axiom checks. The argument for recurring
 patterns requires $r>R$. It makes no claim about repetition at $R$.

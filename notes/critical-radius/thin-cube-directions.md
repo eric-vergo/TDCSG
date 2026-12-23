@@ -18,7 +18,7 @@ $$
 **Theorem.** Each nontangent direction $e$ admits a neighborhood $U$
 in the unit circle and constants $C,\delta>0$ with the following property.
 Fix $R<r<R+\delta$, $L>0$ and a word bound $M$. Suppose that for every
-$\eta>0$ there is a [split cube](../TDCSG/Family/SplitCube.lean) at $r$
+$\eta>0$ there is a [split cube](../../TDCSG/Family/SplitCube.lean) at $r$
 with seed $p$, sides $v,w$, displacement $d$ and at most $M$ words per face,
 satisfying
 $$
@@ -39,15 +39,15 @@ $$
 Otherwise take counterexamples with $\rho,\gamma,\delta$ and the radius
 of $U$ tending to zero. The points $z$ remain bounded. Pass to a
 convergent subsequence with $c,\xi$ constant. The limit belongs to $X_R$
-by [joint closedness in radius and seed](../TDCSG/CriticalRadius/SegmentAttainment.lean),
+by [joint closedness in radius and seed](../../TDCSG/CriticalRadius/SegmentAttainment.lean),
 giving the excluded tangency.
 
 The face translated by $d$ contains $[p,p+v]$, so $M\ge1$.
-By the [sampling lemma](../TDCSG/Family/WordCoverLimit.lean), among
+By the [sampling lemma](../../TDCSG/Family/WordCoverLimit.lean), among
 $M+1$ equally spaced points on the segment including the endpoints, two
 use the same word at separation $h\ge L/M$.
 Their midpoint belongs to $X_r$ by the
-[base face theorem](../TDCSG/Family/SplitCubeOrbit.lean).
+[base face theorem](../../TDCSG/Family/SplitCubeOrbit.lean).
 Every prefix of the global word acts by an affine isometry with linear
 part $\xi\in\mu_n$. The midpoint passes every disk test by convexity,
 so each prefix image $z$ of it still has infinite orbit at $r$.
@@ -64,7 +64,7 @@ $$
 This radius is independent of $\eta$ and of the chosen cube. The word
 still translates by $d$, so arbitrarily small nonzero translations are
 valid at $s$. This forces $s\ge R$ by
-[`criticalRadius_le_of_small_translation_words`](../TDCSG/Family/ThinCubeBound.lean).
+[`criticalRadius_le_of_small_translation_words`](../../TDCSG/Family/ThinCubeBound.lean).
 Thus
 $$
  r^2-R^2\ge\gamma L/M+(L/M)^2/4.
@@ -83,7 +83,7 @@ lower bound on $M_j(r_j-R)$.
 For sufficiently large $n$, put $\theta=2\pi/n$. Every tangent direction
 is within angular distance $O(\theta^{4/3})$ of $\pm i\mu_n$.
 Indeed, a point $z\in X_R$ on the circle about $c$ starts an
-[infinite switch walk](../TDCSG/CriticalRadius/SwitchWalk.lean).
+[infinite switch walk](../../TDCSG/CriticalRadius/SwitchWalk.lean).
 If the walk starts at the other center, prepend the switch with exponent
 zero, valid since $z$ is in both disks. The
 [folded projection](folded-potentials.md) in physical units starts at

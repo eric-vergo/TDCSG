@@ -17,9 +17,9 @@ differences $y_i-y_j$ lie in $K$. Thus the choice of reference height $Y$
 among the visited heights or their algebraic translates gives the same fields
 $K(Y)$ and $K(R^2,Y)$. If $R$ is transcendental, all those choices of $Y$ are
 transcendental.
-[Slice relation](../TDCSG/CriticalRadius/SliceRelation.lean) ·
-[Height field](../TDCSG/CriticalRadius/HeightField.lean) ·
-[Slice width field](../TDCSG/CriticalRadius/SliceWidthField.lean)
+[Slice relation](../../TDCSG/CriticalRadius/SliceRelation.lean) ·
+[Height field](../../TDCSG/CriticalRadius/HeightField.lean) ·
+[Slice width field](../../TDCSG/CriticalRadius/SliceWidthField.lean)
 
 ## Positive sums and individual contacts
 
@@ -30,14 +30,14 @@ splitting field of their square-root polynomials, hence finite Galois. Each
 automorphism sends each $w_i$ to $w_i$ or $-w_i$. The terms of the sum
 can only decrease in the real embedding, and the sum is fixed. Consequently
 every $w_i$ with $q_i>0$ is fixed by every automorphism and belongs to $F$.
-[Positive radical descent](../TDCSG/ForMathlib/PositiveRadicals.lean) ·
+[Positive radical descent](../../TDCSG/ForMathlib/PositiveRadicals.lean) ·
 [Degree bounds](height-degree.md#the-polynomial-of-the-relation)
 
 At the critical radius, there is a finite rational convex combination of
 positive widths at boundary heights with value $C\in K$, $C>0$.
 With $F=K(R^2,Y)$, every squared width lies in $F$. Descent puts every
 positively weighted width in $F$ individually.
-[Positive width relation](../TDCSG/CriticalRadius/SliceRelation.lean) ·
+[Positive width relation](../../TDCSG/CriticalRadius/SliceRelation.lean) ·
 [Inward velocities](inward-velocities.md#positive-width-relation)
 
 For any boundary height, take a sequence on that height along which the
@@ -51,7 +51,7 @@ both physical coordinates in $F$. Conversely the coordinates recover
 $R^2=|z|^2$ and the height $y$, hence $Y$, over $K$. Thus each positively
 weighted height has a physical contact whose two coordinates generate
 exactly $K(R^2,Y)$ over $K$.
-[Physical contacts and their fields](../TDCSG/CriticalRadius/WidthContacts.lean)
+[Physical contacts and their fields](../../TDCSG/CriticalRadius/WidthContacts.lean)
 
 ## Stationary widths in both directions
 
@@ -65,9 +65,9 @@ widths already provide clearance, and the slices away from boundary contact
 have a uniform margin on a tail. With finitely many slices, one common
 transverse shift and a small radius decrease preserve an infinite component,
 contradicting criticality.
-[Weak inward persistence](../TDCSG/CriticalRadius/IntervalInwardPersistence.lean) ·
-[Radius cutoff](../TDCSG/CriticalRadius/IntervalInwardCutoff.lean) ·
-[Boundary slice forcing](../TDCSG/CriticalRadius/SliceRelation.lean) ·
+[Weak inward persistence](../../TDCSG/CriticalRadius/IntervalInwardPersistence.lean) ·
+[Radius cutoff](../../TDCSG/CriticalRadius/IntervalInwardCutoff.lean) ·
+[Boundary slice forcing](../../TDCSG/CriticalRadius/SliceRelation.lean) ·
 [Inward velocities](inward-velocities.md)
 
 Take any real subfield $F$ containing $K$ and the squared widths of
@@ -79,8 +79,8 @@ given by the geometric theorem lies in $F$. When $R$ is transcendental,
 each visited height is transcendental and in particular nonzero. Taking
 $\sigma=1$ and $-1$ therefore gives one positive boundary width in $F$
 at a strictly positive height and one at a strictly negative height.
-[Linear radical velocities](../TDCSG/CriticalRadius/LinearRadicals.lean) ·
-[Width membership by transverse sign](../TDCSG/CriticalRadius/SliceWidthField.lean)
+[Linear radical velocities](../../TDCSG/CriticalRadius/LinearRadicals.lean) ·
+[Width membership by transverse sign](../../TDCSG/CriticalRadius/SliceWidthField.lean)
 
 ## An algebraic squared width at any translated height
 
@@ -97,8 +97,8 @@ polynomial square is a polynomial, and a polynomial square has even degree.
 But with $F=K(Y)$, a boundary width in $F$ on the side opposite to $Y$
 gives such a square with $h\ne 0$. Consequently $R$ is algebraic exactly
 when the half-width at any given visited height is algebraic.
-[Square criterion](../TDCSG/ForMathlib/PairRadicals.lean) ·
-[Algebraic translated squared widths](../TDCSG/CriticalRadius/SliceWidthField.lean)
+[Square criterion](../../TDCSG/ForMathlib/PairRadicals.lean) ·
+[Algebraic translated squared widths](../../TDCSG/CriticalRadius/SliceWidthField.lean)
 
 ## Pairs of circle points and an orbit-closure application
 
@@ -115,8 +115,8 @@ The positive width relation also forces $u,v$ to have opposite signs.
 If their signs agreed, the two possible widths in the relation would differ
 algebraically, making each algebraic. Hence the given points are in opposite
 open quadrants and their squared distance exceeds $2R^2$.
-[Pair radicals](../TDCSG/ForMathlib/PairRadicals.lean) ·
-[Boundary pairs](../TDCSG/CriticalRadius/PairWidths.lean)
+[Pair radicals](../../TDCSG/ForMathlib/PairRadicals.lean) ·
+[Boundary pairs](../../TDCSG/CriticalRadius/PairWidths.lean)
 
 For the family application, start from a seed with infinite orbit at $R$.
 At a radius $s\ge R$, suppose the seed lacks a small frame basis, meaning
@@ -128,10 +128,10 @@ an algebraic line direction. Their separation exceeds $\sqrt{2}R$ if
 $R$ is transcendental. Thus a pair at separation at most $\sqrt{2}R$
 forces algebraicity under these hypotheses. For the two physical centres,
 this gives the conditional common-boundary result when $R\ge\sqrt{2}$.
-At order seven, the [crossing exclusion](seven-tip.md) forces $s>1.71$
+At order seven, the [crossing exclusion](../order-seven/seven-tip.md) forces $s>1.71$
 for any such common-boundary witness, even without a frame hypothesis.
-[Frame-line reduction](../TDCSG/Family/FrameReturnTube.lean) ·
-[Orbit-closure pair criterion](../TDCSG/Family/PairContacts.lean)
+[Frame-line reduction](../../TDCSG/Family/FrameReturnTube.lean) ·
+[Orbit-closure pair criterion](../../TDCSG/Family/PairContacts.lean)
 
 ### When the squared radius belongs to the field of one height
 
@@ -176,8 +176,8 @@ directly, and otherwise the bound with $t=1/Y$ gives the same result.
 A nonconstant $D$ would make $D(Y)$ transcendental, so some valuation
 subring containing $K$ would exclude $D(Y)$ by putting its inverse in
 the maximal ideal. This proves the affine claim.
-[Valuation subrings](../TDCSG/ForMathlib/CirclePlace.lean) ·
-[Width bound and affine form](../TDCSG/ForMathlib/WidthValuation.lean)
+[Valuation subrings](../../TDCSG/ForMathlib/CirclePlace.lean) ·
+[Width bound and affine form](../../TDCSG/ForMathlib/WidthValuation.lean)
 
 If $R^2\in K(Y)$, the stationary widths in both directions give positive
 half-widths $b(y),b(z)\in K(Y)$ at boundary heights $y>0>z$. Write
@@ -186,7 +186,7 @@ coefficients in $b(y)^2+y^2=b(z)^2+z^2$ shows that their slopes have
 equal squares. Equal slopes would give an algebraic difference, contrary
 to the opposite-sign conclusion for the two points with positive
 horizontal coordinates. Thus the slopes cancel and $b(y)+b(z)\in K$.
-[Both equivalences](../TDCSG/CriticalRadius/HeightPair.lean)
+[Both equivalences](../../TDCSG/CriticalRadius/HeightPair.lean)
 
 ## The radius in the common field of slice widths
 
@@ -200,7 +200,7 @@ $r$ exactly when $r$ is algebraic. At $r=R$, the positive width relation
 makes every signed height of every infinite critical parallel slice
 walk eligible. A half-width with coefficient zero can be added to a
 relation, including a half-width that vanishes.
-[Common field of slice widths](../TDCSG/CriticalRadius/CommonRadiusField.lean)
+[Common field of slice widths](../../TDCSG/CriticalRadius/CommonRadiusField.lean)
 
 For transcendental $r$, fix a valuation subring of $\mathbb C$
 containing $K_{\mathbb C}$ in which $s^{-1}$ is absent. For each
@@ -224,16 +224,16 @@ from different relations. The ideal is proper since $s^{-1}$ is
 absent, so $s$ is prime in each such algebra. A square in its fraction
 field has even multiplicity at $s$. Every field element uses a finite
 set of generators, so $s$ has no square root in the common field.
-[Choice of valuation and signs](../TDCSG/ForMathlib/CirclePlace.lean) ·
-[Primality and the common field at a fixed valuation](../TDCSG/ForMathlib/CirclePrime.lean)
+[Choice of valuation and signs](../../TDCSG/ForMathlib/CirclePlace.lean) ·
+[Primality and the common field at a fixed valuation](../../TDCSG/ForMathlib/CirclePrime.lean)
 
 In particular $R\in K(R^2,Y)$ exactly when $R$ is algebraic. For a
 transcendental $R$, the quadratic $X^2-R^2$ gives degree two over
 $K(R^2,Y)$, so the tower law makes the degree of $R$ over $K(Y)$ even.
 Thus an odd degree of the radius over the field of a signed height
 forces algebraicity.
-[Individual slice field](../TDCSG/CriticalRadius/RadiusField.lean) ·
-[Odd degree of the radius](../TDCSG/CriticalRadius/RadiusDegree.lean)
+[Individual slice field](../../TDCSG/CriticalRadius/RadiusField.lean) ·
+[Odd degree of the radius](../../TDCSG/CriticalRadius/RadiusDegree.lean)
 
 ### Equal-radius circle intersections and their orbits
 
@@ -251,4 +251,4 @@ $p=uz+c$ preserves coordinate membership. Every point of an equal-disk
 orbit of $p$ at any positive order is also an affine image of $p$ with
 algebraic coefficients. The field therefore contains both coordinates
 of every such orbit point, even when the orbit uses a different disk radius.
-[Circle intersections and orbit coordinates](../TDCSG/CriticalRadius/CommonCirclePoints.lean)
+[Circle intersections and orbit coordinates](../../TDCSG/CriticalRadius/CommonCirclePoints.lean)

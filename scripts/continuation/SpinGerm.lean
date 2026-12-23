@@ -7,7 +7,7 @@ import TDCSG.Continuation.SpinGermCotangent
 /-!
 # Downstream tests of the marked spin interpolation
 
-Run `lake env lean scripts/SpinGerm.lean` after building the imported module.
+Run `lake env lean scripts/continuation/SpinGerm.lean` after building the imported module.
 -/
 
 open Complex Filter Topology TDCSG.Continuation

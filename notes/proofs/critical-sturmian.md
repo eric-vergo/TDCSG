@@ -121,12 +121,12 @@ and [bounded isometric cocycles](https://arxiv.org/abs/1101.3523)
 provides context. The finite argument uses neither characterization.
 
 Run `lake build TDCSG.CriticalRadius.Sturmian` and
-`lake env lean scripts/Sturmian.lean`. The [checks](../../scripts/Sturmian.lean)
+`lake env lean scripts/critical-radius/Sturmian.lean`. The [checks](../../scripts/critical-radius/Sturmian.lean)
 include an actual first-radius ray at $(7,14)$, the ceiling seam,
 a sevenfold exclusion, the fivefold return control, and a single
 interchange of opposite half turns with squared cost at least four.
 
 For the field tests run `lake build TDCSG.CriticalRadius.SturmianSlope`
-and `lake env lean scripts/SturmianSlope.lean`. The
-[slope checks](../../scripts/SturmianSlope.lean) test membership at
+and `lake env lean scripts/critical-radius/SturmianSlope.lean`. The
+[slope checks](../../scripts/critical-radius/SturmianSlope.lean) test membership at
 five and 35, exclusion at seven and bounded affine data at $(7,14)$.

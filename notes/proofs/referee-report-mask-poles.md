@@ -5,7 +5,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 **The Lean claims pass with their stated hypotheses.** I read the definitions and proofs,
 rebuilt the eleven modules in dependency order with a private directory first in
 `LEAN_PATH`, then rebuilt both topic imports and `TDCSG`. Before reading the guides
-I ran both author scripts and [ten independent checks](../../scripts/MaskPoleReview.lean)
+I ran both author scripts and [ten independent checks](../../scripts/reviews/MaskPoleReview.lean)
 through that public import. The axiom checks on the 102 public definitions and theorems
 and the script theorems used only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -18,7 +18,7 @@ bound on the peak alone follows after normalizing the largest modulus to one.
 natural exponent below the tap count $m$. The proved exponent $2^{m-1}$ is optimal for
 $m=1,2$. The general optimum for $m\ge3$ is unresolved by these proofs.
 
-The [pair tests](../../scripts/MaskPower.lean) attain the squared constant one.
+The [pair tests](../../scripts/walls/MaskPower.lean) attain the squared constant one.
 For a fixed pair with $|u|>|v|$, `dominant_pair` gives the additional linear bound
 $(|u|-|v|)|c(x)|\le\varepsilon$. With only $2N$ adjacent tests, $N>0$,
 [pair_crop](../../TDCSG/Walls/MaskPowerPair.lean) retains a boundary term.
@@ -64,7 +64,7 @@ punctured analytic extension of the quotient for $b\ge2$ and rational $p$ with
 $p(0)=0$. Any starting integer works given at least as many consecutive samples as
 nonzero chain totals. `constant_trap` shows why a constant term breaks this test.
 Transferring to algebraicity requires a real algebraic input in $(0,1)$.
-`zero_input` tests the endpoint $x=0$. The [author controls](../../scripts/MahlerPoles.lean)
+`zero_input` tests the endpoint $x=0$. The [author controls](../../scripts/continuation/MahlerPoles.lean)
 prove sharpness across varying bases, failure on the even stride at base four,
 and arbitrarily small residues on any fixed finite menu at base two.
 
@@ -87,6 +87,6 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG || exit 1
 for test in MaskPower MahlerPoles MaskPoleReview
 do
-  caffeinate -i lake env lean -R . "scripts/$test.lean" || exit 1
+  caffeinate -i lake env lean -R . scripts/*/"$test.lean" || exit 1
 done
 ```

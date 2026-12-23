@@ -42,7 +42,7 @@ Three parts have Lean proofs in `TDCSG.CriticalRadius.StripMarker`.
   of algebraic centers. The direction uses
   [LineContacts](../../TDCSG/CriticalRadius/LineContacts.lean).
 
-The [downstream checks](../../scripts/StripMarker.lean) cover one
+The [downstream checks](../../scripts/critical-radius/StripMarker.lean) cover one
 and two missing edges at width one, full links swapping two labels
 and the exact gap above the intersection of two circles.
 
