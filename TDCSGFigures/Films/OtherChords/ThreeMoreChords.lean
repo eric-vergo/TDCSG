@@ -379,9 +379,10 @@ def threeStage : List (Elem Num8) :=
   (List.range markCount).map fun j => scope ((three.zip loops).map fun (x, o) =>
     o.bar (x.marks.getD j 0) (2 / 25) |>.width (6 / 5) |>.stroke (ink focusRole)) |>.named s!"mark{j}"
 
-/-- The two chords of order 8, on their way to the circles. -/
+/-- The two chords of order 8, on their way to the circles. Nothing is made while they are not shown,
+so that the writer of the page does not follow them there. -/
 def threeDerived : List ((String → Rat) → Elem Num8) :=
-  [ fun v => showing (v "loops") ([[0], [1], [2, 3, 4]].flatMap fun is =>
+  [ fun v => if v "loops" == 0 then scope [] else showing (v "loops") ([[0], [1], [2, 3, 4]].flatMap fun is =>
       (rolling 0 (v "up") (v "roll")).run eighths is ++
         (turnedLoop (rolling 1 (v "up") (v "roll")) eighths (is.headD 0)).run eighths is) ]
 
