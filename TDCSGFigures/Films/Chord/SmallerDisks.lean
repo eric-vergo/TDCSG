@@ -153,7 +153,8 @@ def smallerFrame : Frame := { height := 47 / 10, aspect := 132 / 94 }
 /-- The gap in which the point `0` stops, at the left end of the piece 2. -/
 def stopGap : Num × Num := (gaps returnRadius).getD 1 (num 0, num 0)
 
-/-- The inset with the place where the point `0` stops. -/
+/-- The inset with the place where the point `0` stops. There a marker takes the place of the point
+(`stopped`), because the inset enlarges disks of the plane and not markers. -/
 def stopInset : Inset :=
   closeUp smallerFrame "glass" (nearPoint (levelPoint (num (1 / 2) * (stopGap.1 + stopGap.2)))) (1 / 10)
     (1 / 50, 18 / 25) (17 / 50, 49 / 50)
@@ -174,9 +175,10 @@ def smallerDisks : Scene Num := withPoster (name := "word3")
       [ scope ((gaps returnRadius).map gapBand) |>.named "gaps" ] ++
       [1, 2, 3].map (fun i =>
         pieceNumber i (levelPoint (ofSqrt5 (half (pieceEnds i))) (-21 / 50)) |>.named s!"level{i}") ++
-      tallies (17 / 10, -21 / 10) "returns:" (19 / 20) returnCount ++
+      tallies (9 / 5, -43 / 20) "returns:" (17 / 20) returnCount ++
       [ tag (levelPoint (num 0) (-21 / 50)) "0" |>.named "zero",
         jumper (levelPoint (num 0)),
+        point (levelPoint (ofSqrt5 (returnAt returnCount))) |>.named "stopped",
         tag (spot (-19 / 20) (9 / 5)) s!"enlarged ${(enlargement smallerFrame stopInset + 1 / 2).floor}\\times$"
           .west (ink quietRole) |>.named "glassWord" ]
     trails := [{ keepTrail "walker" with style := { stroke := some (ink focusRole), width := some 2 } }]
@@ -206,6 +208,7 @@ def smallerDisks : Scene Num := withPoster (name := "word3")
             (List.range 3).map hop),
         beat "miss" "After six returns it lands in a lost part, and the next word misses it."
           (((List.range (returnCount - 3)).map fun k => hop (k + 3)) ++
-            [together [fadeIn "glass", fadeIn "glassWord"]]) ] }
+            [ together [vanish "walker", appear "stopped"],
+              together [fadeIn "glass", fadeIn "glassWord"] ]) ] }
 
 end TDCSGFigures.Films.Chord

@@ -157,8 +157,9 @@ def exchangeTurn : Rat := (ofSqrt5 (goldenInt (-1) 1)).near 24
 
 /-! ### The marks -/
 
-/-- The row that the circle of the marks opens to. -/
-def markRow : Closing := { row := 0, radius := 3 / 2 }
+/-- The row that the circle of the marks opens to. It lies low, so that the ends stay in the picture
+while the circle opens. -/
+def markRow : Closing := { row := -7 / 10, radius := 3 / 2 }
 
 /-- The number of the jumps in the film. -/
 def jumpCount : Nat := 33
@@ -200,7 +201,7 @@ def cutStage : List (Elem Num) :=
     segment (.pt (spot 0 (21 / 20))) (.pt (spot 0 (33 / 20))) |>.width (8 / 5) |>.named "join",
     markLine 1 |>.named "ring" ] ++
   markParts.zipIdx.map (fun (s, k) => markDot (markRow.place 1 s) |>.named s!"mark{k}") ++
-  tallies (-33 / 50, -1 / 5) "jumps:" (4 / 5) jumpCount ++
+  tallies (-33 / 50, -1 / 5) "jumps:" (7 / 10) jumpCount ++
   [ scope (markParts.map fun s => markDot (markRow.place 1 s)) |>.named "marks",
     jumper (markRow.place 1 (rat (1 / 2))),
     tag (markRow.place 1 (rat (1 / 2)) (3 / 10)) "0" |>.named "zero",
@@ -264,7 +265,8 @@ def cutSlideRepeat : Scene Num := withPoster (name := "turn")
                 morph "marks" (scope (markParts.map fun s => markDot (markRow.place b' s))) ] ],
         beat "home" "So turns by fifths bring the point 0 to infinitely many places. Here are the \
             first 34."
-          [ allIn 2 (("ring" :: "marks" :: diskNames).map goBack ++ diskNames.map fadeIn),
+          [ allIn 2 (["ring", "marks"].map (slide · (spot 0 (-markRow.row))) ++
+              ("ring" :: "marks" :: diskNames).map goBack ++ diskNames.map fadeIn),
             fadeIn "zeroBack" ] ] }
 where
   /-- The piece `i` goes from the upper row to its place in the lower one. -/

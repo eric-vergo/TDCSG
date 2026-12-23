@@ -134,6 +134,16 @@ def onMark (k : Nat) (q : Rat) : Bool :=
 -- Altered: a row that is closed to nine tenths.
 #guard !near (inner.place (9 / 10) (rat 0)) (inner.place (9 / 10) (rat 1))
 
+/-- Whether a row stays in the upper and lower edge of the picture while it closes. -/
+def staysInFrame (c : Closing) : Bool :=
+  closingKeys.all fun b => [rat 0, rat (1 / 2), rat 1].all fun s =>
+    let y := (c.place b s).2
+    klt y (num (cutFrame.height / 2)) && klt (-y) (num (cutFrame.height / 2))
+
+#guard [inner, outer, markRow].all staysInFrame
+-- Altered: a circle that is too large for the picture.
+#guard !staysInFrame { outer with radius := 5 / 2 }
+
 /-! ### Smaller disks -/
 
 -- The letters that fail at the radii of the film are those at which the disk just reaches the piece.

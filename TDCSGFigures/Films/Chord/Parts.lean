@@ -163,8 +163,8 @@ def jumper (p : Pt) : Elem Num :=
 
 /-! ### Counting -/
 
-/-- The word `pre` at `p` and the numbers from `1` to `n` after it at the distance `gap`: the objects
-`countWord` and `count1`, `count2`, …, of which each takes the place of the one before it. A number
+/-- The word `pre` at `p` and the numbers from `0` to `n` after it at the distance `gap`: the objects
+`countWord` and `count0`, `count1`, …, of which each takes the place of the one before it. A number
 that follows a tracked value takes the writer many times longer. -/
 def tallies (p : Rat × Rat) (pre : String) (gap : Rat) (n : Nat) : List (Elem Num) :=
   (tag (spot p.1 p.2) pre .baseWest |>.named "countWord") ::
