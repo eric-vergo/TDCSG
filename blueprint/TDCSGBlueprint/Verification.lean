@@ -4,10 +4,12 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude, Claude Opus 5.6
 -/
 import VersoManual
 import VersoBlueprint
+import PILeanVerso
+import TDCSGFigures
 import Comparator.FiveDisk.Solution
 import TDCSGBlueprint.PinnedSource
 
-open Verso.Genre Verso.Genre.Manual Informal
+open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
 
 set_option verso.blueprint.foldProofBlocks true
 
@@ -30,8 +32,16 @@ theorem and the few definitions it uses.
 %%%
 tag := "verification-claim"
 number := false
--- Film "From a sentence to its proof" (notes/storyboards.md, Chapter 9): before the first paragraph.
+-- Film "From a sentence to its proof" (notes/storyboards.md, Chapter 9): `sentence-to-proof`.
 %%%
+
+:::figure TDCSGFigures.FilmFigures.sentenceToProof (label := "sentence-to-proof") (alt := "The main theorem in five lines of words. Beside each piece comes a piece of a formal statement. A tree of smaller statements grows under it, in four boxes with pictures of a chord, of centers, of walls and of a walk between two walls. It stands on the library Mathlib and three axioms. The statements are marked as checked from the bottom up. At the end only the statement and two definitions are left.")
+_From a sentence to its proof._ Each ring or box in the tree is a theorem of the Lean proof, and a line down
+leads to a theorem that it uses. Only some of the theorems are drawn. The small pictures are those of the
+chapters. Which words go with which symbols, the places of the marks and the lines down to Mathlib are an
+illustration. The last picture is the source of the claim, without its opening lines, its comments and the
+word that marks the missing proof, and with other line breaks.
+:::
 
 A short file, the _challenge_, states the theorem from the beginning. It uses none of our own
 definitions, only Mathlib, Lean's general mathematical library. Apart from a few opening lines, it

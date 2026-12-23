@@ -147,7 +147,7 @@ example : radiusStyle.text = houseStyle.text := rfl
 
 -- Every caption, title and panel title of the animations of the site has all its characters in
 -- PILean's lettering, which draws them on the contact sheets and in print.
-#guard siteMotions.all fun (_, P) =>
+#guard (siteMotions ++ otherMotions).all fun (_, P) =>
   ((P.captions.toList ++ [P.info.title] ++ P.panels.toList.map (·.title)).all
     fun c => (PILean.Lettering.missing c).isEmpty)
 

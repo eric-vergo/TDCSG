@@ -18,7 +18,7 @@ set_option verso.blueprint.foldProofBlocks true
 %%%
 tag := "walls"
 htmlSplit := .never
--- Film 4.1, "A dead end" (notes/storyboards.md): the place of `terminal-crossing` below.
+-- Film 4.1, "A dead end" (notes/storyboards.md): `a-dead-end`.
 %%%
 
 _Can a counter run away?_
@@ -33,19 +33,17 @@ If all five counters stay between fixed bounds, there are finitely many centers,
 finitely many places. So the finite half of the theorem comes down to one question. Below the
 critical radius $`R=\sqrt{3+\varphi}`, what stops a counter?
 
-:::figure TDCSGFigures.Levels.terminalCrossing (label := "terminal-crossing") (links := TDCSGFigures.Levels.terminalCrossing_full) (alt := "Two panels. Above, a label n inside a circular window with four neighbors inside it and a thick edge to n plus e zero on the window's right edge, in a shaded half-plane; a circle walks from n along the thick edge to n plus e zero, four open rings appear outside the window joined to n plus e zero by dashed lines, and the circle walks back to n. Below, the end of the edge enlarged: the circle crosses the edge of the shaded half-plane and stops at n plus e zero, just inside the window's edge.")
-A step into a dead end, at $`r=2.12` and window center $`x=0.472`. From the left center
-$`n=(4,-3,1,1,-3)` (a dot), the thick step leads to the right center $`n+e_0` (a square) at the rim.
-The four other steps from there end outside the window (dashed, open rings), so a walk that takes
-this step has to come back. The lower panel enlarges the end of the step. The shaded side is the subject of
-{ref "lens"}[Dead ends], and the counter $`n_0`, which goes from $`4` to $`5`, that of
-{ref "floors"}[Floors and stairs]. The picture shows this one step only: for this window, a walk that
-starts at the label $`0` never reaches $`n` ({ref "walls-remarks"}[Side remarks]).
+:::figure TDCSGFigures.FilmFigures.aDeadEnd (label := "a-dead-end") (alt := "A circular window with six centers, one in the middle joined to five around it. A walker goes from the center on the left to the middle and on to a center just inside the rim. Four dashed steps from there end outside the window, and the walker goes back to the middle.")
+_A dead end._ The window of the walk of {ref "centers-frames"}[Chapter 3], at $`r=2.13` and $`x=0.93`, with
+its six centers. A disk is a left center, a square a right one, and the filled point with a halo is the
+walker. A dashed step ends outside the window, at an open ring. The round inset enlarges the place where
+the walker stands: it is $`0.0076` inside the rim. The other four outer centers are dead ends too; we
+follow this one.
 :::
 
-One step in this picture leads from the middle of the window to its rim. Every other step from there
+The second step of this walk leads from the middle of the window to its rim. Every other step from there
 leaves the window, so the only way on is back. Call a center with exactly one neighbor a _dead end_.
-Why is there a dead end here? The answer has two parts: where a step can stand, and which steps end
+Why is this center one? The answer has two parts: where a step can stand, and which steps end
 badly.
 
 # Floors and stairs
@@ -53,7 +51,7 @@ badly.
 %%%
 tag := "floors"
 number := false
--- Film 4.2, "Floors and stairs" (notes/storyboards.md): after the first paragraph.
+-- Film 4.2, "Floors and stairs" (notes/storyboards.md): `floors-and-stairs`.
 %%%
 
 Watch one counter and forget the others. Think of its value as a _floor_ of a building. A step of the
@@ -61,11 +59,14 @@ walk changes exactly one counter, by one: up from a left center, down from a rig
 that changes the watched counter is a _stair_ between two neighboring floors, and every other step
 stays on its floor.
 
-Take the walk of {ref "centers-frames"}[Chapter 3], at $`r=2.13` and $`x=0.93`, and watch the counter $`n_2`. The
-walk has six centers. One of them, the dead end $`e_0-e_2`, is on floor $`-1`, and the five others are on
-floor $`0`. The step between $`e_0-e_2` and $`e_0` is the stair that joins the two floors. In
-{figref "terminal-crossing"}[], a second example with another window, the watched counter is $`n_0`, and
-the thick step is a stair from floor $`4` to floor $`5`.
+:::figure TDCSGFigures.FilmFigures.floorsAndStairs (label := "floors-and-stairs") (alt := "A circular window with six centers and a number beside each, the value of one counter: five times 0 and once minus 1. Below are two empty shelves. Copies of the centers go to them, five to floor 0 and one to floor minus 1. One step joins the two shelves, the stair.")
+_Floors and stairs._ The six centers in the window, each with its counter $`n_2`, and the same centers sorted
+by it. The places on the two shelves, and the bent steps there, are a choice of the drawing; only the
+floor of a center has a meaning.
+:::
+
+In the film the watched counter is $`n_2`. The dead end $`e_0-e_2` is on floor $`-1`, and the five other
+centers are on floor $`0`. The step between $`e_0-e_2` and $`e_0` is the stair that joins the two floors.
 
 To get from floor $`0` to floor $`9`, a walk must use a stair at every floor in between. One floor
 without a usable stair would stop it. This is what we look for.
@@ -75,13 +76,22 @@ without a usable stair would stop it. This is what we look for.
 %%%
 tag := "stairs"
 number := false
--- Film 4.3, "Where the stairs stand" (notes/storyboards.md): before the statement.
+-- Film 4.3, "Where the stairs stand" (notes/storyboards.md): `where-stairs-stand`.
 %%%
 
 Watch counter $`j`. The steps that change it follow one arrow, $`\zeta^j`. Turn the picture so that this
 arrow points to the right. A stair is
 then a horizontal step of length $`1`, from a left center to the right center beside it. Mark its
 midpoint. We only ask how far left or right of the window's center the midpoint is.
+
+:::figure TDCSGFigures.FilmFigures.whereStairsStand (label := "where-stairs-stand") (alt := "A circular window with six centers turns until one of its steps, the stair, is horizontal. The midpoint of the stair is to the left of the window's center. More stairs appear, and all their midpoints lie on evenly spaced vertical lines. Floor by floor the lines slide to the right by the same amount. At the end five rows of short lines, one for each floor, stand above each other.")
+_Where the stairs stand._ The same window, turned so that the arrow $`\zeta^2` points right. A stair goes
+from a left center (disk) to a right center (square), and its midpoint is marked. The stairs that appear
+are some of infinitely many; most of them do not fit in the window. From one floor to the next, each line
+really moves by one whole spacing more than the picture shows, which gives the same set of lines. The
+last picture shows a part of the lines of each floor, one floor above the other, with the window's center
+on the dashed line.
+:::
 
 The five counters of a left center add up to zero (its weight is zero), and this leaves little choice. A step along the
 watched arrow moves $`1` to the right. A step along either of the two neighboring arrows moves
@@ -113,7 +123,7 @@ On one floor, then, the midpoints lie on evenly spaced vertical lines, like the 
 spacing is $`L\approx1.118`. One floor up, every line moves by $`1+\varphi/2=\varphi L`. This is one
 whole spacing and $`0.618` of another, so the comb looks as if it had slid by $`0.618` of its spacing.
 
-For the walk at $`r=2.13` and $`x=0.93` and its counter $`n_2`, the line nearest to the window's center is
+For the window of the films and the counter $`n_2`, the line nearest to the window's center is
 found at these places, rounded to three digits:
 
 :::table +header (align := center)
@@ -267,14 +277,6 @@ center. Its real part again exceeds $`\kappa-\eta`. For $`k\ne j` the label $`n+
 $`-(v-\zeta^{k-j})`, and the same estimate puts it outside the window.
 :::
 
-The dead end of {figref "terminal-crossing"}[] is such an end. The two lines of floor $`4` nearest to the
-center are at $`0.5559` and $`-0.5622`. The strip ends at $`\pm0.5513`, so it lies between them, and floor
-$`4` is a wall. A stair fits in the window up to $`r/2-1/2=0.56`. The line on the left is too far out for
-one. The line on the right is just close enough, and the thick step stands there.
-
-The lower panel of the figure enlarges its end. The dead end lies between $`0.0045` and $`0.0046`
-beyond the line $`\kappa-\eta`, and between $`0.0041` and $`0.0042` inside the window's edge.
-
 So a walk can touch a wall but not pass it. The one exception is a walk that _starts_ at the dead end: it
 passes the wall with its first step. The next chapter starts its walks well between two walls.
 
@@ -283,8 +285,8 @@ passes the wall with its first step. The next chapter starts its walks well betw
 %%%
 tag := "recurrence"
 number := false
--- Film 4.6, "Walls keep coming" (notes/storyboards.md): `level-winding` stands in its place and
--- `level-phases` stays beside it.
+-- Film 4.6, "Walls keep coming" (notes/storyboards.md): `walls-keep-coming`, with the figure
+-- `level-phases` beside it.
 %%%
 
 One wall stops one counter in one direction, for one point. The proof needs walls above and below, for
@@ -294,19 +296,19 @@ Roll the comb up, so that all its lines become one point on a circle of circumfe
 covers this circle except for a short arc of length $`2\eta`. A floor is a wall exactly when its point
 falls in the arc. One floor up, the point moves on by $`0.618` of the circle.
 
-:::figure TDCSGFigures.Levels.levelWinding (label := "level-winding") (alt := "Two panels. Above, a circle with a shaded arc at the top; a hand at its center turns counterclockwise by a little more than half a turn from each floor to the next, and a point lands on the circle for each floor from minus 13 to 9; the floors minus 10, minus 2 and 3 land in the shaded arc and are named. Below, the plot of the phases of the same floors filling in floor by floor, a ring sliding from each point to the next.")
-Floors $`-13` to $`9` of the counter $`n_0`, one after another, at $`r=1.8` and $`x=0.87`. Above, the
-comb of each floor as one point of a circle of circumference $`L`. The hand turns by $`\varphi-1` of the
-circle from floor to floor. The points of floors $`-10`, $`-2` and $`3` fall in the shaded arc: these
-floors are walls. Below, the same floors side by side. Which floors are walls is decided exactly; on
-the circle, the points are drawn at places rounded to within $`2^{-62}` of a turn.
+:::figure TDCSGFigures.FilmFigures.wallsKeepComing (label := "walls-keep-coming") (alt := "The horizontal line through a window carries evenly spaced points and is rolled up on a circle, where they are one point. The strip covers the circle except for an arc at the top. Beside the circle the floors stand as a tower. From floor to floor the point turns by the same part of the circle, and the floors whose points are in the arc are walls.")
+_Walls keep coming._ The counter $`n_0` at $`r=1.8`, for the point with $`x=0.87`. The line through the middle of
+the window is rolled up on a circle that is one spacing around, and drawn larger. A floor is a wall exactly
+when its mark is in the green arc. Which floors are walls is computed exactly; the pictures while the line
+rolls up are an illustration. The last step shows two other points; its bound of $`8` floors is for $`r=1.8`
+and is argued on paper, not in Lean.
 :::
 
 The amount $`\varphi-1` is irrational. So the points never repeat, and they come back to the arc again
-and again. {figref "level-phases"}[] shows the same floors all at once.
+and again. {figref "level-phases"}[] shows the floors $`-13` to $`9` all at once.
 
 :::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_full) (alt := "A plot of the phase of each floor m from minus 13 to 9, in units of L, between minus one half and one half. The floors minus 10, minus 2 and 3 land in the shaded bands of the walls next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
-The same floors in one picture. Each dot shows how far the nearest line of the comb is from the
+The floors of {figref "walls-keep-coming"}[the film] in one picture. Each dot shows how far the nearest line of the comb is from the
 window's center, in units of $`L`. The floors in the two bands (large dots) are walls. The proof of the
 next chapter looks for a wall $`lo` on floor $`-3` or below and a wall $`hi` on floor $`3` or above, so
 that the first step of a walk crosses neither. In the range drawn these are $`lo=-10` and $`hi=3`.
@@ -369,14 +371,19 @@ bound $`K` does not depend on it.
 %%%
 tag := "no-walls"
 number := false
--- Film 4.7, "No walls left" (notes/storyboards.md): after the first paragraph.
+-- Film 4.7, "No walls left" (notes/storyboards.md): `no-walls-left`.
 %%%
 
-Larger disks have a shorter arc and fewer walls. For the floors $`-13` to $`9` of
-{figref "level-phases"}[] the walls are $`-10`, $`-2` and $`3` at $`r=1.8`. At $`r=1.9` floor $`-2` is a wall
-no longer, at $`r=2.1` only $`-10` is left, and at $`r=2.12` there is none in this range. There are
-still infinitely many, farther away: the nearest are $`-65` and $`24`. _(Numerical; the walls at
-$`r=1.8` are decided exactly.)_
+Larger disks have a shorter arc and fewer walls. Take the counter $`n_2` of the walk that met a wall, at
+$`x=0.93`, and its floors $`-13` to $`13`. At $`r=1.8` the walls are $`-9`, $`-1`, $`7` and $`12`. At $`r=2` and at
+$`r=2.13` only $`-1` is left, and at $`r=2.141` none. There are still infinitely many, farther away: the nearest are
+$`-234` and $`143`. _(Decided exactly.)_
+
+:::figure TDCSGFigures.FilmFigures.noWallsLeft (label := "no-walls-left") (alt := "A circle with an arc at its top, and the floors of a counter as a tower. As the disks grow, the arc gets shorter, and the walls disappear one after the other. At the critical radius the arc is a point. The circle is unrolled to a line, on which the strip is as wide as the spacing of the points.")
+_No walls left._ The counter $`n_2` of the walk that met a wall, on the same circle. The marks of the floors
+stay, and only the radius grows. The round inset enlarges the top of the circle. The last two pictures are
+drawn at a radius less than $`10^{-9}` below the critical one, and the circle unrolls as an illustration.
+:::
 
 At the critical radius the arc closes to a point. The strip is as wide as the spacing, and lines spaced
 $`L` apart always leave one within $`L/2` of the center. No floor is a wall. _(Proved on paper, by the last
@@ -394,10 +401,6 @@ tag := "walls-remarks"
 number := false
 %%%
 
-* *The step of the first figure.* From the label $`0`, the walks in the window of {figref "terminal-crossing"}[]
-  reach $`440` labels, and $`n=(4,-3,1,1,-3)` is not one of them. The figure shows a part of the graph
-  that lies elsewhere in the same window. _(Numerical.)_ In {figref "walk-to-leaf"}[] of the next chapter
-  the walk does start at $`0` and does meet a dead end.
 * *The other dead ends of the film's walk.* The walk of {figref "walk-meets-wall"}[] has six centers: one in
   the middle and five around it, and each of the five is a dead end. The film explains the one it
   reaches, $`e_0-e_2`, by a wall of $`n_2`. Its mirror image $`e_0-e_3` stands at a wall of $`n_3` in the same way.
@@ -407,14 +410,14 @@ number := false
   away. Both can hold only if $`r/2-1/2>L/2-\eta`, that is, $`r^2-8r+7\varphi+1<0`. For $`r<R` this means
   $`r>4-\sqrt{15-7\varphi}\approx2.083`. Below that radius the line $`\kappa-\eta` lies outside the
   window, or just touches it, and {bpref "sharp_lens"}[the lens estimate] speaks of no center inside it.
-  This is why {figref "terminal-crossing"}[] uses $`r=2.12`. _(Proved on paper, here.)_
+  Our example has $`r=2.13`. _(Proved on paper, here.)_
 * *The estimate is sharp.* The bound $`\kappa-2\eta` on the tip is reached only at $`r=R`, where $`\eta=0` and
   the tip is $`v_*`: equality in the proof forces $`v=v_*`, and this point lies in the lens only when
   $`r\ge R`. _(Proved on paper, here.)_
 * *A wall is a floor, not a line in the window.* The same place in the window can be passed on one floor and
   be a dead end on another.
 * *How many floors are walls.* The arc is $`2\eta` out of $`L`. In the long run that is the share of walls,
-  about one floor in $`6.5` at $`r=1.8` and one in $`72` at $`r=2.12`. _(Known: the multiples of an irrational
+  about one floor in $`6.5` at $`r=1.8` and one in $`110` at $`r=2.13`. _(Known: the multiples of an irrational
   number are evenly spread on the circle, a theorem of Bohl, Sierpiński and Weyl.)_
 * *Names in Lean.* Floor $`m` of counter $`j` is a level `m` of the coordinate `j`; a wall is
   `TDCSG.Five.IsGoodLevel`. A dead end is a leaf of the graph `TDCSG.Five.centerGraph`.

@@ -148,7 +148,7 @@ def resize (r r' : Rat) : List (Clip Num) :=
     set "r" r' ]
 
 /-- The frame of the film. -/
-def smallerFrame : Frame := { height := 47 / 10, aspect := 132 / 94 }
+def smallerFrame : Frame := filmFrame (0, 0) (33 / 5) 371
 
 /-- The gap in which the point `0` stops, at the left end of the piece 2. -/
 def stopGap : Num × Num := (gaps returnRadius).getD 1 (num 0, num 0)

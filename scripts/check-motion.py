@@ -236,10 +236,10 @@ def main(argv):
         [sys.executable, "-I", str(repo_root / "scripts/site_motion.py"), str(site), "--expect",
          str(expect), "--workers", workers] + (["--shots", shots] if shots else []))
     for engine, extra in [("chromium", ["--defects"] + (["--shots", shots] if shots else [])),
-                          ("webkit", [])]:
+                          ("webkit", ["--chapters"])]:
         run(c, f"PILean's check of the films in the site's pages ({engine})",
             [sys.executable, "-I", str(repo_root / "scripts/site_scenes.py"), str(site),
-             str(expect / "films"), "--engine", engine] + extra)
+             str(expect / "films"), "--engine", engine, "--workers", workers] + extra)
     no_site_scripts(c, site)
     helpers = {"new_page": site_browser.new_page, "goto": site_browser.goto}
     server, base = site_browser.serve(str(site))

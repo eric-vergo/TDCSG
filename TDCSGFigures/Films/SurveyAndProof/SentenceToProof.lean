@@ -288,7 +288,7 @@ def sentenceToProof : Scene Num := withPoster (name := "check")
       on the library Mathlib and three axioms. The statements are marked as checked from the \
       bottom up. At the end only the statement and two definitions are left."
     width := filmWidth
-    frame := { center := (13 / 2, 11 / 2), height := 11, aspect := 13 / 11 }
+    frame := filmFrame (13 / 2, 11 / 2) 13 440
     stage :=
       claimPieces.zipIdx.map (fun ((words, x, y, _), i) =>
         tag (spot x y) words .baseWest |>.textSize 16 |>.named s!"word{i}") ++

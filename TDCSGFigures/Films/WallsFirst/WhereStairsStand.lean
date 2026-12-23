@@ -128,7 +128,7 @@ def whereStairsStand : Scene Num := withPoster (name := "comb")
       lines slide to the right by the same amount. At the end five rows of short lines, one for \
       each floor, stand above each other."
     width := filmWidth
-    frame := { center := (-1 / 10, -1 / 25), height := 333 / 100, aspect := 470 / 333 }
+    frame := filmFrame (-1 / 10, -1 / 25) (47 / 10) 369
     stage :=
       [ segment (.pt (spot 0 topY)) (.pt (spot 0 axisY)) |>.faint.dashed |>.named "centerLine",
         tag (spot 0 (axisY - 1 / 10)) "window's center" .north (ink quietRole) |>.named "centerWord",

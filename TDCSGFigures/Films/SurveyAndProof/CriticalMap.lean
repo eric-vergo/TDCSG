@@ -257,7 +257,7 @@ def criticalMap : Scene Num := withPoster (name := "curve")
       Then the map is squeezed to the orders up to 60: the points come down to the curve, and a \
       band that closes holds them from the order 25 on."
     width := filmWidth
-    frame := { center := (5, 18 / 5), height := 51 / 5, aspect := 65 / 51 }
+    frame := filmFrame (5, 18 / 5) 13 408
     trackers := [("r", 1), ("one", 0), ("dot", 0)]
     stage :=
       [belowCurve |>.named "below", band |>.named "band"] ++ axes ++ marks ++

@@ -30,7 +30,7 @@ def main : IO UInt32 := do
   let code ← TDCSGCompute.runSelfTests
   let errors := TDCSGTests.Motions.engineErrors
   for e in errors do IO.eprintln e
-  IO.println s!"animations: {TDCSGTests.Motions.siteMotions.size} checked by PILean's engine, \
+  IO.println s!"animations: {(TDCSGTests.Motions.siteMotions ++ TDCSGTests.Motions.otherMotions).size} checked by PILean's engine, \
     {errors.length} errors"
   let gaps := TDCSGTests.Motions.labelGapErrors
   for e in gaps do IO.eprintln e

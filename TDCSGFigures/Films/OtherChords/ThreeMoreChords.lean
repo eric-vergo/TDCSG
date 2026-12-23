@@ -336,7 +336,7 @@ def jumper (p : Pt8) : Elem Num8 :=
 /-! ### The film -/
 
 /-- The frame of the film. -/
-def threeFrame : Scene.Frame := { center := (0, 0), height := 5, aspect := 13 / 10 }
+def threeFrame : Scene.Frame := filmFrame (0, 0) (13 / 2) 400
 
 /-- The row of the letters. -/
 def tapeRow : Rat × Rat := (0, -2)

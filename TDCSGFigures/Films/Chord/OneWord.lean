@@ -94,7 +94,7 @@ def oneWord (i : Nat) : Scene Num :=
     description := s!"Piece {i} of the chord is carried by {n} turns of the two disks and lands on \
       the chord again. The letters of the word stand below, and a bar marks the one that is played."
     width := filmWidth
-    frame := { center := (0, -31 / 100), height := 533 / 100, aspect := 660 / 533 }
+    frame := filmFrame (0, -31 / 100) (33 / 5) 420
     stage := fans criticalNear ++ twoDisks criticalNear ++ [1, 2, 3].flatMap pieceOnChord ++
       cutMarks ++ pieceCopy i ++
       (List.range n).filterMap (fun k => (rimEnd? i k).map fun p => rimDot p |>.named s!"rim{k}") ++

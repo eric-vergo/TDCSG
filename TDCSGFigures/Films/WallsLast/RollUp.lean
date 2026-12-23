@@ -269,7 +269,7 @@ def lowerTo (n : String) (to : Rat) : Clip Num := applyMatrix n 1 0 0 (num (reac
 
 /-- The frame of the films, about the circle and the tower. -/
 def rollFrame : PILean.Scene.Frame :=
-  { center := (3 / 4, 1 / 20), height := 37 / 10, aspect := 46 / 37 }
+  filmFrame (3 / 4, 1 / 20) (23 / 5) 419
 
 /-- The frame of the same size about the line that is rolled up. -/
 def lineFrame : PILean.Scene.Frame := { rollFrame with center := (0, 1 / 20) }

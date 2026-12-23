@@ -27,18 +27,18 @@ open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
 
 %%%
 authors := ["Eric Vergo", "OpenAI GPT-6.2 Astra", "Claude"]
--- Film place: storyboard film "One more place" (central film of the front page).
--- It stands under the opening question, in the place of the figure "orbit-radius".
+-- Film "One more place" (notes/storyboards.md, Front page): `one-more-place`.
 %%%
 
 _Two overlapping disks can each be turned by a fifth of a full turn. Follow one point. Can it visit
 infinitely many places?_
 
-:::figure TDCSGFigures.orbitRadius (label := "orbit-radius") (alt := "Two closed disks grow from radius 1.5 to the critical radius. Dots mark the orbit of zero: 9 points, then 71, 151 and 801, and at the critical radius its first 1000; each orbit keeps the points of the one before.")
-All the places the point $`0` can reach when the two disks have radius $`r`: 9 at $`r=1.5` and at
-$`r=1.9`, then 71 at $`r=1.95`, 151 at $`r=2.05` and 801 at $`r=2.1`. At
-$`r=\sqrt{3+\varphi}\approx2.149` there are infinitely many, of which 1000 are drawn. Larger disks
-keep every place that smaller ones reach.
+:::figure TDCSGFigures.FilmFigures.oneMorePlace (label := "one-more-place") (alt := "Two overlapping disks that can turn by fifths, and a point in the middle. At the radius 1.5 the turns bring it to 9 places. As the disks grow the places become 71, 151 and 801, and at about 2.149 they keep coming without end. A line of the radii below shows where the finite part ends.")
+_One more place._ The places of the point $`0`, the middle of the picture. New places are ochre; earlier
+ones have the color of the text. At the first four radii all places are drawn, computed exactly. At the
+last one, the critical radius, only the first of infinitely many are drawn, 2375 in all; the number above
+the disks counts what is drawn until then. The line of radii below shows the finite part thin and the
+infinite part thick, with the critical radius in the infinite part.
 :::
 
 The answer changes at one exact radius, $`\sqrt{3+\varphi}`, where $`\varphi=(1+\sqrt5)/2\approx1.618`
@@ -128,7 +128,7 @@ At the end stand {ref "compound-symmetry"}[Compound symmetry in general],
 {ref "reading-lean"}[A short guide to the Lean] and
 {ref "figure-theorems"}[Figures and their theorems].
 
-*Side remark.* The counts in the first picture were computed in exact arithmetic. Proved in Lean:
+*Side remark.* The counts in {figref "one-more-place"}[] were computed in exact arithmetic. Proved in Lean:
 $`0` has infinitely many places at the critical radius, and larger disks keep every place
 (`TDCSG.CriticalRadius.infinite_orbit_zero_five`, `TDCSG.orbit_mono`).
 

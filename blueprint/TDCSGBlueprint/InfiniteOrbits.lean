@@ -19,8 +19,7 @@ set_option verso.blueprint.foldProofBlocks true
 %%%
 tag := "infinite-orbits"
 htmlSplit := .never
--- Film place: chapter 6, central film "Three more chords" (notes/storyboards.md), under the opening text.
--- Until then the figures order-ten, order-eight and order-twelve below are its stills.
+-- Film "Three more chords" (notes/storyboards.md, Chapter 6): `three-more-chords`.
 %%%
 
 _Was five special?_
@@ -30,6 +29,16 @@ fractions? Write $`n` for the _order_: a move turns a disk clockwise by an $`n`t
 disks have the same radius $`r`, and $`GG_n(r)` is the group of all rearrangements that the moves make.
 
 For orders 8, 10 and 12 there is again a chord, and again an exact radius at which it starts to work.
+
+:::figure TDCSGFigures.FilmFigures.threeMoreChords (label := "three-more-chords") (alt := "Two overlapping disks with a chord, for turns by an eighth, a tenth and a twelfth. The chord of order 8 is cut into five pieces. Turn by turn, a word carries each piece back onto the chord. Rolled up into a circle, the chord makes one turn by an irrational part of the circle. The same holds for the two other orders, and the marks of a point that jumps around the three circles never meet again.")
+_Three more chords._ The left disk is blue, the right one rust, and the short marks on their rims show how they
+turn. A letter $`a` turns the left disk clockwise by an eighth, $`b` the right one, and $`a^{-1}`, $`b^{-1}` turn
+them back. Pieces 1 and 2 of a chord always move forward along it; all others, purple, move back. The short
+line inside a circle shows where the ends of the chord meet. The pieces of the short chord of order 12 are
+easier to see on its circle. In the last step the point of order 10 starts at the middle of its chord, the
+two others at an end. Every turn of order 8 ends at exact places; how the chord bends into a circle is an
+illustration.
+:::
 
 :::table +header
 *
@@ -237,14 +246,21 @@ point of the segment with $`0\le t<1` has infinitely many places. _(Proved on pa
 %%%
 tag := "smaller-copies"
 number := false
--- Film place: chapter 6, second film "Smaller and smaller copies" (notes/storyboards.md), after the first
--- paragraph. Until then the figure order-eight above shows its first two points.
+-- Film "Smaller and smaller copies" (notes/storyboards.md, Chapter 6): `smaller-copies`.
 %%%
 
 The upper bounds below reach infinitely many places of $`p^*` in a second way. For order 8, the four
 moves $`b,b,a,b` carry $`p^*` to a point $`q_0` straight above it. Longer words carry it to $`q_1`,
 about $`0.414` times as far away, to $`q_2`, again $`0.414` times as far, and so on. They crowd
 together at $`p^*`.
+
+:::figure TDCSGFigures.FilmFigures.smallerCopies (label := "copies-enlarged") (alt := "Two overlapping disks, for turns by an eighth. A point on the rim of the left disk is carried straight up by four turns, and by a longer word to a place above it that is nearer. More such places crowd down to the point. A tall box beside the disks enlarges them. At each further enlargement every place moves up to where the one above it was, so that the picture of the places stays the same.")
+_Smaller and smaller copies._ Order 8 at the radius $`\sqrt{10-5\sqrt2}`. The points $`q_k` stand at the heights
+$`4(\sqrt2-1)^{k+1}` above $`p^*`. The box shows the small frame around $`p^*` enlarged, with points and names
+at their usual size; its open rings stay in place, at the heights to which the points come back. The blue
+line is the rim of the left disk with its marks; it looks straighter the more it is enlarged. All places
+are exact, at every time of the enlargement.
+:::
 
 Why such words for every $`k`? A finite collection of words moves stretches of the
 chord around. Shrink the picture toward $`p^*` by the factor $`\sqrt2-1\approx0.414`: every shrunken

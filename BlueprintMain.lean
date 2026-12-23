@@ -13,11 +13,26 @@ open Verso Doc Verso.Genre.Manual
 /-- Figure pages of earlier versions of the site and the pages of the figures that replaced them:
 `(old declaration, new declaration)`. -/
 def movedFigures : List (String × String) :=
-  [("TDCSGFigures.wordTrace", "TDCSGFigures.wordLoop1"),
-    ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.Lift.framePair"),
+  [("TDCSGFigures.wordTrace", "TDCSGFigures.FilmFigures.word1"),
+    ("TDCSGFigures.wordLoop1", "TDCSGFigures.FilmFigures.word1"),
+    ("TDCSGFigures.wordLoop2", "TDCSGFigures.FilmFigures.word2"),
+    ("TDCSGFigures.wordLoop3", "TDCSGFigures.FilmFigures.word3"),
+    ("TDCSGFigures.orbitRadius", "TDCSGFigures.FilmFigures.oneMorePlace"),
+    ("TDCSGFigures.generatorStep", "TDCSGFigures.FilmFigures.buildingAMove"),
+    ("TDCSGFigures.wordSteps", "TDCSGFigures.FilmFigures.buildingAMove"),
+    ("TDCSGFigures.chordPieces", "TDCSGFigures.FilmFigures.cutSlideRepeat"),
+    ("TDCSGFigures.exchangedIntervals", "TDCSGFigures.FilmFigures.cutSlideRepeat"),
+    ("TDCSGFigures.chordOrbit", "TDCSGFigures.FilmFigures.cutSlideRepeat"),
+    ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.FilmFigures.holdThePoint"),
+    ("TDCSGFigures.Lift.framePair", "TDCSGFigures.FilmFigures.holdThePoint"),
     ("TDCSGFigures.Lens.lensEstimate", "TDCSGFigures.FilmFigures.tipAndLine"),
     ("TDCSGFigures.Lens.lensRadius", "TDCSGFigures.FilmFigures.tipAndLine"),
-    ("TDCSGFigures.Levels.terminalZoom", "TDCSGFigures.FilmFigures.walkMeetsWall")]
+    ("TDCSGFigures.Levels.terminalZoom", "TDCSGFigures.FilmFigures.walkMeetsWall"),
+    ("TDCSGFigures.Levels.terminalCrossing", "TDCSGFigures.FilmFigures.walkMeetsWall"),
+    ("TDCSGFigures.Levels.levelWinding", "TDCSGFigures.FilmFigures.wallsKeepComing"),
+    ("TDCSGFigures.Confinement.walkToLeaf", "TDCSGFigures.FilmFigures.runningOutOfRoom"),
+    ("TDCSGFigures.Confinement.componentOfZero", "TDCSGFigures.FilmFigures.theBox"),
+    ("TDCSGFigures.coordinateBox", "TDCSGFigures.FilmFigures.theBox")]
 
 /-- Chapter pages of earlier versions of the site and the chapters that hold their statements:
 `(old folder, new folder)`. -/
@@ -36,6 +51,7 @@ def movedChapters : List (String × String) :=
       "Infinite-orbits-for-eighths___-tenths-and-twelfths"),
     ("Other-orders/What-a-certificate-adds", "Walls-again"),
     ("Verification/Software-and-typeface-credits", "Verification"),
+    ("Figures-and-their-theorems/Theorems-disks", "Figures-and-their-theorems/Theorems-front"),
     ("Figures-and-their-theorems/Theorems-part-one", "Figures-and-their-theorems/Theorems-front"),
     ("Figures-and-their-theorems/Theorems-part-two",
       "Figures-and-their-theorems/Theorems-confinement"),

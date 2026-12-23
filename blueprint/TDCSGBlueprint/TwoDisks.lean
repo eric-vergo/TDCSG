@@ -36,11 +36,6 @@ Turn the left disk clockwise by a fifth of a full turn. Every point inside it or
 carried along; every other point stays. Call this move $`a`. The move $`b` does the same with the
 right disk.
 
-:::figure TDCSGFigures.generatorStep (label := "generator-step") (links := TDCSGFigures.generatorStep_full) (alt := "Two overlapping closed disks of radius 1.5 centered at minus one and one, with their lens. The left disk turns 72 degrees clockwise, carrying the points inside it; the points just outside stay. An arc shows the turn of the origin to a of zero.")
-The move $`a` at radius $`1.5`. The point $`0` turns by $`72^\circ` about $`-1`, along the
-dashed arc, to $`a(0)=-1+\zeta^4`, where $`\zeta=e^{2\pi i/5}`.
-:::
-
 Instead of a fifth, turn by $`360/n` degrees, for a whole number $`n`; $`n` is the _order_ of the
 turn. The two disks may have different orders and different radii.
 
@@ -65,9 +60,7 @@ Undoing a move needs no new move: after one turn by a fifth, four more bring eve
 %%%
 tag := "disks-words"
 number := false
--- Film place: storyboard film "Building a move, one turn at a time" (central film of the chapter).
--- It stands under the first paragraph, in the place of the figures "generator-step" and "word-steps":
--- the point 0.86 at radius 2.13 and the word bbabaaaabbb.
+-- Film "Building a word, one turn at a time" (notes/storyboards.md, Chapter 1): `building-a-move`.
 -- Film place: storyboard film "Order matters", under the paragraph "The order matters":
 -- the words ab and ba on the point 0, in two panels.
 %%%
@@ -76,14 +69,15 @@ A list of moves, written as a row of letters and carried out from left to right,
 means first the left disk, then the right one. A letter does nothing to a point outside its disk at
 that moment.
 
-:::figure TDCSGFigures.wordSteps (label := "word-steps") (alt := "Two overlapping disks of radius 2.1 about minus one and one. The origin follows the word a b b a: it turns once about minus one, then twice about one, leaving faint marks; at the last letter it lies outside the left disk, as a dashed segment shows, and stays.")
-The word $`abba` followed from the point $`0` at radius $`2.1`: $`z_k` is its place after
-$`k` letters. Each letter turns about its center, circled. The last $`a` finds $`z_3` farther than
-$`2.1` from $`-1` (dashed), outside the left disk, so $`z_4=z_3`.
+:::figure TDCSGFigures.FilmFigures.buildingAMove (label := "building-a-move") (alt := "Two overlapping disks and a point near the right center. The word b b a b a a a a b b b is written letter by letter, and with each letter a disk turns clockwise by a fifth. The fourth letter finds the point outside the right disk, and the point stays. After the last letter the point is back where it began. Then the same word is played on another point, which does not come back.")
+_Building a word, one turn at a time._ Two disks of the radius $`2.13` and the point $`0.86`. A disk is
+shown with spokes while it turns; the point rides in the dark sector. An open ring marks its start. The
+square inset enlarges the neighborhood of the right center. A letter in parentheses finds the point outside
+its disk. The last step plays the same word on the point $`0`, an open ring, and writes it in a second row.
 :::
 
-*An example to keep.* Take $`r=2.13` and the point $`0.86`, which lies in both disks. Play the word
-$`bbabaaaabbb`.
+*An example to keep.* The film takes $`r=2.13` and the point $`0.86`, which lies in both disks, and plays the
+word $`bbabaaaabbb`.
 
 * The letters $`b`, $`b` move the point a little: it is only $`0.14` away from the center $`1`.
 * The letter $`a` swings it far to the left, out of the right disk.
@@ -305,6 +299,5 @@ the critical radius are `TDCSG.finite_GG_of_lt_criticalRadius` and
 `TDCSG.infinite_GG_of_criticalRadius_lt`. More is in the
 {ref "reading-lean"}[guide to the Lean].
 
-*The figures.* The pictures at rest are exact (`TDCSGFigures.generatorStep_spec`,
-`TDCSGFigures.generatorStep_keys`, `TDCSGFigures.wordSteps_spec`); the turns between them are drawn by
-the browser.
+*The film.* All places and turns in {figref "building-a-move"}[] are exact. That the word brings the point
+$`0.86` home, with its fourth letter idle, is `TDCSGFigures.Examples.short_idle`.

@@ -65,7 +65,7 @@ def openingNew : List Nat := [0, 1, 2, 3, 5, 6, 7, 8]
 /-! ### The picture -/
 
 /-- The frame of the film. -/
-def placeFrame : Frame := { center := (0, -2 / 5), height := 61 / 10, aspect := 66 / 61 }
+def placeFrame : Frame := filmFrame (0, -2 / 5) (33 / 5) 481
 
 /-- A part of the places as one line of the width `d` points in the color of what is new: for each place
 a stroke with round ends, shorter than a tenth of a pixel, which looks like a dot. Its start is less

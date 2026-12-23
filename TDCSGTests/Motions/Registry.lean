@@ -10,22 +10,23 @@ namespace TDCSGTests.Motions
 
 open PILean PILean.Exact TDCSGFigures TDCSGFigures.Early
 
-/-- The animations of the site, with the names of their files in the site: the declaration's name,
-without the name of its module where the module's name begins it (`walkToLeaf`, declared in
-`TDCSGFigures.Confinement`). -/
+/-- The animations of the site that are not films, with the names of their files in the site. -/
 def siteMotions : Array (String × PILean.Plane.MotionPanels) := #[
-  ("TDCSGFigures.wordLoop1", wordLoop1),
-  ("TDCSGFigures.wordLoop2", wordLoop2),
-  ("TDCSGFigures.wordLoop3", wordLoop3),
-  ("TDCSGFigures.Lift.framePair", Lift.framePair),
   ("TDCSGFigures.extensionJump", extensionJump),
-  ("TDCSGFigures.disjointDisks", disjointDisks),
-  ("TDCSGFigures.generatorStep", generatorStep),
-  ("TDCSGFigures.wordSteps", wordSteps),
-  ("TDCSGFigures.exchangedIntervals", exchangedIntervals),
-  ("TDCSGFigures.chordOrbit", chordOrbit),
+  ("TDCSGFigures.disjointDisks", disjointDisks)]
+
+/-- The animations of the library that no page shows. They are checked like those of the site. -/
+def otherMotions : Array (String × PILean.Plane.MotionPanels) := #[
+  ("wordLoop1", wordLoop1),
+  ("wordLoop2", wordLoop2),
+  ("wordLoop3", wordLoop3),
+  ("framePair", Lift.framePair),
+  ("generatorStep", generatorStep),
+  ("wordSteps", wordSteps),
+  ("exchangedIntervals", exchangedIntervals),
+  ("chordOrbit", chordOrbit),
   ("walkToLeaf", Confinement.walkToLeaf),
-  ("TDCSGFigures.orbitRadius", orbitRadius),
+  ("orbitRadius", orbitRadius),
   ("terminalCrossing", Levels.terminalCrossing),
   ("componentOfZero", Confinement.componentOfZero),
   ("levelWinding", Levels.levelWinding)]

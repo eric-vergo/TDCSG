@@ -33,18 +33,24 @@ Now they close a box around the walk, the same box for every point, with finitel
 %%%
 tag := "boxed-in-long-walk"
 number := false
--- Film place: chapter 5, central film "Running out of room", at r = 2.13, x = 1/5. The figure walkToLeaf shows its steps 1 to 4.
+-- Film "Running out of room" (notes/storyboards.md, Chapter 5): `running-out-of-room`, at r = 2.13, x = 1/5.
 %%%
 
 Take the radius $`r=2.13` of Chapter 3 again, and another point, $`z=-0.6`. The window's center is now $`x=1/5`, and the walk is much
 longer than the one there.
 
-:::figure TDCSGFigures.Confinement.walkToLeaf (label := "walk-to-leaf") (alt := "A circle walks a path of labels inside a circular window. Its last step reaches the label n at the window's edge; the other candidates of n appear outside the window, and the circle steps back.")
-A walk in the center graph at $`r=2.13`, $`x=1/5`. The circle marks the walk; dots are left centers, squares right centers.
-After $`13` steps the counter $`n_2` has gone from $`0` down to $`-4`. The next step goes down to the wall $`-5`, to the label
-$`n=(0,3,-5,4,-2)` at the window's edge. The other places $`n+e_k`, $`k\ne2` (open rings), lie outside the
-window: $`n` is a dead end, and the walk can only step back to $`n+e_2`.
+:::figure TDCSGFigures.FilmFigures.runningOutOfRoom (label := "running-out-of-room") (alt := "At the left a circular window, at the right five rows of floors, one for each counter. A walker makes 14 steps in the window. Each step moves the dot of one counter by one floor. The third counter comes to a wall at floor minus 5, where the walker finds a dead end and turns back. Then all centers that can be reached appear, 131 in 23 steps, and none after them. Every counter has stayed between its walls.")
+_Running out of room._ At the left the window at $`r=2.13` for the point $`z=-0.6`, turned so that a step that
+raises the counter $`n_2` goes straight up. A disk is a left center, a square a right one; a dashed step
+ends outside the window. At the right the five counters, each on its floors. A green line is a wall, and the
+pale band over it stands for the stairs up from its floor. The last steps show for each counter the
+nearest wall on either side of the floors it takes. The heights of the floors are a choice of the
+drawing. Everything else is computed exactly.
 :::
+
+After $`13` steps the counter $`n_2` has gone from $`0` down to $`-4`. The next step goes down to the wall $`-5`, to the
+label $`n=(0,3,-5,4,-2)` at the window's edge. The other places $`n+e_k`, $`k\ne2`, lie outside the
+window: $`n` is a dead end, and the walk can only step back to $`n+e_2`.
 
 Now follow every walk from $`0` at once. New centers appear for $`23` steps, then no more: $`131` centers,
 joined by $`144` edges. No list of turns can take the point $`z=-0.6` to another center.
@@ -59,12 +65,13 @@ them.
 %%%
 tag := "boxed-in-one-step"
 number := false
--- Film place: chapter 5, second film "The box", steps 1 and 2.
+-- Steps 1 to 4 of the film `the-box`, in the next section, show this section.
 %%%
 
 Take one counter, with a wall below the start and a wall above. To pass a wall, the walk must take a stair with a dead end at one of its ends.
 If the dead end is on the far side, the walk steps into it and must come back the same way. If it is on the near side, the walk already stands in it.
 Then it came in by the only edge there is, that very stair, so it had already been beyond the wall, unless it started there.
+The first steps of {figref "the-box"}[] show a counter that touches both its walls and passes neither.
 
 This holds for any graph. Its dots are its _vertices_, and a dead end,
 a vertex with only one neighbor, is a _leaf_. In the statement, $`S` is the set between the walls and $`s` is the start. The condition on the
@@ -110,7 +117,7 @@ So a walk that starts well between the walls gets at most one floor out on each 
 %%%
 tag := "confinement"
 number := false
--- Film place: chapter 5, second film "The box", steps 3 and 4.
+-- Film "The box" (notes/storyboards.md, Chapter 5): `the-box`.
 %%%
 
 Do this for all five counters. The walk starts at $`0` or at $`e_0`, so after the first step every counter is on a floor from $`-1` to
@@ -132,18 +139,18 @@ the slab $`lo<n_j\le hi`. By the two preceding lemmas, every reachable label lie
 next to it. Hence $`lo\le n_j\le hi+1`, so $`|n_j|\le 2K+4`, and $`D=2K+4` is a bound.
 :::
 
-Here is the box for a smaller example, the point $`z=0` at $`r=1.95`.
+Here is one counter on a long walk, and then the box for a smaller example, the point $`z=0` at $`r=1.95`.
 
-:::figure TDCSGFigures.Confinement.componentOfZero (label := "component-of-zero") (links := TDCSGFigures.Confinement.componentOfZero_full) (alt := "Labels inside a circular window appear layer by layer, by their distance from the label 0, until eighteen labels, dots and squares, joined by edges into a star-shaped pattern fill the window.")
-All $`18` labels that can be reached from $`0` for $`x=1/2` and $`r=1.95`, each
-at its place $`P(n)` in the window: dots for weight zero, squares for weight one. They appear by their distance
-from $`0` in the graph: 1, 3, 4, 4, 4 and 2 labels at distances 0 to 5.
-Segments that merely cross do not meet in the graph.
-:::
-
-:::figure TDCSGFigures.coordinateBox (label := "coordinate-box") (inline := true) (links := TDCSGFigures.coordinateBox_full) (alt := "Five horizontal rows, one per counter, with open rings for walls and dots for the values reached by the component of zero.")
-The same $`18` labels taken apart into their five counters. The rings mark the nearest walls $`lo\le-3` and $`hi\ge3`;
-every dot is at $`-1`, $`0` or $`1`.
+:::figure TDCSGFigures.FilmFigures.theBox (label := "the-box") (alt := "First a graph: the floor of one counter during a walk of 265 steps. The line goes down to a wall at floor minus 28, turns, goes up to a wall at floor 27 and turns again. Then, for smaller disks, a window with 18 centers and beside it five rows of floors, each between two walls. One dot in every row, joined by a line, makes the label of a center.")
+_The box._ The point $`z=0`. First a walk at $`r=2.1317`, $`265` steps and one step back: the line shows the floor
+of the counter $`n_2` after each step. A green line is a wall, and the pale band over it stands for the
+stairs up from its floor, the only ones that cross the wall: so the walk gets down to the line of the lower
+wall and one floor above the line of the upper one. Then the same point at $`r=1.95`, with its window and all
+five counters. For each counter the picture shows the nearest wall at floor $`-3` or below and the nearest at
+floor $`3` or above, as in the proof; $`n_1` and $`n_4` have one more wall, at floor $`2`. The lines of the
+$`18` centers share many of their pieces. The walls depend on the point, but one bound on their distance serves
+every point. The walk, the walls and the centers are computed exactly; while the line of the walk is drawn,
+the mark glides straight ahead.
 :::
 
 A label is one choice in every row. With counters from $`-D` to $`D` there are at most $`(2D+1)^5` labels.
@@ -253,9 +260,8 @@ each edge glues two of them together: $`5\cdot131-144=511`. That no others agree
 (`TDCSGExamples.long_dist_le`), the $`131` centers (`TDCSGExamples.long_ncard`) and the two stairs at a wall
 (`TDCSGExamples.long_goodCrossing_iff`). {ref "centers-remarks"}[Decided exactly] are the path, the new centers at each step and the edges
 (`TDCSGFigures.Examples.long_path`, `TDCSGFigures.Examples.long_layers`, `TDCSGFigures.Examples.long_component`), and the least and greatest values of the counters: $`[-6,1]`,
-$`[-3,6]`, $`[-5,4]`, $`[-5,4]`, $`[-3,6]` for $`n_0` to $`n_4` (`TDCSGFigures.Examples.long_extent`). The pictures of
-{figref "walk-to-leaf"}[] at which the circle rests are stated by `TDCSGFigures.Confinement.walkToLeaf_spec`, the layers of
-{figref "component-of-zero"}[] by `TDCSGFigures.Confinement.componentOfZero_keys`; the movement in between is illustration.
+$`[-3,6]`, $`[-5,4]`, $`[-5,4]`, $`[-3,6]` for $`n_0` to $`n_4` (`TDCSGFigures.Examples.long_extent`). The film
+{figref "running-out-of-room"}[] is drawn from the same data.
 
 *Its walls.* The nearest walls at floor $`-3` or below and at floor $`3` or above are
 $`-87` and $`57` for $`n_0`, $`-16` and $`128` for $`n_1` and $`n_4`, and $`-5` and $`139` for $`n_2` and $`n_3`. Lean has proved that they are walls

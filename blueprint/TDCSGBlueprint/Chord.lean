@@ -29,8 +29,8 @@ set_option verso.blueprint.foldProofBlocks true
 %%%
 tag := "chord"
 htmlSplit := .never
--- Film place: film "Cut, slide, repeat", steps 1 to 8 (notes/storyboards.md, Chapter 2).
--- It stands here, under the opening text; the figure "critical-chord" stays below it as the map.
+-- Film "Cut, slide, repeat" (notes/storyboards.md, Chapter 2): `cut-slide-repeat`. The figure
+-- "critical-chord" below it is the map of the chapter.
 %%%
 
 _Turn a disk by a fifth, five times, and everything is back where it began. How can turning by
@@ -42,6 +42,17 @@ $`\varphi=(1+\sqrt5)/2\approx1.618` is the golden ratio, and one straight segmen
 Three lists of turns cut this segment into pieces and put the pieces back in another order.
 Repeating this carries $`0` to a new place every time. So at $`R` and every larger radius the group
 $`GG_5(r)` is infinite.
+
+:::figure TDCSGFigures.FilmFigures.cutSlideRepeat (label := "cut-slide-repeat") (alt := "Two overlapping disks with a slanted chord in the lens, cut into three pieces. Turns of the disks carry each piece back onto the chord, in the new order 3, 1, 2. The old and the new order close to two circles, and one turn of the inner circle makes them agree. A point makes this turn again and again and leaves a new mark each time.")
+_Cut, slide, repeat._ The two disks at the critical radius $`R=\sqrt{3+\varphi}` and the chord with its three
+pieces: thin where they start, thick where the turns carry them. The disk that turns is tinted and shows
+five spokes. In the rows and circles, a piece keeps its color and its number; the short line marks where the
+ends of the chord are joined. The turns, the exchange and the marks are exact. The bending of the chord is
+an illustration, and the circles are not to the scale of the chord.
+:::
+
+The sections below go through the film: the chord, its pieces and their words, the turn of the circle, and
+the marks.
 
 # A chord that just fits
 
@@ -95,10 +106,12 @@ nothing, so after each word the segment points in its old direction again. But t
 two different centers, so the segment has been slid. The words are chosen so that each piece slides
 along the chord itself and ends inside it.
 
-:::figure TDCSGFigures.wordLoop1 (label := "word-trace") (alt := "A short segment at the left end of the chord turns five times by a fifth and lands on the chord further right.")
-Word 1, $`a^{-1}a^{-1}b^{-1}a^{-1}b^{-1}`, carries piece 1 back into the chord, moved by
-$`(2\varphi-2)E`. The piece stays on the chord, dashed, while a copy is turned. A small circle marks
-the center of the last turn; a dot marks an end that lies on the rim of the disk that turns next.
+:::figure TDCSGFigures.FilmFigures.word1 (label := "word-1") (alt := "Piece 1 of the chord is carried by five turns of the two disks and lands on the chord again. The letters of the word stand below, and a bar marks the one that is played.")
+_Word 1, letter by letter._ The word $`a^{-1}a^{-1}b^{-1}a^{-1}b^{-1}` carries piece 1 back into the chord,
+moved by $`(2\varphi-2)E`, at the radius $`R`. The disk that turns is tinted and shows five spokes. The thin
+line is the chord with its three pieces, the thick one the copy that is carried. A point marks an end that
+lies exactly on the rim of the disk that turns next. All turns are exact. The {ref "chord-remarks"}[side remarks] have
+the films of the two other words.
 :::
 
 The slides are easy to check. A disk has no dents: if both ends of a segment lie in it, the whole
@@ -283,23 +296,20 @@ differs from $`2\varphi-2` by $`2`. In Lean the kernel decides every check.
 %%%
 tag := "chord-circle"
 number := false
--- Film place: steps 5 and 6 of the film "Cut, slide, repeat" (the pieces change places,
--- the chord bends into a circle). The figure "exchanged-intervals" stands here until then.
+-- Steps 6 to 9 of the film `cut-slide-repeat` show this section.
 %%%
 
 Now look only at the ruler. Pieces 1 and 2 both slide to the right by
 $`2\varphi-2\approx1.236`. Piece 3 slides to the left by $`4-2\varphi\approx0.764` and fills the gap
-they left. Together they cover the chord again, in the order 3, 1, 2.
-
-:::figure TDCSGFigures.exchangedIntervals (label := "exchanged-intervals") (links := TDCSGFigures.exchangedIntervals_full) (alt := "The pieces read 1, 2, 3 in the top row and 3, 1, 2 in the bottom row, on the same interval.")
-The ruler from $`-1` to $`1` before the words are applied (top row) and after (bottom row).
-:::
+they left. Together they cover the chord again, in the order 3, 1, 2, as the rows “before” and “after” of
+{figref "cut-slide-repeat"}[] show.
 
 Join the two ends of the ruler, so that it becomes a circle of circumference $`2`. Numbers that
 are equal modulo two, written $`\equiv`, now mark the same point. Going left by $`4-2\varphi` and
 right by $`2\varphi-2` lead to the same place, because together they are once around. So the
 exchange of three pieces is one turn of this circle, by $`2\varphi-2=2/\varphi` out of $`2`: the fraction
-$`1/\varphi\approx0.618` of a full turn.
+$`1/\varphi\approx0.618` of a full turn. In the film the inner circle makes this turn, and its pieces stop beside
+those of the outer one.
 
 This is where fifths stop being fifths: $`1/\varphi` is not a fraction of whole numbers.
 
@@ -308,14 +318,13 @@ This is where fifths stop being fifths: $`1/\varphi` is not a fraction of whole 
 %%%
 tag := "chord-returns"
 number := false
--- Film place: steps 7 and 8 of the film "Cut, slide, repeat" (the marks on the circle,
--- then back to the chord and the disks). The figure "chord-orbit" stands here until then.
+-- Steps 10 to 13 of the film `cut-slide-repeat` show this section.
 %%%
 
 Follow the point $`0`. It lies in piece 3, so apply word 3; look which piece it is in now, and apply
 the word of that piece; and so on. Call each such step a _return_ to the chord, and let $`t_k` be
 the place on the ruler after $`k` returns. The first places after $`t_0=0` are about $`-0.764`,
-$`0.472`, $`-0.292`, $`0.944` and $`0.180`.
+$`0.472`, $`-0.292`, $`0.944` and $`0.180`. The film marks the first 34 places.
 
 No place comes twice. Suppose the point came back to an earlier place. Between the two visits
 the circle was turned $`d` times, and the total would be a whole number $`e` of full turns. Then
@@ -348,12 +357,6 @@ irrational. So $`k=l`. The points $`t_kE` are therefore distinct, since $`E\ne0`
 zero is infinite. {bpref "infinite_of_orbit"}[An infinite orbit] forces an infinite group.
 :::
 
-:::figure TDCSGFigures.chordOrbit (label := "chord-orbit") (links := TDCSGFigures.chordOrbit_full) (alt := "A point hops down 25 rows, each hop moving it along the ruler from minus one to one.")
-The places $`t_0,t_1,\ldots,t_{24}` of the point $`0` on the ruler, one row per return $`k` from the
-top. The bands mark the three pieces. Each point has the color of its band, whose word is applied
-next. The end $`t=-1` (filled) belongs to the range and the end $`t=1` (open ring) does not.
-:::
-
 This is the infinite half of the main theorem. It holds at $`R` itself, so finiteness is possible
 only strictly below $`R`.
 
@@ -362,9 +365,9 @@ only strictly below $`R`.
 %%%
 tag := "chord-radius"
 number := false
--- Film place: film "Why it needs this radius" (the chord with r slightly below R).
--- Data for it: the first failing letters stated in the side remark "Which letters fail", read off
--- the tables in the proof of "word_action". No existing figure shows this.
+-- Film "Why it needs this radius" (notes/storyboards.md, Chapter 2): `smaller-disks`. The first failing
+-- letters stated in the side remark "Which letters fail" are read off the tables in the proof of
+-- "word_action".
 %%%
 
 What goes wrong if the disks are a little smaller? For $`r<R` the ends of the chord stick out,
@@ -372,6 +375,14 @@ $`E` of the left disk and $`-E` of the right one. The two cuts fail too, althoug
 inside both disks: at the radius $`R`, a word carries each of them exactly to the rim of the disk
 that turns next. In slightly smaller disks that turn misses the cut and the points of the piece
 close to it. _(Proved on paper; see the side remarks.)_
+
+:::figure TDCSGFigures.FilmFigures.smallerDisks (label := "smaller-disks") (alt := "The two disks shrink a little, and the ends of the chord stick out. Each of the three words now has a turn that misses a small part of its piece, and that part stays behind. At the radius 2.13 the missed parts are shaded on the chord, and the point 0 lands in one of them after six returns.")
+_Why it needs this radius._ The pieces are torn at $`r=2.05`, where the lost parts are easy to see. The same
+turns miss a part of their piece at every radius from $`1.992` up to the critical one, but not at that one.
+The last steps show the chord alone at $`r=2.13`, turned level and enlarged; the shaded parts are missed by a
+turn of their word. The point is drawn on half circles from place to place, which is a choice of the
+drawing. This shows that these three words fail, not that the group is finite: the next chapters prove that.
+:::
 
 Under repeated turns by an irrational fraction of a full turn, the places of a point come
 arbitrarily close to every point of the circle.
@@ -404,18 +415,16 @@ the infinite orbit of $`0` at this radius. J. Wu's
 [thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948) has a proof as well.
 The Lean proof linked here treats all radii $`r\ge R` at once.
 
-*The other two words*, played like word 1 in {figref "word-trace"}[].
+*The other two words*, played like word 1 in {figref "word-1"}[].
 
-:::figure TDCSGFigures.wordLoop2 (label := "word-trace-2") (alt := "A segment in the middle of the chord turns five times by a fifth and lands on the chord beside the landing of the first word.")
-Word 2, $`ababb`, moves piece 2 by $`(2\varphi-2)E`.
+:::figure TDCSGFigures.FilmFigures.word2 (label := "word-2") (alt := "Piece 2 of the chord is carried by five turns of the two disks and lands on the chord beside the landing of piece 1. The letters of the word stand below, and a bar marks the one that is played.")
+_Word 2, letter by letter._ The word $`ababb` moves piece 2 by $`(2\varphi-2)E`. The marks mean the same as in
+the film of word 1.
 :::
 
-:::figure TDCSGFigures.wordLoop3 (label := "word-trace-3") (alt := "The longest segment, at the right end of the chord, turns six times by a fifth and lands at the left end.")
-Word 3, $`abab^{-1}a^{-1}b^{-1}`, moves piece 3 by $`(2\varphi-4)E`, to the left end of the chord.
-:::
-
-:::figure TDCSGFigures.chordPieces (label := "chord-pieces") (inline := true) (links := TDCSGFigures.chordPieces_full) (alt := "The chord in the lens of the two disks, cut into three numbered pieces; the three words are written below.")
-All three pieces, with the word that moves each, at the radius $`R`.
+:::figure TDCSGFigures.FilmFigures.word3 (label := "word-3") (alt := "Piece 3 of the chord is carried by six turns of the two disks and lands at the left end of the chord. The letters of the word stand below, and a bar marks the one that is played.")
+_Word 3, letter by letter._ The word $`abab^{-1}a^{-1}b^{-1}` moves piece 3 by $`(2\varphi-4)E`, to the left end
+of the chord.
 :::
 
 *Which letters fail.* At $`R`, the first letter of word 2 carries the cut $`(1-\varphi)E` to $`-E`,
@@ -431,6 +440,6 @@ of their piece, and word 3 on about six percent. _(Numerical.)_
 *The corners of the lens.* The circles cross at $`\pm i\sqrt{r^2-1}`. At $`r=R` this is
 $`\pm(\zeta-\zeta^4)`, since $`|\zeta-\zeta^4|^2=4\sin^2(72^\circ)=2+\varphi=R^2-1`.
 
-*What is exact in the pictures.* Every step is exact; the motion between steps is an illustration.
-The steps of {figref "exchanged-intervals"}[] and {figref "chord-orbit"}[] are stated in
-`TDCSGFigures.exchangedIntervals_keys` and `TDCSGFigures.chordOrbit_keys`.
+*What is exact in the pictures.* The films draw the turns of the three words, the exchange of the pieces and
+the marks from exact numbers. The radius $`R` is replaced by a rational number less than a millionth below it, and places on the circles
+are rounded by less than that.

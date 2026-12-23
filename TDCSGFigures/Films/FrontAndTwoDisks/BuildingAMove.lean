@@ -132,7 +132,7 @@ def replayAll (k : Nat) (is : List Nat) : List (Clip Num) :=
 /-! ### The film -/
 
 /-- The frame of the film. -/
-def moveFrame : Scene.Frame := { center := (0, 17 / 20), height := 31 / 5, aspect := 67 / 62 }
+def moveFrame : Scene.Frame := filmFrame (0, 17 / 20) (67 / 10) 482
 
 /-- An arrow around the disk of a letter, which shows the way it turns, with the letter. It fades in:
 a bent arrow that is drawn has a tip that turns, which the writer follows with great effort. -/

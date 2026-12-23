@@ -3,7 +3,7 @@
 """The browser checks of the films (PILean's scenes) in the site's pages.
 
     python3 -I scripts/site_scenes.py SITE FILMS [--shots DIR] [--engine chromium|firefox|webkit]
-        [--defects]
+        [--defects] [--workers N] [--chapters]
 
 SITE is the generator's `html-multi` folder; FILMS the folder `films` that `lake exe
 tdcsg-motion-out` writes: the pictures of each film at its pause points, at its still and at its
@@ -26,9 +26,11 @@ comparison as the page shows its picture (`differs`): by the same kind of elemen
 and the same fraction of a pixel, after the film is moved down to a whole pixel (`WHOLE`).
 
 With `--defects`, changes are planted in the first chapter page with a film, and each must fail the
-check named for it.
+check named for it. `--workers N` checks N pages at a time, each in its own browser. `--chapters` leaves
+out the figures' own pages, which show the same files as the chapters with the same player.
 """
 import base64
+import concurrent.futures
 import json
 import os
 import re
@@ -237,16 +239,58 @@ DEFECTS = [
 ]
 
 
-def main(argv):
+def page_checks(site, directory, base, url, films, engine, shots=None):
+    """The checks of the page `url` with a browser of its own: the verdicts, and the ids of the films
+    that the page shows."""
     from playwright.sync_api import sync_playwright
-    rest, shots = list(argv), None
+    c = site_browser.Checks(keep=True)
+    text = (Path(site) / url / "index.html").read_text(encoding="utf-8")
+    prefixes = prefixes_of(text, films)
+    shown = len(re.findall(rf'<div class="pilean-motion[^>]*{SCENE}', text))
+    c.check(f"{url}: every film of the page is one that the checks know",
+            0 < shown == len(prefixes), f"{shown} films, known: {sorted(prefixes)}")
+    here = [f for f in films if f["id"] in prefixes]
+    with sync_playwright() as p:
+        browser = site_browser.launch(p, engine)
+        SiteScenes(c, browser, directory, base + url, here, prefixes, site=True).all(shots)
+        browser.close()
+    return c, set(prefixes)
+
+
+def defect_checks(site, directory, base, url, films, engine):
+    """The planted defects, in the first film of the page `url`: the verdicts."""
+    from playwright.sync_api import sync_playwright
+    c = site_browser.Checks(keep=True)
+    text = (Path(site) / url / "index.html").read_text(encoding="utf-8")
+    prefixes = prefixes_of(text, films)
+    here = [f for f in films if f["id"] in prefixes][:1]
+    with sync_playwright() as p:
+        browser = site_browser.launch(p, engine)
+        for what, old, new, words in DEFECTS:
+            kept = site_browser.Checks(keep=True)
+            SiteScenes(kept, browser, directory, base + url, here, prefixes,
+                       re.sub(old, new, text), site=True).all()
+            failed = [x for x in kept.lines if x.startswith("FAIL")]
+            c.check(f"defect noticed: {what}",
+                    re.search(old, text) and any(words in x for x in failed),
+                    f"{[x[:120] for x in failed]}")
+        browser.close()
+    return c
+
+
+def main(argv):
+    rest, shots, workers = list(argv), None, 1
     try:
         engine = site_browser.engine_option(rest)
-        defects = "--defects" in rest
-        rest = [a for a in rest if a != "--defects"]
+        defects, only_chapters = "--defects" in rest, "--chapters" in rest
+        rest = [a for a in rest if a not in ("--defects", "--chapters")]
         if "--shots" in rest:
             i = rest.index("--shots")
             shots = rest[i + 1]
+            del rest[i:i + 2]
+        if "--workers" in rest:
+            i = rest.index("--workers")
+            workers = max(1, int(rest[i + 1]))
             del rest[i:i + 2]
         site, directory = rest
     except (ValueError, IndexError) as e:
@@ -257,33 +301,27 @@ def main(argv):
     films = json.loads((Path(directory) / "scenes.json").read_text(encoding="utf-8"))
     c = site_browser.Checks()
     pages = scene_pages(site)
+    chapters = [url for url in pages if not url.startswith("Figures/")]
+    if only_chapters:
+        pages = chapters
     server, base = site_browser.serve(site)
-    in_chapters, planted = set(), False
-    with sync_playwright() as p:
-        browser = site_browser.launch(p, engine)
-        for url in pages:
-            text = (Path(site) / url / "index.html").read_text(encoding="utf-8")
-            prefixes = prefixes_of(text, films)
-            shown = len(re.findall(rf'<div class="pilean-motion[^>]*{SCENE}', text))
-            c.check(f"{url}: every film of the page is one that the checks know",
-                    0 < shown == len(prefixes), f"{shown} films, known: {sorted(prefixes)}")
-            chapter = not url.startswith("Figures/")
+    in_chapters = set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = [(url in chapters, pool.submit(page_checks, site, directory, base, url, films, engine,
+                                              shots if url in chapters else None))
+                for url in chapters + [url for url in pages if url not in chapters]]
+        if defects:
+            jobs.append((False, pool.submit(defect_checks, site, directory, base, chapters[0], films,
+                                            engine)))
+        for chapter, job in jobs:
+            done = job.result()
+            part, found = done if isinstance(done, tuple) else (done, set())
+            for line in part.lines:
+                c.say(line)
+            c.count += part.count
+            c.failed += part.failed
             if chapter:
-                in_chapters |= set(prefixes)
-            here = [f for f in films if f["id"] in prefixes]
-            SiteScenes(c, browser, directory, base + url, here, prefixes, site=True).all(
-                shots if chapter else None)
-            if defects and chapter and not planted:
-                planted = True
-                for what, old, new, words in DEFECTS:
-                    kept = site_browser.Checks(keep=True)
-                    SiteScenes(kept, browser, directory, base + url, here[:1], prefixes,
-                               re.sub(old, new, text), site=True).all()
-                    failed = [x for x in kept.lines if x.startswith("FAIL")]
-                    c.check(f"defect noticed: {what}",
-                            re.search(old, text) and any(words in x for x in failed),
-                            f"{[x[:120] for x in failed]}")
-        browser.close()
+                in_chapters |= found
     server.shutdown()
     c.check("every film is in a chapter", in_chapters == {f["id"] for f in films},
             f"missing: {sorted({f['id'] for f in films} - in_chapters)}")

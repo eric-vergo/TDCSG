@@ -338,7 +338,7 @@ def failNames : List String :=
   (List.range copyFails.length).flatMap fun i => [s!"fail{i}", s!"ring{i}"]
 
 /-- The frame of the film. -/
-def frameAt : Frame := { center := (-1 / 10, -3 / 4), height := 37 / 10, aspect := 35 / 37 }
+def frameAt : Frame := filmFrame (-1 / 10, -3 / 4) (7 / 2) 550
 
 /-- The turn by an eighth of the named objects about the center of the window. -/
 def turnAll (ns : List String) : Clip Q2 := allIn 2 (ns.map (turnAbout · center (1 / 8)))

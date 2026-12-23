@@ -131,7 +131,7 @@ def growthWords (n : Nat) : String :=
 /-! ### The film -/
 
 /-- The frame of the film. -/
-def copiesFrame : Scene.Frame := { center := (0, 1 / 10), height := 57 / 10, aspect := 4 / 3 }
+def copiesFrame : Scene.Frame := filmFrame (0, 1 / 10) (38 / 5) 390
 
 /-- Where the view goes when the box comes in: the box is to the right of the frame at the start. -/
 def besideBox : Rat × Rat := (1, 1 / 10)

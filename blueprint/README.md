@@ -148,8 +148,8 @@ theorem that states what it draws. Links to Lean declarations, in the source lin
 elements of an inline picture, lead into the site (`leanLinks := .site`): to the declaration's
 row in the Lean panel of the Blueprint entry that names it, or, for the theorems of the figures,
 to the inline Lean block that defines it. The build warns about a declaration with no such place.
-The page Figures lists every figure. Of the 28 figures, 18 have the standing "linked"; the other ten,
-eight animations and two films, are illustrations.
+The page Figures lists every figure. Of the 34 figures, 11 have the standing "linked", two of them
+animations; the other 23, the films, are illustrations.
 
 The theorems of the figures are stated and proved in Lean blocks of the page "Figures and their
 theorems", `TDCSGFigureTheorems.lean`, one section per chapter that has figures. `<name>_spec` writes out
@@ -164,8 +164,7 @@ of the kernel replay; `lake build TDCSGBlueprint` checks them.
 `scripts/check-pages.py` reads the manifest, requires a visible numbered caption, an accessible
 name and gapless numbering, allows no other image in the pages, follows the Lean links and every
 link to a place in the same page, requires every animation to be recorded as checked strictly
-(`checks` `fail`, no error left) and with its narrow rendition (except the orbit of the front page
-and the walk to a dead end, scaled down as a whole on a small screen), requires the standing and the
+(`checks` `fail`, no error left) and with its narrow rendition, requires the standing and the
 theorem of every figure (`STANDINGS` in the script; a figure not named there is an illustration),
 and calls PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
@@ -227,43 +226,25 @@ python3 scripts/check-engines.py _out/site/html-multi /tmp/motion-out [--workers
 
 ### Animations
 
-Fifteen figures are animations drawn by PILean from exact key frames: the turn of one disk and
-two disjoint disks (`TDCSGFigures.extensionJump`, `disjointDisks` in
-`TDCSGFigures/Compound.lean`), one step of the left generator and a word letter by letter
-(`generatorStep`, `wordSteps` in `TDCSGFigures/TwoDisks.lean`), the three words, the interval
-exchange and the orbit on the chord (`wordLoop1`, `wordLoop2`, `wordLoop3`, `chordOrbit` in
-`TDCSGFigures/Chord.lean`, `exchangedIntervals` in `TDCSGFigures/ProofDiagrams.lean`), the frame
-pair (`TDCSGFigures.Lift.framePair` in `TDCSGFigures/FramePairMotion.lean`), the crossing at a wall
-and the phases winding round (`TDCSGFigures.Levels.terminalCrossing`, with the end of its edge
-enlarged in a second panel, and `levelWinding`, a circle above the plot of the phases) and the walk
-and the component of zero found layer by layer (`TDCSGFigures.Confinement.walkToLeaf`,
-`componentOfZero`). Each key is a `Plane.Figure` of exact data, and each step between two keys
+Two figures of the site are animations drawn by PILean from exact key frames: the turn of one disk and
+two disjoint disks (`TDCSGFigures.extensionJump`, `disjointDisks` in `TDCSGFigures/Compound.lean`). The
+library has thirteen more, which no page shows (`otherMotions` in `TDCSGTests/Motions/Registry.lean`);
+`lake test` checks them too. Each key is a `Plane.Figure` of exact data, and each step between two keys
 declares its moves: a turn of named items by a fifth of a full turn about an exact centre, a slide
 along an exact vector, or an item that appears or vanishes. The moves are declared once, exactly
-(`TDCSGFigures.ExactMove` in `TDCSGFigures/Data/Moves.lean`, or the frame pair's own steps), and
+(`TDCSGFigures.ExactMove` in `TDCSGFigures/Data/Moves.lean`, or the steps of `TDCSGFigures.Lift.framePair`), and
 read twice: by PILean's engine, which draws them, and by the exact arrival check
 (`TDCSGFigures.allArrive`), which applies each to the exact anchors of the actors of one key in
 `ℚ(ζ₅)` or `ℚ(√5)²` and requires those of the next. PILean checks, at the strict level, that each
 declared move carries one key onto the next on the page, that every rest shows its key's still and
 that the written SVG draws what its plan says; the site build refuses an animation not checked
-strictly. The animations share one timing, `TDCSGFigures.motionPacing` in `TDCSGFigures/Style.lean`
-(the pieces of the interval exchange slide as long as a turn takes); the frame pair shows each turn
-with an arrow about its centre, which fades in during the rest before the turn and out during the
-rest after it, so that each key, one per state, shows the result of a letter with the arrows of the
-next turn, and its turns are shorter so that the loop keeps about the same length.
+strictly. The animations share one timing, `TDCSGFigures.motionPacing` in `TDCSGFigures/Style.lean`.
 
-Where an animation stands in place of a figure with a linked theorem (`generatorStep`,
-`extensionJump`, `disjointDisks`, `exchangedIntervals`, `chordOrbit`, `terminalCrossing`,
-`componentOfZero`), it keeps the figure's name, label and number, its last key frame is that figure
-(`<name>Final`) and its poster, the still the figure page, the reduced-motion view and print show
-first, and the theorem `<name>_full` is linked: it contains `<name>_spec`, which states
-that the last key frame is the figure and what the figure draws. The other key frames, the moves
-and the captions are stated in a plain theorem `<name>_keys`. The remaining animations in this group are
-illustrations (`@[figure illustration]`): no theorem is linked to them, and the data of their key
-frames are stated in `wordLoop_keys`, `wordSteps_spec`, `framePair_keys`, `walkToLeaf_spec` and
-`levelWinding_keys`; the points on the circle of `levelWinding` are placed, in floating point,
-from rationals within `2⁻⁶²` of the exact phases, and each turn of its hand is a rational within
-`2⁻⁶²` of `φ - 1`, as its statement and captions say.
+Both keep the name, label and number of the figure they stand for: the last key frame is that figure
+(`<name>Final`) and the poster, the still that the figure page, the reduced-motion view and print show
+first. The theorem `<name>_full` is linked: it contains `<name>_spec`, which states that the last key
+frame is the figure and what the figure draws. The other key frames, the moves and the captions are
+stated in a plain theorem `<name>_keys`.
 Each actor that moves is drawn at the exact anchors that its arrival check reads, and the theorems
 state those anchors.
 The exact arrival check works modulo a full turn, so the sense and the size of every declared turn
@@ -274,9 +255,7 @@ exact arrival checks refuse a wrong centre, fraction, vector or position.
 
 The moving pictures are SMIL in the page. The only script for them is PILean's player
 (`pilean-player.js`), as it is in the `pilean` package; `scripts/check-motion.py` requires that.
-Each animation keeps the label, and so the anchor, of the figure at its place (`#word-trace`,
-`#change-of-frame` and so on), and the site build writes a page that
-sends the reader on at the address of each figure page whose declaration has a new name
+The site build writes a page that sends the reader on at the address of each figure page whose declaration has a new name
 (`movedFigures` in `BlueprintMain.lean`), and at the address of each chapter page of an earlier
 version (`movedChapters`).
 
@@ -328,8 +307,7 @@ drawing changes are declared to morph, and the motion gives the exact pictures b
 (`Motion.between`, sampled `morphSamples` times per step); the browser interpolates only between
 consecutive samples. Points that come with a key and stay are one group, an actor that appears
 once and never moves. Such an animation has no narrow rendition when the narrow width would bring
-its points closer than the layout checks allow (the orbit at the critical radius); a picture of
-panels side by side has one.
+its points closer than the layout checks allow, so it is not for the site.
 
 ### The frame pair for other words
 

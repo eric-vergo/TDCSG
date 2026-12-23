@@ -16,8 +16,8 @@ compared with the folder (`--check-figures`, through the site's generator). Ever
 revision of a dependency names the commit `lake-manifest.json` pins, and the credits link Verso
 Blueprint's sources at it; `--self-test` checks that rule on known links alone (it also runs before
 every check of a site). Every animation must
-be recorded as checked strictly (`checks` `fail`, `errorsLeft` 0) and with a narrow rendition
-(except those of `NO_NARROW`). Every figure has the standing and the theorem of `STANDINGS`; a
+be recorded as checked strictly (`checks` `fail`, `errorsLeft` 0) and with a narrow
+rendition. Every figure has the standing and the theorem of `STANDINGS`; a
 figure not named there is an illustration. A link written as a
 fragment alone (`#…`) must name an element of the page it leads to under the page's `base`, except
 `#bp-motion`, the animations switch that Verso Blueprint's script puts in the menu.
@@ -451,10 +451,9 @@ assert manifest_decls, "the PILean manifest lists no figure"
 # The standing and the theorem of every figure that is not an illustration: PILean accepted the
 # theorem as one that states the figure's whole value.
 STANDINGS = {f"TDCSGFigures.{name}": ("linked", [f"TDCSGFigures.{name}_full"]) for name in [
-    "Confinement.componentOfZero", "Levels.levelPhases", "Levels.terminalCrossing",
-    "Lift.unitSteps", "chordOrbit", "chordPieces", "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
-    "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
-    "radiusLineInfinite", "radiusThreshold"]}
+    "Levels.levelPhases", "Lift.unitSteps", "criticalChord", "disjointDisks", "extensionJump",
+    "orderEight", "orderTen", "orderTwelve", "radiusLineFinite", "radiusLineInfinite",
+    "radiusThreshold"]}
 
 assert set(STANDINGS) <= manifest_decls, \
     f"figures named here but not in the site: {sorted(set(STANDINGS) - manifest_decls)}"
@@ -463,26 +462,45 @@ for entry in pilean_manifest["files"]:
     assert standing == STANDINGS.get(entry["decl"], ("illustration", [])), entry
 
 # Every animation is checked strictly and has one caption per key (that its files are exactly
-# those of a motion is PILean's page check, below), and has its narrow rendition except those of
-# `NO_NARROW`, whose picture is scaled down as a whole on a small screen.
-NO_NARROW = {"TDCSGFigures.Confinement.walkToLeaf", "TDCSGFigures.orbitRadius"}
+# those of a motion is PILean's page check, below), and has its narrow rendition.
 motions = {}
 for entry in pilean_manifest["files"]:
     if entry.get("kind") == "motion":
         motions.setdefault(entry["decl"], []).append(entry)
-assert NO_NARROW <= set(motions), \
-    f"animations named here but not in the site: {sorted(NO_NARROW - set(motions))}"
 for decl, entries in sorted(motions.items()):
     first = entries[0]
     assert all(e.get("checks") == "fail" and e.get("errorsLeft") == 0 for e in entries), \
         f"{decl}: an animation not checked strictly: {first}"
-    assert all(e.get("narrow") is (decl not in NO_NARROW) for e in entries), \
-        f"{decl}: a narrow rendition where none is expected, or none where one is: {first}"
+    assert all(e.get("narrow") is True for e in entries), \
+        f"{decl}: no narrow rendition: {first}"
     assert first["captions"] == first["keys"], f"{decl}: one caption per key"
 # A film (a scene of PILean) has the picture that plays by itself, the picture of the page's player
 # (`-live`), its still, and a still for each of its steps, the stills in both themes.
-FILM_STEPS = {"TDCSGFigures.FilmFigures.tipAndLine": 9,
-              "TDCSGFigures.FilmFigures.walkMeetsWall": 9}
+FILM_STEPS = {f"TDCSGFigures.FilmFigures.{name}": steps for name, steps in {
+    "oneMorePlace": 8,
+    "buildingAMove": 9,
+    "cutSlideRepeat": 13,
+    "word1": 7,
+    "word2": 7,
+    "word3": 8,
+    "smallerDisks": 8,
+    "holdThePoint": 11,
+    "nearIsNotEnough": 10,
+    "aDeadEnd": 5,
+    "floorsAndStairs": 3,
+    "whereStairsStand": 8,
+    "tipAndLine": 9,
+    "walkMeetsWall": 9,
+    "wallsKeepComing": 7,
+    "noWallsLeft": 7,
+    "runningOutOfRoom": 9,
+    "theBox": 9,
+    "threeMoreChords": 10,
+    "smallerCopies": 6,
+    "oneWall": 14,
+    "criticalMap": 7,
+    "sentenceToProof": 9,
+}.items()}
 film_files = {}
 for entry in pilean_manifest["files"]:
     if entry["path"].endswith("-live.svg"):

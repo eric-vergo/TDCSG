@@ -25,27 +25,26 @@ open PILean TDCSGFigures.Films TDCSGFigures.FilmFigures
 namespace TDCSGTests.FilmsOut
 
 /-- The entry of a film in `scenes.json`. -/
-def entry (id : String) (s : Scene Num) (poster : Rat) : Lean.Json :=
+def entry (id : String) (f : SiteFilm) (poster : Rat) : Lean.Json :=
   let steps := PILeanVerso.FilmStep.ofPauses
-    (s.pauses.toArray.map fun (n, t, caption) => (n, t, caption, ""))
+    (f.pauses.toArray.map fun (n, t, caption) => (n, t, caption, ""))
     |>.map ({ · with math := true })
   let time := fun (t : Rat) => Lean.toJson (Exact.toFloat t)
   let formulas : Nat := steps.foldl (fun n k => n + (k.runs.filter (·.1)).size) 0
-  .mkObj [("id", id), ("dur", time s.dur), ("cycle", time s.dur), ("poster", time poster),
-    ("loops", s.loop.isSome), ("pauses", .arr (steps.map (time ·.time))),
+  .mkObj [("id", id), ("dur", time f.dur), ("cycle", time f.dur), ("poster", time poster),
+    ("loops", f.loops), ("pauses", .arr (steps.map (time ·.time))),
     ("captions", .arr (steps.map fun k => .str k.captionWords)),
     ("formulas", Lean.toJson formulas)]
 
 /-- Writes the pictures of one film and returns its entry. -/
-def writeFilm (dir : System.FilePath) (id : String) (f : Trust.SceneFigure Num) : IO Lean.Json := do
-  let s := f.scene
-  let some poster := s.poster | throw <| IO.userError s!"{id}: no still"
-  for (t, k) in (s.pauses.map (·.2.1) ++ [poster, s.dur]).zipIdx do
-    for (theme, look) in [("light", f.options.light), ("dark", f.options.dark)] do
-      match (s.at t).toSvg { theme := look, engine := f.options.engine } with
+def writeFilm (dir : System.FilePath) (id : String) (f : SiteFilm) : IO Lean.Json := do
+  let some poster := f.poster | throw <| IO.userError s!"{id}: no still"
+  for (t, k) in (f.pauses.map (·.2.1) ++ [poster, f.dur]).zipIdx do
+    for (theme, dark) in [("light", false), ("dark", true)] do
+      match f.svgAt t dark with
       | .ok text => IO.FS.writeFile (dir / s!"{id}-{k}-{theme}.svg") text
       | .error e => throw <| IO.userError s!"{id} at {t}: {e}"
-  return entry id s poster
+  return entry id f poster
 
 /-- Writes the films of the site to the new folder `dir`, which replaces a folder of an earlier
 run. -/
@@ -53,8 +52,8 @@ def writeFilms (dir : System.FilePath) : IO Unit := do
   if ← (dir / "scenes.json").pathExists then IO.FS.removeDirAll dir
   IO.FS.createDirAll dir
   let entries ← siteFilms.mapM fun (id, f) => do
-    IO.println s!"{id}: {f.figure.scene.pauses.length} steps"
-    writeFilm dir id f.figure
+    IO.println s!"{id}: {f.pauses.length} steps"
+    writeFilm dir id f
   IO.FS.writeFile (dir / "scenes.json") (Lean.Json.arr entries.toArray).pretty
 
 end TDCSGTests.FilmsOut

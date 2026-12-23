@@ -32,7 +32,7 @@ open TDCSGFigures.Examples TDCSGFigures.Films.Box
 
 /-- The frame of both films: from `-1.11` to `2.5` and from `-1.98` to `1.14`. -/
 def boxedFrame : Scene.Frame :=
-  { center := (139 / 200, -42 / 100), height := 312 / 100, aspect := 361 / 312 }
+  filmFrame (139 / 200, -42 / 100) (361 / 100) 450
 
 /-! ### The turned window -/
 

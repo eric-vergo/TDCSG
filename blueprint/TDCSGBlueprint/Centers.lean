@@ -19,7 +19,7 @@ tag := "centers"
 htmlSplit := .never
 %%%
 
-_The point jumps about in a tangle. Is there a calmer way to watch it?_
+_The point jumps about. Is there a calmer way to watch it?_
 
 In Chapter 1 a list of turns brought the point $`z=0.86` home, at the radius $`r=2.13`. Here is the
 list without the letter that did nothing:
@@ -32,7 +32,8 @@ same journey is a walk between six dots.
 %%%
 tag := "centers-frames"
 number := false
--- Film place: chapter 3, central film "Hold the point, move the disks" (steps 1 to 6), at r = 2.13, x = 0.93.
+-- Film "Hold the point, move the disks" (notes/storyboards.md, Chapter 3): `hold-the-point`, at r = 2.13,
+-- x = 0.93. Steps 1 to 7 show this section, 8 and 9 the arrows, 10 and 11 the counters.
 %%%
 
 Draw the picture at half its size, with the left center at $`0` and the right center at $`1`. Each
@@ -54,21 +55,23 @@ swings once all the way round the left one; four of its five places are outside 
 three turns bring the left center home. Six centers were in the window: one right center in the middle and
 five left ones around it. _(Decided exactly in Lean; the names are in the {ref "centers-remarks"}[side remarks].)_
 
-:::figure TDCSGFigures.Lift.framePair (label := "change-of-frame") (alt := "Two panels on one clock. Left: two fixed disks about 0 and 1, and a point that turns by fifths about one of the centers. Right: a fixed window about a point at x = 1/2, and a pair of centers, with their disks, that turns by fifths about one of them. A curved arrow about the turning center shows the direction in each panel. Two letters do not act; then a dashed ring marks a center and nothing moves.")
-Another word, $`ab^{-1}aba^{-1}b^{-1}aba^{-1}b`, applied to $`z=0` at $`r=2.12`. Left, at half size: the disks
-stay and the point turns, clockwise for $`a` and $`b`, counterclockwise for $`a^{-1}` and $`b^{-1}`.
-Right: the point $`x=1/2` and its window stay, and the pair of centers turns the other way. An
-arrow about the turning center shows each turn. The letters 3 and 8
-do not act: a dashed ring marks the center of their disk. On the right that center lies outside the
-window, exactly when on the left the point lies outside the disk.
+:::figure TDCSGFigures.FilmFigures.holdThePoint (label := "hold-the-point") (alt := "Above, two overlapping disks stay and a point is carried around by ten turns, first a little, then once round, then a little again. Below, the same ten turns are drawn with the point held still: now the centers of the disks move, and they are a star of six dots inside a circle around the point. Five arrows of length one lie on the five edges of the star, and five counters record how often a walk along the star uses each arrow.")
+_Hold the point, move the disks._ The ten turns $`b\,b\,a\,a\,a\,a\,a\,b\,b\,b` of the point $`z=0.86` at
+$`r=2.13`, both pictures at half scale. Above, the disks stay and the point turns. Below, the point stays and
+the centers move. A blue dot is a left center, a rust square a right one, an open ring a place outside the
+window. The line from the center of a disk to its edge only shows how the disk turns, and the gold line is
+the path of the point. Each $`b` is two steps of the walk below, in to the middle and out again; the five
+$`a` bring the right center back to where it was. The two dots on the right are just inside the window: at
+distance $`1.057` from the point, against $`1.065`. The places at the steps are exact.
 :::
+
+The last steps of the film show what the next two sections explain: the five arrows and the five counters.
 
 # Five arrows
 
 %%%
 tag := "centers-arrows"
 number := false
--- Film place: chapter 3, central film "Hold the point, move the disks" (step 7, the legend of arrows).
 %%%
 
 The way from the left center to the right one is an arrow of length $`1`, and it only ever turns
@@ -92,7 +95,6 @@ ends $`\zeta` and $`\zeta^4` are only just inside: about $`0.970` from $`x`, aga
 %%%
 tag := "centers-counters"
 number := false
--- Film place: chapter 3, central film "Hold the point, move the disks" (step 8, the counters).
 %%%
 
 Give each arrow a counter: $`n_0`, $`n_1`, $`n_2`, $`n_3`, $`n_4`.
@@ -248,7 +250,7 @@ exactly $`25` (decided exactly, `TDCSGFigures.Examples.short_orbit`).
 %%%
 tag := "centers-near"
 number := false
--- Film place: chapter 3, closing film "Near is not enough".
+-- Film "Near is not enough" (notes/storyboards.md, Chapter 3): `near-is-not-enough`.
 %%%
 
 Does the small window not already leave only finitely many labels? No. Leave the window aside and look at
@@ -263,6 +265,12 @@ these labels and their places on the horizontal line.
 
 The counters grow, and each place is $`0.618` times as far from $`0` as the one before (decided exactly for these
 six, `TDCSGFigures.Examples.near_labels`).
+
+:::figure TDCSGFigures.FilmFigures.nearIsNotEnough (label := "near-is-not-enough") (alt := "Six walks of unit steps from one start, drawn one after the other, with 4, 4, 8, 12, 20 and 32 steps. Five counters grow, up to 10 and minus 8, while the ends of the walks come nearer and nearer to the start along one line. At the end the six places stand side by side with their counts, and enlarging the picture about eleven times shows the next ones in the same arrangement.")
+_Near is not enough._ Walks of steps of length $`1`, forward and backward in turn, each with its five counters.
+A dot is a left center, a square a right one. The places at the steps are exact, and the distances are
+rounded. In the last two steps the picture is enlarged about $`11` times, and then about $`4` times more.
+:::
 
 This goes on for ever. _(Proved on paper, here.)_ Continue by the rule
 $`n_{k+2}=n_k-n_{k+1}`, counter by counter. The places follow the same rule. With the golden ratio
@@ -295,4 +303,4 @@ right center are outside the window (`TDCSGFigures.Examples.short_wait`).
 and the turns of the proof itself. `TDCSGFigures.Examples` holds exact computations with the
 definitions that draw the figures.
 
-*The picture of the two views.* The pictures at rest in {figref "change-of-frame"}[] are exact, computed in $`\mathbb Z[\zeta]`.
+*The picture of the two views.* The places at the steps of {figref "hold-the-point"}[] are exact, computed in $`\mathbb Z[\zeta]`.

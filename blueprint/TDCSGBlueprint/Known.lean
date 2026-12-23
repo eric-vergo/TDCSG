@@ -29,8 +29,7 @@ set_option verso.blueprint.foldProofBlocks true
 %%%
 tag := "known"
 htmlSplit := .never
--- Film: chapter 8, central film "The map of critical radii" (notes/storyboards.md, Chapter 8).
--- It stands under the opening text, above the table. No existing figure shows this.
+-- Film "The map of critical radii" (notes/storyboards.md, Chapter 8): `critical-map`.
 %%%
 
 _Four orders are settled. What about the others, and what happens beyond the critical radius?_
@@ -39,6 +38,16 @@ The critical radius $`r_c(n)` for turns of order $`n` is known exactly for $`n=5
 there are bounds and computed values. A statement with a Lean panel is proved in Lean,
 _(Proved on paper.)_ is not checked by a computer, _(Numerical.)_ is only suggested by a computation,
 _(Known.)_ is older than this work.
+
+:::figure TDCSGFigures.FilmFigures.criticalMap (label := "critical-map") (alt := "The order of the turns goes to the right, the radius upward. Exact points stand at the orders 5, 8, 10 and 12, a small bar at 7 with its two bounds enlarged beside it, and open rings for computed values at 9 and 11. A curve is drawn below all of them. Then the map is squeezed to the orders up to 60: the points come down to the curve, and a band that closes holds them from the order 25 on.")
+_The map of critical radii._ The order $`n` of the turns goes to the right, and the radius $`r` upward from $`r=1`,
+where the two disks touch. A filled point is an exact value and the flat bar an interval between two bounds,
+both proved in Lean. An open ring is a value found by computation, from
+[the 2023 paper](https://arxiv.org/abs/2302.12950), with no proof. Order 6 has no critical radius: that group
+is finite for every $`r`. Only whole orders have a meaning: between them the curves lead the eye. Both
+curves are proved bounds, the lower one for every order that has a critical radius, the upper one from
+order 25 on.
+:::
 
 # The map of critical radii
 
@@ -115,7 +124,7 @@ tag := "known-infinite-order"
 number := false
 -- Film: chapter 8, small film "Infinite order" (notes/storyboards.md, Chapter 8): the word ab^{-1}
 -- at the radius sqrt(3+phi), replayed on the chord. It stands after the statement "power_words".
--- Until it exists the figure "exchanged-intervals" of Chapter 2 shows the same exchange.
+-- The film `cut-slide-repeat` of Chapter 2 shows the same exchange.
 %%%
 
 A rearrangement has _infinite order_ if no number of repetitions brings every point home. Does every

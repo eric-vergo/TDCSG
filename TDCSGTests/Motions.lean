@@ -17,7 +17,7 @@ namespace TDCSGTests.Motions
 private def messages : List String × List String := Id.run do
   let mut engine := #[]
   let mut gaps := #[]
-  for (name, P) in siteMotions do
+  for (name, P) in siteMotions ++ otherMotions do
     for (file, Q) in renditions name P do
       let (es, gs) := diagnostics file Q.report
       engine := engine ++ es.toArray

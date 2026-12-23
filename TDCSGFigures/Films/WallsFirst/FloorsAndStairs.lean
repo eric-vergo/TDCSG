@@ -109,7 +109,7 @@ def floorsAndStairs : Scene Num := withPoster (name := "stair")
       the centers go to them, five to floor 0 and one to floor -1. One step joins the two \
       shelves, the stair."
     width := filmWidth
-    frame := { center := (-1 / 4, -4 / 5), height := 4, aspect := 1 }
+    frame := filmFrame (-1 / 4, -4 / 5) 4 520
     trackers := [("ground", 0), ("below", 0)]
     derived := movingEdges
     stage :=

@@ -4,6 +4,7 @@ Authors: Eric Vergo, Claude, OpenAI GPT-6.3 Astra, OpenAI GPT-6.2 Sol
 -/
 import VersoManual
 import VersoBlueprint
+import TDCSGFigures
 import PILeanVerso
 import TDCSG.CriticalRadius.Algebraicity
 import TDCSG.CriticalRadius.Attainment
@@ -18,7 +19,7 @@ set_option verso.blueprint.foldProofBlocks true
 %%%
 tag := "walls-again"
 htmlSplit := .never
--- Film place: chapter 7, central film "One wall per direction" (notes/storyboards.md), steps 1 to 14.
+-- Film "One wall per direction" (notes/storyboards.md, Chapter 7): `one-wall`, in 14 steps.
 -- Step 1 belongs to the section watch-the-height, steps 2 to 4 to two-counters-and-a-wall, steps 5 and 6 to
 -- a-corner-beyond-the-wall, steps 7 to 9 to count-the-visit-as-no-climb, steps 10 and 11 to
 -- a-second-direction, steps 12 to 14 to even-at-the-critical-radius.
@@ -32,6 +33,17 @@ In Chapter 6 some point has infinitely many places as soon as the radius reaches
 $`\sqrt{10-5\sqrt2}\approx1.7114` for eighths. Below it every point has finitely many places. The reason
 is again a wall, a floor no walk can pass. But in one tiny corner of the picture the argument of
 Chapter 4 fails, and we have to count more cleverly. Eighths are the example.
+
+:::figure TDCSGFigures.FilmFigures.oneWall (label := "one-wall") (alt := "Above, a circular window with a walk whose steps are eighths of a turn apart. Below, nine shelves, the floors of the walk. On floor 0 the lines on which stairs stand miss the strip in the middle of the window, so it is a wall. The walker still climbs from it, to a small cap at the top of the window, and always comes back down to floor 0. When this visit is not counted, the walk never passes the wall. At the critical radius a visit can climb two floors.")
+_One wall per direction._ Above, the window at $`r=1.71`, with the walk from the point $`0.854\,i` for turns by an
+eighth. Bold steps are stairs. The midpoint of a stair up from a floor lies on one of the horizontal lines
+of that floor. The caps are only $`0.002` deep and are drawn deeper, and also wider except in the last three
+steps. Below, the floors, with the walker under its place in the window; when all places are shown, they
+stand on their counted floors. The next wall below is floor $`-577`. The last two steps end at a radius less
+than $`10^{-8}` below the critical one.
+:::
+
+The next section gives the reason why it is enough to look at one point. The ones after it go through the film.
 
 # One point at a time
 
