@@ -126,12 +126,12 @@ def restRadii : List Rat := [9 / 5, 19 / 10, 39 / 20, 2, 213 / 100, 2141 / 1000]
 #guard wallsAmong radiusSq shortX 2 (intsFrom (-240) 481) != nextWalls
 
 -- The mark of floor `-1` is in the inset at both magnifications, in the arc at 2.13, and outside it
--- at 2.141 by more than its own radius of 4 points at the magnification 40.
+-- at 2.141 by more than its own radius of `7/2` points at the magnification 40.
 #guard topFactors.all fun k => k * -(rolled 1 (lastPlace (-1))).1.1 < (topMagnifier k).radius
 #guard 0 < depth (213 / 100) (-1)
-#guard depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 40 * (filmWidth * 10 / 46) < -4
+#guard depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 40 * (filmWidth * 10 / 46) < -7 / 2
 -- Altered: at the magnification 12 the mark would touch the arc.
-#guard -4 < depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 12 * (filmWidth * 10 / 46)
+#guard -7 / 2 < depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 12 * (filmWidth * 10 / 46)
 
 -- At the last radius the arc is a point.
 #guard Rat.abs (arcOf lastRadius) < 1 / 10 ^ 9 && arcOf lastRadius < 1 / 10 ^ 9

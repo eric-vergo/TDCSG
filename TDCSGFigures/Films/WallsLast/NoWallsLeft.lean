@@ -74,7 +74,8 @@ def topInset (r k : Rat) : Elem Num :=
   magnified (topMagnifier k)
     ([ rolledPart 1 (47 / 100) (53 / 100) 4 |>.stroke (ink focusRole) |>.width 5, freeArc a ] ++
       arcEnds a (1 / 10 / k) 2 ++
-      [ floorMark (lastPlace (-1)) ])
+      -- a marker keeps its size in the inset, unlike the outlines of `floorMark`
+      [ marker (onCircle (lastPlace (-1))) .circle 7 .ink ])
     (notes := [tag (vadd (topMagnifier k).center
       (num k * (onCircle (lastPlace (-1))).1 - num (1 / 50), num (1 / 5))) "floor $-1$" .west])
 
