@@ -77,7 +77,7 @@ The library also has results on [continuing a motion along a path](notes/algebra
 
 ### Numerical, not proved
 
-- The critical radii of the other orders are known only as computed values, from the table of the 2023
+- For the other orders there are only the bounds above and computed values, from the table of the 2023
   paper. For ten large orders our exact searches found very large orbits next to those values.
   [Table](notes/computations/large-n-table.md)
 - Above the critical radius, points seem to join into one infinite cluster per family.
