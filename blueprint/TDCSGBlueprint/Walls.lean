@@ -36,10 +36,11 @@ critical radius $`R=\sqrt{3+\varphi}`, what stops a counter?
 :::figure TDCSGFigures.Levels.terminalCrossing (label := "terminal-crossing") (links := TDCSGFigures.Levels.terminalCrossing_full) (alt := "Two panels. Above, a label n inside a circular window with four neighbors inside it and a thick edge to n plus e zero on the window's right edge, in a shaded half-plane; a circle walks from n along the thick edge to n plus e zero, four open rings appear outside the window joined to n plus e zero by dashed lines, and the circle walks back to n. Below, the end of the edge enlarged: the circle crosses the edge of the shaded half-plane and stops at n plus e zero, just inside the window's edge.")
 A step into a dead end, at $`r=2.12` and window center $`x=0.472`. From the left center
 $`n=(4,-3,1,1,-3)` (a dot), the thick step leads to the right center $`n+e_0` (a square) at the rim.
-The four other steps from there end outside the window (dashed, open rings), so the walk has to come
-back. The lower panel enlarges the end of the step. The shaded side is the subject of
+The four other steps from there end outside the window (dashed, open rings), so a walk that takes
+this step has to come back. The lower panel enlarges the end of the step. The shaded side is the subject of
 {ref "lens"}[Dead ends], and the counter $`n_0`, which goes from $`4` to $`5`, that of
-{ref "floors"}[Floors and stairs].
+{ref "floors"}[Floors and stairs]. The picture shows this one step only: for this window, a walk that
+starts at the label $`0` never reaches $`n` ({ref "walls-remarks"}[Side remarks]).
 :::
 
 One step in this picture leads from the middle of the window to its rim. Every other step from there
@@ -267,7 +268,7 @@ center are at $`0.5559` and $`-0.5622`. The strip ends at $`\pm0.5513`, so it li
 $`4` is a wall. A stair fits in the window up to $`r/2-1/2=0.56`. The line on the left is too far out for
 one. The line on the right is just close enough, and the thick step stands there.
 
-:::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_full) (alt := "An enlargement near the leaf: the edge from n ends at the leaf, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
+:::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_full) (alt := "An enlargement near the dead end: the edge from n ends at the dead end, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
 The dead end $`n+e_0` of {figref "terminal-crossing"}[the first figure], enlarged; the bar has length
 $`0.005`. The dead end is at $`8-4\varphi\approx1.5279`. It lies between $`0.0045` and $`0.0046` to the right
 of the line $`\operatorname{Re}w=\operatorname{Re}x+\kappa-\eta` (the cut) and between $`0.0041` and
@@ -294,7 +295,7 @@ Roll the comb up, so that all its lines become one point on a circle of circumfe
 covers this circle except for a short arc of length $`2\eta`. A floor is a wall exactly when its point
 falls in the arc. One floor up, the point moves on by $`0.618` of the circle.
 
-:::figure TDCSGFigures.Levels.levelWinding (label := "level-winding") (alt := "Two panels. Above, a circle with a shaded arc at the top; a hand at its center turns counterclockwise by a little more than half a turn from each level to the next, and a point lands on the circle for each level from minus 13 to 9; the levels minus 10, minus 2 and 3 land in the shaded arc and are named. Below, the plot of the phases of the same levels filling in level by level, a ring sliding from each point to the next.")
+:::figure TDCSGFigures.Levels.levelWinding (label := "level-winding") (alt := "Two panels. Above, a circle with a shaded arc at the top; a hand at its center turns counterclockwise by a little more than half a turn from each floor to the next, and a point lands on the circle for each floor from minus 13 to 9; the floors minus 10, minus 2 and 3 land in the shaded arc and are named. Below, the plot of the phases of the same floors filling in floor by floor, a ring sliding from each point to the next.")
 Floors $`-13` to $`9` of the counter $`n_0`, one after another, at $`r=1.8` and $`x=0.87`. Above, the
 comb of each floor as one point of a circle of circumference $`L`. The hand turns by $`\varphi-1` of the
 circle from floor to floor. The points of floors $`-10`, $`-2` and $`3` fall in the shaded arc: these
@@ -305,7 +306,7 @@ the circle, the points are drawn at places rounded to within $`2^{-62}` of a tur
 The amount $`\varphi-1` is irrational. So the points never repeat, and they come back to the arc again
 and again. {figref "level-phases"}[] shows the same floors all at once.
 
-:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_full) (alt := "A plot of the phase of each level m from minus 13 to 9, in units of L, between minus one half and one half. The levels minus 10, minus 2 and 3 land in the shaded good bands next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
+:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_full) (alt := "A plot of the phase of each floor m from minus 13 to 9, in units of L, between minus one half and one half. The floors minus 10, minus 2 and 3 land in the shaded bands of the walls next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
 The same floors in one picture. Each dot shows how far the nearest line of the comb is from the
 window's center, in units of $`L`. The floors in the two bands (large dots) are walls. The proof of the
 next chapter looks for a wall $`lo` on floor $`-3` or below and a wall $`hi` on floor $`3` or above, so
@@ -394,6 +395,10 @@ tag := "walls-remarks"
 number := false
 %%%
 
+* *The step of the first figure.* From the label $`0`, the walks in the window of {figref "terminal-crossing"}[]
+  reach $`440` labels, and $`n=(4,-3,1,1,-3)` is not one of them. The figure shows a part of the graph
+  that lies elsewhere in the same window. _(Numerical.)_ In {figref "walk-to-leaf"}[] of the next chapter
+  the walk does start at $`0` and does meet a dead end.
 * *Walls without stairs.* For most radii no stair fits at a wall at all. Both ends of a stair lie in the
   window, so its midpoint is at most $`r/2-1/2` from the center; at a wall it is more than $`L/2-\eta`
   away. Both can hold only if $`r/2-1/2>L/2-\eta`, that is, $`r^2-8r+7\varphi+1<0`. For $`r<R` this means
