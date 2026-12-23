@@ -18,7 +18,7 @@ htmlSplit := .never
 _What does the Lean under the statements say, and how much of them must you read?_
 
 Lean is a language for mathematics that a computer can check. A small program, its _kernel_, accepts
-or rejects each proof. You do not need Lean to follow this book. This appendix is for comparing a
+or rejects each proof. You do not need Lean to follow this site. This appendix is for comparing a
 sentence on the page with the formal one under it.
 
 # The main theorem, read aloud
