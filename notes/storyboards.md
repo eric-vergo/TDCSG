@@ -69,21 +69,31 @@ is where that ends. The outline of the two halves appears here and nowhere else.
 **Claim it makes visible.** The number of places a point can reach stays finite as the disks grow, and
 stops being finite at one exact radius, `√(3 + φ) ≈ 2.149`.
 
-**Cast.** The two circles, the point `0`, its orbit (all places it can reach), a counter, a radius line.
+**Cast.** The two circles, the point `0`, its orbit (all places it can reach), the number of places above the
+disks, a line of radii with a mark below them. New places are ochre, earlier ones dark.
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | Two circles at `r = 1.5`. `create` both, then the point `0`. | Two disks overlap. A point sits where both can reach it. |
-| 2 | `turnAbout` the left center by a fifth, then the right. The point leaves a mark at each place. | Each disk can be turned by a fifth of a turn. A turn carries only what is inside the disk. |
-| 3 | The remaining places appear. The counter shows 9. | At this radius the point can reach 9 places and no more. |
-| 4 | Radius grows through the keys 1.95, 2.05, 2.1. Old points are held, new ones fade in. Counter: 71, 151, 801. | Larger disks give the point more places: 71, then 151, then 801. |
-| 5 | Radius reaches `R`. Points keep arriving in the order they are found. The counter becomes "no last one". | At radius 2.149 the list never ends. |
-| 6 | Everything dims except the horizontal radius line, with finite on the left and infinite from `R` on. | Below this radius every point has finitely many places. From it on, some point has infinitely many. |
+| 1 `start` | Two circles at `r = 1.5` are drawn. The lens lights up, the point `0` comes. | Two disks overlap. A point sits where both can reach it. |
+| 2 `left` | The left disk makes five turns, shown by five spokes and one dark sector in which the point rides. A mark stays at each place. | Each disk can be turned by a fifth of a turn. A turn carries only what is inside that disk. |
+| 3 `right` | The right disk does the same. "9 places". | The other disk adds four more places. At this radius the point can reach 9 places and no more. |
+| 4 `grow1` | The line of radii. The disks grow to 1.95 and the mark goes along; then 62 new places come in three parts. | Larger disks give the point more places: 71 at radius 1.95. |
+| 5 `grow2` | The places so far turn dark, the disks grow to 2.05, 80 new places come. | At radius 2.05 there are 151. |
+| 6 `grow3` | The same to 2.1, with 650 new places in six parts. | At radius 2.1 there are 801. |
+| 7 `critical` (still) | The disks grow to `R`. Twelve parts come, in the order in which they are found; the number runs to 2375 and gives way to "infinitely many places". | At radius 2.149 the list never ends. However many places are found, there is always one more. |
+| 8 `line` | All dims except the line of radii: "every point: finite" below `R`, "some point: infinite" from `R` on, drawn thicker. | Below this radius every point has finitely many places. From it on, some point has infinitely many. |
 
-**Exact.** The orbit at each key and its count (existing `#guard` checks of `orbitRadius`); the infinite orbit of
-`0` at `R` [Lean: `infinite_orbit_zero_five`]; the statement of step 6 [Lean: `finite_GG_five_iff`].
-**Illustration.** The circles between keys; the finitely many points drawn at `R`.
-**Data.** `orbit` at squared radii `1.5²`, `1.95²`, `2.05²`, `2.1²` and `3 + φ`, as in `TDCSGFigures/OrbitLoop.lean`.
+**Why it is so.** A turn of the right disk after one turn of the left one would do nothing at `r = 1.5`, because
+the point has left the right disk; so each disk turns five times (`opening`). Every radius a caption names is a
+step of its own, so that it can be looked at. While the disks grow no place comes. The number above the disks
+counts the places on screen at each moment.
+
+**Exact.** The orbit at each radius and its count [data: `place_counts`, `places_nested`]; the infinite orbit of
+`0` at `R` [Lean: `infinite_orbit_zero_five`]; the statement of step 8 [Lean: `finite_GG_five_iff`,
+`infinite_orbit_zero_five`]; the turns.
+**Illustration.** The finitely many places drawn at `R`, those of the first 35 layers of the center graph
+together with the 801 of the step before. The circles of the last steps have a radius less than `10⁻⁹` below `R`.
+**Data.** `TDCSGFigures/Data/Films/Front.lean`.
 **Text under the film.** "The exact radius is √(3 + φ), where φ = (1 + √5)/2 ≈ 1.618 is the golden ratio." This is the first use of `φ`.
 **Care.** The film shows the orbit of one point. "Finite group" speaks of all points at once; the text under the film says so.
 
@@ -102,23 +112,31 @@ stops being finite at one exact radius, `√(3 + φ) ≈ 2.149`.
 
 **Claim.** A list of turns acts on a point one letter at a time, and a turn does nothing to a point outside its disk.
 
-**Cast.** The two disks at `r = 2.13`; the point `z = 0.86`; the word, written as a row of letters below.
+**Cast.** The two disks at `r = 2.13`; the point `z = 0.86`; the word, written as a row of letters above the disks;
+an inset, four times larger, about the right center.
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | Both disks. The point appears in the lens. | This point lies in both disks. |
-| 2 | The right disk with a light pattern of spokes turns clockwise by a fifth, carrying the point. Letter `b` is written. | Turn the right disk by a fifth. Call this turn b. |
-| 3 | Again. Second `b`. | Turn it again. The point is still in both disks. |
-| 4 | The left disk turns. Letter `a`. The point swings far to the left, out of the right disk. | Turn the left disk. Call this turn a. The point has left the right disk. |
-| 5 | The right disk turns while the point stays. The letter `b` appears faint; `wiggle` on the point. | Now b does nothing to the point: it is outside the right disk. |
-| 6 | Four more `a`. The point comes round to where the first `a` picked it up. | Four more turns of the left disk bring it back. |
-| 7 | `b b b`. The point arrives at its start; the trail closes. | Three more turns of the right disk, and the point is home. |
-| 8 | The whole word is held under the closed trail. | A list of turns is a word. This word brings this point home. It may still move others. |
+| 1 `start` | Both disks, the lens lights up, the point. | Two disks overlap. This point lies in both. |
+| 2 `turnB` | The inset and an arrow with the letter `b` come. The right disk with five spokes turns clockwise by a fifth, carrying the point in its dark sector. The letter `b` is written. | Turn the right disk clockwise by a fifth. Call this move b. The point is close to the center, so it moves only a little. |
+| 3 `again` | Again. Second `b`. | Turn it again. The point is still in both disks, just inside the left rim. |
+| 4 `turnA` | The left disk turns. Letter `a`. The point leaves the right disk. | Turn the left disk by a fifth. Call this move a. The point swings out of the right disk. |
+| 5 `idle` | The right disk turns and the point stays. The letter is written `(b)`, in gray. A dashed line from the right center to the point crosses the rim; the point pulses. | Now b does nothing to the point: it lies outside the right disk. |
+| 6 `around` | Four more `a`. | Four more turns of the left disk bring it back to where the first a picked it up. |
+| 7 `home` | `b b b`. The trail closes. | Three more turns of the right disk, five in all that carried the point, and it is home. |
+| 8 `word` (still) | A brace under the letters: "a word". | Moves in a row, played from left to right, are a word. This word brings the point home. |
+| 9 `other` | The inset and the trail leave. The word is played, faster, on the point `0`, an open ring. A second row of letters is written, with every `a` in parentheses. "start" and "end" stand at two places. | The same word played on another point. Here every a does nothing, and the point ends somewhere else. |
 
 The word performed in the film is `b b a b a a a a b b b`, with the idle `b` of step 5 as its fourth letter.
 
-**Exact.** Every position [data: `short_idle`, `short_stepAgrees`]. **Illustration.** Nothing, if the turns use exact timing.
-**Data.** `shortWordIdle`, `frames`, `pointOf`.
+**Why it is so.** The turns about the right center move the point on a circle of the radius `0.14`, which its own mark
+covers at the size of the film: hence the inset. The place after `b b` is only `0.015` inside the left rim, so the
+trail of the five `a` runs along that rim; it is drawn under the circle, and marks stand at the places. Step 9 shows
+that a word that brings one point home may move others.
+
+**Exact.** Every position [data: `short_idle`, `short_stepAgrees`, `idleWalk_moves`, `otherWalk_ends`], also during
+the turns. **Illustration.** Nothing.
+**Data.** `idleWalk`, `shortWordIdle`, `trace`.
 
 **Other figures.**
 
