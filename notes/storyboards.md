@@ -70,18 +70,18 @@ is where that ends. The outline of the two halves appears here and nowhere else.
 stops being finite at one exact radius, `√(3 + φ) ≈ 2.149`.
 
 **Cast.** The two circles, the point `0`, its orbit (all places it can reach), the number of places above the
-disks, a line of radii with a mark below them. New places are ochre, earlier ones dark.
+disks, a line of radii with a mark below them. New places are ochre; earlier ones have the color of the text.
 
 | # | On screen | Caption |
 |---|---|---|
 | 1 `start` | Two circles at `r = 1.5` are drawn. The lens lights up, the point `0` comes. | Two disks overlap. A point sits where both can reach it. |
 | 2 `left` | The left disk makes five turns, shown by five spokes and one dark sector in which the point rides. A mark stays at each place. | Each disk can be turned by a fifth of a turn. A turn carries only what is inside that disk. |
-| 3 `right` | The right disk does the same. "9 places". | The other disk adds four more places. At this radius the point can reach 9 places and no more. |
-| 4 `grow1` | The line of radii. The disks grow to 1.95 and the mark goes along; then 62 new places come in three parts. | Larger disks give the point more places: 71 at radius 1.95. |
-| 5 `grow2` | The places so far turn dark, the disks grow to 2.05, 80 new places come. | At radius 2.05 there are 151. |
+| 3 `right` | The right disk does the same. "9 places". The line of radii comes, with the mark at 1.5. | The other disk adds four more places. At radius 1.5 the point can reach 9 places and no more. |
+| 4 `grow1` | The disks grow to 1.95 and the mark goes along; then 62 new places come in three parts. | Larger disks give the point more places: 71 at radius 1.95. |
+| 5 `grow2` | The places so far take the color of the text, the disks grow to 2.05, 80 new places come. | At radius 2.05 there are 151. |
 | 6 `grow3` | The same to 2.1, with 650 new places in six parts. | At radius 2.1 there are 801. |
 | 7 `critical` (still) | The disks grow to `R`. Twelve parts come, in the order in which they are found; the number runs to 2375 and gives way to "infinitely many places". | At radius 2.149 the list never ends. However many places are found, there is always one more. |
-| 8 `line` | All dims except the line of radii: "every point: finite" below `R`, "some point: infinite" from `R` on, drawn thicker. | Below this radius every point has finitely many places. From it on, some point has infinitely many. |
+| 8 `line` | All dims except the line of radii, and the marks of the first nine places become dots like the others: "every point: finite" below `R`, "some point: infinite" from `R` on, drawn thicker. | Below this radius every point has finitely many places. From it on, some point has infinitely many. |
 
 **Why it is so.** A turn of the right disk after one turn of the left one would do nothing at `r = 1.5`, because
 the point has left the right disk; so each disk turns five times (`opening`). Every radius a caption names is a
@@ -109,7 +109,7 @@ together with the 801 of the step before. The circles of the last steps have a r
 
 **Opening question.** You may turn either disk as often as you like. How much can you scramble?
 
-### Central film: "Building a move, one turn at a time"
+### Central film: "Building a word, one turn at a time"
 
 **Claim.** A list of turns acts on a point one letter at a time, and a turn does nothing to a point outside its disk.
 
@@ -119,14 +119,14 @@ an inset, four times larger, about the right center.
 | # | On screen | Caption |
 |---|---|---|
 | 1 `start` | Both disks, the lens lights up, the point. | Two disks overlap. This point lies in both. |
-| 2 `turnB` | The inset and an arrow with the letter `b` come. The right disk with five spokes turns clockwise by a fifth, carrying the point in its dark sector. The letter `b` is written. | Turn the right disk clockwise by a fifth. Call this move b. The point is close to the center, so it moves only a little. |
-| 3 `again` | Again. Second `b`. | Turn it again. The point is still in both disks, just inside the left rim. |
+| 2 `turnB` | The inset, an arrow with the letter `b`, and an open ring with the word "start" at the place of the point come. The right disk with five spokes turns clockwise by a fifth, carrying the point in its dark sector. The letter `b` is written. | Turn the right disk clockwise by a fifth. Call this move b. The point is close to the center, so it moves only a little. |
+| 3 `again` | Again. Second `b`. | Turn it again. The point is still in both disks, but only just: the left rim is very near. |
 | 4 `turnA` | The left disk turns. Letter `a`. The point leaves the right disk. | Turn the left disk by a fifth. Call this move a. The point swings out of the right disk. |
 | 5 `idle` | The right disk turns and the point stays. The letter is written `(b)`, in gray. A dashed line from the right center to the point crosses the rim. | Now b does nothing to the point: it lies outside the right disk. |
 | 6 `around` | Four more `a`. | Four more turns of the left disk bring it back to where the first a picked it up. |
 | 7 `home` | `b b b`. The trail closes. | Three more turns of the right disk, five in all that carried the point, and it is home. |
 | 8 `word` (still) | A brace under the letters: "a word". | Moves in a row, played from left to right, are a word. This word brings the point home. |
-| 9 `other` | The inset and the trail leave. The word is played, faster, on the point `0`, an open ring. A second row of letters is written, with every `a` in parentheses. "start" and "end" stand at two places. | The same word played on another point. Here every a does nothing, and the point ends somewhere else. |
+| 9 `other` | The inset, the trail and the first ring leave. The word is played, faster, on the point `0`, an open ring. A second row of letters is written, with every `a` in parentheses. "start" and "end" stand at two places. | The same word played on another point. Here every a does nothing, and the point ends somewhere else. |
 
 The word performed in the film is `b b a b a a a a b b b`, with the idle `b` of step 5 as its fourth letter.
 

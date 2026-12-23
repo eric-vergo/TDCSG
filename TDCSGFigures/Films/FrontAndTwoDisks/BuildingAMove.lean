@@ -6,7 +6,7 @@ import TDCSGFigures.Data.Films.TwoDisks
 import TDCSGFigures.Films.FrontAndTwoDisks.Turning
 
 /-!
-# The film "Building a move, one turn at a time"
+# The film "Building a word, one turn at a time"
 
 The word `shortWordIdle`, `b b a b a a a a b b b`, is played on the point `0.86` in two disks of the
 radius `2.13`. Each letter is written as its disk turns. The fourth one finds the point outside its
@@ -151,14 +151,14 @@ def nearRight : Inset :=
   closeUp moveFrame "glass" (1, 0) (2 / 5)
     (495 / 670, 460 / 620) (655 / 670, 1)
 
-/-- The start of the second point, which stays as an open ring. -/
+/-- An open ring of the size `d` points: the mark of a start, and the second point. -/
 def hollow (p : Pt) (d : Rat) : Elem Num :=
   node "" "" |>.pos (.pt p) |>.shape .circle |>.innerSep 0 |>.minSize d d
     |>.paint (.flat .page true) |>.stroke .ink |>.width 2
 
-/-- **Building a move, one turn at a time.** -/
+/-- **Building a word, one turn at a time.** -/
 def buildingAMove : Scene Num := withPoster (name := "word")
-  { title := "Building a move, one turn at a time"
+  { title := "Building a word, one turn at a time"
     description := "Two overlapping disks and a point near the right center. The word b b a b a a a a \
       b b b is written letter by letter, and with each letter a disk turns clockwise by a fifth. The \
       fourth letter finds the point outside the right disk, and the point stays. After the last \
@@ -185,6 +185,8 @@ def buildingAMove : Scene Num := withPoster (name := "word")
           |>.named "reach",
         tag (spot (12 / 5) (113 / 50)) "enlarged $4\\times$" .north (ink quietRole)
           |>.named "factor",
+        hollow (stops.headD middle) 8 |>.named "home",
+        tag (vsub (stops.headD middle) (spot (9 / 50) 0)) "start" .east |>.named "homeWord",
         point (stops.headD middle) |>.named "walker",
         brace (.pt (vadd (slot 10) (spot (3 / 20) (-1 / 8))))
           (.pt (vadd (slot 0) (spot (-3 / 20) (-1 / 8)))) |>.named "brace",
@@ -194,7 +196,7 @@ def buildingAMove : Scene Num := withPoster (name := "word")
         hollow middle 7 |>.faint |>.named "otherStart",
         hollow middle 10 |>.named "other",
         tag (spot (-7 / 50) 0) "start" .east |>.named "startWord",
-        tag (vadd (place (.ofZeta (rightCentre - zeta 4))) (spot (-1 / 10) (1 / 10))) "end"
+        tag (vadd (place (.ofZeta (rightCentre - zeta 4))) (spot (-3 / 20) (3 / 20))) "end"
           .southEast |>.named "endWord" ]
     insets := [nearRight]
     play :=
@@ -202,8 +204,10 @@ def buildingAMove : Scene Num := withPoster (name := "word")
           [ together [fadeIn "lens", fadeIn "walker"], wait (4 / 5), fadeOut "lens" ],
         beat "turnB" "Turn the right disk clockwise by a fifth. Call this move $b$. The point is close \
             to the center, so it moves only a little."
-          ([together [fadeIn "glass", fadeIn "factor", fadeIn "signB"]] ++ playAll 0 [0] 2),
-        beat "again" "Turn it again. The point is still in both disks, just inside the left rim."
+          ([together [fadeIn "glass", fadeIn "factor", fadeIn "signB", fadeIn "home",
+              fadeIn "homeWord"]] ++ playAll 0 [0] 2),
+        beat "again" "Turn it again. The point is still in both disks, but only just: the left \
+            rim is very near."
           (playAll 0 [1]),
         beat "turnA" "Turn the left disk by a fifth. Call this move $a$. The point swings out of the \
             right disk."
@@ -221,8 +225,8 @@ def buildingAMove : Scene Num := withPoster (name := "word")
           [together [fadeIn "brace", fadeIn "wordName"]],
         beat "other" "The same word played on another point. Here every $a$ does nothing, and the point ends \
             somewhere else."
-          ([ allIn showTime (["glass", "factor", "brace", "wordName",
-              "walker"].map fadeOut ++
+          ([ allIn showTime (["glass", "factor", "brace", "wordName", "home",
+              "homeWord", "walker"].map fadeOut ++
               acting.flatMap fun i => [fadeOut s!"stop{i}", fadeOut s!"arc{i}"]),
             together [fadeIn "otherStart", fadeIn "other", fadeIn "startWord",
               fadeIn "rowPoint", fadeIn "rowOther"], wait (1 / 2) ] ++

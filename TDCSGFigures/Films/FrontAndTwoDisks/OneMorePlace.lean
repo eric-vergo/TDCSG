@@ -16,7 +16,8 @@ film adds the places of the infinite orbit at the critical radius, layer by laye
 center graph, up to the first 35 layers.
 
 New places come in parts, and the number above the disks is at each moment the number of places on
-screen. While the disks grow, no place comes.
+screen. While the disks grow, no place comes. In the last step the picture is dimmed, and the marks of
+the first nine places give way to dots like the others, since those near them would show through.
 
 ## Main definitions
 
@@ -77,6 +78,9 @@ def cloud (zs : List Zeta5) (d : Rat) : Elem Num :=
       let y := shortened p.2
       [.move (.pt (spot x y)), .line (.pt (spot (x + 1 / 1024) y))]))
     |>.stroke (ink focusRole) |>.width d |>.cap .round
+
+/-- The opacity of the picture in the last step, behind the line of the radii. -/
+def dimmed : Rat := 3 / 10
 
 /-- The point that is followed, in the look of `point`, drawn as disks of the plane. A disk of the plane
 turns with its center, which the writer follows as one turn; a mark of a fixed size only slides, and
@@ -164,16 +168,17 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
         cloud zs (if s < 2 then 37 / 10 else 27 / 10) |>.named s!"cloud{k}") ++
       openingNew.map (fun i =>
         landing (openingPath.getD (i + 1) middle) |>.named s!"place{i}") ++
-      [ landing middle |>.named "place", traveler |>.named "walker",
+      [ cloud (places (3 / 2)) (27 / 10) |>.stroke .ink |>.opacity dimmed |>.named "firstDots",
+        landing middle |>.named "place", traveler |>.named "walker",
         countWords 9 |>.named "count0" ] ++
       parts.zipIdx.map (fun ((_, _, _, n), k) => countWords n |>.named s!"count{k + 1}") ++
       [ tag (spot 0 (47 / 20)) "infinitely many places" .base |>.textSize 17 |>.named "endless",
         segment (.pt (onLine (7 / 5))) (.pt (onLine (133 / 50))) |>.faint |>.width (6 / 5)
           |>.named "axis",
         segment (.pt (onLine (7 / 5))) (.pt (onLine Walls.lastRadius)) |>.stroke (ink finiteRole)
-          |>.width 3 |>.named "finite",
+          |>.width (3 / 2) |>.named "finite",
         arrow (.pt (onLine Walls.lastRadius)) (.pt (onLine (133 / 50)))
-          |>.stroke (ink infiniteRole) |>.width 4 |>.named "infinite",
+          |>.stroke (ink infiniteRole) |>.width (9 / 2) |>.named "infinite",
         tag (vadd (onLine (177 / 100)) (spot 0 (-3 / 25))) "every point: finite" .north
           (ink finiteRole) |>.named "finiteWords",
         tag (vadd (onLine (241 / 100)) (spot 0 (-3 / 25))) "some point: infinite" .north
@@ -189,13 +194,12 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
         beat "left" "Each disk can be turned by a fifth of a turn. A turn carries only what is inside \
             that disk."
           (fiveTurns .a 0 (9 / 10)),
-        beat "right" "The other disk adds four more places. At this radius the point can reach 9 places \
+        beat "right" "The other disk adds four more places. At radius 1.5 the point can reach 9 places \
             and no more."
-          (fiveTurns .b 5 (7 / 10) ++ [fadeIn "count0"]),
+          (fiveTurns .b 5 (7 / 10) ++
+            [together [fadeIn "count0", fadeIn "axis", fadeIn "radiusMark", fadeIn "radius0"]]),
         beat "grow1" "Larger disks give the point more places: 71 at radius 1.95."
-          ([ fadeOut "walker", together [fadeIn "axis", fadeIn "radiusMark", fadeIn "radius0"]
-              |>.during showTime,
-             together [settle firstMarks, growFromRest 0] ] ++ arrive 0 (3 / 5)),
+          ([fadeOut "walker", together [settle firstMarks, growFromRest 0]] ++ arrive 0 (3 / 5)),
         beat "grow2" "At radius 2.05 there are 151."
           ([together [settle (cloudsOf 0), growFromRest 1]] ++ arrive 1 (3 / 5)),
         beat "grow3" "At radius 2.1 there are 801."
@@ -207,9 +211,9 @@ def onePlaceMore : Scene Num := withPoster (name := "critical")
         beat "line" "Below this radius every point has finitely many places. From it on, some point has \
             infinitely many."
           [ allIn 1 ([ "left", "right", "leftCenter", "rightCenter" ].map
-              (fade · (3 / 10)) ++ firstMarks.map (fade · (3 / 10)) ++
-              (List.range parts.length).map (fun k => fade s!"cloud{k}" (3 / 10)) ++
-              [fadeOut "endless"]),
+              (fade · dimmed) ++ firstMarks.map fadeOut ++
+              (List.range parts.length).map (fun k => fade s!"cloud{k}" dimmed) ++
+              [fadeIn "firstDots", fadeOut "endless"]),
             together [create "finite", fadeIn "finiteWords"],
             together [fadeIn "infinite", fadeIn "infiniteWords"] ] ] }
 

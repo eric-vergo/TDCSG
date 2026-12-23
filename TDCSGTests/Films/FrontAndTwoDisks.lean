@@ -109,7 +109,7 @@ def drawnAfter (s : Nat) : List Zeta5 :=
   let p := place (.ofZeta z)
   !(isIn .a (21 / 10) p || isIn .b (21 / 10) p)
 
-/-! ### Building a move -/
+/-! ### Building a word -/
 
 open TwoDisks in
 /-- Whether the walker goes from stop to stop as the letters of the word turn it, and stays at a letter
