@@ -102,19 +102,19 @@ L, with the good bands, the good levels −10, −2, 3, the walls lo = −10 and
 def levelPhases : Plot.Figure where
   width := figureWidth
   height := 400
-  title := "Phases of the levels of coordinate 0 at r = 1.8, x = 0.87"
+  title := "Phases of the floors of counter n₀ at r = 1.8, x = 0.87"
   style := houseStyle
   checks := .fail
   panels := #[{
-    x := { label := "level m of the coordinate n₀", domain := some (-13.5, 9.5) }
+    x := { label := "floor m of the counter n₀", domain := some (-13.5, 9.5) }
     y := { label := "phase of m modulo L, in units of L", domain := some (-0.5, 0.5) }
     series := #[
-      .scatterOfSamples "not good" (notGood.map sample) (some notGoodGrey) (radius := some 3),
-      .scatterOfSamples "good" ((levels.filter good).map sample) (some goodGreen)
+      .scatterOfSamples "not a wall" (notGood.map sample) (some notGoodGrey) (radius := some 3),
+      .scatterOfSamples "wall" ((levels.filter good).map sample) (some goodGreen)
         (radius := some 6)]
     notes := #[
-      .hband bandEdge 0.5 "good",
-      .hband (-0.5) (-bandEdge) "good",
+      .hband bandEdge 0.5 "walls",
+      .hband (-0.5) (-bandEdge) "walls",
       .vband (-2.5) 2.5,
       .text ⟨-1.1, -0.2⟩ "|m| ≤ 2",
       .hline 0.5 "L/2",
@@ -198,7 +198,7 @@ def rejectedStep (k : Nat) : Item :=
 the window. -/
 def neighbourPoint (k : Nat) : Item :=
   Plane.Exact.point (proj (shift crossN k 1)) |>.role rightRole |>.marker .square
-    |>.named s!"n + e{sub k} = {labelText (shift crossN k 1)}, weight 1, a neighbour of n"
+    |>.named s!"n + e{sub k} = {labelText (shift crossN k 1)}, weight 1, a neighbor of n"
     |>.incident (windowSide (shift crossN k 1)).incidence "the window" |>.withId s!"neighbour-{k}"
 
 /-- Where the label of the neighbour `n + eₖ` stands: left of `n + e₁` and `n + e₄` and a little
@@ -238,7 +238,7 @@ def terminalCrossingFinal : Plane.Figure where
   items := #[
     Plane.Exact.polygon crossHalfPlane |>.faint |>.filled |>.noOutline |>.fillOpacity 0.16
       |>.named "the half-plane Re w ≥ Re x + κ − η"
-      |>.describedBy "beyond the cut of the lens estimate, turned to the direction j = 0"
+      |>.describedBy "a right center in it has no slanted step that stays in the window"
       |>.declRef `TDCSG.Five.div_two_lt_norm_sub_of_le_re |>.withId "half-plane",
     Plane.Exact.disk crossXPoint (53 / 50 : Rat) |>.role windowRole |>.fillOpacity 0.07
       |>.named "the window" |>.describedBy "the closed disk |w − x| ≤ r/2, r = 2.12, x = 0.472"
@@ -249,20 +249,20 @@ def terminalCrossingFinal : Plane.Figure where
     neighbourEdge 1, neighbourEdge 2, neighbourEdge 3, neighbourEdge 4,
     rejectedStep 1, rejectedStep 2, rejectedStep 3, rejectedStep 4,
     Plane.Exact.segment (proj crossN) (proj leaf) |>.width 3.5
-      |>.named "the edge from n to n + e₀: it raises n₀ from the good level 4 to 5"
+      |>.named "the step from n to n + e₀: it raises the counter n₀ from 4 to 5"
       |>.declRef `TDCSG.Five.IsGoodLevel.leaf |>.withId "edge",
     Plane.Exact.polygon zoomBox |>.width 1
-      |>.named "a square about the leaf; the next figure and the lower panel enlarge its centre"
+      |>.named "a square about n + e₀; the lower panel enlarges its middle"
       |>.withId "zoom-box",
     neighbourPoint 1, neighbourLabel 1, neighbourPoint 2, neighbourLabel 2,
     neighbourPoint 3, neighbourLabel 3, neighbourPoint 4, neighbourLabel 4,
     candidatePoint 1, candidateLabel 1 .belowLeft, candidatePoint 2, candidateLabel 2 .below,
     candidatePoint 3, candidateLabel 3 .above, candidatePoint 4, candidateLabel 4 .aboveLeft,
     Plane.Exact.point (proj crossN) |>.role leftRole |>.size 5
-      |>.named s!"n = {labelText crossN}, weight 0, P(n) = 7 − 4φ, at the good level n₀ = 4"
+      |>.named s!"n = {labelText crossN}, weight 0, P(n) = 7 − 4φ, on floor n₀ = 4"
       |>.incident (windowSide crossN).incidence "the window" |>.withId "n",
     Plane.Exact.point (proj leaf) |>.role rightRole |>.marker .square |>.size 5
-      |>.named s!"the leaf n + e₀ = {labelText leaf}, weight 1, P = 8 − 4φ"
+      |>.named s!"the dead end n + e₀ = {labelText leaf}, weight 1, P = 8 − 4φ"
       |>.incident (windowSide leaf).incidence "the window"
       |>.incident .inside "the half-plane Re w ≥ Re x + κ − η" |>.withId "leaf",
     Plane.Exact.label "n" (proj crossN) (.toward (Plane.deg 100)) (some 10) |>.role leftRole
@@ -273,7 +273,7 @@ def terminalCrossingFinal : Plane.Figure where
       |>.role windowRole |>.withId "window-label",
     Plane.Exact.label "Re w ≥ Re x + κ − η" ((crossCut, rat (5 / 4)) : QSqrt5 × QSqrt5) .right
       |>.size 12 |>.withId "cut-label"]
-  info := { title := "A crossing at the good level n₀ = 4 ends in the leaf n + e₀" }
+  info := { title := "A step from floor 4 of the counter n₀ ends in the dead end n + e₀" }
 
 /-! ### The enlargement near the leaf -/
 
@@ -324,8 +324,8 @@ def terminalZoom : Plane.Figure where
     Plane.Exact.segment ((rat (1516 / 1000), rat (-5 / 1000)) : QSqrt5 × QSqrt5)
         (rat (1521 / 1000), rat (-5 / 1000)) |>.width 2 |>.named "a scale bar of length 0.005",
     Plane.Exact.point leafQ |>.role rightRole |>.marker .square |>.size 6
-      |>.named "the leaf n + e₀, P = 8 − 4φ ≈ 1.52786",
-    Plane.Exact.label "n + e₀ (leaf)" leafQ .above |>.role rightRole,
+      |>.named "the dead end n + e₀, P = 8 − 4φ ≈ 1.52786",
+    Plane.Exact.label "n + e₀" leafQ .above |>.role rightRole,
     Plane.Exact.label "0.005" ((rat (15185 / 10000), rat (-5 / 1000)) : QSqrt5 × QSqrt5) .above,
     Plane.Exact.label "edge from n" ((rat (1518 / 1000), rat 0) : QSqrt5 × QSqrt5) .below,
     Plane.Exact.label "the cut" ((crossCut, rat (11 / 2000)) : QSqrt5 × QSqrt5) .left,
@@ -333,7 +333,7 @@ def terminalZoom : Plane.Figure where
       |>.size 13,
     Plane.Exact.label "window edge" ((rat (15322 / 10000), rat (-1 / 200)) :
       QSqrt5 × QSqrt5) .right |>.role windowRole]
-  info := { title := "Near the leaf, enlarged: the cut, the leaf and the window's edge" }
+  info := { title := "Near the dead end, enlarged: the cut, the dead end and the window's edge" }
 
 /-! ### The crossing walked -/
 
@@ -411,7 +411,7 @@ def zoomFinal : Plane.Figure :=
 /-- The name of the leaf in the enlarged panel while the circle of the walk may be about it: below
 it and smaller, clear of the circle and of the window's edge. -/
 def zoomEarlyName : Item :=
-  Plane.Exact.label "n + e₀ (leaf)" leafQ .below (some 14) |>.size 12 |>.role rightRole
+  Plane.Exact.label "n + e₀" leafQ .below (some 14) |>.size 12 |>.role rightRole
     |>.withId "leaf-label-early"
 
 /-- The items of key `k < 5` of the enlarged panel: those of `zoomFinal`, the leaf's name as
@@ -482,20 +482,22 @@ def zoomArrives : Bool := allArrive 5 zoomMoves zoomActors
 
 /-- The captions of the keys of `terminalCrossing`. -/
 def crossCaptions : Array String := #[
-  "A crossing at a good level, at r = 2.12, x = 0.472: the label n = (4, −3, 1, 1, −3) has weight \
-    zero and its coordinate n₀ = 4 is a good level. The circle starts at n; the thick edge leads \
-    to n + e₀ and raises n₀ to 5.",
-  "The walk follows the thick edge into the small square about the leaf, whose centre the lower \
-    panel shows enlarged.",
-  "It reaches the leaf n + e₀: enlarged, the step ends between 0.0045 and 0.0046 beyond the cut \
-    Re w = Re x + κ − η and between 0.0041 and 0.0042 inside the window's edge, both less than a \
-    pixel in the upper panel.",
-  "By the lens estimate the four other candidates n + e₀ − eₖ of the leaf lie outside the window \
-    (open rings at the ends of dashed spokes): n + e₀ has no neighbor but n.",
-  "So the only step from the leaf leads back along the same edge to n, at level 4.",
-  "The crossing: n with its four neighbors n + eₖ inside the window, the thick edge to the leaf \
-    n + e₀ in the shaded half-plane, and the leaf's four candidates outside the window. Below, the \
-    neighborhood of the leaf enlarged, with a scale bar of length 0.005."]
+  "One step of the walk, at r = 2.12 and window center x = 0.472. The circle starts at the left \
+    center n = (4, −3, 1, 1, −3). The thick step leads to the right center n + e₀ and raises the \
+    counter n₀ from 4 to 5.",
+  "The circle follows the thick step into the small square about n + e₀; the lower panel shows \
+    the middle of the square enlarged.",
+  "It reaches n + e₀. Enlarged, the step ends between 0.0045 and 0.0046 to the right of the line \
+    Re w = Re x + κ − η (explained below, under Dead ends) and between 0.0041 and 0.0042 inside \
+    the window's edge. Both gaps are less than a pixel in the upper panel.",
+  "The four other steps from n + e₀, to n + e₀ − eₖ, end outside the window (open rings at the \
+    ends of dashed lines): n + e₀ has no neighbor but n. It is a dead end.",
+  "So the only step from the dead end leads back along the same edge to n, where the counter n₀ \
+    is 4 again.",
+  "The whole picture: n with its four other neighbors n + eₖ inside the window, the thick step to \
+    the dead end n + e₀ in the shaded half-plane, and the four open rings outside the window \
+    where the other steps from n + e₀ end. Below, the neighborhood of the dead end enlarged, with \
+    a scale bar of length 0.005."]
 
 /-- The crossing as a motion: the keys `crossKey k`, the steps made from `crossMoves`. -/
 def crossMotion : Motion where
@@ -520,18 +522,17 @@ returns to n. The last key frames are the figure of the crossing, `terminalCross
 @[figure]
 def terminalCrossing : MotionPanels where
   panels := #[{ title := "The crossing", motion := crossMotion },
-    { title := "Near the leaf, enlarged", motion := zoomMotion }]
+    { title := "Near the dead end, enlarged", motion := zoomMotion }]
   captions := crossCaptions
   pacing := { motionPacing with hold := 7 / 5 }
   timing := ((List.range 5).map crossTiming).toArray
-  info := { title := "A crossing at the good level n₀ = 4 ends in the leaf n + e₀"
+  info := { title := "A step from floor 4 of the counter n₀ ends in the dead end n + e₀"
             description := "Two panels on one clock: the crossing at r = 2.12, x = 0.472, and \
-              below it the neighborhood of the leaf n + e₀ enlarged. A circle walks from n along \
-              the thick edge across the good level n₀ = 4 to the leaf, which the enlargement shows \
-              just beyond the cut and inside the window's edge; the leaf's four other candidates \
-              appear outside the window, and the walk returns to n. The key frames are exact; \
-              between them the browser slides the circle along the edge and fades what comes and \
-              goes." }
+              below it the neighborhood of the dead end n + e₀ enlarged. A circle walks from n \
+              along the thick step to the dead end, which the enlargement shows just beyond the \
+              cut and inside the window's edge; the ends of the four other steps from it appear \
+              outside the window, and the walk returns to n. The key frames are exact; between \
+              them the browser slides the circle along the edge and fades what comes and goes." }
   checks := .fail
   poster := 5
   scale := .independent
@@ -620,7 +621,7 @@ def handLength : Float := 0.8
 /-- The hand at level `m`'s angle, an arrow from the centre (actor `hand`). -/
 def hand (m : Int) : Item :=
   Plane.arrow ⟨0, 0⟩ (onCircle (levelAngle m) handLength) |>.width 2 |>.role leftRole
-    |>.named "the hand, at the phase of the level last reached" |>.withId "hand"
+    |>.named "the hand, at the point of the floor last reached" |>.withId "hand"
 
 /-- The mark of the hand's sense of turning: a short counterclockwise arc ending on the hand
 (actor `hand-sense`). -/
@@ -633,12 +634,12 @@ def handSense (m : Int) : Item :=
 def circleTitle : String := "the phases modulo L, a circle of circumference L"
 
 /-- The title of the shaded arc of the good phases. -/
-def arcTitle : String := "the good phases: farther than L/2 − η from L ℤ"
+def arcTitle : String := "the places of the walls: farther than L/2 − η from L ℤ"
 
 /-- The point of level `m` on the circle (actor `level-m`), recorded on it, and on the boundary of
 the shaded arc when the level is good, outside it otherwise. -/
 def circlePoint (m : Int) : Item :=
-  levelMark m (Plane.point (onCircle (levelAngle m) 1)) |>.named s!"level {intText m}"
+  levelMark m (Plane.point (onCircle (levelAngle m) 1)) |>.named s!"floor {intText m}"
     |>.incident .on circleTitle |>.incident (if good m then .on else .outside) arcTitle
     |>.withId s!"level-{m}"
 
@@ -685,7 +686,7 @@ def circleKey (k : Nat) : Plane.Figure :=
     style := partTwoStyle
     checks := .fail
     items := circleItems k
-    info := { title := "The phases of the levels on a circle of circumference L" } }
+    info := { title := "The phases of the floors on a circle of circumference L" } }
 
 /-- The moves of step `k` of the circle: the hand and its mark turn by `turnOf k` of a full turn
 about the centre, and the point of the next level appears with its name. -/
@@ -735,9 +736,9 @@ exactly: relative to the two good bands, inside the strip, and on the wall at `l
 `hi = 3` when it is that level. -/
 def stripPoint (m : Int) : Item :=
   let y := (stripAt m).2
-  let it := levelMark m (Plane.Exact.point (stripAt m)) |>.named s!"level {intText m}"
-    |>.incident (above bandTop y) "the upper good band"
-    |>.incident (above y (rat 0 - bandTop)) "the lower good band"
+  let it := levelMark m (Plane.Exact.point (stripAt m)) |>.named s!"floor {intText m}"
+    |>.incident (above bandTop y) "the upper shaded band"
+    |>.incident (above y (rat 0 - bandTop)) "the lower shaded band"
     |>.incident (if QSqrt.lt stripBottom y && QSqrt.lt y stripTop then .inside else .outside)
       "the phases from −L/2 to L/2"
   let it := if m == -10 then it.incident .on "the wall lo = −10"
@@ -750,7 +751,7 @@ def tracerRadius : Rat := 9 / 20
 /-- The ring about each point of `ps` (actor `tracer`). -/
 def tracerItems (ps : List (QSqrt5 × QSqrt5)) : Array Item :=
   (ps.map fun c => Plane.Exact.circle c tracerRadius |>.width 2 |>.role leftRole
-    |>.named "a ring about the level last reached" |>.withId "tracer").toArray
+    |>.named "a ring about the floor last reached" |>.withId "tracer").toArray
 
 /-- The label at `(x, y)` along the levels, `offset` pixels from it in the direction `place`. -/
 def stripLabel (s : String) (x : Rat) (y : QSqrt5) (place : Placement := .center)
@@ -762,11 +763,11 @@ walls `lo = -10` and `hi = 3` with their names above the strip, the marks `L/2`,
 the phases at the strip's top, middle and bottom, and the marks of the levels below it. -/
 def stripBase : Array Item := #[
   Plane.Exact.polygon (rect stripLeft bandTop stripRight stripTop) |>.role goodRole |>.filled
-    |>.noOutline |>.fillOpacity 0.18 |>.named "the upper good band",
+    |>.noOutline |>.fillOpacity 0.18 |>.named "the upper shaded band",
   Plane.Exact.polygon (rect stripLeft stripBottom stripRight (rat 0 - bandTop)) |>.role goodRole
-    |>.filled |>.noOutline |>.fillOpacity 0.18 |>.named "the lower good band",
+    |>.filled |>.noOutline |>.fillOpacity 0.18 |>.named "the lower shaded band",
   Plane.Exact.polygon (rect (rat (-5 / 2)) stripBottom (rat (5 / 2)) stripTop) |>.faint |>.filled
-    |>.noOutline |>.fillOpacity 0.12 |>.named "the gap |m| ≤ 2 between the search ranges",
+    |>.noOutline |>.fillOpacity 0.12 |>.named "the gap |m| ≤ 2 between the two searches",
   Plane.Exact.polygon (rect stripLeft stripBottom stripRight stripTop) |>.faint |>.width 1
     |>.named "the phases from −L/2 to L/2",
   Plane.Exact.segment ((rat (-10), stripBottom) : QSqrt5 × QSqrt5) (rat (-10), stripTop)
@@ -795,7 +796,7 @@ def stripKey (k : Nat) : Plane.Figure :=
     style := partTwoStyle
     checks := .fail
     items := stripBase ++ (ms.map stripPoint).toArray ++ tracerItems (tracerAt k)
-    info := { title := "The phases of the levels, in units of L" } }
+    info := { title := "The phases of the floors, in units of L" } }
 
 /-- The declared moves of step `k` along the levels: the ring slides by the exact vector from
 level `levelAt k`'s point to the next one's, and the next point appears. -/
@@ -819,28 +820,29 @@ def stripMotion : Motion where
 
 /-! #### The loop -/
 
-/-- The words for the standing of level `m`. -/
+/-- The words for the standing of level `m`, a floor in the words of the chapter. -/
 def standing (m : Int) : String :=
-  if m == -10 then "good: its phase lies in the shaded part, and it is the wall lo"
-  else if m == 3 then "good: its phase lies in the shaded part, and it is the wall hi"
-  else if m == -2 then "good, in the gap |m| ≤ 2 between the two search ranges"
-  else "not good"
+  if m == -10 then "a wall, the one the proof uses as lo"
+  else if m == 3 then "a wall, the one the proof uses as hi"
+  else if m == -2 then "a wall, in the gap |m| ≤ 2 between the two searches, so not used"
+  else "not a wall"
 
 /-- The caption of key `k` of `levelWinding`. -/
 def windingCaption (k : Nat) : String :=
   let m := levelAt k
   if k == 0 then
-    s!"The phase of each level m of coordinate 0 at r = 1.8, x = 0.87, reduced modulo \
-      L = φ − 1/2, on a circle of circumference L (phase 0 at the bottom, ±L/2 at the top) and \
-      along the levels in units of L. A level is good when its phase lies in the shaded part, \
-      farther than L/2 − η from L ℤ; this is decided exactly. On the circle each point is placed, \
-      in floating point, from a rational within 2⁻⁶² of its exact phase, and from one level to the \
-      next the hand turns by the difference of two such rationals, within 2⁻⁶² of φ − 1 of a \
-      turn; along the levels each point is at its exact phase. Level {intText m}: {standing m}."
+    s!"Each floor m of the counter n₀ at r = 1.8, x = 0.87 as one point, its phase: the place of \
+      its comb modulo L = φ − 1/2, on a circle of circumference L (phase 0 at the bottom, ±L/2 at \
+      the top) and along the floors in units of L. A floor is a wall when its point lies in the \
+      shaded part, farther than L/2 − η from L ℤ; this is decided exactly. On the circle each \
+      point is placed, in floating point, from a rational within 2⁻⁶² of its exact phase, and from \
+      one floor to the next the hand turns by the difference of two such rationals, within 2⁻⁶² of \
+      φ − 1 of a turn; along the floors each point is at its exact phase. Floor {intText m}: \
+      {standing m}."
   else if k + 1 == levelCount then
-    s!"Level {intText m}: {standing m}. Of the levels −13 to 9 the good ones are −10, −2 and 3; \
-      the walls are lo = −10 and hi = 3, and −2 lies in the gap between the search ranges."
-  else s!"Level {intText m}: {standing m}."
+    s!"Floor {intText m}: {standing m}. Of the floors −13 to 9 the walls are −10, −2 and 3. The \
+      proof uses lo = −10 and hi = 3; −2 lies in the gap between the two searches."
+  else s!"Floor {intText m}: {standing m}."
 
 /-- The phases of the levels −13 to 9 of coordinate 0 at r = 1.8, x = 0.87, reduced modulo L, on
 a circle of circumference L and along the levels, arriving in order on one clock: a hand turns by
@@ -848,20 +850,20 @@ about φ − 1 of a turn from each level to the next, and the plot of `levelPhas
 @[figure illustration]
 def levelWinding : MotionPanels where
   panels := #[{ title := "On a circle", motion := circleMotion },
-    { title := "Along the levels", motion := stripMotion }]
+    { title := "Along the floors", motion := stripMotion }]
   captions := ((List.range levelCount).map windingCaption).toArray
   pacing := { motionPacing with
     turn := 9 / 10, slide := 9 / 10, hold := 1 / 2, firstHold := 2, lastHold := 3 }
   timing := ((List.range (levelCount - 1)).map fun _ =>
     ({ duration := some (9 / 10), easing := some motionPacing.easing } : PanelTiming)).toArray
-  info := { title := "The phases of the levels wind round"
-            description := "The phases of the levels −13 to 9 of coordinate 0 at r = 1.8, \
-              x = 0.87, reduced modulo L, on a circle of circumference L and along the levels, \
+  info := { title := "The phases of the floors wind round"
+            description := "The phases of the floors −13 to 9 of the counter n₀ at r = 1.8, \
+              x = 0.87, reduced modulo L, on a circle of circumference L and along the floors, \
               arriving in order on one clock. On the circle the points are placed, in floating \
               point, from rationals within 2⁻⁶² of the exact phases, and a hand turns from each \
-              level's point to the next one's by the difference of two such rationals, within \
-              2⁻⁶² of φ − 1 of a turn. Along the levels the points are at their exact phases and \
-              a ring slides exactly from each to the next. Which levels are good is \
+              floor's point to the next one's by the difference of two such rationals, within \
+              2⁻⁶² of φ − 1 of a turn. Along the floors the points are at their exact phases and \
+              a ring slides exactly from each to the next. Which floors are walls is \
               decided exactly; between the key frames the browser turns the hand and slides the \
               ring." }
   checks := .fail

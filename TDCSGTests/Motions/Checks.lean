@@ -277,35 +277,35 @@ end OrbitRadius
     1, with the 19 edges of the graph among them. Every coordinate of every label is −1, 0 or 1."]
 
 #guard Levels.levelWinding.captions == #[
-  "The phase of each level m of coordinate 0 at r = 1.8, x = 0.87, reduced modulo L = φ − 1/2, on \
-    a circle of circumference L (phase 0 at the bottom, ±L/2 at the top) and along the levels in \
-    units of L. A level is good when its phase lies in the shaded part, farther than L/2 − η from \
-    L ℤ; this is decided exactly. On the circle each point is placed, in floating point, from a \
-    rational within 2⁻⁶² of its exact phase, and from one level to the next the hand turns by the \
-    difference of two such rationals, within 2⁻⁶² of φ − 1 of a turn; along the levels each point \
-    is at its exact phase. Level −13: not good.",
-  "Level −12: not good.",
-  "Level −11: not good.",
-  "Level −10: good: its phase lies in the shaded part, and it is the wall lo.",
-  "Level −9: not good.",
-  "Level −8: not good.",
-  "Level −7: not good.",
-  "Level −6: not good.",
-  "Level −5: not good.",
-  "Level −4: not good.",
-  "Level −3: not good.",
-  "Level −2: good, in the gap |m| ≤ 2 between the two search ranges.",
-  "Level −1: not good.",
-  "Level 0: not good.",
-  "Level 1: not good.",
-  "Level 2: not good.",
-  "Level 3: good: its phase lies in the shaded part, and it is the wall hi.",
-  "Level 4: not good.",
-  "Level 5: not good.",
-  "Level 6: not good.",
-  "Level 7: not good.",
-  "Level 8: not good.",
-  "Level 9: not good. Of the levels −13 to 9 the good ones are −10, −2 and 3; the walls are lo = \
-    −10 and hi = 3, and −2 lies in the gap between the search ranges."]
+  "Each floor m of the counter n₀ at r = 1.8, x = 0.87 as one point, its phase: the place of its \
+    comb modulo L = φ − 1/2, on a circle of circumference L (phase 0 at the bottom, ±L/2 at the \
+    top) and along the floors in units of L. A floor is a wall when its point lies in the shaded \
+    part, farther than L/2 − η from L ℤ; this is decided exactly. On the circle each point is \
+    placed, in floating point, from a rational within 2⁻⁶² of its exact phase, and from one floor \
+    to the next the hand turns by the difference of two such rationals, within 2⁻⁶² of φ − 1 of a \
+    turn; along the floors each point is at its exact phase. Floor −13: not a wall.",
+  "Floor −12: not a wall.",
+  "Floor −11: not a wall.",
+  "Floor −10: a wall, the one the proof uses as lo.",
+  "Floor −9: not a wall.",
+  "Floor −8: not a wall.",
+  "Floor −7: not a wall.",
+  "Floor −6: not a wall.",
+  "Floor −5: not a wall.",
+  "Floor −4: not a wall.",
+  "Floor −3: not a wall.",
+  "Floor −2: a wall, in the gap |m| ≤ 2 between the two searches, so not used.",
+  "Floor −1: not a wall.",
+  "Floor 0: not a wall.",
+  "Floor 1: not a wall.",
+  "Floor 2: not a wall.",
+  "Floor 3: a wall, the one the proof uses as hi.",
+  "Floor 4: not a wall.",
+  "Floor 5: not a wall.",
+  "Floor 6: not a wall.",
+  "Floor 7: not a wall.",
+  "Floor 8: not a wall.",
+  "Floor 9: not a wall. Of the floors −13 to 9 the walls are −10, −2 and 3. The proof uses lo = \
+    −10 and hi = 3; −2 lies in the gap between the two searches."]
 
 end TDCSGTests.Motions

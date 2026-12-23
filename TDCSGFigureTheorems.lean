@@ -33,7 +33,7 @@ lettering, the color values and the pixels. PILean attaches each `_full` theorem
 no axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 Many figures are animations. Each is drawn from exact key frames, which its stills show; between
-two key frames the browser turns or slides the drawn items about the stated centres or along the
+two key frames the browser turns or slides the drawn items about the stated centers or along the
 stated vectors, and that motion is not part of any statement. In the two animations in which the
 radius grows (the orbit of zero and the lens), the circles, the lens and what depends on the
 radius pass instead through exact pictures at stated radii between the key frames, and the browser
@@ -100,7 +100,7 @@ radii, and at `R` the first `cap = 1000` points of its breadth-first search from
 the circles of radius `r` about `-1` and `1` and their lens (`diskActors`), the points of its orbit
 in the groups `pointGroup os j k` of the points first drawn at key `j ≤ k` (`newPoints`, the
 points of the orbit of key `j` that are not in the orbit of key `j - 1`), each recording where it
-stands relative to the disks and the lens as the engine decides it (`dot`), the centres
+stands relative to the disks and the lens as the engine decides it (`dot`), the centers
 (`centres`) and the line under the disks (`valueLabel`, `valueText`), in row `k % 2`, so that two
 lines never overlap. Step `j` declares no move of
 any point: the line under the disks changes and the group of key `j + 1`, if any, appears
@@ -270,12 +270,12 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures.Early
 /-- What `radiusLineInfinite` draws: the radius line, item for item, with the critical radius
 `R = √(3 + φ)` on it exactly. The data are `R` (`axisR`, the square root of `3 + φ = 7/2 + √5/2`),
 the rows of the two halves at heights `3/4` and `1/4`, and the axis ticks (`axisTick x`, a tick
-across the axis at `x`). The items are written out in drawing order, each with its colour, width,
+across the axis at `x`). The items are written out in drawing order, each with its color, width,
 title and link: the axis, the finite half `r < R` drawn from the open ring at `R` towards the
 negative radii, the infinite half `r ≥ R` from the filled dot at `R` onwards, the ticks and their
 labels `0`, `1`, `R`, `3`, and the two names. The facts hold exactly in `ℚ(√5)`:
 `4 < 3 + φ < 9`, so `2 < R < 3` and the ticks are in the order drawn. Not stated: how the builders
-and modifiers draw, the layout, the lettering, the style's colour values and the pixels. The
+and modifiers draw, the layout, the lettering, the style's color values and the pixels. The
 infinite half is drawn thick. -/
 theorem radiusLineInfinite_spec :
     axisR = .root ⟨⟨7 / 2, 1 / 2⟩⟩ ∧ finiteRow = 3 / 4 ∧ infiniteRow = 1 / 4 ∧
@@ -351,13 +351,13 @@ frame. The animation has one panel whose keys are `generatorKeys`, two keys and 
 `generatorStepFinal`, and whose steps are made from the declared moves `generatorMoves`; its
 poster, the still shown under reduced motion and in print, is the last key. The figure of the
 step draws the radius `3/2` of both disks, `a(0) = -1 + ζ⁴` and the end `(19/10, -6/5)` of the
-drawn radius of the right disk; its items are written out in drawing order, each with its colour,
+drawn radius of the right disk; its items are written out in drawing order, each with its color,
 title, width, dashes, link, recorded incidences and, for those the animation fades in, its id.
 The facts hold exactly in `ℚ(√5)`: `a` turns `0` to `a(0)` (`0` lies in the left disk);
 `|0 ∓ 1|² = 1 < 9/4`, so `0` is inside both disks and the lens; `|a(0) + 1|² = 1 < 9/4` and
 `|a(0) - 1|² = 7 - 2φ > 9/4`, so `a(0)` is inside the left disk and outside the right one and the
 lens; `|(19/10, -6/5) - 1|² = 9/4`. Not stated: how the builders and modifiers draw, the layout,
-the lettering, the style's colour values and the pixels. -/
+the lettering, the style's color values and the pixels. -/
 theorem generatorStep_spec :
     generatorStep.panels = #[{ motion :=
       { keys := generatorKeys,
@@ -442,7 +442,7 @@ theorem generatorStep_full :
 figure_links generatorStep generatorStep_full
 
 /-- The key frames of `generatorStep` before the last and its moves, written out. Key `k ≤ 1`
-draws, in the frame of the figure of the step, its disks, lens, radius, centres and names and, in
+draws, in the frame of the figure of the step, its disks, lens, radius, centers and names and, in
 place of its marks of the turn: the content of the left disk (`turningContent`), the segment from
 the first sample to `-1` and the samples `turnedSamples`, `0` among them, before the turn (key `0`)
 and their images `turnedImages` after it (key `1`), each recording that it lies inside the left
@@ -576,8 +576,8 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures.Early
 illustration, to which this theorem is not linked. It has one panel whose keys are `stepKey k`,
 `k = 0, …, 4`, and whose steps are made from the declared moves `stepMoves`; its poster, the still
 shown while it is pointed at or focused, under reduced motion and in print, is the last key. Every
-key draws `stepBase` (the two disks of radius `2.1`, their lens, the centres recording where they
-stand, and the names), then the circle about the centre of the last turn (`stepPivot`), at key `4`
+key draws `stepBase` (the two disks of radius `2.1`, their lens, the centers recording where they
+stand, and the names), then the circle about the center of the last turn (`stepPivot`), at key `4`
 the segment from `-1` to `z₃` (`stepReach`), the points left behind, faint and labelled
 (`stepTrail`, each recording exactly where it stands relative to the two disks and the lens), the
 point `z_k` (`stepMover`) and its name (`stepLabel`). The points are drawn at their anchors
@@ -585,7 +585,7 @@ point `z_k` (`stepMover`) and its name (`stepLabel`). The points are drawn at th
 `z₀ = 0, z₁ = -1 + ζ⁴ = a(0), z₂ = b(z₁), z₃ = b(z₂), z₄ = a(z₃) = z₃`, written out in the basis
 `1, ζ, ζ², ζ³`; the letters `a, b, b` find their point in their closed disk of radius `2.1` and the
 last `a` does not (`|z₃ + 1|² > 441/100`), so it fixes `z₃`. Step `k` turns the point by
-`stepTurn k`, about the centre of letter `k + 1` by `-1/5` of a full turn, when that letter acts,
+`stepTurn k`, about the center of letter `k + 1` by `-1/5` of a full turn, when that letter acts,
 and fades the circles, the names, the points left behind and the segment in and out; each declared
 move, applied exactly in `ℚ(ζ₅)` to the anchors of the actors of one key, gives those of the next
 (`stepsArrive`), so every turn carries `z_k` onto `z_{k+1}`. The captions are written out. Not
@@ -770,17 +770,17 @@ namespace TDCSGFigures
 open PILean PILean.Plane PILean.Exact TDCSGFigures.Front
 
 /-- What `criticalChord` draws, item for item, and why its records are right. The data are
-`E = ζ - ζ²`, the crossing point `ζ - ζ⁴`, the centres `-1` and `1`, the radius
+`E = ζ - ζ²`, the crossing point `ζ - ζ⁴`, the centers `-1` and `1`, the radius
 `R = √(3 + φ)` (`3 + φ = 7/2 + √5/2`), `φ⁻¹ = ζ + ζ⁴`, the cuts `-φ⁻¹ E = (1 - φ) E` and
 `-φ⁻³ E = (3 - 2φ) E` of the chord, and the point `spokeEnd = -1 + (E + 1) ζ²` that ends the
-drawn radius. The items are written out in drawing order, each with its colour (a role or the
+drawn radius. The items are written out in drawing order, each with its color (a role or the
 ink), its title, its width and dashes, its link to a Lean declaration and the incidences it
 records. The records hold exactly in `ℚ(√5)`: `|E + 1|² = 3 + φ` and `|E - 1|² < 3 + φ` (`E` is on
 the left circle and inside the right disk, so on the lens's boundary), the same for `-E` with the
 sides exchanged, `|±(ζ - ζ⁴) ∓ 1|² = 3 + φ` for both crossing points and both circles,
 `|spokeEnd + 1|² = 3 + φ`; `φ⁻¹` is real and between 0 and 1, so the cuts lie between `-E` and
 `0` in this order and the third piece passes through `0`. Not stated: how the builders and
-modifiers draw, the layout, the lettering, the style's colour values and the pixels. -/
+modifiers draw, the layout, the lettering, the style's color values and the pixels. -/
 theorem criticalChord_spec :
     chordEnd = Zeta5.pow 1 - Zeta5.pow 2 ∧ crossing = Zeta5.pow 1 - Zeta5.pow 4 ∧
     leftCentre = Zeta5.ofInt (-1) ∧ rightCentre = Zeta5.ofInt 1 ∧ origin = Zeta5.zero ∧
@@ -879,9 +879,9 @@ is pointed at or focused, under reduced motion and in print, is the last key, wh
 on the chord again. Key `k` draws, over the disks, their lens, the
 chord and the piece (`wordUnder`), the image `[w_k(p), w_k(q)]` of the piece `[p, q]` after `k`
 letters (`wordSegment`, read from `wordPath i`, here written out in the basis `1, ζ, ζ², ζ³`), the
-circle about the centre of the turn before it (`wordPivot`) and the ends lying on a boundary circle
+circle about the center of the turn before it (`wordPivot`) and the ends lying on a boundary circle
 before the next letter (`wordContacts`, from `wordEqualities i`). Step `k` turns the image by the
-declared turn `wordTurn i k`, about the centre of letter `k + 1` by the letter's own fraction
+declared turn `wordTurn i k`, about the center of letter `k + 1` by the letter's own fraction
 `Letter.turns`, and fades the other marks in and out (`wordFades`); that declared turn, applied
 exactly in `ℚ(ζ₅)`, carries both ends of image `k` onto those of image `k + 1` (`wordArrives`), and
 its fraction, written out in `wordLoop_keys`, is the letter's fifth in the letter's sense
@@ -954,7 +954,7 @@ theorem wordLoop_keys :
 
 /-- The caption of every key of the three loops, written as a function of the key's data: the
 piece and the word at the start; after letter `k`, the letter, the direction of its turn and its
-centre; the ends that lie on the circle of the next letter (`wordEqualities`); and at the last key
+center; the ends that lie on the circle of the next letter (`wordEqualities`); and at the last key
 the landing and the move of the piece. -/
 theorem wordLoop_captions :
     [1, 2, 3].map pieceText = ["[−E, (1 − φ)E]", "[(1 − φ)E, (3 − 2φ)E]", "[(3 − 2φ)E, E]"] ∧
@@ -1007,7 +1007,7 @@ and of the row after (height `0`), each a segment from `(returnInterval i after)
 `(returnInterval i after).2` with its number above it, the pieces after the return with their
 ids, and the names of the rows and of the ends. The two rows tile the same interval `[-1, 1]`:
 before the return in the order `1, 2, 3`, after it in the order `3, 1, 2`. Not stated: how the
-builders draw, the layout, the lettering, the style's colour values and the pixels. -/
+builders draw, the layout, the lettering, the style's color values and the pixels. -/
 theorem exchangedIntervals_spec :
     exchangedIntervals.panels = #[{ motion :=
       { keys := ((List.range 5).map intervalKey).toArray,
@@ -1183,13 +1183,13 @@ poster is the last key. What `chordOrbitFinal` draws, item for item, and why: th
 labels, the end `-1` in the range and the end `1` not, the axis with ticks at
 `-1, 1 - φ, 3 - 2φ, 1` and its name), the axis of steps (`stepAxis`, written out: the step number
 `k` downwards, ticks at `k = 0, 6, 12, 18, 24` and its name), then one point per row
-`k = 0, …, 24` at `(t_k, -k/20)` (`rowPoint`, written out, with its id), in the colour of word
+`k = 0, …, 24` at `(t_k, -k/20)` (`rowPoint`, written out, with its id), in the color of word
 `w_k` and recording that it lies in the band of piece `w_k` and outside the other two. The rows
 are written out: `t_k = a + b√5` with the word applied next. The facts hold exactly in `ℚ(√5)`:
 every `t_k` lies in `[-1, 1)` and in the piece of its word (`t ≤ 1 - φ` for word 1,
 `1 - φ < t < 3 - 2φ` for word 2, `t ≥ 3 - 2φ` for word 3), `t_(k+1) = t_k + 2φ - 2` for words 1, 2
 and `t_k + 2φ - 4` for word 3, and the 25 values are pairwise distinct. Not stated: how the
-builders and modifiers draw, the layout, the lettering, the style's colour values and the
+builders and modifiers draw, the layout, the lettering, the style's color values and the
 pixels. -/
 theorem chordOrbit_spec :
     chordOrbit.panels = #[{ motion :=
@@ -1421,7 +1421,7 @@ and `|E - 1|² < 3 + φ`, the same for `-E` with the sides exchanged (so `E` and
 lens's boundary); both cuts lie strictly inside both disks; `-φ⁻¹ = 1 - φ` and
 `-φ⁻³ = 3 - 2φ` (as elements of `ℤ[ζ₅]`, `φ = 1 + φ⁻¹`); the words are those of
 `TDCSG.Five.word₁`, `word₂`, `word₃`, written as below the figure. Not stated: how the builders
-and modifiers draw, the layout, the lettering, the style's colour values and the pixels. -/
+and modifiers draw, the layout, the lettering, the style's color values and the pixels. -/
 theorem chordPieces_spec :
     chordEnd = Zeta5.pow 1 - Zeta5.pow 2 ∧ critical = ⟨⟨7 / 2, 1 / 2⟩⟩ ∧
     cutF = -(phiInv * chordEnd) ∧ cutG = -(phiInv * phiInv * phiInv * chordEnd) ∧
@@ -1534,24 +1534,24 @@ set_option maxHeartbeats 4000000 in
 /-- The frame pair and the data its key frames are drawn from. The figure is the motion of the
 default configuration (`FramePairConfig.motion`): the word `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b` applied
 to `z = 0` at `r = 2.12`, with an arrow for each turn and without the rings that mark turn
-centres; its two panels' keys are the key figures `FramePairConfig.keys`, its steps are
+centers; its two panels' keys are the key figures `FramePairConfig.keys`, its steps are
 made by `panelStep` from the declared moves `FramePairConfig.frameSteps`, and its captions are
 `FramePairConfig.keyCaption` of each key, written out in full.
 The states after `0, 1, …, 10` letters are computed exactly: the labels `n` of the current left
-centre and the direction indices `j`, written out; the letters `3` and `8` do not act, every other
+center and the direction indices `j`, written out; the letters `3` and `8` do not act, every other
 letter does (the exact disk test `Early.Letter.covers`), and every letter is decided by a margin
-of at least `0.08`: the centre of its disk lies at least that far inside or outside the window
+of at least `0.08`: the center of its disk lies at least that far inside or outside the window
 (`marginsVisible`); every state satisfies the framing equation `2 (x - P(n)) = ζʲ (y + 1)` of
-`TDCSG.Five.Framed` exactly. The turns alternate between the two centres except across a letter
-that does not act, where the same centre turns twice (`pivotsAlternate`; the letters that act,
+`TDCSG.Five.Framed` exactly. The turns alternate between the two centers except across a letter
+that does not act, where the same center turns twice (`pivotsAlternate`; the letters that act,
 with the side of their disk, are written out). The eleven keys, written out, are one per state,
 each with the mark of the letter after it: its arrows when it acts, its ring when it does not,
 none after the last letter; every key is a still. Every declared move, a fifth of a turn of the
-point about the centre of the letter's halved disk on the left, of the body of centres and riding
-disks about the active centre on the right, or an arrow or a ring appearing or vanishing,
+point about the center of the letter's halved disk on the left, of the body of centers and riding
+disks about the active center on the right, or an arrow or a ring appearing or vanishing,
 carries the items of one key onto those of the next exactly in `ℚ(ζ₅)`; each ring lies about the
-centre of its letter's disk in both panels, a centre outside the window (`ringsPlaced`); and each
-arrow is shown exactly in the key before its turn, about that turn's declared centre and in its
+center of its letter's disk in both panels, a center outside the window (`ringsPlaced`); and each
+arrow is shown exactly in the key before its turn, about that turn's declared center and in its
 sense, in both panels (`arrowsPlaced`), and the declared fractions, written out for both panels,
 are the letters' own fifths, `turnFactor l.turns = some l.turn` with `|l.turns| = 1/5`
 (`turnsAreFifths`) (all in `FramePairConfig.allArrive`; the general statements are
@@ -1736,16 +1736,16 @@ namespace TDCSGFigures.Lift
 open PILean PILean.Plane PILean.Exact TDCSGFigures
 
 /-- What `unitSteps` draws, item for item, and why its records are right. The data are the window
-centre `x = 1/2`, its radius `r/2 = 39/40`, the point `rimPoint = x + (39/40)(3/5, -4/5)` of its
+center `x = 1/2`, its radius `r/2 = 39/40`, the point `rimPoint = x + (39/40)(3/5, -4/5)` of its
 circle that ends the drawn radius, and the unit steps `ζʲ = P(eⱼ)`. The items are written out in
 drawing order, the steps and their ends by the builders `activeStep`, `inactiveStep`,
 `activeEnd`, `inactiveEnd` and `endLabel`, whose definitions are stated: a step ending in the
-window is solid in the colour of right centres, one ending outside is dashed and faint. The steps
+window is solid in the color of right centers, one ending outside is dashed and faint. The steps
 drawn as ending in the window are exactly those whose labels `eⱼ` pass the exact window test
 `|ζʲ - 1/2|² ≤ (39/40)²` (`activeSteps = [0, 1, 4]`); `ζ` and `ζ⁴` pass it with a margin
 `(39/40)² - |ζ - 1/2|²` between `0` and `0.01`, and `ζ²` (like `ζ³`) fails it. The radius ends on
 the window's circle and `0` lies inside it. Not stated: how the builders and modifiers
-draw, the layout, the lettering, the style's colour values and the pixels. -/
+draw, the layout, the lettering, the style's color values and the pixels. -/
 theorem unitSteps_spec :
     centrePoint = (1 / 2, 0) ∧ halfRadius = 39 / 40 ∧
     rimPoint = (1 / 2 + 39 / 40 * (3 / 5), -(39 / 40 * (4 / 5))) ∧
@@ -1859,7 +1859,7 @@ the tip lies on both circles (`tipFacts`: the cross terms of `|tip|²` and `|tip
 and the rest is `(r/2)²`) and left of `κ - η`; `|u|² = 1 > (9/10)²` puts `0` and `u` outside
 each other's disk; `v*` lies at distance `R/2 > r/2` from `0` and `u`, on `Re v = κ` and right
 of `κ - η`; the tip's real part is at most `κ - 2η`. Not stated: how the builders and modifiers
-draw, the layout, the lettering, the style's colour values and the pixels. -/
+draw, the layout, the lettering, the style's color values and the pixels. -/
 theorem lensEstimate_spec :
     tip (9 / 10) = ⟨{ base := cosine * rat (1 / 2), roots := [(1, hSq (9 / 10) * sineSq)] },
       { roots := [(1, sineSq * rat (1 / 4)), (-1, hSq (9 / 10) * (cosine * cosine))] }⟩ ∧
@@ -1962,7 +1962,7 @@ namespace TDCSGFigures.Lens
 open PILean PILean.Plane PILean.Exact TDCSGFigures LensLoopConfig
 
 /-- What `lensRadius` shows, and why. It is the loop of `lensConfig`: two panels on one clock, the
-lens pictures `key k` (left) and the neighbourhood of the tip enlarged, `zoomKey k` (right, at its
+lens pictures `key k` (left) and the neighborhood of the tip enlarged, `zoomKey k` (right, at its
 own scale, drawn from the same setting `setting k` by `zoomItems`), for `k = 0, …, 5`: the radii
 `r = 1.8, 2, 2.08, 2.12`, then `R` with the dashed edge `Re v = κ - η` on `Re v = κ`, then the last
 key at `R` (`criticalSetting`), the two half-planes one, which is the poster. The steps are made
@@ -2323,17 +2323,17 @@ upper panel. The animation has two panels on one clock, `crossMotion` (the cross
 the last key, and its checks are strict. Key `5` of the crossing is `terminalCrossingFinal`, the
 figure of the crossing, whose items are written out in drawing order, each with its id: the data
 are `r = 53/25`, `x = 59/125`, `n = (4, -3, 1, 1, -3)` and the leaf `n + e₀`; those of the four
-neighbours `n + eₖ` and the four candidates `n + e₀ - eₖ` (`k = 1, …, 4`) are made by the builders
+neighbors `n + eₖ` and the four candidates `n + e₀ - eₖ` (`k = 1, …, 4`) are made by the builders
 `neighbourEdge`, `rejectedStep`, `neighbourPoint`, `neighbourLabel` (placed by `neighbourPlace`),
 `candidatePoint` and `candidateLabel`, whose definitions are stated. The records hold exactly: `n`
 has weight zero and its level `n₀ = 4` is good at `r = 2.12`, `x = 0.472`; `n`, the leaf and every
 `n + eₖ` lie inside the window and every `n + e₀ - eₖ` outside it (`windowSide`, from
-`|q P(m) - p|² ≤ q² r²/4` for `x = p/q`), so the leaf has no neighbour but `n`; the leaf's real part
+`|q P(m) - p|² ≤ q² r²/4` for `x = p/q`), so the leaf has no neighbor but `n`; the leaf's real part
 `8 - 4φ` exceeds the cut `Re x + κ - η`, and `P(n) = 7 - 4φ` is real. Not stated: how the builders
-and modifiers draw, the layout, the lettering, the style's colour values and the pixels. -/
+and modifiers draw, the layout, the lettering, the style's color values and the pixels. -/
 theorem terminalCrossing_spec :
     terminalCrossing.panels = #[{ title := "The crossing", motion := crossMotion },
-      { title := "Near the leaf, enlarged", motion := zoomMotion }] ∧
+      { title := "Near the dead end, enlarged", motion := zoomMotion }] ∧
     terminalCrossing.poster = 5 ∧ terminalCrossing.checks = .fail ∧
     crossMotion.keys = ((List.range 6).map crossKey).toArray ∧
     crossKey 5 = terminalCrossingFinal ∧
@@ -2347,7 +2347,7 @@ theorem terminalCrossing_spec :
       |>.named s!"the rejected step from n + e₀ to n + e₀ − e{sub k}" |>.withId s!"reject-{k}")) ∧
     (∀ k, neighbourPoint k = (Plane.Exact.point (proj (shift crossN k 1)) |>.role "right"
       |>.marker .square
-      |>.named s!"n + e{sub k} = {labelText (shift crossN k 1)}, weight 1, a neighbour of n"
+      |>.named s!"n + e{sub k} = {labelText (shift crossN k 1)}, weight 1, a neighbor of n"
       |>.incident (windowSide (shift crossN k 1)).incidence "the window"
       |>.withId s!"neighbour-{k}")) ∧
     (∀ k, neighbourPlace k =
@@ -2367,7 +2367,7 @@ theorem terminalCrossing_spec :
     terminalCrossingFinal.items = #[
       Plane.Exact.polygon crossHalfPlane |>.faint |>.filled |>.noOutline |>.fillOpacity 0.16
         |>.named "the half-plane Re w ≥ Re x + κ − η"
-        |>.describedBy "beyond the cut of the lens estimate, turned to the direction j = 0"
+        |>.describedBy "a right center in it has no slanted step that stays in the window"
         |>.declRef `TDCSG.Five.div_two_lt_norm_sub_of_le_re |>.withId "half-plane",
       Plane.Exact.disk crossXPoint (53 / 50 : Rat) |>.role "window" |>.fillOpacity 0.07
         |>.named "the window" |>.describedBy "the closed disk |w − x| ≤ r/2, r = 2.12, x = 0.472"
@@ -2378,20 +2378,20 @@ theorem terminalCrossing_spec :
       neighbourEdge 1, neighbourEdge 2, neighbourEdge 3, neighbourEdge 4,
       rejectedStep 1, rejectedStep 2, rejectedStep 3, rejectedStep 4,
       Plane.Exact.segment (proj crossN) (proj leaf) |>.width 3.5
-        |>.named "the edge from n to n + e₀: it raises n₀ from the good level 4 to 5"
+        |>.named "the step from n to n + e₀: it raises the counter n₀ from 4 to 5"
         |>.declRef `TDCSG.Five.IsGoodLevel.leaf |>.withId "edge",
       Plane.Exact.polygon zoomBox |>.width 1
-        |>.named "a square about the leaf; the next figure and the lower panel enlarge its centre"
+        |>.named "a square about n + e₀; the lower panel enlarges its middle"
         |>.withId "zoom-box",
       neighbourPoint 1, neighbourLabel 1, neighbourPoint 2, neighbourLabel 2,
       neighbourPoint 3, neighbourLabel 3, neighbourPoint 4, neighbourLabel 4,
       candidatePoint 1, candidateLabel 1 .belowLeft, candidatePoint 2, candidateLabel 2 .below,
       candidatePoint 3, candidateLabel 3 .above, candidatePoint 4, candidateLabel 4 .aboveLeft,
       Plane.Exact.point (proj crossN) |>.role "left" |>.size 5
-        |>.named s!"n = {labelText crossN}, weight 0, P(n) = 7 − 4φ, at the good level n₀ = 4"
+        |>.named s!"n = {labelText crossN}, weight 0, P(n) = 7 − 4φ, on floor n₀ = 4"
         |>.incident (windowSide crossN).incidence "the window" |>.withId "n",
       Plane.Exact.point (proj leaf) |>.role "right" |>.marker .square |>.size 5
-        |>.named s!"the leaf n + e₀ = {labelText leaf}, weight 1, P = 8 − 4φ"
+        |>.named s!"the dead end n + e₀ = {labelText leaf}, weight 1, P = 8 − 4φ"
         |>.incident (windowSide leaf).incidence "the window"
         |>.incident .inside "the half-plane Re w ≥ Re x + κ − η" |>.withId "leaf",
       Plane.Exact.label "n" (proj crossN) (.toward (Plane.deg 100)) (some 10) |>.role "left"
@@ -2419,18 +2419,17 @@ theorem terminalCrossing_spec :
 theorem terminalCrossing_full :
     terminalCrossing = {
       panels := #[{ title := "The crossing", motion := crossMotion },
-        { title := "Near the leaf, enlarged", motion := zoomMotion }]
+        { title := "Near the dead end, enlarged", motion := zoomMotion }]
       captions := crossCaptions
       pacing := { motionPacing with hold := 7 / 5 }
       timing := ((List.range 5).map crossTiming).toArray
-      info := { title := "A crossing at the good level n₀ = 4 ends in the leaf n + e₀"
+      info := { title := "A step from floor 4 of the counter n₀ ends in the dead end n + e₀"
                 description := "Two panels on one clock: the crossing at r = 2.12, x = 0.472, and \
-              below it the neighborhood of the leaf n + e₀ enlarged. A circle walks from n along \
-              the thick edge across the good level n₀ = 4 to the leaf, which the enlargement shows \
-              just beyond the cut and inside the window's edge; the leaf's four other candidates \
-              appear outside the window, and the walk returns to n. The key frames are exact; \
-              between them the browser slides the circle along the edge and fades what comes and \
-              goes." }
+              below it the neighborhood of the dead end n + e₀ enlarged. A circle walks from n \
+              along the thick step to the dead end, which the enlargement shows just beyond the \
+              cut and inside the window's edge; the ends of the four other steps from it appear \
+              outside the window, and the walk returns to n. The key frames are exact; between \
+              them the browser slides the circle along the edge and fades what comes and goes." }
       checks := .fail
       poster := 5
       scale := .independent
@@ -2451,8 +2450,8 @@ leaf, the leaf, `P(n)`. Key `k < 5` of the enlarged panel draws the items of `te
 the ids `zoomIds`, the leaf's name as `zoomEarlyName`, and a circle about each point of
 `zoomWalkAt k`: none, `(1.512, 0)`, the leaf, the leaf, none; key `5` is `zoomFinal`. The circle is
 drawn at the points the exact arrival check reads (`walkerItems`, `crossActors`, `zoomActors`).
-The declared moves are written out; each slide, applied exactly to the circle's centre in one key,
-gives its centre in the next, in `ℚ(ζ₅)` for the crossing and in `ℚ(√5)²` for the enlarged panel
+The declared moves are written out; each slide, applied exactly to the circle's center in one key,
+gives its center in the next, in `ℚ(ζ₅)` for the crossing and in `ℚ(√5)²` for the enlarged panel
 (`crossArrives`, `zoomArrives`), and the other actors come and go only by a declared appearance or
 disappearance. The point `boxEntry` drawn and slid to is real and lies on the edge, between
 `P(n) = 7 - 4φ` and the leaf `8 - 4φ`, both real; the circle about it and the circle about the leaf
@@ -2463,20 +2462,22 @@ captions are written out. Not stated: how the builders draw, the layout, the tim
 the browser draws between the key frames. -/
 theorem terminalCrossing_keys :
     crossCaptions = #[
-      "A crossing at a good level, at r = 2.12, x = 0.472: the label n = (4, −3, 1, 1, −3) has \
-        weight zero and its coordinate n₀ = 4 is a good level. The circle starts at n; the thick \
-        edge leads to n + e₀ and raises n₀ to 5.",
-      "The walk follows the thick edge into the small square about the leaf, whose centre the \
-        lower panel shows enlarged.",
-      "It reaches the leaf n + e₀: enlarged, the step ends between 0.0045 and 0.0046 beyond the \
-        cut Re w = Re x + κ − η and between 0.0041 and 0.0042 inside the window's edge, both less \
-        than a pixel in the upper panel.",
-      "By the lens estimate the four other candidates n + e₀ − eₖ of the leaf lie outside the \
-        window (open rings at the ends of dashed spokes): n + e₀ has no neighbor but n.",
-      "So the only step from the leaf leads back along the same edge to n, at level 4.",
-      "The crossing: n with its four neighbors n + eₖ inside the window, the thick edge to the \
-        leaf n + e₀ in the shaded half-plane, and the leaf's four candidates outside the window. \
-        Below, the neighborhood of the leaf enlarged, with a scale bar of length 0.005."] ∧
+      "One step of the walk, at r = 2.12 and window center x = 0.472. The circle starts at the \
+        left center n = (4, −3, 1, 1, −3). The thick step leads to the right center n + e₀ and \
+        raises the counter n₀ from 4 to 5.",
+      "The circle follows the thick step into the small square about n + e₀; the lower panel \
+        shows the middle of the square enlarged.",
+      "It reaches n + e₀. Enlarged, the step ends between 0.0045 and 0.0046 to the right of the \
+        line Re w = Re x + κ − η (explained below, under Dead ends) and between 0.0041 and 0.0042 \
+        inside the window's edge. Both gaps are less than a pixel in the upper panel.",
+      "The four other steps from n + e₀, to n + e₀ − eₖ, end outside the window (open rings at \
+        the ends of dashed lines): n + e₀ has no neighbor but n. It is a dead end.",
+      "So the only step from the dead end leads back along the same edge to n, where the counter \
+        n₀ is 4 again.",
+      "The whole picture: n with its four other neighbors n + eₖ inside the window, the thick \
+        step to the dead end n + e₀ in the shaded half-plane, and the four open rings outside the \
+        window where the other steps from n + e₀ end. Below, the neighborhood of the dead end \
+        enlarged, with a scale bar of length 0.005."] ∧
     terminalCrossing.captions = crossCaptions ∧
     crossMotion.steps = ((List.range 5).map (exactStep ∘ crossMoves)).toArray ∧
     zoomMotion.keys = ((List.range 6).map zoomKey).toArray ∧
@@ -2504,7 +2505,7 @@ theorem terminalCrossing_keys :
       "edge-label", "cut-name", "cut-label", "window-edge-label"] ∧
     zoomFinal = { terminalZoom with
       items := terminalZoom.items.mapIdx fun i it => it.withId (zoomIds.getD i "") } ∧
-    zoomEarlyName = (Plane.Exact.label "n + e₀ (leaf)" leafQ .below (some 14) |>.size 12
+    zoomEarlyName = (Plane.Exact.label "n + e₀" leafQ .below (some 14) |>.size 12
       |>.role "right" |>.withId "leaf-label-early") ∧
     (∀ k, zoomKey k = if k < 5 then { zoomFinal with items := zoomKeyItems k } else zoomFinal) ∧
     (∀ k, zoomKeyItems k = zoomFinal.items.map (fun it =>
@@ -2585,8 +2586,8 @@ theorem terminalZoom_spec :
       Plane.Exact.segment ((rat (1516 / 1000), rat (-5 / 1000)) : QSqrt5 × QSqrt5)
           (rat (1521 / 1000), rat (-5 / 1000)) |>.width 2 |>.named "a scale bar of length 0.005",
       Plane.Exact.point leafQ |>.role "right" |>.marker .square |>.size 6
-        |>.named "the leaf n + e₀, P = 8 − 4φ ≈ 1.52786",
-      Plane.Exact.label "n + e₀ (leaf)" leafQ .above |>.role "right",
+        |>.named "the dead end n + e₀, P = 8 − 4φ ≈ 1.52786",
+      Plane.Exact.label "n + e₀" leafQ .above |>.role "right",
       Plane.Exact.label "0.005" ((rat (15185 / 10000), rat (-5 / 1000)) : QSqrt5 × QSqrt5)
         .above,
       Plane.Exact.label "edge from n" ((rat (1518 / 1000), rat 0) : QSqrt5 × QSqrt5) .below,
@@ -2624,8 +2625,8 @@ theorem terminalZoom_full :
         Plane.Exact.segment ((rat (1516 / 1000), rat (-5 / 1000)) : QSqrt5 × QSqrt5)
             (rat (1521 / 1000), rat (-5 / 1000)) |>.width 2 |>.named "a scale bar of length 0.005",
         Plane.Exact.point leafQ |>.role rightRole |>.marker .square |>.size 6
-          |>.named "the leaf n + e₀, P = 8 − 4φ ≈ 1.52786",
-        Plane.Exact.label "n + e₀ (leaf)" leafQ .above |>.role rightRole,
+          |>.named "the dead end n + e₀, P = 8 − 4φ ≈ 1.52786",
+        Plane.Exact.label "n + e₀" leafQ .above |>.role rightRole,
         Plane.Exact.label "0.005" ((rat (15185 / 10000), rat (-5 / 1000)) : QSqrt5 × QSqrt5) .above,
         Plane.Exact.label "edge from n" ((rat (1518 / 1000), rat 0) : QSqrt5 × QSqrt5) .below,
         Plane.Exact.label "the cut" ((crossCut, rat (11 / 2000)) : QSqrt5 × QSqrt5) .left,
@@ -2633,7 +2634,8 @@ theorem terminalZoom_full :
           |>.size 13,
         Plane.Exact.label "window edge" ((rat (15322 / 10000), rat (-1 / 200)) :
           QSqrt5 × QSqrt5) .right |>.role windowRole]
-      info := { title := "Near the leaf, enlarged: the cut, the leaf and the window's edge" } } ∧
+      info :=
+        { title := "Near the dead end, enlarged: the cut, the dead end and the window's edge" } } ∧
     (figure_pins% terminalZoom) ∧ specificationOf terminalZoom_spec :=
   ⟨rfl, by figure_pins, terminalZoom_spec⟩
 
@@ -2676,7 +2678,7 @@ captions are stated as a function of the level; their words are pinned by evalua
 builders draw, the layout, the timing and the frames the browser draws between the key frames. -/
 theorem levelWinding_keys :
     levelWinding.panels = #[{ title := "On a circle", motion := circleMotion },
-      { title := "Along the levels", motion := stripMotion }] ∧
+      { title := "Along the floors", motion := stripMotion }] ∧
     levelWinding.poster = 22 ∧ levelWinding.checks = .fail ∧
     levelWinding.captions = ((List.range levelCount).map windingCaption).toArray ∧
     circleMotion.keys = ((List.range levelCount).map circleKey).toArray ∧
@@ -2702,13 +2704,13 @@ theorem levelWinding_keys :
     (∀ k, turnOf k = (let d := circleTurns (levelAt (k + 1)) - circleTurns (levelAt k)
       if d < 0 then d + 1 else d)) ∧
     (∀ m, hand m = (Plane.arrow ⟨0, 0⟩ (onCircle (levelAngle m) handLength) |>.width 2
-      |>.role "left" |>.named "the hand, at the phase of the level last reached"
+      |>.role "left" |>.named "the hand, at the point of the floor last reached"
       |>.withId "hand")) ∧
     (∀ m, handSense m = (let θ := levelAngle m
       Plane.angleMark ⟨0, 0⟩ (θ - 0.7) (θ - 0.12) (some 34) |>.role "left"
         |>.named "the sense of the hand's turn, counterclockwise" |>.withId "hand-sense")) ∧
     (∀ m, circlePoint m = (levelMark m (Plane.point (onCircle (levelAngle m) 1))
-      |>.named s!"level {intText m}" |>.incident .on circleTitle
+      |>.named s!"floor {intText m}" |>.incident .on circleTitle
       |>.incident (if good m then .on else .outside) arcTitle |>.withId s!"level-{m}")) ∧
     (∀ m, circleName m = (let p := onCircle (levelAngle m) 1
       if good m then
@@ -2735,19 +2737,19 @@ theorem levelWinding_keys :
     (∀ m, phaseQ m = (reducedPhase m).getD (rat 0)) ∧
     (∀ k, tracerAt k = [stripAt (levelAt k)]) ∧
     (∀ ps, tracerItems ps = (ps.map fun c => Plane.Exact.circle c tracerRadius |>.width 2
-      |>.role "left" |>.named "a ring about the level last reached" |>.withId "tracer").toArray) ∧
+      |>.role "left" |>.named "a ring about the floor last reached" |>.withId "tracer").toArray) ∧
     (∀ k, (stripKey k).items = stripBase ++ ((levels.take (k + 1)).map stripPoint).toArray ++
       tracerItems (tracerAt k)) ∧
     (∀ s x y place offset, stripLabel s x y place offset =
       Plane.Exact.label s ((rat x, y) : QSqrt5 × QSqrt5) place offset) ∧
     stripBase = #[
       Plane.Exact.polygon (rect stripLeft bandTop stripRight stripTop) |>.role "good" |>.filled
-        |>.noOutline |>.fillOpacity 0.18 |>.named "the upper good band",
+        |>.noOutline |>.fillOpacity 0.18 |>.named "the upper shaded band",
       Plane.Exact.polygon (rect stripLeft stripBottom stripRight (rat 0 - bandTop)) |>.role "good"
-        |>.filled |>.noOutline |>.fillOpacity 0.18 |>.named "the lower good band",
+        |>.filled |>.noOutline |>.fillOpacity 0.18 |>.named "the lower shaded band",
       Plane.Exact.polygon (rect (rat (-5 / 2)) stripBottom (rat (5 / 2)) stripTop) |>.faint
         |>.filled |>.noOutline |>.fillOpacity 0.12
-        |>.named "the gap |m| ≤ 2 between the search ranges",
+        |>.named "the gap |m| ≤ 2 between the two searches",
       Plane.Exact.polygon (rect stripLeft stripBottom stripRight stripTop) |>.faint |>.width 1
         |>.named "the phases from −L/2 to L/2",
       Plane.Exact.segment ((rat (-10), stripBottom) : QSqrt5 × QSqrt5) (rat (-10), stripTop)
@@ -2765,9 +2767,9 @@ theorem levelWinding_keys :
       stripLabel "5" 5 stripBottom .below] ∧
     (∀ m, stripPoint m = (
       let y := (stripAt m).2
-      let it := levelMark m (Plane.Exact.point (stripAt m)) |>.named s!"level {intText m}"
-        |>.incident (above bandTop y) "the upper good band"
-        |>.incident (above y (rat 0 - bandTop)) "the lower good band"
+      let it := levelMark m (Plane.Exact.point (stripAt m)) |>.named s!"floor {intText m}"
+        |>.incident (above bandTop y) "the upper shaded band"
+        |>.incident (above y (rat 0 - bandTop)) "the lower shaded band"
         |>.incident (if QSqrt.lt stripBottom y && QSqrt.lt y stripTop then .inside else .outside)
           "the phases from −L/2 to L/2"
       let it := if m == -10 then it.incident .on "the wall lo = −10"
@@ -2800,7 +2802,7 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures
 
 /-- What `levelPhases` plots, and why. Its one panel holds two series of markers, in this order:
 the levels of `-13, …, 9` that are not good, in grey, and the good ones, in green; each marker is
-at `(m, phaseAt m)`, the rational ball centre at precision `64` of the exact reduced phase
+at `(m, phaseAt m)`, the rational ball center at precision `64` of the exact reduced phase
 `t - ⌊t + 1/2⌋`, `t = phase/L` in `ℚ(√5)`, decided for every level drawn. The good levels among
 them are exactly `-10`, `-2`, `3`, by the exact test `isGoodLevel` (`TDCSG.Five.IsGoodLevel`);
 `-10` is the only good level from `-13` to `-3` and `3` the only one from `3` to `9`, so they are
@@ -2809,8 +2811,8 @@ ranges `m ≤ -3` and `m ≥ 3`. Not stated: the bands, lines and texts (`notes`
 layout and the pixels. -/
 theorem levelPhases_spec :
     levelPhases.panels.map (·.series) = #[#[
-      .scatterOfSamples "not good" (notGood.map sample) (some notGoodGrey) (radius := some 3),
-      .scatterOfSamples "good" ((levels.filter good).map sample) (some goodGreen)
+      .scatterOfSamples "not a wall" (notGood.map sample) (some notGoodGrey) (radius := some 3),
+      .scatterOfSamples "wall" ((levels.filter good).map sample) (some goodGreen)
         (radius := some 6)]] ∧
     levels = (List.range 23).map (fun (i : Nat) => (i : Int) - 13) ∧
     sample = (fun (m : Int) => ((m : Rat), phaseAt m)) ∧
@@ -2830,19 +2832,19 @@ theorem levelPhases_full :
     levelPhases = {
       width := figureWidth
       height := 400
-      title := "Phases of the levels of coordinate 0 at r = 1.8, x = 0.87"
+      title := "Phases of the floors of counter n₀ at r = 1.8, x = 0.87"
       style := houseStyle
       checks := .fail
       panels := #[{
-        x := { label := "level m of the coordinate n₀", domain := some (-13.5, 9.5) }
+        x := { label := "floor m of the counter n₀", domain := some (-13.5, 9.5) }
         y := { label := "phase of m modulo L, in units of L", domain := some (-0.5, 0.5) }
         series := #[
-          .scatterOfSamples "not good" (notGood.map sample) (some notGoodGrey) (radius := some 3),
-          .scatterOfSamples "good" ((levels.filter good).map sample) (some goodGreen)
+          .scatterOfSamples "not a wall" (notGood.map sample) (some notGoodGrey) (radius := some 3),
+          .scatterOfSamples "wall" ((levels.filter good).map sample) (some goodGreen)
             (radius := some 6)]
         notes := #[
-          .hband bandEdge 0.5 "good",
-          .hband (-0.5) (-bandEdge) "good",
+          .hband bandEdge 0.5 "walls",
+          .hband (-0.5) (-bandEdge) "walls",
           .vband (-2.5) 2.5,
           .text ⟨-1.1, -0.2⟩ "|m| ≤ 2",
           .hline 0.5 "L/2",
@@ -2891,9 +2893,9 @@ draw. Step `k` slides the circle from `P(walkAt k)` to `P(walkAt (k + 1))` when 
 applied exactly in `ℚ(ζ₅)` to the anchors of the actors of one key, gives those of the next
 (`walkArrives`). The data are checked exactly at `r = 2.13`, `x = 1/5`: the path starts at `0`;
 every label has weight `0` or `1`, and each step adds `eⱼ` to a label of weight `0` or takes it from
-a label of weight `1`; every label lies in the window; so the path is a path of the centre graph.
+a label of weight `1`; every label lies in the window; so the path is a path of the center graph.
 `n` has weight zero, its level `n₂ = -5` is good, and its candidates `n + e₀`, `n + e₁`, `n + e₃`,
-`n + e₄` lie outside the window, so `n + e₂` is its only neighbour. The caption of each key is
+`n + e₄` lie outside the window, so `n + e₂` is its only neighbor. The caption of each key is
 stated as a function of the path (`walkCaption`); its words, which the kernel does not compute, are
 pinned by `#guard` in `TDCSGTests.Motions`. Not stated: how the builders draw, the layout, the
 timing and the frames the browser draws between the key frames. -/
@@ -3106,7 +3108,7 @@ set_option maxHeartbeats 4000000 in
 animation has one panel, `compMotion`, whose last key is `componentOfZeroFinal`; its poster is that
 key and its checks are strict. The figure's items are `compItems lastLayer false`: the window, an
 edge `edgeItem n m` for each edge of `compEdges`, a point `labelPoint n` for each label of
-`compLabels`, the window centre (on the edge from `0` to `e₀`) and the labels with the legend, in
+`compLabels`, the window center (on the edge from `0` to `e₀`) and the labels with the legend, in
 this order, each with its id; the builders' definitions are stated, and at the last layer every
 edge and every label is drawn (`compItems lastLayer false` lists all 19 edges and all 18 labels,
 in order). The component of `0` found by the exact search (`component`, every window test decided
@@ -3118,7 +3120,7 @@ outside the list is joined to one in it and the 18 labels are the whole componen
 coordinate of every label is `-1`, `0` or `1`, and in each coordinate `j` the good levels nearest
 the gap `|m| ≤ 2` are those the caption states (`wallText`), with every label strictly inside the
 slab `lo < nⱼ ≤ hi` they bound. Not stated: how the builders and modifiers draw, the layout, the
-lettering, the style's colour values and the pixels. -/
+lettering, the style's color values and the pixels. -/
 theorem componentOfZero_spec :
     (∀ n m, edgeItem n m = (Plane.Exact.segment (proj n) (proj m) |>.width 1.5
       |>.named s!"the edge from {labelText n} to {labelText m}"
@@ -3234,7 +3236,7 @@ is closed, every candidate in the window of each of its labels being in it, as
 by induction on the distance, and no label lies at distance 6. Key `d ≤ 5` is `compItems d true`:
 the window, the edges with both ends at distance at most `d` (`edgeLayer`), for `d ≥ 1` a tint about
 each label at distance `d` (`compTint`, the part of a small disk about it within `tintClip` of the
-window centre), drawn under the labels, the labels at distance at most `d`, the window centre (on
+window center), drawn under the labels, the labels at distance at most `d`, the window center (on
 the edge from `0` to `e₀` from `d = 1`), the name `0`, the name `e₀` from `d = 2`, and the legend.
 The moves of each step are the actors of one key absent from the next, which vanish, and those of
 the next absent from the one, which appear (`compMoves`); each actor that comes and goes is listed
@@ -3351,12 +3353,12 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures.Early
 /-- What `radiusLineFinite` draws: the radius line, item for item, with the critical radius
 `R = √(3 + φ)` on it exactly. The data are `R` (`axisR`, the square root of `3 + φ = 7/2 + √5/2`),
 the rows of the two halves at heights `3/4` and `1/4`, and the axis ticks (`axisTick x`, a tick
-across the axis at `x`). The items are written out in drawing order, each with its colour, width,
+across the axis at `x`). The items are written out in drawing order, each with its color, width,
 title and link: the axis, the finite half `r < R` drawn from the open ring at `R` towards the
 negative radii, the infinite half `r ≥ R` from the filled dot at `R` onwards, the ticks and their
 labels `0`, `1`, `R`, `3`, and the two names. The facts hold exactly in `ℚ(√5)`:
 `4 < 3 + φ < 9`, so `2 < R < 3` and the ticks are in the order drawn. Not stated: how the builders
-and modifiers draw, the layout, the lettering, the style's colour values and the pixels. The
+and modifiers draw, the layout, the lettering, the style's color values and the pixels. The
 finite half is drawn thick. -/
 theorem radiusLineFinite_spec :
     axisR = .root ⟨⟨7 / 2, 1 / 2⟩⟩ ∧ finiteRow = 3 / 4 ∧ infiniteRow = 1 / 4 ∧
@@ -3461,7 +3463,7 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures.Early
 
 /-- What `orderEight` draws, item for item, and why its records are right. The data are
 `p* = 1 - 2ζ + ζ² - ζ³`, `q₀ = 1 + 2ζ - 3ζ² + 3ζ³` and `q₁ = 1 - 10ζ + 13ζ² - 9ζ³` in `ℤ[ζ₈]`, drawn
-at their coordinates in `ℚ(√2)` (`ζ₈ = (√2/2, √2/2)`), the centres `∓1` and the radius
+at their coordinates in `ℚ(√2)` (`ζ₈ = (√2/2, √2/2)`), the centers `∓1` and the radius
 `r₈ = √(10 - 5√2)`. The items are written out in drawing order; `sides8` records where a point
 stands relative to the two disks and the lens, decided by `sideQ`. The facts hold exactly in
 `ℚ(√2)`: `p* = (1 - √2/2, 1 - 3√2/2)` with `|p* + 1|² = 10 - 5√2` (on the left circle) and
@@ -3469,7 +3471,7 @@ stands relative to the two disks and the lens, decided by `sideQ`. The facts hol
 `q₁ = p* + 4(√2 - 1)² i`, on the vertical chord through `p*`, inside both disks; every recorded
 incidence is the one `sideQ` decides. That `q₀` is the image of `p*` under the seed word
 `b b a b`, every disk test holding, is replayed by the orbit engine in `TDCSGFigures.Data.Early`.
-Not stated: how the builders and modifiers draw, the layout, the lettering, the style's colour
+Not stated: how the builders and modifiers draw, the layout, the lettering, the style's color
 values and the pixels. -/
 theorem orderEight_spec :
     pStar8 = ⟨#[1, -2, 1, -1]⟩ ∧ q8₀ = ⟨#[1, 2, -3, 3]⟩ ∧ q8₁ = ⟨#[1, -10, 13, -9]⟩ ∧
@@ -3556,7 +3558,7 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures.Early
 /-- What `orderTwelve` draws, item for item, and why its records are right. The data are
 `p* = -2ζ + 4ζ² - 3ζ³`, its mirror image `p̄* = 4 - 2ζ - 4ζ² + 5ζ³`, `q₀ = 2 - 4ζ² + 3ζ³` and the
 direction `V = -1 - ζ + ζ³ = ζ⁵ + ζ⁶` in `ℤ[ζ₁₂]`, drawn at their coordinates in `ℚ(√3)`
-(`ζ₁₂ = (√3/2, 1/2)`), the centres `∓1` and the radius `r₁₂ = √(40 - 22√3)`. The items are written
+(`ζ₁₂ = (√3/2, 1/2)`), the centers `∓1` and the radius `r₁₂ = √(40 - 22√3)`. The items are written
 out in drawing order; `sides12` records where a point stands relative to the two disks and the
 lens, decided by `sideQ`. The facts hold exactly in `ℚ(√3)`: `p* = (2 - √3, -4 + 2√3)` with
 `|p* + 1|² = 40 - 22√3` (on the left circle) and `|p* - 1|² = 32 - 18√3 < 40 - 22√3` (inside the
@@ -3564,7 +3566,7 @@ right disk); `p̄*` is on the left circle too; `V = (-(1 + √3/2), 1/2)` and
 `q₀ - p* = (14 - 8√3) V`, so `q₀` is on the chord; `q₀` is inside both disks. That `q₀` is the
 image of `p*` under the seed word `b a b b a a`, every disk test holding, is replayed by the orbit
 engine in `TDCSGFigures.Data.Early`. Not stated: how the builders and modifiers draw, the layout,
-the lettering, the style's colour values and the pixels. -/
+the lettering, the style's color values and the pixels. -/
 theorem orderTwelve_spec :
     pStar12 = ⟨#[0, -2, 4, -3]⟩ ∧ pStar12Conj = ⟨#[4, -2, -4, 5]⟩ ∧ orbit12 = ⟨#[2, 0, -4, 3]⟩ ∧
     chordDir12 = #[-1, -1, 0, 1] ∧ radiusTwelve = ⟨⟨40, -22⟩⟩ ∧
@@ -3649,7 +3651,7 @@ open PILean PILean.Plane PILean.Exact TDCSGFigures.Early
 
 /-- What `orderTen` draws, item for item, and why its records are right. The data are the points
 `W`, `-W`, the cuts `-φ⁻¹u` and `u` and `0` in `ℤ[ζ₁₀]`, drawn as the elements of `ℤ[ζ₅]` they are
-(`ζ₁₀ = -ζ₅³`), the centres `∓1`, the radius `r₁₀ = √(4 - φ)` and the three words. The items are
+(`ζ₁₀ = -ζ₅³`), the centers `∓1`, the radius `r₁₀ = √(4 - φ)` and the three words. The items are
 written out in drawing order; `sides10` records where a point stands relative to the two disks and
 the lens, decided by `exactSide`. The facts hold exactly in `ℚ(√5)`: the drawn points are
 `W = √5 u = (1 + 2φ⁻¹) u` (`u = ζ₅²`, `|W|² = 5`), `-W`, `-φ⁻¹u`, `u` and `0`;
@@ -3657,7 +3659,7 @@ the lens, decided by `exactSide`. The facts hold exactly in `ℚ(√5)`: the dra
 `-φ⁻¹u` lies on the left circle as well (`|-φ⁻¹u + 1|² = 4 - φ`); `0` lies between the cuts; the
 words are those of `TDCSG.Ten.word₁`, `word₂`, `word₃`. That each word carries its piece onto the
 chord, every disk test holding, is replayed by the orbit engine in `TDCSGFigures.Data.Early`. Not
-stated: how the builders and modifiers draw, the layout, the lettering, the style's colour values
+stated: how the builders and modifiers draw, the layout, the lettering, the style's color values
 and the pixels. -/
 theorem orderTen_spec :
     w10 = ⟨#[-1, -1, 1, 1]⟩ ∧ negW10 = ⟨#[1, 1, -1, -1]⟩ ∧ cut10₁ = ⟨#[0, 1, -1, 0]⟩ ∧
@@ -3774,12 +3776,12 @@ made from the declared moves `jumpMoves`; its poster, the still shown under redu
 print, is the last key. The figure of the jump, `extensionJumpFinal`, draws the disk `B` of radius
 `10` about `c = 0`, the points `p = 9` and `q = 11`, the image `ĥ(p) = 9ζ⁴` of `p` under the turn
 through `72°` clockwise (multiplication by `ζ⁴ = e^{-2πi/5}`), and the end `10ζ²` of the drawn
-radius. Its items are written out in drawing order, each with its colour, title, width, dashes,
+radius. Its items are written out in drawing order, each with its color, title, width, dashes,
 link, recorded incidences and, for those the animation fades in, its id. The facts hold exactly in
 `ℚ(√5)`: `|p|² = 81 < 100 < 121 = |q|²` (`p` inside `B`, `q` outside, so the extension turns `p`
 and fixes `q`), `|ĥ(p)|² = 81`, `|p - q|² = 4`, `|ĥ(p) - ĥ(q)|² = |9ζ⁴ - 11|² = 301 - 99φ > 100`,
 and `|10ζ²|² = 100`. Not stated: how the builders and modifiers draw, the layout, the lettering,
-the style's colour values and the pixels. -/
+the style's color values and the pixels. -/
 theorem extensionJump_spec :
     extensionJump.panels = #[{ motion :=
       { keys := #[jumpKey 0, jumpKey 1, extensionJumpFinal],
@@ -3860,7 +3862,7 @@ figure_links extensionJump extensionJump_full
 
 /-- The key frames of `extensionJump` before the last and its moves, written out. Key `k ≤ 1`
 draws, in the frame of the figure of the jump, the disk, its radius, the bar from `8` to `12`
-across the boundary circle in two parts and the centre: the part in `B`, from `8` to `10` with
+across the boundary circle in two parts and the center: the part in `B`, from `8` to `10` with
 `p = 9` (`jumpInner`), turned by `ζ⁴` about `0` at key `1`, and the part outside, from `10` to `12`
 with `q = 11` (`jumpOuter`); at key `0` also the segment from `p` to `q`, its length and the label
 of `p`. Each part is drawn at its anchors (`jumpInnerAnchors`, `jumpOuterAnchors`), and the exact
@@ -4004,7 +4006,7 @@ disks are disjoint and the gap runs from `-1 + r₁ = -1/5` to `1 - r₂ = 3/10`
 `|x + 1|² = |y - 1|² = φ⁻²` with `φ⁻² < r₂² < r₁²`; `x` lies outside `B₂` and `y` outside `B₁`; `a`
 turns `x` to `a(x)` and fixes `y`, `b` turns `y` to `b(y)` and fixes `x`; `a(x)` lies in `B₁` and
 `b(y)` in `B₂`. Not stated: how the builders and modifiers draw, the layout, the lettering, the
-style's colour values and the pixels. -/
+style's color values and the pixels. -/
 theorem disjointDisks_spec :
     disjointDisks.panels = #[{ motion :=
       { keys := disjointKeys,
