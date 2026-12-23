@@ -110,7 +110,7 @@ The final command makes two changes to the challenge, each in its own disposable
 | `Comparator/FiveDisk/` | The challenge statement, its solution and the Comparator configuration |
 | `blueprint/` | The blueprint site: one chapter module per chapter in `blueprint/TDCSGBlueprint/`, build instructions in [`blueprint/README.md`](blueprint/README.md) |
 | `TDCSGFigures/` | The site's figures, drawn by [PILean](https://github.com/eric-vergo/PILean) from exact data (no Mathlib, no Verso); `figures/` is a small workspace that builds and previews them alone |
-| `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, what it draws, stated as theorems. 21 of the 29 figures are linked to a theorem that states their whole value; the other eight are illustrations |
+| `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, what it draws, stated as theorems. 18 of the 28 figures are linked to a theorem that states their whole value; the other ten are illustrations |
 | `TDCSGExamples/` | The running examples of the figures as instances of the proof: the figures' exact definitions agree with those of `TDCSG.Five` |
 | `TDCSGCompute/` | The exact orbit engine and the `tdcsg-orbit` executable (core Lean, no Mathlib), including certificate generators and checkers; see [`notes/engine.md`](notes/engine.md) |
 | `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and kernel-checked pins of the figures' words and motions |

@@ -527,6 +527,7 @@ main .bp_math.display {
 @media print {
   html:root:root {
     --td-paper: #ffffff;
+    --td-blend: multiply;
     background: none;
   }
 

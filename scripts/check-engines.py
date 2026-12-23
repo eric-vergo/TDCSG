@@ -1,4 +1,4 @@
-"""Check the animations in Firefox and WebKit as well, locally (not in the release workflow).
+"""Check the animations and the films in Firefox and WebKit as well, locally (not in the release workflow).
 
     python3 scripts/check-engines.py SITE EXPECT [--workers N]
 
@@ -9,6 +9,8 @@ skipped and why:
 
 * Firefox, on the site: `tools/site/motion_browser.py SITE --expect EXPECT --engine firefox`,
   through `scripts/site_motion.py`;
+* Firefox, the films on the site: `scripts/site_scenes.py SITE EXPECT/films --engine firefox` (the
+  gate runs it in Chromium and in WebKit);
 * Firefox, on the standalone files: `tools/motion-browser-check.py EXPECT --engine firefox`;
 * Firefox, on every page of the site: the site's own checks of its formulas (`formula_checks` of
   `scripts/check-motion.py`: no sideways scrolling at 1440, 1024, 768, 560, 390 and 320 px,
@@ -102,12 +104,16 @@ def main(argv):
         results["Firefox, site"] = run("Firefox, site", [
             sys.executable, "-I", str(repo_root / "scripts/site_motion.py"), site,
             "--expect", expect, "--engine", "firefox"] + workers)
+        results["Firefox, films"] = run("Firefox, films", [
+            sys.executable, "-I", str(repo_root / "scripts/site_scenes.py"), site,
+            str(Path(expect) / "films"), "--engine", "firefox"])
         results["Firefox, standalone"] = run("Firefox, standalone", [
             sys.executable, "-I", str(pilean / "tools/motion-browser-check.py"), expect,
             "--engine", "firefox"])
         results["Firefox, formulas"] = formulas(site, workers)
     else:
-        for name in ("Firefox, site", "Firefox, standalone", "Firefox, formulas"):
+        for name in ("Firefox, site", "Firefox, films", "Firefox, standalone",
+                     "Firefox, formulas"):
             skipped[name] = why
     ok, why = webkit_available()
     if ok:

@@ -139,8 +139,7 @@ $`r/2-1/2` from the vertical line through the window's center.
 %%%
 tag := "lens"
 number := false
--- Film 4.4, "The tip and the line" (notes/storyboards.md): `lens-estimate` stands at its poster,
--- `lens-radius` at its steps 6 and 7.
+-- Film 4.4, "The tip and the line" (notes/storyboards.md): `tip-and-line`.
 %%%
 
 Put a right center far to the right in the window. A walk goes backward along the arrows from a right
@@ -149,25 +148,23 @@ left, by $`1`. Two go farther to the right, by $`0.809`, and leave the window at
 back a little, by $`0.309`, and swing up or down. These two slanted steps decide whether the center is
 a dead end.
 
-Where can the center stand, so that a slanted step stays in the window? The step ends in the window
-exactly when it starts in the window moved back by the step. So the center must lie in two circles at
-once, and the part they share is a _lens_.
+Take the window and a copy of it, moved back by a slanted step. A center in both circles is a center
+whose slanted step stays: the step starts in the window and ends in it. The part that the two circles
+share is a _lens_.
 
-:::figure TDCSGFigures.Lens.lensEstimate (label := "lens-estimate") (inline := true) (links := TDCSGFigures.Lens.lensEstimate_full) (alt := "Two overlapping circles of radius 0.9 about 0 and u = zeta, their shaded lens, and two shaded vertical half-planes on the right, the lighter one with a dashed edge. The tip of the lens lies left of both half-planes; the point v-star lies on the edge of the darker one.")
-The lens at $`r=1.8`, with the window's center at $`0`. From a right center $`v`, the slanted step back
-along $`u=\zeta` ends at $`v-u`. It stays in the window only if $`v` lies in both circles, that is, in the
-shaded lens. The rightmost point of the lens is its tip. It lies left of the line
-$`\operatorname{Re}v=\kappa-\eta` (dashed edge) and of the line $`\operatorname{Re}v=\kappa`
-(darker edge); the light strip between them has width $`\eta`. The point $`v_*` on the second line
-is where the tip stands at the critical radius. The foot of $`u` on the axis is
-$`c_1=(\varphi-1)/2`.
+:::figure TDCSGFigures.FilmFigures.tipAndLine (label := "tip-and-line") (alt := "A right center far to the right in a circular window has five steps, and only the straight one stays in the window. A second circle, the window moved back by a slanted step, slides out, and the two circles share a lens with a tip on the right. A vertical line stands just right of the tip, and beyond it lies a small green part of the window. As the disks grow, the tip moves to the line and touches it at the critical radius.")
+_The tip and the line._ The window at $`r=2.13`, centered at the point we follow, with a right center (a
+square). A full step ends in the window, a dashed one outside. The round inset enlarges the tip of the
+lens and the edge of the window below it; green is the part of the window beyond the line. From the
+sixth step on the radius $`r` changes, and the picture shows its value. The last picture is drawn at a
+radius less than $`10^{-9}` below the critical one.
 :::
 
-The lens ends at its tip. Farther to the right, the slanted step always fails. To say how far, we need
-two numbers:
+The other slanted step has the same lens upside down, with its tip equally far to the right. So one line
+serves both. It stands at $`\kappa-\eta` to the right of the window's center, where
 $$`\kappa=\frac{2\varphi+1}4\approx1.059,\qquad \eta=\frac{3+\varphi-r^2}{16}.`
-The first is a fixed place in the window. The second is the room to spare. It is positive below the
-critical radius and zero at it.
+The first number is a fixed place in the window. The second is the room to spare: it is positive below
+the critical radius and zero at it.
 
 :::lemma_ "lens_tip" (lean := "TDCSG.Five.re_le_of_mem_lens")
 Let $`u` be a unit vector with real part $`c_1=(\varphi-1)/2`. If $`|v|\le r/2` and $`|v-u|\le r/2`,
@@ -182,7 +179,7 @@ Here $`0<t<1`, and both moduli on the left are at most $`r/2`. So
 $`2(\operatorname{Re}(v)-\kappa)\le r^2/4-(3+\varphi)/4=-4\eta`.
 :::
 
-So the tip stays at least $`\eta` to the left of the line $`\kappa-\eta`. A right center on or beyond
+So the tip stays at least $`\eta` to the left of the line. A right center on or beyond
 this line can take neither slanted step, and the two forward steps leave the window as well: it is a dead
 end if the straight step back stays in the window. A half turn exchanges the two kinds of centers and the
 two directions, so the same holds for a left center equally far to the _left_. The type matters. A left
@@ -208,28 +205,33 @@ $`\kappa=(1+L)/2`, the line for centers becomes a line for midpoints:
 $$`\kappa-\eta-\tfrac12=\tfrac L2-\eta.`
 A stair whose midpoint is at least this far to the right or to the left has a dead end.
 
-:::figure TDCSGFigures.Lens.lensRadius (label := "lens-radius") (links := TDCSGFigures.Lens.lensRadius_full) (alt := "Two panels. Left, the lens picture as r grows through 1.8, 2, 2.08 and 2.12 to R: the tip of the lens moves right towards the shaded half-planes and reaches the line Re v = kappa exactly at R. Right, the tip enlarged, with a bar above it spanning the margin eta between the two edges; the bar shrinks and at R the words eta = 0 replace it.")
-The tip and the line as the radius grows through $`1.8`, $`2`, $`2.08` and $`2.12` to
-$`R=\sqrt{3+\varphi}`; beside it, the tip enlarged. The bar shows the room to spare, $`\eta`. It shrinks as
-the tip moves right. At $`R` the bar is gone, and the tip meets the line at $`v_*`. At the first three
-radii the whole window (solid circle) lies left of the dashed line.
-:::
-
-Larger disks push the tip toward the line. At the critical radius they meet, and there is no room left.
+When the disks grow, $`\eta` shrinks, and the tip and the line come closer. The film ends where $`\eta`
+is zero: at $`R=\sqrt{3+\varphi}` the tip is the point $`v_*` of the proof, on the line itself.
 
 # Walls
 
 %%%
 tag := "levels"
 number := false
--- Film 4.5, "The walk meets a wall" (notes/storyboards.md), the central film: before the
--- definition. `terminal-zoom` stands at its inset, step 4.
+-- Film 4.5, "The walk meets a wall" (notes/storyboards.md), the central film: `walk-meets-wall`.
 %%%
 
 Now put the two pictures together. Shade the middle of the turned window, as far as $`L/2-\eta` to each
 side of its center. A stair with its midpoint outside this strip has a dead end. The strip has width
 $`L-2\eta`, a little less than the spacing $`L` of the comb. So nearly every comb has a line in the
 strip. Not every comb.
+
+:::figure TDCSGFigures.FilmFigures.walkMeetsWall (label := "walk-meets-wall") (alt := "Above, a circular window with a vertical strip in its middle and evenly spaced vertical lines. Below, five shelves, the floors of one counter. On the floors 2, 1 and 0 a line falls in the strip. On floor minus 1 the lines miss it, and the shelf is a wall. A walker goes down to floor minus 1, finds no other way on, and comes back up.")
+_The walk meets a wall._ Above, the window of the walk of {ref "centers-frames"}[Chapter 3], at $`r=2.13` and
+$`x=0.93`, turned so that the arrow of the counter $`n_2` points to the right. The vertical lines are the
+comb of one floor. The dark line in the inset is the last place at which a stair fits in the window.
+Below, the floors of $`n_2`, with each center under its place in the window. A disk is a left center, a
+square a right one.
+:::
+
+On floor $`-1` the line nearest to the strip is at $`-0.5566`. The strip ends at $`-0.5540`, and a stair
+fits in the window as far out as $`0.5650`. So a stair can stand on this line, just
+outside the strip, and the walk has one there.
 
 :::definition "good_level" (lean := "TDCSG.Five.IsGoodLevel") (uses := "center_projection")
 Fix the radius $`r`, the window center $`x` and a counter $`j`. Floor $`m` is a _wall_ when every line of
@@ -268,16 +270,11 @@ center are at $`0.5559` and $`-0.5622`. The strip ends at $`\pm0.5513`, so it li
 $`4` is a wall. A stair fits in the window up to $`r/2-1/2=0.56`. The line on the left is too far out for
 one. The line on the right is just close enough, and the thick step stands there.
 
-:::figure TDCSGFigures.Levels.terminalZoom (label := "terminal-zoom") (inline := true) (links := TDCSGFigures.Levels.terminalZoom_full) (alt := "An enlargement near the dead end: the edge from n ends at the dead end, which lies right of the cut and left of the window's edge, with a scale bar of length 0.005.")
-The dead end $`n+e_0` of {figref "terminal-crossing"}[the first figure], enlarged; the bar has length
-$`0.005`. The dead end is at $`8-4\varphi\approx1.5279`. It lies between $`0.0045` and $`0.0046` to the right
-of the line $`\operatorname{Re}w=\operatorname{Re}x+\kappa-\eta` (the cut) and between $`0.0041` and
-$`0.0042` to the left of the window's edge. In the first figure both gaps are smaller than a pixel.
-:::
+The lower panel of the figure enlarges its end. The dead end lies between $`0.0045` and $`0.0046`
+beyond the line $`\kappa-\eta`, and between $`0.0041` and $`0.0042` inside the window's edge.
 
-A walk that takes such a stair arrives at the dead end and has to come back by the same stair. So it can
-touch a wall but not pass it. Only a walk that _starts_ at the dead end passes the wall, with its first
-step. The next chapter starts its walks well between two walls.
+So a walk can touch a wall but not pass it. The one exception is a walk that _starts_ at the dead end: it
+passes the wall with its first step. The next chapter starts its walks well between two walls.
 
 # Walls keep coming
 
@@ -399,6 +396,10 @@ number := false
   reach $`440` labels, and $`n=(4,-3,1,1,-3)` is not one of them. The figure shows a part of the graph
   that lies elsewhere in the same window. _(Numerical.)_ In {figref "walk-to-leaf"}[] of the next chapter
   the walk does start at $`0` and does meet a dead end.
+* *The other dead ends of the film's walk.* The walk of {figref "walk-meets-wall"}[] has six centers: one in
+  the middle and five around it, and each of the five is a dead end. The film explains the one it
+  reaches, $`e_0-e_2`, by a wall of $`n_2`. Its mirror image $`e_0-e_3` stands at a wall of $`n_3` in the same way.
+  Nothing in this chapter forces the other three.
 * *Walls without stairs.* For most radii no stair fits at a wall at all. Both ends of a stair lie in the
   window, so its midpoint is at most $`r/2-1/2` from the center; at a wall it is more than $`L/2-\eta`
   away. Both can hold only if $`r/2-1/2>L/2-\eta`, that is, $`r^2-8r+7\varphi+1<0`. For $`r<R` this means

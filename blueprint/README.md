@@ -133,13 +133,13 @@ its elements link to Lean), with a label, a text alternative, the theorem it pro
 as the body; the site shows no slider or stepper (`:::figure_explorer`), so PILean's adapter adds
 neither the explorer's script nor its stylesheet, and `scripts/check-motion.py` checks that no page
 has an explorer or refers to either file and that the site ships neither. An animation (a PILean
-`MotionPanels` marked `@[figure illustration]`) is shown with `:::figure` too, always inline: it
-loops on its own clock with no controls and no script, and shows its key frames as stills, each with
-its caption, while it is hovered or focused, when the reader turns animations off with the switch
-beside the theme control or the system asks for reduced motion, and in print. Figures are numbered
+`MotionPanels`) and a film (a PILean scene, see "Films" below) are shown with `:::figure` too, always
+inline, in PILean's player: a play button, a bar with a mark for each step, and the caption of the
+step. An animation loops, a film plays once. Without scripts, in print and when the reader asks for
+less motion the page shows stills, each with its caption. Figures are numbered
 as the Blueprint numbers its statements: "Figure 5.1" is the first figure of chapter 5, and the
 figure of the front page is Figure 1. Prose
-refers to a figure by its label, `{figref "lens-estimate"}[]`, which renders its current number.
+refers to a figure by its label, `{figref "level-phases"}[]`, which renders its current number.
 
 Each figure has the width of the reading column , with its text below it, aligned to
 the left. First come its number and caption, then a source line: the declaration,
@@ -148,8 +148,8 @@ theorem that states what it draws. Links to Lean declarations, in the source lin
 elements of an inline picture, lead into the site (`leanLinks := .site`): to the declaration's
 row in the Lean panel of the Blueprint entry that names it, or, for the theorems of the figures,
 to the inline Lean block that defines it. The build warns about a declaration with no such place.
-The page Figures lists every figure. Of the 29 figures, 21 have the standing "linked" and eight, all
-of them animations, are illustrations.
+The page Figures lists every figure. Of the 28 figures, 18 have the standing "linked"; the other ten,
+eight animations and two films, are illustrations.
 
 The theorems of the figures are stated and proved in Lean blocks of the page "Figures and their
 theorems", `TDCSGFigureTheorems.lean`, one section per chapter that has figures. `<name>_spec` writes out
@@ -187,8 +187,12 @@ the exact expectations `lake exe tdcsg-motion-out` writes from Lean. The site's 
 through `scripts/site_motion.py`, which replaces one measurement: the clock and the positions of a
 picture that plays are read in the same frame, and a reading counts only if the clock stayed inside
 the rest, so that a busy machine does not read a picture that has moved on
-(`scripts/test_site_motion.py` tests it, a misplaced picture included). The script adds the positions in the
-dark theme, the width against the text column, that the site has no script of its own for a
+(`scripts/test_site_motion.py` tests it, a misplaced picture included). Films are checked by
+`scripts/site_scenes.py`, in Chromium and in WebKit, on every page that shows one: at every step, at
+the still and at the end the page's picture must be the one that Lean draws there without the
+animated file; the player's buttons and captions are used; without scripts, in print, with reduced
+motion and on a phone the page is looked at too; and planted defects must be noticed. The script adds the positions in the
+dark theme, the width against the text column, that PILean's player is the only script for a
 figure, and that no page scrolls sideways at 1440, 1024, 768, 560, 390 and 320 px and every
 formula is drawn inside the block that holds it. It needs Playwright for Python with its Chromium:
 
@@ -223,7 +227,7 @@ python3 scripts/check-engines.py _out/site/html-multi /tmp/motion-out [--workers
 
 ### Animations
 
-Sixteen figures are animations drawn by PILean from exact key frames: the turn of one disk and
+Fifteen figures are animations drawn by PILean from exact key frames: the turn of one disk and
 two disjoint disks (`TDCSGFigures.extensionJump`, `disjointDisks` in
 `TDCSGFigures/Compound.lean`), one step of the left generator and a word letter by letter
 (`generatorStep`, `wordSteps` in `TDCSGFigures/TwoDisks.lean`), the three words, the interval
@@ -268,8 +272,8 @@ factor and size `turnsAreFifths` states (`TDCSGFigures/Data/Turns.lean`), and ea
 out the fractions its animation declares (`declaredTurns`). `TDCSGTests.Motions` proves that the
 exact arrival checks refuse a wrong centre, fraction, vector or position.
 
-The site ships no script of its own for the animations: the moving pictures are SMIL in the page,
-and what hides them is the stylesheet of PILean's adapter and the motion switch of Verso Blueprint.
+The moving pictures are SMIL in the page. The only script for them is PILean's player
+(`pilean-player.js`), as it is in the `pilean` package; `scripts/check-motion.py` requires that.
 Each animation keeps the label, and so the anchor, of the figure at its place (`#word-trace`,
 `#change-of-frame` and so on), and the site build writes a page that
 sends the reader on at the address of each figure page whose declaration has a new name
@@ -319,7 +323,7 @@ a figure with a linked theorem keeps its name and label, ends on that figure, at
 shows it as its poster), and keeps its theorem linked, as above.
 
 Where what a figure draws changes with a parameter (the radius of the orbit of zero,
-`TDCSGFigures.orbitRadius`, and of the lens, `TDCSGFigures.Lens.lensRadius`), the actors whose
+`TDCSGFigures.orbitRadius`), the actors whose
 drawing changes are declared to morph, and the motion gives the exact pictures between two keys
 (`Motion.between`, sampled `morphSamples` times per step); the browser interpolates only between
 consecutive samples. Points that come with a key and stay are one group, an actor that appears
@@ -380,6 +384,29 @@ lake exe tdcsg-film-preview --out DIR NAME        # every film when no NAME is g
 writes `DIR/NAME.html`, a page that needs no other file, with the player and the look of the site, and
 `DIR/NAME.svg`, the film as one animated file. Where scripts are off or the reader asks for less
 motion, a page shows the still of the film, its most telling step.
+
+To put a film on a page:
+
+1. In `TDCSGFigures/FilmFigures.lean`, make it a figure,
+   `@[figure illustration] def name : SiteFilm := filmFigure "its-name" Chapter.name`,
+   where `"its-name"` is its name in `TDCSGFigures/Films.lean`, and add `("name", name)` to `siteFilms`:
+   `lake exe tdcsg-motion-out` then writes what the browser checks expect of it. The films' own
+   modules must not import `PILean.Trust.Attr` (the module docstring says why).
+2. In the chapter, write `:::figure TDCSGFigures.FilmFigures.name (label := "its-name")
+   (alt := "…")` and the caption as the body: what the marks mean, not what the steps say. A
+   reference to another figure in a caption has words of its own (`{figref "other"}[the first figure]`).
+   The number comes by itself, and `{figref "name"}[]` in the text gives it.
+3. In `scripts/check-pages.py`, add the declaration to `FILM_STEPS` with its number of steps.
+   The film's `frame` is a `filmFrame`, which makes its height a whole number of pixels
+   (`TDCSGTests/Films.lean` checks this).
+4. If it takes the place of a figure, remove that figure from the page, from `STANDINGS` and (an
+   animation) from `siteMotions`, remove or reword what refers to its label, and send its old page on
+   (`movedFigures` in `BlueprintMain.lean`).
+
+Drawing a film takes much processor time. `precompileLibrary` in `lakefile.toml` makes Lake compile
+the library `TDCSGFigures.Films` to a shared library, which the generator loads, so that the site's
+build and the fresh render of `scripts/check-pages.py` draw films in compiled code. What PILean trusts of a figure does
+not change: a film has the standing "illustration", and its files are compared with a fresh render.
 
 ### Drawing figures in a worktree
 

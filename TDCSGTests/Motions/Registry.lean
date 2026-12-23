@@ -26,7 +26,6 @@ def siteMotions : Array (String × PILean.Plane.MotionPanels) := #[
   ("TDCSGFigures.chordOrbit", chordOrbit),
   ("walkToLeaf", Confinement.walkToLeaf),
   ("TDCSGFigures.orbitRadius", orbitRadius),
-  ("lensRadius", Lens.lensRadius),
   ("terminalCrossing", Levels.terminalCrossing),
   ("componentOfZero", Confinement.componentOfZero),
   ("levelWinding", Levels.levelWinding)]

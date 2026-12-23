@@ -201,7 +201,7 @@ def tipAndLine : Scene Num := withPoster (name := "line")
       tip on the right. A vertical line stands just right of the tip. As the disks grow the tip \
       moves to the line and touches it at the critical radius."
     width := filmWidth
-    frame := { center := (89 / 100, 63 / 200), height := 177 / 50, aspect := 200 / 177 }
+    frame := filmFrame (89 / 100, 63 / 200) 4 460
     trackers := [("r", radius), ("p", 53 / 50), ("q", 0), ("moved", 0), ("factor", 18),
       ("copy", 0), ("lens", 0), ("mirror", 0), ("tip", 0), ("cut", 0), ("center", 0),
       ("slanted", 0), ("dead", 0), ("inset", 0)]

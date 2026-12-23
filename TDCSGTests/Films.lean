@@ -45,6 +45,14 @@ def stepErrors (s : Scene Num) : List String :=
   play := [fadeOut "windowWord", pause "one" "A caption of seven words needs time."] } "one") ==
     ["one: too short for its caption"]
 
+/-- Whether the picture of the film is as wide as the style says and a whole number of pixels high. -/
+def wholePixels (s : Scene Num) : Bool :=
+  s.width == filmWidth && (520 / s.frame.aspect).den == 1
+
+#guard films.all fun f => wholePixels f.scene
+-- Altered: a frame that gives a height of 517.58 pixels.
+#guard !wholePixels { tipAndLine with frame := { height := 107 / 25, aspect := 215 / 214 } }
+
 /-! ### The tip and the line -/
 
 /-- Whether two numbers differ by less than `2⁻²⁰`. -/

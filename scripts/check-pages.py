@@ -451,9 +451,8 @@ assert manifest_decls, "the PILean manifest lists no figure"
 # The standing and the theorem of every figure that is not an illustration: PILean accepted the
 # theorem as one that states the figure's whole value.
 STANDINGS = {f"TDCSGFigures.{name}": ("linked", [f"TDCSGFigures.{name}_full"]) for name in [
-    "Confinement.componentOfZero", "Lens.lensEstimate", "Lens.lensRadius", "Levels.levelPhases",
-    "Levels.terminalCrossing", "Levels.terminalZoom", "Lift.unitSteps", "chordOrbit", "chordPieces",
-    "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
+    "Confinement.componentOfZero", "Levels.levelPhases", "Levels.terminalCrossing",
+    "Lift.unitSteps", "chordOrbit", "chordPieces", "coordinateBox", "criticalChord", "disjointDisks", "exchangedIntervals", "extensionJump",
     "generatorStep", "orderEight", "orderTen", "orderTwelve", "radiusLineFinite",
     "radiusLineInfinite", "radiusThreshold"]}
 
@@ -480,6 +479,24 @@ for decl, entries in sorted(motions.items()):
     assert all(e.get("narrow") is (decl not in NO_NARROW) for e in entries), \
         f"{decl}: a narrow rendition where none is expected, or none where one is: {first}"
     assert first["captions"] == first["keys"], f"{decl}: one caption per key"
+# A film (a scene of PILean) has the picture that plays by itself, the picture of the page's player
+# (`-live`), its still, and a still for each of its steps, the stills in both themes.
+FILM_STEPS = {"TDCSGFigures.FilmFigures.tipAndLine": 9,
+              "TDCSGFigures.FilmFigures.walkMeetsWall": 9}
+film_files = {}
+for entry in pilean_manifest["files"]:
+    if entry["path"].endswith("-live.svg"):
+        film_files[entry["decl"]] = (entry["path"][:-len("-live.svg")], set())
+for entry in pilean_manifest["files"]:
+    if entry["decl"] in film_files:
+        film_files[entry["decl"]][1].add(entry["path"])
+assert set(film_files) == set(FILM_STEPS), \
+    f"the films of the site {sorted(film_files)} are not those named here {sorted(FILM_STEPS)}"
+for decl, (stem, files) in film_files.items():
+    expected = {f"{stem}{name}.svg" for name in ["", "-live"] + [
+        still + theme for still in ["-poster"] + [f"-key-{k}" for k in range(FILM_STEPS[decl])]
+        for theme in ["", "-dark"]]}
+    assert files == expected, f"{decl}: the files {sorted(files ^ expected)} are missing or extra"
 shown = [fig["decl"] for _, fig in pilean_figures]
 assert set(shown) == manifest_decls, \
     f"figures in the pages {sorted(set(shown))} differ from the manifest's {sorted(manifest_decls)}"
@@ -523,6 +540,9 @@ out = run("the inline-picture check", ["python3", "-I", str(pilean_tests / "inli
 match = re.search(r"(\d+) of (\d+) inline pictures match", out)
 assert match and int(match.group(1)) == int(match.group(2)) == \
     inline_pictures + len(figure_page_inline) and inline_pictures > 0, out
+# Each film is played in its chapter at least, with its still and its steps.
+match = re.search(r"(\d+) of scenes\)", out)
+assert match and int(match.group(1)) >= len(FILM_STEPS), out
 out = run("the markup check", ["python3", "-I", str(pilean_tests / "markup_check.py"), str(site),
                                 "--min", str(len(pilean_figures))])
 match = re.search(r"(\d+) motions with nothing active", out)
@@ -638,4 +658,4 @@ if "--release" in sys.argv[2:]:
         assert 1 <= int(match.group(2)) <= len(lines), f"{href}: line outside the file"
     check_repository_links(record["commit"], os.environ["GITHUB_RUN_ID"])
 print(f"Checked {len(pages)} pages and {len(pilean_figures)} PILean figures "
-      f"({inline_pictures} inline pictures, {len(motions)} animations) under {prefix}.")
+      f"({inline_pictures} inline pictures, {len(motions)} animations, {len(film_files)} films) under {prefix}.")

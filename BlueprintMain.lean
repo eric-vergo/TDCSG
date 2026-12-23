@@ -14,7 +14,10 @@ open Verso Doc Verso.Genre.Manual
 `(old declaration, new declaration)`. -/
 def movedFigures : List (String × String) :=
   [("TDCSGFigures.wordTrace", "TDCSGFigures.wordLoop1"),
-    ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.Lift.framePair")]
+    ("TDCSGFigures.Lift.changeOfFrame", "TDCSGFigures.Lift.framePair"),
+    ("TDCSGFigures.Lens.lensEstimate", "TDCSGFigures.FilmFigures.tipAndLine"),
+    ("TDCSGFigures.Lens.lensRadius", "TDCSGFigures.FilmFigures.tipAndLine"),
+    ("TDCSGFigures.Levels.terminalZoom", "TDCSGFigures.FilmFigures.walkMeetsWall")]
 
 /-- Chapter pages of earlier versions of the site and the chapters that hold their statements:
 `(old folder, new folder)`. -/
@@ -37,7 +40,8 @@ def movedChapters : List (String × String) :=
     ("Figures-and-their-theorems/Theorems-part-two",
       "Figures-and-their-theorems/Theorems-confinement"),
     ("Figures-and-their-theorems/Theorems-main",
-      "Figures-and-their-theorems/Theorems-confinement")]
+      "Figures-and-their-theorems/Theorems-confinement"),
+    ("Figures-and-their-theorems/Theorems-lens", "Figures-and-their-theorems/Theorems-levels")]
 
 /-- A page at `<old>/` that sends the reader to `<new>/`, both relative to one folder: a refresh
 without script and a link, so that addresses of earlier versions of the site keep working. `what`

@@ -11,7 +11,8 @@ import TDCSGFigures.Films.Walls.WalkMeetsWall
 
 The films of the blueprint, one module for each, in the common style `TDCSGFigures.Films.Style` and
 from the exact data of `TDCSGFigures.Data.Films`. The storyboards are in `notes/storyboards.md`.
-`lake exe tdcsg-film-preview` writes a page for each film.
+`lake exe tdcsg-film-preview` writes a page for each film. `TDCSGFigures.FilmFigures` makes figures of
+the site of them.
 -/
 
 namespace TDCSGFigures.Films
