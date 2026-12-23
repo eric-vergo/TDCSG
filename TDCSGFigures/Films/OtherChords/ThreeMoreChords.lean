@@ -378,6 +378,9 @@ def carry (i : Nat) : List (Clip Num8) :=
   [ allIn (1 / 2) [slide s!"move{i}" (at_ aside 0), fadeOut s!"word{i}"],
     fadeIn s!"landed{i}" |>.during (1 / 5) ]
 
+/-- The pieces that stay on the chord while piece 4 is carried. -/
+def others : List Nat := [0, 1, 2, 4]
+
 /-- The marks with the numbers `js` on all three circles. -/
 def marksOf (js : List Nat) : Elem Num8 :=
   shortLines (js.flatMap fun j => (three.zip loops).map fun (x, o) =>
@@ -485,7 +488,10 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
           ([ allIn showTime ([appear "move3", fade "still3" (3 / 10), fadeIn "bar"] ++
               (List.range 12).map fun j => fadeIn s!"letter{j}") ] ++
             playWord large "move3" "bar" (eight.word 3) slowGap (3 / 5) ++
-            [ wait (2 / 5), allIn (3 / 5) [slide "move3" (at_ aside 0)],
+            -- the others are pale while the piece lies on the chord
+            [ allIn (3 / 10) (others.map fun i => fade s!"still{i}" (1 / 5)), wait (6 / 5),
+              allIn (3 / 5)
+                (slide "move3" (at_ aside 0) :: others.map fun i => fade s!"still{i}" 1),
               allIn (3 / 10) ([fadeIn "landed3", fadeIn "aside", fadeOut "bar"] ++
                 (List.range 12).map fun j => fadeOut s!"letter{j}") ]),
         beat "down" "Pieces 3 and 5 have words of their own, and move down by the same amount."
@@ -503,8 +509,8 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
         beat "turn" "The five words together are one turn, by $2 - \\sqrt2$ of the circle."
           [ allIn (3 / 10) [fadeIn "turnWord", fadeIn "turnValue"],
             fadeOut "before", turnCircles [("old", eighths, -8 / 5, 0)] (5 / 2), fadeIn "turned" ],
-        beat "all" "Tenths take three words and twelfths four. Each time the chord, rolled up, makes \
-            one turn."
+        beat "all" "Tenths take three words and twelfths four. Each time they turn the rolled-up \
+            chord once, by the part shown."
           [ allIn showTime (["old", "oldTurned", "new", "seams", "turnWord", "turnValue", "turned",
               "after"].map fadeOut),
             allIn showTime ((List.range 3).flatMap fun k =>
@@ -516,14 +522,17 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
             allIn showTime ((List.range 3).map fun k => fadeIn s!"value{k}") ],
         beat "marks" "Each of these parts is irrational. A point that jumps on and on never meets one \
             of its marks again."
-          ([ allIn showTime (set "marks" 1 :: (List.range 3).flatMap fun k =>
-              [fadeOut s!"loop{k}", fadeOut s!"loop{k}Turned", fadeOut s!"seam{k}", fadeIn s!"circle{k}", fadeIn s!"jumper{k}"]) ] ++
+          ([ allIn showTime ((List.range 3).flatMap fun k =>
+              [fadeOut s!"loop{k}", fadeOut s!"loop{k}Turned", fadeOut s!"seam{k}",
+                fadeIn s!"circle{k}", fadeIn s!"jumper{k}"]) ] ++
+            -- the mark of a place comes when the point has left it
             (List.range 6).map (fun (j : Nat) =>
-              seq [allIn (7 / 10) ((List.range 3).map fun k =>
-                  turnAbout s!"jumper{k}" (at_ (columns.getD k 0) (-5 / 4))
-                    (-(three.getD k eighths).turn)),
-                allIn (1 / 10) [set "marks" ((j : Rat) + 2)]]) ++
-            [ allIn (3 / 10) ((List.range 3).map fun k => fadeOut s!"jumper{k}"),
+              seq [together [allIn (7 / 10) ((List.range 3).map fun k =>
+                    turnAbout s!"jumper{k}" (at_ (columns.getD k 0) (-5 / 4))
+                      (-(three.getD k eighths).turn)),
+                  seq [wait (3 / 10), allIn (3 / 10) [set "marks" ((j : Rat) + 1)]]],
+                wait (1 / 10)]) ++
+            [ allIn (3 / 10) (set "marks" 7 :: (List.range 3).map fun k => fadeOut s!"jumper{k}"),
               seq ((List.range (markGroups.length - 7)).map fun (n : Nat) =>
                 allIn (3 / 10) [set "marks" ((n : Rat) + 8)]) ]) ] }
 

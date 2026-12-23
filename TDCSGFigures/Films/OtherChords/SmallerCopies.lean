@@ -70,11 +70,28 @@ def boxOutline : Path (Coord Num8) :=
   let (lo, hi) := boxCorners
   .rect (.pt (at_ lo.1 lo.2)) (.pt (at_ hi.1 hi.2))
 
-/-- What the box shows at the value `z` of the rim of the left disk, with the point `p` on it. -/
+/-- The place in the box of the point `w` of the plane at the value `z`. -/
+def boxImage (z : Rat) (w : Pt8) : Pt8 :=
+  vadd (at_ boxTip.1 boxTip.2) (vsmul (zoomScale z) (vsub w tip))
+
+/-- The ends of the mark at `k` eighths of the rim of the left disk, as `rimMarks` draws it. -/
+def markEnds (k : Nat) : Pt8 × Pt8 :=
+  let at' := fun (e : Rat) =>
+    vadd (at_ (-1) 0) (vsmul (n8 e) (((Scalar.unit? ((k : Rat) / 8)).getD (at_ 0 0) : Pt8)))
+  (at' (radius8 - 11 / 100), at' radius8)
+
+/-- The marks of the rim that the box meets: at its right and near `p`. -/
+def boxMarks : List Nat := [0, 7]
+
+/-- What the box shows at the value `z` of the rim of the left disk, with its marks and the point
+`p` on it. -/
 def boxRim (z : Rat) : List (Elem Num8) :=
-  let s := zoomScale z
-  let c : Pt8 := vsub (at_ boxTip.1 boxTip.2) (vsmul s (vsub tip (at_ (-1) 0)))
-  [ scope [disk (.pt c) (s * n8 radius8) |>.stroke (ink leftRole)] |>.clip boxOutline,
+  let image := boxImage z
+  let marks := boxMarks.map fun k =>
+    Picture.segment (.pt (image (markEnds k).1)) (.pt (image (markEnds k).2)) |>.width (8 / 5)
+      |>.stroke (ink leftRole)
+  [ scope ((disk (.pt (image (at_ (-1) 0))) (zoomScale z * n8 radius8) |>.stroke (ink leftRole)) ::
+      marks) |>.clip boxOutline,
     marker (boxPlace (n8 0)) .circle 7 .ink ]
 
 /-- The rings of the box at the heights `4 (√2 - 1)^j`, where the points stand whenever the

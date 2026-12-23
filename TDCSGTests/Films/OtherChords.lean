@@ -83,6 +83,42 @@ def lands (i : Nat) (s : QSqrt 2) : Bool :=
 -- Altered: the piece 3 does not land where the pieces 1 and 2 do.
 #guard !lands 2 (eight.shiftOf 0)
 
+/-- How long the object `n` lies still before its last slide. -/
+def restBeforeSlide (s : Scene Num8) (n : String) : Rat :=
+  let moves := ((Clip.seq s.play).cues 0).filterMap fun c => match c.clip with
+    | .act m (.turn ..) .. | .act m (.slide _) .. =>
+      if m == n then some (c.start, c.start + c.clip.dur) else none
+    | _ => none
+  match moves.reverse with
+  | (t, _) :: (_, t') :: _ => t - t'
+  | _ => 0
+
+-- Piece 4 lies on the chord for more than a second before it is put aside. Altered: piece 3, in
+-- the fast words, does not.
+#guard restBeforeSlide threeMoreChords "move3" ≥ 1
+#guard !(restBeforeSlide threeMoreChords "move2" ≥ 1)
+
+/-- The times at which the point of the first circle begins to jump, and those at which a mark
+begins to come. -/
+def jumpsAndMarks (s : Scene Num8) : List Rat × List Rat :=
+  let cs := (Clip.seq s.play).cues 0
+  (cs.filterMap fun c => match c.clip with
+      | .act "jumper0" (.turn ..) .. => some c.start
+      | _ => none,
+    cs.filterMap fun c => match c.clip with
+      | .set "marks" .. => some c.start
+      | _ => none)
+
+/-- Whether each jump begins before the mark of the place that it leaves comes. -/
+def marksFollow (s : Scene Num8) : Bool :=
+  let (js, ms) := jumpsAndMarks s
+  js.length == 6 && (js.zip ms).all fun (j, m) => decide (j < m)
+
+#guard marksFollow threeMoreChords
+-- Altered: with the marks one jump earlier.
+#guard !(let (js, ms) := jumpsAndMarks threeMoreChords
+  ((js.drop 1).zip ms).all fun (j, m) => decide (j < m))
+
 -- The new order: a piece begins where another ends, from the end of the chord to the other end.
 #guard ([2, 3, 4, 0, 1].map fun i => (eight.ends i).1 + eight.shiftOf i) ==
   [n8 0, (eight.ends 2).2 + eight.shiftOf 2, (eight.ends 3).2 + eight.shiftOf 3,
@@ -219,6 +255,24 @@ def staysInDisks (w : List Letter) (r2 : QSqrt 2) : Bool :=
   shownHeight k (2 + t) * shownHeight 0 0 == shownHeight 0 (2 + t) * shownHeight k 0
 #guard (List.range 7).map growthWords == ["2.4", "5.8", "14", "34", "82", "198", "478"].map
   fun g => s!"enlarged ${g}\\times$"
+
+/-- The numbers of the marks of the left rim that are partly inside the box at the value `0`: some
+of nine points of the mark is. -/
+def marksInBox : List Nat :=
+  let (lo, hi) := boxCorners
+  (List.range 8).filter fun k => (List.range 9).any fun j =>
+    let (a, b) := markEnds k
+    let p := boxImage 0 (vadd a (vsmul (n8 ((j : Rat) / 8)) (vsub b a)))
+    QSqrt.lt (n8 lo.1) p.1 && QSqrt.lt p.1 (n8 hi.1) && QSqrt.lt (n8 lo.2) p.2 &&
+      QSqrt.lt p.2 (n8 hi.2)
+
+-- The box shows every mark of the rim that lies in the small frame. Altered: only one of them.
+#guard marksInBox == boxMarks
+#guard marksInBox != boxMarks.drop 1
+-- A mark ends on the rim, and the box puts the points where their own objects are.
+#guard boxMarks.all fun k => onRim radius8 (-1) (markEnds k).2
+#guard (List.range 5).all fun k =>
+  boxImage 2 (copy k) == boxPlace (shownHeight k 2)
 
 /-- The height of the point `q k` in the box at the time `t`, as the film moves it. -/
 def boxHeight (k : Nat) (t : Rat) : Option Num8 :=

@@ -21,13 +21,16 @@ def films : List Film := [
       they turn. A letter $a$ turns the left disk clockwise by an eighth, $b$ the right one, and \
       $a^{-1}$, $b^{-1}$ turn them back. Pieces 1 and 2 of a chord always move forward along it; all \
       others, purple, move back. The short line inside a circle shows where the ends of the chord \
-      meet, and $\\varphi \\approx 1.618$ is the golden ratio. Every turn of order 8 ends at exact \
+      meet. The pieces of the short chord of order 12 are easier to see on its circle. In the last \
+      step the point of order 10 starts at the middle of its chord, the two others at an end. The \
+      number $\\varphi \\approx 1.618$ is the golden ratio. Every turn of order 8 ends at exact \
       places; how the chord bends into a circle is an illustration." },
   { Field := Num8, name := "smaller-copies", scene := smallerCopies
     caption := "Order 8 at the radius $\\sqrt{10-5\\sqrt2}$. The points $q_k$ stand at the heights \
       $4(\\sqrt2-1)^{k+1}$ above $p^*$. The box shows the small frame around $p^*$ enlarged, with \
       points and names at their usual size; its open rings stay in place, at the heights to which \
-      the points come back. The blue line is the rim of the left disk, which looks straighter the \
-      more it is enlarged. All places are exact, at every time of the enlargement." } ]
+      the points come back. The blue line is the rim of the left disk with its marks; it looks \
+      straighter the more it is enlarged. All places are exact, at every time of the \
+      enlargement." } ]
 
 end TDCSGFigures.Films.OtherChords

@@ -529,13 +529,13 @@ stops long before them, because the window happens to have no more connected pla
 | 1 | The two disks of order 5 with the chord in three pieces, and the chord rolled up beside them. The circle makes its turn. | For fifths, we cut a chord into three pieces, and they moved like a circle that turns. |
 | 2 | Three panels to one scale: orders 8, 10, 12, each with its chord and its radius: `1.711`, `1.543`, `1.377`. | Eighths, tenths and twelfths have such a chord too, each at its own radius. |
 | 3 | The panel of order 8 is enlarged. The five pieces get their numbers. | Take eighths. We cut the chord into five pieces. |
-| 4 | Piece 4 goes through its word `a b a b⁻¹ a⁻¹ b a⁻¹ b⁻¹ b⁻¹ a⁻¹ b a`, one letter at a time, with a bar under the letter. It lands on the chord and is put down beside it, in the column "after". | Twelve turns carry piece 4 back onto the chord, lower down. We put it beside the chord. |
+| 4 | Piece 4 goes through its word `a b a b⁻¹ a⁻¹ b a⁻¹ b⁻¹ b⁻¹ a⁻¹ b a`, one letter at a time, with a bar under the letter. It lands on the chord and stays there for a moment, while the other pieces are pale. Then it is put down beside it, in the column "after". | Twelve turns carry piece 4 back onto the chord, lower down. We put it beside the chord. |
 | 5 | The words of pieces 3 and 5, fast, each written in one line. A power, such as `b²`, is one turn. | Pieces 3 and 5 have words of their own, and move down by the same amount. |
 | 6 | The words of pieces 1 and 2, fast. | Pieces 1 and 2 move up. Now the five fill the chord again, in a new order. |
 | 7 | The disks go. The two chords, before and after, roll up into two circles. | Join the ends of each chord, the old one and the new one: two circles. |
 | 8 | The numbers of the circle "before" go, it turns by `2 - √2` and gets its numbers back: it is the same as the circle "after". | The five words together are one turn, by 2 − √2 of the circle. |
-| 9 | The three panels again, each with its rolled-up chord below, in 5, 3 and 4 pieces. Each circle makes its turn: `2 - √2`, `(φ-1)/√5`, `√3/3`. | Tenths take three words and twelfths four. Each time the chord, rolled up, makes one turn. |
-| 10 | A point jumps around each circle, six times slowly; then the marks up to the 48th, three at a time. | Each of these parts is irrational. A point that jumps on and on never meets one of its marks again. |
+| 9 | The three panels again, each with its rolled-up chord below, in 5, 3 and 4 pieces. Each circle makes its turn: `2 - √2`, `(φ-1)/√5`, `√3/3`. | Tenths take three words and twelfths four. Each time they turn the rolled-up chord once, by the part shown. |
+| 10 | A point jumps around each circle, six times slowly, and each place gets its mark when the point has left it; for order 10 it starts at the middle of the chord. Then the marks up to the 48th, three at a time. | Each of these parts is irrational. A point that jumps on and on never meets one of its marks again. |
 
 **Why it differs from the first plan.** Pieces that land on the chord would cover pieces that have not moved yet, so they are put down in a column beside it. Rolling up both chords, before and after, makes the claim of step 8 visible: one circle, turned, is the other. The marks need the three circles without their pieces, so step 5 of the first plan is two steps. Numbers stay upright, so on a turning circle each would go along an arc of its own, which the writer of the page can follow only by hundreds of drawings. They are therefore away while a circle turns; colors and bars show the pieces.
 
@@ -554,7 +554,7 @@ words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `in
 |---|---|---|
 | 1 | The two disks; the point `p*` goes through `b b a b` and leaves its way behind. It stops straight above `p*`. | Eighths again. Four turns carry the point p* on the rim straight up, to q₀. |
 | 2 | The word of 24 letters of piece 1, fast. | A word of 24 turns carries it to q₁, only 0.414 times as far from p*. |
-| 3 | The next points appear. The view makes room for a tall box that shows the neighborhood of `p*` enlarged `2.4×`, with the rim of the left disk. Open rings mark the heights of the points. | Other words reach q₂, q₃ and so on, each 0.414 times as far as the one before. The box enlarges them. |
+| 3 | The next points appear. The view makes room for a tall box that shows the neighborhood of `p*` enlarged `2.4×`, with the rim of the left disk and its marks. Open rings mark the heights of the points. | Other words reach q₂, q₃ and so on, each 0.414 times as far as the one before. The box enlarges them. |
 | 4 | The box enlarges by `√2 + 1`; the small frame in the disks shrinks. Every point slides into the next ring. | Enlarge by √2 + 1 more: q₁ is now where q₀ was, and q₂ where q₁ was. |
 | 5 | Three more times, up to `82×`. The rim looks straight. | Enlarge again and again: the picture of these points stays the same. |
 | 6 | Twice more, up to `478×`. | There is no last point. So p* has infinitely many places, and they crowd together at p* itself. |
