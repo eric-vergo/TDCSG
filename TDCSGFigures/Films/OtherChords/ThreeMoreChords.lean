@@ -138,8 +138,11 @@ def stretch (a b : Pt8) (i : Ink) (h : Rat := 7 / 100) : List (Elem Num8) :=
   let y := rough v.2
   let l := sqrtNear (x * x + y * y)
   let n : Pt8 := at_ (-y / l * h) (x / l * h)
+  -- stroked, so that a bar keeps its width when the panel is enlarged
+  let bar := fun (p : Pt8) =>
+    Picture.segment (.pt (vsub p n)) (.pt (vadd p n)) |>.stroke i |>.width (6 / 5)
   [ Picture.segment (.pt a) (.pt b) |>.stroke i |>.width (7 / 2),
-    shortLines [(vsub a n, vadd a n), (vsub b n, vadd b n)] i ]
+    bar a, bar b ]
 
 /-- The piece `i` of the chord in the copy `m`. -/
 def Exchange.piece (x : Exchange) (m : Scaled) (i : Nat) (h : Rat := 7 / 100) : Elem Num8 :=
