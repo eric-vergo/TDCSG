@@ -49,5 +49,6 @@ lake env lean scripts/walls/CutDescent.lean                    # a file of theor
 lake env lean --run scripts/plates/SwitchPlate.lean --check    # a program
 ```
 
-A plate generator with `--check` compares the committed picture with a fresh one; without it, the
-generator writes the picture.
+With `--check` a plate generator compares the committed picture with a fresh one. `--plate`, or no
+argument in some generators, writes the picture. `PhysicsPlates.lean`, `RadiusPlates.lean` and
+`WallPlates.lean` take no argument and always write.
