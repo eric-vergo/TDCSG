@@ -4,12 +4,14 @@ Authors: Eric Vergo, Claude Opus 5.6
 -/
 import PILeanVersoManual.Plain
 import TDCSGFigures.Films
+import TDCSGFigures.Films.Samples
 
 /-!
 # Previews of the films
 
 `tdcsg-film-preview [--out DIR] [NAME …]` writes for each film named (all of
-`TDCSGFigures.Films.films` when none is named), to `DIR` (`out` by default):
+`TDCSGFigures.Films.films` when none is named; a sample of `TDCSGFigures.Films.Samples` only when it is
+named), to `DIR` (`out` by default):
 
 * `NAME.html`, a page that needs no other file, with the film in the player of the site and in the
   look of the site (`blueprint/book.css`, read from the working folder);
@@ -17,6 +19,13 @@ import TDCSGFigures.Films
 
 It prints the length of each film, its pause points and the objects that the writer follows by
 samples, and exits with status 1 if a film cannot be written.
+
+With `--look K` it writes no page, which takes long for a film with many tracked values, but only
+sheets of pictures, `NAME-look-1.png` and so on: the picture at each pause point and `K` pictures
+between two of them, in rows of three from the left, nine to a sheet. It prints the times of the
+pictures. `--at T,T,…` takes the pictures at the times `T` in seconds instead, `--dark` takes the dark
+theme, and `--list` prints the names. In these pictures a translucent area is paler than in a browser,
+which mixes the colors in another way.
 -/
 
 namespace TDCSGFilmPreview
@@ -53,20 +62,115 @@ def write (dir : System.FilePath) (book : String) (f : Film) : IO Bool := do
       IO.println s!"  followed by samples: {", ".intercalate w.sampled.toList}"
       return true
 
+/-- The options of the program. -/
+structure Options where
+  /-- The folder of the files. -/
+  dir : String := "out"
+  /-- The number of pictures between two pause points, for sheets of pictures. -/
+  look : Option Nat := none
+  /-- The times of the pictures of the sheets. -/
+  times : List Rat := []
+  /-- Whether the sheets are in the dark theme. -/
+  dark : Bool := false
+  /-- Whether only the names are printed. -/
+  list : Bool := false
+  /-- The names of the films. -/
+  names : List String := []
+
+/-- The number that a decimal numeral with digits after the point, or without them, writes. -/
+def decimal? (s : String) : Option Rat :=
+  match s.splitOn "." with
+  | [a] => a.toNat?.map fun n => (n : Rat)
+  | [a, b] => do
+    let n ← (a ++ b).toNat?
+    return (n : Rat) / (10 ^ b.length : Nat)
+  | _ => none
+
+/-- The options that the arguments give. -/
+def parse (o : Options) : List String → Except String Options
+  | [] => .ok o
+  | "--out" :: d :: rest => parse { o with dir := d } rest
+  | "--look" :: k :: rest =>
+    match k.toNat? with
+    | some k => parse { o with look := some k } rest
+    | none => .error s!"--look needs a number, not {k}"
+  | "--at" :: ts :: rest =>
+    match (ts.splitOn ",").mapM decimal? with
+    | some ts => parse { o with times := ts, look := some 0 } rest
+    | none => .error s!"--at needs times in seconds with commas between them, not {ts}"
+  | "--dark" :: rest => parse { o with dark := true } rest
+  | "--list" :: rest => parse { o with list := true } rest
+  | a :: rest =>
+    if a.startsWith "--" then .error s!"no option {a}, or it needs a value"
+    else parse { o with names := o.names ++ [a] } rest
+
+/-- The times of the pictures of a film with the pause points `ps`: `k` between two of them. -/
+def lookTimes (k : Nat) (ps : List Rat) : List Rat :=
+  ((0 :: ps).zip ps).flatMap fun (a, b) =>
+    (List.range (k + 1)).map fun (i : Nat) => a + (b - a) * ((i : Rat) + 1) / ((k : Rat) + 1)
+
+/-- The number of pictures in a row of a sheet. -/
+def columns : Nat := 3
+
+/-- The pictures side by side in rows. -/
+def sheetOf (ims : List Image) : Image :=
+  let w := ims.foldl (fun m im => max m im.width) 0
+  let h := ims.foldl (fun m im => max m im.height) 0
+  let rows := (ims.length + columns - 1) / columns
+  let ground := Image.generate .rgba (columns * (w + 4)) (rows * (h + 4)) fun _ _ k =>
+    if k == 3 then 255 else 128
+  ims.zipIdx.foldl (init := ground) fun g (im, i) =>
+    g.paste im ((i % columns * (w + 4) + 2 : Nat) : Int) ((i / columns * (h + 4) + 2 : Nat) : Int)
+
+/-- Writes the sheets of one film. -/
+def writeLook (o : Options) (f : Film) : IO Bool := do
+  let problems := f.scene.check
+  for p in problems do IO.eprintln s!"{f.name}: {repr p}"
+  let web := filmOptions f.name f.scene
+  let theme := if o.dark then web.dark else web.light
+  let ts := if o.times.isEmpty then lookTimes (o.look.getD 0) (f.scene.pauses.map (·.2.1))
+    else o.times
+  let mut ims := []
+  let mut good := problems.isEmpty
+  for (pic, t) in (f.scene.atAll ts).zip ts do
+    let d := pic.drawing { theme, engine := .tex, background := true }
+    for e in d.errors do
+      IO.eprintln s!"{f.name}, at {Exact.toFloat t} s: {e}"
+      good := false
+    ims := ims ++ [Picture.Impl.imageOf d 1]
+  let perSheet := 3 * columns
+  for i in [0:(ts.length + perSheet - 1) / perSheet] do
+    let file := s!"{f.name}-look-{i + 1}.png"
+    match (sheetOf ((ims.drop (i * perSheet)).take perSheet)).writePng with
+    | .error e => IO.eprintln s!"{file}: {e}"; good := false
+    | .ok bytes =>
+      IO.FS.writeBinFile (System.FilePath.mk o.dir / file) bytes
+      let shown := ((ts.drop (i * perSheet)).take perSheet).map fun t =>
+        let name := (f.scene.pauses.find? (·.2.1 == t)).map (·.1)
+        s!"{Exact.toFloat t}{name.elim "" (" " ++ ·)}"
+      IO.println s!"{file}: {", ".intercalate shown}"
+  return good
+
 /-- See the module docstring. -/
 def run (args : List String) : IO UInt32 := do
-  let (dir, names) := match args with
-    | "--out" :: d :: rest => (d, rest)
-    | rest => ("out", rest)
-  let known := films.map (·.name)
-  if let some n := names.find? (!known.contains ·) then
-    IO.eprintln s!"no film {n}; the films are {", ".intercalate known}"
+  let o ← match parse {} args with
+    | .ok o => pure o
+    | .error e => IO.eprintln e; return 1
+  let known := films ++ Samples.samples
+  if o.list then
+    for f in known do IO.println f.name
+    return 0
+  if let some n := o.names.find? (!(known.map (·.name)).contains ·) then
+    IO.eprintln s!"no film {n}; the films are {", ".intercalate (known.map (·.name))}"
     return 1
-  IO.FS.createDirAll dir
-  let book ← IO.FS.readFile "blueprint/book.css"
+  IO.FS.createDirAll o.dir
+  let chosen := if o.names.isEmpty then films else known.filter (o.names.contains ·.name)
   let mut good := true
-  for f in films do
-    if names.isEmpty || names.contains f.name then good := (← write dir book f) && good
+  if o.look.isSome then
+    for f in chosen do good := (← writeLook o f) && good
+  else
+    let book ← IO.FS.readFile "blueprint/book.css"
+    for f in chosen do good := (← write o.dir book f) && good
   return if good then 0 else 1
 
 end TDCSGFilmPreview

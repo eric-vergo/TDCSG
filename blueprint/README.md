@@ -365,20 +365,25 @@ fails.
 
 ### Films
 
-A film is a scene of PILean (`PILean.Scene`): one module in `TDCSGFigures/Films/`, drawn from the
-exact data of `TDCSGFigures/Data/Films/` and listed in `TDCSGFigures/Films.lean`. The storyboards are
-in `notes/storyboards.md`. `TDCSGFigures/Films/Style.lean` holds what all films share: the numbers,
-the light and dark themes, the marks of centers, windows, steps and walkers, the round inset that
-enlarges a small part, and the timing of a step (`beat`). `TDCSGTests/Films.lean` checks the steps of
-every film and what the films draw against the facts. To look at a film:
+A film is a scene of PILean (`PILean.Scene`), drawn from the exact data of
+`TDCSGFigures/Data/Films/`. The storyboards are in `notes/storyboards.md`. Each part of the blueprint
+has a module `TDCSGFigures/Films/<Part>.lean` with the list of its films, and a test module
+`TDCSGTests/Films/<Part>.lean`; `TDCSGFigures/Films.lean` and `TDCSGTests/Films.lean` join them.
+`TDCSGFigures/Films/Style.lean` holds what all films share: the numbers, the light and dark themes, the
+marks of centers, windows, steps and walkers, the views and insets, the trails, the changes of shape,
+the numbers that run, and the timing of a step (`beat`). `TDCSGFigures/Films/Samples.lean` has a small
+scene for each of these tools. The test modules check the steps of every film and what the films draw
+against the facts. To look at a film:
 
 ```sh
-lake exe tdcsg-film-preview --out DIR NAME        # every film when no NAME is given
+lake exe tdcsg-film-preview --out DIR --look 2 NAME   # sheets of pictures: the steps, and 2 between
+lake exe tdcsg-film-preview --out DIR NAME            # the page; every film when no NAME is given
 ```
 
-writes `DIR/NAME.html`, a page that needs no other file, with the player and the look of the site, and
-`DIR/NAME.svg`, the film as one animated file. Where scripts are off or the reader asks for less
-motion, a page shows the still of the film, its most telling step.
+The first writes PNG files and is quick. The second writes `DIR/NAME.html`, a page that needs no other
+file, with the player and the look of the site, and `DIR/NAME.svg`, the film as one animated file.
+Where scripts are off or the reader asks for less motion, a page shows the still of the film, its most
+telling step.
 
 ### Drawing figures in a worktree
 

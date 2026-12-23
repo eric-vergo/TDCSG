@@ -24,7 +24,15 @@ step shows is said by its caption under the picture.
 
 **The numbers.** `Num` is the real field of the regular pentagon. It holds `√5`, the coordinates of
 all points of `ℤ[ζ₅]` and all turns by fifths, so a film draws these exactly. A square root that
-the field does not hold is replaced by a rational number less than `2⁻²⁴` below it (`sqrtNear`).
+the field does not hold is replaced by a rational number less than `2⁻²⁴` below it (`sqrtNear`). The
+films of the orders 8 and 12 are over `QSqrt 2` and `QSqrt 3`, which hold their turns; the cast, the
+timing, the trails and the insets are for every field, and `at_` gives a point of any of them.
+
+**The camera.** The view of a film goes to a point and back (`lookAt`, `lookBack`), or keeps an
+object in its center while it moves (`keepCentered`). Lines and words grow with the view. An inset is
+a second view in a box of the picture: `closeUp` gives one in the house style, `followIn` lets it
+follow an object, and lines and words keep their size in it. `magnified` is the round inset of a
+film whose view stays as it is.
 
 **The timing.** A film is a list of steps (`beat`). A step waits for a moment, so that its caption is
 seen before anything moves, plays its clips, and rests before its pause point; it lasts at least as
@@ -37,6 +45,10 @@ long as its caption takes to read.
 * `filmLight`, `filmDark`, `filmOptions`: the two themes.
 * `windowCircle`, `leftCenter`, `rightCenter`, `openEnd`, `stepLine`, `region`, `point`, `tag`: the cast.
 * `Magnifier`, `magnified`: a part of the picture enlarged in a round inset.
+* `lookAt`, `lookBack`, `keepCentered`, `closeUp`, `followIn`: the views.
+* `keepTrail`, `fadeTrail`: the trail of an object.
+* `changeTo`, `changeBy`, `rewrite`: an object or a formula goes to another.
+* `counter`, `decimal`, `count`: numbers that run.
 * `beat`, `moveTime`, `showTime`, `withPoster`: the timing and the still.
 -/
 
@@ -65,6 +77,20 @@ the exact numbers, not with these. -/
 instance (priority := high) instApproxNum : Approx Num :=
   ⟨fun x => toFloat (x.coeffs.foldr (fun a v => a + v * generatorNear) 0)⟩
 
+/-- The unit vectors at the multiples of a twentieth of a turn, which are those that the field
+holds. -/
+def unitVectors : Array (Num × Num) :=
+  (Array.range 20).map fun (k : Nat) => (RealCyc.unit? ((k : Rat) / 20)).getD (0, 0)
+
+/-- The operations of PILean on the numbers, with the unit vectors looked up in `unitVectors`.
+PILean computes the vector of a turn again for every arc of every picture, which takes much of the
+time of a trail. -/
+instance (priority := high) instScalarNum : Scalar Num :=
+  { (inferInstanceAs (Scalar (RealCyc (Nat.lcm 4 5))) : Scalar Num) with
+    unit? := fun t =>
+      let q := t * 20
+      if q.den = 1 then unitVectors[(q.num % 20).toNat]? else none }
+
 /-- `√5 = 1 + 4 cos 72°`. -/
 def root5 : Num := num 1 + num 4 * .cos 4
 
@@ -83,6 +109,9 @@ def spot (x y : Rat) : Pt := (num x, num y)
 /-- The point `0` of the plane of a film. -/
 def middle : Pt := spot 0 0
 
+/-- The point with the rational coordinates `x` and `y`, over any field. -/
+def at_ {K : Type} [Scalar K] (x y : Rat) : K × K := (Scalar.ofRat x, Scalar.ofRat y)
+
 /-- A rational number at most `√q` and less than `2⁻²⁴` below it, for `q ≥ 0`. -/
 def sqrtNear (q : Rat) : Rat :=
   (natSqrt (q * 4 ^ 24).floor.toNat : Rat) / 2 ^ 24
@@ -91,7 +120,7 @@ def sqrtNear (q : Rat) : Rat :=
 `2⁻²⁰`, which is far less than a pixel. The rate of a move gives fractions with many digits there, and
 each digit makes the exact numbers of a picture slower to draw. The values at the keys stay as they
 are, as long as their denominators are at most `2³²`. -/
-def tracking (f : (String → Rat) → Elem Num) (v : String → Rat) : Elem Num :=
+def tracking {K : Type} (f : (String → Rat) → Elem K) (v : String → Rat) : Elem K :=
   f fun name =>
     let q := v name
     if q.den ≤ 2 ^ 32 then q else (q * 2 ^ 20).floor / 2 ^ 20
@@ -99,7 +128,7 @@ def tracking (f : (String → Rat) → Elem Num) (v : String → Rat) : Elem Num
 /-- The elements `es` as one group with the opacity `o`. What follows tracked values comes and goes by
 a tracked value of its own, given here, and not by a clip that acts on it: for every clip on such an
 element PILean computes everything that follows tracked values once more, at every time it looks. -/
-def showing (o : Rat) (es : List (Elem Num)) : Elem Num := scope es |>.groupOpacity o
+def showing {K : Type} (o : Rat) (es : List (Elem K)) : Elem K := scope es |>.groupOpacity o
 
 /-! ### The themes -/
 
@@ -110,10 +139,11 @@ def focusRole : String := "focus"
 contrast to the page is more than 4.5. -/
 def quietRole : String := "quiet"
 
-/-- The colors of the films with their light and dark values: those of the figures, and the colors of
-`focusRole` and `quietRole`. -/
+/-- The colors of the films with their light and dark values: those of the figures (among
+them `finiteRole` and `infiniteRole` of the radius line), and the colors of `focusRole` and
+`quietRole`. -/
 def filmRoles : Array PlaneRole :=
-  roles ++ partTwoRoles ++ #[⟨focusRole, ⟨146, 98, 0, 255⟩, ⟨235, 190, 92, 255⟩⟩,
+  roles ++ partTwoRoles ++ radiusRoles ++ #[⟨focusRole, ⟨146, 98, 0, 255⟩, ⟨235, 190, 92, 255⟩⟩,
     ⟨quietRole, ⟨95, 88, 78, 255⟩, ⟨181, 173, 159, 255⟩⟩]
 
 /-- The ink of a named role. -/
@@ -133,10 +163,11 @@ def filmDark : Theme :=
     named := filmRoles.toList.map fun r => (r.name, r.dark) }
 
 /-- The options with which the film `s` is written. The unit of the themes is the length of a unit of
-the film's plane, so that a point of the style is a point of the page. -/
-def filmOptions (idPrefix : String) (s : Scene Num) : WebOptions :=
+the film's plane, so that a point of the style is a point of the page. What the
+writer follows by samples may be a twentieth of a pixel from its place. -/
+def filmOptions {K : Type} (idPrefix : String) (s : Scene K) : WebOptions :=
   let unit := s.width / (s.frame.aspect * s.frame.height)
-  { light := { filmLight with unit }, dark := { filmDark with unit }, idPrefix }
+  { light := { filmLight with unit }, dark := { filmDark with unit }, idPrefix, tolerance := 0.05 }
 
 /-- The width of a film, in points: 520 pixels. -/
 def filmWidth : Rat := 390
@@ -149,45 +180,51 @@ def fineLine : Rat := 4 / 5
 
 /-! ### The cast -/
 
+section Cast
+
+variable {K : Type} [Scalar K]
+
 /-- A marker of the size `d` points: the outline `shape` filled with `i`, with a rim in the color of
 the page that sets it off from the lines under it. -/
-def marker (p : Pt) (shape : NodeShape) (d : Rat) (i : Ink) : Elem Num :=
+def marker (p : K × K) (shape : NodeShape) (d : Rat) (i : Ink) : Elem K :=
   node "" "" |>.pos (.pt p) |>.shape shape |>.innerSep 0 |>.minSize d d |>.paint (.flat i true)
     |>.stroke .page |>.width 1
 
 /-- The window, a circle of the radius `r` about `c`. -/
-def windowCircle (c : Pt) (r : Num) : Elem Num :=
+def windowCircle (c : K × K) (r : K) : Elem K :=
   disk (.pt c) r |>.stroke (ink windowRole) |>.width (8 / 5)
 
 /-- A left center: a blue disk. -/
-def leftCenter (p : Pt) : Elem Num := marker p .circle 8 (ink leftRole)
+def leftCenter (p : K × K) : Elem K := marker p .circle 8 (ink leftRole)
 
 /-- A right center: a rust square. -/
-def rightCenter (p : Pt) : Elem Num := marker p .rect 8 (ink rightRole)
+def rightCenter (p : K × K) : Elem K := marker p .rect 8 (ink rightRole)
 
 /-- The end of a step that leaves the window: an open ring. -/
-def openEnd (p : Pt) : Elem Num :=
+def openEnd (p : K × K) : Elem K :=
   node "" "" |>.pos (.pt p) |>.shape .circle |>.innerSep 0 |>.minSize 7 7
     |>.paint (.flat .page true) |>.stroke .faint |>.width (6 / 5)
 
 /-- The element as a region without an outline, in the ink `i` at the opacity `o`. -/
-def region (e : Elem Num) (i : Ink) (o : Rat) : Elem Num :=
+def region (e : Elem K) (i : Ink) (o : Rat) : Elem K :=
   e.paint (.flat i true) |>.noStroke |>.fillOpacity o
 
 /-- A step from `a` to `b`: a full line if it stays in the window, a faint dashed one if not. -/
-def stepLine (a b : Pt) (stays : Bool := true) : Elem Num :=
+def stepLine (a b : K × K) (stays : Bool := true) : Elem K :=
   let l := segment (.pt a) (.pt b)
   if stays then l |>.width (8 / 5) else l.faint.dashed
 
 /-- The traveling point or the walker: a filled point with a halo. -/
-def point (p : Pt) : Elem Num :=
+def point (p : K × K) : Elem K :=
   scope
     [ region (marker p .circle 17 (ink focusRole)) (ink focusRole) (3 / 10),
       marker p .circle 9 .ink ]
 
 /-- Words in the picture, with their anchor `a` at `p`. -/
-def tag (p : Pt) (text : String) (a : Anchor := .center) (i : Ink := .ink) : Elem Num :=
+def tag (p : K × K) (text : String) (a : Anchor := .center) (i : Ink := .ink) : Elem K :=
   node "" text |>.pos (.pt p) a |>.innerSep 0 |>.textInk i
+
+end Cast
 
 /-! ### A magnified part -/
 
@@ -261,19 +298,110 @@ def restTime : Rat := 6 / 5
 /-- The time that a reader takes for the text: a third of a second for a word, and one second. -/
 def readTime (text : String) : Rat := (text.splitOn " ").length / 3 + 1
 
+section Steps
+
+variable {K : Type}
+
 /-- A step of a film: a moment, the clips one after the other, a rest, and the pause point `name`
 with the caption, which the page shows during the whole step. -/
-def beat (name caption : String) (clips : List (Clip Num)) : Clip Num :=
+def beat (name caption : String) (clips : List (Clip K)) : Clip K :=
   let played := leadTime + Clip.dur (seq clips)
   seq ([wait leadTime] ++ clips ++
     [wait (max restTime (readTime caption - played)), pause name caption])
 
 /-- Clips together, in the time `d`. -/
-def allIn (d : Rat) (clips : List (Clip Num)) : Clip Num := together clips |>.during d
+def allIn (d : Rat) (clips : List (Clip K)) : Clip K := together clips |>.during d
 
 /-- The film with the picture at the pause point `name` as the still that stands for it where nothing
 moves. -/
-def withPoster (s : Scene Num) (name : String) : Scene Num :=
+def withPoster (s : Scene K) (name : String) : Scene K :=
   { s with poster := (s.pauses.find? (·.1 == name)).map (·.2.1) }
+
+/-! ### The views -/
+
+/-- A rational point less than `2⁻²³` from `p`, for the camera, whose center is rational. -/
+def nearPoint (p : Pt) : Rat × Rat := (p.1.near 24, p.2.near 24)
+
+/-- The view goes to the point `c` and is `height` high there. Lines and words grow with it. -/
+def lookAt (c : Rat × Rat) (height : Rat) (d : Rat := moveTime) : Clip K :=
+  cameraTo c height |>.during d
+
+/-- The view goes to `f`, the frame of the film at its start. -/
+def lookBack (f : Frame) (d : Rat := moveTime) : Clip K := lookAt f.center f.height d
+
+/-- The clip `c` with the object `n` in the center of the view all the time. The view jumps to the
+object at the start, so a `lookAt` before it brings the view there. -/
+def keepCentered (n : String) (c : Clip K) : Clip K := together [c, follow n |>.during c.dur]
+
+/-- An inset in the house style for a film with the frame `f`: it shows the part about `c` that is
+`height` high, in the box of the picture from `lo` to `hi`, which are fractions of its width and its
+height from the lower left corner. Lines, markers and words have the size there that they have in
+the picture. The clips `fadeIn name` and `fadeOut name` bring it in and take it away. -/
+def closeUp (f : Frame) (name : String) (c : Rat × Rat) (height : Rat) (lo hi : Rat × Rat) :
+    Inset :=
+  inset name c height lo hi f.aspect { stroke := some .faint, width := some 1 }
+    (some { stroke := some .faint, width := some fineLine })
+
+/-- How many times larger the inset `i` shows its part at the start than a film with the frame `f`
+does. -/
+def enlargement (f : Frame) (i : Inset) : Rat := (i.hi.2 - i.lo.2) * f.height / i.source.height
+
+/-- The clip `c`, during which the inset `view` keeps the object `n` in its center. -/
+def followIn (view n : String) (c : Clip K) : Clip K :=
+  together [c, (follow n |>.during c.dur).inView view]
+
+/-- The inset `view` goes to the part about `c` that is `height` high. -/
+def lookIn (view : String) (c : Rat × Rat) (height : Rat) (d : Rat := moveTime) : Clip K :=
+  (cameraTo c height |>.during d).inView view
+
+/-! ### Trails -/
+
+/-- The style of a trail: a line in the ink of the role, by default that of the walker's trail. -/
+def trailStyle (role : String := focusRole) : StyleDelta :=
+  { stroke := some (ink role), width := some 3 }
+
+/-- The trail of the center of the object `n`, which stays: the object `n-trail`. -/
+def keepTrail (n : String) (role : String := focusRole) : Trail K := trail n (trailStyle role)
+
+/-- The trail of the center of the object `n`, of which each part is gone `d` seconds after it was
+drawn, in eight steps. The writer needs far more time for it than for a trail that stays, above all in
+a film with an inset; there `keepTrail` with a `fadeOut` of the object `n-trail` does. -/
+def fadeTrail (n : String) (d : Rat := 2) (role : String := focusRole) : Trail K :=
+  { (keepTrail n role).fading d with steps := 8 }
+
+/-! ### Changes of shape -/
+
+/-- The object `n` goes to the shape `e`. The shapes between are an illustration. -/
+def changeTo (n : String) (e : Elem K) (d : Rat := moveTime) : Clip K := morph n e |>.during d
+
+/-- The object `n` goes to the shape `e` with its points on arcs of the part `q` of a full turn. -/
+def changeBy (q : Turn) (n : String) (e : Elem K) (d : Rat := moveTime) : Clip K :=
+  (morph n e).turning q |>.during d
+
+/-- The formula `n` goes to the formula `tex`, with no dollar signs: what both have goes to its new
+place, and the rest fades. The pairs `keys` say which part of the first goes to which of the
+second. -/
+def rewrite (n tex : String) (keys : List (String × String) := []) (d : Rat := moveTime) : Clip K :=
+  matchTo n tex keys |>.during d
+
+/-! ### Numbers that run -/
+
+/-- The tracked value `x` as the object `name`, with `places` decimals between the words `pre` and
+`post` (`"$r = "` and `"$"` for a number of a formula). Its left end is at `p`. -/
+def decimal [Scalar K] (name x : String) (p : K × K) (places : Nat) (pre post : String := "")
+    (i : Ink := .ink) (v : String → Rat) : Elem K :=
+  readout name x (.pt p) places pre post v |>.innerSep 0 |>.textInk i
+
+/-- The tracked value `x`, rounded to a whole number, as the object `name`. -/
+def counter [Scalar K] (name x : String) (p : K × K) (pre post : String := "") (i : Ink := .ink) :
+    (String → Rat) → Elem K :=
+  decimal name x p 0 pre post i
+
+/-- The tracked value `x` runs to `to` at a steady rate, so that no number stays longer than
+another. -/
+def count (x : String) (to : Rat) (d : Rat := moveTime) : Clip K :=
+  set x to |>.during d |>.rate .linear
+
+end Steps
 
 end TDCSGFigures.Films
