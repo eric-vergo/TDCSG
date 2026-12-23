@@ -169,9 +169,12 @@ class SiteScenes(scene_page_browser.Scenes):
     def open(self, **kw):
         ctx, page = super().open(**kw)
         self.places, self.lives, self.fine = {}, {}, None
+        # From the top of the page down, since a film that moves down moves what is below it.
+        films = page.locator("svg.pilean-motion-live")
+        for i in range(films.count()):
+            films.nth(i).evaluate(WHOLE)
         for s in self.scenes:
             live = page.locator(f"[id='{self.prefixes[s['id']]}-motion'] svg.pilean-motion-live")
-            live.evaluate(WHOLE)
             self.places[s["id"]] = live.evaluate(PLACE)
             self.lives[s["id"]] = page, live
         # PILean's check starts a film a little before its end and looks after 900 ms whether it has

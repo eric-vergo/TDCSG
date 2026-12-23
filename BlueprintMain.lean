@@ -98,8 +98,8 @@ partial def settleLayout (dir : System.FilePath) : IO Nat := do
         n := n + 1
   return n
 
-/-- `settleLayout` as a step of the generator, which runs before the generator records the digests of
-the pages that show the kernels' answers (`scripts/publication.py` compares them). -/
+/-- `settleLayout` as a step of the generator. It runs before the generator records the digests of the
+pages that show the kernels' answers, which `scripts/publication.py` compares. -/
 def settlePages : Informal.PreviewManifest.BlueprintExtraStep := fun prepared => do
   let n ← settleLayout (prepared.config.toConfig.destination / "html-multi")
   if n == 0 then

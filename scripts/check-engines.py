@@ -106,7 +106,7 @@ def main(argv):
             "--expect", expect, "--engine", "firefox"] + workers)
         results["Firefox, films"] = run("Firefox, films", [
             sys.executable, "-I", str(repo_root / "scripts/site_scenes.py"), site,
-            str(Path(expect) / "films"), "--engine", "firefox"])
+            str(Path(expect) / "films"), "--engine", "firefox"] + workers)
         results["Firefox, standalone"] = run("Firefox, standalone", [
             sys.executable, "-I", str(pilean / "tools/motion-browser-check.py"), expect,
             "--engine", "firefox"])

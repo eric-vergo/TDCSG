@@ -50,6 +50,7 @@ sys.path.insert(0, str(tools))
 sys.path.insert(0, str(repo_root / "scripts"))
 
 import site_motion  # noqa: E402
+import site_scenes  # noqa: E402
 import motion_browser  # noqa: E402
 import site_browser  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -126,12 +127,15 @@ FORMULA_WIDTHS = [1440, 1024, 768, 560, 390, 320]
 # formula does); and, to name the cause when a page scrolls sideways, the formulas whose picture
 # or hidden MathML copy reaches past the window. A formula whose picture is not shown (in a closed
 # panel or popover) is skipped: it takes no room on the page, and it is checked where it is shown,
-# since a hidden formula still counts towards the sideways overflow of the page.
+# since a hidden formula still counts towards the sideways overflow of the page. So is one in the list
+# of the steps of a film while that list is there for screen readers only, one pixel wide;
+# `formula_checks` also opens the pages with a film without scripts, where the list is shown.
 FORMULAS = """() => {
   const vw = document.documentElement.clientWidth, outside = [], past = [];
   for (const f of document.querySelectorAll('.bp_math')) {
     const svg = f.querySelector(':scope > svg');
     if (!svg || !svg.checkVisibility() || !svg.getBoundingClientRect().width) continue;
+    if (f.closest('.pilean-motion-keys')?.getBoundingClientRect().width <= 2) continue;
     const source = (f.querySelector('.bp_math_source') || f).textContent.slice(0, 60);
     const own = ['auto', 'scroll'].includes(getComputedStyle(f).overflowX) ? f : svg;
     let block = f.parentElement;
@@ -161,15 +165,19 @@ def site_pages(site):
 def formula_checks(c, browser, site, base, width):
     """Every page of the site at `width`: no sideways scrolling, and every formula drawn inside
     the block that holds it."""
-    ctx, page = site_browser.new_page(browser, viewport={"width": width, "height": 900})
-    for url in site_pages(site):
-        site_browser.goto(page, base + url)
-        r = page.evaluate(FORMULAS)
-        c.check(f"{url or '/'} {width} px: no sideways scrolling", r["wide"] <= 0,
-                f"{r['wide']} px; formulas reaching past the window: {r['past'][:3]}")
-        c.check(f"{url or '/'} {width} px: every formula inside its block", not r["outside"],
-                str(r["outside"][:3]))
-    ctx.close()
+    for how, urls, options in [
+            ("", site_pages(site), {}),
+            (" without scripts", site_scenes.scene_pages(site), {"java_script_enabled": False})]:
+        ctx, page = site_browser.new_page(browser, viewport={"width": width, "height": 900},
+                                          **options)
+        for url in urls:
+            site_browser.goto(page, base + url)
+            r = page.evaluate(FORMULAS)
+            c.check(f"{url or '/'} {width} px{how}: no sideways scrolling", r["wide"] <= 0,
+                    f"{r['wide']} px; formulas reaching past the window: {r['past'][:3]}")
+            c.check(f"{url or '/'} {width} px{how}: every formula inside its block",
+                    not r["outside"], str(r["outside"][:3]))
+        ctx.close()
 
 
 def formula_width(site, base, engine, width):
