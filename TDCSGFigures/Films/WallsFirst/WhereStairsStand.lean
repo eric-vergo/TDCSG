@@ -131,7 +131,7 @@ def whereStairsStand : Scene Num := withPoster (name := "comb")
     frame := { center := (-1 / 10, -1 / 25), height := 333 / 100, aspect := 470 / 333 }
     stage :=
       [ segment (.pt (spot 0 topY)) (.pt (spot 0 axisY)) |>.faint.dashed |>.named "centerLine",
-        tag (spot 0 (axisY - 1 / 10)) "center" .north (ink quietRole) |>.named "centerWord",
+        tag (spot 0 (axisY - 1 / 10)) "window's center" .north (ink quietRole) |>.named "centerWord",
         windowCircle middle rim |>.named "window",
         segment (.pt (spot (-47 / 20) axisY)) (.pt (spot (47 / 20) axisY)) |>.faint |>.width (6 / 5)
           |>.named "axis",
@@ -159,7 +159,7 @@ def whereStairsStand : Scene Num := withPoster (name := "comb")
             together ((turnedNames ++ [s!"edge{shortLabels.idxOf deadEnd}", "arrow"]).map
               fun n => turnAbout n middle (-2 / 5)) |>.during 2,
             fadeIn "arrowWord" ],
-        beat "middle" "The midpoint of this stair is 0.557 to the left of the center."
+        beat "middle" "The midpoint of this stair is 0.557 to the left of the window's center."
           [ allIn showTime [fadeOut "arrowWord", fadeIn "middle"],
             allIn showTime [create "centerLine", fadeIn "centerWord", fadeIn "axis"],
             create "plumb", fadeIn "offset" ],
@@ -180,9 +180,10 @@ def whereStairsStand : Scene Num := withPoster (name := "comb")
               ["spacing", "arrow", "middle", "c1", s!"c{shortLabels.idxOf deadEnd}",
                 s!"edge{shortLabels.idxOf deadEnd}"].map fadeOut ++ [fadeIn "ghost"]),
             upTo 0, fadeIn "slid" ],
-        beat "again" "On every next floor they slide by the same amount again."
-          [ allIn showTime [fadeOut "ghost", fadeOut "slid"],
-            upTo 1, wait (3 / 5), upTo 2, wait (3 / 5), upTo 3 ],
+        beat "floorOne" "On floor 1 they have slid by the same amount again."
+          [allIn showTime [fadeOut "ghost", fadeOut "slid"], upTo 1],
+        beat "floorTwo" "On floor 2, once more." [upTo 2],
+        beat "floorThree" "And on floor 3." [upTo 3],
         beat "stack" "Each floor has its own comb of lines."
           [ allIn showTime [fadeOut "window", fadeOut "axis"],
             allIn moveTime ((lineNumbers.map fun k =>

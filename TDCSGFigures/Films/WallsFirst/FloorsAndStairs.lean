@@ -8,8 +8,9 @@ import TDCSGFigures.Films.WallsFirst.Star
 # The film "Floors and stairs"
 
 The six centers of the short walk with the value of the counter `n₂` beside each, and below the
-window two shelves, the floors `0` and `-1`. A copy of each center goes to the shelf that its
-counter names, and the steps go along. One step joins the two shelves (`shortFloors_spec`).
+window two shelves, the floors `0` and `-1`, empty at first. A copy of each center goes to the
+shelf that its counter names, and the steps go along. One step joins the two shelves
+(`shortFloors_spec`).
 
 The centers and the steps in the window are exact. The places on the shelves are an illustration
 (`shelfPlace`), and so are the curves that the steps become there.
@@ -104,8 +105,9 @@ def groundLabels : List (Label × Nat) := shortLabels.zipIdx.filter (·.1 != dea
 def floorsAndStairs : Scene Num := withPoster (name := "stair")
   { title := "Floors and stairs"
     description := "A circular window with six centers and a number beside each, the value of one \
-      counter: five times 0 and once -1. Below, copies of the centers go to two shelves, five to \
-      floor 0 and one to floor -1. One step joins the two shelves, the stair."
+      counter: five times 0 and once -1. Below are two empty shelves. Copies of \
+      the centers go to them, five to floor 0 and one to floor -1. One step joins the two \
+      shelves, the stair."
     width := filmWidth
     frame := { center := (-1 / 4, -4 / 5), height := 4, aspect := 1 }
     trackers := [("ground", 0), ("below", 0)]
@@ -122,8 +124,7 @@ def floorsAndStairs : Scene Num := withPoster (name := "stair")
       [ beat "numbers" "The third counter, $n_2$, at each center. (We number them from 0.)"
           [lagged (1 / 3) ([0, 1, 2, 3, 4, 5].map fun i => fadeIn s!"n{i}")],
         beat "sort" "Sort the centers by this counter. Five are on floor 0, one is on floor −1."
-          [ together (["shelf0", "name0", "shelf-1", "name-1"].map fadeIn),
-            together (copyNames.map appear),
+          [ together (copyNames.map appear),
             together (groundLabels.flatMap (fun (n, i) => sortCenter n i) ++
               [set "ground" 1 |>.during sortTime] ++
               (starNames ++ (List.range 6).map fun i => s!"n{i}").map (fade · (1 / 2))),

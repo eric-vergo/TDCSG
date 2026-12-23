@@ -26,7 +26,7 @@ open TDCSGFigures.Films.Walls (startLabel middleLabel deadEnd failedPlaces turne
 #guard aDeadEnd.pauses.map (·.1) == ["centers", "middle", "rim", "spokes", "back"]
 #guard floorsAndStairs.pauses.map (·.1) == ["numbers", "sort", "stair"]
 #guard whereStairsStand.pauses.map (·.1) ==
-  ["turn", "middle", "comb", "slide", "again", "stack"]
+  ["turn", "middle", "comb", "slide", "floorOne", "floorTwo", "floorThree", "stack"]
 
 /-! ### Comparisons -/
 
@@ -113,6 +113,12 @@ def isOnShelf (n : Label) (m : Int) : Bool := same (shelved n).2 (num (shelfY m)
   let p := starPlace n
   let u := arrow5 4
   samePlace (p.1 * u.1 - p.2 * u.2, p.1 * u.2 + p.2 * u.1) (turnedPlace n)
+
+-- Each rest of the slides shows the comb of its floor: `m + 1` slides from floor `-1` lead there.
+-- Altered: one slide fewer does not.
+#guard filmFloors.all fun m => lineNumbers.all fun k =>
+  same (combAt (-1) k + num (m + 1) * slideStep) (combAt m k) &&
+    !same (combAt (-1) k + num m * slideStep) (combAt m k)
 
 -- The numbers in the picture: 0.557, 1.118, and 0.618 of the spacing.
 #guard samePlace (midpointOf deadEnd) (stairMiddle, (turnedPlace deadEnd).2)

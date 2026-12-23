@@ -86,7 +86,7 @@ def aDeadEnd : Scene Num := withPoster (name := "spokes")
             lagged (3 / 5) ((List.range 4).map fun i =>
               seq [ create s!"fail{i}" |>.during (4 / 5), fadeIn s!"ring{i}" |>.during (2 / 5),
                 pulse s!"ring{i}" (8 / 5) |>.during (7 / 10) ]) ],
-        beat "back" "The only way on is back. Why here?"
+        beat "back" "The only way on is back. Why?"
           [ together ((List.range 4).flatMap fun i =>
               [fade s!"fail{i}" (3 / 5), fade s!"ring{i}" (3 / 5)]),
             walkTo deadEnd middleLabel ] ] }

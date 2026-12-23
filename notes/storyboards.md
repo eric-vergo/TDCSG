@@ -278,7 +278,7 @@ This chapter is written out in full. Text in quotation marks is the wording for 
 | 2 | Walker `0 → e₀`; its way stays as a bold line. | | centers | "One step to the center in the middle." |
 | 3 | Walker `e₀ → e₀ - e₂`. A round inset, 16 times, shows the walker just inside the rim. | goes to the side of `e₀ - e₂` | | "Another step, to a center just inside the rim." |
 | 4 | The inset goes. Four dashed spokes grow from `e₀ - e₂` and end in open rings outside the window; each ring grows for a moment. | widens so that all rings are in view | walker | "Every other step from here leaves the window." |
-| 5 | Walker returns `→ e₀`. | | spokes, faint | "The only way on is back. Why here?" |
+| 5 | Walker returns `→ e₀`. | | spokes, faint | "The only way on is back. Why?" |
 
 The still is step 4. The rings grow and do not change color: a filled ring looks like a center. The caption of step 3 says "just inside", because the walk never leaves the window.
 
@@ -291,8 +291,8 @@ The still is step 4. The rings grow and do not change color: a filled ring looks
 
 | # | Moves | Caption |
 |---|---|---|
-| 1 | The star of six centers. Beside each, the value of `n₂` is written. | "The third counter, n₂, at each center. (We number them from 0.)" |
-| 2 | Two shelves under the window. A copy of each center slides to its shelf with its number: first the five of floor `0`, then the one of floor `-1`. The steps go along and bend, since the shelf has other centers between their ends. | "Sort the centers by this counter. Five are on floor 0, one is on floor −1." |
+| 1 | The star of six centers over two empty shelves, floors `0` and `-1`. Beside each center, the value of `n₂` is written. | "The third counter, n₂, at each center. (We number them from 0.)" |
+| 2 | A copy of each center slides to its shelf with its number: first the five of floor `0`, then the one of floor `-1`. The steps go along and bend, since the shelf has other centers between their ends. | "Sort the centers by this counter. Five are on floor 0, one is on floor −1." |
 | 3 | The one step between the shelves becomes a bold line, then the same step in the window. | "One step joins the two floors. It is the stair between them." |
 
 The still is step 3. The shelves are under the window, as in film 4.5, and not beside it: side by side, the picture is too small on a phone. The star stays in the window, faint, so that the stair is seen in both places.
@@ -310,11 +310,13 @@ The still is step 3. The shelves are under the window, as in film 4.5, and not b
 | # | Moves | Held | Caption |
 |---|---|---|---|
 | 1 | The stair of film 4.1 becomes an arrow, and the window turns until the arrow points right. | six centers | "Turn the picture so that the third direction points right." |
-| 2 | The midpoint of the stair is marked and drops onto the axis; its distance from the center is measured. | window | "The midpoint of this stair is 0.557 to the left of the center." |
+| 2 | The midpoint of the stair is marked and drops onto the axis; its distance from the center is measured. | window | "The midpoint of this stair is 0.557 to the left of the window's center." |
 | 3 | The other centers go. Eleven more stairs up from floor −1 appear, then the lines through the midpoints: the two near the center, then the others. | axis | "Every stair up from floor −1 has its midpoint on one of these lines. They are 1.118 apart." |
 | 4 | The stairs go. Floor `-1 → 0`: the lines slide right by `0.618` of a spacing. A dashed line stays at the old place, and the way is measured. The floor number changes. | axis | "One floor up, the lines have slid by 0.618 of the spacing." |
-| 5 | The same slide to the floors `1, 2, 3`, with a rest on each. | axis | "On every next floor they slide by the same amount again." |
-| 6 | The window goes. The lines shrink to a row, and the rows of the other floors appear below, floor `-1` at the bottom. | center line | "Each floor has its own comb of lines." |
+| 5 | The same slide to floor `1`. | axis | "On floor 1 they have slid by the same amount again." |
+| 6 | The same slide to floor `2`. | axis | "On floor 2, once more." |
+| 7 | The same slide to floor `3`. | axis | "And on floor 3." |
+| 8 | The window goes. The lines shrink to a row, and the rows of the other floors appear below, floor `-1` at the bottom. | center line | "Each floor has its own comb of lines." |
 
 The still is step 3. The axis is under the window, because the stair is only 0.04 below the window's center: on a line through the center the drop of the midpoint could not be seen. The stairs of step 3 show what the lines are for; they are exact, three on each line, and most of them reach out of the window (`moreStairs`).
 
@@ -331,7 +333,7 @@ fixes the second. One whole number k is left, the sum of the two neighboring cou
 |---|---|---|---|---|---|---|---|---|
 | offset | 0.298 | −0.130 | **−0.557** | 0.134 | −0.293 | 0.398 | −0.029 | −0.456 |
 
-**Data.** `nearestPlace shortX 2 m`; the slide is `1 + φ/2 = φ L`, which is `0.618 L` beyond one whole spacing. The comb therefore looks the same after sliding by `1.618 L` or by `0.618 L`; the film shows the shorter slide.
+**Data.** `nearestPlace shortX 2 m`; the slide is `1 + φ/2 = φ L`, which is `0.618 L` beyond one whole spacing. The comb therefore looks the same after sliding by `1.618 L` or by `0.618 L`; the film shows the shorter slide, and its caption says so.
 
 ### 4.4 Film: "The tip and the line" (the lens)
 
