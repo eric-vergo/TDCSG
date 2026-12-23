@@ -1,7 +1,6 @@
-/* Folds the reference matter of a chapter page, so that the text reads like a book: the Lean
-   declarations of a statement go behind "Lean", and the source line of a figure behind "Source".
-   Both are native disclosures, so keyboard, find in page and assistive technology treat them as
-   such. Without this script everything they hold is shown in its place. It also keeps
+/* Folds the Lean declarations of a statement behind "Lean", so that the text of a chapter page
+   reads without them. It is a native disclosure, so keyboard, find in page and assistive technology
+   treat it as such. Without this script the declarations are shown in their place. It also keeps
    punctuation on the line of the formula it follows. */
 (function () {
   "use strict";
@@ -25,14 +24,6 @@
     // Declarations attached to a proof come in an open panel of their own.
     document.querySelectorAll(".bp_sbs_run details.bp_code_panel[open]").forEach((panel) => {
       panel.open = false;
-    });
-  }
-
-  function foldSources() {
-    document.querySelectorAll("main .pilean-figure .pilean-figure-source").forEach((line) => {
-      const details = disclosure("td_source", "Source", "The code of this figure and its theorem");
-      line.before(details);
-      details.append(line);
     });
   }
 
@@ -74,7 +65,6 @@
 
   function install() {
     foldLean();
-    foldSources();
     keepPunctuation();
     openTarget();
     window.addEventListener("hashchange", openTarget);
