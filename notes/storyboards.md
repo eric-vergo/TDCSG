@@ -274,14 +274,16 @@ This chapter is written out in full. Text in quotation marks is the wording for 
 
 | # | Moves | Camera | Held | Caption |
 |---|---|---|---|---|
-| 1 | The six centers fade in; walker at `0`. | whole window | window | "The walk of the last chapter, in its window." |
-| 2 | Walker `0 → e₀`. | | centers | "One step to the center in the middle." |
-| 3 | Walker `e₀ → e₀ - e₂`. | moves in a little on `e₀ - e₂` | | "Another step, to the rim." |
-| 4 | Four dashed spokes grow from `e₀ - e₂` and end in open rings outside the window; each ring flashes. | widens so that all rings are in view | walker | "Every other step from here leaves the window." |
-| 5 | Walker returns `→ e₀`. | whole window | spokes, faint | "The only way on is back. Why here?" |
+| 1 | The six centers fade in, then the five steps between them; walker at `0`. | the window fills the picture | window | "The walk of the last chapter, in its window." |
+| 2 | Walker `0 → e₀`; its way stays as a bold line. | | centers | "One step to the center in the middle." |
+| 3 | Walker `e₀ → e₀ - e₂`. A round inset, 16 times, shows the walker just inside the rim. | goes to the side of `e₀ - e₂` | | "Another step, to a center just inside the rim." |
+| 4 | The inset goes. Four dashed spokes grow from `e₀ - e₂` and end in open rings outside the window; each ring grows for a moment. | widens so that all rings are in view | walker | "Every other step from here leaves the window." |
+| 5 | Walker returns `→ e₀`. | | spokes, faint | "The only way on is back. Why here?" |
+
+The still is step 4. The rings grow and do not change color: a filled ring looks like a center. The caption of step 3 says "just inside", because the walk never leaves the window.
 
 **Exact** [data: `short_component`, `short_neighbours`, `short_windowMargin`]. The leaf is at `1.0574` from the window's center, the rim at `1.065`; the four other places are at
-`1.178`, `1.242`, `1.944` and `1.969`. The gap at the rim is `0.0076`, about two pixels at page width: the walker's marker must be small, or the film uses an inset at step 3.
+`1.178`, `1.242`, `1.944` and `1.969`. The gap at the rim is `0.0076`, about two pixels at page width, so step 3 has the inset.
 
 ### 4.2 Figure: "Floors and stairs" (small film)
 
@@ -290,26 +292,31 @@ This chapter is written out in full. Text in quotation marks is the wording for 
 | # | Moves | Caption |
 |---|---|---|
 | 1 | The star of six centers. Beside each, the value of `n₂` is written. | "The third counter, n₂, at each center. (We number them from 0.)" |
-| 2 | Each center slides sideways out of the window onto one of two shelves, floor `0` (five centers) and floor `-1` (one center). Edges are carried along. | "Sort the centers by this counter. Five are on floor 0, one is on floor −1." |
-| 3 | The one edge between the shelves is recolored. | "One edge joins the two floors. It is the stair between them." |
+| 2 | Two shelves under the window. A copy of each center slides to its shelf with its number: first the five of floor `0`, then the one of floor `-1`. The steps go along and bend, since the shelf has other centers between their ends. | "Sort the centers by this counter. Five are on floor 0, one is on floor −1." |
+| 3 | The one step between the shelves becomes a bold line, then the same step in the window. | "One step joins the two floors. It is the stair between them." |
+
+The still is step 3. The shelves are under the window, as in film 4.5, and not beside it: side by side, the picture is too small on a phone. The star stays in the window, faint, so that the stair is seen in both places.
 
 **Text after it.** "In the proofs a floor is called a *level* of the counter. To go from floor 0 to floor −5, a walk must use a stair at every floor in between. So one floor without a usable stair would stop it."
 
-**Exact** at the first and last key. The slide is a rearrangement, not geometry; the caption of step 2 says "sort".
+**Exact** in the window [data: `shortFloors_spec`]. The places on the shelves are an illustration; the caption of step 2 says "sort", and the caption of the film says that only the floor has a meaning.
 
 ### 4.3 Film: "Where the stairs stand"
 
 **Claim.** On each floor the stairs can stand only on an evenly spaced comb, and the next floor's comb has slid by 0.618 of a spacing.
 **Text before it.** "Turn the window so that the direction we watch points to the right. A stair is then a horizontal step of length 1. Mark its midpoint. We only ask how far left or right of the window's center the midpoint is."
-**Cast.** The window turned by `ζ⁻²`; one stair with its midpoint; a horizontal line through the window's center; the teeth.
+**Cast.** The window turned by `ζ⁻²`; one stair with its midpoint; an axis under the window with its center marked; the lines.
 
 | # | Moves | Held | Caption |
 |---|---|---|---|
-| 1 | The window of film 4.1 turns until direction 2 points right. | six centers | "Turn the picture so that the third direction points right." |
-| 2 | The stair is highlighted; its midpoint drops onto the horizontal line. | window | "The midpoint of this stair is 0.557 to the left of the center." |
-| 3 | The window empties. Teeth appear at the two possible places near the center, then the others. | line | "Every stair up from floor −1 has its midpoint on one of these lines. They are 1.118 apart." |
-| 4 | Floor `-1 → 0`: the comb slides right by `0.618` of a spacing. Repeat for floors `1, 2, 3`. A small floor number changes with it. | line | "One floor up, the lines have slid by 0.618 of the spacing." |
-| 5 | Five combs stacked as rows, floor `-1` at the bottom. | | "Each floor has its own comb." |
+| 1 | The stair of film 4.1 becomes an arrow, and the window turns until the arrow points right. | six centers | "Turn the picture so that the third direction points right." |
+| 2 | The midpoint of the stair is marked and drops onto the axis; its distance from the center is measured. | window | "The midpoint of this stair is 0.557 to the left of the center." |
+| 3 | The other centers go. Eleven more stairs up from floor −1 appear, then the lines through the midpoints: the two near the center, then the others. | axis | "Every stair up from floor −1 has its midpoint on one of these lines. They are 1.118 apart." |
+| 4 | The stairs go. Floor `-1 → 0`: the lines slide right by `0.618` of a spacing. A dashed line stays at the old place, and the way is measured. The floor number changes. | axis | "One floor up, the lines have slid by 0.618 of the spacing." |
+| 5 | The same slide to the floors `1, 2, 3`, with a rest on each. | axis | "On every next floor they slide by the same amount again." |
+| 6 | The window goes. The lines shrink to a row, and the rows of the other floors appear below, floor `-1` at the bottom. | center line | "Each floor has its own comb of lines." |
+
+The still is step 3. The axis is under the window, because the stair is only 0.04 below the window's center: on a line through the center the drop of the midpoint could not be seen. The stairs of step 3 show what the lines are for; they are exact, three on each line, and most of them reach out of the window (`moreStairs`).
 
 **Reason in plain words (under the film).** "Fix the counter we watch. A stair goes up from a left center, and there the five counters add up to zero. Along the direction we watch, a step moves the center by 1.
 Steps along the two neighboring arrows both move it by 0.309 to the right, and steps along the two far arrows both by 0.809 to the left. So only two sums matter: that of the two neighboring counters and that of the two far ones. Since all five add up to zero, the first sum
