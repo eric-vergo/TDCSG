@@ -142,33 +142,68 @@ The word performed in the film is `b b a b a a a a b b b`, with the idle `b` of 
 **Claim.** Three words slide three pieces of one chord. Together they act like a turn of a circle by an
 irrational amount, so the point `0` never returns.
 
-**Cast.** The chord from `-E` to `E` through `0` at `r = R`; its pieces 1, 2, 3; the point `0`; a second copy of the chord below, as a ruler.
+**Cast.** The two disks at `r = R`; the chord from `-E` to `E` through `0`; its pieces 1, 2, 3, thin where they start and thick where the turns carry them; the point `0`.
+The disk that turns is tinted and shows five spokes, which a turn by a fifth takes to each other.
 
-| # | On screen | Caption |
-|---|---|---|
-| 1 | The two disks at the critical radius. The chord is drawn from rim to rim. | At the critical radius, this chord just fits inside both disks. |
-| 2 | Two cuts mark the three pieces. | Cut it into three pieces. |
-| 3 | Word 1 is played on piece 1 as a chain of `turnAbout`, with the piece as a rigid segment. It lands on the chord, shifted. | A few turns carry piece 1 back onto the chord, shifted along it. |
-| 4 | Words 2 and 3, at double speed. Piece 2 lands beside piece 1, at the end `E`; piece 3 fills the gap at the end `-E`. | Two other words do the same for pieces 2 and 3. Piece 3 goes back to the other end. |
-| 5 | Camera moves in on the chord. The three pieces lift, change places and settle. The disks fade. | Together the three pieces fill the chord again, in a new order. |
-| 6 | The chord bends into a circle (`morph`). The exchange becomes one turn of the circle. | Join the ends of the chord. The exchange is a single turn of a circle. |
-| 7 | The point `0` jumps on the circle and leaves a mark each time. Marks from the start are held. | Each turn is the same irrational part of the circle. No mark is ever hit twice. |
-| 8 | Back to the chord with its marks, then to the two disks. | So the point 0 has infinitely many places. |
+| # | Step | On screen | Caption |
+|---|---|---|---|
+| 1 | `fits` | The two disks at the critical radius. The chord is drawn from rim to rim, with a point on each rim. | At the critical radius, this chord just fits inside both disks. |
+| 2 | `cut` | Two cuts mark the three pieces. Their numbers stand below the chord. | Cut it into three pieces. |
+| 3 | `word1` | Word 1 is played on a thick copy of piece 1 as a chain of `turnAbout`. It lands on the chord, shifted, and gets its number above the chord. | A few turns carry piece 1 back onto the chord, shifted along it. |
+| 4 | `word2` | Word 2, at nearly double speed. Piece 2 lands beside piece 1, at the end `E`. | Another list of turns carries piece 2 to the place beside it. |
+| 5 | `word3` | Word 3. Piece 3 fills the gap at the end `-E`. | A third one carries piece 3 to the other end. |
+| 6 | `close` | The picture turns until the chord is level and grows; the disks go. The chord is the upper row, "before". | Now leave out the turns, and look only at what they do to the chord. |
+| 7 | `exchange` | The pieces go down to an empty copy of the chord, one after the other: the lower row, "after". | The three pieces fill the chord again, in a new order. |
+| 8 | `bend` | Both rows bend until their ends meet: "before" is the inner circle, "after" the outer one. A short line marks the join. | Join the ends of the chord, before and after. |
+| 9 | `turn` | The inner circle turns, and a number runs to 0.618. Its pieces stop beside those of the outer circle. **The still.** | The whole exchange is a single turn of the circle. |
+| 10 | `jump` | The point `0` makes this turn three times and leaves a mark each time; a counter runs. | Follow the point 0, the middle of the chord. Each jump is the same turn and leaves a mark. |
+| 11 | `many` | Thirty more jumps, faster. All marks stay. | The turn is not a fraction of whole numbers, so no mark is ever hit twice. |
+| 12 | `open` | The circle opens to the level chord, with its 34 marks. | Cut the circle open again. Every mark is a place of the point on the chord. |
+| 13 | `home` | The chord turns back and shrinks into the two disks. | So turns by fifths bring the point 0 to infinitely many places. Here are the first 34. |
 
-**Exact.** The three words on their pieces [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`], the shifts, the
-marks of step 7, the infinite orbit [Lean: `infinite_orbit_zero`]. **Illustration.** The bend into a circle.
-**Data.** `chordEnd`, `firstCut`, `secondCut`, `wordPath` and the orbit already used by `chordOrbit`.
+**What the pictures changed.** The three words are three steps, so that each landing can be looked at. The
+whole picture grows and turns instead of the camera, so lines and words keep their size. The second copy of the chord is the
+lower row. There are two circles, because the turn can then be checked by eye: the pieces of one stop beside the same pieces of the other.
+
+**Exact.** The three words on their pieces [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`], the shifts [data: `words_exchange`], the
+marks of steps 10 to 13 [data: `marks_turn`], the infinite orbit [Lean: `infinite_orbit_zero`]. The drawn radius is less than `2⁻²⁰` below `R`, and places on the circle are rounded to `2⁻²⁴`. **Illustration.** The bending of the rows; the circles are not to the scale of the chord.
+**Data.** `chordEnd`, `wordPath`, `pieces`, `images`, `mark`.
 **Credit.** The upper bound `r_c(5) ≤ √(3+φ)` and this kind of argument are known [known: Hearn, Kretschmer, Rokicki, Streeter, Vergo, arXiv 2302.12950]. The exact threshold is the contribution of the finite half.
+
+### Three small films: "Word 1", "Word 2", "Word 3"
+
+One film for each word (`word-1`, `word-2`, `word-3`), with a step for each letter, for readers who want each turn; on the page they
+stand together, one of them open at a time. The word stands under the disks, with a bar under the letter that is played. The caption says which
+disk turns and which way. Before a letter that only just reaches the piece, a point marks the end on the rim, and the caption says so.
+The still is the last step, with the piece landed. Everything is exact [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`; data: `tests_dichotomy` for the ends on the rims].
+
+### Small film: "Why it needs this radius"
+
+**Claim.** In smaller disks each of the three words misses a part of its piece, and the returns of the point `0` end.
+
+| # | Step | On screen | Caption |
+|---|---|---|---|
+| 1 | `fits` | The chord from rim to rim; `r ≈ 2.149`. | At the critical radius the ends of the chord lie exactly on the rims. |
+| 2 | `shrink` | The disks shrink to `r = 2.05`; the number runs. | Make the disks smaller, and both ends stick out. |
+| 3 | `word3` | Word 3 on piece 3: at the first letter the part inside the left disk goes, the end stays. **The still.** | Word 3 begins with the left disk. The end outside the disk stays behind: the piece is torn. |
+| 4 | `word2` | Word 2 on piece 2: torn at the second letter. | Word 2 fails at its second turn. |
+| 5 | `word1` | Word 1 on piece 1: torn at the third letter. | Word 1 fails at its third turn. |
+| 6 | `gaps` | The disks grow to `r = 2.13`. The chord turns level, and the four lost parts are shaded. | Nearer to the critical radius the lost parts are smaller, but they are there. Here they are shaded. |
+| 7 | `follow` | The point `0` goes from place to place on half circles; a counter counts the returns. | Follow the point 0 from return to return. |
+| 8 | `miss` | After six returns it stops in a shaded part; an inset shows it there. | After six returns it lands in a lost part, and the next word misses it. |
+
+The film tears the pieces at `r = 2.05`, because just below `R` the lost parts are too small to be seen. The same letters fail at every radius from 1.992 to `R`
+[data: `failing_below`, `tests_dichotomy`]. The returns at `r = 2.13` are exact [data: `returns_below`]. The places where a rim cuts a piece are rounded; the half circles
+are a choice of the drawing. The film shows that these words fail, not that the group is finite, and its caption says so.
 
 **Other figures.**
 
 - `criticalChord`: **stays still** as the map of the chapter (nothing in it moves; its use is looking up labels).
-- `chordPieces`: **merges** into steps 2 and 5.
-- `wordLoop1`, `wordLoop2`, `wordLoop3`: **redone** as one stepper with three tabs, for readers who want each turn. Same data.
-- `chordOrbit`: **becomes** step 7.
-- `exchangedIntervals`: **becomes** step 5 and 6.
+- `chordPieces`: **merges** into steps 2 and 7.
+- `wordLoop1`, `wordLoop2`, `wordLoop3`: **become** the films of the three words.
+- `chordOrbit`: **becomes** steps 10 and 11.
+- `exchangedIntervals`: **becomes** steps 7 to 9.
 - `radiusLineInfinite`: **merges** into the front page's radius line.
-- *Why it needs this radius* (new, small film): the chord with `r` slightly below `R`; the ends stick out of the disks. Which letter of which word then fails first is to be computed before the caption is written.
 
 ---
 
