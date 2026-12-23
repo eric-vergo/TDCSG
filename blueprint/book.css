@@ -302,11 +302,19 @@ main .pilean-source-key {
   color: inherit;
 }
 
-/* Statements: one column between two rules, "Lemma 5.1." running into the text. Below the text
-   one quiet line opens the proof and the Lean code; what it opens takes the full width. */
+/* Statements stand between two rules, "Lemma 5.1." running into the text. Where the content area
+   has room for two readable columns, the statement in words is on the left and its Lean statement
+   on the right (the container query below). Elsewhere, and for a statement without Lean, there is
+   one column of the reading measure: below the text one quiet line opens the proof and the Lean
+   code, and what it opens takes the full width. */
 main .bp_sbs_run {
-  max-width: var(--bp-sbs-measure);
+  max-width: 80rem;
   margin: 1.75rem auto;
+}
+
+main .bp_sbs_run > :not(.bp_sbs) {
+  max-width: var(--bp-sbs-measure);
+  margin-inline: auto;
 }
 
 main .bp_sbs_run > .bp_sbs + .bp_sbs {
@@ -318,6 +326,8 @@ main .bp_sbs_run > .bp_sbs > .bp_sbs_grid {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 1.4rem;
+  max-width: var(--bp-sbs-measure);
+  margin-inline: auto;
   padding: 0.8rem 0 0.7rem;
   border-block: 1px solid var(--td-line);
 }
@@ -388,6 +398,25 @@ html:root:root:root main .bp_sbs_run div.bp_wrapper:not(.bp_kind_definition_wrap
   font-style: normal;
 }
 
+/* Lean code beside the text: ink, keywords bold, and the names that link to their declarations in
+   the colour of links. */
+main .bp_sbs_run .bp_sbs_formal {
+  --bp-code-text-size: 0.875rem;
+  --bp-code-keyword: var(--td-ink);
+  --bp-code-const: var(--td-link);
+  --bp-code-var: var(--td-ink);
+  --bp-code-sort: var(--td-ink);
+  --bp-code-literal: var(--td-ink);
+  --bp-code-comment: var(--td-muted);
+  --bp-code-punctuation: var(--td-ink);
+  color: var(--td-ink);
+}
+
+main .bp_sbs_run .bp_sbs_formal .bp_decl_source_meta {
+  color: var(--td-muted);
+  font-size: 0.75rem;
+}
+
 /* The numbers of uses stand at the end of the line of Proof and Lean. */
 main .bp_sbs_run div.bp_wrapper .bp_extras {
   position: absolute;
@@ -396,6 +425,11 @@ main .bp_sbs_run div.bp_wrapper .bp_extras {
   inset-inline-end: 0;
   width: auto;
   font-style: normal;
+}
+
+/* Without a proof and without Lean they have a line of their own. */
+main .bp_sbs_run > .bp_sbs_single > .bp_sbs_grid:not(:has(> .bp_sbs_informal > details)) {
+  padding-bottom: 2.6rem;
 }
 
 main .bp_sbs_run details .bp_extras {
@@ -476,6 +510,48 @@ main .bp_sbs_run .bp_sbs_grid:has(> .bp_sbs_formal > .td_lean:not([open])) .bp_s
   display: none;
 }
 
+/* Two columns of equal width, with a thin divider on the page's axis. The width is that of the
+   node, in the reader's text size, so a wide sidebar or large text brings back the one column.
+   An opened proof goes on below its statement, and the Lean proof below the Lean statement.
+   `book.js` reads `--td-pair` to know which layout is shown. */
+@container (width >= 54rem) {
+  main .bp_sbs_run > .bp_sbs:not(.bp_sbs_single) > .bp_sbs_grid {
+    --td-pair: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: first baseline;
+    gap: 0 3rem;
+    max-width: none;
+  }
+
+  main .bp_sbs_run > .bp_sbs:not(.bp_sbs_single) > .bp_sbs_grid::before {
+    display: block;
+    inset-block: 0.9rem;
+    left: 50%;
+    width: 0;
+    margin: 0;
+    border-inline-start: 1px solid var(--td-rule);
+    background: none;
+  }
+
+  main .bp_sbs_run > .bp_sbs:not(.bp_sbs_single) > .bp_sbs_grid > :is(.bp_sbs_informal, .bp_sbs_formal) {
+    display: block;
+  }
+
+  main .bp_sbs_run > .bp_sbs:not(.bp_sbs_single) details.bp_kind_proof_wrapper {
+    margin-top: 0.5rem;
+  }
+
+  /* The numbers of uses have a line of their own where there is no proof to share one with. */
+  main .bp_sbs_run > .bp_sbs:not(.bp_sbs_single) .bp_sbs_informal:not(:has(> details)) {
+    padding-bottom: 2.1rem;
+  }
+
+  main .bp_sbs_run > .bp_sbs:not(.bp_sbs_single) .td_lean > summary {
+    display: none;
+  }
+}
+
 /* A wide formula scrolls in its own box, never the page. `td_keep` holds a formula and the
    punctuation that touches it. */
 main .bp_sbs_run .bp_content,
@@ -515,6 +591,10 @@ main .bp_math.display {
     display: none;
   }
 
+  main .bp_sbs_run > .bp_sbs_single > .bp_sbs_grid:not(:has(> .bp_sbs_informal > details)) {
+    padding-bottom: 0.7rem;
+  }
+
   /* Fingers need more room than a pointer. */
   main .bp_sbs_run details:is(.bp_kind_proof_wrapper, .td_lean) > summary,
   main .td_source > summary {
@@ -522,8 +602,8 @@ main .bp_math.display {
   }
 }
 
-/* On paper every proof is open, and the Lean code and the source lines are as the reader left
-   them. */
+/* On paper every proof in words is open; the Lean code, its proofs and the source lines are as the
+   reader left them. The two columns print where the paper has room for them. */
 @media print {
   html:root:root {
     --td-paper: #ffffff;
@@ -551,6 +631,7 @@ main .bp_math.display {
 
   main .bp_sbs_run details.bp_kind_proof_wrapper > summary::before,
   main .bp_sbs_run .bp_extras,
+  main .bp_sbs_run .bp_sbs[data-bp-node] .bp_decl_source_proof:not([open]),
   main details:is(.td_lean, .td_source):not([open]) {
     display: none;
   }
