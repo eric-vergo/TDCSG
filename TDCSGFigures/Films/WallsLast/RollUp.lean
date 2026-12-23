@@ -10,19 +10,19 @@ import TDCSGFigures.Films.Style
 
 What the films "Walls keep coming" and "No walls left" share.
 
-**The line.** The horizontal line through the center of the window carries the points where the lines
-of a comb cross it, one spacing `L` apart, and the strip. It is rolled up on a circle of the
-circumference `L` (`rolled`): the point at the distance `s L` from the center goes to the angle `b s`
-of a full turn on a circle, and `b` runs from `0`, the straight line, to `1`, where all points of a
-comb are one point. The length along the line is kept, up to one factor for the whole picture, which
-grows with `b`. The center of the window is then at the bottom of the circle, and the part that the
-strip does not cover is at the top.
+**The line.** The horizontal line through the center of the window carries the points where the
+lines of a comb cross it, one spacing `L` apart, and the strip. It is rolled up on a circle of the
+circumference `L` (`rolled`): the point at the distance `s L` from the center goes to the
+angle `b s` of a full turn on a circle, and `b` runs from `0`, the straight line, to `1`, where all
+points of a comb are one point. The length along the line is kept, up to one factor for the whole picture,
+which grows with `b`. The center of the window is then at the bottom of the circle, and the part
+that the strip does not cover is at the top.
 
 **The tower.** The floors `-13, …, 13` are shelves one above the other, as in the film "The walk
 meets a wall". A linear map lowers the tower when more floors are to be seen.
 
-Which floors are walls is decided exactly (`wallsAmong`). A point of the circle is drawn at a rational
-place less than `10⁻⁶` from its own.
+Which floors are walls is decided exactly (`wallsAmong`). A point of the circle is drawn at a
+rational place less than `10⁻⁶` from its own.
 
 ## Main definitions
 
@@ -140,9 +140,10 @@ def arcStart : Rat := arcPart (rat 0)
 /-- `arcPart` for the rational radius `r`. It is `(3 + φ - r²) / (16 L)`. -/
 def arcOf (r : Rat) : Rat := arcStart - arcSlope * r * r
 
-/-- The point at the part `s` of the circumference, counted from the bottom, at the distance `d` from
-the middle of the circle. -/
-def onCircle (s : Rat) (d : Rat := ringRadius) : Pt := vsmul (num (d / ringRadius)) (rolledPoint 1 s)
+/-- The point at the part `s` of the circumference, counted from the bottom, at the distance `d`
+from the middle of the circle. -/
+def onCircle (s : Rat) (d : Rat := ringRadius) : Pt :=
+  vsmul (num (d / ringRadius)) (rolledPoint 1 s)
 
 /-- The whole circle in the color of the strip. The free arc is drawn over it. -/
 def ring : Elem Num :=
@@ -215,7 +216,8 @@ from `-13` to `13` stood. -/
 def lowerTo (n : String) (to : Rat) : Clip Num := applyMatrix n 1 0 0 (num (reach / to))
 
 /-- The frame of the films, about the circle and the tower. -/
-def rollFrame : PILean.Scene.Frame := { center := (3 / 4, 1 / 20), height := 37 / 10, aspect := 46 / 37 }
+def rollFrame : PILean.Scene.Frame :=
+  { center := (3 / 4, 1 / 20), height := 37 / 10, aspect := 46 / 37 }
 
 /-- The frame of the same size about the line that is rolled up. -/
 def lineFrame : PILean.Scene.Frame := { rollFrame with center := (0, 1 / 20) }

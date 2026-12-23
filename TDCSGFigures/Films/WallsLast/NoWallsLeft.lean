@@ -8,11 +8,11 @@ import TDCSGFigures.Films.WallsLast.RollUp
 /-!
 # The film "No walls left"
 
-The counter `n₂` of the short walk (window centre `0.93`) on the circle of the film "Walls keep
+The counter `n₂` of the short walk (window center `0.93`) on the circle of the film "Walls keep
 coming", with the floors `-13, …, 13` as a tower. The points of the floors stay, and the disks grow:
 the arc that the strip leaves free gets shorter, and the points leave it one after the other
-(`rowWalls_eq`). At `r = 2.141` the nearest walls are the floors `-234` and `143` (`farWalls`). At the
-critical radius the arc is a point. There the circle is unrolled: the strip is one spacing wide.
+(`rowWalls_eq`). At `r = 2.141` the nearest walls are the floors `-234` and `143` (`farWalls`). At
+the critical radius the arc is a point. There the circle is unrolled: the strip is one spacing wide.
 
 The last radius is the rational number `lastRadius`, less than `10⁻⁹` below the critical one
 (`lastRadius_near`).
@@ -86,20 +86,21 @@ def lastRim : Rat := lastRadius / 2
 /-- The place of the comb in the last step at the start, in spacings: that of the floor `-1`. -/
 def slideStart : Rat := lastPlace (-1)
 
-/-- The lines of the comb that is moved by `u` spacings, in the window: thick and in the color of the
-strip when they are in it. -/
+/-- The lines of the comb that is moved by `u` spacings, in the window: thick and in the color of
+the strip when they are in it. -/
 def slidingLines (u : Rat) : Elem Num :=
   scope ((intsFrom (-3) 6).map fun (k : Int) =>
     let s := slideStart + u + k
     let x := num (s * spacing)
     let l := segment (.pt (x, num (-6 / 5))) (.pt (x, num (6 / 5)))
-    if Rat.abs s ≤ 1 / 2 then l |>.stroke (ink focusRole) |>.width (13 / 5) else l |>.faint |>.width (8 / 5))
+    if Rat.abs s ≤ 1 / 2 then l |>.stroke (ink focusRole) |>.width (13 / 5)
+    else l |>.faint |>.width (8 / 5))
     |>.clip (.disk (.pt middle) (num lastRim))
 
 /-! ### The film -/
 
-/-- What follows the tracked values: the radius `r`, the magnification `k`, the part `b` to which the
-line is rolled up, the way `u` of the comb, and the opacities of the parts. -/
+/-- What follows the tracked values: the radius `r`, the magnification `k`, the part `b` to which
+the line is rolled up, the way `u` of the comb, and the opacities of the parts. -/
 def lastDerived : List ((String → Rat) → Elem Num) :=
   [ fun v => shown (v "line") (fun _ => [tape (v "b"), tapeStrip (v "b") (1 / 2)])
       |>.onLayer .background,
@@ -123,16 +124,17 @@ def nextWalls : List Int := [-234, 143]
 /-- **No walls left.** -/
 def noWallsLeft : Scene Num := withPoster (name := "last")
   { title := "No walls left"
-    description := "A circle with an arc at its top, and the floors of a counter as a tower. As the \
-      disks grow, the arc gets shorter, and the walls disappear one after the other. At the critical \
-      radius the arc is a point. The circle is unrolled to a line, on which the strip is as wide as \
-      the spacing of the points."
+    description := "A circle with an arc at its top, and the floors of a counter as a tower. As \
+      the disks grow, the arc gets shorter, and the walls disappear one after the other. At the \
+      critical radius the arc is a point. The circle is unrolled to a line, on which the strip is \
+      as wide as the spacing of the points."
     width := filmWidth
     frame := rollFrame
     trackers := [("r", 9 / 5), ("k", 12), ("b", 1), ("u", 0), ("line", 0), ("arc", 1),
       ("inset", 0), ("lines", 0), ("walls", 0), ("number", 1)]
     stage :=
-      [ ring |>.named "ring", scope towerFrame |>.named "frame", scope [towerShelves] |>.named "tower",
+      [ ring |>.named "ring", scope towerFrame |>.named "frame",
+        scope [towerShelves] |>.named "tower",
         scope ((intsFrom (-13) 27).map fun m => floorMark (lastPlace m)) |>.named "marks"
           |>.onLayer .foreground,
         scope [floorTag reach 13 .ink (1 / 25), floorTag reach (-13)] |>.named "ends13",
@@ -160,19 +162,20 @@ def noWallsLeft : Scene Num := withPoster (name := "last")
             allIn showTime [set "inset" 1, fadeIn "factor0"] ],
         beat "none" "The disks grow a little more, and floor −1 is a wall no longer."
           [ fadeOut "factor0", set "k" 40, fadeIn "factor1", grow (2141 / 1000) 2 ],
-        beat "far" "The nearest walls are now the floors −234 and 143. Below the critical radius there \
-            are always more."
+        beat "far" "The nearest walls are now the floors −234 and 143. Below the critical radius \
+            there are always more."
           [ fadeOut "ends13", allIn moveTime [lowerTo "tower" lastReach, fadeOut "tower.shelves"],
             fadeIn "far" ],
         beat "closed" "At the critical radius the arc closes to a point. No floor is a wall."
           [ grow lastRadius 2, fadeOut "far" ],
-        beat "flat" "Unroll the circle: the strip is exactly as wide as the spacing. However the lines \
-            slide, one of them is in the strip."
+        beat "flat" "Unroll the circle: the strip is exactly as wide as the spacing. However the \
+            lines slide, one of them is in the strip."
           [ allIn showTime (set "inset" 0 :: set "arc" 0 :: set "number" 0 ::
               ["marks", "frame", "name0", "factor1"].map fadeOut),
             set "line" 1 |>.during (1 / 10), vanish "ring",
             together [set "b" 0 |>.during 4, lookBack lineFrame 1],
-            together (["window", "windowWord", "band", "bandWord", "radiusWord"].map fadeIn ++ [set "lines" 1 |>.during fadeDur]),
+            together (["window", "windowWord", "band", "bandWord", "radiusWord"].map fadeIn ++
+              [set "lines" 1 |>.during fadeDur]),
             set "u" (3 / 2) |>.during 6 ] ] }
 
 end TDCSGFigures.Films.WallsLast

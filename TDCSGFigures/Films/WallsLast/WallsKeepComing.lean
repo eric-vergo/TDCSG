@@ -7,10 +7,10 @@ import TDCSGFigures.Films.WallsLast.RollUp
 /-!
 # The film "Walls keep coming"
 
-The counter `n₀` at `r = 1.8`, with the window centre `x = 0.87`. The lines of the floor `0` meet the
-middle line of the window in points one spacing apart. The line is rolled up on a circle, where these
-points are one point and the strip leaves an arc free. A floor up turns the point by `φ - 1` of the
-circle, and a floor is a wall exactly when its point is in the arc (`roll_spec`).
+The counter `n₀` at `r = 1.8`, with the window center `x = 0.87`. The lines of the floor `0` meet
+the middle line of the window in points one spacing apart. The line is rolled up on a circle, where
+these points are one point and the strip leaves an arc free. A floor up turns the point by `φ - 1`
+of the circle, and a floor is a wall exactly when its point is in the arc (`roll_spec`).
 
 Beside the circle stand the floors as a tower, first `-13, …, 13`, then `-60, …, 60`. At the end the
 marks turn as a whole, which is what another place `x` does to them.
@@ -37,8 +37,9 @@ def rollArc : Rat := arcPart rollRadiusSq
 /-- The turn from one floor to the next, `φ - 1`, rounded. -/
 def floorTurn : Rat := rational (phi - rat 1)
 
-/-- The walls among the floors from `-n` to `n`, for the window centre `x`. -/
-def rollWalls (x : Rat) (n : Nat) : List Int := wallsAmong rollRadiusSq x 0 (intsFrom (-n) (2 * n + 1))
+/-- The walls among the floors from `-n` to `n`, for the window center `x`. -/
+def rollWalls (x : Rat) (n : Nat) : List Int :=
+  wallsAmong rollRadiusSq x 0 (intsFrom (-n) (2 * n + 1))
 
 /-- The walls among the floors `-13, …, 13`. -/
 def nearWalls : List Int := rollWalls rollX 13
@@ -46,13 +47,13 @@ def nearWalls : List Int := rollWalls rollX 13
 /-- The highest floor that the lowered tower shows. -/
 def farReach : Nat := 60
 
-/-- The other window centres of the last step. -/
+/-- The other window centers of the last step. -/
 def otherStarts : List Rat := [1 / 2, 0]
 
-/-- The turn of the marks when the window centre goes from `x` to `y`. -/
+/-- The turn of the marks when the window center goes from `x` to `y`. -/
 def startTurn (x y : Rat) : Rat := rational (rat (x - y) * ⟨0, 2 / 5⟩)
 
-/-- Two walls with seven other floors between them, for each window centre of the film. -/
+/-- Two walls with seven other floors between them, for each window center of the film. -/
 def longGaps : List (Int × Int) := [(24, 32), (17, 25), (26, 34)]
 
 /-! ### The objects -/
@@ -133,8 +134,8 @@ def rollHand : List (Elem Num) :=
 
 /-! ### The moves -/
 
-/-- The point goes from the floor `m` to the floor `m + up`, on the circle by the turn `t` and in the
-tower, in the time `d`. The mark of the new floor stays there, and a wall is drawn as one. -/
+/-- The point goes from the floor `m` to the floor `m + up`, on the circle by the turn `t` and in
+the tower, in the time `d`. The mark of the new floor stays there, and a wall is drawn as one. -/
 def goFloor (m up : Int) (t : Rat) (d : Rat) : Clip Num :=
   let to := m + up
   seq [ allIn d [turnAbout "hand" middle t, turnAbout "walker" middle t,
@@ -150,7 +151,7 @@ def goBack (m : Int) : Clip Num :=
   allIn 1 [turnAbout "hand" middle t, turnAbout "walker" middle t,
     slide "climber" (spot 0 (-shelfAt reach m))]
 
-/-- The number of the window centre `i` of the last step comes: its walls and its long gap. -/
+/-- The number of the window center `i` of the last step comes: its walls and its long gap. -/
 def startAt (i : Nat) (x y : Rat) (out : List String) : Clip Num :=
   let t := startTurn x y
   seq [ together ((s!"gap{i - 1}" :: out).map fadeOut),
@@ -160,10 +161,10 @@ def startAt (i : Nat) (x y : Rat) (out : List String) : Clip Num :=
 /-- **Walls keep coming.** -/
 def wallsKeepComing : Scene Num := withPoster (name := "floors")
   { title := "Walls keep coming"
-    description := "The horizontal line through a window carries evenly spaced points and is rolled \
-      up on a circle, where they are one point. The strip covers the circle except for an arc at the \
-      top. Beside the circle the floors stand as a tower. From floor to floor the point turns by the \
-      same part of the circle, and the floors whose points are in the arc are walls."
+    description := "The horizontal line through a window carries evenly spaced points and is \
+      rolled up on a circle, where they are one point. The strip covers the circle except for an \
+      arc at the top. Beside the circle the floors stand as a tower. From floor to floor the point \
+      turns by the same part of the circle, and the floors whose points are in the arc are walls."
     width := filmWidth
     frame := lineFrame
     trackers := [("b", 0), ("line", 0), ("points", 0), ("count", 0), ("n", 27)]
@@ -174,12 +175,15 @@ def wallsKeepComing : Scene Num := withPoster (name := "floors")
         tag (spot 0 (-ringRadius + 17 / 100)) "strip" .center (ink focusRole)
           |>.named "stripWord" ] ++
       rollTower ++ [rollMarks] ++
-      nearWalls.map (fun m => scope (wallMark (rollPlace m) m (numberAside m)) |>.named s!"number{m}") ++ rollHand
+      nearWalls.map (fun m =>
+        scope (wallMark (rollPlace m) m (numberAside m)) |>.named s!"number{m}") ++
+      rollHand
     derived := rollDerived.map tracking
     play :=
-      [ beat "points" "The lines of one floor cross the middle of the window. The crossing points are \
-            1.118 apart."
-          [ together [create "lines", fadeIn "linesWord", fadeIn "linesFloor"], allIn 1 [set "line" 1], allIn showTime [set "points" 1] ],
+      [ beat "points" "The lines of one floor cross the middle of the window. The crossing points \
+            are 1.118 apart."
+          [ together [create "lines", fadeIn "linesWord", fadeIn "linesFloor"],
+            allIn 1 [set "line" 1], allIn showTime [set "points" 1] ],
         beat "roll" "Roll this line up on a circle that is 1.118 around. All its points become \
             one point."
           [ together (["window", "windowWord", "band", "bandWord", "lines",

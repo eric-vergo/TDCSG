@@ -8,8 +8,8 @@ import TDCSGTests.Films.Steps
 /-!
 # The films of the last part of the chapter "Walls": their steps, and what they draw
 
-The places that the films draw are compared with the facts they show. A line marked "altered" changes
-one thing and requires that the check then fails.
+The places that the films draw are compared with the facts they show. A line marked "altered"
+changes one thing and requires that the check then fails.
 -/
 
 namespace TDCSGTests.Films.WallsLast
@@ -27,7 +27,8 @@ open TDCSGFigures.Films.WallsLast TDCSGFigures.Examples
 def close (p q : Rat × Rat) : Bool :=
   Rat.abs (p.1 - q.1) < 1 / 10 ^ 6 && Rat.abs (p.2 - q.2) < 1 / 10 ^ 6
 
-/-- Whether the points of a comb, a spacing apart, are one point when the line is rolled up to `b`. -/
+/-- Whether the points of a comb, a spacing apart, are one point when the line is rolled up to
+`b`. -/
 def onePoint (b s : Rat) : Bool :=
   [-2, -1, 1, 2].all fun k => close (rolled b s).1 (rolled b (s + k)).1
 
@@ -54,7 +55,8 @@ def onRing (p : Rat × Rat) : Bool :=
 -- A mark is drawn in the free arc exactly for a wall. Altered: the arc of a larger radius.
 #guard (intsFrom (-60) 121).all fun m =>
   (1 / 2 - rollArc < Rat.abs (rollPlace m)) == (rollWalls rollX farReach).contains m
-#guard !(intsFrom (-13) 27).all fun m => (1 / 2 - arcOf 2 < Rat.abs (rollPlace m)) == nearWalls.contains m
+#guard !(intsFrom (-13) 27).all fun m => (1 / 2 - arcOf 2 < Rat.abs (rollPlace m)) ==
+  nearWalls.contains m
 
 -- The floors that come late are those from 14 to 60 in both directions, each once. Altered: to 63.
 #guard lateFloors.flatten.mergeSort == (intsFrom (-60) 121).filter (13 < ·.natAbs)
@@ -68,10 +70,11 @@ def turnsUp (t : Rat) : Bool :=
 #guard turnsUp floorTurn
 #guard !turnsUp (618 / 1000)
 
--- The marks that turn as a whole are those of the other window centre. Altered: turned back.
+-- The marks that turn as a whole are those of the other window center. Altered: turned back.
 #guard (intsFrom (-60) 121).all fun m =>
   close (rolled 1 (rollPlace m + startTurn rollX (1 / 2))).1 (rolled 1 (placeOn (1 / 2) 0 m)).1
-#guard !close (rolled 1 (rollPlace 0 - startTurn rollX (1 / 2))).1 (rolled 1 (placeOn (1 / 2) 0 0)).1
+#guard !close (rolled 1 (rollPlace 0 - startTurn rollX (1 / 2))).1
+  (rolled 1 (placeOn (1 / 2) 0 0)).1
 
 /-- The ways from each wall of the list to the next. -/
 def ways (ws : List Int) : List Int := (ws.zip ws.tail).map fun (m, m') => m' - m
@@ -80,14 +83,14 @@ def ways (ws : List Int) : List Int := (ws.zip ws.tail).map fun (m, m') => m' - 
 -- The brackets are between a wall and the next one, eight floors higher.
 #guard ((rollX :: otherStarts).zip longGaps).all fun (x, (lo, hi)) =>
   hi - lo == 8 && (rollWalls x farReach).filter (fun m => lo ≤ m && m ≤ hi) == [lo, hi]
--- Altered: the brackets of another window centre.
+-- Altered: the brackets of another window center.
 #guard !((otherStarts ++ [rollX]).zip longGaps).all fun (x, (lo, hi)) =>
   (rollWalls x farReach).filter (fun m => lo ≤ m && m ≤ hi) == [lo, hi]
 
-/-- Whether after every wall there is another at most eight floors higher, wherever the point is. Five
-floors turn the point by `δ = 5 (φ - 1) - 3 > 0` and eight floors by `-δ'` with
-`δ' = 5 - 8 (φ - 1) > 0`, up to full turns. If the arc is longer than `δ + δ'`, each of its points stays
-in it under one of the two. -/
+/-- Whether after every wall there is another at most eight floors higher, wherever the point is.
+Five floors turn the point by `δ = 5 (φ - 1) - 3 > 0` and eight floors by `-δ'` with
+`δ' = 5 - 8 (φ - 1) > 0`, up to full turns. If the arc is longer than `δ + δ'`, each of its points
+stays in it under one of the two. -/
 def eightDo (r2 : QSqrt5) : Bool :=
   let g := phi - rat 1
   let d := g * rat 5 - rat 3
@@ -119,8 +122,8 @@ def restRadii : List Rat := [9 / 5, 19 / 10, 39 / 20, 2, 213 / 100, 2141 / 1000]
 #guard wallsAmong (rat (2141 / 1000 * (2141 / 1000))) shortX 2 (intsFrom (-240) 481) == nextWalls
 #guard wallsAmong radiusSq shortX 2 (intsFrom (-240) 481) != nextWalls
 
--- The mark of floor `-1` is in the inset at both magnifications, in the arc at 2.13, and outside it at
--- 2.141 by more than its own radius of `7/2` points at the magnification 40.
+-- The mark of floor `-1` is in the inset at both magnifications, in the arc at 2.13, and outside it
+-- at 2.141 by more than its own radius of `7/2` points at the magnification 40.
 #guard topFactors.all fun k => k * -(rolled 1 (lastPlace (-1))).1.1 < (topMagnifier k).radius
 #guard 0 < depth (213 / 100) (-1)
 #guard depth (2141 / 1000) (-1) * Near.twoPi * ringRadius * 40 * (filmWidth * 10 / 46) < -7 / 2
