@@ -8,8 +8,8 @@ import TDCSGTests.Films.Steps
 /-!
 # The films of the chapter "Following the centers": their steps, and what they draw
 
-The places that the films draw are compared with the facts they show. A line marked "altered" changes
-one thing and requires that the check then fails.
+The places that the films draw are compared with the facts they show. A line marked "altered"
+changes one thing and requires that the check then fails.
 -/
 
 namespace TDCSGTests.Films.Centers
@@ -29,14 +29,15 @@ open PILean.Picture.Vec TDCSGFigures.Examples TDCSGFigures.Early
 /-- Whether two points are the same. -/
 def samePoint (p q : Pt) : Bool := vnormSq (vsub p q) == num 0
 
-/-- Whether the objects are seen at the given places when the film rests at the step `step`: each name
-with its place, compared with the exact center that the scene gives an object with a trail. -/
+/-- Whether the objects are seen at the given places when the film rests at the step `step`: each
+name with its place, compared with the exact center that the scene gives an object with a trail. -/
 def standAt (s : Scene Num) (step : String) (places : List (String × Pt)) : Bool :=
   match s.pauses.find? (·.1 == step) with
   | none => false
   | some (_, t, _) =>
     let ready := ({ s with trails := places.map fun (n, _) => keepTrail n } : Scene Num).prepare
-    places.all fun (n, p) => (s.deltaAt n t).visible && (ready.centerAt n t).any fun x => samePoint x.point p
+    places.all fun (n, p) => (s.deltaAt n t).visible &&
+      (ready.centerAt n t).any fun x => samePoint x.point p
 
 /-! ### Hold the point, move the disks -/
 
@@ -46,8 +47,8 @@ def turnedBy (c : Pt) (k : Nat) (p : Pt) : Pt :=
   let z := arrow5 k
   vadd c (z.1 * v.1 - z.2 * v.2, z.1 * v.2 + z.2 * v.1)
 
-/-- Whether each letter takes the point of the picture above from its place to the next, when a fifth
-of a turn clockwise is a turn by `k` fifths. -/
+/-- Whether each letter takes the point of the picture above from its place to the next, when a
+fifth of a turn clockwise is a turn by `k` fifths. -/
 def pointTurns (k : Nat) : Bool :=
   shortWord.zipIdx.all fun (l, i) =>
     samePoint (turnedBy (upperCenter l) k (upperPlace i)) (upperPlace (i + 1))
@@ -87,7 +88,8 @@ def pairTurns (k : Nat) : Bool :=
   ("right", (pairAt 7).2)]
 #guard standAt holdThePoint "star" [("held", heldPoint), ("left", middle), ("right", spot 1 0)]
 -- The four places outside the window rest in "swing", and all six centers in "star".
-#guard standAt holdThePoint "swing" (outsidePlaces.zipIdx.map fun (n, i) => (s!"ring{i}", placeOf n))
+#guard standAt holdThePoint "swing"
+  (outsidePlaces.zipIdx.map fun (n, i) => (s!"ring{i}", placeOf n))
 #guard standAt holdThePoint "star" (("hub", placeOf hubLabel) ::
   leafLabels.zipIdx.map fun (n, j) => (s!"leaf{j}", placeOf n))
 -- Altered: one step earlier the fourth center is not there yet.
@@ -155,8 +157,8 @@ def seenAt (s : Scene Num) (t : Rat) (ns : List String) : List String :=
   let objects := (s.stateAt t).objs
   ns.filter fun n => ((objects.lookup n).getD {}).visible
 
-/-- Whether the numbers with the names `ns`, and no others of the counters and steps, are seen at the
-step `step`. -/
+/-- Whether the numbers with the names `ns`, and no others of the counters and steps, are seen at
+the step `step`. -/
 def showsNumbers (step : String) (ns : List String) : Bool :=
   let all := (List.range 33).map (s!"steps{·}") ++
     (List.range 5).flatMap fun j => (counterRange j).map (numberName j)
@@ -187,8 +189,8 @@ def movesRows (d : Nat) : Bool :=
 -- Altered: two rows at once.
 #guard !movesRows 2
 
-/-- Whether at the step `step`, after `u` enlargements, each label from the number `u` on has its dot
-in its row, and the first six have their names there. -/
+/-- Whether at the step `step`, after `u` enlargements, each label from the number `u` on has its
+dot in its row, and the first six have their names there. -/
 def rowsStand (step : String) (u : Nat) : Bool :=
   standAt nearIsNotEnough step ((List.range dotRows).map fun i =>
     (s!"place{u + i}", vadd sideStart (rowDistance (some i), num 0))) &&

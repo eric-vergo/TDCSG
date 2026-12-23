@@ -10,8 +10,8 @@ import TDCSGFigures.Films.Style
 
 The ten turns of the short walk (`r = 2.13`, `z = 0.86`), seen twice. Above, the disks stay and the
 point turns. Below, each turn is undone by turning the whole picture back, so that the point stays
-and the pair of centers moves. The centers that are met make a star of six, inside a circle about the
-point, the window. Then the five arrows are carried to the five edges of the star, and the walk
+and the pair of centers moves. The centers that are met make a star of six, inside a circle about
+the point, the window. Then the five arrows are carried to the five edges of the star, and the walk
 counts how often it uses each.
 
 Both pictures are drawn at half scale, so that the centers are at distance `1`. The left center of
@@ -214,7 +214,8 @@ def countStep (i : Nat) (d : Rat := 9 / 10) : Clip Num :=
     [slide "counterBar" (vsub (counterPlace j) (counterPlace (moved (i - 1)))) |>.during (3 / 10)]
   seq (bar ++
     [ slide "here" (vsub (placeOf m) (placeOf n)) |>.during d,
-      allIn (3 / 10) [ fadeOut s!"value{j}v{(n.getD j 0).natAbs}", fadeIn s!"value{j}v{(m.getD j 0).natAbs}" ] ])
+      allIn (3 / 10) [ fadeOut s!"value{j}v{(n.getD j 0).natAbs}",
+        fadeIn s!"value{j}v{(m.getD j 0).natAbs}" ] ])
 
 /-- The objects of the picture above, which leaves when the arrows come. -/
 def upperNames : List String :=
@@ -222,16 +223,17 @@ def upperNames : List String :=
     (List.range 10).map fun i => s!"letter{i}"
 
 /-- The frame of the film. -/
-def holdFrame : Scene.Frame := { center := (111 / 100, 21 / 25), height := 144 / 25, aspect := 6 / 7 }
+def holdFrame : Scene.Frame :=
+  { center := (111 / 100, 21 / 25), height := 144 / 25, aspect := 6 / 7 }
 
 /-- **Hold the point, move the disks.** -/
 def holdThePoint : Scene Num := withPoster (name := "star")
   { title := "Hold the point, move the disks"
     description := "Above, two overlapping disks stay and a point is carried around by ten turns, \
-      which leaves a tangle of arcs. Below, the same ten turns are drawn with the point held still: \
-      now the centers of the disks move, and they are a star of six dots inside a circle around \
-      the point. Five arrows of length one lie on the five edges of the star, and five \
-      counters record how often a walk along the star uses each arrow."
+      first a little, then once round, then a little again. Below, the same ten turns are drawn \
+      with the point held still: now the centers of the disks move, and they are a star of six \
+      dots inside a circle around the point. Five arrows of length one lie on the five edges of \
+      the star, and five counters record how often a walk along the star uses each arrow."
     width := filmWidth
     frame := holdFrame
     stage := upperStage ++ lowerStage ++ arrowStage ++ countStage
@@ -247,20 +249,21 @@ def holdThePoint : Scene Num := withPoster (name := "star")
           [ allIn showTime ("tintB" :: "bar" :: (List.range 10).map (s!"letter{·}") |>.map fadeIn),
             allIn 2 (["walker", "handB"].map (turnAbout · (upperCenter .b) (-1 / 5)) ++
               ["held", "halo", "handBelowB"].map (turnAbout · (placeOf hubLabel) (-1 / 5))) ],
-        beat "back" "Below, turn the whole picture back. The point is where it was. The left center \
-            has moved instead."
+        beat "back" "Below, turn the whole picture back. The point is where it was. The left \
+            center has moved instead."
           [ allIn 2 (["held", "halo", "handBelowA", "handBelowB", "left",
               "diskA"].map
               (turnAbout · (placeOf hubLabel) (1 / 5))) ],
-        beat "window" "A disk can turn the point only when its center lies in this circle around the \
-            point. We call the circle the window."
+        beat "window" "A disk can turn the point only when its center lies in this circle around \
+            the point. We call the circle the window."
           [ create "window" |>.during moveTime, fadeIn "windowWord",
             allIn showTime (["diskA", "diskB", "handBelowA",
               "handBelowB"].map fadeOut) ],
         beat "keep" "Now the same move again, in one go. Below, we keep every center we meet."
-          [ keepLeaf 0, allIn (3 / 10) [fadeIn "rod", keepLeaf 1], playLetter 1 (9 / 5), keepLeaf 2 ],
-        beat "swing" "Five moves $a$ turn the left disk. Its center stays, and the right center swings once \
-            around it. Four of its five places are outside the window."
+          [ keepLeaf 0, allIn (3 / 10) [fadeIn "rod", keepLeaf 1],
+            playLetter 1 (9 / 5), keepLeaf 2 ],
+        beat "swing" "Five moves $a$ turn the left disk. Its center stays, and the right center \
+            swings once around it. Four of its five places are outside the window."
           ([ allIn showTime [fadeOut "tintB", fadeIn "tintA", fadeIn "hub"] ] ++
             (List.range 5).flatMap fun k =>
               playLetter (2 + k) :: if k < 4 then
@@ -270,8 +273,8 @@ def holdThePoint : Scene Num := withPoster (name := "star")
           ([ allIn showTime ([fadeOut "tintA", fadeIn "tintB"] ++
               (List.range 4).flatMap fun k => [fadeOut s!"ring{k}", fadeOut s!"out{k}"]),
              playLetter 7, keepLeaf 3, playLetter 8, keepLeaf 4, playLetter 9 ]),
-        beat "arrows" "Every step from a left center to a right one is one of these five arrows, all \
-            of length 1."
+        beat "arrows" "Every step from a left center to a right one is one of these five arrows, \
+            all of length 1."
           [ allIn showTime ((upperNames ++ ["held", "halo", "rod", "left", "right"]).map fadeOut),
             fadeIn "legend",
             lagged (1 / 2) ((List.range 5).map fun j =>
@@ -280,14 +283,14 @@ def holdThePoint : Scene Num := withPoster (name := "star")
           [ lagged (3 / 4) ((List.range 5).map fun j =>
               seq [ fadeIn s!"copy{j}" |>.during (1 / 5),
                 slide s!"copy{j}" (vsub (placeOf (leafLabels.getD j default)) legend) ]) ],
-        beat "count" "Give each arrow a counter. A step forward along the arrow adds 1 to it, and a \
-            step backward takes 1 away."
+        beat "count" "Give each arrow a counter. A step forward along the arrow adds 1 to it, and \
+            a step backward takes 1 away."
           [ allIn showTime ("counterBar" :: "here" :: (List.range 5).flatMap
               (fun j => [s!"counter{j}", s!"value{j}v0"]) |>.map fadeIn),
             fadeIn "name0", wait (1 / 2), countStep 0 (7 / 5), fadeIn "nameHub", wait (1 / 2),
             countStep 1 (7 / 5), fadeIn "name1" ],
-        beat "names" "The five counts are the name of a center. Back at the start, all of them are 0 \
-            again."
+        beat "names" "The five counts are the name of a center. Back at the start, all of them \
+            are 0 again."
           ([1, 2, 3].flatMap (fun j =>
               [countStep (2 * j), countStep (2 * j + 1), fadeIn s!"name{j + 1}"]) ++
             [countStep 8, countStep 9]) ] }

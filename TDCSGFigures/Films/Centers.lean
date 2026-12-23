@@ -17,15 +17,15 @@ namespace TDCSGFigures.Films.Centers
 /-- The films of this part, in the order of the page. -/
 def films : List Film := [
   { name := "hold-the-point", scene := holdThePoint
-    caption := "The ten turns $b\\,b\\,a\\,a\\,a\\,a\\,a\\,b\\,b\\,b$ of the point $z = 0.86$ at $r = 2.13$, \
-      both pictures at half scale. Above, the disks stay and the point turns. Below, the point stays \
-      and the centers move. A blue dot is a left center, a rust square a right one, an open ring a \
-      place outside the window. The line from the center of a disk to its edge only shows how the \
-      disk turns. All places and turns are exact." },
+    caption := "The ten turns $b\\,b\\,a\\,a\\,a\\,a\\,a\\,b\\,b\\,b$ of the point $z = 0.86$ at \
+      $r = 2.13$, both pictures at half scale. Above, the disks stay and the point turns. Below, \
+      the point stays and the centers move. A blue dot is a left center, a rust square a right \
+      one, an open ring a place outside the window. The line from the center of a disk to its \
+      edge only shows how the disk turns. All places and turns are exact." },
   { name := "near-is-not-enough", scene := nearIsNotEnough
     caption := "Walks of steps of length 1, forward and backward in turn, each with its five \
-      counters. A dot is a left center, a square a right one. The places at the steps are exact, and \
-      the distances are rounded. In the last two steps the picture \
+      counters. A dot is a left center, a square a right one. The places at the steps are exact, \
+      and the distances are rounded. In the last two steps the picture \
       is enlarged about 11 times, and then about 4 times more. That \
       the places go on in this way for ever is proved on paper, in the text." } ]
 

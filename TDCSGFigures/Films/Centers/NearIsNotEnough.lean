@@ -8,14 +8,14 @@ import TDCSGFigures.Films.Style
 /-!
 # The film "Near is not enough"
 
-Six walks of unit steps from the start, forward and backward in turn, each with its five counters. The
-counts grow, and the ends of the walks come nearer to the start on one line, each `1/φ ≈ 0.618`
+Six walks of unit steps from the start, forward and backward in turn, each with its five counters.
+The counts grow, and the ends of the walks come nearer to the start on one line, each `1/φ ≈ 0.618`
 times as far as the one before. The last two steps put the six places and their names side by side,
 and enlarge the neighborhood of the start by `φ⁵ ≈ 11`: the picture is the same, with larger counts.
 
-The first six labels are `nearLabels`, and the rule `nₖ₊₂ = nₖ - nₖ₊₁` gives the others. All places and
-steps are exact. The picture is enlarged by one factor `φ` at a time. The place of each label then
-becomes the place that the label before it had, so the stems stay and the names move on.
+The first six labels are `nearLabels`, and the rule `nₖ₊₂ = nₖ - nₖ₊₁` gives the others. All places
+and steps are exact. The picture is enlarged by one factor `φ` at a time. The place of each label
+then becomes the place that the label before it had, so the stems stay and the names move on.
 
 ## Main definitions
 
@@ -63,7 +63,8 @@ def walkTime (k : Nat) : Rat := [18 / 5, 3, 4, 9 / 2, 11 / 2, 7].getD k 1
 /-- The place of the counter number `j`. -/
 def nearCounter (j : Nat) : Pt := spot (-17 / 20 + j * 11 / 25) (31 / 20)
 
-/-- A small mark of a center that the walk meets: a dot for a left center, a square for a right one. -/
+/-- A small mark of a center that the walk meets: a dot for a left center, a square for a right
+one. -/
 def smallCenter (n : Label) : Elem Num :=
   let left := weight n == 0
   marker (proj n).toReal (if left then .circle else .rect) (11 / 2)
@@ -114,8 +115,8 @@ def golden : Num := ofSqrt5 phi
 /-- How often the picture is enlarged by `φ`. -/
 def enlargements : Nat := 8
 
-/-- The distance from the start to the place in the row `i`: that of the label number `i`, and at each
-enlargement by `φ` a label goes to the row before its own. The label that leaves is in the row
+/-- The distance from the start to the place in the row `i`: that of the label number `i`, and at
+each enlargement by `φ` a label goes to the row before its own. The label that leaves is in the row
 `-1`, which is given as `none`. -/
 def rowDistance : Option Nat → Num
   | some i => (nearPlace i).1
@@ -176,8 +177,8 @@ def rowBefore : Nat → Option Nat
   | 0 => none
   | i + 1 => some i
 
-/-- The enlargement number `u + 1`, by `φ` about the start: every dot and every name goes one row to the
-right. The first row leaves, and one comes in at the last. -/
+/-- The enlargement number `u + 1`, by `φ` about the start: every dot and every name goes one row
+to the right. The first row leaves, and one comes in at the last. -/
 def enlarge (u : Nat) (d : Rat := 6 / 5) : Clip Num :=
   allIn d <|
     ((List.range (dotRows + 1)).flatMap fun i =>
@@ -234,16 +235,17 @@ def nearFrame : Scene.Frame := { center := (97 / 100, 2 / 5), height := 31 / 10,
 /-- **Near is not enough.** -/
 def nearIsNotEnough : Scene Num := withPoster (name := "row")
   { title := "Near is not enough"
-    description := "Six walks of unit steps from one start, drawn one after the other, with 4, 4, 8, \
-      12, 20 and 32 steps. Five counters grow, up to 10 and -8, while the ends of the walks come nearer \
-      and nearer to the start along one line. At the end the six places stand side by side with \
-      their counts, and enlarging the picture about eleven times shows six more in the same \
-      arrangement."
+    description := "Six walks of unit steps from one start, drawn one after the other, with 4, 4, \
+      8, 12, 20 and 32 steps. Five counters grow, up to 10 and -8, while the ends of the walks \
+      come nearer and nearer to the start along one line. At the end the six places stand side by \
+      side with their counts, and enlarging the picture about eleven times shows the next ones \
+      in the same arrangement."
     width := filmWidth
     frame := nearFrame
     stage :=
       [ segment (.pt (spot (-11 / 10) 0)) (.pt (spot 3 0)) |>.faint |>.width 1 |>.named "axis" ] ++
-      (List.range 6).flatMap walkStage ++ sideStage ++ dotStage ++ (List.range 6).flatMap endStage ++
+      (List.range 6).flatMap walkStage ++ sideStage ++ dotStage ++
+      (List.range 6).flatMap endStage ++
       nameStage ++ [smallCircle] ++ numberStage ++
       [ leftCenter middle |>.named "start",
         tag (spot 0 (-3 / 25)) "start" .north (ink leftRole) |>.halo |>.named "startWord",
@@ -270,17 +272,18 @@ def nearIsNotEnough : Scene Num := withPoster (name := "row")
               (List.range 5).map fun j => s!"head{j}").map fadeOut),
             together (["axis", "start"].map (slide · sideStart) ++
               (List.range 6).map fun k => slide s!"place{k}" sideStart),
-            allIn showTime ([fadeOut "axis", fadeOut "start"] ++ ["line", "tick", "tickWord"].map fadeIn),
+            allIn showTime ([fadeOut "axis", fadeOut "start"] ++
+              ["line", "tick", "tickWord"].map fadeIn),
             allIn showTime ((List.range 6).flatMap fun k =>
               [fadeIn s!"stem{k}", fadeIn s!"name{k}"]) ]),
-        beat "circle" "This small circle about the start holds one of the six already. The dots still nearer are the \
-            places that come next."
+        beat "circle" "This small circle about the start holds one of the six already. The \
+            dots still nearer are the places that come next."
           [ allIn showTime ("circle" :: (List.range' 6 3).map (s!"place{·}") |>.map fadeIn) ],
-        beat "closer" "Take a circle about eleven times smaller, and enlarge it. The picture is the same, \
-            with larger counts."
+        beat "closer" "Take a circle about eleven times smaller, and enlarge it. The picture is \
+            the same, with larger counts."
           ((List.range 5).map enlarge),
-        beat "end" "So a small circle has room for counts as large as you like. Nearness alone does \
-            not stop them."
+        beat "end" "So a small circle has room for counts as large as you like. Nearness alone \
+            does not stop them."
           ((List.range' 5 3).map enlarge) ] }
 
 end TDCSGFigures.Films.Centers
