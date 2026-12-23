@@ -17,8 +17,9 @@ floors, and the argument stops.
 Above is the window at `r = 1.71`, with the origin at its center, and below are the floors as shelves,
 as in the film "The walk meets a wall". The walker has the same horizontal place in both. All places,
 lines, steps and turns are exact, over `ℚ(√2)` (`TDCSGFigures.Films.OtherWalls.Data`), and so is the
-window. *Illustration*: the caps are drawn from the height `4/5` instead of `0.853`; the ends of their
-arcs and of the lines of the heights are rounded; the heights of the shelves are a choice of the
+window. *Illustration*: the caps are drawn from the height `4/5` instead of `0.853`, except in the last
+three steps, where they have the width that they have at the critical radius, `0.002` wider on each side
+than at `1.71`; the ends of arcs and of the lines of the heights are rounded; the heights of the shelves are a choice of the
 drawing; and the last radius is `2 lastRim`, less than `10⁻⁸` below the critical one.
 
 ## Main definitions
@@ -107,6 +108,14 @@ def capAt (down : Rat) : Elem Q2 :=
     |>.paint (.flat (ink capRole) true) |>.fillOpacity (2 / 5) |>.stroke (ink capRole)
     |>.width (6 / 5)
 
+/-- The cap at the critical radius in its true width, moved by `down`, with the corner
+`cornerEight`. Its outline is thicker than the cap is deep. -/
+def trueCapAt (down : Rat) : Elem Q2 :=
+  let (y, x) := cornerEight
+  draw (Path.start (.pt (x, y - rat2 down)) |>.arcTo (.pt (at_ 0 (-down)))
+      (.pt (-x, y - rat2 down)) |>.close)
+    |>.paint (.flat (ink capRole) true) |>.stroke (ink capRole) |>.width 3
+
 /-! ### The inset -/
 
 /-- The magnification of the insets. -/
@@ -177,6 +186,9 @@ def floors : List Int := intsFrom (-7) 9
 def shelfWord (m : Int) (w : String) (i : Ink) (n : String) : Elem Q2 :=
   tag (rat2 (rimAt + 9 / 100), rat2 (shelfY m)) w .west i |>.named n
 
+/-- The place of a vertex just above the shelf of its floor, clear of the thick line of the wall. -/
+def overWall (v : Vertex) : Spot := vadd (onFloor v) (at_ 0 (1 / 30))
+
 /-- The shelves, the approach and the visit on them, and the climber. -/
 def lowerStage : List (Elem Q2) :=
   floors.flatMap shelf ++ shelf 2 ++
@@ -187,14 +199,17 @@ def lowerStage : List (Elem Q2) :=
   [ stairLine (onFloor leftFoot) (onFloor capPoint) |>.named "over1",
     stairLine (onFloor capPoint) (onFloor rightFoot) |>.named "over2",
     polyline [.pt (onFloor leftFoot), .pt (onFloor capPoint), .pt (onFloor rightFoot)]
-      |>.faint.dashed |>.width (8 / 5) |>.named "ghost",
-    stairLine (onFloor leftFoot) (onFloor rightFoot) |>.named "flat" ]
+      |>.stroke (ink focusRole) |>.dashed |>.width (12 / 5) |>.named "ghost",
+    stairLine (overWall leftFoot) (overWall rightFoot) |>.named "flat" ]
 
 /-- The cap and its copy with their names. -/
 def capStage : List (Elem Q2) :=
   [ capAt 0 |>.named "cap", capAt 1 |>.named "copy",
     tag (at_ (8 / 25) (91 / 100)) "cap" .west (ink capRole) |>.named "capWord",
-    tag (at_ (8 / 25) (-3 / 50)) "copy" .west (ink capRole) |>.named "copyWord" ]
+    tag (at_ (8 / 25) (-3 / 50)) "copy" .west (ink capRole) |>.named "copyWord",
+    trueCapAt 0 |>.named "trueCap", trueCapAt 1 |>.named "trueCopy",
+    tag (at_ (1 / 5) (91 / 100)) "cap" .west (ink capRole) |>.named "trueCapWord",
+    tag (at_ (1 / 5) (-3 / 20)) "copy" .west (ink capRole) |>.named "trueCopyWord" ]
 
 /-- The upper panel: the approach, the visit, and the walker. -/
 def upperStage : List (Elem Q2) :=
@@ -237,9 +252,12 @@ def heightStage : List (Elem Q2) :=
     own (heightAt leftFoot) |>.rotate (1 / 8) center |>.named "ownRow",
     own (turnedAt leftFoot) |>.named "ownNewRow" ]
 
+/-- The floors of the visit at the critical radius: a stair, an upright step, a stair. -/
+def criticalFloors : List Int := [0, 1, 1, 2]
+
 /-- The visit at the critical radius, above and on the shelves. -/
 def criticalPlaces : List (Spot × Spot) :=
-  (criticalVisit.zip [0, 0, 0, 2]).map fun (p, m) => (p, below p m)
+  (criticalVisit.zip criticalFloors).map fun (p, m) => (p, below p m)
 
 /-- The place number `i` of the visit at the critical radius: above, and on the shelves. -/
 def criticalPlace (i : Nat) : Spot × Spot := criticalPlaces.getD i (center, center)
@@ -266,6 +284,7 @@ def wallDerived : List ((String → Rat) → Elem Q2) :=
   [ fun v => inWindow (showing (v "band") [bandTo (v "strip") 1]),
     fun v => inWindow (showing (v "comb")
       ((intsFrom (-2) 7).map fun k => combLineAt (lineAt (v "u") k) (v "wall") 1)),
+    fun v => showing (v "band") [tag (at_ (19 / 20) (1 / 20)) "strip" .west (ink focusRole)],
     fun v => showing (v "window") [windowCircle center (rat2 (v "r" / 2))],
     fun v => showing (v "comb")
       [ tag (at_ (19 / 20) (21 / 25)) "lines of" .west,
@@ -362,8 +381,8 @@ def oneWall : Scene Q2 := withPoster (name := "count")
           [ allIn 1 [set "band" 1 |>.during (1 / 10), set "strip" 1],
             allIn showTime [set "comb" 1], fadeIn "middle2", wait 2,
             allIn moveTime [set "u" (-1), fadeOut "middle2"], fadeIn "middle1" ],
-        beat "wall" "On floor 0 the lines miss the strip on both sides, by 0.001 or less. So floor 0 \
-            should be a wall."
+        beat "wall" "In Chapter 4 the walker could go on only by stairs with midpoints in the strip. On \
+            floor 0 both lines miss it, by 0.001 or less. So floor 0 should be a wall."
           [ allIn showTime (fadeOut "middle1" :: (List.range 4).flatMap fun i => [fadeOut s!"a{i}", fade s!"t{i}" (3 / 10)]),
             set "u" 0 |>.during moveTime, allIn showTime [set "inset" 1],
             together [create "wall", set "wall" 1, fadeIn "wallWord"] |>.during 1 ],
@@ -387,15 +406,15 @@ def oneWall : Scene Q2 := withPoster (name := "count")
               fadeIn "ghost", fadeOut "over1", fadeOut "over2", fadeIn "ghostWord", fadeIn "flat" ]),
             goes copyPoint capPoint (onCounted copyPoint) (onCounted capPoint),
             goes capPoint leftFoot (onCounted capPoint) (onCounted leftFoot) ],
-        beat "all" "All other stairs stand in the strip. So with this count the walk never passes \
-            the wall. These are all its 64 places."
+        beat "all" "All other stairs have their midpoints (squares) in the strip. So with this count \
+            the walk never passes the wall. The dots are all its 64 places."
           [ allIn showTime (["walker", "climber", "up", "down", "drop", "middle", "ghost", "ghostWord",
               "flat", "copyWord"].map fadeOut ++ (List.range 4).map (fadeOut s!"t{·}")),
             lagged (1 / 4) ((webNames.zip denNames).map fun (a, b) =>
               together [fadeIn a, fadeIn b] |>.during (4 / 5)),
             allIn 1 [create "stairs", fadeIn "middles"] ],
-        beat "heights" "There are walls farther down too. So the walk has only finitely many heights: \
-            here 15."
+        beat "heights" "The next wall down is floor −577. Between two walls there are only finitely \
+            many floors, so only finitely many heights: here 15."
           [ allIn 1 [ set "comb" 0, set "band" 0, fadeOut "stairs", fadeOut "middles", fadeOut "cap",
               fadeOut "capWord", fadeOut "copy", lookAt (0, 0) (39 / 20) ],
             create "rows" ],
@@ -403,17 +422,20 @@ def oneWall : Scene Q2 := withPoster (name := "count")
             together fix a place."
           [ turnAll (webNames ++ ["rows"]), create "newRows", wait (1 / 2),
             allIn showTime (["ownRow", "ownNewRow", "one"].map fadeIn) ],
-        beat "barely" "One stair must stay impossible: the one up from the edge of the copy. It ends \
-            just outside the window."
+        beat "barely" "One stair must stay impossible: this one, up from the corner of the copy. It ends \
+            just outside the window. (Cap and copy now have their true width.)"
           [ allIn showTime ((webNames ++ denNames ++ ["rows", "newRows", "ownRow", "ownNewRow", "one"]).map
               fadeOut),
             lookBack frameAt 1,
-            allIn showTime (["cap", "capWord", "copy", "copyWord"].map fadeIn),
+            allIn showTime (["trueCap", "trueCapWord", "trueCopy", "trueCopyWord"].map fadeIn),
             fadeIn "lastStart", create "last", fadeIn "lastEnd",
             allIn showTime [set "inset2" 1, set "number" 1] ],
-        beat "critical" "At the critical radius, about 1.711, the rim reaches its end. Now a visit can \
-            climb two floors, past the wall, and the count fails."
-          [ set "r" (2 * lastRim) |>.during 3, wait (1 / 2),
+        beat "critical" "At the critical radius, about 1.711, the rim reaches the end of this \
+            stair."
+          [ set "r" (2 * lastRim) |>.during 3 ],
+        beat "climb" "Now a visit to the cap can end two floors higher, past the wall. So we can no \
+            longer leave visits uncounted, and the argument fails."
+          [ allIn showTime [set "inset2" 0],
             allIn showTime (["shelf2", "name2", "visitor", "visitorBelow"].map fadeIn),
             visits 0 ["c0", "d0"], visits 1 ["c1"], together [visits 2 ["c2", "d2"], fadeOut "last"] ] ] }
 

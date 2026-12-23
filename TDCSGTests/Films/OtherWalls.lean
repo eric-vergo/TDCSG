@@ -21,7 +21,7 @@ open TDCSGFigures.Early TDCSGFigures.Films.OtherWalls TDCSGFigures.Films.OneWall
 
 #guard filmErrors OtherWalls.films == []
 #guard oneWall.pauses.map (·.1) == ["steps", "floors", "strip", "wall", "cap", "through", "copy",
-  "count", "all", "heights", "turn", "barely", "critical"]
+  "count", "all", "heights", "turn", "barely", "critical", "climb"]
 
 /-- Whether two numbers differ by less than `2⁻²⁰`. -/
 def close (x y : Q2) : Bool := QSqrt.lt (x - y) (rat2 (1 / 2 ^ 20)) &&
@@ -117,11 +117,32 @@ def turned (u p : Spot) : Spot := (p.1 * u.1 - p.2 * u.2, p.1 * u.2 + p.2 * u.1)
 #guard close (vnormSq forbiddenEnd) (rat2 (lastRim * lastRim))
 #guard !close (vnormSq forbiddenEnd) (rat2 (rimAt * rimAt))
 
+/-- The changes of floor that the heights of the steps of the visit at the critical radius ask for: a
+stair goes one floor up or down, an upright step stays. -/
+def criticalRises : List Int := (criticalVisit.zip criticalVisit.tail).map fun (p, q) =>
+  if q.2 - p.2 == slant then 1 else if q.2 - p.2 == -slant then -1 else 0
+
+/-- Whether the visit is drawn on the shelves of the floors that its steps lead to, from floor `0`. -/
+def isTrueVisit (floors : List Int) : Bool :=
+  floors.head? == some 0 && (floors.zip floors.tail).map (fun (m, n) => n - m) == criticalRises
+
+#guard isTrueVisit criticalFloors
+#guard criticalPlaces.map (·.2.2) == criticalFloors.map fun (m : Int) => rat2 (shelfY m)
+-- Altered: the first stair is left out.
+#guard !isTrueVisit [0, 0, 0, 2]
+
+-- The last stair starts at the corner of the copy in its true width, whose cap ends at the rim.
+-- Altered: the corner of the cap as it is drawn before is elsewhere.
+#guard (criticalPlace 2).1 == (cornerEight.2, cornerEight.1 - rat2 1)
+#guard close (vnormSq cornerEight) (rat2 (lastRim * lastRim))
+#guard !close cornerEight.1 (rat2 drawnThreshold)
+
 /-- The value of a tracked value at the pause point `name`. -/
 def valueAt (x name : String) : Option Rat :=
   (oneWall.pauses.find? (·.1 == name)).map fun p => oneWall.valueAt x p.2.1
 
-#guard valueAt "r" "barely" == some radiusAt && valueAt "r" "critical" == some (2 * lastRim)
+#guard valueAt "r" "barely" == some radiusAt && valueAt "r" "critical" == some (2 * lastRim) &&
+  valueAt "r" "climb" == some (2 * lastRim)
 #guard valueAt "u" "strip" == some (-1) && valueAt "u" "wall" == some 0
 
 end TDCSGTests.Films.OtherWalls

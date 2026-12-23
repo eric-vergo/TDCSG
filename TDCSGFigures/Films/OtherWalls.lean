@@ -21,9 +21,10 @@ def films : List Film := [
     caption := "Above, the window at $r = 1.71$, with the walk from the point $0.854\\,i$ for turns by an \
       eighth. Bold steps are stairs. The midpoint of a stair up from a floor lies on one of the \
       horizontal lines of that floor, and the strip has the height of the chapter's example. The \
-      caps are only $0.002$ deep and are drawn deeper. Below, the floors, with the walker under its \
+      caps are only $0.002$ deep and are drawn deeper, and also \
+      wider except in the last three steps. Below, the floors, with the walker under its \
       place in the window; when all places are shown, they stand on \
       their counted floors. The next wall below is floor $-577$. The last \
-      picture is drawn at a radius less than $10^{-8}$ below the critical one." } ]
+      two steps end at a radius less than $10^{-8}$ below the critical one." } ]
 
 end TDCSGFigures.Films.OtherWalls
