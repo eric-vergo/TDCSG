@@ -21,7 +21,10 @@ def films : List Film := [
       $r = 2.13$, both pictures at half scale. Above, the disks stay and the point turns. Below, \
       the point stays and the centers move. A blue dot is a left center, a rust square a right \
       one, an open ring a place outside the window. The line from the center of a disk to its \
-      edge only shows how the disk turns. All places and turns are exact." },
+      edge only shows how the disk turns, and the gold line is the path of the point. Each $b$ is \
+      two steps of the walk below, in to the middle and out again; the five $a$ bring the right \
+      center back to where it was. The two dots on the right are just inside the window: at \
+      distance 1.057 from the point, against 1.065. The places at the steps are exact." },
   { name := "near-is-not-enough", scene := nearIsNotEnough
     caption := "Walks of steps of length 1, forward and backward in turn, each with its five \
       counters. A dot is a left center, a square a right one. The places at the steps are exact, \

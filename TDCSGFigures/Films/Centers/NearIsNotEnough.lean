@@ -15,7 +15,8 @@ and enlarge the neighborhood of the start by `φ⁵ ≈ 11`: the picture is the 
 
 The first six labels are `nearLabels`, and the rule `nₖ₊₂ = nₖ - nₖ₊₁` gives the others. All places
 and steps are exact. The picture is enlarged by one factor `φ` at a time. The place of each label
-then becomes the place that the label before it had, so the stems stay and the names move on.
+then becomes the place that the label before it had, so the stems stay and the names move on. A much
+smaller circle about the start grows with the picture until it is as large as the first one was.
 
 ## Main definitions
 
@@ -145,11 +146,17 @@ def firstRow (rows k : Nat) : Nat := min k rows
 def smallRadius : Rat := 33 / 125
 
 /-- The dots of the places, those nearer to the start under the others. The first six are at their
-place in the picture of the walks. -/
+place in the picture of the walks. A place without a name has a small dot, `next`, and a place with
+a name has the dot `place`, which takes over when the name comes. -/
 def dotStage : List (Elem Num) :=
-  (List.range (dotRows + enlargements)).reverse.map fun k =>
+  (List.range (dotRows + enlargements)).reverse.flatMap fun k =>
     let p : Pt := (rowDistance (some (firstRow dotRows k)), num 0)
-    marker (if k < 6 then p else vadd sideStart p) .circle 7 (ink leftRole) |>.named s!"place{k}"
+    if k < nameRows then [marker p .circle 7 (ink leftRole) |>.named s!"place{k}"] else
+      let row := vadd sideStart (rowDistance (some nameRows), num 0)
+      [ marker (vadd sideStart p) .circle (7 / 2) (ink leftRole) |>.width (1 / 2)
+          |>.named s!"next{k}" ] ++
+      if k < nameRows + enlargements then
+        [marker row .circle 7 (ink leftRole) |>.named s!"place{k}"] else []
 
 /-- The line of the places, the stems, which stay, and the names, which go from stem to stem. -/
 def sideStage : List (Elem Num) :=
@@ -168,9 +175,24 @@ def nameStage : List (Elem Num) :=
     tag (vadd (vadd sideStart (stemTop (some (firstRow nameRows k)))) (spot (1 / 25) 0))
       (nearText (labelAt k)) .west |>.named s!"name{k}"
 
-/-- The small circle about the start. -/
-def smallCircle : Elem Num :=
-  disk (.pt sideStart) (num smallRadius) |>.stroke (ink windowRole) |>.width 2 |>.named "circle"
+/-- The numbers of enlargements after which the circles about the start have the radius
+`smallRadius` in the picture. -/
+def circleTimes : List Nat := [0, 5, 8]
+
+/-- The radius in the picture of the circle number `c` after `u` enlargements by `φ`. -/
+def circleRadius (c u : Nat) : Num :=
+  let e := circleTimes.getD c 0
+  (List.replicate (u - e) golden ++ List.replicate (e - u) (golden - num 1)).foldl (· * ·)
+    (num smallRadius)
+
+/-- The circle number `c` about the start after `u` enlargements by `φ`. -/
+def circleAt (c u : Nat) : Elem Num :=
+  disk (.pt sideStart) (circleRadius c u) |>.stroke (ink windowRole) |>.width 2
+
+/-- The circles about the start: the first one, and the two that are smaller when they come, each
+as large as it is then. -/
+def circleStage : List (Elem Num) :=
+  [(0, 0), (1, 0), (2, 5)].map fun (c, u) => circleAt c u |>.named s!"circle{c}"
 
 /-- The row before the row `i`. -/
 def rowBefore : Nat → Option Nat
@@ -178,14 +200,21 @@ def rowBefore : Nat → Option Nat
   | i + 1 => some i
 
 /-- The enlargement number `u + 1`, by `φ` about the start: every dot and every name goes one row
-to the right. The first row leaves, and one comes in at the last. -/
+to the right. The first row leaves, and one comes in at the last. A small dot that reaches the rows
+with names gives way to a full one. A circle about the start that has its full size leaves,
+and the next one grows. -/
 def enlarge (u : Nat) (d : Rat := 6 / 5) : Clip Num :=
   allIn d <|
-    ((List.range (dotRows + 1)).flatMap fun i =>
-      let n := s!"place{u + i}"
+    ((List.range (nameRows + 1)).flatMap fun i => toNextRow s!"place{u + i}" i nameRows) ++
+    ((List.range' nameRows (dotRows + 1 - nameRows)).flatMap fun i =>
+      let n := s!"next{u + i}"
       if dotRows + enlargements ≤ u + i then [] else
-        comesOrGoes n i dotRows ++
-          [slide n (rowDistance (rowBefore i) - rowDistance (some i), num 0)]) ++
+        (if i = nameRows then [fadeOut n] else []) ++ toNextRow n i dotRows) ++
+    (List.range circleTimes.length).flatMap (fun c =>
+      let n := s!"circle{c}"
+      let grows := morph n (circleAt c (u + 1))
+      if circleTimes.getD c 0 = u then [fadeOut n, grows]
+      else if circleTimes.getD c 0 > u && (c = 1 || u ≥ 5) then [grows] else []) ++
     (List.range (nameRows + 1)).flatMap fun i =>
       let n := s!"name{u + i}"
       comesOrGoes n i nameRows ++ [slide n (vsub (stemTop (rowBefore i)) (stemTop (some i)))]
@@ -193,6 +222,10 @@ where
   /-- What is in the row `0` leaves, and what is in the row after the last one comes. -/
   comesOrGoes (n : String) (i rows : Nat) : List (Clip Num) :=
     if i = 0 then [fadeOut n] else if i = rows then [fadeIn n] else []
+  /-- The dot `n` goes from the row `i` to the row before it, among `rows` rows. -/
+  toNextRow (n : String) (i rows : Nat) : List (Clip Num) :=
+    comesOrGoes n i rows ++
+      [slide n (rowDistance (rowBefore i) - rowDistance (some i), num 0)]
 
 /-! ### The film -/
 
@@ -246,7 +279,7 @@ def nearIsNotEnough : Scene Num := withPoster (name := "row")
       [ segment (.pt (spot (-11 / 10) 0)) (.pt (spot 3 0)) |>.faint |>.width 1 |>.named "axis" ] ++
       (List.range 6).flatMap walkStage ++ sideStage ++ dotStage ++
       (List.range 6).flatMap endStage ++
-      nameStage ++ [smallCircle] ++ numberStage ++
+      nameStage ++ circleStage ++ numberStage ++
       [ leftCenter middle |>.named "start",
         tag (spot 0 (-3 / 25)) "start" .north (ink leftRole) |>.halo |>.named "startWord",
         point middle |>.named "walker" ] ++
@@ -278,12 +311,12 @@ def nearIsNotEnough : Scene Num := withPoster (name := "row")
               [fadeIn s!"stem{k}", fadeIn s!"name{k}"]) ]),
         beat "circle" "This small circle about the start holds one of the six already. The \
             dots still nearer are the places that come next."
-          [ allIn showTime ("circle" :: (List.range' 6 3).map (s!"place{·}") |>.map fadeIn) ],
-        beat "closer" "Take a circle about eleven times smaller, and enlarge it. The picture is \
-            the same, with larger counts."
-          ((List.range 5).map enlarge),
+          [ allIn showTime ("circle0" :: (List.range' 6 3).map (s!"next{·}") |>.map fadeIn) ],
+        beat "closer" "Now a circle about eleven times smaller, enlarged with the picture until \
+            it is as large. The picture is the same, with larger counts."
+          (fadeIn "circle1" :: (List.range 5).map enlarge),
         beat "end" "So a small circle has room for counts as large as you like. Nearness alone \
             does not stop them."
-          ((List.range' 5 3).map enlarge) ] }
+          (fadeIn "circle2" :: (List.range' 5 3).map enlarge) ] }
 
 end TDCSGFigures.Films.Centers

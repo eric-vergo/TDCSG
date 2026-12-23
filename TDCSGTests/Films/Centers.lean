@@ -104,6 +104,18 @@ def isInWindow (p : Pt) : Bool := !klt (halfRadius * halfRadius) (vnormSq (vsub 
 #guard outsidePlaces.length == 4 && outsidePlaces.all fun n => !isInWindow (placeOf n)
 -- Altered: with the fifth place of the swing, which is the middle of the star.
 #guard !(swungPlaces.all fun n => !isInWindow (placeOf n))
+
+/-- Whether the left centers with the numbers `js` are at a distance between `lo` and `hi` from the
+point. -/
+def atDistance (js : List Nat) (lo hi : Rat) : Bool :=
+  js.all fun j =>
+    let d := vnormSq (vsub (placeOf (leafLabels.getD j default)) heldPoint)
+    klt (num (lo * lo)) d && klt d (num (hi * hi))
+
+-- The two dots on the right: at distance 1.057, and the radius of the window is 1.065.
+#guard atDistance [2, 3] (10565 / 10000) (10575 / 10000) && halfRadius == num (1065 / 1000)
+-- Altered: with the start.
+#guard !atDistance [0, 2, 3] (10565 / 10000) (10575 / 10000)
 #guard (hubLabel :: leafLabels).length == shortLabels.length &&
   shortLabels.all (hubLabel :: leafLabels).contains
 
@@ -190,19 +202,49 @@ def movesRows (d : Nat) : Bool :=
 #guard !movesRows 2
 
 /-- Whether at the step `step`, after `u` enlargements, each label from the number `u` on has its
-dot in its row, and the first six have their names there. -/
+dot in its row, a full one in the first six rows, where the names are, and a small one after
+them. -/
 def rowsStand (step : String) (u : Nat) : Bool :=
   standAt nearIsNotEnough step ((List.range dotRows).map fun i =>
-    (s!"place{u + i}", vadd sideStart (rowDistance (some i), num 0))) &&
+    ((if i < nameRows then "place" else "next") ++ toString (u + i),
+      vadd sideStart (rowDistance (some i), num 0))) &&
   match nearIsNotEnough.pauses.find? (·.1 == step) with
   | none => false
   | some (_, t, _) =>
-      seenAt nearIsNotEnough t ((List.range (nameRows + enlargements)).map (s!"name{·}")) ==
-        (List.range' u nameRows).map (s!"name{·}")
+      let named := List.range (nameRows + enlargements)
+      let small := List.range' nameRows (dotRows + enlargements - nameRows)
+      ["name", "place"].all (fun kind =>
+        seenAt nearIsNotEnough t (named.map (s!"{kind}{·}")) ==
+          (List.range' u nameRows).map (s!"{kind}{·}")) &&
+      seenAt nearIsNotEnough t (small.map (s!"next{·}")) ==
+        (List.range' (u + nameRows) (dotRows - nameRows)).map (s!"next{·}")
 
 #guard rowsStand "circle" 0 && rowsStand "closer" 5 && rowsStand "end" 8
 -- Altered: one enlargement less.
 #guard !rowsStand "closer" 4
+
+/-- Whether the circle number `c`, and no other, is seen at the step `step`, after `u` enlargements,
+and has the radius `smallRadius` there. -/
+def circleStands (step : String) (c u : Nat) : Bool :=
+  circleRadius c u == num smallRadius &&
+  match nearIsNotEnough.pauses.find? (·.1 == step) with
+  | none => false
+  | some (_, t, _) =>
+      seenAt nearIsNotEnough t ((List.range 3).map (s!"circle{·}")) == [s!"circle{c}"]
+
+#guard circleStands "circle" 0 0 && circleStands "closer" 1 5 && circleStands "end" 2 8
+-- Altered: the first circle after the enlargement, and the second one before it has grown.
+#guard !circleStands "closer" 0 5 && !circleStands "closer" 1 4
+
+/-- Whether the circle number `c`, as large as it is after `u` enlargements, holds in the picture
+before any enlargement the labels that it is to hold: those from its row 5 on, and none before. -/
+def circleHolds (c u : Nat) : Bool :=
+  (List.range (dotRows + enlargements)).all fun k =>
+    klt (nearPlace k).1 (circleRadius c u) == decide (circleTimes.getD c 0 + 5 ≤ k)
+
+#guard circleHolds 0 0 && circleHolds 1 0 && circleHolds 2 0
+-- Altered: a circle that has grown while the picture has not.
+#guard !circleHolds 1 1
 
 -- The two enlargements that the caption gives: `φ⁵`, about 11, and `φ³`, about 4.
 #guard

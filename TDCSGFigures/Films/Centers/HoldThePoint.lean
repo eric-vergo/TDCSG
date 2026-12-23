@@ -91,16 +91,19 @@ def handOf (l : Letter) (c : Pt) : Elem Num :=
   let v : Pt := if l == .a then (-halfRadius, num 0) else (halfRadius, num 0)
   segment (.pt c) (.pt (vadd c v)) |>.stroke (ink (if l == .a then leftRole else rightRole))
 
-/-- The picture above: the two disks, their centers and the point. -/
+/-- The picture above: the two disks, their centers and the point. The path of the point is a circle
+just inside the edge of the left disk. The halo of the point carries the trail and is under the
+edges, so that both lines are seen. -/
 def upperStage : List (Elem Num) :=
   [ region (disk (.pt (upperCenter .a)) halfRadius) (ink leftRole) (1 / 8) |>.named "tintA",
     region (disk (.pt (upperCenter .b)) halfRadius) (ink rightRole) (1 / 8) |>.named "tintB",
+    pointHalo (upperPlace 0) |>.named "glow",
     disk (.pt (upperCenter .a)) halfRadius |>.stroke (ink leftRole) |>.named "upA",
     disk (.pt (upperCenter .b)) halfRadius |>.stroke (ink rightRole) |>.named "upB",
     handOf .a (upperCenter .a) |>.named "handA", handOf .b (upperCenter .b) |>.named "handB",
     leftCenter (upperCenter .a) |>.named "upLeft",
     rightCenter (upperCenter .b) |>.named "upRight",
-    scope [pointHalo (upperPlace 0), smallPoint (upperPlace 0)] |>.named "walker" ] ++
+    smallPoint (upperPlace 0) |>.named "walker" ] ++
   shortWord.zipIdx.map (fun (l, i) => letterTag i l) ++ [letterBar]
 
 /-- The edge of the star at the left center number `j`. -/
@@ -177,7 +180,7 @@ def leafNames : List (Elem Num) :=
 def countStage : List (Elem Num) :=
   let p := vsub (counterPlace 0) (spot 0 (1 / 10))
   (List.range 5).flatMap counterStage ++ leafNames ++
-  [ tag (vadd (placeOf hubLabel) (spot (13 / 100) 0)) (labelText hubLabel) .west |>.textSize 12
+  [ tag (vadd (placeOf hubLabel) (spot (9 / 50) 0)) (labelText hubLabel) .west |>.textSize 12
       |>.named "nameHub",
     segment (.pt (vsub p (spot (11 / 100) 0))) (.pt (vadd p (spot (11 / 100) 0)))
       |>.stroke (ink focusRole) |>.width 3 |>.named "counterBar",
@@ -196,7 +199,8 @@ def playLetter (i : Nat) (d : Rat := moveTime) : Clip Num :=
   seq
     [ if i = 0 then fadeIn "bar" |>.during (3 / 10) else
         slide "bar" (vsub (letterPlace i) (letterPlace (i - 1))) |>.during (3 / 10),
-      allIn d [ turnAbout "walker" (upperCenter l) l.turns,
+      allIn d [ turnAbout "glow" (upperCenter l) l.turns,
+        turnAbout "walker" (upperCenter l) l.turns,
         turnAbout (if l == .a then "handA" else "handB") (upperCenter l) l.turns,
         turnAbout moving c (-l.turns), turnAbout "rod" c (-l.turns) ] ]
 
@@ -219,7 +223,8 @@ def countStep (i : Nat) (d : Rat := 9 / 10) : Clip Num :=
 
 /-- The objects of the picture above, which leaves when the arrows come. -/
 def upperNames : List String :=
-  ["tintB", "handA", "handB", "upA", "upB", "upLeft", "upRight", "walker", "walker-trail", "bar"] ++
+  ["tintB", "handA", "handB", "upA", "upB", "upLeft", "upRight", "glow", "walker",
+      "glow-trail", "bar"] ++
     (List.range 10).map fun i => s!"letter{i}"
 
 /-- The frame of the film. -/
@@ -237,17 +242,17 @@ def holdThePoint : Scene Num := withPoster (name := "star")
     width := filmWidth
     frame := holdFrame
     stage := upperStage ++ lowerStage ++ arrowStage ++ countStage
-    trails := [keepTrail "walker"]
+    trails := [keepTrail "glow"]
     play :=
       [ beat "twice" "Two disks and a point, drawn twice."
           [ allIn showTime (["upA", "upLeft", "upB", "upRight", "handA", "handB",
-              "walker"].map fadeIn),
+              "glow", "walker"].map fadeIn),
             allIn showTime (["diskA", "left", "diskB", "handBelowA",
               "handBelowB", "right", "halo", "held"].map fadeIn) ],
         beat "turn" "The first move, $b$, turns the right disk by a fifth, clockwise. The point \
             goes with it."
           [ allIn showTime ("tintB" :: "bar" :: (List.range 10).map (s!"letter{·}") |>.map fadeIn),
-            allIn 2 (["walker", "handB"].map (turnAbout · (upperCenter .b) (-1 / 5)) ++
+            allIn 2 (["glow", "walker", "handB"].map (turnAbout · (upperCenter .b) (-1 / 5)) ++
               ["held", "halo", "handBelowB"].map (turnAbout · (placeOf hubLabel) (-1 / 5))) ],
         beat "back" "Below, turn the whole picture back. The point is where it was. The left \
             center has moved instead."
@@ -255,15 +260,17 @@ def holdThePoint : Scene Num := withPoster (name := "star")
               "diskA"].map
               (turnAbout · (placeOf hubLabel) (1 / 5))) ],
         beat "window" "A disk can turn the point only when its center lies in this circle around \
-            the point. We call the circle the window."
+            the point, which is as large as a disk. We call the circle the window."
           [ create "window" |>.during moveTime, fadeIn "windowWord",
             allIn showTime (["diskA", "diskB", "handBelowA",
               "handBelowB"].map fadeOut) ],
-        beat "keep" "Now the same move again, in one go. Below, we keep every center we meet."
+        beat "keep" "Now the same move again, in one go. Below, we keep every center that \
+            lies in the window."
           [ keepLeaf 0, allIn (3 / 10) [fadeIn "rod", keepLeaf 1],
             playLetter 1 (9 / 5), keepLeaf 2 ],
         beat "swing" "Five moves $a$ turn the left disk. Its center stays, and the right center \
-            swings once around it. Four of its five places are outside the window."
+            swings once around it. Four of its five places are outside the window. The gold line \
+            is the path of the point."
           ([ allIn showTime [fadeOut "tintB", fadeIn "tintA", fadeIn "hub"] ] ++
             (List.range 5).flatMap fun k =>
               playLetter (2 + k) :: if k < 4 then
