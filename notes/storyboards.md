@@ -584,12 +584,12 @@ interval between proved bounds, an open ring is computed. The still is step 5.
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | One upright line at `n = 5`. Beside it two disks grow with the running radius; the line grows with them, thin and "finite" up to a point, thick and "infinite" above it. | One upright line for each order. For fifths, the group is finite below the critical radius, and infinite from there on. |
+| 1 | One upright line at `n = 5`. Beside it two disks grow with the running radius; the line grows with them, thin and "finite" up to a point, thick and "infinite" above it. | One upright line for each order. For order 5, turns by fifths, the group is finite below the critical radius, and infinite from there on. |
 | 2 | Points with their formulas at 5, 8, 10, 12. "Always finite" over 6. | Four critical radii are known exactly. For order 6 there is none: that group is always finite. |
-| 3 | A bar at `n = 7`. A round inset, enlarged 80 times: a finite part from below up to 1.621, an infinite part from above down to 1.62358, a gap with a question mark. | For sevenths it lies between 1.621 and 1.62358. The exact value is not known. |
-| 4 | Open rings at 9 and 11 with rounded values. | For ninths and elevenths there are only computed values: open rings, no proof. |
-| 5 | The curve `g(n) = \|2 - e^{2πi/n}\|` is drawn from left to right; the region under it is shaded, "always finite". All points lie on or above it. | No critical radius lies below this curve. |
-| 6 | The map is squeezed sideways. The orders 13 to 60 come in as small rings, down along the curve to 1. | Now the orders up to 60, again computed. The points come down to the curve, and both go down to 1. |
+| 3 | A bar at `n = 7`. A round inset, enlarged 80 times: a finite part from below up to 1.621, an infinite part from above down to 1.62358, a gap with a question mark. | For order 7 the critical radius lies between 1.621 and 1.62358. The exact value is not known. |
+| 4 | Open rings at 9 and 11 with rounded values. | For the orders 9 and 11 there are only computed values: open rings, no proof. |
+| 5 | The curve `g(n) = \|2 - e^{2πi/n}\|` is drawn from left to right; the region under it is shaded, "always finite". All points lie on or above it. Order 6 has the word "none". | Proved: no critical radius lies below this curve. |
+| 6 | The map is squeezed sideways. The orders 13 to 60 come in as small rings, down along the curve to 1. | Now the orders up to 60. The new points are computed, not proved. All points come down to the curve, and both go down to 1. |
 | 7 | From 25 on a second curve above, the proved upper bound; the band between the two closes toward 60. | From order 25 on this much is proved: the critical radius lies in the band. For large orders the band closes. |
 
 **Changes made after seeing the pictures.** Step 1 is new: without it nothing on screen says what a height means, or that a
@@ -624,9 +624,9 @@ The still is step 8.
 | # | On screen | Caption |
 |---|---|---|
 | 1 | The main theorem in words, a line for each piece. | The claim, in words. |
-| 2 | The words go to the left. A dotted line leads from each piece to its symbols on the right, one after the other. Then copies of the symbols make the statement below. | The same claim, piece by piece, in a language that a computer can check. |
+| 2 | The words go to the left. A dotted line leads from each piece to its symbols on the right, one after the other. Then the symbols light up one after the other, each as it comes into the statement below. | The same claim, piece by piece, in a language that a computer can check. |
 | 3 | The statement goes to the top. Under it two boxes, "finite below" and "infinite from there". | It has two halves: finite below the critical radius, infinite from there on. |
-| 4 | A box for Chapter 2 with the two disks and the chord in three pieces, and three statements as open rings. | The infinite half: three words slide the three pieces of a chord, for ever. You have seen this in Chapter 2. |
+| 4 | A box for Chapter 2 with the two disks and the chord in three pieces, and three statements as open rings. | The infinite half: three sequences of moves slide the three pieces of a chord, for ever. You have seen this in Chapter 2. |
 | 5 | A box for Chapter 3: the window with the six centers. | The finite half: a place is a center and a turn, and the centers stay in the window. |
 | 6 | Boxes for Chapter 5, a counter that goes to and fro between two walls, and Chapter 4, the lens and the line. | Walls keep the counters of the centers in a box. So there are finitely many places. |
 | 7 | Lines down from the lowest statements to a bar "the library Mathlib"; under it the three axioms. | At the bottom are the library Mathlib and three standard axioms. |
@@ -635,7 +635,7 @@ The still is step 8.
 
 **Changes made after seeing the pictures.** Step 2 is a table and not a `matchTo`: words and symbols have no letters in common, so a
 change of shape showed only a blur across the other lines. The tree grows in four steps, one for each part, since sixteen
-statements at once cannot be read; they are rings without words, and the pictures and captions say what they are about. Step 8
+statements at once cannot be read; they are rings without words, each lower than all that use it, and the pictures and captions say what they are about. Step 8
 is new: it answers the question of the chapter.
 
 **Exact.** The dependency tree from Lean; the statement `FiveDisk.finite_iff`; axioms `propext`, `Quot.sound`, `Classical.choice`. **Illustration.** Which words go with which symbols, the places of the rings, the lines to Mathlib. Step 8: the check is that of the Lean kernel; the order of the filling follows the uses, not the clock.

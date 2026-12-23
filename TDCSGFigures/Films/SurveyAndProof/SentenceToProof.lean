@@ -11,8 +11,8 @@ import TDCSGFigures.Films.Walls.TipAndLine
 /-!
 # The film "From a sentence to its proof"
 
-Beside each piece of the main theorem in words comes a piece of its statement in Lean, and copies of
-these pieces make the statement. From it grows the tree of the statements that it rests on
+Beside each piece of the main theorem in words comes a piece of its statement in Lean. Each of these
+pieces lights up when it takes its place in the statement below. From it grows the tree of the statements that it rests on
 (`Proof.nodes`, `Proof.edges`), in four boxes with a small picture of the chapter of each.
 The tree stands on the library Mathlib and three axioms.
 The marks of the statements are filled from the axioms up, and in the end only the statement and the
@@ -88,7 +88,7 @@ def codeAt (p : Pt) (line : String) : Elem Num := tag p (leanTex line) .baseWest
 /-! ### The claim in words and in Lean -/
 
 /-- The pieces of the claim in words, with the horizontal place and the height of their left end,
-and the pieces of the statement that they turn into, with their places. -/
+and the pieces of the statement that go with them, with their places. -/
 def claimPieces : List (String × Rat × Rat × String × Rat × Rat) :=
   [ ("For every radius $r$", 15 / 4, 48 / 5, "(r : ℝ) :", 15 / 2, 37 / 10),
     ("the group of the two disks", 15 / 4, 87 / 10, "(group r)", 26 / 5, 3),
@@ -104,11 +104,6 @@ def toLeft : Pt := spot (-57 / 20) 0
 def besideWords (i : Nat) : Pt :=
   let y := (claimPieces.getD i default).2.2.1
   spot (if i == 5 then 48 / 5 else 87 / 10) y
-
-/-- The way of the piece `i` from its words to its place in the statement. -/
-def toStatement (i : Nat) : Pt :=
-  let (_, _, _, _, x, y) := claimPieces.getD i default
-  vsub (spot x y) (besideWords i)
 
 /-- The dotted line from the words of the line `i` to their symbols: from the end of the words, as
 it is on the page, to the symbols. -/
@@ -129,13 +124,13 @@ def statementParts : List String := "head" :: (List.range 6).map fun i => s!"lea
 /-! ### The tree -/
 
 /-- The places of the statements of `Proof.nodes`, in their order. The first is the statement
-itself. -/
+itself. Each statement is lower than all that use it. -/
 def nodePlaces : List Pt :=
   [ spot (13 / 2) (189 / 20), spot (13 / 2) (177 / 20), spot (43 / 10) (81 / 10),
     spot (109 / 10) (81 / 10), spot (201 / 20) (13 / 2), spot (221 / 20) (13 / 2),
-    spot (241 / 20) (13 / 2), spot 5 (32 / 5), spot (43 / 20) (32 / 5), spot (19 / 20) (32 / 5),
-    spot (79 / 20) (32 / 5), spot (83 / 10) (137 / 20), spot 7 (127 / 20), spot (177 / 20) (31 / 5),
-    spot (131 / 20) (57 / 10), spot (149 / 20) (57 / 10) ]
+    spot (241 / 20) (13 / 2), spot 5 (137 / 20), spot (43 / 20) (27 / 4), spot (19 / 20) (61 / 10),
+    spot (79 / 20) (123 / 20), spot (83 / 10) (32 / 5), spot 7 (123 / 20), spot (177 / 20) (29 / 5),
+    spot (131 / 20) (28 / 5), spot (149 / 20) (28 / 5) ]
 
 /-- The place of the statement number `i`. -/
 def nodeAt (i : Nat) : Pt := nodePlaces.getD i middle
@@ -300,8 +295,8 @@ def sentenceToProof : Scene Num := withPoster (name := "check")
       [codeAt (spot (33 / 10) (37 / 10)) "theorem finite_iff" |>.named "head"] ++
       claimPieces.zipIdx.map (fun ((_, _, _, line, _), i) =>
         codeAt (besideWords i) line |>.named s!"cell{i}") ++
-      claimPieces.zipIdx.map (fun ((_, _, _, line, _), i) =>
-        codeAt (besideWords i) line |>.named s!"lean{i}") ++
+      claimPieces.zipIdx.map (fun ((_, _, _, line, x, y), i) =>
+        codeAt (spot x y) line |>.named s!"lean{i}") ++
       (List.range 5).map (fun i => leader i |>.named s!"leader{i}") ++
       chapterBoxes.map (fun (c, x, w, word) => chapterBox c x w word |>.named s!"box{c}") ++
       [ scope (leaves.map fun i =>
@@ -330,15 +325,15 @@ def sentenceToProof : Scene Num := withPoster (name := "check")
             (List.range 5).map (fun i => seq [create s!"leader{i}" |>.during (1 / 2),
               together (fadeIn s!"cell{i}" :: if i == 4 then [fadeIn "cell5"] else [])]) ++
             fadeIn "head" :: [0, 2, 1, 3, 4, 5].map fun i =>
-              seq [appear s!"lean{i}", slide s!"lean{i}" (toStatement i) |>.during (3 / 5)]),
+              allIn (3 / 5) [flash s!"cell{i}" (.named goodRole), fadeIn s!"lean{i}"]),
         beat "halves" "It has two halves: finite below the critical radius, infinite from there on."
           ([ allIn showTime ((List.range 6).flatMap (fun i =>
               [fadeOut s!"word{i}", fadeOut s!"cell{i}"]) ++
                 (List.range 5).map fun i => fadeOut s!"leader{i}"),
              allIn moveTime (statementParts.map fun n => slide n toTop) ] ++ grow [1] ++
             grow [2, 3]),
-        beat "infinite" "The infinite half: three words slide the three pieces of a chord, for \
-            ever. You have seen this in Chapter 2."
+        beat "infinite" "The infinite half: three sequences of moves slide the three pieces of a \
+            chord, for ever. You have seen this in Chapter 2."
           (fadeIn "box2" :: grow [4, 5, 6]),
         beat "centers" "The finite half: a place is a center and a turn, and the centers stay in \
             the window."

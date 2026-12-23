@@ -138,9 +138,16 @@ def isInBox (chapter : Nat) (p : Pt) : Bool :=
 #guard Proof.nodes.zipIdx.all fun (n, i) => i < 4 || isInBox n.chapter (nodeAt i)
 -- Altered: the dead end of the number 10 in the box of the walls.
 #guard !isInBox 4 (nodeAt 10)
--- No line goes up.
-#guard Proof.edges.all fun (i, j) => (nodeAt i).2 == (nodeAt j).2 || klt (nodeAt j).2 (nodeAt i).2
-  || (i, j) == (7, 11)
+
+/-- Whether each line leads from a statement to one that is lower by at least two fifths of a unit.
+-/
+def leadsDown (at' : Nat → Pt) : Bool :=
+  Proof.edges.all fun (i, j) => klt ((at' j).2 + num (39 / 100)) (at' i).2
+
+#guard leadsDown nodeAt
+-- Altered: a level line, and a line that goes up.
+#guard !leadsDown fun i => if i = 9 then ((nodeAt 9).1, (nodeAt 8).2) else nodeAt i
+#guard !leadsDown fun i => if i = 11 then vadd (nodeAt 11) (spot 0 (1 / 2)) else nodeAt i
 
 /-- Whether a line of the list comes nearer than a fifth of a unit to a mark that it does not join.
 -/

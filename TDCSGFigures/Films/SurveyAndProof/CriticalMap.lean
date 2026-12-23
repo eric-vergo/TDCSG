@@ -245,7 +245,8 @@ def marks : List (Elem Num) :=
   [9, 11].map (fun (n : Nat) => tag (vadd (mapPoint n (computedRadius n)) (spot 0 (2 / 5)))
     (if n == 9 then "$\\approx 1.408$" else "$\\approx 1.291$") .south |>.named s!"about{n}") ++
   [ scope [ tag (spot (orderAt 6) (4 / 5)) "always", tag (spot (orderAt 6) (3 / 10)) "finite" ]
-      |>.named "six" ]
+      |>.named "six",
+    tag (spot (orderAt 6) (3 / 10)) "none" |>.named "none" ]
 
 /-- **The map of critical radii.** -/
 def criticalMap : Scene Num := withPoster (name := "curve")
@@ -274,8 +275,8 @@ def criticalMap : Scene Num := withPoster (name := "curve")
       glassStage
     derived := [tracking oneOrder, decimal "number" "r" (spot (31 / 5) (4 / 5)) 2 "$r = " "$"]
     play :=
-      [ beat "radius" "One upright line for each order. For fifths, the group is finite below the \
-            critical radius, and infinite from there on."
+      [ beat "radius" "One upright line for each order. For order 5, turns by fifths, the group \
+            is finite below the critical radius, and infinite from there on."
           [ allIn showTime [set "one" 1, fadeIn "number"],
             together [set "r" (2148961 / 1000000) |>.during (12 / 5),
               seq [wait 1, fadeIn "finiteWord"]],
@@ -288,26 +289,27 @@ def criticalMap : Scene Num := withPoster (name := "curve")
               fadeIn "drop5"], fadeIn "formula5" ] ++
             [8, 10, 12].map (fun n => seq [create (dropOf n) |>.during (1 / 2),
               together [fadeIn (markOf n), fadeIn s!"formula{n}"]]) ++ [fadeIn "six"]),
-        beat "seven" "For sevenths it lies between 1.621 and 1.62358. The exact value is not known."
+        beat "seven" "For order 7 the critical radius lies between 1.621 and 1.62358. The exact value \
+            is not known."
           [ fadeOut "formula8", create "drop7" |>.during (1 / 2), fadeIn "mark7", fadeIn "glass",
             together [create "under", fadeIn "underWord"], fadeIn "underTick",
             together [create "over", fadeIn "overWord"], fadeIn "overTick",
             together [fadeIn "gap", fadeIn "gapWord"] ],
-        beat "nine" "For ninths and elevenths there are only computed values: open rings, no proof."
+        beat "nine" "For the orders 9 and 11 there are only computed values: open rings, no proof."
           ([ allIn showTime (fadeIn "formula8" :: glassParts.map fadeOut) ] ++
             [9, 11].map fun n => seq [create (dropOf n) |>.during (1 / 2),
               together [fadeIn (markOf n), fadeIn s!"about{n}"]]),
-        beat "curve" "No critical radius lies below this curve."
+        beat "curve" "Proved: no critical radius lies below this curve."
           [ allIn showTime (fadeOut "six" :: [5, 7, 8, 9, 10, 11, 12].map fun n =>
-              fadeOut (dropOf n)),
+              fadeOut (dropOf n)), fadeIn "none",
             create "nearCurve" |>.during 2, fadeIn "curveWord",
             together [fadeIn "below", fadeIn "belowWord"] ],
-        beat "large" "Now the orders up to 60, again computed. The points come down to the curve, \
-            and both go down to 1."
+        beat "large" "Now the orders up to 60. The new points are computed, not proved. All points \
+            come down to the curve, and both go down to 1."
           [ allIn showTime ([5, 8, 10, 12].map (fun n => fadeOut s!"formula{n}") ++
               [9, 11].map (fun n => fadeOut s!"about{n}") ++
               (List.range 8).map (fun i => fadeOut s!"order{i + 5}") ++
-              [fadeOut "curveWord", fadeOut "belowWord"]),
+              [fadeOut "curveWord", fadeOut "belowWord", fadeOut "none"]),
             allIn (12 / 5) (squeezed.map fun n => applyMatrix n (num squeeze) 0 0 1),
             together [fadeIn "wideOrders", fadeIn "computedWord"] ],
         beat "band" "From order 25 on this much is proved: the critical radius lies in the band. \

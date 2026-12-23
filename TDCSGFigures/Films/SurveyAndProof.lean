@@ -20,14 +20,16 @@ def films : List Film := [
     caption := "The order $n$ of the turns goes to the right, and the radius $r$ upward from \
       $r = 1$, where the two disks touch. A filled point is an exact value and the flat bar an \
       interval between two bounds, both proved in Lean. An open ring is a value found by \
-      computation, from arXiv:2302.12950, with no proof. Only whole orders have a meaning: \
-      between them the curves lead the eye. Both curves are proved bounds, the lower one for \
+      computation, from arXiv:2302.12950, with no proof. Order 6 has no critical radius: that \
+      group is finite for every $r$. Only whole orders have a meaning: between them the curves \
+      lead the eye. Both curves are proved bounds, the lower one for \
       every order that has a critical radius, the upper one from order 25 on." },
   { name := "sentence-to-proof", scene := sentenceToProof
     caption := "Each ring or box in the tree is a theorem of the Lean proof, and a line down \
       leads to a theorem that it uses. Only some of the theorems are drawn. The small pictures \
       are those of the chapters. Which words go with which symbols, the places of the marks and \
       the lines down to Mathlib are an illustration. The last picture is the source of the claim, \
-      without its opening lines, its comments and the word that marks the missing proof." } ]
+      without its opening lines, its comments and the word that marks the missing proof, and with \
+      other line breaks." } ]
 
 end TDCSGFigures.Films.SurveyAndProof
