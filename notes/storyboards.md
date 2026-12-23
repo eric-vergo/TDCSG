@@ -402,35 +402,54 @@ show the dead end. The storyboard uses the inset; film 4.6 uses `r = 1.8`.
 
 **Claim.** Every counter meets walls again and again, above and below, for every point.
 **Text before it.** "One wall stops one counter in one direction, for one point. The proof needs walls above and below, for all five counters, wherever the point is."
-**Cast.** A circle of circumference `L` (a comb is one point on it); an arc at the top for "misses the strip"; the row of floors. `r = 1.8`, `x = 0.87`, counter 0.
+**Cast.** The horizontal line through the center of the window, with the points where a comb crosses it; the circle on which it is
+rolled up (circumference `L`, drawn larger); a green arc at the top, "outside the strip"; the floors as a tower of shelves beside the circle, as in film 4.5. `r = 1.8`, `x = 0.87`, counter 0.
 
-| # | Moves | Caption |
-|---|---|---|
-| 1 | A comb rolls up onto a circle: all its lines become one point. | "Roll the comb up. All its lines become one point on a circle." |
-| 2 | The strip rolls up with it and covers all but a short green arc of length `2η`. | "The strip covers the whole circle except this arc." |
-| 3 | Floors `-13` to `9`: the point turns by 0.618 of the circle each time and leaves a mark. Marks at `-10`, `-2`, `3` fall in the arc and light up on the row of floors. | "Each floor turns the point by the same amount. When it lands in the arc, the floor is a wall." |
-| 4 | More floors, faster; marks fill the circle evenly. | "The amount is irrational, so the point comes back to the arc again and again." |
-| 5 | The starting position is turned; the same row of floors shows walls at new places, never far apart. | "Start anywhere: the wait for the next wall has the same upper bound." |
+| # | Name | Moves | Camera | Caption |
+|---|---|---|---|---|
+| 1 | `points` | The window with its strip. The lines of floor 0, the horizontal line, the crossing points. | about the window | "The lines of one floor cross the middle of the window. The crossing points are 1.118 apart." |
+| 2 | `roll` | Window and lines fade. The horizontal line bends until it goes around once for each spacing: five points, then one. | | "Roll this line up on a circle that is 1.118 around. All its points become one point." |
+| 3 | `arc` | The green arc of length `2η` is drawn. | | "The strip is rolled up too. It covers the whole circle except this arc." |
+| 4 | `up` | The tower comes. A hand turns the point from floor 0 to 1, 2 and 3, and a second mark climbs the tower. Floor 3 becomes a wall. | moves to circle and tower | "One floor up, the point moves on by 0.618 of the circle. On floor 3 it lands in the arc: floor 3 is a wall." |
+| 5 | `floors` | On to floor 13, back to 0, down to −13. Each floor leaves a mark. The still. | | "Thirteen floors up and thirteen down. The walls are the floors −10, −2, 3 and 11." |
+| 6 | `many` | The tower is lowered to the floors −60 to 60. The marks of the others come by threes in each direction, their walls with them; a number counts to 121. | | "The part 0.618… is irrational. The point is never twice in one place, and it comes back to the arc again and again." |
+| 7 | `start` | All marks turn together, to `x = 0.5` and then to `x = 0`. The tower gets the walls of the new start. A bracket marks a gap of 8 floors each time. | | "Start anywhere, and other floors are walls. But here, among any 8 floors in a row, one is a wall." |
+
+**Changed from the first storyboard, with the reason.** The floors are a tower beside the circle and not a row, so that up is up as in film 4.5. The film
+starts at floor 0 and reaches the wall 3 after three slow turns; from −13 upward the first wall came late. The range is −13 to 13 as in film 4.7, which adds the wall 11.
+The marks of the floors beyond ±13 are short lines, because 121 disks hide the arc. Step 7 gives the bound 8 for this radius; the statement for every radius stays in the text.
 
 **Statement 4.6 (walls recur).** *Let `0 ≤ r < √(3+φ)`. There is a number `K` such that for every point, every counter and every floor `z`, one of the floors `z - K, …, z + K` is a wall.* [Lean: `exists_isGoodLevel`]
 **Plain reason.** "Finitely many marks already come within `η` of every place on the circle. Take that many floors."
-**Exact.** Walls among the drawn floors (`levelPhases_spec`). **Illustration.** Step 1's rolling up (`morph`); positions on the circle are floating point.
+**Exact.** Walls among the drawn floors (`roll_spec`, `start_walls`, and the tests of the film for −13 to 13 and −60 to 60). Places on the circle are drawn within `10⁻⁶`.
+**Illustration.** The shapes of the line in step 2; at each of them the lengths along the line are true up to one common factor.
+**The bound 8 of step 7** [paper]. Five floors turn the point by `δ = 5(φ - 1) - 3 ≈ 0.090` and eight floors by `-δ'`, `δ' = 5 - 8(φ - 1) ≈ 0.056`. The arc, `0.154` of the
+circle, is longer than `δ + δ' = 0.146`. So from each of its points one of the two turns stays in the arc: after a wall there is another at most 8 floors higher. The test
+`eightDo` checks the inequality exactly. It fails at `r = 1.9`.
 **Fraction of walls** (a remark, not needed): `2η/L`, about one floor in 6.5 at `r = 1.8` and one in 110 at `r = 2.13`. [paper: equidistribution of an irrational rotation, known]
 
 ### 4.7 Film: "No walls left"
 
 **Claim.** The walls disappear exactly at the critical radius.
-**Cast.** Counter 2 at `x = 0.93`; the row of floors `-13, …, 13`; above it the circle with the green arc.
+**Cast.** Counter 2 at `x = 0.93`; the circle of film 4.6 with the marks of the floors −13 to 13, which never move; the tower; the radius as a running number; a round
+inset inside the circle, which enlarges its top.
 
-| # | Moves | Caption |
-|---|---|---|
-| 1 | `r = 1.8`: walls at `-9, -1, 7, 12`. | "Four walls among these floors." |
-| 2 | `r = 1.9`: `-1, 7, 12`. `r = 1.95`: `-1, 12`. `r = 2`: `-1`. The arc shrinks each time. | "Larger disks, a shorter arc, fewer walls." |
-| 3 | `r = 2.13`: only `-1`. The arc is a sliver. | "The wall that stopped our walk is the last one here." |
-| 4 | `r = 2.141`: none among these floors. The row zooms out to show that walls are still there, farther away. | "Now the nearest walls are farther off. There are still infinitely many." |
-| 5 | `r = R`: the arc closes to a point. | "At the critical radius the strip is as wide as the spacing. No floor is a wall." |
+| # | Name | Moves | Caption |
+|---|---|---|---|
+| 1 | `four` | `r = 1.8`: the walls −9, −1, 7, 12 come, on the circle and in the tower. | "The third counter of our walk, in small disks. Four of these floors are walls." |
+| 2 | `fewer` | The radius grows and rests at 1.9 (walls −1, 7, 12), 1.95 (−1, 12) and 2 (−1). | "Larger disks leave a shorter arc, and fewer walls." |
+| 3 | `last` | `r = 2.13`. The inset opens, 12 times. The still. | "Now the arc is a sliver. One of these walls is left: floor −1, which stopped our walk." |
+| 4 | `none` | The inset goes to 40 times, and `r` to 2.141: the end of the arc passes the mark of floor −1. | "The disks grow a little more, and floor −1 is a wall no longer." |
+| 5 | `far` | The tower is lowered to the floors −240 to 240. | "The nearest walls are now the floors −234 and 143. Below the critical radius there are always more." |
+| 6 | `closed` | `r → R`: the arc closes to a point in the inset, and the two walls fade. | "At the critical radius the arc closes to a point. No floor is a wall." |
+| 7 | `flat` | The circle is unrolled to the line in the window. The lines slide by one and a half spacings and rest with one in the middle. | "Unroll the circle: the strip is exactly as wide as the spacing. However the lines slide, one of them is in the strip." |
 
-**Exact** [data: `short_levels_of_radius`] for steps 1 to 4. In step 4, positions of the farther walls are to be computed when the film is built. Step 5: with `η = 0` a wall would need every line of its comb to be farther than `L/2` from the window's center, but lines spaced `L` apart always leave one within `L/2` [paper, one line].
+**Changed from the first storyboard, with the reason.** The inset is new: at `r = 2.13` the arc is five points long and lies under the mark of floor −1. Losing the
+last wall and finding the far ones are two steps, so that each rests. Step 7 is new: it shows the one-line reason, which the closed arc alone does not.
+
+**Exact** [data: `rowWalls_eq`, `farWalls`] for steps 1 to 5; that −234 and 143 are the only walls of the lowered tower is a test of the film. Steps 6 and 7 are drawn at a radius less than `10⁻⁹` below the critical one.
+Always more walls [Lean: `exists_isGoodLevel`]. No wall at the critical radius [Lean: `TDCSGExamples.not_isGoodLevel`; paper, one line]: with `η = 0` a wall would need every line of its comb to be farther than `L/2` from the
+window's center, but lines spaced `L` apart always leave one within `L/2`. The unrolling is an illustration.
 
 **Closing text.** "Below the critical radius, then, every counter has walls above and below. The next chapter uses them to close a box around the walk. At the critical radius this argument has nothing to hold on to, and Chapter 2 shows that it could not: there the point 0 does have infinitely many places."
 
