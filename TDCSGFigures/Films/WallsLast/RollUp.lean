@@ -130,7 +130,7 @@ def blackDisks (ps : List Pt) (d : Rat) : Elem Num :=
 /-- The points of a comb on the line: those that are `s + k` spacings from the center, for `k` in
 `ks`. -/
 def tapePoints (b s : Rat) (ks : List Int) : Elem Num :=
-  blackDisks (ks.map fun (k : Int) => rolledPoint b (s + k)) 9
+  blackDisks (ks.map fun (k : Int) => rolledPoint b (s + k)) 12
 
 /-! ### The circle -/
 
@@ -166,7 +166,7 @@ def freeArc (a : Rat) (w : Rat := 7) : Elem Num :=
   rolledPart 1 (1 / 2 - a) (1 / 2 + a) 4 |>.stroke (ink goodRole) |>.width w
 
 /-- The mark of a floor on the circle, of the size `d`. -/
-def floorMark (s : Rat) (d : Rat := 6) : Elem Num := blackDisks [onCircle s] d
+def floorMark (s : Rat) (d : Rat := 8) : Elem Num := blackDisks [onCircle s] d
 
 /-- The marks of floors on the circle where many marks are: short lines across the circle, as one
 path. -/
@@ -181,7 +181,7 @@ def signed (m : Int) : String := toString m |>.replace "-" "$-$"
 /-- The mark of a wall on the circle, with a ring around it and the number of the floor outside. The
 number stands `aside` of the circumference farther on than the mark. -/
 def wallMark (s : Rat) (m : Int) (aside : Rat := 0) : List (Elem Num) :=
-  [ floorMark s 10, floorMark s 6,
+  [ floorMark s 13, floorMark s,
     tag (onCircle (s + aside) (ringRadius + 23 / 100)) (signed m) .center (ink goodRole) ]
 
 /-! ### The tower -/
