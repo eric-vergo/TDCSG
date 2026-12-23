@@ -219,9 +219,8 @@ def piece (x : Exchange) (i : Nat) (h : Rat := 7 / 100) : List (Elem Num8) :=
       |>.stroke (pieceInk i) |>.width (7 / 2),
     shortLines [o.bar (q + o.moved) h, o.bar (q' + o.moved) h] (pieceInk i) ]
 
-/-- All pieces on the loop with their numbers. -/
-def pieces (x : Exchange) (h : Rat := 7 / 100) : List (Elem Num8) :=
-  (List.range x.count).flatMap fun i => o.piece x i h ++ [o.number x i]
+/-- All pieces on the loop. -/
+def pieces (x : Exchange) : List (Elem Num8) := (List.range x.count).flatMap (o.piece x ·)
 
 /-- The place where the ends of the chord meet: a short line inside the circle. -/
 def seam : Elem Num8 :=
@@ -312,6 +311,25 @@ turn for the pieces 1 and 2, and back by the rest of the circle for the others. 
 def turnedLoop (o : Loop) (x : Exchange) (i : Nat) : Loop :=
   { o with moved := if i < 2 then x.turn else x.turn - 1 }
 
+/-- The numbers of the pieces on the loop, before the turn or after it. They are no part of what
+turns: a number stays upright, so that it would go along an arc of its own, which the writer of the
+page follows by hundreds of drawings. -/
+def Loop.numbers (o : Loop) (x : Exchange) (after : Bool) : Elem Num8 :=
+  scope ((List.range x.count).map fun i => (if after then turnedLoop o x i else o).number x i)
+
+/-- Each circle `n` turns by one turn of `x` about `c` in `d` seconds. Its numbers `nNumbers` go
+before, and come back as `nTurned` where the pieces are then. -/
+def turnCircles (ns : List (String × Exchange × (Rat × Rat))) (d : Rat) : Clip Num8 :=
+  seq [ allIn (3 / 10) (ns.map fun (n, _) => fadeOut s!"{n}Numbers"),
+    allIn d (ns.map fun (n, x, c) => turnAbout n (at_ c.1 c.2) (-x.turn)),
+    allIn (3 / 10) (ns.map fun (n, _) => fadeIn s!"{n}Turned") ]
+
+/-- The point that jumps around a circle, in the look of `point`, but as disks of the picture, which
+turn with it. -/
+def jumper (p : Pt8) : Elem Num8 :=
+  scope [ region (disk (.pt p) (n8 (17 / 2 / pointsToUnit))) (ink focusRole) (3 / 10) |>.noStroke,
+    disk (.pt p) (n8 (9 / 2 / pointsToUnit)) |>.paint (.flat .ink true) |>.stroke .page |>.width 1 ]
+
 /-! ### The film -/
 
 /-- The frame of the film. -/
@@ -371,6 +389,8 @@ def markGroups : List (List Nat) :=
 def threeStage : List (Elem Num8) :=
   [ scope [fifths.panel small5, fifths.numbers small5 (at_ (3 / 50) (-1 / 5))] |>.named "five",
     scope (loop5.pieces fifths) |>.named "fiveLoop",
+    loop5.numbers fifths false |>.named "fiveLoopNumbers",
+    loop5.numbers fifths true |>.named "fiveLoopTurned",
     loop5.seam |>.named "fiveSeam",
     tag (at_ (-121 / 100) (8 / 5)) "fifths" |>.named "fiveName",
     tag (at_ (-121 / 100) (-8 / 5)) "$r \\approx 2.149$" .center (ink quietRole) |>.named "fiveWord" ] ++
@@ -388,6 +408,8 @@ def threeStage : List (Elem Num8) :=
       [(rolling 0 1 0).number eighths i, (turnedLoop (rolling 1 1 0) eighths i).number eighths i])
       |>.named "chordNumbers",
     scope ((rolling 0 1 1).pieces eighths) |>.named "old",
+    (rolling 0 1 1).numbers eighths false |>.named "oldNumbers",
+    (rolling 0 1 1).numbers eighths true |>.named "oldTurned",
     scope ((List.range 5).flatMap fun i =>
       let o := turnedLoop (rolling 1 1 1) eighths i
       o.piece eighths i ++ [o.number eighths i]) |>.named "new",
@@ -408,10 +430,11 @@ def threeStage : List (Elem Num8) :=
       scope (panelWords k false) |>.named s!"highWords{k}",
       disk (.pt c) (n8 o.radius) |>.stroke .faint |>.named s!"circle{k}",
       scope (o.pieces x) |>.named s!"loop{k}",
+      o.numbers x false |>.named s!"loop{k}Numbers", o.numbers x true |>.named s!"loop{k}Turned",
       o.seam |>.named s!"seam{k}",
       scope [tag (vadd c (at_ 0 (3 / 100))) w .south,
         tag (vadd c (at_ 0 (-3 / 100))) v .north (ink quietRole)] |>.named s!"value{k}" ] ++
-    [ point (o.at8 (x.marks.getD 0 0)) |>.named s!"jumper{k}" ])
+    [ jumper (o.at8 (x.marks.getD 0 0)) |>.named s!"jumper{k}" ])
 
 /-- The two chords of order 8, on their way to the circles, and the first `marks` groups of marks.
 Nothing is made while they are not shown, so that the writer of the page has less to draw. -/
@@ -442,9 +465,9 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
     play :=
       [ beat "fifths" "For fifths, we cut a chord into three pieces, and they moved like a circle \
             that turns."
-          [ turnAbout "fiveLoop" (at_ (211 / 100) 0) (-fifths.turn) |>.during 2 ],
+          [ turnCircles [("fiveLoop", fifths, 211 / 100, 0)] 2 ],
         beat "three" "Eighths, tenths and twelfths have such a chord too, each at its own radius."
-          ([ allIn showTime (["five", "fiveLoop", "fiveSeam", "fiveName", "fiveWord"].map fadeOut) ] ++
+          ([ allIn showTime (["five", "fiveLoop", "fiveLoopTurned", "fiveSeam", "fiveName", "fiveWord"].map fadeOut) ] ++
             (List.range 3).map fun k =>
               allIn showTime [fadeIn s!"low{k}", fadeIn s!"lowWords{k}"]),
         beat "cut" "Take eighths. We cut the chord into five pieces."
@@ -472,25 +495,26 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
               [s!"still{i}", s!"move{i}", s!"landed{i}"]).map fadeOut),
             allIn moveTime [set "up" 1], fadeIn "chordNumbers" |>.during (3 / 10), wait (3 / 5),
             fadeOut "chordNumbers" |>.during (3 / 10), allIn (5 / 2) [set "roll" 1],
-            allIn (2 / 5) (["old", "new", "seams", "before", "after"].map fadeIn),
+            allIn (2 / 5) (["old", "oldNumbers", "new", "seams", "before", "after"].map fadeIn),
             allIn (1 / 5) [set "loops" 0] ],
         beat "turn" "The five words together are one turn, by $2 - \\sqrt2$ of the circle."
           [ allIn (3 / 10) [fadeIn "turnWord", fadeIn "turnValue"],
-            fadeOut "before", turnAbout "old" (at_ (-8 / 5) 0) (-eighths.turn) |>.during (5 / 2), fadeIn "turned" ],
+            fadeOut "before", turnCircles [("old", eighths, -8 / 5, 0)] (5 / 2), fadeIn "turned" ],
         beat "all" "Tenths take three words and twelfths four. Each time the chord, rolled up, makes \
             one turn."
-          [ allIn showTime ((["old", "new", "seams", "turnWord", "turnValue", "turned", "after"]).map fadeOut),
+          [ allIn showTime (["old", "oldTurned", "new", "seams", "turnWord", "turnValue", "turned",
+              "after"].map fadeOut),
             allIn showTime ((List.range 3).flatMap fun k =>
-              [s!"high{k}", s!"highWords{k}", s!"loop{k}", s!"seam{k}"].map fadeIn),
+              [s!"high{k}", s!"highWords{k}", s!"loop{k}", s!"loop{k}Numbers",
+                s!"seam{k}"].map fadeIn),
             wait 1,
-            allIn (5 / 2) ((List.range 3).flatMap fun k =>
-              [ turnAbout s!"loop{k}" (at_ (columns.getD k 0) (-5 / 4))
-                  (-(three.getD k eighths).turn) ]),
+            turnCircles ((List.range 3).map fun k =>
+              (s!"loop{k}", three.getD k eighths, columns.getD k 0, -5 / 4)) (5 / 2),
             allIn showTime ((List.range 3).map fun k => fadeIn s!"value{k}") ],
         beat "marks" "Each of these parts is irrational. A point that jumps on and on never meets one \
             of its marks again."
           ([ allIn showTime (set "marks" 1 :: (List.range 3).flatMap fun k =>
-              [fadeOut s!"loop{k}", fadeOut s!"seam{k}", fadeIn s!"circle{k}", fadeIn s!"jumper{k}"]) ] ++
+              [fadeOut s!"loop{k}", fadeOut s!"loop{k}Turned", fadeOut s!"seam{k}", fadeIn s!"circle{k}", fadeIn s!"jumper{k}"]) ] ++
             (List.range 6).map (fun (j : Nat) =>
               seq [allIn (7 / 10) ((List.range 3).map fun k =>
                   turnAbout s!"jumper{k}" (at_ (columns.getD k 0) (-5 / 4))
