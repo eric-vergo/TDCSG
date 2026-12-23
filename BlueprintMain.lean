@@ -98,6 +98,14 @@ partial def settleLayout (dir : System.FilePath) : IO Nat := do
         n := n + 1
   return n
 
+/-- `settleLayout` as a step of the generator, which runs before the generator records the digests of
+the pages that show the kernels' answers (`scripts/publication.py` compares them). -/
+def settlePages : Informal.PreviewManifest.BlueprintExtraStep := fun prepared => do
+  let n ← settleLayout (prepared.config.toConfig.destination / "html-multi")
+  if n == 0 then
+    throw <| IO.userError "no page has the layout selector of Verso Blueprint's stylesheet \
+      (`layoutQuery`): the pages would play their films slowly, or `settleLayout` is not needed"
+
 /-- Generate the site: the figures of `TDCSGFigures` through PILean (`PILeanVerso.withFigures`,
 with links to Lean declarations into the site itself and source links to the repository), and the
 checked blueprint, each figure with its source line folded (`TDCSGBlueprint.FigureSource`); then
@@ -122,15 +130,13 @@ def main (args : List String) : IO UInt32 := do
     fun doc args =>
       Informal.PreviewManifest.blueprintMainWithPreviewData doc args
         (extensionImpls := TDCSGBlueprint.FigureSource.withFoldedSources extension_impls%)
+        (extraSteps := [settlePages])
         (config := { extraFilesHtml := files, extraCss := {⟨css⟩}, extraJs := {⟨js⟩} })
         (sideBySide := true)
         (sidebar? := some
           { links := #[{ label := "Source", href := "https://github.com/eric-vergo/TDCSG" }] })
   if code == 0 then
     let pages := PILeanVerso.outputDir args / "html-multi"
-    if (← settleLayout pages) == 0 then
-      throw <| IO.userError "no page has the layout selector of Verso Blueprint's stylesheet \
-        (`layoutQuery`): the pages would play their films slowly, or `settleLayout` is not needed"
     for (what, dir, moved) in
         [("figure", pages / "Figures", movedFigures), ("chapter", pages, movedChapters)] do
       for (old, new) in moved do
