@@ -15,8 +15,8 @@ lines of a comb cross it, one spacing `L` apart, and the strip. It is rolled up 
 circumference `L` (`rolled`): the point at the distance `s L` from the center goes to the
 angle `b s` of a full turn on a circle, and `b` runs from `0`, the straight line, to `1`, where all
 points of a comb are one point. The length along the line is kept, up to one factor for the whole
-picture, which grows with `b`. The center of the window is then at the bottom of the circle, and the part
-that the strip does not cover is at the top.
+picture, which grows with `b`. The center of the window is then at the bottom of the circle, and
+the part that the strip does not cover is at the top.
 
 **The tower.** The floors `-13, …, 13` are shelves one above the other, as in the film "The walk
 meets a wall". A linear map lowers the tower when more floors are to be seen.
@@ -107,8 +107,8 @@ def shown (o : Rat) (es : Unit → List (Elem Num)) : Elem Num :=
 /-- How far the line is drawn to each side, in spacings. -/
 def tapeEnd : Rat := 5 / 2
 
-/-- The part of the line that is drawn: once it goes around the circle, only one time around. What is
-wound on top of that lies on the same circle. -/
+/-- The part of the line that is drawn: once it goes around the circle, only one time around. What
+is wound on top of that lies on the same circle. -/
 def tape (b : Rat) : Elem Num :=
   let e := if b * tapeEnd * 2 ≤ 1 then tapeEnd else 1 / (2 * b)
   rolledPart b (-e) e 16 |>.width (8 / 5)
@@ -120,8 +120,8 @@ def tapeStrip (b half : Rat) : Elem Num :=
 /-- The length of a point of the page in the picture. The view of the films keeps its height. -/
 def pagePoint : Rat := 46 / 10 / filmWidth
 
-/-- Black disks of `d` points about the points `ps`, with a rim in the color of the page, as one path.
-The writer follows each shape by itself, and an outline is cheaper for it than a marker. -/
+/-- Black disks of `d` points about the points `ps`, with a rim in the color of the page, as one
+path. The writer follows each shape by itself, and an outline is cheaper for it than a marker. -/
 def blackDisks (ps : List Pt) (d : Rat) : Elem Num :=
   let r := num (d / 2 * pagePoint)
   draw (.segs (ps.map fun p => .circle (.pt p) (.pt (p.1 + r, p.2))))
@@ -206,7 +206,8 @@ def shelfLine (reach : Rat) (m : Int) : Elem Num :=
 /-- The horizontal lines of the floors `ms`, as one path. -/
 def shelfLines (reach : Rat) (ms : List Int) : Elem Num :=
   draw (.segs (ms.flatMap fun (m : Int) =>
-    [.move (.pt (spot towerLeft (shelfAt reach m))), .line (.pt (spot towerRight (shelfAt reach m)))]))
+    [.move (.pt (spot towerLeft (shelfAt reach m))),
+      .line (.pt (spot towerRight (shelfAt reach m)))]))
 
 /-- The floors `ms` as walls, as one path. -/
 def wallBars (reach : Rat) (ms : List Int) : Elem Num :=
