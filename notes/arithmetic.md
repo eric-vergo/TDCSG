@@ -195,8 +195,10 @@ disk test done in floating point in the identity embedding. Representative rows 
 [computed] These fits use the paper's table values only, not orbit computations.
 - f(n) = n²(r_c − 1) runs from 38.96 at n = 40 to 39.39 at n = 100. A smooth fit A + B/n + C/n² on
   n ≥ 40 gives A = 39.52, against 4π² = 39.478.
-- **[conjecture] r_c(n) = 1 + (2π/n)² + o(n⁻²).** The rotation angle squared sets the width of the
-  overlap lens. This is purely archimedean.
+- **[proved] r_c(n) = 1 + (2π/n)² + o(n⁻²).** This follows from the Lean bounds
+  g(n) ≤ r_c(n) ≤ g(n) + 272|1 − ζ_n|⁴ ([lower](../TDCSG/CriticalRadius/LensBranch.lean),
+  [upper](../TDCSG/CriticalRadius/UniformUpperBound.lean), the latter for n ≥ 25). The rotation angle
+  squared sets the width of the overlap lens. This is purely archimedean.
 - The residuals (rms 0.012 against a table noise of about 0.002) are larger than noise for n ≲ 60.
   But φ(n)/n, parity and 3 | n or 4 | n together explain only about 10% of them.
 - Qualitatively, primes are local minima of f (n = 37, 41, 43, 53, 59, 61, 67), and n with small

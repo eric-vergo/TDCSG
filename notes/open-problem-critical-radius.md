@@ -356,7 +356,7 @@ where $w$ is a critical vector. So at every level $k\ge1$ the cut offsets of non
 - An exact engine (`tdcsg-orbit`, written in Lean): orbits, threshold sweeps, cut-set certificates with an independent checker, and relative (window-clipped) certificates.
 
 Repository notes by topic (paths relative to the repository root):
-- Results and status of every claim: `README.md`; programme and conventions: `notes/overview.md`.
+- Results and status of every claim: `notes/results.md`; programme and conventions: `notes/overview.md`.
 - Infinitude and initial finiteness: `notes/proofs/critical-radius-n5.md`, `-n8.md`, `-n10.md`, `-n12.md`; certificates: `notes/certificates.md`; relative certificates, intervals of validity, Theorem H: `notes/relative-certificates.md`.
 - $n=5$ below $\sqrt{3+\varphi}$: the proof `notes/proofs/sharp-lower-bound-n5-pentagrid.md`.
 - Reductions: `notes/proofs/sharp-lower-bound-n5.md` (non-norm radii, lattice window criterion, lune lemma), `sharp-lower-bound-n8.md` (nested windows, Conjecture S), `sharp-lower-bound-combined.md` (relative certificates, (R-bulk)/(R-core)), `sharp-lower-bound-limit-system.md` (tight-point reduction, period two for $n=5$), `sharp-lower-bound-n12.md` ($n=12$ reduction, refutation of exact period one, monotone growth).
