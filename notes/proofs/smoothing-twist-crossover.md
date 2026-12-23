@@ -595,15 +595,15 @@ Run the following from the repository root.
 
 ~~~sh
 lake build TDCSG.Smoothing.TwistCrossoverCheck
-lake env lean --run scripts/TwistCrossover.lean
-lake env lean --run scripts/RandomExtremes.lean --check
+lake env lean --run scripts/smoothing/TwistCrossover.lean
+lake env lean --run scripts/smoothing/RandomExtremes.lean --check
 ~~~
 
 For the last command one can also use the [native flags](smoothing-random-extremes.md#finite-test-and-plate-16)
 given under the plate. The native replay with
 separate sine and cosine calls reproduced the stored plate, including
 the survival counts at one plate integral of $99,105,97$ and $99,89,99$
-out of 256. The [new script](../../scripts/TwistCrossover.lean)
+out of 256. The [new script](../../scripts/smoothing/TwistCrossover.lean)
 uses (1) and (2) independently of the angular bisection in plate 16.
 For a logistic profile of bare turn $c$, rate $\gamma$, radius $R_0$
 and weight $p_i$, set $z=\gamma V\,\mathrm{fraction}/(p_i c)$.

@@ -112,7 +112,7 @@ $$
  2F-2\le H\le 2\sqrt{F^2-1}.
 $$
 
-The [public checks](../../scripts/FiniteWindow.lean) verify the sevenfold
+The [public checks](../../scripts/critical-radius/FiniteWindow.lean) verify the sevenfold
 index $153748$ and the open bound $153762$, show $H>2$ at five, test
 $(3,5)$ and exclude $(2,6)$. A collision at zero left radius illustrates
 why frame and site counts differ. The 28 named results and six probes

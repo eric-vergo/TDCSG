@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-[Lean entry point](../../TDCSG/Physics/HingeFrames.lean) · [Replay](../../scripts/HingeFrames.lean)
+[Lean entry point](../../TDCSG/Physics/HingeFrames.lean) · [Replay](../../scripts/physics/HingeFrames.lean)
 
 On a strict hinge with `n` registered sites, two actual signed disk words
 with the same site permutation differ by a unique input sign mask on
@@ -65,7 +65,7 @@ The map $z\mapsto (1+\overline{z})/2$ takes these six sites to the
 adjacent squares of the smooth model with the same zero-based labels.
 It takes the two clockwise quarter turns to the positive turns there.
 Conjugating the half-angle phase matches the two sign conventions.
-The [full-fibre comparison](../../scripts/FramesCostReview.lean)
+The [full-fibre comparison](../../scripts/reviews/FramesCostReview.lean)
 proves that the two models realize the same set of actions in these
 coordinates. In affine frames each smooth phase $s$ corresponds to the
 diagonal matrix with entries $\overline s,s$. The classification into
@@ -87,7 +87,7 @@ squared to the identity, the exponents on each exchanged pair
 would sum to zero modulo eight. Summing over the three pairs gives
 a contradiction. Consequently no choice of one lift per permutation
 can respect products. Exactly 256 lifts have order four, and the
-other 768 have order eight. The [comparison](../../scripts/FramesCostReview.lean)
+other 768 have order eight. The [comparison](../../scripts/reviews/FramesCostReview.lean)
 carries this obstruction to the sharp two-joint action since the
 change of frames cancels at every intermediate site.
 
@@ -96,8 +96,8 @@ change of frames cancels at every intermediate site.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.HingeFrames TDCSG.Physics.LiftCost TDCSG.Smoothing.SquareLift
-lake env lean --run scripts/HingeFrames.lean
-lake env lean --run scripts/FramesCostReview.lean
+lake env lean --run scripts/physics/HingeFrames.lean
+lake env lean --run scripts/reviews/FramesCostReview.lean
 ```
 
 The replay checks a signed-word comparison and 64 lifts of a

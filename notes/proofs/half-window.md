@@ -81,7 +81,7 @@ strictly beyond $h_2$. At five one can keep the right radius fixed at
 $2\sqrt{3+\varphi}$ and choose the smaller half-turn radius
 $2\sqrt{2+\varphi}$ to make the orbit of $-1$ infinite.
 [CapacitySynthesisMixed.lean](../../TDCSG/Tensor/CapacitySynthesisMixed.lean) ·
-[HalfWindow.lean downstream checks](../../scripts/HalfWindow.lean)
+[HalfWindow.lean downstream checks](../../scripts/critical-radius/HalfWindow.lean)
 
 The compactness proof gives no explicit lower bound for $H-h_2$. The
 optimal half-turn radius and its algebraicity remain open, both at fixed

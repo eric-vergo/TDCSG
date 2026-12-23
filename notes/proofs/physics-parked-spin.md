@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 [Lean proof](../../TDCSG/Physics/ParkedSpin.lean) ·
-[Radius-two checks](../../scripts/ParkedSpin.lean)
+[Radius-two checks](../../scripts/physics/ParkedSpin.lean)
 
 Let the left disk have order $N$ and the right disk order two. Start
 with a strict left cycle whose right-disk test marks one nonempty proper

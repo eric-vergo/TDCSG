@@ -133,13 +133,13 @@ constant positive time would give a negative quadratic.
 
 ## Reproducing the bounds
 
-The [Lean executable](../../scripts/ExitClockZero.lean) checks the
+The [Lean executable](../../scripts/continuation/ExitClockZero.lean) checks the
 integer inequalities for $\beta$, the weights and the floors below.
 The analytic estimates and the passage from integers to bounds on
 $F$ are written proofs.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitClockZero.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/continuation/ExitClockZero.lean --check
 ```
 
 | Argument | Real floor in units of $10^{-12}$ | Imaginary floor in the same units |

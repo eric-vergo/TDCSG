@@ -146,7 +146,7 @@ tests only one inequality.
 
 ## Verification
 
-[Downstream checks](../../scripts/JointProbe.lean) use the public import.
+[Downstream checks](../../scripts/walls/JointProbe.lean) use the public import.
 `one_turn_pair` exhibits two distinct sites agreeing at depth one and checks
 the 66-letter returning budget even with a duplicate entry.
 `all_relations`, `adaptive_control` and `depth_obstruction` test the decoder,
@@ -156,7 +156,7 @@ the uniform negative control and the lower bound for a single word.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DautoImplicit=false -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true \
-  scripts/JointProbe.lean
+  scripts/walls/JointProbe.lean
 ```
 
 All 17 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`.

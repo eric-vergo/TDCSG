@@ -106,7 +106,7 @@ exact span is three. At slope $1/4$ the square is impossible under every
 mask despite having as many grid cells as rows. The rearrangement
 $00,11,10,01$ still reads at $2/7$ with independent phases, but its
 two-bit first edge prevents increasing phases. Separate tests check a
-floor tie and reversed taps beyond a period. [Downstream checks](../../scripts/ArcGrid.lean) ·
+floor tie and reversed taps beyond a period. [Downstream checks](../../scripts/tiling/ArcGrid.lean) ·
 `square_installed_family` · `square_span` · `square_quarter_fails` ·
 `scrambled_order` · `endpoint_tie` · `square_nine`
 

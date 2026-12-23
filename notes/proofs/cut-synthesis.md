@@ -20,7 +20,7 @@ path a row is read at selected terms of an arithmetic progression.
 A periodic mechanical word gives a symbolic control at each size.
 In a registered crop, occupancy at a fixed set of sites reads a
 seed packet. In the plane experiment the sites stay fixed and the line
-moves. The [downstream proof](../../scripts/CutSynthesis.lean) identifies
+moves. The [downstream proof](../../scripts/tensor/CutSynthesis.lean) identifies
 the plane words with the golden rows sampled after any given prefix.
 The stride depends on $m$, and the starting times can depend on the
 prefix. The plane sites belong to one chosen necklace orbit. That
@@ -86,7 +86,7 @@ Allowing an arbitrary offset and local reversals still excludes
 cut produces the empty set, outside the menu at every positive
 size. At zero copies the empty word is realized and the table has
 no rows. [Cardinality and controls](../../TDCSG/Tensor/CutSynthesis.lean)
-[Public-import checks](../../scripts/CutSynthesis.lean)
+[Public-import checks](../../scripts/tensor/CutSynthesis.lean)
 
 ## Ranks and logical dimension
 
@@ -109,7 +109,7 @@ physical cut for each of the $2m$ rows and keep all multiplicities.
 Complementing every bit of $w$ leaves the multiset of ranks unchanged.
 Indeed, exchanging the two halves of the table complements every row,
 so the mismatch counts agree after this permutation. The
-[independent proof](../../scripts/CutReview.lean) applies to every such
+[independent proof](../../scripts/reviews/CutReview.lean) applies to every such
 choice of representatives. It uses no probability distribution on
 lines. Further ambiguities, noise tolerance and optimization over
 unrestricted partitions remain open here.
@@ -128,7 +128,7 @@ signs. Even pairs of the same separation can differ in recoverability. A test on
 new table is to compare the pairs of rows that become equal after
 deleting one column. Those pairs govern the compressed
 off-diagonal entries. [Capacity and erasure controls](pattern-capacity.md)
-[Support transfer](../../scripts/CutSynthesis.lean) ·
+[Support transfer](../../scripts/tensor/CutSynthesis.lean) ·
 [Five-site plate and phase test](capacity-plate.md)
 
 ### Certifying the support by ranks
@@ -139,7 +139,7 @@ some admissible physical cut. This happens exactly when $v$ occurs
 as a partition word. Indeed, rank one means zero mismatches, regardless
 of the local reversals. This gives a test for each occupied basis string
 of an encoder, with the witnessing line allowed to depend on the string.
-For the full table on seven copies the [independent test](../../scripts/CutReview.lean)
+For the full table on seven copies the [independent test](../../scripts/reviews/CutReview.lean)
 recovers the capacity bound of three logical states using this test.
 There is no assertion that ranks supply the amplitudes of the encoder.
 
@@ -237,7 +237,7 @@ widths or rotation signs are chosen separately. [Physical periods and sign lift]
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tensor.CutSynthesis
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/CutSynthesis.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/tensor/CutSynthesis.lean
 ```
 
 The script checks the three-copy orbit installation, the missing

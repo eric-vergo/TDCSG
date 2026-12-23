@@ -5,7 +5,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 I checked the definitions and proofs, rebuilt the four roots and
 typechecked all sixteen source files. I ran fresh tests through
 `import TDCSG` before reading the articles and replaying their scripts.
-The [review script](../../scripts/CrossingsReview.lean) uses the namespace
+The [review script](../../scripts/reviews/CrossingsReview.lean) uses the namespace
 `TDCSG.CrossingsReview`. I found no mathematical discrepancy.
 
 ## Boundaries of the claims
@@ -69,6 +69,6 @@ lake build TDCSG.Walls.CutDescentLimits TDCSG.Walls.CutDescentTen \
   TDCSG.CriticalRadius.QuarticTracks TDCSG.Smoothing.TupleTorusMotion
 for test in CrossingsReview CutDescent CutDescentTen QuarticTracks TupleTorus
 do
-  lake env lean -j2 "scripts/$test.lean"
+  lake env lean -j2 scripts/*/"$test.lean"
 done
 ```

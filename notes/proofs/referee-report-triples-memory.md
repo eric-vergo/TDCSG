@@ -312,16 +312,16 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/ReducedPair.lean
-caffeinate -i lake env lean scripts/ApproximateOrbit.lean
+caffeinate -i lake env lean --run scripts/critical-radius/ReducedPair.lean
+caffeinate -i lake env lean scripts/physics/ApproximateOrbit.lean
 ~~~
 
 The integrated library and 23 example modules built in 11,842 jobs
 with 20 existing unused-tactic warnings in the eightfold and
 twelvefold files. All 4,654 self-tests passed. The engine reported
 zero errors on 16 animations and no labels closer than three pixels.
-Both [bridge](../../scripts/ReducedPair.lean) and
-[memory](../../scripts/ApproximateOrbit.lean) replays passed.
+Both [bridge](../../scripts/critical-radius/ReducedPair.lean) and
+[memory](../../scripts/physics/ApproximateOrbit.lean) replays passed.
 Fresh clients imported the two module pairs, `TDCSG.Physics`
 and `TDCSG` separately. They tested turns, re-encoding, negative
 direction scaling, the empty model and unit budget at $(7,14)$,

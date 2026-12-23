@@ -43,11 +43,11 @@ Lean checks both centers, both signs and every starting site in rational coordin
 The experiment starts at concrete positive widths and checks the five orbit realizations and a singleton through the public theorem statements. Its rational output lists each site, both squared distances and the two positive endpoints. Reproduce the examples after building the targeted module.
 
     lake build TDCSG.Smoothing.FourierOrbit
-    lake env lean scripts/FourierOrbit.lean
+    lake env lean scripts/smoothing/FourierOrbit.lean
 
 For the square chart Lean identifies the actual generator permutation and the angle on every input. The signed turns are $0$ at fixed sites and $\pm 1/4$ at active ones. Consequently the continuous half-angle phases are $1$ and $e^{\pm\pi i/4}$ at both order-three and order-four parameters. Using the chart's one-based labels, the positive generators are $A=(1\,2\,3\,4)$ and $B=(2\,1\,5\,6)$. The script kernel checks the phases of $H T$ and $T^2 H$ for $T=AB$, $H=A^2 B A^{-2}$ and finds a common permutation with phase exponent vectors $(2,2,2,1,4,1)$ and $(2,4,2,3,4,5)$, modulo eight.
 
-The compiled exact enumeration gives 120 planar permutations, 122880 lifted permutations, and 1024 kernel elements. Every kernel vector has even entries of total zero modulo eight, and the scalar exponents are zero and four. The congruences allow exactly $4^5=1024$ vectors, so the enumeration checks equality with the proposed kernel. This is an executable calculation, while the identification of the generated planar group with $\mathrm{PGL}_2(\mathbb F_5)$ is a separate written argument in the research map. [Lean examples and enumeration](../../scripts/FourierOrbit.lean)
+The compiled exact enumeration gives 120 planar permutations, 122880 lifted permutations, and 1024 kernel elements. Every kernel vector has even entries of total zero modulo eight, and the scalar exponents are zero and four. The congruences allow exactly $4^5=1024$ vectors, so the enumeration checks equality with the proposed kernel. This is an executable calculation, while the identification of the generated planar group with $\mathrm{PGL}_2(\mathbb F_5)$ is a separate written argument in the research map. [Lean examples and enumeration](../../scripts/smoothing/FourierOrbit.lean)
 
 ## The real logarithm obstruction
 

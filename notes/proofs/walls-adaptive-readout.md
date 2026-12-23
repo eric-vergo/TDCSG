@@ -62,5 +62,5 @@ hidden index. The next test is to classify the target bits attainable
 at each adaptive depth for larger translated families.
 [Cicalese, Damaschke and Vaccaro](https://pubmed.ncbi.nlm.nih.gov/18048142/)
 
-Replay the [downstream controls](../../scripts/AdaptiveReadout.lean)
-with `lake env lean scripts/AdaptiveReadout.lean`.
+Replay the [downstream controls](../../scripts/walls/AdaptiveReadout.lean)
+with `lake env lean scripts/walls/AdaptiveReadout.lean`.

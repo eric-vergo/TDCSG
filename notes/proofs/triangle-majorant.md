@@ -57,7 +57,7 @@ is needed.
 
 ## Checked examples
 
-[TriangleMajorant.lean](../../scripts/TriangleMajorant.lean) tests the
+[TriangleMajorant.lean](../../scripts/walls/TriangleMajorant.lean) tests the
 normalized $3,4,5$ triangle at $X=i$, $Y=(-3-4i)/5$, where $t=1$ is
 admissible at every length. At $X=Y=1$, both undamped sums for $q=\pm i$
 vanish at length four, despite admissible weight $1/16$. The script also

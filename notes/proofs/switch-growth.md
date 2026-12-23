@@ -54,9 +54,9 @@ remainder at one fixed point of the logistic word.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Smoothing
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/SwitchGrowth.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/smoothing/SwitchGrowth.lean
 ```
 
-The [downstream script](../../scripts/SwitchGrowth.lean) checks the
+The [downstream script](../../scripts/smoothing/SwitchGrowth.lean) checks the
 matrix on both basis vectors, the reversed order, the strict advantage
 over either pure run at 160 letters, and the axiom dependencies.

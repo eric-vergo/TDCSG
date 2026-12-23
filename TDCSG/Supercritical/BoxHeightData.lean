@@ -10,7 +10,7 @@ public import TDCSG.Supercritical.HeightSector
 /-!
 # Sector covers for the small mixed orders
 
-The two tables are the output of `lake env lean --run scripts/HeightBoxes.lean`.
+The two tables are the output of `lake env lean --run scripts/critical-radius/HeightBoxes.lean`.
 -/
 
 @[expose] public section

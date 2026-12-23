@@ -38,7 +38,7 @@ $$
 $$
 With zero residual and $u\ne0$, this forces $(2N+1)t\le M_N$.
 A constant line with $u=-v=1$ attains equality in every crop.
-[The controls](../../scripts/MaskPower.lean) also check both signs
+[The controls](../../scripts/walls/MaskPower.lean) also check both signs
 of the smaller tap, equality on a single atom and failure without
 summability. [Alternating tents](walls-mask-spectrum.md) attain equality
 for equal weights at arbitrarily small normalized residual.
@@ -117,4 +117,4 @@ an unspecified mask. To use the exposed arc, extend the jump argument
 to a prescribed uncountable family of displacements, retaining its
 crossing avoidance, dense sampling and summable limit.
 
-Replay with `lake build TDCSG` and `lake env lean scripts/MaskPower.lean`.
+Replay with `lake build TDCSG` and `lake env lean scripts/walls/MaskPower.lean`.

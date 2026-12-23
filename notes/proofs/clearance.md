@@ -57,7 +57,7 @@ distinct witnessed words, independently of recovery.
 
 ## Controls and scope
 
-[ClearanceChecks](../../scripts/Clearance.lean) excludes equality for
+[ClearanceChecks](../../scripts/tensor/Clearance.lean) excludes equality for
 a qubit in the unit ball at every width and verifies that four occupied
 words suffice for the four-bit encoder. Its `some_margin` gives ordinary
 `Fits` exactly when some positive margin works. Each finite set of cuts

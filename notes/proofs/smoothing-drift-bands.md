@@ -90,10 +90,10 @@ survivors.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Smoothing
-LEAN_NUM_THREADS=2 lake env lean --run scripts/DriftBands.lean
+LEAN_NUM_THREADS=2 lake env lean --run scripts/smoothing/DriftBands.lean
 ```
 
-[The script](../../scripts/DriftBands.lean) checks all event values,
+[The script](../../scripts/smoothing/DriftBands.lean) checks all event values,
 the two range endpoints and each intervening midpoint. It prints
 survivor and original tick labels for the last collisions at
 $\pm1/50$. The public theorem checks across the five modules use

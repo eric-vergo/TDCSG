@@ -92,7 +92,7 @@ set is $(-8/225,-24/875]$. `OpeningChecks.nine` gives the uniform
 difference at length 40. The hard cutoff-nine threshold is 42 and all
 smooth thresholds are at most 40. The period comparison in the prose
 uses matched initial angles and a known index permutation, while these
-decision tests use independent phases. [Downstream theorems](../../scripts/OpeningSynthesis.lean),
+decision tests use independent phases. [Downstream theorems](../../scripts/continuation/OpeningSynthesis.lean),
 [opening comparison](opening-synthesis.md)
 
 The forty-tick comparison list misses a short-clock event at
@@ -127,9 +127,9 @@ Lean result.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Walls.ThreeEdgesTail TDCSG.Smoothing.DriftBands
-lake env lean scripts/ThreeEdges.lean
-lake env lean --run scripts/DriftBands.lean
-lake env lean scripts/OpeningSynthesis.lean
+lake env lean scripts/walls/ThreeEdges.lean
+lake env lean --run scripts/smoothing/DriftBands.lean
+lake env lean scripts/continuation/OpeningSynthesis.lean
 ```
 
 These commands passed, along with direct source checks of
@@ -142,7 +142,7 @@ and both opening clock comparisons depend only on `propext`,
 `Classical.choice` and `Quot.sound`. The exact smoothing replay
 checked both adjacent lengths for all 25 drift samples and printed
 both last-collision index lists. The two supplemental tests are
-available in [the survivor replay](../../scripts/DriftSurvivors.lean).
+available in [the survivor replay](../../scripts/smoothing/DriftSurvivors.lean).
 
 The specialist roles and the research brief give the checked budgets
 and domain limits. The three-edge result begins at $K=6$.

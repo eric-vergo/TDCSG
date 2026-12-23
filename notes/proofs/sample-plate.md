@@ -22,7 +22,7 @@ holes is disclosed. The decision tree reads D, then B, then A or C.
 Four installed sites and three reads in the worst case are jointly
 optimal for these packets.
 [`SampleTable.interval`](../../TDCSG/Tiling/SampleTable.lean),
-[`chart_site`, `search_eq`, and `chart_budget`](../../scripts/SamplePlate.lean)
+[`chart_site`, `search_eq`, and `chart_budget`](../../scripts/plates/SamplePlate.lean)
 
 ## Coherent preparation and the rational control
 
@@ -47,10 +47,10 @@ The rational control concerns the mechanical word at this slope.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/SamplePlate.lean --check
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/SamplePlate.lean --check
 ```
 
-The [script](../../scripts/SamplePlate.lean) imports `TDCSG.Tiling`,
+The [script](../../scripts/plates/SamplePlate.lean) imports `TDCSG.Tiling`,
 checks the displayed data, and compares the figure byte for byte.
 Use `--plate` to regenerate the SVG. The reported axioms are
 `propext`, `Classical.choice`, and `Quot.sound`.

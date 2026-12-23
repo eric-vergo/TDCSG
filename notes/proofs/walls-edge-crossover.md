@@ -5,7 +5,7 @@ Eric Vergo, OpenAI GPT-6.2 Sol and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICE
 A single disk flag at physical radius two identifies its unknown order from consecutive ticks despite arbitrary substitutions. The exact duration near the crossover is the larger of two integer expressions. Adjacent orders determine one expression. Orders four and eight determine the other. Column counts and disjoint block comparisons account for a disagreement that covers a whole run.
 
 [Lean certificate](../../TDCSG/Walls/EdgeCrossover.lean) ·
-[Cycle search](../../scripts/EdgeCrossover.lean) ·
+[Cycle search](../../scripts/walls/EdgeCrossover.lean) ·
 [Prior duration theorem and placement](walls-pulse-duration.md) ·
 [Prior referee check](referee-report-duration-stride.md)
 
@@ -332,7 +332,7 @@ The scan can count $d$ without materializing the cycle. In each class
 modulo $\gcd(n,m)$ the Chinese remainder theorem pairs every short residue
 with every long residue exactly once. For $r>0$, the omitted $d-r$ gaps
 cover at least $d-r$ ticks, so the maximal retained gap is at most $P-d+r$.
-The [script](../../scripts/EdgeCrossover.lean) uses this pruning bound and
+The [script](../../scripts/walls/EdgeCrossover.lean) uses this pruning bound and
 tests both sides of (1) near the crossover. It includes an internal skipped
 run in orders seven and nine. In that example ticks one and four agree on
 zero while both ones of the short run disappear. The same failure makes a

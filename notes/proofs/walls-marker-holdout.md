@@ -124,13 +124,13 @@ supply compatible opposite-label sources near the retention budget.
 
 ```sh
 lake build TDCSG.Walls.MarkerHoldout TDCSG.Physics.LossCirculationData
-lake env lean --run scripts/MarkerHoldout.lean
-lake env lean --run scripts/MarkerHoldout.lean --changes 93 13
-lake env lean --run scripts/MarkerHoldout.lean --rows 93 13
-lake env lean --run scripts/MarkerHoldout.lean --check
+lake env lean --run scripts/walls/MarkerHoldout.lean
+lake env lean --run scripts/walls/MarkerHoldout.lean --changes 93 13
+lake env lean --run scripts/walls/MarkerHoldout.lean --rows 93 13
+lake env lean --run scripts/walls/MarkerHoldout.lean --check
 ```
 
-The [replay](../../scripts/MarkerHoldout.lean) prints every transition
+The [replay](../../scripts/walls/MarkerHoldout.lean) prints every transition
 count. For any table crop, `--changes` lists the exact centres changing
 status at one or more comparisons. `U` means unmatched and `C` means
 conflict. `FP`, `FN`, `TN` and `TP` give false and true classifications

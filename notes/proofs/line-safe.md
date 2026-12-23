@@ -105,7 +105,7 @@ The crop restricts endpoints. Intermediate vertices may leave it,
 and the anchor need not lie in it. The proof gives neither a bound
 on word length nor an assertion about a preselected anchor.
 
-The [public checks](../../scripts/LineSafe.lean) use $r=R+1$.
+The [public checks](../../scripts/walls/LineSafe.lean) use $r=R+1$.
 `punctured` removes zero itself and tests one anchor for all widths
 and crops. `sharp` tests the full unit disk and the excluded qubit
 limit. `remove_orbit` shows why countability alone fails by taking

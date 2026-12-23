@@ -173,7 +173,7 @@ specializations of the common-strip and entire equations. At
 time $2$ the two marked readings are $-i\epsilon$ and $-\epsilon$.
 These are controls on the arithmetic channel of the marked site
 weights. The optical spectrum alone does not supply that channel.
-[Downstream test](../../scripts/CotangentSpectrum.lean)
+[Downstream test](../../scripts/continuation/CotangentSpectrum.lean)
 
 A separate floating-point check compared the five-site cotangent
 sum, the first 1,000 exponential terms and the first 20,001
@@ -219,5 +219,5 @@ From the repository root, the public-import build and test are
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.CotangentSpectrumEquation
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/CotangentSpectrum.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/CotangentSpectrum.lean
 ```

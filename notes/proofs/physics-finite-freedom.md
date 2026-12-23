@@ -160,17 +160,17 @@ where $T_k$ is the mixed frame threshold. At equal slopes and equal
 first centres the pulled-back test difference has the norm of the
 site difference. Frame injectivity makes it nonzero, and its conjugates
 are bounded by $2h$. Combine the norm argument with `site_bound`.
-The [Lean client](../../scripts/FiniteFreedom.lean) checks this inequality.
+The [Lean client](../../scripts/physics/FiniteFreedom.lean) checks this inequality.
 
 ## Replay
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build \
   TDCSG.Physics.FiniteFreedom TDCSG.CriticalRadius.ActiveTripleItinerary
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/FiniteFreedom.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/FiniteFreedom.lean --check
 ```
 
-The [client](../../scripts/FiniteFreedom.lean) checks the 2,610-block
+The [client](../../scripts/physics/FiniteFreedom.lean) checks the 2,610-block
 obstruction in Lean. It also rules out three signed probes at depth
 100 with eight blocks per generator. At depth 1,000 the same integer
 comparison needs at least 32 planar or 31 signed probes. These last

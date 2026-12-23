@@ -151,7 +151,7 @@ Vanishing $f_2$ forces every radius to be one and $\mu_2=0$.
 At seven $f_3=0$ then kills $\mu_3$. The complementary elementary
 symmetric sums vanish because all sites have unit modulus. The
 binomial has nonzero constant term and simple roots, excluding
-collisions in the conclusion. The [script](../../scripts/ChordObserver.lean)
+collisions in the conclusion. The [script](../../scripts/walls/ChordObserver.lean)
 tests regular inputs and also tuples containing zero and repeated
 pairs $\pm\sqrt{5/4}$ or $\pm\sqrt{7/6}$. They satisfy normalization
 and fail recognition. In the heptagon prefix test, independence
@@ -239,8 +239,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/SquareBoundary.lean
-caffeinate -i lake env lean scripts/ChordObserver.lean
+caffeinate -i lake env lean scripts/physics/SquareBoundary.lean
+caffeinate -i lake env lean scripts/walls/ChordObserver.lean
 ~~~
 
 The build completed 10,968 jobs including all 23 example modules.

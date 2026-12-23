@@ -318,11 +318,11 @@ on the $p$th root grid. The reference Gauss modulus, exhaustion of all
 pairs, polygon geometry, composite extension and short-test equivalence
 are supplied by the written proofs above.
 
-The [replay script](../../scripts/MultiplicativeSpectrum.lean) imports the
+The [replay script](../../scripts/continuation/MultiplicativeSpectrum.lean) imports the
 public modules, checks the exact five-site controls and prints the axioms
 of the main results. Run it after the targeted build.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.MultiplicativeSpectrumChord
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/MultiplicativeSpectrum.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/MultiplicativeSpectrum.lean
 ```

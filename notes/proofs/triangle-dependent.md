@@ -70,7 +70,7 @@ which fails for $N>5K(C+3)/S$. The theorem `strict_failure` provides
 finite witnesses for every proposed $K$. The perturbed weights may
 depend on $K$.
 
-[Downstream checks](../../scripts/TriangleUniformDependent.lean) include
+[Downstream checks](../../scripts/walls/TriangleUniformDependent.lean) include
 the two collinear triples, opposite shifts $7s,-5s$ in arbitrary complex
 directions, and coincident sites. The [uniform cubic theorem](triangle-uniform.md)
 applies to three distinct sites. For coincident sites the quadratic question

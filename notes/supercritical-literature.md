@@ -41,7 +41,7 @@ limit of the search. For rational turns in lowest terms, taking a suitable power
 recovers the basic rotation of the denominator order on the same disk. Irrational turns
 have no such reduction. A point other than the centre already has infinitely many
 images on one circle, even in disjoint disks. The finite set of linear parts used below
-is a substantive assumption. See also [spin coordinates](spin-family.md).
+is a substantive assumption. See also [spin coordinates](critical-radius/spin-family.md).
 
 ## Internal results
 
@@ -54,7 +54,7 @@ using an orbit at a single smaller radius. For matching orders the
 [regularity note](proofs/regularity-scale.md), §§4–6, gives finite islands and a
 sufficient condition for ergodicity. Its conjectural last-island value is
 $\max(2,d_n)$, where $d_n^2=\sec^2(\pi/n)+16\sin^2(\pi/n)$.
-The [local periods argument](local-periods.md) concerns short differences in switch
+The [local periods argument](critical-radius/local-periods.md) concerns short differences in switch
 components. A full straight segment in a frontier below need not be an algebraic chord
 in the terminology of that note.
 

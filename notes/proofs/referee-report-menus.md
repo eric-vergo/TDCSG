@@ -3,13 +3,13 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **All three results passed.** I checked the definitions, hypotheses and
-proofs, rebuilt `TDCSG` and proved [nine independent checks](../../scripts/MenuReview.lean)
+proofs, rebuilt `TDCSG` and proved [nine independent checks](../../scripts/reviews/MenuReview.lean)
 through `import TDCSG` before reading the authors’ tests and articles.
 The 50 public theorems, including `Supported.span_all`, and all nine
 checks use only `propext`, `Classical.choice` and `Quot.sound`.
 The three specialist scripts passed. Their statements and articles agree
 with the summaries in [physics](../physics.md), [orbit tensors](../orbit-tensors.md)
-and [physics directions](../physics-directions.md).
+and [physics directions](../planning/physics-directions.md).
 
 ## What survives loss
 
@@ -21,7 +21,7 @@ and [physics directions](../physics-directions.md).
    knows the missing sites. In the complementary-pair basis `Code.seam`
    shows that losing $\{9,0\}$ preserves equality of the erased outcome
    probabilities across letters but exposes a logical off-diagonal entry.
-   The [four-site rotation](../../scripts/PatternRigidity.lean) changes
+   The [four-site rotation](../../scripts/tiling/PatternRigidity.lean) changes
    the compressed matrix while preserving failure of recovery.
    `Code.two` exhibits a one-letter code tolerating total loss.
    `odd_slack` verifies two adjacent occupied classes at five sites.
@@ -35,7 +35,7 @@ and [physics directions](../physics-directions.md).
    chain totals. To see sharpness, `Rows.puncture` allows
    deletion of up to $g$ disagreements of the attaining pair, and
    `exists_received_iff` splits the remaining disagreements. For the
-   [six base-512 rows](../../scripts/MahlerDistance.lean), `Rows.one_of_each`
+   [six base-512 rows](../../scripts/continuation/MahlerDistance.lean), `Rows.one_of_each`
    gives uniqueness under one deletion and one replacement at cap seven.
    At cap eight that guarantee fails by equality. Each coordinate still
    has four readings. The metric charges a whole row for any changed tuple.
@@ -45,7 +45,7 @@ and [physics directions](../physics-directions.md).
    gives every proposed term an admissible cut of rank one by placing
    all excluded sites on the line and all included sites at one.
    `Cuts.collapsed` proves that coincident sites can leave no admissible
-   cuts. The [orbit and collinear controls](../../scripts/CutDiscrepancy.lean)
+   cuts. The [orbit and collinear controls](../../scripts/tensor/CutDiscrepancy.lean)
    check both sharpness on distinct sites in a prescribed fivefold orbit
    at the necklace radius and a nonempty menu with full rank.
 
@@ -78,7 +78,7 @@ caffeinate -i lake build TDCSG || exit 1
 set -- TDCSG/Tiling/PatternRigidity*.lean TDCSG/Continuation/MahlerDistance*.lean \
   TDCSG/Tensor/CutDiscrepancy*.lean
 for f in "$@" TDCSG/Tiling/PatternCapacityUpper.lean \
-    scripts/{MenuReview,PatternRigidity,MahlerDistance,CutDiscrepancy}.lean
+    scripts/*/{MenuReview,PatternRigidity,MahlerDistance,CutDiscrepancy}.lean
 do
   caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false \
     -DwarningAsError=true "$f" || exit 1

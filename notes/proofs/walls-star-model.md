@@ -109,8 +109,8 @@ The radius-five disk about zero has only the zero return. No repetitive
 chart at four contains this pair up to translation.
 
 Run `lake build TDCSG.Walls.StarModelControls` and
-`lake env lean scripts/StarModel.lean` for the
-[public checks](../../scripts/StarModel.lean), including a finite
+`lake env lean scripts/walls/StarModel.lean` for the
+[public checks](../../scripts/walls/StarModel.lean), including a finite
 seed at six. The test concerns a specified internal observation.
 It leaves Hearn's original seed, sampling and tile selection open.
 In the [three-site example](walls-star-triangle.md), every occupied

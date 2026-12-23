@@ -39,7 +39,7 @@ crops overlap and give no independent sampling guarantee.
 ## Signed cutoff
 
 The [saved plate](../figures/smoothing/signed-cutoff.svg) matched
-[its generator](../../scripts/DriftIndicesPlate.lean). I inspected
+[its generator](../../scripts/plates/DriftIndicesPlate.lean). I inspected
 the rendered preview. The two speeds are relative to resonance.
 The plotted flags use the closed unit disk centred at one, with
 separate witness phases for each sign. The order-three gaps at tick
@@ -55,10 +55,10 @@ use floating point.
 
 ```sh
 lake build TDCSG.Walls TDCSG.Walls.EvenMarkersOrbit TDCSG.Physics.LossCirculationData TDCSG.Smoothing.DriftIndices
-lake env lean --run scripts/EvenMarkers.lean
-lake env lean --run scripts/EvenMarkers.lean --rows 67 8
-lake env lean --run scripts/EvenMarkers.lean --rows 84 12
-lake env lean --run scripts/DriftIndicesPlate.lean --check
+lake env lean --run scripts/walls/EvenMarkers.lean
+lake env lean --run scripts/walls/EvenMarkers.lean --rows 67 8
+lake env lean --run scripts/walls/EvenMarkers.lean --rows 84 12
+lake env lean --run scripts/plates/DriftIndicesPlate.lean --check
 ```
 
 Fresh imports of `TDCSG.Walls` and `TDCSG.Smoothing.DriftIndices`

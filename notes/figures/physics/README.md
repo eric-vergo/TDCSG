@@ -431,9 +431,9 @@ The principal reading $P_N(r)$ adds $r^k$ over positive integers $k$
 coprime to $N$. Inclusion and exclusion give the ten terms on the
 right. A separate exact sign change in each shaded interval gives at
 least two distinct weights where the levels tie. The curve on the left
-uses samples. The [existence proof](../../../scripts/ExceptionalReading.lean)
+uses samples. The [existence proof](../../../scripts/continuation/ExceptionalReading.lean)
 uses rational endpoints and continuity. A separate
-[coefficient certificate](../../../scripts/PrimeReadingsReview.lean)
+[coefficient certificate](../../../scripts/reviews/PrimeReadingsReview.lean)
 narrows the first bracket to $(0.88,0.89)$ and rules out all further
 ties in $(0,1)$.
 
@@ -460,13 +460,13 @@ the two probabilities. Either letter can miss. Compare the
 [unique pair at four](../../proofs/inverse-plates.md) and the
 [area calculation](../../proofs/physics-two-sites.md).
 
-For plates 26 and 27, the [Lean generator](../../../scripts/WindowPlate.lean)
+For plates 26 and 27, the [Lean generator](../../../scripts/plates/WindowPlate.lean)
 checks all eight crops and compares both SVGs byte for byte. See
 the [coordinate guide](../../proofs/window-plates.md).
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/WindowPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/WindowPlate.lean --check
 ~~~
 
 ## 28. One occurrence with limiting frequency zero
@@ -492,22 +492,22 @@ probability on that state is positive and at most one ninth.
 The [coordinate guide](../../proofs/correlation-plates.md) explains
 the two planes and the difference between a link in the crop and
 an anchor counted in a frequency. Reproduce both figures with the
-[Lean generator](../../../scripts/CorrelationPlate.lean).
+[Lean generator](../../../scripts/plates/CorrelationPlate.lean).
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/CorrelationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/CorrelationPlate.lean --check
 ~~~
 
 ## Reproduce and inspect
 
 From the repository root, use the pinned Lean toolchain. The
-[generator](../../../scripts/PhysicsPlates.lean) imports only `Std` and
+[generator](../../../scripts/plates/PhysicsPlates.lean) imports only `Std` and
 writes the fourteen SVGs for plates 1–9, including the fan overlays. It reads the rhomb witness table and the
 order-seven certificate directly, so keep their relative paths intact.
 
 ```sh
-lean --run scripts/PhysicsPlates.lean
+lean --run scripts/plates/PhysicsPlates.lean
 git diff --exit-code -- 'notes/figures/physics/*.svg'
 ```
 
@@ -524,57 +524,57 @@ in binary, and 16,004 pointed paths and 3,556 primitive cycles in
 ternary, with the respective weight cutoffs 256 and 81.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/OrbitDeterminants.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/OrbitDeterminants.lean
 ```
 
 Plate 11 has its own generator. Use the command below to check the
 stored SVG byte for byte. Omit `--check` to regenerate the plate.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/PeriodLift.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/PeriodLift.lean --check
 ```
 
-For plate 12 the [script](../../../scripts/TangentSpectrum.lean)
+For plate 12 the [script](../../../scripts/physics/TangentSpectrum.lean)
 checks 288 exact volume brackets, 144 signed traces, 80 leading
 coefficients, 88 numerical cycle replays and the stored SVG.
 Omit `--check` to regenerate the plate.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TangentSpectrum.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/TangentSpectrum.lean --check
 ```
 
-For plate 13 the [script](../../../scripts/MarkedReturns.lean)
+For plate 13 the [script](../../../scripts/physics/MarkedReturns.lean)
 compares the quarter cuts through degree 12, checks the angle
 choices, changed edges, gate ranks and raw inverse errors, and
 compares the stored SVG. Omit `--check` to regenerate it.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/MarkedReturns.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/MarkedReturns.lean --check
 ```
 
-For plate 14 the [walk script](../../../scripts/ExitWalk.lean)
+For plate 14 the [walk script](../../../scripts/continuation/ExitWalk.lean)
 checks marked counts and hitting times, refinement, one-bit
 measurements, the eight-bin divisibility test, sine tables and
 the stored SVG. Omit `--check` to regenerate it. The separate
-[zero script](../../../scripts/ExitClockZero.lean) checks the
+[zero script](../../../scripts/continuation/ExitClockZero.lean) checks the
 finite arithmetic used in the eight-bin zero certificate.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitWalk.lean --check
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ExitClockZero.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/continuation/ExitWalk.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/continuation/ExitClockZero.lean --check
 ```
 
-For plate 15 the [script](../../../scripts/SquareLift.lean) checks the
+For plate 15 the [script](../../../scripts/smoothing/SquareLift.lean) checks the
 finite group sizes and diagonal phase constraints, then searches for
 the first occurrence of every opposite quarter-phase pair. It checks
 all four fixed orientation choices and the separate alphabet with
 both signs. Omit `--check` to regenerate the SVG.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/SquareLift.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/smoothing/SquareLift.lean --check
 ```
 
-For plate 16 the [script](../../../scripts/RandomExtremes.lean)
+For plate 16 the [script](../../../scripts/smoothing/RandomExtremes.lean)
 checks the contour brackets, quadrature refinement, ordering of
 first crossings and exact SVG text. Use the pinned Lean toolchain.
 The native build below keeps sine and cosine separate and avoids
@@ -584,12 +584,12 @@ Omit `--check` to write the SVG.
 
 ```sh
 d=$(mktemp -d .lake/random-plate.XXXXXXXX)
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lean -c "$d/plate.c" scripts/RandomExtremes.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lean -c "$d/plate.c" scripts/smoothing/RandomExtremes.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 leanc -O3 -ffp-contract=off -fno-builtin-sin -fno-builtin-cos "$d/plate.c" -o "$d/plate"
 caffeinate -i "$d/plate" --check
 ```
 
-For plate 17 the [script](../../../scripts/HeatRecords.lean) checks
+For plate 17 the [script](../../../scripts/physics/HeatRecords.lean) checks
 the integer cycle counts, crossing bracket, fourth-trace interval,
 vacuum test and all 576 oriented shifts of the order-24 example.
 It also replays the two walks numerically and compares the SVG
@@ -597,51 +597,51 @@ byte for byte.
 Omit `--check` to regenerate it.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HeatRecords.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/HeatRecords.lean --check
 ```
 
-For plate 18 the [script](../../../scripts/Pulse.lean) replays the
+For plate 18 the [script](../../../scripts/physics/Pulse.lean) replays the
 clockwise placements, computes the stride matrices and their finite
 determinant controls, and compares the stored SVG byte for byte.
 Omit `--check` to regenerate it.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/Pulse.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/Pulse.lean --check
 ```
 
-For plate 19 the [crop script](../../../scripts/HiddenLocation.lean)
+For plate 19 the [crop script](../../../scripts/physics/HiddenLocation.lean)
 checks both windows, route identification, erased-word counts,
 phase announcements and predictions on the 873 original offsets.
-The [plate script](../../../scripts/HiddenLocationPlate.lean)
+The [plate script](../../../scripts/plates/HiddenLocationPlate.lean)
 compares the SVG byte for byte. Omit `--check` to regenerate it.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocation.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/HiddenLocationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/HiddenLocation.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/HiddenLocationPlate.lean --check
 ```
 
-For plate 20 the [counting script](../../../scripts/Tetrahedron.lean)
+For plate 20 the [counting script](../../../scripts/physics/Tetrahedron.lean)
 checks all 4,096 simple graphs on four labelled vertices with each
 edge absent or assigned one of three colours. It also counts
 rectangles and the units in each cell at modulus 510510. Run the
-[plate generator](../../../scripts/TetrahedronPlate.lean) without
+[plate generator](../../../scripts/plates/TetrahedronPlate.lean) without
 `--check` to regenerate the SVG.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.TetrahedronDisk
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/Tetrahedron.lean --check
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TetrahedronPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/Tetrahedron.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/TetrahedronPlate.lean --check
 ```
 
-For plate 21 the [crop script](../../../scripts/LossCirculation.lean)
+For plate 21 the [crop script](../../../scripts/physics/LossCirculation.lean)
 checks the weighted deletion order, a maximum-cell witness and the
-packed route images for each crop and announcement. The [plate script](../../../scripts/LossCirculationPlate.lean)
+packed route images for each crop and announcement. The [plate script](../../../scripts/plates/LossCirculationPlate.lean)
 compares the SVG byte for byte. Omit `--check` to regenerate it.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/LossCirculation.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/LossCirculationPlate.lean --check
 ```
 
 ### Paired loss and registered period
@@ -649,37 +649,37 @@ GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run
 [Paired loss](paired-loss.svg) uses the same 20 sites in both codes.
 Each shaded group supports one uniform vector. After reversal the
 alternate ten-vector code fails 16 scalar Gram-entry checks, compared
-with 36 for the [lexicographic pairing](../../../scripts/MarkerAnnuli.lean).
+with 36 for the [lexicographic pairing](../../../scripts/walls/MarkerAnnuli.lean).
 The nine-vector code passes. The crop and these counts are finite
 computations. [Registered period](registered-period.svg) matches the
 starting angles on the left and permits independent phases on the right.
 [Lean](../../../TDCSG/Smoothing/RegisteredPeriod.lean) proves the common
 least period and the separation at 34 scheduled ticks.
 
-The [generator](../../../scripts/ObservationPlate.lean) rounds plotted
+The [generator](../../../scripts/plates/ObservationPlate.lean) rounds plotted
 coordinates only. Use `--plate` to regenerate both SVGs or check the
 data and exact bytes with
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.LossCirculationData TDCSG.Physics.PairedLoss TDCSG.Smoothing.RegisteredPeriod
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ObservationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/ObservationPlate.lean --check
 ```
 
-For plates 22 and 23 the [generator](../../../scripts/OpeningPlate.lean)
+For plates 22 and 23 the [generator](../../../scripts/plates/OpeningPlate.lean)
 checks the strict sites and selected clock comparisons. Use `--plate`
 to regenerate both figures. To compare the saved files byte for byte, run
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.TargetTree TDCSG.Smoothing.DriftBands
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/OpeningPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/OpeningPlate.lean --check
 ```
 
-For plates 24 and 25 the [generator](../../../scripts/SeparationPlate.lean)
+For plates 24 and 25 the [generator](../../../scripts/plates/SeparationPlate.lean)
 checks the eight positions, the rim exit, both budgets and the four
 signs. Use `--plate` to regenerate both figures, or compare them
 byte for byte with
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Walls.FiniteCut TDCSG.Continuation.ExceptionalReading
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/SeparationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/SeparationPlate.lean --check
 ```

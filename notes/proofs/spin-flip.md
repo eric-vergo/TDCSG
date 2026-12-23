@@ -12,8 +12,8 @@ width $m\ge2k$.
 
 [Lean statement](../../TDCSG/Tiling/SpinFlip.lean) ·
 [Six-word encoder](../../TDCSG/Tiling/SpinFlipExample.lean) ·
-[Orbit and switch tests](../../scripts/SpinFlip.lean) ·
-[Support tests](../../scripts/SpinFlipExample.lean)
+[Orbit and switch tests](../../scripts/tiling/SpinFlip.lean) ·
+[Support tests](../../scripts/tiling/SpinFlipExample.lean)
 
 ## Experiment
 
@@ -188,6 +188,6 @@ increasing order remain open here.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling TDCSG.Tensor.SwitchSynthesis
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false scripts/SpinFlip.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false scripts/SpinFlipExample.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false scripts/tiling/SpinFlip.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false scripts/tiling/SpinFlipExample.lean
 ```

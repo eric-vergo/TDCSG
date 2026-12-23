@@ -32,7 +32,7 @@ radius works uniformly on any tail.
 
 ## Two additional Lean tests
 
-I wrote [PlacementSeed](../../scripts/PlacementSeed.lean) to check two
+I wrote [PlacementSeed](../../scripts/critical-radius/PlacementSeed.lean) to check two
 possible stronger interpretations.
 
 1. **The same seed can already have an infinite orbit.** In `same_seed`
@@ -89,7 +89,7 @@ lake build TDCSG.CriticalRadius.SturmianTwoRims TDCSG.CriticalRadius.SturmianTwo
 lake env lean TDCSG/CriticalRadius/SturmianTwoRims.lean
 lake env lean TDCSG/CriticalRadius/SturmianTwoRimsMixed.lean
 lake env lean TDCSG/Continuation/OpeningSynthesis.lean
-lake env lean scripts/SturmianTwoRims.lean
-lake env lean scripts/OpeningSynthesis.lean
-lake env lean scripts/PlacementSeed.lean
+lake env lean scripts/critical-radius/SturmianTwoRims.lean
+lake env lean scripts/continuation/OpeningSynthesis.lean
+lake env lean scripts/critical-radius/PlacementSeed.lean
 ```

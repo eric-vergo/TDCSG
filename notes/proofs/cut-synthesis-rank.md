@@ -9,7 +9,7 @@ answer is $4/256=1/64$. Multiplying by sixteen gives the normalized
 guarantee $1/4$. The corresponding normalized guarantees are $1$ for the
 [prefix masks](separated-masks.md) and $1/16$ for
 [independent masks](crossing-power.md). The downstream theorem
-[`four`](../../scripts/CutSynthesisRank.lean) checks this comparison
+[`four`](../../scripts/tensor/CutSynthesisRank.lean) checks this comparison
 for an affine placement drawn from any orbit in the closed disk union at
 the fivefold necklace radius.
 
@@ -50,7 +50,7 @@ $$
 
 This is `maximin_iff`. The same number is the covering radius of the
 length-$m$ cyclic windows of $0^m1^m$, by
-[`block_cycle`](../../scripts/PatternReview.lean).
+[`block_cycle`](../../scripts/reviews/PatternReview.lean).
 [Chung and Cooper, §1](https://fanchung.ucsd.edu/wp/debruijn.pdf)
 study how short a cycle can be for a prescribed covering radius.
 Here the cycle is fixed.
@@ -79,4 +79,4 @@ placements within this menu. Cuts outside it remain a separate question.
 The rank test does not implement quantum erasure correction.
 
     env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build +TDCSG.Tensor
-    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/CutSynthesisRank.lean
+    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/tensor/CutSynthesisRank.lean

@@ -6,8 +6,8 @@ The centre, price, scale and spin results passed an independent source build.
 I rebuilt the seven `RotationCentres` modules, `SevenOrigin`, `SevenExact`,
 `TDCSG.Supercritical` and `TDCSG` in a private overlay with local dependency
 artifacts. Both scripts passed through `import TDCSG`. The reported axioms
-were `propext`, `Classical.choice` and `Quot.sound`. [Original checks](../../scripts/RotationCentres.lean) ·
-[Independent checks](../../scripts/RotationCentresReview.lean)
+were `propext`, `Classical.choice` and `Quot.sound`. [Original checks](../../scripts/critical-radius/RotationCentres.lean) ·
+[Independent checks](../../scripts/reviews/RotationCentresReview.lean)
 
 ## Legal words and thresholds
 
@@ -34,7 +34,7 @@ were `propext`, `Classical.choice` and `Quot.sound`. [Original checks](../../scr
   of the infima even though the negative chord endpoint fails the exact
   centre test at criticality. [Price proofs](../../TDCSG/CriticalRadius/RotationCentresPrices.lean) ·
   [Threshold proofs](../../TDCSG/CriticalRadius/RotationCentres.lean) ·
-  [Fivefold checks](../../scripts/RotationCentres.lean)
+  [Fivefold checks](../../scripts/critical-radius/RotationCentres.lean)
 
 ## Sevenfold endpoints and recorded information
 
@@ -57,7 +57,7 @@ The proof note correctly counts two exact **phases**.
 `distinct_exact_negative_lifts` gives two distinct lifts of phase $-1$
 at zero, using the two disk sign permutations at $B$. The identity is a
 third exact lift. [Proof note](critical-rotation-centres.md) ·
-[Independent checks](../../scripts/RotationCentresReview.lean)
+[Independent checks](../../scripts/reviews/RotationCentresReview.lean)
 
 `seven_prefixes` matches any finite list of phases and a finite horizon
 using one larger admissible slope. The registered first bit at
@@ -72,7 +72,7 @@ with bits interpreted as integers. Subtract the sums for successive
 horizons to get the later bit. `same_words_same_slope` also verifies that
 the executing pair of words fixes the slope even when the phases, bases
 and radii vary. The proof recovers the displacement by subtracting the
-two translations and uses its nonzero value to cancel. [Independent checks](../../scripts/RotationCentresReview.lean) ·
+two translations and uses its nonzero value to cancel. [Independent checks](../../scripts/reviews/RotationCentresReview.lean) ·
 [Mechanical coding](https://arxiv.org/pdf/2103.13619#page=1) ·
 [Formal Hermite identity](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/BigOperators.html#Int.sum_floor_add_div)
 
@@ -89,12 +89,12 @@ two translations and uses its nonzero value to cancel. [Independent checks](../.
    should differ at phase $1-a$, with the boundary times and the limit at
    slope one checked separately. The sum and first-bit controls verify the
    symbolic identities. The closure classification and query bounds remain
-   proposed. [First-bit sum](../../scripts/RotationCentresReview.lean)
+   proposed. [First-bit sum](../../scripts/reviews/RotationCentresReview.lean)
 
 ## Replay
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/RotationCentres.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/RotationCentresReview.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/critical-radius/RotationCentres.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/reviews/RotationCentresReview.lean
 ```

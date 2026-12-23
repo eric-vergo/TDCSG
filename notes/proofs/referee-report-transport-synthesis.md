@@ -30,7 +30,7 @@ using Lean's default kernel. It gives no project-wide coverage guarantee.
   compacted words at 36, 37 and 38 ticks by deleting every possible position
   in each phase. Minimum pair distances were $6,7,7$ for the smooth
   four/eight pulses and $5,6,7$ for the hard orders three through eight.
-  This tests [`single_tick`](../../scripts/SturmianRealizationTransfer.lean)
+  This tests [`single_tick`](../../scripts/critical-radius/SturmianRealizationTransfer.lean)
   at three substitutions. Comparing equal survivor counts instead gives
   the five-bit penalty in `equal_observations`. For intact flags, enumerating
   rational phase boundaries and intervening midpoints gave distances six
@@ -42,7 +42,7 @@ using Lean's default kernel. It gives no project-wide coverage guarantee.
   exact pairs of rational coefficients of $1,\sqrt3$ reproduced all six
   [gap rows](holonomy-twelfth-carry.md#precision), including 3,936
   presentations and 1,681 readings at cap 256. Those pairwise minima are
-  experimental. The [cap-four control](../../scripts/ReadingPrecisionControl.lean)
+  experimental. The [cap-four control](../../scripts/continuation/ReadingPrecisionControl.lean)
   proves $4/35<1/7$. For prime seven I checked the 40-entry chain minimum
   and excluded `Chain 5 127`. Only the exponent $127$ transfers from the
   reciprocal gap. The separate sixteen-entry result counts seventh roots.
@@ -51,13 +51,13 @@ using Lean's default kernel. It gives no project-wide coverage guarantee.
 * **Words and frames.** I checked the joint count against
   [`Pooled.joint` and `Pooled.geometric`](../../TDCSG/Physics/MemoryBudget.lean).
   One word must work simultaneously on every labelled probe for a given
-  assignment. The [seven-block square swap](../../scripts/ThickClock.lean)
+  assignment. The [seven-block square swap](../../scripts/physics/ThickClock.lean)
   concerns positions. The [even sign restriction](../../TDCSG/Physics/ParkedSpin.lean)
   assumes global plane identity and observes the entire strict register.
 
 ## What survives a change of crop
 
-The [training replay](../../scripts/CrossCell.lean) gave 382 pooled outputs
+The [training replay](../../scripts/physics/CrossCell.lean) gave 382 pooled outputs
 in the original order, 191 after reversal, 178 cross-cell coincidences
 and a smaller erased fibre of size at most four for each outside row.
 The dimensions nine and five use positive route probabilities summing
@@ -71,7 +71,7 @@ Of 78 conflicts, 42 cleared and 36 persisted. The two new conflicts
 at $\pm(5,8,4,0)$ have charges $(10,11)\to(11,11)$.
 
 **Additional finite control.** To repeat the comparison, run
-`lake env lean --run scripts/MarkerHoldout.lean --rows 93 13`.
+`lake env lean --run scripts/walls/MarkerHoldout.lean --rows 93 13`.
 Skip the 123 `absent-target` lines. Read the tab-separated columns as
 strings, preserving leading zeros. All 1,069 `whole` words differ. Each
 of `keptPlus` and `keptMinus` is injective. Their union has 2,138 words.
@@ -111,7 +111,7 @@ capacity remains unsettled here.
 I checked [`exists_rank_bound_eq`](../../TDCSG/Physics/MemoryTail.lean)
 at trace one, rank budget two and target $I_5/5$, obtaining unhalved
 trace norm $6/5$. For an erased block the survivor cap must cover all
-selected rows together. The [qubit replay](../../scripts/MemoryTail.lean)
+selected rows together. The [qubit replay](../../scripts/physics/MemoryTail.lean)
 separately verifies physical attainment at $1/2$.
 
 I checked the [written nine-row argument](referee-report-realization-tail.md#nine-row-cell-calculation-in-writing).
@@ -157,12 +157,12 @@ lake env lean "$d/Axioms.lean"
 lake env leanexport TDCSG -- $(cat "$d/names") > "$d/library.ndjson"
 lake env leanchecker --from-export "$d/library.ndjson"
 for m in SturmianRealizationTransfer ReadingPrecisionControl TransportPlate; do
-  lake env lean -R scripts -o "$d/$m.olean" "scripts/$m.lean"
-  awk -v m="$m" '/^theorem / {print m "." $2}' "scripts/$m.lean" > "$d/$m.names"
+  lake env lean -R scripts -o "$d/$m.olean" scripts/*/"$m.lean"
+  awk -v m="$m" '/^theorem / {print m "." $2}' scripts/*/"$m.lean" > "$d/$m.names"
   lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"
     leanexport "$2" -- $(cat "$1/$2.names")' _ "$d" "$m" > "$d/$m.ndjson"
   lake env leanchecker --from-export "$d/$m.ndjson"
 done
-lake env lean --run scripts/TransportPlate.lean --check
-lake env lean --run scripts/MarkerHoldout.lean --check
+lake env lean --run scripts/plates/TransportPlate.lean --check
+lake env lean --run scripts/walls/MarkerHoldout.lean --check
 ```

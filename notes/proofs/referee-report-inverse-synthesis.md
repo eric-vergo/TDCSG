@@ -16,7 +16,7 @@ claims agree with the checked hypotheses.
   `common_limits` at the larger radius. At criticality the strict sublevel
   is empty and an infinite orbit still has an accumulation point.
   `radiusOfWidth_orbit` needs one fixed unit functional. The
-  [deletion and direction tests](../../scripts/BoundaryPolesReview.lean)
+  [deletion and direction tests](../../scripts/reviews/BoundaryPolesReview.lean)
   show that any finite deletion is allowed, while changing direction
   can hide a full unit of radius.
 * **Internal plane.** `StarModel.sample` uses actual orbit membership.
@@ -45,7 +45,7 @@ claims agree with the checked hypotheses.
   The proof combines `width_orbit_eq`, `pair_recurrence` and
   `pair_gap`. A putative copy in a repetitive chart would transfer
   back with bounded gaps by `relativelyDense_copies`, contradicting
-  uniqueness. The [directed-pair test](../../scripts/StarInverseReview.lean)
+  uniqueness. The [directed-pair test](../../scripts/reviews/StarInverseReview.lean)
   identifies the particular triangle and even matches all directed
   differences. `simultaneous_crops` permits a larger radius chosen
   after the crop size. It gives no matching lower bound of order $1/N$.
@@ -155,7 +155,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 
 for m in $(awk '!seen[$1]++ {print $1}' "$scr")
 do
-  caffeinate -i lake env lean -R scripts -o "$d/$m.olean" "scripts/$m.lean"
+  caffeinate -i lake env lean -R scripts -o "$d/$m.olean" scripts/*/"$m.lean"
   awk -v m="$m" 'BEGIN {print "import " m} $1==m {print "#print axioms " $2}' \
     "$scr" > "$d/Check.lean"
   caffeinate -i lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$1/Check.lean"' sh "$d"
@@ -164,9 +164,9 @@ do
   caffeinate -i lake env leanchecker --from-export "$d/$m.ndjson"
   rm "$d/$m.ndjson"
 done
-caffeinate -i lake env lean --run scripts/SpinSection.lean
-caffeinate -i lake env lean --run scripts/RouteReview.lean
-caffeinate -i lake env lean --run scripts/InversePlate.lean --check
+caffeinate -i lake env lean --run scripts/physics/SpinSection.lean
+caffeinate -i lake env lean --run scripts/reviews/RouteReview.lean
+caffeinate -i lake env lean --run scripts/plates/InversePlate.lean --check
 for m in fivefold-pair fivefold-triangle
 do
   rsvg-convert -o "$d/$m.png" "notes/figures/physics/$m.svg"

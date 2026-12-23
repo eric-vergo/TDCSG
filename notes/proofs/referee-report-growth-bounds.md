@@ -46,7 +46,7 @@ The bank quantifier fixes the endpoints before the grouping and initial mask.
   probe `crystalOrderOne` checks. The upper-bound note, research
   directions and tiling agent brief now include the order qualification.
   [Upper bound](../../TDCSG/Tensor/GrowthUpper.lean) ·
-  [Proof note](growth-upper.md) · [Research directions](../physics-directions.md)
+  [Proof note](growth-upper.md) · [Research directions](../planning/physics-directions.md)
 
 The short paper's abstract and §3.8 specify crystallographicity of the
 least common multiple and require both orders at least two. The half-turn
@@ -64,7 +64,7 @@ to the synthesis review.
 ## Verification
 
 I read the library definitions and proofs, ran `lake build TDCSG`, and
-froze the [independent script](../../scripts/GrowthBoundsReview.lean) before
+froze the [independent script](../../scripts/reviews/GrowthBoundsReview.lean) before
 reading the authors' notes, scripts and agent instructions. The fresh
 public-import tests cover signed translation replay at a nonzero seed,
 common-root powers at the stated margin, both mixed-order orientations,
@@ -86,6 +86,6 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for target in GrowthBoundsReview GrowthGrid GrowthHalf GrowthUpper; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$target.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$target.lean"
 done
 ```

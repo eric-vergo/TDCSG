@@ -5,7 +5,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 **Pass in the specified crossing menu.** I read the Lean definitions and
 proofs, built `TDCSG` and checked the geometry, ranks and losses through
 `import TDCSG` before reading the author scripts or reports. All eight
-[review theorems](../../scripts/CutReview.lean) and the three author scripts
+[review theorems](../../scripts/reviews/CutReview.lean) and the three author scripts
 passed strict elaboration. The printed axioms were confined to `propext`,
 `Classical.choice` and `Quot.sound`.
 
@@ -47,7 +47,7 @@ the phase-zero point applied signed rotations about $-1$ and $1$ through
 plotted vertex occurrences within $10^{-6}$ SVG units per coordinate.
 Projecting the four encoder strings onto each erased set and its complement
 matched all 16 pairs of strings. The exact legality and vertices rest on
-[Lean](../../scripts/CapacityPlate.lean). These paths use the first radius,
+[Lean](../../scripts/plates/CapacityPlate.lean). These paths use the first radius,
 whereas the affine placement uses the necklace radius.
 
 ## Scope of the nine comparisons
@@ -104,7 +104,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 for m in $(awk '{print $1}' "$scr" | sort -u) SeparatedMasks
 do
   caffeinate -i lake env lean -R scripts -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
 done
 awk '$1 !~ /^(CutReview|CutSynthesis|CutSynthesisRank|CapacityPlate)$/' "$scr" > "$d/Shared.txt"
 awk '$1 == "CutReview" || $1 == "CutSynthesis" || $1 == "CutSynthesisRank"' "$scr" > "$d/Synthesis.txt"
@@ -120,7 +120,7 @@ do
     sh "$d" $imports -- $(awk '{print $2}' "$names") > "$d/$group.ndjson"
   caffeinate -i lake env leanchecker --from-export "$d/$group.ndjson"
 done
-caffeinate -i lake env lean --run scripts/CapacityPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/CapacityPlate.lean --check
 caffeinate -i lake test
 BASH
 ```

@@ -82,7 +82,7 @@ The rotated basis states differ in an erased off-diagonal entry even
 though the computational histograms coincide. The matrix in the
 original basis tests a real coherence. Nonzero leakage alone does
 not imply access to both quadratures of an unknown phase.
-[Downstream tests, `both`, `original`, `rotated`](../../scripts/PatternRigidity.lean)
+[Downstream tests, `both`, `original`, `rotated`](../../scripts/tiling/PatternRigidity.lean)
 
 ## Provenance and limits
 
@@ -104,7 +104,7 @@ and the matrix test of
 $(P_0+Q_0+P_1-Q_1)/2$ and $(P_3+Q_3)/\sqrt2$, writing words for
 kets, occupy three classes. At site zero the two transition terms
 are $1/4$ and $-1/4$ and cancel.
-[Lean, `odd_slack`](../../scripts/PatternRigidity.lean).
+[Lean, `odd_slack`](../../scripts/tiling/PatternRigidity.lean).
 For $2k+1$ with $k\ge2$, each occupied run contributes at most
 one direction. Thus there must be at least $k$ runs separated by at
 least $k$ gaps. This counting argument leaves $k$ isolated classes

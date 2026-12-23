@@ -85,7 +85,7 @@ groups are proved by short permutation identities and the cycle and
 adjacent-swap generation theorem. The replay imports the public root and
 checks all five examples and eight library declarations. The axiom
 checks report only `propext`, `Classical.choice` and `Quot.sound`.
-[Public replay](../../scripts/SpinSymmetric.lean)
+[Public replay](../../scripts/physics/SpinSymmetric.lean)
 
 The incoming transfer criterion tests phase products and requires complete
 fibres for its converse. Fixed-site cleaning constructs section rows
@@ -101,5 +101,5 @@ four-cycles on five sites and compare it with the sign masks used here.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/SpinSymmetric.lean
+caffeinate -i lake env lean scripts/physics/SpinSymmetric.lean
 ```

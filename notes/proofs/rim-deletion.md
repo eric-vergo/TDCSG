@@ -35,7 +35,7 @@ give a witness for the lower inequality and an upper bound on every code.
 
 Both statements include $m=0$, when the largest size is one.
 For $m=3$, $h=1/10000$, $n=7$, the
-[public checks](../../scripts/RimDeletion.lean) give $86\le M\le835$
+[public checks](../../scripts/smoothing/RimDeletion.lean) give $86\le M\le835$
 at the intermediate scale and $183\le M\le4072$ at $h/8$.
 The intermediate tests take the lower bound at $0.73h$ and the upper
 bound at $0.76h$. The uniform theorems apply throughout the interval.
@@ -126,7 +126,7 @@ For related constrained-source bounds see
 
 ## Two readings
 
-In the [downstream proofs](../../scripts/RimDeletion.lean) every legal
+In the [downstream proofs](../../scripts/smoothing/RimDeletion.lean) every legal
 pair occurs physically, by the intact count and the link bound.
 A message with equal letters consumes one possible survivor. Every other
 message consumes two. The available sets must be disjoint. If $L$ of the
@@ -138,7 +138,7 @@ and exhaust the remaining eight letters. Thus `intermediate_two` and
 `fine_two` attain the bounds.
 
 Run `lake build TDCSG` and
-`lake env lean -DwarningAsError=true scripts/RimDeletion.lean`.
+`lake env lean -DwarningAsError=true scripts/smoothing/RimDeletion.lean`.
 The nineteen axiom checks use only `propext`, `Classical.choice` and
 `Quot.sound`. The optimal leading constants for longer codes, exact
 counts of distinct deletion outputs and multiple unknown losses remain open.

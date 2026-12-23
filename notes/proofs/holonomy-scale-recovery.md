@@ -228,13 +228,13 @@ and [first-exit transform](holonomy-exit-walk.md).
 | $1/4$ | $68/257$ | $4112/65537$ | $262208/16777217$ | $1/2$ |
 | $1/2$ | $32/257$ | $512/65537$ | | $0$ |
 
-The [downstream checks](../../scripts/ScaleRecovery.lean) calculate the
+The [downstream checks](../../scripts/continuation/ScaleRecovery.lean) calculate the
 transcripts from the finite marked inverse and apply the new inverse
 to any supported probability law, including laws without grid support.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.ScaleRecoveryStability
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ScaleRecovery.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ScaleRecovery.lean
 ```
 
 [Independent review](referee-report-natural-scale.md)

@@ -139,16 +139,16 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/Tetrahedron.lean --check
-caffeinate -i lake env lean --run scripts/TetrahedronPlate.lean --check
+caffeinate -i lake env lean --run scripts/physics/Tetrahedron.lean --check
+caffeinate -i lake env lean --run scripts/plates/TetrahedronPlate.lean --check
 ~~~
 
 The library and all 23 example modules built in 11,850 jobs. Twenty
 existing unused-tactic warnings came from the eightfold and twelvefold
 critical-radius modules. All 4,654 self-tests passed. The engine checked
 16 animations with no errors and no labels closer than three pixels.
-The [counting script](../../scripts/Tetrahedron.lean) and
-[plate generator](../../scripts/TetrahedronPlate.lean) passed. I
+The [counting script](../../scripts/physics/Tetrahedron.lean) and
+[plate generator](../../scripts/plates/TetrahedronPlate.lean) passed. I
 regenerated the SVG in a separate directory, compared it byte for byte
 and inspected an offline render. Both files had SHA-256
 `519209590bda301376fb47b93cb738f22045ce3625e73f0e9c0efd783e216d7d`.

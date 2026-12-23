@@ -13,7 +13,7 @@ path must avoid the wall at every step, including its starting point.
 ## Reading the two disks
 
 At radius $R$ the blue dots show points reached from zero by up to 24
-signed turns. The [Lean script](../../scripts/PrecisionPlate.lean) uses
+signed turns. The [Lean script](../../scripts/plates/PrecisionPlate.lean) uses
 integer coordinates in the basis $1,\zeta,\zeta^2,\zeta^3$ for
 $\zeta=\exp(2\pi i/5)$. It tests disk membership before applying each
 turn. The expansion yields 1,001 coordinate tuples. `PrecisionPlate.cloud_mem`
@@ -99,10 +99,10 @@ SVG with the following commands.
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/PrecisionPlate.lean --plate
+  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/plates/PrecisionPlate.lean --plate
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/PrecisionPlate.lean --check
+  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/plates/PrecisionPlate.lean --check
 ```
 
 The check compares UTF-8 bytes. The printed axiom checks use only

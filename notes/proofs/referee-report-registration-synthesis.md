@@ -16,8 +16,8 @@ I inspected the transcript definitions and proofs, rebuilt
 `TranscriptTopology`, `Walls` and the `TDCSG` entry point into a
 separate output directory, and ran fresh checks through `import TDCSG`
 before comparing the synthesis prose. All five proofs in
-[RegistrationReview](../../scripts/RegistrationReview.lean) and all 22
-axiom checks in [RegistrationSynthesis](../../scripts/RegistrationSynthesis.lean)
+[RegistrationReview](../../scripts/reviews/RegistrationReview.lean) and all 22
+axiom checks in [RegistrationSynthesis](../../scripts/walls/RegistrationSynthesis.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`.
 I separately exported the five fresh proofs and replayed them in Lean's
 default kernel.
@@ -133,7 +133,7 @@ mods=$(awk '{print $1}' "$scr" | sort -u)
 for m in $mods
 do
   caffeinate -i lake env lean -R scripts -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
 done
 standalone='TilingPlate OneChartPlate PhysicalSupportReview RegistrationReview'
 awk '$1 !~ /^(TilingPlate|OneChartPlate|PhysicalSupportReview|RegistrationReview)$/' \
@@ -153,8 +153,8 @@ do
     sh "$d" $imports -- $(awk '{print $2}' "$names") > "$d/$group.ndjson"
   caffeinate -i lake env leanchecker --from-export "$d/$group.ndjson"
 done
-caffeinate -i lake env lean scripts/MaskThree.lean
-caffeinate -i lake env lean --run scripts/OrbitCrossing.lean
-caffeinate -i lake env lean --run scripts/TilingPlate.lean --check
-caffeinate -i lake env lean --run scripts/OneChartPlate.lean --check
+caffeinate -i lake env lean scripts/walls/MaskThree.lean
+caffeinate -i lake env lean --run scripts/tensor/OrbitCrossing.lean
+caffeinate -i lake env lean --run scripts/plates/TilingPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/OneChartPlate.lean --check
 ```

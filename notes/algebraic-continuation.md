@@ -634,7 +634,7 @@ point, hence the same real part and $c=1/2$. The inverse turn gives
 real part $-2(1-c)$ and exits even for six. This does not identify
 $S_n$ with $T$ in general.
 
-The [finite search](../scripts/ContinuationExperiments.lean) tracks
+The [finite search](../scripts/continuation/ContinuationExperiments.lean) tracks
 both endpoint and slope in cyclotomic coordinates. It compares the
 two tests for orders 5, 6, 7, 8, 10 and 12, probes critical seeds and
 includes mixed pairs $(3,4),(4,3)$. Counts at a depth cap and improvements
@@ -644,7 +644,7 @@ improved twice, at lengths 24 and 48 after a baseline of 12. For each,
 the [strict reverse search](proofs/continuation-experiments.md) from the
 target at the new cost exhausted its orbit without finding the source.
 Reversing any cheaper word would contradict that exclusion. This proves
-optimality conditional on the computation. The [research directions](continuation-directions.md)
+optimality conditional on the computation. The [research directions](planning/continuation-directions.md)
 give criteria for turning such searches into proofs.
 
 ## Sources and scope

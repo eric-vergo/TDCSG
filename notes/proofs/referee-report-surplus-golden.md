@@ -67,7 +67,7 @@ survivors there are no zeros. Independent enumeration and the Lean
 script agree on all four counts. The script also replays the 126 cuts
 of the nine-slot full-support control and the seven-slot coherent
 pairs with different survivor sets.
-[Finite controls](../../scripts/SurplusMemory.lean)
+[Finite controls](../../scripts/physics/SurplusMemory.lean)
 
 ## Added fivefold ports
 
@@ -105,8 +105,8 @@ new loss and survival strings. The 22 erased ports per route and all
 seven plotted positions against the complex embedding, their colours
 against the two old keys, and the five score rows against the export.
 [Plate 19](../figures/walls/19-golden-additions.svg) ·
-[New export](../../scripts/GoldenAdditions.lean) ·
-[Prior export](../../scripts/GoldenTransfer.lean)
+[New export](../../scripts/walls/GoldenAdditions.lean) ·
+[Prior export](../../scripts/walls/GoldenTransfer.lean)
 
 ## Replay
 
@@ -121,11 +121,11 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/SurplusMemory.lean
-caffeinate -i lake env lean --run scripts/GoldenAdditions.lean
-caffeinate -i lake env lean --run scripts/GoldenAdditions.lean --rows 84 12
-caffeinate -i lake env lean --run scripts/GoldenTransfer.lean --rows 84 12
-caffeinate -i lake env lean --run scripts/GoldenTransfer.lean --rows 67 8
+caffeinate -i lake env lean scripts/physics/SurplusMemory.lean
+caffeinate -i lake env lean --run scripts/walls/GoldenAdditions.lean
+caffeinate -i lake env lean --run scripts/walls/GoldenAdditions.lean --rows 84 12
+caffeinate -i lake env lean --run scripts/walls/GoldenTransfer.lean --rows 84 12
+caffeinate -i lake env lean --run scripts/walls/GoldenTransfer.lean --rows 67 8
 ~~~
 
 The library and all 23 example modules built in 11,966 jobs with 20

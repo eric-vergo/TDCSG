@@ -215,4 +215,4 @@ also apply to $10D^{1/2}HD^{1/2}$. It also checks the dihedral distance
 coefficient lists using the exact radical expressions.
 [Matrix criterion](../../TDCSG/Physics/BlindSpectrumMatrix.lean) ·
 [Pentagon laws](../../TDCSG/Physics/BlindSpectrum.lean) ·
-[Exact checks](../../scripts/BlindSpectrum.lean)
+[Exact checks](../../scripts/physics/BlindSpectrum.lean)

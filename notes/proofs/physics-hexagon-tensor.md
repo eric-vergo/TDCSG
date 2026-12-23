@@ -17,7 +17,7 @@ assignments. Lean proves the two contractions, the lifting test at
 three and the [reduction to supported relations](physics-torsion-graph.md).
 The shape classification, prime-five lower bound and injective
 comparison below are written arguments.
-The [replay](../../scripts/HexagonTensor.lean) checks both shape classifications
+The [replay](../../scripts/physics/HexagonTensor.lean) checks both shape classifications
 independently by finite enumeration.
 
 ## A sixteen-entry upper bound at seven
@@ -172,7 +172,7 @@ on cells for both exhaustive colouring counts.
 
 ```sh
 lake build TDCSG.Physics.HexagonTensorFive TDCSG.Physics.HexagonTensorLift
-lake env lean --run scripts/HexagonTensor.lean --check
+lake env lean --run scripts/physics/HexagonTensor.lean --check
 ```
 
 For a written extension choose $a,b\ge1$. Link $a$ successive column

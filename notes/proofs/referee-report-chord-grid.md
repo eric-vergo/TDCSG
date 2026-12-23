@@ -7,7 +7,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 claim for all $N\ge3$ with an exact computational step. For $N$
 distinct planar sites, the regular squared chord grid and ordered mean
 two force a regular polygon of circumradius one. There is no requirement
-on grid multiplicities. The [Lean program](../../scripts/ChordGrid.lean)
+on grid multiplicities. The [Lean program](../../scripts/critical-radius/ChordGrid.lean)
 is an executable search. Neither its correctness nor the geometric
 theorem has a Lean kernel proof here.
 
@@ -89,7 +89,7 @@ the reduction neither identifies sites nor changes folded distances.
 I replayed the repository program from the checkout root.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ChordGrid.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/critical-radius/ChordGrid.lean
 ```
 
 It exited successfully. Trial division covers $2$ through $p-1$, and

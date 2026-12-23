@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
 Both results passed review. I read the definitions and proofs in the six
 library files, rebuilt `TDCSG`, and checked
-[`ScaleReview.lean`](../../scripts/ScaleReview.lean) through `import TDCSG`
+[`ScaleReview.lean`](../../scripts/reviews/ScaleReview.lean) through `import TDCSG`
 before consulting the authors' scripts and notes. Both authors' scripts
 then passed strict elaboration. The axiom checks reported only
 `propext`, `Classical.choice` and `Quot.sound`.
@@ -109,7 +109,7 @@ separately.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for src in TDCSG/Walls/LinearCrop{Geometry,,Lower}.lean \
   TDCSG/Walls/MaskVariance{Walk,Criterion,}.lean \
-  scripts/{ScaleReview,LinearCrop,MaskVariance}.lean; do
+  scripts/*/{ScaleReview,LinearCrop,MaskVariance}.lean; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false "$src" || exit
 done

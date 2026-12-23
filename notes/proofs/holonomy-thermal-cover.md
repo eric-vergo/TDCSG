@@ -144,11 +144,11 @@ the constant table has synthesis cost one and orbit dimension $N$.
 
 ## Checks and scope
 
-Run the [downstream examples](../../scripts/ThermalCover.lean) with
+Run the [downstream examples](../../scripts/continuation/ThermalCover.lean) with
 
 ```sh
 lake build TDCSG.Continuation.ThermalCover
-lake env lean scripts/ThermalCover.lean
+lake env lean scripts/continuation/ThermalCover.lean
 ```
 
 They construct the same nonprincipal character modulo three as

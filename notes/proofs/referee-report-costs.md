@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Verdict.** The three claims hold under the stated hypotheses. The
-[downstream checks](../../scripts/CostReview.lean) use `import TDCSG`.
+[downstream checks](../../scripts/reviews/CostReview.lean) use `import TDCSG`.
 I inspected and recompiled all seven source files and ran independent
 tests before comparing the author scripts and notes. The printed axiom
 dependencies contain only `propext`, `Classical.choice` and `Quot.sound`.
@@ -66,6 +66,6 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for check in CostReview AdaptiveRow MaskEqual SwitchGrowth
 do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
-    -DwarningAsError=true "scripts/$check.lean" || exit 1
+    -DwarningAsError=true scripts/*/"$check.lean" || exit 1
 done
 ```

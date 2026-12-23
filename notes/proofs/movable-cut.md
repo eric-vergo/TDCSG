@@ -128,12 +128,12 @@ one common point away from zero.
 
 ## Reproduction
 
-The [downstream tests](../../scripts/MovableCut.lean) compare centered
+The [downstream tests](../../scripts/tensor/MovableCut.lean) compare centered
 and movable witnesses on 16 copies, check the common bank and the
 radius obstruction, and contrast the failed 34-word table with the
 18-word example on 17 copies.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tensor.MovableCut
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/MovableCut.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/tensor/MovableCut.lean
 ```

@@ -135,7 +135,7 @@ crop price for arbitrary readers that can realize a different table.
 The proof provides an existential rounding constant, with no evaluated
 numerical value for the sufficient crop radius at $r=4$.
 
-The [public downstream checks](../../scripts/LinearCrop.lean) exercise
+The [public downstream checks](../../scripts/walls/LinearCrop.lean) exercise
 the $392$-packet reader with an offset, the eight-read obstruction on
 the same list, the crop and overlap lower bounds at radius four, and a
 one-site installation at the necklace radius. The axiom checks report
@@ -143,5 +143,5 @@ one-site installation at the necklace radius. The axiom checks report
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/LinearCrop.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean scripts/walls/LinearCrop.lean
 ```

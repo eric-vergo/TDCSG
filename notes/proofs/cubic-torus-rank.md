@@ -43,9 +43,9 @@ The downstream checks use the concrete order-seven slope $\alpha$ from
 They check rank three at the times $2^n$, the span identity with one zero side,
 and failures when both slopes or both sides vanish. All checked declarations
 depend only on `propext`, `Classical.choice`, and `Quot.sound`.
-[Downstream checks](../../scripts/CubicTorusRank.lean)
+[Downstream checks](../../scripts/critical-radius/CubicTorusRank.lean)
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.CriticalRadius.CubicTorusRank
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/CubicTorusRank.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/critical-radius/CubicTorusRank.lean
 ```

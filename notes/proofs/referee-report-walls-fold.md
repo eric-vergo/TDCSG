@@ -122,7 +122,7 @@ finite sums and all positive radii in the stated range.
 
 ## Plates
 
-I ran the [Lean generator](../../scripts/WallPlates.lean) in a fresh
+I ran the [Lean generator](../../scripts/plates/WallPlates.lean) in a fresh
 output directory with the pinned toolchain. All ten SVGs matched the
 committed files byte for byte. I inspected the rendered
 [covering](../figures/walls/08-covering.svg),

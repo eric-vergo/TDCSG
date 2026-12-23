@@ -37,4 +37,4 @@ The downstream checks include the 12-position ambiguity and recovery
 from those same positions together with mode 35. The enclosure, certificate,
 sharp distance, recovery and downstream checks depend only on
 `propext`, `Classical.choice` and `Quot.sound`.
-[Downstream checks](../../scripts/SampleNodes.lean)
+[Downstream checks](../../scripts/continuation/SampleNodes.lean)

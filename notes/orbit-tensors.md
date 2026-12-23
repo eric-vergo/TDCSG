@@ -195,7 +195,7 @@ the two-partition menu are excluded from this guarantee.
 The same rows form a [quantum code dictionary](proofs/pattern-capacity.md).
 For any placement the term indexed by $v$ attains rank one on some
 admissible line exactly when the word $v$ is realizable. This
-[rank test](../scripts/CutReview.lean) checks the support of the
+[rank test](../scripts/reviews/CutReview.lean) checks the support of the
 encoder. Recovery after erasure also depends on its amplitudes.
 
 ### A bound for all placements
@@ -248,7 +248,7 @@ intervals under long ones, so a collision would give a signed sum
 of increasing weights with each weight larger than the sum of
 its predecessors. The sharp saving when intervals overlap is open.
 [Construction](../TDCSG/Tensor/RankGapsDesign.lean) ·
-[Downstream checks](../scripts/RankGaps.lean)
+[Downstream checks](../scripts/tensor/RankGaps.lean)
 
 Can all five bits still carry quantum information? In a second
 four-read placement the rows before flips $1,6$ and $3,8$ form

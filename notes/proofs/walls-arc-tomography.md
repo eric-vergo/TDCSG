@@ -98,14 +98,14 @@ concerns finite linear combinations of translates of a single
 $L^p$ function. Here the functions may have different radii and
 only dense physical samples enter the jump argument.
 
-Run `lake build TDCSG.Walls` and `lake env lean scripts/ArcTomography.lean`.
-The [controls](../../scripts/ArcTomography.lean) include $n+1$ offsets
+Run `lake build TDCSG.Walls` and `lake env lean scripts/walls/ArcTomography.lean`.
+The [controls](../../scripts/walls/ArcTomography.lean) include $n+1$ offsets
 at the necklace radius plus $n$, arbitrary finite translations of an
 actual chart, and cancellation of duplicate rows. A subcritical window
 is empty. With increasing radii and unit coefficients every pointwise
 series eventually adds one at each step, so Lean's default value zero
 for a divergent sum would give a false zero test without summability.
-The [finite crop test](../../scripts/ArcRowsReview.lean) rules out a
+The [finite crop test](../../scripts/reviews/ArcRowsReview.lean) rules out a
 uniform coefficient estimate from any bounded internal crop and any
 finite set of physical probes. Fix chart zero of seed zero at $s>R$ with weight
 one. A slightly larger radius gives another chart that agrees on the

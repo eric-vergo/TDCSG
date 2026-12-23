@@ -60,12 +60,12 @@ preserves both translations and, for mixed words, both signed turn
 totals. The two contacts use the same reversible excursion.
 
 
-The [checks](../../scripts/SturmianStrict.lean) combine strictness,
+The [checks](../../scripts/critical-radius/SturmianStrict.lean) combine strictness,
 infinite range and absence of a uniform margin at attained minima
 for the golden slope at orders $(5,5)$ and $(3,5)$.
 [Independent review of placement and strictness](referee-report-sturmian-placement.md)
 
 ```sh
 lake build TDCSG.CriticalRadius.SturmianStrictMixed
-lake env lean scripts/SturmianStrict.lean
+lake env lean scripts/critical-radius/SturmianStrict.lean
 ```

@@ -44,7 +44,7 @@ so the endpoint is always $P(\{t+\delta\})$. Equality wraps to zero.
 
 ## Two copies at seven
 
-The [order-seven close pair](../seven-close-pair.md) gives a nonzero
+The [order-seven close pair](../order-seven/seven-close-pair.md) gives a nonzero
 complex scale $C$ and a group element implementing the model right
 turn on the scaled right disk whenever the model radius $R\ge0$ and
 the target radius $r$ satisfy

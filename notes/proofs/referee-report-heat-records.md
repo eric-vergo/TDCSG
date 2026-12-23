@@ -290,7 +290,7 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/HeatRecords.lean --check
+caffeinate -i lake env lean --run scripts/physics/HeatRecords.lean --check
 ~~~
 
 The build completed 10,980 jobs including all 23 example modules.
@@ -298,7 +298,7 @@ The 20 unused-tactic warnings belong to the existing order-eight
 and order-twelve files. The suite passed 4,654 self-tests and 16
 animation checks with no pair of labels closer than three pixels.
 
-The [script](../../scripts/HeatRecords.lean) passed its stored-file
+The [script](../../scripts/physics/HeatRecords.lean) passed its stored-file
 check. A second run into an empty output tree reproduced all 146,554
 bytes of [plate 17](../figures/physics/17-heat-records.svg).
 I inspected the 1400 by 776 rendering using librsvg. The labels,

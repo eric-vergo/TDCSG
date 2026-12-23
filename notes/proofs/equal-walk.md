@@ -105,7 +105,7 @@ For general unequal moduli the three cubic coefficients can outweigh
 the central term. Extending the upper bound to arbitrary strict triangles
 is still open.
 
-Run `lake build TDCSG.Walls` and `lake env lean scripts/MaskEqual.lean`.
-The [public checks](../../scripts/MaskEqual.lean) cover noncollinear
+Run `lake build TDCSG.Walls` and `lake env lean scripts/walls/MaskEqual.lean`.
+The [public checks](../../scripts/walls/MaskEqual.lean) cover noncollinear
 and collinear supports, a midpoint, four taps at dominance equality,
 total collision, and the axioms of the public results.

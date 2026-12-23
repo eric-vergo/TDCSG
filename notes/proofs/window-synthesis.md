@@ -28,7 +28,7 @@ $c_k$ was the coefficient at $x$ in the coordinate $z-x$.
 
 At $n=7$, $x=0$ and **$s\ge B=1.623576155884372$**, the tests
 separate as follows. Lean proves the classification
-[at the endpoint](../../scripts/StrictReturnEndpoint.lean) and
+[at the endpoint](../../scripts/continuation/StrictReturnEndpoint.lean) and
 [above it](../../TDCSG/Continuation/ReturnGermLimitSeven.lean).
 
 | Test | Which germs pass? | Example |
@@ -88,7 +88,7 @@ which takes a transcendental seed in the open fivefold union at the
 outer necklace radius and rules out a global analytic invariant for
 a nonconstant germ. The local test here needs only accumulation.
 
-The [downstream controls](../../scripts/WindowSynthesis.lean) quantify
+The [downstream controls](../../scripts/walls/WindowSynthesis.lean) quantify
 both failures for $s>B$.
 
 * For $z^7$ the transported value is zero, while the degree-seven
@@ -170,7 +170,7 @@ displacement $10$. Two controls show exactly where this shortcut fails.
 * At $s=4$ the tip has no strict first letter. All its germs admit
   representatives even though its charts 0 and 1 align.
   At each $s>4$ it has all five exact return slopes.
-  [`tip_local`, `tip_false_positive` and `tip_loops`](../../scripts/WindowSynthesis.lean)
+  [`tip_local`, `tip_false_positive` and `tip_loops`](../../scripts/walls/WindowSynthesis.lean)
 * Observing at **any** $r>4$ gives the pair with bounded gaps in every
   eligible chart, including those of zero.
   [Independent pair tests](referee-report-exceptional-orbit.md)
@@ -179,7 +179,7 @@ displacement $10$. Two controls show exactly where this shortcut fails.
   The full two-chart comparison still separates these seeds
   (`tip_inaccessible` and `separated_charts`).
 
-The [independent tip check](../../scripts/WindowSynthesisReview.lean)
+The [independent tip check](../../scripts/reviews/WindowSynthesisReview.lean)
 also finds the unique translation $+5$ from chart zero of $5$ to
 chart zero of $-5$ at four after any such erasure. The corresponding
 slope-one motion from $-5$ to $5$ exists exactly for $s>4$.
@@ -273,8 +273,8 @@ For sufficiency realize the joint measurement and project its output.
 
 The sevenfold return distances give an algebraic argument for a
 transcendental series. Fix the clockwise primitive factor $u$ at $s=2$.
-The [scale test](../../scripts/WindowSynthesisReview.lean) and the
-[sum of actual distances](../../scripts/WindowScaleSum.lean)
+The [scale test](../../scripts/reviews/WindowSynthesisReview.lean) and the
+[sum of actual distances](../../scripts/continuation/WindowScaleSum.lean)
 give a single algebraic contraction $C$ for which
 $$
 \sum_{j\ge0}\frac{|y_{5\cdot7^j}|}{|1-u|}
@@ -311,7 +311,7 @@ At radius $1.6235761558844$, any finite batch of phases and finite
 prefixes for a target $0\le a<1$ can be matched by a single larger
 admissible slope. Even the golden target works this way, though no
 pair realizes its full all-phase record at seven.
-[Prefix checks](../../scripts/RotationCentres.lean)
+[Prefix checks](../../scripts/critical-radius/RotationCentres.lean)
 Conversely the first bit at phase $1-b$, $0<b<1$, tests $a\ge b$,
 and two executing words fix $a$ even when bases, radii and phases
 vary. [Registered bits and word recovery](referee-report-rotation-centres.md)
@@ -330,7 +330,7 @@ closed spin action at zero has all fourteen approximate phases
 and just the two exact phases $\pm1$. Squaring forgets the sign.
 Different lifts can even give the same sign.
 
-For **each** $\epsilon>0$, [`seven_phases`](../../scripts/StrictReturnEndpoint.lean)
+For **each** $\epsilon>0$, [`seven_phases`](../../scripts/continuation/StrictReturnEndpoint.lean)
 gives one $1<t<B$ such that at every $r\ge t$ all fourteen phases
 occur at distances strictly between zero and $\epsilon$. To get any
 slope $u$ including one, fix a strict nonzero return with primitive
@@ -377,7 +377,7 @@ Three tests would sharpen the comparisons.
 
 1. Find a nonidentity limiting slope at an infinite seed at every
    enlargement of $R_7$, allowing the seed to vary. The
-   [`moving_returns` criterion](../../scripts/ScaleChainReview.lean)
+   [`moving_returns` criterion](../../scripts/reviews/ScaleChainReview.lean)
    would give the first radius as the all-phase placement infimum
    for every eligible slope.
 2. Bound the observation radius needed to reject a false proposed
@@ -427,8 +427,8 @@ caffeinate -i lake test
 for m in $(awk '!seen[$1]++ {print $1}' notes/proofs/window-synthesis-scripts.txt)
 do
   case "$m" in
-    WindowPlate) caffeinate -i lake env lean --run "scripts/$m.lean" --check ;;
-    *) caffeinate -i lake env lean "scripts/$m.lean" ;;
+    WindowPlate) caffeinate -i lake env lean --run scripts/*/"$m.lean" --check ;;
+    *) caffeinate -i lake env lean scripts/*/"$m.lean" ;;
   esac
 done
 ~~~

@@ -6,9 +6,10 @@ This note collects what is currently known or suspected about the two-disk syste
 *Two-Disk Compound Symmetry Groups* (Hearn, Kretschmer, Rokicki, Streeter, Vergo, arXiv:2302.12950)
 beyond the paper itself, and sets out a research program. The detailed material is in
 [`arithmetic.md`](arithmetic.md), [`analytic-continuation.md`](analytic-continuation.md) and
-[`experiments.md`](experiments.md). Written proofs and their referee reports are in
+[`experiments.md`](computations/experiments.md). Written proofs and their referee reports are in
 [`proofs/`](proofs/). The current status of every result (proved in Lean, refereed, certified,
-computed, open) is summarized in the Results section of the [README](../README.md).
+computed, open) is in [`results.md`](results.md), and the notes are listed by topic in the
+[index](README.md).
 
 ## Conventions
 
@@ -86,9 +87,9 @@ of a normalized walk in two projections.
 3. **Through the units, the system carries L-values at s = 1** [classical]. For D = 5, 8, 12,
    log ε_D = (√D/2)·L(1, χ_D) by the class number formula. Experiments found no trace of L-values
    beyond what the regulator already encodes.
-4. **The most valuable outputs concern the two-disk systems themselves**: a proof of the half of
-   Theorem 1 that the paper omits, a boundary-contact theorem at the critical radius, a baseline
-   formula for r_c(n), a rank explanation for the n = 7 anomaly, and a possible issue with the large-n
+4. **The most valuable outputs concern the two-disk systems themselves**: the exact critical radii at
+   orders 5, 8, 10 and 12, a proof of the half of Theorem 1 that the paper omits, a boundary-contact
+   theorem at the critical radius, bounds for r_c(n) that agree to order n⁻² for large n, a rank explanation for the n = 7 anomaly, and a possible issue with the large-n
    entries of the critical-radius table (§5). §7 records which of these are now proved, computed or
    open.
 
@@ -170,19 +171,18 @@ Details in [`analytic-continuation.md`](analytic-continuation.md).
   Hecke group; for n = 3, 6 it is the (2,3,6) triangle group. The set {2, 3, 4, 6} also marks the
   arithmetic Hecke groups, for the same reason (ℚ(cos 2π/n) = ℚ), and the finiteness criterion has
   the shape of Takeuchi's arithmeticity criterion (from memory, to be checked).
-- **The analogy inverts** [conjecture]. For functions invariant under both disk rotations, the
-  identity theorem spreads the two local symmetries into the dense global group. Such functions
-  should be forced to vanish above a radius r_A < r_c. So GG_n(r) staying finite up to r_c measures
-  the *failure* of analytic continuation for piecewise maps. The threshold is now proved:
-  r_A(n) = sec(π/n) for n = 5 and n ≥ 7 ([`proofs/analytic-radius.md`](proofs/analytic-radius.md),
-  refereed); the group inside the gap (r_A, r_c) is computed in
-  [`gap-structure.md`](gap-structure.md).
+- **The analogy inverts** [proved]. For real-analytic functions invariant under both disk rotations,
+  the identity theorem spreads the two local symmetries into the dense global group. Such functions
+  are forced to be constant exactly above the radius r_A(n) = sec(π/n), for n = 5 and n ≥ 7
+  ([`proofs/analytic-radius.md`](proofs/analytic-radius.md), refereed). So GG_n(r) staying finite
+  beyond r_A, up to r_c, measures the *failure* of analytic continuation for piecewise maps. The
+  group inside the gap (r_A, r_c) is computed in [`gap-structure.md`](computations/gap-structure.md).
 
 ## 5. Findings about the critical-radius table
 
-The floating-point computations are described in [`experiments.md`](experiments.md). The
+The floating-point computations are described in [`experiments.md`](computations/experiments.md). The
 exact engine's rechecks are in [`engine.md`](engine.md), and the large-n searches are in
-[`large-n-table.md`](large-n-table.md).
+[`large-n-table.md`](computations/large-n-table.md).
 
 - **Geometric lower bound** [proved]. The touching radius is g(n) = √(1 + 8 sin²(π/n)),
   so n²(g(n) − 1) → 4π². For matching rotation orders and equal disk radii, if the group is
@@ -192,9 +192,10 @@ exact engine's rechecks are in [`engine.md`](engine.md), and the large-n searche
   [Lean proof](../TDCSG/CriticalRadius/LensBranch.lean)
 - **Comparison with the table** [computed]. Among the tabulated orders at least 79, all
   entries except n = 84 agree with g(n) to the printed precision.
-- **Large-n asymptotic** [conjecture]. The limit n²(r_c(n) − 1) → 4π² for the true
-  critical radii requires a matching upper bound.
-  [Proposed upper-bound argument](ideas.md#other-open-questions)
+- **Large-n asymptotic** [proved]. For n ≥ 25 Lean proves r_c(n) ≤ g(n) + 272|1 − ζ_n|⁴. With the
+  lower bound this gives n²(r_c(n) − 1) → 4π². A written proof outside Lean gives the sharper
+  r_c(n) − g(n) = O(n⁻⁶).
+  [Lean upper bound](../TDCSG/CriticalRadius/UniformUpperBound.lean) · [Written proof](critical-radius/long-lens-returns.md)
 - **n ≡ 4 mod 8** [computed, preliminary]. At r = g the origin's orbit has exactly n² − 3n + 1 points
   (n = 12, …, 100). It stays that size until a second threshold
   r₁² = 1 + 8s² + 512 s⁶(1 − s²), s = sin(π/n). The excess of the tabulated radii over g
@@ -205,7 +206,7 @@ exact engine's rechecks are in [`engine.md`](engine.md), and the large-n searche
   and a search that reaches its cap establishes a lower bound on orbit size. The group may
   have infinite orbits at other seeds. At r = 1.0355125, the upper end of the entry's rounding interval,
   one seed has a switch cluster of at least 10⁸ points. This is evidence that r_c(33) is not
-  above the printed entry, and not a proof. [Exact searches](large-n-table.md)
+  above the printed entry, and not a proof. [Exact searches](computations/large-n-table.md)
 - **No arithmetic residue** [computed, preliminary]. Residuals of the tabulated radii from the
   smooth curve do not correlate with h⁻, |L'/L(1, χ)|, φ(n)/n, the number of prime factors, or
   primality (all |ρ| ≤ 0.24). Nothing special appears at n = 23.
@@ -223,7 +224,7 @@ connection is thin, so this repository concentrates on the two-disk mathematics.
 
 ## 7. Research program
 
-Status of each item, as of the notes in this repository (details in the README's Results section):
+Status of each item, as of the notes in this repository (details in [`results.md`](results.md)):
 
 1. **Write up and formalize the omitted half of Theorem 1 and the boundary-contact theorem.**
    Done: refereed proofs in [`proofs/`](proofs/), Lean statements in `TDCSG/Statements.lean`.
@@ -233,9 +234,9 @@ Status of each item, as of the notes in this repository (details in the README's
 3. **Settle the large-n table question** (§5): find an infinite orbit at r ≈ g(n) for some n ≥ 30, or
    revise what the table reports. Very large orbits within about 10⁻⁶ of the table radius are found for the ten
    orders tested;
-   that one is infinite is not proved ([`large-n-table.md`](large-n-table.md)).
+   that one is infinite is not proved ([`large-n-table.md`](computations/large-n-table.md)).
 4. **Test the rank conjecture** with deep exact orbits for n = 7, 9, 11, 13: do the scale ratios form a
-   two-unit regulator lattice? Exact threshold data in [`rank-conjecture.md`](rank-conjecture.md);
+   two-unit regulator lattice? Exact threshold data in [`rank-conjecture.md`](computations/rank-conjecture.md);
    the conjecture is untested in that form.
 5. **Exact critical radii for φ(n) = 4.** Lean proves all four exact values and their
    algebraicity. Universal algebraicity reduces to orders at least 7 other than 8, 10

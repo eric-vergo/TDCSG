@@ -402,7 +402,7 @@ compares three requirements.
    theorem forces a constant germ, and a constant always works.
 
 The [sevenfold example](../TDCSG/Continuation/ReturnGermLimitSeven.lean)
-and its [endpoint proof](../scripts/StrictReturnEndpoint.lean)
+and its [endpoint proof](../scripts/continuation/StrictReturnEndpoint.lean)
 separate these tests at zero for every $s\ge B=1.623576155884372$.
 Exact loops have slope one. For each seventh root $u\ne1$ there
 are strict motions of slope $u$ to nonzero points $C^j(1-u)$,
@@ -425,7 +425,7 @@ reachable endpoint misses both distinctions. Given a cutoff $d$,
 put $m=7(d+1)$. The germs $0,z^m,z^{m+1}$ have identical
 transported coefficients through order $d$. Only the first has a
 common representative. The first two pass the coefficient test.
-The [examples](../scripts/WindowSynthesis.lean) also give a
+The [examples](../scripts/walls/WindowSynthesis.lean) also give a
 quantitative obstruction for $z^7$. Its transported value is zero,
 so the error against the source Taylor polynomial at $y\ne0$ is
 exactly $|y|^7$, even arbitrarily close to zero.
@@ -450,7 +450,7 @@ At four every germ passes all three tests. Above four all five
 slopes return exactly, so the two coefficient and loop tests agree
 while the common representative still requires constancy.
 [Classification](../TDCSG/Continuation/ReturnGermLimitFive.lean) ·
-[Tip examples](../scripts/WindowSynthesis.lean)
+[Tip examples](../scripts/walls/WindowSynthesis.lean)
 
 ## 5. The two sides of composition
 
@@ -699,7 +699,7 @@ support test, recovery of the reflected masses, the finite sine
 equation test and a noise bound. The six-bin example distinguishes
 support from reciprocity.
 [Reciprocal grids](proofs/holonomy-reciprocal-grid.md) ·
-[Exact checks](../scripts/ReciprocalGrid.lean) ·
+[Exact checks](../scripts/continuation/ReciprocalGrid.lean) ·
 [Independent review](proofs/referee-report-power-grid.md)
 
 Among the alternating tables satisfying the finite sine criterion,
@@ -782,7 +782,7 @@ The [second disk](proofs/walls-marked-mean.md) can read an individual
 mass using calibrated tests on a strict orbit. Fractional times
 specify the input law.
 [Proof](proofs/holonomy-spin-germ.md) ·
-[Quartic sign test](../scripts/SpinGerm.lean) ·
+[Quartic sign test](../scripts/continuation/SpinGerm.lean) ·
 [Independent review](proofs/referee-report-spin-blind-mark.md)
 
 ### Two expansions of one character reading
@@ -857,7 +857,7 @@ $$
 determines the entire sequence, including its zeros, up to a single
 choice of complex conjugation. Its competitor can have any positive
 modulus. This is an ordinary generating function. The modulus itself
-can be ambiguous, as the [order-five row at levels 11 and 121](../scripts/OddTrace.lean)
+can be ambiguous, as the [order-five row at levels 11 and 121](../scripts/continuation/OddTrace.lean)
 shows. Conjugation preserves the reading at every real argument.
 The [independent tests](proofs/referee-report-full-trace.md) include
 different moduli, conjugate rows and characters of unequal orders.
@@ -879,10 +879,10 @@ governs the leading term. Alternately lowering that fraction on the two
 sides forces new crossings. The two rows and the sample weights are
 chosen together. [Proof and precise quantifiers](proofs/holonomy-exceptional-reading.md)
 
-For example, [levels 105 and 22](../scripts/ExceptionalReading.lean)
+For example, [levels 105 and 22](../scripts/continuation/ExceptionalReading.lean)
 agree at **exactly two** weights in $(0,1)$. The first lies between
 $0.88$ and $0.89$, the second between $0.97$ and $0.98$. Sign changes
-give existence. The [upper bound](../scripts/PrimeReadingsReview.lean)
+give existence. The [upper bound](../scripts/reviews/PrimeReadingsReview.lean)
 comes from Descartes' rule after changing the interval to the positive
 half-line.
 [Crossing diagram and exact signs](figures/physics/exceptional-crossings.svg)
@@ -910,7 +910,7 @@ weight of an ordinary generating series.
 Yes. The [value theorem](proofs/holonomy-mahler-value.md)
 proves $t$ transcendental. Consequently a single real reading at
 $t$ determines **any** character row up to one global conjugation.
-The [controls](../scripts/MahlerValue.lean) put limits on this
+The [controls](../scripts/continuation/MahlerValue.lean) put limits on this
 inverse. The principal rows at 5 and 25 are identical. The principal
 row of a sufficiently large prime can have a different reading
 arbitrarily close to that of level one. Exact uniqueness gives no
@@ -948,7 +948,7 @@ The matrix rank over $\mathbb Q$ counts the independent readings
 modulo algebraic numbers. A vector in the kernel also gives a
 polynomial formula for the corresponding combination throughout
 the interval. [Lean statements](../TDCSG/Continuation/MahlerChainFamily.lean)
-and [worked checks](../scripts/MahlerChain.lean) distinguish this
+and [worked checks](../scripts/continuation/MahlerChain.lean) distinguish this
 linear question from polynomial relations between the readings.
 
 **Can the poles alone decide the question?** For the same polynomial
@@ -968,7 +968,7 @@ Consecutiveness matters. At base four the reading for $X-X^2$
 is transcendental at every such $x$, yet every even sample vanishes.
 Even at base two a fixed finite menu can give arbitrarily small
 residues for a transcendental reading as the degree increases.
-[Sampling and precision tests](../scripts/MahlerPoles.lean)
+[Sampling and precision tests](../scripts/continuation/MahlerPoles.lean)
 
 **Which regular sampling intervals work?** Fix a positive integer
 stride $d$ and any starting index $k$. The same test at
@@ -989,7 +989,7 @@ at most $D$ once $2N+1\ge D-\lfloor D/b\rfloor$. Here the polynomials
 vanish at zero and use the same base and algebraic input in $(0,1)$.
 [Rank theorem](../TDCSG/Continuation/MahlerStride.lean)
 
-For a fixed candidate set of heads, [the precision estimate](../scripts/CorrelationPrecision.lean)
+For a fixed candidate set of heads, [the precision estimate](../scripts/continuation/CorrelationPrecision.lean)
 bounds the change in each reconstructed chain total in terms of
 the degree, stride, number of heads and error in the scaled
 residues. The [proof and comparison with spatial observations](proofs/correlation-synthesis.md)
@@ -1000,8 +1000,8 @@ $0.758652$, the [least possible larger level](proofs/continuation-price-floor.md
 is the product $L=307444891294245705$ of the odd primes through 47.
 The least possible larger cyclotomic degree is $85287729364992000$.
 The **same** pair $(L,2)$ attains both minima. A much smaller pair
-$(111546435,2)$ has [a tie](../scripts/PriceFloor.lean) between
-$0.758652$ and $0.76$. The [independent tests](../scripts/ResolutionReview.lean)
+$(111546435,2)$ has [a tie](../scripts/continuation/PriceFloor.lean) between
+$0.758652$ and $0.76$. The [independent tests](../scripts/reviews/ResolutionReview.lean)
 put $t$ strictly between $0.7586512733$ and $0.7586512734$.
 They also give admissible orders $(L,5)$ and $(8,8)$ attaining
 both size minima and disagreeing on the golden two-contact test.
@@ -1094,7 +1094,7 @@ tests of roots of unity give small signed digits on which binary carries
 can be controlled. The [odd-order tests](proofs/holonomy-odd-trace.md)
 illustrate how to separate a phase from the other inverse pairs.
 For general orders, two distinct pairs can agree in every such test
-at one index. The [fifth-root example](../scripts/FullTrace.lean)
+at one index. The [fifth-root example](../scripts/continuation/FullTrace.lean)
 shows how passing to fourth powers can reveal a difference.
 
 If the characters have equal signs at $-1$, a value outside the
@@ -1110,7 +1110,7 @@ $δ=R_{1/2}(χ)-R_{1/2}(ψ)$ and $d=[\mathbb Q(δ):\mathbb Q]$. Then
 $$
 |δ|\ge\operatorname{lcm}(2^N-1,2^M-1)^{-d}.
 $$
-The [level-eleven calculation](../scripts/ReadingNorm.lean) includes
+The [level-eleven calculation](../scripts/continuation/ReadingNorm.lean) includes
 an order-five pair and a sharp rational example. The bound depends on
 the levels and the degree. An exact reading and a reading with a fixed
 error tolerance are different identification problems.
@@ -1382,5 +1382,5 @@ Laurent coefficient as a germ in the detuning.
    choosing the largest summand on each cut is insufficient.
 
 The [path proofs](proofs/holonomy-bridge.md), [polynomial and holonomy
-proofs](proofs/holonomy-polynomial.md) and [research directions](continuation-directions.md)
+proofs](proofs/holonomy-polynomial.md) and [research directions](planning/continuation-directions.md)
 give further details.

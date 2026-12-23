@@ -231,10 +231,10 @@ Run from the project root.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.SpinClock
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/SpinClock.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/SpinClock.lean
 ```
 
-The [downstream script](../../scripts/SpinClock.lean) checks the signed
+The [downstream script](../../scripts/physics/SpinClock.lean) checks the signed
 rim, inverse step, inactive input, even obstruction, return sign, a dark
 label at maximum gain, and small clock dimensions. Its integer sweep
 checked all 131,328 retained edges for 512 odd orders from 3 through

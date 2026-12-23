@@ -2,7 +2,7 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-[Lean entry point](../../TDCSG/Smoothing/SquareExtension.lean) · [Replay](../../scripts/SquareExtension.lean)
+[Lean entry point](../../TDCSG/Smoothing/SquareExtension.lean) · [Replay](../../scripts/smoothing/SquareExtension.lean)
 
 The 120 site permutations each have 1,024 distinct spin lifts, for
 122,880 actions on the six registered sites. No section of the
@@ -61,13 +61,13 @@ is free. Four triples have every entry even. On those four, the fourth
 power is the identity, giving order four by the square obstruction.
 The other twelve give order eight. `exchange_histogram` certifies both
 counts. The replay independently composes the enumerated actions to
-check their orders. The prior [sharp-register bridge](../../scripts/FramesCostReview.lean)
+check their orders. The prior [sharp-register bridge](../../scripts/reviews/FramesCostReview.lean)
 identifies the same lifts on the six strictly registered sharp fibres.
 
 ## Orders and squared phases
 
 The cycle formula and the two counts of 32 below are written
-arguments. The [squared section](../../scripts/SquareExtension.lean)
+arguments. The [squared section](../../scripts/smoothing/SquareExtension.lean)
 is proved in Lean.
 
 For any positional cycle $C$, let $s_C$ be its sum of quarter-turn
@@ -149,7 +149,7 @@ require separate arguments.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Smoothing.SquareExtension
-lake env lean --run scripts/SquareExtension.lean
+lake env lean --run scripts/smoothing/SquareExtension.lean
 ```
 
 The replay checks the smooth phase transfer, prints the axioms used by

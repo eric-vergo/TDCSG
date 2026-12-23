@@ -66,7 +66,7 @@ to normalize the second. Each update contracts Euclidean distance by a
 factor at most $1/(K-1)$, so each full step has factor at most
 $1/(K-1)^2$. Both pairs converge.
 
-The [Lean checks](../../scripts/ModeControl.lean) cover deterministic
+The [Lean checks](../../scripts/physics/ModeControl.lean) cover deterministic
 scalar tests $q=0,1$, orthogonal markers, signs and the tie $q=1/2$.
 At the tie $(u,v)=(1,0)$ and $(b,c)$ is proportional to $(K+1,K)$.
 For fair routes and markers $(1,0),(3i/5,4/5)$, the error is $q=1/10$.
@@ -86,5 +86,5 @@ column into a vacant reflection-fixed row and compare with this minimum.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG.Physics.ModeControl
-caffeinate -i lake env lean scripts/ModeControl.lean
+caffeinate -i lake env lean scripts/physics/ModeControl.lean
 ~~~

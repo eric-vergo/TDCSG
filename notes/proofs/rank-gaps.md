@@ -132,8 +132,8 @@ of queries in switch order. These comparisons use the abstracts.
 The Lean proofs use no outside graph or weighing theorem.
 
 Build `lake build TDCSG.Tensor` and run
-`lake env lean -DwarningAsError=true -DautoImplicit=false scripts/RankGaps.lean`.
-The [checks](../../scripts/RankGaps.lean) include an explicit collision
+`lake env lean -DwarningAsError=true -DautoImplicit=false scripts/tensor/RankGaps.lean`.
+The [checks](../../scripts/tensor/RankGaps.lean) include an explicit collision
 lost at the fourth physical line, a loop invisible to relative readings,
 repeated rows and widths 13 and 32. The principal theorems and the six
 checks use only `propext`, `Classical.choice` and `Quot.sound`.

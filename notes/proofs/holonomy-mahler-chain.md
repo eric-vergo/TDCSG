@@ -39,7 +39,7 @@ classes modulo algebraic reals. The readings of $X^2$ and $X^{12}$
 have the algebraic difference $1/4$. Taking $q=X^2-X/2$ instead gives
 a nonzero summand $q-q(X^6)$ with zero reading at $1/2$. Evaluating at
 zero can give zero even when the finite test fails. The checks import
-`TDCSG` and audit the axiom dependencies. [Lean checks](../../scripts/MahlerChain.lean)
+`TDCSG` and audit the axiom dependencies. [Lean checks](../../scripts/continuation/MahlerChain.lean)
 
 The converse from column independence to algebraic independence of
 values remains a formalization gap. For the written argument use a

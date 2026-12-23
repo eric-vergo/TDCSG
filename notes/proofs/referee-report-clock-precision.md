@@ -22,14 +22,14 @@ replayed pre-existing unused-tactic warnings in
 passed with warnings treated as errors. All nine fresh declarations
 print only `propext`, `Classical.choice`, and `Quot.sound`. Across
 the five existing scripts, all 64 printed declarations use subsets
-of those axioms. [Independent checks](../../scripts/ClockReview.lean).
+of those axioms. [Independent checks](../../scripts/reviews/ClockReview.lean).
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for file in ClockReview TapDomino RimShift RimShiftUpper RimCentered RimCenteredLanguage; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$file.lean" || exit 1
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$file.lean" || exit 1
 done
 ```
 
@@ -56,7 +56,7 @@ twice-through table has the stronger `twice_iff` criterion at
 to the real-phase language, while the even taps give 14 and maximality
 at 16 is excluded. The least span for prescribed increasing phases
 with a fixed seam and the general maximum below \(2m\) remain open
-in the reviewed work. [Tap checks](../../scripts/ClockReview.lean).
+in the reviewed work. [Tap checks](../../scripts/reviews/ClockReview.lean).
 
 Kamae and Zamboni's maximal pattern complexity maximizes over tap
 patterns on the translates of a fixed infinite word. The tap criterion
@@ -80,7 +80,7 @@ over an ordered three-letter alphabet with the same integer rise
 weight and a forbidden closing edge. The existing `RimShiftChecks.physical`
 replays the physical length-13 example, and `equal_weight` covers
 every numbering of its alphabet. [Open proof](rim-shift.md),
-[physical replay](../../scripts/RimShift.lean).
+[physical replay](../../scripts/smoothing/RimShift.lean).
 
 1. Fix equal symbol residues and put \(D=|T(x)-T(y)|\). For a
    common linear survivor, inserting the removed signature bit
@@ -202,5 +202,5 @@ two rim orders, and bounds under additional measurement errors or
 multiple deletions. The review concerns the pairwise calibrated
 distance test and existential code sizes. Actual periodic seeds,
 efficient decoding, and robustness to perturbed profiles require
-separate results. [Physics directions](../physics-directions.md),
-[Proof index](../research-agents.md#proof-index).
+separate results. [Physics directions](../planning/physics-directions.md),
+[Proof index](../planning/research-agents.md#proof-index).

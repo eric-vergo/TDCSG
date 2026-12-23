@@ -138,7 +138,7 @@ all 60239 dimensions. The covariant square-root measurement yields
 the success probability $60239/61440$ at every label, matching the
 average trace bound on the state span. This calculation concerns
 identification with a fixed probe. [Written adaptive and attaining arguments](physics-action-readout.md#6-how-close-eight-queries-come) ·
-[Exact pair Gram rank](../../scripts/CollectiveRanks.lean)
+[Exact pair Gram rank](../../scripts/smoothing/CollectiveRanks.lean)
 
 For the 3840-label quotient by the 32 product-one signs, I checked the
 stabilizers $120,20,8,12$ for empty, singleton, pair and triple parity
@@ -206,7 +206,7 @@ With sublinear mesh bits, vanishing relative error and a subexponential
 number of terms, the logarithmic ranks retain three quarters of the
 target leading coefficient. This conclusion is about cut ranks.
 [Assigned and simultaneous bounds](../../TDCSG/Tensor/LaminarSparse.lean) ·
-[Numerical and nonzero-error examples](../../scripts/LaminarSparse.lean)
+[Numerical and nonzero-error examples](../../scripts/tensor/LaminarSparse.lean)
 
 The written ceiling uses a fixed choice of $R$ triples with distinct site
 pairs and no additional induced triples. The middle-site pairs form a
@@ -261,9 +261,9 @@ remaining boundaries directly.
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed -e 's|/|.|g' -e 's|\.lean$||')
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake test
-lake env lean --run scripts/ActionReadout.lean
-lake env lean --run scripts/CollectiveRanks.lean
-lake env lean scripts/LaminarSparse.lean
+lake env lean --run scripts/physics/ActionReadout.lean
+lake env lean --run scripts/smoothing/CollectiveRanks.lean
+lake env lean scripts/tensor/LaminarSparse.lean
 ```
 
 Lean 4.36.0 built the aggregate and 23 example modules in 10,740 jobs.

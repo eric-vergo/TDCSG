@@ -195,12 +195,12 @@ one unit for periodic word returns. [Clock obstruction](physics-spectral.md)
 
 ## Reproduce
 
-From the repository root, run the [Lean generator](../../scripts/WallPlates.lean).
+From the repository root, run the [Lean generator](../../scripts/plates/WallPlates.lean).
 It writes all seventeen SVGs and prints the exact line witnesses, the
 four smooth examples, and the cyclic replay measurements.
 
 ```sh
-lake env lean --run scripts/WallPlates.lean
+lake env lean --run scripts/plates/WallPlates.lean
 git diff --exit-code -- 'notes/figures/walls/0*.svg' 'notes/figures/walls/1[0-5]-*.svg'
 ```
 

@@ -16,7 +16,7 @@ Over $E=\mathbb Q(\omega)$ the modes $1,10,19,28$ recover every positive
 chain total through degree seven. Yet $X^8-\omega X$ has total one on
 the chain starting at eight and vanishes in the samples for every integer
 $j$. Adding the row $4+9j$ gives no new conjugates. The
-[public examples](../../scripts/MahlerField.lean) prove the four thresholds
+[public examples](../../scripts/continuation/MahlerField.lean) prove the four thresholds
 in `separation`, the four-sample result in `recover` and the obstruction and
 overlap in `missed` and `redundant`.
 

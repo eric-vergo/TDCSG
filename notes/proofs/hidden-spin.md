@@ -155,7 +155,7 @@ order unresolved.
 
 ## Reproduction
 
-The [public script](../../scripts/HiddenSpin.lean) checks the optimized
+The [public script](../../scripts/walls/HiddenSpin.lean) checks the optimized
 cyclic guarantees, sitewise equality on arbitrary joint matrices,
 the strict phase comparison, the middle-loss penalty and the full
 range of increasing-order guarantees on the rephased encoder.
@@ -166,5 +166,5 @@ and `Quot.sound`.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/HiddenSpin.lean
+  -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/walls/HiddenSpin.lean
 ```

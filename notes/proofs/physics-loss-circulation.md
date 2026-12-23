@@ -30,7 +30,7 @@ with one dimension per pair and one for the fixed input. This gives five
 dimensions, and the [involution bound](../../TDCSG/Physics/RouteOverlapInvolution.lean)
 excludes six. Supplying the route allows the decoder to invert either packing.
 
-The [replay](../../scripts/RouteOverlap.lean) checks the actual strings
+The [replay](../../scripts/physics/RouteOverlap.lean) checks the actual strings
 and cross-route coincidences by computation. Lean checks the abstract
 matching bounds and [trace-preserving decoders](../../TDCSG/Physics/RouteOverlapRecovery.lean).
 These dimensions concern the chosen cell only. The cross terms are the
@@ -131,11 +131,11 @@ cells remain outside the Lean results here.
 
 ~~~sh
 lake build TDCSG.Physics.RouteOverlapData TDCSG.Physics.RouteOverlapRecovery
-lake env lean --run scripts/RouteOverlap.lean
+lake env lean --run scripts/physics/RouteOverlap.lean
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.LossCirculationData TDCSG.Physics.LossCirculationChannel TDCSG.Physics.LossCirculationMatrix TDCSG.Physics.LossCirculationOrder
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculation.lean --certificate 84 12
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/LossCirculationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/LossCirculation.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/LossCirculation.lean --certificate 84 12
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/LossCirculationPlate.lean --check
 ~~~
 
 The certificate export lists tagged edges in input order, deletion

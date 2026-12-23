@@ -66,7 +66,7 @@ Thus every positive sample tolerance around **any** valid input allows
 **every** value of the eighth coefficient in $E$.
 [complex_kernel and prescribe_eighth](../../TDCSG/Continuation/PhaseStabilityObstruction.lean)
 
-The [public tests](../../scripts/PhaseStability.lean) include the sharp
+The [public tests](../../scripts/continuation/PhaseStability.lean) include the sharp
 thirteen-position guarantee, the eight-position design and modes outside
 the original window. They passed through `import TDCSG` with warnings as
 errors. Axiom checks reported only `propext`, `Classical.choice` and

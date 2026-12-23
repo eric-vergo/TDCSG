@@ -19,8 +19,8 @@ The three author scripts and the independent script ran with warnings as
 errors, using only `TDCSG` as their import. All 35 axiom checks in the
 three author scripts and all seven independent checks reported only
 `propext`, `Classical.choice` and `Quot.sound`.
-[ThinWall](../../scripts/ThinWall.lean) · [PrefixSafe](../../scripts/PrefixSafe.lean) ·
-[LineSafe](../../scripts/LineSafe.lean) · [SurvivalReview](../../scripts/SurvivalReview.lean)
+[ThinWall](../../scripts/walls/ThinWall.lean) · [PrefixSafe](../../scripts/walls/PrefixSafe.lean) ·
+[LineSafe](../../scripts/walls/LineSafe.lean) · [SurvivalReview](../../scripts/reviews/SurvivalReview.lean)
 
 The independent checks were written and replayed before reading the
 author's scripts and writeups. All names below are in
@@ -43,7 +43,7 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in SurvivalReview ThinWall PrefixSafe LineSafe; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$script.lean" || exit 1
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$script.lean" || exit 1
 done
 ```
 
@@ -169,8 +169,8 @@ components. The closed-disk model and normalization are on p. 30 of
 the Bridges proceedings, whose Theorem 2 gives an infinite orbit from
 zero at the fivefold contact. The canonical proceedings URL uses
 `archive.bridgesmathart.org`. The `www.archive` variant did not resolve
-in the source check. [Physics directions](../physics-directions.md#1-which-patches-does-the-dynamics-select) ·
-[Research agents](../research-agents.md) ·
+in the source check. [Physics directions](../planning/physics-directions.md#1-which-patches-does-the-dynamics-select) ·
+[Research agents](../planning/research-agents.md) ·
 [Quasicrystals role](../../.codex/agents/tdcsg_quasicrystals.toml) ·
 [Hearn et al., Bridges 2023](https://archive.bridgesmathart.org/2023/bridges2023-29.pdf#page=2)
 

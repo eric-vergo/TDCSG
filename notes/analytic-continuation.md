@@ -275,7 +275,7 @@ Remarks.
     threshold λ = 2.
   - Both are small-angle geometry: the lens height √(2(r − 1)) is comparable to the rotation step
     2π/n. This is **elementary, not deep**: the same power of n, for the same reason. The baseline
-    g(n) of [`experiments.md`](experiments.md) makes it exact.
+    g(n) of [`experiments.md`](computations/experiments.md) makes it exact.
 
 ---
 

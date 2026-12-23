@@ -82,8 +82,8 @@ nonzero algebraic column sums, using the separate budget $b$.
 
 ## Checks
 
-Run `lake build TDCSG` and `lake env lean scripts/ExponentialGram.lean`.
-The [controls](../../scripts/ExponentialGram.lean) use the
+Run `lake build TDCSG` and `lake env lean scripts/physics/ExponentialGram.lean`.
+The [controls](../../scripts/physics/ExponentialGram.lean) use the
 [principal tie threshold](../../TDCSG/Continuation/MahlerValue.lean) for
 $u$ and $t=\log 2$. The zeroth value is two, so at least one of
 $j=1,2,3$ works. At $u=1$ every value is two. Repeated sites and zero

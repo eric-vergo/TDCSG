@@ -77,7 +77,7 @@ matrix gives every eligible cut. At three the remaining graph
 after pivoting is a singleton, even for a geometric list.
 
 I checked all 810 five- and seven-site lists in the
-[client](../../scripts/PrimeTensor.lean) by eliminating columns
+[client](../../scripts/physics/PrimeTensor.lean) by eliminating columns
 of each candidate cross block with a nonzero pivot, without
 division. Translation lets the smaller side contain zero.
 I obtained 14 and 20 lists with cuts respectively, all admitting
@@ -266,9 +266,9 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(find TDCSG -name '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/PrimeTensor.lean
-caffeinate -i lake env lean --run scripts/SpinClock.lean
-caffeinate -i lake env lean scripts/CotangentSpectrum.lean
+caffeinate -i lake env lean scripts/physics/PrimeTensor.lean
+caffeinate -i lake env lean --run scripts/physics/SpinClock.lean
+caffeinate -i lake env lean scripts/continuation/CotangentSpectrum.lean
 ~~~
 
 The library and all 23 example modules built in 11,230 jobs.

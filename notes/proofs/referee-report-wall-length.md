@@ -55,13 +55,13 @@ total lengths when stating the quadratic growth law. The upper bound on
 that infimum uses the compact wall at cap $r$. The leading constant,
 attainment, the upper rate near onset and a uniform component-size bound
 remain open in this review.
-[Physics directions](../physics-directions.md#1-which-patches-does-the-dynamics-select) ·
-[Research routing](../research-agents.md) ·
+[Physics directions](../planning/physics-directions.md#1-which-patches-does-the-dynamics-select) ·
+[Research routing](../planning/research-agents.md) ·
 [Quasicrystal briefing](../../.codex/agents/tdcsg_quasicrystals.toml)
 
 ## Verification
 
-[LengthReview.lean](../../scripts/LengthReview.lean) imports only `TDCSG`.
+[LengthReview.lean](../../scripts/reviews/LengthReview.lean) imports only `TDCSG`.
 Its six named checks establish the following.
 
 1. `protected_common_wall` protects zero, fragments its full saturation,
@@ -85,15 +85,15 @@ The build succeeded with replayed unused-tactic warnings in
 The independent script and the three author scripts passed with warnings
 treated as errors. All printed axiom lists contain only `propext`,
 `Classical.choice` and `Quot.sound`.
-[Upper checks](../../scripts/WallPrice.lean) ·
-[Lower checks](../../scripts/WallLower.lean) ·
-[Capacity checks](../../scripts/WallCapacity.lean)
+[Upper checks](../../scripts/walls/WallPrice.lean) ·
+[Lower checks](../../scripts/walls/WallLower.lean) ·
+[Capacity checks](../../scripts/walls/WallCapacity.lean)
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for name in LengthReview WallPrice WallLower WallCapacity; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$name.lean" || exit
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$name.lean" || exit
 done
 ```

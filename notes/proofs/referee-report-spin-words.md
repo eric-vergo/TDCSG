@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The [hinge](physics-lift-span.md), [adjacent squares](smoothing-square-extension.md)
 and [cost comparison](resolution-synthesis.md) agree with the checked actions.
-The [independent tests](../../scripts/SpinWordsReview.lean) import `TDCSG`
+The [independent tests](../../scripts/reviews/SpinWordsReview.lean) import `TDCSG`
 and use the namespace `TDCSG.SpinWordsReview`.
 
 ## Seven sites
@@ -85,11 +85,11 @@ theorems in those files and the script checks used only subsets of
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.LiftSpan TDCSG.Smoothing.SquareExtension
-lake env lean scripts/SpinWordsReview.lean
-lake env lean scripts/LiftSpan.lean
-lake env lean --run scripts/SquareExtension.lean
-lake env lean scripts/Resolution.lean
-lake env lean scripts/FramesCostReview.lean
+lake env lean scripts/reviews/SpinWordsReview.lean
+lake env lean scripts/physics/LiftSpan.lean
+lake env lean --run scripts/smoothing/SquareExtension.lean
+lake env lean scripts/continuation/Resolution.lean
+lake env lean scripts/reviews/FramesCostReview.lean
 awk 'BEGIN {print "import TDCSG"} /^namespace / {n=$2}
   /^theorem / {print "#print axioms " n "." $2}' \
   TDCSG/Physics/LiftSpan*.lean TDCSG/Smoothing/SquareExtension*.lean | lake env lean --stdin

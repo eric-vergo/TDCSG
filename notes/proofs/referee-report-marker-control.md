@@ -41,7 +41,7 @@ the role of completeness. The controls characterize zero error and the
 half-error tie, and show that the optimizing second antisymmetric entry
 vanishes exactly at the tie. They also derive the two-sided bound
 $s^2/1000\le L(q)-e\le 23s^2/25$ on the physical gain.
-[`MarkerControlReview.lean`](../../scripts/MarkerControlReview.lean)
+[`MarkerControlReview.lean`](../../scripts/reviews/MarkerControlReview.lean)
 
 The exact minimum and its leading coefficient over all isometric encoders
 remain open. `MarkerRate.bounds` gives the wider class bounds. The new
@@ -51,7 +51,7 @@ A comparison of its error, or that of a rotation of a column into row 4,
 with the certified two-mode minimum would test whether the wider class
 improves it. The same reindexing test applies to other finite recovery
 models that package decoder branches in a fixed universe.
-[`MarkerRate.lean`](../../TDCSG/Physics/MarkerRate.lean), [`MarkerControlReview.lean`](../../scripts/MarkerControlReview.lean)
+[`MarkerRate.lean`](../../TDCSG/Physics/MarkerRate.lean), [`MarkerControlReview.lean`](../../scripts/reviews/MarkerControlReview.lean)
 
 The review rebuilt the twelve target modules and both public imports in
 an isolated output directory, and ran the existing scripts and fresh
@@ -61,7 +61,7 @@ controls against those artifacts. The reported axioms were `propext`,
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/MarkerOptimum.lean
-caffeinate -i lake env lean scripts/ModeControl.lean
-caffeinate -i lake env lean scripts/MarkerControlReview.lean
+caffeinate -i lake env lean scripts/physics/MarkerOptimum.lean
+caffeinate -i lake env lean scripts/physics/ModeControl.lean
+caffeinate -i lake env lean scripts/reviews/MarkerControlReview.lean
 ~~~

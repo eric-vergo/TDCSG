@@ -35,7 +35,7 @@ witnesses persist under sufficiently small independent perturbations
 of the raised placement. Any affine placement with eight distinct
 rows at width four needs at least seven sites off any given line.
 [Strict witnesses and off-line bound](../../TDCSG/Tensor/StripLabelsGeometry.lean)
-· [Downstream checks](../../scripts/StripPlate.lean)
+· [Downstream checks](../../scripts/plates/StripPlate.lean)
 
 ## Rank readings and the shared code
 
@@ -59,7 +59,7 @@ admissible affine cuts. In the swapped case the two reads identify a
 profile even when several words produce it. No number of reads
 identifies all the hidden words in that strip.
 [Minimum number of reads](../../TDCSG/Tensor/StripLabelsCost.lean)
-· [Downstream thresholds](../../scripts/StripPlate.lean)
+· [Downstream thresholds](../../scripts/plates/StripPlate.lean)
 
 The logical dimension is $k=2$. The two basis vectors use normalized sums of complementary
 pairs $\{0000,1111\}$ and $\{1100,0011\}$. These four common words have
@@ -78,6 +78,6 @@ The renderer uses floating-point screen coordinates. The check compares
 the generated SVG byte for byte.
 
 ```sh
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/StripPlate.lean --plate
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/StripPlate.lean --check
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/plates/StripPlate.lean --plate
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/plates/StripPlate.lean --check
 ```

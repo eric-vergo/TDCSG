@@ -35,7 +35,7 @@ switches, `SignedCode.transport` multiplies the initial side by $(-1)^d$
 under $W^m$. Thus an odd block exchanges the two physical points and an
 even block fixes both. In either case $W^{2m}$ fixes both
 (`SignedCode.return_iff`). This sign is a classical binary reading.
-The [period_two test](../../scripts/RimTrace.lean) alternates a switch
+The [period_two test](../../scripts/smoothing/RimTrace.lean) alternates a switch
 and a stay with winding one. The mark pair repeats on every word while
 the physical point has least word period two.
 
@@ -80,8 +80,8 @@ as a separate observation.
 ## Verification
 
 Run `lake build TDCSG.Smoothing` and
-`lake env lean -DwarningAsError=true scripts/RimTrace.lean`.
-The [public tests](../../scripts/RimTrace.lean) check 730 versus 128
+`lake env lean -DwarningAsError=true scripts/smoothing/RimTrace.lean`.
+The [public tests](../../scripts/smoothing/RimTrace.lean) check 730 versus 128
 at $m=3$, the two parity classes 365 and 364, entropy at $n=7$,
 $h=1/200$, and the exchanged pair. The fifteen axiom checks use only
 `propext`, `Classical.choice` and `Quot.sound`.

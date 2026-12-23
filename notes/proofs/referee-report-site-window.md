@@ -44,7 +44,7 @@ public imports at `36d527d` agree with those inspected at `ab1478b`.
 
 ## Further checks
 
-The [review controls](../../scripts/SiteWindowReview.lean) import `TDCSG`.
+The [review controls](../../scripts/reviews/SiteWindowReview.lean) import `TDCSG`.
 
 - `logical_flag` uses the full surviving aligned row to give a measurable
   bit equal to one on the chosen logical basis state and zero on the
@@ -84,7 +84,7 @@ I rebuilt the eleven track modules and both public entry points
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
-caffeinate -i lake env lean scripts/DiffuseWindow.lean
-caffeinate -i lake env lean scripts/SiteDecoder.lean
-caffeinate -i lake env lean scripts/SiteWindowReview.lean
+caffeinate -i lake env lean scripts/physics/DiffuseWindow.lean
+caffeinate -i lake env lean scripts/physics/SiteDecoder.lean
+caffeinate -i lake env lean scripts/reviews/SiteWindowReview.lean
 ~~~

@@ -19,7 +19,7 @@ labels reveals a distinction that a full histogram misses.
 On the left both orbits start at the same angle. Each makes 64 hits
 in 175 ticks. On the right the two phases can differ. The example
 shows why 32 surviving readings can still be ambiguous. The
-[Lean checks](../../scripts/ObservationPlate.lean) locate each
+[Lean checks](../../scripts/plates/ObservationPlate.lean) locate each
 changed bit and exhibit the common received string.
 
 ## Two orders with the same period
@@ -60,7 +60,7 @@ The converse follows by reduction modulo $n$. This is
 `bit_period_iff`. For the short clock replace $a$ by $2a$, still
 coprime to $n$. Doubling permutes the time labels over a full cycle.
 
-The [downstream checks](../../scripts/RegisteredPeriod.lean)
+The [downstream checks](../../scripts/smoothing/RegisteredPeriod.lean)
 show where the conclusion breaks.
 
 - **Different angles.** At $\delta=-8/225$, $x=0$ gives 82 hits in
@@ -116,7 +116,7 @@ phases $904/450,2705/450$ and losses $7,2$. Compare it to the
 phases $0,1$ and losses $4,7$. At nominal length 36 both pairs
 disagree at surviving indices $11,14,19,22,27,30$. Both gain index
 35 on the next reading. Only the smooth pair gains index 36.
-[`same_changes`](../../scripts/RegisteredPeriod.lean) proves equality
+[`same_changes`](../../scripts/smoothing/RegisteredPeriod.lean) proves equality
 of the two disagreement sets exactly through 36 survivors.
 This compares the positions of pairwise disagreements. It does not
 identify the two physical records or give a common decoder for both
@@ -145,7 +145,7 @@ tests membership of $\alpha$ in the rotation field
 $\mathbb Q(e^{-2\pi i/m})$. Orders five and twelve have degree four
 and the same quadratic [endpoint count bound](../../TDCSG/Physics/FiniteFreedomPacking.lean).
 Only five supports the golden slope $1/\varphi$ among those two
-([`same_degree`](../../scripts/SturmianRealizationTransfer.lean)).
+([`same_degree`](../../scripts/critical-radius/SturmianRealizationTransfer.lean)).
 
 At a fixed nonzero order a [feasible finite menu](../../TDCSG/CriticalRadius/SturmianPlacementMenu.lean)
 has a minimum radius with square in that field (`minimum_menu`).
@@ -169,7 +169,7 @@ $$
 uses the degree **after** taking the difference. For the order-five
 pair at level eleven the gap is $102\sqrt5/2047$ of degree two.
 Principal levels one and eleven give the sharp degree-one example
-$1/2047$ ([checks](../../scripts/ReadingNorm.lean)). The
+$1/2047$ ([checks](../../scripts/continuation/ReadingNorm.lean)). The
 estimate says nothing about ties.
 
 **Shared indices (§3).** On $C_{49}$ and $C_7^2$ count matrix
@@ -205,7 +205,7 @@ different joint outcomes. At orders $(8,8)$ and positive radius, for
 $k,D\ge1$ in a common correction class within the open ball of radius
 $1/10$ about zero, require unchanged spin coordinates. Then
 $3D^k+4\le7^{B+1}$ and $25D\le(8B+7)^2$ for a budget of $B$ signed
-powers ([`pooled_bounds`](../../scripts/RegisteredSynthesis.lean)).
+powers ([`pooled_bounds`](../../scripts/smoothing/RegisteredSynthesis.lean)).
 One counts assignments and the other varies one target.
 
 For the radius-two square at orders $(4,2)$, swapping ticks 2 and
@@ -220,7 +220,7 @@ even masks otherwise. At $(4,3)$, radius two, perform $B,A^4,B^{-1},A^4,B^3$
 in chronological order for left and right generators $A,B$.
 Only parked label 4 changes sign. The reversed list selects 5
 ([`parked_singleton43`](../../TDCSG/Physics/HingeSpinExample.lean),
-[reverse check](../../scripts/HingeSpin.lean)). The two-pair square
+[reverse check](../../scripts/physics/HingeSpin.lean)). The two-pair square
 requires its own [sign analysis](physics-parked-spin.md).
 
 **Erasure (§§4, 5).** Use an isometry of logical dimension $K$
@@ -294,8 +294,8 @@ Each column assigns half its mass to each of the two lost labels.
 [PairedLoss.exact_of_balanced_rows](../../TDCSG/Physics/PairedLossRecovery.lean)
 builds an isometric encoder and a complete decoder, including the
 embedding into the full register. The
-[concrete support and reflection checks](../../scripts/PairedLoss.lean)
-and [packing certificates](../../scripts/MarkerAnnuli.lean) use
+[concrete support and reflection checks](../../scripts/physics/PairedLoss.lean)
+and [packing certificates](../../scripts/walls/MarkerAnnuli.lean) use
 executable data. The orbit enumeration is outside the kernel proof.
 
 ![The fivefold orbit and the effect of exchanging the two rows of cell 11](../figures/physics/paired-loss.svg)
@@ -334,7 +334,7 @@ legitimate to discard the other 1,042 rows for this bound.
 
 ## Tests suggested by ordered observations
 
-For the current status of each test, see the [research guide](../research-agents.md),
+For the current status of each test, see the [research guide](../planning/research-agents.md),
 the [disk-record theorems](opening-synthesis.md) and the
 [separation results](separation-synthesis.md).
 
@@ -376,10 +376,10 @@ fully qualified Lean names in kernel replay.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Smoothing TDCSG.Physics.SharedClock
-lake env lean scripts/RegisteredPeriod.lean
+lake env lean scripts/smoothing/RegisteredPeriod.lean
 ```
 
-The [script](../../scripts/RegisteredPeriod.lean) imports the public
+The [script](../../scripts/smoothing/RegisteredPeriod.lean) imports the public
 smoothing library, tests the loss and registration controls, and
 prints the axioms of nine library and four downstream theorems.
 They use only `propext`, `Classical.choice` and `Quot.sound`.

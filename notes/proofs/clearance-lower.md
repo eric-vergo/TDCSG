@@ -40,4 +40,4 @@ The public checks give a qubit in an open unit disk with nonzero
 center at clearance $\sin(\pi/8)/2$, rule out width three at that
 clearance, and exclude $\sin(\pi/8)$ at every width. The checked
 declarations use only standard Lean axioms.
-[Lean checks](../../scripts/ClearanceLower.lean)
+[Lean checks](../../scripts/tensor/ClearanceLower.lean)

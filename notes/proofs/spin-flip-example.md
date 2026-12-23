@@ -62,4 +62,4 @@ checks identify the literal switch table with `PatternSynthesis.row`,
 check that its six rows are distinct, exclude $000$ and $111$ from
 the support, and check the decoder's type and axiom dependencies.
 [Lean source](../../TDCSG/Tiling/SpinFlipExample.lean)
-[Downstream checks](../../scripts/SpinFlipExample.lean)
+[Downstream checks](../../scripts/tiling/SpinFlipExample.lean)

@@ -97,7 +97,7 @@ applied to the three small labels bounds the signed word lengths **from
 $a$** by $\lceil A(r)\varphi^j\rceil$. The scale cutoff can depend on the
 anchor, crop radius and censor. Only the endpoints must survive. The theorem gives
 neither a price from the original seed to $a$ nor a path avoiding deleted
-sites. The [public checks](../../scripts/CensoredSweep.lean) combine this
+sites. The [public checks](../../scripts/tensor/CensoredSweep.lean) combine this
 result with `golden_estimates` in `simultaneous`.
 
 The crop result leaves $r=R$ open. A separate finite-depth question is to

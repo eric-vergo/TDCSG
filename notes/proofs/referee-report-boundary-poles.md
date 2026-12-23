@@ -30,7 +30,7 @@ width at $r+1$, even for seed zero.
 A nonempty subset covering its orbit to distance $\varepsilon$ yields a
 radius estimate in $[r-\varepsilon,r]$ from its diameter. Lean's real Hausdorff
 distance to the empty set is zero, so the nonemptiness matters.
-The [sampling checks](../../scripts/OrbitMeter.lean) allow arbitrarily
+The [sampling checks](../../scripts/walls/OrbitMeter.lean) allow arbitrarily
 large shared finite subsets. A bound on the word depth needed for
 coverage remains separate.
 
@@ -61,7 +61,7 @@ bound follows.
 ## Verification
 
 I rechecked the nine source files individually and ran both original
-scripts and the [nine review theorems](../../scripts/BoundaryPolesReview.lean).
+scripts and the [nine review theorems](../../scripts/reviews/BoundaryPolesReview.lean).
 Axiom checks for all 97 public theorems in those modules and all nine
 review theorems reported only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -70,7 +70,7 @@ set -eu
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG.Walls.OrbitMeter TDCSG.Smoothing.SigmoidPoles TDCSG
 for file in TDCSG/Walls/OrbitMeter*.lean TDCSG/Smoothing/SigmoidPoles*.lean \
-    scripts/OrbitMeter.lean scripts/SigmoidPoles.lean scripts/BoundaryPolesReview.lean
+    scripts/walls/OrbitMeter.lean scripts/smoothing/SigmoidPoles.lean scripts/reviews/BoundaryPolesReview.lean
 do
     caffeinate -i lake env lean "$file"
 done

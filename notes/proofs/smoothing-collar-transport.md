@@ -12,7 +12,7 @@ required reading length while the order is still recoverable.
 **Scope.** Lean proves the finite-word [integrated estimates](../../TDCSG/Smoothing/CollarTransport.lean)
 and [detuning and decoding bounds](../../TDCSG/Smoothing/CollarTransportPulse.lean).
 The signed cutoff, compact transfer, angular correction and two-order collision
-below are written proofs. The [experiment](../../scripts/CollarTransport.lean)
+below are written proofs. The [experiment](../../scripts/smoothing/CollarTransport.lean)
 uses rational arithmetic with the analytic error bounds in §6.
 
 ## 1. Two estimates at a regular outer level
@@ -345,10 +345,10 @@ observer who lacks a calibrated turning radius.
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file
 caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Smoothing.CollarTransport TDCSG.Smoothing.CollarTransportPulse
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/CollarTransport.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/smoothing/CollarTransport.lean
 ~~~
 
-The [replay](../../scripts/CollarTransport.lean) checks the two strict
+The [replay](../../scripts/smoothing/CollarTransport.lean) checks the two strict
 crossings of §2 and three exponential rows at $R=100$ with
 $\alpha=(9801+d)/10000$. It uses rational root brackets of radius
 $.000002$ about the following midpoints.

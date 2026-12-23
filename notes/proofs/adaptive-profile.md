@@ -46,7 +46,7 @@ Five adaptive physical queries distinguish all 64 hidden terms, and
 the fixed-query threshold on that same placement is six. The finite
 certificate checks that the distance transcripts of the explicit
 policy are distinct, then applies the rank formula on the realized
-cuts. [`five_reads` and `reversed_orbit`](../../scripts/AdaptiveProfile.lean)
+cuts. [`five_reads` and `reversed_orbit`](../../scripts/tensor/AdaptiveProfile.lean)
 
 A separate exploratory minimax computation on the finite distance
 tables returned six at width six with the ordinary order, five for
@@ -60,4 +60,4 @@ The focused modules and the downstream script passed. All 16 public
 script axiom checks yielded only `propext`, `Classical.choice` and
 `Quot.sound`.
 
-    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/AdaptiveProfile.lean
+    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/tensor/AdaptiveProfile.lean

@@ -37,7 +37,7 @@ theorem for every periodic complex coefficient sequence, including
 the residue at one and the criterion for continuation along paths.
 The primitive product, its identification with the signed determinant
 and the operator arguments below are written proofs. The
-[executable](../../scripts/OrbitDeterminants.lean) checks finite
+[executable](../../scripts/physics/OrbitDeterminants.lean) checks finite
 instances using exact arithmetic in Lean with `Std`.
 
 ![Two sharp loops, their seventh powers and the fifth-root action](../figures/physics/10-orbit-determinants.svg)
@@ -444,7 +444,7 @@ self-adjoint spectral interpretation of zeros.
 From a trusted checkout using the project toolchain, run
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/OrbitDeterminants.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/OrbitDeterminants.lean
 ```
 
 The computation uses both starting sides. Counts below retain only

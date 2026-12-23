@@ -12,7 +12,7 @@ Keeping the sign of the lifted turns changes the growth rate.
 Lean proves the [physical lift and periods](smoothing-tangent.md)
 of the boxed itineraries. Compact conjugacy, isolation, the limiting
 counts and the spin calculation below have written proofs.
-The [Lean experiment](../../scripts/TangentSpectrum.lean)
+The [Lean experiment](../../scripts/physics/TangentSpectrum.lean)
 tests finite instances. Counting **all isolated points** on the plane
 requires an extra uniform finiteness theorem, identified below. There is
 no bound here on the entropy inside fibres of the full-plane recording.
@@ -571,10 +571,10 @@ questions for the other disk models.
 From the project root run
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/TangentSpectrum.lean --check
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/physics/TangentSpectrum.lean --check
 ```
 
-The [script](../../scripts/TangentSpectrum.lean) uses only `Std`.
+The [script](../../scripts/physics/TangentSpectrum.lean) uses only `Std`.
 It compares the generated SVG byte for byte. Omit `--check` to write it.
 Integer calculations insert a final rank in an alternating permutation
 and compute matrix powers by reversed partial sums. They check (5) by

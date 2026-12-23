@@ -97,8 +97,8 @@ inspected the rendered fivefold figure.
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Walls.FiniteCut TDCSG.Smoothing TDCSG.Continuation.ExceptionalReading
-lake env lean scripts/FiniteCut.lean
-lake env lean scripts/DriftTwoChecks.lean
-lake env lean --run scripts/DriftTwoSweep.lean 42
-lake env lean --run scripts/SeparationPlate.lean --check
+lake env lean scripts/walls/FiniteCut.lean
+lake env lean scripts/smoothing/DriftTwoChecks.lean
+lake env lean --run scripts/smoothing/DriftTwoSweep.lean 42
+lake env lean --run scripts/plates/SeparationPlate.lean --check
 ```

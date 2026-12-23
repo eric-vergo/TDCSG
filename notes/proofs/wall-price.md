@@ -102,7 +102,7 @@ word can contribute only $a$.
 
 ## Checks and limits
 
-The [public probes](../../scripts/WallPrice.lean) use only `import TDCSG`.
+The [public probes](../../scripts/walls/WallPrice.lean) use only `import TDCSG`.
 At $R=4$, `compact_four` protects both centers and zero and gives total
 length at most $45000$ for any sequence of seeds. In `varying_anchor`
 the protected origin has a finite cutoff on bank width over all radii,

@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Verdict.** All three claims hold with their stated hypotheses. I checked
-the seven source files, built the public library and ran [fresh Lean tests](../../scripts/GeometryCostReview.lean)
+the seven source files, built the public library and ran [fresh Lean tests](../../scripts/reviews/GeometryCostReview.lean)
 through `import TDCSG` before comparing the authors' tests and accounts.
 Direct elaboration of all seven files and all four scripts passed. The 15
 review and 57 author axiom checks used only `propext`, `Classical.choice`
@@ -28,7 +28,7 @@ and direction, every point of the first unit interval has infinite
 orbit. A nonzero algebraic displacement fixes the line, while the
 coordinate scale may vary. In `cancelling_pair` both steps are nonzero
 at orders $(2,2)$ and **every** full orbit is finite. These tests and
-the [sevenfold example](../../scripts/IntervalTrap.lean) leave the
+the [sevenfold example](../../scripts/critical-radius/IntervalTrap.lean) leave the
 existence of an escaping family at sevenfold onset open.
 
 ## One known erasure
@@ -36,7 +36,7 @@ existence of an escaping family at sevenfold onset open.
 The [quantitative bound](factor-quantitative.md) assumes one slope and
 contiguous words. A site and a basis in the chosen plane give probability
 gap at least $2/[n(n+1)]$ before the decoder is chosen. The
-[author controls](../../scripts/FactorQuantitative.lean) show why the
+[author controls](../../scripts/tiling/FactorQuantitative.lean) show why the
 original columns can hide the gap and why sampling four scattered
 times changes the question.
 
@@ -69,7 +69,7 @@ $$
 $$
 
 This needs physical proximity. Equal records alone do not supply that
-hypothesis. The [idle-letter test](../../scripts/PricedEdge.lean) checks
+hypothesis. The [idle-letter test](../../scripts/walls/PricedEdge.lean) checks
 a false bit explicitly. In `costly_collision`, fix a placed side and
 its transport, then any depth and any cost cap. Every sufficiently deep
 golden shift gives matching records at both endpoints outside the scaled
@@ -85,6 +85,6 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for check in GeometryCostReview IntervalTrap FactorQuantitative PricedEdge
 do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
-    "scripts/$check.lean" || exit 1
+    scripts/*/"$check.lean" || exit 1
 done
 ```

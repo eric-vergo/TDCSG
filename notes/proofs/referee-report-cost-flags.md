@@ -37,7 +37,7 @@ unrestricted height remain open.
 
 For the [closed 27 rows](physics-single-swap.md), the counts
 $(m,s_0,s_1)$ are $(8,5,1)$ with the swap and $(8,5,2)$ without it.
-[OrbitFlagsReview.nonorthogonal](../../scripts/OrbitFlagsReview.lean)
+[OrbitFlagsReview.nonorthogonal](../../scripts/reviews/OrbitFlagsReview.lean)
 gives maxima nine and ten for all normalized pure flags with nonzero
 overlap and both routes present. The route amplitudes are normalized.
 `split_obstruction` checks a maximum of one against a count of two
@@ -101,7 +101,7 @@ using half the trace norm. Testing the maximally entangled input against
 its original ray gives distance at least $\delta$. For the guessing
 decoder, every input is unchanged except on the wrong guess.
 
-The [full crop replay](../../scripts/SingleSwap.lean) confirmed two
+The [full crop replay](../../scripts/physics/SingleSwap.lean) confirmed two
 changed rows, both split tests, both mass certificates and the pruning
 histories $1069,223,47,27,27$ and $1069,187,9,0,0$. Conditional on those
 finite checks, the same quadratic order holds with an unspecified
@@ -124,8 +124,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.OrbitAttainment TDCSG.Physics.MixtureRecovery \
   TDCSG.Physics.SingleSwapExamples TDCSG.Physics.CrossCellRecovery \
   TDCSG.Physics.LossCirculationData TDCSG.Walls.MarkerAnnuli
-lake env lean scripts/MixtureRecovery.lean
-lake env lean scripts/OrbitAttainment.lean
-lake env lean scripts/OrbitFlagsReview.lean
-lake env lean --run scripts/SingleSwap.lean
+lake env lean scripts/physics/MixtureRecovery.lean
+lake env lean scripts/physics/OrbitAttainment.lean
+lake env lean scripts/reviews/OrbitFlagsReview.lean
+lake env lean --run scripts/physics/SingleSwap.lean
 ~~~

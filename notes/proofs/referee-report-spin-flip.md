@@ -14,7 +14,7 @@ allows all eight words.
 I read the eight Lean modules, the [register](../../TDCSG/Tiling/Distance.lean),
 [decoder](../../TDCSG/Tiling/DistanceRecovery.lean) and
 [isometry extension](../../TDCSG/Physics/SiteDecoderGram.lean), built
-`TDCSG` and ran [fresh proofs](../../scripts/SpinFlipReview.lean)
+`TDCSG` and ran [fresh proofs](../../scripts/reviews/SpinFlipReview.lean)
 through `import TDCSG` before consulting the proof notes and author tests.
 
 1. `IsCode` requires two orthonormal columns. The isometry acts on the
@@ -66,7 +66,7 @@ It leaves classification of all optimizers, arbitrary-reference
 performance bounds and loss without a location flag unsettled here.
 
 `support` verifies six distinct rows and the directed switches using
-the departing bit. The [author's orbit check](../../scripts/SpinFlip.lean)
+the departing bit. The [author's orbit check](../../scripts/tiling/SpinFlip.lean)
 uses `common_walk` with the initial mask $010$. The affine placements
 and surviving sensors are separate choices. The geometry supplies the
 support, while coherent preparation and decoding require additional data.
@@ -87,7 +87,7 @@ scripts passed under the options below. Their axiom reports use only
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-for src in scripts/SpinFlipReview.lean scripts/SpinFlip.lean scripts/SpinFlipExample.lean
+for src in scripts/reviews/SpinFlipReview.lean scripts/tiling/SpinFlip.lean scripts/tiling/SpinFlipExample.lean
 do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \

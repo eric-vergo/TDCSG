@@ -33,7 +33,7 @@ are in `TDCSG.Walls.MaskVariance`.
   weights $1,\omega,\omega^2$. That obstruction concerns the uniform class. It need not hold for
   every configuration. For example, opposite phases at a repeated
   position leave a single reading with linear stability.
-* The [control `constant_lower`](../../scripts/MaskVariance.lean) uses
+* The [control `constant_lower`](../../scripts/walls/MaskVariance.lean) uses
   one atom at zero and weights $1,i,-1$ at $0,1,3$. Its mass, peak and
   maximum residual all equal one.
 
@@ -124,10 +124,10 @@ already fails across [varying strict triangles](../../TDCSG/Walls/MaskThreeSharp
 The open test there is a uniform cubic estimate, including near
 degeneracy.
 
-Run the [named controls](../../scripts/MaskVariance.lean) through the
+Run the [named controls](../../scripts/walls/MaskVariance.lean) through the
 public import with
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/MaskVariance.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/walls/MaskVariance.lean
 ```

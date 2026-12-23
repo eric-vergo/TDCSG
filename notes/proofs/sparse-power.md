@@ -22,7 +22,7 @@ A single choice of nonzero weights defeats
 all smaller powers on finite inputs of mass at most one.
 [Upper bound](../../TDCSG/Walls/SparsePower.lean) ·
 [Least powers](../../TDCSG/Walls/SparsePowerLowerSharp.lean) ·
-[Signed indices](../../scripts/SparsePower.lean)
+[Signed indices](../../scripts/walls/SparsePower.lean)
 
 **Fixed weights.** Shift the indices to be nonnegative, absorbing the
 shift in $a$, and put $P(X)=\sum_jw_jX^j$. For $P\ne0$, let $r$ be
@@ -87,7 +87,7 @@ weight on the left. No continuous ordering of roots is needed.
 
 The [lower bound](sparse-power-lower.md) uses Lagrange weights on
 the prescribed nodes to force a factor $(1-X)^{m-1}$. For example,
-the [four taps](../../scripts/SparsePowerLower.lean) at $0,2,3,7$ with
+the [four taps](../../scripts/walls/SparsePowerLower.lean) at $0,2,3,7$ with
 weights $-10,42,-35,3$ defeat power three. For a fixed polynomial
 with a root $u$ of order $r$ on the unit circle, apply the order-$r$
 [box construction](../../TDCSG/Walls/MaskPowerLower.lean) to $P(uX)$.

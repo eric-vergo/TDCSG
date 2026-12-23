@@ -183,7 +183,7 @@ The latter equals $6^3(4^3-\binom43)$.
    All 152 recurrence values equalled their direct products.
    They vanished precisely when $r-k$ was odd. All 408 mass
    interpolations at supported coordinates agreed with the
-   indicator. In the [six-bin collision](../../scripts/ReciprocalGrid.lean)
+   indicator. In the [six-bin collision](../../scripts/continuation/ReciprocalGrid.lean)
    the off-grid polynomial expectation is $567/2560$. The third
    cleared reading exceeds that of the equal-weight grid law
    by $567/640$. The latter law fails the sine equation.
@@ -239,7 +239,7 @@ GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build \
   TDCSG.Continuation.ReturnResolventExamples TDCSG.Tensor.LaminarExamples \
   TDCSG.Tensor.LaminarFieldExamples
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake test
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ReciprocalGrid.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ReciprocalGrid.lean
 ```
 
 The aggregate built in 10,582 jobs on Lean 4.36.0, with eight

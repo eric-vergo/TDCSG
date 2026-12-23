@@ -120,7 +120,7 @@ and `image_tangent_of_three_le`](../../TDCSG/Tiling/Motion.lean)
 At radius one, the word `[.a, .aInv]` applies the left fivefold turn and then
 its inverse, returning the tangent rhomb to itself. The first disk test has
 different answers at zero and one, so uniformity is only a sufficient
-condition for transport. [`cancelling_word_at_rim`](../../scripts/TilingReview.lean)
+condition for transport. [`cancelling_word_at_rim`](../../scripts/reviews/TilingReview.lean)
 
 ## From a table of placements to a patch code
 
@@ -193,13 +193,13 @@ Even the full support register admits no exact decoder for this channel.
 
 ```sh
 lake build TDCSG.Tiling TDCSG
-lake env lean scripts/TilingReview.lean
-lake env lean --run scripts/TilingPlate.lean --check
+lake env lean scripts/reviews/TilingReview.lean
+lake env lean --run scripts/plates/TilingPlate.lean --check
 ```
 
 The plate script checks permutation counts against the Lean fibre theorems
 and compares the SVG byte for byte. The rounded coordinates draw the rhombs.
 The geometric statements use the exact fifth roots. Axiom checks through
 the public import show only `propext`, `Classical.choice` and
-`Quot.sound`. [Independent checks](../../scripts/TilingReview.lean) ·
-[Plate script](../../scripts/TilingPlate.lean)
+`Quot.sound`. [Independent checks](../../scripts/reviews/TilingReview.lean) ·
+[Plate script](../../scripts/plates/TilingPlate.lean)

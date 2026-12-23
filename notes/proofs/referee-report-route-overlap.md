@@ -45,7 +45,7 @@ only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 lake build TDCSG.Physics.RouteOverlapData TDCSG.Physics.RouteOverlapRecovery
-lake env lean --run scripts/RouteOverlap.lean
+lake env lean --run scripts/physics/RouteOverlap.lean
 ```
 
 The script does not certify the byte-to-matrix identification in the

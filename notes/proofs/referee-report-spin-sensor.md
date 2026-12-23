@@ -81,8 +81,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/SpinWrap.lean
-caffeinate -i lake env lean scripts/CyclicSensor.lean
+caffeinate -i lake env lean --run scripts/physics/SpinWrap.lean
+caffeinate -i lake env lean scripts/continuation/CyclicSensor.lean
 ```
 
 The library and 23 example modules built in 11,930 jobs with 20 existing
@@ -97,8 +97,8 @@ bounds on physical acquisitions. The spin script replayed
 23,348 blocks at five sites and 45,920 seam comparisons. The sensor
 script rechecked the unit gate and the directed and chord controls and
 printed axioms for the physical and packed bounds.
-[Spin replay](../../scripts/SpinWrap.lean) ·
-[Sensor replay](../../scripts/CyclicSensor.lean)
+[Spin replay](../../scripts/physics/SpinWrap.lean) ·
+[Sensor replay](../../scripts/continuation/CyclicSensor.lean)
 
 For the [empty-environment recipe](referee-report-tetrahedron.md#verification-and-replay),
 select defining module names beginning with `TDCSG.Physics.SpinWrap`

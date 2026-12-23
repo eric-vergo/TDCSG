@@ -73,7 +73,7 @@ between a global motion label, its effect at a single seed and extension across 
 `lake build TDCSG` completed successfully. Its only warnings were 20 existing unused
 tactic warnings in `CriticalRadius/Eight.lean` and `CriticalRadius/Twelve.lean`.
 
-I independently ran the [experiment script](../../scripts/ContinuationExperiments.lean).
+I independently ran the [experiment script](../../scripts/continuation/ContinuationExperiments.lean).
 All 27 lines matched the [recorded output](continuation-experiments.md) exactly, including
 the reverse searches excluding the source for 20 of 20 twice-improved order-ten motions.
 This checks reproducibility of the computation. The orbit counts marked with `+` are

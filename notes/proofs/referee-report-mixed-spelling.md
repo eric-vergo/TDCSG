@@ -95,14 +95,14 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean --run scripts/MixedSpelling.lean
+caffeinate -i lake env lean --run scripts/walls/MixedSpelling.lean
 ~~~
 
 The library and all 23 example modules built in 11,808 jobs. The
 20 unused-tactic warnings came from the existing eightfold and
 twelvefold critical-radius files. All 4,654 self-tests passed.
 The engine checked 16 animations with zero errors and no labels
-closer than three pixels. The [integer replay](../../scripts/MixedSpelling.lean)
+closer than three pixels. The [integer replay](../../scripts/walls/MixedSpelling.lean)
 checked 1,816 bounded matches and six sign controls. I also used
 a separate exact integer implementation to check 3,705 spellings
 in the triangular and square lattices at $(3,3)$, $(3,6)$, $(6,3)$,

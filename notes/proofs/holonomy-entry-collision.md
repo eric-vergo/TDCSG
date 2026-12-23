@@ -15,7 +15,7 @@ allows the best matching distance to tend to zero at one half.
 shift criterion, both examples, their spectral distinction and the
 paired and operator bounds. The lift to multiples, Dirichlet zero
 analysis and unordered matching results below are written proofs.
-The [replay](../../scripts/EntryCollision.lean) separates exact finite
+The [replay](../../scripts/continuation/EntryCollision.lean) separates exact finite
 checks from floating-point controls.
 
 ## Measurements
@@ -314,7 +314,7 @@ in [Kowalski, §3.4](https://people.math.ethz.ch/~kowalski/probabilistic-number-
 The required finite calculations and limiting argument are given above.
 
 Replay with `lake build TDCSG.Continuation.EntryCollision`
-and `lake env lean scripts/EntryCollision.lean`.
+and `lake env lean scripts/continuation/EntryCollision.lean`.
 
 1. The minimum stochastic collision level is open. Test subgroups
    that mix several coordinates, beyond the independent loss rules.

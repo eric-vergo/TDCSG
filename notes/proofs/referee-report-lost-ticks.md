@@ -19,8 +19,8 @@ Independent integer enumeration formed each nominal word, removed each possible 
 ```sh
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Walls TDCSG.Smoothing
-lake env lean scripts/DeletedThreshold.lean
-lake env lean --run scripts/DetunedLoss.lean
+lake env lean scripts/walls/DeletedThreshold.lean
+lake env lean --run scripts/smoothing/DetunedLoss.lean
 ```
 
 Fresh downstream checks through the two public imports covered both endpoints at hard budgets 4 and 15, coincident final losses, noncanonical hard phases, a negative off-grid smooth phase, a closed rise and fall and a sample beyond the fall, zero nominal length, and the zero-drift control. Axiom checks on the thresholds, disk witness, grid reduction and calibration reported only `propext`, `Classical.choice` and `Quot.sound`.

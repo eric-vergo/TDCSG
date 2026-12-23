@@ -88,7 +88,7 @@ end. [Joint density](../../TDCSG/Smoothing/SigmoidSweepDensity.lean)
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean -DautoImplicit=false scripts/SigmoidSweep.lean
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean -DautoImplicit=false scripts/smoothing/SigmoidSweep.lean
 ```
 
 The downstream checks use $(i,-i,2)$ at the centered threshold $R=\sqrt2$.
@@ -96,7 +96,7 @@ They verify the local coefficient test with speeds $(1,1,-2)$ and an entire
 coordinate plane in the forward closure for $f(r)=\sqrt2r$. Conjugates with
 opposite speeds at the same radius give a counterexample to dropping the
 speed condition. The axiom checks report `propext`, `Classical.choice` and
-`Quot.sound`. [Lean checks](../../scripts/SigmoidSweep.lean)
+`Quot.sound`. [Lean checks](../../scripts/smoothing/SigmoidSweep.lean)
 
 The local identity and coordinate-release theorems require no arithmetic
 access hypothesis. The joint-density theorem uses `IrrationalAccess`.

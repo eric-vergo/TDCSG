@@ -78,7 +78,7 @@ some move lowers it unless the state is the identity.
 [relative_optimal](../../TDCSG/Physics/LiftCostOptimal.lean) transfers
 these distances to the full physical spin fibres for every reference
 word. [relative_multiplicity, blocks_spectrum and turns_spectrum](../../TDCSG/Physics/LiftCost.lean)
-give the per-permutation counts and totals. The [script](../../scripts/LiftCost.lean)
+give the per-permutation counts and totals. The [script](../../scripts/physics/LiftCost.lean)
 also replays both searches on all twelve signed labels.
 
 Whether a single shortest word always suffices when the union covers
@@ -89,5 +89,5 @@ in place of the complementary pairs.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.LiftCost
-lake env lean scripts/LiftCost.lean
+lake env lean scripts/physics/LiftCost.lean
 ```

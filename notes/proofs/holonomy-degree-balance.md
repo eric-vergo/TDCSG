@@ -80,7 +80,7 @@ exceptional weights. [Lean example](../../TDCSG/Continuation/DegreeBalanceExampl
 ## Fixing the numerical degree
 
 If two levels have degrees at most $D$, the
-[Lean review](../../scripts/DegreeBoundReview.lean) bounds their sum by
+[Lean review](../../scripts/reviews/DegreeBoundReview.lean) bounds their sum by
 $4D^2$. The key inequality $n\le 2\varphi(n)^2$ follows by multiplying
 $p\le(p-1)^2$ at every odd prime and accounting separately for two.
 Thus any inequivalent pair, including nonprincipal characters, has
@@ -94,9 +94,9 @@ number of ties remains open.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Continuation
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/DegreeBalance.lean
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/continuation/DegreeBalance.lean
 ```
 
 The script exercises the public umbrella import and prints the axioms
 of the seven declarations. Each lists `propext`, `Classical.choice`
-and `Quot.sound`. [Downstream checks](../../scripts/DegreeBalance.lean)
+and `Quot.sound`. [Downstream checks](../../scripts/continuation/DegreeBalance.lean)

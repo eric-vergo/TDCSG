@@ -52,6 +52,6 @@ at the far extreme would be tested on both consecutive visits.
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build +TDCSG.CriticalRadius.SturmianPlacementMenu +TDCSG.CriticalRadius.SturmianStrictMixed +TDCSG:olean
 lake env sh -ec 'for f in TDCSG/CriticalRadius/SturmianPlacement*.lean TDCSG/CriticalRadius/SturmianStrict*.lean; do lean "$f"; done'
-lake env lean scripts/SturmianPlacement.lean
-lake env lean scripts/SturmianStrict.lean
+lake env lean scripts/critical-radius/SturmianPlacement.lean
+lake env lean scripts/critical-radius/SturmianStrict.lean
 ```

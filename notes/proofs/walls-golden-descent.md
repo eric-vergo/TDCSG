@@ -39,7 +39,7 @@ The [crossing argument](walls-cut-descent.md) excludes one everywhere.
 For each $s>T(x)$ take an intermediate radius $t$. The orbit at $t$
 is infinite, comes arbitrarily close to zero, and lies in the strict
 orbit at $s$. Thus $0\in K(T(x),x)$. For $T(x)>R$ one can take
-$t=T(x)$ itself and use the [attainment theorem](../../scripts/CutDescent.lean)
+$t=T(x)$ itself and use the [attainment theorem](../../scripts/walls/CutDescent.lean)
 to obtain a minimizing word in the displayed infimum.
 
 ## Exact access to a Penrose crop
@@ -75,4 +75,4 @@ an explicit entrance and a choice uniform over perturbations.
 The downstream script checks that the entire pin neighborhood has threshold
 strictly between $R$ and $5/2<S$. It also checks the forty-site count, the
 unperturbed exact cost and the core axiom lists.
-[Lean checks](../../scripts/GoldenDescent.lean)
+[Lean checks](../../scripts/walls/GoldenDescent.lean)

@@ -60,7 +60,7 @@ degrees for positive examples at every even length from two through
 control of degree eight, the three-factor plain table $X-X^3$ and the
 two-factor reverse table $X-X^3/2$ at gain $1/2$.
 [Proof and statement scope](holonomy-thermal-tensor.md) ·
-[Lean checks](../../scripts/ThermalTensor.lean)
+[Lean checks](../../scripts/continuation/ThermalTensor.lean)
 
 ## The physical spin chart
 
@@ -109,7 +109,7 @@ endpoints lie in the first exterior. The local written obstruction
 applies to these prescribed odds charts and to local sheet choices.
 Claims about arbitrary atlases require a separate rigidity argument.
 [Spin, chords and the two-center calculation](walls-spin-odds.md) ·
-[Lean checks](../../scripts/SpinOdds.lean)
+[Lean checks](../../scripts/walls/SpinOdds.lean)
 
 ## Complete multiplication from a weighted distance table
 
@@ -174,7 +174,7 @@ supplies exact identification, and the local squared-distance law
 for the two short combinations is a separate written conditioning
 result.
 [Complete proof and Lean boundary](holonomy-multiplicative-spectrum.md) ·
-[Lean checks](../../scripts/MultiplicativeSpectrum.lean)
+[Lean checks](../../scripts/continuation/MultiplicativeSpectrum.lean)
 
 ## Replay
 

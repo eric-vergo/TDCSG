@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 All three claims hold under their stated hypotheses. The
-[additional tests](../../scripts/CostChordReview.lean) use `import TDCSG`.
+[additional tests](../../scripts/reviews/CostChordReview.lean) use `import TDCSG`.
 
 1. **[Three translations](three-translation-bound.md).** For the fixed mask
    $(2,-3,1)$ at $0,1,3$, `quadratic_failure` puts both estimates on the
@@ -42,10 +42,10 @@ All three claims hold under their stated hypotheses. The
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build +TDCSG
-caffeinate -i lake env lean scripts/MaskThree.lean
-caffeinate -i lake env lean scripts/SharedCost.lean
-caffeinate -i lake env lean scripts/MixedChord.lean
-caffeinate -i lake env lean scripts/CostChordReview.lean
+caffeinate -i lake env lean scripts/walls/MaskThree.lean
+caffeinate -i lake env lean scripts/smoothing/SharedCost.lean
+caffeinate -i lake env lean scripts/critical-radius/MixedChord.lean
+caffeinate -i lake env lean scripts/reviews/CostChordReview.lean
 ```
 
 All nine source modules passed direct recompilation. The axiom checks

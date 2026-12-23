@@ -62,7 +62,7 @@ closed in both parameters, and exact observations on any fixed set
 have measurable fibres since all possible sites lie in a countable
 module (`measurableSet_row_inter`).
 
-The [Lean controls](../../scripts/OrbitRow.lean) show the limits.
+The [Lean controls](../../scripts/walls/OrbitRow.lean) show the limits.
 At a common eligible seed and chart index the smaller chart is strictly
 contained in the larger one. Erasing just the excess leaves identical
 records with bounded gaps. Every bounded crop of the radius-four tip

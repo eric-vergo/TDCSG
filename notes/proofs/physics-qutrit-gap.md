@@ -173,14 +173,14 @@ For the Hilbert–Schmidt estimate under partial trace see
 For the maximally entangled input in an exact Singleton bound see
 [Grassl, Huber and Winter, Section II](https://arxiv.org/pdf/2010.07902#page=2).
 The Lean proof derives its inequalities directly. The
-[checks](../../scripts/QutritGap.lean) include a nonreal transpose
+[checks](../../scripts/physics/QutritGap.lean) include a nonreal transpose
 test, an exact first cut with unrestricted second target and the case
 $K=c$. The printed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ~~~sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.QutritPerfect
-lake env lean scripts/QutritGap.lean
-lake env lean scripts/QutritBlocks.lean
-lake env lean scripts/QutritPerfect.lean
+lake env lean scripts/physics/QutritGap.lean
+lake env lean scripts/physics/QutritBlocks.lean
+lake env lean scripts/physics/QutritPerfect.lean
 ~~~

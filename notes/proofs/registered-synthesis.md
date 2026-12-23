@@ -54,7 +54,7 @@ fixes the witness phases. Proposition 1 optimizes over angles.
 [![The two logistic orbits and their indexed records for opposite drifts](../figures/smoothing/signed-cutoff.svg)](../figures/smoothing/signed-cutoff.svg)
 
 At $t=3$, $\delta=1/100$, masking tick 30 restores ambiguity while
-masking 29 fails. At $-1/100$ no mask is needed. The [Lean comparison](../../scripts/RegisteredSynthesis.lean)
+masking 29 fails. At $-1/100$ no mask is needed. The [Lean comparison](../../scripts/smoothing/RegisteredSynthesis.lean)
 checks both examples. The [endpoint argument](referee-report-indexed-drift.md)
 at equality in the sweep bound is written. Beyond it, test whether
 changing both phases can postpone the first additional long hit at
@@ -88,7 +88,7 @@ For two letters these tests exchange strength in consecutive budgets.
 | 3 | 28 | 38 |
 | 4 | 74 | 60 |
 
-In [Lean](../../scripts/RegisteredSynthesis.lean), $D=29$ and $61$
+In [Lean](../../scripts/smoothing/RegisteredSynthesis.lean), $D=29$ and $61$
 respectively violate only the tighter test. Feasibility at the smaller
 bound remains open. In the [memory experiment](physics-surplus-memory.md#what-changes-with-a-block-cap),
 averaging one name present only on the left of a matrix unit, conditional
@@ -157,7 +157,7 @@ identical and reversed packings each give nine outputs. The
 [overlap matrix](../../TDCSG/Physics/RouteOverlap.lean) records which
 inputs meet across routes. Identity preserves nine dimensions, reversal
 five, one for each of four pairs and the fixed row. Supplying the route
-restores nine. The byte matching is a [replay](../../scripts/RouteOverlap.lean),
+restores nine. The byte matching is a [replay](../../scripts/physics/RouteOverlap.lean),
 the finite bounds and decoders are Lean proofs. The [two-name analogue](../../TDCSG/Physics/MemoryBudgetRoutes.lean)
 admits one finite motion cap for all routes and both packings. Force a
 shared output across distinct erased cells next.
@@ -185,12 +185,12 @@ the integrated checks and [selected theorem roots](registered-roots.txt).
 See also the [fivefold and figure review](referee-report-markers-plate.md)
 and [motion checks](referee-report-isolation-sensor.md).
 
-The [downstream script](../../scripts/RegisteredSynthesis.lean) proves
+The [downstream script](../../scripts/smoothing/RegisteredSynthesis.lean) proves
 `separation_iff`, `masked_iff` and `pooled_bounds` and checks their axioms.
 The figure comparison is a separate reproducibility check.
 
 ```sh
 lake build TDCSG.Smoothing.DriftIndices TDCSG.Walls.IndexedPulse TDCSG.Physics.MemoryBudget
-lake env lean scripts/RegisteredSynthesis.lean
-lake env lean --run scripts/DriftIndicesPlate.lean --check
+lake env lean scripts/smoothing/RegisteredSynthesis.lean
+lake env lean --run scripts/plates/DriftIndicesPlate.lean --check
 ```

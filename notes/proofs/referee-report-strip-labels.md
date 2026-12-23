@@ -39,7 +39,7 @@ notes, scripts, or figure. The independent script checks eight targets.
   every column. The raised strip has an optimal encoder outside that
   family.
 
-[Independent Lean checks](../../scripts/StripLabelsReview.lean)
+[Independent Lean checks](../../scripts/reviews/StripLabelsReview.lean)
 
 ## Scope and figure
 
@@ -53,7 +53,7 @@ fails the support condition there. The read-cost theorems concern
 fixed queries. The perturbation proof for the rank obstruction treats
 exchanges away from the final pair. Stability of the full raised menu
 uses an open neighborhood for each placement. [Physics §3.9](../physics.md#39-which-measurements-still-identify-a-term)
-· [Exact hypotheses and perturbation check](../../scripts/StripLabels.lean)
+· [Exact hypotheses and perturbation check](../../scripts/tensor/StripLabels.lean)
 
 The two author scripts replayed successfully, including the exact
 site coordinates, cut signs, menus, rank counts, read thresholds and
@@ -77,8 +77,8 @@ axiom checks listed only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/StripLabelsReview.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/StripLabels.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/StripPlate.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/StripPlate.lean --check
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/reviews/StripLabelsReview.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/tensor/StripLabels.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/plates/StripPlate.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true --run scripts/plates/StripPlate.lean --check
 ```

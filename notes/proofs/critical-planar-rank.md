@@ -215,7 +215,7 @@ orders have strict gaps by [Thresholds](../../TDCSG/Supercritical/Thresholds.lea
 [SmallOrderAlgebraicity](../../TDCSG/Supercritical/SmallOrderAlgebraicity.lean).
 Enumerating pairs of divisors with the required lcm gives the rows
 below up to reflection. The word and mask data from the independent
-rank review are reproduced in [the replay script](../../scripts/PlanarRank.lean).
+rank review are reproduced in [the replay script](../../scripts/critical-radius/PlanarRank.lean).
 An independent integer calculation and the script agree on all
 1,748 cell-prefix pairs and all the reported minima.
 The slacks are integer lower margins in the scaled tests below.
@@ -382,7 +382,7 @@ Run the following commands at the repository root.
 
 ```sh
 lake build TDCSG.CriticalRadius.PlanarRankCosets TDCSG.CriticalRadius.PlanarRankSeven TDCSG.CriticalRadius.PlanarRankTrap
-lake env lean scripts/PlanarRank.lean
+lake env lean scripts/critical-radius/PlanarRank.lean
 ```
 
 The script uses integer guards for the seven positive rows and two

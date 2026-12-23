@@ -21,7 +21,7 @@ beyond even the radius-zero crop on each Penrose side.
 with different placement patches. The four-unit margin in
 `patch_eq_of_inter_eq` suffices for arbitrary site sets.
 [Rhomb placements](../../TDCSG/Tiling/Rhombs.lean) ·
-[Independent checks](../../scripts/TilingReview.lean)
+[Independent checks](../../scripts/reviews/TilingReview.lean)
 
 `Motion.isClosed_image_diskRotation_iff` accounts for the limit of
 the fixed exterior part at the rim. The left unit disk touches the
@@ -65,8 +65,8 @@ test verifies loss for the fixed encoder itself.
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling TDCSG
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
-  -DautoImplicit=false -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true scripts/TilingReview.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/TilingPlate.lean --check
+  -DautoImplicit=false -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true scripts/reviews/TilingReview.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/TilingPlate.lean --check
 ```
 
 The six modules also compiled to fresh isolated artifacts before the

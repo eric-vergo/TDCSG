@@ -146,11 +146,11 @@ reserve moves the base to zero.
 
 ## Checks and limits
 
-[Public checks](../../scripts/CubicTorus.lean) include a tile of diameter
+[Public checks](../../scripts/critical-radius/CubicTorus.lean) include a tile of diameter
 below $10^{-12}$ at radius $1.623576155884373$, both outcomes at the
 double seam, and a dense abstract rank-four example with a positive gap
 for ordinary pairs $x,ax$ but arbitrarily small planar tiles in its
-integer span. The [rank checks](../../scripts/CubicTorusRank.lean)
+integer span. The [rank checks](../../scripts/critical-radius/CubicTorusRank.lean)
 include exponentially sparse sampling and degenerate counterexamples.
 
 The sevenfold bound remains an upper bound. The abstract example does

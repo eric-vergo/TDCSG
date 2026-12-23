@@ -8,7 +8,7 @@ At the switch radius $\sqrt{6-\sqrt5}$, widths 13 and 16 are sharp for realizing
 
 - `Sweep.movable` uses one bank of links before assigning occurrences or the initial word. The strict inequalities persist on an open neighborhood of independently movable sites. The witnesses are fixed there, and the menu includes every realizable word, even when an additional cut has an endpoint on its line. `movable_of_order` only needs a strict witness per distinct word. In `Retrace.table v`, `v` is the row at gap 0. Gap 25 starts the cyclic outward leg and has bits 0 through 8 toggled relative to `v`. [Sweep](../../TDCSG/Tensor/MovableCutSweep.lean) · [Sparse witnesses](../../TDCSG/Tensor/MovableCutSparse.lean) · [Retrace](../../TDCSG/Tensor/MovableCutRetrace.lean)
 - `movable_bound` assumes distinct sites and containment of $2m$ distinct words. The threshold can move into a strict gap while keeping every site on its assigned side. At width 17, there are 34 sites in the half-plane away from zero and 34 disjoint reflected sites. The five sites that would be missed if the threshold reached the absolute projection of $2\phi u$ force the three outer sites on each ray to share a side history. The projection argument for `exists_separating_cut_of_full_menu` counts sign classes after deleting a redundant link and allows tied slopes. [Bound](../../TDCSG/Tensor/MovableCutBound.lean) · [Sign histories](../../TDCSG/Tensor/MovableCutBoundHistory.lean)
-- Five downstream checks through `import TDCSG` show that the width-16 menu requires an offset for some row, the width-17 obstruction already holds for containment of the standard 34 rows, and the retrace both repeats a row and misses a specified word for every starting word. An exact width-one menu at radius 1 shows why the least-radius assertion needs a lower width restriction. Eight distinct even-parity rows on four bits fail the walk criterion despite the available sites. [Independent Lean checks](../../scripts/MovableCutReview.lean)
+- Five downstream checks through `import TDCSG` show that the width-16 menu requires an offset for some row, the width-17 obstruction already holds for containment of the standard 34 rows, and the retrace both repeats a row and misses a specified word for every starting word. An exact width-one menu at radius 1 shows why the least-radius assertion needs a lower width restriction. Eight distinct even-parity rows on four bits fail the walk criterion despite the available sites. [Independent Lean checks](../../scripts/reviews/MovableCutReview.lean)
 
 ## Plate
 
@@ -23,9 +23,9 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for src in MovableCutReview MovableCut MovableCutBound MovablePlate; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$src.lean" || exit
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$src.lean" || exit
 done
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/MovablePlate.lean --check
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/MovablePlate.lean --check
 ```
 
 The reported axiom dependencies are subsets of `propext`, `Classical.choice` and `Quot.sound`.

@@ -77,12 +77,12 @@ reordered zero-sum families see [Bárány](https://arxiv.org/abs/2308.10102).
 The finite-step proof here extends the project's
 [three-displacement rounding](../../TDCSG/ForMathlib/BoundedSteps.lean).
 
-**Checks.** The [script](../../scripts/QuarticTracks.lean) tests a
+**Checks.** The [script](../../scripts/critical-radius/QuarticTracks.lean) tests a
 specific irrational field slope at each of the four equal and seven
 unordered mixed pairs, a common margin, a denominator, the endpoint
 criterion, slope exclusion and the strict rank test. It prints the axioms.
 
 ```sh
 lake build TDCSG.CriticalRadius.QuarticTracks
-lake env lean scripts/QuarticTracks.lean
+lake env lean scripts/critical-radius/QuarticTracks.lean
 ```

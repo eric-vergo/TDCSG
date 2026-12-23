@@ -22,7 +22,7 @@ exit laws but require different amounts of memory for coherent recovery.
 normalization, moment transform and composition of generating functions.
 The physical lift and inverse use the linked earlier modules. The
 probabilistic interpretation of composition and §§3–7 are written
-arguments. The [integer and rational experiment](../../scripts/ExitWalk.lean)
+arguments. The [integer and rational experiment](../../scripts/continuation/ExitWalk.lean)
 checks finite examples. See the [independent review](referee-report-exit-walk.md).
 
 ## 1. Two exact descriptions of one scalar
@@ -466,7 +466,7 @@ From the project root run
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build \
   TDCSG.Continuation.ExitWalkExamples
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean \
-  --run scripts/ExitWalk.lean --check
+  --run scripts/continuation/ExitWalk.lean --check
 ```
 
 The script computes integer matrix powers and solves the discrete

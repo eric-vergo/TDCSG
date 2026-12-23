@@ -65,10 +65,10 @@ internal plane gives a label with physical displacement in the open set
 of witnesses. The first probe remains at the origin. Physical distances
 above $r+s+2$ exclude simultaneous occupation on either letter.
 [Distant separation](../../TDCSG/Physics/TwoSitesDistant.lean) ·
-[Lean controls](../../scripts/TwoSites.lean)
+[Lean controls](../../scripts/physics/TwoSites.lean)
 
 The public Lean checks exercise code existence, both separate decoders,
 the binary copy, the exceptional geometry, saturation, arbitrarily close
 radii, the repeated-site and large-physical-distance controls, and the
 decoder obstruction. Their axiom checks use `propext`, `Classical.choice`
-and `Quot.sound`. Replay with `lake env lean scripts/TwoSites.lean`.
+and `Quot.sound`. Replay with `lake env lean scripts/physics/TwoSites.lean`.

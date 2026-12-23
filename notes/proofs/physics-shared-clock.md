@@ -78,5 +78,5 @@ minimum cost of ten signed blocks.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.SharedClock
-lake env lean scripts/SharedClock.lean
+lake env lean scripts/physics/SharedClock.lean
 ```

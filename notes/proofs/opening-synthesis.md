@@ -227,13 +227,13 @@ even preserves arbitrary original signed totals for any given
 spellings of the two translations. The radius is algebraic, with
 square in the common rotation field. Contacts count selected words,
 regardless of the number of equalities within them. At five,
-[rephasing](../../scripts/SturmianTwoRims.lean) gives a strictly
+[rephasing](../../scripts/critical-radius/SturmianTwoRims.lean) gives a strictly
 active track at that very minimum. An infimum over all spellings is a
 different problem. The reversible excursion also leaves open what
 shortest spellings can force.
 
 The difference matters even with the starting point held fixed.
-[PlacementSeedChecks.same_seed](../../scripts/PlacementSeed.lean)
+[PlacementSeedChecks.same_seed](../../scripts/critical-radius/PlacementSeed.lean)
 gives such pairs at order five above any prescribed bound.
 The initial point of the two-contact track already has an infinite
 orbit at some smaller radius where **no** phase admits a placement
@@ -411,7 +411,7 @@ $$
 Indeed agreement at 37 and 38 forces the smooth threshold to be 38,
 and this is its full level set. At 40 ticks the smooth pair always
 separates and the hard bank through nine still fails. See
-[OpeningChecks.eight_iff and nine](../../scripts/OpeningSynthesis.lean).
+[OpeningChecks.eight_iff and nine](../../scripts/continuation/OpeningSynthesis.lean).
 This compares decision thresholds. It does not identify the word sets.
 
 Four observations of the same smooth pair give different information.
@@ -443,7 +443,7 @@ This preservation of the classes depends on window length. Through
 four ticks all calibrated drifts have the same intact word sets.
 At **five ticks** the drifts $-1/10$ and zero have different intact
 word sets, but their four-bit survivor sets agree on both clocks.
-[DriftFirstMerge.first_merge](../../scripts/DriftFirstMerge.lean)
+[DriftFirstMerge.first_merge](../../scripts/smoothing/DriftFirstMerge.lean)
 proves this is the first such merger. The complete phase sets are
 needed in both directions of the comparison.
 
@@ -626,7 +626,7 @@ blocks and recording ticks separately is essential to these comparisons.
    the thirteen classes of survivor sets. Explain why the
    [one-loss sweep](referee-report-barriers-clocks.md) finds a merger
    only at five ticks through length 64. Test longer windows.
-4. [Two basis states](../../scripts/OrbitFlagsReview.lean) identifying
+4. [Two basis states](../../scripts/reviews/OrbitFlagsReview.lean) identifying
    the hidden route restore dimension ten on the reflected 27 rows.
    Any nonzero overlap leaves the exact limit at nine. Determine
    the optimal approximate decoder at dimension ten.
@@ -650,17 +650,17 @@ explain which results require a written argument or an exhaustive search.
 
 The [comparison module](../../TDCSG/Continuation/OpeningSynthesis.lean)
 proves the prime-support and disk tests. The
-[downstream checks](../../scripts/OpeningSynthesis.lean) prove the
+[downstream checks](../../scripts/continuation/OpeningSynthesis.lean) prove the
 clock comparisons, exercise both signs of the golden criterion,
 test the six-site register and report the axioms of the selected theorems.
 
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG
-lake env lean scripts/OpeningSynthesis.lean
-lake env lean scripts/PlacementSeed.lean
-lake env lean scripts/DriftFirstMerge.lean
-lake env lean --run scripts/OpeningPlate.lean --check
+lake env lean scripts/continuation/OpeningSynthesis.lean
+lake env lean scripts/critical-radius/PlacementSeed.lean
+lake env lean scripts/smoothing/DriftFirstMerge.lean
+lake env lean --run scripts/plates/OpeningPlate.lean --check
 ```
 
 The checked declarations use only `propext`, `Classical.choice` and

@@ -234,8 +234,8 @@ below three pixels.
 export GIT_ALLOW_PROTOCOL=file
 caffeinate -i env LEAN_NUM_THREADS=2 lake build \
   TDCSG.Smoothing.FourierOrbit TDCSG.Walls.MatchingCode
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/FourierOrbit.lean
-caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/MatchingCode.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/smoothing/FourierOrbit.lean
+caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/walls/MatchingCode.lean
 caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG \
   $(printf '%s\n' TDCSG/*/*Examples.lean | sed -e 's/\.lean$//' -e 's|/|.|g')
 caffeinate -i env LEAN_NUM_THREADS=2 lake test

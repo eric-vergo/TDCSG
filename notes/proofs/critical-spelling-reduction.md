@@ -118,12 +118,12 @@ orders with a degree-four rotation field, [the infimum](critical-quartic-tracks.
 equals the first infinite-orbit radius. A fixed pair of
 [selected returns](critical-sturmian-two-rims.md) can still cost more.
 
-[Checks](../../scripts/SpellingReduction.lean) include the four rows
+[Checks](../../scripts/critical-radius/SpellingReduction.lean) include the four rows
 above, spin replay, the identity obstruction, a golden placement with
 both left totals equal to two and the unrestricted golden criterion.
 The library namespace is `TDCSG.CriticalRadius.Sturmian.SpellingReduction`.
 
 ```sh
 lake build TDCSG.CriticalRadius.SpellingReductionMinimum
-lake env lean scripts/SpellingReduction.lean
+lake env lean scripts/critical-radius/SpellingReduction.lean
 ```

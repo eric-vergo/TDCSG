@@ -91,4 +91,4 @@ The public declarations include `pairs_iff_line`, `Pairs.of_irrational`,
 `TDCSG.CriticalRadius.Sturmian.CubicRank`. The downstream checks apply the
 criterion and the disk theorem at all four orders and verify that the
 rank-four dense example has a gap at every fixed irrational slope.
-[Lean checks](../../scripts/CubicRank.lean)
+[Lean checks](../../scripts/critical-radius/CubicRank.lean)

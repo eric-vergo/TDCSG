@@ -32,8 +32,8 @@ Vanishing pointwise product permits touching essential supports. The
 capacity for overlapping supports under full scalar compression remains
 open here. The fresh `dense_survivors` and `capacity_after_erasure` controls
 obtain the upper bound from single-site diagonals only on surviving probes.
-[Original controls](../../scripts/SectorBound.lean) ·
-[Independent controls](../../scripts/AreaPairReview.lean)
+[Original controls](../../scripts/physics/SectorBound.lean) ·
+[Independent controls](../../scripts/reviews/AreaPairReview.lean)
 
 ## Two-site readings and the copied bit
 
@@ -52,7 +52,7 @@ their distance on a positive hit by some sector-window diameter, even
 with arbitrarily large internal separation.
 [Reading and uniqueness](../../TDCSG/Physics/LensProjectorRead.lean) ·
 [Surviving pairs](../../TDCSG/Physics/LensProjectorGeometry.lean) ·
-[Independent controls](../../scripts/AreaPairReview.lean)
+[Independent controls](../../scripts/reviews/AreaPairReview.lean)
 
 `exists_likelihood` chooses one orthonormal pair per encoder, then one
 displacement per tolerance and internal separation bound, then a base
@@ -77,8 +77,8 @@ with every pair and every unit input having hit probability below $\delta$.
 That code still has posterior supremum one in a suitable basis.
 The repeated-radius control gives signed cancellation in the density
 problem, and the half-plane control verifies an unbounded erasure.
-[Independent controls](../../scripts/AreaPairReview.lean) ·
-[Original controls](../../scripts/LensProjector.lean)
+[Independent controls](../../scripts/reviews/AreaPairReview.lean) ·
+[Original controls](../../scripts/physics/LensProjector.lean)
 
 Croke et al. use the posterior given a specified outcome in Eq. (2).
 Here that outcome is restricted to a two-site hit. Baake and Grimm's
@@ -111,6 +111,6 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG
 for script in SectorBound LensProjector AreaPairReview; do
   caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -R . "scripts/$script.lean" || exit
+    -DmaxSynthPendingDepth=3 -R . scripts/*/"$script.lean" || exit
 done
 ```

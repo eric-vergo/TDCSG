@@ -75,10 +75,10 @@ from changes in old observations.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.CriticalRadius.SturmianSlope TDCSG.Walls.MarkerHoldout TDCSG
-lake env lean scripts/Sturmian.lean
-lake env lean scripts/SturmianSlope.lean
-lake env lean --run scripts/MarkerHoldout.lean
-lake env lean --run scripts/MarkerHoldout.lean --rows 93 13
-lake env lean --run scripts/MarkerHoldout.lean --changes 93 13
-lake env lean --run scripts/MarkerHoldout.lean --check
+lake env lean scripts/critical-radius/Sturmian.lean
+lake env lean scripts/critical-radius/SturmianSlope.lean
+lake env lean --run scripts/walls/MarkerHoldout.lean
+lake env lean --run scripts/walls/MarkerHoldout.lean --rows 93 13
+lake env lean --run scripts/walls/MarkerHoldout.lean --changes 93 13
+lake env lean --run scripts/walls/MarkerHoldout.lean --check
 ```

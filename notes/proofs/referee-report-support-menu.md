@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The [three claims](support-menu.md) hold under the stated hypotheses.
-The [independent checks](../../scripts/SupportMenuReview.lean) import
+The [independent checks](../../scripts/reviews/SupportMenuReview.lean) import
 `TDCSG`. The following controls test where those hypotheses matter.
 
 1. **Erasure.** On each opposite pair every diagonal matrix unit has
@@ -38,10 +38,10 @@ The [independent checks](../../scripts/SupportMenuReview.lean) import
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build +TDCSG
-caffeinate -i lake env lean scripts/TilingDistance.lean
-caffeinate -i lake env lean --run scripts/OrbitCrossing.lean
-caffeinate -i lake env lean scripts/MahlerUnion.lean
-caffeinate -i lake env lean scripts/SupportMenuReview.lean
+caffeinate -i lake env lean scripts/tiling/TilingDistance.lean
+caffeinate -i lake env lean --run scripts/tensor/OrbitCrossing.lean
+caffeinate -i lake env lean scripts/continuation/MahlerUnion.lean
+caffeinate -i lake env lean scripts/reviews/SupportMenuReview.lean
 ```
 
 All ten source files also passed direct Lean checks. The axiom audit of

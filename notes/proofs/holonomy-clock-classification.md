@@ -177,13 +177,13 @@ All declarations below are in `TDCSG.Continuation.ReciprocalGrid`.
 | [Main](../../TDCSG/Continuation/ClockClassification.lean) | `correction_zero_iff`, `twelve_zero` |
 | [Comparison](../../TDCSG/Continuation/ClockClassificationComparison.lean) | `PrimitiveSize.extension_eq`, `ReciprocalTable.extension_ne_zero` |
 
-Run the [controls and axiom checks](../../scripts/ClockClassification.lean)
+Run the [controls and axiom checks](../../scripts/continuation/ClockClassification.lean)
 from the repository root.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build \
   TDCSG.Continuation.ClockClassification TDCSG.Continuation.ClockClassificationComparison
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ClockClassification.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ClockClassification.lean
 ```
 
 A next test is to quantify separation from these five tables when the

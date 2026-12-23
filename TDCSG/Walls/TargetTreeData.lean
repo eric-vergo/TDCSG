@@ -12,7 +12,7 @@ public import TDCSG.Walls.TargetTreeReplay
 
 namespace TDCSG.Walls.PinGerm
 
-/-- The 312 links returned by the search in `scripts/TargetTree.lean`.
+/-- The 312 links returned by the search in `scripts/walls/TargetTree.lean`.
 The first row starts at zero. Each subsequent parent index counts backwards from the
 preceding row, with zero after the previous targets. -/
 def annulusTargetLinks : List TargetLink :=

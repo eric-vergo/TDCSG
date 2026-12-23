@@ -40,7 +40,7 @@ its trace matters. The kernel checks the lists and the search by
 gives `obstruction` at 24, even using the forward bounds only at even
 indices. Two zeros at index two give even moduli, covered by
 [the even-level result](holonomy-real-thermal.md).
-The [test script](../../scripts/Twelfth.lean) checks a local witness
+The [test script](../../scripts/continuation/Twelfth.lean) checks a local witness
 through 23 with forced rational carry $-4$ at 24. This concerns the
 finite tests only. The count of 512 assignments at 23 remains an
 [experimental replay](../../TDCSG/Continuation/HalfCertificateCount.lean).
@@ -60,7 +60,7 @@ puts it in the fourth or sixth roots with zero, handled by
 
 [TwelfthGap.lean](../../TDCSG/Continuation/TwelfthGap.lean) proves `prime_gap`. The principal readings at levels one and
 prime $p$ differ by $1/(2^p-1)$, since only multiples of $p$ are lost.
-The [gap experiment](../../scripts/TwelfthGap.lean) enumerates twelfth-root
+The [gap experiment](../../scripts/continuation/TwelfthGap.lean) enumerates twelfth-root
 rows by extending along unit subgroups. It orders exact readings in
 $\mathbb Q(\sqrt3)$ and skips zero gaps, combining repeated presentations
 and conjugates. Minimality over arbitrary pairs in the table is experimental.
@@ -77,6 +77,6 @@ minimum against the level-one reference for every level bound at least two.
 | 256 | 3936 | 1681 | 251, 1 | $1/(2^{251}-1)$ |
 
 Replay with `lake build TDCSG.Continuation.TwelfthGap`, then
-`lake env lean scripts/Twelfth.lean` and `lake env lean scripts/TwelfthGap.lean`.
+`lake env lean scripts/continuation/Twelfth.lean` and `lake env lean scripts/continuation/TwelfthGap.lean`.
 The [full trace proof](holonomy-full-trace.md) projects higher-order
 traces onto integer coordinates and uses this theorem for the small alphabet.

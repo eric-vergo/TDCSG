@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 The [hinge comparison](physics-hinge-frames.md) and [cost census](physics-lift-cost.md)
 agree with the Lean sources, [§6.13](../physics.md#613-can-a-word-move-the-sites-and-still-choose-the-spin-signs)
-and both author replays. The [independent replay](../../scripts/FramesCostReview.lean)
+and both author replays. The [independent replay](../../scripts/reviews/FramesCostReview.lean)
 adds a full-fibre comparison with the smooth square and a sharp bound on the
 difference between the two costs. Its names below are in
 `TDCSG.Physics.FramesCostReview`.
@@ -90,9 +90,9 @@ two bays over the identity and costs 12 blocks.
 ```sh
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.HingeFrames TDCSG.Physics.LiftCost TDCSG.Smoothing.SquareLift
-lake env lean --run scripts/HingeFrames.lean
-lake env lean scripts/LiftCost.lean
-lake env lean --run scripts/FramesCostReview.lean
+lake env lean --run scripts/physics/HingeFrames.lean
+lake env lean scripts/physics/LiftCost.lean
+lake env lean --run scripts/reviews/FramesCostReview.lean
 ```
 
 All 12 hinge-frame and lift-cost sources also passed direct elaboration.

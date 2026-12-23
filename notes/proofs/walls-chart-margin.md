@@ -41,7 +41,7 @@ of a row. See `unique_shift` and `noisy_chart_bound` in
 [ChartMarginNoise](../../TDCSG/Walls/ChartMarginNoise.lean).
 For $b=4$, independent errors of $1/32$ in two explanations of shared
 readings suffice. Coverage is required on the true source crop
-([`reported_points`](../../scripts/ChartMargin.lean)).
+([`reported_points`](../../scripts/walls/ChartMargin.lean)).
 
 ## Why the margin is linear
 
@@ -71,7 +71,7 @@ circular arcs and allows singular contacts.
 
 ## Registration and limits
 
-The [Lean tests](../../scripts/ChartMargin.lean) give three distinctions.
+The [Lean tests](../../scripts/walls/ChartMargin.lean) give three distinctions.
 
 1. With $u$ fixed, one-sided noisy matching on arbitrarily large balls
    forces $r=s$ and an exact endpoint for a single corrected label

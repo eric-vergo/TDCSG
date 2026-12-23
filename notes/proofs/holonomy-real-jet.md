@@ -348,10 +348,10 @@ Run from the repository root.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.RealJet
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/RealJet.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/RealJet.lean
 ```
 
-The [script](../../scripts/RealJet.lean) checks all 36 products per law,
+The [script](../../scripts/continuation/RealJet.lean) checks all 36 products per law,
 the binary digits and public examples. Its direct 4096-block bisection
 gives $\sigma\approx2.604654$. Independent logarithmic quadrature at
 this approximation gives Mellin residual about $-6.7\cdot10^{-9}$

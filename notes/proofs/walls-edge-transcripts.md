@@ -52,7 +52,7 @@ argument compares bounded records for each depth separately. At radius
 one the left-disk bit at zero changes under arbitrarily small positive
 real shifts, which checks the role of rim exclusion.
 [`Halts.exists_depth` and `Halts.exists_off_target`](../../TDCSG/Walls/EdgeTranscriptAdaptive.lean) ·
-[Joint adaptive and transport test and rim control](../../scripts/EdgeTranscript.lean)
+[Joint adaptive and transport test and rim control](../../scripts/walls/EdgeTranscript.lean)
 
 For the relation between finite records and open sets, see the
 [returning-word criterion](registration-synthesis.md). The
@@ -65,7 +65,7 @@ shared word and check an adaptive rule that both accepts and rejects.
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
   -DautoImplicit=false -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true \
-  scripts/EdgeTranscript.lean
+  scripts/walls/EdgeTranscript.lean
 ```
 
 The script imports `TDCSG.Walls`. The 17 axiom checks report only

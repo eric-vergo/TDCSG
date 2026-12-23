@@ -322,5 +322,5 @@ which bounds the remaining error. The next test is to make the gap
 explicit directly in the measured coefficients at a given radius.
 
 See the [independent review](referee-report-capacity-observer.md).
-Run `lake env lean scripts/ChordObserver.lean` for downstream examples
+Run `lake env lean scripts/walls/ChordObserver.lean` for downstream examples
 and axiom checks on the public imports.

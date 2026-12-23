@@ -178,11 +178,11 @@ classify possible lengths of vanishing sums of roots of unity.
 These provide related questions. The proofs above need no
 classification of character polynomials or vanishing sums.
 
-Run the [examples](../../scripts/RationalRow.lean) from the repository root.
+Run the [examples](../../scripts/continuation/RationalRow.lean) from the repository root.
 
 ```sh
 lake build TDCSG.Continuation.RationalRowCollision TDCSG.Continuation.DigitNormMixed
-lake env lean scripts/RationalRow.lean
+lake env lean scripts/continuation/RationalRow.lean
 ```
 
 The script checks the principal rows, both digit tables, the real

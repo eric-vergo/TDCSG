@@ -80,7 +80,7 @@ finite lower mechanical prefix at the same phase by increasing $t$
 slightly. The endpoint $t=1$ is excluded. At phase zero the first
 bit there differs from the first bit for every slope in $(0,1)$.
 
-**Limit.** The [checks](../../scripts/SturmianScale.lean) separate
+**Limit.** The [checks](../../scripts/critical-radius/SturmianScale.lean) separate
 varying and fixed slopes in a dense rank-four module. They also exclude
 the full golden slope at seven despite the conditional finite-prefix
 result. Whether $R$ is algebraic or placement holds at seven remains
@@ -93,5 +93,5 @@ describes the floor convention and finite slope ambiguity.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/SturmianScale.lean
+lake env lean scripts/critical-radius/SturmianScale.lean
 ```

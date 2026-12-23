@@ -42,13 +42,13 @@ mismatches at 34 scheduled ticks from
 [`RegisteredPeriod.positive`](../../TDCSG/Smoothing/RegisteredPeriod.lean)
 and `common_record_iff`. I also checked the witness counts, the matched
 permutation and the two signed rank bounds. Axiom checks across these
-tests and the [generator](../../scripts/ObservationPlate.lean) used at
+tests and the [generator](../../scripts/plates/ObservationPlate.lean) used at
 most `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Assignment test and replay
 
 I parsed all eleven [role files](../../.codex/agents/) by name with
-`tomllib` and checked their routing against the [guide](../research-agents.md).
+`tomllib` and checked their routing against the [guide](../planning/research-agents.md).
 Using the documented fallback, I loaded `tdcsg_holography` and followed
 its recovery assignment through the [27-row model](../../TDCSG/Physics/PairedLossExamples.lean).
 A fresh Lean test checked the two pruning bounds, the swap and the fixed
@@ -60,5 +60,5 @@ I did not launch another agent or exercise a graphical role selector.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.LossCirculationData TDCSG.Physics.PairedLoss \
   TDCSG.Physics.PairedLossExamples TDCSG.Smoothing.RegisteredPeriod
-lake env lean --run scripts/ObservationPlate.lean --check
+lake env lean --run scripts/plates/ObservationPlate.lean --check
 ```

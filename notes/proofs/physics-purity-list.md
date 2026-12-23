@@ -25,7 +25,7 @@ The proof below covers all real sufficiently large $T$, includes
 repeated entries in the lower estimates, and gives distinct sites in
 the constructions. All assertions are for free planar sites.
 [Lean entry point](../../TDCSG/Physics/PurityList.lean) ·
-[Reproduction](../../scripts/PurityList.lean)
+[Reproduction](../../scripts/physics/PurityList.lean)
 
 ## Reference trial and the energy norm
 

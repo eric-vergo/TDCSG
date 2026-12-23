@@ -74,4 +74,4 @@ phase for each row. The logical dimension is still one at widths
 four through six. Seven is the first width where the star both
 protects a qubit and has no mechanical realization. Both properties hold at every
 greater width. [Mechanical classification](../../TDCSG/Tiling/StarTable.lean)
-· [Downstream checks](../../scripts/StarCapacity.lean)
+· [Downstream checks](../../scripts/tiling/StarCapacity.lean)

@@ -111,7 +111,7 @@ choice of coefficients and positive replica count.
 
 ## Replay
 
-The [checks](../../scripts/TorsionGraph.lean) include a path through an
+The [checks](../../scripts/physics/TorsionGraph.lean) include a path through an
 omitted vertex, repeated edges, a loop, a nonzero lift, uniform averaging,
 a missing colour and the order-121 lower bound of eighteen entries.
 Whether eighteen through twenty-one entries can distinguish the order-121
@@ -120,5 +120,5 @@ pair remains open here. The known construction costs twenty-two.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.TorsionGraphPair
-lake env lean scripts/TorsionGraph.lean
+lake env lean scripts/physics/TorsionGraph.lean
 ```

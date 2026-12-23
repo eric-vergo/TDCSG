@@ -25,7 +25,7 @@ per row. Product traces fix the orientation globally.
 I reproduced `Half.replay` and independently enumerated ordered prime
 assignments with signed carries, excluding two zeros at two. With or
 without the additional joint forward bound, 512 survive through 23 and
-none through 24. The [local witness](../../scripts/Twelfth.lean) reaches
+none through 24. The [local witness](../../scripts/continuation/Twelfth.lean) reaches
 $-4$ at 24. Survival gives neither a character collision nor a lower
 bound on samples needed for recovery.
 
@@ -60,7 +60,7 @@ onto that cell, including every optimal hidden reversal code.
 give nine for original hidden and both supplied orders. These are Lean
 bounds and witnesses applied to computational crop hypotheses.
 
-[CrossCellCheck.complete](../../scripts/CrossCellCheck.lean) checks noise
+[CrossCellCheck.complete](../../scripts/physics/CrossCellCheck.lean) checks noise
 normalization for injective splits and squared amplitudes summing to one.
 `Exact` alone does not impose those conditions. `decoded_entry` checks
 every output entry for each logical matrix unit in the two-cell control,
@@ -77,8 +77,8 @@ Axiom checks used only `propext`, `Classical.choice` and `Quot.sound`.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Continuation.TwelfthGap TDCSG.Physics.CrossCellRecovery
-lake env lean scripts/Twelfth.lean
-lake env lean scripts/TwelfthGap.lean
-lake env lean --run scripts/CrossCell.lean
-lake env lean scripts/CrossCellCheck.lean
+lake env lean scripts/continuation/Twelfth.lean
+lake env lean scripts/continuation/TwelfthGap.lean
+lake env lean --run scripts/physics/CrossCell.lean
+lake env lean scripts/physics/CrossCellCheck.lean
 ```

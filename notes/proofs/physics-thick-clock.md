@@ -75,7 +75,7 @@ test. Reversing adjacent exterior ticks for $p>2$ therefore costs seven
 whenever at least two ticks are active. At $p=4$, $R=2$, $x=-\pi/4$,
 the active ticks are 0 and 1. The swap of 2 and 3 realizes this bound.
 See [no_isolated and sharp](../../TDCSG/Physics/ThickClockPhase.lean)
-and the [downstream checks](../../scripts/ThickClock.lean).
+and the [downstream checks](../../scripts/physics/ThickClock.lean).
 
 The acquisition fixes marked endpoints. It leaves the detector
 phases and their calibration to the observer. At radius two on
@@ -87,5 +87,5 @@ order. Sufficiency beyond this square remains open.
 
 ```sh
 lake build TDCSG.Physics.ThickClockPhase
-lake env lean scripts/ThickClock.lean
+lake env lean scripts/physics/ThickClock.lean
 ```

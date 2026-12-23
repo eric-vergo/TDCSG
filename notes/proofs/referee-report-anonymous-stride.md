@@ -94,7 +94,7 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/AnonymousStride.lean
+caffeinate -i lake env lean scripts/continuation/AnonymousStride.lean
 ~~~
 
 The library and all 23 example modules built in 11,824 jobs. The

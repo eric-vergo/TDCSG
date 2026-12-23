@@ -125,7 +125,7 @@ certificates. For 35 subarcs, the certificate reuses a verified switch
 table by pulling seeds back through one of its affine rows.
 At $B$, one [scaled copy](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
 provides infinitely many centres of legal rotations and an infinite
-orbit at zero. The [endpoint argument](../scripts/StrictReturnEndpoint.lean)
+orbit at zero. The [endpoint argument](../scripts/continuation/StrictReturnEndpoint.lean)
 also gives an infinite strict orbit there. For every $s>B$,
 zero supports arbitrarily small
 all-phase tracks for every irrational slope in $(0,1)$ in the real
@@ -294,9 +294,9 @@ infinitude holds exactly for $s\ge F_{n,n}$. The lift changes signs
 only where the two equal disks overlap, and the inequality makes
 these sign changes legal. Whether every one of these changes is
 necessary remains open. [Lean proof](../TDCSG/Tensor/CapacitySynthesisMixed.lean)
-· [Endpoint checks](../scripts/CapacitySynthesis.lean)
+· [Endpoint checks](../scripts/tensor/CapacitySynthesis.lean)
 
-At the [unequal fivefold endpoint](../scripts/CapacitySynthesisReview.lean),
+At the [unequal fivefold endpoint](../scripts/reviews/CapacitySynthesisReview.lean),
 $h=2\sqrt{2+\varphi}$ and $2s=2\sqrt{3+\varphi}$ for the golden ratio
 $\varphi$, the signed lifts of zero attain the minimum width for each
 $k\ge2$. The lifts of some open ball in the lens have finite orbits.
@@ -803,7 +803,7 @@ the rim, allowing multiple contacts inside a return.
 
 A different phase realizes a strict infinite orbit at the same
 radius. Even keeping the seed of the two-contact track, the
-[fivefold example](../scripts/PlacementSeed.lean) has an infinite
+[fivefold example](../scripts/critical-radius/PlacementSeed.lean) has an infinite
 orbit at a smaller radius where the prescribed pair cannot run
 at any phase.
 
@@ -916,7 +916,7 @@ lower bound on $|h|$, uniform over these cutoffs.
 Even [a dense integer span](../TDCSG/CriticalRadius/CubicRankExample.lean)
 can have exactly this obstruction. The example specifies generators
 algebraically. Can reachable disk motions produce such a span and
-preserve it at all smaller scales? The [four-order tests](../scripts/CubicRank.lean)
+preserve it at all smaller scales? The [four-order tests](../scripts/critical-radius/CubicRank.lean)
 leave this question open.
 
 [Return scales and loop rotations](proofs/critical-sturmian-scale.md)
@@ -933,7 +933,7 @@ one jump tolerance for which every loop of infinite seeds has rotation
 factor $u$ satisfying $u^6=1$. This holds throughout a right neighbourhood
 of the first radius, including the endpoint, without assuming
 nonalgebraicity. At seven this forces $u=1$. Under nonalgebraicity,
-[finite prefix tests](../scripts/SturmianScale.lean) permit the slope
+[finite prefix tests](../scripts/critical-radius/SturmianScale.lean) permit the slope
 to vary with the prefix, even at a prescribed phase. Detecting a
 fixed slope from those finite tests remains open.
 

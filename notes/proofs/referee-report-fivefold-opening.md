@@ -16,7 +16,7 @@ The latter endpoint is zero only at $h=0$. At $t$, the strict orbit of
 $y+h$ has 40 sites and the closed orbit is infinite. The 103-letter
 escape uses its unique contact on the seventh turn, inverse left.
 The clearance from zero excludes the moving endpoint below $t$.
-The [endpoint check](../../scripts/PinGerm.lean) also identifies the
+The [endpoint check](../../scripts/walls/PinGerm.lean) also identifies the
 infimum of the costs of words between these endpoints.
 
 I regenerated the [transition table](../../TDCSG/Walls/PinGermBarrier.lean)
@@ -45,7 +45,7 @@ bounded by $4(|q|+|q^\star|)/5<23$ using the
 [window bound](walls-golden-transfer.md#the-finite-apparatus).
 Exhaustion is an executable and written check.
 
-The [edge search](../../scripts/TargetEdges.lean) gives 543 requests,
+The [edge search](../../scripts/walls/TargetEdges.lean) gives 543 requests,
 one four-corner completion per side using the full window, and individual
 lengths 45 to 63 at $R$. The side sign uses $j-k$ modulo five, reversed
 for a negative transverse shift. Both unmagnified endpoints reduce to
@@ -110,7 +110,7 @@ example (j : Fin 3) : 5 / 2 ≤ wordCost 5 (pairWord j) (site (source j)) := by
 
 The 45, 48 and 51 turns are pair witnesses. On $[R,5/2)$ the common
 62-turn word has four, six and six idle turns respectively. The
-[selective_idle proof](../../scripts/ActiveTrap.lean) deletes a failed
+[selective_idle proof](../../scripts/walls/ActiveTrap.lean) deletes a failed
 turn when it fixes all sites. Thus some failed test must coincide with
 a genuine move at another site. This excludes an all-active explanation
 of the physical solution. Neither optimality of 62 nor attainment of
@@ -123,11 +123,11 @@ where a new joint step actually connects to the destination component.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Walls.PinGerm TDCSG.Walls.TargetTree TDCSG.Walls.ActiveTrap
 lake build TDCSG.Continuation.RadiusEndpoint TDCSG.Smoothing.DriftBands
-lake env lean scripts/PinGerm.lean
-lake env lean --run scripts/TargetTree.lean --check
-lake env lean --run scripts/TargetEdges.lean --data
-lake env lean --run scripts/ActiveTrap.lean --check
-lake env lean --run scripts/OpeningPlate.lean --check
+lake env lean scripts/walls/PinGerm.lean
+lake env lean --run scripts/walls/TargetTree.lean --check
+lake env lean --run scripts/walls/TargetEdges.lean --data
+lake env lean --run scripts/walls/ActiveTrap.lean --check
+lake env lean --run scripts/plates/OpeningPlate.lean --check
 ```
 
 I also re-elaborated all eight library files and checked the public

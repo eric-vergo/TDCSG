@@ -98,7 +98,7 @@ edge vectors then identify the entire realization up to isometry.
 From the repository root run
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/ChordGrid.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/critical-radius/ChordGrid.lean
 ```
 
 The program checks the prime and root order, distinct folded labels, and

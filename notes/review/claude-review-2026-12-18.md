@@ -41,9 +41,9 @@ The branch adds 469,406 lines of Lean in 2,763 files, written in six days by abo
 
 Around the Lean sit 404 new files in `scripts/` (the downstream checks), 812 prose notes in `notes/proofs/`, and 155,707 added lines of markdown in total.
 
-The ledger in `notes/agent-ledger.md` covers only the rotation phase, which began late on December 13. It records 29 cycles and 658 launches: 301 specialist research turns, 112 generalist research turns and 245 reviews. Every review was logged under the generalist role.
+The ledger in `notes/planning/agent-ledger.md` covers only the rotation phase, which began late on December 13. It records 29 cycles and 658 launches: 301 specialist research turns, 112 generalist research turns and 245 reviews. Every review was logged under the generalist role.
 
-Three untracked guidance files steer every agent. `notes/research-map.md` is 2.7 MB and 49,859 lines. `notes/research-brief.md` is 122 KB. Each of the twelve role briefs in `.codex/agents/` is 21 to 36 KB.
+Three untracked guidance files steer every agent. `notes/planning/research-map.md` is 2.7 MB and 49,859 lines. `notes/planning/research-brief.md` is 122 KB. Each of the twelve role briefs in `.codex/agents/` is 21 to 36 KB.
 
 ## Results worth keeping
 
@@ -289,4 +289,4 @@ This was a static review by nine independent reviewers, with the headline declar
 - **Shares are estimates.** The substantive-versus-filler percentages come from import closures, identifier counts and sampling.
 - **`scripts/` was only sampled.** About 30 of 417 files were read.
 - **Referee reports were sampled.** Thirty of 265, by opening sections and keyword hits.
-- **The worktree is ahead of the branch.** The review read the worktree, which holds 68 untracked files beyond commit `17506d2d`, so some counts differ slightly from the pushed branch. The body of `notes/research-map.md` was not read.
+- **The worktree is ahead of the branch.** The review read the worktree, which holds 68 untracked files beyond commit `17506d2d`, so some counts differ slightly from the pushed branch. The body of `notes/planning/research-map.md` was not read.

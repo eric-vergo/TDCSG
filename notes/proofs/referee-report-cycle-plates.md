@@ -12,11 +12,11 @@ survivors. Only the smaller one enters the Lean four-symbol theorem.
 ## Reproduction and scope
 
 From the project root with Lean 4.36.0, run the
-[generator](../../scripts/WallPlates.lean) twice, comparing SHA-256
+[generator](../../scripts/plates/WallPlates.lean) twice, comparing SHA-256
 digests of every SVG and the printed output across runs.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/WallPlates.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/WallPlates.lean
 shasum -a 256 notes/figures/walls/*.svg
 ```
 

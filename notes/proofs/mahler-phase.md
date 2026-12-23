@@ -6,7 +6,7 @@ At base 32 take the modes $1+5j$. The largest degree for which the samples
 always recover the chain totals is **1 over the complex numbers, 3 over the
 reals and 15 over the rationals**. At the next degree in each case even
 the entire progression misses a nonzero chain. See
-[the examples](../../scripts/MahlerPhase.lean) and the
+[the examples](../../scripts/continuation/MahlerPhase.lean) and the
 [rational criterion](../../TDCSG/Continuation/MahlerUnion.lean).
 
 ## Exact criterion

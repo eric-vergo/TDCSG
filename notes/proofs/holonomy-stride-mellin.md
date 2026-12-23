@@ -375,12 +375,12 @@ equation, including at Gamma poles.
 
 ## Replay and next test
 
-Run the [downstream checks](../../scripts/StrideMellin.lean) from the
+Run the [downstream checks](../../scripts/continuation/StrideMellin.lean) from the
 repository root.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.StrideMellin
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/StrideMellin.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/StrideMellin.lean
 ```
 
 The examples check the two determinants at twelve, the odd lift at

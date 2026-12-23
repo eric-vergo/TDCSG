@@ -509,11 +509,11 @@ that fits is a prescribed contact placement.
 
 ## Exact controls and limitations
 
-Run [the Lean script](../../scripts/GoldenLocal.lean) after building
+Run [the Lean script](../../scripts/walls/GoldenLocal.lean) after building
 `TDCSG.Walls.GoldenLocalRadius` and `TDCSG.Walls.PenroseDefect`.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/GoldenLocal.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/walls/GoldenLocal.lean
 ```
 
 The public examples exhibit actual collisions for the odd one-sided

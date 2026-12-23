@@ -2,14 +2,14 @@
 
 Eric Vergo and OpenAI GPT-6.2 Sol · Apache 2.0, see [LICENSE](../../LICENSE)
 
-The exceptional-weight theorems and both crossing brackets passed independent review. The plotted sign reversals give existence in two disjoint intervals. An independent integer coefficient certificate and Descartes’ rule give exactly two interior ties for levels 105 and 22, one in each interval. The Lean declarations `brackets` and `ties_exactly_two` check the brackets and the count on the public `ties` definition. The first tie lies between 0.88 and 0.89. [Library](../../TDCSG/Continuation/ExceptionalReading.lean), [coefficient certificate](../../scripts/PrimeReadingsReview.lean)
+The exceptional-weight theorems and both crossing brackets passed independent review. The plotted sign reversals give existence in two disjoint intervals. An independent integer coefficient certificate and Descartes’ rule give exactly two interior ties for levels 105 and 22, one in each interval. The Lean declarations `brackets` and `ties_exactly_two` check the brackets and the count on the public `ties` definition. The first tie lies between 0.88 and 0.89. [Library](../../TDCSG/Continuation/ExceptionalReading.lean), [coefficient certificate](../../scripts/reviews/PrimeReadingsReview.lean)
 
 ## Hypotheses and quantifiers
 
 - The reading is the real part of the ordinary series starting at index one. For positive levels $N,M$ and $0<r<1$, the comparison polynomial uses the two separate periods, with a common initial factor $r$ removed. The two factors $1-r^N$ and $1-r^M$ are positive there. Real character digits are algebraic by the finite digit field. Rational row recovery at half weight proves the comparison polynomial is nonzero for inequivalent rows. Recovery at every rational interior weight rules out rational ties. The bound counts distinct roots and is strictly below $N+M$. Equality of rows is pointwise on natural indices, with one global conjugation allowed. [Polynomial comparison](../../TDCSG/Continuation/ExceptionalReadingBasic.lean), [rational recovery](../../TDCSG/Continuation/FullTrace.lean)
 - The principal row at a positive level has digits $1$ on the coprime indices and $0$ elsewhere. The shared-prefix bound starts with the term at $R+1$ and has constant one. After normalizing by $1-r$, the limit from the left is $\varphi(n)/n$. The finite prime estimate preserves divisibility and coprimality tests in the chosen prefix while decreasing this density. Each induction step keeps finitely many strict comparisons by the tail bound and adds a strict comparison in the opposite order farther to the right. Continuity applied to each adjacent pair of samples gives disjoint open brackets. Thus for every $k$, each $0\le a<1$, positive starting levels and finite cutoff, one can choose a single pair and $k$ distinct algebraic irrational ties in $(a,1)$. The weights and enlarged levels are existential. [Sieve](../../TDCSG/Continuation/ExceptionalReadingSieve.lean), [principal estimates](../../TDCSG/Continuation/ExceptionalReadingPrincipal.lean), [induction](../../TDCSG/Continuation/ExceptionalReading.lean)
 - A fresh public-import check specialized the induction to starting levels 2 and 3 with cutoff 5. For arbitrary $k$, one enlarged level is even and coprime to 3, the other is odd and divisible by 3, and the $k$ common weights form an injective family. A separate control shows the principal rows at 2 and 4 agree at every interior weight, since coprimality to 2 and 4 is the same. A rational interior weight always distinguishes the rows at 5 and 77. The different levels control and the rational control check the roles of the inequivalence and weight hypotheses. [Library entry point](../../TDCSG/Continuation.lean)
-- The example at 5 and 77 ties in $(0.90,0.95)$. The author’s script also proves a level-24 collision between inequivalent characters, countability of the global exceptional set, infinitely many exceptions in each right-hand interval, and recovery by one transcendental weight. Its five-divisibility contrast is a statement about the level supplied to the reading. The transfer to golden disk contacts requires the separate contact theorem and a specified choice of level. [Principal example](../../TDCSG/Continuation/ExceptionalReadingExample.lean), [author’s checks](../../scripts/ExceptionalReading.lean), [holonomy exposition](../holonomy.md)
+- The example at 5 and 77 ties in $(0.90,0.95)$. The author’s script also proves a level-24 collision between inequivalent characters, countability of the global exceptional set, infinitely many exceptions in each right-hand interval, and recovery by one transcendental weight. Its five-divisibility contrast is a statement about the level supplied to the reading. The transfer to golden disk contacts requires the separate contact theorem and a specified choice of level. [Principal example](../../TDCSG/Continuation/ExceptionalReadingExample.lean), [author’s checks](../../scripts/continuation/ExceptionalReading.lean), [holonomy exposition](../holonomy.md)
 
 ## Levels 105 and 22
 
@@ -33,7 +33,7 @@ and nonvanishing denominator. Exact signs $+,-,-,+$ at 0.88, 0.89, 0.97,
 0.98 give two roots in disjoint intervals, so both are simple. The original
 endpoint 0.90 also has a negative sign. Using exponent 126 instead multiplies
 $Q$ by $(1+t)^2$, which preserves all positive roots with their
-multiplicities. The Lean theorem counts distinct weights. The simple-root conclusion follows from the multiplicity argument above. [Independent Lean proof](../../scripts/PrimeReadingsReview.lean)
+multiplicities. The Lean theorem counts distinct weights. The simple-root conclusion follows from the multiplicity argument above. [Independent Lean proof](../../scripts/reviews/PrimeReadingsReview.lean)
 
 The checked SVG labels the first bracket $(0.88,0.90)$, the second
 $(0.97,0.98)$ and each sign with the correct orientation
@@ -45,7 +45,7 @@ research brief and role summary agree on the scope of the original sign
 checks. Uniqueness in each bracket follows from the coefficient
 certificate in this review.
 [SVG](../figures/physics/exceptional-crossings.svg),
-[generator](../../scripts/SeparationPlate.lean),
+[generator](../../scripts/plates/SeparationPlate.lean),
 [plate exposition](separation-plates.md),
 [original proof note](holonomy-exceptional-reading.md)
 
@@ -55,9 +55,9 @@ certificate in this review.
 export LEAN_NUM_THREADS=2 GIT_ALLOW_PROTOCOL=file
 lake build TDCSG.Continuation.ExceptionalReading TDCSG.Continuation
 for f in TDCSG/Continuation/ExceptionalReading*.lean; do lake env lean "$f" || exit; done
-lake env lean scripts/ExceptionalReading.lean
-lake env lean --run scripts/SeparationPlate.lean --check
-lake env lean scripts/PrimeReadingsReview.lean
+lake env lean scripts/continuation/ExceptionalReading.lean
+lake env lean --run scripts/plates/SeparationPlate.lean --check
+lake env lean scripts/reviews/PrimeReadingsReview.lean
 ```
 
 The five source files elaborated individually, the downstream imports and

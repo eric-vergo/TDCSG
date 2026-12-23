@@ -235,11 +235,11 @@ All Lean results here are in `TDCSG.Continuation.SpinGerm`.
   `cot_series_rep'` to the common symmetric cutoff with an explicit
   error bound, keeping a complex odd character as a sign check.
 
-Run the [downstream tests](../../scripts/SpinGerm.lean) from the project root.
+Run the [downstream tests](../../scripts/continuation/SpinGerm.lean) from the project root.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Continuation.SpinGermCotangent
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/SpinGerm.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/continuation/SpinGerm.lean
 ```
 
 The script constructs the quartic character at five with $\chi(2)=i$.

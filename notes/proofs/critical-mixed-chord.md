@@ -95,7 +95,7 @@ every block budget would have some visit without a valid realization
 within that budget. The visit might have no legal realization at all.
 The same conditional obstruction holds at every admissible pair.
 
-The [examples](../../scripts/MixedChord.lean) include a genuine
+The [examples](../../scripts/critical-radius/MixedChord.lean) include a genuine
 $(3,5)$ record starting at the seam, a single rim hit where a rotation
 imitates a translation at just one point, and conditional tests at seven
 and $(7,14)$. They leave existence of the required record at either
@@ -112,5 +112,5 @@ fixed menu, slope and vector would have a positive gap above it.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/MixedChord.lean
+lake env lean scripts/critical-radius/MixedChord.lean
 ```

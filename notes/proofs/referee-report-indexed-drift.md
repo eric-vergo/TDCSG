@@ -48,9 +48,9 @@ equality test the first extra long hit at residue $1$ or $4$.
 
 ```sh
 lake build TDCSG.Walls TDCSG.Smoothing
-lake env lean scripts/DriftIndices.lean
-lake env lean --run scripts/PulseCutoff.lean --check
-lake env lean --run scripts/SlowResonance.lean --check
+lake env lean scripts/smoothing/DriftIndices.lean
+lake env lean --run scripts/walls/PulseCutoff.lean --check
+lake env lean --run scripts/smoothing/SlowResonance.lean --check
 ```
 
 All passed. Fresh public imports checked the mask example, both sides

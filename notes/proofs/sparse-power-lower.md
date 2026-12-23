@@ -50,7 +50,7 @@ Each shift by $-jd$ contributes the extra factor $u^j$.
 Hence $|P(T_d)c(z)|=|P(uT)f(z/d)|$, while the peak and absolute mass
 are unchanged. See [unit_counterexample](../../TDCSG/Walls/SparsePowerLower.lean).
 
-The [downstream tests](../../scripts/SparsePowerLower.lean) include
+The [downstream tests](../../scripts/walls/SparsePowerLower.lean) include
 the mask $-10+42X^2-35X^3+3X^7$ at power three, a singleton,
 and $u=d=i$. A root at zero alone gives no such obstruction.
 For $P=X$ the residual is simply a translate of the input.

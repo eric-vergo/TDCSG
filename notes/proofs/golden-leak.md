@@ -60,7 +60,7 @@ tracing out the survivors. Hence the bit distribution for arbitrary
 unit input $c$ is the mixture with weights $|c_0|^2,|c_1|^2$.
 The logical basis attains the maximum at the first site.
 
-The [downstream proofs](../../scripts/GoldenLeak.lean) give two more tests.
+The [downstream proofs](../../scripts/tiling/GoldenLeak.lean) give two more tests.
 
 - `GoldenLeakCheck.read_bound` bounds the absolute expectation difference
   for any single-site matrix $A$ by $|A_{11}-A_{00}|/m^2$.
@@ -86,7 +86,7 @@ successive cuts on either side.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Tiling
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/GoldenLeak.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/tiling/GoldenLeak.lean
 ```
 
 The 25 printed axiom checks use only `propext`, `Classical.choice`

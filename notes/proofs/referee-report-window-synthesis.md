@@ -7,7 +7,7 @@ the definitions, hypotheses and proofs, rebuilt the changed modules
 and tested the public import before comparing the
 [synthesis](window-synthesis.md) with the seven specialist reviews.
 I found no remaining discrepancy in the stated claims.
-The [new controls](../../scripts/WindowSynthesisReview.lean) use the
+The [new controls](../../scripts/reviews/WindowSynthesisReview.lean) use the
 actual motions, germs, orbits, charts and area overlap.
 
 ## What survives a return
@@ -39,7 +39,7 @@ isolated source one only needs invariance under actual loops.
 * At radius two, `punctured_gap` gives one fixed positive discrepancy
   at nonzero endpoints arbitrarily close to zero for each degree
   outside the multiples of seven. In the other direction,
-  [the seventh-power test](../../scripts/WindowSynthesis.lean)
+  [the seventh-power test](../../scripts/walls/WindowSynthesis.lean)
   has value error exactly $|y|^7$ against the source polynomial.
   On a convergent sequence with its limit this violates the
   little-$o$ condition in [Rainer and Schindl, §2.6](https://arxiv.org/pdf/1709.00932#page=6).
@@ -47,7 +47,7 @@ isolated source one only needs invariance under actual loops.
   parts separately. Observing all endpoints through any one finite
   Taylor degree can still miss both distinctions by `finite_jets`.
 
-I tested the [endpoint proof](../../scripts/StrictReturnEndpoint.lean)
+I tested the [endpoint proof](../../scripts/continuation/StrictReturnEndpoint.lean)
 separately before reading its explanation. At the rational certificate
 radius $B=1.623576155884372$ I proved in Lean that the strict and closed
 sevenfold orbits of zero coincide. The cost of a finite active word
@@ -125,7 +125,7 @@ active one between the thresholds and the motion radius.
   [Readout checks](referee-report-window-readout.md)
 * **Arithmetic.** The proof of `return_scale` uses an algebraic
   contraction $C$ with $0<|C|<1$ at radius two.
-  [WindowScaleSum.reading](../../scripts/WindowScaleSum.lean)
+  [WindowScaleSum.reading](../../scripts/continuation/WindowScaleSum.lean)
   proves that selecting $k=5\cdot7^j$ in the strict
   endpoints $C^k(1-u)$ and dividing their norms by $|1-u|$
   gives a summable series with transcendental sum. Apply
@@ -165,7 +165,7 @@ active one between the thresholds and the motion radius.
 A useful next test is to find, at each enlargement of the first
 sevenfold infinite-orbit radius, some infinite seed with a limiting
 slope other than one. The seed can vary with the radius. The
-[`moving_returns` criterion](../../scripts/ScaleChainReview.lean)
+[`moving_returns` criterion](../../scripts/reviews/ScaleChainReview.lean)
 would give the first radius as the infimum of all-phase placement
 radii for each irrational real slope between zero and one in the
 seventh cyclotomic field. The strict returns at $B$ leave a gap
@@ -228,7 +228,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 
 for m in $(awk '!seen[$1]++ {print $1}' "$scr")
 do
-  caffeinate -i lake env lean -R scripts -o "$d/$m.olean" "scripts/$m.lean"
+  caffeinate -i lake env lean -R scripts -o "$d/$m.olean" scripts/*/"$m.lean"
   awk -v m="$m" 'BEGIN {print "import " m} $1==m {print "#print axioms " $2}' \
     "$scr" > "$d/Check.lean"
   caffeinate -i lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$1/Check.lean"' sh "$d"
@@ -237,7 +237,7 @@ do
   caffeinate -i lake env leanchecker --from-export "$d/$m.ndjson"
   rm "$d/$m.ndjson"
 done
-caffeinate -i lake env lean --run scripts/WindowPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/WindowPlate.lean --check
 for m in window-adaptive window-joint
 do
   rsvg-convert -o "$d/$m.png" "notes/figures/physics/$m.svg"

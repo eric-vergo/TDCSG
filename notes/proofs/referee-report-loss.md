@@ -25,7 +25,7 @@ At $m=1,n=12$, `first_bell_loss` obtains the loss $1/2$ directly
 from the first-site bit difference and the one occupied cut. At the
 threshold $m=6,n=132$, `last_leaking_site` checks both bounds at index
 11, and `first_perfect_site` proves the full `Recovers` predicate at
-index 12. [Independent checks](../../scripts/LossReview.lean).
+index 12. [Independent checks](../../scripts/reviews/LossReview.lean).
 
 The written trace-distance argument uses the phase-flip mixture on the
 attained decoder and the Bell projector, extended by zero on the failure
@@ -59,7 +59,7 @@ miss the scaled vertex set. The same transport and displacement
 persist, and halting with either output is equivalent from any
 fixed history for rules whose probe depth is bounded by $N$. A probe
 counts the prefix and the queried letter.
-[Independent checks](../../scripts/LossReview.lean).
+[Independent checks](../../scripts/reviews/LossReview.lean).
 
 The intermediate collision in the placed-side proof agrees through
 $\max(N,|w|)$, as stated in the author report. The exported
@@ -82,6 +82,6 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in GoldenBell JointProbe LossReview; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -Dlinter.mathlibStandardSet=true \
-    -Dlinter.style.longLine=true -Dlinter.hashCommand=false "scripts/$script.lean" || exit
+    -Dlinter.style.longLine=true -Dlinter.hashCommand=false scripts/*/"$script.lean" || exit
 done
 ```

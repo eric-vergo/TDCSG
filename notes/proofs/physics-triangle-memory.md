@@ -32,8 +32,8 @@ the explicit factorial maximization and the
 **sharp** pair budgets below have written proofs. The distinction
 between span and correction matters even for this orbit.
 Import `TDCSG.Physics` to use the theorems.
-Run `lake env lean --run scripts/TriangleMemory.lean` to
-[check](../../scripts/TriangleMemory.lean) the low-cap row lengths,
+Run `lake env lean --run scripts/physics/TriangleMemory.lean` to
+[check](../../scripts/physics/TriangleMemory.lean) the low-cap row lengths,
 hexagon inclusions and exceptional witnesses through cap nine,
 and the first nine capacities by counting strings.
 [Independent review](referee-report-triangle-clock.md)

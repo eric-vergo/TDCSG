@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **Accept both results in their stated models.** I checked the definitions,
 hypotheses and proofs, built the public library and tested it through
-[RecordReview.lean](../../scripts/RecordReview.lean) before comparing the
+[RecordReview.lean](../../scripts/reviews/RecordReview.lean) before comparing the
 authors’ scripts and proof notes. No mathematical correction is needed.
 
 ## Golden factors
@@ -26,7 +26,7 @@ logical populations.
   basis can therefore miss the maximum over inputs.
 
 The sharp conclusion is the inverse-square power. The constants need
-not be optimal. [The singleton test](../../scripts/GoldenLeak.lean)
+not be optimal. [The singleton test](../../scripts/tiling/GoldenLeak.lean)
 assumes the lost site is known and every other site is retained.
 The bit gap alone leaves the optimal recovery error with a reference
 qubit unresolved.
@@ -60,9 +60,9 @@ a nonempty supplied list reduces the number of returning excursions to $m-1$.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/RecordReview.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/GoldenLeak.lean
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/SwapTranscript.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/reviews/RecordReview.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/tiling/GoldenLeak.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true scripts/walls/SwapTranscript.lean
 ```
 
 The build passed with unrelated linter warnings. All three strict checks

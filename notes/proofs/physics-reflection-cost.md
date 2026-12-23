@@ -66,11 +66,11 @@ small erased fibres before applying the two-sign estimate.
 
 ## Replay
 
-The [checks](../../scripts/ReflectionCost.lean) include a phase-sensitive
+The [checks](../../scripts/physics/ReflectionCost.lean) include a phase-sensitive
 entry $-i/4$, a target with imaginary coherence, and the biased optimum
 $32/45$ at $K=9$, $p=1/5$.
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Physics.ReflectionCost
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/ReflectionCost.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean scripts/physics/ReflectionCost.lean
 ~~~

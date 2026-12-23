@@ -69,7 +69,7 @@ applies directly.
 
 ## Controls and limits
 
-[Downstream checks](../../scripts/OddTrace.lean) prove that at levels
+[Downstream checks](../../scripts/continuation/OddTrace.lean) prove that at levels
 11, 29, 19 and 31 there exist characters of orders 5, 7, 9 and 15
 respectively whose distinct inverses tie and whose squares give
 different readings. They also check a non-tie across 11 and 29 and
@@ -83,5 +83,5 @@ indices to resolve ambiguities left by projected digits.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build TDCSG.Continuation
-LEAN_NUM_THREADS=2 lake env lean scripts/OddTrace.lean
+LEAN_NUM_THREADS=2 lake env lean scripts/continuation/OddTrace.lean
 ```

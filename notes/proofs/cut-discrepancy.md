@@ -85,10 +85,10 @@ term uncovered. For instance, put the two pairs in copy $j$ at
 $\pm(2j+1)$ and $\pm(2j+2)$ on the real axis, labelling positive sites
 alike, starting at $j=0$. The only possible word is all zeros. The
 all-ones term retains the entire target rank. The
-[downstream checks](../../scripts/CutDiscrepancy.lean) prove this for
+[downstream checks](../../scripts/tensor/CutDiscrepancy.lean) prove this for
 all $m>0$, verify orbit-restricted sharpness, and test the zero-copy
 exception to the cardinality bound. Cuts outside the two crossing
 partitions and other tensor decompositions remain outside these estimates.
 
     env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build +TDCSG.Tensor
-    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/CutDiscrepancy.lean
+    env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false -DwarningAsError=true scripts/tensor/CutDiscrepancy.lean

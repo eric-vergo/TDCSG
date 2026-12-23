@@ -91,7 +91,7 @@ This argument needs neither an injective path nor a prescribed first digit.
 ## The actual fixed word and its cost
 
 **Exact computation and written consequences.** The
-[replay](../../scripts/RestrictedCycle.lean) reads the packed words
+[replay](../../scripts/critical-radius/RestrictedCycle.lean) reads the packed words
 directly. The rotated bridge has 117,942 switches, begins
 $1,2,3,2,1,0,6,5$ and has all seven directions strictly inside it.
 For $i=0,\ldots,6$ the palindromes have respective lengths
@@ -195,7 +195,7 @@ positive minimum enclosing disk has either antipodal contacts or
 three distinct contacts. The midpoint or the circumcenter belongs
 to $K$, as does the squared radius by conjugation. The
 [Lean proof](../../TDCSG/CriticalRadius/RestrictedCyclePolicy.lean)
-extends the [homothetic predecessor argument](../homothetic-walk.md)
+extends the [homothetic predecessor argument](../critical-radius/homothetic-walk.md)
 to sums and to conditions on exposed points alone. Positivity and
 strict discount matter. With coefficient one and identity transitions,
 a singleton outside the field would satisfy every other condition.
@@ -266,10 +266,10 @@ separate arguments.
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG.CriticalRadius.RestrictedCycleSeven \
   TDCSG.CriticalRadius.RestrictedCycleTranscript
-caffeinate -i lake env lean --run scripts/RestrictedCycle.lean
+caffeinate -i lake env lean --run scripts/critical-radius/RestrictedCycle.lean
 ~~~
 
-The [script](../../scripts/RestrictedCycle.lean) also rejects a
+The [script](../../scripts/critical-radius/RestrictedCycle.lean) also rejects a
 corrupted first digit, checks a two-successor example and an impossible
 exact singleton registration, and rules out a radius-one model at
 $(5,10)$. All 22 theorem checks use only `propext`, `Classical.choice`

@@ -325,12 +325,12 @@ These are the precise objects a renormalization proof would use, recorded so tha
   - the internal extent of orbits grows by $4.23$–$4.28$ per generation;
   - the orbit size grows by a factor of about $12$–$13$ per generation.
 
-  Sources: [`../experiments.md`](../experiments.md) E3, [`../arithmetic.md`](../arithmetic.md) §3.2, and the exact threshold sweep of [`../engine.md`](../engine.md). The first orbit-of-$0$ threshold is $\delta_1=0.8541=4.618-3.764$, i.e. $r_1^2=7-2\varphi=|2-\zeta|^2$.
+  Sources: [`../computations/experiments.md`](../computations/experiments.md) E3, [`../arithmetic.md`](../arithmetic.md) §3.2, and the exact threshold sweep of [`../engine.md`](../engine.md). The first orbit-of-$0$ threshold is $\delta_1=0.8541=4.618-3.764$, i.e. $r_1^2=7-2\varphi=|2-\zeta|^2$.
 
 **6.2 Critical interval exchange.**
 - The induced dynamics on the chord $E'E$ is the rotation by $2\varphi^{-1}$ on a circle of length $2$ (§3.3). Its rotation number $\varphi^{-1}$ is a fixed point of the Gauss map.
 - So its first-return map to a sub-interval of relative length $\varphi^{-1}$ is again a rotation with the same rotation number: the standard golden renormalization, with period one and scale $\varphi$.
-- Three steps of this 1-D renormalization give $\varphi^3$, the scale of the 2-D pattern. In the measured threshold sequence there are 2–3 jump types per factor $\varphi^3$ ([`../experiments.md`](../experiments.md) E3).
+- Three steps of this 1-D renormalization give $\varphi^3$, the scale of the 2-D pattern. In the measured threshold sequence there are 2–3 jump types per factor $\varphi^3$ ([`../computations/experiments.md`](../computations/experiments.md) E3).
 - That the 2-D minimal period is three 1-D steps is an observation, not a proved statement.
 
 **6.3 Geometry of the critical configuration (proved).**
@@ -377,7 +377,7 @@ Here combinatorial type means:
 | 10 | $\mathbb Q(\sqrt5)$ | $\varphi^3$ | $4-\varphi$ |
 | 12 | $\mathbb Q(\sqrt3)$ | $2+\sqrt3$ | $40-22\sqrt3$ |
 
-The values of $r_c^2$ are the paper's (Table 1 and its section on geometric constructions), as are the scale factors $\sqrt2-1$ and $2-\sqrt3$. The scale units are also measured in [`../experiments.md`](../experiments.md) E3.
+The values of $r_c^2$ are the paper's (Table 1 and its section on geometric constructions), as are the scale factors $\sqrt2-1$ and $2-\sqrt3$. The scale units are also measured in [`../computations/experiments.md`](../computations/experiments.md) E3.
 
 Theorem 4.2 holds for any $n$ with the same proof. The algorithm of §5 generalizes routinely: replace $\mathbb Z[\zeta_5]$ by $\mathbb Z[\zeta_n]$ (reduction modulo $\Phi_n$) and $\mathbb Q(\sqrt5)$ by the real quadratic field, and replace $\zeta_5-\zeta_5^{-1}$ in the exact sign test for $\operatorname{Im}$ by $\zeta_n-\zeta_n^{-1}$. The author's program hard-codes $n=5$; the referee's field code shows that the generalization is routine. For $n=8$ and $12$ the paper's infinite-orbit constructions are limit-point arguments, not finite interval exchanges. Part A for those $n$ needed a new exact construction; it is given in `critical-radius-n8.md` and `critical-radius-n12.md` (a self-similar family of partial isometries of a chord through a critical lattice point), and for $n=10$ in `critical-radius-n10.md`.
 
@@ -385,7 +385,7 @@ Theorem 4.2 holds for any $n$ with the same proof. The algorithm of §5 generali
 
 ## 7. Attempted routes that did not close
 
-1. **A simple window (approach (i)).** The internal-space images of orbits below $r_c$ are not filled by a fixed polygon or union of disks scaled with $\delta^{-1}$. The filling fraction of orbit points in the natural window decreases as $r\uparrow r_c$ (from $0.029$ to $0.012$ for $n=5$; [`../experiments.md`](../experiments.md) E4). The invariant set is fractal, so no describable window $W(r)$ was found. Lemma 4.1 still reduces (B) to the existence of *some* compact invariant window, and $K(r)$ is the finite combinatorial substitute used in §5.
+1. **A simple window (approach (i)).** The internal-space images of orbits below $r_c$ are not filled by a fixed polygon or union of disks scaled with $\delta^{-1}$. The filling fraction of orbit points in the natural window decreases as $r\uparrow r_c$ (from $0.029$ to $0.012$ for $n=5$; [`../computations/experiments.md`](../computations/experiments.md) E4). The invariant set is fractal, so no describable window $W(r)$ was found. Lemma 4.1 still reduces (B) to the existence of *some* compact invariant window, and $K(r)$ is the finite combinatorial substitute used in §5.
 2. **Exact periodic renormalization (approach (ii)).** Only the 1-D chord map renormalizes exactly, and only at $r_c$. The 2-D cut set admits no exact similarity renormalization at any $r$, including $r_c$ (§6.4). And at $r_c$ the group is infinite, so a renormalization there would not by itself control $r<r_c$.
 3. **Direct certification along $r_k\uparrow r_c$ (approach (iii)).** It is carried out for finitely many $k$ (Table 5.1). It cannot be continued indefinitely without a uniform pattern such as Conjecture R, because the computation grows like a power of $\delta^{-1}$.
 4. **Literature (approach (iv)).** Cited from memory, except that the referee confirmed the bibliographic data and statement of Akiyama–Brunotte–Pethő–Steiner.

@@ -42,13 +42,13 @@ From the repository root, run
 
 ```sh
 lake build TDCSG.Continuation.Experiments TDCSGCompute.Field
-lake env lean --run scripts/ContinuationExperiments.lean > .lake/continuation-results.txt
+lake env lean --run scripts/continuation/ContinuationExperiments.lean > .lake/continuation-results.txt
 sed -n '/^```text$/,/^```$/p' notes/proofs/continuation-experiments.md |
   sed '1d;$d' | diff -u - .lake/continuation-results.txt
 ```
 
 Only the statements above are kernel proofs. The following results rely on
-the [runner](../../scripts/ContinuationExperiments.lean) and the existing
+the [runner](../../scripts/continuation/ContinuationExperiments.lean) and the existing
 [cyclotomic arithmetic](../../TDCSGCompute/Field.lean). For disk orders $m,n$
 use $L=\operatorname{lcm}(m,n)$ and $ζ=e^{2πi/L}$. Store a motion by its
 endpoint at a **fixed source** and its linear part $ζ^k$. These two data

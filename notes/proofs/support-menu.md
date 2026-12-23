@@ -95,7 +95,7 @@ The lost pair is uniform for either basis input, so the
 two erased basis states still agree, but the local matrix unit between
 the lost patterns $00$ and $11$ has logical cross entry $1/2$.
 The exact distance is two. The smallest failing connected loss has
-three sites. The [full classification](../../scripts/TilingDistance.lean)
+three sites. The [full classification](../../scripts/tiling/TilingDistance.lean)
 covers all 64 subsets. If a loss contains a copy of each of the three
 bits, the all-zero observation has probabilities $1/4$ and $0$.
 If it contains both copies of some bit, a logical cross term persists.
@@ -201,7 +201,7 @@ at degree four. Over complex coefficients, the phases sampled omit a
 fourth root. With $\zeta=2^{-s_1}$, the polynomial
 $(X^2-1)(X-\zeta)$ in the phase variable vanishes on all sampled phases.
 Its coefficients give a nonzero complex relation on the readings of
-$X,X^2,X^4,X^8$. [Rational and complex controls](../../scripts/MahlerUnion.lean)
+$X,X^2,X^4,X^8$. [Rational and complex controls](../../scripts/continuation/MahlerUnion.lean)
 
 For algebraic $0<x<1$, `isAlgebraic_sum_iff_menu` detects rational
 relations modulo the algebraic numbers among
@@ -214,10 +214,10 @@ The coefficient field matters even for exact, noiseless readings.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/TilingDistance.lean
-lake env lean --run scripts/OrbitCrossing.lean
-lake env lean scripts/MahlerUnion.lean
-lake env lean scripts/SupportMenuReview.lean
+lake env lean scripts/tiling/TilingDistance.lean
+lake env lean --run scripts/tensor/OrbitCrossing.lean
+lake env lean scripts/continuation/MahlerUnion.lean
+lake env lean scripts/reviews/SupportMenuReview.lean
 ```
 
 The two finite orbits in the executable illustrate signed projection

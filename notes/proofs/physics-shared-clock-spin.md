@@ -75,5 +75,5 @@ of individual generator turns at the same block count.
 
 ```sh
 GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake build TDCSG.Physics.SharedClockSpin
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/SharedClockSpin.lean
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/physics/SharedClockSpin.lean
 ```

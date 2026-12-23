@@ -104,7 +104,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 
 for m in $(awk '!seen[$1]++ {print $1}' "$scr")
 do
-  lake env lean -R scripts -o "$d/$m.olean" "scripts/$m.lean"
+  lake env lean -R scripts -o "$d/$m.olean" scripts/*/"$m.lean"
   awk -v m="$m" 'BEGIN {print "import " m} $1 == m {print "#print axioms " $2}' \
     "$scr" > "$d/Check.lean"
   lake env sh -c 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean "$1/Check.lean"' sh "$d"
@@ -114,9 +114,9 @@ do
   rm "$d/$m.ndjson"
 done
 
-lake env lean scripts/LiftSpan.lean
-lake env lean --run scripts/SquareExtension.lean
-lake env lean --run scripts/ResolutionPlate.lean --check
+lake env lean scripts/physics/LiftSpan.lean
+lake env lean --run scripts/smoothing/SquareExtension.lean
+lake env lean --run scripts/plates/ResolutionPlate.lean --check
 for m in fivefold-lens-price principal-prime-price
 do
   rsvg-convert -o "$d/$m.png" "notes/figures/physics/$m.svg"

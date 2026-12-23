@@ -17,7 +17,7 @@ rebuilt the public target, and ran the new tests and SVG replay before
 reading the authors' reports and companion scripts. I then checked the
 synthesis, the physics article and the current research notes against
 the results already reviewed in the nine specialist directions.
-[Independent Lean tests](../../scripts/SwitchReview.lean)
+[Independent Lean tests](../../scripts/reviews/SwitchReview.lean)
 
 ## Finite geometry and scope
 
@@ -78,7 +78,7 @@ Applying the two pair assignments reads `0111` and `1101`. Both tables
 contain eight different rows and return to zero on the last flip.
 `same_points_different_menu` proves range equality and checks
 `0111` as a word in the standard menu and outside the star menu.
-[Plate proof and generator](../../scripts/SwitchPlate.lean)
+[Plate proof and generator](../../scripts/plates/SwitchPlate.lean)
 
 The exact drawing replay was byte-identical. I rendered the SVG at
 1476 × 902 using `rsvg-convert` and inspected the complete figure.
@@ -142,7 +142,7 @@ the ends of an edge whose mismatch counts differ by one, so the
 unknown packet's rank is ambiguous. The result concerns the classical
 rank of a term, while the code comparison concerns preservation of an
 arbitrary logical state with the erasure location known.
-[Rank experiment](../../scripts/SwitchSynthesis.lean)
+[Rank experiment](../../scripts/tensor/SwitchSynthesis.lean)
 
 I compared the synthesis with the individual reviews since
 `79f04db`.
@@ -150,7 +150,7 @@ I compared the synthesis with the individual reviews since
 | Directions | Claim checked and boundary |
 |---|---|
 | 1, 2, 3 | Linear **pair-test depth** for fivefold arrivals at $5/2$ does not bound the internal crop of an installed switch table. The ordered sensor criterion and the sharp planar rank floor apply to their own experiments. [Loss checks](referee-report-loss.md) · [Sensor checks](referee-report-sensors.md) · [Menu checks](referee-report-menus.md) |
-| 9, 10 | The marked sevenfold path above the stated radius preserves rational dimension three on every infinite subsequence. The supplied square schedule gives no finite detection cost. Mahler's mixed deletion and replacement budget is exact for whole rows and chain totals under its stride hypotheses, as checked by `MenuReview.Rows.mixed_iff`. [Path checks](referee-report-paths.md) · [Mixed-budget check](../../scripts/MenuReview.lean) |
+| 9, 10 | The marked sevenfold path above the stated radius preserves rational dimension three on every infinite subsequence. The supplied square schedule gives no finite detection cost. Mahler's mixed deletion and replacement budget is exact for whole rows and chain totals under its stride hypotheses, as checked by `MenuReview.Rows.mixed_iff`. [Path checks](referee-report-paths.md) · [Mixed-budget check](../../scripts/reviews/MenuReview.lean) |
 | 7, 8 | The $1,1,\sqrt2$ stability estimate requires taps at two or more locations. The rim example gives exact separated-set counts 8 and 1458 at tolerances $1/2$ and $1/80000$ on the same layer. A missing observation is a separate question at either tolerance. [Sensor checks](referee-report-sensors.md) · [Rim counts](rim-resolution.md) |
 | 4, 11 | The even interval result concerns optimal encoders and excludes every loss of size at least two at $m=2k$, $k\ge2$. The fourth-power Bell failure bounds concern the fixed golden triangular encoder and its optimal decoder. They do not bound a different encoder on a different menu. [Menu checks](referee-report-menus.md) · [Bell checks](referee-report-loss.md) |
 
@@ -181,10 +181,10 @@ check_lean() {
     -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "$@"
 }
 check_lean -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true \
-  -Dlinter.style.header=false -Dlinter.hashCommand=false scripts/SwitchReview.lean
-check_lean --run scripts/SwitchPlate.lean --check
-check_lean scripts/FiniteSwitch.lean
-check_lean scripts/SwitchSynthesis.lean
+  -Dlinter.style.header=false -Dlinter.hashCommand=false scripts/reviews/SwitchReview.lean
+check_lean --run scripts/plates/SwitchPlate.lean --check
+check_lean scripts/tensor/FiniteSwitch.lean
+check_lean scripts/tensor/SwitchSynthesis.lean
 review_dir=$(mktemp -d .lake/switch-review.XXXXXXXX)
 rsvg-convert notes/figures/tiling/switch.svg -o "$review_dir/switch.png"
 ```
@@ -219,7 +219,7 @@ caffeinate -i lake env leanchecker --from-export "$d/Library.ndjson"
 for m in $(awk '{print $1}' "$scr" | sort -u)
 do
   caffeinate -i lake env lean -R scripts -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" "scripts/$m.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -o "$d/$m.olean" scripts/*/"$m.lean"
 done
 awk '$1 !~ /^(FiniteSwitch|StarCapacity|StarReview|StarTable|SwitchReview|SwitchSynthesis|SwitchPlate)$/' "$scr" > "$d/Shared.txt"
 awk '$1 ~ /^(FiniteSwitch|StarCapacity|StarReview|StarTable|SwitchReview|SwitchSynthesis)$/' "$scr" > "$d/Switch.txt"
@@ -235,7 +235,7 @@ do
     sh "$d" $imports -- $(awk '{print $2}' "$names") > "$d/$group.ndjson"
   caffeinate -i lake env leanchecker --from-export "$d/$group.ndjson"
 done
-caffeinate -i lake env lean --run scripts/SwitchPlate.lean --check
+caffeinate -i lake env lean --run scripts/plates/SwitchPlate.lean --check
 caffeinate -i lake test
 BASH
 ```

@@ -131,7 +131,7 @@ apparatus assumptions. Compare the use of a reference beam in
 ## Replay
 
 Run `lake build TDCSG.Physics.SpinWrap` and
-[`lake env lean --run scripts/SpinWrap.lean`](../../scripts/SpinWrap.lean).
+[`lake env lean --run scripts/physics/SpinWrap.lean`](../../scripts/physics/SpinWrap.lean).
 The script evaluates 23,348 signed blocks at $(8,8)$ and $r=128$ in
 exact integer coordinates over $\mathbb Q(\sqrt2)$. It moves zero,
 fixes four nearby sites, checks zero net spin exponent at all five,

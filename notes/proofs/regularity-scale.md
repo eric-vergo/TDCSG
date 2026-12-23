@@ -841,7 +841,7 @@ Away from them the two orbit conventions agree by Lemma 1.2.
    precisely on $S$.
 2. **Infinite orbit.** The [orbit closure theorem](../../TDCSG/CriticalRadius/RayOrbitClosure.lean)
    gives uncountably many points of $\Omega_r$ in the closure of an infinite closed-disk
-   orbit. Indeed a [recurrent limit](../recurrent-rays.md) of a switch ray in that orbit
+   orbit. Indeed a [recurrent limit](../critical-radius/recurrent-rays.md) of a switch ray in that orbit
    has a perfect set of limiting evaluations. An interior evaluation has a neighbourhood
    whose closure stays inside $\Omega_r$, giving a nonempty perfect subset there.
    The orbit itself is countable. When the two orbit conventions agree, continuity forces

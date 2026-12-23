@@ -15,7 +15,7 @@ a stable complete example on $4m$ distinct sites.
 
 [Theorems](../../TDCSG/Tensor/RankQutrit.lean) ·
 `Capacity.Encodes.read_lower`, `read_iff`, `qutrit_no_five`, `orbit_joint` ·
-[Public checks](../../scripts/RankQutrit.lean)
+[Public checks](../../scripts/tensor/RankQutrit.lean)
 
 ## Two uses of one menu
 
@@ -148,5 +148,5 @@ preparation and classification of the complex amplitudes open.
 A next test is the largest possible saving at odd width $2k+1$.
 
 Rebuild with `lake build TDCSG` and run
-`lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/RankQutrit.lean`.
+`lake env lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/tensor/RankQutrit.lean`.
 All 22 axiom checks reported only `propext`, `Classical.choice` and `Quot.sound`.

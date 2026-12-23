@@ -147,7 +147,7 @@ bounded by four. The unperturbed filter is $(2+X)(1-X)^2$ and the perturbation
 costs at most $\eta N^2\le1$. Thus the residual is at most 13.
 Since $1/\sqrt\eta\le2N$, `angle_lower` gives
 $\sqrt{1/\eta}\,M\cdot13\le130|f(0)|^2$.
-The [downstream tests](../../scripts/TriangleUniform.lean) prove both
+The [downstream tests](../../scripts/walls/TriangleUniform.lean) prove both
 `skipped_obstruction` and the matching upper bound
 $(6-\eta)|f(x)|^2\le A\sqrt{1/\eta}\,M\varepsilon$ in original units.
 
@@ -186,7 +186,7 @@ triple. Formalizing the full family remains open. The
 when the quadratic estimate holds uniformly in the weights.
 With displacements $1,q$ and independent addresses, variable strict
 weights of total magnitude at least one, and signal mass at most one,
-the [independent Lean tests](../../scripts/TriangleUniformReview.lean)
+the [independent Lean tests](../../scripts/reviews/TriangleUniformReview.lean)
 give the sharp condition $m\ge2d$ for an estimate of $|f|^m$ by a
 constant times $\varepsilon^d$.
 
@@ -197,15 +197,15 @@ No external asymptotic estimate is assumed.
 
 ## Public checks
 
-[Filter and gap tests](../../scripts/TriangleUniform.lean),
-[grid tests](../../scripts/TriangleUniformGrid.lean) and
-[mask tests](../../scripts/TriangleUniformMask.lean) use the public import.
+[Filter and gap tests](../../scripts/walls/TriangleUniform.lean),
+[grid tests](../../scripts/walls/TriangleUniformGrid.lean) and
+[mask tests](../../scripts/walls/TriangleUniformMask.lean) use the public import.
 All 32 axiom queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for name in TriangleUniform TriangleUniformGrid TriangleUniformMask; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
-    -DwarningAsError=true "scripts/$name.lean"
+    -DwarningAsError=true scripts/*/"$name.lean"
 done
 ```

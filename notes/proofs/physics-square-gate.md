@@ -224,8 +224,8 @@ and the quintic entry formula on every allowed edge. For the
 third-period list the largest inverse absolute row sums at
 $M=4,10,20,40$ were approximately $0.107278$, $0.021605$,
 $0.006277$, $0.001786$. Run
-`lake env lean --run scripts/SquareGate.lean` at the repository root.
-The [script](../../scripts/SquareGate.lean) prints the third-period
+`lake env lean --run scripts/physics/SquareGate.lean` at the repository root.
+The [script](../../scripts/physics/SquareGate.lean) prints the third-period
 loss multiplied by $10^9$ and rounded to the nearest integer.
 To reproduce the calculation independently, form the rows
 $A_{ri}(A^{2p-1})_{ir}$ indexed by $r$ and accumulate them in

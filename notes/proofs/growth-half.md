@@ -65,7 +65,7 @@ These strict inequalities give a `Sweep`. The movable table theorem
 then gives the bank for every grouping and initial mask, and
 `Bank.fits` gives the code.
 
-The [public checks](../../scripts/GrowthHalf.lean) reject dimension
+The [public checks](../../scripts/tensor/GrowthHalf.lean) reject dimension
 two at radius $14$, realize it at width four at radius $15$, and
 test the width-one bank and the endpoint site bound for seed $i$.
 The four principal declarations use only `propext`,

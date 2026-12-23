@@ -68,7 +68,7 @@ in its orbit at every greater radius, so arbitrarily large finite
 subclouds can be compatible with both. Even the full eight-site
 necklace orbit can occur at different radii when infinitude is dropped.
 [Observation bounds](../../TDCSG/Walls/OrbitMeter.lean),
-[downstream checks](../../scripts/OrbitMeter.lean)
+[downstream checks](../../scripts/walls/OrbitMeter.lean)
 
 An observation of the entire infinite orbit with **any finite
 set deleted** still determines $r$ by either the diameter or a
@@ -77,7 +77,7 @@ under deletion. Above $R$ the surviving closure still contains
 $H_r$. At $R$ use the lower bound on all candidate radii.
 Fixing the projection matters. For $r\ge S$ the horizontal width
 at $r$ and the vertical width at $r+1$ coincide even for seed zero.
-[Independent checks](../../scripts/BoundaryPolesReview.lean)
+[Independent checks](../../scripts/reviews/BoundaryPolesReview.lean)
 
 The coverage result takes a Hausdorff error as input. A uniform bound on
 the number of turns needed to obtain such coverage would require a

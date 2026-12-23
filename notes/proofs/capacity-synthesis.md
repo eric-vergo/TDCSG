@@ -15,7 +15,7 @@ an infinite orbit.
 [Register](../../TDCSG/Tensor/CapacitySynthesisBasic.lean) ·
 [Half turns](../../TDCSG/Tensor/CapacitySynthesisMixed.lean) ·
 [Orbit theorems](../../TDCSG/Tensor/CapacitySynthesis.lean) ·
-[Public checks](../../scripts/CapacitySynthesis.lean) ·
+[Public checks](../../scripts/tensor/CapacitySynthesis.lean) ·
 [Independent review and kernel replay](referee-report-capacity-synthesis.md)
 
 ## What the register costs

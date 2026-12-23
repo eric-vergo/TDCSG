@@ -73,7 +73,7 @@ recovers the totals at the same cost of three erasures. With unknown
 row replacements the checks exhibit a received record at distance at
 most one from one input and at most two from another with different
 totals. [Phase and distance calculation](../../TDCSG/Continuation/MahlerDistance512.lean) ·
-[Downstream checks](../../scripts/MahlerDistance.lean)
+[Downstream checks](../../scripts/continuation/MahlerDistance.lean)
 
 What if both kinds of loss occur? Allow $g$ known deletions. Give
 two candidate explanations budgets of $e$ and $f$ replacements on
@@ -82,7 +82,7 @@ record exactly when $g+e+f<d_{\min}$. Deleting rows can remove at most
 $g$ disagreements, and deleting differing rows first attains this
 reduction up to the distance. Thus one deletion and one unknown
 replacement are correctable at cap seven and can give ambiguity at
-cap eight. See [the independent Lean tests](../../scripts/MenuReview.lean),
+cap eight. See [the independent Lean tests](../../scripts/reviews/MenuReview.lean),
 `MenuReview.Rows.mixed_iff` and `one_of_each`.
 
 The theorems concern the exact chain-total vector and treat a complete

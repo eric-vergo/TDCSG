@@ -70,11 +70,11 @@ verified directly in Lean. [Two-Disk Compound Symmetry Groups](https://archive.b
 ## Checks and open questions
 
 Run `lake build +TDCSG.Walls.MidpointLensGlobal` and
-`lake env lean scripts/MidpointLens.lean`. The script checks one
+`lake env lean scripts/walls/MidpointLens.lean`. The script checks one
 nonidentity word at two boundary-touching lens seeds at every
 deflation scale, the aligned-ball criterion, and a lens with mismatch
 larger than $1/5$. The axiom checks report only `propext`,
-`Classical.choice` and `Quot.sound`. [Downstream checks](../../scripts/MidpointLens.lean)
+`Classical.choice` and `Quot.sound`. [Downstream checks](../../scripts/walls/MidpointLens.lean)
 
 The aligned case leaves the question of critical affine attainment
 for all represented pairs at the critical radius itself. The proofs

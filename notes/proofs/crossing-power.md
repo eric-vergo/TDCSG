@@ -66,11 +66,11 @@ scalar combination of this family. The threshold calculations concern
 these specified words. Other decompositions or grouping operations would
 require separate rank calculations.
 
-The [public-import checks](../../scripts/CrossingPower.lean) evaluate
+The [public-import checks](../../scripts/tensor/CrossingPower.lean) evaluate
 the two- and three-copy controls, test a nonconstant mask on coincident
 sites, and print the theorem axioms.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build +TDCSG.Tensor
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false scripts/CrossingPower.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DautoImplicit=false scripts/tensor/CrossingPower.lean
 ```

@@ -172,11 +172,11 @@ first-return rule on a finite partition.
 
 ## Reproduction
 
-The [downstream checks](../../scripts/CubicItinerary.lean) use
+The [downstream checks](../../scripts/critical-radius/CubicItinerary.lean) use
 $s=1.623576155884373$ and $|v|<10^{-12}$, test the alternative path,
 and exclude the empty alphabet and zero scale.
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.CriticalRadius.CubicItinerary
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/CubicItinerary.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/critical-radius/CubicItinerary.lean
 ```

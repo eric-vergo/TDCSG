@@ -64,7 +64,7 @@ nonzero. This test fixes the cut and the occupied two-symbol space.
 
 ```sh
 lake build TDCSG.Physics
-lake env lean scripts/MemoryBudget.lean
+lake env lean scripts/physics/MemoryBudget.lean
 ```
 
 Both passed, as did direct checks of the three modules. A fresh

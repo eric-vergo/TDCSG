@@ -12,7 +12,7 @@ on the left rim. The clockwise left turn $A$ sends $x$ to $z=A(x)$ at
 price $S$. The drawing computes the vertices in the exact fifth-root basis
 and rounds their coordinates for display. The Lean checks identify the
 eight displayed sites with the whole strict orbit of $x$.
-[Geometric proof](continuation-five.md), [generator](../../scripts/SeparationPlate.lean)
+[Geometric proof](continuation-five.md), [generator](../../scripts/plates/SeparationPlate.lean)
 
 A lower certificate from $x$ is a finite set that contains $x$, excludes
 $z$, and is closed under every signed turn costing strictly less than the
@@ -35,11 +35,11 @@ $P_{105}-P_{22}$. Its exact signs at $0.88,0.90,0.97,0.98$ are
 $+,-,-,+$. By continuity, each of the disjoint open intervals
 $(0.88,0.90)$ and $(0.97,0.98)$ contains a tie. The two weights are
 algebraic and irrational. The line joins 136 exact rational samples
-rounded to the drawing grid. A [separate coefficient proof](../../scripts/PrimeReadingsReview.lean)
+rounded to the drawing grid. A [separate coefficient proof](../../scripts/reviews/PrimeReadingsReview.lean)
 narrows the first bracket to $(0.88,0.89)$ and proves that the two
 brackets exhaust all ties in the open unit interval.
 [Reading theorems](holonomy-exceptional-reading.md),
-[exact formula and signs](../../scripts/ExceptionalReading.lean)
+[exact formula and signs](../../scripts/continuation/ExceptionalReading.lean)
 
 ## Replay
 
@@ -47,7 +47,7 @@ Run from the repository root. The generator checks the finite data and
 compares both SVGs byte for byte. Use `--plate` to regenerate them.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/FiniteCut.lean
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/ExceptionalReading.lean
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/SeparationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/walls/FiniteCut.lean
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean scripts/continuation/ExceptionalReading.lean
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/SeparationPlate.lean --check
 ```

@@ -21,7 +21,7 @@ spin germ and the coefficients on both sides of its functional
 equation can be obtained from the one binary record.
 
 [Lean entry point](../../TDCSG/Physics/Pulse.lean) ·
-[Independent calculation](../../scripts/Pulse.lean) ·
+[Independent calculation](../../scripts/physics/Pulse.lean) ·
 [Plate 18](../figures/physics/18-pulse.svg)
 
 ![Seven clockwise sites, rising edge and matched columns for stride three](../figures/physics/18-pulse.svg)
@@ -277,10 +277,10 @@ Run from the repository root.
 
 ```sh
 lake build TDCSG.Physics.Pulse
-lake env lean --run scripts/Pulse.lean --check
+lake env lean --run scripts/physics/Pulse.lean --check
 ```
 
-The [script](../../scripts/Pulse.lean) computes clockwise sites by
+The [script](../../scripts/physics/Pulse.lean) computes clockwise sites by
 floating-point trigonometry, checks clearance, then uses integer
 delay matrices and fraction-free elimination. It independently
 compares signs to trial division and square enumeration. The

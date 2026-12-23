@@ -155,11 +155,11 @@ direction has a finite certificate at that price.
 
 Import [TDCSG.Walls.FiniteCut](../../TDCSG/Walls/FiniteCut.lean).
 All named results above are Lean theorems in `TDCSG.Walls.FiniteCut`.
-The [downstream checks](../../scripts/FiniteCut.lean) include both
+The [downstream checks](../../scripts/walls/FiniteCut.lean) include both
 sides of the tenfold jump, the 39-site obstruction, the critical
 budget divergence and the equivalence of the fivefold tests.
 
 ```sh
 lake build TDCSG.Walls.FiniteCut
-lake env lean scripts/FiniteCut.lean
+lake env lean scripts/walls/FiniteCut.lean
 ```

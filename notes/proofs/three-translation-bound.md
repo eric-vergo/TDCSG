@@ -85,8 +85,8 @@ signal illustrates why absolute summability is essential.
 
 ```sh
 lake build TDCSG
-lake env lean scripts/MaskThree.lean
+lake env lean scripts/walls/MaskThree.lean
 ```
 
-The [controls](../../scripts/MaskThree.lean) include complex weights on
+The [controls](../../scripts/walls/MaskThree.lean) include complex weights on
 a triangle and exact cancellation when the dominant position is repeated.

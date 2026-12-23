@@ -85,8 +85,8 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.CriticalRadius.SpellingReductionMinimum \
   TDCSG.Walls.GoldenDescentGeometry TDCSG.Continuation.SeparationSynthesisPin
 for f in TDCSG/CriticalRadius/SpellingReduction*.lean TDCSG/Walls/GoldenDescent*.lean \
-  TDCSG/Continuation/SeparationSynthesisPin.lean scripts/SpellingReduction.lean \
-  scripts/GoldenDescent.lean
+  TDCSG/Continuation/SeparationSynthesisPin.lean scripts/critical-radius/SpellingReduction.lean \
+  scripts/walls/GoldenDescent.lean
 do
   lake env lean "$f" || exit 1
 done

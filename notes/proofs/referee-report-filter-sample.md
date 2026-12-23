@@ -64,7 +64,7 @@ Hamming distance twelve at degree cap eight over the specified field.
   replacement errors at unknown positions. Stability under small
   amplitude changes would require estimates for a reconstruction map.
   Classifying the failing twelve-survivor sets in the balanced $6+6$
-  case remains open here. [Independent checks](../../scripts/FilterSampleReview.lean)
+  case remains open here. [Independent checks](../../scripts/reviews/FilterSampleReview.lean)
 
 The proof notes agree with the checked statements. The angular dependence
 of the triangle constant and a cubic estimate uniform as the triangle
@@ -80,7 +80,7 @@ env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
 for script in FilterSampleReview TriangleFilter TriangleMajorant SampleDistance SampleNodes; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
-    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "scripts/$script.lean"
+    -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true scripts/*/"$script.lean"
 done
 ```
 

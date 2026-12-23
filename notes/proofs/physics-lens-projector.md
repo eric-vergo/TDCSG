@@ -90,7 +90,7 @@ region of a tiling, as considered by
 [Li and Boyle](https://arxiv.org/pdf/2311.13040#page=3), is a different
 channel.
 
-The [Lean controls](../../scripts/LensProjector.lean) give two limits.
+The [Lean controls](../../scripts/physics/LensProjector.lean) give two limits.
 
 1. In a separated area code, the normalized sum and difference of the
    two basis states have identical probabilities at every pair

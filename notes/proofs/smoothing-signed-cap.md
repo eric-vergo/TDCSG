@@ -237,10 +237,10 @@ The scaled fold can also move under very small relative tail errors. For example
 
 ~~~sh
 GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake build TDCSG.Smoothing.SignedCapCheck
-GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/SignedCap.lean
+GIT_ALLOW_PROTOCOL=file caffeinate -i env LEAN_NUM_THREADS=2 lake env lean --run scripts/smoothing/SignedCap.lean
 ~~~
 
-The [script](../../scripts/SignedCap.lean) uses floating-point arithmetic on deterministic contours. For $b_n=R^2$, $\beta=1$, $a=b=0$, it sets $\alpha=((R-1)^2+d)/R^2$ and solves for $(t-R^2)/E$ directly. At each of 65 angles $\sqrt R\theta=0,1/16,\ldots,4$ it tests 33 nearby rays, including the own ray. The table gives the largest absolute discrepancy of these grid scores, centered at the slow radius and scaled by $2R/E$, from the signed unit Gaussian. It is no bound for the continuous maximization. Direct subtraction of radii in machine precision loses the signal in the first regime.
+The [script](../../scripts/smoothing/SignedCap.lean) uses floating-point arithmetic on deterministic contours. For $b_n=R^2$, $\beta=1$, $a=b=0$, it sets $\alpha=((R-1)^2+d)/R^2$ and solves for $(t-R^2)/E$ directly. At each of 65 angles $\sqrt R\theta=0,1/16,\ldots,4$ it tests 33 nearby rays, including the own ray. The table gives the largest absolute discrepancy of these grid scores, centered at the slow radius and scaled by $2R/E$, from the signed unit Gaussian. It is no bound for the continuous maximization. Direct subtraction of radii in machine precision loses the signal in the first regime.
 
 | $R$ | $d=-R$, positive | $d=-R$, negative | $d=-\log\log R^2$, positive | $d=-\log\log R^2$, negative |
 |---:|---:|---:|---:|---:|

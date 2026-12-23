@@ -6,7 +6,7 @@ The [registration](walls-chart-margin.md) and [frequency](walls-patch-frequency.
 claims pass independent Lean checks. A pair can identify the exceptional
 orbit at four even though its limiting fraction is zero. Write $R$ for the
 first fivefold infinite-orbit radius.
-The following [controls](../../scripts/ChartPatchReview.lean) use the public import
+The following [controls](../../scripts/reviews/ChartPatchReview.lean) use the public import
 `TDCSG` in the namespace `TDCSG.ChartPatchReview`.
 
 1. **Registration.** Fix the scale and orientation, $R<a\le s\le r\le b$ and
@@ -20,7 +20,7 @@ The following [controls](../../scripts/ChartPatchReview.lean) use the public imp
    `calibrated_tips` check the sign. The readings $0,-5$ from seed $5$
    match translated chart zero of seed $-5$ to within $1/16$ exactly when
    the proposed translation is within $1/16$ of $-5$. The motion test in
-   [ChartMargin](../../scripts/ChartMargin.lean) keeps one translation across
+   [ChartMargin](../../scripts/walls/ChartMargin.lean) keeps one translation across
    arbitrarily large crops and requires strict slack at the motion radius.
 2. **Counting.** `tip_crop` gives rate one for the radius-zero crop at
    the origin in chart zero from seed $5$ at radius $4$. Clipping the sample
@@ -73,7 +73,7 @@ caffeinate -i lake env zsh -eu <<'SH'
 out=$(mktemp -d "$PWD/.lake/chartpatch-replay.XXXXXXXX")
 trap 'find "$out" -depth -delete' EXIT
 lib="$PWD/.lake/build/lib/lean"
-mkdir -p "$out"/{TDCSG/Walls,scripts}
+mkdir -p "$out"/{TDCSG/Walls,scripts/walls,scripts/reviews}
 for f in "$lib"/TDCSG/* "$lib"/TDCSG/Walls/*; do
   rel=${f#$lib/}
   case $rel in
@@ -86,13 +86,13 @@ export LEAN_PATH="$out:${LEAN_PATH//$lib:/}"
 opts=(-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -R .)
 for m in TDCSG/Walls/{ChartMarginPatch,ChartMarginUniform,ChartMarginInverse,ChartMarginNoise,ChartMargin} \
   TDCSG/Walls/{PatchFrequencyBasic,PatchFrequencyUniform,PatchFrequencyAverage,PatchFrequencyWindow,PatchFrequency} \
-  TDCSG/Walls TDCSG scripts/{ChartMargin,PatchFrequency,ChartPatchReview}; do
+  TDCSG/Walls TDCSG scripts/walls/{ChartMargin,PatchFrequency} scripts/reviews/ChartPatchReview; do
   lean "${opts[@]}" -o "$out/$m.olean" "$m.lean"
 done
 {
-  print -l 'import TDCSG' 'import scripts.ChartMargin' 'import scripts.PatchFrequency' 'import scripts.ChartPatchReview'
+  print -l 'import TDCSG' 'import scripts.walls.ChartMargin' 'import scripts.walls.PatchFrequency' 'import scripts.reviews.ChartPatchReview'
   awk '/^namespace TDCSG\./ {ns=$2} /^theorem / {print "#print axioms " ns "." $2}' \
-    TDCSG/Walls/{ChartMargin*,PatchFrequency*}.lean scripts/{ChartMargin,PatchFrequency,ChartPatchReview}.lean
+    TDCSG/Walls/{ChartMargin*,PatchFrequency*}.lean scripts/*/{ChartMargin,PatchFrequency,ChartPatchReview}.lean
 } | lean "${opts[@]}" --stdin
 SH
 ```

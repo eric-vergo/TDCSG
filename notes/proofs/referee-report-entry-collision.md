@@ -83,7 +83,7 @@ factor has no positive real zero, every crossing is simple and
 there is at most one. At one the comparison uses the difference
 after subtracting the common pole.
 
-I checked the [script's](../../scripts/EntryCollision.lean)
+I checked the [script's](../../scripts/continuation/EntryCollision.lean)
 cross products using a separate tail bound. Write
 $D_j=(B_j-C_j)(1,w)$, let $j_0$ be its first nonzero index and
 sum $D_j j^{-s}$ over one period. The absolute remainder is at
@@ -157,7 +157,7 @@ export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 caffeinate -i lake build TDCSG \
   $(rg --files TDCSG -g '*Examples.lean' | sed 's/\.lean$//;s/\//./g')
 caffeinate -i lake test
-caffeinate -i lake env lean scripts/EntryCollision.lean
+caffeinate -i lake env lean scripts/continuation/EntryCollision.lean
 ~~~
 
 Use the [empty-environment recipe](referee-report-physics-kernel.md#reproducing-the-replay)

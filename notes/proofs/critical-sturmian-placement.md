@@ -89,12 +89,12 @@ words at the golden slope on the critical chord. The
 reviews irrational rotation coding. [Welzl, §2](https://www.ibr.cs.tu-bs.de/courses/ws2122/ag/otherstuff/smallest-disk-welzl.pdf?lang=en)
 gives the classical three-point support property for enclosing disks.
 
-**Checks.** The [script](../../scripts/SturmianPlacement.lean) tests
+**Checks.** The [script](../../scripts/critical-radius/SturmianPlacement.lean) tests
 the seam, the golden slope at $(3,5)$ and its exclusion at $(3,4)$,
 zero signed totals at half that slope, the identity block at the rim,
 and the length cap obstruction. It prints the theorem axioms.
 
 ```sh
 lake build TDCSG.CriticalRadius.SturmianPlacementMixed TDCSG.CriticalRadius.SturmianPlacementMenu
-lake env lean scripts/SturmianPlacement.lean
+lake env lean scripts/critical-radius/SturmianPlacement.lean
 ```

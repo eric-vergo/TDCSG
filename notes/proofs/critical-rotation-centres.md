@@ -31,7 +31,7 @@ from zero are exactly the fourteen roots. For a fixed tolerance,
 choose one strict frame per squared phase at $B$. The maximum of
 their finitely many costs leaves room below $B$. Both spin signs
 over each frame are available. This gives no uniform $t<B$ over
-all tolerances. [Endpoint checks](../../scripts/StrictReturnEndpoint.lean)
+all tolerances. [Endpoint checks](../../scripts/continuation/StrictReturnEndpoint.lean)
 
 For every **strict** enlargement $s>B$ and every irrational $0<a<1$ in
 $\mathbb Q(e^{2\pi i/7})$, the lower mechanical coding of slope $a$ works
@@ -122,7 +122,7 @@ roots have the same centres. If the all-phase infimum fails to equal
 $R$ for some admissible slope, only finitely many such centres survive
 at some $s>R$.
 
-**Checks and open test.** The [script](../../scripts/RotationCentres.lean)
+**Checks and open test.** The [script](../../scripts/critical-radius/RotationCentres.lean)
 tests the excluded order three, proves the critical price equality at
 five and transports Penrose crops from centres near a critical chord
 endpoint to centres near zero there. At seven it matches finite prefixes
@@ -137,5 +137,5 @@ and [Akiyama on lower mechanical words, §1](https://arxiv.org/pdf/2103.13619).
 
 ~~~sh
 lake build TDCSG
-lake env lean scripts/RotationCentres.lean
+lake env lean scripts/critical-radius/RotationCentres.lean
 ~~~

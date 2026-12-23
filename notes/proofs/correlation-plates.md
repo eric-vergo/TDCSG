@@ -81,7 +81,7 @@ frequency and the area-register probability integrate over different populations
 
 ## Replay
 
-The [Lean script](../../scripts/CorrelationPlate.lean) checks public imports and
+The [Lean script](../../scripts/plates/CorrelationPlate.lean) checks public imports and
 reports the axioms of the figure results. The finite tests use quadratic integers
 for window membership. Only drawing coordinates and displayed distances are rounded.
 The checker confirms all four site counts, the two drawn link counts, nesting of the
@@ -89,7 +89,7 @@ tip crops, the occupied probes and the reflection of their crops. It also compar
 both saved SVGs byte for byte.
 
 ```sh
-GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/CorrelationPlate.lean --check
+GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 lake env lean --run scripts/plates/CorrelationPlate.lean --check
 ```
 
 Use `--plate` to redraw both SVGs.

@@ -3,7 +3,7 @@
 Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 All three results pass under their stated hypotheses. The
-[independent checks](../../scripts/StarReview.lean) also give an exact
+[independent checks](../../scripts/reviews/StarReview.lean) also give an exact
 distance theorem. **Every star qubit correcting each known singleton
 loss has distance two.** Some joint loss of the free bit and a prefix
 bit always leaks logical information.
@@ -23,7 +23,7 @@ In `swapped_square` the two-site star ordered $00,11,10,01$ has a
 stable affine realization on every prescribed necklace orbit. Even an
 empty exclusion cannot make that packet order work. The two switches
 required at the first edge would occupy the same slot. In the
-[rank experiment](../../scripts/SwitchSynthesis.lean), `physical_rank`
+[rank experiment](../../scripts/tensor/SwitchSynthesis.lean), `physical_rank`
 fixes the lines before the term and survivor set. A single missing
 column hides a change of rank when the packet is unknown.
 
@@ -81,12 +81,12 @@ print_roots() {
 }
 set -- TDCSG/Tensor/{CutDiscrepancyGeometry,SwitchSynthesis}.lean \
   TDCSG/Tiling/{StarTable*,StarCapacity*}.lean
-for f in "$@" scripts/{SwitchSynthesis,StarTable,StarCapacity,StarReview}.lean; do
+for f in "$@" scripts/*/{SwitchSynthesis,StarTable,StarCapacity,StarReview}.lean; do
   check_lean -Dlinter.mathlibStandardSet=true -Dlinter.style.longLine=true \
     -Dlinter.style.header=false "$f"
 done
 { echo 'import TDCSG'; print_roots "$@"; } | check_lean --stdin
-for f in scripts/{SwitchSynthesis,StarTable,StarCapacity,StarReview}.lean; do
+for f in scripts/*/{SwitchSynthesis,StarTable,StarCapacity,StarReview}.lean; do
   { sed '/^#print axioms /d' "$f"; print_roots "$f"; } | check_lean --stdin
 done
 ```

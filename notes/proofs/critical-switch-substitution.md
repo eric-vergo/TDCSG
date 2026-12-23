@@ -49,7 +49,7 @@ not help if even one odd displacement must scale exactly without an offset.
 ## A paired replacement at seven
 
 Write $\theta=\zeta+\zeta^{-1}$. The reciprocal of the unit suggested by
-the [origin observations](../rank-conjecture.md) satisfies
+the [origin observations](../computations/rank-conjecture.md) satisfies
 $$
  c=\theta/(1+\theta)^3=2\theta^2-3=1+2\zeta^2+2\zeta^5,
  \qquad 0.109<c<0.11.
@@ -288,10 +288,10 @@ The disk application and the proofs above use no external theorem from these pap
 
 ```sh
 lake build TDCSG.CriticalRadius.SwitchSubstitutionSeven TDCSG.CriticalRadius.SwitchSubstitutionBoundary TDCSG.CriticalRadius.SwitchSubstitutionTubes
-lake env lean scripts/SwitchSubstitution.lean
+lake env lean scripts/critical-radius/SwitchSubstitution.lean
 ```
 
-The [script](../../scripts/SwitchSubstitution.lean) counts signed root
+The [script](../../scripts/critical-radius/SwitchSubstitution.lean) counts signed root
 coefficients at levels one and four, checks coverage and a corrupted
 rotation, exercises the obstruction and the reversed cube, and rejects a
 scalar at order 25. All fifteen axiom checks return only `propext`,

@@ -54,18 +54,18 @@ least number of entries is $6p-2$. Pure doubling attains it. The common
 quantity is the exponent. This comparison gives no tensor measurement
 of the character.
 
-The [public import checks](../../scripts/ReadingPrecision.lean) cover
+The [public import checks](../../scripts/continuation/ReadingPrecision.lean) cover
 levels 3 and 6 at error below $1/7938$, and the cap 256 with $p=251$
 and 1504 entries. Run
 
 ```sh
 lake build TDCSG.Continuation.ReadingPrecision
-lake env lean scripts/ReadingPrecision.lean
+lake env lean scripts/continuation/ReadingPrecision.lean
 ```
 
 At cap four, the nearest reference comparison has gap $1/7$.
-The [nonprincipal rows at three and four](../../scripts/ReadingPrecisionControl.lean)
-give the smaller gap $4/35$. Run `lake env lean scripts/ReadingPrecisionControl.lean`.
+The [nonprincipal rows at three and four](../../scripts/continuation/ReadingPrecisionControl.lean)
+give the smaller gap $4/35$. Run `lake env lean scripts/continuation/ReadingPrecisionControl.lean`.
 For a given level cap, finding the sharp minimum over all pairs of
 distinct readings remains open in general. With no cap, the prime
 examples approach zero, so there is no smallest positive gap.

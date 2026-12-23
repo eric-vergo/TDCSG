@@ -126,7 +126,7 @@ products bound each product, and the square of either endpoint
 bounds a coordinate square from above when it is the larger square.
 The upper bounds are all below $3.11^2$. The same tests therefore
 pass strictly at $25/8$ from any site within $0.01$ of $w$.
-[Lean interval check](../../scripts/DepthDecagon.lean)
+[Lean interval check](../../scripts/critical-radius/DepthDecagon.lean)
 
 Choose such a site $q$ in $M$ by density. This ball lies in the open
 left disk, and the strict endpoint theorem realizes the pure

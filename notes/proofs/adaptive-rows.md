@@ -86,9 +86,9 @@ addresses. The Lean proofs are independent of that theorem.
 
 ## Scope and replay
 
-[Downstream checks](../../scripts/AdaptiveRow.lean) cover the 392 packets,
+[Downstream checks](../../scripts/walls/AdaptiveRow.lean) cover the 392 packets,
 powers of two at the necklace radius, an odd family, a singleton and full
-erasure. Run `lake build TDCSG.Walls` and `lake env lean scripts/AdaptiveRow.lean`.
+erasure. Run `lake build TDCSG.Walls` and `lake env lean scripts/walls/AdaptiveRow.lean`.
 The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The [diffuse code](two-disk-patterns.md) uses multiple radius sectors.

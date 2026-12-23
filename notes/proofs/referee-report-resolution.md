@@ -4,7 +4,7 @@ Eric Vergo and OpenAI GPT-6.3 Astra · Apache 2.0, see [LICENSE](../../LICENSE)
 
 **The arithmetic claims pass.** I inspected the definitions and proofs,
 built the three leaf targets and tested the public import `TDCSG` before
-reading the author scripts and guides. The [independent checks](../../scripts/ResolutionReview.lean)
+reading the author scripts and guides. The [independent checks](../../scripts/reviews/ResolutionReview.lean)
 are in `TDCSG.Continuation.ResolutionReview`. The axiom reports contained
 at most `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -73,14 +73,14 @@ prime replacement at equal support size.
 ## Reproduction
 
 With the public import built, I ran the following checks. The arithmetic
-review of [the synthesis script](../../scripts/Resolution.lean) covers its
+review of [the synthesis script](../../scripts/continuation/Resolution.lean) covers its
 first eight controls.
 
 ~~~bash
 export GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2
 lake build TDCSG.Continuation.PrincipalFloor TDCSG.Continuation.Resolution TDCSG.Continuation.PriceFloor
 for f in TDCSG/Continuation/{PrincipalFloor,Resolution,PriceFloor}*.lean \
-    scripts/{ResolutionReview,PrincipalFloor,PriceFloor,Resolution}.lean; do
+    scripts/*/{ResolutionReview,PrincipalFloor,PriceFloor,Resolution}.lean; do
   lake env lean -DwarningAsError=true "$f" || exit 1
 done
 ~~~

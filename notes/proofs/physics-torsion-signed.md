@@ -76,7 +76,7 @@ also work at every other nonzero-product mixture.
 
 ## Replay
 
-The [script](../../scripts/TorsionSigned.lean) tests sign reversal,
+The [script](../../scripts/physics/TorsionSigned.lean) tests sign reversal,
 cancellation at $(1,1,-2)$, a common repeated edge at two weight settings,
 a missing coefficient and a loop. The
 [referee's argument](referee-report-graph-reflection-norm.md) motivates
@@ -85,5 +85,5 @@ the signed tests.
 ```sh
 export LEAN_NUM_THREADS=2
 lake build TDCSG.Physics.TorsionSigned
-lake env lean scripts/TorsionSigned.lean
+lake env lean scripts/physics/TorsionSigned.lean
 ```

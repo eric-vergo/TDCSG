@@ -15,7 +15,7 @@ $\lfloor m/2\rfloor$. The order can matter for a particular walk.
 
 [Main theorem](../../TDCSG/Tiling/SwitchCodeBound.lean) ·
 `TDCSG.Tiling.SwitchCode.dimension_le` · `walk_dimension_le` ·
-[Downstream checks](../../scripts/SwitchCode.lean)
+[Downstream checks](../../scripts/tiling/SwitchCode.lean)
 
 ## Register and tests
 

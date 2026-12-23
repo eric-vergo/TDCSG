@@ -24,7 +24,7 @@ to $-2$. The change reverses link 16, giving
 join the linked sites. The 32 witnesses and the exact set of rows
 persist under sufficiently small independent displacements of the
 labelled sites. [Link and line data](../../TDCSG/Tensor/MovableCutPlate.lean)
-· [Downstream checks](../../scripts/MovablePlate.lean)
+· [Downstream checks](../../scripts/plates/MovablePlate.lean)
 
 ## The two opposite rays
 
@@ -59,6 +59,6 @@ positions in the exact geometry, and the two width bounds. The second
 command compares the SVG byte for byte.
 
 ```sh
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/MovablePlate.lean --plate
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/MovablePlate.lean --check
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/MovablePlate.lean --plate
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean --run scripts/plates/MovablePlate.lean --check
 ```

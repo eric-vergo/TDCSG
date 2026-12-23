@@ -93,7 +93,7 @@ to convert the inverse kernel decay at the two simple zeros into a
 finite cutoff estimate with the correct multiplicity when lattice
 addresses coincide. [Kenyon, Okounkov and Sheffield, Lemma 4.4](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p06.pdf#page=21)
 
-The [named downstream checks](../../scripts/MaskRight.lean) cover strict
+The [named downstream checks](../../scripts/walls/MaskRight.lean) cover strict
 triangle magnitudes, a stationary step with nontrivial phase, one repeated
 site, a noncollinear finite mask, rescaling and rephasing, zero residual,
 complete coincidence, the constant lower bound, a fixed linear
@@ -102,5 +102,5 @@ obstruction and the natural exponent. All checked declarations use only
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG.Walls
-env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/MaskRight.lean
+env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean -DwarningAsError=true scripts/walls/MaskRight.lean
 ```

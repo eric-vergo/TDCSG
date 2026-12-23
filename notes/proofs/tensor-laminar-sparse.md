@@ -47,7 +47,7 @@ $$
 $$
 If $4^b\epsilon^2$ is small, (1) can be stronger with $s=1$.
 
-For $n=2^{28}$ and two terms the [downstream checks](../../scripts/LaminarSparse.lean)
+For $n=2^{28}$ and two terms the [downstream checks](../../scripts/tensor/LaminarSparse.lean)
 give these simultaneous guarantees, both at modulus two.
 
 | $b$ | $\epsilon$ | $s$ | $p$ | Minimum rank on the same term |
@@ -58,7 +58,7 @@ give these simultaneous guarantees, both at modulus two.
 The checks also instantiate a nonzero half-unit error on every
 consistent entry with an arbitrary even residual. Run
 `lake build TDCSG.Tensor.LaminarSparse` and
-`lake env lean scripts/LaminarSparse.lean`.
+`lake env lean scripts/tensor/LaminarSparse.lean`.
 
 ## Proof in Lean
 

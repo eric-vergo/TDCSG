@@ -13,7 +13,7 @@ A sweep consists of $n$ left–right pairs and $n$ affine cuts. At cut
 $k$, the positive side contains the left endpoint of each pair $i<k$
 and the right endpoint of each remaining pair. Every inequality is strict.
 The [Lean construction](../../TDCSG/Tensor/OrbitSweep.lean) is
-`OrbitSweep.exists_sweep`. The [checks](../../scripts/OrbitSweep.lean)
+`OrbitSweep.exists_sweep`. The [checks](../../scripts/tensor/OrbitSweep.lean)
 give `universal_iff` and an example on $\mathbb N\cup i\mathbb N$.
 
 [Independent tests](referee-report-orbit-sweep.md) · [Disk and register applications](capacity-synthesis.md)
@@ -35,7 +35,7 @@ lets us choose one that holds for successive ultrafilter choices of
 the three entries. Append indices in increasing order, retaining that
 colour for all triples with zero, one or two final entries still to
 be chosen by the ultrafilter. Each extension imposes only finitely
-many conditions. The [infinite-colour counterexample](../../scripts/OrbitSweep.lean)
+many conditions. The [infinite-colour counterexample](../../scripts/tensor/OrbitSweep.lean)
 colours a triple by its final index.
 
 **Why none of the signs vanish.** A zero in any position forces

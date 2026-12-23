@@ -33,7 +33,7 @@ the multiplier $2+3i$, of squared norm 13. It proves the same stable table
 after any positive real scaling and complex translation. `repeatedRow`
 checks a repeated visit and excludes the bitwise complement of the initial
 word in a width-two example.
-[Independent checks](../../scripts/OrbitSweepReview.lean)
+[Independent checks](../../scripts/reviews/OrbitSweepReview.lean)
 
 The author checks `universal_iff`, `axes`, and `unbounded_colours` also pass.
 They verify sharpness at every positive length, a single placement on the
@@ -46,7 +46,7 @@ at positive menu width $m$. This counts selected indices in an infinite
 input sequence. A finite search bound and quantitative estimates for orbit
 word costs and cut margins are outside the checked results. A next test is
 to state a uniform sufficient size for a finite source set at a fixed width.
-[Author checks](../../scripts/OrbitSweep.lean) · [Proof note](orbit-sweep.md) · [Research map](../research-map.md)
+[Author checks](../../scripts/tensor/OrbitSweep.lean) · [Proof note](orbit-sweep.md) · [Research map](../planning/research-map.md)
 
 The build passed with existing unused-tactic warnings in
 `CriticalRadius.Eight` and `CriticalRadius.Twelve`. Both downstream scripts
@@ -55,7 +55,7 @@ passed the strict flags. Their printed axiom dependencies were limited to
 
 ```sh
 env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake build TDCSG
-for script in scripts/OrbitSweepReview.lean scripts/OrbitSweep.lean; do
+for script in scripts/reviews/OrbitSweepReview.lean scripts/tensor/OrbitSweep.lean; do
   env GIT_ALLOW_PROTOCOL=file LEAN_NUM_THREADS=2 caffeinate -i lake env lean \
     -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false \
     -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true "$script" || exit
