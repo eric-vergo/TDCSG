@@ -92,6 +92,8 @@ def lands (i : Nat) (s : QSqrt 2) : Bool :=
 #guard powersTex (eight.word 3) == "abab^{-1}a^{-1}ba^{-1}b^{-2}a^{-1}ba"
 #guard powersTex longWord ==
   "b^{2}a^{2}babab^{-1}a^{-1}b^{-2}a^{-1}b^{-1}a^{-1}b^{-2}a^{-1}b^{-1}a^{-1}b^{-2}a^{-1}b^{-1}"
+#guard (List.range 5).all fun i =>
+  (letterPowers (eight.word i)).flatMap (fun (l, k) => List.replicate k l) == eight.word i
 #guard (List.range 5).map (fun i => (eight.word i).length) == [24, 24, 18, 12, 16]
 
 /-! ### The chords and the circles -/
@@ -137,6 +139,14 @@ def marksFit (x : Exchange) (τ : Rat) : Bool :=
       decide (-1 / 2 ^ 18 < d ∧ d < 1 / 2 ^ 18)
 
 #guard three.all fun x => marksFit x x.turn
+-- The lines that are drawn as filled shapes have the width of a stroke of the film.
+#guard pointsToUnit * threeMoreChords.frame.height * threeMoreChords.frame.aspect == filmWidth
+-- Every mark is drawn in a group, and the film shows all groups. Altered: one group is left out.
+#guard markGroups.flatten == List.range markCount
+#guard (markGroups.drop 1).flatten != List.range markCount
+#guard (((Clip.seq threeMoreChords.play).cues 0).filterMap fun c => match c.clip with
+  | .set "marks" v .. => some v
+  | _ => none) == (List.range markGroups.length).map fun (n : Nat) => (n : Rat) + 1
 -- Altered: a turn by three fifths, which comes back after five jumps.
 #guard three.all fun x => !marksFit x (3 / 5)
 #guard !marksFit { eighths with marks := (List.range markCount).map fun (k : Nat) => fraction (3 * (k : Rat) / 5) }

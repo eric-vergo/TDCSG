@@ -115,6 +115,21 @@ def fifths : Exchange where
 that of its piece 3 for all pieces that move back. -/
 def pieceInk (i : Nat) : Ink := ink (pieceRole (min (i + 1) 3))
 
+/-- The points to a unit of the picture: it is 390 points and 13/2 units wide. -/
+def pointsToUnit : Rat := 60
+
+/-- Short lines as one filled shape, `6/5` points wide. A stroked path with several lines would be
+one shape for each line, and the page of the film is written faster with fewer shapes. -/
+def shortLines (ls : List (Pt8 × Pt8)) (i : Ink) : Elem Num8 :=
+  let half : Rat := 3 / 5 / pointsToUnit
+  draw (Path.segs (ls.flatMap fun (a, b) =>
+    let x := rough (b.1 - a.1)
+    let y := rough (b.2 - a.2)
+    let l := sqrtNear (x * x + y * y)
+    let n : Pt8 := at_ (-y / l * half) (x / l * half)
+    [.move (.pt (vadd a n)), .line (.pt (vadd b n)), .line (.pt (vsub b n)),
+      .line (.pt (vsub a n)), .close])) |>.paint (.flat i true) |>.noStroke
+
 /-- A stretch of a chord from `a` to `b` with a short bar at each end, across it, and `h` long to each
 side. -/
 def stretch (a b : Pt8) (i : Ink) (h : Rat := 7 / 100) : List (Elem Num8) :=
@@ -123,9 +138,8 @@ def stretch (a b : Pt8) (i : Ink) (h : Rat := 7 / 100) : List (Elem Num8) :=
   let y := rough v.2
   let l := sqrtNear (x * x + y * y)
   let n : Pt8 := at_ (-y / l * h) (x / l * h)
-  let bar := fun (p : Pt8) =>
-    Picture.segment (.pt (vsub p n)) (.pt (vadd p n)) |>.stroke i |>.width (6 / 5)
-  [ Picture.segment (.pt a) (.pt b) |>.stroke i |>.width (7 / 2), bar a, bar b ]
+  [ Picture.segment (.pt a) (.pt b) |>.stroke i |>.width (7 / 2),
+    shortLines [(vsub a n, vadd a n), (vsub b n, vadd b n)] i ]
 
 /-- The piece `i` of the chord in the copy `m`. -/
 def Exchange.piece (x : Exchange) (m : Scaled) (i : Nat) (h : Rat := 7 / 100) : Elem Num8 :=
@@ -166,9 +180,8 @@ def at8 (q : Rat) (out : Rat := 0) : Pt8 :=
   let u := unitNear (1 / 2 - o.roll * q)
   at_ (o.center.1 + (o.radius + out) * u.1) (o.center.2 + (o.radius + out) * u.2)
 
-/-- A short bar across the chord at the part `q`. -/
-def bar (q : Rat) (h : Rat) : Elem Num8 :=
-  Picture.segment (.pt (o.at8 q (-h))) (.pt (o.at8 q h))
+/-- The ends of a short bar across the chord at the part `q`. -/
+def bar (q : Rat) (h : Rat) : Pt8 × Pt8 := (o.at8 q (-h), o.at8 q h)
 
 /-- The path `p` along the chord by the part `t`, from the part `q` on, as a cubic curve. It is less
 than a thousandth of the radius from the arc for a quarter turn, and has the same form at every
@@ -190,12 +203,8 @@ def run (x : Exchange) (is : List Nat) (h : Rat := 7 / 100) : List (Elem Num8) :
     let (q, q') := x.ends i
     let t := (q' - q) / 2
     o.curve (o.curve p (q + o.moved) t) (q + t + o.moved) t
-  let bars := (cuts.drop 1).foldl
-    (fun p q => (p.moveTo (.pt (o.at8 (q + o.moved) (-h)))).lineTo (.pt (o.at8 (q + o.moved) h)))
-    (Path.segment (.pt (o.at8 (cuts.headD 0 + o.moved) (-h)))
-      (.pt (o.at8 (cuts.headD 0 + o.moved) h)))
   [ draw line |>.stroke (pieceInk i₀) |>.width (7 / 2),
-    draw bars |>.stroke (pieceInk i₀) |>.width (6 / 5) ]
+    shortLines (cuts.map fun q => o.bar (q + o.moved) h) (pieceInk i₀) ]
 
 /-- The number of the piece `i`, outside the loop. -/
 def number (x : Exchange) (i : Nat) : Elem Num8 :=
@@ -208,8 +217,7 @@ def piece (x : Exchange) (i : Nat) (h : Rat := 7 / 100) : List (Elem Num8) :=
   let c : Pt8 := at_ o.center.1 o.center.2
   [ draw (Path.start (.pt (o.at8 (q + o.moved))) |>.arcBy (.pt c) (-(o.roll * (q' - q))))
       |>.stroke (pieceInk i) |>.width (7 / 2),
-    o.bar (q + o.moved) h |>.stroke (pieceInk i) |>.width (6 / 5),
-    o.bar (q' + o.moved) h |>.stroke (pieceInk i) |>.width (6 / 5) ]
+    shortLines [o.bar (q + o.moved) h, o.bar (q' + o.moved) h] (pieceInk i) ]
 
 /-- All pieces on the loop with their numbers. -/
 def pieces (x : Exchange) (h : Rat := 7 / 100) : List (Elem Num8) :=
@@ -323,13 +331,41 @@ def wordLine (i : Nat) : Elem Num8 :=
 def landedNumber (i : Nat) : Elem Num8 :=
   (turnedLoop (largeLoop aside) eighths i).number eighths i
 
-/-- The piece `i` of order 8 is taken from the chord, its word is played, and it is put down to the
-right. The words of the letters are shown in one line if `fast`. -/
-def carry (i : Nat) (d : Rat) : List (Clip Num8) :=
+/-- The letters of a word with the lengths of their powers. -/
+def letterPowers : List Letter → List (Letter × Nat)
+  | [] => []
+  | l :: w =>
+    let k := (w.takeWhile (· == l)).length
+    (l, k + 1) :: letterPowers (w.drop k)
+termination_by w => w.length
+decreasing_by simp; omega
+
+/-- The word `w` turns the object `n`, each power in one turn: `3/10` seconds for one letter, and
+`1/10` more for each other. A turn of this length is long enough for the writer of the page to need
+no drawings between those that it keeps. -/
+def playPowers (m : Scaled) (n : String) (w : List Letter) : List (Clip Num8) :=
+  (letterPowers w).map fun (l, k) =>
+    let c := m.at8 (letterCenter l)
+    let q : Turn := (k : Turn) * letterTurn l
+    allIn ((k + 2 : Rat) / 10) [turnAbout (marksName l) c q, turnAbout n c q]
+
+/-- The piece `i` of order 8 is taken from the chord, its word is played under its line of letters,
+and it is put down to the right. -/
+def carry (i : Nat) : List (Clip Num8) :=
   [ allIn (3 / 10) [appear s!"move{i}", fade s!"still{i}" (3 / 10), fadeIn s!"word{i}"] ] ++
-    (eight.word i).map (turnClip large s!"move{i}" · d) ++
+    playPowers large s!"move{i}" (eight.word i) ++
   [ allIn (1 / 2) [slide s!"move{i}" (at_ aside 0), fadeOut s!"word{i}"],
     fadeIn s!"landed{i}" |>.during (1 / 5) ]
+
+/-- The marks with the numbers `js` on all three circles. -/
+def marksOf (js : List Nat) : Elem Num8 :=
+  shortLines (js.flatMap fun j => (three.zip loops).map fun (x, o) =>
+    o.bar (x.marks.getD j 0) (2 / 25)) (ink focusRole)
+
+/-- The numbers of the marks in the groups in which they come: seven alone, then three by three. -/
+def markGroups : List (List Nat) :=
+  (List.range 7).map ([·]) ++ (List.range ((markCount - 5) / 3)).map fun n =>
+    (List.range 3).map (3 * n + 7 + ·) |>.filter (· < markCount)
 
 /-- The objects of the film that stand still or are moved by clips. -/
 def threeStage : List (Elem Num8) :=
@@ -375,16 +411,17 @@ def threeStage : List (Elem Num8) :=
       o.seam |>.named s!"seam{k}",
       scope [tag (vadd c (at_ 0 (3 / 100))) w .south,
         tag (vadd c (at_ 0 (-3 / 100))) v .north (ink quietRole)] |>.named s!"value{k}" ] ++
-    [ point (o.at8 (x.marks.getD 0 0)) |>.named s!"jumper{k}" ]) ++
-  (List.range markCount).map fun j => scope ((three.zip loops).map fun (x, o) =>
-    o.bar (x.marks.getD j 0) (2 / 25) |>.width (6 / 5) |>.stroke (ink focusRole)) |>.named s!"mark{j}"
+    [ point (o.at8 (x.marks.getD 0 0)) |>.named s!"jumper{k}" ])
 
-/-- The two chords of order 8, on their way to the circles. Nothing is made while they are not shown,
-so that the writer of the page does not follow them there. -/
+/-- The two chords of order 8, on their way to the circles, and the first `marks` groups of marks.
+Nothing is made while they are not shown, so that the writer of the page has less to draw. -/
 def threeDerived : List ((String → Rat) → Elem Num8) :=
   [ fun v => if v "loops" == 0 then scope [] else showing (v "loops") ([[0], [1], [2, 3, 4]].flatMap fun is =>
       (rolling 0 (v "up") (v "roll")).run eighths is ++
-        (turnedLoop (rolling 1 (v "up") (v "roll")) eighths (is.headD 0)).run eighths is) ]
+        (turnedLoop (rolling 1 (v "up") (v "roll")) eighths (is.headD 0)).run eighths is),
+    fun v => if v "marks" == 0 then scope [] else
+      scope (markGroups.zipIdx.map fun (js, n) =>
+        showing (max 0 (min 1 (v "marks" - n))) [marksOf js]) ]
 
 /-- The names of the objects of the enlarged disks of order 8. -/
 def largeNames : List String := ["diskA", "diskB", "turnA", "turnB"]
@@ -399,7 +436,7 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
       jumps around the three circles never meet again."
     width := filmWidth
     frame := threeFrame
-    trackers := [("loops", 0), ("up", 0), ("roll", 0)]
+    trackers := [("loops", 0), ("up", 0), ("roll", 0), ("marks", 0)]
     stage := threeStage
     derived := threeDerived.map tracking
     play :=
@@ -421,14 +458,14 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
             the chord."
           ([ allIn showTime ([appear "move3", fade "still3" (3 / 10), fadeIn "bar"] ++
               (List.range 12).map fun j => fadeIn s!"letter{j}") ] ++
-            playWord large "move3" "bar" (eight.word 3) slowGap (1 / 2) ++
+            playWord large "move3" "bar" (eight.word 3) slowGap (3 / 5) ++
             [ wait (2 / 5), allIn (3 / 5) [slide "move3" (at_ aside 0)],
               allIn (3 / 10) ([fadeIn "landed3", fadeIn "aside", fadeOut "bar"] ++
                 (List.range 12).map fun j => fadeOut s!"letter{j}") ]),
         beat "down" "Pieces 3 and 5 have words of their own, and move down by the same amount."
-          (carry 2 (17 / 100) ++ carry 4 (17 / 100)),
+          (carry 2 ++ carry 4),
         beat "up" "Pieces 1 and 2 move up. Now the five fill the chord again, in a new order."
-          (carry 0 (7 / 50) ++ carry 1 (7 / 50)),
+          (carry 0 ++ carry 1),
         beat "roll" "Join the ends of each chord, the old one and the new one: two circles."
           [ allIn (1 / 5) [set "loops" 1],
             allIn showTime ((largeNames ++ ["numbers", "aside"] ++ (List.range 5).flatMap fun i =>
@@ -452,15 +489,15 @@ def threeMoreChords : Scene Num8 := withPoster (name := "all")
             allIn showTime ((List.range 3).map fun k => fadeIn s!"value{k}") ],
         beat "marks" "Each of these parts is irrational. A point that jumps on and on never meets one \
             of its marks again."
-          ([ allIn showTime (fadeIn "mark0" :: (List.range 3).flatMap fun k =>
+          ([ allIn showTime (set "marks" 1 :: (List.range 3).flatMap fun k =>
               [fadeOut s!"loop{k}", fadeOut s!"seam{k}", fadeIn s!"circle{k}", fadeIn s!"jumper{k}"]) ] ++
-            (List.range 6).map (fun j =>
+            (List.range 6).map (fun (j : Nat) =>
               seq [allIn (7 / 10) ((List.range 3).map fun k =>
                   turnAbout s!"jumper{k}" (at_ (columns.getD k 0) (-5 / 4))
                     (-(three.getD k eighths).turn)),
-                fadeIn s!"mark{j + 1}" |>.during (1 / 10)]) ++
+                allIn (1 / 10) [set "marks" ((j : Rat) + 2)]]) ++
             [ allIn (3 / 10) ((List.range 3).map fun k => fadeOut s!"jumper{k}"),
-              lagged (1 / 2) ((List.range (markCount - 7)).map fun j =>
-                fadeIn s!"mark{j + 7}" |>.during (1 / 5)) ]) ] }
+              seq ((List.range (markGroups.length - 7)).map fun (n : Nat) =>
+                allIn (3 / 10) [set "marks" ((n : Rat) + 8)]) ]) ] }
 
 end TDCSGFigures.Films.OtherChords
