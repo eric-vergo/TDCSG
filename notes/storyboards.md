@@ -694,25 +694,34 @@ words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `in
 
 ### Central film: "One wall per direction"
 
-**Claim.** Almost the same wall works, once the walk's counter is corrected near the top and bottom of the window.
-**Cast.** The window for order 8; the vertical position `x` of the walker; the steps by height: 0, `A = 0.707`, `B = 1`; a cap at the top and its copy one step of height 1 lower, with their mirror images at the bottom; the counter `h` of `A`-steps.
-**Scale.** At `r = 1.70` the cap is about 0.002 deep and 0.1 wide in a window 1.70 across: one pixel deep at page width. An inset that shows its whole width would still show a sliver, so the film draws the caps deeper than they are, as the paper's figure does, and the caption says so.
+**Claim.** Almost the same wall works, once a visit to the small cap at the top of the window is not counted as a climb.
+**The story.** Floor 0 is a wall, and yet the walker climbs from it. The film shows first that the wall seems broken, and then why it is not:
+every visit to the cap ends on the floor where it began. No signs, marks or formula for the corrected counter are on screen; the shelves show it.
+**Cast.** Above, the window for order 8, with the strip and the lines of film 4.5, now lying on their sides. Below, the floors as shelves, with the walker under its place in the window. The cap and its copy one step lower are plum. Bold steps are stairs.
+**Radius.** `r = 1.71`, start `0.854 i`, `T = 0.853`, the example of the chapter's text. A radius of `1.70` does not serve: no stair leaves the strip below `r = A + B ≈ 1.7071`, so there the correction is not needed.
+**Floors.** Floor 0 is the foot of the stairs to the cap, so the counted floors run from 0 to −7.
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | The window, eight steps, colored by height gained. | Now watch only how high each step climbs. |
-| 2 | Two counters: steps of height 0.707, steps of height 1. | Two kinds of climbing, two counters. |
-| 3 | The combs of Chapter 4 return, now horizontal lines. | As before, a stair on a given floor has its midpoint on evenly spaced lines. |
-| 4 | A walker enters the small cap at the top, drawn deeper than it is. A stair there would lie outside the strip and yet is no dead end. | In this small cap the old argument fails: the walk can go in one way and out another. (The cap is drawn deeper than it is.) |
-| 5 | The cap and its lower copy are marked; the step of height 1 joins them. A step of height 0.707 into a marked place changes both counter and mark; the corrected counter `h - mark` does not move. | Mark the cap, and count a visit to it as no climb. |
-| 6 | The remaining stairs all lie in the strip. A floor whose lines miss the strip has no stair. | All other stairs stand in the strip. A floor whose lines miss it is again a wall. |
-| 7 | The picture turns by an eighth and repeats. | Do the same in a second direction. Two directions fix the place. |
-| 8 | From the lower copy of the cap, a dotted step climbs by 0.707 and ends just outside the window: the forbidden step. As `r` grows to the critical radius, the rim comes up to its end (inset). The cap does not vanish. | At the critical radius the step that was forbidden just reaches the rim, and the correction stops working. |
+| 1 `steps` | Eight arrows from one point; dashed levels at 0, ±0.707, ±1. | Eight steps, all of length 1. Watch only how far each one goes up or down. |
+| 2 `floors` | The walker takes a level step, a stair, an upright step and a stair, in the window and on the shelves. | Count only the slanted steps: each is a stair to the next floor. Level and upright steps stay on the floor. |
+| 3 `strip` | The strip with its name; the lines of floor −2, then −1, each with the midpoint of the stair just taken. | As in Chapter 4: the midpoints of stairs lie on evenly spaced lines. On floors −2 and −1 one line falls in the strip. |
+| 4 `wall` | The lines of floor 0; inset at 200 times at the upper edge of the strip; shelf 0 turns green. | In Chapter 4 the walker could go on only by stairs with midpoints in the strip. On floor 0 both lines miss it, by 0.001 or less. So floor 0 should be a wall. |
+| 5 `cap` | The walker climbs to the cap; the midpoint of the stair is on the line outside the strip. On the shelves it is above the wall. | Yet a stair fits there. It leads to a tiny cap at the top of the window. (The cap is drawn deeper than it is.) |
+| 6 `through` | It goes down on the other side. | In Chapter 4 such a stair led to a dead end. Here the walker leaves the cap by another stair, back to floor 0. |
+| 7 `copy` | Up again, straight down to the copy; seven dashed steps fail. | The only other way out of the cap is straight down, to a copy of it. From there every step but the one back up leaves the window. |
+| 8 `count` (still) | On the shelves the way over the wall becomes dashed, "not counted", and the walker goes back along floor 0. | So every visit to the cap ends on the floor where it began. We do not count it as a climb. |
+| 9 `all` | The 64 places, spreading from the cap, above and on their counted floors; the 38 other stairs with their midpoints. | All other stairs have their midpoints (squares) in the strip. So with this count the walk never passes the wall. The dots are all its 64 places. |
+| 10 `heights` | The view goes to the window; 15 horizontal lines through the places. | The next wall down is floor −577. Between two walls there are only finitely many floors, so only finitely many heights: here 15. |
+| 11 `turn` | Everything turns by an eighth, and 15 new horizontal lines appear; the two through one place are bold. | Turn the picture by an eighth, and the same is true again. The two heights together fix a place. |
+| 12 `barely` | Cap and copy in their true width, as thin bars. From the corner of the copy, a dashed stair up; inset at 200 times at its end, outside the rim. | One stair must stay impossible: this one, up from the corner of the copy. It ends just outside the window. (Cap and copy now have their true width.) |
+| 13 `critical` | `r` runs to 1.7114 and the rim comes to the end of the stair. | At the critical radius, about 1.711, the rim reaches the end of this stair. |
+| 14 `climb` | The inset leaves. The walker goes from floor 0 to the cap on floor 1, down to the copy, still on floor 1, and up the second stair to floor 2. | Now a visit to the cap can end two floors higher, past the wall. So we can no longer leave visits uncounted, and the argument fails. |
 
-**Exact.** Step sizes, cap corners, and the finite half [Lean: `finite_GG_eight_of_lt`, `finite_GG_ten_of_lt`, `finite_GG_twelve_of_lt`, `finite_GG_of_cap_barriers`]. Step 8: the dotted step goes from `(X-1, Y)` to `(X-1+A, Y-U)`, with height first, where `(X, Y) = (0.854, 0.061)` is the corner of the cap at the critical radius; its end is at distance exactly half the critical radius, `0.8557`, from the center, an equality of the paper
-(`notes/coordinate-barriers.md`). At `r = 1.70` it is outside the rim by `0.006`; "stops working" is about this argument, not a new claim. **Illustration.** The depth of the caps.
-**Running example.** Candidates in halved coordinates: order 8, `r = 1.70`, start `0.849 i`; order 10, `r = 1.54`, start `0.769 i`; order 12, `r = 1.37`, start `0.682 i`. Their walks have 64, 60 and 28 vertices (a vertex is a position together with the center in use) at 64, 30 and 14 different positions. The film uses order 8. Each starts in a cap. All [numerical]; order 8 needs exact data in `ℚ(√2)`.
-Order 12 is the smallest, but its two climbing heights are `√3/2` and `1/2` and its horizontal unit step counts twice; order 8 is easier to explain.
+**Exact** [data: `TDCSGFigures/Films/OtherWalls/Data.lean`]. The walk and its floors (`walkAt_spec`, `visit_spec`, `floors_spec`), the way out of the copy (`copy_spec`), lines, strip and walls (`stairs_spec`, `walls_spec`: the next wall below is floor −577), the heights (`heights_spec`), and the visit at the critical radius (`critical_spec`): its second stair ends on the rim there, and `0.0007` outside at `r = 1.71`.
+The general statements are those of the chapter [Lean: `finite_GG_eight_of_lt`, `finite_GG_ten_of_lt`, `finite_GG_twelve_of_lt`, `finite_GG_of_cap_barriers`]. "The argument fails" is about this argument; that the orbit is infinite there is Chapter 6.
+**Illustration.** The caps are drawn from the height `0.8` instead of `0.853`; at true size they are slivers. In steps 12 to 14, where the corner matters, they have the true width of the critical radius and are thin bars. The heights of the shelves are a choice. The last radius is less than `10⁻⁸` below the critical one.
+**Other orders.** Order 10, `r = 1.54`, start `0.769 i`, and order 12, `r = 1.37`, start `0.682 i`, have walks with 60 and 28 vertices [numerical]. In order 12 the two climbing heights are `√3/2` and `1/2` and the horizontal unit step counts twice, so order 8 is easier to explain.
 
 **Other figures.** *The three caps* (new, still): orders 8, 10, 12 side by side with corners `(0.854, 0.061)`, `(0.769, 0.059)`, `(0.683, 0.085)`. A comparison at a glance; motion would show nothing.
 
@@ -797,4 +806,4 @@ for `n ≥ 25` [Lean: `criticalRadius_le_norm_two_sub_exp_add`]; the expansion `
 2. **Chapter 2, "Cut, slide, repeat."** The surprise is real: turns by fifths make an irrational turn.
 3. **Chapter 3, "Hold the point, move the disks."** A tangle becomes six dots, with the same ten turns shown both ways.
 
-The weakest is the central film of **Chapter 7**. Marks and a corrected counter are bookkeeping, and the reader must hold the comb, the strip and the cap in mind together. It needs a cold reader early. If it fails, the fallback is a film of steps 1 to 4 and 8 only, with the correction in the text.
+The central film of **Chapter 7** carries the most bookkeeping. It has one idea in each step and shows the corrected counter as a walker that stays on its shelf. If a cold reader still gets lost, the fallback is steps 1 to 7 and 12 to 14, with the correction in the text.

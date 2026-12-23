@@ -18,10 +18,11 @@ set_option verso.blueprint.foldProofBlocks true
 %%%
 tag := "walls-again"
 htmlSplit := .never
--- Film place: chapter 7, central film "One wall per direction" (notes/storyboards.md), steps 1 to 8.
--- Steps 1 and 2 belong to the section watch-the-height, step 3 to two-counters-and-a-wall, steps 4 and 5 to
--- a-corner-beyond-the-wall and count-the-visit-as-no-climb, step 7 to a-second-direction, step 8 to
--- even-at-the-critical-radius. The numbers in the text are those of r = 1.71, start 0.854 i, T = 0.853.
+-- Film place: chapter 7, central film "One wall per direction" (notes/storyboards.md), steps 1 to 14.
+-- Step 1 belongs to the section watch-the-height, steps 2 to 4 to two-counters-and-a-wall, steps 5 and 6 to
+-- a-corner-beyond-the-wall, steps 7 to 9 to count-the-visit-as-no-climb, steps 10 and 11 to
+-- a-second-direction, steps 12 to 14 to even-at-the-critical-radius.
+-- The numbers in the text are those of r = 1.71, start 0.854 i, T = 0.853.
 -- At r = 1.70 no stair leaves the strip, so the correction would not be needed.
 %%%
 
