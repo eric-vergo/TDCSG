@@ -36,11 +36,11 @@ def films : List Film := [
   { name := "word-2", scene := oneWord 2, caption := wordCaption 2 },
   { name := "word-3", scene := oneWord 3, caption := wordCaption 3 },
   { name := "smaller-disks", scene := smallerDisks
-    caption := "The disks at $r = 2.05$, where the lost parts are easy to see. The same turns miss a \
-      part of their piece at every radius from $1.992$ up to the critical one. The lower row is the \
-      chord at $r = 2.13$, turned level and enlarged; the shaded parts are missed by a turn of \
-      their word. The point is drawn on half circles from place to place, which is a choice of the \
-      drawing. This shows that these three words fail, not that the group is finite: the next \
-      chapters prove that." } ]
+    caption := "The pieces are torn at $r = 2.05$, where the lost parts are easy to see. The same turns \
+      miss a part of their piece at every radius from $1.992$ up to the critical one, but not at that \
+      one. The last steps show the chord alone at $r = 2.13$, turned level and enlarged; the shaded \
+      parts are missed by a turn of their word. The point is drawn on half circles from place to \
+      place, which is a choice of the drawing. This shows that these three words fail, not that the \
+      group is finite: the next chapters prove that." } ]
 
 end TDCSGFigures.Films.Chord

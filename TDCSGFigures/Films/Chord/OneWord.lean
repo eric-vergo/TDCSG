@@ -22,9 +22,13 @@ namespace TDCSGFigures.Films.Chord
 open PILean PILean.Exact PILean.Picture PILean.Picture.Vec PILean.Scene
 open TDCSGFigures.Early
 
+/-- The size of the letters of the word. They are larger than other words in the picture, so that the
+exponents can be read on a phone. -/
+def letterSize : Rat := 20
+
 /-- The place of the letter `k` of a word of `n` letters. -/
-def letterSpot (n k : Nat) (y : Rat := -63 / 25) : Pt :=
-  spot (((k : Rat) - ((n : Rat) - 1) / 2) * 3 / 5) y
+def letterSpot (n k : Nat) (y : Rat := -129 / 50) : Pt :=
+  spot (((k : Rat) - ((n : Rat) - 1) / 2) * 19 / 20) y
 
 /-- The end of the piece `i` that lies on the rim before the letter `k`, if there is one. -/
 def rimEnd? (i k : Nat) : Option Pt := do
@@ -59,7 +63,7 @@ def lastCaption : Nat → String
   | 1 => "Five fifths are a full turn, so the piece has its old direction. It has slid along the \
       chord by 0.618 of the chord's length."
   | 2 => "Five fifths are a full turn, so the piece has its old direction. It has slid along the \
-      chord by 0.618 of its length, as far as piece 1."
+      chord by 0.618 of the chord's length, as far as piece 1."
   | _ => "The turns cancel, so the piece has its old direction. It has slid the other way, by 0.382 \
       of the chord's length."
 
@@ -94,9 +98,9 @@ def oneWord (i : Nat) : Scene Num :=
     stage := fans criticalNear ++ twoDisks criticalNear ++ [1, 2, 3].flatMap pieceOnChord ++
       cutMarks ++ pieceCopy i ++
       (List.range n).filterMap (fun k => (rimEnd? i k).map fun p => rimDot p |>.named s!"rim{k}") ++
-      w.zipIdx.map (fun (l, k) => tag (letterSpot n k) (letterTex l) .base) ++
-      [ segment (.pt (vsub (letterSpot n 0 (-137 / 50)) (spot (1 / 6) 0)))
-          (.pt (vadd (letterSpot n 0 (-137 / 50)) (spot (1 / 6) 0))) |>.stroke (ink focusRole)
+      w.zipIdx.map (fun (l, k) => tag (letterSpot n k) (letterTex l) .base |>.textSize letterSize) ++
+      [ segment (.pt (vsub (letterSpot n 0 (-14 / 5)) (spot (1 / 4) 0)))
+          (.pt (vadd (letterSpot n 0 (-14 / 5)) (spot (1 / 4) 0))) |>.stroke (ink focusRole)
           |>.width 3 |>.named "bar" ]
     play :=
       [beat "start" (firstCaption i) [fadeIn s!"copy{i}", showRim i 0]] ++

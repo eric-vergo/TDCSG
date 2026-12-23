@@ -186,10 +186,10 @@ The still is the last step, with the piece landed. Everything is exact [Lean: `a
 | 1 | `fits` | The chord from rim to rim; `r ≈ 2.149`. | At the critical radius the ends of the chord lie exactly on the rims. |
 | 2 | `shrink` | The disks shrink to `r = 2.05`; the number runs. | Make the disks smaller, and both ends stick out. |
 | 3 | `word3` | Word 3 on piece 3: at the first letter the part inside the left disk goes, the end stays. **The still.** | Word 3 begins with the left disk. The end outside the disk stays behind: the piece is torn. |
-| 4 | `word2` | Word 2 on piece 2: torn at the second letter. | Word 2 fails at its second turn. |
-| 5 | `word1` | Word 1 on piece 1: torn at the third letter. | Word 1 fails at its third turn. |
+| 4 | `word2` | Word 2 on piece 2: torn at the second letter. | Word 2 fails at its second turn: the right disk leaves one end of the piece behind. |
+| 5 | `word1` | Word 1 on piece 1: torn at the third letter. | Word 1 fails at its third turn: the right disk leaves one end of the piece behind. |
 | 6 | `gaps` | The disks grow to `r = 2.13`. The chord turns level, and the four lost parts are shaded. | Nearer to the critical radius the lost parts are smaller, but they are there. Here they are shaded. |
-| 7 | `follow` | The point `0` goes from place to place on half circles; a counter counts the returns. | Follow the point 0 from return to return. |
+| 7 | `follow` | The point `0` goes from place to place on half circles; a counter counts the returns. | Follow the point 0. Each arc is one whole word, which returns the point to the chord. |
 | 8 | `miss` | After six returns it stops in a shaded part; an inset shows it there. | After six returns it lands in a lost part, and the next word misses it. |
 
 The film tears the pieces at `r = 2.05`, because just below `R` the lost parts are too small to be seen. The same letters fail at every radius from 1.992 to `R`

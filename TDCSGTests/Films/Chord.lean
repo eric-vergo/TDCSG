@@ -150,6 +150,26 @@ def staysInFrame (c : Closing) : Bool :=
 #guard [tornRadius, returnRadius].all fun r =>
   (List.range 3).map (fun i => failingTests (rat (r * r)) (i + 1)) == tightTests
 #guard [1, 2, 3].map firstMiss == [2, 1, 0]
+-- The captions name the disk that turns there, and say that one end stays behind.
+#guard [1, 2, 3].map (fun i => ((wordPiece i).1[firstMiss i]?).map diskWord) ==
+  [some "right", some "right", some "left"]
+#guard [1, 2, 3].all fun i =>
+  let (lo, hi) := insidePart tornRadius i (firstMiss i)
+  (lo == 0) != (hi == 1)
+-- Altered: at the critical radius no end stays behind.
+#guard [1, 2, 3].all fun i =>
+  (failingTests threePlusPhi i).all (·.1 != firstMiss i)
+
+/-- Whether the word of a piece with the place `k` of the point takes the point to the place `k'`. -/
+def oneWordTakes (k k' : Nat) : Bool :=
+  [1, 2, 3].any fun i =>
+    let t := returnAt k
+    let e := pieceEnds i
+    !QSqrt.lt t e.1 && !QSqrt.lt e.2 t && carried i t == linePoint (returnAt k')
+
+-- An arc is one whole word. Altered: two arcs are not.
+#guard (List.range returnCount).all fun k => oneWordTakes k (k + 1)
+#guard (List.range returnCount).all fun k => !oneWordTakes k (k + 2)
 -- Altered: at the critical radius no letter fails.
 #guard (List.range 3).all fun i => failingTests threePlusPhi (i + 1) == []
 

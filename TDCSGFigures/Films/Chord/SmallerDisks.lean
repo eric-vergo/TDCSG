@@ -194,8 +194,10 @@ def smallerDisks : Scene Num := withPoster (name := "word3")
             piece is torn."
           ([ together ((pieceNames ++ numberNames ++ ["cut0", "cut1"]).map fadeIn ++
               ["chord", "endLeft", "endRight"].map fadeOut) ] ++ tear 3),
-        beat "word2" "Word 2 fails at its second turn." (mend 3 :: tear 2),
-        beat "word1" "Word 1 fails at its third turn." (mend 2 :: tear 1),
+        beat "word2" "Word 2 fails at its second turn: the right disk leaves one end of the \
+            piece behind." (mend 3 :: tear 2),
+        beat "word1" "Word 1 fails at its third turn: the right disk leaves one end of the \
+            piece behind." (mend 2 :: tear 1),
         beat "gaps" "Nearer to the critical radius the lost parts are smaller, but they are there. \
             Here they are shaded."
           [ mend 1, together (resize tornRadius returnRadius) |>.during moveTime,
@@ -203,7 +205,8 @@ def smallerDisks : Scene Num := withPoster (name := "word3")
             allIn 2 ((pieceNames ++ diskNames).map approach ++
               pieceNames.map (slide · (spot 0 levelHeight)) ++ diskNames.map fadeOut),
             together ("gaps" :: ["level1", "level2", "level3"] |>.map fadeIn) ],
-        beat "follow" "Follow the point 0 from return to return."
+        beat "follow" "Follow the point 0. Each arc is one whole word, which returns the point \
+            to the chord."
           ([ together [fadeIn "walker", fadeIn "zero", fadeIn "countWord"], countTo 0 ] ++
             (List.range 3).map hop),
         beat "miss" "After six returns it lands in a lost part, and the next word misses it."

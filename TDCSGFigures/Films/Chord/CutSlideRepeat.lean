@@ -190,10 +190,11 @@ def jumps (lo hi : Nat) : Clip Num :=
 /-- The frame of the film. -/
 def cutFrame : Frame := { height := 47 / 10, aspect := 132 / 94 }
 
-/-- What stands on the stage. -/
+/-- What stands on the stage. A later copy lies below the earlier ones, so that the pieces that have
+landed stay visible. -/
 def cutStage : List (Elem Num) :=
   fans criticalNear ++ twoDisks criticalNear ++
-  wholeChord ++ [1, 2, 3].flatMap pieceOnChord ++ cutMarks ++ [1, 2, 3].flatMap pieceCopy ++
+  wholeChord ++ [1, 2, 3].flatMap pieceOnChord ++ cutMarks ++ [3, 2, 1].flatMap pieceCopy ++
   [ segment (.pt (rowPoint (rat (-1)) lowerRow)) (.pt (rowPoint (rat 1) lowerRow)) |>.faint
       |>.width fineLine |>.named "base" ] ++ riderStage ++
   [ tag (spot 0 (upperRow + 13 / 20)) "before" .center (ink quietRole) |>.named "before",
