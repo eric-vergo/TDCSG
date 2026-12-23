@@ -98,6 +98,11 @@ def staysBetween (walls : List ((Int × Int) × (Int × Int))) : Bool :=
 #guard boxWalk.length == TheBox.highStep + 1
 #guard [0, TheBox.lowStep, TheBox.highStep - 1, TheBox.highStep].map (boxFloors.getD · 0) ==
   [0, -28, 27, 28]
+-- The step back is the only step from the dead end above, and it goes to the floor of the wall.
+#guard TheBox.floors.length == TheBox.highStep + 2 &&
+  TheBox.floors.getD (TheBox.highStep + 1) 0 == 27
+#guard neighboursIn (windowTest 454414489 100000000 1 2) boxHigh ==
+  (boxWalk[TheBox.highStep - 1]?).toList
 -- Altered: one step earlier the walk is not at the wall below.
 #guard boxFloors.getD (TheBox.lowStep - 1) 0 != -28
 
@@ -128,6 +133,20 @@ def isShown (i : Inset) (p : Pt) : Bool :=
   fun (i, (k, m)) => [m, m + 1].all fun m => isShown i (TheBox.graphAt k m)
 #guard (TheBox.theBox.insets.zip [(TheBox.lowStep, 27), (TheBox.highStep, -28)]).all
   fun (i, (k, m)) => !isShown i (TheBox.graphAt k m)
+
+-- The inset at the wall above shows the step back too.
+#guard TheBox.theBox.insets.getLast?.any (isShown · (TheBox.walkAt (TheBox.highStep + 1)))
+
+/-- The walls from floor `-2` to floor `2` at the radius `r`, for each counter. -/
+def innerWalls (r : Rat) : List (List Int) :=
+  (List.range 5).map fun j => wallsAmong (rat (r * r)) TheBox.boxX j (intsFrom (-2) 5)
+
+-- The figure caption names all walls between those that the rows show. Altered: larger disks.
+#guard innerWalls TheBox.smallRadius == [[], [2], [], [], [2]]
+#guard innerWalls boxRadius != [[], [2], [], [], [2]]
+
+-- The three centers shown one by one are different, and each is one of the 18.
+#guard allDistinct TheBox.shown && TheBox.shown.all TheBox.centers.contains
 
 -- The 18 centers of the smaller disks, in the window, with a floor between the walls in every row.
 #guard some (TheBox.centers) ==

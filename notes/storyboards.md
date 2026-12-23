@@ -480,7 +480,7 @@ A small arrow under each row shows the direction of its counter.
 | 4 | Last step, to `(0,3,-5,4,-2)` at the rim. Four spokes fail. | The next step touches the wall. No other step stays in the window: a dead end. |
 | 5 | The walker returns. | The walk has to turn back. |
 | 6 | The whole component grows from `0`, layer by layer, 23 layers. Rows fill with the floors taken; steps and centers are counted. | Now follow every possible walk at once. New centers appear for 23 steps. |
-| 7 | The two last centers are marked, and their other steps leave the window. Steps: 24, centers: 131. | Step 24 finds nothing new. There are 131 centers, and no more. |
+| 7 | The two last centers are marked, and their other steps leave the window. Steps: 24, centers: 131. | The two centers found last are dead ends, so step 24 finds nothing new. There are 131 centers, and no more. |
 | 8 | The nearest wall on each side of each range: `-87` and `2`; `-16` and `128`; `-5` and `139`; `-5` and `139`; `-16` and `128`. Far walls are arrows with numbers. This is the still. | Every counter has stayed between its walls. Most walls are far away: the green numbers are their floors. |
 | 9 | The two stairs at a wall are drawn in green in the window. | Only two of the 144 steps are stairs at a wall. For this point the window simply has no more centers to reach. |
 
@@ -504,16 +504,18 @@ window with its 18 centers stands beside the five rows, as in the central film.
 | 1 | The graph: floor 0, the wall at `-28`, the wall at `27`; the walker on floor 0. | One counter of a walk that starts on floor 0. There is a wall below it and a wall above it. |
 | 2 | The walk goes down for 88 steps. An inset shows the place where it touches. | After 88 steps the walk touches the wall below. There it is in a dead end. |
 | 3 | It goes up to the last step, 265. A second inset. | It has to turn back. Much later it touches the wall above, in a dead end again. |
-| 4 | It takes one step back. | If a walk starts between two walls and its first step does not cross one, it can touch both but pass neither. |
+| 4 | One more step, back to floor 27. The inset stays. | If a walk starts between two walls and its first step does not cross one, it can touch both but pass neither. |
 | 5 | `r = 1.95`: the window with the first center, and one row, with walls at `-7` and `6`. | The same point with smaller disks. The walls of this counter are closer now. |
 | 6 | The four other rows with their walls. | Do this for all five counters. |
 | 7 | A walk of five steps, one in each counter. The five dots are joined by a line, and the label `(1,-1,1,-1,1)` is read off. This is the still. | Each center is one choice in every row. |
-| 8 | All 18 centers in the window, and their 18 lines through the rows. | From this point a walk can reach 18 centers. Each of them is one such line through the rows. |
+| 8 | All 18 centers in the window. Three of them light up one after the other, each with its line through the rows; then all 18 lines. | From this point a walk can reach 18 centers. Each of them is one such line through the rows. |
 | 9 | `10 · 15 · 15 · 15 · 15 = 506 250` choices. | However a walk goes, its counters stay in these rows. There are many choices, but finitely many. |
 
 **How a wall is drawn.** A thick line on its floor `m`, as in Chapter 4, and a pale band up to the floor `m + 1`,
 for the stairs up from `m`. A walk that starts well between two walls stays on the floors from the lower line
 to the upper edge of the upper band; this gives the numbers of choices in step 9.
+**Which walls.** Those of the proof: the nearest at floor `-3` or below and at floor `3` or above. The second and
+the fifth counter have one more wall, at floor `2`; the figure caption says so.
 
 **Text under it.** "The walk starts on floor 0 or 1. We take the lower wall at floor −3 or below and the upper wall at floor 3 or above, so the first step cannot cross either."
 

@@ -216,7 +216,8 @@ def runningOutOfRoom : Scene Num := withPoster (name := "walls")
               ((List.range 5).map fun j => fadeOut s!"dot{j}") ++
               [fadeOut "walker", fadeOut "walked15"]) ::
             (List.range layerCount).map layerIn),
-        beat "none" "Step 24 finds nothing new. There are 131 centers, and no more."
+        beat "none" "The two centers found last are dead ends, so step 24 finds nothing new. There \
+            are 131 centers, and no more."
           [ together (fadeIn "halos" ::
               (List.range 8).map fun i => fadeIn s!"last{i}" |>.during (4 / 5)),
             nextNumber "steps" 24 ],

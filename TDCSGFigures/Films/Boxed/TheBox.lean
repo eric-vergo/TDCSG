@@ -10,8 +10,8 @@ import TDCSGFigures.Films.Boxed.Rows
 The point `z = 0`, whose window center is `x = 1/2`, at two radii below the critical one.
 
 At `r = 2.1317` a walk of 265 steps is drawn as a line: to the right the number of the step, upward
-the floor of the counter `n₂`. It touches the wall `-28` and the wall `27`. Two insets show the two
-places enlarged.
+the floor of the counter `n₂`. It touches the wall `-28` and the wall `27`, and one more step takes it
+back. Two insets show the two places enlarged.
 
 At `r = 1.95` the walls are near. Five rows show the five counters between their walls, and the window
 shows the 18 centers that can be reached.
@@ -34,8 +34,12 @@ namespace TheBox
 def graphAt (k : Nat) (m : Rat) : Pt :=
   spot (-70 / 100 + 115 * k / 10000) (-41 / 100 + 43 * m / 1000)
 
+/-- The floors of the counter `n₂` along the walk, with the step back from the dead end at the wall
+above. -/
+def floors : List Int := boxFloors ++ [boxFloors.getD (boxFloors.length - 2) 0]
+
 /-- The place in the graph of the walk after `k` steps. -/
-def walkAt (k : Nat) : Pt := graphAt k (boxFloors.getD k 0)
+def walkAt (k : Nat) : Pt := graphAt k (floors.getD k 0)
 
 /-- The part of the walk from the step `k` to the step `k'`, as a line. -/
 def leg (k k' : Nat) : Elem Num :=
@@ -45,7 +49,7 @@ def leg (k k' : Nat) : Elem Num :=
 /-- The step at which the walk touches the wall below. -/
 def lowStep : Nat := 88
 
-/-- The last step of the walk, at the wall above. -/
+/-- The step at which the walk touches the wall above. -/
 def highStep : Nat := 265
 
 /-- The line `leg` of the steps from `k` to `k'` is drawn, and the mark goes with it. The mark goes
@@ -77,7 +81,7 @@ def touchView (name : String) (k : Nat) (lo hi : Rat × Rat) : Inset :=
 /-- The names of the objects of the first half of the film. -/
 def graphNames : List String :=
   ["graphRadius", "graphWord", "startLine", "zero", "stepsWord", "lowWall", "lowNumber", "lowWord",
-    "highWall", "highNumber", "highWord", "legDown", "legUp", "legLast", "climber"]
+    "highWall", "highNumber", "highWord", "legDown", "legUp", "legLast", "legBack", "climber"]
 
 /-! ### The five counters -/
 
@@ -125,6 +129,9 @@ def shortWalk : List Label := walkFrom zeroLabel [4, 3, 2, 1, 0]
 /-- The label at the end of `shortWalk`. -/
 def picked : Label := shortWalk.getLast?.getD zeroLabel
 
+/-- Three centers whose lines are shown one after the other. -/
+def shown : List Label := [3, 11, 17].map (centers.getD · zeroLabel)
+
 /-- A label as a formula. -/
 def labelWord (n : Label) : String :=
   "$(" ++ String.intercalate ",\\," (n.toList.map toString) ++ ")$"
@@ -163,6 +170,7 @@ def graphStage : List (Elem Num) :=
       |>.named "highWord",
     leg 0 lowStep |>.named "legDown", leg lowStep (highStep - 1) |>.named "legUp",
     leg (highStep - 1) highStep |>.named "legLast",
+    leg highStep (highStep + 1) |>.named "legBack",
     point (walkAt 0) |>.named "climber" ]
 
 /-- The objects of the second half. -/
@@ -179,8 +187,12 @@ def rowStage : List (Elem Num) :=
     |>.named s!"name{j}") ++
   [ scope ((List.range 5).map (rowArrow (-189 / 100))) |>.named "arrows",
     scope (centers.map fun n => chain n |>.width (6 / 5) |>.stroke (ink quietRole)) |>.named "chains",
-    chain picked |>.stroke (ink focusRole) |>.width (11 / 5) |>.named "chain",
-    scope ((List.range 5).flatMap fun j => [-1, 0, 1].filterMap fun (m : Int) =>
+    chain picked |>.stroke (ink focusRole) |>.width (11 / 5) |>.named "chain" ] ++
+  shown.zipIdx.map (fun (n, i) =>
+    scope [ region (marker (turnedUp boxX n) .circle 19 (ink focusRole)) (ink focusRole) (2 / 5),
+      centerDot boxX 8 n, chain n |>.stroke (ink focusRole) |>.width (11 / 5) ]
+      |>.named s!"shown{i}") ++
+  [ scope ((List.range 5).flatMap fun j => [-1, 0, 1].filterMap fun (m : Int) =>
       if centers.any (·.getD j 0 == m) then some (takenDot (rows.at_ j m)) else none)
       |>.named "taken" ] ++
   (List.range 5).map (fun j => rowDot (rows.at_ j 0) |>.named s!"dot{j}") ++
@@ -219,10 +231,9 @@ def theBox : Scene Num := withPoster (name := "choice")
             fadeIn "highView" |>.during showTime ],
         beat "neither" "If a walk starts between two walls and its first step does not cross one, \
             it can touch both but pass neither."
-          [ fadeOut "highView" |>.during showTime,
-            slide "climber" (vsub (walkAt (highStep - 1)) (walkAt highStep)) |>.during moveTime ],
+          [ allIn moveTime (ride "legBack" highStep (highStep + 1)) ],
         beat "smaller" "The same point with smaller disks. The walls of this counter are closer now."
-          [ allIn showTime (graphNames.map fadeOut),
+          [ allIn showTime (fadeOut "highView" :: graphNames.map fadeOut),
             allIn showTime [fadeIn "window", fadeIn "radius"],
             allIn showTime [fadeIn "row2", fadeIn "name2"],
             allIn showTime [fadeIn "walker", fadeIn "dot2"] ],
@@ -238,7 +249,10 @@ def theBox : Scene Num := withPoster (name := "choice")
           [ allIn showTime (["walker", "chain", "label"].map fadeOut ++
               (List.range 5).flatMap fun i => [fadeOut s!"dot{i}", fadeOut s!"step{i}"]),
             allIn 1 [fadeIn "links", fadeIn "centers", fadeIn "eighteen"],
-            allIn 1 [fadeIn "chains", fadeIn "taken"] ],
+            allIn showTime [fadeIn "shown0", fadeIn "taken"], wait (3 / 5),
+            together [vanish "shown0", appear "shown1"], wait (6 / 5),
+            together [vanish "shown1", appear "shown2"], wait (6 / 5),
+            allIn 1 [fadeOut "shown2", fadeIn "chains"] ],
         beat "finite" "However a walk goes, its counters stay in these rows. There are many choices, \
             but finitely many."
           [ fadeIn "product" |>.during showTime, fadeIn "value" |>.during showTime ] ] }
