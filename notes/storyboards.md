@@ -469,36 +469,56 @@ show the dead end. The storyboard uses the inset; film 4.6 uses `r = 1.8`.
 
 **Claim.** A long walk explores 131 centers, meets a wall after 14 steps, and has nowhere left to go.
 **Cast.** The window at `r = 2.13`, `x = 1/5`; the walker; five counters as five vertical rows with their walls.
+The window is turned so that a step that raises the third counter goes straight up, in the window as in its row.
+A small arrow under each row shows the direction of its counter.
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | Window left, five empty rows right. Walker at `0`. | The same radius, another point. |
-| 2 | The walker takes the 14 steps. Each step moves a marker in exactly one row. `follow` the walker, slow at first, then faster. | Each step moves one counter by one. |
-| 3 | The third counter goes `0, -1, -2, -3, -4`. The wall at `-5` lights up. | The third counter comes to a wall. |
-| 4 | Last step, to `(0,3,-5,4,-2)` at the rim. Four spokes fail. Walker returns. | It touches the wall and has to turn back. |
-| 5 | The whole component grows from `0`, layer by layer, 23 layers. Rows fill with the values taken. | Now follow every possible walk. New centers appear for 23 steps, |
-| 6 | Layer 24 is empty. Counter: 131. | and then there are no more. There are 131 centers. |
-| 7 | Each row shows the range it used: `[-6,1]`, `[-3,6]`, `[-5,4]`, `[-5,4]`, `[-3,6]`, and the nearest wall on each side of it: `-87` and `2`; `-16` and `128`; `-5` and `139`; `-5` and `139`; `-16` and `128`. | Every counter stays within its walls. |
+| 1 | Window left, five rows right, the floors `-6` to `6`. Walker at `0`, a dot on floor 0 of each row. | The same radius, another point. Beside the window stand its five counters, all on floor 0. |
+| 2 | The arrows appear. The first four steps, slowly; each moves the dot of another row. | Each step moves one counter by one floor. The small arrows say which way in the window is up for each counter. |
+| 3 | Nine steps, faster. The third dot is on floor `-4`; the wall at `-5` appears. | Nine steps later the third counter is on floor −4. Below it, floor −5 is a wall. |
+| 4 | Last step, to `(0,3,-5,4,-2)` at the rim. Four spokes fail. | The next step touches the wall. No other step stays in the window: a dead end. |
+| 5 | The walker returns. | The walk has to turn back. |
+| 6 | The whole component grows from `0`, layer by layer, 23 layers. Rows fill with the floors taken; steps and centers are counted. | Now follow every possible walk at once. New centers appear for 23 steps. |
+| 7 | The two last centers are marked, and their other steps leave the window. Steps: 24, centers: 131. | Step 24 finds nothing new. There are 131 centers, and no more. |
+| 8 | The nearest wall on each side of each range: `-87` and `2`; `-16` and `128`; `-5` and `139`; `-5` and `139`; `-16` and `128`. Far walls are arrows with numbers. This is the still. | Every counter has stayed between its walls. Most walls are far away: the green numbers are their floors. |
+| 9 | The two stairs at a wall are drawn in green in the window. | Only two of the 144 steps are stairs at a wall. For this point the window simply has no more centers to reach. |
 
-**Exact** [data: `long_path`, `long_layers`, `long_component`, `long_extent`, `long_goodCrossings`, `long_walls`].
+**No following view.** A step is almost half as long as the window is wide, so a view that shows the walker
+and his next center shows nearly the whole window. The view stays, and the rows stay beside it.
+**Exact** [data: `long_path`, `long_layers`, `long_component`, `long_extent`, `long_goodCrossings`, `rangeWalls_eq`, `floor_two_isWall`].
+**Illustration.** The heights of the floors.
 **Honesty.** For this point only two stairs, mirror images of each other, stand at a wall: floor `-5` of the third and of the fourth counter. The first counter also has a wall close by, floor `2`, just above its range, but no walk gets to that floor. All other walls are far off, for example `-87` for the first counter; the walk
-stops long before them, because the window happens to have no more connected places. Step 7 must not say that the walls caused all of the limits. The walls matter because they give a bound that works for every point at once.
-**Walls in the data and in step 7.** `long_walls` lists the walls outside floors −2 to 2, which the proof can use whichever way the walk starts; for the first counter these are `-87` and `57`. The floor `2` of step 7 is [numerical]: its line is at `-0.55410`, outside the strip's edge `0.55395` by `0.00016`. It needs an exact check beside the film's data.
+stops long before them, because the window happens to have no more connected places. Step 9 says so. The walls matter because they give a bound that works for every point at once.
+**Walls in the data and in step 8.** `long_walls` lists the walls outside floors −2 to 2, which the proof can use whichever way the walk starts; for the first counter these are `-87` and `57`. The floor `2` of step 8 is a wall by `floor_two_isWall`: its line is outside the strip by `0.00016`.
 
 ### Second film: "The box"
 
 **Claim.** Five pairs of walls leave finitely many labels, with the same bound for every point.
+**Cast.** One point, `z = 0`, at two radii. At `r = 2.1317` a walk of 265 steps touches a wall below and a wall above;
+it is drawn as a graph, the floor of the third counter after each step. At `r = 1.95` the walls are near, and the
+window with its 18 centers stands beside the five rows, as in the central film.
 
 | # | On screen | Caption |
 |---|---|---|
-| 1 | One counter as a vertical line; a wall below, a wall above; the walker between. | Take a wall below and a wall above. |
-| 2 | The walker goes to the lower wall, touches, returns; the same above. | A walk that starts well between them, its first step included, can touch each but pass neither. |
-| 3 | Five such lines side by side. | Do this for all five counters. |
-| 4 | One value is picked in each line; the label is read off. | Each center is one choice in every row. There are finitely many choices. |
+| 1 | The graph: floor 0, the wall at `-28`, the wall at `27`; the walker on floor 0. | One counter of a walk that starts on floor 0. There is a wall below it and a wall above it. |
+| 2 | The walk goes down for 88 steps. An inset shows the place where it touches. | After 88 steps the walk touches the wall below. There it is in a dead end. |
+| 3 | It goes up to the last step, 265. A second inset. | It has to turn back. Much later it touches the wall above, in a dead end again. |
+| 4 | It takes one step back. | If a walk starts between two walls and its first step does not cross one, it can touch both but pass neither. |
+| 5 | `r = 1.95`: the window with the first center, and one row, with walls at `-7` and `6`. | The same point with smaller disks. The walls of this counter are closer now. |
+| 6 | The four other rows with their walls. | Do this for all five counters. |
+| 7 | A walk of five steps, one in each counter. The five dots are joined by a line, and the label `(1,-1,1,-1,1)` is read off. This is the still. | Each center is one choice in every row. |
+| 8 | All 18 centers in the window, and their 18 lines through the rows. | From this point a walk can reach 18 centers. Each of them is one such line through the rows. |
+| 9 | `10 · 15 · 15 · 15 · 15 = 506 250` choices. | However a walk goes, its counters stay in these rows. There are many choices, but finitely many. |
+
+**How a wall is drawn.** A thick line on its floor `m`, as in Chapter 4, and a pale band up to the floor `m + 1`,
+for the stairs up from `m`. A walk that starts well between two walls stays on the floors from the lower line
+to the upper edge of the upper band; this gives the numbers of choices in step 9.
 
 **Text under it.** "The walk starts on floor 0 or 1. We take the lower wall at floor −3 or below and the upper wall at floor 3 or above, so the first step cannot cross either."
 
-**Exact** [Lean: `mem_or_exists_adj_of_leaf`, `exists_abs_le_of_centerReach`, `finite_GG_of_lt`]. One counter of `componentOfZero` serves as data.
+**Exact** [Lean: `mem_or_exists_adj_of_leaf`, `exists_abs_le_of_centerReach`, `finite_GG_of_lt`; data: `boxWalk_spec`, `box_walls`, `componentRows_eq`].
+**Illustration.** The heights of the floors, and the mark on its way along the graph, which goes straight.
 
 **Other figures.**
 
