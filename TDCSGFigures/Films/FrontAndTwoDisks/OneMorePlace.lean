@@ -83,8 +83,8 @@ turns with its center, which the writer follows as one turn; a mark of a fixed s
 its way is followed by samples. -/
 def traveler : Elem Num :=
   scope
-    [ region (disk (.pt middle) (num (9 / 64))) (ink focusRole) (3 / 10),
-      disk (.pt middle) (num (5 / 64)) |>.paint (.flat .ink true) |>.stroke .page |>.width 1 ]
+    [ region (disk (.pt middle) (num (13 / 64))) (ink focusRole) (3 / 10),
+      disk (.pt middle) (num (13 / 128)) |>.paint (.flat .ink true) |>.stroke .page |>.width 1 ]
 
 /-- The words with the number of places. -/
 def countWords (n : Nat) : Elem Num :=
