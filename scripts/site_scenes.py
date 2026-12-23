@@ -203,9 +203,12 @@ class SiteScenes(scene_page_browser.Scenes):
         locator.first.evaluate(WHOLE)
         place = locator.first.evaluate(PLACE)
         locator.first.scroll_into_view_if_needed()
-        # The picture of a list is loaded only when it comes into the window.
-        locator.first.evaluate("""async e => { for (let i = 0; i < 100 && e.tagName === 'IMG' &&
-          !(e.complete && e.naturalWidth > 0); i++) await new Promise(r => setTimeout(r, 100)); }""")
+        # The picture of a list is loaded only when it comes into the window. The wait is not one of
+        # the page: Firefox runs no timer in a page whose scripts are off.
+        for _ in range(100):
+            if locator.first.evaluate("e => e.tagName !== 'IMG' || (e.complete && e.naturalWidth > 0)"):
+                break
+            locator.page.wait_for_timeout(100)
         locator.page.wait_for_timeout(200)
         off = self.differs(locator.first.screenshot(), name, theme, place)
         self.c.check(f"{label}: {what}", 0 <= off <= scene_page_browser.STRAY, f"{off} pixels")
