@@ -83,7 +83,8 @@ def openingStage : List (Elem Num) :=
 def rollDerived : List ((String → Rat) → Elem Num) :=
   [ fun v => shown (v "line") (fun _ => [tape (v "b"), tapeStrip (v "b") rollStrip])
       |>.onLayer .background,
-    fun v => shown (v "points") fun _ => tapePoints (v "b") firstPlaceOn,
+    fun v => shown (v "points") fun _ =>
+      [tapePoints (v "b") firstPlaceOn [-2, -1, 0, 1, 2]],
     fun v => showing (v "count") [decimal "floors" "n" (spot (-17 / 50) 0) 0 "" " floors" .ink v] ]
 
 /-- The floors that come together when the tower is lowered: `±14, ±15`, then `±16, …, ±18`, and so
@@ -110,10 +111,10 @@ def rollTower : List (Elem Num) :=
     scope (towerShelves :: nearWalls.map fun m => wallBar reach m |>.named s!"wall{m}")
       |>.named "tower",
     scope (lateFloors.zipIdx.map fun (ms, i) =>
-      scope ((ms.filter farWalls0.contains).map (wallBar farReach · 3)) |>.named s!"late{i}")
+      wallBars farReach (ms.filter farWalls0.contains) |>.named s!"late{i}")
       |>.named "walls0" ] ++
   otherStarts.zipIdx.map (fun (x, i) =>
-    scope ((rollWalls x farReach).map (wallBar farReach · 3)) |>.named s!"walls{i + 1}") ++
+    wallBars farReach (rollWalls x farReach) |>.named s!"walls{i + 1}") ++
   nearWalls.map (fun m => floorTag reach m (ink goodRole) |>.named s!"name{m}") ++
   [ scope [floorTag reach 13, floorTag reach (-13)] |>.named "ends13",
     scope [floorTag farReach 60, floorTag farReach (-60)] |>.named "ends60",

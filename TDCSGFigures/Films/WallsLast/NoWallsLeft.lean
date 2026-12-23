@@ -111,7 +111,7 @@ def lastDerived : List ((String → Rat) → Elem Num) :=
         wallMark (lastPlace m) m (lastAside m))),
     fun v => shown (v "inset") fun _ => [topInset (v "r") (v "k")],
     fun v => shown (v "lines") fun _ =>
-      slidingLines (v "u") :: tapePoints 0 (slideStart + v "u"),
+      [slidingLines (v "u"), tapePoints 0 (slideStart + v "u") (intsFrom (-3) 6)],
     fun v => shown (v "number") fun _ =>
       [decimal "radius" "r" (spot (-37 / 25) (17 / 10)) 3 "$r = " "$" .ink v] ]
 

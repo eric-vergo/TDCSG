@@ -49,6 +49,9 @@ def onRing (p : Rat × Rat) : Bool :=
 -- Altered: the comb of the next floor.
 #guard !(combLine rollX 0 1 0).any fun x => close (rolled 0 (rollPlace 0)).1 (rational x, 0)
 
+-- The points `-2` to `2` of the comb are all that lie on the part of the line that is drawn.
+#guard (intsFrom (-6) 13).filter (fun (k : Int) => Rat.abs (rollPlace 0 + k) ≤ tapeEnd) == [-2, -1, 0, 1, 2]
+
 /-! ### Walls keep coming -/
 
 #guard nearWalls == [-10, -2, 3, 11]
