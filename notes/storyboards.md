@@ -520,22 +520,48 @@ stops long before them, because the window happens to have no more connected pla
 
 **Claim.** For turns by an eighth, a tenth and a twelfth there is again a critical radius with a chord whose pieces are exchanged by an irrational turn.
 
+**Film.** `TDCSGFigures/Films/OtherChords/ThreeMoreChords.lean`, page `three-more-chords`, still: step 9.
+
+**Cast.** Eight short marks on each rim, which turn with the disk, so that one sees which disk moves. Pieces 1 and 2 of every chord move forward, in the green and the ochre of Chapter 2; all others move back, in the purple of its piece 3. Every piece has its number and a short bar at each end.
+
 | # | On screen | Caption |
 |---|---|---|
-| 1 | The chord of order 5, small, with its circle from Chapter 2. | For fifths, a chord cut in pieces turned like a circle. |
-| 2 | Three panels: orders 8, 10, 12, each at its own radius: `1.711`, `1.543`, `1.377`. The chord is drawn in each. | Eighths, tenths and twelfths have such a chord too, each at its own radius. |
-| 3 | One panel is enlarged (order 8). Its words move the pieces of the chord. | For eighths, five words move the pieces. |
-| 4 | The chord is rolled into a circle; the turn is `2 - √2` of it. | Rolled up, this is a turn by 2 − √2 of the circle. |
-| 5 | Order 10: three words, `(φ-1)/√5`. Order 12: four words, `√3/3`. Marks accumulate in all three circles. | All three turns are irrational. No mark repeats. |
+| 1 | The two disks of order 5 with the chord in three pieces, and the chord rolled up beside them. The circle makes its turn. | For fifths, we cut a chord into three pieces, and they moved like a circle that turns. |
+| 2 | Three panels to one scale: orders 8, 10, 12, each with its chord and its radius: `1.711`, `1.543`, `1.377`. | Eighths, tenths and twelfths have such a chord too, each at its own radius. |
+| 3 | The panel of order 8 is enlarged. The five pieces get their numbers. | Take eighths. We cut the chord into five pieces. |
+| 4 | Piece 4 goes through its word `a b a b⁻¹ a⁻¹ b a⁻¹ b⁻¹ b⁻¹ a⁻¹ b a`, one letter at a time, with a bar under the letter. It lands on the chord and is put down beside it, in the column "after". | Twelve turns carry piece 4 back onto the chord, lower down. We put it beside the chord. |
+| 5 | The words of pieces 3 and 5, fast, each written in one line. | Pieces 3 and 5 have words of their own, and move down by the same amount. |
+| 6 | The words of pieces 1 and 2, fast. | Pieces 1 and 2 move up. Now the five fill the chord again, in a new order. |
+| 7 | The disks go. The two chords, before and after, roll up into two circles. | Join the ends of each chord, the old one and the new one: two circles. |
+| 8 | The circle "before" turns by `2 - √2` and is then the same as the circle "after". | The five words together are one turn, by 2 − √2 of the circle. |
+| 9 | The three panels again, each with its rolled-up chord below, in 5, 3 and 4 pieces. Each circle makes its turn: `2 - √2`, `(φ-1)/√5`, `√3/3`. | Tenths take three words and twelfths four. Each time the chord, rolled up, makes one turn. |
+| 10 | A point jumps around each circle, six times slowly; then the marks up to the 48th. | Each of these parts is irrational. A point that jumps on and on never meets one of its marks again. |
 
-**Exact.** Radii [Lean: `criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve`]; the exchange for 8 and 12 [Lean: `Suspension.Partial.eight_rotation`, `twelve_rotation`]; the
-words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `infinite_orbit_zero_ten`].
-**Data.** Table of chord data and words in `paper/critical-radii/critical-radii.tex`. The Lean versions of the words for 8 and 12 are longer (before cancelling); the film uses the short ones, so new exact data is needed.
+**Why it differs from the first plan.** Pieces that land on the chord would cover pieces that have not moved yet, so they are put down in a column beside it. Rolling up both chords, before and after, makes the claim of step 8 visible: one circle, turned, is the other. The marks need the three circles without their pieces, so step 5 of the first plan is two steps.
+
+**Exact.** Radii [Lean: `criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve`]; the exchange for 8 and 12 [Lean: `Suspension.Partial.eight_rotation`, `twelve_rotation`, `eight_irrational`, `twelve_irrational`]; the
+words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `infinite_orbit_zero_ten`]. That no mark repeats in orders 8 and 12 follows from the irrational turn [paper]. The short words, the pieces and the first 60 marks [data: `eight_exchange`, `eight_turn`, `ten_exchange`, `ten_turn`, `twelve_exchange`, `twelve_turn`]. All ends of turns of order 8 are exact. The points of the other orders, the radii and the places on the circles are rounded to less than `2⁻²⁰`. **Illustration.** The way of a chord into a circle in step 7.
+**Data.** Table of chord data and words in `paper/critical-radii/critical-radii.tex`. The Lean versions of the words for 8 and 12 are longer (before cancelling); the film uses the short ones.
 **Credit.** Closed forms for 5 and 10 and conjectural ones for 8 and 12 were found earlier by others. The wording of this credit is Eric's to settle (names and sources are in the paper).
 
 ### Second film: "Smaller and smaller copies" (order 8)
 
-Points `p + 4i(√2-1)^(k+1)` of one orbit approach the critical point `p`; the camera zooms by `√2 + 1` per step, and the picture of these points looks the same each time. [Lean: `mem_orbit_pStar_pow`] Exact at keys; the zoom is exact scaling.
+**Claim.** The points `q_k = p* + 4i(√2-1)^(k+1)` are all places of `p*`, and their picture around `p*` stays the same when it is enlarged by `√2 + 1`. [Lean: `mem_orbit_pStar_eight_pow`]
+
+**Film.** `TDCSGFigures/Films/OtherChords/SmallerCopies.lean`, page `smaller-copies`, still: step 4.
+
+| # | On screen | Caption |
+|---|---|---|
+| 1 | The two disks; the point `p*` goes through `b b a b` and leaves its way behind. It stops straight above `p*`. | Eighths again. Four turns carry the point p* on the rim straight up, to q₀. |
+| 2 | The word of 24 letters of piece 1, fast. | A word of 24 turns carries it to q₁, only 0.414 times as far from p*. |
+| 3 | The next points appear. The view makes room for a tall box that shows the neighborhood of `p*` enlarged `2.4×`, with the rim of the left disk. Open rings mark the heights of the points. | Other words reach q₂, q₃ and so on, each 0.414 times as far as the one before. The box enlarges them. |
+| 4 | The box enlarges by `√2 + 1`; the small frame in the disks shrinks. Every point slides into the next ring. | Enlarge by √2 + 1 more: q₁ is now where q₀ was, and q₂ where q₁ was. |
+| 5 | Three more times, up to `82×`. The rim looks straight. | Enlarge again and again: the picture of these points stays the same. |
+| 6 | Twice more, up to `478×`. | There is no last point. So p* has infinitely many places, and they crowd together at p* itself. |
+
+**Why it differs from the first plan.** A view that enlarges everything loses the disks and makes lines and names larger too. The box keeps them in sight, and lines, points and names keep their size. The rings that stay in place show that the pictures are the same.
+
+**Exact.** The points, the two words [data: `copies_scale`, `copies_marks`, `eight_exchange`], and the enlargement at every time: all heights grow by one factor, on a straight line from `(√2+1)^n` to `(√2+1)^(n+1)`. The radius is rounded to less than `2⁻²³`.
 
 **Existing figures.** `orderEight`, `orderTen`, `orderTwelve`: **become** the three panels of step 2; as stills they remain the posters of the panels.
 
