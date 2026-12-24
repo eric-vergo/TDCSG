@@ -19,6 +19,7 @@ without two such readings within `PASSES` cycles of the page's slowest one fails
 A film (a scene of PILean) is no motion of these checks: it plays once, under its own controls.
 `motion_ids` leaves it out, and `scripts/site_scenes.py` checks every film of the site.
 """
+import http.server
 import math
 import sys
 from pathlib import Path
@@ -136,6 +137,9 @@ def free_running(page, sids, specs, timeout=None):
 # this file before it runs a page's checks.
 motion_browser.free_running = free_running
 motion_browser.motion_ids = motion_ids
+
+# As in `site_scenes.py`: many connections may wait for the server of the pages.
+http.server.ThreadingHTTPServer.request_queue_size = 128
 
 if __name__ == "__main__":
     sys.exit(motion_browser.main(sys.argv[1:]))

@@ -31,6 +31,7 @@ out the figures' own pages, which show the same files as the chapters with the s
 """
 import base64
 import concurrent.futures
+import http.server
 import json
 import math
 import os
@@ -42,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / ".lake/packages/
 
 import scene_page_browser  # noqa: E402
 import site_browser  # noqa: E402
+from playwright.sync_api import TimeoutError  # noqa: E402
 
 SCENE = "data-pilean-scene"
 
@@ -106,6 +108,43 @@ def new_page(browser, **kw):
 
 
 site_browser.new_page = new_page
+
+# Several browsers at a time ask the server of `site_browser.serve` for every picture of a page, each
+# in a connection of its own: so many may wait for it (Python's own limit is 5).
+http.server.ThreadingHTTPServer.request_queue_size = 128
+
+# How often `goto` opens a page, and how many milliseconds each time it waits for the page's requests.
+OPENINGS, QUIET = 3, 30000
+
+
+def goto(page, url):
+    """Opens a page and waits until it has loaded and has no request open, as `site_browser.goto`
+    does. A page with a request that does not end is opened again, which drops the request and is said
+    in the output; after `OPENINGS` times the error stands."""
+    waiting = {}
+    end = lambda r: waiting.pop(r, None)  # noqa: E731
+    events = [("request", lambda r: waiting.update({r: r.url})), ("requestfinished", end),
+              ("requestfailed", end)]
+    for event, handler in events:
+        page.on(event, handler)
+    try:
+        for opening in range(1, OPENINGS + 1):
+            waiting.clear()
+            try:
+                page.goto(url)
+                page.wait_for_load_state("networkidle", timeout=QUIET)
+                return
+            except TimeoutError:
+                print(f"note: {url} has requests that do not end (opening {opening} of {OPENINGS}): "
+                      f"{sorted(waiting.values())[:5]}", flush=True)
+                if opening == OPENINGS:
+                    raise
+    finally:
+        for event, handler in events:
+            page.remove_listener(event, handler)
+
+
+site_browser.goto = goto
 
 # Chromium moves parts of a playing film as finished images and smooths them where they lie at a
 # fraction of a pixel, which can change more pixels of small texts than `STRAY`. So a picture that
