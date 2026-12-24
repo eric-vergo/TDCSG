@@ -63,7 +63,7 @@ The entry point is `BlueprintMain.lean`. The chapter sequence lives in
 
 | Chapter | Module |
 |---|---|
-| Front page: the puzzle, the answer, how to read the book | `TDCSGBlueprint` |
+| Front page: the puzzle, the answer, how to read the site | `TDCSGBlueprint` |
 | 1 Two disks (statement of the main theorem) | `TwoDisks` |
 | 2 The chord that never repeats (infinite from the critical radius on) | `Chord` |
 | 3 Following the centers | `Centers` |
