@@ -96,8 +96,10 @@ NEW_PAGE = site_browser.new_page
 def new_page(browser, **kw):
     """A page as `site_browser.new_page` opens it. The chapter on the verification asks for a record
     that only the published site has, so every page gets an empty one: the chapter then says that there
-    is none, without an error in the console."""
+    is none, without an error in the console. A page has a minute to load: a busy machine that opens
+    several at a time can need more than the limit of the other steps, which stays as it is."""
     ctx, page = NEW_PAGE(browser, **kw)
+    ctx.set_default_navigation_timeout(60000)
     ctx.route("**/verification.json",
               lambda r: r.fulfill(body="{}", content_type="application/json"))
     return ctx, page
