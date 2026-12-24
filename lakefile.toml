@@ -15,13 +15,12 @@ weak.linter.style.longLine = true
 weak.linter.style.header = false
 
 # The blueprint tool chain, from the eric-vergo forks of Verso Blueprint, Verso and SubVerso (all
-# for Lean v4.36.0), at the revisions that Verso Blueprint itself pins. Verso and SubVerso are
-# required here, before Verso Blueprint, so that the workspace uses these revisions: PILean's
-# Verso adapter pins others.
+# for Lean v4.36.0). Verso and SubVerso are required here, before Verso Blueprint, so that the
+# workspace uses these revisions, whatever Verso Blueprint and PILean's Verso adapter pin.
 [[require]]
 name = "subverso"
 git = "https://github.com/eric-vergo/subverso"
-rev = "a8378f20849c32687244f802c72311fc550df371"
+rev = "a977dd60cc07c0c52def483cdffe47614ab640e6"
 
 [[require]]
 name = "verso"
@@ -31,7 +30,7 @@ rev = "9d7378959389dd1c2b5af27c95ba552feba8c36d"
 [[require]]
 name = "VersoBlueprint"
 git = "https://github.com/eric-vergo/verso-blueprint.git"
-rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
+rev = "13fc95c2207588863ba89de32f8e5e13c5cb3c13"
 
 # PILean draws the figures and sets their labels; its Verso adapter puts them in the site. The two
 # packages are one repository at one commit, and this commit is the one the workspace uses,
@@ -40,12 +39,12 @@ rev = "c9dc314cc0db0adf973583c4844c4db2bcd9d6c0"
 [[require]]
 name = "pilean"
 git = "https://github.com/eric-vergo/PILean"
-rev = "f0cfd7e78ef33e41a36d38fef18e3a73b7f1c4a3"
+rev = "ce7b010e00b746fcee68bb8623e7dde001fd7726"
 
 [[require]]
 name = "pilean-verso"
 git = "https://github.com/eric-vergo/PILean"
-rev = "f0cfd7e78ef33e41a36d38fef18e3a73b7f1c4a3"
+rev = "ce7b010e00b746fcee68bb8623e7dde001fd7726"
 subDir = "verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
