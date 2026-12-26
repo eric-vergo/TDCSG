@@ -475,6 +475,7 @@ public import TDCSG.ForMathlib.SmallSubgroup
 public import TDCSG.ForMathlib.WidthProductPlace
 public import TDCSG.ForMathlib.WidthValuation
 public import TDCSG.Group
+public import TDCSG.HalfStep
 public import TDCSG.InfiniteOrder.Certificate
 public import TDCSG.InfiniteOrder.Divisibility
 public import TDCSG.InfiniteOrder.Eight

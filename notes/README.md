@@ -27,6 +27,7 @@ status](results.md) says which claims are proved in Lean, proved on paper, compu
 ## Themes
 
 - [When every two-disk orbit becomes dense](supercritical-radii.md)
+- [Simple generators, their mirror lines and the half step](half-steps.md)
 - [Coordinate barriers for orders 8, 10, and 12](coordinate-barriers.md)
 - [The critical radius as a percolation threshold](percolation.md)
 - [The arithmetic of two-disk systems](arithmetic.md)

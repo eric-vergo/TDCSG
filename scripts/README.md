@@ -38,6 +38,7 @@ the library. The scripts are in no Lake target, so `lake build` does not check t
 | `reviews/` | Independent checks written for the [referee reports](../notes/proofs/README.md) | several |
 | `plates/` | Generators of the plates in [`notes/figures/`](../notes/README.md#plates) | several |
 | `infinite-order/` | Search and checks for elements of infinite order (Python, C++) | [`TDCSG/InfiniteOrder/`](../TDCSG/InfiniteOrder) |
+| `half-step/` | Mirror lines and the half step of a simple generator (C++) | [`TDCSG/HalfStep.lean`](../TDCSG/HalfStep.lean) |
 | `percolation/` | Cluster computations of the [percolation note](../notes/percolation.md) (Python, C++), with their output in `data/` | none |
 
 A script has the name of the module it tests, when there is one: `walls/CutDescent.lean` tests

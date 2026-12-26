@@ -167,6 +167,22 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   `TDCSG.CriticalRadius.RotationCentres.seven_zero`).
   [Lower bound](proofs/seven-frontier.md) · [Upper bound](proofs/critical-rotation-centres.md)
 
+## Simple generators
+
+**Proved in Lean**, in `TDCSG/HalfStep.lean`, namespace `TDCSG.HalfStep`; the [note](half-steps.md)
+explains the statements. The turns may have any angles.
+
+- `step_tilt_step_tilt`: the left turn followed by the reflection in the real axis conjugates a simple
+  generator to its inverse.
+- `reflect_mem_leftImage`, `reflect_mem_rightImage`, `conj_mem_union`: on an orbit symmetric under that
+  map, the points placed by each disk have a mirror line tilted by half a turn, and the picture of both
+  disks is symmetric in the real axis. `tilt_leftCenter_mem`, `tilt_rightCenter_mem` and
+  `tilt_mem_of_real` give such orbits.
+- `half_half`: for equal turns the generator is the square of the half step.
+- `disjoint_images`, `leftImage_eq_mirroredRightImage`: the left image and the mirrored right image
+  are disjoint on an infinite orbit, and equal if an odd number of half steps closes up.
+- `iterate_half_of_odd_code`: a point whose code has an odd period `q` returns after `q` steps.
+
 ## Beyond the critical radius
 
 ### When every orbit becomes dense
@@ -385,6 +401,8 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   (floating-point sampling, `sharp-lower-bound-n8.md` §6), and the exploratory numbers of
   [`experiments.md`](computations/experiments.md) and [`arithmetic.md`](arithmetic.md), of which
   those listed in [`engine.md`](engine.md) have been reproduced exactly.
+- **The two colours of a simple generator** with equal turns, from a point where the circles meet, spread
+  over the same region after up to 3·10⁷ steps ([`half-steps.md`](half-steps.md#6-starting-where-the-circles-meet)).
 
 ## Open problems and conjectures
 
