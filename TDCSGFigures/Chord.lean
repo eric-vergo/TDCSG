@@ -25,12 +25,10 @@ import TDCSGFigures.Data.Moves
   `t_k` to row `k + 1` at `t_{k+1}`, one hop per return, and leaves behind it the point of row `k`
   in the colour of the piece that holds it (the word applied next); after twelve hops the other
   rows are shown at once. Its last key frame is the figure of the first 24 returns
-  (`chordOrbitFinal`), which keeps its linked theorem.
+  (`chordOrbitFinal`).
 
 Every point is exact in `ℤ[ζ₅]` or `ℚ(√5)²`, every recorded incidence is decided exactly in
-`ℚ(√5)`, and every declared move is checked exactly (`wordArrives`, `orbitArrives`). The
-statements are `chordPieces_spec`, `chordOrbit_spec`, `chordOrbit_keys` and, for the three
-loops, `wordLoop_figures`, `wordLoop_keys` and `wordLoop_captions`.
+`ℚ(√5)`, and every declared move is checked exactly (`wordArrives`, `orbitArrives`).
 -/
 
 namespace TDCSGFigures

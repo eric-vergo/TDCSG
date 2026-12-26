@@ -15,9 +15,10 @@ has been on screen. Experts find the complete argument in the folded proof under
 - **[Lean: `name`]**: proved in Lean, under that name. Names without a prefix live in `TDCSG`,
   `TDCSG.Five` or `TDCSG.CriticalRadius`.
 - **[data: `name`]**: a computation about one example, stated in
-  `TDCSGFigures/Data/RunningExamples.lean` (namespace `TDCSGFigures.Examples`) or beside an existing
-  figure. It concerns the exact definitions that the figures draw from. That these agree with the
-  definitions of the proof is not itself a theorem.
+  `TDCSGFigures/Data/RunningExamples.lean` (namespace `TDCSGFigures.Examples`). It concerns
+  definitions that a computer can evaluate; `TDCSGExamples` relates them to those of the proof.
+- **[tested]**: a computation in exact numbers about the data of a film, evaluated in `#guard` lines of
+  its module in `TDCSGFigures/Data/Films/`.
 - **[paper]**: a written proof, not in Lean.
 - **[numerical]**: floating point only.
 - **[known]**: known earlier, with its source.
@@ -89,7 +90,7 @@ step of its own, so that it can be looked at. While the disks grow no place come
 radius are away: a radius that runs makes the page far slower to write. The number above the disks
 counts the places on screen at each moment.
 
-**Exact.** The orbit at each radius and its count [data: `place_counts`, `places_nested`]; the infinite orbit of
+**Exact.** The orbit at each radius and its count [tested]; the infinite orbit of
 `0` at `R` [Lean: `infinite_orbit_zero_five`]; the statement of step 8 [Lean: `finite_GG_five_iff`,
 `infinite_orbit_zero_five`]; the turns.
 **Illustration.** The finitely many places drawn at `R`, those of the first 35 layers of the center graph
@@ -135,7 +136,7 @@ covers at the size of the film: hence the inset. The place after `b b` is only `
 trail of the five `a` runs along that rim; it is drawn under the circle, and marks stand at the places. Step 9 shows
 that a word that brings one point home may move others.
 
-**Exact.** Every position [data: `short_idle`, `short_stepAgrees`, `idleWalk_moves`, `otherWalk_ends`], also during
+**Exact.** Every position [data: `short_idle`, `short_stepAgrees`; the other walks tested], also during
 the turns. **Illustration.** Nothing.
 **Data.** `idleWalk`, `shortWordIdle`, `trace`.
 
@@ -184,8 +185,8 @@ The disk that turns is tinted and shows five spokes, which a turn by a fifth tak
 whole picture grows and turns instead of the camera, so lines and words keep their size. The second copy of the chord is the
 lower row. There are two circles, because the turn can then be checked by eye: the pieces of one stop beside the same pieces of the other.
 
-**Exact.** The three words on their pieces [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`], the shifts [data: `words_exchange`], the
-marks of steps 10 to 13 [data: `marks_turn`], the infinite orbit [Lean: `infinite_orbit_zero`]. The drawn radius is less than `2⁻²⁰` below `R`, and places on the circle are rounded to `2⁻²⁴`. **Illustration.** The bending of the rows; the circles are not to the scale of the chord.
+**Exact.** The three words on their pieces [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`], the shifts [tested], the
+marks of steps 10 to 13 [tested], the infinite orbit [Lean: `infinite_orbit_zero`]. The drawn radius is less than `2⁻²⁰` below `R`, and places on the circle are rounded to `2⁻²⁴`. **Illustration.** The bending of the rows; the circles are not to the scale of the chord.
 **Data.** `chordEnd`, `wordPath`, `pieces`, `images`, `mark`.
 **Credit.** The upper bound `r_c(5) ≤ √(3+φ)` and this kind of argument are known [known: Hearn, Kretschmer, Rokicki, Streeter, Vergo, arXiv 2302.12950]. The exact threshold is the contribution of the finite half.
 
@@ -194,7 +195,7 @@ marks of steps 10 to 13 [data: `marks_turn`], the infinite orbit [Lean: `infinit
 One film for each word (`word-1`, `word-2`, `word-3`), with a step for each letter, for readers who want each turn; on the page they
 stand together, one of them open at a time. The word stands under the disks, with a bar under the letter that is played. The caption says which
 disk turns and which way. Before a letter that only just reaches the piece, a point marks the end on the rim, and the caption says so.
-The still is the last step, with the piece landed. Everything is exact [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`; data: `tests_dichotomy` for the ends on the rims].
+The still is the last step, with the piece landed. Everything is exact [Lean: `applyWord_word₁`, `applyWord_word₂`, `applyWord_word₃`; the ends on the rims tested].
 
 ### Small film: "Why it needs this radius"
 
@@ -212,7 +213,7 @@ The still is the last step, with the piece landed. Everything is exact [Lean: `a
 | 8 | `miss` | After six returns it stops in a shaded part; an inset shows it there. | After six returns it lands in a lost part, and the next word misses it. |
 
 The film tears the pieces at `r = 2.05`, because just below `R` the lost parts are too small to be seen. The same letters fail at every radius from 1.992 to `R`
-[data: `failing_below`, `tests_dichotomy`]. The returns at `r = 2.13` are exact [data: `returns_below`]. The places where a rim cuts a piece are rounded; the half circles
+[tested]. The returns at `r = 2.13` are exact [tested]. The places where a rim cuts a piece are rounded; the half circles
 are a choice of the drawing. The film shows that these words fail, not that the group is finite, and its caption says so.
 
 **Other figures.**
@@ -283,7 +284,7 @@ walks in general [Lean: `framed_of_mem_orbit`, `exists_centerReach_of_mem_orbit`
 | 9 | `closer` | The neighborhood of the start is enlarged by `φ⁵ ≈ 11`, and with it a circle that is as much smaller, until it is as large as the first one was. The dots are where they were, with the counts of the labels number 5 to 10. | Now a circle about eleven times smaller, enlarged with the picture until it is as large. The picture is the same, with larger counts. |
 | 10 | `end` | Enlarged by `φ³` once more, with a third circle; the counts reach 466. | So a small circle has room for counts as large as you like. Nearness alone does not stop them. |
 
-**Exact** [data: `near_labels`, `nearPaths_spec`, `near_distances`; `labelAt_spec` for the labels up to number 18]. That this goes on for every `k` follows from the recurrence `n_{k+2} = n_k - n_{k+1}` in one line [paper].
+**Exact** [data: `near_labels`; the paths, the distances and the labels up to number 18 tested]. That this goes on for every `k` follows from the recurrence `n_{k+2} = n_k - n_{k+1}` in one line [paper].
 The picture is enlarged by one factor `φ` at a time: then each place goes exactly to that of the label before it, and the stems stay. Steps 7 to 10 are added to the first plan: with the places side by side the reader sees the rule, and the enlargement shows why no circle is too small.
 This film hands over to Chapter 4: something other than room must stop the counts.
 
@@ -370,7 +371,7 @@ The still is step 3. The shelves are under the window, as in film 4.5, and not b
 
 **Text after it.** "In the proofs a floor is called a *level* of the counter. To go from floor 0 to floor −5, a walk must use a stair at every floor in between. So one floor without a usable stair would stop it."
 
-**Exact** in the window [data: `shortFloors_spec`]. The places on the shelves are an illustration; the caption of step 2 says "sort", and the caption of the film says that only the floor has a meaning.
+**Exact** in the window [tested]. The places on the shelves are an illustration; the caption of step 2 says "sort", and the caption of the film says that only the floor has a meaning.
 
 ### 4.3 Film: "Where the stairs stand"
 
@@ -501,7 +502,7 @@ The marks of the floors beyond ±13 are short lines, because 121 disks hide the 
 
 **Statement 4.6 (walls recur).** *Let `0 ≤ r < √(3+φ)`. There is a number `K` such that for every point, every counter and every floor `z`, one of the floors `z - K, …, z + K` is a wall.* [Lean: `exists_isGoodLevel`]
 **Plain reason.** "Finitely many marks already come within `η` of every place on the circle. Take that many floors."
-**Exact.** Walls among the drawn floors (`roll_spec`, `start_walls`, and the tests of the film for −13 to 13 and −60 to 60). Places on the circle are drawn within `10⁻⁶`.
+**Exact.** Walls among the drawn floors [tested, for −13 to 13 and −60 to 60 too]. Places on the circle are drawn within `10⁻⁶`.
 **Illustration.** The shapes of the line in step 2; at each of them the lengths along the line are true up to one common factor.
 **The bound 8 of step 7** [paper]. Five floors turn the point by `δ = 5(φ - 1) - 3 ≈ 0.090` and eight floors by `-δ'`, `δ' = 5 - 8(φ - 1) ≈ 0.056`. The arc, `0.154` of the
 circle, is longer than `δ + δ' = 0.146`. So from each of its points one of the two turns stays in the arc: after a wall there is another at most 8 floors higher. The test
@@ -527,7 +528,7 @@ inset inside the circle, which enlarges its top.
 **Changed from the first storyboard, with the reason.** The inset is new: at `r = 2.13` the arc is five points long and lies under the mark of floor −1. Losing the
 last wall and finding the far ones are two steps, so that each rests. Step 7 is new: it shows the one-line reason, which the closed arc alone does not.
 
-**Exact** [data: `rowWalls_eq`, `farWalls`] for steps 1 to 5; that −234 and 143 are the only walls of the lowered tower is a test of the film. Steps 6 and 7 are drawn at a radius less than `10⁻⁹` below the critical one.
+**Exact** [tested] for steps 1 to 5; that −234 and 143 are the only walls of the lowered tower is a test of the film. Steps 6 and 7 are drawn at a radius less than `10⁻⁹` below the critical one.
 Always more walls [Lean: `exists_isGoodLevel`]. No wall at the critical radius [Lean: `TDCSGExamples.not_isGoodLevel`; paper, one line]: with `η = 0` a wall would need every line of its comb to be farther than `L/2` from the
 window's center, but lines spaced `L` apart always leave one within `L/2`. The unrolling is an illustration.
 
@@ -585,11 +586,11 @@ A small arrow under each row shows the direction of its counter.
 
 **No following view.** A step is almost half as long as the window is wide, so a view that shows the walker
 and his next center shows nearly the whole window. The view stays, and the rows stay beside it.
-**Exact** [data: `long_path`, `long_layers`, `long_component`, `long_extent`, `long_goodCrossings`, `rangeWalls_eq`, `floor_two_isWall`].
+**Exact** [data: `long_path`, `long_layers`, `long_component`, `long_extent`, `long_goodCrossings`; the walls in the range tested].
 **Illustration.** The heights of the floors.
 **Honesty.** For this point only two stairs, mirror images of each other, stand at a wall: floor `-5` of the third and of the fourth counter. The first counter also has a wall close by, floor `2`, just above its range, but no walk gets to that floor. All other walls are far off, for example `-87` for the first counter; the walk
 stops long before them, because the window happens to have no more connected places. Step 9 says so. The walls matter because they give a bound that works for every point at once.
-**Walls in the data and in step 8.** `long_walls` lists the walls outside floors −2 to 2, which the proof can use whichever way the walk starts; for the first counter these are `-87` and `57`. The floor `2` of step 8 is a wall by `floor_two_isWall`: its line is outside the strip by `0.00016`.
+**Walls in the data and in step 8.** `long_walls` lists the walls outside floors −2 to 2, which the proof can use whichever way the walk starts; for the first counter these are `-87` and `57`. The floor `2` of step 8 is a wall [tested]: its line is outside the strip by `0.00016`.
 
 ### Second film: "The box"
 
@@ -618,7 +619,7 @@ the fifth counter have one more wall, at floor `2`; the figure caption says so.
 
 **Text under it.** "The walk starts on floor 0 or 1. We take the lower wall at floor −3 or below and the upper wall at floor 3 or above, so the first step cannot cross either."
 
-**Exact** [Lean: `mem_or_exists_adj_of_leaf`, `exists_abs_le_of_centerReach`, `finite_GG_of_lt`; data: `boxWalk_spec`, `box_walls`, `componentRows_eq`].
+**Exact** [Lean: `mem_or_exists_adj_of_leaf`, `exists_abs_le_of_centerReach`, `finite_GG_of_lt`; the walk, the walls and the rows tested].
 **Illustration.** The heights of the floors, and the mark on its way along the graph, which goes straight.
 
 **Other figures.**
@@ -661,7 +662,7 @@ the fifth counter have one more wall, at floor `2`; the figure caption says so.
 **Why it differs from the first plan.** Pieces that land on the chord would cover pieces that have not moved yet, so they are put down in a column beside it. Rolling up both chords, before and after, makes the claim of step 8 visible: one circle, turned, is the other. The marks need the three circles without their pieces, so step 5 of the first plan is two steps. Numbers stay upright, so on a turning circle each would go along an arc of its own, which the writer of the page can follow only by hundreds of drawings. They are therefore away while a circle turns; colors and bars show the pieces.
 
 **Exact.** Radii [Lean: `criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve`]; the exchange for 8 and 12 [Lean: `Suspension.Partial.eight_rotation`, `twelve_rotation`, `eight_irrational`, `twelve_irrational`]; the
-words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `infinite_orbit_zero_ten`]. That no mark repeats in orders 8 and 12 follows from the irrational turn [paper]. The short words, the pieces and the first 60 marks [data: `eight_exchange`, `eight_turn`, `ten_exchange`, `ten_turn`, `twelve_exchange`, `twelve_turn`]. All ends of turns of order 8 are exact. The points of the other orders, the radii and the places on the circles are rounded to less than `2⁻²⁰`. **Illustration.** The way of a chord into a circle in step 7.
+words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `infinite_orbit_zero_ten`]. That no mark repeats in orders 8 and 12 follows from the irrational turn [paper]. The short words, the pieces and the first 60 marks [tested]. All ends of turns of order 8 are exact. The points of the other orders, the radii and the places on the circles are rounded to less than `2⁻²⁰`. **Illustration.** The way of a chord into a circle in step 7.
 **Data.** Table of chord data and words in `paper/critical-radii/critical-radii.tex`. The Lean versions of the words for 8 and 12 are longer (before cancelling); the film uses the short ones.
 **Credit.** Closed forms for 5 and 10 and conjectural ones for 8 and 12 were found earlier by others. The wording of this credit is Eric's to settle (names and sources are in the paper).
 
@@ -682,7 +683,7 @@ words and the infinite orbit for 10 [Lean: `Ten.applyWord_word₁` to `₃`, `in
 
 **Why it differs from the first plan.** A view that enlarges everything loses the disks and makes lines and names larger too. The box keeps them in sight, and lines, points and names keep their size. The rings that stay in place show that the pictures are the same.
 
-**Exact.** The points, the two words [data: `copies_scale`, `copies_marks`, `eight_exchange`], and the enlargement at every time: all heights grow by one factor, on a straight line from `(√2+1)^n` to `(√2+1)^(n+1)`. The radius is rounded to less than `2⁻²³`.
+**Exact.** The points, the two words [tested], and the enlargement at every time: all heights grow by one factor, on a straight line from `(√2+1)^n` to `(√2+1)^(n+1)`. The radius is rounded to less than `2⁻²³`.
 
 **Existing figures.** `orderEight`, `orderTen`, `orderTwelve`: **become** the three panels of step 2; as stills they remain the posters of the panels.
 
@@ -718,7 +719,7 @@ every visit to the cap ends on the floor where it began. No signs, marks or form
 | 13 `critical` | `r` runs to 1.7114 and the rim comes to the end of the stair. | At the critical radius, about 1.711, the rim reaches the end of this stair. |
 | 14 `climb` | The inset leaves. The walker goes from floor 0 to the cap on floor 1, down to the copy, still on floor 1, and up the second stair to floor 2. | Now a visit to the cap can end two floors higher, past the wall. So we can no longer leave visits uncounted, and the argument fails. |
 
-**Exact** [data: `TDCSGFigures/Films/OtherWalls/Data.lean`]. The walk and its floors (`walkAt_spec`, `visit_spec`, `floors_spec`), the way out of the copy (`copy_spec`), lines, strip and walls (`stairs_spec`, `walls_spec`: the next wall below is floor −577), the heights (`heights_spec`), and the visit at the critical radius (`critical_spec`): its second stair ends on the rim there, and `0.0007` outside at `r = 1.71`.
+**Exact** [tested in `TDCSGFigures/Films/OtherWalls/Data.lean`]. The walk and its floors, the way out of the copy, lines, strip and walls (the next wall below is floor −577), the heights, and the visit at the critical radius: its second stair ends on the rim there, and `0.0007` outside at `r = 1.71`.
 The general statements are those of the chapter [Lean: `finite_GG_eight_of_lt`, `finite_GG_ten_of_lt`, `finite_GG_twelve_of_lt`, `finite_GG_of_cap_barriers`]. "The argument fails" is about this argument; that the orbit is infinite there is Chapter 6.
 **Illustration.** The caps are drawn from the height `0.8` instead of `0.853`; at true size they are slivers. In steps 12 to 14, where the corner matters, they have the true width of the critical radius and are thin bars. The heights of the shelves are a choice. The last radius is less than `10⁻⁸` below the critical one.
 **Other orders.** Order 10, `r = 1.54`, start `0.769 i`, and order 12, `r = 1.37`, start `0.682 i`, have walks with 60 and 28 vertices [numerical]. In order 12 the two climbing heights are `√3/2` and `1/2` and the horizontal unit step counts twice, so order 8 is easier to explain.
@@ -795,7 +796,7 @@ statements at once cannot be read; they are rings without words, each lower than
 is new: it answers the question of the chapter.
 
 **Exact.** The dependency tree from Lean; the statement `FiveDisk.finite_iff`; axioms `propext`, `Quot.sound`, `Classical.choice`. **Illustration.** Which words go with which symbols, the places of the rings, the lines to Mathlib. Step 8: the check is that of the Lean kernel; the order of the filling follows the uses, not the clock.
-**Text.** What the independent comparison checks, what it does not check, and that the *pictures* are checked separately: the data of a figure is exact, the drawing between keys is not.
+**Text.** What the independent comparison checks, what it does not check, and that the *pictures* are illustrations: no theorem says what they show.
 
 ---
 
@@ -805,7 +806,7 @@ is new: it answers the question of the chapter.
 |---|---|
 | `extensionJump` | **stays a small film**, redone in the common look: a point crosses the rim, its image jumps. The jump is the content. |
 | `disjointDisks` | **redone** as a small film: two disks that do not meet turn independently. A pair of points, one in each disk, has 25 positions, shown as a 5 by 5 table; the 24 turns `aaaa b aaaa b aaaa b aaaa b aaaa` fill it one cell at a time. |
-| Lean guide, figures and their theorems | text and tables, no films. |
+| Lean guide | text and tables, no films. |
 
 ---
 

@@ -9,8 +9,7 @@ import TDCSGFigures.Films.WallsFirst.Star
 
 The six centers of the short walk with the value of the counter `n₂` beside each, and below the
 window two shelves, the floors `0` and `-1`, empty at first. A copy of each center goes to the
-shelf that its counter names, and the steps go along. One step joins the two shelves
-(`shortFloors_spec`).
+shelf that its counter names, and the steps go along. One step joins the two shelves.
 
 The centers and the steps in the window are exact. The places on the shelves are an illustration
 (`shelfPlace`), and so are the curves that the steps become there.

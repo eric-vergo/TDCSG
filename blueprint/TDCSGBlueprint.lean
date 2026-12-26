@@ -19,7 +19,6 @@ import TDCSGBlueprint.Known
 import TDCSGBlueprint.Verification
 import TDCSGBlueprint.CompoundSymmetry
 import TDCSGBlueprint.ReadingLean
-import TDCSGFigureTheorems
 
 open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
 
@@ -64,7 +63,7 @@ $`\sqrt{3+\varphi}\approx2.149`, and there the group is already infinite. Proved
 in which a computer checks every step of a proof: `TDCSG.CriticalRadius.finite_GG_five_iff`,
 `TDCSG.CriticalRadius.criticalRadius_five`.
 
-:::figure TDCSGFigures.radiusLineInfinite (label := "radius-line-infinite") (inline := true) (links := TDCSGFigures.radiusLineInfinite_full) (alt := "A line of radii with R marked between 2 and 3. Above it, the finite half ends in an open ring at R; below it, the thick infinite half starts with a filled dot at R.")
+:::figure TDCSGFigures.radiusLineInfinite (label := "radius-line-infinite") (inline := true) (alt := "A line of radii with R marked between 2 and 3. Above it, the finite half ends in an open ring at R; below it, the thick infinite half starts with a filled dot at R.")
 With $`R=\sqrt{3+\varphi}`, the group $`GG_5(r)` is finite for $`r<R` (above; the open ring leaves
 $`R` out) and infinite for $`r\ge R` (below, thick; the filled dot includes $`R`).
 :::
@@ -124,9 +123,8 @@ statement, _Proof_ opens its complete proof and _Lean_ the formal version. Claim
 checked by computer), _numerical_ (computed, not proved) or _known_ (with a source).
 {ref "verification"}[Chapter 9] says what the computer has checked.
 
-At the end stand {ref "compound-symmetry"}[Compound symmetry in general],
-{ref "reading-lean"}[A short guide to the Lean] and
-{ref "figure-theorems"}[Figures and their theorems].
+At the end stand {ref "compound-symmetry"}[Compound symmetry in general] and
+{ref "reading-lean"}[A short guide to the Lean].
 
 *Side remark.* The counts in {figref "one-more-place"}[] were computed in exact arithmetic. Proved in Lean:
 $`0` has infinitely many places at the critical radius, and larger disks keep every place
@@ -143,7 +141,6 @@ $`0` has infinitely many places at the critical radius, and larger disks keep ev
 {include 0 TDCSGBlueprint.Verification}
 {include 0 TDCSGBlueprint.CompoundSymmetry}
 {include 0 TDCSGBlueprint.ReadingLean}
-{include 0 TDCSGFigureTheorems}
 
 {blueprint_graph}
 

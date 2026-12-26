@@ -35,8 +35,8 @@ def movedFigures : List (String × String) :=
     ("TDCSGFigures.Confinement.componentOfZero", "TDCSGFigures.FilmFigures.theBox"),
     ("TDCSGFigures.coordinateBox", "TDCSGFigures.FilmFigures.theBox")]
 
-/-- Chapter pages of earlier versions of the site and the chapters that hold their statements:
-`(old folder, new folder)`. -/
+/-- Chapter pages of earlier versions of the site and the pages that hold their subjects:
+`(old folder, new folder)`. A folder stands before those inside it. -/
 def movedChapters : List (String × String) :=
   [("Two-disks-and-the-critical-radius", "Two-disks"),
     ("Part-I", "The-chord-that-never-repeats"),
@@ -52,13 +52,19 @@ def movedChapters : List (String × String) :=
       "Infinite-orbits-for-eighths___-tenths-and-twelfths"),
     ("Other-orders/What-a-certificate-adds", "Walls-again"),
     ("Verification/Software-and-typeface-credits", "Verification"),
-    ("Figures-and-their-theorems/Theorems-disks", "Figures-and-their-theorems/Theorems-front"),
-    ("Figures-and-their-theorems/Theorems-part-one", "Figures-and-their-theorems/Theorems-front"),
-    ("Figures-and-their-theorems/Theorems-part-two",
-      "Figures-and-their-theorems/Theorems-confinement"),
-    ("Figures-and-their-theorems/Theorems-main",
-      "Figures-and-their-theorems/Theorems-confinement"),
-    ("Figures-and-their-theorems/Theorems-lens", "Figures-and-their-theorems/Theorems-levels")]
+    ("Figures-and-their-theorems", "Figures"),
+    ("Figures-and-their-theorems/Theorems-front", "Figures"),
+    ("Figures-and-their-theorems/Theorems-chord", "Figures"),
+    ("Figures-and-their-theorems/Theorems-lift", "Figures"),
+    ("Figures-and-their-theorems/Theorems-levels", "Figures"),
+    ("Figures-and-their-theorems/Theorems-confinement", "Figures"),
+    ("Figures-and-their-theorems/Theorems-other-orders", "Figures"),
+    ("Figures-and-their-theorems/Theorems-compound", "Figures"),
+    ("Figures-and-their-theorems/Theorems-disks", "Figures"),
+    ("Figures-and-their-theorems/Theorems-part-one", "Figures"),
+    ("Figures-and-their-theorems/Theorems-part-two", "Figures"),
+    ("Figures-and-their-theorems/Theorems-main", "Figures"),
+    ("Figures-and-their-theorems/Theorems-lens", "Figures")]
 
 /-- A page at `<old>/` that sends the reader to `<new>/`, both relative to one folder: a refresh
 without script and a link, so that addresses of earlier versions of the site keep working. `what`
@@ -67,8 +73,8 @@ def movedPage (what old new : String) : String :=
   let up := String.join ((old.splitOn "/").map fun _ => "../")
   s!"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>{old}</title>" ++
     s!"<meta http-equiv=\"refresh\" content=\"0; url={up}{new}/\">" ++
-    s!"<link rel=\"canonical\" href=\"{up}{new}/\"></head><body><p>This {what} is now " ++
-    s!"<a href=\"{up}{new}/\">{new}</a>.</p></body></html>\n"
+    s!"<link rel=\"canonical\" href=\"{up}{new}/\"></head><body><p>This {what} is now at " ++
+    s!"<a href=\"{up}{new}/\">{new}/</a>.</p></body></html>\n"
 
 /-- The selector with which Verso Blueprint's stylesheet asks, for many of its rules, whether a page
 has the side-by-side layout: whether anything in the page is this `meta` element. -/

@@ -60,7 +60,7 @@ given once. Round numbers with `≈` or say how they are rounded.
 ## Captions
 
 What the picture shows and what each mark means, in the order a reader looks: at most six lines. Mathematics only, nothing
-about browsers, key frames or engines; that belongs on the page of the figures' theorems. Say so when something is drawn
+about browsers, key frames or engines. Say so when something is drawn
 at rounded places or out of scale. The `alt` text describes the picture for someone who cannot see it.
 
 ## Marking claims
@@ -69,7 +69,7 @@ at rounded places or out of scale. The `alt` text describes the picture for some
 |---|---|
 | proved in Lean | a numbered statement with `lean := …`; in running text the Lean name in code type |
 | proved on paper | `_(Proved on paper.)_` after the claim, with the proof there or a link to it |
-| computed exactly for one example | "decided exactly", or the theorem that a figure links to |
+| computed exactly for one example | "decided exactly", or "computed exactly" |
 | numerical | `_(Numerical.)_` after the claim |
 | known earlier | `_(Known: who, where.)_`; forum members by forum name with a link to the post, saying what they found and what is proved here |
 

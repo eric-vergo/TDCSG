@@ -5,7 +5,7 @@ Authors: Eric Vergo, Claude
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
-import TDCSGFigureTheorems
+import TDCSGFigures
 import TDCSG.CriticalRadius.Attainment
 import TDCSG.CriticalRadius.Five
 import TDCSG.CriticalRadius.LensBranch

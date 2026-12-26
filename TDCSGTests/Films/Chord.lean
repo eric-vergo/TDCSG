@@ -188,7 +188,7 @@ def cutDistance (r : Rat) (i : Nat) : Num :=
 def inGap (r : Rat) (t : QSqrt5) : Bool :=
   (gaps r).any fun (a, b) => !klt (ofSqrt5 t) a && !klt b (ofSqrt5 t)
 
--- The first six places are in no gap and the seventh is in one, as `returns_below` says.
+-- The first six places are in no gap and the seventh is in one.
 #guard (gaps returnRadius).length == 4
 #guard (List.range (returnCount + 1)).map (fun k => inGap returnRadius (returnAt k)) ==
   [false, false, false, false, false, false, true]

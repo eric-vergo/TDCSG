@@ -24,7 +24,7 @@ which the library proves the group infinite, with the points its proof uses:
 The points are elements of `ℤ[ζₙ]` of the orbit engine (`TDCSGFigures.Early.CycPt`), drawn from
 their exact coordinates; every incidence the figures record is decided exactly in `ℚ(√2)`,
 `ℚ(√5)` or `ℚ(√3)`, and the engine replays the seed words with exact disk tests
-(`orderEight_spec`, `orderTen_spec`, `orderTwelve_spec`).
+(`TDCSGFigures.Data.Early`).
 -/
 
 namespace TDCSGFigures

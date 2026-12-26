@@ -7,13 +7,13 @@ import TDCSGFigures.Films.Chord.Parts
 /-!
 # The film "Why it needs this radius"
 
-The disks shrink to the radius `2.05`, where the failures are large enough to be seen; by
-`failing_below` and `tests_dichotomy` the same letters fail at every radius from `1.992` up to the
-critical one. Each word is played up to its first letter that does not reach the whole piece: letter
-1 of word 3, letter 2 of word 2, letter 3 of word 1. The part outside the disk stays behind.
+The disks shrink to the radius `2.05`, where the failures are large enough to be seen. The same
+letters fail at every radius from `1.992` up to the critical one (`tightTests`). Each word is played
+up to its first letter that does not reach the whole piece: letter 1 of word 3, letter 2 of word 2,
+letter 3 of word 1. The part outside the disk stays behind.
 
 Then, at the radius `2.13`, the level chord is shown with the places whose word misses a letter
-(`gaps`), and the point `0` returns six times until it lands in one of them (`returns_below`).
+(`gaps`), and the point `0` returns six times until it lands in one of them.
 
 The places where a rim cuts a piece are rounded to about `2⁻²⁰`. The half circles on which the point
 goes from place to place are a choice of the drawing.

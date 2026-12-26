@@ -17,8 +17,7 @@ revision of a dependency names the commit `lake-manifest.json` pins, and the cre
 Blueprint's sources at it; `--self-test` checks that rule on known links alone (it also runs before
 every check of a site). Every animation must
 be recorded as checked strictly (`checks` `fail`, `errorsLeft` 0) and with a narrow
-rendition. Every figure has the standing and the theorem of `STANDINGS`; a
-figure not named there is an illustration. A link written as a
+rendition. Every figure has the standing "illustration" and no theorem. A link written as a
 fragment alone (`#…`) must name an element of the page it leads to under the page's `base`, except
 `#bp-motion`, the animations switch that Verso Blueprint's script puts in the menu.
 With `--release` it also checks the hosted verification record, the source links at the verified
@@ -447,19 +446,9 @@ assert pilean_manifest["format"] == "pilean-manifest-9", pilean_manifest["format
 manifest_decls = {entry["decl"] for entry in pilean_manifest["files"]}
 assert manifest_decls, "the PILean manifest lists no figure"
 
-
-# The standing and the theorem of every figure that is not an illustration: PILean accepted the
-# theorem as one that states the figure's whole value.
-STANDINGS = {f"TDCSGFigures.{name}": ("linked", [f"TDCSGFigures.{name}_full"]) for name in [
-    "Levels.levelPhases", "Lift.unitSteps", "criticalChord", "disjointDisks", "extensionJump",
-    "orderEight", "orderTen", "orderTwelve", "radiusLineFinite", "radiusLineInfinite",
-    "radiusThreshold"]}
-
-assert set(STANDINGS) <= manifest_decls, \
-    f"figures named here but not in the site: {sorted(set(STANDINGS) - manifest_decls)}"
+# Every figure is an illustration: no theorem is attached to one.
 for entry in pilean_manifest["files"]:
-    standing = entry.get("standing"), entry.get("theorems", [])
-    assert standing == STANDINGS.get(entry["decl"], ("illustration", [])), entry
+    assert (entry.get("standing"), entry.get("theorems", [])) == ("illustration", []), entry
 
 # Every animation is checked strictly and has one caption per key (that its files are exactly
 # those of a motion is PILean's page check, below), and has its narrow rendition.

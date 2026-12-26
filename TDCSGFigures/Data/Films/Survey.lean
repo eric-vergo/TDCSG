@@ -67,13 +67,11 @@ def ExactRadius.isBetween (x : ExactRadius) (lo hi : Rat) : Bool :=
   | 5 => Films.isBetween (lo * lo) (hi * hi) (⟨x.a / h, x.b / h⟩ : QSqrt5)
   | _ => false
 
-/-- The heights of the four points, to a unit of the sixth place: `2.148961`, `1.711412`,
-`1.543362` and `1.376547`. -/
-theorem exactRadii_heights :
-    (exactRadii.zip [2148961, 1711412, 1543362, 1376547]).all (fun (x, m) =>
-      x.isBetween (((m : Nat) : Rat) / 1000000 - 1 / 1000000) ((m : Rat) / 1000000 + 1 / 1000000)) =
-        true := by
-  decide +kernel
+-- The heights of the four points, to a unit of the sixth place: `2.148961`, `1.711412`,
+-- `1.543362` and `1.376547`.
+#guard (exactRadii.zip [2148961, 1711412, 1543362, 1376547]).all (fun (x, m) =>
+    x.isBetween (((m : Nat) : Rat) / 1000000 - 1 / 1000000) ((m : Rat) / 1000000 + 1 / 1000000)) =
+      true
 
 /-- The bounds for the critical radius of the order 7, the first excluded and the second included,
 with the theorem for each. The interval is shorter than `0.00258`. -/
@@ -82,11 +80,9 @@ def sevenInterval : (Rat × Status) × (Rat × Status) :=
     (1623576155884372 / 1000000000000000,
       .proved `TDCSG.CriticalRadius.RotationCentres.seven_upper))
 
-/-- The bounds in the captions: the upper bound is at most `1.62358`. -/
-theorem sevenInterval_bounds :
-    sevenInterval.1.1 = 1621 / 1000 ∧ sevenInterval.2.1 < 162358 / 100000 ∧
-      sevenInterval.2.1 - sevenInterval.1.1 < 258 / 100000 := by
-  decide +kernel
+-- The bounds in the captions: the upper bound is at most `1.62358`.
+#guard sevenInterval.1.1 = 1621 / 1000 ∧ sevenInterval.2.1 < 162358 / 100000 ∧
+    sevenInterval.2.1 - sevenInterval.1.1 < 258 / 100000
 
 /-- *Illustration.* Numerical values of the critical radii for the orders from `9` on whose value is
 not known exactly, in millionths, from the table of arXiv:2302.12950. No theorem stands behind them.
@@ -128,15 +124,13 @@ def ExactRadius.isAbove (x y : ExactRadius) : Bool :=
   | 5 => QSqrt.lt (⟨y.a, y.b⟩ : QSqrt5) ⟨x.a / h, x.b / h⟩
   | _ => false
 
-/-- The four entries of `curveSq` are `|2 - ζ|²` for the root `ζ` of unity of the order, and the
-four exact points lie strictly above the curve. -/
-theorem exact_above_curve :
-    (Zeta5.ofInt 2 - zeta 1).normSq = ⟨6, -1⟩ ∧
-      distSq (d := 2) (⟨2, 0⟩, ⟨0, 0⟩) (⟨0, 1 / 2⟩, ⟨0, 1 / 2⟩) = ⟨5, -2⟩ ∧
-      (Zeta5.ofInt 2 + zeta 3).normSq = ⟨4, -1⟩ ∧
-      distSq (d := 3) (⟨2, 0⟩, ⟨0, 0⟩) (⟨0, 1 / 2⟩, ⟨1 / 2, 0⟩) = ⟨5, -2⟩ ∧
-      (exactRadii.zip curveSq).all (fun (x, y) => x.order == y.order && x.isAbove y) = true := by
-  decide +kernel
+-- The four entries of `curveSq` are `|2 - ζ|²` for the root `ζ` of unity of the order, and the
+-- four exact points lie strictly above the curve.
+#guard (Zeta5.ofInt 2 - zeta 1).normSq = ⟨6, -1⟩ ∧
+    distSq (d := 2) (⟨2, 0⟩, ⟨0, 0⟩) (⟨0, 1 / 2⟩, ⟨0, 1 / 2⟩) = ⟨5, -2⟩ ∧
+    (Zeta5.ofInt 2 + zeta 3).normSq = ⟨4, -1⟩ ∧
+    distSq (d := 3) (⟨2, 0⟩, ⟨0, 0⟩) (⟨0, 1 / 2⟩, ⟨1 / 2, 0⟩) = ⟨5, -2⟩ ∧
+    (exactRadii.zip curveSq).all (fun (x, y) => x.order == y.order && x.isAbove y) = true
 
 /-- For the orders 7, 9 and 11: an integer polynomial, by its coefficients from the constant one on,
 whose greatest root is `c = cos(2π/n)`, and rational bounds for `c`. The polynomials are
@@ -150,17 +144,15 @@ def curveSqBounds : List (Nat × List Int × Rat × Rat) :=
 /-- The value of the polynomial with the given coefficients. -/
 def evalPoly (p : List Int) (c : Rat) : Rat := p.foldr (fun (a : Int) s => a + c * s) 0
 
-/-- Between the bounds the polynomial changes its sign, so a root lies there. With it `g(n)²` is
-known to less than a millionth: `g(7)`, `g(9)` and `g(11)` are `1.583048`, `1.391338` and
-`1.278666`, to a unit of the last place. -/
-theorem curveSqBounds_spec :
-    curveSqBounds.all (fun (_, p, lo, hi) =>
-        decide (evalPoly p lo < 0) && decide (0 < evalPoly p hi)) = true ∧
-      (curveSqBounds.zip [1583048, 1391338, 1278666]).all (fun ((_, _, lo, hi), m) =>
-        let g : Rat := ((m : Nat) : Rat) / 1000000
-        decide ((g - 1 / 1000000) * (g - 1 / 1000000) < 5 - 4 * hi) &&
-          decide (5 - 4 * lo < (g + 1 / 1000000) * (g + 1 / 1000000))) = true := by
-  decide +kernel
+-- Between the bounds the polynomial changes its sign, so a root lies there. With it `g(n)²` is
+-- known to less than a millionth: `g(7)`, `g(9)` and `g(11)` are `1.583048`, `1.391338` and
+-- `1.278666`, to a unit of the last place.
+#guard curveSqBounds.all (fun (_, p, lo, hi) =>
+      decide (evalPoly p lo < 0) && decide (0 < evalPoly p hi)) = true ∧
+    (curveSqBounds.zip [1583048, 1391338, 1278666]).all (fun ((_, _, lo, hi), m) =>
+      let g : Rat := ((m : Nat) : Rat) / 1000000
+      decide ((g - 1 / 1000000) * (g - 1 / 1000000) < 5 - 4 * hi) &&
+        decide (5 - 4 * lo < (g + 1 / 1000000) * (g + 1 / 1000000))) = true
 
 /-- What is known about the critical radius for large orders, for step 5 of the film, with
 `θ = 2π/n` and `q = e^{-iθ}`: it is at least `g(n) = |2 - q|`, at most `g(n) + 272 |1 - q|⁴` for
@@ -232,24 +224,20 @@ the chord exactly when `a + d = 0` and `b + c = 0`, and between the ends `±E` w
 def onChord (p : Zeta5) : Bool :=
   p.coeff 0 + p.coeff 3 == 0 && p.coeff 1 + p.coeff 2 == 0 && normLe 1 12500 (-2500) p
 
-/-- **A word played again and again.** For 116 rounds of `a b⁻¹` at the critical radius the rim of
-no disk cuts the segment: it travels as one piece. It lies on the chord after the rounds of
-`returnRounds` and no others. -/
-theorem rounds_onChord :
-    (rounds 116 segment).map (fun (p, q) => (onChord p, onChord q)) =
-      (List.range 117).map (fun k =>
-        let on := k == 0 || (returnRounds.map (·.1)).contains k
-        (on, on)) := by
-  decide +kernel
+-- **A word played again and again.** For 116 rounds of `a b⁻¹` at the critical radius the rim of
+-- no disk cuts the segment: it travels as one piece. It lies on the chord after the rounds of
+-- `returnRounds` and no others.
+#guard (rounds 116 segment).map (fun (p, q) => (onChord p, onChord q)) =
+    (List.range 117).map (fun k =>
+      let on := k == 0 || (returnRounds.map (·.1)).contains k
+      (on, on))
 
-/-- In the rounds of `returnRounds` the segment has moved along the chord by the listed shift, and
-these shifts are all different. -/
-theorem rounds_shifts :
-    returnRounds.all (fun (k, m, n) =>
-      let v := (Zeta5.ofInt (50 * m) + Zeta5.ofInt (50 * n) * (Zeta5.ofInt 1 + phiInv)) * chordEnd
-      (rounds 116 segment)[k]? == some (segment.1 + v, segment.2 + v)) = true ∧
-      allDistinct (returnRounds.map (·.2)) = true := by
-  decide +kernel
+-- In the rounds of `returnRounds` the segment has moved along the chord by the listed shift, and
+-- these shifts are all different.
+#guard returnRounds.all (fun (k, m, n) =>
+    let v := (Zeta5.ofInt (50 * m) + Zeta5.ofInt (50 * n) * (Zeta5.ofInt 1 + phiInv)) * chordEnd
+    (rounds 116 segment)[k]? == some (segment.1 + v, segment.2 + v)) = true ∧
+    allDistinct (returnRounds.map (·.2)) = true
 
 /-! ### Percolation -/
 
@@ -283,23 +271,19 @@ def clusterBelow (r : Rat) : List (List Zeta5) :=
 def clusterCritical : List (List Zeta5) :=
   clusterLayers (normLe 1 7 1) 24 [] [clusterStart]
 
-/-- **Below the critical radius the cluster ends**: with 9, 19 and 103 points at `r = 1.95`, `2.05`
-and `2.1`, after fewer than 64 layers. -/
-theorem cluster_below :
-    [39 / 20, 41 / 20, 21 / 10].map (fun r : Rat =>
-        ((clusterBelow r).map List.length, pointCount (clusterBelow r).flatten)) =
-      [([1, 2, 2, 2, 2], some 9), ([1, 2, 2, 2, 4, 2, 2, 4], some 19),
-        ([1, 2, 2, 2, 4, 2, 2, 4, 2, 2, 4, 4, 4, 8, 10, 8, 12, 10, 6, 8, 6], some 103)] := by
-  decide +kernel
+-- **Below the critical radius the cluster ends**: with 9, 19 and 103 points at `r = 1.95`, `2.05`
+-- and `2.1`, after fewer than 64 layers.
+#guard [39 / 20, 41 / 20, 21 / 10].map (fun r : Rat =>
+      ((clusterBelow r).map List.length, pointCount (clusterBelow r).flatten)) =
+    [([1, 2, 2, 2, 2], some 9), ([1, 2, 2, 2, 4, 2, 2, 4], some 19),
+      ([1, 2, 2, 2, 4, 2, 2, 4, 2, 2, 4, 4, 4, 8, 10, 8, 12, 10, 6, 8, 6], some 103)]
 
-/-- **From the critical radius on it does not end**: at `r = √(3 + φ)` each of the first 24 layers
-has new points, 147 together. The cluster is infinite, as the orbit of the point `0` is
-(`TDCSG.CriticalRadius.infinite_orbit_zero_five`). -/
-theorem cluster_critical :
-    clusterCritical.map List.length = [1, 2, 2, 2, 4, 2, 2, 4, 4, 4, 8, 7, 5, 8, 10, 8, 16, 12, 8,
-        12, 8, 4, 6, 8] ∧
-      pointCount clusterCritical.flatten = some 147 := by
-  decide +kernel
+-- **From the critical radius on it does not end**: at `r = √(3 + φ)` each of the first 24 layers
+-- has new points, 147 together. The cluster is infinite, as the orbit of the point `0` is
+-- (`TDCSG.CriticalRadius.infinite_orbit_zero_five`).
+#guard clusterCritical.map List.length = [1, 2, 2, 2, 4, 2, 2, 4, 4, 4, 8, 7, 5, 8, 10, 8, 16, 12,
+      8, 12, 8, 4, 6, 8] ∧
+    pointCount clusterCritical.flatten = some 147
 
 /-! ### The two stills -/
 
@@ -309,25 +293,21 @@ have infinite orbits, and from `2√(4 - √5)` on all points of the disks have
 is `2`. -/
 def secondThresholdSq : QSqrt5 × QSqrt5 := (threePlusPhi, ⟨16, -4⟩)
 
-/-- The two radii are `2.149` and `2.656`, to a unit of the third place; the second square is
-`4 (4 - √5)`. -/
-theorem secondThreshold_spec :
-    secondThresholdSq.2 = rat 4 * ⟨4, -1⟩ ∧
-      isBetween (2148 / 1000 * (2148 / 1000)) (2149 / 1000 * (2149 / 1000)) secondThresholdSq.1 =
-        true ∧
-      isBetween (2656 / 1000 * (2656 / 1000)) (2657 / 1000 * (2657 / 1000)) secondThresholdSq.2 =
-        true := by
-  decide +kernel
+-- The two radii are `2.149` and `2.656`, to a unit of the third place; the second square is
+-- `4 (4 - √5)`.
+#guard secondThresholdSq.2 = rat 4 * ⟨4, -1⟩ ∧
+    isBetween (2148 / 1000 * (2148 / 1000)) (2149 / 1000 * (2149 / 1000)) secondThresholdSq.1 =
+      true ∧
+    isBetween (2656 / 1000 * (2656 / 1000)) (2657 / 1000 * (2657 / 1000)) secondThresholdSq.2 =
+      true
 
 /-- The squared critical radius when one disk makes half turns and the other fifths of a turn: twice
 the radius of two disks with fifths
 (`TDCSG.Tensor.CrossingPower.CutSynthesis.Capacity.first_halfTurn`). -/
 def halfTurnRadiusSq : QSqrt5 := rat 4 * threePlusPhi
 
-/-- That radius is between `4.297` and `4.298`. -/
-theorem halfTurnRadius_bounds :
-    isBetween (4297 / 1000 * (4297 / 1000)) (4298 / 1000 * (4298 / 1000)) halfTurnRadiusSq =
-      true := by
-  decide +kernel
+-- That radius is between `4.297` and `4.298`.
+#guard isBetween (4297 / 1000 * (4297 / 1000)) (4298 / 1000 * (4298 / 1000)) halfTurnRadiusSq =
+    true
 
 end TDCSGFigures.Films.Survey

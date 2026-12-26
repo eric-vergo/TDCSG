@@ -13,7 +13,7 @@ import TDCSGFigures.Data.Moves
 * `exchangedIntervals`: an animation of the interval exchange of one return: copies of the three
   pieces of `[-1, 1)` slide one by one, each by the exact move of its word, from the row before
   the return to the row after. Its last key frame is the figure of the two rows
-  (`exchangedIntervalsFinal`), which keeps its linked theorem; every slide is checked exactly
+  (`exchangedIntervalsFinal`); every slide is checked exactly
   (`intervalArrives`).
 * `coordinateBox`: the coordinate ranges of the component of `0` at `r = 1.95`, `x = 1/2`.
 * `radiusThreshold`: both halves of the classification of the radius.

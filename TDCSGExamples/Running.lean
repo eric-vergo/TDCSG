@@ -11,7 +11,7 @@ The two running examples of the finite half (`TDCSGFigures.Data.RunningExamples`
 `r = 213/100` below the critical radius `√(3 + φ)`, stated for `TDCSG.Five.centerGraph`,
 `TDCSG.Five.IsGoodLevel` and `TDCSG.applyWord`: the short walk at the window centre `x = 93/100` and
 the long walk at `x = 1/5`. The third component, at `r = 107/50` and `x = 7/100`, follows them. Each
-statement is the statement of the figures' data carried over by `TDCSGExamples.Bridge`.
+statement is the statement of the computed data carried over by `TDCSGExamples.Bridge`.
 
 ## Main statements
 

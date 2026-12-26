@@ -42,15 +42,13 @@ def productCells : List (Nat × Nat) :=
     | .b => (i, (j + 1) % 5)
     | .bInv => (i, (j + 4) % 5)) (0, 0)
 
-/-- **The word fills the table**: it has 24 letters, the 25 cells are all different, and in each of
-them the pair of points stands where that many turns bring it. The 25 pairs of points are
-different. -/
-theorem product_spec :
-    productWord.length = 24 ∧ productCells.length = 25 ∧ allDistinct productCells = true ∧
-      (productCells.zip productPath).all (fun ((i, j), x, y) =>
-        x == leftCentre + (leftSample - leftCentre) * zeta (4 * i % 5) &&
-          y == rightCentre + (rightSample - rightCentre) * zeta (4 * j % 5)) = true ∧
-      allDistinct productPath = true := by
-  decide +kernel
+-- **The word fills the table**: it has 24 letters, the 25 cells are all different, and in each of
+-- them the pair of points stands where that many turns bring it. The 25 pairs of points are
+-- different.
+#guard productWord.length = 24 ∧ productCells.length = 25 ∧ allDistinct productCells = true ∧
+    (productCells.zip productPath).all (fun ((i, j), x, y) =>
+      x == leftCentre + (leftSample - leftCentre) * zeta (4 * i % 5) &&
+        y == rightCentre + (rightSample - rightCentre) * zeta (4 * j % 5)) = true ∧
+    allDistinct productPath = true
 
 end TDCSGFigures.Films.Appendix

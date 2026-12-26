@@ -11,11 +11,11 @@ import TDCSGFigures.Style
 
 * `unitSteps`: the window `|w - x| ≤ r/2` at `x = 1/2`, `r = 1.95`, the five unit steps from the
   current left centre `0` to the projections `ζʲ = P(eⱼ)` of the labels `eⱼ`, and which of them end
-  in the window (`1`, `ζ`, `ζ⁴`), decided exactly in `ℚ(√5)` (`unitSteps_spec`).
+  in the window (`1`, `ζ`, `ζ⁴`), decided exactly in `ℚ(√5)`.
 * The frame pair (`TDCSGFigures.Lift.framePair`, in `TDCSGFigures.FramePairMotion`) follows the
   word `word`, `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b`, applied to the point `0` at `r = pairRadius = 2.12`,
   in two frames at once; this module holds its data: the word, its radius, the states
-  `statesFor pairRadiusSq word` and the pin `wordSummary_word` (the letters `3` and `8` do not
+  `statesFor pairRadiusSq word` and a test of its summary (the letters `3` and `8` do not
   act, and the orbit returns to its start).
 -/
 
@@ -142,13 +142,11 @@ def states : List State := statesFor pairRadiusSq word
 `1 - 2 P(n) = ζʲ (y + 1)`, checked exactly in `ℤ[ζ₅]` (`State.framedFrom`). -/
 def State.framed (s : State) : Bool := s.framedFrom origin
 
-/-- The word of the frame pair at `r = 2.12` from `z = 0`: the letters `3` and `8` do not act,
-every step has the geometry of `State.stepHolds`, the orbit returns to its start, and it reaches
-`|(y + 1)/2|² = |P - x|² = 4 - 3√5/4` (about `1.52²`), the squared distance of each idle letter's
-centre from `x`. -/
-theorem wordSummary_word :
-    wordSummary pairRadiusSq word = ⟨[3, 8], true, true, ⟨4, -3 / 4⟩, ⟨4, -3 / 4⟩⟩ := by
-  decide +kernel
+-- The word of the frame pair at `r = 2.12` from `z = 0`: the letters `3` and `8` do not act,
+-- every step has the geometry of `State.stepHolds`, the orbit returns to its start, and it reaches
+-- `|(y + 1)/2|² = |P - x|² = 4 - 3√5/4` (about `1.52²`), the squared distance of each idle letter's
+-- centre from `x`.
+#guard wordSummary pairRadiusSq word = ⟨[3, 8], true, true, ⟨4, -3 / 4⟩, ⟨4, -3 / 4⟩⟩
 
 /-- The halved image `(y + 1)/2` of a point. -/
 def halved (y : Zeta5) : ZetaFrac := ⟨y + Zeta5.ofInt 1, 2⟩

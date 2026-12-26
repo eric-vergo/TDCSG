@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude Opus 5.5
 -/
 import TDCSGCompute.SelfTest
+import TDCSGTests.FigureData
 import TDCSGTests.FilmData
 import TDCSGTests.Films
 import TDCSGTests.FrameWords
@@ -14,13 +15,12 @@ import TDCSGTests.PinnedRevision
 /-!
 # The test driver
 
-`lake test` builds this executable, and with it the pins of `TDCSGTests.FilmData`,
-`TDCSGTests.Films`, `TDCSGTests.FrameWords`, `TDCSGTests.FramePair` and `TDCSGTests.Motions` (checked
-by the kernel, and the `#guard` lines by evaluation, when the modules are built) and the tests of
-`TDCSGTests.PinnedRevision`, and runs the motion export checks and the orbit engine tests
-(`TDCSGCompute.runSelfTests`). It checks each animation with PILean's engine
-(`TDCSGTests.Motions.engineErrors`) and requires at least `TDCSGTests.Motions.labelGap` pixels
-between labels (`TDCSGTests.Motions.labelGapErrors`).
+`lake test` builds this executable, and with it the tests of `TDCSGTests.FigureData`,
+`TDCSGTests.FilmData`, `TDCSGTests.Films`, `TDCSGTests.FrameWords`, `TDCSGTests.FramePair`,
+`TDCSGTests.Motions` and `TDCSGTests.PinnedRevision` (`#guard` lines, evaluated when the modules are
+built), and runs the motion export checks and the orbit engine tests (`TDCSGCompute.runSelfTests`).
+It checks each animation with PILean's engine (`TDCSGTests.Motions.engineErrors`) and requires at
+least `TDCSGTests.Motions.labelGap` pixels between labels (`TDCSGTests.Motions.labelGapErrors`).
 -/
 
 /-- Run the exporter and orbit tests. Require every animation to pass the engine and spacing

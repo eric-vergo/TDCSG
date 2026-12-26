@@ -8,8 +8,8 @@ import TDCSGFigures.Films.WallsFirst.Star
 # The film "A dead end"
 
 The walk of the short example goes from the center `0` to `e₀` in the middle and on to `e₀ - e₂`,
-just inside the rim of the window. The four other steps from there leave the window
-(`deadEnd_distances`), so the walk has to come back.
+just inside the rim of the window. The four other steps from there leave the window, so the walk has
+to come back.
 
 The gap between the center `e₀ - e₂` and the rim is `0.0076`, less than a point of the page. A round
 inset shows it. All places and moves are exact.

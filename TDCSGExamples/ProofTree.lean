@@ -20,7 +20,7 @@ import TDCSG.Suspension.Partial
 import TDCSG.Tensor.CapacitySynthesisMixed
 
 /-!
-# The proof tree of the film is that of the proof
+# A check of the proof tree that a film draws
 
 The film of the chapter on checking the proof draws a tree of statements,
 `TDCSGFigures.Films.Proof.nodes` and `edges`, in a library that does not import the proof. The build

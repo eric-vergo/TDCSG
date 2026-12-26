@@ -75,7 +75,6 @@ The entry point is `BlueprintMain.lean`. The chapter sequence lives in
 | 9 Checking the proof | `Verification` |
 | Appendix: Compound symmetry | `CompoundSymmetry` |
 | Appendix: Reading the Lean | `ReadingLean` |
-| Figures and their theorems | `TDCSGFigureTheorems`, at the repository root |
 
 Prose links to files of this repository use the role
 `{repoFile "notes/engine.md"}[engine guide]` of Verso Blueprint. It links to
@@ -129,11 +128,11 @@ the pages use with `PILeanVerso.withFigures` into `-verso-data/pilean-figures` w
 fingerprints and the source record of each file, and fails the build when a figure with
 `checks := .fail` has a layout problem (at its full and its narrow width, in both themes).
 The generator runs interpreted, so it imports the table of the figures from the compiled module
-`TDCSGBlueprint.Figures`. Without a registered table it has no code and no statements for the
-figures' pages, and the build fails.
+`TDCSGBlueprint.Figures`. Without a registered table it has no code for the figures' pages, and the
+build fails.
 
 A chapter shows a figure with `:::figure` (inline, so that the picture follows the page's theme and
-its elements link to Lean), with a label, a text alternative, the theorem it proves and the caption
+its elements link to Lean), with a label, a text alternative and the caption
 as the body; the site shows no slider or stepper (`:::figure_explorer`), so PILean's adapter adds
 neither the explorer's script nor its stylesheet, and `scripts/check-motion.py` checks that no page
 has an explorer or refers to either file and that the site ships neither. An animation (a PILean
@@ -147,30 +146,20 @@ refers to a figure by its label, `{figref "level-phases"}[]`, which renders its 
 
 Each figure has the width of the reading column , with its text below it, aligned to
 the left. First come its number and caption, then a source line: the declaration,
-its file and line linked to the repository at the build's commit, the fingerprint, and the
-theorem that states what it draws. Links to Lean declarations, in the source line and on the
+its file and line linked to the repository at the build's commit, and the fingerprint. Links to Lean declarations, in the source line and on the
 elements of an inline picture, lead into the site (`leanLinks := .site`): to the declaration's
-row in the Lean panel of the Blueprint entry that names it, or, for the theorems of the figures,
-to the inline Lean block that defines it. The build warns about a declaration with no such place.
-The page Figures lists every figure. Of the 34 figures, 11 have the standing "linked", two of them
-animations; the other 23, the films, are illustrations.
-
-The theorems of the figures are stated and proved in Lean blocks of the page "Figures and their
-theorems", `TDCSGFigureTheorems.lean`, one section per chapter that has figures. `<name>_spec` writes out
-the figure's items and proves the facts its caption uses. `<name>_full` states the whole value of
-the figure, the values of the definitions it is built from (`figure_pins%`) and the statement of
-`<name>_spec`; it is the theorem attached to the figure with `figure_links`, since PILean calls a
-figure linked only when the theorem determines all of it. The page lives at the repository root, in
-a library of its own, because PILean derives a theorem's source link from its module name. The
-theorems are not Blueprint statements, so they add no node to the dependency graph and are not part
-of the kernel replay; `lake build TDCSGBlueprint` checks them.
+row in the Lean panel of the Blueprint entry that names it. The build warns about a declaration with no such place.
+The page Figures lists every figure: 34, of which 23 are films and two are animations. Every figure
+is an illustration, PILean's word for a figure without an attached theorem. The
+numbers that captions mention are tested by evaluation, in `#guard` lines beside the data and in
+`TDCSGTests`.
 
 `scripts/check-pages.py` reads the manifest, requires a visible numbered caption, an accessible
 name and gapless numbering, allows no other image in the pages, follows the Lean links and every
 link to a place in the same page, requires every animation to be recorded as checked strictly
-(`checks` `fail`, no error left) and with its narrow rendition, requires the standing and the
-theorem of every figure (`STANDINGS` in the script; a figure not named there is an illustration),
-and calls PILean's site checks (`tools/site/` of the `pilean` package): `pilean-verify`, every inline
+(`checks` `fail`, no error left) and with its narrow rendition, requires that every figure is recorded as an
+illustration without a theorem, and calls PILean's site checks (`tools/site/` of the `pilean`
+package): `pilean-verify`, every inline
 picture, moving ones included, against its file (`inline_check.py`), nothing active in a figure
 or an animation (`markup_check.py`), each figure's page against the manifest, with an animation's
 words, its table of steps, its stills, its files and the source it shows (`page_check.py`); and a
@@ -247,16 +236,13 @@ strictly. The animations share one timing, `TDCSGFigures.motionPacing` in `TDCSG
 
 Both keep the name, label and number of the figure they stand for: the last key frame is that figure
 (`<name>Final`) and the poster, the still that the figure page, the reduced-motion view and print show
-first. The theorem `<name>_full` is linked: it contains `<name>_spec`, which states that the last key
-frame is the figure and what the figure draws. The other key frames, the moves and the captions are
-stated in a plain theorem `<name>_keys`.
-Each actor that moves is drawn at the exact anchors that its arrival check reads, and the theorems
-state those anchors.
+first. Each actor that moves is drawn at the exact anchors that its arrival check reads.
 The exact arrival check works modulo a full turn, so the sense and the size of every declared turn
-are pinned separately: each turn by a letter uses the letter's own fraction `Letter.turns`, whose
-factor and size `turnsAreFifths` states (`TDCSGFigures/Data/Turns.lean`), and each statement writes
-out the fractions its animation declares (`declaredTurns`). `TDCSGTests.Motions` proves that the
-exact arrival checks refuse a wrong centre, fraction, vector or position.
+are tested separately: each turn by a letter uses the letter's own fraction `Letter.turns`, whose
+factor and size `turnsAreFifths` checks (`TDCSGFigures/Data/Turns.lean`), and the tests write out the
+fractions that the two animations declare (`declaredTurns`). `TDCSGTests.Motions` requires the exact
+arrival checks to accept the declared moves and to refuse a wrong centre, fraction, vector or
+position.
 
 The moving pictures are SMIL in the page. The only script for them is PILean's player
 (`pilean-player.js`), as it is in the `pilean` package; `scripts/check-motion.py` requires that.
@@ -281,30 +267,21 @@ version (`movedChapters`).
    that have a Blueprint entry.
 3. Mark it `@[figure]`, add it to `previews` in `TDCSGFigures/Preview.lean` and look at the
    previews (below).
-4. Write its specification theorem `<name>_spec` in a Lean block of its page's section of
-   `TDCSGFigureTheorems.lean`, with the item list written out and the exact facts proved by `rfl`
-   and `decide +kernel` (see `TDCSGFigures.criticalChord_spec`), then the theorem `<name>_full`
-   of its whole value (see `TDCSGFigures.criticalChord_full`), followed by
-   `figure_links name name_full`; add the figure to `STANDINGS` in `scripts/check-pages.py`.
-5. Put it in its chapter with `:::figure TDCSGFigures.name (label := "…") (inline := true)
-   (links := TDCSGFigures.name_full) (alt := "…")`, the caption as the body; the chapter imports
-   `TDCSGFigureTheorems`.
+4. Put it in its chapter with `:::figure TDCSGFigures.name (label := "…") (inline := true)
+   (alt := "…")`, the caption as the body; the chapter imports `TDCSGFigures`.
 
 An animation is a `Plane.MotionPanels` (one panel, or several on one clock) whose keys are drawn
 as in step 2 and whose steps declare their moves, exactly (`exactStep`, with `moveTiming` for its
 timing), with `pacing := motionPacing`, `checks := .fail`, `width := figureWidth` and
 `narrowWidth := some narrowWidth`, marked `@[figure illustration]`; its captions, one per key,
 carry no counter ("Step k of N" is added by the page). Draw each actor that moves at the exact
-anchors its arrival check reads (one list for both, as `turningAnchors` does). State in a plain
-theorem on the page of the figures' theorems that the figure is made of its keys and steps
-(`by unfold name; with_reducible rfl`, which fails at once when they differ), what each key draws,
-the anchors, the declared moves, that they arrive exactly (`allArrive … = true`) and each caption as
-a function of its key's data; add it to `previews` and to `siteMotions` in
+anchors its arrival check reads (one list for both, as `turningAnchors` does). Test in
+`TDCSGTests/Motions/Checks.lean` that the declared moves arrive exactly (`allArrive`) and which
+fractions they turn by; add it to `previews` and to `siteMotions` in
 `TDCSGTests/Motions/Registry.lean`. `engineErrors`, run compiled by `lake test`, requires that
 PILean's engine finds no error in it, and
 show it with `:::figure TDCSGFigures.name (label := "…") (alt := "…")`. An animation that replaces
-a figure with a linked theorem keeps its name and label, ends on that figure, at its size (and
-shows it as its poster), and keeps its theorem linked, as above.
+a figure keeps its name and label and ends on that figure, at its size (and shows it as its poster).
 
 Where what a figure draws changes with a parameter (the radius of the orbit of zero,
 `TDCSGFigures.orbitRadius`), the actors whose
@@ -322,7 +299,7 @@ word in `a`, `b`, `a⁻¹`, `b⁻¹`. `stepsHold` checks the geometry of every s
 statements are `TDCSG.Five.framePicture_genA_genB`, `framePicture_symm`, `two_mul_sub_proj_genA`,
 `two_mul_sub_proj_genB`, `halved_genA` and `halved_genB`. `wordReport` lists, letter by letter,
 whether a letter acts and the exact margin of its disk's centre against the window, and how far the
-orbit reaches in both frames; `wordSummary` collects what a pin states. The figure's word is pinned
+orbit reaches in both frames; `wordSummary` collects what a test compares. The figure's word is tested
 in `TDCSGFigures/Lift.lean`, other words in `TDCSGTests/FrameWords.lean`, which `lake test` builds.
 `scripts/FrameWords.lean`, outside every build, searches the words in `a` and `b` at `r = 1.95` for
 words with letters that do not act and for words whose orbit closes:
@@ -339,7 +316,7 @@ moving item (an actor) with its id, its kind of drawing, its stable base title a
 anchor points; the key figures draw the actors from it, and `allArrive` checks against the same
 list that each declared turn of `frameSteps`, in each panel's own coordinates, carries key `k` onto
 key `k + 1` exactly. `TDCSGFigures/FramePairMotion.lean` makes the keys a PILean `MotionPanels`,
-the two panels side by side in one SVG on one clock (stacked at the narrow width). The pins of
+the two panels side by side in one SVG on one clock (stacked at the narrow width). The tests of
 other words are in `TDCSGTests/FramePair.lean`. To look at the frame pair of another word
 (outside the repository; nothing goes into the site):
 
@@ -419,8 +396,7 @@ The preview tool writes `out/NAME[-narrow][-dark].{svg,png}` (light, dark, narro
 dark; for an animation its animated SVG and `NAME[-narrow]-key-K.{svg,png}`) and prints every layout
 problem of the figure at both widths, whatever its checks level; it exits with status 1 when there
 is one. The site build applies the same checks. `figures/lean-toolchain` must name the toolchain of
-the root `lean-toolchain`. The specification theorems are not part of this workspace: they live on
-the page `TDCSGFigureTheorems`, which needs Verso, and `lake build TDCSGBlueprint` checks them.
+the root `lean-toolchain`.
 
 ## Dependencies
 

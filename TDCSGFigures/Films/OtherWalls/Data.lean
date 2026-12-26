@@ -13,21 +13,19 @@ radius `A + B = 1 + √2/2 ≈ 1.7071` no stair has its midpoint outside the str
 lie between this radius and the critical one, `√(10 - 5√2) ≈ 1.7114`.
 
 A vertex has the coefficients of `TDCSGFigures.Data.Films.OtherWalls`, and its position is that of the
-vertex there, moved up by `0.005`. The two walks have the same 64 vertices (`walkAt_spec`). The floor
+vertex there, moved up by `0.005`. The two walks have the same 64 vertices. The floor
 of a vertex is counted so that the foot of the stairs to the cap is on floor `0`.
 
-All theorems are evaluated by the kernel. They concern this one example.
+The `#guard` lines are tests of this one example, evaluated when the file is built:
 
-## Main results
-
-* `walkAt_spec`: the walk, its vertices and edges.
-* `cap_spec`: the threshold serves the proof at this radius.
-* `visit_spec`: a visit to the cap and to its copy, with floors, marks and counted floors.
-* `copy_spec`: from the copy of the cap the only step that stays goes back up.
-* `stairs_spec`: the midpoints of the stairs, on the lines of their floors and in the strip.
-* `walls_spec`: floor `0` is a wall, and the next one below is floor `-577`.
-* `heights_spec`: fifteen heights in each of two directions, which determine the place.
-* `critical_spec`: at the critical radius a visit climbs two floors.
+* the walk, its vertices and edges;
+* the threshold at this radius;
+* a visit to the cap and to its copy, with floors, marks and counted floors;
+* from the copy of the cap the only step that stays goes back up;
+* the midpoints of the stairs, on the lines of their floors and in the strip;
+* floor `0` is a wall, and the next one below is floor `-577`;
+* fifteen heights in each of two directions, which determine the place;
+* at the critical radius a visit climbs two floors.
 -/
 
 namespace TDCSGFigures.Films.OneWall
@@ -90,24 +88,20 @@ def leftFoot : Vertex := start.step 5
 @[inherit_doc leftFoot]
 def rightFoot : Vertex := start.step 7
 
-/-- The walk from the point in the cap, at `r = 1.71`, is that of the data at `r = 1.70`: it contains
-this point, and each of its 64 vertices has the same neighbors, which are in it. It has 80 edges. -/
-theorem walkAt_spec :
-    walk.contains capPoint = true ∧ walk.length = 64 ∧ edges.length = 80 ∧
-      walk.all (fun v => isIn v && neighborsAt v == v.neighbours &&
-        (neighborsAt v).all walk.contains) = true := by
-  decide +kernel
+-- The walk from the point in the cap, at `r = 1.71`, is that of the data at `r = 1.70`: it contains
+-- this point, and each of its 64 vertices has the same neighbors, which are in it. It has 80 edges.
+#guard walk.contains capPoint = true ∧ walk.length = 64 ∧ edges.length = 80 ∧
+    walk.all (fun v => isIn v && neighborsAt v == v.neighbours &&
+      (neighborsAt v).all walk.contains) = true
 
-/-- The threshold serves the proof at `r = 1.71`: it is below the corner `X = 1/2 + √2/4`; the part of
-the window above it is narrower than `Y` on each side; and a slanted step up from the cap, or from its
-copy, leaves the window. The cap is `0.002` deep. -/
-theorem cap_spec :
-    1 / 2 < capFrom ∧ QSqrt.lt (rat2 capFrom) ⟨1 / 2, 1 / 4⟩ = true ∧
-      rimAt - capFrom = 2 / 1000 ∧
-      QSqrt.lt (rat2 (rimAt * rimAt)) (rat2 (capFrom * capFrom) + capHalf * capHalf) = true ∧
-      QSqrt.lt (rat2 rimAt) (rat2 capFrom + slant) = true ∧
-      inWindowOf (rat2 (rimAt * rimAt)) (slant - capHalf, rat2 (capFrom - 1) + slant) = false := by
-  decide +kernel
+-- The threshold serves the proof at `r = 1.71`: it is below the corner `X = 1/2 + √2/4`; the part
+-- of the window above it is narrower than `Y` on each side; and a slanted step up from the cap, or
+-- from its copy, leaves the window. The cap is `0.002` deep.
+#guard 1 / 2 < capFrom ∧ QSqrt.lt (rat2 capFrom) ⟨1 / 2, 1 / 4⟩ = true ∧
+    rimAt - capFrom = 2 / 1000 ∧
+    QSqrt.lt (rat2 (rimAt * rimAt)) (rat2 (capFrom * capFrom) + capHalf * capHalf) = true ∧
+    QSqrt.lt (rat2 rimAt) (rat2 capFrom + slant) = true ∧
+    inWindowOf (rat2 (rimAt * rimAt)) (slant - capHalf, rat2 (capFrom - 1) + slant) = false
 
 /-- The walk that the film shows before the visit: a level step, a stair, an upright step, a stair. -/
 def approach : List Vertex := ((farPath.take 6).drop 1).reverse
@@ -117,28 +111,24 @@ down to the left foot. -/
 def visit : List Vertex :=
   [leftFoot, capPoint, rightFoot, capPoint, copyPoint, capPoint, leftFoot]
 
-/-- The steps of the approach and of the visit are edges of the walk. The approach ends at the left
-foot, on the floors `-2, -2, -1, -1, 0`. In the visit the floors are `0, 1, 0, 1, 1, 1, 0`, and the
-counted floor stays at `0`. -/
-theorem visit_spec :
-    ((approach.zip approach.tail) ++ (visit.zip visit.tail)).all
-        (fun (v, w) => (neighborsAt v).contains w) = true ∧
-      approach.getLast? = some leftFoot ∧ approach.map floorAt = [-2, -2, -1, -1, 0] ∧
-      approach.map markOf = [0, 0, 0, 0, 0] ∧
-      visit.map floorAt = [0, 1, 0, 1, 1, 1, 0] ∧
-      visit.map countedFloor = [0, 0, 0, 0, 0, 0, 0] ∧ (leftFoot == rightFoot) = false := by
-  decide +kernel
+-- The steps of the approach and of the visit are edges of the walk. The approach ends at the left
+-- foot, on the floors `-2, -2, -1, -1, 0`. In the visit the floors are `0, 1, 0, 1, 1, 1, 0`, and
+-- the counted floor stays at `0`.
+#guard ((approach.zip approach.tail) ++ (visit.zip visit.tail)).all
+      (fun (v, w) => (neighborsAt v).contains w) = true ∧
+    approach.getLast? = some leftFoot ∧ approach.map floorAt = [-2, -2, -1, -1, 0] ∧
+    approach.map markOf = [0, 0, 0, 0, 0] ∧
+    visit.map floorAt = [0, 1, 0, 1, 1, 1, 0] ∧
+    visit.map countedFloor = [0, 0, 0, 0, 0, 0, 0] ∧ (leftFoot == rightFoot) = false
 
 /-- The seven steps from the copy of the cap that leave the window. -/
 def copyFails : List Vertex := (List.range 8).map copyPoint.step |>.filter (!isIn ·)
 
-/-- **From the copy the only way is back up.** The marked vertices are the point in the cap and the one
-in the copy. -/
-theorem copy_spec :
-    neighborsAt copyPoint = [capPoint] ∧ copyFails.length = 7 ∧
-      neighborsAt capPoint = [leftFoot, copyPoint, rightFoot] ∧
-      walk.filter (markOf · != 0) = [capPoint, copyPoint] := by
-  decide +kernel
+-- **From the copy the only way is back up.** The marked vertices are the point in the cap and the
+-- one in the copy.
+#guard neighborsAt copyPoint = [capPoint] ∧ copyFails.length = 7 ∧
+    neighborsAt capPoint = [leftFoot, copyPoint, rightFoot] ∧
+    walk.filter (markOf · != 0) = [capPoint, copyPoint]
 
 /-! ### Lines and strip -/
 
@@ -164,17 +154,15 @@ def stairs : List (Vertex × Vertex) := edges.filter fun (v, w) => v.h != w.h
 def plainStairs : List (Vertex × Vertex) :=
   stairs.filter fun (v, w) => markOf v == 0 && markOf w == 0
 
-/-- **All other stairs stand in the strip.** Of the 40 stairs two lead to the cap, with midpoints at the
-height of a line of floor `0`, outside the strip by exactly `0.001`. The other 38 have their midpoints
-in the strip, each on a line of the lower one of its two floors. -/
-theorem stairs_spec :
-    stairs.length = 40 ∧ plainStairs.length = 38 ∧
-      stairs.all (fun (v, w) => (intsFrom (-4) 14).any fun k =>
-        lineAt (min (floorAt v) (floorAt w) : Int) k == (middleOf v w).2) = true ∧
-      plainStairs.all (fun (v, w) => isInStrip (middleOf v w).2) = true ∧
-      [leftFoot, rightFoot].all (fun v => (middleOf v capPoint).2 == lineAt 0 0 &&
-        lineAt 0 0 - stripAt == rat2 (1 / 1000)) = true := by
-  decide +kernel
+-- **All other stairs stand in the strip.** Of the 40 stairs two lead to the cap, with midpoints at
+-- the height of a line of floor `0`, outside the strip by exactly `0.001`. The other 38 have their
+-- midpoints in the strip, each on a line of the lower one of its two floors.
+#guard stairs.length = 40 ∧ plainStairs.length = 38 ∧
+    stairs.all (fun (v, w) => (intsFrom (-4) 14).any fun k =>
+      lineAt (min (floorAt v) (floorAt w) : Int) k == (middleOf v w).2) = true ∧
+    plainStairs.all (fun (v, w) => isInStrip (middleOf v w).2) = true ∧
+    [leftFoot, rightFoot].all (fun v => (middleOf v capPoint).2 == lineAt 0 0 &&
+      lineAt 0 0 - stripAt == rat2 (1 / 1000)) = true
 
 /-- The lines of the floor `m` between the heights `-1` and `1`. -/
 def linesOf (m : Int) : List Q2 :=
@@ -185,20 +173,16 @@ def linesOf (m : Int) : List Q2 :=
 in the strip. -/
 def isWallAt (m : Int) : Bool := (linesOf m).length == 2 && (linesOf m).all (!isInStrip ·)
 
-/-- **Floor `0` is a wall.** Its lines are at `0.50045` and `-0.49955`, both outside the strip, by
-`0.001` and by less. The next wall below is floor `-577`; the floors `-1` and `-2` have one line in
-the strip. -/
-theorem walls_spec :
-    (intsFrom (-580) 582).filter isWallAt = [-577, 0] ∧
-      linesOf 0 = [lineAt 0 (-1), lineAt 0 0] ∧
-      isBetween 0 (1 / 1000) (-stripAt - lineAt 0 (-1)) = true ∧
-      [-1, -2].map (fun m => ((linesOf m).filter isInStrip).length) = [1, 1] := by
-  decide +kernel
+-- **Floor `0` is a wall.** Its lines are at `0.50045` and `-0.49955`, both outside the strip, by
+-- `0.001` and by less. The next wall below is floor `-577`; the floors `-1` and `-2` have one line
+-- in the strip.
+#guard (intsFrom (-580) 582).filter isWallAt = [-577, 0] ∧
+    linesOf 0 = [lineAt 0 (-1), lineAt 0 0] ∧
+    isBetween 0 (1 / 1000) (-stripAt - lineAt 0 (-1)) = true ∧
+    [-1, -2].map (fun m => ((linesOf m).filter isInStrip).length) = [1, 1]
 
-/-- The counted floors of the walk run from `-7` to `0`. -/
-theorem floors_spec :
-    (walk.map countedFloor).min? = some (-7) ∧ (walk.map countedFloor).max? = some 0 := by
-  decide +kernel
+-- The counted floors of the walk run from `-7` to `0`.
+#guard (walk.map countedFloor).min? = some (-7) ∧ (walk.map countedFloor).max? = some 0
 
 /-! ### Two directions -/
 
@@ -215,12 +199,10 @@ def heights : List Q2 := distinct (walk.map heightAt)
 /-- The heights of the walk after the turn. -/
 def turnedHeights : List Q2 := distinct (walk.map turnedAt)
 
-/-- **Two heights fix a place.** The 64 places have 15 different heights, and 15 after a turn by an
-eighth, and no two places have both heights in common. -/
-theorem heights_spec :
-    heights.length = 15 ∧ turnedHeights.length = 15 ∧
-      (distinct (walk.map fun v => (heightAt v, turnedAt v))).length = 64 := by
-  decide +kernel
+-- **Two heights fix a place.** The 64 places have 15 different heights, and 15 after a turn by an
+-- eighth, and no two places have both heights in common.
+#guard heights.length = 15 ∧ turnedHeights.length = 15 ∧
+    (distinct (walk.map fun v => (heightAt v, turnedAt v))).length = 64
 
 /-! ### The critical radius -/
 
@@ -239,17 +221,15 @@ def criticalVisit : List (Q2 × Q2) :=
 /-- The end of the step that stays impossible below the critical radius. -/
 def forbiddenEnd : Q2 × Q2 := criticalVisit.getD 3 (rat2 0, rat2 0)
 
-/-- **At the critical radius a visit climbs two floors.** The four places are in the window at the
-critical radius, joined by a stair up, an upright step down and a second stair up. The last place is on
-the rim, and at `r = 1.71` it is outside, by between `0.0007` and `0.0008`. The radius `lastRim` at
-which the film stops is below half the critical radius by less than `10⁻⁹`. -/
-theorem critical_spec :
-    criticalVisit.all (inWindowOf criticalSquare) = true ∧
-      (criticalVisit.zip criticalVisit.tail).map (fun (p, q) => (q.1 - p.1, q.2 - p.2)) =
-        [(slant, slant), (rat2 0, rat2 (-1)), (-slant, slant)] ∧
-      distSq forbiddenEnd (rat2 0, rat2 0) = criticalSquare ∧
-      isBetween ((rimAt + 7 / 10000) ^ 2) ((rimAt + 8 / 10000) ^ 2) criticalSquare = true ∧
-      isBetween (lastRim ^ 2) ((lastRim + 1 / 10 ^ 9) ^ 2) criticalSquare = true := by
-  decide +kernel
+-- **At the critical radius a visit climbs two floors.** The four places are in the window at the
+-- critical radius, joined by a stair up, an upright step down and a second stair up. The last place
+-- is on the rim, and at `r = 1.71` it is outside, by between `0.0007` and `0.0008`. The radius
+-- `lastRim` at which the film stops is below half the critical radius by less than `10⁻⁹`.
+#guard criticalVisit.all (inWindowOf criticalSquare) = true ∧
+    (criticalVisit.zip criticalVisit.tail).map (fun (p, q) => (q.1 - p.1, q.2 - p.2)) =
+      [(slant, slant), (rat2 0, rat2 (-1)), (-slant, slant)] ∧
+    distSq forbiddenEnd (rat2 0, rat2 0) = criticalSquare ∧
+    isBetween ((rimAt + 7 / 10000) ^ 2) ((rimAt + 8 / 10000) ^ 2) criticalSquare = true ∧
+    isBetween (lastRim ^ 2) ((lastRim + 1 / 10 ^ 9) ^ 2) criticalSquare = true
 
 end TDCSGFigures.Films.OneWall

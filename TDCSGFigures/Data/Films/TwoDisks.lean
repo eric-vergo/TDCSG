@@ -25,15 +25,13 @@ def idleWalk : List (Letter × ZetaFrac × ZetaFrac × Bool) :=
   (shortWordIdle.zip (fs.zip fs.tail)).map fun (l, f, g) =>
     (l, pointOf shortX f, pointOf shortX g, inWindow radiusSq shortX (pivot l f))
 
-/-- Ten of the eleven letters move the point, the fourth one does not, and the trail closes. Where
-the third letter `a` has carried the point, it lies outside the right disk. -/
-theorem idleWalk_moves :
-    idleWalk.map (fun (_, y, z, _) => !y.same z) =
-        [true, true, true, false, true, true, true, true, true, true, true] ∧
-      idleWalk.map (fun (_, y, z, _) => !y.same z) = idleWalk.map (·.2.2.2) ∧
-      ((idleWalk.head?.map (·.2.1)).any fun y =>
-        (idleWalk.getLast?.map (·.2.2.1)).any y.same) = true := by
-  decide +kernel
+-- Ten of the eleven letters move the point, the fourth one does not, and the trail closes. Where
+-- the third letter `a` has carried the point, it lies outside the right disk.
+#guard idleWalk.map (fun (_, y, z, _) => !y.same z) =
+      [true, true, true, false, true, true, true, true, true, true, true] ∧
+    idleWalk.map (fun (_, y, z, _) => !y.same z) = idleWalk.map (·.2.2.2) ∧
+    ((idleWalk.head?.map (·.2.1)).any fun y =>
+      (idleWalk.getLast?.map (·.2.2.1)).any y.same) = true
 
 /-- The points of `0` under `a`, then `b`, at `r = 2.13`. -/
 def pathAB : List Zeta5 := trace radiusSq [.a, .b] origin
@@ -41,20 +39,17 @@ def pathAB : List Zeta5 := trace radiusSq [.a, .b] origin
 /-- The points of `0` under `b`, then `a`, at `r = 2.13`. -/
 def pathBA : List Zeta5 := trace radiusSq [.b, .a] origin
 
-/-- **Order matters**: `a b` carries `0` to `1 + (ζ⁴ - 2) ζ⁴`, `b a` carries it to the opposite
-point, and in both words both letters act. -/
-theorem order_matters :
-    pathAB == [origin, leftCentre + zeta 4, rightCentre + (zeta 4 - Zeta5.ofInt 2) * zeta 4] ∧
-      pathBA == pathAB.map (- ·) ∧ (pathAB.getLast? == pathBA.getLast?) = false ∧
-      (([Letter.a, .b].zip pathAB) ++ ([Letter.b, .a].zip pathBA)).all
-        (fun (l, z) => l.covers radiusSq z) = true := by
-  decide +kernel
+-- **Order matters**: `a b` carries `0` to `1 + (ζ⁴ - 2) ζ⁴`, `b a` carries it to the opposite
+-- point, and in both words both letters act.
+#guard pathAB == [origin, leftCentre + zeta 4, rightCentre + (zeta 4 - Zeta5.ofInt 2) * zeta 4] ∧
+    pathBA == pathAB.map (- ·) ∧ (pathAB.getLast? == pathBA.getLast?) = false ∧
+    (([Letter.a, .b].zip pathAB) ++ ([Letter.b, .a].zip pathBA)).all
+      (fun (l, z) => l.covers radiusSq z) = true
 
 /-- The 25 places of `z = 0.86` at `r = 2.13`, over the denominator `100`. -/
 def shortPlaces : List ZetaFrac := (orbitNumerators shortX shortLabels).map fun y => ⟨y, 100⟩
 
-/-- There are 25 of them. -/
-theorem shortPlaces_length : shortPlaces.length = 25 := by
-  rw [shortPlaces, List.length_map, short_orbit]
+-- There are 25 of them.
+#guard shortPlaces.length = 25
 
 end TDCSGFigures.Films.TwoDisks

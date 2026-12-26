@@ -46,65 +46,41 @@ def places (r : Rat) : List Zeta5 := newPoints .empty ((labels r).flatMap places
 def newPlaces (r r' : Rat) : List Zeta5 :=
   newPoints (keySet ((labels r).flatMap placesOf)) ((labels r').flatMap placesOf)
 
-/-- `placesOf` agrees with the formula in `ℤ[ζ₅]`, for the 18 labels at `r = 1.95`. -/
-theorem placesOf_eq : (labels (39 / 20)).all (fun n =>
-    placesOf n == (List.range 5).map fun j =>
-      Zeta5.ofInt (if weight n == 0 then -1 else 1) +
-        (Zeta5.ofInt 1 - Zeta5.ofInt 2 * proj n) * zeta j) = true := by
-  decide +kernel
+-- `placesOf` agrees with the formula in `ℤ[ζ₅]`, for the 18 labels at `r = 1.95`.
+#guard (labels (39 / 20)).all (fun n =>
+  placesOf n == (List.range 5).map fun j =>
+    Zeta5.ofInt (if weight n == 0 then -1 else 1) +
+      (Zeta5.ofInt 1 - Zeta5.ofInt 2 * proj n) * zeta j) = true
 
-/-- At the four radii the search of the center graph ends. It finds 2, 18, 38 and 206 labels, joined
-by 1, 19, 39 and 229 edges. -/
-theorem components :
-    keys.map (fun (r, _) => (integerLayers (r.num * r.num) (r.den * r.den : Nat) 1 2 64).map
-      fun ls => (ls.flatten.length,
-        (edgesIn (windowTest (r.num * r.num) (r.den * r.den : Nat) 1 2) ls.flatten).length)) =
-      [some (2, 1), some (18, 19), some (38, 39), some (206, 229)] := by
-  decide +kernel
+-- At the four radii the search of the center graph ends. It finds 2, 18, 38 and 206 labels, joined
+-- by 1, 19, 39 and 229 edges.
+#guard keys.map (fun (r, _) => (integerLayers (r.num * r.num) (r.den * r.den : Nat) 1 2 64).map
+    fun ls => (ls.flatten.length,
+      (edgesIn (windowTest (r.num * r.num) (r.den * r.den : Nat) 1 2) ls.flatten).length)) =
+    [some (2, 1), some (18, 19), some (38, 39), some (206, 229)]
 
-/-- The labels are those of the center graph. -/
-theorem labels_eq (r : Rat) (hr : r ∈ keys.map (·.1)) :
-    labels r = ((layers (rat (r * r)) centre).getD []).flatten := by
-  simp only [keys, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at hr
-  rcases hr with rfl | rfl | rfl | rfl
-  · rw [show rat (3 / 2 * (3 / 2)) = rat (((9 : Int) : Rat) / ((4 : Int) : Rat)) by decide +kernel,
-      layers_rat 9 (by decide)]
-    decide +kernel
-  · rw [show rat (39 / 20 * (39 / 20)) = rat (((1521 : Int) : Rat) / ((400 : Int) : Rat)) by
-      decide +kernel, layers_rat 1521 (by decide)]
-    decide +kernel
-  · rw [show rat (41 / 20 * (41 / 20)) = rat (((1681 : Int) : Rat) / ((400 : Int) : Rat)) by
-      decide +kernel, layers_rat 1681 (by decide)]
-    decide +kernel
-  · rw [show rat (21 / 10 * (21 / 10)) = rat (((441 : Int) : Rat) / ((100 : Int) : Rat)) by
-      decide +kernel, layers_rat 441 (by decide)]
-    decide +kernel
+-- The labels are those of the center graph.
+#guard keys.all fun (r, _) => labels r == ((layers (rat (r * r)) centre).getD []).flatten
 
-/-- **The counter of the film**: `0` has 9, 71, 151 and 801 places at the four radii. -/
-theorem place_counts :
-    keys.map (fun (r, _) => pointCount ((labels r).flatMap placesOf)) =
-      keys.map (fun (_, k) => some k) := by
-  decide +kernel
+-- **The counter of the film**: `0` has 9, 71, 151 and 801 places at the four radii.
+#guard keys.map (fun (r, _) => pointCount ((labels r).flatMap placesOf)) =
+    keys.map (fun (_, k) => some k)
 
-/-- Each radius keeps the places of the one before it: 62, 80 and 650 places are new. -/
-theorem places_nested :
-    ((keys.zip keys.tail).map fun ((r, _), (r', _)) => (newPlaces r r').length) =
-      [62, 80, 650] := by
-  decide +kernel
+-- Each radius keeps the places of the one before it: 62, 80 and 650 places are new.
+#guard ((keys.zip keys.tail).map fun ((r, _), (r', _)) => (newPlaces r r').length) =
+    [62, 80, 650]
 
 /-- The word `a a a a a b b b b b`: the turns of step 2 at `r = 3/2`. -/
 def openingWord : List Letter := [.a, .a, .a, .a, .a, .b, .b, .b, .b, .b]
 
-/-- At `r = 3/2` the point `0` lies in both disks, but its four other places on the left circle
-about `-1` lie outside the right disk, and its four other places about `1` outside the left disk. So
-the film turns the left disk five times, back to `0`, and then the right one: the word visits all
-nine places and every letter acts. A letter `b` after a single `a` would not move the point. -/
-theorem opening :
-    let path := trace (rat (9 / 4)) openingWord origin
-    pointCount path = some 9 ∧ path[5]? == some origin ∧ path[10]? == some origin ∧
-      (openingWord.zip path).all (fun (l, z) => l.covers (rat (9 / 4)) z) = true ∧
-      Letter.b.covers (rat (9 / 4)) aZero = false := by
-  decide +kernel
+-- At `r = 3/2` the point `0` lies in both disks, but its four other places on the left circle about
+-- `-1` lie outside the right disk, and its four other places about `1` outside the left disk. So
+-- the film turns the left disk five times, back to `0`, and then the right one: the word visits all
+-- nine places and every letter acts. A letter `b` after a single `a` would not move the point.
+#guard let path := trace (rat (9 / 4)) openingWord origin
+  pointCount path = some 9 ∧ path[5]? == some origin ∧ path[10]? == some origin ∧
+    (openingWord.zip path).all (fun (l, z) => l.covers (rat (9 / 4)) z) = true ∧
+    Letter.b.covers (rat (9 / 4)) aZero = false
 
 /-- The point `2 P(n) - 1`, twice the center of the label `n` measured from the window centre
 `1/2`. -/
@@ -128,21 +104,17 @@ less than `k` from `0`. The counter shows no number here: the orbit is infinite.
 def criticalPlaces (k : Nat) : List Zeta5 :=
   newPoints .empty ((criticalLayers k).flatten.flatMap placesOf)
 
-/-- At the critical radius every one of the first 16 layers has labels, 138 together, and they give
-543 places. -/
-theorem criticalLayers_length :
-    (criticalLayers 16).map List.length =
-      [1, 3, 4, 4, 6, 6, 4, 6, 8, 8, 12, 15, 12, 13, 18, 18] ∧
-      pointCount ((criticalLayers 16).flatten.flatMap placesOf) = some 543 := by
-  decide +kernel
+-- At the critical radius every one of the first 16 layers has labels, 138 together, and they give
+-- 543 places.
+#guard (criticalLayers 16).map List.length =
+    [1, 3, 4, 4, 6, 6, 4, 6, 8, 8, 12, 15, 12, 13, 18, 18] ∧
+    pointCount ((criticalLayers 16).flatten.flatMap placesOf) = some 543
 
-/-- On the labels of the first eight layers and their neighbours `criticalWindow` is the window
-test. -/
-theorem criticalWindow_eq :
-    (criticalLayers 8).flatten.all (fun n =>
-      criticalWindow n == inWindow threePlusPhi centre n && (List.range 5).all fun j =>
-        let m := step n j
-        criticalWindow m == inWindow threePlusPhi centre m) = true := by
-  decide +kernel
+-- On the labels of the first eight layers and their neighbours `criticalWindow` is the window
+-- test.
+#guard (criticalLayers 8).flatten.all (fun n =>
+    criticalWindow n == inWindow threePlusPhi centre n && (List.range 5).all fun j =>
+      let m := step n j
+      criticalWindow m == inWindow threePlusPhi centre m) = true
 
 end TDCSGFigures.Films.Front

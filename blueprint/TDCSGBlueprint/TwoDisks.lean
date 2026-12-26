@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
-import TDCSGFigureTheorems
+import TDCSGFigures
 import TDCSG.CriticalRadius.Five
 
 open Verso.Genre Verso.Genre.Manual Informal PILeanVerso

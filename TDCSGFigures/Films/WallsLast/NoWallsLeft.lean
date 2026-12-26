@@ -10,12 +10,11 @@ import TDCSGFigures.Films.WallsLast.RollUp
 
 The counter `n₂` of the short walk (window center `0.93`) on the circle of the film "Walls keep
 coming", with the floors `-13, …, 13` as a tower. The points of the floors stay, and the disks grow:
-the arc that the strip leaves free gets shorter, and the points leave it one after the other
-(`rowWalls_eq`). At `r = 2.141` the nearest walls are the floors `-234` and `143` (`farWalls`). At
+the arc that the strip leaves free gets shorter, and the points leave it one after the other.
+At `r = 2.141` the nearest walls are the floors `-234` and `143`. At
 the critical radius the arc is a point. There the circle is unrolled: the strip is one spacing wide.
 
-The last radius is the rational number `lastRadius`, less than `10⁻⁹` below the critical one
-(`lastRadius_near`).
+The last radius is the rational number `lastRadius`, less than `10⁻⁹` below the critical one.
 
 ## Main definitions
 

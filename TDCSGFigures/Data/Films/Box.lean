@@ -37,31 +37,26 @@ def longSteps : List Nat := [1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 2]
 /-- The counter each step of the long walk changes, and by how much. -/
 def longMoves : List (Option (Nat × Int)) := counterMoves longPath
 
-/-- The steps lead along `longPath`. Each of them moves one of the counters `1, 2, 3, 4` by one, up
-and down in turn, and the counter `n₂` goes through `0, -1, -2, -3, -4, -5`. The counter `n₀` stays
-at `0`. -/
-theorem longMoves_eq :
-    walkFrom zeroLabel longSteps = longPath ∧
-      longMoves = (List.range 14).map (fun k =>
-        some (longSteps.getD k 0, if k % 2 == 0 then 1 else -1)) ∧
-      (longPath.map (·.getD 2 0)).eraseReps = [0, -1, -2, -3, -4, -5] ∧
-      longPath.all (·.getD 0 0 == 0) = true := by
-  decide +kernel
+-- The steps lead along `longPath`. Each of them moves one of the counters `1, 2, 3, 4` by one, up
+-- and down in turn, and the counter `n₂` goes through `0, -1, -2, -3, -4, -5`. The counter `n₀`
+-- stays at `0`.
+#guard walkFrom zeroLabel longSteps = longPath ∧
+    longMoves = (List.range 14).map (fun k =>
+      some (longSteps.getD k 0, if k % 2 == 0 then 1 else -1)) ∧
+    (longPath.map (·.getD 2 0)).eraseReps = [0, -1, -2, -3, -4, -5] ∧
+    longPath.all (·.getD 0 0 == 0) = true
 
 /-- For each center but `0` the first center of the layer before it that is joined to it. -/
 def longTree : List (Label × Label) :=
   (longLayers.zip longLayers.tail).flatMap fun (l, l') =>
     l'.filterMap fun m => (l.find? fun n => (counterMove n m).isSome).map (·, m)
 
-/-- The tree has 130 edges, one for each center but `0`, and each of them joins centers of the
-window that differ by one step. The component has 144 edges, so 14 edges close a loop. -/
-theorem longTree_spec :
-    longTree.length = 130 ∧ longTree.map (·.2) = longLabels.tail ∧
-      longTree.all (fun (n, m) =>
-        windowTest 45369 10000 1 5 n && windowTest 45369 10000 1 5 m &&
-          (counterMove n m).any fun (_, k) => k == if weight n == 0 then 1 else -1) = true := by
-  rw [longTree, longLabels, longLayers, long_layers_eq]
-  decide +kernel
+-- The tree has 130 edges, one for each center but `0`, and each of them joins centers of the
+-- window that differ by one step. The component has 144 edges, so 14 edges close a loop.
+#guard longTree.length = 130 ∧ longTree.map (·.2) = longLabels.tail ∧
+    longTree.all (fun (n, m) =>
+      windowTest 45369 10000 1 5 n && windowTest 45369 10000 1 5 m &&
+        (counterMove n m).any fun (_, k) => k == if weight n == 0 then 1 else -1) = true
 
 /-- The range of each counter on the component (`TDCSGFigures.Examples.long_extent`), with the
 nearest wall at or below its least value and at or above its greatest value. -/
@@ -69,25 +64,20 @@ def rangeWalls : List ((Int × Int) × (Int × Int)) :=
   [((-6, 1), (-87, 2)), ((-3, 6), (-16, 128)), ((-5, 4), (-5, 139)), ((-5, 4), (-5, 139)),
     ((-3, 6), (-16, 128))]
 
-/-- **The walls of step 7.** The nearest walls on both sides of the range of each counter are those
-of `rangeWalls`; between the walls and the range there is no other wall. -/
-theorem rangeWalls_eq :
-    rangeWalls.map (·.1) = [(-6, 1), (-3, 6), (-5, 4), (-5, 4), (-3, 6)] ∧
-      ((List.range 5).zip rangeWalls).all (fun (j, (lo, hi), (a, b)) =>
-        wallsBeyond radiusSq longX j lo hi 140 == (some a, some b)) = true := by
-  decide +kernel
+-- **The walls of step 7.** The nearest walls on both sides of the range of each counter are those
+-- of `rangeWalls`; between the walls and the range there is no other wall.
+#guard rangeWalls.map (·.1) = [(-6, 1), (-3, 6), (-5, 4), (-5, 4), (-3, 6)] ∧
+    ((List.range 5).zip rangeWalls).all (fun (j, (lo, hi), (a, b)) =>
+      wallsBeyond radiusSq longX j lo hi 140 == (some a, some b)) = true
 
-/-- **Floor `2` is a wall for the counter `n₀`.** The line of its comb nearest to the center is at
-`14/5 - 3√5/2 ≈ -0.5541`. It is outside the strip by `41√5/32 - 458369/160000`, between `0.00015`
-and `0.00016`. No center of the component is on the floor `2` or higher. -/
-theorem floor_two_isWall :
-    isGoodLevel radiusSq longX 0 2 = some true ∧
-      nearestPlace longX 0 2 = some ⟨14 / 5, -3 / 2⟩ ∧
-      goodMargin radiusSq longX 0 2 = some ⟨-458369 / 160000, 41 / 32⟩ ∧
-      isBetween (15 / 100000) (16 / 100000) (⟨-458369 / 160000, 41 / 32⟩ : QSqrt5) = true ∧
-      longLabels.all (fun n => n.getD 0 0 < 2) = true := by
-  rw [longLabels, longLayers, long_layers_eq]
-  decide +kernel
+-- **Floor `2` is a wall for the counter `n₀`.** The line of its comb nearest to the center is at
+-- `14/5 - 3√5/2 ≈ -0.5541`. It is outside the strip by `41√5/32 - 458369/160000`, between `0.00015`
+-- and `0.00016`. No center of the component is on the floor `2` or higher.
+#guard isGoodLevel radiusSq longX 0 2 = some true ∧
+    nearestPlace longX 0 2 = some ⟨14 / 5, -3 / 2⟩ ∧
+    goodMargin radiusSq longX 0 2 = some ⟨-458369 / 160000, 41 / 32⟩ ∧
+    isBetween (15 / 100000) (16 / 100000) (⟨-458369 / 160000, 41 / 32⟩ : QSqrt5) = true ∧
+    longLabels.all (fun n => n.getD 0 0 < 2) = true
 
 /-! ### The camera of the long walk -/
 
@@ -117,18 +107,16 @@ def View.shows (v : View) (z : Zeta5) : Bool :=
       decide (b.hi ≤ ((c + v.half - 1 : Int) : Rat) / 20)
   ok v.x (PlanePoint.re z 20) && ok v.y (PlanePoint.im z 20)
 
-/-- Every view shows the walker and the next center of his path, and the last one shows the leaf and
-the ends of its four failed spokes. From one view to the next the center of the camera moves by at
-most `0.7` in each coordinate. -/
-theorem longCamera_shows :
-    longCamera.length = 15 ∧
-      ((longCamera.zip longPath).all fun (v, n) => v.shows (proj n)) = true ∧
-      ((longCamera.zip longPath.tail).all fun (v, n) => v.shows (proj n)) = true ∧
-      ([0, 1, 3, 4].all fun j =>
-        (longCamera.getLast?.any (·.shows (proj (shift longLeaf j 1))))) = true ∧
-      ((longCamera.zip longCamera.tail).all fun (v, w) =>
-        (w.x - v.x).natAbs ≤ 14 && (w.y - v.y).natAbs ≤ 14) = true := by
-  decide +kernel
+-- Every view shows the walker and the next center of his path, and the last one shows the leaf and
+-- the ends of its four failed spokes. From one view to the next the center of the camera moves by
+-- at most `0.7` in each coordinate.
+#guard longCamera.length = 15 ∧
+    ((longCamera.zip longPath).all fun (v, n) => v.shows (proj n)) = true ∧
+    ((longCamera.zip longPath.tail).all fun (v, n) => v.shows (proj n)) = true ∧
+    ([0, 1, 3, 4].all fun j =>
+      (longCamera.getLast?.any (·.shows (proj (shift longLeaf j 1))))) = true ∧
+    ((longCamera.zip longCamera.tail).all fun (v, w) =>
+      (w.x - v.x).natAbs ≤ 14 && (w.y - v.y).natAbs ≤ 14) = true
 
 /-! ### A counter between two walls -/
 
@@ -162,40 +150,30 @@ def boxHigh : Label := #[7, -21, 28, -23, 10]
 /-- The counter `n₂` along the walk. -/
 def boxFloors : List Int := boxWalk.map (·.getD 2 0)
 
-/-- **A walk that touches both walls.** The walk stays in the window at `r = 2.1317`, `x = 1/2`,
-below the critical radius. After 88 steps it is at the dead end `boxLow` on the floor `-28`, after
-265 steps at the dead end `boxHigh` on the floor `28`; each of the two has one neighbour. The
-counter `n₂` stays between `-28` and `28` and takes both values once. -/
-theorem boxWalk_spec :
-    QSqrt.lt (rat (boxRadius * boxRadius)) threePlusPhi = true ∧
-      boxWalk.all (windowTest 454414489 100000000 1 2) = true ∧
-      boxWalk.length = 266 ∧ boxWalk[88]? = some boxLow ∧ boxWalk.getLast? = some boxHigh ∧
-      (neighboursIn (windowTest 454414489 100000000 1 2) boxLow).length = 1 ∧
-      (neighboursIn (windowTest 454414489 100000000 1 2) boxHigh).length = 1 ∧
-      boxFloors.all (fun m => -28 ≤ m && m ≤ 28) = true ∧
-      boxFloors.count (-28) = 1 ∧ boxFloors.count 28 = 1 := by
-  decide +kernel
+-- **A walk that touches both walls.** The walk stays in the window at `r = 2.1317`, `x = 1/2`,
+-- below the critical radius. After 88 steps it is at the dead end `boxLow` on the floor `-28`,
+-- after 265 steps at the dead end `boxHigh` on the floor `28`; each of the two has one neighbour.
+-- The counter `n₂` stays between `-28` and `28` and takes both values once.
+#guard QSqrt.lt (rat (boxRadius * boxRadius)) threePlusPhi = true ∧
+    boxWalk.all (windowTest 454414489 100000000 1 2) = true ∧
+    boxWalk.length = 266 ∧ boxWalk[88]? = some boxLow ∧ boxWalk.getLast? = some boxHigh ∧
+    (neighboursIn (windowTest 454414489 100000000 1 2) boxLow).length = 1 ∧
+    (neighboursIn (windowTest 454414489 100000000 1 2) boxHigh).length = 1 ∧
+    boxFloors.all (fun m => -28 ≤ m && m ≤ 28) = true ∧
+    boxFloors.count (-28) = 1 ∧ boxFloors.count 28 = 1
 
-/-- The integer window test of `boxWalk_spec` is the window test. -/
-theorem box_windowTest :
-    inWindow (rat (boxRadius * boxRadius)) (1 / 2) = windowTest 454414489 100000000 1 2 := by
-  funext n
-  have h : rat (boxRadius * boxRadius) =
-      rat (((454414489 : Int) : Rat) / ((100000000 : Int) : Rat)) := by decide +kernel
-  rw [h, inWindow_rat 454414489 (rd := 100000000) (by decide),
-    show (1 / 2 : Rat).num = 1 by decide +kernel, show (1 / 2 : Rat).den = 2 by decide +kernel]
-  rfl
+-- On the labels of the walk the integer window test is the window test.
+#guard boxWalk.all fun n =>
+  inWindow (rat (boxRadius * boxRadius)) (1 / 2) n == windowTest 454414489 100000000 1 2 n
 
-/-- The floors `-28` and `27` are walls for the counter `n₂`, and no other floor between `-60` and
-`60` is. The walk crosses the first when it goes to `boxLow` and back, and the second in its last
-step. -/
-theorem box_walls :
-    wallsAmong (rat (boxRadius * boxRadius)) (1 / 2) 2 (intsFrom (-60) 121) = [-28, 27] ∧
-      ((List.range 265).filter fun k =>
-        let m := boxFloors.getD k 0
-        let m' := boxFloors.getD (k + 1) 0
-        m != m' && (min m m' == -28 || min m m' == 27)) = [87, 88, 264] := by
-  decide +kernel
+-- The floors `-28` and `27` are walls for the counter `n₂`, and no other floor between `-60` and
+-- `60` is. The walk crosses the first when it goes to `boxLow` and back, and the second in its last
+-- step.
+#guard wallsAmong (rat (boxRadius * boxRadius)) (1 / 2) 2 (intsFrom (-60) 121) = [-28, 27] ∧
+    ((List.range 265).filter fun k =>
+      let m := boxFloors.getD k 0
+      let m' := boxFloors.getD (k + 1) 0
+      m != m' && (min m m' == -28 || min m m' == 27)) = [87, 88, 264]
 
 /-- The component of `0` at `r = 1.95`, `x = 1/2`, which has 18 centers: for each counter its range
 on the component, the nearest wall at floor `-3` or below, and the nearest wall at floor `3` or
@@ -204,15 +182,13 @@ def componentRows : List ((Int × Int) × (Int × Int)) :=
   [((0, 1), (-4, 4)), ((-1, 1), (-3, 10)), ((-1, 1), (-7, 6)), ((-1, 1), (-7, 6)),
     ((-1, 1), (-3, 10))]
 
-/-- `componentRows` holds the ranges and the walls. -/
-theorem componentRows_eq :
-    (List.range 5).map (fun j => wallsBeyond (rat (39 / 20 * (39 / 20))) (1 / 2) j (-3) 3 20) =
-        componentRows.map (fun (_, a, b) => (some a, some b)) ∧
-      let ls := ((integerLayers 1521 400 1 2 64).getD []).flatten
-      ls.length = 18 ∧ (List.range 5).map (fun j => ls.foldl
-        (fun (lo, hi) n => (min lo (n.getD j 0), max hi (n.getD j 0))) ((0, 0) : Int × Int)) =
-          componentRows.map (·.1) := by
-  decide +kernel
+-- `componentRows` holds the ranges and the walls.
+#guard (List.range 5).map (fun j => wallsBeyond (rat (39 / 20 * (39 / 20))) (1 / 2) j (-3) 3 20) =
+      componentRows.map (fun (_, a, b) => (some a, some b)) ∧
+    let ls := ((integerLayers 1521 400 1 2 64).getD []).flatten
+    ls.length = 18 ∧ (List.range 5).map (fun j => ls.foldl
+      (fun (lo, hi) n => (min lo (n.getD j 0), max hi (n.getD j 0))) ((0, 0) : Int × Int)) =
+        componentRows.map (·.1)
 
 /-! ### Labels and places -/
 
@@ -223,19 +199,15 @@ def longPlacesOf (n : Label) : List Zeta5 :=
   (List.range 5).map fun j => Zeta5.reduce <| ((List.range 5).map fun i =>
     (if i == j then 2 else 0) - 10 * n.getD ((i + 5 - j) % 5) 0 - if i == 0 then s else 0).toArray
 
-/-- They are the points `c + 2 (x - P(n)) ζʲ` of `TDCSGFigures.Examples.orbitNumerators`, for the
-centers of the path to the leaf. -/
-theorem longPlacesOf_eq : longPath.all (fun n =>
-    longPlacesOf n == (List.range 5).map fun j =>
-      Zeta5.ofInt 2 * (Zeta5.ofInt longX.num - Zeta5.ofInt longX.den * proj n) * zeta j +
-        Zeta5.ofInt (if weight n == 0 then -5 else 5)) = true := by
-  decide +kernel
+-- They are the points `c + 2 (x - P(n)) ζʲ` of `TDCSGFigures.Examples.orbitNumerators`, for the
+-- centers of the path to the leaf.
+#guard longPath.all (fun n =>
+  longPlacesOf n == (List.range 5).map fun j =>
+    Zeta5.ofInt 2 * (Zeta5.ofInt longX.num - Zeta5.ofInt longX.den * proj n) * zeta j +
+      Zeta5.ofInt (if weight n == 0 then -5 else 5)) = true
 
-/-- **The 511 places** of `z = -0.6` at `r = 2.13`: five for each of the 131 labels, and each of the
-144 edges glues two of them, `5 · 131 - 144 = 511`. -/
-theorem long_places :
-    pointCount (longLabels.flatMap longPlacesOf) = some 511 ∧ 5 * 131 - 144 = 511 := by
-  rw [longLabels, longLayers, long_layers_eq]
-  decide +kernel
+-- **The 511 places** of `z = -0.6` at `r = 2.13`: five for each of the 131 labels, and each of the
+-- 144 edges glues two of them, `5 · 131 - 144 = 511`.
+#guard pointCount (longLabels.flatMap longPlacesOf) = some 511 ∧ 5 * 131 - 144 = 511
 
 end TDCSGFigures.Films.Box

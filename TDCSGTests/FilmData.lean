@@ -14,8 +14,8 @@ import Std.Data.HashSet
 `TDCSGFigures.Data.Films.*` finds places of a point from the labels of the center graph. Here the
 two generators find them: the lists are closed under the generators (`isClosed`), and the orbit
 engine counts the same numbers. The pictures of the orders 8 and 12 are recomputed with the engine's
-arithmetic. Each `_altered` theorem changes one thing in the data, a letter, a step, a radius or a
-floor, and proves by `decide +kernel` that the check of the films then fails.
+arithmetic. The last tests change one thing in the data, a letter, a step, a radius or a
+floor, and require that the check of the films then fails.
 -/
 
 namespace TDCSGTests.FilmData
@@ -148,55 +148,39 @@ def engineExchange {d : Nat} [QSqrt.NonSquare d] (c : OtherChords.ChordExchange 
 
 /-! ### Altered data -/
 
-/-- With its first letter changed, the first word of order 8 does not carry its piece. -/
-theorem eight_altered :
-    ({ OtherChords.eight with pieces := match OtherChords.eight.pieces with
-      | (t, b, _ :: w) :: l => (t, b, .a :: w) :: l
-      | l => l } : OtherChords.ChordExchange 2).pieceMoves 0 = false := by
-  decide +kernel
+-- With its first letter changed, the first word of order 8 does not carry its piece.
+#guard ({ OtherChords.eight with pieces := match OtherChords.eight.pieces with
+    | (t, b, _ :: w) :: l => (t, b, .a :: w) :: l
+    | l => l } : OtherChords.ChordExchange 2).pieceMoves 0 = false
 
-/-- At a slightly smaller radius not every letter of the first word of order 8 acts. -/
-theorem eight_smaller :
-    ({ OtherChords.eight with radiusSq := ⟨10 - 1 / 1000, -5⟩ } :
-      OtherChords.ChordExchange 2).pieceMoves 0 = false := by
-  decide +kernel
+-- At a slightly smaller radius not every letter of the first word of order 8 acts.
+#guard ({ OtherChords.eight with radiusSq := ⟨10 - 1 / 1000, -5⟩ } :
+    OtherChords.ChordExchange 2).pieceMoves 0 = false
 
-/-- At a slightly smaller radius not every letter of the first word of order 12 acts. -/
-theorem twelve_smaller :
-    ({ OtherChords.twelve with radiusSq := ⟨40 - 1 / 1000, -22⟩ } :
-      OtherChords.ChordExchange 3).pieceMoves 0 = false := by
-  decide +kernel
+-- At a slightly smaller radius not every letter of the first word of order 12 acts.
+#guard ({ OtherChords.twelve with radiusSq := ⟨40 - 1 / 1000, -22⟩ } :
+    OtherChords.ChordExchange 3).pieceMoves 0 = false
 
-/-- Without its last step the walk of the box ends on the floor `27`, short of the wall's far side.
--/
-theorem box_shorter : Box.boxFloors.dropLast.getLast? = some 27 := by
-  decide +kernel
+-- Without its last step the walk of the box ends on the floor `27`, short of the wall's far side.
+#guard Box.boxFloors.dropLast.getLast? = some 27
 
-/-- At the radius `2.13` the walk of the box leaves the window. -/
-theorem box_smaller : Box.boxWalk.all (windowTest 45369 10000 1 2) = false := by
-  decide +kernel
+-- At the radius `2.13` the walk of the box leaves the window.
+#guard Box.boxWalk.all (windowTest 45369 10000 1 2) = false
 
-/-- Without the marks the counter `h` moves along the slanted step into the cap. -/
-theorem cap_unmarked :
-    OtherWalls.edges.all (fun (v, w) =>
-      if OtherWalls.mark v != 0 || OtherWalls.mark w != 0 then v.h == w.h else true) = false := by
-  decide +kernel
+-- Without the marks the counter `h` moves along the slanted step into the cap.
+#guard OtherWalls.edges.all (fun (v, w) =>
+    if OtherWalls.mark v != 0 || OtherWalls.mark w != 0 then v.h == w.h else true) = false
 
-/-- Floor `1` is no wall for the counter `n₀` of the long walk. -/
-theorem floor_one : isGoodLevel radiusSq longX 0 1 = some false := by
-  decide +kernel
+-- Floor `1` is no wall for the counter `n₀` of the long walk.
+#guard isGoodLevel radiusSq longX 0 1 = some false
 
-/-- With `b` instead of `b⁻¹` the segment is cut by a rim, or does not come back to the chord as
-listed: the ninth round does not carry it along the chord. -/
-theorem rounds_altered :
-    ((List.replicate 9 [Letter.a, .b]).flatten.foldlM (fun s l => Survey.segmentStep l s)
-      Survey.segment).any (fun s => Survey.onChord s.1 && Survey.onChord s.2) = false := by
-  decide +kernel
+-- With `b` instead of `b⁻¹` the segment is cut by a rim, or does not come back to the chord as
+-- listed: the ninth round does not carry it along the chord.
+#guard ((List.replicate 9 [Letter.a, .b]).flatten.foldlM (fun s l => Survey.segmentStep l s)
+    Survey.segment).any (fun s => Survey.onChord s.1 && Survey.onChord s.2) = false
 
-/-- The word `(a b)¹²` does not fill the table of the two separate disks. -/
-theorem product_altered :
-    allDistinct (((List.replicate 12 [Letter.a, .b]).flatten.scanl (fun (x, y) l =>
-      (Appendix.turnPoint l x, Appendix.turnPoint l y)) (leftSample, rightSample))) = false := by
-  decide +kernel
+-- The word `(a b)¹²` does not fill the table of the two separate disks.
+#guard allDistinct (((List.replicate 12 [Letter.a, .b]).flatten.scanl (fun (x, y) l =>
+    (Appendix.turnPoint l x, Appendix.turnPoint l y)) (leftSample, rightSample))) = false
 
 end TDCSGTests.FilmData

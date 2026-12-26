@@ -21,9 +21,8 @@ animation read one list.
 
 The points are either of `ℚ(ζ₅)` (`ZetaFrac`, in which turns by fifths are exact) or of
 `ℚ(√5)²` (`QSqrt5 × QSqrt5`, for the diagrams on a parameter line, which only slide);
-`ExactPlane` gives each its equality, sum and turns. `ExactMove.toMove_turn` and its companions
-state what the engine is given: the exact turn's centre and fraction, sign included, and the exact
-slide's vector.
+`ExactPlane` gives each its equality, sum and turns. `ExactMove.toMove` gives the engine the exact
+turn's centre and fraction, sign included, or the exact slide's vector.
 
 `moveTiming` is the timing of a step under `motionPacing`: a turn or a slide eased, a step that
 only fades not eased.
@@ -85,8 +84,8 @@ def ExactMove.turns? : ExactMove α → Option Rat
   | _ => none
 
 /-- The fractions of all the turns declared in the steps `k < n` (`moves k`), in order. The exact
-arrival check works modulo a full turn, so each animation's statement writes these out: they pin
-the sense and the size of every turn it declares. -/
+arrival check works modulo a full turn; these fractions also have the sense and the size of every
+turn. -/
 def declaredTurns (n : Nat) (moves : Nat → List (String × ExactMove α)) : List Rat :=
   (List.range n).flatMap fun k => (moves k).filterMap (·.2.turns?)
 
@@ -105,27 +104,6 @@ def ExactMove.toMove [PlanePoint α] : ExactMove α → Move
 /-- The step the animation declares: the moves, as PILean's engine reads them. -/
 def exactStep [PlanePoint α] (moves : List (String × ExactMove α)) : MotionStep :=
   { moves := moves.toArray.map fun (id, m) => (id, m.toMove) }
-
-/-- The engine turns by the exact turn's own centre and fraction, sign included. -/
-theorem ExactMove.toMove_turn [PlanePoint α] (t : ExactTurn) :
-    (ExactMove.turn t : ExactMove α).toMove = .turn (PlanePoint.toPoint t.centre) t.turns := rfl
-
-/-- The engine slides along the page vector of the exact vector. -/
-theorem ExactMove.toMove_slide [PlanePoint α] (v : α) :
-    (ExactMove.slide v).toMove = .slide (PlanePoint.toPoint v) := rfl
-
-/-- An appearance is an appearance. -/
-theorem ExactMove.toMove_appear [PlanePoint α] :
-    (ExactMove.appear : ExactMove α).toMove = .appear := rfl
-
-/-- A disappearance is a disappearance. -/
-theorem ExactMove.toMove_vanish [PlanePoint α] :
-    (ExactMove.vanish : ExactMove α).toMove = .vanish := rfl
-
-/-- The step the animation declares holds the exact moves, each read by `ExactMove.toMove`, in
-order. -/
-theorem exactStep_moves [PlanePoint α] (moves : List (String × ExactMove α)) :
-    (exactStep moves).moves = moves.toArray.map (fun (id, m) => (id, m.toMove)) := rfl
 
 /-- Whether the anchors `ps`, each moved by `f`, are the anchors `qs`, exactly. -/
 def landsBy [ExactPlane α] (f : α → Option α) (ps qs : List α) : Bool :=

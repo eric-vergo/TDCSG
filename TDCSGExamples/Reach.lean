@@ -11,8 +11,8 @@ public import TDCSG.CriticalRadius.Five
 /-!
 # Walks from either starting centre
 
-The walks of the proof start at `0` or at `e₀` (`TDCSG.Five.CenterReach`), the searches of the
-figures at `0`. If `e₀` lies in the component of `0`, both reach the same labels.
+The walks of the proof start at `0` or at `e₀` (`TDCSG.Five.CenterReach`), the searches of
+the running examples at `0`. If `e₀` lies in the component of `0`, both reach the same labels.
 
 ## Main statements
 

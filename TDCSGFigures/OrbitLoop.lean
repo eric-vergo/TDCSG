@@ -27,7 +27,7 @@ which keeps the animated SVG small, and which comes in by an appearance; the gro
 the points of its orbit, each once (`GrowthConfig.partitions`). The exact arrival check
 (`TDCSGFigures.allArrive`) reads the same groups: each stays where it is from key to key and comes
 only by its declared appearance (`GrowthConfig.arrives`). The checks are `#guard` lines of
-`TDCSGTests.Motions`, and the definitions are stated in `TDCSGFigures.orbitRadius_keys`.
+`TDCSGTests.Motions`.
 -/
 
 namespace TDCSGFigures.OrbitLoop

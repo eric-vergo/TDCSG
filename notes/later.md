@@ -9,10 +9,10 @@ Side ideas from the work on the blueprint. None of them is needed for the site. 
 1. **Places from labels.** For a finite component of the center graph, the point has `5 · (labels) - (edges)` places: each label
    accounts for five places, and each edge glues two of them. It holds in both running examples, `5·6 - 5 = 25` and `5·131 - 144 = 511` (the 511 places are counted in
    floating point). A proof must say when two labels describe the same place, so special points such as the disk centers need care.
-2. **The six-label component in Mathlib terms.** `TDCSGFigures.Examples.short_component` is about the computable definitions of the figures. The
-   same statement for `TDCSG.Five.centerGraph` would remove the gap between the picture and the proof for this example.
+2. **The six-label component in Mathlib terms.** `TDCSGFigures.Examples.short_component` is about definitions that a computer can evaluate. The
+   same statement for `TDCSG.Five.centerGraph` would carry the computation over to the definitions of the proof.
 3. **The computable tests agree with the definitions.** More generally: `TDCSGFigures.inWindow` and `TDCSGFigures.isGoodLevel` agree with
-   `TDCSG.Five.InWindow` and `TDCSG.Five.IsGoodLevel` for every rational window center. This would cover all figures at once.
+   `TDCSG.Five.InWindow` and `TDCSG.Five.IsGoodLevel` for every rational window center.
 4. **Labels near the start.** The labels with `n_{k+2} = n_k - n_{k+1}` project to `√5 φ⁻ᵏ` for every `k`. The data file checks six of them.
 
 ## Questions

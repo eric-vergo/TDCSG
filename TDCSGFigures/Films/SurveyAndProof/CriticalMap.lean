@@ -18,7 +18,7 @@ The plane of the film is that of the page, with 30 points for a unit. The order 
 map `(x, y) ↦ (0.15 x, y)`, exact at every moment.
 
 The square roots and cosines of the map are not in the field of the film. The four critical radii
-are drawn less than `10⁻⁶` from their place (`exactRadii_heights`), the curve and the band at places
+are drawn less than `10⁻⁶` from their place, the curve and the band at places
 rounded to a millionth, joined by straight pieces.
 
 ## Main definitions
@@ -60,8 +60,8 @@ def upperBound (n : Rat) : Rat :=
   let s := 2 * Float.sin (3.141592653589793 / toFloat n)
   toMillionth (curve (toFloat n) + 272 * (s * s) * (s * s))
 
-/-- The four critical radii that are known exactly, as the order, the height to a millionth (checked
-by `exactRadii_heights`) and the formula. -/
+/-- The four critical radii that are known exactly, as the order, the height to a millionth (tested
+in `TDCSGFigures.Data.Films.Survey`) and the formula. -/
 def exactPoints : List (Nat × Rat × String) :=
   [(5, 2148961 / 1000000, "\\sqrt{3+\\varphi}"), (8, 1711412 / 1000000, "\\sqrt{10-5\\sqrt2}"),
     (10, 1543362 / 1000000, "\\sqrt{4-\\varphi}"), (12, 1376547 / 1000000, "\\sqrt{40-22\\sqrt3}")]

@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
-import TDCSGFigureTheorems
+import TDCSGFigures
 import TDCSG.CriticalRadius.Five
 
 open Verso.Genre Verso.Genre.Manual Informal PILeanVerso
@@ -69,7 +69,7 @@ $$`E=\zeta-\zeta^2\approx1.118+0.363\,i.`
 We call it the _chord_. At the radius $`R` it just fits inside both disks: $`E` lies on the rim of
 the left disk and $`-E` on the rim of the right one, and the rest lies inside both.
 
-:::figure TDCSGFigures.criticalChord (label := "critical-chord") (inline := true) (links := TDCSGFigures.criticalChord_full) (alt := "Two overlapping disks about minus one and one. The chord from minus E on the right circle to E on the left circle passes through zero in three colored pieces.")
+:::figure TDCSGFigures.criticalChord (label := "critical-chord") (inline := true) (alt := "Two overlapping disks about minus one and one. The chord from minus E on the right circle to E on the left circle passes through zero in three colored pieces.")
 The two disks at the critical radius $`R=\sqrt{3+\varphi}` and the lens they share. The chord from
 $`-E` to $`E` is drawn in three pieces, numbered 1, 2 and 3. The circles cross at
 $`\pm(\zeta-\zeta^4)`.

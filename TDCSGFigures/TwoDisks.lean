@@ -14,7 +14,7 @@ import TDCSGFigures.Style
   turns a fifth of a turn clockwise about `-1`, carrying the points inside it (`turnedSamples`,
   the origin among them) and leaving the points outside it where they are (`fixedSamples`);
   then the turn is drawn as an arc from `0` to `a(0) = -1 + ζ⁴`. Its last key frame is the figure
-  of one step of the generator (`generatorStepFinal`), which keeps its linked theorem.
+  of one step of the generator (`generatorStepFinal`).
 * `wordSteps`: an animation that follows `0` through the word `a b b a` at radius `2.1`, letter by
   letter (an illustration): a letter turns the point a fifth of a turn about its centre when the
   point lies in the letter's closed disk, and the last letter, whose disk does not hold the point,
@@ -22,8 +22,7 @@ import TDCSGFigures.Style
 
 Every point is exact in `ℤ[ζ₅]`, every radius rational, and every incidence the figures record is
 decided exactly in `ℚ(√5)`; every declared move is checked exactly (`generatorArrives`,
-`stepsArrive`). The statements are `generatorStep_spec`, `generatorStep_keys` and
-`wordSteps_spec`.
+`stepsArrive`).
 -/
 
 namespace TDCSGFigures

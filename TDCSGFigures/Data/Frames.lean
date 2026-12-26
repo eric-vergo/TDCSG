@@ -32,8 +32,8 @@ starting point of `ℤ[ζ₅]` and any word in `a`, `b`, `a⁻¹`, `b⁻¹`.
   `(r/2)² - |P - x|²` of the centre of its disk against the window, with decimals for reading;
   `wordExtent`: how far the orbit reaches in either frame, and whether it closes.
 
-`wordSummary` collects in one record what the pins of a word state, so that each pin decides one
-equality: the figure's word is pinned in `TDCSGFigures.Lift`, other words in
+`wordSummary` collects in one record what the tests of a word compare, so that each test is one
+equality: the figure's word is tested in `TDCSGFigures.Lift`, other words in
 `TDCSGTests.FrameWords`.
 -/
 
@@ -294,7 +294,7 @@ def inverseWord (w : List Letter) : List Letter :=
 
 /-! ### One summary per word -/
 
-/-- What the pins of a word state: the idle positions, whether every step has the geometry of
+/-- What the tests of a word compare: the idle positions, whether every step has the geometry of
 `State.stepHolds`, whether the orbit closes, and its squared extents in both frames
 (`wordExtent`). -/
 structure WordSummary where

@@ -15,18 +15,16 @@ import TDCSGFigures.Style
   the part in `B` with the point `p = 9` a fifth of a turn clockwise and leaves the part outside
   with the point `q = 11` where it is: the bar is torn at the circle, so the extension is not
   continuous, and the group it generates lives among the permutations of the plane, not its
-  isometries. Its last key frame is the figure of the jump (`extensionJumpFinal`), which keeps its
-  linked theorem.
+  isometries. Its last key frame is the figure of the jump (`extensionJumpFinal`).
 * `disjointDisks`: an animation of two disjoint closed disks, each turned by its own generator:
   copies of the two disks at two fifths of the size, `a` then `b` beside `b` then `a`, on one clock.
   Both end in the same picture, which gives way to the figure of the two turns at full size
-  (`disjointDisksFinal`), the last key frame, which keeps its linked theorem: the two turns move
+  (`disjointDisksFinal`), the last key frame: the two turns move
   disjoint sets of points and commute, and the group is the product of the two cyclic groups.
 
 Every point is exact in `ℤ[ζ₅]`, every radius rational, every incidence the figures record is
 decided exactly in `ℚ(√5)`, and every declared turn is checked exactly (`jumpArrives`,
-`disjointArrives`). The statements are `extensionJump_spec`, `extensionJump_keys`,
-`disjointDisks_spec` and `disjointDisks_keys`.
+`disjointArrives`).
 -/
 
 namespace TDCSGFigures

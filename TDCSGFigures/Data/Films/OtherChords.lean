@@ -140,30 +140,26 @@ def eight : ChordExchange 2 where
     (⟨-6, 5⟩, true, powers true [1, 1, 1, -1, -1, 1, -1, -2, -1, 1, 1]),
     (⟨4, -2⟩, true, powers false [-1, -1, -2, -1, -1, -1, -2, -1, -1, -1, -2, -1, -1])]
 
-/-- **Order 8: five words.** They have 24, 24, 18, 12 and 16 letters. Every letter turns its whole
-piece, and the pieces land on the chord, the first two moved by `α = 12 - 8√2` and the others by
-`α - L = 8 - 6√2`. The last piece ends where the chord ends. -/
-theorem eight_exchange :
-    (List.range 5).all eight.pieceMoves = true ∧ eight.pieces.length = 5 ∧
-      (List.range 5).map (fun i => (eight.word i).length) = [24, 24, 18, 12, 16] ∧
-      (List.range 5).all (fun i => QSqrt.lt (eight.ends i).1 (eight.ends i).2) = true ∧
-      (eight.ends 4).2 = eight.length ∧ eight.shift - eight.length = ⟨8, -6⟩ ∧
-      (eight.ends 1).2 + eight.shift = eight.length := by
-  decide +kernel
+-- **Order 8: five words.** They have 24, 24, 18, 12 and 16 letters. Every letter turns its whole
+-- piece, and the pieces land on the chord, the first two moved by `α = 12 - 8√2` and the others by
+-- `α - L = 8 - 6√2`. The last piece ends where the chord ends.
+#guard (List.range 5).all eight.pieceMoves = true ∧ eight.pieces.length = 5 ∧
+    (List.range 5).map (fun i => (eight.word i).length) = [24, 24, 18, 12, 16] ∧
+    (List.range 5).all (fun i => QSqrt.lt (eight.ends i).1 (eight.ends i).2) = true ∧
+    (eight.ends 4).2 = eight.length ∧ eight.shift - eight.length = ⟨8, -6⟩ ∧
+    (eight.ends 1).2 + eight.shift = eight.length
 
-/-- Rolled up, the exchange is a turn by `α / L = 2 - √2` of the circle, between `0.585` and
-`0.586`: `α = (2 - √2) L`. The first 60 marks of the point `p` are different and lie on the chord.
-The radius is between `1.711` and `1.712`. -/
-theorem eight_turn :
-    eight.shift = ⟨2, -1⟩ * eight.length ∧
-      isBetween (585 / 1000) (586 / 1000) (⟨2, -1⟩ : QSqrt 2) = true ∧
-      allDistinct (eight.marks (QSqrt.ofRat 0) 60) = true ∧
-      (eight.marks (QSqrt.ofRat 0) 60).length = 60 ∧
-      (eight.marks (QSqrt.ofRat 0) 60).all
-        (fun s => QSqrt.le (QSqrt.ofRat 0) s && QSqrt.lt s eight.length) = true ∧
-      isBetween (1711 / 1000 * (1711 / 1000)) (1712 / 1000 * (1712 / 1000)) eight.radiusSq =
-        true := by
-  decide +kernel
+-- Rolled up, the exchange is a turn by `α / L = 2 - √2` of the circle, between `0.585` and `0.586`:
+-- `α = (2 - √2) L`. The first 60 marks of the point `p` are different and lie on the chord. The
+-- radius is between `1.711` and `1.712`.
+#guard eight.shift = ⟨2, -1⟩ * eight.length ∧
+    isBetween (585 / 1000) (586 / 1000) (⟨2, -1⟩ : QSqrt 2) = true ∧
+    allDistinct (eight.marks (QSqrt.ofRat 0) 60) = true ∧
+    (eight.marks (QSqrt.ofRat 0) 60).length = 60 ∧
+    (eight.marks (QSqrt.ofRat 0) 60).all
+      (fun s => QSqrt.le (QSqrt.ofRat 0) s && QSqrt.lt s eight.length) = true ∧
+    isBetween (1711 / 1000 * (1711 / 1000)) (1712 / 1000 * (1712 / 1000)) eight.radiusSq =
+      true
 
 /-! ### Order 12 -/
 
@@ -186,28 +182,24 @@ def twelve : ChordExchange 3 where
     (⟨-24, 14⟩, true, powers false [1, 1, -1, -1, 1, 1, 1, -1, -1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1,
       1, -1, -1, 1, 1, 1, 1, 1, 1, 2, 2])]
 
-/-- **Order 12: four words.** They have 24, 10, 28 and 32 letters. Every letter turns its whole
-piece, and the pieces land on the chord, the first two moved by `α = 14 - 8√3` and the others by
-`α - L = 38 - 22√3`. -/
-theorem twelve_exchange :
-    (List.range 4).all twelve.pieceMoves = true ∧ twelve.pieces.length = 4 ∧
-      (List.range 4).map (fun i => (twelve.word i).length) = [24, 10, 28, 32] ∧
-      (List.range 4).all (fun i => QSqrt.lt (twelve.ends i).1 (twelve.ends i).2) = true ∧
-      (twelve.ends 3).2 = twelve.length ∧ twelve.shift - twelve.length = ⟨38, -22⟩ ∧
-      (twelve.ends 1).2 + twelve.shift = twelve.length := by
-  decide +kernel
+-- **Order 12: four words.** They have 24, 10, 28 and 32 letters. Every letter turns its whole
+-- piece, and the pieces land on the chord, the first two moved by `α = 14 - 8√3` and the others by
+-- `α - L = 38 - 22√3`.
+#guard (List.range 4).all twelve.pieceMoves = true ∧ twelve.pieces.length = 4 ∧
+    (List.range 4).map (fun i => (twelve.word i).length) = [24, 10, 28, 32] ∧
+    (List.range 4).all (fun i => QSqrt.lt (twelve.ends i).1 (twelve.ends i).2) = true ∧
+    (twelve.ends 3).2 = twelve.length ∧ twelve.shift - twelve.length = ⟨38, -22⟩ ∧
+    (twelve.ends 1).2 + twelve.shift = twelve.length
 
-/-- Rolled up, the exchange is a turn by `α / L = √3/3` of the circle, between `0.577` and `0.578`.
-The first 60 marks of the point at the beginning are different. The radius is between `1.376` and
-`1.377`. -/
-theorem twelve_turn :
-    twelve.shift = ⟨0, 1 / 3⟩ * twelve.length ∧
-      isBetween (577 / 1000) (578 / 1000) (⟨0, 1 / 3⟩ : QSqrt 3) = true ∧
-      allDistinct (twelve.marks (QSqrt.ofRat 0) 60) = true ∧
-      (twelve.marks (QSqrt.ofRat 0) 60).length = 60 ∧
-      isBetween (1376 / 1000 * (1376 / 1000)) (1377 / 1000 * (1377 / 1000)) twelve.radiusSq =
-        true := by
-  decide +kernel
+-- Rolled up, the exchange is a turn by `α / L = √3/3` of the circle, between `0.577` and `0.578`.
+-- The first 60 marks of the point at the beginning are different. The radius is between `1.376` and
+-- `1.377`.
+#guard twelve.shift = ⟨0, 1 / 3⟩ * twelve.length ∧
+    isBetween (577 / 1000) (578 / 1000) (⟨0, 1 / 3⟩ : QSqrt 3) = true ∧
+    allDistinct (twelve.marks (QSqrt.ofRat 0) 60) = true ∧
+    (twelve.marks (QSqrt.ofRat 0) 60).length = 60 ∧
+    isBetween (1376 / 1000 * (1376 / 1000)) (1377 / 1000 * (1377 / 1000)) twelve.radiusSq =
+      true
 
 /-! ### Order 10 -/
 
@@ -225,18 +217,16 @@ def pathTen (w : List Letter) (z : Zeta5) : List Zeta5 := w.scanl (fun z l => tu
 /-- The three pieces of the chord of order 10, with their words and the ends of their images. -/
 def tenPieces : List (List Letter × (Zeta5 × Zeta5) × (Zeta5 × Zeta5)) := wordsTen.zip piecesTen
 
-/-- **Order 10: three words**, of 4, 4 and 6 letters: every letter turns its whole piece, and the
-pieces land on the listed images. The radius `√(4 - φ)` is between `1.543` and `1.544`. -/
-theorem ten_exchange :
-    tenPieces.all (fun (w, (p, q), (p', q')) =>
-      (w.zip ((pathTen w p).zip (pathTen w q))).all (fun (l, y, z) =>
-          QSqrt.le (y - l.centre).normSq fourMinusPhi &&
-            QSqrt.le (z - l.centre).normSq fourMinusPhi) &&
-        (pathTen w p).getLast? == some p' && (pathTen w q).getLast? == some q') = true ∧
-      tenPieces.map (·.1.length) = [4, 4, 6] ∧
-      isBetween (1543 / 1000 * (1543 / 1000)) (1544 / 1000 * (1544 / 1000)) fourMinusPhi =
-        true := by
-  decide +kernel
+-- **Order 10: three words**, of 4, 4 and 6 letters: every letter turns its whole piece, and the
+-- pieces land on the listed images. The radius `√(4 - φ)` is between `1.543` and `1.544`.
+#guard tenPieces.all (fun (w, (p, q), (p', q')) =>
+    (w.zip ((pathTen w p).zip (pathTen w q))).all (fun (l, y, z) =>
+        QSqrt.le (y - l.centre).normSq fourMinusPhi &&
+          QSqrt.le (z - l.centre).normSq fourMinusPhi) &&
+      (pathTen w p).getLast? == some p' && (pathTen w q).getLast? == some q') = true ∧
+    tenPieces.map (·.1.length) = [4, 4, 6] ∧
+    isBetween (1543 / 1000 * (1543 / 1000)) (1544 / 1000 * (1544 / 1000)) fourMinusPhi =
+      true
 
 /-- The length `2√5` of the chord of order 10 in the unit `ζ²`. -/
 def tenLength : QSqrt5 := ⟨0, 2⟩
@@ -251,14 +241,12 @@ def tenMarks (k : Nat) : List QSqrt5 :=
     let t := l.getLast?.getD (rat 0) + tenShift
     l ++ [if QSqrt.lt t tenLength then t else t - tenLength]) [⟨0, 1⟩]
 
-/-- Rolled up, the exchange of order 10 is a turn by `(φ - 1)/√5` of the circle, between `0.276` and
-`0.277`. The first 60 marks of the point `0` are different. -/
-theorem ten_turn :
-    tenShift = ⟨1 / 2, -1 / 10⟩ * tenLength ∧
-      (⟨1 / 2, -1 / 10⟩ : QSqrt5) * ⟨0, 1⟩ = phi - rat 1 ∧
-      isBetween (276 / 1000) (277 / 1000) (⟨1 / 2, -1 / 10⟩ : QSqrt5) = true ∧
-      allDistinct (tenMarks 60) = true ∧ (tenMarks 60).length = 60 := by
-  decide +kernel
+-- Rolled up, the exchange of order 10 is a turn by `(φ - 1)/√5` of the circle, between `0.276` and
+-- `0.277`. The first 60 marks of the point `0` are different.
+#guard tenShift = ⟨1 / 2, -1 / 10⟩ * tenLength ∧
+    (⟨1 / 2, -1 / 10⟩ : QSqrt5) * ⟨0, 1⟩ = phi - rat 1 ∧
+    isBetween (276 / 1000) (277 / 1000) (⟨1 / 2, -1 / 10⟩ : QSqrt5) = true ∧
+    allDistinct (tenMarks 60) = true ∧ (tenMarks 60).length = 60
 
 /-! ### Smaller and smaller copies -/
 
@@ -269,23 +257,19 @@ def copyHeight (k : Nat) : QSqrt 2 := (k + 1).repeat (· * ⟨-1, 1⟩) ⟨4, 0�
 /-- The point `p + 4 i (√2 - 1)^(k+1)`. -/
 def copy (k : Nat) : Pt 2 := eight.point (copyHeight k)
 
-/-- The points lie above the critical point `p` on the line of the chord. Each is `√2 - 1` times as
-far from `p` as the one before it, so a zoom about `p` by `√2 + 1`, between `2.414` and `2.415`,
-carries each point to the one before it. They are the points `orbit8 k`, in coordinates. -/
-theorem copies_scale :
-    (List.range 8).all (fun k =>
-      (copy k).1 == eight.start.1 &&
-        copyHeight (k + 1) * ⟨1, 1⟩ == copyHeight k && QSqrt.lt ⟨0, 0⟩ (copyHeight k)) = true ∧
-      isBetween (2414 / 1000) (2415 / 1000) (⟨1, 1⟩ : QSqrt 2) = true ∧
-      (List.range 3).all (fun k => (orbit8 k).coords8 == copy k) = true := by
-  decide +kernel
+-- The points lie above the critical point `p` on the line of the chord. Each is `√2 - 1` times as
+-- far from `p` as the one before it, so a zoom about `p` by `√2 + 1`, between `2.414` and `2.415`,
+-- carries each point to the one before it. They are the points `orbit8 k`, in coordinates.
+#guard (List.range 8).all (fun k =>
+    (copy k).1 == eight.start.1 &&
+      copyHeight (k + 1) * ⟨1, 1⟩ == copyHeight k && QSqrt.lt ⟨0, 0⟩ (copyHeight k)) = true ∧
+    isBetween (2414 / 1000) (2415 / 1000) (⟨1, 1⟩ : QSqrt 2) = true ∧
+    (List.range 3).all (fun k => (orbit8 k).coords8 == copy k) = true
 
-/-- The points `1`, `3` and `5` are marks of the point `p`: after `1`, `7` and `41` turns of the
-circle. The point `0` lies beyond the end of the chord. -/
-theorem copies_marks :
-    let ms := eight.marks (QSqrt.ofRat 0) 42
-    ms[1]? = some (copyHeight 1) ∧ ms[7]? = some (copyHeight 3) ∧ ms[41]? = some (copyHeight 5) ∧
-      QSqrt.lt eight.length (copyHeight 0) = true := by
-  decide +kernel
+-- The points `1`, `3` and `5` are marks of the point `p`: after `1`, `7` and `41` turns of the
+-- circle. The point `0` lies beyond the end of the chord.
+#guard let ms := eight.marks (QSqrt.ofRat 0) 42
+  ms[1]? = some (copyHeight 1) ∧ ms[7]? = some (copyHeight 3) ∧ ms[41]? = some (copyHeight 5) ∧
+    QSqrt.lt eight.length (copyHeight 0) = true
 
 end TDCSGFigures.Films.OtherChords

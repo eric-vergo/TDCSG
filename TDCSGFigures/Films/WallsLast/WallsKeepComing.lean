@@ -10,7 +10,7 @@ import TDCSGFigures.Films.WallsLast.RollUp
 The counter `n₀` at `r = 1.8`, with the window center `x = 0.87`. The lines of the floor `0` meet
 the middle line of the window in points one spacing apart. The line is rolled up on a circle, where
 these points are one point and the strip leaves an arc free. A floor up turns the point by `φ - 1`
-of the circle, and a floor is a wall exactly when its point is in the arc (`roll_spec`).
+of the circle, and a floor is a wall exactly when its point is in the arc.
 
 Beside the circle stand the floors as a tower, first `-13, …, 13`, then `-60, …, 60`. At the end the
 marks turn as a whole, which is what another place `x` does to them.

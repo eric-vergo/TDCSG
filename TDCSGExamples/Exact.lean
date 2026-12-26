@@ -6,12 +6,12 @@ import TDCSG.CriticalRadius.Five
 import TDCSGFigures.Data.Window
 
 /-!
-# The exact numbers of the figures are the real and complex numbers they stand for
+# The exact numbers are the real and complex numbers they stand for
 
-The figures compute with pairs `a + b √5` of rationals (`PILean.Exact.QSqrt5`) and with integer
-coefficients of `1, ζ, ζ², ζ³` (`PILean.Exact.Zeta5`), by code that knows no real numbers. This
-file gives their values in `ℝ` and `ℂ` and proves that the operations and the decisions of that
-code are those of the values.
+The library `TDCSGFigures` computes with pairs `a + b √5` of rationals (`PILean.Exact.QSqrt5`) and
+with integer coefficients of `1, ζ, ζ², ζ³` (`PILean.Exact.Zeta5`), by code that knows no real
+numbers. This file gives their values in `ℝ` and `ℂ` and proves that the operations and the
+decisions of that code are those of the values.
 
 ## Main definitions
 

@@ -113,14 +113,16 @@ site_browser.new_page = new_page
 # in a connection of its own: so many may wait for it (Python's own limit is 5).
 http.server.ThreadingHTTPServer.request_queue_size = 128
 
-# How often `goto` opens a page, and how many milliseconds each time it waits for the page's requests.
+# How often `goto` opens a page, and how many milliseconds each time it waits for the browser's
+# signal that the network is idle.
 OPENINGS, QUIET = 3, 30000
 
 
 def goto(page, url):
-    """Opens a page and waits until it has loaded and has no request open, as `site_browser.goto`
-    does. A page with a request that does not end is opened again, which drops the request and is said
-    in the output; after `OPENINGS` times the error stands."""
+    """Opens a page and waits for the browser's signal that its network is idle, as
+    `site_browser.goto` does. On a busy machine the signal sometimes does not come although no
+    request is open; then the page is opened again, and the output says so, with the requests that
+    are open. After `OPENINGS` times the error stands."""
     waiting = {}
     end = lambda r: waiting.pop(r, None)  # noqa: E731
     events = [("request", lambda r: waiting.update({r: r.url})), ("requestfinished", end),
@@ -135,8 +137,8 @@ def goto(page, url):
                 page.wait_for_load_state("networkidle", timeout=QUIET)
                 return
             except TimeoutError:
-                print(f"note: {url} has requests that do not end (opening {opening} of {OPENINGS}): "
-                      f"{sorted(waiting.values())[:5]}", flush=True)
+                print(f"note: {url} is not reported idle (opening {opening} of {OPENINGS}); "
+                      f"requests open: {sorted(waiting.values())[:5]}", flush=True)
                 if opening == OPENINGS:
                     raise
     finally:

@@ -42,13 +42,11 @@ def labelPair : Nat → Label × Label
 /-- The label number `k`. -/
 def labelAt (k : Nat) : Label := (labelPair k).1
 
-/-- The first six are the labels of the examples, and the others continue the places: each place is
-`1/φ` times the one before. -/
-theorem labelAt_spec :
-    (List.range 6).map labelAt = nearLabels ∧
-      (List.range 18).all (fun k => weight (labelAt k) == 0 &&
-        proj (labelAt (k + 1)) == phiInv * proj (labelAt k)) = true := by
-  decide +kernel
+-- The first six are the labels of the examples, and the others continue the places: each place is
+-- `1/φ` times the one before.
+#guard (List.range 6).map labelAt = nearLabels ∧
+    (List.range 18).all (fun k => weight (labelAt k) == 0 &&
+      proj (labelAt (k + 1)) == phiInv * proj (labelAt k)) = true
 
 /-- The place of the label number `k`. -/
 def nearPlace (k : Nat) : Pt := (proj (labelAt k)).toReal

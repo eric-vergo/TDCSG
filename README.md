@@ -1,10 +1,11 @@
 # On the Critical Radii of Two-Disk Compound Symmetry Groups
 
-Draw two closed disks of radius $r$ in the plane, one centered at $-1$ and one at $1$. A move turns
-everything inside one disk clockwise by an $n$th of a full turn and leaves the rest of the plane where
-it is. All rearrangements that moves can make form the *compound symmetry group* $GG_n(r)$. For small
-disks it is finite. The *critical radius* $r_c(n)$ is the greatest lower bound of the radii at which it
-is infinite.
+Draw two closed disks of radius *r* in the plane, one centered at −1 and one at 1. A move turns
+everything inside one disk clockwise by an *n*th of a full turn and leaves the rest of the plane where
+it is. All rearrangements that moves can make form the *compound symmetry group*. For small disks it is
+finite. The *critical radius* is the greatest lower bound of the radii at which it is infinite.
+
+We write $GG_n(r)$ for the group and $r_c(n)$ for the critical radius.
 
 **For turns by a fifth, the group is finite if and only if $r<\sqrt{3+\varphi}\approx2.149$, where
 $\varphi=(1+\sqrt5)/2$ is the golden ratio.** So $r_c(5)=\sqrt{3+\varphi}$. This is proved in Lean 4, a
@@ -93,7 +94,7 @@ You need [elan](https://github.com/leanprover/elan), which installs the version 
 ```sh
 bash scripts/get-mathlib-cache.sh   # fetch the imported Mathlib modules and their dependencies
 lake build                          # the proof library, the orbit engine and the running examples
-lake test                           # engine self-test, pins of the figures, checks of the animations
+lake test                           # tests of the engine, of the figures' data and of the animations
 ```
 
 The proof library needs only Mathlib, and the orbit engine uses core Lean alone. An exact orbit
@@ -108,6 +109,21 @@ uses these projects, each pinned to a commit in `lakefile.toml`: a
 and [PILean](https://github.com/eric-vergo/PILean), which draws the figures. The
 [release workflow](.github/workflows/blueprint.yml) builds the modules the site imports, not the
 research modules that the root `TDCSG` adds; `lake build` checks those.
+
+Fifteen modules of `TDCSG/`, with examples, checks and further bounds, are imported by no other module
+of the library, so `lake build` does not reach them, nor the modules that only they import. They are
+built by name:
+
+```sh
+lake build TDCSG.Continuation.ClockClassificationComparison TDCSG.Continuation.ExitWalkExamples \
+  TDCSG.Continuation.LoopGrowthCheck TDCSG.Continuation.ReturnResolventExamples \
+  TDCSG.CriticalRadius.SegmentAction TDCSG.CriticalRadius.SegmentCollar \
+  TDCSG.Physics.DyadicReturnExamples TDCSG.Physics.PhaseCompression \
+  TDCSG.Smoothing.EdgeRecoveryCheck TDCSG.Smoothing.OuterEntryCheck \
+  TDCSG.Smoothing.RandomExtremesCheck TDCSG.Smoothing.SignedCapCheck \
+  TDCSG.Smoothing.TwistCrossoverCheck TDCSG.Supercritical.AllHeight \
+  TDCSG.Supercritical.PolygonHeight
+```
 
 ## Check the main theorem
 
@@ -159,10 +175,9 @@ checked it. [Chapter 9](https://eric-vergo.github.io/TDCSG/Verification/) says w
 | `Comparator/FiveDisk/` | The challenge statement, its solution and the Comparator configuration |
 | `blueprint/` | The blueprint site: one chapter module per chapter in `blueprint/TDCSGBlueprint/`, build instructions in [`blueprint/README.md`](blueprint/README.md) |
 | `TDCSGFigures/` | The site's figures, drawn by [PILean](https://github.com/eric-vergo/PILean) from exact data (no Mathlib, no Verso); `figures/` is a small workspace that builds and previews them alone |
-| `TDCSGFigureTheorems.lean` | The site's page "Figures and their theorems": for every figure, what it draws, stated as theorems. 11 of the 34 figures are linked to a theorem that states their whole value; the other 23, the films, are illustrations |
-| `TDCSGExamples/` | The running examples of the figures as instances of the proof: the figures' exact definitions agree with those of `TDCSG.Five` |
+| `TDCSGExamples/` | The running examples as instances of the proof: the definitions that compute with exact numbers in `TDCSGFigures/Data/` agree with those of `TDCSG.Five` |
 | `TDCSGCompute/` | The exact orbit engine and the `tdcsg-orbit` executable (core Lean, no Mathlib), including certificate generators and checkers; see [`notes/engine.md`](notes/engine.md) |
-| `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and kernel-checked pins of the figures' words and motions |
+| `TDCSGTests/` | The test driver of `lake test`: the engine's self-test and tests of the data of the figures, the films and the animations |
 | `scripts/` | Checks and tools of the site and the build at the top, exact experiments and tests of the library in folders by topic; see the [index](scripts/README.md) |
 | `certificates/` | Small finiteness certificates and relative certificates, with their SHA-256 sums; formats in [`notes/certificates.md`](notes/certificates.md) and [`notes/relative-certificates.md`](notes/relative-certificates.md) |
 | `notes/` | Research notes; see the [index](notes/README.md) |

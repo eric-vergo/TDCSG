@@ -26,8 +26,8 @@ The component at `r = 2.14`, `x = 7/100` is recorded too (`narrow_component` and
 It also has 6 labels, and the phase of its good level `0` clears the bound by less than `1/50000`,
 too little to draw.
 
-Everything is decided exactly in `ℚ(√5)` and `ℤ[ζ₅]`, with the definitions that the figures draw
-from (`TDCSGFigures.inWindow`, `TDCSGFigures.isGoodLevel`), and the kernel evaluates every
+Everything is decided exactly in `ℚ(√5)` and `ℤ[ζ₅]`, with definitions that a computer can
+evaluate (`TDCSGFigures.inWindow`, `TDCSGFigures.isGoodLevel`), and the kernel evaluates every
 statement (`decide +kernel`). The longer searches are evaluated with the window test in integers
 (`TDCSGFigures.windowTest`), which `inWindow_radiusSq` proves equal to `inWindow`.
 

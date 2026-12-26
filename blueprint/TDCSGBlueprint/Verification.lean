@@ -220,11 +220,9 @@ number := false
 own proofs, not the written ones. A few statements in {ref "known"}[Chapter 8] are proved on paper
 only. Their mark is ○.
 
-*The figures and their movement.* For 11 of the 34 figures a theorem checked by Lean states what is
-drawn. The other 23 are the films: they are illustrations, and no theorem covers them.
-{ref "figure-theorems"}[Figures and their theorems] says what each theorem leaves out. When a picture
-moves, the browser moves the points between the pictures computed in Lean, and nothing is claimed
-about what it shows on the way. No theorem covers layout, lettering or colors.
+*The figures and their movement.* The figures and the films are illustrations. A program draws them
+from exact numbers, rounding places where it must, and no theorem says what they show. When a picture
+moves, the browser moves the points between the pictures that the program has computed.
 
 *Counts of places.* The numbers 71, 151 and 801 on the front page come from a tested program that
 computes exactly, not from the kernel. The kernel has checked two counts of centers, both at radius

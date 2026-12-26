@@ -13,7 +13,7 @@ walks in the center graph given by the directions of their steps, and the search
 with the window test in integers (`layers_rat`).
 
 The files `TDCSGFigures.Data.Films.*` hold what the films of the blueprint draw, one file for each
-chapter: the numbers and points, and theorems, evaluated by the kernel (`decide +kernel`), with the
+chapter: the numbers and points, and tests, evaluated when the file is built (`#guard`), of the
 facts that the captions state. They hold no drawing. A definition whose docstring says
 *illustration* fixes a layout or a decimal value taken from elsewhere, and is not exact data.
 -/

@@ -62,7 +62,7 @@ def reducedPhase (m : Int) : Option QSqrt5 := do
   return t - rat k
 
 /-- The rational within `2⁻⁶⁴` of the reduced phase at which its marker is drawn (`0` if it is
-not decided; `levelPhases_spec` states it is decided for every level drawn). -/
+not decided; a test below requires that it is decided for every level drawn). -/
 def phaseAt (m : Int) : Rat := ((reducedPhase m).map fun q => (QSqrt.ball q 64).centre).getD 0
 
 /-- `η / L` at `r = 1.8`, the width of each good band in units of `L`. -/

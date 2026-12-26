@@ -8,9 +8,9 @@ import TDCSGFigures.Films.WallsFirst.Star
 # The film "Where the stairs stand"
 
 The window of the short walk turns until the arrow of the counter `n₂` points right. The midpoint of
-the stair from `e₀ - e₂` to `e₀` is then `0.557` to the left of the window's center
-(`stair_turned`). The midpoints of all stairs up from floor `-1` lie on vertical lines `√5/2` apart,
-and one floor up the lines have slid by `(φ - 1) √5/2` (`combLine_table`, `comb_slides`).
+the stair from `e₀ - e₂` to `e₀` is then `0.557` to the left of the window's center.
+The midpoints of all stairs up from floor `-1` lie on vertical lines `√5/2` apart,
+and one floor up the lines have slid by `(φ - 1) √5/2`.
 
 The turn, the stairs, the lines and the slides are exact. The stairs of the picture are those of the
 labels `moreStairs`, a choice among infinitely many.

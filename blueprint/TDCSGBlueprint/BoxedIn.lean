@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
-import TDCSGFigureTheorems
+import TDCSGFigures
 import TDCSG.CriticalRadius.Five
 import TDCSGBlueprint.TwoDisks
 
@@ -195,7 +195,7 @@ whose label is reachable and hence lies in the box. So the orbit of every point 
 {bpref "box_finite"}[] applies.
 :::
 
-:::figure TDCSGFigures.radiusLineFinite (label := "radius-line-finite") (inline := true) (links := TDCSGFigures.radiusLineFinite_full) (alt := "A line of radii. Above, the finite half, drawn thick, ends in an open ring at R; below, the infinite half starts with a filled dot at R.")
+:::figure TDCSGFigures.radiusLineFinite (label := "radius-line-finite") (inline := true) (alt := "A line of radii. Above, the finite half, drawn thick, ends in an open ring at R; below, the infinite half starts with a filled dot at R.")
 The finite half $`r<R`, drawn thick, stops short of $`R` (open ring). The infinite half $`r\ge R`, below it, contains $`R` (filled dot).
 :::
 
@@ -219,7 +219,7 @@ radii with an infinite group are then exactly the closed half-line $`[R,\infty)`
 is $`R`, so the critical radius is $`R`.
 :::
 
-:::figure TDCSGFigures.radiusThreshold (label := "threshold-classification") (inline := true) (links := TDCSGFigures.radiusThreshold_full) (alt := "Two half-lines meet at R, the finite one at an open ring, the infinite one at a filled dot.")
+:::figure TDCSGFigures.radiusThreshold (label := "threshold-classification") (inline := true) (alt := "Two half-lines meet at R, the finite one at an open ring, the infinite one at a filled dot.")
 For each $`r<R`, one box bounds the orbits of all points.
 At $`R`, three words already give the point $`0` an infinite orbit.
 :::
@@ -266,7 +266,7 @@ $`[-3,6]`, $`[-5,4]`, $`[-5,4]`, $`[-3,6]` for $`n_0` to $`n_4` (`TDCSGFigures.E
 *Its walls.* The nearest walls at floor $`-3` or below and at floor $`3` or above are
 $`-87` and $`57` for $`n_0`, $`-16` and $`128` for $`n_1` and $`n_4`, and $`-5` and $`139` for $`n_2` and $`n_3`. Lean has proved that they are walls
 (`TDCSGExamples.long_isGoodLevel_walls`); that none is nearer is decided exactly (`TDCSGFigures.Examples.long_walls`). The counter $`n_0` has one more wall at floor $`2`,
-the nearest one above the floors it takes; this too is decided exactly (`TDCSGFigures.Films.Box.floor_two_isWall`).
+the nearest one above the floors it takes; this too is computed exactly.
 
 *Walks that use no stair at a wall.* For $`r\le4-\sqrt{15-7\varphi}\approx2.083` no stair fits at a wall at all. _(Proved on paper: {ref "walls-remarks"}[Chapter 4].)_ Closer to $`R` there are examples too: at $`r=2.12`, $`x=0.472`, one can reach
 $`440` labels from $`0`, and no edge between them is a stair at a wall. _(Numerical.)_

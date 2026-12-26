@@ -45,12 +45,10 @@ def outside : Pt := stops.getD 3 middle
 def otherWalk : List (Letter × Bool) :=
   (shortWordIdle.zip (trace radiusSq shortWordIdle origin)).map fun (l, z) => (l, l.covers radiusSq z)
 
-/-- On the point `0` the word acts by its six letters `b` alone. It ends at `1 - ζ⁴`, and not at `0`. -/
-theorem otherWalk_ends :
-    otherWalk.map (·.2) = shortWordIdle.map (· == .b) ∧
-      ((trace radiusSq shortWordIdle origin).getLast? == some (rightCentre - zeta 4)) = true ∧
-      (rightCentre - zeta 4 == origin) = false := by
-  decide +kernel
+-- On the point `0` the word acts by its six letters `b` alone. It ends at `1 - ζ⁴`, and not at `0`.
+#guard otherWalk.map (·.2) = shortWordIdle.map (· == .b) ∧
+    ((trace radiusSq shortWordIdle origin).getLast? == some (rightCentre - zeta 4)) = true ∧
+    (rightCentre - zeta 4 == origin) = false
 
 /-! ### The word as a row of letters -/
 

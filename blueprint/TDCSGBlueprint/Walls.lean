@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI GPT-6.2 Astra, Claude
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
-import TDCSGFigureTheorems
+import TDCSGFigures
 import TDCSG.CriticalRadius.Five
 import TDCSG.CriticalRadius.Five.LensTip
 
@@ -307,7 +307,7 @@ and is argued on paper, not in Lean.
 The amount $`\varphi-1` is irrational. So the points never repeat, and they come back to the arc again
 and again. {figref "level-phases"}[] shows the floors $`-13` to $`9` all at once.
 
-:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (links := TDCSGFigures.Levels.levelPhases_full) (alt := "A plot of the phase of each floor m from minus 13 to 9, in units of L, between minus one half and one half. The floors minus 10, minus 2 and 3 land in the shaded bands of the walls next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
+:::figure TDCSGFigures.Levels.levelPhases (label := "level-phases") (inline := true) (alt := "A plot of the phase of each floor m from minus 13 to 9, in units of L, between minus one half and one half. The floors minus 10, minus 2 and 3 land in the shaded bands of the walls next to plus and minus L over 2; dashed vertical lines mark lo = minus 10 and hi = 3, and a shaded column marks the gap |m| ≤ 2.")
 The floors of {figref "walls-keep-coming"}[the film] in one picture. Each dot shows how far the nearest line of the comb is from the
 window's center, in units of $`L`. The floors in the two bands (large dots) are walls. The proof of the
 next chapter looks for a wall $`lo` on floor $`-3` or below and a wall $`hi` on floor $`3` or above, so

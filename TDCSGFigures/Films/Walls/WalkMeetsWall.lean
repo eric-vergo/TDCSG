@@ -16,7 +16,7 @@ under the line of the comb that it belongs to. The heights of the shelves are a 
 drawing.
 
 The origin is the center of the window. All places, lines and moves are exact, also between two
-floors, where the comb slides by `(φ - 1) L` for each floor (`comb_slides`).
+floors, where the comb slides by `(φ - 1) L` for each floor.
 
 ## Main definitions
 

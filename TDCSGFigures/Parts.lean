@@ -14,7 +14,7 @@ with the critical radius `R = √(3 + φ)` marked: above it the radii at which `
 half-line `r < R`, ending in an open ring at `R`; below it the radii at which it is infinite, the
 closed half-line `r ≥ R`, starting with a filled dot at `R`. The first draws the
 infinite half thick, the second the finite half. `R` lies exactly between `2` and `3` (`4 < 3 + φ <
-9`, `radiusLineInfinite_spec`, `radiusLineFinite_spec`).
+9`).
 -/
 
 namespace TDCSGFigures

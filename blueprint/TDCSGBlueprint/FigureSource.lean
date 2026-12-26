@@ -7,7 +7,7 @@ import PILeanVerso
 /-!
 # The source line of a figure, folded
 
-PILean writes the source line of a figure (its declaration, fingerprint and theorem) under the
+PILean writes the source line of a figure (its declaration, file and fingerprint) under the
 caption. `withFoldedSources` makes the generator put it in a disclosure of its own, "Source", so
 that the text reads without it. The disclosure is part of the page: it needs no script.
 -/
@@ -26,7 +26,7 @@ partial def fold : Html → Html
     let line := Html.element name attrs (fold children)
     if isSourceLine attrs then
       .element "details" #[("class", "td_source")] <| .seq #[
-        .element "summary" #[("title", "The code of this figure and its theorem")] (.text "Source"),
+        .element "summary" #[("title", "The code of this figure")] (.text "Source"),
         line]
     else line
   | .seq parts => .seq (parts.map fold)

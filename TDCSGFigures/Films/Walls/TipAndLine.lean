@@ -17,7 +17,7 @@ critical radius it touches the line.
 The origin is the center of the window. At every radius the window, its moved copy, the line and the
 steps are exact. The tip of the lens has a square root that the field of the film does not hold;
 it is drawn less than `2⁻²⁴` from its place. The last radius is the rational number `lastRadius`,
-less than `10⁻⁹` below the critical one (`lastRadius_near`).
+less than `10⁻⁹` below the critical one.
 
 ## Main definitions
 
@@ -96,11 +96,9 @@ def deadCenter : List (Elem Num) :=
 /-- A rational number just below the critical radius `√(3 + φ)`. -/
 def lastRadius : Rat := 2148961141 / 1000000000
 
-/-- `lastRadius` is less than `10⁻⁹` below the critical radius. -/
-theorem lastRadius_near :
-    QSqrt.lt (rat (lastRadius * lastRadius)) threePlusPhi = true ∧
-      QSqrt.lt threePlusPhi (rat ((lastRadius + 1 / 10 ^ 9) * (lastRadius + 1 / 10 ^ 9))) = true := by
-  decide +kernel
+-- `lastRadius` is less than `10⁻⁹` below the critical radius.
+#guard QSqrt.lt (rat (lastRadius * lastRadius)) threePlusPhi = true ∧
+    QSqrt.lt threePlusPhi (rat ((lastRadius + 1 / 10 ^ 9) * (lastRadius + 1 / 10 ^ 9))) = true
 
 /-! ### The film -/
 
@@ -114,7 +112,7 @@ def tipMagnifier (v : String → Rat) : Magnifier :=
   { source := vadd (corner (v "r") 1) (spot (1 / 10 / k) (-31 / 50 / k))
     factor := k, center := spot (203 / 100) (-7 / 20), radius := 4 / 5 }
 
-/-- The radius at which the line enters the window, to three places (`cutLine_enters`). -/
+/-- The radius at which the line enters the window, to three places. -/
 def enterRadius : Rat := 2083 / 1000
 
 /-- The radii of the last four steps, each with its words and the magnification of the inset. -/

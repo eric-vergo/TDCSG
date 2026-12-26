@@ -5,136 +5,115 @@ Authors: Eric Vergo, Claude Opus 5.5, OpenAI GPT-6.3 Astra
 import TDCSGTests.Motions.Registry
 
 /-!
-# The exact arrival checks of the animations refuse wrong moves
+# Tests of the exact arrival checks of the animations
 
 The animations of the site other than the frame pair check every declared turn and slide exactly
 (`TDCSGFigures.allArrive`): the move, applied in `ℚ(ζ₅)` or `ℚ(√5)²` to the anchors of the actors of
-one key, must give those of the next. Each theorem here changes one thing, a centre, a fraction of
-a turn, a vector of a slide or the place of an actor, and proves, by `decide +kernel`, that the
-check then fails. The figures' own statements are on the page of the figures' theorems
-(`TDCSGFigures.generatorStep_keys` and the other `_keys` theorems).
+one key, must give those of the next. The first tests require this of the animations on the site;
+the others change one thing, a centre, a fraction of a turn, a vector of a slide or the place of an
+actor, and require that the check then fails.
 
 `engineErrors` lists the errors PILean's engine reports for the animations of the site, wide and
 narrow; the test driver (`TDCSGTests.Main`, run by `lake test`) runs it compiled and fails when the
 list is not empty, so that a drawn move that misses its key stops the gate. A `#guard` line requires
 that every caption and title has all its characters in PILean's lettering, which draws them on the
-contact sheets and in print. The other `#guard` lines pin the captions of the animations whose
-captions are built from their data, word for word, by evaluation: the kernel does not reduce the
-string functions these captions are built with, so the theorems state the caption functions and
-these lines their texts. -/
+contact sheets and in print. The other `#guard` lines compare the captions that are built
+from data word for word. -/
 
 namespace TDCSGTests.Motions
 
 open PILean PILean.Exact TDCSGFigures TDCSGFigures.Early
 
-/-- The generator's turn about `+1` instead of `-1` misses its key. -/
-theorem generator_wrongCentre :
-    allArrive 2 (fun k => if k == 0 then [("disk", .turn ⟨ZetaFrac.ofZeta rightCentre, -1 / 5⟩)]
-      else generatorMoves k) generatorActors = false := by
-  decide +kernel
+-- Every declared turn and slide of the animations carries the anchors of one key onto the next.
+#guard jumpArrives && disjointArrives && generatorArrives && stepsArrive && intervalArrives &&
+  orbitArrives && Confinement.compArrives && Confinement.walkArrives && Levels.crossArrives &&
+  Levels.zoomArrives && Levels.stripArrives && turnsAreFifths
 
-/-- The generator's turn counterclockwise instead of clockwise misses its key. -/
-theorem generator_wrongDirection :
-    allArrive 2 (fun k => if k == 0 then [("disk", .turn ⟨ZetaFrac.ofZeta leftCentre, 1 / 5⟩)]
-      else generatorMoves k) generatorActors = false := by
-  decide +kernel
+-- The declared turns, with their sense: a fifth of a turn clockwise each.
+#guard declaredTurns 2 jumpMoves == [-1 / 5] &&
+  declaredTurns 3 disjointMoves == [-1 / 5, -1 / 5, -1 / 5, -1 / 5]
 
-/-- A sample of the left disk drawn somewhere else after the turn is caught. -/
-theorem generator_displaced :
-    allArrive 2 generatorMoves (fun k => if k == 1 then
-      [⟨"disk", [ZetaFrac.ofZeta aZero, ZetaFrac.ofZeta leftCentre, ZetaFrac.ofZeta aZero,
-        ZetaFrac.ofZeta origin]⟩, ⟨"outside", fixedSamples.map ZetaFrac.ofZeta⟩]
-      else generatorActors k) = false := by
-  decide +kernel
+-- The two animations of the site end on their stills, the figures of the jump and of the two turns.
+#guard extensionJump.poster == 2 && disjointDisks.poster == 3
 
-/-- The generator's turn declared as `4/5`, the same turn the other way round plus a full turn,
-arrives exactly, since the arrival check works modulo a full turn; the declared fractions, which
-`generatorStep_keys` writes out as `[-1/5]`, tell it apart. -/
-theorem generator_fourFifths :
-    let moves := fun k =>
-      if k == 0 then [("disk", ExactMove.turn ⟨ZetaFrac.ofZeta leftCentre, 4 / 5⟩)]
-      else generatorMoves k
-    allArrive 2 moves generatorActors = true ∧ (declaredTurns 2 moves == [-1 / 5]) = false := by
-  decide +kernel
+-- The generator's turn about `+1` instead of `-1` misses its key.
+#guard allArrive 2 (fun k => if k == 0 then [("disk", .turn ⟨ZetaFrac.ofZeta rightCentre, -1 / 5⟩)]
+    else generatorMoves k) generatorActors = false
 
-/-- The word `a b b a` with the second letter turning about `-1` misses its key. -/
-theorem steps_wrongCentre :
-    allArrive 4 (fun k => if k == 1 then
-      [("point", .turn ⟨ZetaFrac.ofZeta leftCentre, -1 / 5⟩), ("pivot-right", .appear),
-        ("trail-1", .appear), ("pivot-left", .vanish)] else stepMoves k) stepActors = false := by
-  decide +kernel
+-- The generator's turn counterclockwise instead of clockwise misses its key.
+#guard allArrive 2 (fun k => if k == 0 then [("disk", .turn ⟨ZetaFrac.ofZeta leftCentre, 1 / 5⟩)]
+    else generatorMoves k) generatorActors = false
 
-/-- A turn declared for the last letter, which does not act, is caught. -/
-theorem steps_idleLetterTurns :
-    allArrive 4 (fun k => if k == 3 then
-      [("point", .turn (stepTurn 3)), ("reach", .appear), ("pivot-right", .vanish)]
-      else stepMoves k) stepActors = false := by
-  decide +kernel
+-- A sample of the left disk drawn somewhere else after the turn is caught.
+#guard allArrive 2 generatorMoves (fun k => if k == 1 then
+    [⟨"disk", [ZetaFrac.ofZeta aZero, ZetaFrac.ofZeta leftCentre, ZetaFrac.ofZeta aZero,
+      ZetaFrac.ofZeta origin]⟩, ⟨"outside", fixedSamples.map ZetaFrac.ofZeta⟩]
+    else generatorActors k) = false
 
-/-- The bar of the jump turned by `2/5` of a turn misses its key. -/
-theorem jump_wrongFraction :
-    allArrive 2 (fun k => if k == 0 then [("inner", .turn ⟨ZetaFrac.ofZeta origin, -2 / 5⟩),
-      ("gap", .vanish), ("gap-label", .vanish), ("p-label", .vanish)] else jumpMoves k)
-      jumpActors = false := by
-  decide +kernel
+-- The generator's turn declared as `4/5`, the same turn the other way round plus a full turn,
+-- arrives exactly, since the arrival check works modulo a full turn; the declared fractions tell it
+-- apart.
+#guard let moves := fun k =>
+    if k == 0 then [("disk", ExactMove.turn ⟨ZetaFrac.ofZeta leftCentre, 4 / 5⟩)]
+    else generatorMoves k
+  allArrive 2 moves generatorActors = true ∧ (declaredTurns 2 moves == [-1 / 5]) = false
 
-/-- In the copy of `b`, then `a`, turning `x` first misses its key. -/
-theorem disjoint_wrongOrder :
-    allArrive 3 (fun k => if k == 0 then
-      [("ab-x", .turn (disjointTurnA true)), ("ba-x", .turn (disjointTurnA false))]
-      else disjointMoves k) disjointActors = false := by
-  decide +kernel
+-- The word `a b b a` with the second letter turning about `-1` misses its key.
+#guard allArrive 4 (fun k => if k == 1 then
+    [("point", .turn ⟨ZetaFrac.ofZeta leftCentre, -1 / 5⟩), ("pivot-right", .appear),
+      ("trail-1", .appear), ("pivot-left", .vanish)] else stepMoves k) stepActors = false
 
-/-- An actor whose anchors are left out is caught: the copy of `a`, then `b` with no anchors for
-its moving `x` fails the check. -/
-theorem disjoint_emptyAnchors :
-    allArrive 3 disjointMoves (fun k => (disjointActors k).map fun a =>
-      if a.id == "ab-x" then { a with anchors := [] } else a) = false := by
-  decide +kernel
+-- A turn declared for the last letter, which does not act, is caught.
+#guard allArrive 4 (fun k => if k == 3 then
+    [("point", .turn (stepTurn 3)), ("reach", .appear), ("pivot-right", .vanish)]
+    else stepMoves k) stepActors = false
 
-/-- Piece 3 of the interval exchange slid by `2φ - 2` instead of `2φ - 4` misses its key. -/
-theorem interval_wrongVector :
-    allArrive 4 (fun k => if k == 2 then
-      [("piece-3", .slide (phi * rat 2 - rat 2, rat (-1 / 2)))] else intervalMoves k)
-      intervalActors = false := by
-  decide +kernel
+-- The bar of the jump turned by `2/5` of a turn misses its key.
+#guard allArrive 2 (fun k => if k == 0 then [("inner", .turn ⟨ZetaFrac.ofZeta origin, -2 / 5⟩),
+    ("gap", .vanish), ("gap-label", .vanish), ("p-label", .vanish)] else jumpMoves k)
+    jumpActors = false
 
-/-- A hop of the orbit by `2φ - 2` where word 3 applies misses its key. -/
-theorem orbit_wrongHop :
-    allArrive (orbitHops + 1) (fun k => if k == 0 then
-      [("hop", .slide (phi * rat 2 - rat 2, rat (-1 / 20))), ("row-0", .appear)]
-      else orbitMoves k) orbitActors = false := by
-  decide +kernel
+-- In the copy of `b`, then `a`, turning `x` first misses its key.
+#guard allArrive 3 (fun k => if k == 0 then
+    [("ab-x", .turn (disjointTurnA true)), ("ba-x", .turn (disjointTurnA false))]
+    else disjointMoves k) disjointActors = false
 
-/-- The walk's first step slid by `-ζ` instead of `+ζ` misses its key. -/
-theorem walk_wrongVector :
-    allArrive (Confinement.path.length + 1) (fun k => if k == 0 then
-      [("walker", .slide (ZetaFrac.ofZeta (-zeta 1))), ("edge-0", .appear), ("label-1", .appear)]
-      else Confinement.walkMoves k) Confinement.walkActors = false := by
-  decide +kernel
+-- An actor whose anchors are left out is caught: the copy of `a`, then `b` with no anchors for
+-- its moving `x` fails the check.
+#guard allArrive 3 disjointMoves (fun k => (disjointActors k).map fun a =>
+    if a.id == "ab-x" then { a with anchors := [] } else a) = false
 
-/-- The crossing's walk slid from `n` straight to the leaf, where the key has it at `(1.512, 0)`,
-misses its key. -/
-theorem crossing_wrongSlide :
-    allArrive 5 (fun k => if k == 0 then
-      [("walker", .slide (Levels.zetaFracSub Levels.leafZ Levels.nZ))]
-      else Levels.crossMoves k) Levels.crossActors = false := by
-  decide +kernel
+-- Piece 3 of the interval exchange slid by `2φ - 2` instead of `2φ - 4` misses its key.
+#guard allArrive 4 (fun k => if k == 2 then
+    [("piece-3", .slide (phi * rat 2 - rat 2, rat (-1 / 2)))] else intervalMoves k)
+    intervalActors = false
 
-/-- The first layer of the component found with one of its labels left out of the declared
-appearances misses its key. -/
-theorem component_missingAppearance :
-    allArrive (Confinement.lastLayer + 1) (fun d => if d == 0 then
-      (Confinement.compMoves 0).filter (·.1 != "label-1") else Confinement.compMoves d)
-      Confinement.compActors = false := by
-  decide +kernel
+-- A hop of the orbit by `2φ - 2` where word 3 applies misses its key.
+#guard allArrive (orbitHops + 1) (fun k => if k == 0 then
+    [("hop", .slide (phi * rat 2 - rat 2, rat (-1 / 20))), ("row-0", .appear)]
+    else orbitMoves k) orbitActors = false
 
-/-- The ring of the phases slid from level `-13` to level `-12` along `(1, 0)` misses its key. -/
-theorem winding_wrongSlide :
-    allArrive (Levels.levelCount - 1) (fun k => if k == 0 then
-      [("tracer", .slide (rat 1, rat 0)), ("level--12", .appear)] else Levels.stripMoves k)
-      Levels.stripActors = false := by
-  decide +kernel
+-- The walk's first step slid by `-ζ` instead of `+ζ` misses its key.
+#guard allArrive (Confinement.path.length + 1) (fun k => if k == 0 then
+    [("walker", .slide (ZetaFrac.ofZeta (-zeta 1))), ("edge-0", .appear), ("label-1", .appear)]
+    else Confinement.walkMoves k) Confinement.walkActors = false
+
+-- The crossing's walk slid from `n` straight to the leaf, where the key has it at `(1.512, 0)`,
+-- misses its key.
+#guard allArrive 5 (fun k => if k == 0 then
+    [("walker", .slide (Levels.zetaFracSub Levels.leafZ Levels.nZ))]
+    else Levels.crossMoves k) Levels.crossActors = false
+
+-- The first layer of the component found with one of its labels left out of the declared
+-- appearances misses its key.
+#guard allArrive (Confinement.lastLayer + 1) (fun d => if d == 0 then
+    (Confinement.compMoves 0).filter (·.1 != "label-1") else Confinement.compMoves d)
+    Confinement.compActors = false
+
+-- The ring of the phases slid from level `-13` to level `-12` along `(1, 0)` misses its key.
+#guard allArrive (Levels.levelCount - 1) (fun k => if k == 0 then
+    [("tracer", .slide (rat 1, rat 0)), ("level--12", .appear)] else Levels.stripMoves k)
+    Levels.stripActors = false
 
 /-! ### Lettering and captions of the site animations -/
 
@@ -153,8 +132,7 @@ example : radiusStyle.text = houseStyle.text := rfl
 
 /-! ### The orbits of zero as the radius grows
 
-The orbits of `TDCSGFigures.orbitRadius` come from the exact orbit engine, which the kernel does
-not run, so their facts are checked here by evaluation. -/
+The orbits of `TDCSGFigures.orbitRadius` come from the exact orbit engine. -/
 
 section OrbitRadius
 

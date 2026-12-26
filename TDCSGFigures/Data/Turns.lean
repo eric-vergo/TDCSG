@@ -58,8 +58,8 @@ def Early.Letter.turns (l : Early.Letter) : Rat :=
 of a full turn, `1/5` or `-1/5`, and its factor (`turnFactor`) is the letter's turn `Letter.turn`
 (`ζ⁴`, clockwise, for `a` and `b`; `ζ` for their inverses), the turn of its exact rotation
 (`Letter.rotate`). The exact arrival check works modulo a full turn (a turn by `-4/5` lands where
-one by `1/5` does), so the sense and the size of each declared turn are pinned by this and by the
-declared fractions each animation's statement writes out. -/
+one by `1/5` does), so the sense and the size of each declared turn are tested by this and by the
+declared fractions that the tests write out. -/
 def turnsAreFifths : Bool :=
   [Early.Letter.a, .aInv, .b, .bInv].all fun l =>
     turnFactor l.turns == some l.turn && (l.turns == 1 / 5 || l.turns == -1 / 5)

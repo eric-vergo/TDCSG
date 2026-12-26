@@ -38,20 +38,18 @@ def pieces : List ((Int × Int) × (Int × Int)) :=
 def images : List ((Int × Int) × (Int × Int)) :=
   [((-3, 2), (-1, 1)), ((-1, 1), (1, 0)), ((-1, 0), (-3, 2))]
 
-/-- Each word carries its piece onto the listed image, every letter turning the whole piece. The
-images fill the chord again: from the end `-E` the piece 3, then the piece 1, then the piece 2,
-which reaches the end `E`. -/
-theorem words_exchange :
-    (List.range 3).all (fun i =>
-      let (p, q) := pieces.getD i ((0, 0), (0, 0))
-      let (p', q') := images.getD i ((0, 0), (0, 0))
-      wordChecks (i + 1) &&
-        (wordPath (i + 1)).head? == some (chordPoint p.1 p.2, chordPoint q.1 q.2) &&
-        (wordPath (i + 1)).getLast? == some (chordPoint p'.1 p'.2, chordPoint q'.1 q'.2)) = true ∧
-      isBetween (-1) 1 (goldenInt (-3) 2) = true ∧
-      QSqrt.lt (goldenInt (-3) 2) (goldenInt (-1) 1) = true ∧
-      isBetween (-1) 1 (goldenInt (-1) 1) = true := by
-  decide +kernel
+-- Each word carries its piece onto the listed image, every letter turning the whole piece. The
+-- images fill the chord again: from the end `-E` the piece 3, then the piece 1, then the piece 2,
+-- which reaches the end `E`.
+#guard (List.range 3).all (fun i =>
+    let (p, q) := pieces.getD i ((0, 0), (0, 0))
+    let (p', q') := images.getD i ((0, 0), (0, 0))
+    wordChecks (i + 1) &&
+      (wordPath (i + 1)).head? == some (chordPoint p.1 p.2, chordPoint q.1 q.2) &&
+      (wordPath (i + 1)).getLast? == some (chordPoint p'.1 p'.2, chordPoint q'.1 q'.2)) = true ∧
+    isBetween (-1) 1 (goldenInt (-3) 2) = true ∧
+    QSqrt.lt (goldenInt (-3) 2) (goldenInt (-1) 1) = true ∧
+    isBetween (-1) 1 (goldenInt (-1) 1) = true
 
 /-! ### The marks on the circle -/
 
@@ -64,15 +62,13 @@ def mark (k : Nat) : QSqrt5 := (returnAt k + rat 1) * rat (1 / 2)
 /-- The first 61 marks. -/
 def marks : List QSqrt5 := (List.range 61).map mark
 
-/-- Joined at its ends, the chord is a circle, and the exchange is one turn of it by `φ - 1`, about
-`0.618` of a full turn: every mark comes from the one before it by adding `φ - 1` or, if this
-passes the end of the circle, `φ - 2`. The first 61 marks are different. -/
-theorem marks_turn :
-    marks.all (fun s => QSqrt.le (rat 0) s && QSqrt.lt s (rat 1)) = true ∧
-      (marks.zip marks.tail).all (fun (s, s') =>
-        s' == s + goldenInt (-1) 1 || s' == s + goldenInt (-2) 1) = true ∧
-      allDistinct marks = true ∧ marks.head? = some (rat (1 / 2)) := by
-  decide +kernel
+-- Joined at its ends, the chord is a circle, and the exchange is one turn of it by `φ - 1`, about
+-- `0.618` of a full turn: every mark comes from the one before it by adding `φ - 1` or, if this
+-- passes the end of the circle, `φ - 2`. The first 61 marks are different.
+#guard marks.all (fun s => QSqrt.le (rat 0) s && QSqrt.lt s (rat 1)) = true ∧
+    (marks.zip marks.tail).all (fun (s, s') =>
+      s' == s + goldenInt (-1) 1 || s' == s + goldenInt (-2) 1) = true ∧
+    allDistinct marks = true ∧ marks.head? = some (rat (1 / 2))
 
 /-! ### A radius slightly below the critical one -/
 
@@ -97,27 +93,23 @@ def tightTests : List (List (Nat × Bool)) :=
   [[(2, true), (3, true)], [(1, false), (2, false)],
     [(0, true), (1, true), (4, false), (5, false)]]
 
-/-- Every disk test of the three words either holds with equality at the critical radius, and it is
-one of `tightTests`, or has a squared distance of at most `37/2 - 13√5/2`, less than `1.992²`. -/
-theorem tests_dichotomy :
-    (List.range 3).all (fun i => (testDistances (i + 1)).all fun (k, p, q) =>
-      [(p, false), (q, true)].all fun (s, e) =>
-        if (tightTests.getD i []).contains (k, e) then s == threePlusPhi
-        else QSqrt.le s ⟨37 / 2, -13 / 2⟩) = true ∧
-      QSqrt.lt ⟨37 / 2, -13 / 2⟩ (rat (249 / 125 * (249 / 125))) = true := by
-  decide +kernel
+-- Every disk test of the three words either holds with equality at the critical radius, and it is
+-- one of `tightTests`, or has a squared distance of at most `37/2 - 13√5/2`, less than `1.992²`.
+#guard (List.range 3).all (fun i => (testDistances (i + 1)).all fun (k, p, q) =>
+    [(p, false), (q, true)].all fun (s, e) =>
+      if (tightTests.getD i []).contains (k, e) then s == threePlusPhi
+      else QSqrt.le s ⟨37 / 2, -13 / 2⟩) = true ∧
+    QSqrt.lt ⟨37 / 2, -13 / 2⟩ (rat (249 / 125 * (249 / 125))) = true
 
-/-- **Which letter fails first.** At the radii `2`, `2.13`, `2.14` and `2.148`, below the critical
-one, the tests that fail are the same, `tightTests`; by `tests_dichotomy` this is so from `1.992` up
-to the critical radius. Played in order, word 3 fails at its first letter `a`, at the end `E` of the
-chord, which sticks out of the left disk. Word 2 fails at its second letter `b` and word 1 at its
-third letter `b⁻¹`, both at the cut `(1 - φ) E`. -/
-theorem failing_below :
-    [2, 213 / 100, 107 / 50, 537 / 250].all (fun r : Rat =>
-      (List.range 3).map (fun i => failingTests (rat (r * r)) (i + 1)) == tightTests) = true ∧
-      (tightTests.map fun l => l.head?.map (·.1)) = [some 2, some 1, some 0] ∧
-      word₁[2]? == some .bInv ∧ word₂[1]? == some .b ∧ word₃[0]? == some .a := by
-  decide +kernel
+-- **Which letter fails first.** At the radii `2`, `2.13`, `2.14` and `2.148`, below the critical
+-- one, the tests that fail are the same, `tightTests`; by the test above this is so from `1.992`
+-- up to the critical radius. Played in order, word 3 fails at its first letter `a`, at the end `E`
+-- of the chord, which sticks out of the left disk. Word 2 fails at its second letter `b` and word 1
+-- at its third letter `b⁻¹`, both at the cut `(1 - φ) E`.
+#guard [2, 213 / 100, 107 / 50, 537 / 250].all (fun r : Rat =>
+    (List.range 3).map (fun i => failingTests (rat (r * r)) (i + 1)) == tightTests) = true ∧
+    (tightTests.map fun l => l.head?.map (·.1)) = [some 2, some 1, some 0] ∧
+    word₁[2]? == some .bInv ∧ word₂[1]? == some .b ∧ word₃[0]? == some .a
 
 /-- The parameter `t` at which the chord leaves the left disk of squared radius `r2`, beyond its
 midpoint: `|t E + 1|² = r²`, with `|E|² = 5/2 - √5/2` and `Re E = √5/2`. By symmetry it leaves the
@@ -127,20 +119,18 @@ def leavesAt (r2 : QSqrt5) : Surd :=
   let b : QSqrt5 := rat 0 - ⟨0, 1 / 2⟩ * inv
   { base := b, roots := [(1, b * b + (r2 - rat 1) * inv)] }
 
-/-- `leavesAt` solves its equation, for `r = 2.14`: with `t = b + √Q`,
-`|E|² (b² + Q) + √5 b + 1 = r²` and `2 |E|² b + √5 = 0`. At the critical radius it is `1`, the end
-of the chord; at `r = 2.14` it lies between `0.992` and `0.993`. -/
-theorem leavesAt_eq :
-    chordEnd.normSq = ⟨5 / 2, -1 / 2⟩ ∧ chordEnd.realPart = ⟨0, 1 / 2⟩ ∧
-      (let r2 := rat (107 / 50 * (107 / 50))
-        let b := (leavesAt r2).base
-        let Q := ((leavesAt r2).roots.headD (1, rat 0)).2
-        chordEnd.normSq * (b * b + Q) + ⟨0, 1⟩ * b + rat 1 = r2 ∧
-          chordEnd.normSq * b * rat 2 + ⟨0, 1⟩ = rat 0 ∧
-          sqrtLt Q (rat (993 / 1000) - b) = true ∧ sqrtLt Q (rat (992 / 1000) - b) = false) ∧
-      sqrtEq ((leavesAt threePlusPhi).roots.headD (1, rat 0)).2
-        (rat 1 - (leavesAt threePlusPhi).base) = true := by
-  decide +kernel
+-- `leavesAt` solves its equation, for `r = 2.14`: with `t = b + √Q`, `|E|² (b² + Q) + √5 b + 1 =
+-- r²` and `2 |E|² b + √5 = 0`. At the critical radius it is `1`, the end of the chord; at `r =
+-- 2.14` it lies between `0.992` and `0.993`.
+#guard chordEnd.normSq = ⟨5 / 2, -1 / 2⟩ ∧ chordEnd.realPart = ⟨0, 1 / 2⟩ ∧
+    (let r2 := rat (107 / 50 * (107 / 50))
+      let b := (leavesAt r2).base
+      let Q := ((leavesAt r2).roots.headD (1, rat 0)).2
+      chordEnd.normSq * (b * b + Q) + ⟨0, 1⟩ * b + rat 1 = r2 ∧
+        chordEnd.normSq * b * rat 2 + ⟨0, 1⟩ = rat 0 ∧
+        sqrtLt Q (rat (993 / 1000) - b) = true ∧ sqrtLt Q (rat (992 / 1000) - b) = false) ∧
+    sqrtEq ((leavesAt threePlusPhi).roots.headD (1, rat 0)).2
+      (rat 1 - (leavesAt threePlusPhi).base) = true
 
 /-- The returns of the point `0` to the chord at the squared radius `r2`, up to the first letter
 that does not act: the number of returns, then the word and the number of the letter in it; `none`
@@ -156,12 +146,10 @@ def returnsBelow (r2 : QSqrt5) (fuel : Nat) : Option (Nat × Nat × Nat) := Id.r
     z := path.getLast?.getD z
   return none
 
-/-- Below the critical radius the point `0` repeats the exchange only for a while: 6 returns at
-`r = 2.13`, then the second letter `b` of word 2 does not act; 16 returns at `r = 2.14`, then the
-fifth letter `a⁻¹` of word 3 does not act. -/
-theorem returns_below :
-    returnsBelow (rat (213 / 100 * (213 / 100))) 20 = some (6, 2, 1) ∧
-      returnsBelow (rat (107 / 50 * (107 / 50))) 20 = some (16, 3, 4) := by
-  decide +kernel
+-- Below the critical radius the point `0` repeats the exchange only for a while: 6 returns at
+-- `r = 2.13`, then the second letter `b` of word 2 does not act; 16 returns at `r = 2.14`, then the
+-- fifth letter `a⁻¹` of word 3 does not act.
+#guard returnsBelow (rat (213 / 100 * (213 / 100))) 20 = some (6, 2, 1) ∧
+    returnsBelow (rat (107 / 50 * (107 / 50))) 20 = some (16, 3, 4)
 
 end TDCSGFigures.Films.Chord

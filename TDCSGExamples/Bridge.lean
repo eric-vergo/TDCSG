@@ -7,15 +7,15 @@ import TDCSGExamples.Reach
 import TDCSGFigures.Data.RunningExamples
 
 /-!
-# The definitions of the figures are those of the proof
+# The computable definitions agree with those of the proof
 
-The figures decide with `TDCSGFigures.inWindow`, `TDCSGFigures.isGoodLevel`, the searches
-`TDCSGFigures.Examples.layers` and `TDCSGFigures.Examples.edges` and the frames
+The running examples are computed with `TDCSGFigures.inWindow`, `TDCSGFigures.isGoodLevel`, the
+searches `TDCSGFigures.Examples.layers` and `TDCSGFigures.Examples.edges` and the frames
 `TDCSGFigures.Examples.stepFrame`. This file proves that these are, for a rational window centre `x`
 and a radius `r ≥ 0` whose square lies in `ℚ(√5)`, the notions `InWindow`, `IsGoodLevel`,
 `centerGraph`, `CenterEdge` of `TDCSG.Five` and the action of the letters of `TDCSG.Letter`.
 
-A label of the figures is an array of five integers, a label of the proof a function on `Fin 5`;
+A computed label is an array of five integers, a label of the proof a function on `Fin 5`;
 `toLabel` passes from the first to the second.
 
 ## Main statements
@@ -489,7 +489,7 @@ theorem ncard_reachable_zero (hr : 0 ≤ r) (h2 : toReal r2 = r ^ 2)
 
 /-! ### Words -/
 
-/-- The letter of the proof that a letter of the figures stands for. -/
+/-- The letter of the proof that a computed letter stands for. -/
 def toLetter : Early.Letter → TDCSG.Letter
   | .a => .a
   | .aInv => .aInv

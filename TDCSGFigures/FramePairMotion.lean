@@ -13,9 +13,8 @@ moving at once (`FramePairConfig.motion`): with the arrows of `arrowMark`, one s
 (the turn of a letter that acts, the ring of a letter that does not vanishing) and one key per
 state, each key a still; without them, one step per letter that acts and two per letter that does
 not. `framePair`, the word `a b⁻¹ a b a⁻¹ b⁻¹ a b a⁻¹ b` at `r = 2.12` with the arrows, is
-Figure 4.2 of the site, an illustration (`@[figure illustration]`): its key figures
-are stated in `TDCSGFigures.Lift.framePair_keys` on the page of the figures' theorems, and the
-browser turns the drawn items between them.
+an illustration (`@[figure illustration]`): the browser turns the drawn items between its key
+figures.
 
 * **Moves.** The moves of each step are those of `FramePairConfig.frameSteps`, in each panel's own
   coordinates: in the left panel the actor `"point"` turns by the step's exact `leftTurn` (about
@@ -39,9 +38,9 @@ browser turns the drawn items between them.
   (`PanelScale.common`). The panels' shares of the width are the page widths of the keys. The
   narrow rendition stacks the panels at `FramePairConfig.narrowWidth`.
 
-**The checks and the exact pins.** `TDCSGTests.FramePair` proves, by `decide +kernel`, that each
+**The checks.** `TDCSGTests.FramePair` tests by evaluation that each
 declared turn of `frameSteps`, applied exactly in `ℤ[ζ₅]` to the anchors of the actors that the key
-figures draw (`FramePairConfig.allArrive`), gives the anchors of the next key: a statement about
+figures draw (`FramePairConfig.allArrive`), gives the anchors of the next key: a test of
 the exact data, before any drawing. The motion's own checks (`MotionPanels.report`) are about the
 drawing, in floating point on the page: each turn, applied to the drawn actor, lands on the next
 key within `0.01` px (arrival); the rest of every key shows that key's still (rest check); the

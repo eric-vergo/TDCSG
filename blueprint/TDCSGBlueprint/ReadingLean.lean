@@ -79,8 +79,7 @@ chip `✓ L∃∀N` says that every declaration named exists, and lists them on 
 
 *What nobody checks for you* is the wording. No tool compares the English with the Lean under it.
 
-*Figures* carry no mark. The source line under a figure names the Lean declaration that draws it
-and, when there is one, the {ref "figure-theorems"}[theorem that states what it draws].
+*Figures* carry no mark. The source line under a figure names the Lean declaration that draws it.
 
 # Symbols in the panels
 
