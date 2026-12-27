@@ -364,8 +364,8 @@ To put a film on a page:
 3. In `scripts/check-pages.py`, add the declaration to `FILM_STEPS` with its number of steps.
    The film's `frame` is a `filmFrame`, which makes its height a whole number of pixels
    (`TDCSGTests/Films.lean` checks this).
-4. If it takes the place of a figure, remove that figure from the page, from `STANDINGS` and (an
-   animation) from `siteMotions`, remove or reword what refers to its label, and send its old page on
+4. If it takes the place of a figure, remove that figure from the page and (an animation) from
+   `siteMotions`, remove or reword what refers to its label, and send its old page on
    (`movedFigures` in `BlueprintMain.lean`).
 
 Drawing a film takes much processor time. `precompileLibrary` in `lakefile.toml` makes Lake compile
