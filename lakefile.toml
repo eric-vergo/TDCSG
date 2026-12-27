@@ -39,12 +39,12 @@ rev = "13fc95c2207588863ba89de32f8e5e13c5cb3c13"
 [[require]]
 name = "pilean"
 git = "https://github.com/eric-vergo/PILean"
-rev = "ce7b010e00b746fcee68bb8623e7dde001fd7726"
+rev = "452dd77ad1636ad57072ab1467238e46bab0925d"
 
 [[require]]
 name = "pilean-verso"
 git = "https://github.com/eric-vergo/PILean"
-rev = "ce7b010e00b746fcee68bb8623e7dde001fd7726"
+rev = "452dd77ad1636ad57072ab1467238e46bab0925d"
 subDir = "verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
