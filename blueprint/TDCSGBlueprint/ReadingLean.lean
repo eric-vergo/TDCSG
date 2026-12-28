@@ -120,7 +120,7 @@ names, linked to Mathlib's documentation.
 * *Pseudometric spaces.* `PseudoMetricSpace X` gives `X` a distance with the usual rules, except that
   distinct points may be at distance zero.
 
-* *Permutations.* [`Equiv.Perm X`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Defs.html#Equiv.Perm), or `Perm X` for short, is the group of bijections $`X\to X`. The
+* *Permutations.* [`Equiv.Perm X`](https://leanprover-community.github.io/mathlib4_docs/Batteries/Logic/Equiv.html#Equiv.Perm), or `Perm X` for short, is the group of bijections $`X\to X`. The
   product `σ * τ` applies `τ` first, and `1` is the identity.
 
 * *Subgroups.* [`Subgroup G`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Defs.html#Subgroup) is the type of the subgroups of `G`. [`Subgroup.closure S`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Lattice.html#Subgroup.closure) is

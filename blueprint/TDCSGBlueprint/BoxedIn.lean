@@ -253,7 +253,7 @@ number := false
 %%%
 
 *Places of the long walk.* The $`131` labels give $`511` places of the point $`z=-0.6`. Each label accounts for five, and
-each edge glues two of them together: $`5\cdot131-144=511`. That no others agree is a count in rounded numbers. _(Numerical.)_
+each edge glues two of them together: $`5\cdot131-144=511`. That no others agree is decided exactly.
 
 *The long walk, checked.* Lean has proved the dead end $`(0,3,-5,4,-2)`, $`14` steps from $`0`
 (`TDCSGExamples.long_leaf_adj_iff`, `TDCSGExamples.long_dist_leaf`), the $`23` steps

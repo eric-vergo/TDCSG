@@ -175,7 +175,7 @@ radius less than $`10^{-9}` below the critical one.
 The other slanted step has the same lens upside down, with its tip equally far to the right. So one line
 serves both. It stands at $`\kappa-\eta` to the right of the window's center, where
 $$`\kappa=\frac{2\varphi+1}4\approx1.059,\qquad \eta=\frac{3+\varphi-r^2}{16}.`
-The first number is a fixed place in the window. The second is the room to spare: it is positive below
+The first number is a fixed distance from the window's center. The second is the room to spare: it is positive below
 the critical radius and zero at it.
 
 :::lemma_ "lens_tip" (lean := "TDCSG.Five.re_le_of_mem_lens")
@@ -197,7 +197,7 @@ end if the straight step back stays in the window. A half turn exchanges the two
 two directions, so the same holds for a left center equally far to the _left_. The type matters. A left
 center far to the right need not be a dead end.
 
-:::lemma_ "sharp_lens" (lean := "TDCSG.Five.div_two_lt_norm_sub_of_le_re")
+:::lemma_ "sharp_lens" (lean := "TDCSG.Five.div_two_lt_norm_sub_of_le_re") (uses := "lens_tip")
 Let $`0\le r<R`, and let $`u` be a unit vector with real part $`c_1=(\varphi-1)/2` or
 $`c_2=-\varphi/2`. If $`|v|\le r/2` and $`\operatorname{Re}(v)\ge\kappa-\eta`, then $`|v-u|>r/2`.
 :::
@@ -300,8 +300,10 @@ falls in the arc. One floor up, the point moves on by $`0.618` of the circle.
 _Walls keep coming._ The counter $`n_0` at $`r=1.8`, for the point with $`x=0.87`. The line through the middle of
 the window is rolled up on a circle that is one spacing around, and drawn larger. A floor is a wall exactly
 when its mark is in the green arc. Which floors are walls is computed exactly; the pictures while the line
-rolls up are an illustration. The last step shows two other points; its bound of $`8` floors is for $`r=1.8`
-and is argued on paper, not in Lean.
+rolls up are an illustration. The last step shows two other points; its bound of $`8` floors is for $`r=1.8`.
+Five floors move the mark by $`+0.090` of the circle, eight by $`-0.056`. The arc is $`0.154` long, more than
+both together, so from any place in the arc one of the two moves stays in it: after each wall there is another
+at most $`8` floors higher. _(Proved on paper.)_
 :::
 
 The amount $`\varphi-1` is irrational. So the points never repeat, and they come back to the arc again
@@ -386,8 +388,9 @@ drawn at a radius less than $`10^{-9}` below the critical one, and the circle un
 :::
 
 At the critical radius the arc closes to a point. The strip is as wide as the spacing, and lines spaced
-$`L` apart always leave one within $`L/2` of the center. No floor is a wall. _(Proved on paper, by the last
-two sentences.)_
+$`L` apart always leave one within $`L/2` of the center. No floor is a wall, and none is at any larger
+radius. _(Proved in Lean.)_ The theorem is
+`TDCSGExamples.not_isGoodLevel`.
 
 Below the critical radius, then, every counter has walls above and below. The next chapter uses them to
 close a box around the walk. At the critical radius this argument has nothing to hold on to, and
