@@ -77,7 +77,7 @@ theorem Admissible.eq_five_or_eq_seven_or_eight_le (h : Admissible n n) :
   omega
 
 /-- The closed-union universal infinitude threshold at every admissible equal order. -/
-theorem superRadius_eq_of_admissible_equal (h : Admissible n n) :
+theorem superRadius_eq_of_admissible_equal {n : ℕ} (h : Admissible n n) :
     superRadius n n = if n = 5 then 2 * √(4 - √5) else if n = 7 then necklaceRadius 7 else 2 := by
   rcases h.eq_five_or_eq_seven_or_eight_le with rfl | rfl | hn
   · simpa using superRadius_five
@@ -86,7 +86,8 @@ theorem superRadius_eq_of_admissible_equal (h : Admissible n n) :
 
 /-- For the closed action at any admissible equal order, both density predicates
 start at the universal infinitude threshold on each of the three seed domains. -/
-theorem density_iff_of_admissible_equal (h : Admissible n n) (hr : 0 < r) (D : Set ℂ)
+theorem density_iff_of_admissible_equal {n : ℕ} {r : ℝ} (h : Admissible n n)
+    (hr : 0 < r) (D : Set ℂ)
     (hD : D = closedUnion r ∨ D = openUnion r ∨ D = overlap r) :
     (HasDense n n r D ↔ superRadius n n ≤ r) ∧ (AllDense n n r D ↔ superRadius n n ≤ r) := by
   rcases h.eq_five_or_eq_seven_or_eight_le with rfl | rfl | hn

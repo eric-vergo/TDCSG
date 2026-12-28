@@ -229,7 +229,7 @@ private theorem group_project (hi : Infinite (GG a b L R)) (hc : ‖c‖ = 1)
   exact (encard_mono hsub).trans (hs.trans (mul_le_mul_right hb _))
 
 /-- Projection works even if the half-turn disk is arbitrarily large. -/
-theorem halfTurn_lower
+theorem halfTurn_lower {n : ℕ} {s h : ℝ}
     (hi : Infinite (GG 2 n h (2 * s)) ∨ Infinite (GG n 2 (2 * s) h)) :
     Infinite (GG n n s s) := by
   rcases hi with hi | hi
@@ -240,7 +240,7 @@ theorem halfTurn_lower
 
 /-- The whole interval of half-turn radii covering the unfolded overlap
 gives the same criterion in either orientation. -/
-theorem halfTurn_groups (n : ℕ) (hh : 0 ≤ h) (hs : 4 * s ^ 2 ≤ h ^ 2 + 4) :
+theorem halfTurn_groups {s h : ℝ} (n : ℕ) (hh : 0 ≤ h) (hs : 4 * s ^ 2 ≤ h ^ 2 + 4) :
     (Infinite (GG 2 n h (2 * s)) ↔ Infinite (GG n n s s)) ∧
     (Infinite (GG n 2 (2 * s) h) ↔ Infinite (GG n n s s)) := by
   have liftBoth (hi : Infinite (GG n n s s)) :
@@ -253,7 +253,7 @@ theorem halfTurn_groups (n : ℕ) (hh : 0 ≤ h) (hs : 4 * s ^ 2 ≤ h ^ 2 + 4) 
     ⟨fun hi ↦ halfTurn_lower (.inr hi), fun hi ↦ (liftBoth hi).2⟩⟩
 
 /-- The factor of two is exact for both half-turn placements. -/
-theorem first_halfTurn (hd : Admissible n n) :
+theorem first_halfTurn {n : ℕ} (hd : Admissible n n) :
     firstRadius 2 n = 2 * firstRadius n n ∧ firstRadius n 2 = 2 * firstRadius n n := by
   have aux {a b : ℕ}
       (he : ∀ s : ℝ, 0 < s → (Infinite (GG a b (2 * s) (2 * s)) ↔ Infinite (GG n n s s))) :

@@ -144,7 +144,7 @@ theorem allInfinite_superRadius (h : Admissible m n) :
     (csInf_mem_closure (super_nonempty h) bddBelow_positiveRadii)
 
 /-- Universal infinitude in the closed union holds precisely on the closed upper ray. -/
-theorem allInfinite_closedUnion_iff (h : Admissible m n) :
+theorem allInfinite_closedUnion_iff {m n : ℕ} {r : ℝ} (h : Admissible m n) :
     AllInfinite m n r (closedUnion r) ↔ superRadius m n ≤ r := by
   refine ⟨fun hr ↦ csInf_le bddBelow_positiveRadii ⟨?_, hr⟩, fun hr ↦ ?_⟩
   · linarith [two_le_of_allInfinite hr]
