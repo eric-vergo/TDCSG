@@ -76,7 +76,7 @@ The midpoint is `x₀ + (m+1/2)A + kB` for some integer `k`. Therefore level `m`
 be crossed if this expression has absolute value greater than `B/2−ε` for every integer
 `k`. Such levels occur in both directions by density of the irrational rotation by `A/B`
 modulo 1. The recurrence lemma is
-[`Five.exists_abs_le_forall_lt_abs_add_mul`](../TDCSG/CriticalRadius/Five/Levels.lean#L143).
+[`Five.exists_abs_le_forall_lt_abs_add_mul`](../TDCSG/CriticalRadius/Five/Levels.lean#L141).
 Good levels bound the corrected counter and hence `h`. The bound on `|x|` then bounds
 `k`, so only finitely many x-coordinates are reachable from the seed.
 

@@ -255,7 +255,8 @@ theorem framed_self (r : ℝ) (z : ℂ) : Framed r ((z + 1) / 2) z := by
     exact ⟨_, .inr rfl, .rfl⟩
 
 /-- Every point of the orbit of `z` is framed for the normalized base point `(z + 1) / 2`. -/
-theorem framed_of_mem_orbit {z y : ℂ} (hy : y ∈ orbit 5 5 r r z) : Framed r ((z + 1) / 2) y :=
+theorem framed_of_mem_orbit {r : ℝ} {z y : ℂ} (hy : y ∈ orbit 5 5 r r z) :
+    Framed r ((z + 1) / 2) y :=
   orbit_subset (S := {y | Framed r ((z + 1) / 2) y}) (framed_self r z)
     (mem_preserving_of_mapsTo (by norm_num) (iterate_genA_self (by norm_num) r)
       fun _ h ↦ Framed.genA h)
@@ -265,7 +266,7 @@ theorem framed_of_mem_orbit {z y : ℂ} (hy : y ∈ orbit 5 5 r r z) : Framed r 
 /-- **Words give walks.** Every point `y` of the orbit of `z` that lies in one of the two disks
 is `c + 2 (x - P(n)) / ζʲ`, with `x = (z + 1) / 2`, for a disk centre `c`, a direction `j` and a
 label `n` reachable in the centre graph. -/
-theorem exists_centerReach_of_mem_orbit {z y : ℂ} (hy : y ∈ orbit 5 5 r r z)
+theorem exists_centerReach_of_mem_orbit {r : ℝ} {z y : ℂ} (hy : y ∈ orbit 5 5 r r z)
     (hyD : y ∈ diskUnion r r) :
     ∃ c ∈ ({leftCenter, rightCenter} : Set ℂ), ∃ (j : Fin 5) (n : Label),
       CenterReach r ((z + 1) / 2) n ∧ y = c + 2 * ((z + 1) / 2 - proj n) / dir j := by
@@ -429,7 +430,7 @@ theorem two_mul_sub_proj_permB_symm {y : ℂ} {n : Label} {j : Fin 5}
 
 /-- **`a` acting, in the halved frame.** The halved point `(y + 1) / 2` turns about the halved
 left centre `0` by `ζ⁴`, a fifth of a turn clockwise. -/
-theorem halved_genA {y : ℂ} (hy : y ∈ closedBall leftCenter r) :
+theorem halved_genA {r : ℝ} {y : ℂ} (hy : y ∈ closedBall leftCenter r) :
     (TDCSG.genA 5 r y + 1) / 2 = ζ ^ 4 * ((y + 1) / 2) := by
   rw [TDCSG.genA, diskRotation_of_mem hy, rotation, leftCenter, Nat.cast_ofNat,
     exp_rotationAngle_five]
@@ -437,20 +438,20 @@ theorem halved_genA {y : ℂ} (hy : y ∈ closedBall leftCenter r) :
 
 /-- **`b` acting, in the halved frame.** The halved point `(y + 1) / 2` turns about the halved
 right centre `1` by `ζ⁴`. -/
-theorem halved_genB {y : ℂ} (hy : y ∈ closedBall rightCenter r) :
+theorem halved_genB {r : ℝ} {y : ℂ} (hy : y ∈ closedBall rightCenter r) :
     (TDCSG.genB 5 r y + 1) / 2 - 1 = ζ ^ 4 * ((y + 1) / 2 - 1) := by
   rw [TDCSG.genB, diskRotation_of_mem hy, rotation, rightCenter, Nat.cast_ofNat,
     exp_rotationAngle_five]
   ring
 
 /-- **`a⁻¹` acting, in the halved frame.** The halved point turns about `0` by `ζ`. -/
-theorem halved_permA_symm {y : ℂ} (hy : y ∈ closedBall leftCenter r) :
+theorem halved_permA_symm {r : ℝ} {y : ℂ} (hy : y ∈ closedBall leftCenter r) :
     ((permA 5 r).symm y + 1) / 2 = ζ * ((y + 1) / 2) := by
   rw [permA_symm_of_mem hy, leftCenter]
   ring
 
 /-- **`b⁻¹` acting, in the halved frame.** The halved point turns about `1` by `ζ`. -/
-theorem halved_permB_symm {y : ℂ} (hy : y ∈ closedBall rightCenter r) :
+theorem halved_permB_symm {r : ℝ} {y : ℂ} (hy : y ∈ closedBall rightCenter r) :
     ((permB 5 r).symm y + 1) / 2 - 1 = ζ * ((y + 1) / 2 - 1) := by
   rw [permB_symm_of_mem hy, rightCenter]
   ring
@@ -536,7 +537,7 @@ moving-frame picture is the halved picture moved by `frameMap n j`, and after `a
 halved picture of the image moved by `frameMap` of the updated frame: `(n, j + 1)` when `a` acts,
 `(n + e_j - e_{j+1}, j + 1)` when `b` acts, and `(n, j)`, with the point fixed, when the letter
 does not act. -/
-theorem framePicture_genA_genB {y : ℂ} {n : Label} {j : Fin 5}
+theorem framePicture_genA_genB {r : ℝ} {x y : ℂ} {n : Label} {j : Fin 5}
     (h : 2 * (x - proj n) = dir j * (y + 1)) :
     FramePicture x y n j ∧
     (y ∈ closedBall leftCenter r → FramePicture x (TDCSG.genA 5 r y) n (j + 1)) ∧
@@ -558,7 +559,7 @@ theorem framePicture_genA_genB {y : ℂ} {n : Label} {j : Fin 5}
 after `a⁻¹` or `b⁻¹` the moving-frame picture is the halved picture of the image moved by
 `frameMap` of the updated frame: `(n, j - 1)` when `a⁻¹` acts, `(n + e_j - e_{j-1}, j - 1)` when
 `b⁻¹` acts, and `(n, j)`, with the point fixed, when the letter does not act. -/
-theorem framePicture_symm {y : ℂ} {n : Label} {j : Fin 5}
+theorem framePicture_symm {r : ℝ} {x y : ℂ} {n : Label} {j : Fin 5}
     (h : 2 * (x - proj n) = dir j * (y + 1)) :
     (y ∈ closedBall leftCenter r → FramePicture x ((permA 5 r).symm y) n (j - 1)) ∧
     (y ∉ closedBall leftCenter r →

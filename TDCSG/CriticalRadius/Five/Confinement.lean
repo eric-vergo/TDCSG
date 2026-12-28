@@ -88,7 +88,7 @@ theorem isGoodLevel_of_crossing {j k : Fin 5} {lo hi : ℤ} (hlo : IsGoodLevel r
 
 /-- **A crossing edge has a leaf end.** Let `lo` and `hi` be good levels of coordinate `j`. An
 edge from a label `a` with `lo < a_j ≤ hi` to a label `b` outside this slab has a leaf end. -/
-theorem leaf_of_crossing (hr : 0 ≤ r) (hc : r < √(3 + φ)) {j : Fin 5} {lo hi : ℤ}
+theorem leaf_of_crossing {r : ℝ} {x : ℂ} (hr : 0 ≤ r) (hc : r < √(3 + φ)) {j : Fin 5} {lo hi : ℤ}
     (hlo : IsGoodLevel r x j lo) (hhi : IsGoodLevel r x j hi) {a b : Label}
     (ha : lo < a j ∧ a j ≤ hi) (hb : ¬(lo < b j ∧ b j ≤ hi)) (hab : (centerGraph r x).Adj a b) :
     (∀ w, (centerGraph r x).Adj a w → w = b) ∨ (∀ w, (centerGraph r x).Adj b w → w = a) := by
@@ -132,7 +132,7 @@ private theorem abs_le_of_good_cuts (hr : 0 ≤ r) (hc : r < √(3 + φ)) {n : L
 /-- **Paths stay in a box.** Below the critical radius there is a bound `N` such that, for every
 window centre `x`, every label reachable in the centre graph has coordinates of absolute value
 at most `N`. -/
-theorem exists_abs_le_of_centerReach (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
+theorem exists_abs_le_of_centerReach {r : ℝ} (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
     ∃ N : ℕ, ∀ (x : ℂ) (n : Label), CenterReach r x n → ∀ j, |n j| ≤ N := by
   obtain ⟨K, hK⟩ := exists_isGoodLevel hr hc
   refine ⟨2 * K + 4, fun x n hn j ↦ ?_⟩
@@ -200,7 +200,7 @@ theorem exists_fib_encard_orbit_le (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
 
 /-- **Finiteness below the threshold.** For every `r < √(3 + φ)` the group `GG 5 5 r r` is
 finite. -/
-theorem finite_GG_of_lt (hc : r < √(3 + φ)) : Finite (GG 5 5 r r) := by
+theorem finite_GG_of_lt {r : ℝ} (hc : r < √(3 + φ)) : Finite (GG 5 5 r r) := by
   rcases lt_or_ge r 0 with hr | hr
   · exact finite_GG_of_lt_one 5 (by linarith)
   obtain ⟨N, hN⟩ := exists_abs_le_of_centerReach hr hc

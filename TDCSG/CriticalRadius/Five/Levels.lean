@@ -94,12 +94,10 @@ def IsGoodLevel (r : ℝ) (x : ℂ) (j : Fin 5) (m : ℤ) : Prop :=
   ∀ p : ℤ, (φ - 1 / 2) / 2 - (3 + φ - r ^ 2) / 16 <
     |(1 + φ / 2) * m + (1 / 2 - (x * (starRingEnd ℂ) (dir j)).re) + (φ - 1 / 2) * p|
 
-variable {r : ℝ} {x : ℂ}
-
 /-- **Crossings end in leaves.** Let `n` be a sum-zero label at a good level `m = n_j`, with
 `n` and `n + e_j` in the window. Then either `n + e_j` is the only neighbour of `n` in the
 window, or `n` is the only neighbour of `n + e_j`. -/
-theorem IsGoodLevel.leaf (hr : 0 ≤ r) (hc : r < √(3 + φ)) {j : Fin 5} {m : ℤ}
+theorem IsGoodLevel.leaf {r : ℝ} {x : ℂ} (hr : 0 ≤ r) (hc : r < √(3 + φ)) {j : Fin 5} {m : ℤ}
     (hm : IsGoodLevel r x j m) {n : Label} (hw : weight n = 0) (hnj : n j = m)
     (hlo : InWindow r x n) (hhi : InWindow r x (n + basis j)) :
     (∀ k ≠ j, ¬InWindow r x (n + basis k)) ∨
@@ -160,7 +158,7 @@ theorem exists_abs_le_forall_lt_abs_add_mul {L η α : ℝ} (hL : 0 < L) (hη : 
 /-- **Good levels recur.** Below the critical radius there is a bound `K` such that, for every
 window centre `x`, every coordinate `j` and every integer `z`, one of the levels `z + i` with
 `|i| ≤ K` is good. -/
-theorem exists_isGoodLevel (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
+theorem exists_isGoodLevel {r : ℝ} (hr : 0 ≤ r) (hc : r < √(3 + φ)) :
     ∃ K : ℕ, ∀ (x : ℂ) (j : Fin 5) (z : ℤ), ∃ i : ℤ, |i| ≤ K ∧ IsGoodLevel r x j (z + i) := by
   have hφ := Real.one_lt_goldenRatio
   have hL : 0 < φ - 1 / 2 := by linarith
