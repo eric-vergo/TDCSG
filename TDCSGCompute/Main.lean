@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude
 -/
+import TDCSGCompute.Args
 import TDCSGCompute.SelfTest
 
 /-!
@@ -49,44 +50,8 @@ points with some conjugate of modulus at least the rational `Q`.
 
 open TDCSGCompute
 
-/-- Parsed command line: positional words and `--key value` options. -/
-structure Args where
-  /-- Positional arguments. -/
-  pos : Array String := #[]
-  /-- Options with values. -/
-  opts : Array (String × String) := #[]
-  /-- Flags without values. -/
-  flags : Array String := #[]
-
-/-- Options that take no value. -/
-def flagNames : List String :=
-  ["--no-conj", "--conj-points", "--selftest", "--help", "--confirm", "--reps", "--fix",
-   "--symmetric", "--no-check"]
-
-/-- Split the command line. -/
-def parseArgs (xs : List String) : Args := Id.run do
-  let mut a : Args := {}
-  let mut rest := xs
-  while !rest.isEmpty do
-    match rest with
-    | x :: tl =>
-      if flagNames.contains x then
-        a := { a with flags := a.flags.push x }; rest := tl
-      else if x.startsWith "-" && !(parseRat x).isSome then
-        match tl with
-        | v :: tl' => a := { a with opts := a.opts.push (x, v) }; rest := tl'
-        | [] => a := { a with flags := a.flags.push x }; rest := []
-      else
-        a := { a with pos := a.pos.push x }; rest := tl
-    | [] => rest := []
-  return a
-
-/-- The value of an option. -/
-def Args.get? (a : Args) (k : String) : Option String :=
-  (a.opts.find? (·.1 == k)).map (·.2)
-
 /-- A natural-number option with a default. -/
-def Args.nat (a : Args) (k : String) (dflt : Nat) : IO Nat :=
+def TDCSGCompute.Args.nat (a : Args) (k : String) (dflt : Nat) : IO Nat :=
   match a.get? k with
   | none => pure dflt
   | some v =>
@@ -97,6 +62,17 @@ def Args.nat (a : Args) (k : String) (dflt : Nat) : IO Nat :=
       | some q => if q.den == 1 && q.num ≥ 0 then pure q.num.toNat
                   else throw <| IO.userError s!"{k} expects a natural number"
       | none => throw <| IO.userError s!"{k} expects a natural number"
+
+/-- The scale of a set of sample points. The points are generic only if the scale is prime to `n`
+(see `TDCSGCompute.Group`); a common factor is an error, and so is `1`. With `off`, `0` switches the
+set off. -/
+def TDCSGCompute.Args.scale (a : Args) (n : Nat) (k : String) (dflt : Nat) (off := false) :
+    IO Nat := do
+  let p ← a.nat k dflt
+  if p == 0 && off then return 0
+  if p < 2 || p.gcd n != 1 then
+    throw <| IO.userError s!"{k} must be at least 2 and have no common factor with n = {n}, not {p}"
+  return p
 
 /-- Unwrap a parse result. -/
 def orThrow {α : Type} : Except String α → IO α
@@ -111,34 +87,44 @@ def usage : String :=
   "                    [--conj-points [--conj-min Q]]   (with --format lines)\n" ++
   "  tdcsg-orbit thresholds -n N [--start P] [--cap C] [--upto SPEC] [--from SPEC]\n" ++
   "                    [--rc SPEC] [--unit SPEC] [--max-steps K] [--format text|lines]\n" ++
-  "  tdcsg-orbit group -n N (--r2 SPEC | --r Q) [--grid P] [--lens-B B --cloud-p P2\n" ++
-  "                    --cloud-k K] [--orbit-cap C] [--total-cap T] [--format text|lines]\n" ++
+  "  tdcsg-orbit group -n N (--r2 SPEC | --r Q) [sampling options] [--reps]\n" ++
+  "                    [--format text|lines]\n" ++
   "  tdcsg-orbit events -n N --lens-B B --lo SPEC --upto SPEC [--cap C] [--format ...]\n" ++
-  "  tdcsg-orbit gap -n N --lens-B B --lo SPEC --hi SPEC [--cap C] [--grid P] [--cloud-p P2]\n" ++
-  "                    [--cloud-k K] [--orbit-cap C] [--max-intervals K]\n" ++
+  "  tdcsg-orbit gap -n N --lens-B B --lo SPEC --hi SPEC [--cap C]\n" ++
+  "                    [sampling options] [--max-intervals K]\n" ++
   "  tdcsg-orbit scan -n N (--r2 SPEC | --r Q) [--terms K] [--cap C] [--top T]\n" ++
   "                    [--total-cap T] [--near P --scale M --spread k]\n" ++
   "  tdcsg-orbit walk -n N --lo SPEC --hi SPEC [sampling options] [--eps Q]\n" ++
-  "  tdcsg-orbit arrangement -n N --r2 SPEC --lo SPEC --hi SPEC [sampling options]\n" ++
-  "  tdcsg-orbit certify -n N --r2 SPEC [--out FILE] [--max-pieces P] [--max-circles C]\n" ++
-  "                    [--max-seconds S] [--progress K]\n" ++
+  "                    [--max-steps K]\n" ++
+  "  tdcsg-orbit arrangement -n N (--r2 SPEC | --r Q) --lo SPEC --hi SPEC\n" ++
+  "                    [sampling options] [--confirm --eps Q]\n" ++
+  "  tdcsg-orbit certify -n N (--r2 SPEC | --r Q) [--out FILE] [--max-pieces P]\n" ++
+  "                    [--max-circles C] [--max-seconds S] [--progress K]\n" ++
   "  tdcsg-orbit check-certificate FILE\n" ++
-  "  tdcsg-orbit critical-points -n N --r2 SPEC [--window w0,w1,…] [--search B]\n" ++
-  "  tdcsg-orbit certify-relative -n N --r2 SPEC --window w0,w1,… [--symmetric]\n" ++
-  "                    [--out FILE] [caps]\n" ++
+  "  tdcsg-orbit critical-points -n N (--r2 SPEC | --r Q) [--window w0,w1,…]\n" ++
+  "                    [--search B]\n" ++
+  "  tdcsg-orbit certify-relative -n N (--r2 SPEC | --r Q) --window w0,w1,…\n" ++
+  "                    [--symmetric] [--out FILE] [--max-pieces P] [--max-circles C]\n" ++
+  "                    [--max-seconds S] [--progress K]\n" ++
   "  tdcsg-orbit check-relative-certificate FILE [--threads T]\n" ++
   "  tdcsg-orbit validity-interval FILE [--threads T] [--no-check] [--out FILE]\n" ++
   "  tdcsg-orbit info -n N\n" ++
   "  tdcsg-orbit --selftest\n" ++
-  "SPEC: touch | closed | r1 | fund, optionally followed by +q or -q; re:b0,b1,...;\n" ++
+  "SPEC: touch | closed | r1 | fund | ra, optionally followed by +q or -q; re:b0,b1,...;\n" ++
   "      pow:c0,c1,...; or a rational q (7, 3/4, 1.0362, 2.5e-7; exponent at most 1000)\n" ++
   "      a squared radius (--r2, --lo, --hi, --from, --upto, --rc) and --r must be >= 0\n" ++
-  "P:    0 | a0 | b0 | zeta:k | pow:c0,c1,...   (orbit and thresholds: --scale M for P / M)\n"
+  "P:    0 | a0 | b0 | zeta:k | pow:c0,c1,...   (orbit and thresholds: --scale M for P / M)\n" ++
+  "sampling options (group, gap, walk, arrangement):\n" ++
+  "      --grid P (default 23; 0 for none); --center P;Q;... [--center-p, --center-k], where\n" ++
+  "      a point may be necklace; --cloud-p P [--cloud-k K --lens-B B]; --rim K [--rim-delta,\n" ++
+  "      --rim-p]; --fix [--fix-delta, --fix-p, --fix-iter]; the limits --orbit-cap,\n" ++
+  "      --total-cap, --tries. Every scale (-p, --grid) has no common factor with n.\n" ++
+  "An unknown option is an error, and so is an option with a value given twice.\n" ++
+  "notes/engine.md describes the commands and options.\n"
 
 /-- Set up the ring for `-n`. -/
 def getField (a : Args) : IO CycField := do
   let n ← a.nat "-n" 0
-  let n ← if n == 0 then a.nat "--n" 0 else pure n
   if n < 3 then throw <| IO.userError "need -n N with N ≥ 3"
   return CycField.make n
 
@@ -352,10 +338,10 @@ def groupSummary (rep : GroupReport) (lines : Bool) : String :=
 `--cloud-p` around the lens family with coefficient bound `--lens-B` at the squared radius
 `hi`. -/
 def groupSamples (F : CycField) (a : Args) (hi : RadiusSq) : IO (Array (Nat × Elem)) := do
-  let p ← a.nat "--grid" 23
+  let p ← a.scale F.n "--grid" (if F.n % 23 == 0 then 29 else 23) (off := true)
   let hiF := (Ball.toFloatCert F.basePrec ((F.realBall hi.num F.basePrec).divNat hi.den)).1
   let grid := if p == 0 then #[] else gridSamples F p hiF
-  let cp ← a.nat "--cloud-p" 0
+  let cp ← a.scale F.n "--cloud-p" 0 (off := true)
   let ck ← a.nat "--cloud-k" 1
   let B ← a.nat "--lens-B" 1
   let cloud ← if cp == 0 then pure #[] else do
@@ -365,12 +351,13 @@ def groupSamples (F : CycField) (a : Args) (hi : RadiusSq) : IO (Array (Nat × E
   let centers := match a.get? "--center" with
     | some cs => cs.splitOn ";"
     | none => []
-  let cp2 ← a.nat "--center-p" 1000003
+  let cp2 ← a.scale F.n "--center-p" 1000003
   let ck2 ← a.nat "--center-k" 2
   let mut extra : Array (Nat × Elem) := #[]
   for c in centers do
     let (u, D) ← orThrow (parsePointQ F c)
-    if D % cp2 == 0 || F.n % cp2 == 0 then throw <| IO.userError "--center-p must not divide n or D"
+    if D.gcd cp2 != 1 then
+      throw <| IO.userError "--center-p must have no common factor with the denominator of --center"
     extra := extra ++ cloudAround F cp2 ck2 u D
     -- the mirror images under z ↦ z̄ and z ↦ -z
     extra := extra ++ cloudAround F cp2 ck2 (F.conj u) D ++ cloudAround F cp2 ck2 (F.neg u) D
@@ -378,7 +365,7 @@ def groupSamples (F : CycField) (a : Args) (hi : RadiusSq) : IO (Array (Nat × E
   let rimK ← a.nat "--rim" 0
   let rim ← if rimK == 0 then pure #[] else do
     let ds ← orThrow (parseRatList ((a.get? "--rim-delta").getD "1e-3,1e-4,1e-5"))
-    let rp ← a.nat "--rim-p" 100000000003
+    let rp ← a.scale F.n "--rim-p" 100000000003
     pure (rimSamples F hiF rimK rp (ds.map fun q ↦ (Float.ofInt q.num) / q.den.toFloat))
   return grid ++ cloud ++ extra ++ rim
 
@@ -394,9 +381,9 @@ def computeGroup (F : CycField) (a : Args) (r2 : RadiusSq) (samples : Array (Nat
     IO (GroupReport × String) := do
   let opts ← groupOpts a
   if a.flags.contains "--fix" then
-    let δq := (parseRat ((a.get? "--fix-delta").getD "1e-11")).getD (1 / 10 ^ 11)
+    let δq ← orThrow (a.rat "--fix-delta" (1 / 10 ^ 11))
     let δ := Float.ofInt δq.num / δq.den.toFloat
-    let p ← a.nat "--fix-p" 10000000000037
+    let p ← a.scale F.n "--fix-p" 10000000000037
     let it ← a.nat "--fix-iter" 12
     let (rep, rounds, conv, _) ← groupFixpoint F r2 samples opts δ p it
     return (rep, s!"{if conv then "fixpoint" else "no-fixpoint"}:{rounds.toList}")
@@ -580,8 +567,8 @@ def cmdArrangement (a : Args) : IO Unit := do
   let cands ← eventCandidates F germs lo hi
   IO.println s!"param\tn\t{F.n}\tgerms\t{germs.size}\tcandidates\t{cands.size}"
   let confirm := a.flags.contains "--confirm"
-  let eps : Rat := (parseRat ((a.get? "--eps").getD "1e-9")).getD (1 / 10 ^ 9)
-  let cp ← a.nat "--center-p" 1000000000039
+  let eps ← orThrow (a.rat "--eps" (1 / 10 ^ 9))
+  let cp ← a.scale F.n "--center-p" 1000000000039
   let ck ← a.nat "--center-k" 4
   let opts ← groupOpts a
   for i in [0:cands.size] do
@@ -610,10 +597,10 @@ def cmdWalk (a : Args) : IO Unit := do
   let lo ← reqRadiusSq F a "--lo"
   let hi ← reqRadiusSq F a "--hi"
   let maxSteps ← a.nat "--max-steps" 1000
-  let eps : Rat := (parseRat ((a.get? "--eps").getD "1e-9")).getD (1 / 10 ^ 9)
-  let δq := (parseRat ((a.get? "--fix-delta").getD "1e-11")).getD (1 / 10 ^ 11)
+  let eps ← orThrow (a.rat "--eps" (1 / 10 ^ 9))
+  let δq ← orThrow (a.rat "--fix-delta" (1 / 10 ^ 11))
   let δ := Float.ofInt δq.num / δq.den.toFloat
-  let p ← a.nat "--fix-p" 10000000000037
+  let p ← a.scale F.n "--fix-p" 10000000000037
   let it ← a.nat "--fix-iter" 12
   let opts ← groupOpts a
   let samples ← groupSamples F a hi
@@ -731,10 +718,10 @@ def cmdCritical (a : Args) : IO UInt32 := do
       | none => "?"
     IO.println s!"  class {elemToString P} ({fmtFloat x 5}, {fmtFloat y 5}): {members.size} \
       points, {other}"
-  if let some bs := a.get? "--search" then
+  if (a.get? "--search").isSome then
     -- window shapes with coefficients in [-B, B], one per symmetry orbit, whose windows are
     -- disjoint (decided exactly), with their circumradius bound ρ̄
-    let B : Nat := bs.toNat?.getD 3
+    let B ← a.nat "--search" 3
     let d := F.deg
     let m := 2 * B + 1
     let mut found : Array (Float × Elem) := #[]
@@ -942,12 +929,22 @@ def cmdInfo (a : Args) : IO Unit := do
     | .ok x => IO.println s!"{name} = {showReal F x} ≈ {F.realToSci x.num x.den 17}"
     | .error _ => pure ()
 
-/-- Entry point. -/
+/-- The commands that read a file, named after the command. -/
+def fileCommands : List String :=
+  ["check-certificate", "check-relative-certificate", "validity-interval"]
+
+/-- Entry point. An error gives exit code 1. -/
 def main (argv : List String) : IO UInt32 := do
-  let a := parseArgs argv
   try
+    let a ← orThrow (parseArgs argv)
     if a.flags.contains "--selftest" then
       return (← runSelfTests)
+    if a.flags.contains "--help" || argv.isEmpty then
+      IO.print usage
+      return 0
+    let files := if fileCommands.contains (a.pos[0]?.getD "") then 1 else 0
+    if h : files + 1 < a.pos.size then
+      throw <| IO.userError s!"unexpected word {a.pos[files + 1]} (see tdcsg-orbit --help)"
     match a.pos[0]? with
     | some "orbit" => cmdOrbit a
     | some "thresholds" => cmdThresholds a
@@ -964,7 +961,8 @@ def main (argv : List String) : IO UInt32 := do
     | some "certify-relative" => return (← cmdCertifyRelative a)
     | some "check-relative-certificate" => return (← cmdCheckRelative a)
     | some "validity-interval" => return (← cmdValidity a)
-    | _ => IO.print usage
+    | some c => throw <| IO.userError s!"unknown command {c} (see tdcsg-orbit --help)"
+    | none => throw <| IO.userError "no command given (see tdcsg-orbit --help)"
     return 0
   catch e =>
     IO.eprintln s!"error: {e}"

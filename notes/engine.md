@@ -125,6 +125,8 @@ lake test                       # the self-tests of `tdcsg-orbit --selftest`, th
   (start from the orbit at that radius), `--rc SPEC` (print gaps r_c² − t_k with 12 digits and
   their successive ratios), `--unit SPEC` (test every gap for being exactly u^e times an earlier
   gap, e = 1, …, 6), `--max-steps`.
+- An unknown option or command is an error, with exit code 1; so are an option without its value and
+  an option with a value given twice. An option that belongs to another command is ignored.
 - `--format lines` prints tab-separated records: `param`, `gen`, `conj`, `stat`, `threshold`,
   `result`.
 - `orbit --format lines --conj-points` also prints one `point` record per stored orbit point, in
@@ -148,7 +150,7 @@ lake test                       # the self-tests of `tdcsg-orbit --selftest`, th
 `group`, `gap`, `walk` and `arrangement` compute GG_n(r) itself, as permutations of orbits of
 *generic* points. The full argument is in the docstrings of `Group.lean` and `Perm.lean`; in short:
 
-1. **Generic points.** A point `w / p` with `p` a prime not dividing `n` (or `w / (pD)` with `p ∤ D`)
+1. **Generic points.** A point `w / p` with `p ≥ 2` prime to `n` (or `w / (pD)` with `p` prime to `D` as well)
    and `w ∉ pℤ[ζ_n]` is fixed by no non-trivial motion `z ↦ ζ^j z + t`, `t ∈ ℤ[ζ_n]`; neither is any
    point of its orbit. An orbit is used only if none of its points lies on a boundary circle
    (decided exactly).
@@ -190,14 +192,19 @@ tdcsg-orbit events -n 5 --lens-B 2 --lo 1 --upto closed --cap 100000      # merg
 tdcsg-orbit scan -n 33 --r2 touch --terms 4 --cap 3000000                  # many starting points
 ```
 
-- Samples: `--grid P` (the points (α + βζ)/P in the disks), `--center P;Q;…` with `--center-p`,
+- Samples: `--grid P` (the points (α + βζ)/P in the disks; P is prime to n, by default 23, or 29
+  if 23 divides n; `0` for no grid), `--center P;Q;…` with `--center-p`,
   `--center-k` (clouds around points of ℚ(ζ_n): `P`, `P/Q` or `necklace`, the triple point
   (1 − ζ)/(1 + ζ) at r_A, with their mirror images), `--lens-B`, `--cloud-p`, `--cloud-k` (clouds
   around the lens lattice family), `--rim K` (uniform rim samples), `--fix` (rim-vertex fixpoint;
   `--fix-delta`, `--fix-p`, `--fix-iter`).
 - Limits: `--orbit-cap` (per orbit, default 2·10⁵), `--total-cap` (all orbits, default 5·10⁶;
   memory grows with it, measured at up to about 0.8 kB per stored point including the permutation
-  and hash tables, so 5·10⁶ points need about 4 GB), `--tries`.
+  and hash tables, so 5·10⁶ points need about 4 GB), `--tries`
+  (how many random elements the search for cycles and kernel witnesses uses, default 400).
+- `group --reps` also prints a starting point of each constituent, and of each orbit that reached the
+  cap. `arrangement --confirm` computes the group at `--eps` (default 10⁻⁹) below and above each
+  candidate and prints `CHANGE` or `same`.
 - `ra` names r_A² = sec²(π/n) in every `SPEC`.
 - `walk` prints, per candidate event t: the group just above t (`+ --eps`), whether it changed, the
   group at a rational inside the interval up to the next candidate (`consistent` or

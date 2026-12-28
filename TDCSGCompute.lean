@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude Opus 5.6
 -/
+import TDCSGCompute.Args
 import TDCSGCompute.Ball
 import TDCSGCompute.CertCheck
 import TDCSGCompute.CircleFilter
