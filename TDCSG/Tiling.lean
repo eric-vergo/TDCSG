@@ -42,6 +42,7 @@ public import TDCSG.Tiling.TripleCode
 # Tile placements and observations
 
 The fivefold placements, symmetry quotients and quantum observations use
-Mathlib's indexed prototiles. Geometry, markings and the observer's choice
-of symbols are separate inputs.
+Mathlib's indexed prototiles (`Rhombs`, `Marking`, `Readout`). Geometry, markings and the
+observer's choice of symbols are separate inputs. The other modules treat finite codes, mechanical
+words and circle patterns without tiles.
 -/

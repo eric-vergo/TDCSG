@@ -42,7 +42,7 @@ theorem inner_flags {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (a b c d e f : V) :
     ⟪flags a b c, flags d e f⟫_ℂ = ⟪a, d⟫_ℂ + (⟪b, e⟫_ℂ + ⟪c, f⟫_ℂ) := rfl
 
-/-- The two arms after interfering unit inputs with a controlled relative phase. -/
+/-- The output in the first branch of the interference of two inputs with a relative phase. -/
 def constructive (X Y : H) (phase : ℂ) : H := (2 : ℂ)⁻¹ • (X + phase • Y)
 
 /-- The output in the second orthogonal branch of the interference. -/

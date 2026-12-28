@@ -16,8 +16,13 @@ written sources are `notes/proofs/critical-radius-n8.md`, `critical-radius-n10.m
 `TDCSG.CriticalRadius.criticalRadius_five`, and the properties of the critical radius for every
 `n` are in `TDCSG.CriticalRadius.Basic`.
 
+In the formulas for the points and directions of the orders 8 and 12, `ζ = exp (2πi / n)`.
+
 ## Main statements
 
+* `criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve` give the exact values
+  `√(10 - 5√2)`, `√(4 - φ)` and `√(40 - 22√3)`. The cap barrier proof of finiteness below each
+  threshold is in `EvenOrderBarriers`; the statements below give the infinite half.
 * `criticalRadius_ten_le`, `infinite_GG_ten`, `infinite_orbit_zero_ten`: `GG₁₀(r)` is
   infinite for every `r ≥ √(4 - φ)`, through an infinite orbit of `0`; hence
   `1 ≤ criticalRadius 10 ≤ √(4 - φ)`.
@@ -32,9 +37,6 @@ written sources are `notes/proofs/critical-radius-n8.md`, `critical-radius-n10.m
 * `pStar_eight_mem_sphere`, `mem_orbit_pStar_eight`; `pStar_twelve_mem_sphere`,
   `mem_orbit_pStar_twelve`: the critical points for `n = 8, 12` lie on the boundary circle at
   the critical radius, and the seed words reach the first point of their orbits.
-
-* `criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve` give the exact values.
-  The cap barrier proof of finiteness below each threshold is in `EvenOrderBarriers`.
 -/
 
 @[expose] public section
@@ -65,8 +67,8 @@ theorem one_le_criticalRadius_ten : 1 ≤ criticalRadius 10 :=
 
 /-! ### `n = 8` and `n = 12`: the critical points -/
 
-/-- The critical point `p* = 1 - 2ζ + ζ² - ζ³` for `n = 8` lies on the boundary circle of the
-left disk of radius `√(10 - 5√2)`. -/
+/-- The critical point `p* = 1 - 2ζ + ζ² - ζ³` for `n = 8`, with `ζ = exp (2πi / 8)`, lies on
+the boundary circle of the left disk of radius `√(10 - 5√2)`. -/
 theorem pStar_eight_mem_sphere : Eight.pStar ∈ sphere leftCenter √(10 - 5 * √2) :=
   Eight.pStar_mem_sphere
 
@@ -82,7 +84,7 @@ theorem pStar_twelve_mem_sphere : Twelve.pStar ∈ sphere leftCenter √(40 - 22
   Twelve.pStar_mem_sphere
 
 /-- For `r ≥ √(40 - 22√3)` the orbit of `p*` under `GG₁₂(r)` contains `p* + 2 (2 - √3)² V`,
-with `V = ζ⁵ + ζ⁶`. -/
+with `V = ζ⁵ + ζ⁶` and `ζ = exp (2πi / 12)`. -/
 theorem mem_orbit_pStar_twelve {r : ℝ} (hr : √(40 - 22 * √3) ≤ r) :
     Twelve.pStar + ((2 * (2 - √3) ^ 2 : ℝ) : ℂ) * Twelve.chordDir ∈
       orbit 12 12 r r Twelve.pStar := by

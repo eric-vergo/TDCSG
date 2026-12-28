@@ -310,3 +310,10 @@ public import TDCSG.Walls.WindowPattern
 public import TDCSG.Walls.ZoomBoundary
 public import TDCSG.Walls.ZoomScale
 public import TDCSG.Walls.ZoomScaleWitness
+
+/-!
+# Rotations outside the disks and their switching
+
+Rotations that act outside their disks, the circles where words in them jump, the patterns that
+these circles tend to, and results on Penrose patches and codes. The account is `notes/walls.md`.
+-/

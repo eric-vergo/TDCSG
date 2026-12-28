@@ -24,7 +24,7 @@ variable {m d : ℕ} {p : ℂ[X]}
 open AddMonoidAlgebra
 open scoped Real
 
-/-- Rate and multiplier of one physical reading. -/
+/-- The value `x / (1 + x)` at `x = c * exp (-a * u)`, with rate `a` and multiplier `c`. -/
 def probe (a c u : ℝ) : ℂ := fermi (c * Real.exp (-a * u) : ℝ)
 
 /-- Polynomial readouts on the entire open real exterior. Either of
@@ -75,7 +75,7 @@ private theorem independent :
   have he' : (Real.exp (-a) : ℂ) = Real.exp (-b) := by simpa [sequence] using he
   exact neg_injective (Real.exp_injective (Complex.ofReal_injective he'))
 
-/-- Agreement on positive integral samples suffices. -/
+/-- Agreement at all positive reals; the proof uses only the positive integers. -/
 theorem unique {P Q : Series}
     (h : ∀ u : ℝ, 0 < u → atPoint (-u) P = atPoint (-u) Q) : P = Q := by
   have hz : ∀ i : ℝ, (P - Q).coeff i * Complex.exp (-i) = 0 := by

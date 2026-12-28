@@ -39,3 +39,10 @@ public import TDCSG.Suspension.Threshold
 public import TDCSG.Suspension.ThresholdBasic
 public import TDCSG.Suspension.Torus
 public import TDCSG.Suspension.TorusCover
+
+/-!
+# Surfaces built from the returns of a chord
+
+Interval exchanges at the critical radii and the surfaces glued from them. The account is
+`notes/suspension.md`.
+-/

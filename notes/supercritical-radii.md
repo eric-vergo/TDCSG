@@ -212,10 +212,10 @@ Assume $m,n\ge3$ and $L=\operatorname{lcm}(m,n)$ is five or at least seven.
 These are the [admissible pairs](../TDCSG/Supercritical/Existence.lean#L26).
 Write $F$ for `firstRadius` and $T$ for `superRadius`.
 
-* $1<F\le T$ and $T\ge2$. [Existence of an infinite orbit](../TDCSG/Supercritical/FirstRadius.lean#L88)
+* $1<F\le T$ and $T\ge2$. [Existence of an infinite orbit](../TDCSG/Supercritical/FirstRadius.lean#L93)
   holds exactly for $r\ge F$ in each domain. At equal orders $F$ is the
   [critical radius](../TDCSG/Supercritical/Thresholds.lean#L66). Throughout any
-  [gap](../TDCSG/Supercritical/FirstRadius.lean#L99) $F\le r<T$ there is also
+  [gap](../TDCSG/Supercritical/FirstRadius.lean#L104) $F\le r<T$ there is also
   an open ball of seeds with finite orbits in the open union.
 * Infinitude of every orbit holds exactly for $r\ge T$ on the
   [closed and open unions](../TDCSG/Supercritical/Thresholds.lean#L147).

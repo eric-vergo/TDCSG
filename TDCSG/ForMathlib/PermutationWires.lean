@@ -56,11 +56,13 @@ noncomputable def tensor (f : Equiv.Perm X) (A B : Finset X) :
 noncomputable def extendBits (a : ι ↪ X) (s : ι → Bool) : X → Bool :=
   Function.extend a s fun _ ↦ false
 
+/-- At a chosen point the extended assignment has the given bit. -/
 @[simp]
 theorem extendBits_apply (a : ι ↪ X) (s : ι → Bool) (i : ι) :
     extendBits a s (a i) = s i :=
   a.injective.extend_apply _ _ _
 
+/-- Away from the chosen points the extended assignment is zero. -/
 theorem extendBits_of_not_mem_range (a : ι ↪ X) (s : ι → Bool) {x : X}
     (hx : x ∉ Set.range a) : extendBits a s x = false :=
   Function.extend_apply' _ _ _ hx
@@ -125,6 +127,7 @@ the entry at `i` is the input coordinate at `pin i`. -/
 def coordinateSelection {L : Type*} (pin : L → PortLabel) : Matrix L PortLabel ℂ :=
   Matrix.of fun i p ↦ if p = pin i then 1 else 0
 
+/-- The selection matrix reads off the selected coordinates. -/
 @[simp]
 theorem coordinateSelection_mulVecLin {L : Type*} (pin : L → PortLabel)
     (v : PortLabel → ℂ) (i : L) : (coordinateSelection pin).mulVecLin v i = v (pin i) := by
@@ -214,6 +217,7 @@ theorem pow_card_le_rank_tensor [DecidableEq X] [Fintype ι] (f : Equiv.Perm X) 
 def crossingSources [DecidableEq X] (f : Equiv.Perm X) (A B : Finset X) : Finset X :=
   A.filter fun x ↦ f x ∈ B
 
+/-- The crossing sources are the points of `A` that `f` sends into `B`. -/
 @[simp]
 theorem mem_crossingSources [DecidableEq X] {f : Equiv.Perm X} {A B : Finset X} {x : X} :
     x ∈ crossingSources f A B ↔ x ∈ A ∧ f x ∈ B :=

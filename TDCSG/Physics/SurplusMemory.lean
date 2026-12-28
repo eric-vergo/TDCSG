@@ -12,9 +12,10 @@ import Mathlib.Tactic
 /-!
 # Sparse columns in a bounded-phase alphabet
 
-For a fixed erased word containing every name, one orbit column has
-at most one compatible surviving word. This gives a diagonal survivor
-marginal. The residue count bounds its largest diagonal entry.
+The theorems are about finite families of matrices indexed by words. That each column has at most
+one compatible surviving word is a hypothesis here. It gives a diagonal survivor marginal, and the
+residue count bounds its largest diagonal entry. The case behind it, one orbit column for a fixed
+erased word that contains every name, is argued in `notes/proofs/physics-surplus-memory.md`.
 -/
 
 @[expose] public noncomputable section

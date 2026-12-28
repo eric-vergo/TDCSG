@@ -495,3 +495,11 @@ public import TDCSG.Suspension
 public import TDCSG.Tensor
 public import TDCSG.Tiling
 public import TDCSG.Walls
+
+/-!
+# Two-disk compound symmetry groups
+
+The whole library. Good places to start are `TDCSG.Statements` (general results),
+`TDCSG.CriticalRadius.Five` (the theorem for turns by a fifth), `TDCSG.CriticalRadius.Statements`
+(orders 8, 10 and 12) and `TDCSG.InfiniteOrder.Statements` (elements of infinite order).
+-/

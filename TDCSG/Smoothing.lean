@@ -52,7 +52,12 @@ public import TDCSG.Smoothing.Tuples
 public import TDCSG.Smoothing.TwistCrossover
 public import TDCSG.Smoothing.TwistCrossoverKernel
 
-/-! # Dynamics of radial twists
+/-!
+# Dynamics of radial twists
 
-Forward orbits, invariant measures, common-word separation, tuple density and symbolic dynamics.
+Turns about two centers whose angle depends on the distance from the center: forward orbits,
+invariant measures, separation by common words, density of tuples and symbolic dynamics. Also what
+can be read from such a motion: codes on the rim that survive a deletion, the period and order of
+calibrated flags, readings lost or taken with a drift, and caps with signed potentials. The account
+is `notes/smoothing.md`; the rim codes are in `notes/proofs/rim-deletion.md`.
 -/

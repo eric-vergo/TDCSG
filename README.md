@@ -189,7 +189,7 @@ what it has not.
 | `TDCSG/Compound/` | Compound symmetry groups of a family of closed balls in a pseudometric space; `TDCSG.GG` is the two-disk instance |
 | `TDCSG/CriticalRadius/Five.lean` | The fivefold theorem and its corollaries |
 | `TDCSG/CriticalRadius/Five/` | Its proof: `Cyclotomic` (an exact model of ℤ[ζ₅]), `Chord` (the infinite orbit at the threshold), `Labels`, `Lens`, `Levels`, `Confinement` (finiteness below it) |
-| `TDCSG/ForMathlib/` | General lemmas the proof uses: bounded return times of dense cyclic subgroups, walks crossing a cut through leaves |
+| `TDCSG/ForMathlib/` | General lemmas, some made for this project; the main proof uses those on bounded return times of dense cyclic subgroups and on walks crossing a cut through leaves |
 | `TDCSG/CriticalRadius/` | Also the critical radius `TDCSG.criticalRadius n` and the exact critical radii for n = 8, 10, 12, stated in `Statements.lean` |
 | `Comparator/FiveDisk/` | The challenge statement, its solution and the Comparator configuration |
 | `blueprint/` | The blueprint site: one chapter module per chapter in `blueprint/TDCSGBlueprint/`, build instructions in [`blueprint/README.md`](blueprint/README.md) |

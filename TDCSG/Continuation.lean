@@ -154,3 +154,11 @@ public import TDCSG.Continuation.TwelfthGap
 public import TDCSG.Continuation.WordAtlas
 public import TDCSG.Continuation.WordAtlasBasic
 public import TDCSG.Continuation.WordAtlasExamples
+
+/-!
+# Continuing a motion along a path
+
+Products of disk rotations whose starting point varies, and analytic functions continued along
+paths. The accounts are `notes/algebraic-continuation.md`, `notes/holonomy.md` and
+`notes/continuation-tensors.md`.
+-/

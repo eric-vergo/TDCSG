@@ -15,7 +15,7 @@ stability and fivefold endpoint results as inputs, since I contributed to them.
    an empty finite subcover. The explicit upper bound supplies a witness before
    the proof invokes the infimum. The monotonicity step enlarges both the seed domain
    and the orbit of the original seed.
-2. In the [coexistence statement](../../TDCSG/Supercritical/FirstRadius.lean#L99)
+2. In the [coexistence statement](../../TDCSG/Supercritical/FirstRadius.lean#L104)
    the infinite seed belongs to the overlap and open union. The finite-orbit ball
    need only lie in the open union. The strict gaps for orders eight, ten and twelve
    follow from upper bounds below two and the fixed-center obstruction.

@@ -86,3 +86,11 @@ public import TDCSG.Tensor.StripLabels
 public import TDCSG.Tensor.StripRecovery
 public import TDCSG.Tensor.SwitchSynthesis
 public import TDCSG.Tensor.Taylor
+
+/-!
+# Tensors of finite orbit windows
+
+Tensors built from the points of a finite window, and from where one turn sends them or which of
+them share an orbit; their ranks across cuts, and codes made from them. The accounts are
+`notes/orbit-tensors.md` and `notes/continuation-tensors.md`.
+-/

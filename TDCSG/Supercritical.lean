@@ -104,3 +104,10 @@ public import TDCSG.Supercritical.TwelveCover
 public import TDCSG.Supercritical.TwelveCoverArithmetic
 public import TDCSG.Supercritical.TwelveCoverExact
 public import TDCSG.Supercritical.Universal
+
+/-!
+# Beyond the critical radius
+
+The radii at which some or every orbit is infinite or dense, for equal and for different orders. The
+account is `notes/supercritical-radii.md`.
+-/

@@ -99,7 +99,7 @@ theorem pow_mem {p q : ℤ} (hη : η ^ 2 = p * η + q) {a : ℂ} (ha : a ∈ in
   | zero => simpa using one_mem
   | succ k ih => rw [pow_succ]; exact mul_mem hη ih ha
 
-/-- If `conj η ∈ ℤ + ℤ η`, then `ℤ + ℤ η` is closed under conjugation. -/
+/-- If `conj η = p - η` for an integer `p`, then `ℤ + ℤ η` is closed under conjugation. -/
 theorem conj_mem {p : ℤ} (hc : conj η = p - η) {a : ℂ} (ha : a ∈ intLattice η) :
     conj a ∈ intLattice η := by
   obtain ⟨x, y, rfl⟩ := ha
@@ -136,7 +136,7 @@ end intLattice
 
 /-! ### Concrete lattices -/
 
-/-- `ζ₆ = exp (-2πi / 6)`. -/
+/-- The number `ζ₆ = exp (-2πi / 6)` is `1/2 - (√3/2) i`. -/
 theorem exp_neg_two_pi_I_div_six :
     exp (-(2 * π * I / (6 : ℕ))) = 1 / 2 - (Real.sqrt 3 / 2 : ℝ) * I := by
   rw [show -(2 * π * I / (6 : ℕ)) = ((-(π / 3) : ℝ) : ℂ) * I by push_cast; ring, exp_mul_I,

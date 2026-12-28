@@ -11,7 +11,9 @@ import TDCSG.CriticalRadius.SevenOffsetBounds
 # A finite search on six order-seven directions
 
 A pruning trace checks that no simple alternating path of length 45 using only the six nonzero
-directions has all of its pairs within diameter `1.6236`. Each pruned branch records a repeated
+directions has all of its pairs within diameter `1.6236`. The six directions are the labels 1 to 6,
+the powers `ζ` to `ζ⁶` of the seventh root of unity, without the power 1. The offsets are
+normalized: the physical steps are twice as long. Each pruned branch records a repeated
 state or a pair whose squared distance is certified by integer arithmetic.
 -/
 
@@ -4973,7 +4975,7 @@ private theorem foldlM_some_of_mem {α β : Type*} {f : β → α → Option β}
       · exact ⟨x, v, hx⟩
       · exact ih (by simpa using h) ha
 
-/-- A simple path of length 45 from zero using the six nonzero directions with alternating
+/-- A simple path of length 45 from zero using the six directions `ζ` to `ζ⁶` with alternating
 signs cannot have diameter at most `1.6236`. -/
 theorem no_alternating_offset_prefix (z : ℕ → Fin 6 → ℤ) (d : ℕ → Fin 6)
     (positive : ℕ → Bool) (hzero : z 0 = 0) (hpositive : positive 0 = true)

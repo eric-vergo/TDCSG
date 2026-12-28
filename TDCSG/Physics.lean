@@ -163,3 +163,10 @@ public import TDCSG.Physics.TwoSitesDistant
 public import TDCSG.Physics.WeightedOrbit
 public import TDCSG.Physics.ZoomDecoderConverse
 public import TDCSG.Physics.ZoomDecoderLocation
+
+/-!
+# Finite-dimensional and `L²` models built on the disk orbits
+
+These are theorems about codes, matrices and Hilbert spaces with orbit data as input, not claims
+about physical systems. The account is `notes/physics.md`.
+-/
