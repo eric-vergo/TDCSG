@@ -29,10 +29,12 @@ then shows no green and no page says "proved". The release check
 
 Each checker may use a quarter of the machine's physical memory, and the whole replay 900 seconds; a
 replay that goes over a limit is stopped and not accepted. In the published build `con-leche` used up
-to 4313 MiB and `con-ron` 6339 MiB, so a quarter of 16 GB is not enough for either. Two variables set
+to 4313 MiB and `con-ron` 6339 MiB, so a quarter of 16 GB is not enough for either. A build on another
+machine, with 20 cores (aarch64, Linux), took up to 6967 MiB and 10183 MiB. Two variables set
 other limits: `VERSO_BLUEPRINT_KERNEL_REPLAY_MEMORY_MB` in MiB (`0` for no limit) and
 `VERSO_BLUEPRINT_KERNEL_REPLAY_SECONDS`. The workflow uses 12288 and 1800. The checkers run one after
-the other, so about 7 GiB of free memory is enough.
+the other, so the larger of the two counts: 7 GiB
+of free memory was enough for the published build, and 11 GiB is on the safe side for both.
 
 ## Publication
 
