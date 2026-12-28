@@ -27,6 +27,13 @@ not run the checkers again. `lake exe vbp build --no-kernel-replay` skips the re
 then shows no green and no page says "proved". The release check
 (`scripts/check-pages.py --release`) requires an accepted replay that covers every node.
 
+Each checker may use a quarter of the machine's physical memory, and the whole replay 900 seconds; a
+replay that goes over a limit is stopped and not accepted. In the published build `con-leche` used up
+to 4313 MiB and `con-ron` 6339 MiB, so a quarter of 16 GB is not enough for either. Two variables set
+other limits: `VERSO_BLUEPRINT_KERNEL_REPLAY_MEMORY_MB` in MiB (`0` for no limit) and
+`VERSO_BLUEPRINT_KERNEL_REPLAY_SECONDS`. The workflow uses 12288 and 1800. The checkers run one after
+the other, so about 7 GiB of free memory is enough.
+
 ## Publication
 
 The Pages job builds both Comparator modules in the checkout. It excludes them from
