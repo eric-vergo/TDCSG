@@ -126,9 +126,10 @@ number := false
 
 *Every step.* Lean accepts a proof only when its _kernel_, a small program, has checked each step.
 
-*The axioms.* Lean can list the axioms on which a theorem rests. On a fresh build at commit
-`8fa20b24` it named exactly three for the main theorems, Lean's standard ones, on which Mathlib
-is built too.
+*The axioms.* Lean can list the axioms on which a theorem rests. For the main
+theorems these are exactly three, Lean's standard ones, on which Mathlib is built too. The page
+[Comparator: FiveDisk](/Comparator/FiveDisk/), made with this version of the site, shows them for
+`FiveDisk.finite_iff`; the next section says how to ask for the others.
 
 * `propext`: two statements that imply each other are equal.
 * `Quot.sound`: when things are sorted into classes by a relation, related things land in the same
@@ -269,7 +270,9 @@ typesets the formulas with glyph outlines from Antonis Tsolomitis’s New Comput
 The selected fonts carry the GUST Font License. See the
 [font package notice](/NewCM-license.txt) and the [LaTeX Project Public License](/LPPL-1.3c.txt).
 
-The browser math renderer also distributes the [KaTeX font license](/notices/KaTeX-fonts-LICENSE.txt).
+The browser math renderer also distributes KaTeX's font files, which are under the
+[SIL Open Font License 1.1](/notices/KaTeX-fonts-OFL.txt). The fonts' sources are under the
+[MIT License](/notices/KaTeX-fonts-LICENSE.txt).
 
 The search interface includes third-party software. Read its [original notices](/search-notices.txt).
 Verso records the following licenses for the components used by this manual.
