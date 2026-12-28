@@ -157,10 +157,28 @@ lake comparator --config Comparator/FiveDisk/comparator.json
 bash scripts/check-comparator-negative.sh
 ```
 
-The last command spoils the challenge in two ways, once `r < radius` becomes `r ≤ radius` and once the
-radius changes, and succeeds only when Comparator rejects both. Every published version of the site
-[records](https://eric-vergo.github.io/TDCSG/verification.json) the commit and the Linux run that
-checked it. [Chapter 9](https://eric-vergo.github.io/TDCSG/Verification/) says what the computer has checked and what it has not.
+Test the sandbox first: `bwrap --unshare-all --ro-bind / / /bin/true` must succeed. On Ubuntu 24.04 it
+fails although bubblewrap is installed, because AppArmor withholds user namespaces. Put this profile,
+the one the [release workflow](.github/workflows/blueprint.yml) loads, into a file `bwrap.profile`:
+
+```text
+abi <abi/4.0>,
+include <tunables/global>
+profile tdcs-bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+}
+```
+
+and load it with `sudo apparmor_parser -r bwrap.profile`. That needs root, and it lets every program
+use bubblewrap with user namespaces. The profile is gone after a restart, unless the file is in
+`/etc/apparmor.d`.
+
+`scripts/check-comparator-negative.sh` spoils the challenge in two ways, once `r < radius` becomes
+`r ≤ radius` and once the radius changes, and succeeds only when Comparator rejects both. Every
+published version of the site [records](https://eric-vergo.github.io/TDCSG/verification.json) the
+commit and the Linux run that checked it.
+[Chapter 9](https://eric-vergo.github.io/TDCSG/Verification/) says what the computer has checked and
+what it has not.
 
 ## Map of the repository
 

@@ -192,6 +192,10 @@ lake comparator --config Comparator/FiveDisk/comparator.json
 bash scripts/check-comparator-negative.sh
 ```
 
+Test the sandbox first: `bwrap --unshare-all --ro-bind / / /bin/true` must succeed. On Ubuntu 24.04 it
+fails although bubblewrap is installed, because AppArmor withholds user namespaces. The
+{repoFile "README.md"}[README] has the profile that allows them for bubblewrap; loading it needs root.
+
 The {repoFile "scripts/check-comparator-negative.sh"}[second command] succeeds only when Comparator rejects both spoiled challenges.
 
 # What the published site records
