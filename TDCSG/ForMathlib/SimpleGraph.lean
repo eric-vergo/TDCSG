@@ -23,13 +23,11 @@ endpoint, then walks from `s` leave `S` by at most one step.
 
 namespace SimpleGraph
 
-variable {V : Type*} {G : SimpleGraph V}
-
 /-- Let `S` contain `s` and all its neighbours, and suppose that every edge from `a ∈ S` to
 `b ∉ S` has a leaf endpoint: `b` is the only neighbour of `a`, or `a` is the only neighbour of
 `b`. Then every vertex reachable from `s` lies in `S` or is adjacent to a vertex of `S`. -/
-theorem Reachable.mem_or_exists_adj_of_leaf {S : Set V} {s v : V} (hs : s ∈ S)
-    (hstart : G.neighborSet s ⊆ S)
+theorem Reachable.mem_or_exists_adj_of_leaf {V : Type*} {G : SimpleGraph V} {S : Set V}
+    {s v : V} (hs : s ∈ S) (hstart : G.neighborSet s ⊆ S)
     (hcross : ∀ a b, a ∈ S → b ∉ S → G.Adj a b → G.neighborSet a ⊆ {b} ∨ G.neighborSet b ⊆ {a})
     (h : G.Reachable s v) : v ∈ S ∨ ∃ w ∈ S, G.Adj w v := by
   rw [reachable_iff_reflTransGen] at h
