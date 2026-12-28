@@ -31,7 +31,7 @@ in $\mathcal C$ is constant. Then:
    - For $n=8,10,12$ it is also proved: `critical-radius-n8.md`, `critical-radius-n10.md` and
      `critical-radius-n12.md` (Theorem A, also proved in Lean as
      `TDCSG.CriticalRadius.criticalRadius_eight_le` and its analogues) give $r_c(n)<2$.
-   - For the other $n$ it rests on the paper's computed table of $r_c$.
+   - For every $n\ge7$ the bound $r_c(n)<2$ is proved in Lean (§4).
 4. **For $n=5$ the window is narrow.** All bump-class thresholds lie in
    $[\,2\sqrt{4-\sqrt5},\ 3.662\,]=[2.656,\,3.662]$, while $r_A=1.236$ and $r_c(5)\le2.149$.
    - The exact value $r_c(5)=\sqrt{3+\varphi}$ is proved, with finiteness below it in
@@ -63,8 +63,8 @@ being the analytic threshold, is the radius where the orbit space stops being Ha
 - **Proved by exact computation**, and reproduced independently by the referee: the upper bound
   $3.662$ of item 4. The certificate is a finite orbit computation in $\mathbb Z[\zeta_5]$, with every
   disk test decided exactly in $\mathbb Q(\sqrt5)$; it is described in §5.3.
-- **[computed]** (floating point): the upper bounds for $n=7,8,10,12$ (§5.3), and the comparison with
-  $r_c$ for $n\notin\{5,8,10,12\}$.
+- **[computed]** (floating point): the upper bounds for $n=7,8,10,12$ (§5.3), and the comparison of
+  $d_n$ with $r_c$ for $n=9$, $n=11$ and $13\le n\le109$ (§4).
 - **[conjecture]**: all bump classes have the same threshold, equal to $\max(2,d_n)$, the radius where
   the last explicit island dies (§6).
 - **Refereeing.** Claude is listed as referee in
@@ -93,8 +93,8 @@ being the analytic threshold, is the radius where the orbit space stops being Ha
    - on the *necklace orbit*, with $2n-2$ points, for $r_A<r<d_n$;
    - near the centres for $0<r<2$.
 
-   So every bump class is non-rigid for $r<\max(2,d_n)$. Whether $d_n>r_c$ is proved for $n=5$ and
-   computed for the other $n$.
+   So every bump class is non-rigid for $r<\max(2,d_n)$. This lies above $r_c$:
+   $r_c<\max(2,d_n)$ is proved for $n=5$ and every $n\ge7$ (§4).
 5. **[proved]** (Theorem 5.2, Corollary 5.3) For
    $r>R_{\rm erg}(n)=\sec\frac{\pi}{n}+\max(2,4\sin\frac{\pi}{n})+16\sin\frac{\pi}{n}$, the
    pseudogroup acts ergodically. So every class contained in $C^0$, and every class of measurable
@@ -445,11 +445,31 @@ corners $\pm q$ counted once. It avoids both circles, so $q$ is stable periodic.
 | 10 | 1.051462 | 1.543357 | 1.622787 | |
 | 12 | 1.035276 | 1.376547 | 1.464102 | $2\sqrt3-2$ |
 
-As $n\to\infty$, $d_n=1+\frac{17\pi^2}{2n^2}+O(n^{-4})$, while $r_c\approx g(n)=1+\frac{4\pi^2}{n^2}$
-[table, computed]. So $d_n>r_c$:
+As $n\to\infty$, $d_n=1+\frac{17\pi^2}{2n^2}+O(n^{-4})$, while
+$r_c=1+\frac{4\pi^2}{n^2}+o(n^{-2})$ [proved, in Lean:
+`TDCSG.Supercritical.tendsto_scaled_firstRadius_equal`]. So $d_n>r_c$ for all large $n$. In particular:
 - for every tabulated $n$ [computed, from the paper's table];
+- for $n=8,10,12$ [proved]: $r_c(n)\le\sqrt{10-5\sqrt2}<1.7115$, $\sqrt{4-\varphi}<1.5434$,
+  $\sqrt{40-22\sqrt3}<1.3766$ (Theorem A of the three critical-radius notes), below the $d_n$ of the
+  table;
+- for $n=7$ [proved]: $r_c(7)\le1.623576155884372$ (`TDCSG.CriticalRadius.RotationCentres.seven_upper`)
+  and $2<d_7$ (`TDCSG.Supercritical.two_lt_necklaceRadius_seven`), both in Lean;
+- for $n\ge110$ [proved]: $r_c(n)\le1+\frac{38}{5}s^2<1+\frac{42}{5}s^2\le d_n$ with $s=\sin(\pi/n)$. Both
+  outer bounds are steps in the Lean proof of
+  `TDCSG.Supercritical.firstRadius_add_three_div_sq_lt_overlapSuperRadius`; $r_c(n)<d_n$ is not stated
+  there as a theorem of its own. For $n\ge629$ it follows from that theorem itself, with
+  `overlapSuperRadius_eq_necklaceRadius` (Lean's `necklaceRadius n` is $d_n$);
 - for $n=5$ [proved]: $GG_5(r)$ is infinite for $r\ge\sqrt{3+\varphi}=2.149$
-  (`critical-radius-n5.md`, Theorem A), so $r_c(5)\le2.149<d_5$.
+  (`critical-radius-n5.md`, Theorem A), so $r_c(5)\le\sqrt{3+\varphi}<2.149<d_5$.
+
+For $n=9$, $n=11$ and $13\le n\le109$ no proof of $d_n>r_c(n)$ is written. The paper's table, which ends
+at $n=100$, agrees with it; for $98\le n\le109$ so do the decimals of Lean's upper bound
+`TDCSG.Supercritical.firstRadius_equal_bounds` [computed].
+
+The bound $r_c(n)<2\le\max(2,d_n)$ is proved for every $n\ge7$, in Lean: for $n=7$ by
+`TDCSG.Supercritical.firstRadius_seven_lt_two`, for $n\ge8$ by `firstRadius_le_overlapSuperRadius` with
+`overlapSuperRadius_lt_two_of_eight_le` (same namespace). There `firstRadius n n` is $r_c(n)$, by
+`firstRadius_eq_criticalRadius`.
 
 A proof of infinitude at some $r<d_n$ would give $r_c\le r<d_n$. Infinitude at
 $r\le2$ suffices for this argument only when $2<d_n$. The reported floating-point orbit
@@ -484,8 +504,8 @@ class is non-rigid at every $0<r<\max(2,d_n)$.
 $\mathcal C$ is a bump class, and an island exists by Theorem 4.3 (when $r<d_n$) or Theorem 4.4 (when
 $r<2$). Apply Lemma 4.1. For $0<r\le r_A<2$, Theorem 4.4 and Lemma 4.1 apply to every bump class. ∎
 
-The proof needs no computation and does not use $r_c$. For $n=5$ the interval contains
-$(r_A,r_c)$ [proved]; for the other $n$ it does so according to the paper's table [computed].
+The proof needs no computation and does not use $r_c$. The interval contains
+$(r_A,r_c)$ for $n=5$ and every $n\ge7$ [proved; §4].
 
 What the system detects, strictly, is the alternative "unique continuation from open sets" versus
 "compactly supported $\zeta$-invariant bumps". For Denjoy–Carleman classes these coincide with
@@ -678,8 +698,7 @@ $2\sqrt{4-\sqrt5}$ for $n=5$, $2.0601$ for $n=7$, and $2$ for $n\ge8$.
 - The hoped-for continuum of regularity thresholds filling $(r_A,r_c)$ **does not exist**.
 - Quasi-analytic classes stop at $r_A$. Non-quasi-analytic classes, even Gevrey classes arbitrarily
   close to analytic, survive up to at least $\max(2,d_n)$.
-- $\max(2,d_n)$ lies above $r_c$: for $n=5$ this is proved, and for the other $n$ it follows from the
-  paper's table.
+- $\max(2,d_n)$ lies above $r_c$, for $n=5$ and every $n\ge7$ [proved; §4].
 - The two-disk system detects quasi-analyticity: for $r\in(r_A,\max(2,d_n))$, rigidity of a
   Denjoy–Carleman class is *equivalent* to $\sum M_k/M_{k+1}=\infty$ (Theorem 4.5).
 - Within the bump classes there is room for different thresholds, in $[\max(2,d_n),R_{\rm erg}]$.
@@ -910,8 +929,10 @@ referee. The computation is specified in §5.3; it is not in the repository.
 **Computed only.**
 - The bounds for $n=7,8,10,12$ in §5.3.
 - All island searches and coverage tests in §6, and the $n=12$ corner orbit of §4.
-- $d_n>r_c(n)$ for $n\notin\{5,8,10,12\}$, which rests on the paper's table. For $n=5,8,10,12$ the
-  upper bound on $r_c(n)$ is proved (Theorem A of the four critical-radius notes, and in Lean).
+- $d_n>r_c(n)$ for $n=9$, $n=11$ and $13\le n\le109$, from the paper's table up to $n=100$ and from
+  decimals of Lean's upper bound after that (§4). For $n=5,8,10,12$ the
+  upper bound on $r_c(n)$ is proved (Theorem A of the four critical-radius notes, and in Lean), for
+  $n=7$ in Lean, and for $n\ge110$ by §4. The bound $r_c(n)<\max(2,d_n)$ is proved for $n=5$ and every $n\ge7$ (§4).
 - For $n=5$, the lower bound is proved as well, so $r_c(5)=\sqrt{3+\varphi}$
   ([`sharp-lower-bound-n5-pentagrid.md`](sharp-lower-bound-n5-pentagrid.md)). Only the upper bound
   is used here.
@@ -933,8 +954,8 @@ referee. The computation is specified in §5.3; it is not in the repository.
    Equivalently, does almost everywhere separation by continuous invariants fail at the endpoint?
 4. The piece-counting scale $\kappa(r)$ of §7(a).
 5. Whether $H^{(1)}_r$ has infinite orbits just above $r_A$ for $5\le n<63$.
-6. Remove the dependence on the table for the remaining $n\ge7$ (all but $8,10,12$) by proving
-   $GG_n(r)$ infinite for some $r\le2$ (§4).
+6. Settled: that $GG_n(r)$ is infinite for some $r<2$, for every $n\ge7$, is proved in Lean (§4). What
+   is still open is a proof of $d_n>r_c(n)$ for $n=9$, $n=11$ and $13\le n\le109$.
 7. **Self-check.**
    - In Theorem 5.2 the descent radius $K$ must be strictly below $r$ and strictly above $r_A$. That
      holds, since $K'<r-r'<r$.

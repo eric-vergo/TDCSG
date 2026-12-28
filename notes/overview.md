@@ -193,7 +193,8 @@ exact engine's rechecks are in [`engine.md`](engine.md), and the large-n searche
 - **Comparison with the table** [computed]. Among the tabulated orders at least 79, all
   entries except n = 84 agree with g(n) to the printed precision.
 - **Large-n asymptotic** [proved]. For n ≥ 25 Lean proves r_c(n) ≤ g(n) + 272|1 − ζ_n|⁴. With the
-  lower bound this gives n²(r_c(n) − 1) → 4π². A written proof outside Lean gives the sharper
+  lower bound this gives n²(r_c(n) − 1) → 4π²
+  (`TDCSG.Supercritical.tendsto_scaled_firstRadius_equal`). A written proof outside Lean gives the sharper
   r_c(n) − g(n) = O(n⁻⁶).
   [Lean upper bound](../TDCSG/CriticalRadius/UniformUpperBound.lean) · [Written proof](critical-radius/long-lens-returns.md)
 - **n ≡ 4 mod 8** [computed, preliminary]. At r = g the origin's orbit has exactly n² − 3n + 1 points
@@ -245,8 +246,8 @@ Status of each item, as of the notes in this repository (details in [`results.md
    [Lean algebraicity proofs](../TDCSG/CriticalRadius/Algebraicity.lean) · [Order reduction](../TDCSG/CriticalRadius/Nonempty.lean) · [Renormalization questions](open-problem-critical-radius.md)
 6. **Compute the orbit-counting zeta function** and its poles for n = 5, 8, 12. Not started.
 7. **Measure r_A against r_c** (§4). The analytic threshold is r_A(n) = sec(π/n), proved and
-   refereed. Comparing it with the exact critical radii gives r_A < r_c at orders 5, 8, 10
-   and 12.
+   refereed. r_A < r_c is proved in Lean for n = 5 and every n ≥ 7
+   (`TDCSG.Supercritical.secant_lt_firstRadius`).
 8. **Assemble over n**: look for a single object built from all GG_n whose partition function is an
    Euler product. This is speculative.
 

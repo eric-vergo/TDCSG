@@ -51,7 +51,7 @@ than the identity and its conjugate, as in cut-and-project (model-set) construct
 | Prime factors of r_c² | an inert prime, a ramified prime, a split prime above 37, and the scale unit (§3.1) | [computed]; significance [analogy] |
 | r_c(10)² = σ(r_c(5)²) | Galois conjugation inside ℚ(√5) | [computed] as an identity; not found for (7, 14), (9, 18) (§3.4) |
 | GG_{2^k}, k → ∞ | the tower ℚ(ζ_{2^k})⁺, Galois group (ℤ/2^k)^×/±1 | [analogy] for any dynamical meaning |
-| r_c(n) → 1 | n²(r_c − 1) → about 39.5 ≈ 4π²: archimedean geometry | [computed]; *not* arithmetic (§3.3) |
+| r_c(n) → 1 | n²(r_c − 1) → 4π² ≈ 39.478: archimedean geometry | [proved]; *not* arithmetic (§3.3) |
 | n = 23 "two pieces" | h(ℚ(ζ₂₃)) = 3 | numerology only: the class group does not enter the dynamics (§4) |
 | n = 7 pattern break at zoom about 5·10⁵ | [K⁺ : ℚ] = 3: unit rank 2, no periodic renormalization theorem; Pisot unit 1 + 2cos(2π/7) ≈ 2.247 | [analogy], with a concrete test (C2) |
 | Theorem 2: translation lengths in ratio φ | ℤ-linear independence of lengths ⇒ minimality (Keane) | [classical] |

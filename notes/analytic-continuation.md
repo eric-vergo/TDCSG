@@ -411,8 +411,9 @@ hence T-periodic.
 [conjecture, with a sketch] **Analytic threshold r_A(n).**
 - Now settled for invariant real-analytic functions in
   [`proofs/analytic-radius.md`](proofs/analytic-radius.md) (refereed): for n = 5 and n ≥ 7 they are
-  forced to be constant exactly when r > r_A(n) = sec(π/n), and r_A < r_c holds for n = 5, 8, 10, 12
-  modulo the certified computations of [`certificates.md`](certificates.md). The sketch below is
+  forced to be constant exactly when r > r_A(n) = sec(π/n), and r_A < r_c holds for all
+  these n, by `TDCSG.Supercritical.secant_lt_firstRadius` in Lean, and again by r_c ≥ g > r_A
+  (§8 there). The sketch below is
   the original heuristic.
 - For r > 1 the domain int(D_L ∪ D_R) is connected and f is real-analytic.
 - Suppose P_r contains a translation germ τ_t on an open set W. Then f(z + t) − f(z) solves Helmholtz
@@ -427,9 +428,9 @@ hence T-periodic.
   **non-increasing** in r. Orbit sizes are non-decreasing in r. The analytic and combinatorial
   monotonicities run in opposite directions.
 
-**Why this matters.** One expects r_A(n) < r_c(n) in general. GG_n(r) can already be finite while
-containing enough translation germs (pentagon-edge translations for n = 5 at r ≈ 2) for analytic
-continuation to amplify them into a dense group. If so:
+**Why this matters.** For n = 5 and every n ≥ 7, r_A(n) < r_c(n) (proved, see above). GG_n(r)
+can already be finite while containing enough translation germs (pentagon-edge translations for n = 5
+at r ≈ 2) for analytic continuation to amplify them into a dense group. If so:
 - **analytic objects feel the global, non-discrete group Γ_n early;**
 - **piecewise objects feel only the truncation GG_n(r)** and stay finite until r_c;
 - the interval (r_A, r_c) is where "compound symmetry" differs from "analytic continuation of
@@ -471,7 +472,7 @@ non-increasing function r ↦ dim E_r(μ) of §4.3.
 - Wanted results:
   - r_A(n) < ∞ for n ∉ {1, 2, 3, 4, 6};
   - E_r(μ) ≠ 0 exactly for μ in the torus spectrum when n ∈ {3, 4, 6};
-  - r_A(n) < r_c(n).
+  - r_A(n) < r_c(n) (now proved for n = 5 and every n ≥ 7, see §4.3).
 - This would be a converse-theorem analogue: a two-centre Bessel functional equation ⇔ compound
   invariance.
 
