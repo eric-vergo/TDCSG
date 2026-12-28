@@ -2,7 +2,7 @@
 
 Authors: Eric Vergo, Claude
 
-**Status.** Let $r_c=\sqrt{40-22\sqrt3}\approx1.376547$. Infinitude of $GG_{12}(r)$ for $r\ge r_c$ is proved and Lean-checked (`critical-radius-n12.md`, Theorem A). **The converse (B₁₂), finiteness of $GG_{12}(r)$ for every $r<r_c$, is still open, so $r_{\rm crit}(12)=\sqrt{40-22\sqrt3}$ is not proved by this note.** Finiteness is certified for $r^2\le r_c^2-1/180$ (`../certificates.md`), which covers the levels $m=0,1,2$ defined below. The note does the following.
+**Status.** Let $r_c=\sqrt{40-22\sqrt3}\approx1.376547$. Infinitude of $GG_{12}(r)$ for $r\ge r_c$ is proved and Lean-checked (`critical-radius-n12.md`, Theorem A). **The converse (B₁₂), finiteness of $GG_{12}(r)$ for every $r<r_c$, is not proved by this note. Proved elsewhere: (B₁₂), and hence $r_{\rm crit}(12)=\sqrt{40-22\sqrt3}$,** by the coordinate barriers of [`../coordinate-barriers.md`](../coordinate-barriers.md); machine-checked, with the Lean theorems `TDCSG.CriticalRadius.finite_GG_twelve_of_lt` and `TDCSG.CriticalRadius.criticalRadius_twelve`. That argument uses neither the certificates nor the conjectures below. Finiteness is certified for $r^2\le r_c^2-1/180$ (`../certificates.md`), which covers the levels $m=0,1,2$ defined below. The note does the following.
 
 Claude is listed as referee in `referee-report-sharp-lower-bound-n12.md` in this directory. The referee's verdicts are recorded in §9; material added after the report is marked "not yet refereed". The note does the following.
 
@@ -15,7 +15,7 @@ Claude is listed as referee in `referee-report-sharp-lower-bound-n12.md` in this
 2. **Certified (repository generator, and the repository's separate float-free checker): the bulk is bounded uniformly in $r$.**
    - Restricted closures exist at $r_c$ with windows about all 48 critical points, for window circumradii $0.0915$, $0.0358$ and $0.0197$. All three are VALID.
    - Hence **for every $r<r_c$, $GG_{12}(r)$ is finite if and only if its orbits meet the 48 windows in uniformly boundedly many points** (Corollary 4.2).
-   - With the rigidity theorem, (B₁₂) follows from two statements about the 8 tight points (Theorem 5.4).
+   - With the rigidity theorem, (B₁₂) also follows from two statements that this note leaves open (Theorem 5.4): (R-bulk₁₂), restricted closures at $r_c$ for arbitrarily small windows, and (R-core-t₁₂), uniformly bounded visits to the cores of the 8 tight points at all large levels.
 3. **Proved: the exact zoomed arithmetic** that an inductive step needs.
    - The tight-test identity, and the transfer of tight tests between consecutive levels (Lemma 6.1).
    - The lune lemma for $n=12$, with the exact constant $20\sqrt{40+22\sqrt3}<176.76$ (Lemma 6.2).
@@ -32,7 +32,7 @@ Claude is listed as referee in `referee-report-sharp-lower-bound-n12.md` in this
    - Every change is preceded by a lune point in the excursion.
    - No point whose level-$m$ excursion was lune-free changed at the next level: 4 248 cases on one class, with no failure.
    - The number of core visits per full orbit is **level-independent** on every orbit computed: at most 224 on 30 sampled orbits, and at most 280 on the closure samples, at levels 0–4.
-6. **The remaining gap** (§8.3) is two statements, both open.
+6. **The remaining gap of this route** (§8.3) is two statements, both open.
    - **(R-core-t₁₂)**: uniformly bounded visits to the tight cores. The note reduces it to a bound on the classes of the *eventual* (limit) core relation, together with monotone growth (Proposition 8.1, not yet refereed). Both are conjectures.
    - **(R-bulk₁₂)**: restricted closures exist at $r_c$ for windows of every scale. Three are certified, reaching the core scale of level 1. Three further window shapes, with circumradii $0.0718$, $0.0405$ and $0.0124$, are certified in [`../relative-certificates.md`](../relative-certificates.md) §6.
 
@@ -407,9 +407,9 @@ Evidence: at most 280 core visits per orbit on $S_{100}$ and $S_{300}$ (levels 0
 - The content is modest. Conversely, a uniform bound on the $\sim_m$-classes for all large $m$ implies L₁₂. So, given M₁₂, L₁₂ is equivalent to (R-core-t₁₂). The gain is only that L₁₂ is a statement about one limit object.
 - The certified base (levels 0–2) is not used on this route only because M₁₂ is assumed from level 1 on. Without M₁₂ nothing here replaces it.
 
-### 8.3 The exact remaining gap
+### 8.3 The exact remaining gap of this route
 
-(B₁₂) follows (Theorem 5.4, Proposition 8.1) from:
+(B₁₂) itself is a Lean theorem (`TDCSG.CriticalRadius.finite_GG_twelve_of_lt`). A proof through the windows of this note would follow (Theorem 5.4, Proposition 8.1) from:
 
 1. **(R-bulk₁₂)**: restricted closures at $r_c$ for windows of every scale, or any other proof that $\beta^\ast(W)<\infty$ along windows shrinking to the critical points. Certified instances: $\rho_W=0.0915$, $0.0358$, $0.0197$ (this note); generated: $0.0124$ (parallel run, not checked by me). They reach the core scale of level 1. Closures grow roughly like $\rho_W^{-1}$ in internal extent. No self-similarity argument reducing the infinite family to finitely many instances is known. The curvature of the circles of radius $r_c$ through the critical points prevents a literal $\Phi$-conjugacy of closures, as for $n=5$.
 2. **(R-core-t₁₂)**: uniformly bounded visits to the tight cores, for all lattice points at all large levels. M₁₂ together with L₁₂ (on the eventual relation) suffices. E₁₂ is the conjectured mechanism. **None of the three is proved.** The proof would need:
@@ -465,7 +465,8 @@ The referee's verdicts are those of `referee-report-sharp-lower-bound-n12.md`. I
 | Conjectures E₁₂, M₁₂, L₁₂ | **conjectures**, with exact evidence (§7.5, §7.3), correctly labelled according to the referee |
 | $\Phi$-invariance of $O(p^\ast)$ within $0.14$ of $p^\ast$ at $r_c$ | **computed**: 4 149/4 149 exact memberships, exact failures from $0.1415$ on. The referee reproduced the test up to $\rho=0.088$ and the exact failures |
 | (R-bulk₁₂) | open; three instances certified |
-| (R-core-t₁₂), (B₁₂), $r_{\rm crit}(12)=\sqrt{40-22\sqrt3}$ | **open** |
+| (R-core-t₁₂) | **open** |
+| (B₁₂), $r_{\rm crit}(12)=\sqrt{40-22\sqrt3}$ | **proved in Lean** (`TDCSG.CriticalRadius.finite_GG_twelve_of_lt`, `criticalRadius_twelve`), by the argument of [`../coordinate-barriers.md`](../coordinate-barriers.md), not by this note's route |
 
 **Not checked by the referee:**
 - §7.6, the frozen-hit statistics;

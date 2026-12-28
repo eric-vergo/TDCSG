@@ -8,13 +8,14 @@ Authors: Eric Vergo, Claude
 
 **Status.**
 - **(A) is proved, in writing and in Lean.** The Lean theorems are `TDCSG.CriticalRadius.mem_orbit_pStar_eight_pow`, `infinite_orbit_pStar_eight` and `infinite_GG_eight` (statements in `TDCSG/CriticalRadius/Statements.lean`; the finite closure data of Appendix A are checked by kernel reduction, `decide +kernel`, in `TDCSG/CriticalRadius/Eight.lean`), which give `1 ≤ criticalRadius 8 ≤ √(10 - 5√2)`. The written proof follows. The infinite orbit is the orbit of the lattice point $p^\ast=1-2\zeta+\zeta^2-\zeta^3=-1+(2+i)(1-\zeta)$. It lies exactly on $\partial D_1$ when $r=r_c$, since $|p^\ast+1|^2=5|1-\zeta|^2=10-5\sqrt2$. For every $r\ge r_c$ the orbit of $p^\ast$ contains the points $p^\ast+i(4\sqrt2-4)\varepsilon^k$ for all $k\ge0$ (Theorem A, §2.5). These points accumulate at $p^\ast$ along a straight vertical line, at ratio $\varepsilon$. This is consistent with the limit point and the scale of the paper's "path from the centre to the boundary"; whether it is that path is not shown (§2.6). The mechanism is a one-dimensional self-similar structure on a chord through $p^\ast$: 31 partial isometries of the chord, each realized by an explicit group word, form a family that is closed under rescaling by $\varepsilon$ about $p^\ast$. Every disk test, domain endpoint and composition behind this closure was checked in exact arithmetic. The data are listed in full in Appendix A, so they can be re-checked independently.
-- **(B) is open.** It is proved only on an initial range $r\le r_\ast$, with $r_\ast^2=r_c^2-\delta_\ast$, by an exact finite computation (§3) combined with the already-refereed group monotonicity.
+- **What this note proves of (B): an initial range.** It covers $r\le r_\ast$, with $r_\ast^2=r_c^2-\delta_\ast$, by an exact finite computation (§3) combined with the already-refereed group monotonicity.
   - The refereed certificate is at $\delta=1/7$ ($r\approx1.669154$). Like every certified range, it is proved modulo the computation and has no Lean counterpart.
   - This note's own exact certificates reach $\delta_\ast=1/14$ ($r_\ast\approx1.690415$, Table 3.1); those beyond $\delta=1/7$ are not refereed.
-  - The deepest certified range is recorded in [`../certificates.md`](../certificates.md): the repository's Lean engine generates and independently checks a certificate at $\delta=1/36$, giving finiteness for $r\le1.703278$, an open window of length $r_c-r\approx0.008135$, modulo that computation. The best certified radius is now $\delta=547/25000=0.02188$ ($r\le1.705008$, open window $0.006404$), from a symmetry-reduced closure checked with (C1)–(C4) ([`../relative-certificates.md`](../relative-certificates.md) §§7, 10).
-  - The window between the certified radius and $r_c$ is not proved.
+  - The deepest certified range is recorded in [`../certificates.md`](../certificates.md): the repository's Lean engine generates and independently checks a certificate at $\delta=1/36$, giving finiteness for $r\le1.703278$, which leaves a window of length $r_c-r\approx0.008135$, modulo that computation. The best certified radius is now $\delta=547/25000=0.02188$ ($r\le1.705008$, remaining window $0.006404$), from a symmetry-reduced closure checked with (C1)–(C4) ([`../relative-certificates.md`](../relative-certificates.md) §§7, 10).
+  - No certificate covers the window between the certified radius and $r_c$.
+- **Proved elsewhere: (B) on $r_\ast<r<r_c$,** and hence the equality of $r_c$ with the critical radius, by the coordinate barriers of [`../coordinate-barriers.md`](../coordinate-barriers.md); machine-checked, with the Lean theorems `TDCSG.CriticalRadius.finite_GG_eight_of_lt` (`TDCSG/CriticalRadius/EvenOrderBarriers.lean`) and `TDCSG.CriticalRadius.criticalRadius_eight` (`TDCSG/CriticalRadius/Statements.lean`), which says `criticalRadius 8 = √(10 - 5√2)`. That argument uses no certificate. The certificates below are an earlier partial result.
 - **Refereeing.** Claude is listed as referee in `referee-report-critical-radius-n8-n12.md` in this directory. The referee reproduced Part A fully and exactly, from Appendix A and the definitions, including end-to-end checks that expand the induction into explicit group words for $k\le7$ and apply them letter by letter with the true generators. It reproduced the Theorem B certificates at every table radius up to $\delta=1/7$ with its own closure program, which used floating-point comparisons; all canonical invariants agree.
-- **Is $r_c$ the exact threshold?** What is proved is $r_\ast\le\inf\{r: GG_8(r)\text{ infinite}\}\le r_c$. The closed form is confirmed as an *upper bound* for the critical radius, and as the exact radius at which this particular mechanism switches on: $p^\ast$ enters $D_1$ exactly at $r_c$. Whether some other point already has an infinite orbit at a radius in $(r_\ast,r_c)$ is not excluded. The numerical evidence (§5) says no.
+- **Is $r_c$ the exact threshold?** Yes, by the Lean theorem `criticalRadius_eight` just named. This note itself proves $r_\ast\le\inf\{r: GG_8(r)\text{ infinite}\}\le r_c$: the closed form as an *upper bound* for the critical radius, and as the exact radius at which this particular mechanism switches on, since $p^\ast$ enters $D_1$ exactly at $r_c$. Its own methods do not exclude an infinite orbit of some other point at a radius in $(r_\ast,r_c)$; the Lean theorem does.
 
 Throughout, "verified exactly" means that every equality, and the sign of every real number used, is decided by integer and rational arithmetic in $\mathbb Q(\sqrt2)$ or in towers $\mathbb Q(\sqrt2)(\sqrt{H_1},\sqrt{H_2})$ with $H_i\in\mathbb Q(\sqrt2)$. No floating-point decision enters any proof step. Floats are used only to *search* for the data that are then checked.
 
@@ -242,7 +243,7 @@ $\delta=1$ and $\delta=1/2$ have $4\delta\in\mathbb Z$, so tangency was possible
 
 **Growth of the computation.** With the storage above, closure time / peak memory / exact-verification time were: $\delta=1/10$: 201 s / 1.1 GB / 795 s; $1/12$: 250 s / 1.25 GB / 856 s; $1/13$: 262 s / 1.5 GB / 977 s; $1/14$: 329 s / 1.7 GB / 1084 s. Between $1/7$ and $1/14$ the cut set grows slowly (circles $\times1.5$); between $1/14$ and $1/16$ it jumps by more than a factor of 3 in circles and in internal extent. The growth is in steps rather than smooth; the two observed jumps (between $1/6$ and $1/7$, and between $1/14$ and $1/16$) are a factor of about $2.3$ apart in $\delta$, consistent with one step per factor $1+\sqrt2$, i.e. one per level of §4.
 
-**Theorem B (proved modulo the computation of Table 3.1).** $GG_8(r)$ is finite for every $r\le r_\ast$, where $r_\ast^2=10-5\sqrt2-\delta_\ast$ with $\delta_\ast=1/14$, i.e. $r_\ast\approx1.690415$. The certificates at $\delta\le1/10$ were produced after the referee's pass and are not yet refereed; the refereed certificate is $\delta=1/7$ ($r\approx1.669154$). The open window left by this table is $(r_\ast,r_c)$, of length about $0.0210$; the engine certificates of `../certificates.md` narrow it to about $0.008135$.
+**Theorem B (proved modulo the computation of Table 3.1).** $GG_8(r)$ is finite for every $r\le r_\ast$, where $r_\ast^2=10-5\sqrt2-\delta_\ast$ with $\delta_\ast=1/14$, i.e. $r_\ast\approx1.690415$. The certificates at $\delta\le1/10$ were produced after the referee's pass and are not yet refereed; the refereed certificate is $\delta=1/7$ ($r\approx1.669154$). The window left by this table is $(r_\ast,r_c)$, of length about $0.0210$; the engine certificates of `../certificates.md` narrow it to about $0.008135$.
 
 *Proof.* The certificate for $\delta_\ast$ satisfies (C1)–(C4), checked exactly. Theorem 3.1 gives finiteness at $r_\ast$, and group monotonicity extends it to all $r\le r_\ast$. $\square$
 
@@ -250,7 +251,7 @@ $\delta=1$ and $\delta=1/2$ have $4\delta\in\mathbb Z$, so tangency was possible
 
 - The size of $K(r)$ grows in steps, one per level, with an overall rate like a power of $\delta^{-1}$ (Table 3.1 and the growth paragraph). The limit reached here ($\delta=1/16$ did not finish) is a resource limit of this implementation, not an intrinsic one; the repository engine reaches $\delta=1/36$, and each further level costs roughly a constant factor more.
 - The internal extent of the circle centres grows like $\delta^{-1}$, matching the orbit data: $R\cdot\delta$ stays bounded (`arithmetic.md` §3.2).
-- So no single computation reaches $r_c$. A proof of (B) on all of $(r_\ast,r_c)$ needs an induction along the renormalization, discussed in §4.
+- So no single computation reaches $r_c$. A proof of (B) on all of $(r_\ast,r_c)$ through cut sets would need an induction along the renormalization, discussed in §4. The Lean proof goes another way ([`../coordinate-barriers.md`](../coordinate-barriers.md)).
 
 ---
 
@@ -267,22 +268,24 @@ $\delta=1$ and $\delta=1/2$ have $4\delta\in\mathbb Z$, so tangency was possible
 
 **Conjecture R₈.** There are $C$ and $m_0$ such that for every $m\ge m_0$, the type of $K(r)$ at scale $\varepsilon^{m+1}$ for $r$ at level $m+1$ is the image under $z\mapsto p^\ast+\varepsilon(z-p^\ast)$ of the type at scale $\varepsilon^m$ for $r$ at level $m$, and the same holds at the symmetric images of $p^\ast$.
 
-Conjecture R₈ alone does **not** imply (B). It describes $K(r)$ only in shrinking neighbourhoods of the critical points. To deduce finiteness one would also need: (i) that outside those neighbourhoods $K(r)$ has a fixed combinatorial type at each level, (ii) that (C1)–(C4) persist from one level to the next, and (iii) control of the curvature mismatch of item 6. Conjecture R₈ would reduce (B) to these statements and one certificate at level $m_0$.
+Conjecture R₈ alone does **not** imply (B). It describes $K(r)$ only in shrinking neighbourhoods of the critical points. To deduce finiteness one would also need: (i) that outside those neighbourhoods $K(r)$ has a fixed combinatorial type at each level, (ii) that (C1)–(C4) persist from one level to the next, and (iii) control of the curvature mismatch of item 6. Conjecture R₈ would reduce (B) to these statements and one certificate at level $m_0$. It remains a conjecture about the cut set; (B) does not need it.
 
-**Conjecture F₈.** $GG_8(r)$ is finite for every $r<r_c$. Equivalently, $r_c$ is exactly the infimum of the radii with infinite group.
+**F₈, now a theorem.** $GG_8(r)$ is finite for every $r<r_c$. Equivalently, $r_c$ is exactly the infimum of the radii with infinite group. This was Conjecture F₈ when the note was written. It is proved in Lean as `TDCSG.CriticalRadius.finite_GG_eight_of_lt` and `criticalRadius_eight`, by the argument of [`../coordinate-barriers.md`](../coordinate-barriers.md).
 
 ---
 
 ## 5. Is the closed form exactly the critical radius?
 
+Yes: `TDCSG.CriticalRadius.criticalRadius_eight` ([`../coordinate-barriers.md`](../coordinate-barriers.md)). This section records what the methods of this note give, and the evidence collected before that proof.
+
 - **Proved:** $\inf\{r:GG_8(r)\text{ infinite}\}\in[r_\ast,r_c]$ with $r_\ast^2=r_c^2-1/14$ (refereed part: $r_c^2-1/7$), modulo the computation of §3; and with $r_\ast^2=r_c^2-1/36$ modulo the certificate of `../certificates.md`. The upper bound is proved in Lean.
 - **Proved:** $r_c$ is exactly the radius at which the point $p^\ast$ starts to be moved by $a$. Above it, the orbit of $p^\ast$ is infinite.
-- **Not proved:** that no point has an infinite orbit for $r\in(r_\ast,r_c)$. Possible failure modes would be another critical lattice point entering a disk at a smaller radius, or an infinite orbit at some radius in this window with no lattice point on a boundary circle.
+- **Not proved by the methods of this note:** that no point has an infinite orbit for $r\in(r_\ast,r_c)$. The failure modes to exclude were another critical lattice point entering a disk at a smaller radius, or an infinite orbit at some radius in this window with no lattice point on a boundary circle.
 - **Evidence against such failure:**
   - the exact threshold sweep of the orbit of $0$ (331 thresholds up to the cap) has gaps that decrease geometrically to $0$ at ratio $\to1+\sqrt2$, with $r_c$ as the only accumulation point;
   - exact orbit searches at $r^2=r_c^2-\delta$ terminate. For example, the orbit of $0$ has 468 071 points at $\delta=1/100$, and the orbit of $p^\ast$ has 290 810 points at $\delta=1/100$;
   - the cut-set closure terminates at every $\delta\ge1/14$ tried here, and in the repository engine at every $\delta\ge1/36$ tried.
-  - This is evidence, not proof.
+  - This is evidence, not proof; the proof is the Lean theorem.
 
 ---
 
@@ -299,8 +302,8 @@ Verdicts are those of the report by Claude (`referee-report-critical-radius-n8-n
 | Theorem B at $\delta=1/7$ | **proved modulo the computation of §3**, all decisions exact; refereed: correct as stated, certificate reproduced in floating point with matching invariants |
 | Theorem B at $\delta_\ast=1/14$ (and $1/10$, $1/12$, $1/13$) | **proved modulo the computation of §3**, all decisions exact; **not yet refereed** |
 | Finiteness for $r^2\le r_c^2-1/36$ | **proved modulo the engine certificate** of `../certificates.md` (generator and independent checker; not refereed) |
-| finite for $r_\ast<r<r_c$ (Conjecture F₈) | **open**; numerical evidence in §5 |
-| Conjecture R₈ | conjecture; it would reduce (B) to further statements (§4), not prove it |
+| finite for $r_\ast<r<r_c$ (F₈) | **proved in Lean** (`TDCSG.CriticalRadius.finite_GG_eight_of_lt`), by the argument of [`../coordinate-barriers.md`](../coordinate-barriers.md), not by this note |
+| Conjecture R₈ | conjecture; it would reduce (B) to further statements (§4), not prove it. (B) is proved without it |
 
 **Gaps and caveats.**
 1. *Independent checks.* Part A has been re-implemented and re-checked exactly by the referee. The exact cut-set verification behind Theorem B (`cut/verify.py`) is single-author: the referee did not read or run it, and its own reproduction of the certificates used floating-point comparisons (with margins far above rounding error). The certificates at $\delta\le1/10$ were produced after the referee's pass; the repository engine, a separate exact implementation with its own checker, reproduces them with the same invariants (`../certificates.md` §§4–5).
@@ -322,7 +325,9 @@ Verdicts are those of the report by Claude (`referee-report-critical-radius-n8-n
 **Not formalized:**
 1. Theorem 3.1, the certificate theorem: it is a refereed written result with no Lean counterpart, and the library has no certificate predicate. Its main cost is the cell decomposition of a finite arc arrangement.
 2. The link between a certificate file and the hypotheses (C1)–(C4): the engine's checker is a tested program, not a kernel-checked proof (see [`../certificates.md`](../certificates.md) §7 for what a verified checker would need). Hence Theorem B is proved modulo the computation, not in Lean.
-3. **Part B, full.** Conjecture R₈ and the additional statements (i)–(iii) of §4 first, then an induction on the level $m$; the reduction of `sharp-lower-bound-n8.md` (Conjecture S) is an alternative route.
+3. **The routes of these notes to Part B in full**: Conjecture R₈ with the additional statements (i)–(iii) of §4, or the reduction of `sharp-lower-bound-n8.md` (Conjecture S).
+
+Part B itself is formalized, by the coordinate barriers: `finite_GG_eight_of_lt` in `EvenOrderBarriers.lean`, hence `criticalRadius_eight` in `Statements.lean`.
 
 ---
 

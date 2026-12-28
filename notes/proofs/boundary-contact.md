@@ -9,7 +9,7 @@ Authors: Eric Vergo, Claude
 
 **Status: all three are proved.** The paper's stated *reason* for monotonicity ("all group elements that affect it are still available") is **imprecise**. Read at the level of group words it is false: the same word acts differently at different radii, and there is no generator-preserving homomorphism between the groups at two radii (Example 3.2). Its intended meaning, that every move applied to the point is still applicable, is made rigorous by the chain argument of Theorem 3.1. Claude is listed as referee in `referee-report-thread1.md` in this directory, and §10 records its verdicts and what it did not check. **Lean.** All three results are proved in Lean, in `TDCSG/Statements.lean`: Theorem 3.1 as `TDCSG.Statements.orbit_mono`, Theorem 3.4 as `finite_GG_of_le`, Theorem 4.1 as `exists_orbit_eq_of_finite` (with $\delta$ stated as existing), Corollary 4.2 as `infinite_orbit_radii` (with $r_0>1$), and Theorem 5.1, parts 1–3, as `boundary_depth`, `touchesBoundary_or_accumulatesInside` and `of_not_touchesBoundary`. `lean-check-thread1.md` is an independent check of the first Lean statements.
 
-The boundary-contact theorem does **not** say *where* the contact occurs. It does not show that the specific limit point used in the paper's closed-form radii lies on a boundary circle. It does not decide which alternative of the dichotomy occurs. And it does not show that the group-level critical radius has an infinite orbit (the paper's footnote 4). These remain open (§10). For $n=8$ and $12$ the closed-form radii no longer depend on the limit-point assumption: `critical-radius-n8.md` and `critical-radius-n12.md` prove infinitude at and above those radii through an explicit lattice point $p^\ast$ lying on $\partial D_1$ exactly at $r_c$ (also in Lean). That $p^\ast$ is the limit point of the paper's path is not shown there.
+The boundary-contact theorem does **not** say *where* the contact occurs. It does not show that the specific limit point used in the paper's closed-form radii lies on a boundary circle. It does not decide which alternative of the dichotomy occurs. These questions remain open in this generality (§10). It also does not show that the group-level critical radius has an infinite orbit (the paper's footnote 4). **Proved elsewhere: footnote 4, and that an infinite group has an infinite orbit,** in Lean, for any two orders at a common radius (Remark 4.3). For $n=8$ and $12$ the closed-form radii no longer depend on the limit-point assumption: `critical-radius-n8.md` and `critical-radius-n12.md` prove infinitude at and above those radii through an explicit lattice point $p^\ast$ lying on $\partial D_1$ exactly at $r_c$ (also in Lean). That $p^\ast$ is the limit point of the paper's path is not shown there.
 
 ---
 
@@ -95,7 +95,7 @@ By Theorems 3.1 and 3.4, $\mathcal F$ is a down-set. It is an interval $(0,r_c)$
 1. $r_c\le r_c^{\rm orb}\le r^*(p)$ for every $p$. The first inequality holds because an infinite orbit forces an infinite group, and the second because $\mathcal I(p)\subseteq\mathcal I$.
 2. $\mathcal I=\bigcup_p\mathcal I(p)$.
 3. For $r>r_c$ the group $G_r$ is infinite. So the paper's statement that $GG_n$ "can never go from infinite to finite as $r$ increases" is **true** (Theorem 3.4), although its argument is imprecise (Example 3.2).
-4. By Proposition 3.3, $G_r$ is infinite exactly when its orbit sizes are unbounded. Whether "unbounded" can occur with every orbit finite, that is whether $r_c<r_c^{\rm orb}$ is possible, is the paper's open question and is not settled here.
+4. By Proposition 3.3, $G_r$ is infinite exactly when its orbit sizes are unbounded. Whether "unbounded" can occur with every orbit finite, that is whether $r_c<r_c^{\rm orb}$ is possible, is the paper's open question. It is not settled by the arguments of this note. Proved elsewhere: it cannot occur, so $r_c=r_c^{\rm orb}$ (Remark 4.3).
 
 Since $G_r$ is finite for $r<1$ (disjoint disks), $r_c\ge1$.
 
@@ -118,11 +118,16 @@ Closedness is used in step 1: a point with $|y-c_k|=r_0$ is in $D_k(r_0)$ and st
 
 *Proof.* First, $r^*(p)\ge1>0$, so $O_{r^*(p)}(p)$ is defined: for $r\le1$ the disks are disjoint or tangent, and every orbit is finite (Proposition 7.1 of `theorem1-converse.md`). $\mathcal I(p)$ is an up-set (Theorem 3.1). Suppose $r^*=r^*(p)<\infty$ and $O_{r^*}(p)$ were finite. Then Theorem 4.1 gives $O_r(p)=O_{r^*}(p)$, finite, for all $r\in[r^*,r^*+\delta)$. That contradicts $r^*=\inf\mathcal I(p)$. $\square$
 
-**Remark 4.3 (footnote 4 of the paper).** The paper believes, without proof, that the group is infinite *at* the critical radius. Corollary 4.2 is the per-point version, and it is proved. The group-level version does not follow.
+**Remark 4.3 (footnote 4 of the paper).** The paper believes, without proof, that the group is infinite *at* the critical radius. Corollary 4.2 is the per-point version, and it is proved. The group-level version does not follow from it.
 - The number $\delta$ in Theorem 4.1 depends on $p$, so a uniform orbit bound at $r_0$ does not give one at $r_0+\delta$.
-- Similarly, $r_c^{\rm orb}=\inf_p r^*(p)$ need not be attained by any single $p$.
+- Similarly, Corollary 4.2 alone does not show that $r_c^{\rm orb}=\inf_p r^*(p)$ is attained by some $p$.
 
-Both "$r_c\notin\mathcal F$" and "$r_c^{\rm orb}\in\mathcal I$" remain **open**.
+**Proved elsewhere: both "$r_c\notin\mathcal F$" and "$r_c^{\rm orb}\in\mathcal I$"**, whenever these radii are finite, and $r_c=r_c^{\rm orb}$. Near a point with a finite orbit the orbit sizes stay bounded, also at slightly larger radii, and the two disks are compact, so finitely many such bounds give one for all points. In Lean, for a common radius of the two disks:
+- For any two orders the group is infinite exactly when some orbit is infinite: `TDCSG.Supercritical.infinite_GG_iff_exists_infinite_orbit` (`TDCSG/Supercritical/Stability.lean`). This gives $r_c=r_c^{\rm orb}$.
+- For any two orders the radii with an infinite orbit form a closed set: `TDCSG.Supercritical.isClosed_hasInfinite_closedUnion` (`TDCSG/Supercritical/FirstRadius.lean`). So the infimum of $\mathcal I$, if $\mathcal I$ is not empty, belongs to $\mathcal I$.
+- The attainment is also stated by itself: for equal orders as `TDCSG.criticalRadius_mem_infiniteRadii` (`TDCSG/CriticalRadius/Attainment.lean`), and for two orders that are both at least 3 and whose least common multiple is not in $\{1,2,3,4,6\}$ as `TDCSG.Supercritical.hasInfinite_firstRadius`.
+
+These theorems are stated for a common radius of the two disks only.
 
 ---
 
@@ -160,7 +165,7 @@ For $y\in\mathbb C$ and $k$ with $y\in D_k(r_0)$, the *inner depth* of $y$ in di
 
    Neither follows.
 2. *Which case.* It does not decide between (A) and (B). It also does not exclude that (B) holds while only finitely many orbit points lie near the circles.
-3. *Group level.* It applies to a point $p$ at its own critical radius $r^*(p)$. It says nothing at $r_c$ or $r_c^{\rm orb}$ unless an infinite orbit exists there (Corollary 5.2), which is open (Remark 4.3).
+3. *Group level.* It applies to a point $p$ at its own critical radius $r^*(p)$. It says nothing at $r_c$ or $r_c^{\rm orb}$ unless an infinite orbit exists there (Corollary 5.2). For a common radius one does, by the Lean theorems of Remark 4.3.
 4. *A necessary condition only.* It is a necessary condition for a radius to be critical for $p$, not a way to compute $r^*(p)$.
 
 ---
@@ -182,7 +187,7 @@ The boundary convention matters, and the open-disk statements are slightly diffe
 2. If no orbit point lies on a circle, let $\delta''$ be the minimum of $|y-c_k|-r_0$ over orbit points with $|y-c_k|>r_0$, with $\delta''=+\infty$ if there are none. Membership in the open disks then agrees for $r\in[r_0,r_0+\delta'')$, and the argument of Theorem 4.1 applies there: the generators at $r$ agree with those at $r_0$ on $S$, so $S$ is invariant at radius $r$ and $O_r(p)\subseteq S$, while monotonicity ($r\ge r_0$) gives $S\subseteq O_r(p)$.
 3. Part 1 of Theorem 5.1 goes through with open disks. Non-trivial chain steps start strictly inside, so the argument of Theorem 5.1(3) applies without assumption. $\square$
 
-So with open disks the critical behaviour is "accumulation from inside" (case (A)) whenever the orbit is infinite at its critical radius. For closed disks, if $p$ has an infinite orbit at some radius, it has one at its own threshold by Corollary 4.2, with (B) also possible. This gives no attainment statement for the group.
+So with open disks the critical behaviour is "accumulation from inside" (case (A)) whenever the orbit is infinite at its critical radius. For closed disks, if $p$ has an infinite orbit at some radius, it has one at its own threshold by Corollary 4.2, with (B) also possible. By itself this gives no attainment statement for the group; for closed disks Remark 4.3 has one.
 
 ---
 
@@ -229,9 +234,9 @@ Verdicts are those of Claude, the listed referee (`referee-report-thread1.md`), 
 | Theorem 5.1, Corollary 5.2: boundary contact dichotomy (A)/(B) at r*(p); (A) and blow-up of \|O_r(p)\| if (B) fails | proved; refereed correct |
 | Proposition 6.1: open-disk version, always (A) | proved; refereed correct |
 | §7: other one-parameter families | sketch only; not claimed |
-| Group-level footnote 4 (G infinite at r_c), and attainment of r_c^orb | open |
-| r_c = r_c^orb (infinite group ⇒ infinite orbit) | open (paper's open question) |
-| Location of the contact point; the paper's "limit point on the boundary" assumption | not implied by this note. For $n=8,12$ infinitude at the closed-form radii is proved without the assumption (`critical-radius-n8.md`, `critical-radius-n12.md`); whether those radii are critical is open |
+| Group-level footnote 4 (G infinite at r_c), and attainment of r_c^orb | not proved by this note; **proved in Lean** for a common radius (Remark 4.3) |
+| r_c = r_c^orb (infinite group ⇒ infinite orbit) | the paper's open question; not proved by this note; **proved in Lean** for a common radius (Remark 4.3) |
+| Location of the contact point; the paper's "limit point on the boundary" assumption | not implied by this note. For $n=8,12$ infinitude at the closed-form radii is proved without the assumption (`critical-radius-n8.md`, `critical-radius-n12.md`), and that those radii are critical is proved in Lean (`TDCSG.CriticalRadius.criticalRadius_eight`, `criticalRadius_twelve`; [`../coordinate-barriers.md`](../coordinate-barriers.md)) |
 | Whether case (B) without (A) can occur | open |
 
 Not independently checked by the referee: computations for orders other than $n\in\{1,\dots,6\}$, and the comparisons of §8 (made against a note the referee did not have).

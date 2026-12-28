@@ -503,10 +503,12 @@ not arc closures.
 | 10 | 1.543362 | `1/47` (`ρ₁`: `δ ≈ 0.0212735`) | 1.536454 (1.536455) | 0.006908 | ordinary certificate; interval of validity | `1/47` |
 | 12 | 1.376547 | `1/180` (`ρ₁`: `δ ≈ 0.0055543`) | 1.374528 (1.374528) | 0.002019 | ordinary certificate; interval of validity | `1/180` |
 
-For `n = 8, 10, 12` the remaining windows `(r_*, r_c)` are open. For `n = 5` finiteness on the
-whole window is proved by a different argument
-([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)), which
-uses no certificate; as a certificate, level 2 for `n = 5` is only the floating-point computation
+Finiteness on the whole of the remaining windows `(r_*, r_c)` is proved in Lean by other arguments,
+which use no certificate: for `n = 5` in
+[`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)
+(`criticalRadius_five`), for `n = 8, 10, 12` in [`coordinate-barriers.md`](coordinate-barriers.md)
+(`criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve` in namespace
+`TDCSG.CriticalRadius`). As a certificate, level 2 for `n = 5` is only the floating-point computation
 of `sharp-lower-bound-n5.md`.
 
 ## 11. What is established and what is not

@@ -133,7 +133,7 @@ The trajectories (exact vectors in the basis $1,\zeta,\zeta^2,\zeta^3$):
 
 Each word fails already at $r^2=3+\varphi-10^{-6}$.
 
-The lens corners are $\pm i\sqrt{r^2-1}$. So **$r_c$ is exactly the radius at which the lens corners become the lattice points $\pm(\zeta-\zeta^{-1})$**: $r_c^2=1+|\zeta-\zeta^{-1}|^2=1+4\sin^2(2\pi/5)$. The same identity holds for $n=10$: $1+4\sin^2(2\pi/10)=4-\varphi=r_c(10)^2$ (here $r_c(10)$ denotes the proposed threshold, a proved upper bound). Equality with the critical radius is open for $n=10$. It does **not** hold for $n=8$ or $n=12$.
+The lens corners are $\pm i\sqrt{r^2-1}$. So **$r_c$ is exactly the radius at which the lens corners become the lattice points $\pm(\zeta-\zeta^{-1})$**: $r_c^2=1+|\zeta-\zeta^{-1}|^2=1+4\sin^2(2\pi/5)$. The same identity holds for $n=10$: $1+4\sin^2(2\pi/10)=4-\varphi=r_c(10)^2$ (here $r_c(10)=\sqrt{4-\varphi}$, which is the critical radius for $n=10$: `TDCSG.CriticalRadius.criticalRadius_ten`, [`../coordinate-barriers.md`](../coordinate-barriers.md)). The identity does **not** hold for $n=8$ or $n=12$.
 
 ### 3.3 The interval exchange and the infinite orbit
 
@@ -371,13 +371,13 @@ Here combinatorial type means:
 
 **Template for $n=8,10,12$.** The same objects are expected with:
 
-| $n$ | field | scale unit | $r_c^2$ (conjectured) |
+| $n$ | field | scale unit | $r_c^2$ |
 |---|---|---|---|
 | 8 | $\mathbb Q(\sqrt2)$ | $1+\sqrt2$ | $10-5\sqrt2$ |
 | 10 | $\mathbb Q(\sqrt5)$ | $\varphi^3$ | $4-\varphi$ |
 | 12 | $\mathbb Q(\sqrt3)$ | $2+\sqrt3$ | $40-22\sqrt3$ |
 
-The values of $r_c^2$ are the paper's (Table 1 and its section on geometric constructions), as are the scale factors $\sqrt2-1$ and $2-\sqrt3$. The scale units are also measured in [`../computations/experiments.md`](../computations/experiments.md) E3.
+The values of $r_c^2$ are the paper's (Table 1 and its section on geometric constructions); that they are the squares of the critical radii is proved in Lean (`TDCSG.CriticalRadius.criticalRadius_eight`, `criticalRadius_ten`, `criticalRadius_twelve`). The scale factors $\sqrt2-1$ and $2-\sqrt3$ are also the paper's. The scale units are also measured in [`../computations/experiments.md`](../computations/experiments.md) E3.
 
 Theorem 4.2 holds for any $n$ with the same proof. The algorithm of §5 generalizes routinely: replace $\mathbb Z[\zeta_5]$ by $\mathbb Z[\zeta_n]$ (reduction modulo $\Phi_n$) and $\mathbb Q(\sqrt5)$ by the real quadratic field, and replace $\zeta_5-\zeta_5^{-1}$ in the exact sign test for $\operatorname{Im}$ by $\zeta_n-\zeta_n^{-1}$. The author's program hard-codes $n=5$; the referee's field code shows that the generalization is routine. For $n=8$ and $12$ the paper's infinite-orbit constructions are limit-point arguments, not finite interval exchanges. Part A for those $n$ needed a new exact construction; it is given in `critical-radius-n8.md` and `critical-radius-n12.md` (a self-similar family of partial isometries of a chord through a critical lattice point), and for $n=10$ in `critical-radius-n10.md`.
 

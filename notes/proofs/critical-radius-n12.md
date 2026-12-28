@@ -9,12 +9,13 @@ Authors: Eric Vergo, Claude
 **Status.**
 - **(A) is proved, in writing and in Lean.** The Lean theorems are `TDCSG.CriticalRadius.mem_orbit_pStar_twelve_pow`, `infinite_orbit_pStar_twelve` and `infinite_GG_twelve` (statements in `TDCSG/CriticalRadius/Statements.lean`; the closure data of Appendix A are checked by kernel reduction, `decide +kernel`, in `TDCSG/CriticalRadius/Twelve.lean`), which give `1 ≤ criticalRadius 12 ≤ √(40 - 22√3)`. The written proof follows. The infinite orbit is the orbit of the lattice point $p^\ast=(2-\sqrt3)(1-2i)=-2\zeta+4\zeta^2-3\zeta^3$, which lies exactly on $\partial D_1$ when $r=r_c$. For every $r\ge r_c$ that orbit contains $p^\ast+2\varepsilon^{k+2}V$ for all $k\ge0$, where $V=\zeta^5+\zeta^6$ (Theorem A, §2.4).
 - The method is the one of `critical-radius-n8.md`, which transfers. A chord through $p^\ast$ carries 30 partial isometries, each realized by an explicit group word of length at most 28. The family is closed under rescaling by $\varepsilon$ about $p^\ast$. Every disk test, domain endpoint and composition was checked in exact arithmetic, and the data are listed in Appendix A.
-- **(B) is open.** It is proved only for $r\le r_\ast$ by an exact finite computation (§3) together with the refereed group monotonicity.
+- **What this note proves of (B): an initial range.** It covers $r\le r_\ast$, by an exact finite computation (§3) together with the refereed group monotonicity.
   - The refereed certificate is at $\delta=1/20$ ($r\approx1.358264$). Like every certified range, it is proved modulo the computation and has no Lean counterpart.
   - This note's own exact certificates reach $\delta_\ast=1/50$ ($r_\ast^2=r_c^2-\delta_\ast$, $r_\ast\approx1.369263$, Table 3.1); those beyond $\delta=1/20$ are not refereed.
-  - The deepest certified range is recorded in [`../certificates.md`](../certificates.md): the repository's Lean engine generates and independently checks a certificate at $\delta=1/180$, giving finiteness for $r\le1.374528$, an open window of length $r_c-r\approx0.002019$, modulo that computation. An exact interval of validity extends it slightly, to $r^2<\rho_1$ with $r_c^2-\rho_1\approx0.0055543$; a closure at $\delta=1/250$ exists but is not checked ([`../relative-certificates.md`](../relative-certificates.md) §§7, 8, 10).
+  - The deepest certified range is recorded in [`../certificates.md`](../certificates.md): the repository's Lean engine generates and independently checks a certificate at $\delta=1/180$, giving finiteness for $r\le1.374528$, which leaves a window of length $r_c-r\approx0.002019$, modulo that computation. An exact interval of validity extends it slightly, to $r^2<\rho_1$ with $r_c^2-\rho_1\approx0.0055543$; a closure at $\delta=1/250$ exists but is not checked ([`../relative-certificates.md`](../relative-certificates.md) §§7, 8, 10).
+- **Proved elsewhere: (B) on $r_\ast<r<r_c$,** and hence the equality of $r_c$ with the critical radius, by the coordinate barriers of [`../coordinate-barriers.md`](../coordinate-barriers.md); machine-checked, with the Lean theorems `TDCSG.CriticalRadius.finite_GG_twelve_of_lt` (`TDCSG/CriticalRadius/EvenOrderBarriers.lean`) and `TDCSG.CriticalRadius.criticalRadius_twelve` (`TDCSG/CriticalRadius/Statements.lean`), which says `criticalRadius 12 = √(40 - 22√3)`. That argument uses no certificate. The certificates below are an earlier partial result.
 - **Refereeing.** Claude is listed as referee in `referee-report-critical-radius-n8-n12.md` in this directory. The referee reproduced Part A fully and exactly, including end-to-end word checks for $k\le6$ with the true generators, and reproduced the Theorem B certificates up to $\delta=1/20$ in floating point with matching invariants.
-- **Is $r_c$ the exact threshold?** What is proved is $r_\ast\le\inf\{r:GG_{12}(r)\text{ infinite}\}\le r_c$. The closed form is confirmed as an upper bound, and as the exact radius at which this mechanism switches on. Whether a smaller radius already gives an infinite orbit is not excluded; the evidence (§5) says no.
+- **Is $r_c$ the exact threshold?** Yes, by the Lean theorem `criticalRadius_twelve` just named. This note itself proves $r_\ast\le\inf\{r:GG_{12}(r)\text{ infinite}\}\le r_c$: the closed form as an upper bound, and as the exact radius at which this mechanism switches on. Its own methods do not exclude an infinite orbit at a smaller radius; the Lean theorem does.
 
 "Verified exactly" means as in the $n=8$ note: every equality and sign is decided in $\mathbb Q(\sqrt3)$, or in $\mathbb Q(\sqrt3)(\sqrt{H_1},\sqrt{H_2})$, by rational arithmetic. Floats only search.
 
@@ -137,7 +138,7 @@ The "(C2) image arcs" column counts the four images of the two boundary circles 
 
 **Growth of the computation.** Closure time / peak memory / exact-verification time: $\delta=1/30$: 107 s / 0.8 GB / 586 s; $1/40$: 147 s / 1.0 GB / 602 s; $1/50$: 307 s / 1.9 GB / 1263 s. The growth is in steps: almost none from $1/20$ to $1/40$ (circles $\times1.02$), then a factor $2.2$ by $1/50$ and more than $8$ by $1/60$. These steps are consistent with one per level of §4 (a factor $2+\sqrt3$ in $\delta$).
 
-**Theorem B (proved modulo the computation of Table 3.1).** $GG_{12}(r)$ is finite for every $r\le r_\ast$, where $r_\ast^2=40-22\sqrt3-\delta_\ast$ and $\delta_\ast=1/50$, i.e. $r_\ast\approx1.369263$. The open window left by this table, $(r_\ast,r_c)$, has length about $0.0073$; the engine certificates of `../certificates.md` narrow it to about $0.002019$. The certificates at $\delta\le1/30$ were produced after the referee's pass and are not yet refereed; the refereed certificate is $\delta=1/20$ ($r\approx1.358264$).
+**Theorem B (proved modulo the computation of Table 3.1).** $GG_{12}(r)$ is finite for every $r\le r_\ast$, where $r_\ast^2=40-22\sqrt3-\delta_\ast$ and $\delta_\ast=1/50$, i.e. $r_\ast\approx1.369263$. The window left by this table, $(r_\ast,r_c)$, has length about $0.0073$; the engine certificates of `../certificates.md` narrow it to about $0.002019$. The certificates at $\delta\le1/30$ were produced after the referee's pass and are not yet refereed; the refereed certificate is $\delta=1/20$ ($r\approx1.358264$).
 
 *Proof.* The certificate at $\delta_\ast$ satisfies (C1)–(C4), checked exactly. Apply the certificate theorem and group monotonicity. $\square$
 
@@ -158,16 +159,18 @@ The internal extent grows like $\delta^{-1}$ on average. As for $n=8$, no single
 
 **Conjecture R₁₂.** There are $C$ and $m_0$ such that for every $m\ge m_0$ the type at scale $\varepsilon^{m+1}$ at level $m+1$ is the image under $z\mapsto p^\ast+\varepsilon(z-p^\ast)$ of the type at scale $\varepsilon^m$ at level $m$, and likewise at the symmetric images of $p^\ast$.
 
-As for $n=8$, Conjecture R₁₂ alone does not imply (B). It would reduce (B) to three further statements: a fixed type of $K(r)$ away from the critical neighbourhoods at each level, persistence of (C1)–(C4) from level to level, and control of the curvature mismatch; plus one certificate at level $m_0$.
+As for $n=8$, Conjecture R₁₂ alone does not imply (B). It would reduce (B) to three further statements: a fixed type of $K(r)$ away from the critical neighbourhoods at each level, persistence of (C1)–(C4) from level to level, and control of the curvature mismatch; plus one certificate at level $m_0$. It remains a conjecture about the cut set; (B) does not need it.
 
-**Conjecture F₁₂.** $GG_{12}(r)$ is finite for every $r<r_c$; equivalently, $r_c$ is exactly the infimum of the radii with infinite group.
+**F₁₂, now a theorem.** $GG_{12}(r)$ is finite for every $r<r_c$; equivalently, $r_c$ is exactly the infimum of the radii with infinite group. This was Conjecture F₁₂ when the note was written. It is proved in Lean as `TDCSG.CriticalRadius.finite_GG_twelve_of_lt` and `criticalRadius_twelve`, by the argument of [`../coordinate-barriers.md`](../coordinate-barriers.md).
 
 ---
 
 ## 5. Is the closed form exactly the critical radius?
 
+Yes: `TDCSG.CriticalRadius.criticalRadius_twelve` ([`../coordinate-barriers.md`](../coordinate-barriers.md)). This section records what the methods of this note give, and the evidence collected before that proof.
+
 - **Proved:** $\inf\{r:GG_{12}(r)\text{ infinite}\}\in[r_\ast,r_c]$, modulo the computation of §3; and with $r_\ast^2=r_c^2-1/180$ modulo the certificate of `../certificates.md`. The upper bound is proved in Lean.
-- **Not proved:** that no point has an infinite orbit in $(r_\ast,r_c)$.
+- **Not proved by the methods of this note:** that no point has an infinite orbit in $(r_\ast,r_c)$.
 - **Evidence:**
   - the exact threshold sweep of the orbit of $0$ accumulates only at $r_c$, with gap ratios tending to $2+\sqrt3$;
   - the orbit of $0$ is finite at $\delta=9.34\cdot10^{-4}$, with 1 945 733 points (`notes/engine.md`);
@@ -187,8 +190,8 @@ Verdicts are those of the referee report (`referee-report-critical-radius-n8-n12
 | Theorem B at $\delta=1/20$ | **proved modulo the computation of §3**, all decisions exact; refereed: correct as stated, certificate reproduced in floating point with matching invariants |
 | Theorem B at $\delta_\ast=1/50$ | **proved modulo the computation of §3**, all decisions exact; **not yet refereed** |
 | Finiteness for $r^2\le r_c^2-1/180$ | **proved modulo the engine certificate** of `../certificates.md` (generator and independent checker; not refereed) |
-| finite for $r_\ast<r<r_c$ (Conjecture F₁₂); $r_c$ is exactly the infimum | **open** |
-| Conjecture R₁₂ | conjecture; it would reduce (B) to further statements (§4), not prove it |
+| finite for $r_\ast<r<r_c$ (F₁₂); $r_c$ is exactly the infimum | **proved in Lean** (`TDCSG.CriticalRadius.finite_GG_twelve_of_lt`, `criticalRadius_twelve`), by the argument of [`../coordinate-barriers.md`](../coordinate-barriers.md), not by this note |
+| Conjecture R₁₂ | conjecture; it would reduce (B) to further statements (§4), not prove it. (B) is proved without it |
 
 **Caveats.**
 1. *Independent checks.* Part A has been re-implemented and re-checked exactly by the referee. The exact cut-set verifier behind Theorem B is single-author: the referee did not read or run it, and its own reproduction used floating-point comparisons. The certificates at $\delta\le1/30$ were produced after the referee's pass; the repository engine, a separate exact implementation with its own checker, reproduces them with the same invariants (`../certificates.md` §§4–5).
@@ -205,7 +208,7 @@ As for $n=8$ (§7 of `critical-radius-n8.md`), with $\mathbb Z[\zeta_{12}]$ modu
 
 **Formalized:** Part A in full. The 30 words of Appendix A and the closure data (`TDCSG.Twelve.family`, `TDCSG.Twelve.pieces`) are checked by `decide +kernel` (`realizeOK_family`, `closureOK_family` in `TDCSG/CriticalRadius/Twelve.lean`), with `TDCSG.Twelve.isRoot_zeta` for the actual $e^{2\pi i/12}$; Theorem A is `TDCSG.CriticalRadius.mem_orbit_pStar_twelve_pow`, `infinite_orbit_pStar_twelve` and `infinite_GG_twelve`, hence `criticalRadius_twelve_le`.
 
-**Not formalized:** the certificate theorem (a refereed written result with no Lean counterpart; the library has no certificate predicate), the link between a certificate file and the hypotheses (C1)–(C4) (the engine's checker is a tested program, not a kernel-checked proof), hence Theorem B, which is proved modulo the computation; and Part B in full.
+**Not formalized:** the certificate theorem (a refereed written result with no Lean counterpart; the library has no certificate predicate), the link between a certificate file and the hypotheses (C1)–(C4) (the engine's checker is a tested program, not a kernel-checked proof), hence Theorem B, which is proved modulo the computation; and the route of this note to Part B in full (Conjecture R₁₂ and the further statements of §4). Part B itself is formalized, by the coordinate barriers: `finite_GG_twelve_of_lt` in `EvenOrderBarriers.lean`, hence `criticalRadius_twelve` in `Statements.lean`.
 
 ---
 

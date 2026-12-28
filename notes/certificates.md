@@ -292,10 +292,12 @@ programs; by group monotonicity GG_n(r) is then finite for every r ≤ r_* (subj
 | 10 | 4 − φ | 1.543362 | 1/47 | 1.536454 | 0.006908 | δ = 1/16, r_c − r = 0.020383 |
 | 12 | 40 − 22√3 | 1.376547 | 1/180 | 1.374528 | 0.002019 | δ = 1/50, r_c − r = 0.007284 |
 
-No single computation reaches r_c. For n = 8, 10, 12 the window (r_*, r_c) is open. For n = 5 it
-is closed by the integer-coordinate proof
-([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md)), which
-uses no certificate. A symmetry-reduced window-free closure
+No single computation reaches r_c. Finiteness on the whole window (r_*, r_c) is proved in Lean by
+arguments that use no certificate: for n = 5 by integer coordinates
+([`proofs/sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md);
+`criticalRadius_five`), and for n = 8, 10, 12 by coordinate barriers
+([`coordinate-barriers.md`](coordinate-barriers.md); `criticalRadius_eight`, `criticalRadius_ten`,
+`criticalRadius_twelve` in namespace `TDCSG.CriticalRadius`). A symmetry-reduced window-free closure
 (`certify-relative --window 0 --symmetric`, checked with (C1)–(C4) by
 `check-relative-certificate`) certifies n = 8 at δ = 547/25000 ≈ 0.02188
 (r_c − r_* ≈ 0.006404), and exact intervals of validity extend the n = 10 and n = 12 rows slightly;

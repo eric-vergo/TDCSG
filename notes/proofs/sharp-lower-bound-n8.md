@@ -2,14 +2,14 @@
 
 Authors: Eric Vergo, Claude
 
-**Statement and status.** Let $r_c=\sqrt{10-5\sqrt2}\approx1.711412$. `critical-radius-n8.md` (Theorem A; refereed and Lean-checked) proves that $GG_8(r)$ is infinite for every $r\ge r_c$. This note is about the converse, Conjecture F₈: $GG_8(r)$ is finite for every $r<r_c$. **F₈ is still open: this note does not prove it, and so does not prove that $r_c$ is exactly the critical radius.** Claude is listed as referee in `referee-report-sharp-lower-bounds.md` in this directory, whose verdicts §7 follows. What it contains:
+**Statement and status.** Let $r_c=\sqrt{10-5\sqrt2}\approx1.711412$. `critical-radius-n8.md` (Theorem A; refereed and Lean-checked) proves that $GG_8(r)$ is infinite for every $r\ge r_c$. This note is about the converse, F₈: $GG_8(r)$ is finite for every $r<r_c$. **This note does not prove F₈. Proved elsewhere: F₈, and hence that $r_c$ is exactly the critical radius,** by the coordinate barriers of [`../coordinate-barriers.md`](../coordinate-barriers.md); machine-checked, with the Lean theorems `TDCSG.CriticalRadius.finite_GG_eight_of_lt` and `TDCSG.CriticalRadius.criticalRadius_eight`. That argument uses neither the certificates nor Conjecture S below, which remains open. Claude is listed as referee in `referee-report-sharp-lower-bounds.md` in this directory, whose verdicts §7 follows. What it contains:
 
-1. **The certified initial range.** The best checked certificate for $n=8$ is the one recorded in `../certificates.md`: $\delta=1/36$, generated and checked by the repository's Lean engine. So $GG_8(r)$ is finite for every $r\le r_\ast$ with $r_\ast^2=r_c^2-1/36$, i.e. $r_\ast\approx1.703278$, leaving an open window $r_c-r_\ast\approx0.008135$. This is proved modulo that exact computation. The certificates of §3 ($\delta=1/16$, $1/20$, $1/35$) are consistent with it and implied by it through monotonicity. $\delta=1/16$ is the one also checked by a second, unrelated exact verifier. All of them lie past the level-4 jump and before $\delta_5\approx0.0272$. A deeper certificate is a symmetry-reduced window-free closure at $\delta=547/25000=0.02188$ ($r_\ast\approx1.705008$, $r_c-r_\ast\approx0.006404$), past $\delta_5$, with (C1)–(C4) checked by the engine's relative checker ([`../relative-certificates.md`](../relative-certificates.md) §§7, 10; [`../certificates.md`](../certificates.md) §5).
+1. **The certified initial range.** The best checked certificate for $n=8$ is the one recorded in `../certificates.md`: $\delta=1/36$, generated and checked by the repository's Lean engine. So $GG_8(r)$ is finite for every $r\le r_\ast$ with $r_\ast^2=r_c^2-1/36$, i.e. $r_\ast\approx1.703278$, leaving a window $r_c-r_\ast\approx0.008135$ that it does not cover. This is proved modulo that exact computation. The certificates of §3 ($\delta=1/16$, $1/20$, $1/35$) are consistent with it and implied by it through monotonicity. $\delta=1/16$ is the one also checked by a second, unrelated exact verifier. All of them lie past the level-4 jump and before $\delta_5\approx0.0272$. A deeper certificate is a symmetry-reduced window-free closure at $\delta=547/25000=0.02188$ ($r_\ast\approx1.705008$, $r_c-r_\ast\approx0.006404$), past $\delta_5$, with (C1)–(C4) checked by the engine's relative checker ([`../relative-certificates.md`](../relative-certificates.md) §§7, 10; [`../certificates.md`](../certificates.md) §5).
 2. **A reduction theorem (proved).** By Theorem 5.3 and Theorem 5.5:
    - bound the orbits by a product of restricted-orbit counts, taken over nested windows about the 32 critical lattice points;
    - by monotonicity, every factor except the innermost is bounded by its value **at $r_c$ itself**.
 
-   So F₈ follows from Conjecture S (§5.5), which has two parts. (S1) is a statement about the critical system alone: restricted orbits that avoid small windows about the critical points are finite. (S2) is an exact combinatorial renormalization of the innermost induced pseudogroup along one geometric sequence $r_m\uparrow r_c$.
+   So F₈ would follow from Conjecture S (§5.5), which has two parts. (S1) is a statement about the critical system alone: restricted orbits that avoid small windows about the critical points are finite. (S2) is an exact combinatorial renormalization of the innermost induced pseudogroup along one geometric sequence $r_m\uparrow r_c$.
 3. **Algebraic lemmas (proved).**
    - Every cut set has all its circle centres in $1+2\mathbb Z[\zeta]$.
    - On the radius families used here, no two circles are ever tangent and no lattice point lies on a circle.
@@ -386,10 +386,11 @@ Sample sizes:
 | Corollary 5.7 (S ⇒ F₈) | **proved**; referee: correct, given the consistent notation $\lambda$ of §5.4 |
 | Stable limit of $K(r)$ at $p^\ast$ (the literal strategy) | **fails** (evidence, §4) |
 | Period-2 agreement of sampled germ sets ($2\to4$: 27/27; $3\to5$: 20 of 23); convergence of the zoomed induced partitions; 8 limit directions; bounded core; finite bulk factor at $r_c$ | **evidence** (§6; floating-point sampling); not checked by the referee |
-| Conjecture S, hence F₈ | **open** |
+| Conjecture S | **open** |
+| F₈ | **proved in Lean** (`TDCSG.CriticalRadius.finite_GG_eight_of_lt`), by the argument of [`../coordinate-barriers.md`](../coordinate-barriers.md), not through Conjecture S |
 
 **Gaps.**
-1. **Conjecture S is the gap.** Its parts:
+1. **Conjecture S is the gap of this note's route to F₈.** Its parts:
    - (S1) needs a relative certificate at $r_c$ and the exact self-similarity of the critical annulus pseudogroups. Neither was attempted.
    - (S2) needs the two limit polygonal pseudogroups written down explicitly, from the active constraints of each germ's realizing word, together with an exact genericity check and a perturbation lemma. Not done.
    - The base must reach the perturbation threshold $m_1$, which is unknown.
@@ -405,7 +406,7 @@ Sample sizes:
 
 ## 8. What transfers to $n=5,10,12$
 
-- **Section 5 is general:** Lemmas 5.1, 5.2, 5.4, 5.6 and Theorems 5.3, 5.5 hold for every $n$, and for any nested windows. So F₅, F₁₀ and F₁₂ each reduce to the corresponding Conjecture S: a statement at $r_c$ plus an exact core renormalization at one phase.
+- **Section 5 is general:** Lemmas 5.1, 5.2, 5.4, 5.6 and Theorems 5.3, 5.5 hold for every $n$, and for any nested windows. So F₅, F₁₀ and F₁₂ each reduce to the corresponding Conjecture S: a statement at $r_c$ plus an exact core renormalization at one phase. (All three are proved without it: [`sharp-lower-bound-n5-pentagrid.md`](sharp-lower-bound-n5-pentagrid.md), [`../coordinate-barriers.md`](../coordinate-barriers.md).)
 - **Lemma 2.1** transfers to the coset of $\pm1$ under $\Gamma$. **Lemma 2.2** transfers: tangency requires $r^2$ to be a norm. For $n=5$ this sharpens the "$4\rho_k\notin\mathbb Z[\varphi]$" remark of `critical-radius-n5.md` §6.
 - **Lemma 2.4** becomes a norm equation for the critical points and their normal directions. **Proposition 2.5** holds verbatim.
 - **The §4 test should be repeated.** The prediction is that $K(r)$ has no local limit for any $n$.
