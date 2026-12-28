@@ -634,8 +634,10 @@ The accounts of the two computations are the notes
 
 On 3 October 2022 T. Rokicki posted a computation for the point $`0`
 ([page 13 of the thread](http://web.archive.org/web/20240530071124/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=600)).
-_(Known. Numerical.)_ At radius $`1.62357411063` its orbit ends, with 37,238,893,877 points; at
-$`1.623575` it had not ended after $`2.5\cdot10^{11}`. Other points may be infinite earlier.
+_(Known. Numerical.)_ At radius $`1.62357411063` its orbit ends, with 37,238,893,877 points in the
+part common to both disks (he counted only there); at $`1.623575` he had found more than
+$`2.5\cdot10^{11}` such points and the search was still running. Other points may be infinite
+earlier.
 
 # Why walls do not settle seven
 

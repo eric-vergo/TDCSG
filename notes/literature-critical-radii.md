@@ -101,8 +101,8 @@ Posts read directly in the archive, thread pages 11–14
 - 21 April 2022, page 12: benpuzzles (B. Streeter) says that $\sec(3\pi/n)$ looks to be an upper bound on $r_c(n)$ for $n>6$, without proof.
 - 15 May 2022, page 12, and 21 June 2022, page 13: his closed forms for $n=8$ and $n=12$, offered as candidates.
 - 22 June 2022, page 13: will_57 writes that finiteness below the radius cannot be proved, as far as he knows even for $n=5$.
-- 3 October 2022, page 13: Rokicki computes the orbit of $0$ for $n=7$. It is finite at 1.62357411063, with 37,238,893,877 points, and has more than
-  $2.5\cdot10^{11}$ points at 1.623575. This concerns one point, not the group. Hearn's interval 1.6235789–1.623579 for $r_c(7)$ lies above the proved upper bound.
+- 3 October 2022, page 13: Rokicki computes the orbit of $0$ for $n=7$. It is finite at 1.62357411063, with 37,238,893,877 points
+  in the overlap of the disks, and has more than $2.5\cdot10^{11}$ points in the overlap at 1.623575; he counted only there. This concerns one point, not the group. Hearn's interval 1.6235789–1.623579 for $r_c(7)$ lies above the proved upper bound.
 - 10 July 2023, page 14: benpuzzles writes that the group has "formally shown" that $n=10$ is infinite at the expected radius, "by proving the origin
   produces an infinite image", has asymptotic upper and lower bounds for all $n\ge7$, has a proof that $n=12$ is infinite at $\sqrt2$, and hopes to submit to a
   journal. The bounds are not stated in the text; they were in an attached plot that is not available. No paper was found.

@@ -118,8 +118,8 @@ No statement of $2\sqrt{4-\sqrt5}$, of $T(n)$, or of any threshold for all orbit
 No proved bound or exact value found. All earlier figures are numerical or conjectural.
 
 - Hearn: 1.6235789 to 1.623579. This lies above the proved upper bound 1.623576155884372, so it is refuted.
-- Rokicki, 3 October 2022: the orbit of the origin is finite at 1.62357411063, with 37,238,893,877 points, and has more than
-  $2.5\cdot10^{11}$ points at 1.623575 (page 13). The first is a computation for one point, not a bound for the group.
+- Rokicki, 3 October 2022: the orbit of the origin is finite at 1.62357411063, with 37,238,893,877 points in the overlap
+  of the disks, and has more than $2.5\cdot10^{11}$ points in the overlap at 1.623575 (page 13; he counted only there). The first is a computation for one point, not a bound for the group.
 - Vergo, 2022: a construction giving 1.6231892…, later doubted on the forum.
 - Enright, May 2024: a cubic with root 1.62357492…, offered as a guess (page 14).
 
