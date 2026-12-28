@@ -53,7 +53,8 @@ The chapter links lead to the site, which explains each result and says where it
 - **Large orders.** Put $g(n)=\sqrt{5-4\cos(2\pi/n)}$. Then $r_c(n)\ge g(n)$ for $n=5$ and all
   $n\ge7$, and $r_c(n)\le g(n)+272\,(2\sin(\pi/n))^4$ for $n\ge25$.
   [Chapter 8](https://eric-vergo.github.io/TDCSG/What-else-is-known/) ·
-  Lean: [lower bound](TDCSG/CriticalRadius/LensBranch.lean),
+  Lean: [lower bound](TDCSG/CriticalRadius/LensBranch.lean)
+  ([for which orders](TDCSG/CriticalRadius/Nonempty.lean)),
   [upper bound](TDCSG/CriticalRadius/UniformUpperBound.lean)
 - **One list of moves that never brings every point back.** For turns by a fifth such an element exists
   exactly when $r\ge\sqrt{3+\varphi}$, and for every order 5 or at least 7 it exists in all large

@@ -175,7 +175,7 @@ Not searched: Google Scholar, MathSciNet, zbMATH, Semantic Scholar, and forum po
 
 ## Elements of infinite order
 
-The searches recorded in the note `infinite-order.md` and its referee report (branch `research/infinite-order`) found no earlier proof that a single element of a two-disk group has infinite order.
+The searches recorded in the note [`proofs/infinite-order.md`](proofs/infinite-order.md) and its [referee report](proofs/referee-report-infinite-order.md) found no earlier proof that a single element of a two-disk group has infinite order.
 They were brief. The question is not automatic: Cornulier and Lacourte, [2209.02300](https://arxiv.org/abs/2209.02300), Section 12 (*opened*), construct an infinite finitely generated torsion group of
 rectangle exchanges in dimension three.
 
@@ -183,7 +183,7 @@ rectangle exchanges in dimension three.
 
 Two web searches on 21 December 2026, read at the level of the result lists: one for infinite clusters, orbits of piecewise isometries and disk rotations, one for a deterministic threshold in the window size of a
 cut-and-project graph. Neither returned a graph or cluster description of the orbits of a piecewise isometry, or a threshold of this kind. The results were on random percolation of disks and on numerical thresholds
-for random percolation on aperiodic tilings, for example [cond-mat/9710138](https://arxiv.org/abs/cond-mat/9710138). The percolation note on the branch `research/percolation` lists the sources its authors opened,
+for random percolation on aperiodic tilings, for example [cond-mat/9710138](https://arxiv.org/abs/cond-mat/9710138). The [percolation note](percolation.md) lists the sources its authors opened,
 among them Hof on random percolation on Penrose tilings (1998), Maltsev on level lines of quasiperiodic functions (2025), and Hooper on polygon exchange maps from corner percolation
 ([1105.6137](https://arxiv.org/abs/1105.6137)). The last connects corner percolation with piecewise isometries, but by renormalization of a different model.
 
