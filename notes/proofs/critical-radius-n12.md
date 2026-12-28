@@ -106,9 +106,9 @@ Hence $GG_{12}(r)$ is infinite.
 
 ### 2.5 Relation to the paper's construction
 
-- The paper's limit point is identified as the lattice point $p^\ast$, on $\partial D_1$ exactly at $r_c$. The scale is $2-\sqrt3$, as the paper says.
+- The paper's limit point is identified, up to one turn of the left disk, as the lattice point $p^\ast$, on $\partial D_1$ exactly at $r_c$. The scale is $2-\sqrt3$, as the paper says.
 - The construction stays inside the disks: every letter is checked to act inside its closed disk.
-- The paper's figure (Figure 5d) could not be inspected for this note, so the geometry of its path of segments is neither confirmed nor refuted beyond the limit point and the scale.
+- The published figures show a first segment from $-1$ to $i\tan(\pi/n)$, at angle $\pi/n$ to the axis, then segments along one straight line at angle $-\pi/n$, each $2-\sqrt3$ times as long as the one before (Figure 5d, with $n=12$). The limit of this path is $-1+\zeta(p^\ast+1)$, which is $p^\ast$ up to one turn of the left disk. This is read from the figures, not from the text.
 
 ---
 

@@ -10,7 +10,7 @@ Every claim below has one of these statuses: **proved in Lean**; **refereed writ
 note with a report in `proofs/`, limited to the material the report covers. The reports
 name Claude or OpenAI GPT-6.2 Astra as model referee. This designation implies neither
 independent authorship nor human peer review);
-**proved modulo a certified computation**; **computed, not
+**written proof, not refereed**; **proved modulo a certified computation**; **computed, not
 certified**; **conjecture**; **open**.
 
 In Lean there is no `sorry`, no `native_decide` and no extra axiom: every theorem of `TDCSG`
@@ -33,12 +33,13 @@ uniformly. The finiteness proof `TDCSG.Five.finite_GG_of_lt` uses density and co
 for its recurrence step and needs no explicit block length.
 
 **Refereed written proof**: [`sharp-lower-bound-n5-pentagrid.md`](proofs/sharp-lower-bound-n5-pentagrid.md).
-The note and the report on Sections 1–3 and confinement both credit Eric Vergo and OpenAI
-GPT-6.2 Astra. The latter is listed as referee in
+The note credits Eric Vergo, OpenAI GPT-6.2 Astra and OpenAI GPT-6.3 Astra, and the report on
+Sections 1–3 and confinement Eric Vergo and OpenAI GPT-6.2 Astra. GPT-6.2 Astra is listed as referee in
 [`referee-report-sharp-lower-bound-n5-pentagrid.md`](proofs/referee-report-sharp-lower-bound-n5-pentagrid.md).
 Claude is listed as referee for the conclusion of §4 and the Lean coverage described in §5
 at the revision specified by
 [`referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md`](proofs/referee-report-sharp-lower-bound-n5-pentagrid-conclusion.md).
+The explicit bounds below were formalized after that report.
 For 0 ≤ r < R = √(3+φ), Lean also proves the recurrence estimate of Lemma 4
 (`TDCSG.Five.exists_fib_isGoodLevel`). A single Fibonacci number N ≤ 16√5/(R² − r²)
 works for every window center and coordinate. Every block of N levels contains a good level.
@@ -81,12 +82,13 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   separates finite from infinite groups (`TDCSG.finite_GG_of_lt_criticalRadius`,
   `TDCSG.infinite_GG_of_criticalRadius_lt`). For an empty set Lean returns zero as the
   infimum even though the group is finite at every radius.
-- **The omitted half of Theorem 1.** If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the orbits are uniformly
+- **The omitted half of Theorem 1** of [the 2023 paper](https://arxiv.org/abs/2302.12950) (for the
+  number 1 in the list see [Findings about the paper](#findings-about-the-paper)). If lcm(n₁, n₂) ∈ {1, 2, 3, 4, 6}, the orbits are uniformly
   bounded (`exists_encard_orbit_le`) and the group is finite for all radii, equal or unequal
   (`finite_GG`). The bounds are stated as existing; the written proof gives them explicitly.
 - **Bounded orbits.** A finitely generated group acting faithfully with uniformly bounded orbits is
   finite (`finite_of_encard_orbit_le`).
-- **Boundary contact.** A finite orbit is unchanged for slightly larger radii
+- **Boundary contact.** For a common radius of the two disks and any two orders: a finite orbit is unchanged for slightly larger radii
   (`exists_orbit_eq_of_finite`); the radii at which a point has an infinite orbit are empty or a
   closed half-line [r₀, ∞) with r₀ > 1 (`infinite_orbit_radii`); at r₀ the orbit touches a boundary
   circle or accumulates on one from inside (`boundary_depth`,
@@ -94,7 +96,10 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **Attainment of the critical radius.** For matching rotation orders and equal radii, an infinite
   group has an infinite orbit. If the set of radii with infinite group is nonempty, it is a closed
   half-line with endpoint `TDCSG.criticalRadius n > 1`. At that endpoint, some point on a disk
-  boundary has an infinite orbit. [Lean proof](../TDCSG/CriticalRadius/Attainment.lean)
+  boundary has an infinite orbit (`TDCSG.infinite_GG_iff_exists_infinite_orbit`,
+  `TDCSG.infiniteRadii_eq_Ici`, `TDCSG.one_lt_criticalRadius`,
+  `TDCSG.exists_infinite_orbit_on_boundary_criticalRadius`).
+  [Lean proof](../TDCSG/CriticalRadius/Attainment.lean)
 - **Group onset for mixed orders.** Let both orders be at least three and their least
   common multiple lie outside $\{1,2,3,4,6\}$. For a common closed radius, the group
   is infinite exactly when $r\geq\mathrm{firstRadius}(m,n)$, where `firstRadius m n` is the
@@ -105,10 +110,12 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
 - **A lower bound from turns in the lens.** For matching orders and equal radii, an infinite
   group has an infinite-orbit point in the intersection of the disks from which both forward
   turns or both inverse turns remain in that intersection. Writing g(n) = |2 − exp(−2πi/n)|,
-  the point has squared norm at most r² − g(n)². Hence any attained critical radius is at
+  every such point has squared norm at most r² − g(n)². Hence any attained critical radius is at
   least g(n), with equality exactly when the origin has an infinite orbit at g(n).
   The bound is algebraic over ℚ. Finite origin orbits at g(n) make the bound strict for order 7
-  and for n = 4m with m odd and at least 3.
+  and for n = 4m with m odd and at least 3 (`TDCSG.norm_two_sub_exp_le_criticalRadius`,
+  `criticalRadius_eq_norm_two_sub_exp_iff`, `isAlgebraic_norm_two_sub_exp`,
+  `norm_two_sub_exp_lt_criticalRadius_seven`, `norm_two_sub_exp_lt_criticalRadius_four_mul`, all in namespace `TDCSG`).
   [Branching bound](../TDCSG/CriticalRadius/LensBranch.lean) · [Finite lens cycles](../TDCSG/CriticalRadius/LensCycles.lean)
 - **Algebraic slice walks.** A switch walk follows the centers of the turning disks with the point
   held still: from the center of the present disk it goes to the center of the other one, after that
@@ -116,7 +123,9 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   point. Infinite switch walks on finitely many parallel lines with
   algebraic direction and offsets exist at some radius exactly at order 5 and at all orders
   at least 7. At orders 5, 8, 10 and 12 they exist exactly for r ≥ r_c(n). A walk of
-  this form at the critical radius forces that radius to be algebraic.
+  this form at the critical radius forces that radius to be algebraic
+  (`exists_hasAlgebraicSliceWalk_iff`, `hasAlgebraicSliceWalk_iff_of_mem_quartic_orders`,
+  `HasAlgebraicSliceWalk.isAlgebraic_criticalRadius`).
   [Slice theorems](critical-radius/interval-slices.md)
 - **All starting phases at order seven.** At radius 1.623576155884372
   zero has an infinite orbit and infinitely many legal rotation centres
@@ -126,38 +135,46 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   rotation of a circle; the slope is the angle of that rotation as a part of a full turn, and the
   phase is its starting point. At every larger radius, each irrational slope in
   (0,1) in the real seventh cyclotomic subfield admits arbitrarily small
-  tracks at zero, with one word pair working for all starting phases.
+  tracks at zero, with one word pair working for all starting phases (`seven_zero`,
+  `seven_centres`, `seven_anchored` in `TDCSG.CriticalRadius.RotationCentres`).
   The exact first radius and its algebraicity remain open.
   [First-radius bounds](open-problem-critical-radius.md) ·
   [Lean certificate](../TDCSG/CriticalRadius/RotationCentresSeven.lean)
 - **An explicit asymptotic upper bound.** For n ≥ 25, the critical radius is at most
-  g(n) + 272|1 − exp(−2πi/n)|⁴. This upper bound is algebraic.
+  g(n) + 272|1 − exp(−2πi/n)|⁴. This upper bound is algebraic
+  (`criticalRadius_le_norm_two_sub_exp_add`, `isAlgebraic_norm_two_sub_exp_add`).
   [Lean proof](../TDCSG/CriticalRadius/UniformUpperBound.lean)
 - **Infinite strict orbits.** An infinite group with matching orders and equal radii has
   uncountably many seeds whose infinite orbits avoid both boundary circles. In particular,
-  an infinite orbit using only turns strictly inside their disks always exists.
+  an infinite orbit using only turns strictly inside their disks always exists
+  (`uncountable_infinite_orbit_disjoint_diskBoundary`, `infinite_GG_iff_exists_infinite_strictOrbit`).
   [Lean proof](../TDCSG/CriticalRadius/BoundaryFreeOrbit.lean)
 - **A strict-orbit criterion for algebraicity.** If the critical radius is transcendental,
   some full orbit at that radius contains two disjoint infinite strict orbits rooted on the
-  boundary circles. A strict orbit uses only turns strictly inside their disks.
+  boundary circles. A strict orbit uses only turns strictly inside their disks
+  (`exists_disjoint_infinite_strictOrbits_of_not_isAlgebraic_criticalRadius`).
   [Lean proof](../TDCSG/CriticalRadius/StrictSplit.lean)
 - **Orders admitting an infinite group.** For matching orders and equal radii, the set of
   infinite-group radii is nonempty exactly at order 5 and at all orders at least 7.
-  At each order at least 7 the origin has an infinite orbit at radius 29.
+  At each order at least 7 the origin has an infinite orbit at radius 29
+  (`infiniteRadii_nonempty_iff`, `infinite_orbit_zero_of_seven_le`).
   [Lean proof](../TDCSG/CriticalRadius/Nonempty.lean)
 - **Algebraic frame thresholds.** A reachable affine frame of a seed is the map z ↦ uz + b made by
   a list of turns, each of which acts on the place that the seed has reached by then. The smallest
-  radius admitting more than a given finite number of reachable affine frames is attained and is
-  algebraic when the order admits an infinite group. The frame thresholds increase to the critical
-  radius. Algebraicity of the
+  radius admitting more than a given positive number of reachable affine frames from some seed is
+  attained and is algebraic when the order admits an infinite group. The frame thresholds increase to
+  the critical radius (`frameThreshold_mem_frameThresholdRadii`, `isAlgebraic_frameThreshold`,
+  `monotone_frameThreshold`, `criticalRadius_eq_iSup_frameThreshold`). Algebraicity of the
   critical radius for all orders reduces to orders at least 7 other than 8, 10 and 12 for
   which the origin has a finite orbit at g(n) (`algebraicity_iff_remaining_orders_of_finite_origin_orbit`).
   [Threshold proof](../TDCSG/CriticalRadius/FrameThreshold.lean) · [Order reduction](../TDCSG/CriticalRadius/Nonempty.lean)
 - **Algebraic upper bounds from frame shifts.** Two reachable frames of a seed with the same linear
-  part differ by a translation, a frame shift. Three translations witnessed by reachable frames
-  certify an infinite orbit after a controlled radius increase. Every infinite orbit admits such
+  part differ by a translation, a frame shift. Three such translations v, w, d of one seed at one
+  radius, with d in the parallelogram of v and w and of infinite order modulo their integer span,
+  certify an infinite orbit after a radius increase of 2(|v| + |w|). Every infinite orbit admits such
   a certificate with arbitrarily short sides. For orders admitting an infinite group, the
-  critical radius is the infimum of the algebraic radii certified this way.
+  critical radius is the infimum of the algebraic radii certified this way (`FrameTile.infinite_orbit`,
+  `exists_frameTile_of_infinite_orbit`, `criticalRadius_eq_sInf_tileRadii`).
   [Certificate](../TDCSG/CriticalRadius/FrameTile.lean) · [Converse and infimum](../TDCSG/CriticalRadius/FrameTileConverse.lean)
 - **Small radii.** For r₁, r₂ ≤ 1 every orbit is finite (`finite_orbit_of_le_one`); for equal
   radii r < 1 the group is finite (`TDCSG.finite_GG_of_lt_one`, `TDCSG/CriticalRadius/Basic.lean`).
@@ -252,8 +269,16 @@ and [tests of the limiting cases](../scripts/smoothing/SigmoidAccess.lean).
   ([`infinite-order.md`](proofs/infinite-order.md); report
   [`referee-report-infinite-order.md`](proofs/referee-report-infinite-order.md); Lean
   statements in [`TDCSG/InfiniteOrder/Statements.lean`](../TDCSG/InfiniteOrder/Statements.lean)).
+- **Theorem A for n = 5, 8, 10, 12** (the infinite orbits formalized above), with all data in the
+  notes ([`critical-radius-n5.md`](proofs/critical-radius-n5.md),
+  [`critical-radius-n8.md`](proofs/critical-radius-n8.md),
+  [`critical-radius-n10.md`](proofs/critical-radius-n10.md),
+  [`critical-radius-n12.md`](proofs/critical-radius-n12.md); reports
+  [`…-n5`](proofs/referee-report-critical-radius-n5.md),
+  [`…-n8-n12`](proofs/referee-report-critical-radius-n8-n12.md),
+  [`…-n10`](proofs/referee-report-critical-radius-n10.md)).
 
-## Refereed written proofs, not in Lean
+## Refereed written proofs, not or only partly in Lean
 
 - **Explicit bounds** behind the Lean statements: the orbit bound and group-order bound of the
   Theorem 1 converse, and the stability margin
@@ -263,7 +288,9 @@ and [tests of the limiting cases](../scripts/smoothing/SigmoidAccess.lean).
   r₁ + r₂ = 2 with unequal radii, with |G| ≤ n₁n₂(n₁+n₂−1)! (Proposition 7.1(2) there), is wider
   than the Lean statement `finite_orbit_of_le_one`.
 - **Analytic radius.** For n = 5 and n ≥ 7, invariant real-analytic functions on the two open
-  disks are forced to be constant exactly when r > r_A(n) = sec(π/n)
+  disks are forced to be constant exactly when r > r_A(n) = sec(π/n). That they are constant for
+  r > r_A(n) is also proved in Lean (`TDCSG.Continuation.Invariant.real_analytic_constant`,
+  [`AnalyticRigidity.lean`](../TDCSG/Continuation/AnalyticRigidity.lean))
   ([`analytic-radius.md`](proofs/analytic-radius.md); report
   [`referee-report-thread6.md`](proofs/referee-report-thread6.md)).
 - **Regularity scale.** For n = 5 or n ≥ 7, a class of continuous functions with unique
@@ -274,14 +301,6 @@ and [tests of the limiting cases](../scripts/smoothing/SigmoidAccess.lean).
   ([`regularity-scale.md`](proofs/regularity-scale.md); report
   [`referee-report-regularity-scale.md`](proofs/referee-report-regularity-scale.md)). The
   parts not covered by the report are marked in the note as not yet refereed.
-- **Theorem A for n = 5, 8, 10, 12** (the infinite orbits formalized above), with all data in the
-  notes ([`critical-radius-n5.md`](proofs/critical-radius-n5.md),
-  [`critical-radius-n8.md`](proofs/critical-radius-n8.md),
-  [`critical-radius-n10.md`](proofs/critical-radius-n10.md),
-  [`critical-radius-n12.md`](proofs/critical-radius-n12.md); reports
-  [`…-n5`](proofs/referee-report-critical-radius-n5.md),
-  [`…-n8-n12`](proofs/referee-report-critical-radius-n8-n12.md),
-  [`…-n10`](proofs/referee-report-critical-radius-n10.md)).
 - **The cut-set certificate theorem.** A finite union of arcs satisfying (C1)–(C4) forces GG_n(r)
   to be finite (Theorem 4.2 of `critical-radius-n5.md`, Theorem 3.1 of `critical-radius-n8.md`).
   It has no Lean counterpart.
@@ -321,7 +340,7 @@ and [tests of the limiting cases](../scripts/smoothing/SigmoidAccess.lean).
     and [`sharp-lower-bound-limit-system.md`](proofs/sharp-lower-bound-limit-system.md)
     (report [`referee-report-sharp-lower-bound-limit-system.md`](proofs/referee-report-sharp-lower-bound-limit-system.md)).
 
-## Written proof outside Lean
+## Written proof, not refereed, not in Lean
 
 - **A sixth-order bound for large orders.** Long returns in the intersection of the disks
   give $0\le r_c(n)-g(n)=O(n^{-6})$. For $\theta=2\pi/n$, this yields
@@ -429,7 +448,7 @@ chains for all r < r_c, not finiteness of any GG_n(r).
 ## Findings about the paper
 
 - **Theorem 1, "if" direction.** It needs n₁, n₂ ≥ 2: for n₁ = 1, n₂ = 5 the group is ⟨b⟩ ≅ C_5 for
-  every radius although lcm = 5 ∉ {2, 3, 4, 6}. The finiteness direction holds with lcm ∈
+  every positive radius although lcm = 5 ∉ {2, 3, 4, 6}. The finiteness direction holds with lcm ∈
   {1, 2, 3, 4, 6} ([`theorem1-converse.md`](proofs/theorem1-converse.md), Remark 8.2).
 - **Monotonicity.** The paper's justification ("all group elements that affect it are still
   available") is imprecise: the same word acts differently at different radii, and there is no
@@ -438,9 +457,11 @@ chains for all r < r_c, not finiteness of any GG_n(r).
   Theorems 3.1, 3.4).
 - **The closed forms for n = 8 and 12** were derived from the assumption that a limit point lies on
   a disk boundary. Infinitude at those radii is proved without it (in writing and in Lean):
-  the limit point is a lattice point p* that lies on ∂D_L exactly at r_c. The projected barrier
-  proof gives the matching lower bounds. The paper's description of segments that "traverse
-  angles of π/8" (n = 8) was not reproduced; the approach to p* found here is along a straight line
+  the lattice point p* lies on ∂D_L exactly at r_c. The projected barrier
+  proof gives the matching lower bounds. The published figures show a first segment from −1 to
+  i·tan(π/n), at angle π/n to the axis, then segments along one straight line at angle −π/n, each
+  √2−1 times (n = 8) or 2−√3 times (n = 12) as long as the one before. The limit of
+  this path is p* up to one turn. This is read from the figures, not from the text
   ([`critical-radius-n8.md`](proofs/critical-radius-n8.md) §2.6).
 - **n = 10.** The paper's estimate 1.543357 lies just below the closed form √(4−φ) ≈ 1.543362,
   consistent with the stated accuracy of the table.
