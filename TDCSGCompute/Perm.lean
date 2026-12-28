@@ -524,7 +524,9 @@ structure StructuralResult where
   quotientOrder : Option Nat
   /-- Degrees of the big (alternating) constituents: `|G| = |G / N| · ∏ d! / 2`. -/
   bigDegrees : Array Nat := #[]
-  /-- Whether every kernel witness was found, so that `|G| = |G / N| · ∏ d! / 2` holds. -/
+  /-- Whether every kernel witness was found, so that `|G| = |G / N| · ∏ d! / 2` holds for the
+  group `G` acting on the constituents. `G` is an image of the group that a sampled action comes
+  from, so its order is a lower bound for the order of that group. -/
   certified : Bool := false
   /-- The exact order of `G`, if certified and not too large to write out. -/
   order : Option Nat
@@ -547,8 +549,8 @@ def structuralOrder (cs : Array Constituent) (tries : Nat := 400) (ssLimit : Nat
   let kept := S.items
   let dups := S.duplicates
   if kept.isEmpty then
-    return { constituents := #[], duplicates := dups, quotientOrder := some 1, order := some 1,
-             certified := true, note := "" }
+    return { constituents := #[], duplicates := dups, quotientOrder := none, order := none,
+             note := "no non-trivial constituent, so the samples say nothing of the order" }
   -- global labelling of the kept constituents
   let offs : Array Nat := kept.foldl (fun a C ↦ a.push (a.back! + C.deg)) #[0]
   let D := offs.back!
@@ -635,7 +637,7 @@ def log10Nat (x : Nat) : Float :=
     let sh := x.log2 - 52
     Float.log10 (x >>> sh).toFloat + sh.toFloat * Float.log10 2
 
-/-- `log₁₀ |G|` for a certified result. -/
+/-- `log₁₀ |G|` for a certified result, `G` the group acting on the constituents. -/
 def StructuralResult.log10Order (R : StructuralResult) : Option Float :=
   if !R.certified then none else
   R.quotientOrder.map fun q ↦

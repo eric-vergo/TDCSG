@@ -299,15 +299,18 @@ def reqRadiusSq (F : CycField) (a : Args) (k : String) : IO RadiusSq := do
   | some x => pure x
   | none => throw <| IO.userError s!"missing {k}"
 
-/-- One-line summary of a group computation: status, `log₁₀ |G|`, the quotient order, the big
-degrees, and the sample statistics. -/
-def groupSummary (rep : GroupReport) (lines : Bool) : String :=
+/-- Summary of a group computation (with `lines`, one line): the status; `log₁₀` of the order and
+the order, which are the order of `GG_n(r)` if the status is `certified` and otherwise the order of
+the action on the sampled orbits, a lower bound; the quotient order, the big degrees, and the sample
+statistics. -/
+def groupSummary (n : Nat) (rep : GroupReport) (lines : Bool) : String :=
   let R := rep.result
-  let status := if rep.capped > 0 then "orbit-cap"
-    else if R.certified then "certified" else "undetermined"
-  let lg := match R.log10Order with
-    | some x => fmtFloat x 8
+  let status := rep.status.word
+  let lgAct := (R.log10Order.map (fmtFloat · 8)).getD "-"
+  let small? (o : Option Nat) := match o with
+    | some o => if o < 10 ^ 60 then toString o else "-"
     | none => "-"
+  let exactAct := small? R.order
   let q := match R.quotientOrder with
     | some q => toString q
     | none => "-"
@@ -315,19 +318,28 @@ def groupSummary (rep : GroupReport) (lines : Bool) : String :=
   let small := ",".intercalate (R.others.toList.map fun (d, bl, o) ↦
     s!"{d}" ++ (if bl < d && bl > 0 then s!"[blocks {bl}]" else "") ++
       (match o with | some o => s!"(order {o})" | none => ""))
-  let exact := match R.order with
-    | some o => if o < 10 ^ 60 then toString o else "-"
-    | none => "-"
-  let wo := ",".intercalate (rep.wordOrders.toList.map toString)
+  let wo := if R.constituents.isEmpty then "-"
+    else ",".intercalate (rep.wordOrders.toList.map toString)
   if lines then
+    let lg := (rep.known.map fun o ↦ fmtFloat (log10Nat o) 8).getD lgAct
+    let exact := if rep.known.isSome then small? rep.known else exactAct
     s!"{status}\t{lg}\t{exact}\t{q}\t{big}\t{small}\t{wo}\t{rep.samples}\t{rep.orbits}\t" ++
     s!"{R.constituents.size}\t{R.duplicates}\t{rep.nongeneric}\t{rep.capped}\t" ++
     s!"{rep.maxOrbit}\t{R.note}"
   else
-    s!"{status}: log10|G| = {lg}" ++ (if exact == "-" then "" else s!", |G| = {exact}") ++
-    s!"\n  |G| = {q} · ∏ d!/2 over big alternating constituents of degrees [{big}]" ++
+    let head := match rep.known with
+      | some o => s!"{status}: |GG_{n}(r)| = {o}, because " ++
+          (if o == 1 then "each disk is only its center" else "the disks do not meet")
+      | none => s!"{status}: |GG_{n}(r)| is not determined by this computation"
+    let action := if R.certified then
+        s!"\n  order of the action on the sampled orbits, a lower bound for |GG_{n}(r)|: " ++
+        s!"log10 = {lgAct}" ++ (if exactAct == "-" then "" else s!", order = {exactAct}") ++
+        s!"\n  this order = {q} · ∏ d!/2 over big alternating constituents of degrees [{big}]"
+      else "\n  order of the action on the sampled orbits: not found"
+    head ++ action ++
     s!"\n  other constituents (in the quotient): [{small}]" ++
-    s!"\n  orders of a, b, ab, [a,b]: {wo}" ++
+    (if R.constituents.isEmpty then ""
+      else s!"\n  orders of a, b, ab, [a,b] in this action: {wo}") ++
     s!"\n  samples {rep.samples}: {rep.orbits} generic orbits ({rep.points} points, largest " ++
     s!"{rep.maxOrbit}), {rep.seen} already seen, {rep.fixed} fixed, " ++
     s!"{rep.nongeneric} non-generic, " ++
@@ -402,10 +414,10 @@ def cmdGroup (a : Args) : IO Unit := do
   let r2s := showReal F r2
   if lines then
     IO.println (s!"group\t{F.n}\t{r2s}\t{F.realToSci r2.num r2.den 17}\t" ++
-      s!"{groupSummary rep true}\t{how}\t{fmtFloat secs 4}")
+      s!"{groupSummary F.n rep true}\t{how}\t{fmtFloat secs 4}")
   else
     IO.println s!"n = {F.n}, r² = {r2s} ≈ {F.realToSci r2.num r2.den 17}"
-    IO.println (groupSummary rep false)
+    IO.println (groupSummary F.n rep false)
     IO.println s!"  sampling: {how}"
     let more := if rep.sizes.size > 60 then " ..." else ""
     IO.println s!"  constituent sizes: {rep.sizes.toList.take 60}{more}"
@@ -466,7 +478,7 @@ def cmdGap (a : Args) : IO Unit := do
       let t0 ← IO.monoNanosNow
       let (rep, how) ← computeGroup F a (RealQ.ofRat F q) samples
       let secs ← secondsSince t0
-      IO.println s!"interval\t{k}\t{q}\t{groupSummary rep true}\t{how}\t{fmtFloat secs 4}"
+      IO.println s!"interval\t{k}\t{q}\t{groupSummary F.n rep true}\t{how}\t{fmtFloat secs 4}"
       if rep.capped > 0 then break
 
 /-- The `scan` command: orbits of many starting points at one radius. -/

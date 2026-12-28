@@ -164,8 +164,13 @@ lake test                       # the self-tests of `tdcsg-orbit --selftest`, th
    alternating group (Jordan). If every such constituent also has a *kernel witness* (an element
    trivial on the other constituents, after a power, and non-trivial on it), then
    |G| = |Q| · ∏ d!/2, where Q is the image of G on the remaining constituents together with the
-   signs on the alternating ones, computed by deterministic Schreier–Sims. The result says
-   `certified` only when every step succeeded.
+   signs on the alternating ones, computed by deterministic Schreier–Sims.
+   The report has one of four statuses. `certified`: the number is |GG_n(r)| itself. This is said only
+   for r < 1, where the disks do not meet and the order is n² for 0 < r (in Lean,
+   `TDCSG.card_GG_of_add_lt_two`) and 1 for r = 0. `lower-bound`: every step succeeded, and the number
+   is the order of the action on the sampled orbits, a lower bound for |GG_n(r)|. `orbit-cap`: some
+   orbit reached a cap and was left out; an order, if one is printed, is again only a lower bound.
+   `undetermined`: no order was found.
 4. **Sampling.** Every orbit of atoms contains an atom adjacent to a boundary circle along an arc.
    *Rim-vertex sampling* (`--fix`) places one sample at depth δ (default 10⁻¹¹) on each side of
    `∂D_L` and `∂D_R` between consecutive crossing points of the circles of radius r about the
@@ -285,7 +290,9 @@ conjugates are the exact Galois images, their maximum is the reported one, and t
 match the per-generation counts); agreement of the serial and
 parallel searches and of the sweep with direct searches; widening and loud overflow of the
 storage; and the exact results below (n ≡ 4 mod 8 counts and r₁, n = 33 at g, rows of the
-preliminary table). For the group computations: Schreier–Sims on S_8, A_9, the Frobenius group of
+preliminary table). For the command line: options read as given, unknown and incomplete
+ones refused. For the group computations: the order 25 for n = 5 at r = 1/25, whether or not the
+samples find it, and `lower-bound` above r = 1; Schreier–Sims on S_8, A_9, the Frobenius group of
 order 21, M_11, M_12 and against brute-force closure for 24 random groups; the structural order
 against Schreier–Sims on the same constituents; |GG_n(r)| = n²(2n − 1)!/2 below r_A for n = 5, 7, 8
 (grid and rim-vertex sampling); the orders just above r_A for n = 5, 7, 8; the triple point on the

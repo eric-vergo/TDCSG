@@ -426,6 +426,21 @@ def testGroups (log : IO.Ref TestLog) : IO Unit := do
     let expect := n * n * factorial (2 * n - 1) / 2
     check log s!"n={n}, r={r}: |GG_n(r)| = n²(2n-1)!/2 ({rep.result.order})"
       (rep.result.certified && rep.result.order == some expect)
+  -- disjoint disks: at n = 5, r = 1/25 the group has order 25. The grid at scale 23 has no point in
+  -- the disks, and then the action says nothing: its order 1 must not be reported
+  let F5 := CycField.make 5
+  let r25 := RealQ.ofRat F5 (1 / 625)
+  for (p, found) in [(23, none), (101, some 25)] do
+    let rep ← groupOn F5 r25 (gridSamples F5 p (1 / 25)) {}
+    check log s!"n=5, r=1/25, grid {p}: |GG_5(r)| = 25 is known, the action has order {found}"
+      (rep.status == .certified && rep.known == some 25 && rep.result.order == found)
+  -- from r = 1 on the order found is a lower bound, and no samples give no order
+  for (r, p, status, order) in [("1", 0, OrderStatus.undetermined, none),
+      ("1.02", 0, .undetermined, none), ("1.02", 23, .lowerBound, some 4536000)] do
+    let r2 := RealQ.ofRat F5 ((parseRat r).get! ^ 2)
+    let rep ← groupOn F5 r2 (if p == 0 then #[] else gridSamples F5 p 1.2) {}
+    check log s!"n=5, r={r}, grid {p}: the report is {status.word}"
+      (rep.status == status && rep.known == none && rep.result.order == order)
   -- just above r_A: the structural order equals Schreier–Sims on all constituents, and exceeds
   -- n² (2n - 1)! / 2
   for (n, expect) in [(5, 7144200000000000), (7, 72248994832675942827786240000),
@@ -529,7 +544,6 @@ def testGroups (log : IO.Ref TestLog) : IO Unit := do
     check log s!"n={n}: rim-vertex fixpoint above r_A, log10 |G| = {above} ({lg})"
       (c2 && r2.result.certified && lg == above)
   -- a rational strictly between two thresholds
-  let F5 := CycField.make 5
   let sw ← sweep F5 F5.zero { cap := 2000 }
   let mut okBetween := true
   for i in [1:min 30 sw.thresholds.size] do

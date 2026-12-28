@@ -144,7 +144,8 @@ both; that it equals |G_gen(r)| depends on the sampling being complete.
    trivially on all other constituents is non-trivial on it, then, all constituents being pairwise
    inequivalent, the group contains the full product of these alternating groups. Its order is
    |Q| · ∏ d!/2, with Q the image on the other constituents plus the signs, computed by
-   deterministic Schreier–Sims. The output is labelled certified only if every witness was found.
+   deterministic Schreier–Sims. The output is labelled `lower-bound` only if every witness was found
+   (in the version of the engine used for these runs the label was `certified`).
    Checks: Schreier–Sims on S₈, A₉, M₁₁, M₁₂ and 24 random groups against brute-force closure; the
    structural order against Schreier–Sims on all constituents for n = 5, 7, 8 just above r_A. The
    referee checked the argument against the code step by step.
