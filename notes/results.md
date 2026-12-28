@@ -104,9 +104,12 @@ Theorem names are in the namespaces `TDCSG.Statements` (file `TDCSG/Statements.l
   common multiple lie outside $\{1,2,3,4,6\}$. For a common closed radius, the group
   is infinite exactly when $r\geq\mathrm{firstRadius}(m,n)$, where `firstRadius m n` is the
   infimum of the positive radii at which some point of the two closed disks has an infinite
-  orbit ([the four radii of this kind](supercritical-radii.md)). This includes the endpoint. The [public import test](../scripts/critical-radius/RadiiTransfer.lean) combines
-  [local stability](../TDCSG/Supercritical/Stability.lean) with the
-  [first orbit theorem](../TDCSG/Supercritical/FirstRadius.lean) and tests orders five and ten.
+  orbit ([the four radii of this kind](supercritical-radii.md)). This includes the endpoint. The theorem is
+  `TDCSG.Supercritical.infinite_GG_iff_firstRadius_le`
+  ([first radius](../TDCSG/Supercritical/FirstRadius.lean)); it combines
+  [local stability](../TDCSG/Supercritical/Stability.lean) with the first orbit theorem
+  `hasInfinite_iff_firstRadius_le`. A [test](../scripts/critical-radius/RadiiTransfer.lean) applies it to
+  orders five and ten.
 - **A lower bound from turns in the lens.** For matching orders and equal radii, an infinite
   group has an infinite-orbit point in the intersection of the disks from which both forward
   turns or both inverse turns remain in that intersection. Writing g(n) = |2 − exp(−2πi/n)|,

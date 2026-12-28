@@ -84,6 +84,11 @@ theorem hasInfinite_iff_firstRadius_le (h : Admissible m n) :
     exact ⟨p, union_subset_union (closedBall_subset_closedBall hr)
       (closedBall_subset_closedBall hr) hp, hi.mono (orbit_mono m n hr hr p)⟩
 
+/-- The group at a common closed radius is infinite exactly from the first orbit radius. -/
+theorem infinite_GG_iff_firstRadius_le (h : Admissible m n) :
+    Infinite (GG m n r r) ↔ firstRadius m n ≤ r :=
+  hasInfinite_closedUnion_iff.symm.trans (hasInfinite_iff_firstRadius_le h)
+
 /-- The first threshold works simultaneously for the open union and for the overlap. -/
 theorem hasInfinite_domains_iff (h : Admissible m n) (D : Set ℂ)
     (hD : D = closedUnion r ∨ D = openUnion r ∨ D = overlap r) :
