@@ -6,7 +6,10 @@ Authors: Eric Vergo and Claude (Anthropic).
 membership. It is written in Lean 4 (core library only, no Mathlib import) as the library
 `TDCSGCompute` and the executable `tdcsg-orbit`. Labels and notation follow
 [`overview.md`](overview.md). Every result in the results section below is **[computed]** with
-this engine; none of it relies on a floating-point decision.
+this engine. Membership in the disks and the order of thresholds are decided by a floating-point
+filter with a written error bound, or else exactly. The group computations in (iv) also choose their
+samples and preselect candidate events in double precision, without such a bound; the orders found
+are lower bounds in any case.
 
 ## Design
 
@@ -14,7 +17,7 @@ this engine; none of it relies on a floating-point decision.
 |---|---|
 | `TDCSGCompute/Ball.lean` | Fixed-point ball arithmetic: π (Machin), cos and sin with rigorous remainder bounds, trigonometric tables at any precision, exact decoding of doubles |
 | `TDCSGCompute/Field.lean` | ℤ[ζ_n] for any n ≥ 3: Φ_n, products, multiplication by ζ^{±1}, complex and Galois conjugation, norm-squared, the real-subfield basis, exact signs of real elements |
-| `TDCSGCompute/Disk.lean` | Certified membership in the closed disks: floating-point filter with a proven error bound, exact fallback |
+| `TDCSGCompute/Disk.lean` | Certified membership in the closed disks: floating-point filter whose error bound has a written proof (not in Lean), exact fallback |
 | `TDCSGCompute/Store.lean` | Compact point set: fixed-width coefficients in one byte array, open-addressing hash table of 32-bit indices, automatic widening |
 | `TDCSGCompute/Orbit.lean` | Breadth-first orbit search (serial, and a Task-parallel variant) |
 | `TDCSGCompute/Thresholds.lean` | Exact threshold sweep: the sorted radii at which an orbit grows |

@@ -254,9 +254,11 @@ and [tests of the limiting cases](../scripts/smoothing/SigmoidAccess.lean).
   disks are forced to be constant exactly when r > r_A(n) = sec(π/n)
   ([`analytic-radius.md`](proofs/analytic-radius.md); report
   [`referee-report-thread6.md`](proofs/referee-report-thread6.md)).
-- **Regularity scale.** Classes with unique continuation have threshold r_A; bump-function
-  classes have a threshold of at least max(2, d_n); on (r_A, max(2, d_n)) a log-convex
-  Denjoy–Carleman class has only constant invariants if and only if it is quasi-analytic
+- **Regularity scale.** For n = 5 or n ≥ 7, a class of continuous functions with unique
+  continuation that is closed under restriction and Euclidean motions and contains the real-analytic
+  functions has threshold r_A; smaller classes can have a smaller one. Bump-function classes have a
+  threshold of at least max(2, d_n); on (r_A, max(2, d_n)) a log-convex Denjoy–Carleman class has
+  only constant invariants if and only if it is quasi-analytic
   ([`regularity-scale.md`](proofs/regularity-scale.md); report
   [`referee-report-regularity-scale.md`](proofs/referee-report-regularity-scale.md)). The
   parts not covered by the report are marked in the note as not yet refereed.
@@ -289,8 +291,12 @@ and [tests of the limiting cases](../scripts/smoothing/SigmoidAccess.lean).
     [`referee-report-sharp-lower-bound-n12.md`](proofs/referee-report-sharp-lower-bound-n12.md)).
     Proved: 48 critical points in 12 classes; the levels m = 1, 2, 3 are norms; the lune lemma for
     n = 12, no parity obstruction, the frozen-point lemma; modulo an exact computation, 40 critical
-    points are rigid from level 0; with certified relative certificates, finiteness below r_c
-    reduces to the 8 tight points (Theorems 5.1, 5.4, Corollary 4.2, Lemmas 3.1, 3.3, 6.2, 6.3).
+    points are rigid from level 0 (Theorem 5.1, Lemmas 3.1, 3.3, 6.2, 6.3). For one fixed certified
+    window set, finiteness below r_c is equivalent to bounded visits to its 48 windows
+    (Corollary 4.2). It would also follow from restricted closures at r_c for arbitrarily small
+    windows (certified for finitely many) together with uniformly bounded visits to the cores of the
+    8 tight points at all large levels (Theorem 5.4). Finiteness itself is now proved in Lean by
+    another argument (`finite_GG_twelve_of_lt`).
     Refuted (exact): the exact period-one inductive step from every starting level m₀ ≤ 3; whether
     it holds from a deeper level is open. Conjectured: eventual period one through monotone growth
     of first-return sets (§8; Proposition 8.1 there is not yet refereed).
