@@ -486,8 +486,9 @@ that is, when their sum is a corner of the regular $`n`-gon with center $`0` and
 points that can be reached from a starting point along the joins form its _cluster_.
 
 *Example.* Take $`n=5`, $`r=2.13` and the point $`0.93`. It is joined only to $`1-0.93=0.07`, and that
-point to four more, which have no other partners. These six points are the six centers of
-{ref "centers"}[Chapter 3].
+point to four more, which have no other partners. They stand for the six centers of
+{ref "centers"}[Chapter 3]: a left center $`c` gives $`x-c`, a right center $`c` gives $`c-x`. So
+$`0` gives $`0.93` and $`1` gives $`0.07`.
 
 A turn only changes how the other disk sees the point. Passing from one view to the other is one
 join.
