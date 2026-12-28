@@ -437,6 +437,13 @@ theorem infinite_orbit_zero_norm_two_sub_exp_add {n : ℕ} (hn : 25 ≤ n) :
     simp only [norm_zero, add_zero]
     linarith only [hv])
 
+/-- `infinite_orbit_zero_norm_two_sub_exp_add` with the radius written out: with
+`q = exp (-2πi / n)`, the orbit of zero is infinite at the radius `‖2 - q‖ + 272 * ‖1 - q‖ ^ 4`. -/
+theorem infinite_orbit_zero_upper_bound {n : ℕ} (hn : 25 ≤ n) :
+    (orbit n n (‖(2 : ℂ) - Letter.factor n .a‖ + 272 * ‖(1 : ℂ) - Letter.factor n .a‖ ^ 4)
+      (‖(2 : ℂ) - Letter.factor n .a‖ + 272 * ‖(1 : ℂ) - Letter.factor n .a‖ ^ 4) 0).Infinite :=
+  infinite_orbit_zero_norm_two_sub_exp_add hn
+
 /-- The lens branching bound plus a uniform fourth-order margin bounds the critical radius
 from above for all orders at least twenty-five. -/
 theorem criticalRadius_le_norm_two_sub_exp_add {n : ℕ} (hn : 25 ≤ n) :

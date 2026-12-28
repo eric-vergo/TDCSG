@@ -295,7 +295,7 @@ def criticalMap : Scene Num := withPoster (name := "curve")
             together [create "under", fadeIn "underWord"], fadeIn "underTick",
             together [create "over", fadeIn "overWord"], fadeIn "overTick",
             together [fadeIn "gap", fadeIn "gapWord"] ],
-        beat "nine" "For the orders 9 and 11 there are only computed values: open rings, no proof."
+        beat "nine" "For the orders 9 and 11 the values are only computed: open rings, no proof."
           ([ allIn showTime (fadeIn "formula8" :: glassParts.map fadeOut) ] ++
             [9, 11].map fun n => seq [create (dropOf n) |>.during (1 / 2),
               together [fadeIn (markOf n), fadeIn s!"about{n}"]]),

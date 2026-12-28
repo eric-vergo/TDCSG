@@ -59,7 +59,9 @@ number := false
 For $`n=1,2,3,4,6` the group is finite at every radius ({bpref "crystallographic"}[]). For every other
 $`n` it is infinite from the critical radius on ({bpref "matching_order_attainment"}[]).
 That such radii exist is in the 2023 paper below and in Jinny Wu's
-[thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948). _(Known.)_
+[thesis](https://resolver.tudelft.nl/uuid:ee0c82fe-e3a1-4e5c-b922-e46b40885948).
+_(Known.)_ In Lean it is
+`TDCSG.CriticalRadius.infiniteRadii_nonempty_iff`.
 
 :::table +header
 *
@@ -106,8 +108,9 @@ That such radii exist is in the 2023 paper below and in Jinny Wu's
 
 *The last column* is proved in Lean ({bpref "critical_radius_five"}[], {bpref "other_exact"}[] and
 below). The exact numbers go back to R. A. Hearn and to the forum member benpuzzles
-({ref "chord"}[Chapters 2] and {ref "infinite-orbits"}[6]); the proof that they are the critical radii is
-new. The lower bound is $`g(n)=\sqrt{5-4\cos(2\pi/n)}`.
+({ref "chord"}[Chapters 2] and {ref "infinite-orbits"}[6]); we know of
+no earlier written proof that the groups are finite below them, nor, for orders 8, 10 and 12, that they are
+infinite there. The lower bound is $`g(n)=\sqrt{5-4\cos(2\pi/n)}`.
 
 *The numerical column* is from the 2023 paper
 [Two-Disk Compound Symmetry Groups](https://arxiv.org/abs/2302.12950) by R. A. Hearn, W. Kretschmer,
@@ -141,8 +144,8 @@ infinite order. For every real $`r`, the group $`GG_5(r)` is infinite if and onl
 element of infinite order, and this happens exactly for $`r\ge\sqrt{3+\varphi}`.
 :::
 
-_(The case of_ $`ab^{-1}` _at this radius is known: the 2023 paper, which omits the proof.)_ Our proof is
-new, and so are the elements of infinite order at all larger radii.
+_(The case of_ $`ab^{-1}` _at this radius is known: the 2023 paper, which omits the proof.)_ We know of
+no earlier written proof, nor of earlier elements of infinite order at the larger radii.
 
 :::proof "infinite_order_five" (uses := "power_words")
 The case of $`ab^{-1}` at $`\sqrt{3+\varphi}` is {bpref "power_words"}[]. For $`r<\sqrt{3+\varphi}`
@@ -383,6 +386,9 @@ no radius has such an element. If the greatest common divisor of $`n_1,n_2\ge1` 
 $`6`, the same holds for $`GG_{n_1,n_2}(r,r)` with $`r` large.
 :::
 
+The sentence on the five orders is {bpref "crystallographic"}[] (in Lean `TDCSG.finite_GG`), since a finite group
+has no element of infinite order.
+
 :::proof "infinite_order_large"
 For $`n\in\{1,2,3,4,6\}` all groups are finite ({bpref "crystallographic"}[]). For $`n=5` use
 {bpref "infinite_order_five"}[]. Let $`n\ge7`.
@@ -493,7 +499,7 @@ $`0` gives $`0.93` and $`1` gives $`0.07`.
 A turn only changes how the other disk sees the point. Passing from one view to the other is one
 join.
 
-:::theorem "percolation" (lean := "TDCSG.CriticalRadius.SwitchAdj, TDCSG.CriticalRadius.switchCluster, TDCSG.CriticalRadius.infinite_orbit_physical_iff, TDCSG.CriticalRadius.infinite_GG_iff_exists_infinite_switchCluster") (uses := "group_orbit, matching_order_attainment")
+:::theorem "percolation" (lean := "TDCSG.CriticalRadius.SwitchAdj, TDCSG.CriticalRadius.switchCluster, TDCSG.CriticalRadius.FoldedWalk.physical, TDCSG.CriticalRadius.infinite_orbit_physical_iff, TDCSG.CriticalRadius.infinite_GG_iff_exists_infinite_switchCluster") (uses := "group_orbit, matching_order_attainment")
 Let $`n\ge1`, let $`r` be real and $`|x|\le r/2`. The orbit of $`2x-1` under $`GG_n(r)` is infinite
 if and only if the cluster of $`x` in the disk of radius $`r/2` is infinite. Consequently $`GG_n(r)`
 is infinite if and only if some cluster is infinite.
@@ -556,10 +562,12 @@ under the rotation. Two different lines through $`0` span the plane.
 
 What if joins ask for differences instead?
 
-:::theorem "difference_rule" (lean := "TDCSG.CriticalRadius.exists_infinite_normalizedWalk_iff_even, TDCSG.CriticalRadius.exists_infinite_normalizedWalk_iff_odd, TDCSG.CriticalRadius.finite_GG_five_and_exists_infinite_normalizedWalk") (uses := "percolation, critical_radius_five, other_exact")
+:::theorem "difference_rule" (lean := "TDCSG.CriticalRadius.exists_infinite_normalizedWalk_iff_even, TDCSG.CriticalRadius.exists_infinite_normalizedWalk_iff_odd, TDCSG.CriticalRadius.finite_GG_five_and_exists_infinite_normalizedWalk") (uses := "percolation, normalized_walk, critical_radius_five, other_exact")
 Let $`n\ge1`, and join two points of the disk of radius $`r/2` when their difference, in one order
 or the other, is an $`n`th root of unity. For even $`n` there is an infinite cluster if and only if
-$`GG_n(r)` is infinite. For odd $`n` there is one if and only if $`GG_{2n}(r)` is infinite.
+$`GG_n(r)` is infinite. For odd $`n` there is one if and only if $`GG_{2n}(r)` is infinite. For
+example, for $`\sqrt{4-\varphi}\le r<\sqrt{3+\varphi}` the group $`GG_5(r)` is finite, but the rule
+with differences has an infinite cluster.
 :::
 
 :::proof "difference_rule"
@@ -569,7 +577,8 @@ sum that is a root of unity, and conversely. So the cluster of a point under eit
 contained in $`C\cup(-C)`, where $`C` is its cluster under the other rule, and one is infinite if
 and only if the other is. Apply {bpref "percolation"}[]. Let $`n` be odd. The $`n`th roots of unity
 and their negatives together are the $`2n`th roots of unity, so the rule for $`n` is the rule for
-the even order $`2n`.
+the even order $`2n`. For $`n=5` that order is $`10`, and the critical radii of the orders $`5` and
+$`10` give the example ({bpref "critical_radius_five"}[], {bpref "other_exact"}[]).
 :::
 
 # Turning by a seventh
@@ -788,7 +797,7 @@ gives a contradiction.
 For large $`n` this bound is nearly reached. Two short words shift the points near $`0` along one
 line, by two lengths with an irrational ratio. So a point can wander on a short segment and never repeat.
 
-:::theorem "large_order_upper" (lean := "TDCSG.CriticalRadius.infinite_orbit_zero_norm_two_sub_exp_add, TDCSG.CriticalRadius.criticalRadius_le_norm_two_sub_exp_add") (uses := "critical_radius_def, infinite_of_orbit")
+:::theorem "large_order_upper" (lean := "TDCSG.CriticalRadius.infinite_orbit_zero_upper_bound, TDCSG.CriticalRadius.criticalRadius_le_norm_two_sub_exp_add") (uses := "critical_radius_def, infinite_of_orbit")
 Let $`n\ge25` and $`t=|1-q|=2\sin(\pi/n)`. At the radius $`g(n)+272\,t^4` the orbit of $`0` is
 infinite. In particular $`r_c(n)\le g(n)+272\,t^4`.
 :::
@@ -1058,7 +1067,9 @@ whenever it contains $`s` and $`|s-c|\le4`. Then $`S` is infinite if and only if
 
 _(Proved on paper, from a theorem that is proved in Lean.)_ Gossow has the case $`n\le3`; the infinite case
 he left open. The proof of Theorem 1 in the 2023 paper comes close to it: it follows the point $`0` instead
-of the two centers. Gossow writes the rule with radius $`2`; his algorithm and his figures use $`4`, as here.
+of the two centers. Gossow's disks have radius $`2`, so a center is
+turned when it lies within $`4` of the other center, as here; his Figure 11 leaves out the case of distance
+exactly $`4`.
 
 :::proof "gossow_conjecture"
 Let $`N` be the order of $`e^{i\theta}`. If $`m` is even, then $`n` is odd and $`N=n`. If $`m` is
@@ -1135,10 +1146,12 @@ its {repoFile "notes/literature-check.md"}[check].
    one formula? The 2023 paper asks this.
 3. Do all infinite two-disk groups have an element of infinite order? Open are, for example, orders 8 and
    12 at the critical radius, orders 5 and 7 together, and disks of different size.
-4. Is $`r_c(n)>g(n)` for every $`n`, and how large is the gap?
-5. If $`d(n)\ge6`, can one prove that the group is finite all the way up to the critical radius?
-6. How many infinite clusters are there above $`r_c(n)`? Call all points that joins could reach without the
-   window one _family_. Each family seems to have exactly one infinite cluster
+4. Is $`r_c(n)>g(n)` for every $`n\ge7`, and how large is the gap? It is proved for $`n=7,8,10,12` and for
+   $`n=4m` with $`m\ge3` odd ({repoFile "TDCSG/CriticalRadius/LensCycles.lean"}[Lean]), and order $`5` is settled.
+5. For some order with $`d(n)\ge6`, can one name a number and prove that the group is finite below it and
+   infinite at it? One counter cannot do it ({bpref "no_single_counter"}[]); can several?
+6. Above $`r_c(n)` there are uncountably many infinite clusters. How are they distributed? Call all points
+   that joins could reach without the window one _family_. Each family seems to have exactly one infinite cluster
    ({repoFile "notes/percolation.md"}[note]). _(Numerical.)_
 7. The 2023 paper's table goes on beyond $`12`. For large $`n`, can one prove that some cluster is infinite
    close to its value? Computations suggest it ({repoFile "notes/percolation.md"}[note]). _(Numerical.)_
@@ -1160,4 +1173,7 @@ forum member will\_57 wrote that finiteness below the expected radius was unknow
 ([page 13 of the thread](http://web.archive.org/web/20240530071124/https://twistypuzzles.com/forum/viewtopic.php?t=25752&start=600)).
 
 *Names in Lean.* Infinite order is `orderOf g = 0`, and products act from right to left:
-`permB 5 r ^ 2 * permA 5 r` is our $`ab^2`.
+`permB 5 r ^ 2 * permA 5 r` is our $`ab^2`. Some Lean statements on this page use short names that their
+files define for themselves: `B` is $`1.623576155884372`; `g(n)` is $`|2-\exp(-2\pi i/n)|`; and, in the
+upper bound for large $`n`, `g(q)` is $`|2-q|` and `t(q)` is $`|1-q|` with $`q=\exp(-2\pi i/n)`. The name of
+a theorem shows, when the pointer rests on it, the statement written out.
