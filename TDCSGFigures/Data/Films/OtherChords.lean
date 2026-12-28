@@ -16,7 +16,8 @@ into pieces, and a word carries each piece back onto the chord, moved by `α` or
 * `ChordExchange.marks`: the marks on the chord rolled into a circle, as parts of a full turn.
 
 The rotations are proved for every radius from the critical one on in
-`TDCSG.Suspension.Partial.eight_rotation` and `twelve_rotation`, with longer words, and
+`TDCSG.Suspension.Partial.eight_rotation` and `twelve_rotation`, with longer words for the first two
+pieces of order 12, and
 for order 10 in `TDCSG.Ten.applyWord_word₁` and the two theorems after it.
 
 *Smaller and smaller copies* (order 8): `copy k` is the point `p + 4 i (√2 - 1)^(k+1)`

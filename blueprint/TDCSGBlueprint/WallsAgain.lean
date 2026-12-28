@@ -97,8 +97,8 @@ So there is no last radius with a finite group: at the critical radius itself th
 :::theorem "matching_order_attainment" (lean := "TDCSG.infinite_GG_iff_exists_infinite_orbit, TDCSG.infiniteRadii_eq_Ici, TDCSG.exists_infinite_orbit_on_boundary_criticalRadius") (uses := "critical_radius_def, group_orbit, two_disk_finite, nearby_orbits, infinite_of_orbit, radius_monotonicity")
 For matching rotation orders and a common radius, the group is infinite exactly when some
 orbit is infinite. If the group is infinite at some radius, then the set of radii with an
-infinite group is the closed half-line beginning at the critical radius. At the critical
-radius there is a point on a disk boundary with an infinite orbit.
+infinite group is the closed half-line beginning at the critical radius, and at the critical
+radius there is then a point on a disk boundary with an infinite orbit.
 :::
 
 :::proof "matching_order_attainment"
@@ -106,8 +106,8 @@ radius there is a point on a disk boundary with an infinite orbit.
 every orbit at radius $`r` is finite. By {bpref "nearby_orbits"}[] the group is finite at some radius
 $`s>r`, and by {bpref "radius_monotonicity"}[] it is finite at $`r`.
 
-*The closed half-line.* By monotonicity, a radius above one with an infinite group has an infinite
-group. So the radii with an infinite group form a half-line from the critical radius $`\rho` on, with
+*The closed half-line.* By monotonicity, every radius larger than a radius with an infinite group has
+an infinite group too. So the radii with an infinite group form a half-line from the critical radius $`\rho` on, with
 or without $`\rho`. If the group were finite at $`\rho`, all its orbits would be finite, and by the
 lemma the group would be finite at some $`s>\rho`, which it is not. So $`\rho` belongs to the
 half-line.
@@ -286,7 +286,7 @@ $`|y(v)|\le R` leaves finitely many $`k`. So there are finitely many heights.
 In the example the stairs from the cap stand on a wall: the nearest lines of their comb, at heights
 $`0.50045` and $`-0.49955`, are both outside the strip. The corrected counter ignores these stairs, and
 no other stair stands there. The walks from $`0.854i` reach 64 positions. The corrected counter starts at
-$`0`, goes down as far as $`-7`, and never goes above $`0`. _(Numerical.)_
+$`-1`, goes down as far as $`-8`, and never goes above $`-1`. _(Numerical.)_
 
 # A second direction
 

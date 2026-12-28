@@ -232,8 +232,8 @@ to $`t+\tau-1`, whichever lies between $`0` and $`1`. At the common end $`t=1-\t
 is the right one, and the word of the later piece gives it.
 
 In Lean the kernel makes the comparisons for the words `eightWords` and `twelveWords`
-(`TDCSG.Suspension.Partial`). Those words are longer. Cancelling neighbors $`aa^{-1}`, $`a^{-1}a`,
-$`bb^{-1}` and $`b^{-1}b` turns them into the words above, and a cancelled pair does not change where
+(`TDCSG.Suspension.Partial`). The first two words of order 12 are longer there. Cancelling neighbors $`aa^{-1}`, $`a^{-1}a`,
+$`bb^{-1}` and $`b^{-1}b` turns them into the first two words above, and a cancelled pair does not change where
 any point goes.
 :::
 
