@@ -63,6 +63,10 @@ Fix an index set $`\iota`, and for each $`i\in\iota` a center $`c_i\in X` and a 
 $`r_i\in\mathbb R`. Write $`B_i` for the closed ball of radius $`r_i` about $`c_i`. For each $`i`
 choose a group $`H_i` of isometries of $`B_i` onto itself.
 
+The Lean statements on this page use the same letters, most of them without declaring them: `X` is
+the space, `ι` the index set, and `c`, `r` and `H` are the functions that send `i` to $`c_i`, $`r_i`
+and $`H_i`. In the statements about one ball, `c` and `r` are its center and its radius.
+
 # Turning one ball
 
 %%%
